@@ -1,0 +1,127 @@
+# Boiler plate, just copy and paste this everywhere
+import sys
+from awsglue.transforms import *
+from awsglue.utils import getResolvedOptions
+from pyspark.context import SparkContext
+from awsglue.context import GlueContext
+from awsglue.job import Job
+from awsglue.dynamicframe import DynamicFrame
+
+# Extra imports
+from functools import reduce
+from pyspark.sql.functions import col, split, regexp_extract, when
+
+# AWS Secrets Manager
+from config import get_secret
+
+# Similar to a Spark Context
+glueContext = GlueContext(SparkContext.getOrCreate())
+
+# Constants
+region_name = "eu-west-1"
+secret_name = "prod/db/stitch"
+destination_table = "analytics.base_sessions"
+
+# Get credentials
+stitch_credentials = json.loads(get_secret(secret_name, region_name))
+db_stitch_host = stitch_credentials.get("host")
+db_stitch_port = stitch_credentials.get("port")
+db_stitch_db = stitch_credentials.get("dbClusterIdentifier")
+db_stitch_username = stitch_credentials.get("username")
+db_stitch_password = stitch_credentials.get("password")
+
+# Read tables
+heap_sessions = glueContext.create_dynamic_frame.from_catalog(database="db-stitch", table_name="gluestitch_heap_sessions")
+heap_user_migrations = glueContext.create_dynamic_frame.from_catalog(database="db-stitch", table_name="gluestitch_heap_user_migrations")
+heap_users = glueContext.create_dynamic_frame.from_catalog(database="db-stitch", table_name="gluestitch_heap_users")
+rds_users= glueContext.create_dynamic_frame.from_catalog(database="db-stitch", table_name="gluestitch_rds_users")
+
+# Switch to DataFrame
+heap_sessions_df = heap_sessions.toDF()
+heap_user_migrations_df = heap_user_migrations.toDF()
+heap_users_df = heap_users.toDF()
+rds_users_df = rds_users.toDF()
+
+# Transform
+s = heap_sessions_df.alias("s")
+um = heap_user_migrations_df.alias("um")
+u = heap_users_df.alias("u")
+du = rds_users_df.alias("du")
+channel_col = when((col("s.referrer").like("%google%") | col("s.utm_source").like("%google%")) \
+     & (~col("s.landing_page").like("%tutorials%") & ~col("s.landing_page").like("%blog%")), "organic_core")\
+.when((col("s.referrer").like("%google%") | col("s.utm_source").like("%google%"))\
+     & (col("s.landing_page").like("%tutorials%") | col("s.landing_page").like("%blog%")), "organic_content")\
+.when((col("s.utm_source").like("%twitter%") | (col("s.utm_source") == "tw"))\
+     & (col("s.utm_medium") == "social"), "organic_twitter")\
+.when((col("s.utm_source").like("%google%") & (col("s.utm_medium") == "cpc")) | (col("s.landing_page").like("%gclid%")), "google_paid_ads")\
+.when((col("s.utm_source").like("%facebook%") | (col("s.utm_source") == "fb") | (col("s.utm_source").like("%instagram%")) | (col("s.utm_source") == "ig"))\
+     & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm")), "facebook_paid_ads")\
+.when((col("s.utm_source").like("%twitter%") | (col("s.utm_source") == "tw"))\
+     & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm")), "twitter_paid_ads")\
+.when((col("s.utm_source").like("%linkedin%") | (col("s.utm_source") == "li"))\
+     & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm")), "linkedin_paid_ads")\
+.when(col("s.utm_source").like("%bing%")\
+       & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm")), "bing_paid_ads")\
+.when(((~col("s.utm_source").like("%google%"))\
+      & (~col("s.utm_source").like("%facebook%"))\
+      & (col("s.utm_source") != "fb")\
+      & (~col("s.utm_source").like("%instagram%"))\
+      & (col("s.utm_source") != "ig")\
+      & (~col("s.utm_source").like("%twitter%"))\
+      & (col("s.utm_source") != "tw")\
+      & (~col("s.utm_source").like("%linkedin%"))\
+      & (col("s.utm_source") != "li")\
+      & (~col("s.utm_source").like("%bing%")))\
+      & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm")), "other_paid_ads")\
+.when(col("s.landing_page").like("%letsdeel.com/partner%"), "partnerships")\
+.when(col("s.landing_page").like("%?source=%"), "affiliates")\
+.when(col("s.utm_medium").like("%email%") | col("s.referrer").like("%sendgrid.com%"), "email")\
+.when((col("s.utm_source").like("%google%")\
+      | (col("s.utm_source").like("%facebook%"))\
+      | (col("s.utm_source") == "fb")\
+      | (col("s.utm_source").like("%instagram%"))\
+      | (col("s.utm_source") == "ig")\
+      | (col("s.utm_source").like("%twitter%"))\
+      | (col("s.utm_source") == "tw")\
+      | (col("s.utm_source").like("%linkedin%"))\
+      | (col("s.utm_source") == "li")\
+      | (col("s.utm_source").like("%bing%")))\
+      & (col("s.utm_medium").isNull()), "organic_social")\
+.when((col("s.utm_source") == "deel_blog")\
+      & (col("s.utm_medium") == "banner")\
+      & (col("s.utm_campaign") == "contracts"), "blog_banners")\
+.otherwise('other')
+
+r = s.join(um, col("um.from_user_id") == col("s.user_id"), how="left")\
+.join(u, col("u.user_id") == col("um.to_user_id"), how="left")\
+.join(du, col("du.email") == col("u.identity"))\
+.select([
+    col("s.session_id").alias("heap_session_id"),
+    col("s.user_id").alias("heap_user_id"),
+    col("du.id").alias("deel_user_id"), 
+    col("du.email").alias("deel_user_email"), 
+    col("u.identity").alias("heap_identity"), 
+    col("s.time").alias("heap_session_time"), 
+    col("s.city"),
+    col("s.region"),
+    col("s.country"),
+    col("s.device_type"),
+    col("s.landing_page"),
+    col("s.library"),
+    col("s.platform"),
+    col("s.referrer"),
+    col("s.utm_campaign"),
+    col("s.utm_content"),
+    col("s.utm_medium"),
+    col("s.utm_source"),
+    col("s.utm_term")]
+).withColumn("channel", channel_col)
+
+mode = "overwrite"
+url = f"jdbc:postgresql://{db_stitch_host}:{db_stitch_port}/{db_stitch_db}"
+properties = {
+    "user": db_stitch_username, 
+    "password": db_stitch_password,
+    "driver": "org.postgresql.Driver"
+    }
+r.write.jdbc(url=url, table=destination_table, mode=mode, properties=properties)
