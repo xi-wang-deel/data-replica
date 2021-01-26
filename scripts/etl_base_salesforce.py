@@ -71,7 +71,8 @@ account_col_map = [
 contact_col_map = [
     ("Id", "contact_id"), 
     ("AccountId", "account_id"), 
-    ("SystemModstamp", "contact_created_at")
+    ("SystemModstamp", "contact_created_at"),
+    ("Email", "contact_email")
 ]
 
 opportunity_col_map = [
@@ -138,7 +139,8 @@ r = l.join(ul, col("ul.user_id") == col("l.lead_owner_id"), how='left')\
     col("a.account_id"),
     col("a.account_created_at"), 
     col("c.contact_id"), 
-    col("c.contact_created_at"), 
+    col("c.contact_created_at"),
+    col("c.contact_email"),
     col("o.opportunity_id"), 
     col("o.opportunity_created_at"),
     col("o.opportunity_name"), 
