@@ -1,5 +1,5 @@
 # Boiler plate, just copy and paste this everywhere
-import sys
+import json
 from awsglue.transforms import *
 from awsglue.utils import getResolvedOptions
 from pyspark.context import SparkContext
@@ -20,7 +20,7 @@ glueContext = GlueContext(SparkContext.getOrCreate())
 #####################
 
 # AWS Secrets Manager
-from config import get_secret
+from utils.config import get_secret
 
 # Constants
 region_name = "eu-west-1"

@@ -1,5 +1,5 @@
 # Boiler plate, just copy and paste this everywhere
-import sys
+import json
 from awsglue.transforms import *
 from awsglue.utils import getResolvedOptions
 from pyspark.context import SparkContext
@@ -12,7 +12,7 @@ from functools import reduce
 from pyspark.sql.functions import col, split, regexp_extract
 
 # AWS Secrets Manager
-from config import get_secret
+from utils.config import get_secret
 
 # Similar to a Spark Context
 glueContext = GlueContext(SparkContext.getOrCreate())
