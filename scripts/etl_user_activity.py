@@ -15,6 +15,26 @@ from pyspark.sql.types import json, StringType, ArrayType, DateType
 # Similar to a Spark Context
 glueContext = GlueContext(SparkContext.getOrCreate())
 
+#####################
+### TABLE DETAILS ###
+#####################
+
+# AWS Secrets Manager
+from config import get_secret
+
+# Constants
+region_name = "eu-west-1"
+secret_name = "prod/db/stitch"
+destination_table = "analytics.base_user_activity"
+
+# Get credentials
+stitch_credentials = json.loads(get_secret(secret_name, region_name))
+db_stitch_host = stitch_credentials.get("host")
+db_stitch_port = stitch_credentials.get("port")
+db_stitch_db = stitch_credentials.get("dbClusterIdentifier")
+db_stitch_username = stitch_credentials.get("username")
+db_stitch_password = stitch_credentials.get("password")
+
 ###################
 ### READ TABLES ###
 ###################
@@ -447,7 +467,7 @@ cli_pay = base_payments_clients.alias("cli_pay")
 con_pay = base_payments_contractors.alias("con_pay")
 
 # CREATE BASE
-base = t.join(dt, ['day', 'profile_id'], how='outer') \
+r = t.join(dt, ['day', 'profile_id'], how='outer') \
     .join(i, ['day', 'profile_id'], how='outer') \
     .join(w, ['day', 'profile_id'], how='outer') \
     .join(ds, ['day', 'profile_id'], how='outer') \
@@ -512,6 +532,10 @@ base = t.join(dt, ['day', 'profile_id'], how='outer') \
 #############
 
 mode = "overwrite"
-url = "jdbc:postgresql://stitch.cluster-cbxk4jeyvaog.eu-west-1.rds.amazonaws.com:5432/stitch"
-properties = {"user": "stitch","password": "stitch123","driver": "org.postgresql.Driver"}
-base.write.jdbc(url=url, table="analytics.base_user_activity", mode=mode, properties=properties)
+url = f"jdbc:postgresql://{db_stitch_host}:{db_stitch_port}/{db_stitch_db}"
+properties = {
+    "user": db_stitch_username, 
+    "password": db_stitch_password,
+    "driver": "org.postgresql.Driver"
+    }
+r.write.jdbc(url=url, table=destination_table, mode=mode, properties=properties)
