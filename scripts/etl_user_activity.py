@@ -15,8 +15,11 @@ from pyspark.sql.types import json, StringType, ArrayType, DateType
 # AWS Secrets Manager
 from utils.config import get_secret
 
-# Similar to a Spark Context
-glueContext = GlueContext(SparkContext.getOrCreate())
+# GlueContext similar to a Spark Context
+sc = SparkContext()
+glueContext = GlueContext(sc)
+spark = glueContext.spark_session
+
 
 #####################
 ### TABLE DETAILS ###
