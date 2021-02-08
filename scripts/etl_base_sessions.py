@@ -11,8 +11,10 @@ from awsglue.dynamicframe import DynamicFrame
 from functools import reduce
 from pyspark.sql.functions import col, split, regexp_extract, when
 
-# AWS Secrets Manager
+# Custom libs
 from utils.config import get_secret
+from utils.etl import ETL
+
 
 # Similar to a Spark Context
 glueContext = GlueContext(SparkContext.getOrCreate())
@@ -20,15 +22,18 @@ glueContext = GlueContext(SparkContext.getOrCreate())
 # Constants
 region_name = "eu-west-1"
 secret_name = "prod/db/stitch"
-destination_table = "analytics.base_sessions"
+destination_schema = "analytics"
+destination_table = "base_sessions"
 
 # Get credentials
 stitch_credentials = json.loads(get_secret(secret_name, region_name))
-db_stitch_host = stitch_credentials.get("host")
-db_stitch_port = stitch_credentials.get("port")
-db_stitch_db = stitch_credentials.get("dbClusterIdentifier")
-db_stitch_username = stitch_credentials.get("username")
-db_stitch_password = stitch_credentials.get("password")
+properties = {
+     "host": stitch_credentials.get("host"),
+     "port": stitch_credentials.get("port"),
+     "db": stitch_credentials.get("dbClusterIdentifier"),
+     "username": stitch_credentials.get("username"),
+     "password": stitch_credentials.get("password")
+}
 
 # Read tables
 heap_sessions = glueContext.create_dynamic_frame.from_catalog(database="db-stitch", table_name="gluestitch_heap_sessions")
@@ -117,11 +122,6 @@ r = s.join(um, col("um.from_user_id") == col("s.user_id"), how="left")\
     col("s.utm_term")]
 ).withColumn("channel", channel_col)
 
-mode = "overwrite"
-url = f"jdbc:postgresql://{db_stitch_host}:{db_stitch_port}/{db_stitch_db}"
-properties = {
-    "user": db_stitch_username, 
-    "password": db_stitch_password,
-    "driver": "org.postgresql.Driver"
-    }
-r.write.jdbc(url=url, table=destination_table, mode=mode, properties=properties)
+# Write
+etl = ETL()
+etl.write(df=r, properties=properties, destination_schema=destination_schema, destination_table=destination_table) 
