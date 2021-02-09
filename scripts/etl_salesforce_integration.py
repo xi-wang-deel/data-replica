@@ -32,7 +32,7 @@ team_profiles = glueContext.create_dynamic_frame.from_catalog(database="db-deel-
 ##################################
 
 # AWS Secrets Manager
-from config import get_secret
+from utils.config import get_secret
 
 # Constants
 region_name = "eu-west-1"
