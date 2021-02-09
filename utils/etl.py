@@ -23,16 +23,21 @@ class ETL:
 
         return df_out
 
-    def write(self, df: DataFrame, properties: dict, destination_schema: str, destination_table: str, mode: str = "overwrite") -> None:
-        host = properties.get("host")
-        port = properties.get("port")
-        db = properties.get("db")
+    def write(self, df: DataFrame, credentials: dict, destination_schema: str, destination_table: str, mode: str = "overwrite") -> None:
+        host = credentials.get("host")
+        port = credentials.get("port")
+        db = credentials.get("db")
         url = f"jdbc:postgresql://{host}:{port}/{db}"
         table = f"{destination_schema}.{destination_table}"
+        properties = {
+            "user": credentials.get("username"), 
+            "password": credentials.get("password"),
+            "driver": "org.postgresql.Driver"
+            }
 
         if mode == "overwrite":
             df_etl = self._add_etl_metadata(df=df)
             df_etl.write.jdbc(url=url, table=table, mode=mode,
                           properties=properties)
         else:
-            raise Exception(f"Write method {} currently not supported.")
+            raise Exception(f"Write method {mode} currently not supported.")

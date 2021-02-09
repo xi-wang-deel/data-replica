@@ -12,8 +12,9 @@ from functools import reduce
 from pyspark.sql.functions import col, split, regexp_extract, coalesce
 from pyspark.sql.types import json, StringType, ArrayType, DateType
 
-# AWS Secrets Manager
+# Custom libs
 from utils.config import get_secret
+from utils.etl import ETL
 
 # GlueContext similar to a Spark Context
 sc = SparkContext()
@@ -28,15 +29,18 @@ spark = glueContext.spark_session
 # Constants
 region_name = "eu-west-1"
 secret_name = "prod/db/stitch"
-destination_table = "analytics.user_activity"
+destination_schema = "analytics"
+destination_table = "user_activity"
 
 # Get credentials
 stitch_credentials = json.loads(get_secret(secret_name, region_name))
-db_stitch_host = stitch_credentials.get("host")
-db_stitch_port = stitch_credentials.get("port")
-db_stitch_db = stitch_credentials.get("dbClusterIdentifier")
-db_stitch_username = stitch_credentials.get("username")
-db_stitch_password = stitch_credentials.get("password")
+credentials = {
+     "host": stitch_credentials.get("host"),
+     "port": stitch_credentials.get("port"),
+     "db": stitch_credentials.get("dbClusterIdentifier"),
+     "username": stitch_credentials.get("username"),
+     "password": stitch_credentials.get("password")
+}
 
 ###################
 ### READ TABLES ###
@@ -518,12 +522,5 @@ r = reduce(lambda base, df: base.join(df, index_cols, how="outer"), join_dfs[1:]
 ### WRITE ###
 #############
 
-mode = "overwrite"
-url = f"jdbc:postgresql://{db_stitch_host}:{db_stitch_port}/{db_stitch_db}"
-properties = {
-    "user": db_stitch_username,
-    "password": db_stitch_password,
-    "driver": "org.postgresql.Driver"
-}
-r.write.jdbc(url=url, table=destination_table,
-             mode=mode, properties=properties)
+etl = ETL()
+etl.write(df=r, credentials=credentials, destination_schema=destination_schema, destination_table=destination_table) 

@@ -27,7 +27,7 @@ destination_table = "base_sessions"
 
 # Get credentials
 stitch_credentials = json.loads(get_secret(secret_name, region_name))
-properties = {
+credentials = {
      "host": stitch_credentials.get("host"),
      "port": stitch_credentials.get("port"),
      "db": stitch_credentials.get("dbClusterIdentifier"),
@@ -124,4 +124,4 @@ r = s.join(um, col("um.from_user_id") == col("s.user_id"), how="left")\
 
 # Write
 etl = ETL()
-etl.write(df=r, properties=properties, destination_schema=destination_schema, destination_table=destination_table) 
+etl.write(df=r, credentials=credentials, destination_schema=destination_schema, destination_table=destination_table) 
