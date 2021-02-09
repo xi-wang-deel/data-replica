@@ -269,32 +269,32 @@ base_invoices = spark.sql("""
     select
     date(i.created_at) as day,
     i.profile_id,
-    sum(case when i.status = 'paid' then 1 else 0 end) as count_invoices_paid,
-    sum(case when i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1)
+    sum(case when i.contract_id > 0 and i.status = 'paid' then 1 else 0 end) as count_invoices_paid,
+    sum(case when i.contract_id > 0 and i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1)
         else 0 end) as sum_invoices_paid_usd,
-    sum(case when i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_fx_invoices_paid,
-    sum(case when i.status = 'paid' and i.currency <> i.payment_currency then 
+    sum(case when i.contract_id > 0 and i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_fx_invoices_paid,
+    sum(case when i.contract_id > 0 and i.status = 'paid' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1) 
         else 0 end) as sum_fx_invoices_paid_usd,
-    sum(case when i.status = 'pending' then 1 else 0 end) as count_invoices_pending,
+    sum(case when i.contract_id > 0 and i.status = 'pending' then 1 else 0 end) as count_invoices_pending,
         sum(case when i.status = 'pending' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1)
         else 0 end) as sum_invoices_pending_usd,
-    sum(case when i.status = 'pending' and i.currency <> i.payment_currency then 1 else 0 end) as count_fx_invoices_pending,
-    sum(case when i.status = 'pending' and i.currency <> i.payment_currency then 
+    sum(case when i.contract_id > 0 and i.status = 'pending' and i.currency <> i.payment_currency then 1 else 0 end) as count_fx_invoices_pending,
+    sum(case when i.contract_id > 0 and i.status = 'pending' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1) 
         else 0 end) as sum_fx_invoices_pending_usd,
-    sum(case when i.status = 'processing' then 1 else 0 end) as count_invoices_processing,
-    sum(case when i.status = 'processing' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1)
+    sum(case when i.contract_id > 0 and i.status = 'processing' then 1 else 0 end) as count_invoices_processing,
+    sum(case when i.contract_id > 0 and i.status = 'processing' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1)
         else 0 end) as sum_invoices_processing_usd,
-    sum(case when i.status = 'processing' and i.currency <> i.payment_currency then 1 else 0 end) as count_fx_invoices_processing,
-    sum(case when i.status = 'processing' and i.currency <> i.payment_currency then 
+    sum(case when i.contract_id > 0 and i.status = 'processing' and i.currency <> i.payment_currency then 1 else 0 end) as count_fx_invoices_processing,
+    sum(case when i.contract_id > 0 and i.status = 'processing' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1) 
         else 0 end) as sum_fx_invoices_processing_usd,
-    sum(case when i.status = 'cancelled' then 1 else 0 end) as count_invoices_cancelled,
-    sum(case when i.status = 'cancelled' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1)
+    sum(case when i.contract_id > 0 and i.status = 'cancelled' then 1 else 0 end) as count_invoices_cancelled,
+    sum(case when i.contract_id > 0 and i.status = 'cancelled' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1)
         else 0 end) as sum_invoices_cancelled_usd,
-    sum(case when i.status = 'cancelled' and i.currency <> i.payment_currency then 1 else 0 end) as count_fx_invoices_cancelled,
-    sum(case when i.status = 'cancelled' and i.currency <> i.payment_currency then 
+    sum(case when i.contract_id > 0 and i.status = 'cancelled' and i.currency <> i.payment_currency then 1 else 0 end) as count_fx_invoices_cancelled,
+    sum(case when i.contract_id > 0 and i.status = 'cancelled' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1) 
         else 0 end) as sum_fx_invoices_cancelled_usd
     from invoice_df i
