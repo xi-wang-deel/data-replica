@@ -68,8 +68,8 @@ contract = spark.read.format("jdbc").option(
     "user", demo_db_username).option(
     "password", demo_db_password).load()
 
- # Profile
- profile_query = """
+# Profile
+profile_query = """
     (select 
     split_part(split_part(p.email, '@', 2), '.', 1) as email_domain,
     p.name as full_name,
