@@ -13,8 +13,7 @@ from pyspark.sql.functions import col, split, regexp_extract, coalesce
 from pyspark.sql.types import json, StructType, StructField, StringType, ArrayType, DateType, DecimalType, DoubleType, IntegerType, BooleanType, TimestampType
 
 # Similar to a Spark Context
-sc = SparkContext()
-glueContext = GlueContext(sc)
+glueContext = GlueContext(SparkContext.getOrCreate())
 spark = glueContext.spark_session
 
 #######################
@@ -49,65 +48,126 @@ demo_db_password = demo_db_credentials.get("password")
 ### READ TABLES ###
 ###################
 
-contract = glueContext.create_dynamic_frame.from_catalog(database="db-deel-demo",
-                                                             table_name="deel_demodeel_public_contract").toDF()
-profile = glueContext.create_dynamic_frame.from_catalog(database="db-deel-demo",
-                                                        table_name="deel_demodeel_public_profile").toDF()
-team_profiles = glueContext.create_dynamic_frame.from_catalog(database="db-deel-demo",
-                                                        table_name="deel_demodeel_public_teamprofiles").toDF()
+# Contract
+contract_query = """
+    (select 
+    p.email,
+    split_part(split_part(p.email, '@', 2), '.', 1) as email_domain,
+    p.name as full_name,
+    split_part(p.name, ' ', 1) as first_name,
+    reverse(split_part(reverse(p.name), ' ', 1)) as last_name,
+    c.*
+    from contract c
+    left join profile p on c.client_id = p.id and p.profile_type = 'client') as contract
+    """
+
+contract = spark.read.format("jdbc").option(
+    "url", f"jdbc:postgresql://{demo_db_host}:{demo_db_port}/{demo_db}").option(
+    "driver", "org.postgresql.Driver").option(
+    "dbtable", contract_query).option(
+    "user", demo_db_username).option(
+    "password", demo_db_password).load()
+
+ # Profile
+ profile_query = """
+    (select 
+    split_part(split_part(p.email, '@', 2), '.', 1) as email_domain,
+    p.name as full_name,
+    split_part(p.name, ' ', 1) as first_name,
+    reverse(split_part(reverse(p.name), ' ', 1)) as last_name,
+    p.*
+    from profile p
+    where profile_type = 'client') as profile
+    """
+
+profile = spark.read.format("jdbc").option(
+    "url", f"jdbc:postgresql://{demo_db_host}:{demo_db_port}/{demo_db}").option(
+    "driver", "org.postgresql.Driver").option(
+    "dbtable", profile_query).option(
+    "user", demo_db_username).option(
+    "password", demo_db_password).load()
+
+# Team Profiles
+team_profiles_query = """
+    (select 
+    split_part(split_part(p.email, '@', 2), '.', 1) as email_domain,
+    p.name as full_name,
+    split_part(p.name, ' ', 1) as first_name,
+    reverse(split_part(reverse(p.name), ' ', 1)) as last_name,
+    tp.role,
+    tp."ProfileId" as profile_id,
+    tp."TeamId" as team_id,
+    tp.approver
+    from "TeamProfiles" tp
+    left join profile p on tp."ProfileId" = p.id) as team_profiles
+    """
+
+team_profiles = spark.read.format("jdbc").option(
+    "url", f"jdbc:postgresql://{demo_db_host}:{demo_db_port}/{demo_db}").option(
+    "driver", "org.postgresql.Driver").option(
+    "dbtable", team_profiles_query).option(
+    "user", demo_db_username).option(
+    "password", demo_db_password).load()
 
 # Direct query for invoice due to Null and NaN values (Glue always tries to infer schema)
-
-query = """
+invoice_query = """
     (select 
-    coalesce(nullif(adjustment, 'NaN'), 0) as adjustment,
-    coalesce(nullif(amount, 'NaN'), 0) as amount,
-    contract_id, 
-    contractor_id, 
-    created_at, 
-    currency,
-    coalesce(nullif(deel_fee, 'NaN'), 0) as deel_fee,  -- deel_fee has both null and NaN values
-    deleted_at,
-    description,
-    coalesce(nullif(exchange_fee, 'NaN'), 0) as exchange_fee,
-    exchange_fees,
-    coalesce(nullif(fee, 'NaN'), 0) as fee,
-    filename,
-    id,
-    internal_tx_id,
-    invoice_id,
-    is_auto,
-    is_early_paid,
-    is_paid_to_contractor,
-    money_received_at,
-    paid_at,
-    payment_currency,
-    payment_fees,
-    payment_method,
-    payment_method_id,
-    period_end,
-    period_start,
-    rates,
-    ref,
-    root_invoice_id,
-    status,
-    team_id,
-    terminate_contract_after_payment,
-    tx_id,
-    updated_at,
-    user_id,
-    contractor_team_id,
-    preserve,
-    charge_back,
-    contractor_tx_id,
-    type
-    from invoice) as invoice
+    p.email,
+    split_part(split_part(p.email, '@', 2), '.', 1) as email_domain,
+    p.name as full_name,
+    split_part(p.name, ' ', 1) as first_name,
+    reverse(split_part(reverse(p.name), ' ', 1)) as last_name,
+    coalesce(nullif(i.adjustment, 'NaN'), 0) as adjustment,
+    coalesce(nullif(i.amount, 'NaN'), 0) as amount,
+    i.contract_id, 
+    i.contractor_id, 
+    i.created_at, 
+    i.currency,
+    coalesce(nullif(i.deel_fee, 'NaN'), 0) as deel_fee,  -- deel_fee has both null and NaN values
+    i.deleted_at,
+    i.description,
+    coalesce(nullif(i.exchange_fee, 'NaN'), 0) as exchange_fee,
+    i.exchange_fees,
+    coalesce(nullif(i.fee, 'NaN'), 0) as fee,
+    i.filename,
+    i.id,
+    i.internal_tx_id,
+    i.invoice_id,
+    i.is_auto,
+    i.is_early_paid,
+    i.is_paid_to_contractor,
+    i.money_received_at,
+    i.paid_at,
+    i.payment_currency,
+    i.payment_fees,
+    i.payment_method,
+    i.payment_method_id,
+    i.period_end,
+    i.period_start,
+    i.rates,
+    i.ref,
+    i.root_invoice_id,
+    i.status,
+    i.team_id,
+    i.terminate_contract_after_payment,
+    i.tx_id,
+    i.updated_at,
+    i.user_id,
+    i.contractor_team_id,
+    i.preserve,
+    i.charge_back,
+    i.contractor_tx_id,
+    i.type
+    from invoice i
+    left join profile p on i.user_id = p.id and p.profile_type = 'client'
+    where i.root_invoice_id is null
+    and i.deleted_at is null) as invoice
     """
 
 invoice = spark.read.format("jdbc").option(
     "url", f"jdbc:postgresql://{demo_db_host}:{demo_db_port}/{demo_db}").option(
     "driver", "org.postgresql.Driver").option(
-    "dbtable", query).option(
+    "dbtable", invoice_query).option(
     "user", demo_db_username).option(
     "password", demo_db_password).load()
 
