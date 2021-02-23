@@ -56,6 +56,7 @@ contract_query = """
     p.name as full_name,
     split_part(p.name, ' ', 1) as first_name,
     reverse(split_part(reverse(p.name), ' ', 1)) as last_name,
+    p.company::json->>'legalCompanyName' as company_name,
     c.*
     from contract c
     left join profile p on c.client_id = p.id and p.profile_type = 'client') as contract
@@ -75,9 +76,14 @@ profile_query = """
     p.name as full_name,
     split_part(p.name, ' ', 1) as first_name,
     reverse(split_part(reverse(p.name), ' ', 1)) as last_name,
+    p.company::json->>'legalCompanyName' as company_name,
     p.*
     from profile p
-    where profile_type = 'client') as profile
+    where p.profile_type = 'client'
+    and p.email not ilike '%test%'
+    and p.email not ilike '%letsdeel%'
+    and p.email not ilike '%gmail%'
+    and p.company::json->>'legalCompanyName' is not null) as profile
     """
 
 profile = spark.read.format("jdbc").option(
@@ -94,6 +100,7 @@ team_profiles_query = """
     p.name as full_name,
     split_part(p.name, ' ', 1) as first_name,
     reverse(split_part(reverse(p.name), ' ', 1)) as last_name,
+    p.company::json->>'legalCompanyName' as company_name,
     tp.role,
     tp."ProfileId" as profile_id,
     tp."TeamId" as team_id,
@@ -117,6 +124,7 @@ invoice_query = """
     p.name as full_name,
     split_part(p.name, ' ', 1) as first_name,
     reverse(split_part(reverse(p.name), ' ', 1)) as last_name,
+    p.company::json->>'legalCompanyName' as company_name,
     coalesce(nullif(i.adjustment, 'NaN'), 0) as adjustment,
     coalesce(nullif(i.amount, 'NaN'), 0) as amount,
     i.contract_id, 
