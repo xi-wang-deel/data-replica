@@ -77,13 +77,14 @@ profile_query = """
     split_part(p.name, ' ', 1) as first_name,
     reverse(split_part(reverse(p.name), ' ', 1)) as last_name,
     p.company::json->>'legalCompanyName' as company_name,
+    'profile_created' as lead_source,
     p.*
     from profile p
     where p.profile_type = 'client'
     and p.email not ilike '%test%'
     and p.email not ilike '%letsdeel%'
     and p.email not ilike '%gmail%'
-    and p.company::json->>'legalCompanyName' is not null) as profile
+    and p.company::json->>'type' = 'company') as profile
     """
 
 profile = spark.read.format("jdbc").option(
