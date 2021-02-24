@@ -99,7 +99,7 @@ channel_col = when((col("s.referrer").like("%google%") | col("s.utm_source").lik
 
 r = s.join(um, col("um.from_user_id") == col("s.user_id"), how="left")\
 .join(u, col("u.user_id") == col("um.to_user_id"), how="left")\
-.join(du, col("du.email") == col("u.identity"))\
+.join(du, col("du.email") == col("u.identity"), how="left")\
 .select([
     col("s.session_id").alias("heap_session_id"),
     col("s.user_id").alias("heap_user_id"),
