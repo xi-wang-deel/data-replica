@@ -136,7 +136,7 @@ r = l.join(ul, col("ul.user_id") == col("l.lead_owner_id"), how='left')\
     col("l.lead_id"), 
     col("l.lead_created_at"),
     col("l.lead_source"), 
-    col("l.lead_email").alias("email"), 
+    col("l.lead_email"), 
     lead_domain_col,
     col("l.lead_first_name"), 
     col("l.lead_middle_name"), 
