@@ -336,7 +336,7 @@ base_deel_invoices = spark.sql("""
         else 0 end) as sum_deel_fx_invoices_cancelled_usd
     from invoice_df i
     where i.contract_id < 0
-    i.root_invoice_id is not null
+    and i.root_invoice_id is not null
     group by 1,2
 """)
 
@@ -374,7 +374,7 @@ base_client_invoices = spark.sql("""
         else 0 end) as sum_contractor_fx_invoices_cancelled_usd
     from invoice_df i
     where i.contract_id > 0
-    i.root_invoice_id is not null
+    and i.root_invoice_id is not null
     group by 1,2
 """)
 
