@@ -411,7 +411,7 @@ base_contractor_invoices = spark.sql("""
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
         else 0 end) as sum_contractor_fx_invoices_cancelled_usd
     from invoice_df i
-    left join contract_df c on i.contract_id = c.id
+    left join contract_df c on i.contract_id = c.contract_id
     where i.contract_id > 0
     and i.root_invoice_id is not null
     group by 1,2
@@ -479,7 +479,7 @@ base_contracts_clients_active = spark.sql("""
     from (select distinct date(created_at) as day from transaction_df) t
     left join contract_df c on c.effective_date <= a.day 
         and (c.completed_at >= a.day or c.completed_at is null) 
-        and c.id > 0
+        and c.contract_id > 0
         and c.status in ('in_progress', 'completed', 'processing_payment', 'waiting_for_client_payment')
     group by 1,2
 """)
@@ -494,7 +494,7 @@ base_contracts_contractors_active = spark.sql("""
     from (select distinct date(created_at) as day from transaction_df) t
     left join contract_df c on c.effective_date <= a.day 
         and (c.completed_at >= a.day or c.completed_at is null) 
-        and c.id > 0
+        and c.contract_id > 0
         and c.status in ('in_progress', 'completed', 'processing_payment', 'waiting_for_client_payment')
     group by 1,2
 """)
