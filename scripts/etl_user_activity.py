@@ -139,7 +139,8 @@ contract_col_map = [
     ("contractor_id", "contractor_id"),
     ("contract_type", "contract_type"),
     ("completed_at", "completed_at"),
-    ("client_signed_at", "contractor_signed_at"),
+    ("client_signed_at", "client_signed_at"),
+    ("contractor_signed_at", "contractor_signed_at"),
     ("country", "country"),
     ("completion_date", "completion_date"),
     ("team_id", "team_id"),
@@ -357,7 +358,7 @@ base_client_invoices = spark.sql("""
     sum(case when i.status = 'pending' and i.currency <> i.payment_currency then 1 else 0 end) as count_contractor_fx_invoices_pending,
     sum(case when i.status = 'pending' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
-        else 0 end) as sum_fx_contractor_invoices_pending_usd,
+        else 0 end) as sum_contractor_fx_invoices_pending_usd,
     sum(case when i.status = 'processing' then 1 else 0 end) as count_contractor_invoices_processing,
     sum(case when i.status = 'processing' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
         else 0 end) as sum_contractor_invoices_processing_usd,
@@ -381,7 +382,7 @@ base_client_invoices = spark.sql("""
 base_contractor_invoices = spark.sql("""
     select
     date(i.paid_at) as day,
-    c.contractor_id,
+    c.contractor_id as profile_id,
     sum(case when i.status = 'paid' then 1 else 0 end) as count_contractor_invoices_paid,
     sum(case when i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
         else 0 end) as sum_contractor_invoices_paid_usd,
@@ -395,7 +396,7 @@ base_contractor_invoices = spark.sql("""
     sum(case when i.status = 'pending' and i.currency <> i.payment_currency then 1 else 0 end) as count_contractor_fx_invoices_pending,
     sum(case when i.status = 'pending' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
-        else 0 end) as sum_fx_contractor_invoices_pending_usd,
+        else 0 end) as sum_contractor_fx_invoices_pending_usd,
     sum(case when i.status = 'processing' then 1 else 0 end) as count_contractor_invoices_processing,
     sum(case when i.status = 'processing' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
         else 0 end) as sum_contractor_invoices_processing_usd,
@@ -472,7 +473,7 @@ base_deel_services = spark.sql("""
 base_contracts_clients_active = spark.sql("""
     select 
     t.day,
-    c.client_id,
+    c.client_id as profile_id,
     count(*) as count_total_contracts_active,
     count(distinct contractor_id) as count_unique_contracts_active,
     sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active
@@ -487,7 +488,7 @@ base_contracts_clients_active = spark.sql("""
 base_contracts_contractors_active = spark.sql("""
     select 
     t.day,
-    c.contractor_id,
+    c.contractor_id as profile_id,
     count(*) as count_total_contracts_active,
     count(client_id) as count_unique_contracts_active,
     sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active
@@ -505,7 +506,7 @@ base_contracts_clients_created = spark.sql("""
     date(created_at) as day,
     client_id as profile_id,
     count(*) as count_total_contracts_created,
-    sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_created,
+    sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_created
     from contract_df
     where contract_id > 0
     group by 1,2
@@ -558,7 +559,7 @@ base_contracts_contractor_created = spark.sql("""
 
 base_contracts_contractor_signed = spark.sql("""
     select
-    date(client_signed_at) as day,
+    date(contractor_signed_at) as day,
     contractor_id as profile_id,
     count(*) as count_total_contracts_signed,
     sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_signed
@@ -692,21 +693,21 @@ coalesce_cols = [
              ci.count_contractor_fx_invoices_processing).alias("count_contractor_fx_invoices_processing"),
     coalesce(i.sum_contractor_fx_invoices_processing_usd,
              ci.sum_contractor_fx_invoices_processing_usd).alias("sum_contractor_fx_invoices_processing_usd"),
-    coalesce(i.count_contractor_invoices_completed,
-             ci.count_contractor_invoices_completed,).alias("count_contractor_invoices_completed,"),
-    coalesce(i.sum_contractor_invoices_completed_usd,
-             ci.sum_contractor_invoices_completed_usd).alias("sum_contractor_invoices_completed_usd"),
-    coalesce(i.count_contractor_fx_invoices_completed,
-             ci.count_contractor_fx_invoices_completed).alias("count_contractor_fx_invoices_completed"),
-    coalesce(i.sum_contractor_fx_invoices_completed_usd,
-             ci.sum_contractor_fx_invoices_completed_usd).alias("sum_contractor_fx_invoices_completed_usd"),
+    coalesce(i.count_contractor_invoices_cancelled,
+             ci.count_contractor_invoices_cancelled,).alias("count_contractor_invoices_cancelled,"),
+    coalesce(i.sum_contractor_invoices_cancelled_usd,
+             ci.sum_contractor_invoices_cancelled_usd).alias("sum_contractor_invoices_cancelled_usd"),
+    coalesce(i.count_contractor_fx_invoices_cancelled,
+             ci.count_contractor_fx_invoices_cancelled).alias("count_contractor_fx_invoices_cancelled"),
+    coalesce(i.sum_contractor_fx_invoices_cancelled_usd,
+             ci.sum_contractor_fx_invoices_cancelled_usd).alias("sum_contractor_fx_invoices_cancelled_usd"),
 
     coalesce(cli_active.count_total_contracts_active,
              con_active.count_total_contracts_active).alias("count_total_contracts_active"),
     coalesce(cli_active.count_unique_contracts_active,
              con_active.count_unique_contracts_active).alias("count_unique_contracts_active"),
-    coalesce(cli_active.count_eor_contracts_created,
-             con_active.count_eor_contracts_created).alias("count_eor_contracts_active"),
+    coalesce(cli_active.count_eor_contracts_active,
+             con_active.count_eor_contracts_active,).alias("count_eor_contracts_active"),
     coalesce(cli_create.count_total_contracts_created,
              con_create.count_total_contracts_created).alias("count_total_contracts_created"),
     coalesce(cli_create.count_eor_contracts_created,
