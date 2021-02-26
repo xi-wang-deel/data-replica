@@ -105,6 +105,7 @@ affiliate_col = when(lower(col("u.source")).isin([
     'partner_susa_ventures', 
     'affiliate_mike_rageon', 
     'yc', 
+    'ycombinator',
     'EYisr', 
     'operations_nation', 
     'kong_basile', 
