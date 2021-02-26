@@ -8,7 +8,7 @@ from awsglue.dynamicframe import DynamicFrame
 
 # Extra imports
 from functools import reduce
-from pyspark.sql.functions import col, split, regexp_extract, coalesce, when
+from pyspark.sql.functions import col, split, regexp_extract, coalesce, when, lower
 from pyspark.sql.types import json, StringType, ArrayType, DateType
 
 # Custom libs
@@ -82,15 +82,18 @@ users_df = reduce(lambda users_df, idx: users_df.withColumnRenamed(
 # Transform
 u = users_df.alias("u")
 
-affiliate_col = when(col("u.source").isin([
+affiliate_col = when(lower(col("u.source")).isin([
     'anton', 
+    'giantvc'
     'giant vc', 
+    'vanhack'
     'van hack', 
     'capbase', 
     'gustavo', 
     'peer_richelsen', 
     'remotehow', 
     'abstractops', 
+    'abstract ops', 
     'autority_builders',
     'kong_basile',
     'goncalo',
