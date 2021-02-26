@@ -670,7 +670,7 @@ select_cols = ["profile_type", "user_id", "email"] + [i for i in reduce(
     lambda base, df: base + df.columns, join_dfs, []) if i not in exclude_cols]
 coalesce_cols = [
     coalesce(i.count_contractor_invoices_paid,
-             ci.count_contractor_invoices_paid,).alias("count_contractor_invoices_paid,"),
+             ci.count_contractor_invoices_paid,).alias("count_contractor_invoices_paid"),
     coalesce(i.sum_contractor_invoices_paid_usd,
              ci.sum_contractor_invoices_paid_usd).alias("sum_contractor_invoices_paid_usd"),
     coalesce(i.count_contractor_fx_invoices_paid,
