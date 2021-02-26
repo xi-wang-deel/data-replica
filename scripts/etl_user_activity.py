@@ -381,7 +381,7 @@ base_client_invoices = spark.sql("""
 
 base_contractor_invoices = spark.sql("""
     select
-    date(i.paid_at) as day,
+    date(i.created_at) as day,
     c.contractor_id as profile_id,
     sum(case when i.status = 'paid' then 1 else 0 end) as count_contractor_invoices_paid,
     sum(case when i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
@@ -415,6 +415,35 @@ base_contractor_invoices = spark.sql("""
     left join contract_df c on i.contract_id = c.contract_id
     where i.contract_id > 0
     and i.root_invoice_id is not null
+    group by 1,2
+""")
+
+base_paid_invoices = spark.sql("""
+    select
+    date(i.paid_at) as day,
+    i.profile_id,
+    sum(case when contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' then 1 else 0 end) as count_contractor_invoices_paid_at,
+    sum(case when contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
+        else 0 end) as sum_contractor_invoices_paid_at_usd,
+    sum(case when contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_contractor_fx_invoices_paid_at,
+    sum(case when contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 
+        i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
+        else 0 end) as sum_contractor_fx_invoices_paid_at_usd,
+    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' then 1 else 0 end) as count_deel_invoices_paid_at,
+    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
+        else 0 end) as sum_deel_invoices_paid_at_usd,
+    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_deel_fx_invoices_paid_at,
+    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 
+        i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
+        else 0 end) as sum_deel_fx_invoices_paid_at_usd,
+    sum(case when i.root_invoice_id is null and i.status = 'paid' then 1 else 0 end) as count_mass_pay_invoices_paid_at,
+    sum(case when i.root_invoice_id is null and i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
+        else 0 end) as sum_mass_pay_invoices_paid_at_usd,
+    sum(case when i.root_invoice_id is null and i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_mass_pay_fx_invoices_paid_at,
+    sum(case when i.root_invoice_id is null and i.status = 'paid' and i.currency <> i.payment_currency then 
+        i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
+        else 0 end) as sum_mass_pay_fx_invoices_paid_at_usd
+    from invoice_df i
     group by 1,2
 """)
 
@@ -644,6 +673,7 @@ mpi = base_mass_pay_invoices.alias("mpi")
 di = base_deel_invoices.alias("di")
 i = base_client_invoices.alias("i")
 ci = base_contractor_invoices.alias("ci")
+pi = base_paid_invoices.alias("pi")
 w = base_withdrawals.alias("w")
 ds = base_deel_services.alias("ds")
 cli_active = base_contracts_clients_active.alias("cli_active")
@@ -662,7 +692,7 @@ con_pay = base_payments_contractors.alias("con_pay")
 coalesce_dfs = [i, ci,
                 cli_active, cli_create, cli_sign, cli_start, cli_comp, cli_pay, 
                 con_active,con_create, con_sign, con_start, con_comp, con_pay]
-join_dfs = [t, mpi, di, w, ds] + coalesce_dfs
+join_dfs = [t, mpi, di, pi, w, ds] + coalesce_dfs
 index_cols = ["day", "profile_id"]
 exclude_cols = reduce(lambda base, df: base + df.columns,
                       coalesce_dfs, index_cols)
