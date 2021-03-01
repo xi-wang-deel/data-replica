@@ -303,38 +303,38 @@ base_mass_pay_invoices = spark.sql("""
     group by 1,2
 """)
 
-base_deel_invoices = spark.sql("""
+base_mass_pay_invoices = spark.sql("""
     select 
     date(i.created_at) as day,
     i.profile_id,
-    sum(case when i.status = 'paid' then 1 else 0 end) as count_deel_invoices_paid,
+    sum(case when i.status = 'paid' then 1 else 0 end) as count_mass_pay_invoices_paid,
     sum(case when i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
-        else 0 end) as sum_deel_invoices_paid_usd,
-    sum(case when i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_deel_fx_invoices_paid,
+        else 0 end) as sum_mass_pay_invoices_paid_usd,
+    sum(case when i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_mass_pay_fx_invoices_paid,
     sum(case when i.status = 'paid' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
-        else 0 end) as sum_deel_fx_invoices_paid_usd,
-    sum(case when i.status = 'pending' then 1 else 0 end) as count_deel_invoices_pending,
+        else 0 end) as sum_mass_pay_fx_invoices_paid_usd,
+    sum(case when i.status = 'pending' then 1 else 0 end) as count_mass_pay_invoices_pending,
     sum(case when i.status = 'pending' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
-        else 0 end) as sum_deel_invoices_pending_usd,
-    sum(case when i.status = 'pending' and i.currency <> i.payment_currency then 1 else 0 end) as count_deel_fx_invoices_pending,
+        else 0 end) as sum_mass_pay_invoices_pending_usd,
+    sum(case when i.status = 'pending' and i.currency <> i.payment_currency then 1 else 0 end) as count_mass_pay_fx_invoices_pending,
     sum(case when i.status = 'pending' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
-        else 0 end) as sum_deel_fx_invoices_pending_usd,
-    sum(case when i.status = 'processing' then 1 else 0 end) as count_deel_invoices_processing,
+        else 0 end) as sum_mass_pay_fx_invoices_pending_usd,
+    sum(case when i.status = 'processing' then 1 else 0 end) as count_mass_pay_invoices_processing,
     sum(case when i.status = 'processing' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
-        else 0 end) as sum_deel_invoices_processing_usd,
-    sum(case when i.status = 'processing' and i.currency <> i.payment_currency then 1 else 0 end) as count_deel_fx_invoices_processing,
+        else 0 end) as sum_mass_pay_invoices_processing_usd,
+    sum(case when i.status = 'processing' and i.currency <> i.payment_currency then 1 else 0 end) as count_mass_pay_fx_invoices_processing,
     sum(case when i.status = 'processing' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
-        else 0 end) as sum_deel_fx_invoices_processing_usd,
-    sum(case when i.status = 'cancelled' then 1 else 0 end) as count_deel_invoices_cancelled,
+        else 0 end) as sum_mass_pay_fx_invoices_processing_usd,
+    sum(case when i.status = 'cancelled' then 1 else 0 end) as count_mass_pay_invoices_cancelled,
     sum(case when i.status = 'cancelled' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
-        else 0 end) as sum_deel_invoices_cancelled_usd,
-    sum(case when i.status = 'cancelled' and i.currency <> i.payment_currency then 1 else 0 end) as count_deel_fx_invoices_cancelled,
+        else 0 end) as sum_mass_pay_invoices_cancelled_usd,
+    sum(case when i.status = 'cancelled' and i.currency <> i.payment_currency then 1 else 0 end) as count_mass_pay_fx_invoices_cancelled,
     sum(case when i.status = 'cancelled' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
-        else 0 end) as sum_deel_fx_invoices_cancelled_usd
+        else 0 end) as sum_mass_pay_fx_invoices_cancelled_usd
     from invoice_df i
     where i.contract_id < 0
     and i.root_invoice_id is not null
@@ -418,7 +418,37 @@ base_contractor_invoices = spark.sql("""
     group by 1,2
 """)
 
-base_paid_invoices = spark.sql("""
+base_paid_client_invoices = spark.sql("""
+    select
+    date(i.paid_at) as day,
+    c.contractor_id as profile_id,
+    sum(case when contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' then 1 else 0 end) as count_contractor_invoices_paid_at,
+    sum(case when contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
+        else 0 end) as sum_contractor_invoices_paid_at_usd,
+    sum(case when contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_contractor_fx_invoices_paid_at,
+    sum(case when contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 
+        i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
+        else 0 end) as sum_contractor_fx_invoices_paid_at_usd,
+    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' then 1 else 0 end) as count_mass_pay_invoices_paid_at,
+    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
+        else 0 end) as sum_mass_pay_invoices_paid_at_usd,
+    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_mass_pay_fx_invoices_paid_at,
+    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 
+        i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
+        else 0 end) as sum_mass_pay_fx_invoices_paid_at_usd,
+    sum(case when i.root_invoice_id is null and i.status = 'paid' then 1 else 0 end) as count_mass_pay_invoices_paid_at,
+    sum(case when i.root_invoice_id is null and i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
+        else 0 end) as sum_mass_pay_invoices_paid_at_usd,
+    sum(case when i.root_invoice_id is null and i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_mass_pay_fx_invoices_paid_at,
+    sum(case when i.root_invoice_id is null and i.status = 'paid' and i.currency <> i.payment_currency then 
+        i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
+        else 0 end) as sum_mass_pay_fx_invoices_paid_at_usd
+    from invoice_df i
+    left join contract_df c on i.contract_id = c.contract_id
+    group by 1,2
+""")
+
+base_paid_contractor_invoices = spark.sql("""
     select
     date(i.paid_at) as day,
     i.profile_id,
@@ -429,13 +459,13 @@ base_paid_invoices = spark.sql("""
     sum(case when contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
         else 0 end) as sum_contractor_fx_invoices_paid_at_usd,
-    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' then 1 else 0 end) as count_deel_invoices_paid_at,
+    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' then 1 else 0 end) as count_mass_pay_invoices_paid_at,
     sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
-        else 0 end) as sum_deel_invoices_paid_at_usd,
-    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_deel_fx_invoices_paid_at,
+        else 0 end) as sum_mass_pay_invoices_paid_at_usd,
+    sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_mass_pay_fx_invoices_paid_at,
     sum(case when contract_id < 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 
         i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) 
-        else 0 end) as sum_deel_fx_invoices_paid_at_usd,
+        else 0 end) as sum_mass_pay_fx_invoices_paid_at_usd,
     sum(case when i.root_invoice_id is null and i.status = 'paid' then 1 else 0 end) as count_mass_pay_invoices_paid_at,
     sum(case when i.root_invoice_id is null and i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1)
         else 0 end) as sum_mass_pay_invoices_paid_at_usd,
@@ -483,14 +513,14 @@ base_withdrawals = spark.sql("""
 """)
 
 # DEEL SERVICES
-base_deel_services = spark.sql("""
+base_mass_pay_services = spark.sql("""
     select
     date(t.created_at) as day,
     t.profile_id,
-    sum(case when t.contract_id=-204 and transaction_type='pay_out' then 1 else 0 end) as count_deel_early_payout,
-    sum(case when t.contract_id=-206 and transaction_type='pay_out' then 1 else 0 end) as count_deel_exchange_contract,
-    sum(case when t.contract_id=-209 and transaction_type='pay_out' then 1 else 0 end) as count_deel_advance,
-    count(c.contract_id) as count_deel_custom_domain
+    sum(case when t.contract_id=-204 and transaction_type='pay_out' then 1 else 0 end) as count_mass_pay_early_payout,
+    sum(case when t.contract_id=-206 and transaction_type='pay_out' then 1 else 0 end) as count_mass_pay_exchange_contract,
+    sum(case when t.contract_id=-209 and transaction_type='pay_out' then 1 else 0 end) as count_mass_pay_advance,
+    count(c.contract_id) as count_mass_pay_custom_domain
     from transaction_df t
     left join contract_df c on t.profile_id=c.creator_id and c.contract_id=-211
     where t.profile_id > 0
@@ -670,12 +700,13 @@ base_payments_contractors = spark.sql("""
 p = profile_df.alias("p")
 t = base_transactions.alias("t")
 mpi = base_mass_pay_invoices.alias("mpi")
-di = base_deel_invoices.alias("di")
+di = base_mass_pay_invoices.alias("di")
 i = base_client_invoices.alias("i")
 ci = base_contractor_invoices.alias("ci")
-pi = base_paid_invoices.alias("pi")
+pi = base_paid_client_invoices.alias("pi")
+pci = base_paid_contractor_invoices.alias("pi")
 w = base_withdrawals.alias("w")
-ds = base_deel_services.alias("ds")
+ds = base_mass_pay_services.alias("ds")
 cli_active = base_contracts_clients_active.alias("cli_active")
 con_active = base_contracts_contractors_active.alias("con_active")
 cli_create = base_contracts_clients_created.alias("cli_create")
@@ -689,7 +720,7 @@ con_comp = base_contracts_contractor_completed.alias("con_comp")
 cli_pay = base_payments_clients.alias("cli_pay")
 con_pay = base_payments_contractors.alias("con_pay")
 
-coalesce_dfs = [i, ci,
+coalesce_dfs = [i, ci, pi, pci,
                 cli_active, cli_create, cli_sign, cli_start, cli_comp, cli_pay, 
                 con_active,con_create, con_sign, con_start, con_comp, con_pay]
 join_dfs = [t, mpi, di, pi, w, ds] + coalesce_dfs
@@ -731,6 +762,31 @@ coalesce_cols = [
              ci.count_contractor_fx_invoices_cancelled).alias("count_contractor_fx_invoices_cancelled"),
     coalesce(i.sum_contractor_fx_invoices_cancelled_usd,
              ci.sum_contractor_fx_invoices_cancelled_usd).alias("sum_contractor_fx_invoices_cancelled_usd"),
+    
+    coalesce(pi.count_contractor_invoices_paid_at,
+             pci.count_contractor_invoices_paid_at,).alias("count_contractor_invoices_paid_at"),
+    coalesce(pi.sum_contractor_invoices_paid_usd_at,
+             pci.sum_contractor_invoices_paid_usd_at).alias("sum_contractor_invoices_paid_at_usd"),
+    coalesce(pi.count_contractor_fx_invoices_paid_at,
+             pci.count_contractor_fx_invoices_paid_at).alias("count_contractor_fx_invoices_paid_at"),
+    coalesce(pi.sum_contractor_fx_invoices_paid_at_usd,
+             pci.sum_contractor_fx_invoices_paid_at_usd).alias("sum_contractor_fx_invoices_paid_at_usd"),
+    coalesce(pi.count_mass_pay_invoices_paid_at,
+             pci.count_mass_pay_invoices_paid_at,).alias("count_mass_pay_invoices_paid_at"),
+    coalesce(pi.sum_mass_pay_invoices_paid_usd_at,
+             pci.sum_mass_pay_invoices_paid_usd_at).alias("sum_mass_pay_invoices_paid_at_usd"),
+    coalesce(pi.count_mass_pay_fx_invoices_paid_at,
+             pci.count_mass_pay_fx_invoices_paid_at).alias("count_mass_pay_fx_invoices_paid_at"),
+    coalesce(pi.sum_mass_pay_fx_invoices_paid_at_usd,
+             pci.sum_mass_pay_fx_invoices_paid_at_usd).alias("sum_mass_pay_fx_invoices_paid_at_usd"),
+    coalesce(pi.count_mass_pay_invoices_paid_at,
+             pci.count_mass_pay_invoices_paid_at,).alias("count_mass_pay_invoices_paid_at"),
+    coalesce(pi.sum_mass_pay_invoices_paid_usd_at,
+             pci.sum_mass_pay_invoices_paid_usd_at).alias("sum_mass_pay_invoices_paid_at_usd"),
+    coalesce(pi.count_mass_pay_fx_invoices_paid_at,
+             pci.count_mass_pay_fx_invoices_paid_at).alias("count_mass_pay_fx_invoices_paid_at"),
+    coalesce(pi.sum_mass_pay_fx_invoices_paid_at_usd,
+             pci.sum_mass_pay_fx_invoices_paid_at_usd).alias("sum_mass_pay_fx_invoices_paid_at_usd"),
 
     coalesce(cli_active.count_total_contracts_active,
              con_active.count_total_contracts_active).alias("count_total_contracts_active"),
