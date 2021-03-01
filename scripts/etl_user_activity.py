@@ -232,6 +232,7 @@ contract_df.createOrReplaceTempView("contract_df")
 teams_df.createOrReplaceTempView("teams_df")
 team_profiles_df.createOrReplaceTempView("team_profiles_df")
 payment_cycles_df.createOrReplaceTempView("payment_cycles_df")
+profile_df.createOrReplaceTempView("profile_df")
 
 ###################
 ### BASE TABLES ###
@@ -520,13 +521,16 @@ base_contracts_clients_active = spark.sql("""
     t.day,
     c.client_id as profile_id,
     count(*) as count_total_contracts_active,
-    count(distinct contractor_id) as count_unique_contracts_active,
+    count(distinct c.contractor_id) as count_unique_contracts_active,
     sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active
     from (select distinct date(created_at) as day from transaction_df) t
     left join contract_df c on c.effective_date <= t.day 
         and (c.completed_at >= t.day or c.completed_at is null) 
         and c.contract_id > 0
         and c.status in ('in_progress', 'completed', 'processing_payment', 'waiting_for_client_payment')
+    left join profile_df p on c.client_id = p.profile_id
+    where p.profile_type = 'client'
+    and c.contract_id > 0
     group by 1,2
 """)
 
@@ -535,103 +539,123 @@ base_contracts_contractors_active = spark.sql("""
     t.day,
     c.contractor_id as profile_id,
     count(*) as count_total_contracts_active,
-    count(client_id) as count_unique_contracts_active,
+    count(distinct c.client_id) as count_unique_contracts_active,
     sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active
     from (select distinct date(created_at) as day from transaction_df) t
     left join contract_df c on c.effective_date <= t.day 
         and (c.completed_at >= t.day or c.completed_at is null) 
         and c.contract_id > 0
         and c.status in ('in_progress', 'completed', 'processing_payment', 'waiting_for_client_payment')
+    left join profile_df p on c.contractor_id = p.profile_id
+    where p.profile_type = 'contractor'
+    and c.contract_id > 0
     group by 1,2
 """)
 
 # CONTRACTS - CLIENTS
 base_contracts_clients_created = spark.sql("""
     select
-    date(created_at) as day,
-    client_id as profile_id,
+    date(c.created_at) as day,
+    c.client_id as profile_id,
     count(*) as count_total_contracts_created,
-    sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_created
-    from contract_df
-    where contract_id > 0
+    sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_created
+    from contract_df c 
+    left join profile_df p on c.client_id = p.profile_id
+    where p.profile_type = 'client'
+    and c.contract_id > 0
     group by 1,2
 """)
 
 base_contracts_clients_signed = spark.sql("""
     select
-    date(client_signed_at) as day,
-    client_id as profile_id,
+    date(c.client_signed_at) as day,
+    c.client_id as profile_id,
     count(*) as count_total_contracts_signed,
-    sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_signed
-    from contract_df
-    where contract_id > 0
+    sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_signed
+    from contract_df c
+    left join profile_df p on c.client_id = p.profile_id
+    where p.profile_type = 'client'
+    and c.contract_id > 0
     group by 1,2
 """)
 
 base_contracts_clients_started = spark.sql("""
     select
-    date(effective_date) as day,
-    client_id as profile_id,
+    date(c.effective_date) as day,
+    c.client_id as profile_id,
     count(*) as count_total_contracts_started,
-    sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_started
-    from contract_df
-    where contract_id > 0
+    sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_started
+    from contract_df c
+    left join profile_df p on c.client_id = p.profile_id
+    where p.profile_type = 'client'
+    and c.contract_id > 0
     group by 1,2
 """)
 
 base_contracts_clients_completed = spark.sql("""
     select
-    date(completed_at) as day,
-    client_id as profile_id,
+    date(c.completed_at) as day,
+    c.client_id as profile_id,
     count(*) as count_total_contracts_completed,
-    sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_completed
+    sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_completed
     from contract_df c
-    where contract_id > 0
+    left join profile_df p on c.client_id = p.profile_id
+    where p.profile_type = 'client'
+    and c.contract_id > 0
     group by 1,2
 """)
 
 # CONTRACTS - CONTRACTORS
+# Some contracts have a profile_type = 'contractor' as client_id due to EOR => use profile_type to ensure each grouping has the right type
 base_contracts_contractor_created = spark.sql("""
     select
-    date(created_at) as day,
-    contractor_id as profile_id,
+    date(c.created_at) as day,
+    c.contractor_id as profile_id,
     count(*) as count_total_contracts_created,
-    sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_created
-    from contract_df
-    where contract_id > 0
+    sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_created
+    from contract_df c
+    left join profile_df p on c.contractor_id = p.profile_id
+    where p.profile_type = 'contractor'
+    and c.contract_id > 0
     group by 1,2
 """)
 
 base_contracts_contractor_signed = spark.sql("""
     select
-    date(contractor_signed_at) as day,
-    contractor_id as profile_id,
+    date(c.contractor_signed_at) as day,
+    c.contractor_id as profile_id,
     count(*) as count_total_contracts_signed,
-    sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_signed
-    from contract_df
-    where contract_id > 0
+    sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_signed
+    from contract_df c
+    left join profile_df p on c.contractor_id = p.profile_id
+    where p.profile_type = 'contractor'
+    and c.contract_id > 0
     group by 1,2
 """)
 
 base_contracts_contractor_started = spark.sql("""
     select
-    date(effective_date) as day,
-    contractor_id as profile_id,
+    date(c.effective_date) as day,
+    c.contractor_id as profile_id,
     count(*) as count_total_contracts_started,
-    sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_started
-    from contract_df
-    where contract_id > 0
+    sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_started
+    from contract_df c
+    left join profile_df p on c.contractor_id = p.profile_id
+    where p.profile_type = 'contractor'
+    and c.contract_id > 0
     group by 1,2
 """)
 
 base_contracts_contractor_completed = spark.sql("""
     select
-    date(completed_at) as day,
-    contractor_id as profile_id,
+    date(c.completed_at) as day,
+    c.contractor_id as profile_id,
     count(*) as count_total_contracts_completed,
-    sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_completed
+    sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_completed
     from contract_df c
-    where contract_id > 0
+    left join profile_df p on c.contractor_id = p.profile_id
+    where p.profile_type = 'contractor'
+    and c.contract_id > 0
     group by 1,2
 """)
 
@@ -693,6 +717,7 @@ pi = base_paid_client_invoices.alias("pi")
 pci = base_paid_contractor_invoices.alias("pci")
 w = base_withdrawals.alias("w")
 ds = base_deel_services.alias("ds")
+
 cli_active = base_contracts_clients_active.alias("cli_active")
 con_active = base_contracts_contractors_active.alias("con_active")
 cli_create = base_contracts_clients_created.alias("cli_create")
@@ -708,7 +733,7 @@ con_pay = base_payments_contractors.alias("con_pay")
 
 coalesce_dfs = [i, ci, pi, pci,
                 cli_active, cli_create, cli_sign, cli_start, cli_comp, cli_pay, 
-                con_active,con_create, con_sign, con_start, con_comp, con_pay]
+                con_active, con_create, con_sign, con_start, con_comp, con_pay]
 join_dfs = [t, mpi, di, pi, w, ds] + coalesce_dfs
 index_cols = ["day", "profile_id"]
 exclude_cols = reduce(lambda base, df: base + df.columns,
@@ -717,7 +742,7 @@ select_cols = ["profile_type", "user_id", "email"] + [i for i in reduce(
     lambda base, df: base + df.columns, join_dfs, []) if i not in exclude_cols]
 coalesce_cols = [
     coalesce(i.count_contractor_invoices_paid,
-             ci.count_contractor_invoices_paid,).alias("count_contractor_invoices_paid"),
+             ci.count_contractor_invoices_paid).alias("count_contractor_invoices_paid"),
     coalesce(i.sum_contractor_invoices_paid_usd,
              ci.sum_contractor_invoices_paid_usd).alias("sum_contractor_invoices_paid_usd"),
     coalesce(i.count_contractor_fx_invoices_paid,
@@ -771,7 +796,7 @@ coalesce_cols = [
     coalesce(cli_active.count_unique_contracts_active,
              con_active.count_unique_contracts_active).alias("count_unique_contracts_active"),
     coalesce(cli_active.count_eor_contracts_active,
-             con_active.count_eor_contracts_active,).alias("count_eor_contracts_active"),
+             con_active.count_eor_contracts_active).alias("count_eor_contracts_active"),
     coalesce(cli_create.count_total_contracts_created,
              con_create.count_total_contracts_created).alias("count_total_contracts_created"),
     coalesce(cli_create.count_eor_contracts_created,
