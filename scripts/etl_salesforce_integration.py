@@ -44,6 +44,15 @@ demo_db = demo_db_credentials.get("dbClusterIdentifier")
 demo_db_username = demo_db_credentials.get("username")
 demo_db_password = demo_db_credentials.get("password")
 
+# Get prod db read credentials
+prod_db_secret_name = "prod/db/deel"
+prod_db_credentials = json.loads(get_secret(prod_db_secret_name, region_name))
+prod_db_host = prod_db_credentials.get("host")
+prod_db_port = prod_db_credentials.get("port")
+prod_db = prod_db_credentials.get("dbClusterIdentifier")
+prod_db_username = prod_db_credentials.get("username")
+prod_db_password = prod_db_credentials.get("password")
+
 ###################
 ### READ TABLES ###
 ###################
@@ -78,7 +87,31 @@ profile_query = """
     reverse(split_part(reverse(p.name), ' ', 1)) as last_name,
     p.company::json->>'legalCompanyName' as company_name,
     'profile_created' as lead_source,
-    p.*
+    p.created_at,
+    p.id,
+    p.email,
+    p.profile_type,
+    p.username,
+    p.user_id,
+    date_part('year', age(dob)) as age,
+    p.company::json->>'type' as entity_type,
+    p.company::json->>'country' as company_country,
+    p.company::json->>'entityType' as company_type,
+    p.deel_fee_percent,
+    p.is_auto_withdraw_enabled,
+    p.last_login,
+    p.timezone,
+    p.currency,
+    p.country,
+    p.flags,
+    p.last_team,
+    p.personal_team,
+    p.company_id,
+    p.kyc,
+    p.is_eor_enabled,
+    p.is_eor,
+    p.updated_at,
+    p.is_own_shareholder
     from profile p
     where p.profile_type = 'client'
     and p.email not ilike '%test%'
@@ -88,11 +121,11 @@ profile_query = """
     """
 
 profile = spark.read.format("jdbc").option(
-    "url", f"jdbc:postgresql://{demo_db_host}:{demo_db_port}/{demo_db}").option(
+    "url", f"jdbc:postgresql://{prod_db_host}:{prod_db_port}/{prod_db}").option(
     "driver", "org.postgresql.Driver").option(
     "dbtable", profile_query).option(
-    "user", demo_db_username).option(
-    "password", demo_db_password).load()
+    "user", prod_db_username).option(
+    "password", prod_db_password).load()
 
 # Team Profiles
 team_profiles_query = """
@@ -111,11 +144,11 @@ team_profiles_query = """
     """
 
 team_profiles = spark.read.format("jdbc").option(
-    "url", f"jdbc:postgresql://{demo_db_host}:{demo_db_port}/{demo_db}").option(
+    "url", f"jdbc:postgresql://{prod_db_host}:{prod_db_port}/{prod_db}").option(
     "driver", "org.postgresql.Driver").option(
     "dbtable", team_profiles_query).option(
-    "user", demo_db_username).option(
-    "password", demo_db_password).load()
+    "user", prod_db_username).option(
+    "password", prod_db_password).load()
 
 # Direct query for invoice due to Null and NaN values (Glue always tries to infer schema)
 invoice_query = """
