@@ -200,7 +200,7 @@ base_payments = spark.sql("""
     i.paid_at,
     i.status,
     i.payment_currency,
-    i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.payment_currency)), 1) as amount_usd,
+    i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1) as amount_usd,
     i.amount,
     p.email,
     CASE 
