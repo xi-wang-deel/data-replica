@@ -524,7 +524,7 @@ base_contracts_clients_active = spark.sql("""
     count(distinct c.contractor_id) as count_unique_contracts_active,
     sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active
     from (select distinct date(created_at) as day from transaction_df) t
-    left join contract_df c on c.effective_date <= t.day 
+    left join contract_df c on c.created_at <= t.day 
         and (c.completed_at >= t.day or c.completed_at is null) 
         and c.contract_id > 0
         and c.status in ('in_progress', 'completed', 'processing_payment', 'waiting_for_client_payment')
@@ -542,7 +542,7 @@ base_contracts_contractors_active = spark.sql("""
     count(distinct c.client_id) as count_unique_contracts_active,
     sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active
     from (select distinct date(created_at) as day from transaction_df) t
-    left join contract_df c on c.effective_date <= t.day 
+    left join contract_df c on c.created_at <= t.day 
         and (c.completed_at >= t.day or c.completed_at is null) 
         and c.contract_id > 0
         and c.status in ('in_progress', 'completed', 'processing_payment', 'waiting_for_client_payment')
