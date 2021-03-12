@@ -54,6 +54,7 @@ saas_rev_query = """
     i.user_id as client_id,
     pog.email as client_email,
     i.created_at,
+    i.id as invoice_id,
     to_date(cast(date((i.created_at)) as TEXT),'YYYY-MM-01') as year_mon,
     coalesce(abs(i.amount), 0) / (rates::json -> 'rates' ->> i.currency)::float as saas_revenue,
     'USD' as revenue_currency,
