@@ -758,7 +758,7 @@ coalesce_cols = [
     coalesce(i.sum_contractor_fx_invoices_pending_usd,
              ci.sum_contractor_fx_invoices_pending_usd).alias("sum_contractor_fx_invoices_pending_usd"),
     coalesce(i.count_contractor_invoices_processing,
-             ci.count_contractor_invoices_processing,).alias("count_contractor_invoices_processing,"),
+             ci.count_contractor_invoices_processing,).alias("count_contractor_invoices_processing"),
     coalesce(i.sum_contractor_invoices_processing_usd,
              ci.sum_contractor_invoices_processing_usd).alias("sum_contractor_invoices_processing_usd"),
     coalesce(i.count_contractor_fx_invoices_processing,
