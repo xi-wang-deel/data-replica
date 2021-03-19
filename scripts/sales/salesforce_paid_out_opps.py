@@ -229,14 +229,13 @@ base_payments.createOrReplaceTempView("base_payments_df")
 
 first_payments = spark.sql("""
     select
-    client_id,
     paid_at as first_payment_date,
     domain,
     sum(amount_usd) as total_amount_usd,
     count(distinct contractor_id) as contractors_paid
     from base_payments_df
     where rank = 1
-    group by 1,2,3
+    group by 1,2
     order by 1
 """)
 first_payments.createOrReplaceTempView("first_payments_df")
@@ -276,7 +275,6 @@ paid_out_opportunities = spark.sql("""
     sf.opportunity_id,
     sf.opportunity_name,
     sf.opportunity_ae,
-    fp.client_id,
     fp.total_amount_usd,
     fp.contractors_paid,
     fp.first_payment_date,
