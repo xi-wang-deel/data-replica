@@ -95,6 +95,9 @@ channel_col = when((col("s.referrer").like("%google%") | col("s.utm_source").lik
 .when((col("s.utm_source") == "deel_blog")\
       & (col("s.utm_medium") == "banner")\
       & (col("s.utm_campaign") == "contracts"), "blog_banners")\
+.when((col("s.utm_source") == "deel_blog")\
+      & (col("s.utm_medium") == "banner")\
+      & (col("s.utm_campaign") == "contracts"), "blog_banners")\     
 .otherwise('other')
 
 r = s.join(um, col("um.from_user_id") == col("s.user_id"), how="left")\
