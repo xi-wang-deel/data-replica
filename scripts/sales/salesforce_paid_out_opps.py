@@ -249,6 +249,7 @@ sf_data = spark.sql("""
     o.opportunity_first_demo_date,
     o.opportunity_lead_source,
     u.user_name as opportunity_ae, 
+    o.opportunity_sdr_email,
     CASE 
         WHEN split(split(c.contact_email,'@')[1], '[.]')[0] = 'gmail' THEN c.contact_email
         WHEN split(split(c.contact_email,'@')[1], '[.]')[0] = 'yahoo' THEN c.contact_email
@@ -275,6 +276,7 @@ paid_out_opportunities = spark.sql("""
     sf.opportunity_id,
     sf.opportunity_name,
     sf.opportunity_ae,
+    sf.opportunity_sdr_email,
     fp.total_amount_usd,
     fp.contractors_paid,
     fp.first_payment_date,
