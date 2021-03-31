@@ -65,7 +65,7 @@ class ETL:
         else:
             raise Exception(f"Write method {mode} is currently not supported for DB writes.")
     
-    def write_to_s3(self, df: DataFrame, destination_table: str, partition_params: dict = None):
+    def write_to_s3(self, df: DataFrame, destination_table: str, partition_params: dict = None, mode: str = "upsert"):
         
         if mode in ["overwrite", "upsert"]:
             source_col = partition_params.get("source_col")
