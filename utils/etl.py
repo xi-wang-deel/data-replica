@@ -38,7 +38,7 @@ class ETL:
 
         return df_out
     
-    def write_to_db(self, credentials: dict, destination_schema: str, destination_table: str, mode: str = "overwrite"):
+    def write_to_db(self, df: DataFrame, credentials: dict, destination_schema: str, destination_table: str, mode: str = "overwrite"):
         host = credentials.get("host")
         port = credentials.get("port")
         db = credentials.get("db")
@@ -59,7 +59,7 @@ class ETL:
         elif mode == "append":
             warnings.warn(f"Data is being appended to {destination_schema}.{destination_table}, data may be duplicated")
 
-            df_etl = self._add_etl_metadata(df=df)
+            df_etl = self._add_extract_metadata(df=df)
             df_etl.write.jdbc(url=url, table=table, mode=mode,
                             properties=properties)
         else:
@@ -98,23 +98,23 @@ class ETL:
             "driver": "org.postgresql.Driver"
             }
 
-        # if mode == "overwrite":
-        #     df_etl = self._add_etl_metadata(df=df)
-        #     df_etl.write.jdbc(url=url, table=table, mode=mode,
-        #                   properties=properties)
+        if mode == "overwrite":
+            df_etl = self._add_extract_metadata(df=df)
+            df_etl.write.jdbc(url=url, table=table, mode=mode,
+                          properties=properties)
 
-        # elif mode == "upsert":
-        #     source_col = partition_params.get("source_col")
-        #     partition_col = partition_params.get("partition_col")
+        elif mode == "upsert":
+            source_col = partition_params.get("source_col")
+            partition_col = partition_params.get("partition_col")
             
-        #     df_etl = self._add_partition_col(df=df, source_col=source_col, partition_col=partition_col)
-        #     df_etl\
-        #     .repartition(partition_col)\
-        #     .write\
-        #     .format("parquet")\
-        #     .mode("overwrite")\
-        #     .partitionBy(partition_col)\
-        #     .save(f"s3://deel-data/etl/tables/{destination_table}")
+            df_etl = self._add_partition_col(df=df, source_col=source_col, partition_col=partition_col)
+            df_etl\
+            .repartition(partition_col)\
+            .write\
+            .format("parquet")\
+            .mode("overwrite")\
+            .partitionBy(partition_col)\
+            .save(f"s3://deel-data/etl/tables/{destination_table}")
 
-        # else:
-        #     raise Exception(f"Write method {mode} currently not supported.")
+        else:
+            raise Exception(f"Write method {mode} currently not supported.")
