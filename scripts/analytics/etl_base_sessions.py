@@ -18,7 +18,9 @@ from utils.etl import ETL
 
 
 # Similar to a Spark Context
-glueContext = GlueContext(SparkContext.getOrCreate())
+sc = SparkContext()
+glueContext = GlueContext(sc)
+spark = glueContext.spark_session
 
 # Constants
 region_name = "eu-west-1"
