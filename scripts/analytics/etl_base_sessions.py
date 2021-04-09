@@ -9,7 +9,8 @@ from awsglue.dynamicframe import DynamicFrame
 
 # Extra imports
 from functools import reduce
-from pyspark.sql.functions import col, split, regexp_extract, when
+from pyspark.sql.functions import col, split, regexp_extract, when, coalesce
+from pyspark.sql.types import json, StringType, ArrayType, DateType
 
 # Custom libs
 from utils.config import get_secret
@@ -47,8 +48,17 @@ heap_user_migrations_df = heap_user_migrations.toDF()
 heap_users_df = heap_users.toDF()
 rds_users_df = rds_users.toDF()
 
+sessions = spark.sql("""
+     select *
+     from heap_sessions_df
+     where landing_page like '%letsdeel%'
+     and split_part(landing_page, '.', 1) not in ('demo', 'app', 'microverse')
+""")
+
+
 # Transform
-s = heap_sessions_df.alias("s")
+so = heap_sessions_df.alias("so")
+s = sessions.alias("s")
 um = heap_user_migrations_df.alias("um")
 u = heap_users_df.alias("u")
 du = rds_users_df.alias("du")
