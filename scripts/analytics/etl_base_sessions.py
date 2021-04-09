@@ -52,13 +52,9 @@ s = heap_sessions_df.alias("s")
 um = heap_user_migrations_df.alias("um")
 u = heap_users_df.alias("u")
 du = rds_users_df.alias("du")
-channel_col = when((col("s.referrer").like("%google%") | col("s.utm_source").like("%google%")) \
-     & (~col("s.landing_page").like("%tutorials%") & ~col("s.landing_page").like("%blog%")), "organic_core")\
-.when((col("s.referrer").like("%google%") | col("s.utm_source").like("%google%"))\
-     & (col("s.landing_page").like("%tutorials%") | col("s.landing_page").like("%blog%")), "organic_content")\
+channel_col = when(col("s.utm_source").like("%google%") & (col("s.utm_medium") == "cpc"), "google_paid_ads")\
 .when((col("s.utm_source").like("%twitter%") | (col("s.utm_source") == "tw"))\
      & (col("s.utm_medium") == "social"), "organic_twitter")\
-.when((col("s.utm_source").like("%google%") & (col("s.utm_medium") == "cpc")) | (col("s.landing_page").like("%gclid%")), "google_paid_ads")\
 .when((col("s.utm_source").like("%facebook%") | (col("s.utm_source") == "fb") | (col("s.utm_source").like("%instagram%")) | (col("s.utm_source") == "ig"))\
      & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm")), "facebook_paid_ads")\
 .when((col("s.utm_source").like("%twitter%") | (col("s.utm_source") == "tw"))\
@@ -78,24 +74,39 @@ channel_col = when((col("s.referrer").like("%google%") | col("s.utm_source").lik
       & (col("s.utm_source") != "li")\
       & (~col("s.utm_source").like("%bing%")))\
       & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm")), "other_paid_ads")\
+.when(col("s.landing_page_query").like("%gclid%") | col("s.referrer").like("%gclid%"), "google_paid_ads")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%facebook%")\
+      & (col("s.referrer").like("%utm_medium=cpc%") | col("s.referrer").like("%utm_medium=cpm%")), "facebook_paid_ads")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%utm_source=linkedin&utm_medium=cpm%"), "linkedin_paid_ads")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%utm_source=sendgrid.com&utm_medium=email%"), "email")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%utm_source=bing&utm_medium=cpc%"), "bing_paid_ads")\
 .when(col("s.landing_page").like("%letsdeel.com/partner%"), "partnerships")\
 .when(col("s.landing_page").like("%?source=%"), "affiliates")\
 .when(col("s.utm_medium").like("%email%") | col("s.referrer").like("%sendgrid.com%"), "email")\
 .when((col("s.utm_source").like("%google%")\
       | (col("s.utm_source").like("%facebook%"))\
       | (col("s.utm_source") == "fb")\
+      | (col("s.referrer").like("%facebook%"))\
       | (col("s.utm_source").like("%instagram%"))\
       | (col("s.utm_source") == "ig")\
+      | (col("s.referrer").like("%instagram%"))\
       | (col("s.utm_source").like("%twitter%"))\
       | (col("s.utm_source") == "tw")\
+      | (col("s.referrer").like("%t.co%"))\
       | (col("s.utm_source").like("%linkedin%"))\
       | (col("s.utm_source") == "li")\
+      | (col("s.referrer").like("%linkedin%"))\
       | (col("s.utm_source").like("%bing%")))\
       & (col("s.utm_medium").isNull()), "organic_social")\
 .when((col("s.utm_source") == "deel_blog")\
-      & (col("s.utm_medium") == "banner")\
-      & (col("s.utm_campaign") == "contracts"), "blog_banners")\  
-.otherwise('other')
+      & (col("s.utm_medium") == "banner"), "blog_banners")\
+.when((col("s.referrer").like("%google%") | col("s.utm_source").like("%google%"))\
+      & (col("s.landing_page").like("%tutorials%") | col("s.landing_page").like("%blog%")), "organic_content")\
+.when((col("s.referrer").like("%google%") | col("s.utm_source").like("%google%")) \
+      & (~col("s.landing_page").like("%tutorials%") & ~col("s.landing_page").like("%blog%")), "organic_core")\
+.when((col("s.referrer").isNull() & col("s.landing_page_query").isNull())\
+     | (col("s.referrer").like("%letsdeel%") & col("s.landing_page_query").isNull()), "other")\
+.otherwise('long_tail')
 
 r = s.join(um, col("um.from_user_id") == col("s.user_id"), how="left")\
 .join(u, col("u.user_id") == col("um.to_user_id"), how="left")\
@@ -112,6 +123,7 @@ r = s.join(um, col("um.from_user_id") == col("s.user_id"), how="left")\
     col("s.country"),
     col("s.device_type"),
     col("s.landing_page"),
+    col("s.landing_page_query"),
     col("s.library"),
     col("s.platform"),
     col("s.referrer"),
