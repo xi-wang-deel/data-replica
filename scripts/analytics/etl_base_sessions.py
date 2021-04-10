@@ -9,7 +9,7 @@ from awsglue.dynamicframe import DynamicFrame
 
 # Extra imports
 from functools import reduce
-from pyspark.sql.functions import col, split, regexp_extract, when, coalesce
+from pyspark.sql.functions import col, split, regexp_extract, when, coalesce,split_part
 from pyspark.sql.types import json, StringType, ArrayType, DateType
 
 # Custom libs
