@@ -106,9 +106,9 @@ channel_col = when(col("s.utm_source").like("%google%") & (col("s.utm_medium") =
       & (~col("s.landing_page").like("%tutorials%") & ~col("s.landing_page").like("%blog%")), "organic_core")\
 .when((col("s.referrer").isNull() & col("s.landing_page_query").isNull())\
      | (col("s.referrer").like("%letsdeel%") & col("s.landing_page_query").isNull()), "other")\
-.otherwise('long_tail')\
+.otherwise('long_tail')
 flag_col = when(~col("s.landing_page").like("%letsdeel%"), "dev_user")\
-.when((split(col("s.landing_page"),'.')[1]) IN ("demo","app","microverse"), "app_user")\
+.when((split(col("s.landing_page"),'.')[1]).isin("demo","app","microverse"), "app_user")\
 .otherwise("website_user")\
 
 r = s.join(um, col("um.from_user_id") == col("s.user_id"), how="left")\
@@ -135,8 +135,7 @@ r = s.join(um, col("um.from_user_id") == col("s.user_id"), how="left")\
     col("s.utm_medium"),
     col("s.utm_source"),
     col("s.utm_term")]
-)
-.withColumn("channel", channel_col)
+).withColumn("channel", channel_col)\
 .withColumn("user_type", flag_col)
 
 # Write
