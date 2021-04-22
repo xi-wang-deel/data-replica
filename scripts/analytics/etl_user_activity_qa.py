@@ -238,23 +238,23 @@ profile_df.createOrReplaceTempView("profile_df")
 ### BASE TABLES ###
 ###################
 
-r = spark.sql("""
-    select
+invoice_query = """
+    (select
     date(i.paid_at) as day,
-    c.contractor_id as profile_id,
+    i.contractor_id as profile_id,
     p.profile_type,
-    sum(case when i.contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' then 1 else 0 end) as count_contractor_invoices_paid_at,
-    sum(case when i.contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' then i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1)
-        else 0 end) as sum_contractor_invoices_paid_at_usd,
-    sum(case when i.contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 1 else 0 end) as count_contractor_fx_invoices_paid_at,
-    sum(case when i.contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' and i.currency <> i.payment_currency then 
-        i.amount / coalesce(get_json_object(i.rates, concat('$.rates.', i.currency)), 1) 
-        else 0 end) as sum_contractor_fx_invoices_paid_at_usd
-    from invoice_df i
-    left join contract_df c on i.contract_id = c.contract_id
-    left join profile_df p on c.contractor_id = p.profile_id
-    group by 1,2,3
-""")
+    sum(case when i.contract_id > 0 and i.root_invoice_id is not null and i.status = 'paid' then 1 else 0 end) as count_contractor_invoices_paid_at
+    from rds.invoice i
+    left join rds.profile p on i.contractor_id = p.id
+    group by 1,2,3) as invoice_query
+"""
+
+r = spark.read.format("jdbc").option(
+    "url", f"jdbc:postgresql://{credentials['host']}:{credentials['port']}/{credentials['db']}").option(
+    "driver", "org.postgresql.Driver").option(
+    "dbtable", invoice_query).option(
+    "user", credentials['username']).option(
+    "password", credentials['password']).load()
 
 #############
 ### WRITE ###
