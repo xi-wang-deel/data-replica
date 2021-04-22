@@ -238,7 +238,7 @@ profile_df.createOrReplaceTempView("profile_df")
 ### BASE TABLES ###
 ###################
 
-base_paid_contractor_invoices = spark.sql("""
+r = spark.sql("""
     select
     date(i.paid_at) as day,
     c.contractor_id as profile_id,
@@ -254,17 +254,6 @@ base_paid_contractor_invoices = spark.sql("""
     left join contract_df c on i.contract_id = c.contract_id
     left join profile_df p on c.contractor_id = p.profile_id
     group by 1,2,3
-""")
-base_paid_contractor_invoices.createOrReplaceTempView("base")
-
-r = spark.sql("""
-    select to_date(day::text, 'YYYY-MM-01') as year_mon,
-        count(distinct profile_id) as active_contractor_count
-    from base
-    where count_contractor_invoices_paid_at > 0
-    and profile_type = 'contractor'
-    and date_part('day', now()) >= date_part('day', day)
-    group by 1
 """)
 
 #############
