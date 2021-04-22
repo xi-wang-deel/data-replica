@@ -100,7 +100,7 @@ invoice_col_map = [
     ("tx_id", "transaction_item_id"),
     ("contractor_id", "contractor_id"),
     ("rates", "rates"),
-    ("money_received_at", "paid_at"),
+    ("paid_at", "paid_at"),
     ("team_id", "team_id"),
     ("currency", "currency"),
     ("payment_currency", "payment_currency"),
