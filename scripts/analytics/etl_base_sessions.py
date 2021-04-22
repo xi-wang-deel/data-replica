@@ -108,7 +108,7 @@ channel_col = when(col("s.utm_source").like("%google%") & (col("s.utm_medium") =
      | (col("s.referrer").like("%letsdeel%") & col("s.landing_page_query").isNull()), "other")\
 .otherwise('long_tail')
 flag_col = when(~col("s.landing_page").like("%letsdeel%"), "dev_user")\
-.when(split(col("s.landing_page"),'.')[0].isin("demo","app","microverse"), "app_user")\
+.when(split(col("s.landing_page"),'\\.')[0].isin("demo","app","microverse"), "app_user")\
 .otherwise("website_user")\
 
 r = s.join(um, col("um.from_user_id") == col("s.user_id"), how="left")\
