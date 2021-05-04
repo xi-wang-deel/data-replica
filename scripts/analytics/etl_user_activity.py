@@ -21,7 +21,6 @@ sc = SparkContext()
 glueContext = GlueContext(sc)
 spark = glueContext.spark_session
 
-
 #####################
 ### TABLE DETAILS ###
 #####################
