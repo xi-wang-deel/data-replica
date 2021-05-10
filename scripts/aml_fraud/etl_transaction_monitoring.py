@@ -29,8 +29,8 @@ spark = glueContext.spark_session
 # Constants
 region_name = "eu-west-1"
 secret_name = "prod/db/stitch"
-destination_schema = "analytics"
-destination_table = "user_activity"
+destination_schema = "aml"
+destination_table = "transaction_monitoring"
 
 # Get credentials
 stitch_credentials = json.loads(get_secret(secret_name, region_name))
@@ -54,15 +54,12 @@ withdrawal = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                            table_name="gluestitch_rds_withdrawal")
 contract = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                          table_name="gluestitch_rds_contract")
-teams = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
-                                                      table_name="gluestitch_rds_teams")
-team_profiles = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
-                                                              table_name="gluestitch_rds_teamprofiles")
-payment_cycles = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
-                                                               table_name="gluestitch_rds_payment_cycle")
+payment_methods = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="gluestitch_rds_paymentmethods")
 profile = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                         table_name="gluestitch_rds_profile")
-# TODO: Need card tables (fees, cards, users, transactions)
+users = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                        table_name="gluestitch_rds_users")
 
 ##################
 ### MAP TABLES ###
@@ -150,35 +147,17 @@ contract_col_map = [
     ("effective_date", "effective_date"),
     ("timezone", "timezone"),
     ("approves", "approves"),
-
 ]
 
-teams_col_map = [
-    ("id", "team_id"),
-    ("name", "team_name"),
-    ("createdAt", "created_at"),
-    ("company", "company"),
-    ("ownerId", "owner_profile_id"),
-    ("country", "country"),
-    ("updatedAt", "updated_at"),
-]
-
-team_profiles_col_map = [
-    ("role", "role"),
-    ("ProfileId", "profile_id"),
-    ("TeamId", "team_id"),
-    ("approver", "approver"),
-]
-
-payment_cycles_col_map = [
+payment_methods_col_map = [
     ("created_at", "created_at"),
-    ("id", "payment_cycle_id"),
-    ("start", "start"),
-    ("end", "end"),
-    ("contract_id", "contract_id"),
-    ("is_reminder_sent", "is_reminder_sent"),
-    ("status", "status"),
-    ("due", "due"),
+    ("updated_at", "updated_at"),
+    ("id", "id"),
+    ("payment_method", "payment_method"),
+    ("is_active", "is_active"),
+    ("payload", "payload"),
+    ("is_default", "is_default"),
+    ("verify_attempts", "verify_attempts"),
 ]
 
 profile_col_map = [
@@ -192,17 +171,34 @@ profile_col_map = [
     ("kyc", "kyc"),
 ]
 
+users_col_map = [
+    ("attempts", "attempts"),
+    ("blocked", "blocked"),
+    ("createdAt", "created_at"),
+    ("email", "email"),
+    ("fingerprint", "fingerprint"),
+    ("firebase", "firebase"),
+    ("id", "id"),
+    ("ip", "ip"), 
+    ("loggedOutAt", "logged_out_at"),
+    ("normalizedEmail", "normalized_email"),
+    ("resettedAt", "resetted_at"), 
+    ("source", "source"), 
+    ("updatedAt", "updated_at"),
+    ("userAgent", "user_agent"),
+    ("verifiedAt", "verified_at"),
+    ("affiliate", "old_affiliate"),
+    ("reasonBlocked", "reason_blocked"),
+]
+
 # Switch to DataFrame
 transaction_df = transaction.toDF().select([i[0] for i in transaction_col_map])
 invoice_df = invoice.toDF().select([i[0] for i in invoice_col_map])
 withdrawal_df = withdrawal.toDF().select([i[0] for i in withdrawal_col_map])
 contract_df = contract.toDF().select([i[0] for i in contract_col_map])
-teams_df = teams.toDF().select([i[0] for i in teams_col_map])
-team_profiles_df = team_profiles.toDF().select(
-    [i[0] for i in team_profiles_col_map])
-payment_cycles_df = payment_cycles.toDF().select(
-    [i[0] for i in payment_cycles_col_map])
+payment_methods_df = payment_methods.toDF().select([i[0] for i in contract_col_map])
 profile_df = profile.toDF().select([i[0] for i in profile_col_map])
+users_df = users.toDF().select([i[0] for i in users_col_map])
 
 # Rename Columns
 transaction_df = reduce(lambda transaction_df, idx: transaction_df.withColumnRenamed(
@@ -213,14 +209,12 @@ withdrawal_df = reduce(lambda withdrawal_df, idx: withdrawal_df.withColumnRename
     withdrawal_col_map[idx][0], withdrawal_col_map[idx][1]), range(len(withdrawal_col_map)), withdrawal_df)
 contract_df = reduce(lambda contract_df, idx: contract_df.withColumnRenamed(
     contract_col_map[idx][0], contract_col_map[idx][1]), range(len(contract_col_map)), contract_df)
-teams_df = reduce(lambda teams_df, idx: teams_df.withColumnRenamed(
-    teams_col_map[idx][0], teams_col_map[idx][1]), range(len(teams_col_map)), teams_df)
-team_profiles_df = reduce(lambda team_profiles_df, idx: team_profiles_df.withColumnRenamed(
-    team_profiles_col_map[idx][0], team_profiles_col_map[idx][1]), range(len(team_profiles_col_map)), team_profiles_df)
-payment_cycles_df = reduce(lambda payment_cylces_df, idx: payment_cycles_df.withColumnRenamed(
-    payment_cycles_col_map[idx][0], payment_cycles_col_map[idx][1]), range(len(payment_cycles_col_map)), payment_cycles_df)
+payment_methods_df = reduce(lambda payment_methods_df, idx: payment_methods_df.withColumnRenamed(
+    payment_methods_col_map[idx][0], payment_methods_col_map[idx][1]), range(len(payment_methods_col_map)), payment_methods_df)
 profile_df = reduce(lambda profile_df, idx: profile_df.withColumnRenamed(
     profile_col_map[idx][0], profile_col_map[idx][1]), range(len(profile_col_map)), profile_df)
+users_df = reduce(lambda users_df, idx: users_df.withColumnRenamed(
+    users_col_map[idx][0], users_col_map[idx][1]), range(len(users_col_map)), users_df)
 
 ##################
 ### TEMP VIEWS ###
@@ -229,10 +223,9 @@ transaction_df.createOrReplaceTempView("transaction_df")
 withdrawal_df.createOrReplaceTempView("withdrawal_df")
 invoice_df.createOrReplaceTempView("invoice_df")
 contract_df.createOrReplaceTempView("contract_df")
-teams_df.createOrReplaceTempView("teams_df")
-team_profiles_df.createOrReplaceTempView("team_profiles_df")
-payment_cycles_df.createOrReplaceTempView("payment_cycles_df")
+payment_methods_df.createOrReplaceTempView("payment_methods_df")
 profile_df.createOrReplaceTempView("profile_df")
+users_df.createOrReplaceTempView("users_df")
 
 ###################
 ### BASE TABLES ###
