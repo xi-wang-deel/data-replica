@@ -98,11 +98,11 @@ class ETL:
             "driver": "org.postgresql.Driver"
             }
 
-        if mode == "overwrite":
+        if mode == "overwrite" or mode == "append":
             df_etl = self._add_extract_metadata(df=df)
             df_etl.write.jdbc(url=url, table=table, mode=mode,
                           properties=properties)
-
+                          
         elif mode == "upsert":
             source_col = partition_params.get("source_col")
             partition_col = partition_params.get("partition_col")
