@@ -68,15 +68,27 @@ payment_methods_col_map = [
     ("verify_attempts", "verify_attempts"),
 ]
 
+payment_methods_temp_col_map = [
+    ("created_at", "created_at"),
+    ("updated_at", "updated_at"),
+    ("id", "id"),
+    ("payment_method", "payment_method"),
+    ("is_active", "is_active"),
+    ("payload", "payload"),
+    ("is_default", "is_default"),
+    ("profile_id", "profile_id"),
+    ("verify_attempts", "verify_attempts"),
+]
+
 # Switch to DataFrame
 payment_methods_df = payment_methods.toDF().select([i[0] for i in payment_methods_col_map])
-payment_methods_temp_df = payment_methods.toDF().select([i[0] for i in payment_methods_col_map])
+payment_methods_temp_df = payment_methods_temp.toDF().select([i[0] for i in payment_methods_temp_col_map])
 
 # Rename Columns
 payment_methods_df = reduce(lambda payment_methods_df, idx: payment_methods_df.withColumnRenamed(
     payment_methods_col_map[idx][0], payment_methods_col_map[idx][1]), range(len(payment_methods_col_map)), payment_methods_df)
 payment_methods_temp_df = reduce(lambda payment_methods_temp_df, idx: payment_methods_temp_df.withColumnRenamed(
-    payment_methods_col_map[idx][0], payment_methods_col_map[idx][1]), range(len(payment_methods_col_map)), payment_methods_temp_df)
+    payment_methods_temp_col_map[idx][0], payment_methods_temp_col_map[idx][1]), range(len(payment_methods_temp_col_map)), payment_methods_temp_df)
 
 ##################
 ### TEMP VIEWS ###
