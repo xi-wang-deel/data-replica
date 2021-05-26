@@ -121,7 +121,7 @@ payment_methods_change = df1.join(df2, [df1.id == df2.id], how = 'left'). \
         df1.payment_method,
         df1.payload,
     ]). \
-    orderBy(df1.updated_at, ascending=False)
+    orderBy('id')
 
 #############
 ### WRITE ###
