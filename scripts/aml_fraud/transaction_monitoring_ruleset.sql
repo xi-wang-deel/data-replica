@@ -1,0 +1,19 @@
+CREATE TABLE aml.transaction_monitoring_ruleset (
+    id BIGSERIAL PRIMARY KEY,
+    created_at TIMESTAMP NOT NULL,
+    updated_at TIMESTAMP NOT NULL,
+    type TEXT NOT NULL,
+    rule TEXT NOT NULL,
+    description TEXT NOT NULL
+);
+
+COMMENT ON TABLE aml.transaction_monitoring_ruleset IS 'Ruleset for transaction monitoring';
+COMMENT ON COLUMN aml.transaction_monitoring_ruleset.id IS 'Unique identifer for each implemented rule';
+COMMENT ON COLUMN aml.transaction_monitoring_ruleset.created_at  IS 'Timestamp of When rule was created';
+COMMENT ON COLUMN aml.transaction_monitoring_ruleset.updated_at  IS 'Timestamp of when rule was updated';
+COMMENT ON COLUMN aml.transaction_monitoring_ruleset.type IS 'Area rulset covers e.g. Due Diligence, Topup';
+COMMENT ON COLUMN aml.transaction_monitoring_ruleset.rule IS 'Rule overview';
+COMMENT ON COLUMN aml.transaction_monitoring_ruleset.description IS 'Rule description';
+
+INSERT INTO aml.transaction_monitoring_ruleset VALUES (DEFAULT, current_timestamp, current_timestamp, 'Topup', 'Failed to verify external account 24h', 'When a Client fails to confirm their payment method (using the confirmation code) 3 times in 24h');
+INSERT INTO aml.transaction_monitoring_ruleset VALUES (DEFAULT, current_timestamp, current_timestamp, 'Topup', 'Failed to verify external account all time', 'When a Client fails to confirm their payment method (using the confirmation code) 10 times all time');
