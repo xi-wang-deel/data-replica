@@ -14,7 +14,7 @@ logger.setLevel(logging.INFO)
 def lambda_handler(event, context):
     logger.info("Event: " + str(event))
     # Read message posted on SNS Topic
-    json_message = json.loads(event['Records'][0]['Sns']['Message']['detail'])
+    json_message = json.loads(event['Records'][0]['Sns']['Message'])['detail']
     message = json.dumps(json_message, indent=4)
     logger.info("Message: " + str(message))
 # Construct a new slack message
