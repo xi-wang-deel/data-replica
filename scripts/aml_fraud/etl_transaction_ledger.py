@@ -72,7 +72,7 @@ tm_rule1 = payment_method_changes_df. \
     groupBy("profile_id"). \
     agg({'verify_attempts_change':'sum'}). \
     withColumnRenamed("SUM(verify_attempts_change)", "sum_verify_attempts"). \
-    where(col('sum_verify_attempts') >= 1). \
+    where(col('sum_verify_attempts') >= 3). \
     withColumn('created_at', current_timestamp()). \
     withColumn('tm_rule_id', lit(1)). \
     withColumn('payload', to_json(struct("sum_verify_attempts"))). \
@@ -94,14 +94,29 @@ tm_rule2 = payment_method_changes_df. \
 ###########################
 
 rule_dfs = [tm_rule1, tm_rule2]
-max_id = transaction_monitoring_df .select(max(col('id')).alias('max_id')).first().max_id
+max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
 
-tm_rules = reduce(DataFrame.unionAll, rule_dfs). \
+tm_rules_base = reduce(DataFrame.unionAll, rule_dfs). \
     withColumn("new_id", max_id + (row_number().over(Window().orderBy('tm_rule_id', 'created_at'))).cast("int")). \
     select([col('new_id').alias('id'), 'created_at', 'tm_rule_id', 'profile_id', 'payload']). \
     orderBy('id')
 
-# TODO: Don't write again once triggered 
+# Don't retrigger rule if already triggered
+tm_rules_base.createOrReplaceTempView("tm_rules_base")
+transaction_monitoring_df.createOrReplaceTempView("transaction_monitoring_df")
+
+# Using sql as much cleaner than spark syntax for this purpose
+tm_rules = spark.sql("""
+    select
+    a.*
+    from tm_rules_base a 
+    left join transaction_monitoring_df b on a.tm_rule_id = b.tm_rule_id and a.profile_id = b.profile_id and b.tm_rule_id = 1 and b.created_at >= now() - interval 1 day
+    left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id > 1
+    where b.tm_rule_id is null
+    and c.tm_rule_id is null
+    order by a.id
+"""
+)
 
 #############
 ### WRITE ###
