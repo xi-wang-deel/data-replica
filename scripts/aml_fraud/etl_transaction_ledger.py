@@ -118,6 +118,9 @@ tm_rules = spark.sql("""
 """
 )
 
+# TODO: Use PaymentMethod.updated_at to check 5 methods last month, 10 methods all time
+# TODO: Contractor withdrawal methods
+
 #############
 ### WRITE ###
 #############
