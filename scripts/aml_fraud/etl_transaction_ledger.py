@@ -10,7 +10,7 @@ from awsglue.dynamicframe import DynamicFrame
 # Extra imports
 from functools import reduce
 from pyspark.sql.functions import col, split, regexp_extract, coalesce, lit, monotonically_increasing_id, row_number, max, \
-    current_timestamp, date_sub, to_json, struct, DataFrame
+    current_timestamp, date_sub, to_json, struct, DataFrame, concat, get_json_object, countDistinct
 from pyspark.sql.types import json, StringType, ArrayType, DateType
 from pyspark.sql.window import Window
 
@@ -51,6 +51,8 @@ credentials = {
 transaction_monitoring = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="stitch_aml_transaction_monitoring")
 
+payment_methods = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="gluestitch_rds_paymentmethods")
 payment_method_changes = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="stitch_aml_payment_method_changes")
 
@@ -60,6 +62,7 @@ payment_method_changes = glueContext.create_dynamic_frame.from_catalog(database=
 
 # Switch to DataFrame
 transaction_monitoring_df = transaction_monitoring.toDF()
+payment_methods_df = payment_methods.toDF()
 payment_method_changes_df = payment_method_changes.toDF()
 
 ##########################
@@ -89,11 +92,50 @@ tm_rule2 = payment_method_changes_df. \
     withColumn('payload', to_json(struct("sum_verify_attempts"))). \
     select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
 
+# 5 unique topups accounts in 1 month (30 days)
+tm_rule3 = payment_methods_df. \
+    withColumnRenamed("user_id", "profile_id"). \
+    withColumn('payment_identifier', concat(col("payment_method"),  # create distinct payment identifier
+                get_json_object(col("payload"), '$.country'),
+                get_json_object(col("payload"), '$.currency'),
+                get_json_object(col("payload"), '$.email'),
+                get_json_object(col("payload"), '$.id')
+    )). \
+    filter(col("updated_at") > lit(date_sub(current_timestamp(), 30))). \
+    filter(col("profile_id").isNotNull()). \
+    groupBy("profile_id"). \
+    agg(countDistinct("payment_identifier")). \
+    withColumnRenamed("count(DISTINCT payment_identifier)", "count_payment_methods"). \
+    where(col('count_payment_methods') >= 5). \
+    withColumn('created_at', current_timestamp()). \
+    withColumn('tm_rule_id', lit(3)). \
+    withColumn('payload', to_json(struct("count_payment_methods"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
+
+# 10 unique topups accounts all time
+tm_rule4 = payment_methods_df. \
+    withColumnRenamed("user_id", "profile_id"). \
+    withColumn('payment_identifier', concat(col("payment_method"),  # create distinct payment identifier
+                get_json_object(col("payload"), '$.country'),
+                get_json_object(col("payload"), '$.currency'),
+                get_json_object(col("payload"), '$.email'),
+                get_json_object(col("payload"), '$.id')
+    )). \
+    filter(col("profile_id").isNotNull()). \
+    groupBy("profile_id"). \
+    agg(countDistinct("payment_identifier")). \
+    withColumnRenamed("count(DISTINCT payment_identifier)", "count_payment_methods"). \
+    where(col('count_payment_methods') >= 10). \
+    withColumn('created_at', current_timestamp()). \
+    withColumn('tm_rule_id', lit(4)). \
+    withColumn('payload', to_json(struct("count_payment_methods"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
+
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
-rule_dfs = [tm_rule1, tm_rule2]
+rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4]
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
 
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs). \
@@ -111,14 +153,15 @@ tm_rules = spark.sql("""
     a.*
     from tm_rules_base a 
     left join transaction_monitoring_df b on a.tm_rule_id = b.tm_rule_id and a.profile_id = b.profile_id and b.tm_rule_id = 1 and b.created_at >= now() - interval 1 day
-    left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id > 1
+    left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id in (2, 4)
+    left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id = 3 and d.created_at >= now() - interval 30 day
     where b.tm_rule_id is null
     and c.tm_rule_id is null
+    and d.tm_rule_id is null
     order by a.id
 """
 )
 
-# TODO: Use PaymentMethod.updated_at to check 5 methods last month, 10 methods all time
 # TODO: Contractor withdrawal methods
 
 #############
