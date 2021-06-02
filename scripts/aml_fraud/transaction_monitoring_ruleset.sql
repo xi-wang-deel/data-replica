@@ -17,7 +17,7 @@ COMMENT ON COLUMN aml.transaction_monitoring_ruleset.rule IS 'Rule overview';
 COMMENT ON COLUMN aml.transaction_monitoring_ruleset.description IS 'Rule description';
 COMMENT ON COLUMN aml.transaction_monitoring_ruleset.status IS 'Current status - active or inactive';
 
-INSERT INTO aml.transaction_monitoring_ruleset VALUES (DEFAULT, current_timestamp, current_timestamp, 'topup', 'Failed to verify external account 24h', 'When a Client fails to confirm their payment method (using the confirmation code) 3 times in 24h', 'active');
-INSERT INTO aml.transaction_monitoring_ruleset VALUES (DEFAULT, current_timestamp, current_timestamp, 'topup', 'Failed to verify external account all time', 'When a Client fails to confirm their payment method (using the confirmation code) 10 times all time', 'active');
-INSERT INTO aml.transaction_monitoring_ruleset VALUES (DEFAULT, current_timestamp, current_timestamp, 'topup', 'Multiple external top-up accounts 30 days', 'When a Client tops up using 5 or more unique accounts in 1 month (30 days)', 'active');
-INSERT INTO aml.transaction_monitoring_ruleset VALUES (DEFAULT, current_timestamp, current_timestamp, 'topup', 'Multiple external top-up accounts all time', 'When a Client tops up using 10 or more unique accounts all time', 'active');
+INSERT INTO aml.transaction_monitoring_ruleset VALUES (1, current_timestamp, current_timestamp, 'topup', 'Failed to verify external account 24h', 'When a Client fails to confirm their payment method (using the confirmation code) 3 times in 24h', 'active');
+INSERT INTO aml.transaction_monitoring_ruleset VALUES (2, current_timestamp, current_timestamp, 'topup', 'Failed to verify external account all time', 'When a Client fails to confirm their payment method (using the confirmation code) 10 times all time', 'active');
+INSERT INTO aml.transaction_monitoring_ruleset VALUES (3, current_timestamp, current_timestamp, 'topup', 'Multiple external top-up accounts 30 days', 'When a Client tops up using 5 or more unique accounts in 1 month (30 days)', 'active');
+INSERT INTO aml.transaction_monitoring_ruleset VALUES (4, current_timestamp, current_timestamp, 'topup', 'Multiple external top-up accounts all time', 'When a Client tops up using 10 or more unique accounts all time', 'active');
