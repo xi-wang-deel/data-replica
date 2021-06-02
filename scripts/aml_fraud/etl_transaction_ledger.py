@@ -10,7 +10,7 @@ from awsglue.dynamicframe import DynamicFrame
 # Extra imports
 from functools import reduce
 from pyspark.sql.functions import col, split, regexp_extract, coalesce, lit, monotonically_increasing_id, row_number, max, \
-    current_timestamp, date_sub, to_json, struct, DataFrame, concat, get_json_object, countDistinct
+    current_timestamp, date_sub, to_json, struct, DataFrame, concat, get_json_object, to_json, countDistinct
 from pyspark.sql.types import json, StringType, ArrayType, DateType
 from pyspark.sql.window import Window
 
@@ -96,10 +96,11 @@ tm_rule2 = payment_method_changes_df. \
 tm_rule3 = payment_methods_df. \
     withColumnRenamed("user_id", "profile_id"). \
     withColumn('payment_identifier', concat(col("payment_method"),  # create distinct payment identifier
-                get_json_object(col("payload"), '$.country'),
-                get_json_object(col("payload"), '$.currency'),
-                get_json_object(col("payload"), '$.email'),
-                get_json_object(col("payload"), '$.id')
+                coalesce(get_json_object(col("payload"), '$.last4'), lit('')), 
+                coalesce(get_json_object(col("payload"), '$.country'), lit('')), 
+                coalesce(get_json_object(col("payload"), '$.currency'), lit('')), 
+                coalesce(get_json_object(col("payload"), '$.email'), lit('')), 
+                coalesce(get_json_object(col("payload"), '$.id'), lit(''))
     )). \
     filter(col("updated_at") > lit(date_sub(current_timestamp(), 30))). \
     filter(col("profile_id").isNotNull()). \
@@ -116,10 +117,11 @@ tm_rule3 = payment_methods_df. \
 tm_rule4 = payment_methods_df. \
     withColumnRenamed("user_id", "profile_id"). \
     withColumn('payment_identifier', concat(col("payment_method"),  # create distinct payment identifier
-                get_json_object(col("payload"), '$.country'),
-                get_json_object(col("payload"), '$.currency'),
-                get_json_object(col("payload"), '$.email'),
-                get_json_object(col("payload"), '$.id')
+                coalesce(get_json_object(col("payload"), '$.last4'), lit('')), 
+                coalesce(get_json_object(col("payload"), '$.country'), lit('')), 
+                coalesce(get_json_object(col("payload"), '$.currency'), lit('')), 
+                coalesce(get_json_object(col("payload"), '$.email'), lit('')), 
+                coalesce(get_json_object(col("payload"), '$.id'), lit(''))
     )). \
     filter(col("profile_id").isNotNull()). \
     groupBy("profile_id"). \
@@ -135,13 +137,9 @@ tm_rule4 = payment_methods_df. \
 ### COMBINE BASE TABLES ###
 ###########################
 
-rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4]
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
-
-tm_rules_base = reduce(DataFrame.unionAll, rule_dfs). \
-    withColumn("new_id", max_id + (row_number().over(Window().orderBy('tm_rule_id', 'created_at'))).cast("int")). \
-    select([col('new_id').alias('id'), 'created_at', 'tm_rule_id', 'profile_id', 'payload']). \
-    orderBy('id')
+rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4]
+tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
 tm_rules_base.createOrReplaceTempView("tm_rules_base")
@@ -158,9 +156,14 @@ tm_rules = spark.sql("""
     where b.tm_rule_id is null
     and c.tm_rule_id is null
     and d.tm_rule_id is null
-    order by a.id
 """
 )
+
+# Add id
+tm_rules = tm_rules.withColumn("new_id", max_id + (row_number().over(Window().orderBy('tm_rule_id', 'created_at'))).cast("int")). \
+    select([col('new_id').alias('id'), 'created_at', 'tm_rule_id', 'profile_id', 'payload']). \
+    orderBy('id')
+
 
 # TODO: Contractor withdrawal methods
 
