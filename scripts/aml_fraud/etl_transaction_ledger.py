@@ -10,7 +10,7 @@ from awsglue.dynamicframe import DynamicFrame
 # Extra imports
 from functools import reduce
 from pyspark.sql.functions import col, split, regexp_extract, coalesce, lit, monotonically_increasing_id, row_number, max, \
-    current_timestamp, date_sub, to_json, struct, DataFrame, concat, get_json_object, to_json, countDistinct
+    current_timestamp, date_sub, to_json, struct, DataFrame, concat, get_json_object, to_json, countDistinct, abs
 from pyspark.sql.types import json, StringType, ArrayType, DateType
 from pyspark.sql.window import Window
 
@@ -55,6 +55,10 @@ payment_methods = glueContext.create_dynamic_frame.from_catalog(database="db-sti
                                                                 table_name="gluestitch_rds_paymentmethods")
 payment_method_changes = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="stitch_aml_payment_method_changes")
+transactions = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="gluestitch_rds_transactions")
+withdrawal = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="gluestitch_rds_withdrawal")
 
 ##################
 ### MAP TABLES ###
@@ -64,6 +68,8 @@ payment_method_changes = glueContext.create_dynamic_frame.from_catalog(database=
 transaction_monitoring_df = transaction_monitoring.toDF()
 payment_methods_df = payment_methods.toDF()
 payment_method_changes_df = payment_method_changes.toDF()
+transactions_df = transactions.toDF()
+withdrawal_df = withdrawal.toDF()
 
 ##########################
 ### CREATE BASE TABLES ###
@@ -133,12 +139,26 @@ tm_rule4 = payment_methods_df. \
     withColumn('payload', to_json(struct("count_payment_methods"))). \
     select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
 
+# Payouts of $25k
+tm_rule5 = transactions_df. \
+    join(withdrawal, [transactions_df.id == withdrawal.internal_tx_id], how = 'inner'). \
+    filter(col(transactions_df.updated_at) >  # all events since last load
+        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+    withColumnRenamed("user_id", "profile_id"). \
+    withColumn('withdrawal_usd', abs(col("amount")) / 
+                coalesce(get_json_object(col("rates"), concat('$.rates.', col("currency"))), 1)). \
+    where(col('withdrawal_usd') >= 25000). \
+    withColumn('created_at', current_timestamp()). \
+    withColumn('tm_rule_id', lit(5)). \
+    withColumn('payload', to_json(struct("withdrawal_usd"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
+
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
-rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4]
+rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
