@@ -10,7 +10,8 @@ from awsglue.dynamicframe import DynamicFrame
 # Extra imports
 from functools import reduce
 from pyspark.sql.functions import col, split, regexp_extract, coalesce, lit, monotonically_increasing_id, row_number, max, \
-    current_timestamp, date_sub, to_json, struct, DataFrame, concat, get_json_object, to_json, countDistinct, abs
+    current_timestamp, date_sub, to_json, struct, DataFrame, concat, get_json_object, to_json, countDistinct
+from pyspark.sql import functions as F
 from pyspark.sql.types import json, StringType, ArrayType, DateType
 from pyspark.sql.window import Window
 
@@ -55,8 +56,8 @@ payment_methods = glueContext.create_dynamic_frame.from_catalog(database="db-sti
                                                                 table_name="gluestitch_rds_paymentmethods")
 payment_method_changes = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="stitch_aml_payment_method_changes")
-transactions = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
-                                                                table_name="gluestitch_rds_transactions")
+transaction = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="gluestitch_rds_transaction")
 withdrawal = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="gluestitch_rds_withdrawal")
 
@@ -68,8 +69,12 @@ withdrawal = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
 transaction_monitoring_df = transaction_monitoring.toDF()
 payment_methods_df = payment_methods.toDF()
 payment_method_changes_df = payment_method_changes.toDF()
-transactions_df = transactions.toDF()
+transaction_df = transaction.toDF()
 withdrawal_df = withdrawal.toDF()
+
+# Create temp views for spark sql
+transaction_df.createOrReplaceTempView("transaction_df")
+withdrawal_df.createOrReplaceTempView("withdrawal_df ")
 
 ##########################
 ### CREATE BASE TABLES ###
@@ -140,13 +145,17 @@ tm_rule4 = payment_methods_df. \
     select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
 
 # Payouts of $25k
-tm_rule5 = transactions_df. \
-    join(withdrawal, [transactions_df.id == withdrawal.internal_tx_id], how = 'inner'). \
-    filter(col(transactions_df.updated_at) >  # all events since last load
+# Use spark.sql because concat with get_json_object only works in native hive
+tm_rule5 = spark.sql("""
+    select
+    t.user_id as profile_id,
+    t.updated_at,
+    abs(t.amount) / get_json_object(w.rates, concat('$.rates.', t.currency)) as withdrawal_usd
+    from transaction_df t
+    inner join withdrawal_df w
+    """). \
+    filter(col("updated_at") >  # all events since last load
         transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
-    withColumnRenamed("user_id", "profile_id"). \
-    withColumn('withdrawal_usd', abs(col("amount")) / 
-                coalesce(get_json_object(col("rates"), concat('$.rates.', col("currency"))), 1)). \
     where(col('withdrawal_usd') >= 25000). \
     withColumn('created_at', current_timestamp()). \
     withColumn('tm_rule_id', lit(5)). \
