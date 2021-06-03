@@ -149,12 +149,12 @@ tm_rule4 = payment_methods_df. \
 tm_rule5 = spark.sql("""
     select
     t.user_id as profile_id,
-    t.updated_at,
+    t.created_at,
     abs(t.amount) / get_json_object(w.rates, concat('$.rates.', t.currency)) as withdrawal_usd
     from transaction_df t
-    inner join withdrawal_df w
+    inner join withdrawal_df w on t.id = w.internal_tx_id
     """). \
-    filter(col("updated_at") >  # all events since last load
+    filter(col("created_at") >  # all events since last load
         transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
     where(col('withdrawal_usd') >= 25000). \
     withColumn('created_at', current_timestamp()). \
@@ -192,9 +192,6 @@ tm_rules = spark.sql("""
 tm_rules = tm_rules.withColumn("new_id", max_id + (row_number().over(Window().orderBy('tm_rule_id', 'created_at'))).cast("int")). \
     select([col('new_id').alias('id'), 'created_at', 'tm_rule_id', 'profile_id', 'payload']). \
     orderBy('id')
-
-
-# TODO: Contractor withdrawal methods
 
 #############
 ### WRITE ###
