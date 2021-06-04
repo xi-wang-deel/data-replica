@@ -12,7 +12,7 @@ from functools import reduce
 from pyspark.sql.functions import col, split, regexp_extract, coalesce, lit, monotonically_increasing_id, row_number, max, \
     current_timestamp, date_sub, to_json, struct, DataFrame, concat, get_json_object, to_json, countDistinct
 from pyspark.sql import functions as F
-from pyspark.sql.types import json, StringType, ArrayType, DateType
+from pyspark.sql.types import json, StringType, ArrayType, DateType, IntegerType
 from pyspark.sql.window import Window
 
 # Custom libs
@@ -60,6 +60,10 @@ transaction = glueContext.create_dynamic_frame.from_catalog(database="db-stitch"
                                                                 table_name="gluestitch_rds_transaction")
 withdrawal = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="gluestitch_rds_withdrawal")
+countries = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="gluestitch_analytics_countries")
+payments = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="stitch_rds_payments_payments_payment")
 
 ##################
 ### MAP TABLES ###
@@ -71,6 +75,8 @@ payment_methods_df = payment_methods.toDF()
 payment_method_changes_df = payment_method_changes.toDF()
 transaction_df = transaction.toDF()
 withdrawal_df = withdrawal.toDF()
+countries_df = countries.toDF()
+payments_df = payments.toDF()
 
 # Create temp views for spark sql
 transaction_df.createOrReplaceTempView("transaction_df")
@@ -89,8 +95,8 @@ tm_rule1 = payment_method_changes_df. \
     where(col('sum_verify_attempts') >= 3). \
     withColumn('created_at', current_timestamp()). \
     withColumn('tm_rule_id', lit(1)). \
-    withColumn('payload', to_json(struct("sum_verify_attempts"))). \
-    select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
+    withColumn('metadata', to_json(struct("sum_verify_attempts"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
 # 10 verify_attempts all time
 tm_rule2 = payment_method_changes_df. \
@@ -100,8 +106,8 @@ tm_rule2 = payment_method_changes_df. \
     where(col('sum_verify_attempts') >= 10). \
     withColumn('created_at', current_timestamp()). \
     withColumn('tm_rule_id', lit(2)). \
-    withColumn('payload', to_json(struct("sum_verify_attempts"))). \
-    select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
+    withColumn('metadata', to_json(struct("sum_verify_attempts"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
 # 5 unique topups accounts in 1 month (30 days)
 tm_rule3 = payment_methods_df. \
@@ -121,8 +127,8 @@ tm_rule3 = payment_methods_df. \
     where(col('count_payment_methods') >= 5). \
     withColumn('created_at', current_timestamp()). \
     withColumn('tm_rule_id', lit(3)). \
-    withColumn('payload', to_json(struct("count_payment_methods"))). \
-    select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
+    withColumn('metadata', to_json(struct("count_payment_methods"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
 # 10 unique topups accounts all time
 tm_rule4 = payment_methods_df. \
@@ -141,8 +147,8 @@ tm_rule4 = payment_methods_df. \
     where(col('count_payment_methods') >= 10). \
     withColumn('created_at', current_timestamp()). \
     withColumn('tm_rule_id', lit(4)). \
-    withColumn('payload', to_json(struct("count_payment_methods"))). \
-    select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
+    withColumn('metadata', to_json(struct("count_payment_methods"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
 # Payouts of $25k
 # Use spark.sql because concat with get_json_object only works in native hive
@@ -157,17 +163,46 @@ tm_rule5 = spark.sql("""
     filter(col("created_at") >  # all events since last load
         transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
     where(col('withdrawal_usd') >= 25000). \
-    withColumn('created_at', current_timestamp()). \
     withColumn('tm_rule_id', lit(5)). \
-    withColumn('payload', to_json(struct("withdrawal_usd"))). \
-    select(['created_at', 'tm_rule_id', 'profile_id', 'payload'])
+    withColumn('metadata', to_json(struct("withdrawal_usd"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+
+# New high risk country payout
+tm_rule6 = payments_df. \
+    join(transaction_df, payments_df.client_ref.cast(IntegerType()) == transaction_df.id, how='left'). \
+    withColumnRenamed("user_id", "profile_id"). \
+    withColumn('payout_country', get_json_object(col("data"), '$.address.country')). \
+    join(countries_df, col('payout_country')==col("alpha_2"), how='left'). \
+    filter(col("rating") == 'High'). \
+    withColumn("row_number", (row_number().over(Window().partitionBy('profile_id', 'payout_country').orderBy(payments_df.created_at))).cast("int")). \
+    where(col('row_number') == 1). \
+    filter(payments_df.created_at >  # all new events since last load (row_number=1)
+        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+    withColumn('tm_rule_id', lit(6)). \
+    withColumn('metadata', to_json(struct("payout_country", "rating"))). \
+    select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
+
+# New high risk currency payout
+tm_rule7 = payments_df. \
+    withColumnRenamed("currency", "payout_currency"). \
+    join(transaction_df, payments_df.client_ref.cast(IntegerType()) == transaction_df.id, how='left'). \
+    withColumnRenamed("user_id", "profile_id"). \
+    join(countries_df, col('payout_currency')==col("currency_code"), how='left'). \
+    filter(col("rating") == 'High'). \
+    withColumn("row_number", (row_number().over(Window().partitionBy('profile_id', 'payout_currency').orderBy(payments_df.created_at))).cast("int")). \
+    where(col('row_number') == 1). \
+    filter(payments_df.created_at >  # all new events since last load (row_number=1)
+        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+    withColumn('tm_rule_id', lit(7)). \
+    withColumn('metadata', to_json(struct("payout_currency", "rating"))). \
+    select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
 
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
-rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5]
+rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
@@ -190,8 +225,8 @@ tm_rules = spark.sql("""
 
 # Add id
 tm_rules = tm_rules.withColumn("new_id", max_id + (row_number().over(Window().orderBy('tm_rule_id', 'created_at'))).cast("int")). \
-    select([col('new_id').alias('id'), 'created_at', 'tm_rule_id', 'profile_id', 'payload']). \
-    orderBy('id')
+    select([col('new_id').alias('id'), 'created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+tm_rules.orderBy('id')
 
 #############
 ### WRITE ###
