@@ -178,6 +178,7 @@ tm_rule6 = payments_df. \
     where(col('row_number') == 1). \
     filter(payments_df.created_at >  # all new events since last load (row_number=1)
         transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+    filter(col("profile_id").isNotNull()). \
     withColumn('tm_rule_id', lit(6)). \
     withColumn('metadata', to_json(struct("payout_country", "rating"))). \
     select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
@@ -193,7 +194,34 @@ tm_rule7 = payments_df. \
     where(col('row_number') == 1). \
     filter(payments_df.created_at >  # all new events since last load (row_number=1)
         transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+    filter(col("profile_id").isNotNull()). \
     withColumn('tm_rule_id', lit(7)). \
+    withColumn('metadata', to_json(struct("payout_currency", "rating"))). \
+    select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
+
+# Any extreme risk country payout
+tm_rule8 = payments_df. \
+    join(transaction_df, payments_df.client_ref.cast(IntegerType()) == transaction_df.id, how='left'). \
+    withColumnRenamed("user_id", "profile_id"). \
+    withColumn('payout_country', get_json_object(col("data"), '$.address.country')). \
+    join(countries_df, col('payout_country')==col("alpha_2"), how='left'). \
+    filter(col("rating") == 'Extreme'). \
+    filter(payments_df.created_at >  # all new events since last load
+        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+    withColumn('tm_rule_id', lit(8)). \
+    withColumn('metadata', to_json(struct("payout_country", "rating"))). \
+    select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
+
+# Any extreme risk currency payout
+tm_rule9 = payments_df. \
+    withColumnRenamed("currency", "payout_currency"). \
+    join(transaction_df, payments_df.client_ref.cast(IntegerType()) == transaction_df.id, how='left'). \
+    withColumnRenamed("user_id", "profile_id"). \
+    join(countries_df, col('payout_currency')==col("currency_code"), how='left'). \
+    filter(col("rating") == 'Extreme'). \
+    filter(payments_df.created_at >  # all new events since last load
+        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+    withColumn('tm_rule_id', lit(9)). \
     withColumn('metadata', to_json(struct("payout_currency", "rating"))). \
     select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
 
@@ -202,7 +230,7 @@ tm_rule7 = payments_df. \
 ###########################
 
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
-rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7]
+rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7, tm_rule8, tm_rule9]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
