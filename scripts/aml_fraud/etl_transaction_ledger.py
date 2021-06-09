@@ -56,6 +56,8 @@ payment_methods = glueContext.create_dynamic_frame.from_catalog(database="db-sti
                                                                 table_name="gluestitch_rds_paymentmethods")
 payment_method_changes = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="stitch_aml_payment_method_changes")
+contract = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="gluestitch_rds_contract")
 profile = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="gluestitch_rds_profile")
 transaction = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
@@ -79,6 +81,7 @@ cards_users = glueContext.create_dynamic_frame.from_catalog(database="db-stitch"
 transaction_monitoring_df = transaction_monitoring.toDF()
 payment_methods_df = payment_methods.toDF()
 payment_method_changes_df = payment_method_changes.toDF()
+contract_df = contract.toDF()
 profile_df = profile.toDF()
 transaction_df = transaction.toDF()
 withdrawal_df = withdrawal.toDF()
@@ -178,8 +181,6 @@ tm_rule5 = spark.sql("""
 
 # New high risk country payout
 tm_rule6 = payments_df. \
-    filter(payments_df.created_at >  # all new events since last load (row_number=1)
-        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
     join(transaction_df, payments_df.client_ref.cast(IntegerType()) == transaction_df.id, how='left'). \
     withColumnRenamed("user_id", "profile_id"). \
     withColumn('payout_country', get_json_object(col("data"), '$.address.country')). \
@@ -188,14 +189,14 @@ tm_rule6 = payments_df. \
     withColumn("row_number", (row_number().over(Window().partitionBy('profile_id', 'payout_country').orderBy(payments_df.created_at))).cast("int")). \
     where(col('row_number') == 1). \
     filter(col("profile_id").isNotNull()). \
+    filter(payments_df.created_at >  # all new events since last load (row_number=1)
+        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
     withColumn('tm_rule_id', lit(6)). \
     withColumn('metadata', to_json(struct("payout_country", "rating"))). \
     select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
 
 # New high risk currency payout
 tm_rule7 = payments_df. \
-    filter(payments_df.created_at >  # all new events since last load (row_number=1)
-        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
     withColumnRenamed("currency", "payout_currency"). \
     join(transaction_df, payments_df.client_ref.cast(IntegerType()) == transaction_df.id, how='left'). \
     withColumnRenamed("user_id", "profile_id"). \
@@ -204,6 +205,8 @@ tm_rule7 = payments_df. \
     withColumn("row_number", (row_number().over(Window().partitionBy('profile_id', 'payout_currency').orderBy(payments_df.created_at))).cast("int")). \
     where(col('row_number') == 1). \
     filter(col("profile_id").isNotNull()). \
+    filter(payments_df.created_at >  # all new events since last load (row_number=1)
+        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
     withColumn('tm_rule_id', lit(7)). \
     withColumn('metadata', to_json(struct("payout_currency", "rating"))). \
     select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
@@ -267,13 +270,35 @@ tm_rule11 = payments_cards_df.\
     withColumn('metadata', to_json(struct("payout_currency", "rating"))). \
     select([payments_cards_df.date.alias("created_at"), 'tm_rule_id', 'profile_id', 'metadata'])
 
+# Client has new contractor from high risk country
+tm_rule12 = contract_df. \
+    join(profile_df, contract_df.contractor_id == profile_df.id, how='inner'). \
+    join(countries_df, profile_df.country == col("alpha_2"), how='inner'). \
+    filter(col("rating") == 'High'). \
+    withColumn("row_number", (row_number().over(Window().partitionBy('client_id', profile_df.country).orderBy(contract_df.created_at))).cast("int")). \
+    where(col('row_number') == 1). \
+    filter(col('client_id').isNotNull()). \
+    filter(contract_df.created_at >  # all new events since last load (row_number=1)
+        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+    withColumn('tm_rule_id', lit(12)). \
+    withColumn('metadata', to_json(struct(profile_df.country.alias("country"), "rating"))). \
+    select([contract_df.created_at, 'tm_rule_id', col('client_id').alias("profile_id"), 'metadata'])
+
+# Any extreme risk country profiles
+tm_rule13 = profile_df.\
+    join(countries_df, col("country")==col("alpha_2"), how='inner'). \
+    filter(col("rating") == 'Extreme'). \
+    withColumn('tm_rule_id', lit(13)). \
+    withColumn('metadata', to_json(struct("country", "rating"))). \
+    select([col('updated_at').alias("created_at"), 'tm_rule_id', col('id').alias("profile_id"), 'metadata'])
+
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
 rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7, tm_rule8, tm_rule9, 
-            tm_rule10, tm_rule11]
+            tm_rule10, tm_rule11, tm_rule12, tm_rule13]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
@@ -286,7 +311,7 @@ tm_rules = spark.sql("""
     a.*
     from tm_rules_base a 
     left join transaction_monitoring_df b on a.tm_rule_id = b.tm_rule_id and a.profile_id = b.profile_id and b.tm_rule_id = 1 and b.created_at >= now() - interval 1 day
-    left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id in (2, 4)
+    left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id in (2, 4, 13)
     left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id = 3 and d.created_at >= now() - interval 30 day
     where b.tm_rule_id is null
     and c.tm_rule_id is null
