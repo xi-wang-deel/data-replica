@@ -33,7 +33,7 @@ spark = glueContext.spark_session
 region_name = "eu-west-1"
 secret_name = "prod/db/stitch"
 destination_schema = "aml"
-destination_table = "payment_method_changes"
+destination_table = "profile_changes"
 
 # Get credentials
 stitch_credentials = json.loads(get_secret(secret_name, region_name))
@@ -53,8 +53,8 @@ profile = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="gluestitch_rds_profile")
 profile_temp = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="stitch_aml_profile_temp")
-# profile_changes = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
-#                                                                 table_name="stitch_aml_profile_changes")
+profile_changes = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="stitch_aml_profile_changes")
 
 ##################
 ### MAP TABLES ###
@@ -63,44 +63,43 @@ profile_temp = glueContext.create_dynamic_frame.from_catalog(database="db-stitch
 # Switch to DataFrame
 profile_df = profile.toDF()
 profile_temp_df = profile_temp.toDF()
-# profile_changes_df = profile_changes.toDF()
-
-# Temp views
-df1 = profile_df.alias("df1")
-df2 = profile_temp_df.alias("df2")
+profile_changes_df = profile_changes.toDF()
 
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
-df1 = df1.select("id", "updated_at", "name", "email", "dob", "is_own_shareholder"). \
+df1 = profile_df. \
     withColumn('company_type', get_json_object(col("company"), '$.type')). \
     withColumn('company_name', get_json_object(col("company"), '$.legalCompanyName')). \
-    withColumn('company_type', get_json_object(col("company"), '$.personal')). \
-    withColumn('company_type', get_json_object(col("company"), '$.shareholders'))
+    withColumn('company_shareholders', get_json_object(col("company"), '$.shareholders')). \
+    select(col("id").alias("profile_id"), "updated_at", "email", "dob", "is_own_shareholder", "company_type", "company_name", "company_shareholders")
 
-df2 = df2.select("id", "updated_at", "name", "email", "dob", "is_own_shareholder"). \
+df2 = profile_temp_df. \
     withColumn('company_type', get_json_object(col("company"), '$.type')). \
     withColumn('company_name', get_json_object(col("company"), '$.legalCompanyName')). \
-    withColumn('company_type', get_json_object(col("company"), '$.personal')). \
-    withColumn('company_type', get_json_object(col("company"), '$.shareholders'))
+    withColumn('company_shareholders', get_json_object(col("company"), '$.shareholders')). \
+    select(col("id").alias("profile_id"), "updated_at", "email", "dob", "is_own_shareholder", "company_type", "company_name", "company_shareholders")
 
-# max_id = profile_changes_df.select(max(col('id')).alias('max_id')).first().max_id
-conditions_ = [F.when(df1[c]!=df2[c], lit(c)).otherwise("") for c in df1.columns if c not in ['id', 'updated_at']]
-select_expr =[
-                *[df1[c] for c in df1.columns if c != 'id'], 
-                F.array_remove(F.array(*conditions_), "").alias("changed_columns")
-]
+max_id = profile_changes_df.select(max(col('id')).alias('max_id')).first().max_id
+conditions_ = [F.when(df1[c]!=df2[c], lit(c)).otherwise("") for c in df1.columns if c not in ['profile_id', 'updated_at']]
 
-profile_change = df1.join(df2, "id", how='left'). \
-    select(*select_expr). \
-    filter(F.size(col("changed_columns")) > 0)
+profile_change = df1.join(df2, "profile_id", how='inner'). \
+    withColumn("changed_columns", F.array_remove(F.array(*conditions_), "")). \
+    filter(F.size(col("changed_columns")) > 0). \
+    withColumn("id", max_id + (row_number().over(Window().orderBy(df2.updated_at))).cast("int")). \
+    select([col('id'),
+            col('profile_id'),
+            *[df2[c] for c in df2.columns if c != 'profile_id'],  # lose df2.profile_id column on join
+            col("changed_columns"),
+    ]). \
+    orderBy("id")
 
 #############
 ### WRITE ###
 #############
 
 etl = ETL()
-etl.write(df=profile_change, credentials=credentials, destination_schema=destination_schema, destination_table=destination_table)
+etl.write(df=profile_change, credentials=credentials, destination_schema=destination_schema, destination_table=destination_table, mode="append")
 # Replace temp view table
-# etl.write(df=profile_df, credentials=credentials, destination_schema=destination_schema, destination_table='profile_temp')
+etl.write(df=profile_df, credentials=credentials, destination_schema=destination_schema, destination_table='profile_temp')
