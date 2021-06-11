@@ -9,7 +9,8 @@ from awsglue.dynamicframe import DynamicFrame
 
 # Extra imports
 from functools import reduce
-from pyspark.sql.functions import col, split, regexp_extract, coalesce, lit, monotonically_increasing_id, row_number, max
+from pyspark.sql.functions import col, split, regexp_extract, coalesce, lit, monotonically_increasing_id, row_number, max, \
+    current_timestamp, date_sub, to_json, struct, DataFrame, concat, get_json_object, to_json, countDistinct
 from pyspark.sql import functions as F
 from pyspark.sql.types import json, StringType, ArrayType, DateType
 from pyspark.sql.window import Window
@@ -51,9 +52,9 @@ credentials = {
 profile = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="gluestitch_rds_profile")
 profile_temp = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
-                                                                table_name="stitch_aml_payment_methods_temp")
-profile_changes = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
-                                                                table_name="stitch_aml_profile_changes")
+                                                                table_name="stitch_aml_profile_temp")
+# profile_changes = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+#                                                                 table_name="stitch_aml_profile_changes")
 
 ##################
 ### MAP TABLES ###
@@ -62,7 +63,7 @@ profile_changes = glueContext.create_dynamic_frame.from_catalog(database="db-sti
 # Switch to DataFrame
 profile_df = profile.toDF()
 profile_temp_df = profile_temp.toDF()
-profile_changes_df = profile_changes.toDF()
+# profile_changes_df = profile_changes.toDF()
 
 # Temp views
 df1 = profile_df.alias("df1")
@@ -72,35 +73,34 @@ df2 = profile_temp_df.alias("df2")
 ### COMBINE BASE TABLES ###
 ###########################
 
-max_id = profile_changes_df.select(max(col('id')).alias('max_id')).first().max_id
+df1 = df1.select("id", "updated_at", "name", "email", "dob", "is_own_shareholder"). \
+    withColumn('company_type', get_json_object(col("company"), '$.type')). \
+    withColumn('company_name', get_json_object(col("company"), '$.legalCompanyName')). \
+    withColumn('company_type', get_json_object(col("company"), '$.personal')). \
+    withColumn('company_type', get_json_object(col("company"), '$.shareholders'))
 
-conditions_df1 = [F.when(df1[c]!=df2[c], df1[c]).otherwise("") for c in df1.columns if not c.isin(
-    'id', 'updated_at', 'last_login', 'last_team')]
-conditions_df2 = [F.when(df1[c]!=df2[c], df2[c]).otherwise("") for c in df1.columns if not c.isin(
-    'id', 'updated_at', 'last_login', 'last_team')]
+df2 = df2.select("id", "updated_at", "name", "email", "dob", "is_own_shareholder"). \
+    withColumn('company_type', get_json_object(col("company"), '$.type')). \
+    withColumn('company_name', get_json_object(col("company"), '$.legalCompanyName')). \
+    withColumn('company_type', get_json_object(col("company"), '$.personal')). \
+    withColumn('company_type', get_json_object(col("company"), '$.shareholders'))
 
+# max_id = profile_changes_df.select(max(col('id')).alias('max_id')).first().max_id
+conditions_ = [F.when(df1[c]!=df2[c], lit(c)).otherwise("") for c in df1.columns if c not in ['id', 'updated_at']]
 select_expr =[
-                df1.updated_at, 
-                F.to_json(F.struct(*conditions_df1)).alias("before"),
-                F.to_json(F.struct(*conditions_df2)).alias("after"),
+                *[df1[c] for c in df1.columns if c != 'id'], 
+                F.array_remove(F.array(*conditions_), "").alias("changed_columns")
 ]
 
-profile_change = df1.join(df2, [df1.id == df2.id], how = 'left'). \
+profile_change = df1.join(df2, "id", how='left'). \
     select(*select_expr). \
-    withColumn("new_id", max_id + (row_number().over(Window().orderBy(df1.updated_at))).cast("int")). \
-    select([
-        col('new_id').alias('id'),
-        col("updated_at"),
-        col("before"),
-        col("after"),
-    ]). \
-    orderBy('id')
+    filter(F.size(col("changed_columns")) > 0)
 
 #############
 ### WRITE ###
 #############
 
 etl = ETL()
-etl.write(df=profile_change, credentials=credentials, destination_schema=destination_schema, destination_table=destination_table, mode="append")
+etl.write(df=profile_change, credentials=credentials, destination_schema=destination_schema, destination_table=destination_table)
 # Replace temp view table
-etl.write(df=profile_df, credentials=credentials, destination_schema=destination_schema, destination_table='profile_temp')
+# etl.write(df=profile_df, credentials=credentials, destination_schema=destination_schema, destination_table='profile_temp')
