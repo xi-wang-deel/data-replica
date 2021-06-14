@@ -72,6 +72,8 @@ payments_cards = glueContext.create_dynamic_frame.from_catalog(database="db-stit
                                                                 table_name="stitch_rds_payments_payments_creditcard")
 cards_users = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="stitch_cards_rds_users")
+profile_changes = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="stitch_aml_profile_changes")
 
 ##################
 ### MAP TABLES ###
@@ -89,6 +91,7 @@ countries_df = countries.toDF()
 payments_df = payments.toDF()
 payments_cards_df = payments_cards.toDF()
 cards_users_df = cards_users.toDF()
+profile_changes_df = profile_changes.toDF()
 
 # Create temp views for spark sql
 transaction_df.createOrReplaceTempView("transaction_df")
@@ -173,7 +176,7 @@ tm_rule5 = spark.sql("""
     inner join withdrawal_df w on t.id = w.internal_tx_id
     """). \
     filter(col("created_at") >  # all events since last load
-        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
     where(col('withdrawal_usd') >= 25000). \
     withColumn('tm_rule_id', lit(5)). \
     withColumn('metadata', to_json(struct("withdrawal_usd"))). \
@@ -190,7 +193,7 @@ tm_rule6 = payments_df. \
     where(col('row_number') == 1). \
     filter(col("profile_id").isNotNull()). \
     filter(payments_df.created_at >  # all new events since last load (row_number=1)
-        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
     withColumn('tm_rule_id', lit(6)). \
     withColumn('metadata', to_json(struct("payout_country", "rating"))). \
     select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
@@ -206,7 +209,7 @@ tm_rule7 = payments_df. \
     where(col('row_number') == 1). \
     filter(col("profile_id").isNotNull()). \
     filter(payments_df.created_at >  # all new events since last load (row_number=1)
-        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
     withColumn('tm_rule_id', lit(7)). \
     withColumn('metadata', to_json(struct("payout_currency", "rating"))). \
     select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
@@ -214,7 +217,7 @@ tm_rule7 = payments_df. \
 # Any extreme risk country payout
 tm_rule8 = payments_df. \
     filter(payments_df.created_at >  # all new events since last load
-        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
     join(transaction_df, payments_df.client_ref.cast(IntegerType()) == transaction_df.id, how='left'). \
     withColumnRenamed("user_id", "profile_id"). \
     withColumn('payout_country', get_json_object(col("data"), '$.address.country')). \
@@ -228,7 +231,7 @@ tm_rule8 = payments_df. \
 # Any extreme risk currency payout
 tm_rule9 = payments_df. \
     filter(payments_df.created_at >  # all new events since last load
-        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
     withColumnRenamed("currency", "payout_currency"). \
     join(transaction_df, payments_df.client_ref.cast(IntegerType()) == transaction_df.id, how='left'). \
     withColumnRenamed("user_id", "profile_id"). \
@@ -245,7 +248,7 @@ profile_df_email = profile_df.groupBy("email").agg(F.min("id").alias("profile_id
 
 tm_rule10 = payments_cards_df.\
     filter(payments_cards_df.date >  # all new events since last load
-        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
     withColumnRenamed("country", "payout_country"). \
     join(cards_users_df, payments_cards_df.customer == cards_users_df.nium_customer_id, how='inner'). \
     join(profile_df_email, cards_users_df.email == profile_df_email.email, how='inner'). \
@@ -259,7 +262,7 @@ tm_rule10 = payments_cards_df.\
 # Any extreme risk currency deel card transactions
 tm_rule11 = payments_cards_df.\
     filter(payments_cards_df.date >  # all new events since last load
-        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
     withColumnRenamed("currency", "payout_currency"). \
     join(cards_users_df, payments_cards_df.customer == cards_users_df.nium_customer_id, how='inner'). \
     join(profile_df_email, cards_users_df.email == profile_df_email.email, how='inner'). \
@@ -279,7 +282,7 @@ tm_rule12 = contract_df. \
     where(col('row_number') == 1). \
     filter(col('client_id').isNotNull()). \
     filter(contract_df.created_at >  # all new events since last load (row_number=1)
-        transaction_monitoring_df.select(max(col('created_at')).alias('max_created_at')).first().max_created_at). \
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
     withColumn('tm_rule_id', lit(12)). \
     withColumn('metadata', to_json(struct(profile_df.country.alias("country"), "rating"))). \
     select([contract_df.created_at, 'tm_rule_id', col('client_id').alias("profile_id"), 'metadata'])
@@ -292,13 +295,22 @@ tm_rule13 = profile_df.\
     withColumn('metadata', to_json(struct("country", "rating"))). \
     select([col('updated_at').alias("created_at"), 'tm_rule_id', col('id').alias("profile_id"), 'metadata'])
 
+# Changes to aml related details
+tm_rule14 = profile_changes_df. \
+    filter(col("etl_extracted_at") >  # all new events since last load
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
+    withColumnRenamed("updated_at", "created_at"). \
+    withColumn('tm_rule_id', lit(14)). \
+    withColumn('metadata', to_json(struct("changed_columns"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
 rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7, tm_rule8, tm_rule9, 
-            tm_rule10, tm_rule11, tm_rule12, tm_rule13]
+            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
