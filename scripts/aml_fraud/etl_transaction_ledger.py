@@ -304,13 +304,29 @@ tm_rule14 = profile_changes_df. \
     withColumn('metadata', to_json(struct("changed_columns"))). \
     select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
+# Profile change before high activity, analysis showed few (150) profiles with >= 30 transaciton in 30 days
+tm_rule15 = profile_changes_df. \
+    filter((profile_changes_df.etl_extracted_at > lit(date_sub(current_timestamp(), 30)))). \
+    join(transaction_df, [profile_changes_df.profile_id == transaction_df.user_id], how='inner'). \
+    filter(
+        (transaction_df.created_at > profile_changes_df.etl_extracted_at) & 
+        (transaction_df.created_at <= lit(F.date_add(profile_changes_df.etl_extracted_at, 30)))
+    ). \
+    groupBy("profile_id"). \
+    agg(F.count(lit(1)).alias("transactions_in_30_days")). \
+    filter(col("transactions_in_30_days") >= 30). \
+    withColumn('created_at', current_timestamp()). \
+    withColumn('tm_rule_id', lit(15)). \
+    withColumn('metadata', to_json(struct("transactions_in_30_days"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
 rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7, tm_rule8, tm_rule9, 
-            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14]
+            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14, tm_rule15]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
@@ -324,7 +340,7 @@ tm_rules = spark.sql("""
     from tm_rules_base a 
     left join transaction_monitoring_df b on a.tm_rule_id = b.tm_rule_id and a.profile_id = b.profile_id and b.tm_rule_id = 1 and b.created_at >= now() - interval 1 day
     left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id in (2, 4, 13)
-    left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id = 3 and d.created_at >= now() - interval 30 day
+    left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id in (3, 15) and d.created_at >= now() - interval 30 day
     where b.tm_rule_id is null
     and c.tm_rule_id is null
     and d.tm_rule_id is null
