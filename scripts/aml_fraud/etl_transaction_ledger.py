@@ -100,6 +100,7 @@ cards_users_df = cards_users.toDF()
 profile_changes_df = profile_changes.toDF()
 
 # Create temp views for spark sql
+invoice_df.createOrReplaceTempView("invoice_df ")
 transaction_df.createOrReplaceTempView("transaction_df")
 withdrawal_df.createOrReplaceTempView("withdrawal_df ")
 
@@ -365,13 +366,57 @@ tm_rule18 = transaction_df. \
     withColumn('metadata', to_json(struct("count_transactions"))). \
     select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
+# Anomalous increase in overall transaction amount
+tm_rule19 = spark.sql("""
+    select
+    date_trunc('month', created_at) as month,
+    user_id as profile_id,
+    sum(abs(amount) / get_json_object(rates, concat('$.rates.', currency))) as total_amount_usd
+    from invoice_df
+    where status='paid'
+    and contract_id > 0
+    and root_invoice_id is null
+    and user_id > 0
+    group by 1,2
+    order by 1 desc, 2
+    """). \
+    withColumn('total_amount_usd_last', coalesce(F.lag(col("total_amount_usd")).over(Window().partitionBy("profile_id").orderBy("month")), lit(0))). \
+    withColumn('amount_usd_change', col("total_amount_usd") - col("total_amount_usd_last")). \
+    filter(col("month") == F.trunc(current_timestamp(), "month")). \
+    filter(col("amount_usd_change") >= F.greatest(lit(250000), col("total_amount_usd_last") * 1.5)). \
+    withColumn('created_at', current_timestamp()). \
+    withColumn('tm_rule_id', lit(19)). \
+    withColumn('metadata', to_json(struct("amount_usd_change"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+
+# Anomalous increase in overall transaction volume
+tm_rule20 = invoice_df. \
+    withColumn('month', F.trunc(col("created_at"), 'month')). \
+    withColumnRenamed("user_id", "profile_id"). \
+    filter(
+        (col("contract_id") > 0) & 
+        (col("status") == 'paid') & 
+        (col("root_invoice_id").isNotNull()) & 
+        (col("profile_id") > 0)
+    ). \
+    groupBy("month", "profile_id"). \
+    agg(F.count(lit(1)).alias("transaction_volume")). \
+    withColumn('transaction_volume_last', coalesce(F.lag(col("transaction_volume")).over(Window().partitionBy("profile_id").orderBy("month")), lit(0))). \
+    withColumn('transaction_volume_change', col("transaction_volume") - col("transaction_volume_last")). \
+    filter(col("month") == F.trunc(current_timestamp(), "month")). \
+    filter(col("transaction_volume_change") >= F.greatest(lit(25), col("transaction_volume_last") * 1.5)). \
+    withColumn('created_at', current_timestamp()). \
+    withColumn('tm_rule_id', lit(20)). \
+    withColumn('metadata', to_json(struct("transaction_volume_change"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
 rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7, tm_rule8, tm_rule9, 
-            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14, tm_rule15, tm_rule16, tm_rule17, tm_rule18]
+            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14, tm_rule15, tm_rule16, tm_rule17, tm_rule18, tm_rule19, tm_rule20]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
@@ -385,7 +430,7 @@ tm_rules = spark.sql("""
     from tm_rules_base a 
     left join transaction_monitoring_df b on a.tm_rule_id = b.tm_rule_id and a.profile_id = b.profile_id and b.tm_rule_id = 1 and b.created_at >= now() - interval 1 day
     left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id in (2, 4, 13, 17)
-    left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id in (3, 15, 16) and d.created_at >= now() - interval 30 day
+    left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id in (3, 15, 16, 19, 20) and d.created_at >= now() - interval 30 day
     left join transaction_monitoring_df e on a.tm_rule_id = e.tm_rule_id and a.profile_id = e.profile_id and e.tm_rule_id = 18 and e.created_at >= now() - interval 7 day
     where b.tm_rule_id is null
     and c.tm_rule_id is null
