@@ -58,6 +58,8 @@ payment_method_changes = glueContext.create_dynamic_frame.from_catalog(database=
                                                                 table_name="stitch_aml_payment_method_changes")
 contract = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="gluestitch_rds_contract")
+invoice = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="gluestitch_rds_invoice")
 profile = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="gluestitch_rds_profile")
 transaction = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
@@ -87,6 +89,7 @@ payment_methods_df = payment_methods.toDF()
 payment_method_changes_df = payment_method_changes.toDF()
 contract_df = contract.toDF()
 profile_df = profile.toDF()
+invoice_df = invoice.toDF()
 transaction_df = transaction.toDF()
 withdrawal_df = withdrawal.toDF()
 countries_df = countries.toDF()
@@ -350,13 +353,25 @@ tm_rule17 = payments_method_withdrawal_df. \
     withColumn('metadata', to_json(struct("count_payment_methods"))). \
     select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
+# High number of transactions in a short amount of time
+tm_rule18 = transaction_df. \
+    filter(col("created_at") > lit(date_sub(current_timestamp(), 7))). \
+    withColumnRenamed("user_id", "profile_id"). \
+    groupBy("profile_id"). \
+    agg(F.count(lit(1)).alias("count_transactions")). \
+    where(col('count_transactions') >= 30). \
+    withColumn('created_at', current_timestamp()). \
+    withColumn('tm_rule_id', lit(18)). \
+    withColumn('metadata', to_json(struct("count_transactions"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
 rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7, tm_rule8, tm_rule9, 
-            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14, tm_rule15, tm_rule16, tm_rule17]
+            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14, tm_rule15, tm_rule16, tm_rule17, tm_rule18]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
@@ -371,9 +386,11 @@ tm_rules = spark.sql("""
     left join transaction_monitoring_df b on a.tm_rule_id = b.tm_rule_id and a.profile_id = b.profile_id and b.tm_rule_id = 1 and b.created_at >= now() - interval 1 day
     left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id in (2, 4, 13, 17)
     left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id in (3, 15, 16) and d.created_at >= now() - interval 30 day
+    left join transaction_monitoring_df e on a.tm_rule_id = e.tm_rule_id and a.profile_id = e.profile_id and e.tm_rule_id = 18 and e.created_at >= now() - interval 7 day
     where b.tm_rule_id is null
     and c.tm_rule_id is null
     and d.tm_rule_id is null
+    and e.tm_rule_id is null
 """
 )
 
