@@ -70,6 +70,8 @@ payments = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="stitch_rds_payments_payments_payment")
 payments_cards = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="stitch_rds_payments_payments_creditcard")
+payments_method_withdrawal = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
+                                                                table_name="stitch_rds_payments_payments_method")
 cards_users = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
                                                                 table_name="stitch_cards_rds_users")
 profile_changes = glueContext.create_dynamic_frame.from_catalog(database="db-stitch",
@@ -90,6 +92,7 @@ withdrawal_df = withdrawal.toDF()
 countries_df = countries.toDF()
 payments_df = payments.toDF()
 payments_cards_df = payments_cards.toDF()
+payments_method_withdrawal_df = payments_method_withdrawal.toDF()
 cards_users_df = cards_users.toDF()
 profile_changes_df = profile_changes.toDF()
 
@@ -320,13 +323,40 @@ tm_rule15 = profile_changes_df. \
     withColumn('metadata', to_json(struct("transactions_in_30_days"))). \
     select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
+# 5 unique withdrawal methods in 1 month (30 days)
+tm_rule16 = payments_method_withdrawal_df. \
+    filter(col("stage")=='PROD'). \
+    withColumn("profile_id", col("client_ref").cast(IntegerType())). \
+    filter(col("updated_at") > lit(date_sub(current_timestamp(), 30))). \
+    filter(col("profile_id").isNotNull()). \
+    groupBy("profile_id"). \
+    agg(countDistinct("id").alias("count_payment_methods")). \
+    where(col('count_payment_methods') >= 5). \
+    withColumn('created_at', current_timestamp()). \
+    withColumn('tm_rule_id', lit(16)). \
+    withColumn('metadata', to_json(struct("count_payment_methods"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+
+# 10 unique withdrawal methods all time
+tm_rule17 = payments_method_withdrawal_df. \
+    filter(col("stage")=='PROD'). \
+    withColumn("profile_id", col("client_ref").cast(IntegerType())). \
+    filter(col("profile_id").isNotNull()). \
+    groupBy("profile_id"). \
+    agg(countDistinct("id").alias("count_payment_methods")). \
+    where(col('count_payment_methods') >= 10). \
+    withColumn('created_at', current_timestamp()). \
+    withColumn('tm_rule_id', lit(17)). \
+    withColumn('metadata', to_json(struct("count_payment_methods"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
 rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7, tm_rule8, tm_rule9, 
-            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14, tm_rule15]
+            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14, tm_rule15, tm_rule16, tm_rule17]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
@@ -339,8 +369,8 @@ tm_rules = spark.sql("""
     a.*
     from tm_rules_base a 
     left join transaction_monitoring_df b on a.tm_rule_id = b.tm_rule_id and a.profile_id = b.profile_id and b.tm_rule_id = 1 and b.created_at >= now() - interval 1 day
-    left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id in (2, 4, 13)
-    left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id in (3, 15) and d.created_at >= now() - interval 30 day
+    left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id in (2, 4, 13, 17)
+    left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id in (3, 15, 16) and d.created_at >= now() - interval 30 day
     where b.tm_rule_id is null
     and c.tm_rule_id is null
     and d.tm_rule_id is null
