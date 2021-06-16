@@ -410,13 +410,37 @@ tm_rule20 = invoice_df. \
     withColumn('metadata', to_json(struct("transaction_volume_change"))). \
     select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
+# High payment, low contractor diversity
+tm_rule21 = spark.sql("""
+    select
+    date_trunc('month', created_at) as month,
+    user_id as profile_id,
+    sum(abs(amount) / get_json_object(rates, concat('$.rates.', currency))) as total_amount_usd,
+    count(distinct contract_id) as contracts
+    from invoice_df
+    where status='paid'
+    and contract_id > 0
+    and root_invoice_id is not null
+    and user_id > 0
+    group by 1,2
+    order by 1 desc, 2
+    """). \
+    withColumn('amount_per_contract', col("total_amount_usd") / col("contracts")). \
+    filter(col("month") == F.trunc(current_timestamp(), "month")). \
+    filter(col("amount_per_contract") >= lit(30000)). \
+    withColumn('created_at', current_timestamp()). \
+    withColumn('tm_rule_id', lit(21)). \
+    withColumn('metadata', to_json(struct("total_amount_usd", "contracts", "amount_per_contract"))). \
+    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
 
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
 rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7, tm_rule8, tm_rule9, 
-            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14, tm_rule15, tm_rule16, tm_rule17, tm_rule18, tm_rule19, tm_rule20]
+            tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14, tm_rule15, tm_rule16, tm_rule17, tm_rule18, tm_rule19, tm_rule20,
+            tm_rule21]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered
@@ -430,7 +454,7 @@ tm_rules = spark.sql("""
     from tm_rules_base a 
     left join transaction_monitoring_df b on a.tm_rule_id = b.tm_rule_id and a.profile_id = b.profile_id and b.tm_rule_id = 1 and b.created_at >= now() - interval 1 day
     left join transaction_monitoring_df c on a.tm_rule_id = c.tm_rule_id and a.profile_id = c.profile_id and c.tm_rule_id in (2, 4, 13, 17)
-    left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id in (3, 15, 16, 19, 20) and d.created_at >= now() - interval 30 day
+    left join transaction_monitoring_df d on a.tm_rule_id = d.tm_rule_id and a.profile_id = d.profile_id and d.tm_rule_id in (3, 15, 16, 19, 20, 21) and d.created_at >= now() - interval 30 day
     left join transaction_monitoring_df e on a.tm_rule_id = e.tm_rule_id and a.profile_id = e.profile_id and e.tm_rule_id = 18 and e.created_at >= now() - interval 7 day
     where b.tm_rule_id is null
     and c.tm_rule_id is null
