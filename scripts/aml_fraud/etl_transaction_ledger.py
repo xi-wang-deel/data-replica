@@ -356,7 +356,10 @@ tm_rule17 = payments_method_withdrawal_df. \
 
 # High number of transactions in a short amount of time
 tm_rule18 = transaction_df. \
-    filter(col("created_at") > lit(date_sub(current_timestamp(), 7))). \
+    filter(
+        (col("created_at") > lit(date_sub(current_timestamp(), 7))) &
+        (col("user_id") > 0)
+    ). \
     withColumnRenamed("user_id", "profile_id"). \
     groupBy("profile_id"). \
     agg(F.count(lit(1)).alias("count_transactions")). \
