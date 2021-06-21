@@ -63,6 +63,14 @@ channel_col = when(col("s.utm_source").like("%google%") & (col("s.utm_medium") =
      & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm")), "linkedin_paid_ads")\
 .when(col("s.utm_source").like("%bing%")\
        & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm")), "bing_paid_ads")\
+.when(col("s.utm_source").like("%reddit%")\
+       & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm")), "reddit_paid_ads")\
+.when(col("s.utm_source").like("%quora%")\
+       & ((col("s.utm_medium") == "cpc") | (col("s.utm_medium") == "cpm") | (col("s.utm_medium") == "article")), "quora_paid_ads")\
+.when(col("s.utm_source").like("%trustpilot%") & (col("s.utm_medium") == "company_profile"), "trustpilot")\
+.when(col("s.utm_source").like("%capterra%") & (col("s.utm_medium") == "company_profile"), "capterra")\
+.when(col("s.utm_source").like("%g2%") & (col("s.utm_medium") == "company_profile"), "g2")\
+.when(col("s.utm_source").like("%geekonomy%") & (col("s.utm_medium") == "podcast"), "geekonomy")\
 .when(((~col("s.utm_source").like("%google%"))\
       & (~col("s.utm_source").like("%facebook%"))\
       & (col("s.utm_source") != "fb")\
@@ -77,7 +85,16 @@ channel_col = when(col("s.utm_source").like("%google%") & (col("s.utm_medium") =
 .when(col("s.landing_page_query").like("%gclid%") | col("s.referrer").like("%gclid%"), "google_paid_ads")\
 .when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%facebook%")\
       & (col("s.referrer").like("%utm_medium=cpc%") | col("s.referrer").like("%utm_medium=cpm%")), "facebook_paid_ads")\
-.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%utm_source=linkedin&utm_medium=cpm%"), "linkedin_paid_ads")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%linkedin%")\
+      & (col("s.referrer").like("%utm_medium=cpc%") | col("s.referrer").like("%utm_medium=cpm%")), "linkedin_paid_ads")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%quora%")\
+      & (col("s.referrer").like("%utm_medium=cpc%") | col("s.referrer").like("%utm_medium=cpm%") | col("s.referrer").like("%utm_medium=article%")), "quora_paid_ads")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%reddit%")\
+      & (col("s.referrer").like("%utm_medium=cpc%") | col("s.referrer").like("%utm_medium=cpm%")), "reddit_paid_ads")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%trustpilot%") & col("s.referrer").like("%utm_medium=company_profile%"), "trustpilot")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%capterra%") & col("s.referrer").like("%utm_medium=company_profile%"), "capterra")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%g2%") & col("s.referrer").like("%utm_medium=company_profile%"), "g2")\
+.when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%geekonomy%") & col("s.referrer").like("%utm_medium=podcast%"), "geekonomy")\
 .when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%utm_source=sendgrid.com&utm_medium=email%"), "email")\
 .when(col("s.referrer").like("%letsdeel%") & col("s.referrer").like("%utm_source=bing&utm_medium=cpc%"), "bing_paid_ads")\
 .when(col("s.landing_page").like("%letsdeel.com/partner%"), "partnerships")\
