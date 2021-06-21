@@ -306,7 +306,7 @@ tm_rule13 = profile_df.\
 tm_rule14 = profile_changes_df. \
     filter(col("etl_extracted_at") >  # all new events since last load
         transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
-    withColumnRenamed("updated_at", "created_at"). \
+    withColumnRenamed("etl_extracted_at", "created_at"). \
     withColumn('tm_rule_id', lit(14)). \
     withColumn('metadata', to_json(struct("changed_columns"))). \
     select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
