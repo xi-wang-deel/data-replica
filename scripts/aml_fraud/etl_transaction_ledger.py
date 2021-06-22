@@ -436,6 +436,38 @@ tm_rule21 = spark.sql("""
     withColumn('metadata', to_json(struct("total_amount_usd", "contracts", "amount_per_contract"))). \
     select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
+# Client has new contractor from high risk country
+tm_rule22 = contract_df. \
+    join(profile_df, contract_df.contractor_id == profile_df.id, how='inner'). \
+    join(countries_df, profile_df.country == col("alpha_2"), how='inner'). \
+    filter(col("rating") == 'High'). \
+    withColumn("row_number", (row_number().over(Window().partitionBy('client_id', profile_df.id).orderBy(contract_df.created_at))).cast("int")). \
+    where(col('row_number') == 1). \
+    filter(col('client_id').isNotNull()). \
+    filter(contract_df.created_at >  # all new events since last load (row_number=1)
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
+    withColumn('tm_rule_id', lit(22)). \
+    withColumn('metadata', to_json(struct(profile_df.country.alias("country"), "rating"))). \
+    select([contract_df.created_at, 'tm_rule_id', col('client_id').alias("profile_id"), 'metadata'])
+
+# Client has contractor payout to a new high risk country
+tm_rule23 = payments_df. \
+    join(transaction_df, payments_df.client_ref.cast(IntegerType()) == transaction_df.id, how='left'). \
+    join(profile_df, transaction_df.user_id == profile_df.id, how='inner'). \
+    join(contract_df, contract_df.contractor_id == profile_df.id, how='inner'). \
+    withColumnRenamed("client_id", "profile_id"). \
+    withColumn('payout_country', get_json_object(payments_df.data, '$.address.country')). \
+    join(countries_df, col('payout_country')==col("alpha_2"), how='left'). \
+    filter(col("rating") == 'High'). \
+    withColumn("row_number", (row_number().over(Window().partitionBy('profile_id', 'payout_country').orderBy(payments_df.created_at))).cast("int")). \
+    where(col('row_number') == 1). \
+    filter(col("profile_id").isNotNull()). \
+    filter(payments_df.created_at >  # all new events since last load (row_number=1)
+        transaction_monitoring_df.select(max(col('etl_extracted_at')).alias('max_etl_extracted_at')).first().max_etl_extracted_at). \
+    withColumn('tm_rule_id', lit(23)). \
+    withColumn('metadata', to_json(struct("payout_country", "rating"))). \
+    select([payments_df.created_at, 'tm_rule_id', 'profile_id', 'metadata'])
+
 ###########################
 ### COMBINE BASE TABLES ###
 ###########################
@@ -443,7 +475,7 @@ tm_rule21 = spark.sql("""
 max_id = transaction_monitoring_df.select(max(col('id')).alias('max_id')).first().max_id
 rule_dfs = [tm_rule1, tm_rule2, tm_rule3, tm_rule4, tm_rule5, tm_rule6, tm_rule7, tm_rule8, tm_rule9, 
             tm_rule10, tm_rule11, tm_rule12, tm_rule13, tm_rule14, tm_rule15, tm_rule16, tm_rule17, tm_rule18, tm_rule19, tm_rule20,
-            tm_rule21]
+            tm_rule21, tm_rule22, tm_rule23]
 tm_rules_base = reduce(DataFrame.unionAll, rule_dfs)
 
 # Don't retrigger rule if already triggered

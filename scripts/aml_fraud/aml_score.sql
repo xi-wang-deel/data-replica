@@ -10,8 +10,8 @@ sum(
         when tm_rule_id = 3 then 1 
         when tm_rule_id = 4 then 2
         when tm_rule_id = 5 then 1
-        when tm_rule_id = 6 then 2
-        when tm_rule_id = 7 then 2
+        when tm_rule_id = 6 then 1
+        when tm_rule_id = 7 then 1
         when tm_rule_id = 8 then 2
         when tm_rule_id = 9 then 2 
         when tm_rule_id = 10 then 2 
