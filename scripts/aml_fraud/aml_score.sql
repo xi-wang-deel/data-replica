@@ -26,10 +26,13 @@ sum(
         when tm_rule_id = 19 then 4 
         when tm_rule_id = 20 then 4 
         when tm_rule_id = 21 then 4
+        when tm_rule_id = 22 then 0.1
+        when tm_rule_id = 23 then 1
         else 0 end
 ) as aml_score,
 count(*) as triggers,
-array_agg(tm_rule_id) as tm_rules_triggered
+array_agg(distinct tm_rule_id) as tm_rules_triggered,
+array_agg(tm_rule_id) as tm_rules_history
 from aml.transaction_monitoring a 
 left join rds.profile p on a.profile_id = p.id
 group by 1,2,3,4,5
