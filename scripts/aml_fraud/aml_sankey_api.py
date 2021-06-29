@@ -5,6 +5,7 @@ import yaml
 import numpy as np
 import pandas as pd
 import json
+import sys
 
 from sshtunnel import SSHTunnelForwarder #Run pip install sshtunnel
 from sqlalchemy.orm import sessionmaker #Run pip install sqlalchemy
@@ -41,11 +42,11 @@ def api_id():
 
     results = {
         'client': client_id,
-        'label': nodes_df['label'],
-        'customdata': nodes_df['custom_data'],
-        'source': labels_df['source'],
-        'target': labels_df['target'],
-        'value': labels_df['value'],
+        'label': nodes_df['label'].tolist(),
+        'customdata': nodes_df['custom_data'].tolist(),
+        'source': labels_df['source'].tolist(),
+        'target': labels_df['target'].tolist(),
+        'value': labels_df['value'].tolist(),
     }
 
     # Use the jsonify function from Flask to convert Python dictionary to the JSON format.
