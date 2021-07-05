@@ -19,9 +19,6 @@ steps:
       from_secret: aws_secret_access_key
     source: scripts/**/*
     target: /etl/scripts
-    exclude:
-      - *.sql
-      - *.ipynb
 
 ---
 kind: secret
