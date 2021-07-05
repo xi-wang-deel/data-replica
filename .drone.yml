@@ -1,0 +1,33 @@
+kind: pipeline
+name: default
+
+trigger:
+  branch:
+    - master
+  event:
+    - push
+
+steps:
+- name: upload
+  image: plugins/s3
+  settings:
+    bucket: deel-data
+    region: eu-west-1
+    access_key:
+      from_secret: aws_access_key_id
+    secret_key:
+      from_secret: aws_secret_access_key
+    source: scripts
+    target: /etl/scripts
+---
+kind: secret
+name: aws_access_key_id
+get:
+  path: drone
+  name: aws-access-key-id
+---
+kind: secret
+name: aws_secret_access_key
+get:
+  path: drone
+  name: aws-secret-access-key
