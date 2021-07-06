@@ -8,17 +8,18 @@ trigger:
     - push
 
 steps:
-- name: upload
-  image: plugins/s3
+- name: sync
+  image: plugins/s3-sync:1
   settings:
     bucket: deel-data
     region: eu-west-1
+    bucket: deel-data.s3-website-eu-west-1.amazonaws.com
     access_key:
       from_secret: aws_access_key_id
     secret_key:
       from_secret: aws_secret_access_key
-    source: scripts/**/*
-    target: /etl/scripts
+    source: scripts
+    target: /etl
 
 ---
 kind: secret
