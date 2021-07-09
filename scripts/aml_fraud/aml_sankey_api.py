@@ -83,7 +83,8 @@ def query_database(client_id):
             select 
             a.*,
             b.withdrawal_methods,
-            b.withdrawal_countries
+            b.withdrawal_countries,
+            b.payout_countries
             from (
                 select 
                 i.user_id as client_id,
@@ -180,7 +181,7 @@ def transform_to_sankey(df, countries_df):
     rating_mapping_dict = dict(zip(countries_df['alpha_2'], countries_df['rating']))
     country_name_mapping_dict = dict(zip(countries_df['alpha_2'], countries_df['name']))
 
-    # Create new columns
+    # Create new columns, ignore payout_countries as withdrawal_countries = payout_countries in all cases
     countries_df['rating'] = countries_df['alpha_2'].apply(lambda x: rating_mapping_dict[x] if x in rating_mapping_dict else 'Low')    
     df['withdrawal_countries'] = df['withdrawal_countries'].apply(lambda x: x if isinstance(x, list) else ['N/A'])
     df['withdrawal_ratings'] = df['withdrawal_countries'].apply(lambda x: [(rating_mapping_dict[i] if i in rating_mapping_dict else 'N/A') for i in x])
