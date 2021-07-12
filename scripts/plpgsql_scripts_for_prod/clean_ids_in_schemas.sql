@@ -3,9 +3,10 @@ declare
     del_record record;
     del_statement text;
 begin
-    for del_record in (select schemaname, tablename from pg_tables where schemaname in ('schema1', 'schema2'))
+    for del_record in (select schemaname, tablename from pg_tables where schemaname in ('schema1', 'schema2', 'schema3'))
     loop
-        del_statement = 'delete from '|| del_record.schemaname ||'.'|| del_record.tablename || ' where id > 0;';
+        del_statement = 'delete from "'|| del_record.schemaname ||'"."'|| del_record.tablename ||'" where id > 0;';
+        raise notice 'Executing: %', del_statement;
         execute del_statement;
     end loop;
 exception
