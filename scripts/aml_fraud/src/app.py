@@ -6,7 +6,7 @@ import os
 import numpy as np
 import pandas as pd
 import json
-import pymysql
+import psycopg2
 
 ###############
 #-----API-----#
@@ -76,7 +76,8 @@ def query_database(client_id):
     :return: client dataframe, countries dataframe
     """
 
-    myConnection = pymysql.connect(host=os.environ['HOSTNAME'], user=os.environ['USERNAME'], passwd=os.environ['PASSWORD'], db=os.environ['DATABASE'])
+    myConnection = psycopg2.connect(host=os.environ['HOSTNAME'], user=os.environ['USERNAME'], password=os.environ['PASSWORD'], database=os.environ['DATABASE'], port=5432)
+    
     with myConnection.cursor() as session:
         
         aml_data = session.execute(f"""
