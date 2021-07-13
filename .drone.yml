@@ -19,7 +19,7 @@ steps:
     secret_key:
       from_secret: aws_secret_access_key
     source: scripts_etl_glue
-    target: /etl
+    target: /etl/scripts
     exclude:
       - "*.sql"
       - "*.ipynb"
