@@ -3,7 +3,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# C extensions
+# C extension
 *.so
 
 # Distribution / packaging
@@ -136,3 +136,10 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+
+# Mac files
+.DS_Store
+
+# Data files
+scripts/salary_data/enhancement/datasets/*
+scripts/salary_data/migrations/*.csv
