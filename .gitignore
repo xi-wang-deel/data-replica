@@ -141,4 +141,4 @@ cython_debug/
 .DS_Store
 
 # Data files
-salary_data/enhancement/datasets/*
+scripts/salary_data/enhancement/datasets/*
