@@ -17,7 +17,7 @@ base_salesforce as (
            "Name" as sf_name,
            "LeadSource" as sf_lead_source,
            "CreatedDate" as sf_lead_created_date,
-           rank() over (partition by "Email" order by "CreatedDate" desc) as sf_lead_created_date_rank,
+           row_number() over (partition by "Email" order by "CreatedDate" desc) as sf_lead_created_date_rank,
            "First_Demo_Date__c" as sf_first_demo_date,
            "No_Show_Date__c" as sf_no_show_date,
            "IsConverted" as sf_is_converted,
@@ -52,46 +52,48 @@ group by 1
 ),
 
 ------------------------------------------------------------------------------------
-heap_users_who_submitted AS(
-SELECT
-    user_id,
-    work_email,
-    time_of_submission
-FROM(
-    -- deduplicating to have only one submission per user_id, the oldest one
-    SELECT
-    *,
-    row_number() over (PARTITION BY user_id ORDER BY time_of_submission ASC) as submission_per_user
-    FROM
-    (
-        SELECT user_id,
-        time as time_of_submission,
-        work_email
-        from "heap"."website_submit_book_a_demo"
-        UNION ALL
-        SELECT user_id,
-        time as time_of_submission,
-        coalesce(work_mail,work_mail_2,work_mail_3)
-        from "heap"."website_submit_book_a_demo_v2"
-        UNION ALL
-        SELECT user_id,
-        time as time_of_submission,
-        work_email
-        from "heap"."website_click_demo_request_continue_1"
-        UNION ALL
-        SELECT
-        user_id,
-        time as time_of_submission,
-        work_email
-        from "heap"."submit_request_a_demo"
-        UNION ALL
-        SELECT
-        user_id,
-        time as time_of_submission,
-        work_emailx
-        from "heap"."website_submit_book_a_demo_get_domain"
-    )two_events ) deduplicated
-WHERE submission_per_user = 1),
+heap_users_who_submitted AS (
+    SELECT user_id,
+           lower(trim(work_email)) AS work_email,
+           time_of_submission
+    FROM (
+             SELECT user_id,
+                    work_email,
+                    time_of_submission,
+                    row_number() over (PARTITION BY lower(trim(work_email)) ORDER BY time_of_submission ASC) as submission_per_user
+             FROM (
+                      -- deduplicating to have only one submission per user_id, the oldest one
+                      SELECT *,
+                             row_number() over (PARTITION BY user_id ORDER BY time_of_submission ASC) as submission_per_user
+                      FROM (
+                               SELECT user_id,
+                                      time as time_of_submission,
+                                      work_email
+                               from "heap"."website_submit_book_a_demo"
+                               UNION ALL
+                               SELECT user_id,
+                                      time as time_of_submission,
+                                      coalesce(work_mail, work_mail_2, work_mail_3)
+                               from "heap"."website_submit_book_a_demo_v2"
+                               UNION ALL
+                               SELECT user_id,
+                                      time as time_of_submission,
+                                      work_email
+                               from "heap"."website_click_demo_request_continue_1"
+                               UNION ALL
+                               SELECT user_id,
+                                      time as time_of_submission,
+                                      work_email
+                               from "heap"."submit_request_a_demo"
+                               UNION ALL
+                               SELECT user_id,
+                                      time as time_of_submission,
+                                      work_emailx
+                               from "heap"."website_submit_book_a_demo_get_domain"
+                           ) two_events) deduplicated
+             WHERE submission_per_user = 1
+               AND work_email IS NOT NULL) dedups_2
+    WHERE submission_per_user = 1),
 
 channels_before_submission AS(
 SELECT
@@ -560,6 +562,3 @@ model_heap_and_ad_platforms AS(
 SELECT *
 FROM model_heap_and_ad_platforms
 ORDER BY 1 DESC,2,4 DESC
-
---testing git
--- stuffsdsd
