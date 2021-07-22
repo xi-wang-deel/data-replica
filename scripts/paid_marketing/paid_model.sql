@@ -1,5 +1,5 @@
 DROP TABLE stitch.analytics.base_paid_performance;
-CREATE TABLE stitch.analytics.base_paid_performance  AS;
+CREATE TABLE stitch.analytics.base_paid_performance  AS
 with base_days as (
     select generate_series('2019-10-01', now(), '1 day'::interval) as day
 ),
@@ -476,7 +476,7 @@ all_platform_data AS (
         conversions,
         amount_usd
     FROM facebook
-    WHERE day >= '2021-07-01'
+    WHERE day >= '2021-06-01'
     UNION ALL
     SELECT
         day,
@@ -488,7 +488,7 @@ all_platform_data AS (
         conversions,
         amount_usd
     FROM google
-    WHERE day >= '2021-07-01'
+    WHERE day >= '2021-06-01'
     UNION ALL
     SELECT
         day,
@@ -500,7 +500,7 @@ all_platform_data AS (
         conversions,
         amount_usd
     FROM linkedin
-    WHERE day >= '2021-07-01'
+    WHERE day >= '2021-06-01'
     ORDER BY 1 DESC, 4, 2
 ),
 ------------------------------------------------------------------------------------
@@ -517,7 +517,7 @@ final_heap_model AS(
         SUM(CASE WHEN category = 'attribution_sqo_aggregated' THEN occurences ELSE 0 END) AS attribution_sqo,
         SUM(CASE WHEN category = 'attribution_closed_aggregated' THEN occurences ELSE 0 END) AS attribution_closed
     FROM unioned
-    WHERE period >= '2021-07-01'
+    WHERE period >= '2021-06-01'
     AND channel IN ('linkedin_paid_ads','google_paid_ads','facebook_paid_ads')
     GROUP BY 1,2,3
     ORDER BY 1 DESC, 2,3
