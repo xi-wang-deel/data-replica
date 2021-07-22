@@ -1,6 +1,7 @@
 import flask
 from flask import request, jsonify
 from werkzeug.exceptions import HTTPException
+import logging
 
 import os
 import numpy as np
@@ -14,12 +15,14 @@ import psycopg2
 
 app = flask.Flask(__name__)
 app.config["DEBUG"] = True
-
+logger = logging.GetLogger(__name__)
 
 @app.route('/', methods=['GET'])
 def home():
+    logger.info('Hello World')
     return '''<h1>Deel Client Sankey API</h1>
-<p>An API for transforming client data into the necessary format for Plotly sankey diagrams for Deel admin. Used to investigate fund transfer layering.</p>'''
+    <p>An API for transforming client data into the necessary format for Plotly sankey diagrams for Deel admin. Used to investigate fund transfer layering.</p>
+    '''
 
 
 @app.route('/api/v1/', methods=['GET'])
@@ -27,28 +30,33 @@ def api_id():
     # Check if an ID was provided as part of the URL.
     # If ID is provided, assign it to a variable.
     # If no ID is provided, display an error in the browser.
-    if 'client_id' in request.args:
-        client_id = int(request.args['client_id'])
-    else:
-        return "Error: No client_id provided. Please specify an id."
+    try:
+        if 'client_id' in request.args:
+            client_id = int(request.args['client_id'])
+        else:
+            return "Error: No client_id provided. Please specify an id."
 
-    df, countries_df = query_database(client_id)
-    df = transform_to_sankey(df, countries_df)
+        df, countries_df = query_database(client_id)
+        df = transform_to_sankey(df, countries_df)
 
-    nodes_df = get_nodes_df(df)
-    labels_df = get_labels_df(df)
+        nodes_df = get_nodes_df(df)
+        labels_df = get_labels_df(df)
 
-    results = {
-        'client': client_id,
-        'label': nodes_df['label'].tolist(),
-        'customdata': nodes_df['custom_data'].tolist(),
-        'source': labels_df['source'].tolist(),
-        'target': labels_df['target'].tolist(),
-        'value': labels_df['value'].tolist(),
-    }
+        results = {
+            'client': client_id,
+            'label': nodes_df['label'].tolist(),
+            'customdata': nodes_df['custom_data'].tolist(),
+            'source': labels_df['source'].tolist(),
+            'target': labels_df['target'].tolist(),
+            'value': labels_df['value'].tolist(),
+        }
 
-    # Use the jsonify function from Flask to convert Python dictionary to the JSON format.
-    return jsonify(results)
+        # Use the jsonify function from Flask to convert Python dictionary to the JSON format.
+        return jsonify(results)
+
+    except Exception as e:
+        logger.exception(f"Failed sankey data preparation, exception was raised. request={request}, error={e}")
+        return f"Failed sankey data preparation. exception was raised. request={request}, e={e}"
 
 
 @app.errorhandler(HTTPException)

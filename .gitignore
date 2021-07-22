@@ -144,3 +144,4 @@ cython_debug/
 scripts/salary_data/enhancement/datasets/*
 scripts/salary_data/migrations/*.csv
 .idea/
+*.pkl
