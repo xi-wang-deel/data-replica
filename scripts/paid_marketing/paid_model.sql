@@ -532,16 +532,20 @@ model_heap_and_ad_platforms AS(
         COALESCE(a.channel,b.channel,final_heap_model.channel) AS channel,
         COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign,'campaign_not_available') AS campaign,
         CASE
+            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'google_paid_ads' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%brand%' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%search%' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) NOT ILIKE '%non%'
+            THEN 'search-brand'
+            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'google_paid_ads' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%search%'
+            THEN 'search-nonbrand'
             WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%prosp%'
             THEN 'prospecting'
             WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%retarget%'
                     OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%rtg%'
-                    OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%remarket%'
+                    OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%remarket%'
             THEN 'retargeting'
             WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%brand%'
             THEN 'branding'
             ELSE 'other'
-        END as campaign_type,
+        END as   campaign_type,
         COALESCE(a.clicks,b.clicks,0) AS clicks,
         COALESCE(a.impressions,b.impressions,0) AS impressions,
         COALESCE(a.conversions,b.conversions,0) AS conversions,
