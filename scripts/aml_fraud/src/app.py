@@ -1,13 +1,14 @@
 import flask
 from flask import request, jsonify
 from werkzeug.exceptions import HTTPException
-import logging
+from urllib.parse import urlparse
 
-import os
 import numpy as np
 import pandas as pd
 import json
 import psycopg2
+import logging
+from os import environ as env
 
 ###############
 #-----API-----#
@@ -15,7 +16,13 @@ import psycopg2
 
 app = flask.Flask(__name__)
 app.config["DEBUG"] = True
-logger = logging.GetLogger(__name__)
+logger = logging.getLogger(__name__)   
+
+
+# Environment variables
+env_vars = {
+    'stitch_db_url': env.get('STITCH_DATABASE_URL')
+}
 
 @app.route('/', methods=['GET'])
 def home():
@@ -30,13 +37,14 @@ def api_id():
     # Check if an ID was provided as part of the URL.
     # If ID is provided, assign it to a variable.
     # If no ID is provided, display an error in the browser.
+    # Good test id is ?client_id=34169
     try:
         if 'client_id' in request.args:
             client_id = int(request.args['client_id'])
         else:
             return "Error: No client_id provided. Please specify an id."
 
-        df, countries_df = query_database(client_id)
+        df, countries_df = query_database(client_id, env_vars['stitch_db_url'])
         df = transform_to_sankey(df, countries_df)
 
         nodes_df = get_nodes_df(df)
@@ -55,8 +63,8 @@ def api_id():
         return jsonify(results)
 
     except Exception as e:
-        logger.exception(f"Failed sankey data preparation, exception was raised. request={request}, error={e}")
-        return f"Failed sankey data preparation. exception was raised. request={request}, e={e}"
+        logger.exception(f"Failed sankey data preparation, exception was raised. request={request.args}, error={e}")
+        return f"Failed sankey data preparation. exception was raised. request={request.args}, error={e}"
 
 
 @app.errorhandler(HTTPException)
@@ -77,14 +85,15 @@ def handle_exception(e):
 #-----HELPER FUNCTIONS-----#
 ############################
 
-def query_database(client_id):
+def query_database(client_id, db_url):
     """
     Query the stitch database for client and country data.
     :param client_id: profile_id of client
     :return: client dataframe, countries dataframe
     """
 
-    myConnection = psycopg2.connect(host=os.environ['HOSTNAME'], user=os.environ['USERNAME'], password=os.environ['PASSWORD'], database=os.environ['DATABASE'], port=5432)
+    r = urlparse(db_url)
+    myConnection = psycopg2.connect(host=r.hostname, user=r.username, password=r.password, database=r.path[1:], port=r.port)
     
     with myConnection.cursor() as session:
         
