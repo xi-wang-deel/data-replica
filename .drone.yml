@@ -1,5 +1,6 @@
 kind: pipeline
-name: default
+type: kubernetes
+name: data-s3
 
 trigger:
   branch:
@@ -13,16 +14,15 @@ steps:
   settings:
     bucket: deel-data
     region: eu-west-1
-    bucket: deel-data.s3-website-eu-west-1.amazonaws.com
     access_key:
       from_secret: aws_access_key_id
     secret_key:
       from_secret: aws_secret_access_key
-    source: scripts
-    target: /etl
+    source: scripts_etl_glue
+    target: /etl/scripts
     exclude:
-      - *.sql
-      - *.ipynb
+      - "*.sql"
+      - "*.ipynb"
 
 ---
 kind: secret

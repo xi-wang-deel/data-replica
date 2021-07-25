@@ -1,12 +1,14 @@
 import flask
 from flask import request, jsonify
 from werkzeug.exceptions import HTTPException
+from urllib.parse import urlparse
 
-import os
 import numpy as np
 import pandas as pd
 import json
-import pymysql
+import psycopg2
+import logging
+from os import environ as env
 
 ###############
 #-----API-----#
@@ -14,12 +16,20 @@ import pymysql
 
 app = flask.Flask(__name__)
 app.config["DEBUG"] = True
+logger = logging.getLogger(__name__)   
 
+
+# Environment variables
+env_vars = {
+    'stitch_db_url': env.get('STITCH_DATABASE_URL')
+}
 
 @app.route('/', methods=['GET'])
 def home():
+    logger.info('Hello World')
     return '''<h1>Deel Client Sankey API</h1>
-<p>An API for transforming client data into the necessary format for Plotly sankey diagrams for Deel admin. Used to investigate fund transfer layering.</p>'''
+    <p>An API for transforming client data into the necessary format for Plotly sankey diagrams for Deel admin. Used to investigate fund transfer layering.</p>
+    '''
 
 
 @app.route('/api/v1/', methods=['GET'])
@@ -27,28 +37,34 @@ def api_id():
     # Check if an ID was provided as part of the URL.
     # If ID is provided, assign it to a variable.
     # If no ID is provided, display an error in the browser.
-    if 'client_id' in request.args:
-        client_id = int(request.args['client_id'])
-    else:
-        return "Error: No client_id provided. Please specify an id."
+    # Good test id is ?client_id=34169
+    try:
+        if 'client_id' in request.args:
+            client_id = int(request.args['client_id'])
+        else:
+            return "Error: No client_id provided. Please specify an id."
 
-    df, countries_df = query_database(client_id)
-    df = transform_to_sankey(df, countries_df)
+        df, countries_df = query_database(client_id, env_vars['stitch_db_url'])
+        df = transform_to_sankey(df, countries_df)
 
-    nodes_df = get_nodes_df(df)
-    labels_df = get_labels_df(df)
+        nodes_df = get_nodes_df(df)
+        labels_df = get_labels_df(df)
 
-    results = {
-        'client': client_id,
-        'label': nodes_df['label'].tolist(),
-        'customdata': nodes_df['custom_data'].tolist(),
-        'source': labels_df['source'].tolist(),
-        'target': labels_df['target'].tolist(),
-        'value': labels_df['value'].tolist(),
-    }
+        results = {
+            'client': client_id,
+            'label': nodes_df['label'].tolist(),
+            'customdata': nodes_df['custom_data'].tolist(),
+            'source': labels_df['source'].tolist(),
+            'target': labels_df['target'].tolist(),
+            'value': labels_df['value'].tolist(),
+        }
 
-    # Use the jsonify function from Flask to convert Python dictionary to the JSON format.
-    return jsonify(results)
+        # Use the jsonify function from Flask to convert Python dictionary to the JSON format.
+        return jsonify(results)
+
+    except Exception as e:
+        logger.exception(f"Failed sankey data preparation, exception was raised. request={request.args}, error={e}")
+        return f"Failed sankey data preparation. exception was raised. request={request.args}, error={e}"
 
 
 @app.errorhandler(HTTPException)
@@ -69,14 +85,16 @@ def handle_exception(e):
 #-----HELPER FUNCTIONS-----#
 ############################
 
-def query_database(client_id):
+def query_database(client_id, db_url):
     """
     Query the stitch database for client and country data.
     :param client_id: profile_id of client
     :return: client dataframe, countries dataframe
     """
 
-    myConnection = pymysql.connect(host=os.environ['HOSTNAME'], user=os.environ['USERNAME'], passwd=os.environ['PASSWORD'], db=os.environ['DATABASE'])
+    r = urlparse(db_url)
+    myConnection = psycopg2.connect(host=r.hostname, user=r.username, password=r.password, database=r.path[1:], port=r.port)
+    
     with myConnection.cursor() as session:
         
         aml_data = session.execute(f"""
