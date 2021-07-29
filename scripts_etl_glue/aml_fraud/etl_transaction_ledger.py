@@ -355,19 +355,19 @@ tm_rule17 = payments_method_withdrawal_df. \
     select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
 # High number of transactions in a short amount of time
-tm_rule18 = transaction_df. \
-    filter(
-        (col("created_at") > lit(date_sub(current_timestamp(), 7))) &
-        (col("user_id") > 0)
-    ). \
-    withColumnRenamed("user_id", "profile_id"). \
-    groupBy("profile_id"). \
-    agg(F.count(lit(1)).alias("count_transactions")). \
-    where(col('count_transactions') >= 30). \
-    withColumn('created_at', current_timestamp()). \
-    withColumn('tm_rule_id', lit(18)). \
-    withColumn('metadata', to_json(struct("count_transactions"))). \
-    select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
+# tm_rule18 = transaction_df. \
+#     filter(
+#         (col("created_at") > lit(date_sub(current_timestamp(), 7))) &
+#         (col("user_id") > 0)
+#     ). \
+#     withColumnRenamed("user_id", "profile_id"). \
+#     groupBy("profile_id"). \
+#     agg(F.count(lit(1)).alias("count_transactions")). \
+#     where(col('count_transactions') >= 30). \
+#     withColumn('created_at', current_timestamp()). \
+#     withColumn('tm_rule_id', lit(18)). \
+#     withColumn('metadata', to_json(struct("count_transactions"))). \
+#     select(['created_at', 'tm_rule_id', 'profile_id', 'metadata'])
 
 # Anomalous increase in overall transaction amount
 tm_rule19 = spark.sql("""
