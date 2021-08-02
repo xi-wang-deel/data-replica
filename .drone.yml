@@ -52,7 +52,7 @@ steps:
   image: kramos/alpine-zip 
   commands:
     - |
-      cd plugins
+      cd airflow/plugins
       chmod -R 755 .
       zip -r plugins.zip .
 
