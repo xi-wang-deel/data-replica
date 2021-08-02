@@ -8,7 +8,7 @@ default_args = {
 def run_dbt(task_id, command):
     return BashOperator(
         task_id=task_id,
-        bash_command= "pip list",
+        bash_command= "echo $PATH",
         do_xcom_push=False
     )
 
