@@ -24,6 +24,42 @@ steps:
       - "*.sql"
       - "*.ipynb"
 
+- name: sync dags
+  image: plugins/s3-sync:1
+  settings:
+    bucket: deel-data
+    region: eu-west-1
+    access_key:
+      from_secret: aws_access_key_id
+    secret_key:
+      from_secret: aws_secret_access_key
+    source: airflow/dags
+    target: airflow/dags
+
+- name: sync requirements.txt
+  image: plugins/s3-sync:1
+  settings:
+    bucket: deel-data
+    region: eu-west-1
+    access_key:
+      from_secret: aws_access_key_id
+    secret_key:
+      from_secret: aws_secret_access_key
+    source: airflow/requirements.txt
+    target: airflow/requirements.txt
+
+- name: sync plugins.zip
+  image: plugins/s3-sync:1
+  settings:
+    bucket: deel-data
+    region: eu-west-1
+    access_key:
+      from_secret: aws_access_key_id
+    secret_key:
+      from_secret: aws_secret_access_key
+    source: airflow/plugins.zip
+    target: airflow/plugins.zip
+
 ---
 kind: secret
 name: aws_access_key_id
