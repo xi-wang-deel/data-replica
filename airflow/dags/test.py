@@ -8,10 +8,10 @@ default_args = {
 def run_dbt(task_id, command):
     return BashOperator(
         task_id=task_id,
-        bash_command='cd /home/airflow/dbt; ' + command,
+        bash_command='cd /scripts; ' + command,
         do_xcom_push=False
     )
 with DAG('load_user',
     schedule_interval="@daily",
     default_args=default_args, catchup=False) as dag:
-    load_user = run_dbt('load_user', 'dbt run')
+    load_user = run_dbt('load_user', 'dbt debug')
