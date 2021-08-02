@@ -8,7 +8,7 @@ default_args = {
 def run_dbt(task_id, command):
     return BashOperator(
         task_id=task_id,
-        bash_command= "ls -la /usr/local/airflow/.local/lib/python3.7/site-packages/dbt",
+        bash_command= "pip3 list",
         do_xcom_push=False
     )
 
