@@ -48,6 +48,14 @@ steps:
     source: airflow/requirements.txt
     target: airflow/requirements.txt
 
+- name: zip plugins
+  image: kramos/alpine-zip 
+  commands:
+    - |
+      cd plugins
+      chmod -R 755 .
+      zip -r plugins.zip .
+
 - name: sync plugins.zip
   image: plugins/s3-sync:1
   settings:
@@ -57,7 +65,7 @@ steps:
       from_secret: aws_access_key_id
     secret_key:
       from_secret: aws_secret_access_key
-    source: airflow/plugins.zip
+    source: airflow/plugins/plugins.zip
     target: airflow/plugins.zip
 
 ---
