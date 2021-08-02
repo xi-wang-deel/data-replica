@@ -8,7 +8,7 @@ default_args = {
 def run_dbt(task_id, command):
     return BashOperator(
         task_id=task_id,
-        bash_command='cd /scripts; ' + command,
+        bash_command='cd /script; ' + command,
         do_xcom_push=False
     )
 with DAG('load_user',
