@@ -8,7 +8,7 @@ default_args = {
 def run_dbt(task_id, command):
     return BashOperator(
         task_id=task_id,
-        bash_command= "python -c 'from dbt.main import main; main()' run",
+        bash_command= "$PATH",
         do_xcom_push=False
     )
 
