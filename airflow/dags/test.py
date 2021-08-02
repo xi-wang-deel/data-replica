@@ -8,7 +8,7 @@ default_args = {
 def run_dbt(task_id, command):
     return BashOperator(
         task_id=task_id,
-        bash_command=command,
+        bash_command= "ls  -la /usr/local/airflow/plugins",
         do_xcom_push=False
     )
 with DAG('load_user',
