@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from airflow import DAG
 from airflow.utils.dates import days_ago
-from airflow_dbt_python.operators.dbt import (
+from airflow-dbt-python.operators.dbt import (
     DbtRunOperator,
     DbtSeedOperator,
     DbtTestoperator,
