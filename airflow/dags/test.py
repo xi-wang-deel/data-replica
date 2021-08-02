@@ -8,7 +8,7 @@ default_args = {
 def run_dbt(task_id, command):
     return BashOperator(
         task_id=task_id,
-        bash_command= "/usr/local/lib/python3.7/bin/dbt debug",
+        bash_command= "ls -la /usr/local/lib/python3.7",
         do_xcom_push=False
     )
 
