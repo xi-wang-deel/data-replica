@@ -1,0 +1,18 @@
+from airflow import DAG
+from airflow.operators.bash import BashOperator
+import datetime
+
+default_args = {
+    'start_date': datetime.datetime(2021,1,1)
+}
+def run_dbt(task_id, command):
+    return BashOperator(
+        task_id=task_id,
+        bash_command= command,
+        do_xcom_push=False
+    )
+
+with DAG('apt',
+    schedule_interval="@daily",
+    default_args=default_args, catchup=False) as dag:
+    apt = run_dbt('apt', 'yum upgrade &&  yum install git -y')
