@@ -4,7 +4,7 @@ from airflow import DAG
 from airflow.providers.postgres.operators.postgres import PostgresOperator
 
 
-sql_folder = "/usr/local/airflow/dag/sql"
+sql_folder = "/usr/local/airflow/dags/sql"
 sql_file = "table_test.sql"
 
 with DAG(

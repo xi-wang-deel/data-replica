@@ -15,4 +15,4 @@ def run_dbt(task_id, command):
 with DAG('check_dir',
     schedule_interval="@daily",
     default_args=default_args, catchup=False) as dag:
-    load_user_new = run_dbt('check_dir', 'ls -l /usr/local/airflow/dag/')
+    load_user_new = run_dbt('check_dir', 'ls -l /usr/local/airflow/dags/')
