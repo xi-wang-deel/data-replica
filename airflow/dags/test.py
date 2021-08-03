@@ -15,4 +15,4 @@ def run_dbt(task_id, command):
 with DAG('load_user',
     schedule_interval="@daily",
     default_args=default_args, catchup=False) as dag:
-    load_user = run_dbt('load_user', 'echo $PATH')
+    load_user = run_dbt('load_user', 'dbt debug')
