@@ -13,16 +13,16 @@ dag = DAG(
     # schedule_interval=timedelta(days=1),
 )
 
-mkdir_dbt = BashOperator(
-    task_id='Make_dbt_dir',
-    bash_command='mkdir -p /usr/local/airflow/dags/dbt',
-    dag=dag
-)
+# mkdir_dbt = BashOperator(
+#     task_id='Make_dbt_dir',
+#     bash_command='mkdir -p /usr/local/airflow/dags/dbt',
+#     dag=dag
+# )
 
 dbt_init = BashOperator(
     task_id='dbt_init',
     bash_command='cd /usr/local/airflow/dags/dbt && dbt init dbt_pipeline --adapter snowflake',
     dag=dag
 )
-
-mkdir_dbt >> dbt_init
+dbt_init
+# mkdir_dbt >> dbt_init
