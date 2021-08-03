@@ -48,6 +48,18 @@ steps:
     source: dbt
     target: airflow/dags/dbt
 
+- name: sync sql
+  image: plugins/s3-sync:1
+  settings:
+    bucket: deel-data
+    region: eu-west-1
+    access_key:
+      from_secret: aws_access_key_id
+    secret_key:
+      from_secret: aws_secret_access_key
+    source: sql
+    target: airflow/dags/sql
+
 - name: sync requirements.txt
   image: plugins/s3-sync:1
   settings:
