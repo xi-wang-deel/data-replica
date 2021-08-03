@@ -1,0 +1,1 @@
+create table deel.public.leo_test (id int);
