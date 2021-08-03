@@ -13,5 +13,5 @@ with DAG(
     create_pet_table = PostgresOperator(
         task_id="create_test_table",
         postgres_conn_id="postgres_core_dev",
-        sql="create table public.leo_test (id int);",
+        sql="create table deel.public.leo_test (id int);",
     )
