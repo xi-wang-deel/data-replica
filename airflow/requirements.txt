@@ -1,3 +1,2 @@
-airflow-dbt-python==0.5.2
 dbt-core==0.20.0
 DateTime==4.3
