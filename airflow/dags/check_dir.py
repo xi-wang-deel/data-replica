@@ -12,7 +12,7 @@ def run_dbt(task_id, command):
         do_xcom_push=False
     )
 
-with DAG('load_user_new',
+with DAG('check_dir',
     schedule_interval="@daily",
     default_args=default_args, catchup=False) as dag:
-    load_user_new = run_dbt('load_user_new', 'chmod 777 /usr/local/airflow/dags/dbt/logs/dbt.log && dbt debug --profiles-dir /usr/local/airflow/dags/dbt --project-dir /usr/local/airflow/dags/dbt')
+    load_user_new = run_dbt('check_dir', 'ls - l /usr/local/airflow/dag/')
