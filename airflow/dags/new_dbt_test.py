@@ -5,25 +5,14 @@ import datetime
 default_args = {
     'start_date': datetime.datetime(2021,1,1)
 }
+def run_dbt(task_id, command):
+    return BashOperator(
+        task_id=task_id,
+        bash_command= command,
+        do_xcom_push=False
+    )
 
-dag = DAG(
-    'dbt_config',
-    default_args=default_args,
+with DAG('load_user_new',
     schedule_interval="@daily",
-    catchup=False
-    # schedule_interval=timedelta(days=1),
-)
-
-# mkdir_dbt = BashOperator(
-#     task_id='Make_dbt_dir',
-#     bash_command='mkdir -p /usr/local/airflow/dags/dbt',
-#     dag=dag
-# )
-
-dbt_init = BashOperator(
-    task_id='dbt_init',
-    bash_command='cd /usr/local/airflow/dags/dbt && dbt init dbt_pipeline --adapter snowflake',
-    dag=dag
-)
-dbt_init
-# mkdir_dbt >> dbt_init
+    default_args=default_args, catchup=False) as dag:
+    load_user_new = run_dbt('load_user_new', 'chmod 777 /usr/local/airflow/dags/dbt/logs/dbt.log && dbt debug --profiles-dir /usr/local/airflow/dags/dbt --project-dir /usr/local/airflow/dags/dbt')
