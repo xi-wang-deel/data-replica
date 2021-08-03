@@ -9,7 +9,8 @@ default_args = {
 dag = DAG(
     'dbt_config',
     default_args=default_args,
-    description='An Airflow DAG to invoke simple dbt commands',
+    schedule_interval="@daily",
+    catchup=False
     # schedule_interval=timedelta(days=1),
 )
 
