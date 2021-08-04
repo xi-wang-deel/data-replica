@@ -1,0 +1,1 @@
+select FIRST_NAME, count(*) NAME_CNT from RAW.JAFFLE_SHOP.CUSTOMERS GROUP BY FIRST_NAME order by 2 desc
