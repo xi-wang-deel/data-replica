@@ -49,7 +49,7 @@ countries_df = glueContext.create_dynamic_frame_from_options(
     connection_type="s3",
     format="csv",
     connection_options={
-        "paths": ["s3://deel-data/etl/data_dumps/"]
+        "paths": ["s3://deel-data/etl/data_dumps/countries.csv"]
     },
     format_options={
         "withHeader": True,
