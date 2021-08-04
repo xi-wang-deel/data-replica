@@ -12,7 +12,7 @@ def run_dbt(task_id, command):
         do_xcom_push=False
     )
 
-with DAG('load_user',
+with DAG('dbt run',
     schedule_interval="@daily",
     default_args=default_args, catchup=False) as dag:
-    load_user = run_dbt('load_user', 'dbt run --profiles-dir /usr/local/airflow/dags/dbt --project-dir /usr/local/airflow/dags/dbt')
+    load_user = run_dbt('dbt run', 'dbt run --profiles-dir /usr/local/airflow/dags/dbt --project-dir /usr/local/airflow/dags/dbt')
