@@ -1,4 +1,4 @@
-/.user.yml
-/profiles.yml
-/logs/*
-/target/*
+.user.yml
+profiles.yml
+logs/*
+target/*

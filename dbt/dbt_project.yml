@@ -18,12 +18,12 @@ test-paths: ["tests"]
 data-paths: ["data"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
-log-path: "/tmp"
+log-path: "/tmp/dbt_logs"
 
-target-path: "/tmp" #"target"  # directory which will store compiled SQL files
+target-path: "/tmp/dbt_target" # "target"  # directory which will store compiled SQL files
 clean-targets:         # directories to be removed by `dbt clean`
-    - "target"
-    - "dbt_modules"
+    - "/tmp/dbt_target" # "target"
+    #- "dbt_modules"
 
 
 # Configuring models
