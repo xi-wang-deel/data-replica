@@ -6,6 +6,7 @@ import datetime
 DBT_HOME = Variable.get('dbt_home')
 DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
 
+
 default_args = {
     'owner':'Leo',
     'depends_on_past': False,
