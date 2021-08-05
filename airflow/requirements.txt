@@ -1,2 +1,4 @@
 dbt-core==0.20.0
 dbt-snowflake==0.20.0
+snowflake-sqlalchemy==1.2.5
+snowflake-connector-python==2.4.1
