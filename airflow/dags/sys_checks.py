@@ -22,7 +22,7 @@ check_dir = BashOperator(
 )
 
 check_pip = BashOperator(
-    task_id='check_dir',
+    task_id='check_pip',
     bash_command='pip3 list',
     do_xcom_push=False,
     dag=dag
