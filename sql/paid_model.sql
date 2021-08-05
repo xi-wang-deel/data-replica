@@ -513,7 +513,21 @@ final_heap_model AS(
         --DATE_TRUNC('week', period),
         period,
         channel,
-        campaign,
+        CASE
+            WHEN campaign = 'APAC-T1_Prosp_SC_GRP-FNC_Sml'
+                THEN 'APAC-T1_Prosp_SC_HR-GRP-FNC_Sml'
+             WHEN campaign = 'EMEA-T1_Prosp_SC_GRP-FNC_Lrg'
+                THEN 'EMEA-T1_Prosp_SC_HR-GRP-FNC_Lrg'
+             WHEN campaign = 'EMEA-T1_Prosp_SC_GRP-FNC_Med'
+                THEN 'EMEA-T1_Prosp_SC_HR-GRP-FNC_Med'
+            WHEN campaign = 'EMEA-T1_Prosp_SC_GRP-FNC_Mid'
+                THEN 'EMEA-T1_Prosp_SC_HR-GRP-FNC_Mid'
+            WHEN campaign = 'EMEA-T1_Prosp_SC_GRP-FNC_Sml'
+                THEN 'EMEA-T1_Prosp_SC_HR-GRP-FNC_Sml'
+            WHEN campaign = 'EMEA-T1_Prosp_TXT_HR-GRP-FNC_Sml'
+                THEN 'EMEA-T1_Prosp_TXT_HR-GRP-SNR_Sml'
+            ELSE campaign
+        END AS campaign,
         SUM(CASE WHEN category = 'attribution_all_aggregated' THEN occurences ELSE 0 END) AS attribution_all,
         SUM(CASE WHEN category = 'attribution_demo_booked_aggregated' THEN occurences ELSE 0 END) AS attribution_demo_booked,
         SUM(CASE WHEN category = 'attribution_demo_completed_aggregated' THEN occurences ELSE 0 END) AS attribution_demo_completed,
