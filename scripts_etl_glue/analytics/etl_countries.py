@@ -54,9 +54,7 @@ countries_df = glueContext.create_dynamic_frame_from_options(
     format_options={
         "withHeader": True,
         "separator": ","
-    }).toDF()
-
-countries_df.orderBy('name')
+    }).toDF().orderBy('name')
 
 #############
 ### WRITE ###

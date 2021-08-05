@@ -1,16 +1,17 @@
-dbt_test:
+dbt_model:
   target: dev
   outputs:
     dev:
       type: snowflake
       account: dd28057.eu-west-1
-      # User/password auth
+
+      # Need to use secrets
       user: piotrrosiak
       password: JUEYYPumudqBV4r
-      role: ACCOUNTADMIN
-      database: DEMO_DB
+      role: SYSADMIN
+      database: ANALYTICS
       warehouse: COMPUTE_WH
-      schema: public
+      schema: PUBLIC
       threads: 2
       client_session_keep_alive: False
-      query_tag: dbt_leo_test
+      query_tag: dbt_airflow

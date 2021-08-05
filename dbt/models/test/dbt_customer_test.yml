@@ -1,0 +1,15 @@
+version: 2
+
+models:
+    - name: dbt_customer_test
+      description: "Creates dbt_customer view for testing"
+      columns:
+          - name: FIRST_NAME
+            description: "Customer first name"
+            tests:
+                - unique
+                - not_null
+          - name: NAME_CNT
+            description: "FName count"
+            tests:
+                - not_null

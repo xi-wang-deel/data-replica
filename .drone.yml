@@ -35,6 +35,7 @@ steps:
       from_secret: aws_secret_access_key
     source: airflow/dags
     target: airflow/dags
+    # delete: true
 
 - name: sync dbt
   image: plugins/s3-sync:1
@@ -47,6 +48,7 @@ steps:
       from_secret: aws_secret_access_key
     source: dbt
     target: airflow/dags/dbt
+    # delete: true
 
 - name: sync sql
   image: plugins/s3-sync:1
@@ -59,6 +61,7 @@ steps:
       from_secret: aws_secret_access_key
     source: sql
     target: airflow/dags/sql
+    # delete: true
 
 - name: sync requirements.txt
   image: plugins/s3-sync:1

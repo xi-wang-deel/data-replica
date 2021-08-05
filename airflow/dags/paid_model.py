@@ -1,18 +1,24 @@
 import datetime
-
 from airflow import DAG
+from airflow.models import Variable
 from airflow.providers.postgres.operators.postgres import PostgresOperator
 
-
-sql_folder = "/usr/local/airflow/dags/sql"
+SQL_HOME = Variable.get('sql_home')
 sql_file = "paid_model.sql"
 
+default_args = {
+    'owner':'Mat',
+    'depends_on_past': False,
+    'start_date': datetime.datetime(2021, 8, 1)
+}
+
 with DAG(
-    dag_id="PG_Paid_Model",
-    start_date=datetime.datetime(2021, 8, 1),
-    template_searchpath=sql_folder,
+    dag_id="Stitch_Paid_Model",
+    default_args=default_args,
+    template_searchpath=SQL_HOME,
     schedule_interval="@daily",
     catchup=False,
+    description='Execute SQL to maintain the paid model.',
 ) as dag:
 
     refresh_model = PostgresOperator(
