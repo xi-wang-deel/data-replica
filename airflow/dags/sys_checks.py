@@ -11,7 +11,7 @@ dag = DAG(
     'sys_checks',
     schedule_interval=None,
     default_args=default_args,
-    description='An Airflow DAG to invoke simple dbt commands',
+    description='Execute some batch commands to check the sys config.',
 )
 
 check_dir = BashOperator(
