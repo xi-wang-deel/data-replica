@@ -3,6 +3,7 @@ from airflow import DAG
 from airflow.models import Variable
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 fivetrane_id = 'fir_use'
 
@@ -31,4 +32,11 @@ fivetran_sync_wait = FivetranSensor(
     dag=dag
 )
 
-fivetran_sync_start >> fivetran_sync_wait
+snowflake_count = SnowflakeOperator(
+    task_id='snowflake_op_sql_list', 
+    dag=dag, 
+    snowflake_conn_id='snowflake_conn', 
+    sql="select count(*) from RAW.GOOGLE_SHEETS.FIVETRAN_GOOGL_TEST"
+)
+
+snowflake_count >> fivetran_sync_start >> fivetran_sync_wait >> snowflake_count
