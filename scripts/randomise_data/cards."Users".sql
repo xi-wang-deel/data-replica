@@ -1,5 +1,17 @@
 ------------------------------------------------------------------------------------------------------------------------------------
 -- cards."Users"
+
+-- UPDATE: tested on DEV: 6,341 rows affected in 7 s 438 ms
+update cards."Users"
+set "firstName" = (select firstname from fake.person order by random()+"Users".id limit 1),
+    "lastName" = (select lastname from fake.person order by random()+"Users".id limit 1),
+    "dateOfBirth" = (select birthdate from fake.person order by random()+"Users".id limit 1),
+    email = (select email from fake.person order by random()+"Users".id limit 1),
+    mobile = (select phone from fake.person order by random()+"Users".id limit 1),
+    "countryCode" = (select country from fake.address order by random()+"Users".id limit 1)
+where 1=1;
+
+/* INSERT (archived)
 with
     random_firstName as (select firstname, row_number() over () rn from fake.person order by random()),
     random_lasttName as (select lastname, row_number() over () rn from fake.person order by random()),
@@ -24,3 +36,5 @@ join random_email re on re.rn = rf.rn
 join random_mobile rm on rm.rn = rf.rn
 join random_countryCode rc on rc.rn = rf.rn
 join random_billingAddressId rba on rba.rn = rf.rn;
+
+ */
