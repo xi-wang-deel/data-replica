@@ -70,9 +70,4 @@ dbt_view_customer_test = BashOperator(
     dag=dag
 )
 
-start >> dbt_clean
-# Separate run tasks
-dbt_customer_run >> dbt_customer_test >> end 
-dbt_view_customer_run >> dbt_view_customer_test >> end 
-# Depends on task
-dbt_clean >> dbt_customer_run >> dbt_view_customer_run
+start >> dbt_clean >> dbt_customer_run >> dbt_customer_test >> dbt_view_customer_run >> dbt_view_customer_test >> end 
