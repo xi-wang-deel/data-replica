@@ -36,7 +36,7 @@ snowflake_count = SnowflakeOperator(
     task_id='snowflake_count', 
     dag=dag, 
     snowflake_conn_id='snowflake_conn', 
-    sql="select count(*) from RAW.GOOGLE_SHEETS.FIVETRAN_GOOGL_TEST"
+    sql='insert into RAW.GOOGLE_SHEETS.FIVETRAN_GOOGL_TEST_results (row_count, asofdate) select count(*), current_timestamp() from RAW.GOOGLE_SHEETS.FIVETRAN_GOOGL_TEST'
 )
 
 fivetran_sync_start >> fivetran_sync_wait >> snowflake_count
