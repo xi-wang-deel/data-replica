@@ -458,7 +458,7 @@ linkedin as (
         'linkedin_paid_ads' as channel,
         SUM(COALESCE(clicks,0)) AS clicks,
         SUM(COALESCE(impressions,0)) AS impressions,
-        SUM(COALESCE(external_website_conversions,0)) AS conversions,
+        SUM(COALESCE(external_website_post_click_conversions,0)) AS conversions,
         SUM(COALESCE(cost_in_usd,0)) as amount_usd
     from linkedin_ads.ad_analytics_by_creative
     LEFT JOIN linkedin_ads.creatives ON linkedin_ads.creatives.id = linkedin_ads.ad_analytics_by_creative.creative_id
