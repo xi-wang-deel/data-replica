@@ -43,28 +43,28 @@ dbt_clean = BashOperator(
 )
 
 dbt_customer_run = BashOperator(
-    task_id='dbt_run',
+    task_id='dbt_customer_run',
     task_group=run_jobs,
     bash_command=f'dbt run --models dbt_customer_test {DBT_CONFIG}',
     dag=dag
 )
 
 dbt_customer_test = BashOperator(
-    task_id='dbt_test',
+    task_id='dbt_customer_test',
     task_group=test_jobs,
     bash_command=f'dbt test --models dbt_customer_test {DBT_CONFIG}',
     dag=dag
 )
 
 dbt_view_customer_run = BashOperator(
-    task_id='dbt_run',
+    task_id='dbt_view_customer_run',
     task_group=run_jobs,
     bash_command=f'dbt run --models dbt_view_customer_test {DBT_CONFIG}',
     dag=dag
 )
 
 dbt_view_customer_test = BashOperator(
-    task_id='dbt_test',
+    task_id='dbt_view_customer_test',
     task_group=test_jobs,
     bash_command=f'dbt test --models dbt_view_customer_test {DBT_CONFIG}',
     dag=dag
