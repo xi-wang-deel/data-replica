@@ -33,10 +33,10 @@ fivetran_sync_wait = FivetranSensor(
 )
 
 snowflake_count = SnowflakeOperator(
-    task_id='snowflake_op_sql_list', 
+    task_id='snowflake_count', 
     dag=dag, 
     snowflake_conn_id='snowflake_conn', 
     sql="select count(*) from RAW.GOOGLE_SHEETS.FIVETRAN_GOOGL_TEST"
 )
 
-snowflake_count >> fivetran_sync_start >> fivetran_sync_wait >> snowflake_count
+fivetran_sync_start >> fivetran_sync_wait >> snowflake_count
