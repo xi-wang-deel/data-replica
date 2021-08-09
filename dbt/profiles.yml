@@ -1,4 +1,4 @@
-dbt_model:
+snowflake:
   target: dev
   outputs:
     dev:
