@@ -1,3 +1,8 @@
+{{config({
+    "schema": "prep_attribution"
+  })
+}}
+
 WITH campaign_history AS (
     SELECT *
     FROM (

@@ -1,3 +1,8 @@
+{{config({
+    "schema": "prep_salesforce"
+  })
+}}
+
 SELECT *
 FROM (
     SELECT

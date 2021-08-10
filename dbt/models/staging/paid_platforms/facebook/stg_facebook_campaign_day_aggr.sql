@@ -1,3 +1,8 @@
+{{config({
+    "schema": "prep_attribution"
+  })
+}}
+
 SELECT
         DATE_TRUNC('day',ai.date) AS day,
         ai.ADSET_ID as campaign_id,
