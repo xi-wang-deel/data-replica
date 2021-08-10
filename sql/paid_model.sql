@@ -1,6 +1,7 @@
 -- DROP TABLE stitch.analytics.base_paid_performance;
 -- CREATE TABLE stitch.analytics.base_paid_performance  AS
 drop table if exists model_heap_and_ad_platforms;
+
 create temp table model_heap_and_ad_platforms as
 
 with base_days as (
