@@ -1,4 +1,5 @@
 dbt-core==0.20.0
 dbt-snowflake==0.20.0
-airflow-provider-fivetran==1.0.1
 snowflake-connector-python==1.7.2
+asn1crypto==1.4.0
+airflow-provider-fivetran==1.0.1
