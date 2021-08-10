@@ -2,8 +2,5 @@ version: 2
 
 models:
     - name: stg_google_campaign_day_aggr.sql
-      +description: "something"
-      +materialized: view
-      +database: ANALYTICS
-      +schema: dbt_mat
+      description: "something"
 
