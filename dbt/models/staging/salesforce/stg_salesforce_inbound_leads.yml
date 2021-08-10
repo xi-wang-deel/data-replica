@@ -2,8 +2,5 @@ version: 2
 
 models:
     - name: stg_salesforce_inbound_leads
-      +description: "Salesforce Leads generated from inbound sources"
-      +materialized: view
-      +database: ANALYTICS
-      +schema: dbt_mat
+      description: "Salesforce Leads generated from inbound sources"
 
