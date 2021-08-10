@@ -1,4 +1,5 @@
 import airflow
+import datetime
 from airflow import DAG
 from datetime import timedelta
 from fivetran_provider.operators.fivetran import FivetranOperator
@@ -17,7 +18,8 @@ default_args = {
     # 'email': ['airflow@example.com'],
     # 'email_on_failure': False,
     'retries': 1,
-    'retry_delay': timedelta(minutes=5)
+    'retry_delay': timedelta(minutes=5),
+    'start_date': datetime.datetime(2021, 8, 10)
 }
 
 dag = DAG(
