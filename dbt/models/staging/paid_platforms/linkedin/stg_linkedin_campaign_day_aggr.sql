@@ -1,3 +1,8 @@
+{{config({
+    "schema": "common_mart_product"
+  })
+}}
+
 WITH campaign_history AS(
     SELECT *
     FROM(
