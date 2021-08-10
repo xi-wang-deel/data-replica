@@ -5,7 +5,7 @@ from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-fivetrane_id = 'fir_use'
+fivetrane_id = 'applicant_instrumental'
 
 default_args = {
     "owner": "Airflow",
@@ -32,11 +32,11 @@ fivetran_sync_wait = FivetranSensor(
     dag=dag
 )
 
-snowflake_count = SnowflakeOperator(
-    task_id='snowflake_count', 
-    dag=dag, 
-    snowflake_conn_id='snowflake_conn', 
-    sql='insert into RAW.GOOGLE_SHEETS.FIVETRAN_GOOGL_TEST_results (row_count, asofdate) select count(*), current_timestamp() from RAW.GOOGLE_SHEETS.FIVETRAN_GOOGL_TEST'
-)
+# snowflake_count = SnowflakeOperator(
+#     task_id='snowflake_count', 
+#     dag=dag, 
+#     snowflake_conn_id='snowflake_conn', 
+#     sql='insert into RAW.GOOGLE_SHEETS.FIVETRAN_GOOGL_TEST_results (row_count, asofdate) select count(*), current_timestamp() from RAW.GOOGLE_SHEETS.FIVETRAN_GOOGL_TEST'
+# )
 
-fivetran_sync_start >> fivetran_sync_wait >> snowflake_count
+fivetran_sync_start >> fivetran_sync_wait
