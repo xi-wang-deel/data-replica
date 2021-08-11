@@ -1,17 +1,17 @@
 snowflake:
-  target: dev
+  target: prod
   outputs:
-    dev:
+    prod:
       type: snowflake
-      account: dd28057.eu-west-1
+      account: SNOWFLAKE_ACCOUNT
+      user: SNOWFLAKE_DBT_USER
+      role: TRANSFORMER
+      private_key_path: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
+      private_key_passphrase: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
 
-      # Need to use secrets
-      user: piotrrosiak
-      password: JUEYYPumudqBV4r
-      role: SYSADMIN
-      database: ANALYTICS
-      warehouse: COMPUTE_WH
       schema: PUBLIC
+      database: ANALYTICS
+      warehouse: TRANSFORMING
       threads: 2
       client_session_keep_alive: False
       query_tag: dbt_airflow
