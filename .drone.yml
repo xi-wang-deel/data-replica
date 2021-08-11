@@ -28,7 +28,7 @@ steps:
   image: mikefarah/yq
   commands:
     - |
-      echo "$SNOWFLAKE_PRIVATE_KEY" > "$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH"
+      echo "$SNOWFLAKE_PRIVATE_KEY" >> "$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH"
       yq eval ".snowflake.outputs.prod.account = \"$SNOWFLAKE_ACCOUNT\"" -i data/dbt/profiles.yml 
       yq eval ".snowflake.outputs.prod.user = \"$SNOWFLAKE_DBT_USER\"" -i data/dbt/profiles.yml
       yq eval ".snowflake.outputs.prod.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i data/dbt/profiles.yml
