@@ -28,6 +28,8 @@ steps:
   image: mikefarah/yq
   commands:
     - |
+      touch dbt/rsa_dbt_enc_key.p8
+      chmod 777 dbt/rsa_dbt_enc_key.p8
       sudo echo "$SNOWFLAKE_PRIVATE_KEY" >> dbt/rsa_dbt_enc_key.p8
       yq eval ".snowflake.outputs.prod.account = \"$SNOWFLAKE_ACCOUNT\"" -i dbt/profiles.yml 
       yq eval ".snowflake.outputs.prod.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
