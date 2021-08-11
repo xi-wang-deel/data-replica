@@ -34,10 +34,10 @@ dbt_clean = BashOperator(
     dag=dag
 )
 
-dbt_customer_run = BashOperator(
+dbt_contracts_run = BashOperator(
     task_id='dbt_contracts_run',
     bash_command=f'dbt run --models contracts {DBT_CONFIG}',
     dag=dag
 )
 
-start >> dbt_clean >> dbt_customer_run >> end
+start >> dbt_clean --target snowflake_transformation >> dbt_contracts_run --target snowflake_transformation >> end
