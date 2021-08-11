@@ -1,6 +1,9 @@
 -- DROP TABLE stitch.analytics.base_paid_performance;
 -- CREATE TABLE stitch.analytics.base_paid_performance  AS
 drop table if exists model_heap_and_ad_platforms;
+
+
+
 create temp table model_heap_and_ad_platforms as
 
 with base_days as (
@@ -458,7 +461,7 @@ linkedin as (
         'linkedin_paid_ads' as channel,
         SUM(COALESCE(clicks,0)) AS clicks,
         SUM(COALESCE(impressions,0)) AS impressions,
-        SUM(COALESCE(external_website_conversions,0)) AS conversions,
+        SUM(COALESCE(external_website_post_click_conversions,0)) AS conversions,
         SUM(COALESCE(cost_in_usd,0)) as amount_usd
     from linkedin_ads.ad_analytics_by_creative
     LEFT JOIN linkedin_ads.creatives ON linkedin_ads.creatives.id = linkedin_ads.ad_analytics_by_creative.creative_id
@@ -561,21 +564,21 @@ final_heap_model AS(
                 THEN 'retargeting'
             WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%brand%'
                 THEN 'branding'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'Full Video_Awareness'
+            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Full Video_Awareness'
                 THEN 'branding'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'Full Video'
+            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Full Video'
                 THEN 'branding'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'KB - Website Visitors L60 - Demo Page  - Static'
+            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Website Visitors L60 - Demo Page  - Static'
                 THEN 'retargeting'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static'
+            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static'
                 THEN 'retargeting'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'KB - Job Titles - Conversation Ads - NA'
+            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Job Titles - Conversation Ads - NA'
                 THEN 'prospecting'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'KB - Target List - Conversation Ads - NA'
+            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Target List - Conversation Ads - NA'
                 THEN 'prospecting'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'Website Conversions - Jan 19th - Non list'
+            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website Conversions - Jan 19th - Non list'
                 THEN 'prospecting'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'Website conversions - Jan 19, 2021'
+            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website conversions - Jan 19, 2021'
                 THEN 'prospecting'
             ELSE 'other'
         END as   campaign_type,

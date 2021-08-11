@@ -145,3 +145,9 @@ scripts/salary_data/enhancement/datasets/*
 scripts/salary_data/migrations/*.csv
 .idea/
 *.pkl
+
+# dbt
+dbt/.user.yml
+dbt/profiles.yml
+dbt/logs/*
+dbt/target/*

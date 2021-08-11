@@ -1,0 +1,6 @@
+version: 2
+
+models:
+    - name: stg_linkedin_campaign_day_aggr.sql
+      description: "something"
+
