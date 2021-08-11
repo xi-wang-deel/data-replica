@@ -28,4 +28,13 @@ check_pip = BashOperator(
     dag=dag
 )
 
-check_dir >> check_pip
+check_requirements = BashOperator(
+    task_id='check_requirements',
+    bash_command='cat /usr/local/airflow/requirements.txt',
+    do_xcom_push=False,
+    dag=dag
+)
+
+check_dir  
+check_pip
+check_requirements
