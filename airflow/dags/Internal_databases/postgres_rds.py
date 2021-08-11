@@ -40,4 +40,4 @@ dbt_contracts_run = BashOperator(
     dag=dag
 )
 
-start >> dbt_clean --target snowflake_transformation >> dbt_contracts_run --target snowflake_transformation >> end
+start >> dbt_clean --target transformation >> dbt_contracts_run --target transformation >> end

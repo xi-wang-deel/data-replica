@@ -1,35 +1,28 @@
-snowflake_analytics:
-  target: prod
+snowflake:
+  target: transformation
   outputs:
-    prod:
+    transformation:
       type: snowflake
       account: SNOWFLAKE_ACCOUNT
       user: SNOWFLAKE_DBT_USER
       role: TRANSFORMER
       private_key_path: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
       private_key_passphrase: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
-
       schema: PUBLIC
-      database: ANALYTICS
+      database: TRANSFORMATION
       warehouse: TRANSFORMING
       threads: 2
       client_session_keep_alive: False
       query_tag: dbt_airflow
-
-
-snowflake_transformation:
-  target: prod
-  outputs:
-    prod:
+    analytics:
       type: snowflake
       account: SNOWFLAKE_ACCOUNT
       user: SNOWFLAKE_DBT_USER
       role: TRANSFORMER
       private_key_path: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
       private_key_passphrase: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
-
       schema: PUBLIC
-      database: TRANSFORMATION
+      database: ANALYTICS
       warehouse: TRANSFORMING
       threads: 2
       client_session_keep_alive: False
