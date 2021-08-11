@@ -1,5 +1,5 @@
 {{config({
-    "schema": "prep_attribution"
+    "schema": "attribution"
   })
 }}
 

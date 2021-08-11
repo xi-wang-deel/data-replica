@@ -1,5 +1,5 @@
 {{config({
-    "schema": "prep_salesforce"
+    "schema": "salesforce"
   })
 }}
 
