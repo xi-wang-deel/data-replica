@@ -9,8 +9,11 @@ from fivetran_provider.sensors.fivetran import FivetranSensor
 Stage data into Snowflake from paid platforms.
 '''
 
-google_ads_id = 'grease_jealous'
+google_id = 'grease_jealous'
 linkedin_id = 'sandworm_swab'
+facebook_id = 'accompaniment_reversible'
+salesforce_id ='fairer_aviation'
+heap_id = 'ont_easier'
 
 default_args = {
     'owner': 'Mat',
@@ -29,17 +32,17 @@ dag = DAG(
     description='Stage paid platform data from Fivetran to Snowflake',
 )
 
-stage_google_ads = FivetranOperator(
-    task_id='Stage_Google_Ads',
+stage_google = FivetranOperator(
+    task_id='Stage_Google',
     fivetran_conn_id='fivetran_conn',
-    connector_id=google_ads_id,
+    connector_id=google_id,
     dag=dag
 )
 
-google_ads_sensor = FivetranSensor(
-    task_id='Google_Ads_Sensor',
+google_sensor = FivetranSensor(
+    task_id='Google_Sensor',
     fivetran_conn_id='fivetran_conn',
-    connector_id=google_ads_id,
+    connector_id=google_id,
     poke_interval=5,
     dag=dag
 )
@@ -59,5 +62,54 @@ linkedin_sensor = FivetranSensor(
     dag=dag
 )
 
-stage_google_ads >> google_ads_sensor
+stage_facebook = FivetranOperator(
+    task_id='Stage_Facebook',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=facebook_id,
+    dag=dag
+)
+
+facebook_sensor = FivetranSensor(
+    task_id='Facebook_Sensor',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=facebook_id,
+    poke_interval=5,
+    dag=dag
+)
+
+stage_salesforce = FivetranOperator(
+    task_id='Stage_Salesforce',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=salesforce_id,
+    dag=dag
+)
+
+salesforce_sensor = FivetranSensor(
+    task_id='Salesforce_Sensor',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=salesforce_id,
+    poke_interval=5,
+    dag=dag
+)
+
+stage_heap = FivetranOperator(
+    task_id='Stage_Heap',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=heap_id,
+    dag=dag
+)
+
+heap_sensor = FivetranSensor(
+    task_id='Heap_Sensor',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=heap_id,
+    poke_interval=5,
+    dag=dag
+)
+
+stage_google >> google_sensor
 stage_linkedin >> linkedin_sensor
+stage_facebook >> facebook_sensor
+stage_salesforce >> salesforce_sensor
+stage_heap >> heap_sensor
+

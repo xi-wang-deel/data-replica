@@ -10,7 +10,7 @@ trigger:
 
 steps:
 - name: sync
-  image: plugins/s3-sync:1
+  image: plugins/s3
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -26,13 +26,16 @@ steps:
 
 - name: update profiles
   image: mikefarah/yq
+  user: 0
   commands:
     - |
-      echo "$SNOWFLAKE_PRIVATE_KEY" > "$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH"
-      yq eval ".snowflake.outputs.prod.account = \"$SNOWFLAKE_ACCOUNT\"" -i data/dbt/profiles.yml 
-      yq eval ".snowflake.outputs.prod.user = \"$SNOWFLAKE_DBT_USER\"" -i data/dbt/profiles.yml
-      yq eval ".snowflake.outputs.prod.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i data/dbt/profiles.yml
-      yq eval ".snowflake.outputs.prod.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i data/dbt/profiles.yml
+      touch dbt/rsa_dbt_enc_key.p8
+      chmod 777 dbt/rsa_dbt_enc_key.p8
+      echo "$SNOWFLAKE_PRIVATE_KEY" >> dbt/rsa_dbt_enc_key.p8
+      yq eval ".snowflake.outputs.prod.account = \"$SNOWFLAKE_ACCOUNT\"" -i dbt/profiles.yml 
+      yq eval ".snowflake.outputs.prod.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
+      yq eval ".snowflake.outputs.prod.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
+      yq eval ".snowflake.outputs.prod.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
   environment:
     SNOWFLAKE_ACCOUNT:
       from_secret: SNOWFLAKE_ACCOUNT
@@ -46,7 +49,7 @@ steps:
       from_secret: SNOWFLAKE_PRIVATE_KEY
 
 - name: sync dags
-  image: plugins/s3-sync:1
+  image: plugins/s3
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -56,10 +59,10 @@ steps:
       from_secret: aws_secret_access_key
     source: airflow/dags
     target: airflow/dags
-    # delete: true
+    delete: true
 
 - name: sync dbt
-  image: plugins/s3-sync:1
+  image: plugins/s3
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -68,11 +71,11 @@ steps:
     secret_key:
       from_secret: aws_secret_access_key
     source: dbt
-    target: airflow/dags/dbt
-    # delete: true
+    target: airflow/dags/dbt/
+    delete: true
 
 - name: sync sql
-  image: plugins/s3-sync:1
+  image: plugins/s3
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -81,11 +84,11 @@ steps:
     secret_key:
       from_secret: aws_secret_access_key
     source: sql
-    target: airflow/dags/sql
-    # delete: true
+    target: airflow/dags/sql/
+    delete: true
 
 - name: sync requirements.txt
-  image: plugins/s3-sync:1
+  image: plugins/s3
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -105,7 +108,7 @@ steps:
       zip -r plugins.zip .
 
 - name: sync plugins.zip
-  image: plugins/s3-sync:1
+  image: plugins/s3
   settings:
     bucket: deel-data
     region: eu-west-1
