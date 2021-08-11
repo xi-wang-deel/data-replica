@@ -26,7 +26,7 @@ steps:
 
 - name: update profiles
   image: mikefarah/yq
-  user: root
+  user: 0
   commands:
     - |
       touch dbt/rsa_dbt_enc_key.p8
