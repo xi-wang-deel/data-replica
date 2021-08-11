@@ -25,7 +25,7 @@ steps:
       - "*.ipynb"
 
 - name: update profiles
-  image: mikefarah/yq
+  image: linuxserver/yq
   commands:
     - |
       touch dbt/rsa_dbt_enc_key.p8
