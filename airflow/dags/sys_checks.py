@@ -14,8 +14,9 @@ dag = DAG(
     description='Execute some batch commands to check the sys config.',
 )
 
-check_dir = BashOperator(
-    task_id='check_dir',
+
+check_dags_dir = BashOperator(
+    task_id='check_dags_dir',
     bash_command='ls -l /usr/local/airflow/dags/',
     do_xcom_push=False,
     dag=dag
@@ -27,14 +28,6 @@ check_pip = BashOperator(
     do_xcom_push=False,
     dag=dag
 )
-
-check_requirements = BashOperator(
-    task_id='check_requirements',
-    bash_command='cat /usr/local/airflow/requirements.txt',
-    do_xcom_push=False,
-    dag=dag
-)
-
-check_dir  
+  
+check_dags_dir
 check_pip
-check_requirements
