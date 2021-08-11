@@ -33,14 +33,14 @@ dag = DAG(
 )
 
 stage_google = FivetranOperator(
-    task_id='Stage_Google_Ads',
+    task_id='Stage_Google',
     fivetran_conn_id='fivetran_conn',
     connector_id=google_id,
     dag=dag
 )
 
 google_sensor = FivetranSensor(
-    task_id='Google_Ads_Sensor',
+    task_id='Google_Sensor',
     fivetran_conn_id='fivetran_conn',
     connector_id=google_id,
     poke_interval=5,
@@ -63,14 +63,14 @@ linkedin_sensor = FivetranSensor(
 )
 
 stage_facebook = FivetranOperator(
-    task_id='Stage_Linkedin',
+    task_id='Stage_Facebook',
     fivetran_conn_id='fivetran_conn',
     connector_id=facebook_id,
     dag=dag
 )
 
 facebook_sensor = FivetranSensor(
-    task_id='Linkedin_Sensor',
+    task_id='Facebook_Sensor',
     fivetran_conn_id='fivetran_conn',
     connector_id=facebook_id,
     poke_interval=5,
@@ -78,14 +78,14 @@ facebook_sensor = FivetranSensor(
 )
 
 stage_salesforce = FivetranOperator(
-    task_id='Stage_Linkedin',
+    task_id='Stage_Salesforce',
     fivetran_conn_id='fivetran_conn',
     connector_id=salesforce_id,
     dag=dag
 )
 
 salesforce_sensor = FivetranSensor(
-    task_id='Linkedin_Sensor',
+    task_id='Salesforce_Sensor',
     fivetran_conn_id='fivetran_conn',
     connector_id=salesforce_id,
     poke_interval=5,
@@ -93,14 +93,14 @@ salesforce_sensor = FivetranSensor(
 )
 
 stage_heap = FivetranOperator(
-    task_id='Stage_Linkedin',
+    task_id='Stage_Heap',
     fivetran_conn_id='fivetran_conn',
     connector_id=heap_id,
     dag=dag
 )
 
 heap_sensor = FivetranSensor(
-    task_id='Linkedin_Sensor',
+    task_id='Heap_Sensor',
     fivetran_conn_id='fivetran_conn',
     connector_id=heap_id,
     poke_interval=5,
