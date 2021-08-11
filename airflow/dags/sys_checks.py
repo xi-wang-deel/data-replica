@@ -1,6 +1,11 @@
 from airflow import DAG
+from airflow.models import Variable
 from airflow.operators.bash import BashOperator
 import datetime
+
+DBT_HOME = Variable.get('dbt_home')
+DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
+
 
 default_args = {
     'depends_on_past': False,
@@ -28,6 +33,14 @@ check_pip = BashOperator(
     do_xcom_push=False,
     dag=dag
 )
+
+check_dbt = BashOperator(
+    task_id='check_dbt',
+    bash_command=f'dbt debug {DBT_CONFIG}',
+    do_xcom_push=False,
+    dag=dag
+)
   
 check_dags_dir
 check_pip
+check_dbt
