@@ -69,5 +69,5 @@ dbt_view_customer_test = BashOperator(
     bash_command=f'dbt test --models dbt_view_customer_test {DBT_CONFIG}',
     dag=dag
 )
-
+             
 start >> dbt_clean >> dbt_customer_run >> dbt_customer_test >> dbt_view_customer_run >> dbt_view_customer_test >> end 

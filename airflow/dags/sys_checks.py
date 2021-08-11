@@ -41,6 +41,7 @@ check_dbt = BashOperator(
     dag=dag
 )
   
+  
 check_dags_dir
 check_pip
 check_dbt
