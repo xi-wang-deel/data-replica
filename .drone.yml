@@ -24,6 +24,27 @@ steps:
       - "*.sql"
       - "*.ipynb"
 
+- name: update profiles
+  image: mikefarah/yq
+  commands:
+    - |
+      echo "$SNOWFLAKE_PRIVATE_KEY" > "$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH"
+      yq eval ".snowflake.outputs.prod.account = \"$SNOWFLAKE_ACCOUNT\"" -i data/dbt/profiles.yml 
+      yq eval ".snowflake.outputs.prod.user = \"$SNOWFLAKE_DBT_USER\"" -i data/dbt/profiles.yml
+      yq eval ".snowflake.outputs.prod.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i data/dbt/profiles.yml
+      yq eval ".snowflake.outputs.prod.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i data/dbt/profiles.yml
+  environment:
+    SNOWFLAKE_ACCOUNT:
+      from_secret: SNOWFLAKE_ACCOUNT
+    SNOWFLAKE_DBT_USER:
+      from_secret: SNOWFLAKE_DBT_USER
+    SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE:
+      from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
+    SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH:
+      from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
+    SNOWFLAKE_PRIVATE_KEY:
+      from_secret: SNOWFLAKE_PRIVATE_KEY
+
 - name: sync dags
   image: plugins/s3-sync:1
   settings:
@@ -107,3 +128,33 @@ name: aws_secret_access_key
 get:
   path: drone
   name: aws-secret-access-key
+---
+kind: secret
+name: SNOWFLAKE_ACCOUNT
+get:
+  path: data/prod/doppler
+  name: SNOWFLAKE_ACCOUNT
+---
+kind: secret
+name: SNOWFLAKE_DBT_USER
+get:
+  path: data/prod/doppler
+  name: SNOWFLAKE_DBT_USER
+---
+kind: secret
+name: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
+get:
+  path: data/prod/doppler
+  name: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
+---
+kind: secret
+name: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
+get:
+  path: data/prod/doppler
+  name: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
+---
+kind: secret
+name: SNOWFLAKE_PRIVATE_KEY
+get:
+  path: data/prod/doppler
+  name: SNOWFLAKE_PRIVATE_KEY
