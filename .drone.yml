@@ -71,7 +71,7 @@ steps:
     secret_key:
       from_secret: aws_secret_access_key
     source: ./dbt
-    target: airflow/content/dbt
+    target: airflow/dags/dbt
     # delete: true
 
 - name: sync sql
@@ -84,7 +84,7 @@ steps:
     secret_key:
       from_secret: aws_secret_access_key
     source: ./sql
-    target: airflow/content/sql
+    target: airflow/dags/sql
     # delete: true
 
 - name: sync requirements.txt
