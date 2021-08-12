@@ -10,7 +10,7 @@ trigger:
 
 steps:
 - name: sync
-  image: plugins/s3
+  image: plugins/s3-sync:1
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -53,7 +53,7 @@ steps:
       from_secret: SNOWFLAKE_PRIVATE_KEY
 
 - name: sync dags
-  image: plugins/s3
+  image: plugins/s3-sync:1
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -66,7 +66,7 @@ steps:
     # delete: true
 
 - name: sync dbt
-  image: plugins/s3
+  image: plugins/s3-sync:1
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -79,7 +79,7 @@ steps:
     # delete: true
 
 - name: sync sql
-  image: plugins/s3
+  image: plugins/s3-sync:1
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -92,7 +92,7 @@ steps:
     # delete: true
 
 - name: sync requirements.txt
-  image: plugins/s3
+  image: plugins/s3-sync:1
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -112,7 +112,7 @@ steps:
       zip -r plugins.zip .
 
 - name: sync plugins.zip
-  image: plugins/s3
+  image: plugins/s3-sync:1
   settings:
     bucket: deel-data
     region: eu-west-1
