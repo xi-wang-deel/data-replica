@@ -1,0 +1,6 @@
+version: 2
+
+models:
+    - name: stg_salesforce_inbound_leads
+      description: "Salesforce Leads generated from inbound sources"
+

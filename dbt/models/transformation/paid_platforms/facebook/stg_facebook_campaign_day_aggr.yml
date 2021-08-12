@@ -1,0 +1,5 @@
+version: 2
+
+models:
+    - name: stg_facebook_campaign_day_aggr.sql
+      description: "something"

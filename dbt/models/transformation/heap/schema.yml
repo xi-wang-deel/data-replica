@@ -1,0 +1,17 @@
+version: 2
+
+models:
+    - name: base_sessions.sql
+      description: "something"
+
+    - name: channels_per_user.sql
+      description: "something"
+
+    - name: users_who_submitted_demo_form.sql
+      description: "something"
+
+    - name: channels_before_submission.sql
+      description: "something"
+
+
+

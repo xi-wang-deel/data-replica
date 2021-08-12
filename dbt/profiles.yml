@@ -1,17 +1,29 @@
-dbt_model:
-  target: dev
+snowflake:
+  target: transformation
   outputs:
-    dev:
+    transformation:
       type: snowflake
-      account: dd28057.eu-west-1
-
-      # Need to use secrets
-      user: piotrrosiak
-      password: JUEYYPumudqBV4r
-      role: SYSADMIN
-      database: ANALYTICS
-      warehouse: COMPUTE_WH
+      account: SNOWFLAKE_ACCOUNT
+      user: SNOWFLAKE_DBT_USER
+      role: TRANSFORMER
+      private_key_path: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
+      private_key_passphrase: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
       schema: PUBLIC
+      database: TRANSFORMATION
+      warehouse: TRANSFORMING
+      threads: 2
+      client_session_keep_alive: False
+      query_tag: dbt_airflow
+    analytics:
+      type: snowflake
+      account: SNOWFLAKE_ACCOUNT
+      user: SNOWFLAKE_DBT_USER
+      role: TRANSFORMER
+      private_key_path: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
+      private_key_passphrase: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
+      schema: PUBLIC
+      database: ANALYTICS
+      warehouse: TRANSFORMING
       threads: 2
       client_session_keep_alive: False
       query_tag: dbt_airflow

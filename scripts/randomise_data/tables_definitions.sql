@@ -29,3 +29,5 @@ grant usage on schema fake to public;
 grant all privileges on fake.address to public;
 grant all privileges on fake.company to public;
 grant all privileges on fake.person to public;
+
+alter schema fake owner to deel;
