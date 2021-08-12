@@ -13,5 +13,8 @@ models:
     - name: channels_before_submission.sql
       description: "something"
 
+    - name: attribution_uniques.sql
+      description: "something"
+
 
 

@@ -1,5 +1,6 @@
 {{config({
-    "schema": "heap"
+    "schema": "heap",
+    "tags": ["attribution_model"]
   })
 }}
 

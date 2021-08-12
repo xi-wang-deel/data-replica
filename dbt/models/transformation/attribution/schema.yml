@@ -1,0 +1,23 @@
+version: 2
+
+models:
+    - name: stg_salesforce_heap.sql
+      description: "something"
+
+    - name: attribution_demo_booked.sql
+      description: "something"
+
+    - name: attribution_demo_completed.sql
+      description: "something"
+
+    - name: attribution_sqo.sql
+      description: "something"
+
+    - name: attribution_closed.sql
+      description: "something"
+
+    - name: attribution_whole_funnel.sql
+      description: "something"
+
+
+

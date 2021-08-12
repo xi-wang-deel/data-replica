@@ -1,5 +1,6 @@
 {{config({
-    "schema": "attribution"
+    "schema": "attribution",
+    "tags": ["attribution_model"]
   })
 }}
 
