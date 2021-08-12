@@ -18,8 +18,8 @@ heap_id = 'ont_easier'
 default_args = {
     'owner': 'Mat',
     'depends_on_past': False,
-    # 'email': ['airflow@example.com'],
-    # 'email_on_failure': False,
+    'email': ['mateusz@letsdeel.com'],
+    'email_on_failure': True,
     'retries': 1,
     'retry_delay': timedelta(minutes=5),
     'start_date': datetime.datetime(2021, 8, 10)
