@@ -36,8 +36,8 @@ dbt_clean = BashOperator(
 
 dbt_contracts_run = BashOperator(
     task_id='dbt_contracts_run',
-    bash_command=f'dbt run --models contracts {DBT_CONFIG}',
+    bash_command=f'dbt run --target transformation --models contracts {DBT_CONFIG}',
     dag=dag
 )
 
-start >> dbt_clean --target transformation >> dbt_contracts_run --target transformation >> end
+start >> dbt_clean >> dbt_contracts_run >> end
