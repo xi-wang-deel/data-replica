@@ -70,7 +70,7 @@ steps:
       from_secret: aws_access_key_id
     secret_key:
       from_secret: aws_secret_access_key
-    source: dbt
+    source: ./dbt
     target: airflow/content/dbt
     # delete: true
 
@@ -83,7 +83,7 @@ steps:
       from_secret: aws_access_key_id
     secret_key:
       from_secret: aws_secret_access_key
-    source: sql
+    source: ./sql
     target: airflow/content/sql
     # delete: true
 
