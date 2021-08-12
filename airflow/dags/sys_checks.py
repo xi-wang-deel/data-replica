@@ -9,7 +9,7 @@ DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
 
 default_args = {
     'depends_on_past': False,
-    'email': ['leonardo.chacin@letsdeel.com'],
+    'email': ['leonardo.chacin@letsdeel.com', 'amit@letsdeel.com'],
     'email_on_failure': True,
     'start_date': datetime.datetime(2021,1,1)
 }
