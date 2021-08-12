@@ -32,10 +32,10 @@ steps:
       touch dbt/rsa_dbt_enc_key.p8
       chmod 777 dbt/rsa_dbt_enc_key.p8
       echo "$SNOWFLAKE_PRIVATE_KEY" >> dbt/rsa_dbt_enc_key.p8
-      yq eval ".snowflake.outputs.prod.account = \"$SNOWFLAKE_ACCOUNT\"" -i dbt/profiles.yml 
-      yq eval ".snowflake.outputs.prod.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
-      yq eval ".snowflake.outputs.prod.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
-      yq eval ".snowflake.outputs.prod.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
+      yq eval ".snowflake.outputs.transformation.account = \"$SNOWFLAKE_ACCOUNT\"" -i dbt/profiles.yml 
+      yq eval ".snowflake.outputs.transformation.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
+      yq eval ".snowflake.outputs.transformation.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
+      yq eval ".snowflake.outputs.transformation.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
   environment:
     SNOWFLAKE_ACCOUNT:
       from_secret: SNOWFLAKE_ACCOUNT
