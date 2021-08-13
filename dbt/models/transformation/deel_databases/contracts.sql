@@ -5,5 +5,5 @@
 }}
 
 
-select 'contracts', 12
+select 'contracts' as tt, 12 as val
 --from RAW.POSTGRES_RDS_PUBLIC.CONTRACT;

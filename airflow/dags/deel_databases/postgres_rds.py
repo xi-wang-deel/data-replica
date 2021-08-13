@@ -32,10 +32,42 @@ dbt_clean = BashOperator(
     dag=dag
 )
 
-dbt_contracts_run = BashOperator(
-    task_id='dbt_contracts_run',
+dbt_run_contracts = BashOperator(
+    task_id='dbt_run_contracts',
     bash_command=f'dbt run --models contracts {DBT_CONFIG}',
     dag=dag
 )
+dbt_schema_test_contracts = BashOperator(
+    task_id='dbt_schema_test_contracts',
+    task_group=test_jobs,
+    bash_command=f'dbt test --models contracts {DBT_CONFIG}',
+    dag=dag
+)
 
-start >> dbt_clean >> dbt_contracts_run >> end
+dbt_run_invoices = BashOperator(
+    task_id='dbt_run_invoices',
+    bash_command=f'dbt run --models invoices {DBT_CONFIG}',
+    dag=dag
+)
+dbt_schema_test_invoices = BashOperator(
+    task_id='dbt_schema_test_invoices',
+    task_group=test_jobs,
+    bash_command=f'dbt test --models invoices {DBT_CONFIG}',
+    dag=dag
+)
+
+dbt_run_transactions = BashOperator(
+    task_id='dbt_run_transactions',
+    bash_command=f'dbt run --models transactions {DBT_CONFIG}',
+    dag=dag
+)
+dbt_schema_test_transactions = BashOperator(
+    task_id='dbt_schema_test_transactions',
+    task_group=test_jobs,
+    bash_command=f'dbt test --models transactions {DBT_CONFIG}',
+    dag=dag
+)
+
+start >> dbt_clean >> dbt_run_contracts >> dbt_schema_test_contracts >> end
+start >> dbt_clean >> dbt_run_invoices >> dbt_schema_test_invoices >> end
+start >> dbt_clean >> dbt_run_transactions >> dbt_schema_test_transactions >> end
