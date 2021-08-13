@@ -7,4 +7,4 @@
 
 select *
 from {{ source('postgres_rds_public', 'invoice') }}
-where deleted_at is null;
+where deleted_at is null
