@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: postgres_rds_public
+    database: raw
+    tables:
+      - name: contract
+      - name: invoice
+      - name: transaction

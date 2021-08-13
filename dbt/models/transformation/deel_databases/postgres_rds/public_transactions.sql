@@ -5,6 +5,6 @@
   })
 }}
 
-
-select 'transactions' as tt, 12 as val
---from RAW.POSTGRES_RDS_PUBLIC.CONTRACT;
+select *
+from {{ source('postgres_rds', 'transaction') }}
+where deleted_at is null;

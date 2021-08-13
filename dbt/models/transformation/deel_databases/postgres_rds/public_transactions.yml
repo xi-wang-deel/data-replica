@@ -3,13 +3,3 @@ version: 2
 models:
     - name: public_transactions
       description: "Clean transactions table on transformation DB"
-      columns:
-          - name: tt
-            description: "Sample description"
-            tests:
-                - unique
-                - not_null
-          - name: val
-            description: "sample desc"
-            tests:
-                - not_null
