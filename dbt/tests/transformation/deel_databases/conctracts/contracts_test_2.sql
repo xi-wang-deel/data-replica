@@ -1,1 +1,1 @@
-select 1 where 1=0
+select 1 where 1=1
