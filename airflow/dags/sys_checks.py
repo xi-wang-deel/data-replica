@@ -22,9 +22,9 @@ dag = DAG(
 )
 
 
-check_dags_dir = BashOperator(
-    task_id='check_dags_dir',
-    bash_command='ls -l /usr/local/airflow/dags/',
+check_dbt_dir = BashOperator(
+    task_id='check_dir',
+    bash_command=f'ls {DBT_HOME}',
     do_xcom_push=False,
     dag=dag
 )
@@ -44,6 +44,6 @@ check_dbt = BashOperator(
 )
   
   
-check_dags_dir
+check_dbt_dir
 check_pip
 check_dbt
