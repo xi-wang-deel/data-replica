@@ -39,7 +39,6 @@ dbt_run_contracts = BashOperator(
 )
 dbt_schema_test_contracts = BashOperator(
     task_id='dbt_schema_test_contracts',
-    task_group=test_jobs,
     bash_command=f'dbt test --models contracts {DBT_CONFIG}',
     dag=dag
 )
@@ -51,7 +50,6 @@ dbt_run_invoices = BashOperator(
 )
 dbt_schema_test_invoices = BashOperator(
     task_id='dbt_schema_test_invoices',
-    task_group=test_jobs,
     bash_command=f'dbt test --models invoices {DBT_CONFIG}',
     dag=dag
 )
@@ -63,7 +61,6 @@ dbt_run_transactions = BashOperator(
 )
 dbt_schema_test_transactions = BashOperator(
     task_id='dbt_schema_test_transactions',
-    task_group=test_jobs,
     bash_command=f'dbt test --models transactions {DBT_CONFIG}',
     dag=dag
 )
