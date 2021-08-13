@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: linkedin_ads
+    database: raw
+    tables:
+      - name: campaign_history
+      - name: ad_analytics_by_campaign

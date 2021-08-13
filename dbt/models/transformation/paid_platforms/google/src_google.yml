@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: google_ads
+    database: raw
+    tables:
+      - name: campaign_history
+      - name: campaign_stats
