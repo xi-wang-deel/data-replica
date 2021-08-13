@@ -43,7 +43,7 @@ dbt_schema_test_contracts = BashOperator(
     dag=dag
 )
 dbt_data_test_contracts = BashOperator(
-    task_id='dbt_schema_test_contracts',
+    task_id='dbt_data_test_contracts',
     bash_command=f'dbt test --data contracts_test_1 {DBT_CONFIG}',
     dag=dag
 )
