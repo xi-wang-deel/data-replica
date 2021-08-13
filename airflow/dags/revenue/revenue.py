@@ -32,19 +32,19 @@ dbt_clean = BashOperator(
     dag=dag
 )
 
-dbt_run_saasFees = BashOperator(
+dbt_run_saas_fees = BashOperator(
     task_id='dbt_run_saas_fees',
     bash_command=f'dbt run --models saas_fees {DBT_CONFIG}',
     dag=dag
 )
 dbt_run_eor_revenues = BashOperator(
     task_id='dbt_run_eor_revenues',
-    bash_command=f'dbt run --models eorRevenues {DBT_CONFIG}',
+    bash_command=f'dbt run --models eor_revenues {DBT_CONFIG}',
     dag=dag
 )
-dbt_run_fxPayoutSpread = BashOperator(
-    task_id='dbt_run_fxPayoutSpread',
-    bash_command=f'dbt run --models fxPayoutSpread {DBT_CONFIG}',
+dbt_run_fx_payout_spread = BashOperator(
+    task_id='dbt_run_fx_payout_spread',
+    bash_command=f'dbt run --models fx_payout_spread {DBT_CONFIG}',
     dag=dag
 )
 dbt_run_revenue_merge = BashOperator(
@@ -54,6 +54,6 @@ dbt_run_revenue_merge = BashOperator(
 )
 
 start >> dbt_clean
-dbt_clean >> dbt_run_saasFees >> dbt_run_revenue_merge >> end
+dbt_clean >> dbt_run_saas_fees >> dbt_run_revenue_merge >> end
 dbt_clean >> dbt_run_eor_revenues >> dbt_run_revenue_merge >> end
-dbt_clean >> dbt_run_fxPayoutSpread >> dbt_run_revenue_merge >> end
+dbt_clean >> dbt_run_fx_payout_spread >> dbt_run_revenue_merge >> end
