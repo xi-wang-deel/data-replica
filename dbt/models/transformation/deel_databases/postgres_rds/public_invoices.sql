@@ -1,4 +1,5 @@
 {{config({
+    "materialised": "table",
     "database": "transformation",
     "schema": "postgres_rds"
   })
