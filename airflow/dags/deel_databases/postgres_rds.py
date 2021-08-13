@@ -70,6 +70,6 @@ dbt_schema_test_transactions = BashOperator(
     dag=dag
 )
 
-start >> dbt_clean >> dbt_run_contracts >> dbt_schema_test_contracts >> dbt_data_test_contracts >> end
+start >> dbt_clean >> dbt_run_contracts >> dbt_schema_test_contracts >> end
 start >> dbt_clean >> dbt_run_invoices >> dbt_schema_test_invoices >> end
 start >> dbt_clean >> dbt_run_transactions >> dbt_schema_test_transactions >> end
