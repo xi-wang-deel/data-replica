@@ -3,8 +3,6 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.dummy_operator import DummyOperator
 from airflow.operators.bash import BashOperator
-from airflow.providers.postgres.operators.postgres import PostgresOperator
-from airflow.utils.task_group import TaskGroup
 
 DBT_HOME = Variable.get('dbt_home')
 DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
@@ -18,10 +16,10 @@ default_args = {
 }
 
 dag = DAG(
-    'postgres_rds_elt',
+    'elt_postgres_rds',
     schedule_interval=None,
     default_args=default_args,
-    description='Extract, load and transform all tables from RDS core database',
+    description='Extract, load and transform required tables from RDS core database',
     catchup=False,
 )
 
@@ -36,7 +34,7 @@ dbt_clean = BashOperator(
 
 dbt_contracts_run = BashOperator(
     task_id='dbt_contracts_run',
-    bash_command=f'dbt run --target transformation --models contracts {DBT_CONFIG}',
+    bash_command=f'dbt run --models contracts {DBT_CONFIG}',
     dag=dag
 )
 

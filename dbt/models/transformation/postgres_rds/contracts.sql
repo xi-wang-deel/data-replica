@@ -1,2 +1,0 @@
-select 12
---from RAW.POSTGRES_RDS_PUBLIC.CONTRACT;
