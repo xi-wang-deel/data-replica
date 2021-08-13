@@ -1,6 +1,7 @@
 {{config({
     "schema": "attribution",
-    "tags": ["attribution_model"]
+    "tags": ["attribution_model"],
+    "materialized": "table",
   })
 }}
 

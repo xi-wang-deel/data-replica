@@ -19,5 +19,10 @@ models:
     - name: attribution_whole_funnel.sql
       description: "something"
 
+    - name: attribution_whole_funnel_pivot.sql
+      description: "something"
+
+    - name: paid_performance.sql
+      description: "something"
 
 
