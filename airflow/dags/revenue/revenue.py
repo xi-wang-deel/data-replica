@@ -47,8 +47,14 @@ dbt_run_fxPayoutSpread = BashOperator(
     bash_command=f'dbt run --models fxPayoutSpread {DBT_CONFIG}',
     dag=dag
 )
+dbt_run_revenue_merge = BashOperator(
+    task_id='dbt_run_revenue_merge',
+    bash_command=f'dbt run --models revenue_merge {DBT_CONFIG}',
+    dag=dag
+)
 
 start >> dbt_clean
-dbt_clean >> dbt_run_saasFees
-dbt_clean >> dbt_run_eor_revenues
-dbt_clean >> dbt_run_fxPayoutSpread
+dbt_clean >> dbt_run_saasFees >> dbt_run_revenue_merge
+dbt_clean >> dbt_run_eor_revenues >> dbt_run_revenue_merge
+dbt_clean >> dbt_run_fxPayoutSpread >> dbt_run_revenue_merge
+dbt_run_revenue_merge >> end
