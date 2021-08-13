@@ -3,3 +3,25 @@ version: 2
 models:
     - name: public_contracts
       description: "Clean contracts table on transformation DB"
+      columns:
+        - name: id
+          description: todooo
+          tests:
+            - unique
+            - not null
+        - name: created_at
+          description: todooo
+        - name: client_id
+          description: todooo
+        - name: creator_id
+          description: todooo
+        - name: contract_type
+          description: todooo
+        - name: country
+          description: todooo
+        - name: effective_date
+          description: todooo
+        - name: currency
+          description: todooo
+        - name: status
+          description: todooo

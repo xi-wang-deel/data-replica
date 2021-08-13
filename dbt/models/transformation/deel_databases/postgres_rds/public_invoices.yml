@@ -3,3 +3,27 @@ version: 2
 models:
     - name: public_invoices
       description: "Clean invoices table on transformation DB"
+      columns:
+        - name: id
+          description: todooo
+          tests:
+            - unique
+            - not null
+        - name: created_at
+          description: todooo
+        - name: amount
+          description: todooo
+        - name: rates
+          description: todooo
+        - name: currency
+          description: todooo
+        - name: user_id
+          description: todooo
+        - name: paid_at
+          description: todooo
+        - name: status
+          description: todooo
+        - name: contract_id
+          description: todooo
+        - name: internal_tx_id
+          description: todooo

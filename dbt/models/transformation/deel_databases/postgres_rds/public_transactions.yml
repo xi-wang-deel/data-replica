@@ -3,3 +3,15 @@ version: 2
 models:
     - name: public_transactions
       description: "Clean transactions table on transformation DB"
+      columns:
+        - name: id
+          description: todooo
+          tests:
+            - unique
+            - not null
+        - name: user_id
+          description: todooo
+        - name: amount
+          description: todooo
+        - name: contract_id
+          description: todooo
