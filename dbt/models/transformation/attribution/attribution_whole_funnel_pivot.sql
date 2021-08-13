@@ -31,11 +31,11 @@ funnel_pivot AS(
             THEN 'EMEA-T1_Prosp_TXT_HR-GRP-SNR_Sml'
             ELSE campaign
         END AS campaign,
-        SUM(CASE WHEN category = 'attribution_uniques' THEN occurences ELSE 0 END) AS attribution_all,
+        SUM(CASE WHEN category = 'attribution_uniques' THEN occurences ELSE 0 END) AS attribution_uniques,
         SUM(CASE WHEN category = 'attribution_demo_booked' THEN occurences ELSE 0 END) AS attribution_demo_booked,
         SUM(CASE WHEN category = 'attribution_demo_completed' THEN occurences ELSE 0 END) AS attribution_demo_completed,
         SUM(CASE WHEN category = 'attribution_sqo' THEN occurences ELSE 0 END) AS attribution_sqo,
-        SUM(CASE WHEN category = 'attribution_closed_won' THEN occurences ELSE 0 END) AS attribution_closed
+        SUM(CASE WHEN category = 'attribution_closed_won' THEN occurences ELSE 0 END) AS attribution_closed_won
     FROM attribution_whole_funnel
     GROUP BY 1,2,3
     ORDER BY 1 DESC, 2,3
