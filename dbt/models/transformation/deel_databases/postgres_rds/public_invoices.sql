@@ -6,5 +6,5 @@
 }}
 
 select *
-from {{ source('postgres_rds', 'invoice') }}
+from {{ source('postgres_rds_public', 'invoice') }}
 where deleted_at is null;
