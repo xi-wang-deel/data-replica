@@ -54,7 +54,6 @@ dbt_run_revenue_merge = BashOperator(
 )
 
 start >> dbt_clean
-dbt_clean >> dbt_run_saasFees >> dbt_run_revenue_merge
-dbt_clean >> dbt_run_eor_revenues >> dbt_run_revenue_merge
-dbt_clean >> dbt_run_fxPayoutSpread >> dbt_run_revenue_merge
-dbt_run_revenue_merge >> end
+dbt_clean >> dbt_run_saasFees >> dbt_run_revenue_merge >> end
+dbt_clean >> dbt_run_eor_revenues >> dbt_run_revenue_merge >> end
+dbt_clean >> dbt_run_fxPayoutSpread >> dbt_run_revenue_merge >> end
