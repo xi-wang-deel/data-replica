@@ -146,8 +146,11 @@ scripts/salary_data/migrations/*.csv
 .idea/
 *.pkl
 
+# Airflow
+airflow/__pypackages__/
+airflow/logs/
+
 # dbt
 dbt/.user.yml
-dbt/profiles.yml
 dbt/logs/*
 dbt/target/*
