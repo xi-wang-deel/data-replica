@@ -9,6 +9,10 @@ RUN pip3 install -r requirements.txt
 RUN mkdir /home/airflow/dbt
 COPY ./dbt /home/airflow/dbt
 
+# Create and copy the sql folder
+RUN mkdir /home/airflow/sql
+COPY ./sql /home/airflow/sql
+
 # Add other python packages included in MWAA
 RUN pip3 install apache-airflow-providers-amazon==1.4.0
 
