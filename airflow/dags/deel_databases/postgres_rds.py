@@ -34,12 +34,12 @@ dbt_clean = BashOperator(
 
 dbt_run_contracts = BashOperator(
     task_id='dbt_run_contracts',
-    bash_command=f'dbt run --models contracts {DBT_CONFIG}',
+    bash_command=f'dbt run --models public_contracts {DBT_CONFIG}',
     dag=dag
 )
 dbt_schema_test_contracts = BashOperator(
     task_id='dbt_schema_test_contracts',
-    bash_command=f'dbt test --models contracts {DBT_CONFIG}',
+    bash_command=f'dbt test --models public_contracts {DBT_CONFIG}',
     dag=dag
 )
 dbt_data_test_contracts = BashOperator(
@@ -50,23 +50,23 @@ dbt_data_test_contracts = BashOperator(
 
 dbt_run_invoices = BashOperator(
     task_id='dbt_run_invoices',
-    bash_command=f'dbt run --models invoices {DBT_CONFIG}',
+    bash_command=f'dbt run --models public_invoices {DBT_CONFIG}',
     dag=dag
 )
 dbt_schema_test_invoices = BashOperator(
     task_id='dbt_schema_test_invoices',
-    bash_command=f'dbt test --models invoices {DBT_CONFIG}',
+    bash_command=f'dbt test --models public_invoices {DBT_CONFIG}',
     dag=dag
 )
 
 dbt_run_transactions = BashOperator(
     task_id='dbt_run_transactions',
-    bash_command=f'dbt run --models transactions {DBT_CONFIG}',
+    bash_command=f'dbt run --models public_transactions {DBT_CONFIG}',
     dag=dag
 )
 dbt_schema_test_transactions = BashOperator(
     task_id='dbt_schema_test_transactions',
-    bash_command=f'dbt test --models transactions {DBT_CONFIG}',
+    bash_command=f'dbt test --models public_transactions {DBT_CONFIG}',
     dag=dag
 )
 

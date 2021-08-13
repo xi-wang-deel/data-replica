@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: invoices
+    - name: public_invoices
       description: "Clean invoices table on transformation DB"
       columns:
           - name: tt

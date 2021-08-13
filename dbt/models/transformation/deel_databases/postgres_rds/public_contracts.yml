@@ -1,8 +1,8 @@
 version: 2
 
 models:
-    - name: transactions
-      description: "Clean transactions table on transformation DB"
+    - name: public_contracts
+      description: "Clean contracts table on transformation DB"
       columns:
           - name: tt
             description: "Sample description"
