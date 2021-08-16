@@ -36,10 +36,6 @@ steps:
       yq eval ".snowflake.outputs.transformation.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
-      yq eval ".snowflake.outputs.analytics.account = \"$SNOWFLAKE_ACCOUNT\"" -i dbt/profiles.yml 
-      yq eval ".snowflake.outputs.analytics.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
-      yq eval ".snowflake.outputs.analytics.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
-      yq eval ".snowflake.outputs.analytics.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
   environment:
     SNOWFLAKE_ACCOUNT:
       from_secret: SNOWFLAKE_ACCOUNT
