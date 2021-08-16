@@ -3,6 +3,7 @@ snowflake:
   outputs:
 
     transformation:
+      &snowflake-common
       type: snowflake
       account: SNOWFLAKE_ACCOUNT
       user: SNOWFLAKE_DBT_USER
@@ -17,15 +18,5 @@ snowflake:
       query_tag: dbt_airflow
 
     analitics:
-      type: snowflake
-      account: SNOWFLAKE_ACCOUNT
-      user: SNOWFLAKE_DBT_USER
-      role: TRANSFORMER
-      private_key_path: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
-      private_key_passphrase: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
-      schema: REPORTING
+      <<: *snowflake-common
       database: ANALYTICS
-      warehouse: TRANSFORMING
-      threads: 2
-      client_session_keep_alive: False
-      query_tag: dbt_airflow
