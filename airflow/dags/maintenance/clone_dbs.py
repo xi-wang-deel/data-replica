@@ -1,0 +1,55 @@
+import datetime
+from airflow import DAG
+from airflow.models import Variable
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+
+
+DBS = Variable.get('snowflake_dev_dbs')
+
+base_sql="""
+    -- Init
+    create or replace database dev_{db} clone {db};
+    grant all on database dev_{db} to role developer;
+    grant usage on database dev_{db} to developer;
+
+    -- Schemas
+    grant all privileges on all schemas in database dev_{db} to role developer;
+    grant all privileges on future schemas in database dev_{db} to role developer;
+
+    -- Tables
+    grant all privileges on all tables in database dev_{db} to role developer;
+    grant all privileges on future tables in database dev_{db} to role developer;
+
+    -- Views
+    grant all privileges on all views in database dev_{db} to role developer;
+    grant all privileges on future views in database dev_{db} to role developer;
+
+"""
+
+sql_dev_dbs = ""
+for db in DBS.split(','):
+    sql_dev_dbs += base_sql.format(db=db)
+
+
+default_args = {
+    "owner": "Airflow",
+    "start_date": datetime.datetime(2021,8,16)
+}
+
+dag = DAG(
+    dag_id='refresh_dev_dbs',
+    default_args=default_args,
+    schedule_interval='@daily',
+    tags= ["maintenance", "snowflake"],
+    description='Recreate develompent databases in Snowflake',
+)
+
+
+refresh_dbs = SnowflakeOperator(
+    task_id='refresh_dbs', 
+    dag=dag, 
+    snowflake_conn_id='snowflake_conn', 
+    sql=sql_dev_dbs
+)
+
+refresh_dbs
