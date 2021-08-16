@@ -9,20 +9,23 @@ DBS = Variable.get('snowflake_dev_dbs')
 base_sql="""
     -- Init
     create or replace database dev_{db} clone {db};
-    grant all on database dev_{db} to role developer;
     grant usage on database dev_{db} to developer;
 
     -- Schemas
-    grant all privileges on all schemas in database dev_{db} to role developer;
-    grant all privileges on future schemas in database dev_{db} to role developer;
+    grant ownership on all schemas in database dev_{db} to role developer revoke current grants;
+    grant ownership on future schemas in database dev_{db} to role developer revoke current grants;
 
     -- Tables
-    grant all privileges on all tables in database dev_{db} to role developer;
-    grant all privileges on future tables in database dev_{db} to role developer;
+    grant ownership on all tables in database dev_{db} to role developer revoke current grants;
+    grant ownership on future tables in database dev_{db} to role developer revoke current grants;
 
     -- Views
-    grant all privileges on all views in database dev_{db} to role developer;
-    grant all privileges on future views in database dev_{db} to role developer;
+    grant ownership on all views in database dev_{db} to role developer revoke current grants;
+    grant ownership on future views in database dev_{db} to role developer revoke current grants;
+    
+    -- Functions
+    grant ownership on all functions in database dev_{db} to role developer revoke current grants;
+    grant ownership on future functions in database dev_{db} to role developer revoke current grants;
 
 """
 
