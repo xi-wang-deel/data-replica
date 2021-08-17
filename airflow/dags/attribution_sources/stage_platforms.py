@@ -2,12 +2,16 @@ import airflow
 import datetime
 from airflow import DAG
 from datetime import timedelta
+from airflow.models import Variable
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
+from airflow.operators.bash import BashOperator
 
 '''
 Stage data into Snowflake from paid platforms.
 '''
+DBT_HOME = Variable.get('dbt_home')
+DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
 
 google_id = 'grease_jealous'
 linkedin_id = 'sandworm_swab'
@@ -108,9 +112,16 @@ heap_sensor = FivetranSensor(
     dag=dag
 )
 
+dbt_run_attribution = BashOperator(
+    task_id='dbt_run_attribution',
+    bash_command=f'dbt run --models tag:attribution_model {DBT_CONFIG}',
+    dag=dag
+)
+
 stage_google >> google_sensor
 stage_linkedin >> linkedin_sensor
 stage_facebook >> facebook_sensor
 stage_salesforce >> salesforce_sensor
 stage_heap >> heap_sensor
+[google_sensor,linkedin_sensor,facebook_sensor,salesforce_sensor,heap_sensor] >> dbt_run_attribution
 
