@@ -26,10 +26,10 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='Attribution_all_sources',
+    dag_id='attribution_model',
     default_args=default_args,
     schedule_interval='@daily',
-    description='Update source data for attribution (facebook, linkedin, google, salesforce, heap',
+    description='Update source data for attribution and transform it in dbt,
 )
 
 stage_google = FivetranOperator(
