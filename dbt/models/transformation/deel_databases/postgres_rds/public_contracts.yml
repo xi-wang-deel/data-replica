@@ -20,19 +20,6 @@ models:
           description: Link to clients table (that is created based on profiles table)
         - name: contract_type
           description: "{{ doc('contract_type') }}"
-          tests:
-            - accepted_values:
-                - values:
-                    - commission
-                    - employee
-                    - eor
-                    - milestones
-                    - ongoing_time_based
-                    - pay_as_you_go_time_based
-                    - payg_milestones
-                    - payg_tasks
-                    - time_based
-                    - unknown
         - name: country
           description: Country where contract is registered
         - name: effective_date
