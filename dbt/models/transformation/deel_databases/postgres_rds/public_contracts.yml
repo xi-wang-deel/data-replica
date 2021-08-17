@@ -1,4 +1,5 @@
 # TODO: one file per table or all tables in one yml file?
+# TODO: is that possible to list data tests here?
 version: 2
 
 models:
