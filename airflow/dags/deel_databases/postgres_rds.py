@@ -85,7 +85,7 @@ dbt_schema_test_transactions = BashOperator(
 
 dbt_data_tests = BashOperator(
     task_id='dbt_data_tests',
-    bash_command=f'dbt test --data tag:postgres_rds {DBT_CONFIG}',
+    bash_command=f'dbt test --data {DBT_CONFIG}',
     dag=dag
 )
 
