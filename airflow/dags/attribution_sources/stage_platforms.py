@@ -29,7 +29,7 @@ dag = DAG(
     dag_id='attribution_model',
     default_args=default_args,
     schedule_interval='@daily',
-    description='Update source data for attribution and transform it in dbt,
+    description='Update source data for attribution and transform it in dbt'
 )
 
 stage_google = FivetranOperator(
