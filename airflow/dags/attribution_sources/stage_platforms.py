@@ -13,7 +13,7 @@ google_id = 'grease_jealous'
 linkedin_id = 'sandworm_swab'
 facebook_id = 'accompaniment_reversible'
 salesforce_id ='fairer_aviation'
-##heap_id = 'ont_easier'
+heap_id = 'balm_helplessness'
 
 default_args = {
     'owner': 'Mat',
@@ -26,10 +26,11 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='Attribution_all_sources',
+    dag_id='attribution_model',
     default_args=default_args,
     schedule_interval='@daily',
-    description='Update source data for attribution (facebook, linkedin, google, salesforce, heap',
+    tags=["attribution", "source", "dbt"],
+    description='Update source data for attribution and transform it in dbt'
 )
 
 stage_google = FivetranOperator(
@@ -92,24 +93,24 @@ salesforce_sensor = FivetranSensor(
     dag=dag
 )
 
-# stage_heap = FivetranOperator(
-#     task_id='Stage_Heap',
-#     fivetran_conn_id='fivetran_conn',
-#     connector_id=heap_id,
-#     dag=dag
-# )
-#
-# heap_sensor = FivetranSensor(
-#     task_id='Heap_Sensor',
-#     fivetran_conn_id='fivetran_conn',
-#     connector_id=heap_id,
-#     poke_interval=5,
-#     dag=dag
-# )
+stage_heap = FivetranOperator(
+    task_id='Stage_Heap',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=heap_id,
+    dag=dag
+)
+
+heap_sensor = FivetranSensor(
+    task_id='Heap_Sensor',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=heap_id,
+    poke_interval=5,
+    dag=dag
+)
 
 stage_google >> google_sensor
 stage_linkedin >> linkedin_sensor
 stage_facebook >> facebook_sensor
 stage_salesforce >> salesforce_sensor
-#stage_heap >> heap_sensor
+stage_heap >> heap_sensor
 
