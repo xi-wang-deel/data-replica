@@ -83,7 +83,14 @@ dbt_schema_test_transactions = BashOperator(
     dag=dag
 )
 
+dbt_data_tests = BashOperator(
+    task_id='dbt_data_tests',
+    bash_command=f'dbt test --data tag:postgres_rds {DBT_CONFIG}',
+    dag=dag
+)
+
 start >> dbt_clean >> stage_rds >> rds_sensor
-rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts >> end
-rds_sensor >> dbt_run_invoices >> dbt_schema_test_invoices >> end
-rds_sensor >> dbt_run_transactions >> dbt_schema_test_transactions >> end
+rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts
+rds_sensor >> dbt_run_invoices >> dbt_schema_test_invoices
+rds_sensor >> dbt_run_transactions >> dbt_schema_test_transactions
+[dbt_schema_test_contracts, dbt_schema_test_invoices, dbt_schema_test_transactions] >> dbt_data_tests >> end
