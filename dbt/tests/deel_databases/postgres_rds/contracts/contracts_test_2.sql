@@ -3,4 +3,4 @@
   })
 }}
 
-select 1 where 1=1
+select 1 where 1=0

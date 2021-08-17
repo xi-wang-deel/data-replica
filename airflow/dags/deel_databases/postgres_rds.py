@@ -50,6 +50,7 @@ dbt_clean = BashOperator(
     dag=dag
 )
 
+# TODO dbt_run_contracts or create_clean_contracts or transtofmation_contracts
 dbt_run_contracts = BashOperator(
     task_id='dbt_run_contracts',
     bash_command=f'dbt run --models public_contracts {DBT_CONFIG}',
