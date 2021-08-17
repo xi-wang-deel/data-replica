@@ -5,13 +5,17 @@ models:
       description: "Clean transactions table on transformation DB"
       columns:
         - name: id
-          description: todooo
+          description: Technical ID
           tests:
             - unique
             - not_null
         - name: user_id
-          description: todooo
+          description: Link to profiles
         - name: amount
           description: todooo
         - name: contract_id
-          description: todooo
+          description: Link to contracts table
+        - name: transaction_type
+          description: Pay in or pay out type of transaction
+        - name: currency
+          description: Currency of the transaction
