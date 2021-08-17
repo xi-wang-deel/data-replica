@@ -1,3 +1,6 @@
+# TODO 1: dates: how to name? Date when contract was created / timestamp ?
+# TODO 2: fk: how to name? Link / relationship / fk?
+# TODO 3: public_invoices name?
 version: 2
 
 models:
@@ -5,25 +8,36 @@ models:
       description: "Clean invoices table on transformation DB"
       columns:
         - name: id
-          description: todooo
+          description: Technical ID of the invoice
           tests:
             - unique
             - not_null
         - name: created_at
-          description: todooo
+          description: Timestamp when the row was created
         - name: amount
-          description: todooo
+          description: Total amount in USD
         - name: rates
-          description: todooo
+          description: Currency exchange rate when this invoice was created
         - name: currency
-          description: todooo
+          description: Currency to use for invoice (contract currency)
         - name: user_id
-          description: todooo
+          description: Link to clients table (that is created based on profiles table)
         - name: paid_at
-          description: todooo
+          description: Timestamp when client paid invoice
         - name: status
-          description: todooo
+          description: Current invoice status
+          tests:
+            - accepted_values:
+                - values:
+                    - cancelled
+                    - failed
+                    - open
+                    - paid
+                    - pending
+                    - preprocessing
+                    - processing
+                    - skipped
         - name: contract_id
-          description: todooo
+          description: Link to contracts table
         - name: internal_tx_id
-          description: todooo
+          description: Link to transactions table

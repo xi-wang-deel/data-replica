@@ -17,6 +17,7 @@ default_args = {
     "email_on_failure": False
 }
 
+# TODO should every single EL / ELT pipeline start with elt?
 dag = DAG(
     'elt_postgres_rds',
     schedule_interval=None,
@@ -88,6 +89,6 @@ dbt_schema_test_transactions = BashOperator(
 )
 
 start >> dbt_clean >> stage_rds >> rds_sensor
-rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts >> dbt_data_test_contracts >> end
+rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts >> end
 rds_sensor >> dbt_run_invoices >> dbt_schema_test_invoices >> end
 rds_sensor >> dbt_run_transactions >> dbt_schema_test_transactions >> end
