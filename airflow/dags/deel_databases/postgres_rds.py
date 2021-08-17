@@ -103,4 +103,4 @@ start >> dbt_clean >> stage_rds >> rds_sensor
 rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts >> dbt_data_tests_contracts
 rds_sensor >> dbt_run_invoices >> dbt_schema_test_invoices >> dbt_data_tests_invoices
 rds_sensor >> dbt_run_transactions >> dbt_schema_test_transactions >> dbt_data_tests_transactions
-[dbt_data_tests_contracts, dbt_data_tests_invoices, dbt_data_tests_transactions >> end
+[dbt_data_tests_contracts, dbt_data_tests_invoices, dbt_data_tests_transactions] >> end
