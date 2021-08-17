@@ -3,6 +3,8 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.dummy_operator import DummyOperator
 from airflow.operators.bash import BashOperator
+from fivetran_provider.operators.fivetran import FivetranOperator
+from fivetran_provider.sensors.fivetran import FivetranSensor
 
 DBT_HOME = Variable.get('dbt_home')
 DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
@@ -25,6 +27,21 @@ dag = DAG(
 
 start = DummyOperator(task_id="start", dag=dag)
 end = DummyOperator(task_id="end", dag=dag)
+
+stage_rds = FivetranOperator(
+    task_id='stage_rds',
+    fivetran_conn_id='fivetran_conn',
+    connector_id='enjoying_staff',
+    dag=dag
+)
+
+rds_sensor = FivetranSensor(
+    task_id='rds_sensor',
+    fivetran_conn_id='fivetran_conn',
+    connector_id='enjoying_staff',
+    poke_interval=5,
+    dag=dag
+)
 
 dbt_clean = BashOperator(
     task_id='dbt_clean',
@@ -70,7 +87,7 @@ dbt_schema_test_transactions = BashOperator(
     dag=dag
 )
 
-start >> dbt_clean
-dbt_clean >> dbt_run_contracts >> dbt_schema_test_contracts >> dbt_data_test_contracts >> end
-dbt_clean >> dbt_run_invoices >> dbt_schema_test_invoices >> end
-dbt_clean >> dbt_run_transactions >> dbt_schema_test_transactions >> end
+start >> dbt_clean >> stage_rds >> rds_sensor
+rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts >> dbt_data_test_contracts >> end
+rds_sensor >> dbt_run_invoices >> dbt_schema_test_invoices >> end
+rds_sensor >> dbt_run_transactions >> dbt_schema_test_transactions >> end
