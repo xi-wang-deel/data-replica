@@ -63,11 +63,11 @@ final AS(
         COALESCE(a.impressions,b.impressions,0) AS impressions,
         COALESCE(a.conversions,b.conversions,0) AS conversions,
         COALESCE(a.amount_usd,b.amount_usd,0) AS spend,
-        COALESCE(attribution_all,0) AS uniques,
+        COALESCE(attribution_uniques,0) AS uniques,
         COALESCE(attribution_demo_booked,0) AS demos_booked,
         COALESCE(attribution_demo_completed,0) AS demos_complited,
         COALESCE(attribution_sqo,0) AS sqos,
-        COALESCE(attribution_closed,0) AS closed
+        COALESCE(attribution_closed_won,0) AS closed
     FROM final_heap_model
              FULL OUTER JOIN (SELECT * FROM all_platform_data WHERE channel IN ('linkedin_paid_ads','facebook_paid_ads')) a
                              ON a.day::date = final_heap_model.period::date

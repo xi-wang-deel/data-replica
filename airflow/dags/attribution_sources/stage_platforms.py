@@ -13,7 +13,7 @@ google_id = 'grease_jealous'
 linkedin_id = 'sandworm_swab'
 facebook_id = 'accompaniment_reversible'
 salesforce_id ='fairer_aviation'
-heap_id = 'ont_easier'
+heap_id = 'balm_helplessness'
 
 default_args = {
     'owner': 'Mat',
@@ -26,10 +26,11 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='Stage_Paid_Platforms',
+    dag_id='attribution_model',
     default_args=default_args,
     schedule_interval='@daily',
-    description='Stage paid platform data from Fivetran to Snowflake',
+    tags=["attribution", "source", "dbt"],
+    description='Update source data for attribution and transform it in dbt'
 )
 
 stage_google = FivetranOperator(

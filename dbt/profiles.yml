@@ -1,16 +1,22 @@
 snowflake:
   target: transformation
   outputs:
+
     transformation:
+      &snowflake-common
       type: snowflake
       account: SNOWFLAKE_ACCOUNT
       user: SNOWFLAKE_DBT_USER
       role: TRANSFORMER
       private_key_path: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
       private_key_passphrase: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
-      schema: PUBLIC
+      schema: DBT
       database: TRANSFORMATION
       warehouse: TRANSFORMING
-      threads: 2
+      threads: 3
       client_session_keep_alive: False
       query_tag: dbt_airflow
+
+    analitics:
+      <<: *snowflake-common
+      database: ANALYTICS

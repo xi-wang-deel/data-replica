@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: heap
+    database: raw
+    tables:
+      - name: session
+      - name: event

@@ -11,7 +11,7 @@ WITH campaign_history AS (
             ID AS campaign_id,
             NAME AS campaign_name,
             row_number() OVER (PARTITION BY ID ORDER BY UPDATED_AT DESC) newest
-        FROM RAW.GOOGLE_ADS.CAMPAIGN_HISTORY ch) temp
+        FROM {{source('google_ads','campaign_history')}} ch) temp
     WHERE newest = 1
 )
 
@@ -25,7 +25,7 @@ SELECT
     SUM(COALESCE(CONVERSIONS,0)) as conversions,
     SUM(COALESCE(COST,0)) as amount_usd
 
-FROM RAW.GOOGLE_ADS.CAMPAIGN_STATS cs
+FROM {{source('google_ads','campaign_stats')}} cs
 LEFT JOIN campaign_history ch
     ON cs.CAMPAIGN_ID = ch.campaign_id
 GROUP BY 1,2,3

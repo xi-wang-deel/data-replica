@@ -69,7 +69,7 @@ select
         WHEN (referrer IS NULL AND landing_page_query IS NULL) OR (referrer ILIKE '%letsdeel%' AND landing_page_query IS NULL) THEN 'other'
         else 'long_tail'
     end as channel
-from RAW.HEAP.SESSION s
+from {{source('heap','session')}} s
 where landing_page like '%letsdeel%' --only care about main page
 and split_part(landing_page, '.', 1) not in ('demo', 'app', 'microverse') --excluding test and misc visits
 )
