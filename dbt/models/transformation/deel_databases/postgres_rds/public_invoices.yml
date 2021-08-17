@@ -28,7 +28,7 @@ models:
           description: "{{ doc('invoice_status') }}"
           tests:
             - accepted_values:
-              values: ['cancelled', 'failed', 'open', 'paid', 'pending', 'preprocessing', 'processing', 'skipped']
+                values: ['cancelled', 'failed', 'open', 'paid', 'pending', 'preprocessing', 'processing', 'skipped']
         - name: contract_id
           description: Link to contracts table
         - name: internal_tx_id

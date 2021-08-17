@@ -22,7 +22,7 @@ models:
           description: "{{ doc('contract_type') }}"
           tests:
             - accepted_values:
-              values: ['commission', 'employee', 'eor', 'milestones', 'ongoing_time_based',
+                values: ['commission', 'employee', 'eor', 'milestones', 'ongoing_time_based',
                            'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks', 'time_based', 'unknown']
         - name: country
           description: Country where contract is registered
@@ -34,6 +34,6 @@ models:
           description: "{{ doc('contract_status') }}"
           tests:
             - accepted_values:
-              values: ['new', 'under_review', 'waiting_for_employee_contract', 'waiting_for_client_sign', 'processing_payment', 'waiting_for_contractor_sign',
+                values: ['new', 'under_review', 'waiting_for_employee_contract', 'waiting_for_client_sign', 'processing_payment', 'waiting_for_contractor_sign',
                            'waiting_for_eor_sign', 'waiting_for_employee_sign', 'awaiting_deposit_payment', 'in_progress', 'completed',
                            'cancelled', 'user_cancelled', 'rejected', 'waiting_for_client_payment']
