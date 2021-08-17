@@ -26,10 +26,10 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='Stage_Paid_Platforms',
+    dag_id='Attribution_all_sources',
     default_args=default_args,
     schedule_interval='@daily',
-    description='Stage paid platform data from Fivetran to Snowflake',
+    description='Update source data for attribution (facebook, linkedin, google, salesforce, heap',
 )
 
 stage_google = FivetranOperator(
@@ -92,24 +92,24 @@ salesforce_sensor = FivetranSensor(
     dag=dag
 )
 
-stage_heap = FivetranOperator(
-    task_id='Stage_Heap',
-    fivetran_conn_id='fivetran_conn',
-    connector_id=heap_id,
-    dag=dag
-)
-
-heap_sensor = FivetranSensor(
-    task_id='Heap_Sensor',
-    fivetran_conn_id='fivetran_conn',
-    connector_id=heap_id,
-    poke_interval=5,
-    dag=dag
-)
+# stage_heap = FivetranOperator(
+#     task_id='Stage_Heap',
+#     fivetran_conn_id='fivetran_conn',
+#     connector_id=heap_id,
+#     dag=dag
+# )
+#
+# heap_sensor = FivetranSensor(
+#     task_id='Heap_Sensor',
+#     fivetran_conn_id='fivetran_conn',
+#     connector_id=heap_id,
+#     poke_interval=5,
+#     dag=dag
+# )
 
 stage_google >> google_sensor
 stage_linkedin >> linkedin_sensor
 stage_facebook >> facebook_sensor
 stage_salesforce >> salesforce_sensor
-stage_heap >> heap_sensor
+#stage_heap >> heap_sensor
 
