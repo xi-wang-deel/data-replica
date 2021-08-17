@@ -1,5 +1,5 @@
 {{config({
-    "tags": ["postgres_rds"]
+    "tags": ["postgres_rds_contracts"]
   })
 }}
 

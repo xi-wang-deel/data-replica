@@ -60,6 +60,11 @@ dbt_schema_test_contracts = BashOperator(
     bash_command=f'dbt test --models public_contracts {DBT_CONFIG}',
     dag=dag
 )
+dbt_data_tests_contracts = BashOperator(
+    task_id='dbt_data_tests_contracts',
+    bash_command=f'dbt test --data --models tag:postgres_rds_contracts {DBT_CONFIG}',
+    dag=dag
+)
 
 dbt_run_invoices = BashOperator(
     task_id='dbt_run_invoices',
@@ -69,6 +74,11 @@ dbt_run_invoices = BashOperator(
 dbt_schema_test_invoices = BashOperator(
     task_id='dbt_schema_test_invoices',
     bash_command=f'dbt test --models public_invoices {DBT_CONFIG}',
+    dag=dag
+)
+dbt_data_tests_invoices = BashOperator(
+    task_id='dbt_data_tests_invoices',
+    bash_command=f'dbt test --data --models tag:postgres_rds_invoices {DBT_CONFIG}',
     dag=dag
 )
 
@@ -82,15 +92,15 @@ dbt_schema_test_transactions = BashOperator(
     bash_command=f'dbt test --models public_transactions {DBT_CONFIG}',
     dag=dag
 )
-
-dbt_data_tests = BashOperator(
-    task_id='dbt_data_tests',
-    bash_command=f'dbt test --data --models tag:postgres_rds {DBT_CONFIG}',
+dbt_data_tests_transactions = BashOperator(
+    task_id='dbt_data_tests_transactions',
+    bash_command=f'dbt test --data --models tag:postgres_rds_transactions {DBT_CONFIG}',
     dag=dag
 )
 
+
 start >> dbt_clean >> stage_rds >> rds_sensor
-rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts
-rds_sensor >> dbt_run_invoices >> dbt_schema_test_invoices
-rds_sensor >> dbt_run_transactions >> dbt_schema_test_transactions
-[dbt_schema_test_contracts, dbt_schema_test_invoices, dbt_schema_test_transactions] >> dbt_data_tests >> end
+rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts >> dbt_data_tests_contracts
+rds_sensor >> dbt_run_invoices >> dbt_schema_test_invoices >> dbt_data_tests_invoices
+rds_sensor >> dbt_run_transactions >> dbt_schema_test_transactions >> dbt_data_tests_transactions
+[dbt_data_tests_contracts, dbt_data_tests_invoices, dbt_data_tests_transactions >> end
