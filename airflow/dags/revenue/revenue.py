@@ -38,25 +38,19 @@ dbt_run_saas_fees = BashOperator(
     dag=dag
 )
 dbt_data_test_saas_fees = BashOperator(
-    task_id='dbt_test_saas_fees',
-    bash_command=f'dbt test --data saas_fees {DBT_CONFIG}',
+    task_id='dbt_data_test_saas_fees',
+    bash_command=f'dbt test --data --models tag:saas_fees {DBT_CONFIG}',
     dag=dag
 )
 
-dbt_run_fxPayinSpread = BashOperator(
-    task_id='dbt_run_fxPayinSpread',
-    bash_command=f'dbt run --models fxPayinSpread {DBT_CONFIG}',
+dbt_run_fx_pay_in_spread = BashOperator(
+    task_id='dbt_run_fx_pay_in_spread',
+    bash_command=f'dbt run --models fx_pay_in_spread {DBT_CONFIG}',
     dag=dag
 )
-
-dbt_run_fx_payout_spread = BashOperator(
-    task_id='dbt_run_fx_payout_spread',
-    bash_command=f'dbt run --models fx_payout_spread {DBT_CONFIG}',
-    dag=dag
-)
-dbt_data_test_fx_payout_spread = BashOperator(
-    task_id='dbt_data_test_fx_payout_spread',
-    bash_command=f'dbt test --data fx_payout_spread {DBT_CONFIG}',
+dbt_data_test_fx_pay_in_spread = BashOperator(
+    task_id='dbt_data_test_fx_pay_in_spread',
+    bash_command=f'dbt test --data --models tag:fx_pay_in_spread {DBT_CONFIG}',
     dag=dag
 )
 
@@ -65,8 +59,12 @@ dbt_run_revenue_merge = BashOperator(
     bash_command=f'dbt run --models revenue_merge {DBT_CONFIG}',
     dag=dag
 )
+dbt_run_revenue_stream_dimension = BashOperator(
+    task_id='dbt_run_revenue_stream_dimension',
+    bash_command=f'dbt run --models tag:revenue_dimensions {DBT_CONFIG}',
+    dag=dag
+)
 
 start >> dbt_clean >> dbt_run_saas_fees >> dbt_data_test_saas_fees
-dbt_clean >> dbt_run_fx_payout_spread >> dbt_data_test_fx_payout_spread
-dbt_clean >> dbt_run_fxPayinSpread
-[dbt_data_test_saas_fees, dbt_data_test_fx_payout_spread, dbt_run_fxPayinSpread] >> dbt_run_revenue_merge >> end
+dbt_clean >> dbt_run_fx_pay_in_spread >> dbt_data_test_fx_pay_in_spread
+[dbt_data_test_saas_fees, dbt_data_test_fx_pay_in_spread] >> dbt_run_revenue_merge >> dbt_run_revenue_stream_dimension >> end

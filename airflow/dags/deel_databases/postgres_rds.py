@@ -20,7 +20,7 @@ default_args = {
 # TODO should every single EL / ELT pipeline start with elt?
 dag = DAG(
     'elt_postgres_rds',
-    schedule_interval=None,
+    schedule_interval="0 */4 * * *",
     default_args=default_args,
     description='Extract, load and transform required tables from RDS core database',
     catchup=False,
@@ -50,6 +50,7 @@ dbt_clean = BashOperator(
     dag=dag
 )
 
+# TODO dbt_run_contracts or create_clean_contracts or transtofmation_contracts
 dbt_run_contracts = BashOperator(
     task_id='dbt_run_contracts',
     bash_command=f'dbt run --models public_contracts {DBT_CONFIG}',
@@ -60,9 +61,9 @@ dbt_schema_test_contracts = BashOperator(
     bash_command=f'dbt test --models public_contracts {DBT_CONFIG}',
     dag=dag
 )
-dbt_data_test_contracts = BashOperator(
-    task_id='dbt_data_test_contracts',
-    bash_command=f'dbt test --data contracts_test_1 {DBT_CONFIG}',
+dbt_data_tests_contracts = BashOperator(
+    task_id='dbt_data_tests_contracts',
+    bash_command=f'dbt test --data --models tag:postgres_rds_contracts {DBT_CONFIG}',
     dag=dag
 )
 
@@ -76,6 +77,11 @@ dbt_schema_test_invoices = BashOperator(
     bash_command=f'dbt test --models public_invoices {DBT_CONFIG}',
     dag=dag
 )
+dbt_data_tests_invoices = BashOperator(
+    task_id='dbt_data_tests_invoices',
+    bash_command=f'dbt test --data --models tag:postgres_rds_invoices {DBT_CONFIG}',
+    dag=dag
+)
 
 dbt_run_transactions = BashOperator(
     task_id='dbt_run_transactions',
@@ -87,8 +93,20 @@ dbt_schema_test_transactions = BashOperator(
     bash_command=f'dbt test --models public_transactions {DBT_CONFIG}',
     dag=dag
 )
+dbt_data_tests_transactions = BashOperator(
+    task_id='dbt_data_tests_transactions',
+    bash_command=f'dbt test --data --models tag:postgres_rds_transactions {DBT_CONFIG}',
+    dag=dag
+)
+
+dbt_run_dimensions = BashOperator(
+    task_id='dbt_run_dimensions',
+    bash_command=f'dbt run --models tag:postgres_rds_dimensions {DBT_CONFIG}',
+    dag=dag
+)
 
 start >> dbt_clean >> stage_rds >> rds_sensor
-rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts >> end
-rds_sensor >> dbt_run_invoices >> dbt_schema_test_invoices >> end
-rds_sensor >> dbt_run_transactions >> dbt_schema_test_transactions >> end
+rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts >> dbt_data_tests_contracts
+rds_sensor >> dbt_run_invoices >> dbt_schema_test_invoices >> dbt_data_tests_invoices
+rds_sensor >> dbt_run_transactions >> dbt_schema_test_transactions >> dbt_data_tests_transactions
+[dbt_data_tests_contracts, dbt_data_tests_invoices, dbt_data_tests_transactions] >> dbt_run_dimensions >> end

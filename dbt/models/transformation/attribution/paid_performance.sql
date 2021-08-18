@@ -1,10 +1,9 @@
-{{config({
-    "schema": "marketing",
-    "database": "analytics",
-    "tags": ["attribution_model"],
-    "materialized": "table",
-  })
-}}
+{{ config(
+    schema = "marketing",
+    database = "dev_analytics" if target.name == "dev_env" else "analytics",
+    materialized = "table",
+    tags = ["attribution_model"]
+) }}
 
 WITH final_heap_model AS(
     SELECT *

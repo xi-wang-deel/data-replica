@@ -1,6 +1,6 @@
 {% docs contract_type %}
 	
-One of the following values:
+Current contract type. One of the following values:
 
 | status                      | definition                                       |
 |-----------------------------|--------------------------------------------------|
@@ -20,7 +20,8 @@ One of the following values:
 
 {% docs contract_status %}
 	
-One of the following values: 
+Current contract status. One of the following values: 
+<!--- TODO: alphabetical or process order? -->
 
 | status                            | definition                                       |
 |-----------------------------------|--------------------------------------------------|
@@ -39,5 +40,23 @@ One of the following values:
 | user_cancelled                    |                                                  |
 | cancelled                         |                                                  |
 | completed                         |                                                  |
+
+{% enddocs %}
+
+{% docs invoice_status %}
+	
+Current invoice status. One of the following values: 
+
+| status                            | definition                                       |
+|-----------------------------------|--------------------------------------------------|
+| cancelled                         |                                                  |
+| failed                            |                                                  |
+| open                              |                                                  |
+| paid                              |                                                  |
+| pending                           |                                                  |
+| preprocessing                     |                                                  |
+| processing                        |                                                  |
+| skipped                           |                                                  |
+| new                               |                                                  |
 
 {% enddocs %}
