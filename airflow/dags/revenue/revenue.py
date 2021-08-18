@@ -56,7 +56,7 @@ dbt_data_test_fx_pay_in_spread = BashOperator(
 
 dbt_run_revenue_merge = BashOperator(
     task_id='dbt_run_revenue_merge',
-    bash_command=f'dbt run --models revenue_merge {DBT_CONFIG}',
+    bash_command=f'dbt run --models revenues {DBT_CONFIG}',
     dag=dag
 )
 dbt_run_revenue_stream_dimension = BashOperator(
