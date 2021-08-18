@@ -5,7 +5,7 @@
   })
 }}
 
-select 'fxPayinSpread' as type, 1800 as amount_usd
+select 'fxPayoutSpread' as type, 1800 as amount_usd
 
 /*
 with v1 as (
