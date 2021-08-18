@@ -59,7 +59,12 @@ dbt_run_revenue_merge = BashOperator(
     bash_command=f'dbt run --models revenue_merge {DBT_CONFIG}',
     dag=dag
 )
+dbt_run_revenue_stream_dimension = BashOperator(
+    task_id='dbt_run_revenue_stream_dimension',
+    bash_command=f'dbt run --models tag:revenue_dimensions {DBT_CONFIG}',
+    dag=dag
+)
 
 start >> dbt_clean >> dbt_run_saas_fees >> dbt_data_test_saas_fees
 dbt_clean >> dbt_run_fx_pay_in_spread >> dbt_data_test_fx_pay_in_spread
-[dbt_data_test_saas_fees, dbt_data_test_fx_pay_in_spread] >> dbt_run_revenue_merge >> end
+[dbt_data_test_saas_fees, dbt_data_test_fx_pay_in_spread] >> dbt_run_revenue_merge >> dbt_run_revenue_stream_dimension >> end
