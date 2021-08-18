@@ -6,4 +6,4 @@
 ) }}
 
 select *
-from  {{ref('dim_revenue_streams')}}
+from  {{ref('dim_revenue_streams_')}}
