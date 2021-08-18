@@ -1,7 +1,7 @@
 {{config({
     "materialized": "table",
     "database": "analytics",
-    "schema": "postgres_rds"
+    "schema": "postgres_rds",
     "tags": ["postgres_rds_dimensions"]
   })
 }}
