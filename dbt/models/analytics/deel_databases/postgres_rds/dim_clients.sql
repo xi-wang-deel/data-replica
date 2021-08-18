@@ -6,4 +6,4 @@
 )}}
 
 select id, email, name, country
-from  {{ref('dim_clients')}}
+from  {{ref('dim_clients_')}}
