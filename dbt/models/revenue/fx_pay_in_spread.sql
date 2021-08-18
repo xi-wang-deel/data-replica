@@ -5,12 +5,12 @@
   })
 }}
 
---select 'fxPayinSpread' as type, 400 as amount_usd
+select 'fxPayinSpread' as type, 800 as amount_usd
 
-
+/*
 with v1 as (
   select tr.id transaction_id, inv.created_at,
-    tr.amount,
+    tr.amount::float,
     coalesce(json_extract_path_text(inv.rates, 'rates.'||inv.currency),1)::float fx_rate,
     json_extract_path_text(inv.rates, 'risks.'||inv.currency)::float fx_risks,
     json_extract_path_text(inv.rates, 'risk')::float fx_risk
@@ -40,3 +40,4 @@ from v1
 union all
 select 'fxPayinSpread' as revenue_stream, transaction_id, created_at, fx_rate, 'v2' as version
 from v2
+*/
