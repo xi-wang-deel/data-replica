@@ -10,7 +10,7 @@
 
 with v1 as (
   select tr.id transaction_id, inv.created_at,
-    tr.amount::float,
+    tr.amount::float amount,
     coalesce(json_extract_path_text(inv.rates, 'rates.'||inv.currency),1)::float fx_rate,
     json_extract_path_text(inv.rates, 'risks.'||inv.currency)::float fx_risks,
     json_extract_path_text(inv.rates, 'risk')::float fx_risk
