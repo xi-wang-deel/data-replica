@@ -20,7 +20,7 @@ default_args = {
 # TODO should every single EL / ELT pipeline start with elt?
 dag = DAG(
     'elt_postgres_rds',
-    schedule_interval=None,
+    schedule_interval="0 */4 * * *",
     default_args=default_args,
     description='Extract, load and transform required tables from RDS core database',
     catchup=False,
@@ -99,9 +99,14 @@ dbt_data_tests_transactions = BashOperator(
     dag=dag
 )
 
+dbt_run_dimensions = BashOperator(
+    task_id='dbt_run_dimensions',
+    bash_command=f'dbt run --models tag:postgres_rds_dimensions {DBT_CONFIG}',
+    dag=dag
+)
 
 start >> dbt_clean >> stage_rds >> rds_sensor
 rds_sensor >> dbt_run_contracts >> dbt_schema_test_contracts >> dbt_data_tests_contracts
 rds_sensor >> dbt_run_invoices >> dbt_schema_test_invoices >> dbt_data_tests_invoices
 rds_sensor >> dbt_run_transactions >> dbt_schema_test_transactions >> dbt_data_tests_transactions
-[dbt_data_tests_contracts, dbt_data_tests_invoices, dbt_data_tests_transactions] >> end
+[dbt_data_tests_contracts, dbt_data_tests_invoices, dbt_data_tests_transactions] >> dbt_run_dimensions >> end
