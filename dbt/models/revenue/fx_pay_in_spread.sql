@@ -9,7 +9,7 @@
 
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at,
+  select tr.id transaction_id, inv.created_at,
     tr.amount::float,
     coalesce(json_extract_path_text(inv.rates, 'rates.'||inv.payment_currency),1)::float fx_rate,
     json_extract_path_text(inv.rates, 'risks.'||inv.payment_currency)::float fx_risks,
@@ -24,7 +24,7 @@ with v1 as (
     and tr.deleted_at IS NULL
 ),
 v2 as (
-  select tr.id transaction_id, tr.created_at, inv.exchange_fee,
+  select tr.id transaction_id, inv.created_at, inv.exchange_fee,
     coalesce(json_extract_path_text(inv.rates, 'rates.'||tr.payment_currency),1)::float fx_rate
   from {{ref('public_transactions')}} tr
   join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
