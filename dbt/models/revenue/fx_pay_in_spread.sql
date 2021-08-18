@@ -5,9 +5,9 @@
   })
 }}
 
-select 'fxPayinSpread' as type, 800 as amount_usd
+--select 'fxPayinSpread' as type, 800 as amount_usd
 
-/*
+
 with v1 as (
   select tr.id transaction_id, inv.created_at,
     tr.amount::float,
@@ -40,4 +40,3 @@ from v1
 union all
 select 'fxPayinSpread' as revenue_stream, transaction_id, created_at, fx_rate, 'v2' as version
 from v2
-*/
