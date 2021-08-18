@@ -22,6 +22,8 @@ models:
           description: Currency to use for invoice (contract currency)
         - name: user_id
           description: Link to clients table (that is created based on profiles table)
+        - name: contractor_id
+          description: Link to contractors table
         - name: paid_at
           description: Timestamp when client paid invoice
         - name: status
@@ -33,3 +35,5 @@ models:
           description: Link to contracts table
         - name: internal_tx_id
           description: Link to transactions table
+        - name: rates
+          description: Currency exchange rate when invoice was created
