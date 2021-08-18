@@ -5,4 +5,4 @@
   })
 }}
 
-select 'fxPayinSpread' as type, 500 as amount_usd
+select 'fxPayinSpread' as type, 400 as amount_usd
