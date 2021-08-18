@@ -11,8 +11,10 @@ models:
             - not_null
         - name: user_id
           description: Link to profiles
-        - name: item_id
-          description: Link to items
+        - name: item_id_text
+          description: Link to ??
+        - name: item_id_int
+          description: Numeric link to ?
         - name: amount
           description: todooo
         - name: contract_id
