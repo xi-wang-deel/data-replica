@@ -8,5 +8,4 @@
 
 select id, email, name, country
 from {{ source('postgres_rds_public', 'profile') }}
-where deleted_at is null
-and profile_type = 'client'
+where profile_type = 'client'
