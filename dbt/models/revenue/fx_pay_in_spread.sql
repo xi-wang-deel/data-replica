@@ -35,7 +35,7 @@ v2 as (
     --and tr.deleted_at IS NULL
 )
 
-select 'fxPayinSpread' as revenue_stream, transaction_id, created_at, amount, fx_rate, fx_risks, fx_risk, round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v1' as version
+select 'fxPayinSpread' as revenue_stream, transaction_id, created_at, fx_rate, 'v1' as version
 from v1
 union all
 select 'fxPayinSpread' as revenue_stream, transaction_id, created_at, fx_rate, 'v2' as version
