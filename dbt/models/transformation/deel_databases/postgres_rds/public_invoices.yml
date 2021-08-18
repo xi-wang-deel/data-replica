@@ -21,7 +21,7 @@ models:
         - name: currency
           description: Currency to use for invoice (contract currency)
         - name: payment_currency
-          description: Currency to use for receipts (client paid)
+          description: Currency to use for receipts  (client paid)
         - name: user_id
           description: Link to clients table (that is created based on profiles table)
         - name: contractor_id

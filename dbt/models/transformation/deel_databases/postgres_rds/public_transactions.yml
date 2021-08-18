@@ -14,7 +14,7 @@ models:
         - name: item_id_text
           description: Link to ??
         - name: item_id_int
-          description: Numeric link to ?
+          description: Numeric link to invoice?
         - name: amount
           description: todooo
         - name: contract_id
