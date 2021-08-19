@@ -1,6 +1,5 @@
 {{config(
     materialized = "table",
-    database = "dev_analytics" if target.name == "dev_env" else "analytics",
     schema = "postgres_rds",
     tags = ["postgres_rds_dimensions"]
 )}}
