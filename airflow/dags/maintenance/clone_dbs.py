@@ -27,6 +27,9 @@ base_sql="""
     grant ownership on all functions in database dev_{db} to role developer revoke current grants;
     grant ownership on future functions in database dev_{db} to role developer revoke current grants;
 
+    -- Privileges
+    grant all privileges on database dev_{db} to role developer;
+
 """
 
 sql_dev_dbs = ""
