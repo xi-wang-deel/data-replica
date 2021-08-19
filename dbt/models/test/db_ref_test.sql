@@ -1,5 +1,5 @@
 {{config(
-    database = env_var('SF_ANA_DB')
+    database = env_var('SNOWFLAKE_ANALYTICS_DB')
 )}}
 
 select 
