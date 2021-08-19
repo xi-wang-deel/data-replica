@@ -42,8 +42,15 @@ check_dbt = BashOperator(
     do_xcom_push=False,
     dag=dag
 )
-  
+
+check_envs = BashOperator(
+    task_id='check_envs',
+    bash_command='env',
+    do_xcom_push=False,
+    dag=dag
+)
   
 check_dbt_dir
 check_pip
 check_dbt
+check_envs
