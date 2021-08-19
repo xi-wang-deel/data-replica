@@ -20,6 +20,8 @@ models:
           description: Currency exchange rate when this invoice was created
         - name: currency
           description: Currency to use for invoice (contract currency)
+        - name: exchange_fee
+          descritpion: Exchange fee detrmined by invoice and payment currencies
         - name: payment_currency
           description: Currency to use for receipts  (client paid)
         - name: user_id

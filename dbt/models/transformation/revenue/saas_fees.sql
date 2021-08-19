@@ -42,6 +42,7 @@ TEST: New VS OLD data: https://docs.google.com/spreadsheets/d/1VSyZBZ6AHQBI5OYT2
 NEW:
     select to_char(PAID_AT, 'YYYY-MM'), sum(amount_usd)
     from analytics.dbt_revenue.fact_revenues
+    where revenue_stream = 'saasFees'
     group by 1
     order by 1
 
