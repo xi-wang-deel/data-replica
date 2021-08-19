@@ -8,6 +8,7 @@ sources:
       - name: invoice
       - name: transaction
       - name: profile
+      - name: withdrawal
   - name: postgres_rds_payments
     database: raw
     tables:
