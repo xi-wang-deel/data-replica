@@ -21,6 +21,7 @@ default_args = {
 dag = DAG(
     'elt_postgres_rds',
     schedule_interval="0 */4 * * *",
+    tags=["deel_platform"],
     default_args=default_args,
     description='Extract, load and transform required tables from RDS core database',
     catchup=False,
