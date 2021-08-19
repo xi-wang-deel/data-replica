@@ -18,5 +18,7 @@ RUN pip3 install apache-airflow-providers-amazon==1.4.0
 
 
 # Update and install git
+# This is here so that sys_checks runs successfully
+# Remove to increase build speed
 USER root
 RUN apt-get update && apt-get install -y git
