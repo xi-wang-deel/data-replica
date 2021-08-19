@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    database = "dev_analytics" if target.name == "dev_env" else "analytics",
+    database = "analytics",
     schema = "revenue",
     tags = ["revenue_dimensions"]
 ) }}
