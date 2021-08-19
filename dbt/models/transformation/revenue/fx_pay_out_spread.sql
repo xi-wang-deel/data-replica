@@ -1,9 +1,7 @@
-{{config({
-    "materialized": "table",
-    "database": "transformation",
-    "schema": "revenue"
-  })
-}}
+{{ config(
+    materialized = "table",
+    schema = "revenue"
+) }}
 
 select 'fxPayoutSpread' as type, 1800 as amount_usd
 

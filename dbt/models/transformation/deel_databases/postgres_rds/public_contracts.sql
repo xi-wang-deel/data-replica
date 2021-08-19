@@ -1,6 +1,5 @@
 {{config(
     materialized = "table",
-    database = "transformation",
     schema = "postgres_rds"
 )}}
 

@@ -33,4 +33,22 @@ select 'saasFees' as revenue_stream, transaction_id, invoice_id, user_id, paid_a
 from v1
 union all
 select 'saasFees' as revenue_stream, transaction_id, invoice_id, user_id, paid_at, currency, amount, fx_rate, fx_risks, fx_risk, round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v2' as version
-from v2
+from v2;
+
+
+
+/*
+TEST: New VS OLD data: https://docs.google.com/spreadsheets/d/1VSyZBZ6AHQBI5OYT2RpkSY3G3CyV1RfNC1-aQYzf448/edit#gid=0
+NEW:
+    select to_char(PAID_AT, 'YYYY-MM'), sum(amount_usd)
+    from analytics.dbt_revenue.fact_revenues
+    group by 1
+    order by 1
+
+OLD:
+    select to_char(rev."transactionAt", 'YYYY-MM'), sum(amount)
+    from revenues_rds."Revenues" rev
+    where rev."deletedAt" is null and rev.type = 'saasFees'
+    group by 1
+    order by 1
+ */
