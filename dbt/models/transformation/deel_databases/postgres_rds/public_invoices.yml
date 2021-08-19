@@ -24,6 +24,8 @@ models:
           descritpion: Exchange fee detrmined by invoice and payment currencies
         - name: payment_currency
           description: Currency to use for receipts  (client paid)
+        - name: root_invoice_id
+          description: when not null, this is the root invoice when part of a mass-payment invoice
         - name: user_id
           description: Link to clients table (that is created based on profiles table)
         - name: contractor_id
