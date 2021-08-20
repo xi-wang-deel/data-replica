@@ -1,6 +1,6 @@
 {{config(
     materialized = "table",
-    schema = "postgres",
+    schema = "postgres_rds",
     tags = ["postgres_rds"]
 )}}
 
