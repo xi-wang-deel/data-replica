@@ -74,4 +74,10 @@ dbt_run_dimensions = BashOperator(
     dag=dag
 )
 
-start >> dbt_clean >> stage_rds >> rds_sensor >> dbt_run_postgres_rds >> dbt_schema_test_postgres_rds >> dbt_data_tests_postgres_rds >> dbt_run_dimensions >> end
+dbt_test_dimensions = BashOperator(
+    task_id='dbt_test_dimensions',
+    bash_command=f'dbt test --models tag:postgres_rds_dimensions {DBT_CONFIG}',
+    dag=dag
+)
+
+start >> dbt_clean >> stage_rds >> rds_sensor >> dbt_run_postgres_rds >> dbt_schema_test_postgres_rds >> dbt_data_tests_postgres_rds >> dbt_run_dimensions >> dbt_test_dimensions >> end
