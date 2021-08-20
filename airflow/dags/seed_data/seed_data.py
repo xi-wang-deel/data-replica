@@ -34,5 +34,10 @@ dbt_seed = BashOperator(
     bash_command=f'dbt seed {DBT_CONFIG}',
     dag=dag
 )
+dbt_run_country_dimension = BashOperator(
+    task_id='dbt_run_country_dimension',
+    bash_command=f'dbt run -m dim_country {DBT_CONFIG}',
+    dag=dag
+)
 
-start >> dbt_seed >> end
+start >> dbt_seed >> dbt_run_country_dimension >> end

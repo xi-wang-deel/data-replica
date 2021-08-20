@@ -13,9 +13,9 @@ models:
           description: Client email
         - name: name
           description: Client name
-        - name: country
+        - name: country_code
           description: Link to country dimension
           tests:
-            - relationship:
-                to: ref('country_codes_iso_3166')
-                field: alpha_2
+            - relationships:
+                to: ref('dim_country_')
+                field: country_code
