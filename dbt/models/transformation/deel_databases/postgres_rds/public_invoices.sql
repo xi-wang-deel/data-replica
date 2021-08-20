@@ -1,6 +1,7 @@
 {{config(
     materialized = "table",
-    schema = "postgres_rds"
+    schema = "postgres_rds",
+    tags = ["postgres_rds"]
 )}}
 
 select id, created_at, amount, rates, currency, exchange_fee, root_invoice_id,
