@@ -11,7 +11,7 @@ from utils import (
 
 
 def update_dbt_profile(db_prefix):
-    file_path = '../dbt/profiles.yml'
+    file_path = '/dbt/profiles.yml'
     stream = open(file_path, 'r')
     profiles = yaml.safe_load(stream)
 
@@ -34,3 +34,4 @@ def update_dbt_profile(db_prefix):
 def set_dbt_env_variables(db_prefix):
     for db in PROD_DBS:
         os.environ['SNOWFLAKE_'+db.upper()+'_DB'] = db_prefix + db.upper()
+    return
