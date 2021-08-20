@@ -13,6 +13,7 @@ WITH stg_salesforce_heap AS(
 all_together AS (
     SELECT *
     FROM stg_salesforce_heap
+    WHERE SF_FIRST_DEMO_DATE IS NOT NULL
 ),
 
 unioned AS(

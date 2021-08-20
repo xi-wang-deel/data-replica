@@ -4,10 +4,10 @@
   })
 }}
 
-WITH stg_salesforce_inbound_leads AS(
+WITH stg_salesforce_leads AS(
     SELECT *
     --FROM TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_INBOUND_LEADS
-    FROM {{ref('stg_salesforce_inbound_leads')}}
+    FROM {{ref('stg_salesforce_leads')}}
 ),
 
 channels_before_submission AS (
@@ -18,8 +18,10 @@ channels_before_submission AS (
 
 final AS(
     SELECT *
-    FROM stg_salesforce_inbound_leads sf
-    JOIN channels_before_submission h ON sf.SF_EMAIL = h.WORK_EMAIL)
+    FROM stg_salesforce_leads sf
+    JOIN channels_before_submission h ON sf.SF_EMAIL = h.WORK_EMAIL
+    WHERE sf.sf_lead_source = 'Inbound-Deel website'
+)
 
 SELECT *
 FROM final

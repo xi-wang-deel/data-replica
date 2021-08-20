@@ -14,8 +14,9 @@ all_together AS (
     SELECT *
     FROM stg_salesforce_heap
     WHERE
-        SF_NO_SHOW_DATE IS NULL
-        AND SF_FIRST_DEMO_DATE::timestamp <= current_timestamp
+        SF_FIRST_DEMO_DATE IS NOT NULL AND
+        SF_NO_SHOW_DATE IS NULL AND
+        SF_FIRST_DEMO_DATE::timestamp <= current_timestamp
 ),
 
 unioned AS(
