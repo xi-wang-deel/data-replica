@@ -3,39 +3,21 @@
     schema = "revenue"
 ) }}
 
-select 'fxPayoutSpread' as type, 1800 as amount_usd
+--select 'fxPayoutSpread' as type, 1800 as amount_usd
 
-/*
+
 with v1 as (
-  select tr.id transaction_id, inv.created_at,
-    tr.amount::float amount,
-    coalesce(json_extract_path_text(inv.rates, 'rates.'||inv.currency),1)::float fx_rate,
-    json_extract_path_text(inv.rates, 'risks.'||inv.currency)::float fx_risks,
-    json_extract_path_text(inv.rates, 'risk')::float fx_risk
+  select tr.id transaction_id, tr.created_at, abs(tr.amount) amount,
+    coalesce(json_extract_path_text(w.rates, 'rates.'||tr.currency),1)::float fx_wrate,
+    json_extract_path_text(p.fees, 'fxSpread')::float fx_spread
   from {{ref('public_transactions')}} tr
-  join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
-  where inv.created_at >= '1900-01-01' and inv.created_at < '2020-09-09'
-    --and (inv.exchange_fee IS NULL OR inv.exchange_fee = 0)
-    and inv.status = 'paid'
-    --and inv.root_invoice_id is null
-    --and inv.currency <> inv.payment_currency
-    --and tr.deleted_at IS NULL
-),
-v2 as (
-  select tr.id transaction_id, inv.created_at, --inv.exchange_fee,
-    coalesce(json_extract_path_text(inv.rates, 'rates.'||inv.currency),1)::float fx_rate
-  from {{ref('public_transactions')}} tr
-  join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
-  where inv.created_at >= '2020-08-17' and inv.created_at <= '9999-01-01'
-    and inv.status = 'paid'
-    --and inv.root_invoice_id is null
-    --and inv.exchange_fee > 0
+  join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
+  join {{ref('payments_payment')}} p on p.client_ref = CAST(tr.id AS TEXT)
+  where tr.transaction_type = 'pay_out'
+    and w.status = 'paid'
     --and tr.deleted_at IS NULL
 )
 
-select 'fxPayinSpread' as revenue_stream, transaction_id, created_at, fx_rate, 'v1' as version
+select 'fxPayoutSpread' as revenue_stream, transaction_id, created_at, fx_rate,round(fx_spread / fx_wrate ,2) as amount_usd
 from v1
-union all
-select 'fxPayinSpread' as revenue_stream, transaction_id, created_at, fx_rate, 'v2' as version
-from v2
-*/
+where fx_Spread IS NOT NULL

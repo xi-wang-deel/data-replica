@@ -31,7 +31,7 @@ steps:
     - |
       touch dbt/rsa_dbt_enc_key.p8
       chmod 777 dbt/rsa_dbt_enc_key.p8
-      echo "$SNOWFLAKE_PRIVATE_KEY" >> dbt/rsa_dbt_enc_key.p8
+      echo "$SNOWFLAKE_DBT_USER_PRIVATE_KEY" >> dbt/rsa_dbt_enc_key.p8
       yq eval ".snowflake.outputs.transformation.account = \"$SNOWFLAKE_ACCOUNT\"" -i dbt/profiles.yml 
       yq eval ".snowflake.outputs.transformation.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
@@ -45,8 +45,8 @@ steps:
       from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
     SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH:
       from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
-    SNOWFLAKE_PRIVATE_KEY:
-      from_secret: SNOWFLAKE_PRIVATE_KEY
+    SNOWFLAKE_DBT_USER_PRIVATE_KEY:
+      from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY
 
 - name: sync dags
   image: plugins/s3-sync:1
@@ -157,7 +157,7 @@ get:
   name: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
 ---
 kind: secret
-name: SNOWFLAKE_PRIVATE_KEY
+name: SNOWFLAKE_DBT_USER_PRIVATE_KEY
 get:
   path: data/prod/doppler
-  name: SNOWFLAKE_PRIVATE_KEY
+  name: SNOWFLAKE_DBT_USER_PRIVATE_KEY

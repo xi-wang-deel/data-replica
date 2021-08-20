@@ -1,0 +1,17 @@
+version: 2
+
+models:
+    - name: public_withdrawal
+      description: "Clean withdrawal table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID
+          tests:
+            - unique
+            - not_null
+        - name: internal_tx_id
+          description: Link to transactions
+        - name: paid_at
+          description: timestamp
+        - name: rates
+          description: Currency rates at the moment of withdrawal

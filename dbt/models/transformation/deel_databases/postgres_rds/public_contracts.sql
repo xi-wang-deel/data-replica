@@ -1,6 +1,7 @@
 {{config(
     materialized = "table",
-    schema = "postgres_rds"
+    schema = "postgres_rds",
+    tags = ["postgres_rds"]
 )}}
 
 select id, oid, created_at, client_id, contract_type, country, effective_date, currency, status as contract_status
