@@ -5,8 +5,8 @@ from cryptography.hazmat.backends import default_backend
 from utils import(
     SNOWFLAKE_ACCOUNT,
     SNOWFLAKE_DRONE_USER,
-    SNOWFLAKE_DRONE_PRIVATE_KEY,
-    SNOWFLAKE_DRONE_PASS_PHRASE
+    SNOWFLAKE_DRONE_PASS_PHRASE,
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH
 )
 
 
@@ -14,11 +14,12 @@ def snowflake_connection():
     """
     Create a connection to Snowflake
     """
-    p_key= serialization.load_pem_private_key(
-        SNOWFLAKE_DRONE_PRIVATE_KEY.encode(),
-        password=SNOWFLAKE_DRONE_PASS_PHRASE.encode(),
-        backend=default_backend()
-    )
+    with open(SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH, "rb") as key:
+        p_key= serialization.load_pem_private_key(
+            key.read(),
+            password=SNOWFLAKE_DRONE_PASS_PHRASE.encode(),
+            backend=default_backend()
+        )
 
     pkb = p_key.private_bytes(
         encoding=serialization.Encoding.DER,
