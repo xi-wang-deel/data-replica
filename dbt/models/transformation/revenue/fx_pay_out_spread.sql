@@ -18,6 +18,6 @@ with v1 as (
     --and tr.deleted_at IS NULL
 )
 
-select 'fxPayinSpread' as revenue_stream, transaction_id, created_at, fx_rate,round(fx_spread / fx_wrate ,2) as amount_usd
+select 'fxPayoutSpread' as revenue_stream, transaction_id, created_at, fx_rate,round(fx_spread / fx_wrate ,2) as amount_usd
 from v1
 where fx_Spread IS NOT NULL
