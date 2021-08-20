@@ -23,7 +23,7 @@ dag = DAG(
     schedule_interval="0 */4 * * *",
     tags=["deel_platform"],
     default_args=default_args,
-    description='Extract, load and transform required tables from all deel databases',
+    description='Extract, load and transform tables from deel databases',
     catchup=False,
 )
 
