@@ -1,7 +1,13 @@
 import os
 import yaml
 
-from utils import PROD_DBS
+from utils import (
+    PROD_DBS,
+    SNOWFLAKE_ACCOUNT,
+    SNOWFLAKE_DRONE_USER,
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+)
 
 
 def update_dbt_profile(db_prefix):
@@ -9,10 +15,10 @@ def update_dbt_profile(db_prefix):
     stream = open(file_path, 'r')
     profiles = yaml.safe_load(stream)
 
-    profiles['snowflake']['outputs']['transformation']['account'] = os.getenv('SNOWFLAKE_ACCOUNT')
-    profiles['snowflake']['outputs']['transformation']['user'] = os.getenv('SNOWFLAKE_DRONE_USER')
-    profiles['snowflake']['outputs']['transformation']['private_key_path'] = os.getenv('SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH')
-    profiles['snowflake']['outputs']['transformation']['private_key_passphrase'] = os.getenv('SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE')
+    profiles['snowflake']['outputs']['transformation']['account'] = SNOWFLAKE_ACCOUNT
+    profiles['snowflake']['outputs']['transformation']['user'] = SNOWFLAKE_DRONE_USER
+    profiles['snowflake']['outputs']['transformation']['private_key_path'] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH
+    profiles['snowflake']['outputs']['transformation']['private_key_passphrase'] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
     profiles['snowflake']['outputs']['transformation']['role'] = 'cloner'
     profiles['snowflake']['outputs']['transformation']['database'] = db_prefix + 'transformation'
     profiles['snowflake']['outputs']['transformation']['warehouse'] = 'DEV'
@@ -22,7 +28,7 @@ def update_dbt_profile(db_prefix):
     with open(file_path, 'w') as yaml_file:
         yaml_file.write( yaml.dump(profiles, default_flow_style=False))
 
-    return
+    return file_path
 
 
 def set_dbt_env_variables(db_prefix):

@@ -1,14 +1,13 @@
-import os
-
 import snowflake.connector
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
 
-
-SNOWFLAKE_ACCOUNT = os.environ['SNOWFLAKE_DRONE_USER']
-DRONE_USER = os.environ['SNOWFLAKE_DRONE_USER']
-DRONE_PRIVATE_KEY = os.environ['SNOWFLAKE_DRONE_USER_PRIVATE_KEY']
-DRONE_PASS_PHRASE = os.environ['SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE']
+from utils import(
+    SNOWFLAKE_ACCOUNT,
+    SNOWFLAKE_DRONE_USER,
+    SNOWFLAKE_DRONE_PRIVATE_KEY,
+    SNOWFLAKE_DRONE_PASS_PHRASE
+)
 
 
 def snowflake_connection():
@@ -16,8 +15,8 @@ def snowflake_connection():
     Create a connection to Snowflake
     """
     p_key= serialization.load_pem_private_key(
-        DRONE_PRIVATE_KEY.encode(),
-        password=DRONE_PASS_PHRASE.encode(),
+        SNOWFLAKE_DRONE_PRIVATE_KEY.encode(),
+        password=SNOWFLAKE_DRONE_PASS_PHRASE.encode(),
         backend=default_backend()
     )
 
@@ -28,7 +27,7 @@ def snowflake_connection():
 
 
     return snowflake.connector.connect(
-                user=DRONE_USER,
+                user=SNOWFLAKE_DRONE_USER,
                 account=SNOWFLAKE_ACCOUNT,
                 private_key=pkb
             )
