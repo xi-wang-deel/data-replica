@@ -210,3 +210,27 @@ name: SNOWFLAKE_DBT_USER_PRIVATE_KEY
 get:
   path: data/prod/doppler
   name: SNOWFLAKE_DBT_USER_PRIVATE_KEY
+---
+kind: secret
+name: SNOWFLAKE_DRONE_USER
+get:
+  path: data/prod/doppler
+  name: SNOWFLAKE_DRONE_USER
+---
+kind: secret
+name: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+get:
+  path: data/prod/doppler
+  name: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+---
+kind: secret
+name: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH
+get:
+  path: data/prod/doppler
+  name: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH
+---
+kind: secret
+name: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
+get:
+  path: data/prod/doppler
+  name: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
