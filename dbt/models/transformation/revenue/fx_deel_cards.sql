@@ -1,0 +1,23 @@
+{{ config(
+    materialized = "table",
+    schema = "revenue"
+) }}
+
+--select 'fxDeel Cards' as type, 1800 as amount_usd
+
+
+with v1 as (
+  select tr.id transaction_id, tr.created_at, abs(tr.amount) amount,
+    coalesce(json_extract_path_text(w.rates, 'rates.'||tr.currency),1)::float fx_wrate,
+    json_extract_path_text(p.fees, 'fxSpread')::float fx_spread
+  from {{ref('public_transactions')}} tr
+  join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
+  join {{ref('payments_payment')}} p on p.client_ref = CAST(tr.id AS TEXT)
+  where tr.transaction_type = 'pay_out'
+    and w.status = 'paid'
+    --and tr.deleted_at IS NULL
+)
+
+select 'fxDeelCards' as revenue_stream, transaction_id, created_at, fx_rate,round(fx_spread / fx_wrate ,2) as amount_usd
+from v1
+where fx_Spread IS NOT NULL
