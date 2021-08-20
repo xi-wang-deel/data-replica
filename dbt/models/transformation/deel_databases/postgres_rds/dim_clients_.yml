@@ -1,0 +1,21 @@
+version: 2
+
+models:
+    - name: dim_clients_
+      description: "Client dimension"
+      columns:
+        - name: id
+          description: Technical ID
+          tests:
+            - unique
+            - not_null
+        - name: email
+          description: Client email
+        - name: name
+          description: Client name
+        - name: country
+          description: Link to country dimension
+          tests:
+            - relationship:
+                to: ref('country_codes_iso_3166')
+                field: alpha_2
