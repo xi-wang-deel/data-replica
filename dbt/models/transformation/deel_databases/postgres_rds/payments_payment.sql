@@ -1,6 +1,7 @@
 {{config(
     materialized = "table",
-    schema = "postgres"
+    schema = "postgres",
+    tags = ["postgres_rds"]
 )}}
 
 select id,  status, provider, client_ref, deteled_at
