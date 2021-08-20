@@ -1,6 +1,6 @@
 {{ config(
     schema = "marketing",
-    database = "dev_analytics" if target.name == "dev_env" else "analytics",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = "table",
     tags = ["attribution_model"]
 ) }}
