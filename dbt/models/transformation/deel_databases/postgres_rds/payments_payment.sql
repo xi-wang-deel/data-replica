@@ -4,6 +4,6 @@
     tags = ["postgres_rds"]
 )}}
 
-select id, status, provider, client_ref, deteled_at
+select id, status, provider, client_ref
 from {{ source('postgres_rds_payments', 'payment') }}
 where deleted_at is null
