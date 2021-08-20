@@ -1,7 +1,9 @@
 import os
 import requests
+import subprocess
 
 from snowflake_utils import snowflake_connection
+from dbt_utils import update_dbt_profile, set_dbt_env_variables
 from utils import (
     PR_NUMBER,
     SCRIPT_PATH,
@@ -50,7 +52,7 @@ def clone_db_for_pull_request():
     con = snowflake_connection()
     [con.cursor().execute(f'create or replace database PR_{PR_NUMBER}_{db} clone {db};') for db in PROD_DBS]
     
-    return [f'PR_{PR_NUMBER}_{db}' for db in PROD_DBS]
+    return f'PR_{PR_NUMBER}_'
 
 
 def main():
@@ -60,7 +62,14 @@ def main():
         exit()
     
     dbt_script_path = create_dbt_command(dbt_files)
-    pr_dbs = clone_db_for_pull_request()
+    db_prefix = clone_db_for_pull_request()
+    update_dbt_profile(db_prefix)
+    set_dbt_env_variables(db_prefix)
     
+    # Execute dbt commands
+    subprocess.call(['sh', dbt_script_path])
+    return
 
-# Execute dbt batch on db
+
+if __name__ == '__main__':
+    main()
