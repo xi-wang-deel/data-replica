@@ -19,11 +19,11 @@ default_args = {
 
 # TODO should every single EL / ELT pipeline start with elt?
 dag = DAG(
-    'elt_postgres_rds',
+    'elt_deel_databases',
     schedule_interval="0 */4 * * *",
     tags=["deel_platform"],
     default_args=default_args,
-    description='Extract, load and transform required tables from RDS core database',
+    description='Extract, load and transform required tables from all deel databases',
     catchup=False,
 )
 
