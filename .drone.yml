@@ -157,7 +157,7 @@ get:
   name: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
 ---
 kind: secret
-name: SNOWFLAKE_PRIVATE_KEY
+name: SNOWFLAKE_DBT_USER_PRIVATE_KEY
 get:
   path: data/prod/doppler
-  name: SNOWFLAKE_PRIVATE_KEY
+  name: SNOWFLAKE_DBT_USER_PRIVATE_KEY
