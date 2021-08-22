@@ -18,6 +18,25 @@ with v1 as (
     --and tr.deleted_at IS NULL
 )
 
-select 'fxPayoutSpread' as revenue_stream, transaction_id, created_at, fx_rate,round(fx_spread / fx_wrate ,2) as amount_usd
+select 'fxPayoutSpread' as revenue_stream, transaction_id, created_at, fx_wrate,round(fx_spread / fx_wrate ,2) as amount_usd
 from v1
 where fx_Spread IS NOT NULL
+
+
+/*
+TEST: New VS OLD data:
+https://docs.google.com/spreadsheets/d/1Ij_ihFfm_-Oyl2I00nHV-DrBBz37AtXlkJbSAS_mceM/edit#gid=1666443392
+NEW:
+    select to_char(created_at, 'YYYY-MM'), sum(amount_usd)
+    from dev_transformation.dbt_revenue.fx_pay_out_spread
+    where revenue_stream = 'fxPayoutSpread'
+    group by 1
+    order by 1
+
+OLD:
+    select to_char(rev."transactionAt", 'YYYY-MM'), sum(amount)
+    from revenues_rds."Revenues" rev
+    where rev."deletedAt" is null and rev.type = 'fxPayoutSpread'
+    group by 1
+    order by 1
+ */

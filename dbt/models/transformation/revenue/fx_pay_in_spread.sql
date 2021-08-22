@@ -38,3 +38,23 @@ from v1
 union all
 select 'fxPayinSpread' as revenue_stream, transaction_id, created_at, fx_rate, round(exchange_fee / fx_rate ,2) as amount_usd, 'v2' as version
 from v2
+
+
+
+/*
+TEST: New VS OLD data:
+https://docs.google.com/spreadsheets/d/1Ij_ihFfm_-Oyl2I00nHV-DrBBz37AtXlkJbSAS_mceM/edit#gid=1666443392
+NEW:
+    select to_char(created_at, 'YYYY-MM'), sum(amount_usd)
+    from dev_transformation.dbt_revenue.fx_pay_in_spread
+    where revenue_stream = 'fxPayinSpread'
+    group by 1
+    order by 1
+
+OLD:
+    select to_char(rev."transactionAt", 'YYYY-MM'), sum(amount)
+    from revenues_rds."Revenues" rev
+    where rev."deletedAt" is null and rev.type = 'fxPayinSpread'
+    group by 1
+    order by 1
+ */
