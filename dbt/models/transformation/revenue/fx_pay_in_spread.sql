@@ -46,7 +46,7 @@ from v2
 TEST: New VS OLD data:
 https://docs.google.com/spreadsheets/d/1Ij_ihFfm_-Oyl2I00nHV-DrBBz37AtXlkJbSAS_mceM/edit#gid=1666443392
 NEW:
-    select to_char(paid_at, 'YYYY-MM'), sum(amount_usd)
+    select to_char(created_at, 'YYYY-MM'), sum(amount_usd)
     from dev_transformation.dbt_revenue.fx_pay_in_spread
     group by 1
     order by 1
