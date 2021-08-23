@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: payment_payments
+    - name: payments_payment
       description: "Clean payments table on transformation DB"
       columns:
         - name: id

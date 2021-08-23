@@ -17,7 +17,7 @@ google_id = 'grease_jealous'
 linkedin_id = 'sandworm_swab'
 facebook_id = 'accompaniment_reversible'
 salesforce_id ='fairer_aviation'
-heap_id = 'balm_helplessness'
+# heap_id = 'balm_helplessness'
 
 default_args = {
     'owner': 'Mat',
@@ -33,7 +33,7 @@ dag = DAG(
     dag_id='attribution_model',
     default_args=default_args,
     schedule_interval='@daily',
-    tags=["attribution", "source", "dbt"],
+    tags=["marketing", "raw", "dbt"],
     description='Update source data for attribution and transform it in dbt'
 )
 
@@ -97,20 +97,20 @@ salesforce_sensor = FivetranSensor(
     dag=dag
 )
 
-stage_heap = FivetranOperator(
-    task_id='Stage_Heap',
-    fivetran_conn_id='fivetran_conn',
-    connector_id=heap_id,
-    dag=dag
-)
-
-heap_sensor = FivetranSensor(
-    task_id='Heap_Sensor',
-    fivetran_conn_id='fivetran_conn',
-    connector_id=heap_id,
-    poke_interval=5,
-    dag=dag
-)
+# stage_heap = FivetranOperator(
+#     task_id='Stage_Heap',
+#     fivetran_conn_id='fivetran_conn',
+#     connector_id=heap_id,
+#     dag=dag
+# )
+#
+# heap_sensor = FivetranSensor(
+#     task_id='Heap_Sensor',
+#     fivetran_conn_id='fivetran_conn',
+#     connector_id=heap_id,
+#     poke_interval=5,
+#     dag=dag
+# )
 
 dbt_run_attribution = BashOperator(
     task_id='dbt_run_attribution',
@@ -122,6 +122,5 @@ stage_google >> google_sensor
 stage_linkedin >> linkedin_sensor
 stage_facebook >> facebook_sensor
 stage_salesforce >> salesforce_sensor
-stage_heap >> heap_sensor
-[google_sensor,linkedin_sensor,facebook_sensor,salesforce_sensor,heap_sensor] >> dbt_run_attribution
+[google_sensor,linkedin_sensor,facebook_sensor,salesforce_sensor] >> dbt_run_attribution
 
