@@ -1,16 +1,30 @@
-import os
+import requests
+import logging
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s:%(message)s')
+log = logging.getLogger(__name__)
 
 
-SCRIPT_PATH = os.path.dirname(os.path.realpath(__file__))
-PROD_DBS = ['transformation', 'analytics']
+def make_request(url: str, headers: dict=None) -> requests.models.Response:
+    session = requests.Session()
+    retry = Retry(
+        total=3,
+        status_forcelist=[429, 500, 502, 503, 504],
+        method_whitelist=["HEAD", "GET", "OPTIONS"]
+    )
+    
+    adapter = HTTPAdapter(max_retries=retry)
 
-# Github
-PR_ENDPOINT = 'https://api.github.com/repos/letsdeel/data/pulls/'
-PR_NUMBER = os.getenv('DRONE_PULL_REQUEST')
-# GITHUB_HEADER = {'Authentication': 'token ' + github_auth_token}
+    if headers: session.headers.update(headers)
+    session.mount('http://', adapter)
+    session.mount('https://', adapter)
 
-# Snowflake
-SNOWFLAKE_ACCOUNT = os.environ['SNOWFLAKE_ACCOUNT']
-SNOWFLAKE_DRONE_USER = os.environ['SNOWFLAKE_DRONE_USER']
-SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE = os.environ['SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE']
-SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH = 'dbt/rsa_key.p8'
+    try:
+        response = session.get(url, timeout=5)
+    except Exception as e:
+        log.error('Requests failed.. ', e.__class__.__name__)
+        raise
+
+    return response

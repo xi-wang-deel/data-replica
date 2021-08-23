@@ -152,11 +152,11 @@ steps:
   image: python:3.7.10-slim
   commands:
     - |
-      touch dbt/rsa_dbt_enc_key.p8
-      chmod 777 dbt/rsa_dbt_enc_key.p8
-      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> dbt/rsa_key.p8
+      touch "$PRIVATE_KEY_PATH"
+      chmod 777 "$PRIVATE_KEY_PATH"
+      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
       pip3 install -r orchestration/requirements.txt
-      python3 orchestration/dbt/model_test.py
+      python3 orchestration/dbt_model_test.py
   when:
     event:
       - pull_request
@@ -169,6 +169,7 @@ steps:
       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
+    PRIVATE_KEY_PATH: 'dbt/rsa_key.p8'
 
 
 ---

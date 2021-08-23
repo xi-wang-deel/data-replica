@@ -1,23 +1,25 @@
 import os
-import requests
-import subprocess
+from subprocess import call
 
 from snowflake_utils import snowflake_connection
-from dbt_utils import update_dbt_profile, set_dbt_env_variables
-from utils import (
-    PR_NUMBER,
-    SCRIPT_PATH,
-    PR_ENDPOINT,
-    PROD_DBS
-)
+from dbt_utils import update_dbt_profile, set_db_env_variables
+from utils import log, make_request
+from secrets import GITHUB_AUTH_TOKEN, PR_NUMBER
+
+PROD_DBS = ['transformation', 'analytics']
 
 
-def new_dbt_models():  
+def new_dbt_models() -> list:  
     """
     Get the dbt files from the pull request 
     """
-    file_response = requests.get(PR_ENDPOINT + PR_NUMBER + '/files').json() # need to add header
-
+    pr_endpoint = 'https://api.github.com/repos/letsdeel/data/pulls/'
+    headers = {
+        'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
+        'Accept': 'application/vnd.github.v3+json',
+    }
+    file_response = make_request(pr_endpoint + PR_NUMBER + '/files', headers=headers).json()
+    
     dbt_files = []
     for file in file_response:
         if 'dbt/models' in file['filename'] and '.sql' in file['filename']:
@@ -26,7 +28,7 @@ def new_dbt_models():
     return dbt_files
 
 
-def create_dbt_command(dbt_files):
+def create_dbt_command(dbt_files: list) -> str:
     """
     Write a file containig the dbt run and test conmmands
     """
@@ -35,41 +37,40 @@ def create_dbt_command(dbt_files):
     dbt_command = f"""
     #!/usr/bin/env bash
     set -e
+    mkdir /root/.dbt
+    mv /dbt/profiles.yml /root/.dbt/profiles.yml
+    cd /dbt;
     dbt deps; dbt run -m {dbt_model_str}; dbt test -m {dbt_model_str}
-    """
+    """    
 
-    dbt_script_path = os.path.join(SCRIPT_PATH, 'dbt_commands.sh')
-    with open(dbt_script_path, 'w+') as f:
-        f.write(dbt_command)
+    dbt_script_path = os.path.join('/dbt', 'dbt_commands.sh')
+    with open(dbt_script_path, 'w+') as f: f.write(dbt_command)
 
     return dbt_script_path
 
 
-def clone_db_for_pull_request():
+def clone_db_for_pull_request() -> str:
     """
     Cone the production databases to use for the PR
     """
+    prefix = f'PR{PR_NUMBER}_'
     con = snowflake_connection()
-    [con.cursor().execute(f'create or replace database PR_{PR_NUMBER}_{db} clone {db};') for db in PROD_DBS]
+    [con.cursor().execute(f'create or replace database {prefix}_{db} clone {db};') for db in PROD_DBS]
     
-    return f'PR_{PR_NUMBER}_'
+    return prefix
 
-
-def main():
-    dbt_files = new_dbt_models()
-    if not dbt_files:
-        print('No dbt models to test. Exiting..')
-        exit()
-    
-    dbt_script_path = create_dbt_command(dbt_files)
-    db_prefix = clone_db_for_pull_request()
-    update_dbt_profile(db_prefix)
-    set_dbt_env_variables(db_prefix)
-    
-    # Execute dbt commands
-    subprocess.call(['sh', dbt_script_path])
-    return
 
 
 if __name__ == '__main__':
-    main()
+    dbt_files = new_dbt_models()
+    if not dbt_files:
+        log.info('No dbt models to test. Exiting..')
+        exit()
+        
+    dbt_script_path = create_dbt_command(dbt_files)
+    db_prefix = clone_db_for_pull_request()
+    update_dbt_profile('/drone/src/dbt/profiles.yml', db_prefix)
+    set_db_env_variables(PROD_DBS, db_prefix)
+    
+    # Execute dbt commands
+    call(['sh', dbt_script_path])

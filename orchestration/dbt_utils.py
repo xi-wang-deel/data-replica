@@ -1,8 +1,7 @@
 import os
 import yaml
 
-from utils import (
-    PROD_DBS,
+from secrets import (
     SNOWFLAKE_ACCOUNT,
     SNOWFLAKE_DRONE_USER,
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,
@@ -10,8 +9,7 @@ from utils import (
 )
 
 
-def update_dbt_profile(db_prefix: str) -> str:
-    file_path = '/dbt/profiles.yml'
+def update_dbt_profile(db_prefix: str, file_path: str) -> str:
     stream = open(file_path, 'r')
     profiles = yaml.safe_load(stream)
 
@@ -26,12 +24,11 @@ def update_dbt_profile(db_prefix: str) -> str:
     profiles['snowflake']['outputs']['analitics']['database'] = db_prefix + 'analitics'
 
     with open(file_path, 'w') as yaml_file:
-        yaml_file.write( yaml.dump(profiles, default_flow_style=False))
+        yaml_file.write(yaml.dump(profiles, default_flow_style=False))
+    return 
 
-    return file_path
 
-
-def set_dbt_env_variables(db_prefix: str):
-    for db in PROD_DBS:
+def set_db_env_variables(db_prefix: str, dbs: list):
+    for db in dbs:
         os.environ['SNOWFLAKE_'+db.upper()+'_DB'] = db_prefix + db.upper()
     return
