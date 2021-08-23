@@ -25,3 +25,5 @@ models:
           description: Currency of the transaction
         - name: created_at
           description: date of transaction
+        - name: deleted_at
+          description: date of transaction deletion

@@ -15,3 +15,5 @@ models:
           description: Link to provider
         - name: client_ref
           description: Numeric link to client
+        - name: deleted_at
+          description: date of deletion
