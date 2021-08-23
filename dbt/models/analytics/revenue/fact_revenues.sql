@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    database = "analytics",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "revenue"
 ) }}
 
