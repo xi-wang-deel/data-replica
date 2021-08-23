@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: dim_clients_
+    - name: dim_clients
       description: "Client dimension"
       columns:
         - name: id
@@ -17,5 +17,5 @@ models:
           description: Link to country dimension
           tests:
             - relationships:
-                to: ref('dim_country_')
+                to: ref('dim_country')
                 field: country_code

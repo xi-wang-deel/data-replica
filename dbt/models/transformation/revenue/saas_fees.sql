@@ -1,6 +1,7 @@
 {{ config(
     materialized = "table",
-    schema = "revenue"
+    schema = "revenue",
+    tags = ["revenue"]
 ) }}
 
 with v1 as (
