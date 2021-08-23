@@ -33,7 +33,7 @@ dag = DAG(
     dag_id='attribution_model',
     default_args=default_args,
     schedule_interval='@daily',
-    tags=["attribution", "source", "dbt"],
+    tags=["marketing", "raw", "dbt"],
     description='Update source data for attribution and transform it in dbt'
 )
 
@@ -122,5 +122,5 @@ stage_google >> google_sensor
 stage_linkedin >> linkedin_sensor
 stage_facebook >> facebook_sensor
 stage_salesforce >> salesforce_sensor
-[google_sensor,linkedin_sensor,facebook_sensor,salesforce_sensor,heap_sensor] >> dbt_run_attribution
+[google_sensor,linkedin_sensor,facebook_sensor,salesforce_sensor] >> dbt_run_attribution
 
