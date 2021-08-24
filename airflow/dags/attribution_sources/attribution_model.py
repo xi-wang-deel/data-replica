@@ -32,7 +32,7 @@ default_args = {
 dag = DAG(
     dag_id='attribution_model',
     default_args=default_args,
-    schedule_interval='@daily',
+    schedule_interval="0 */4 * * *",
     tags=["marketing", "raw", "dbt"],
     description='Update source data for attribution and transform it in dbt'
 )
