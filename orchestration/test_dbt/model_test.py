@@ -11,7 +11,7 @@ def new_dbt_models() -> list:
     """
     Get the dbt files from the pull request 
     """
-    pr_endpoint = 'https://api.github.com/repos/letsdeel/data/pulls/{PR_NUMBER}/files'
+    pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls/{PR_NUMBER}/files'
     headers = {
         'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
         'Accept': 'application/vnd.github.v3+json',
