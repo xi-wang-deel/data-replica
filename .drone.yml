@@ -176,11 +176,11 @@ steps:
 # Pull request
 - mame: dbt test
   image: python:3.7.10-slim
-  # commands:
-  #   - |
-  #     export PYTHONPATH=/drone/src/orchestration
-  #     touch "$PRIVATE_KEY_PATH"
-  #     chmod 777 "$PRIVATE_KEY_PATH"
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      touch "$PRIVATE_KEY_PATH"
+      chmod 777 "$PRIVATE_KEY_PATH"
   #     echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
   #     pip3 install -r orchestration/test_dbt/requirements.txt
   #     python3 orchestration/test_dbt/model_test.py
