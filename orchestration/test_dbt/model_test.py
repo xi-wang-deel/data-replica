@@ -104,7 +104,7 @@ if __name__ == '__main__':
         
     dbt_script_path = create_dbt_command(dbt_files)
     db_prefix = clone_db_for_pull_request()
-    update_dbt_profile('drone/src/dbt/profiles.yml', db_prefix)
+    update_dbt_profile('/drone/src/dbt/profiles.yml', db_prefix)
     set_db_env_variables(PROD_DBS, db_prefix)
     
     # Execute dbt commands
