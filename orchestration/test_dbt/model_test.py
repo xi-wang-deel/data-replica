@@ -3,9 +3,9 @@ import sys
 import subprocess
 
 from snowflake_utils import snowflake_connection
-from dbt_utils import update_dbt_profile, set_db_env_variables, PROD_DBS
+from dbt_utils import update_dbt_profile, set_db_env_variables
 from utils import log, make_request
-from secrets import GITHUB_AUTH_TOKEN, PR_NUMBER
+from secrets import GITHUB_AUTH_TOKEN, PR_NUMBER, PROD_DBS
 
 
 def new_dbt_models() -> list:  
@@ -21,7 +21,6 @@ def new_dbt_models() -> list:
 
     dbt_files = []
     for file in file_response:
-        print(file)
         if 'dbt/models' in file['filename'] and '.sql' in file['filename']:
             dbt_files.append(file['filename'].split('/')[-1].replace('.sql',''))
 
@@ -100,7 +99,11 @@ if __name__ == '__main__':
     if not dbt_files:
         log.info('No dbt models to test. Exiting..')
         exit()
-        
+
+    if len(dbt_files) == 0:
+        log.info('No dbt models to test. Exiting!')
+        exit()    
+
     dbt_script_path = create_dbt_command(dbt_files)
     db_prefix = clone_db_for_pull_request()
     update_dbt_profile('/drone/src/dbt/profiles.yml', db_prefix)

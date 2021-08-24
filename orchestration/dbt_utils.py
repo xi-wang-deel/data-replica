@@ -8,8 +8,6 @@ from secrets import (
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
 )
 
-PROD_DBS = ['transformation', 'analytics']
-
 
 def update_dbt_profile(file_path: str, db_prefix: str) -> str:
     stream = open(file_path, 'r')
