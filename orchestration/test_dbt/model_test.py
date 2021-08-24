@@ -39,6 +39,7 @@ def create_dbt_command(dbt_files: list) -> str:
     mkdir /root/.dbt
     mv /dbt/profiles.yml /root/.dbt/profiles.yml
     cd /dbt;
+    dbt debug;
     dbt deps; dbt run -m {dbt_model_str}; dbt test -m {dbt_model_str}
     """    
 
@@ -94,7 +95,6 @@ def clone_db_for_pull_request() -> str:
     return prefix
 
 
-
 if __name__ == '__main__':
     dbt_files = new_dbt_models()
     if not dbt_files:
@@ -109,3 +109,5 @@ if __name__ == '__main__':
     # Execute dbt commands
     log.info('Running dbt models')
     call(['sh', dbt_script_path])
+
+    call(['dbt', 'debug'])
