@@ -80,7 +80,7 @@ def clone_db_for_pull_request() -> str:
     """
 
     for db in PROD_DBS:
-        for query in base_qry.splt('\n'):
+        for query in base_qry.split('\n'):
             if '--' not in query and query != '':
                 con.cursor().execute(
                     query.format(
