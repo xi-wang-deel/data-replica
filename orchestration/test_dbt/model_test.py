@@ -52,6 +52,7 @@ def clone_db_for_pull_request() -> str:
     """
     Clone the production databases to use for the PR
     """
+    con = snowflake_connection()
     prefix = f'PR{PR_NUMBER}_'
     base_qry = """
     -- Init
@@ -77,16 +78,17 @@ def clone_db_for_pull_request() -> str:
     -- Privileges
     grant all privileges on database {prefix}{db} to role {role};
     """
-    clone_qry = ''
-    for db in PROD_DBS:
-        clone_qry += base_qry.format(
-            prefix=prefix,
-            db=db,
-            role='cloner'
-        )
 
-    con = snowflake_connection()
-    con.cursor().execute(clone_qry)
+    for db in PROD_DBS:
+        for query in base_qry.splt('\n'):
+            if '--' not in query and query != '':
+                con.cursor().execute(
+                    query.format(
+                        prefix=prefix,
+                        db=db,
+                        role='cloner'
+                    )
+                )
     con.close()
 
     return prefix
