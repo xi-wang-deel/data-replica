@@ -116,6 +116,7 @@ if __name__ == '__main__':
     )
     dbt_run.wait()
     (stdout, stderr) = dbt_run.communicate()
-
+    
+    log.info(stdout)
     if dbt_run.returncode != 0:
-        sys.exit('Oops.. dbt failed: {} | STDOUT: {}'.format(stderr, stdout))
+        sys.exit('Oops.. dbt failed: {}'.format(stderr))

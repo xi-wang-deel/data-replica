@@ -17,7 +17,7 @@ def update_dbt_profile(file_path: str, db_prefix: str) -> str:
 
     profiles['snowflake']['outputs']['transformation']['account'] = SNOWFLAKE_ACCOUNT
     profiles['snowflake']['outputs']['transformation']['user'] = SNOWFLAKE_DRONE_USER
-    profiles['snowflake']['outputs']['transformation']['private_key_path'] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH
+    profiles['snowflake']['outputs']['transformation']['private_key_path'] = '/drone/src/' + SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH
     profiles['snowflake']['outputs']['transformation']['private_key_passphrase'] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
     profiles['snowflake']['outputs']['transformation']['role'] = 'cloner'
     profiles['snowflake']['outputs']['transformation']['database'] = db_prefix + 'transformation'
