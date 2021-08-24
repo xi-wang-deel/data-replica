@@ -1,5 +1,5 @@
 import os
-import subprocess
+from subprocess import call
 
 from snowflake_utils import snowflake_connection
 from dbt_utils import update_dbt_profile, set_db_env_variables, PROD_DBS
@@ -50,12 +50,45 @@ def create_dbt_command(dbt_files: list) -> str:
 
 def clone_db_for_pull_request() -> str:
     """
-    Cone the production databases to use for the PR
+    Clone the production databases to use for the PR
     """
     prefix = f'PR{PR_NUMBER}_'
-    con = snowflake_connection()
-    [con.cursor().execute(f'create or replace database {prefix}{db} clone {db};') for db in PROD_DBS]
+    base_qry = """
+    -- Init
+    create or replace database {prefix}{db} clone {db};
+    grant usage on database {prefix}{db} to {role};
+
+    -- Schemas
+    grant ownership on all schemas in database {prefix}{db} to role {role} revoke current grants;
+    grant ownership on future schemas in database {prefix}{db} to role {role} revoke current grants;
+
+    -- Tables
+    grant ownership on all tables in database {prefix}{db} to role {role} revoke current grants;
+    grant ownership on future tables in database {prefix}{db} to role {role} revoke current grants;
+
+    -- Views
+    grant ownership on all views in database {prefix}{db} to role {role} revoke current grants;
+    grant ownership on future views in database {prefix}{db} to role {role} revoke current grants;
     
+    -- Functions
+    grant ownership on all functions in database {prefix}{db} to role {role} revoke current grants;
+    grant ownership on future functions in database {prefix}{db} to role {role} revoke current grants;
+
+    -- Privileges
+    grant all privileges on database {prefix}{db} to role {role};
+    """
+    clone_qry = ''
+    for db in PROD_DBS:
+        clone_qry += base_qry.format(
+            prefix=prefix,
+            db=db,
+            role='cloner'
+        )
+
+    con = snowflake_connection()
+    con.cursor().execute(clone_qry)
+    con.close()
+
     return prefix
 
 
@@ -73,5 +106,4 @@ if __name__ == '__main__':
     
     # Execute dbt commands
     log.info('Running dbt models')
-    subprocess.call(['cat', dbt_script_path])
-    subprocess.call(['sh', dbt_script_path])
+    call(['sh', dbt_script_path])
