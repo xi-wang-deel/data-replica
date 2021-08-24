@@ -11,7 +11,7 @@ from secrets import (
 PROD_DBS = ['transformation', 'analytics']
 
 
-def update_dbt_profile(db_prefix: str, file_path: str) -> str:
+def update_dbt_profile(file_path: str, db_prefix: str) -> str:
     stream = open(file_path, 'r')
     profiles = yaml.safe_load(stream)
 
