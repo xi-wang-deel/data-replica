@@ -44,4 +44,4 @@ models:
         - name: internal_tx_id
           description: Link to transactions table
         - name: payment_method_fees
-          description: Fee according to the payment method to pay the invoice
+          description: Fee according to the payment method selected to pay the invoice
