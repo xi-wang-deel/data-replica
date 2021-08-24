@@ -152,6 +152,7 @@ steps:
   image: python:3.7.10-slim
   commands:
     - |
+      export PYTHONPATH=/drone/src/orchestration
       touch "$PRIVATE_KEY_PATH"
       chmod 777 "$PRIVATE_KEY_PATH"
       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"

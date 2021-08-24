@@ -2,23 +2,21 @@ import os
 from subprocess import call
 
 from snowflake_utils import snowflake_connection
-from dbt_utils import update_dbt_profile, set_db_env_variables
+from dbt_utils import update_dbt_profile, set_db_env_variables, PROD_DBS
 from utils import log, make_request
 from secrets import GITHUB_AUTH_TOKEN, PR_NUMBER
-
-PROD_DBS = ['transformation', 'analytics']
 
 
 def new_dbt_models() -> list:  
     """
     Get the dbt files from the pull request 
     """
-    pr_endpoint = 'https://api.github.com/repos/letsdeel/data/pulls/'
+    pr_endpoint = 'https://api.github.com/repos/letsdeel/data/pulls/{PR_NUMBER}/files'
     headers = {
         'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
         'Accept': 'application/vnd.github.v3+json',
     }
-    file_response = make_request(pr_endpoint + PR_NUMBER + '/files', headers=headers).json()
+    file_response = make_request(pr_endpoint, headers=headers).json()
     
     dbt_files = []
     for file in file_response:
