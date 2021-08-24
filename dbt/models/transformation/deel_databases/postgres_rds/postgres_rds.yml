@@ -9,6 +9,7 @@ sources:
       - name: transaction
       - name: profile
       - name: withdrawal
+      - name: teams
   - name: postgres_rds_payments
     database: raw
     tables:
