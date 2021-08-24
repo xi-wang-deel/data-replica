@@ -1,6 +1,6 @@
 kind: pipeline
 type: kubernetes
-name: data-s3
+name: data-CICD
 
 trigger:
   branch:
@@ -9,9 +9,9 @@ trigger:
     - push
     - pull_request
 
-steps:
-
+    
 # Push
+steps:
 - name: sync
   image: plugins/s3-sync:1
   when:
