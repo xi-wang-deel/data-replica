@@ -115,6 +115,8 @@ if __name__ == '__main__':
         stderr=subprocess.PIPE
     )
     dbt_run.wait()
+    (stdout, stderr) = dbt_run.communicate()
 
+    print(stdout)
     if dbt_run.returncode != 0:
-        sys.exit('Oops.. dbt failed')
+        sys.exit('Oops.. dbt failed: {}'.format(stderr))
