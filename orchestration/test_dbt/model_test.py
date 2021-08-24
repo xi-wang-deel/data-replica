@@ -17,9 +17,6 @@ def new_dbt_models() -> list:
         'Accept': 'application/vnd.github.v3+json',
     }
     file_response = make_request(pr_endpoint, headers=headers).json()
-    
-    print(file_response)
-    print()
 
     dbt_files = []
     for file in file_response:
