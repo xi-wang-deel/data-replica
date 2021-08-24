@@ -152,46 +152,31 @@ steps:
     source: airflow/plugins/plugins.zip
     target: airflow/plugins.zip
 
-- name: sync plugins.zip_2 ## REMOVE!!!
-  image: plugins/s3-sync:1
+- name: dbt clean
+  image: python:3.7.10-slim
   when:
     event:
       - push
-  settings:
-    bucket: deel-data
-    region: eu-west-1
-    access_key:
-      from_secret: aws_access_key_id
-    secret_key:
-      from_secret: aws_secret_access_key
-    source: airflow/plugins/plugins.zip
-    target: airflow/plugins.zip
-
-# - mame: dbt clean
-#   image: python:3.7.10-slim
-#   when:
-#     event:
-#       - push
-#   commands:
-#     - |
-#       export PYTHONPATH=/drone/src/orchestration
-#       touch "$PRIVATE_KEY_PATH"
-#       chmod 777 "$PRIVATE_KEY_PATH"
-#       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
-#       pip3 install -r orchestration/clean_dbt_test/requirements.txt
-#       python3 orchestration/clean_dbt_test/drop_dbs.py
-#   environment:
-#     SNOWFLAKE_ACCOUNT:
-#       from_secret: SNOWFLAKE_ACCOUNT
-#     SNOWFLAKE_DRONE_USER:
-#       from_secret: SNOWFLAKE_DRONE_USER
-#     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE:
-#       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
-#     SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
-#       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
-#     GITHUB_AUTH_TOKEN:
-#       from_secret: GITHUB_AUTH_TOKEN
-#     PRIVATE_KEY_PATH: dbt/rsa_key.p8
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      touch "$PRIVATE_KEY_PATH"
+      chmod 777 "$PRIVATE_KEY_PATH"
+      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
+      pip3 install -r orchestration/clean_dbt_test/requirements.txt
+      python3 orchestration/clean_dbt_test/drop_dbs.py
+  environment:
+    SNOWFLAKE_ACCOUNT:
+      from_secret: SNOWFLAKE_ACCOUNT
+    SNOWFLAKE_DRONE_USER:
+      from_secret: SNOWFLAKE_DRONE_USER
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE:
+      from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
+      from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
+    GITHUB_AUTH_TOKEN:
+      from_secret: GITHUB_AUTH_TOKEN
+    PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
 
 # ### Pull request
