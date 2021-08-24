@@ -40,7 +40,6 @@ def create_dbt_command(dbt_files: list) -> str:
     mkdir /root/.dbt
     mv dbt/profiles.yml /root/.dbt/profiles.yml
     cd dbt;
-    dbt debug;
     dbt deps; dbt run -m {dbt_model_str}; dbt test -m {dbt_model_str}
     """    
 
