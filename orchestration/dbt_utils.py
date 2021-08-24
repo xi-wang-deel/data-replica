@@ -30,9 +30,7 @@ def update_dbt_profile(file_path: str, db_prefix: str) -> str:
     return 
 
 
-def set_db_env_variables(db_prefix: str, dbs: list):
-    print(db_prefix)
+def set_db_env_variables(dbs: list, db_prefix: str):
     for db in dbs:
-        print(db)
         os.environ['SNOWFLAKE_'+db.upper()+'_DB'] = db_prefix + db.upper()
     return

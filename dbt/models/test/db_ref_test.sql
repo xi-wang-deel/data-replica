@@ -3,7 +3,7 @@
 )}}
 
 select
-    'ONLY FOR TEST!' Note,
+    'ONLY FOR TEST!!' Note,
     Type, 
     count(*) Type_cnt 
 from 
