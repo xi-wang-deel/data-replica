@@ -1,7 +1,10 @@
 version: 2
 
 models:
-    - name: paid_performance.sql
+    - name: paid_performance
+      description: "something"
+
+    - name: multi_channel_ovierview_dashboard
       description: "something"
 
 

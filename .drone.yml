@@ -69,7 +69,7 @@ steps:
       from_secret: aws_access_key_id
     secret_key:
       from_secret: aws_secret_access_key
-    source: airflow/dags
+    source: ./airflow/dags
     target: airflow/content/dags
     delete: true
 

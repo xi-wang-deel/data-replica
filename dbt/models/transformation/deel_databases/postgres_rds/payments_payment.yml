@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: payment_payments
+    - name: payments_payment
       description: "Clean payments table on transformation DB"
       columns:
         - name: id
@@ -15,3 +15,5 @@ models:
           description: Link to provider
         - name: client_ref
           description: Numeric link to client
+        - name: deleted_at
+          description: date of deletion
