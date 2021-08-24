@@ -22,6 +22,7 @@ FROM (
             row_number() over (PARTITION BY user_id ORDER BY TIME) as submission_per_user
         FROM {{source('heap','event')}}
         WHERE EVENT_NAME IN ('website_submit_book_a_demo','website_submit_book_a_demo_v2','website_click_demo_request_continue_1','submit_request_a_demo','website_submit_book_a_demo_get_domain')
+            OR (EVENT_NAME IN ('website_submit_book_a_demo_getv2') AND WORK_EMAILX IS NOT NULL)
         ORDER BY SESSION_TIME DESC) dedups
     WHERE work_email IS NOT NULL
         AND submission_per_user = 1) dedups_2
