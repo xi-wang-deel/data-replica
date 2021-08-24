@@ -4,11 +4,8 @@
     tags = ["revenue"]
 ) }}
 
---select 'fxPayoutSpread' as type, 1800 as amount_usd
-
-
 with v1 as (
-  select tr.id transaction_id, w.paid_at, abs(tr.amount) amount,
+  select tr.id transaction_id, w.paid_at, abs(tr.amount) amount, tr.currency, tr.user_id,
     coalesce(json_extract_path_text(w.rates, 'rates.'||tr.currency),1)::float fx_wrate,
     json_extract_path_text(p.fees, 'exchangeFixed')::float exchangeFixed
   from {{ref('public_transactions')}} tr
@@ -16,10 +13,9 @@ with v1 as (
   join {{ref('payments_payment')}} p on p.client_ref = CAST(tr.id AS TEXT)
   where tr.transaction_type = 'pay_out'
     and w.status = 'paid'
-    --and tr.deleted_at IS NULL
 )
 
-select 'payoutExchangeFixed' as revenue_stream, transaction_id, paid_at, fx_wrate,round(exchangeFixed / fx_wrate ,2) as amount_usd
+select 'payoutExchangeFixed' as revenue_stream, transaction_id, paid_at, amount, currency, user_id, fx_wrate,round(exchangeFixed / fx_wrate ,2) as amount_usd
 from v1
 where exchangeFixed IS NOT NULL
 
@@ -40,14 +36,14 @@ OLD:
     group by 1
     order by 1
 
-Check missing transactions between tablesd
+
+Test 2: Check missing transactions between tablesd
 
 select table1.transaction_id, table1.amount_usd
-    from dev_transformation.dbt_revenue.pay_out_exchange_fixed table1
-    where table1.amount_usd not IN (0)
-    and table1.transaction_id NOT IN
-                                     (SELECT table2.internaltransactionid FROM DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES table2)
-    order by 1
+from dev_transformation.dbt_revenue.pay_out_exchange_fixed table1
+where table1.amount_usd not IN (0)
+and table1.transaction_id NOT IN (SELECT table2.internaltransactionid FROM DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES table2)
+order by 1
 
 
  */
