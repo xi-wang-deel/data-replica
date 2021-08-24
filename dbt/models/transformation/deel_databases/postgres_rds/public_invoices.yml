@@ -45,3 +45,5 @@ models:
           description: Link to transactions table
         - name: payment_method_fees
           description: Fee according to the payment method selected to pay the invoice
+        - name: fee
+          description: invoice fee
