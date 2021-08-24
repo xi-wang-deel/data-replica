@@ -4,7 +4,7 @@
 )}}
 
 select
-    'ONLY FOR TEST!!' Note,
+    'ONLY FOR TEST!' Note,
     ID, 
     count(*) ID_cnt 
 from 
