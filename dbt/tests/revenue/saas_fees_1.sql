@@ -1,5 +1,5 @@
 {{config(
-    tags = ["saas_fees"]
+    tags = ["revenue"]
 )}}
 
 select 1 where 1=0

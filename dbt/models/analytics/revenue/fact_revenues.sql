@@ -1,13 +1,36 @@
 {{ config(
     materialized = "table",
-    database = "analytics",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "revenue"
 ) }}
 
 WITH revenue_union AS (
-    SELECT transaction_id, invoice_id, revenue_stream as dim_revenue_stream, user_id as dim_client, paid_at, currency, amount as revenue, amount_usd as revenue_in_usd
-    FROM {{ref('saas_fees')}}
-    --UNION ALL SELECT * FROM {{ref('fx_pay_in_spread')}}
+    SELECT transaction_id, invoice_id,
+           case
+               when te.name like '%Deel Shield%' or te.ISDEELSHIELD = true then 'deelShield'
+               else revenue_stream
+           end revenue_stream,
+           user_id, paid_at::date as paid_at, currency, amount as revenue, amount_usd as revenue_in_usd
+    FROM {{ref('saas_fees')}} sf
+    LEFT JOIN {{ref('public_teams')}} te on te.id = sf.team_id
+    UNION ALL
+    SELECT transaction_id, invoice_id, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('fx_pay_in_spread')}}
+    UNION ALL
+    SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('fx_pay_out_spread')}}
+    UNION ALL
+    SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('pay_out_exchange_fixed')}}
+    UNION ALL
+    SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('pay_out_exchange_variable')}}
+    UNION ALL
+    SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('pay_out_provider_fixed')}}
+    UNION ALL
+    SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('pay_out_provider_variable')}}
 )
 
 SELECT *

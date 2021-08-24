@@ -4,5 +4,5 @@
     tags = ["postgres_rds"]
 )}}
 
-select id, internal_tx_id, paid_at, rates
+select id, internal_tx_id, paid_at, rates, status
 from {{ source('postgres_rds_public', 'withdrawal') }}
