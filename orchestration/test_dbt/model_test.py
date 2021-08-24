@@ -43,7 +43,7 @@ def create_dbt_command(dbt_files: list) -> str:
     """    
     call('pwd')
     call('ls')
-    dbt_script_path = os.path.join('/dbt', 'dbt_commands.sh')
+    dbt_script_path = os.path.join('dbt', 'dbt_commands.sh')
     with open(dbt_script_path, 'w+') as f: f.write(dbt_command)
 
     return dbt_script_path
