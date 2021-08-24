@@ -4,11 +4,8 @@
     tags = ["revenue"]
 ) }}
 
---select 'fxPayoutSpread' as type, 1800 as amount_usd
-
-
 with v1 as (
-  select tr.id transaction_id, w.paid_at, abs(tr.amount) amount,
+  select tr.id transaction_id, w.paid_at, abs(tr.amount) amount, tr.currency, tr.user_id,
     coalesce(json_extract_path_text(w.rates, 'rates.'||tr.currency),1)::float fx_wrate,
     json_extract_path_text(p.fees, 'providerVariable')::float providerVariable
   from {{ref('public_transactions')}} tr
@@ -16,10 +13,9 @@ with v1 as (
   join {{ref('payments_payment')}} p on p.client_ref = CAST(tr.id AS TEXT)
   where tr.transaction_type = 'pay_out'
     and w.status = 'paid'
-    --and tr.deleted_at IS NULL
 )
 
-select 'payoutProviderVariable' as revenue_stream, transaction_id, paid_at, fx_wrate,round(providerVariable / fx_wrate ,2) as amount_usd
+select 'payoutProviderVariable' as revenue_stream, transaction_id, paid_at, amount, currency, user_id, fx_wrate,round(providerVariable / fx_wrate ,2) as amount_usd
 from v1
 where providerVariable IS NOT NULL
 
@@ -41,11 +37,11 @@ OLD:
     group by 1
     order by 1
 
+Test 2:
 select table1.transaction_id, table1.amount_usd
-    from dev_transformation.dbt_revenue.pay_out_provider_variable table1
-    where table1.amount_usd not IN (0)
-    and table1.transaction_id NOT IN
-                                     (SELECT table2.internaltransactionid FROM DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES table2)
-    order by 1
+from dev_transformation.dbt_revenue.pay_out_provider_variable table1
+where table1.amount_usd not IN (0)
+and table1.transaction_id NOT IN (SELECT table2.internaltransactionid FROM DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES table2)
+order by 1
 
  */
