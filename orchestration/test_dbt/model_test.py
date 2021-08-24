@@ -18,8 +18,12 @@ def new_dbt_models() -> list:
     }
     file_response = make_request(pr_endpoint, headers=headers).json()
     
+    print(file_response)
+    print()
+
     dbt_files = []
     for file in file_response:
+        print(file)
         if 'dbt/models' in file['filename'] and '.sql' in file['filename']:
             dbt_files.append(file['filename'].split('/')[-1].replace('.sql',''))
 
