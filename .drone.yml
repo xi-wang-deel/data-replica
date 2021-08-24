@@ -7,10 +7,14 @@ trigger:
     - master
   event:
     - push
+    - pull_request
 
 steps:
 - name: sync
   image: plugins/s3-sync:1
+  when:
+    event:
+      - push
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -26,6 +30,9 @@ steps:
 
 - name: update profiles
   image: mikefarah/yq
+  when:
+    event:
+      - push
   user: 0
   commands:
     - |
@@ -50,6 +57,9 @@ steps:
 
 - name: sync dags
   image: plugins/s3-sync:latest
+  when:
+    event:
+      - push
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -63,6 +73,9 @@ steps:
 
 - name: sync dbt
   image: plugins/s3-sync:latest
+  when:
+    event:
+      - push
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -76,6 +89,9 @@ steps:
 
 - name: sync sql
   image: plugins/s3-sync:latest
+  when:
+    event:
+      - push
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -89,6 +105,9 @@ steps:
 
 - name: sync requirements.txt
   image: plugins/s3-sync:1
+  when:
+    event:
+      - push
   settings:
     bucket: deel-data
     region: eu-west-1
@@ -101,6 +120,9 @@ steps:
 
 - name: zip plugins
   image: kramos/alpine-zip 
+  when:
+    event:
+      - push
   commands:
     - |
       cd airflow/plugins
@@ -109,6 +131,9 @@ steps:
 
 - name: sync plugins.zip
   image: plugins/s3-sync:1
+  when:
+    event:
+      - push
   settings:
     bucket: deel-data
     region: eu-west-1
