@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: test
+    description: "Test"
+    columns:
+      - name: Note
+        description: "Test note"
+      - name: ID
+        description: "ID"
+        tests:
+          - unique
+          - not_null
+      - name: ID_cnt
+        description: "count"
+        tests:
+          - not_null
