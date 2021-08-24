@@ -152,7 +152,7 @@ steps:
     source: airflow/plugins/plugins.zip
     target: airflow/plugins.zip
 
-- name: sync plugins.zip
+- name: sync plugins.zip_2 ## REMOVE!!!
   image: plugins/s3-sync:1
   when:
     event:
@@ -166,7 +166,7 @@ steps:
       from_secret: aws_secret_access_key
     source: airflow/plugins/plugins.zip
     target: airflow/plugins.zip
-    
+
 # - mame: dbt clean
 #   image: python:3.7.10-slim
 #   when:
