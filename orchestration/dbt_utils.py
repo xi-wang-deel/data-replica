@@ -11,13 +11,13 @@ from secrets import (
 PROD_DBS = ['transformation', 'analytics']
 
 
-def update_dbt_profile(db_prefix: str, file_path: str) -> str:
+def update_dbt_profile(file_path: str, db_prefix: str) -> str:
     stream = open(file_path, 'r')
     profiles = yaml.safe_load(stream)
 
     profiles['snowflake']['outputs']['transformation']['account'] = SNOWFLAKE_ACCOUNT
     profiles['snowflake']['outputs']['transformation']['user'] = SNOWFLAKE_DRONE_USER
-    profiles['snowflake']['outputs']['transformation']['private_key_path'] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH
+    profiles['snowflake']['outputs']['transformation']['private_key_path'] = '/drone/src/' + SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH
     profiles['snowflake']['outputs']['transformation']['private_key_passphrase'] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
     profiles['snowflake']['outputs']['transformation']['role'] = 'cloner'
     profiles['snowflake']['outputs']['transformation']['database'] = db_prefix + 'transformation'
@@ -30,7 +30,7 @@ def update_dbt_profile(db_prefix: str, file_path: str) -> str:
     return 
 
 
-def set_db_env_variables(db_prefix: str, dbs: list):
+def set_db_env_variables(dbs: list, db_prefix: str):
     for db in dbs:
         os.environ['SNOWFLAKE_'+db.upper()+'_DB'] = db_prefix + db.upper()
     return

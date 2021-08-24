@@ -152,59 +152,50 @@ steps:
     source: airflow/plugins/plugins.zip
     target: airflow/plugins.zip
 
-# - mame: dbt clean
-#   image: python:3.7.10-slim
-#   commands:
-#     - |
-#       export PYTHONPATH=/drone/src/orchestration
-#       touch "$PRIVATE_KEY_PATH"
-#       chmod 777 "$PRIVATE_KEY_PATH"
-#       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
-#       pip3 install -r orchestration/clean_dbt_test/requirements.txt
-#       python3 orchestration/clean_dbt_test/drop_dbs.py
-#   when:
-#     event:
-#       - push
-#   environment:
-#     SNOWFLAKE_ACCOUNT:
-#       from_secret: SNOWFLAKE_ACCOUNT
-#     SNOWFLAKE_DRONE_USER:
-#       from_secret: SNOWFLAKE_DRONE_USER
-#     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE:
-#       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
-#     SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
-#       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
-#     GITHUB_AUTH_TOKEN:
-#       from_secret: GITHUB_AUTH_TOKEN
-#     PRIVATE_KEY_PATH: dbt/rsa_key.p8
+- name: dbt clean
+  image: python:3.7.10-slim
+  when:
+    event:
+      - push
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      touch "$PRIVATE_KEY_PATH"
+      chmod 777 "$PRIVATE_KEY_PATH"
+      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
+      pip3 install -r orchestration/clean_dbt_test/requirements.txt
+      python3 orchestration/clean_dbt_test/drop_dbs.py
+  environment:
+    &python-common
+    SNOWFLAKE_ACCOUNT:
+      from_secret: SNOWFLAKE_ACCOUNT
+    SNOWFLAKE_DRONE_USER:
+      from_secret: SNOWFLAKE_DRONE_USER
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE:
+      from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
+      from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
+    GITHUB_AUTH_TOKEN:
+      from_secret: GITHUB_AUTH_TOKEN
+    PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
 
-# ### Pull request
-# - mame: dbt test
-#   image: python:3.7.10-slim
-#   commands:
-#     - |
-#       export PYTHONPATH=/drone/src/orchestration
-#       touch "$PRIVATE_KEY_PATH"
-#       chmod 777 "$PRIVATE_KEY_PATH"
-#       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
-#       pip3 install -r orchestration/test_dbt/requirements.txt
-#       python3 orchestration/test_dbt/model_test.py
-#   when:
-#     event:
-#       - pull_request
-#   environment:
-#     SNOWFLAKE_ACCOUNT:
-#       from_secret: SNOWFLAKE_ACCOUNT
-#     SNOWFLAKE_DRONE_USER:
-#       from_secret: SNOWFLAKE_DRONE_USER
-#     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE:
-#       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
-#     SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
-#       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
-#     GITHUB_AUTH_TOKEN:
-#       from_secret: GITHUB_AUTH_TOKEN
-#     PRIVATE_KEY_PATH: dbt/rsa_key.p8
+### Pull request
+- name: dbt test
+  image: python:3.7.10-slim
+  when:
+    event:
+      - pull_request
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      touch "$PRIVATE_KEY_PATH"
+      chmod 777 "$PRIVATE_KEY_PATH"
+      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
+      pip3 install -r orchestration/test_dbt/requirements.txt
+      python3 orchestration/test_dbt/model_test.py
+  environment:
+    <<: *python-common
 
 
 ---
