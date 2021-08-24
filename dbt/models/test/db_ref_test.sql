@@ -2,7 +2,8 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB')
 )}}
 
-select 
+select
+    'ONLY FOR TESTS' Note,
     Type, 
     count(*) Type_cnt 
 from 

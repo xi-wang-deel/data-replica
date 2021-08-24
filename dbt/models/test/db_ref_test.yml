@@ -4,12 +4,14 @@ models:
     - name: db_ref_test
       description: "Test"
       columns:
-          - name: Type
-            description: "type"
-            tests:
-                - unique
-                - not_null
-          - name: Type_cnt
-            description: "count"
-            tests:
-                - not_null
+        - name: Note
+          description: "Test note"
+        - name: Type
+          description: "type"
+          tests:
+              - unique
+              - not_null
+        - name: Type_cnt
+          description: "count"
+          tests:
+              - not_null
