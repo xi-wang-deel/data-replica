@@ -5,6 +5,9 @@ from dbt_utils import PROD_DBS
 
 
 def get_pr_from_commit() -> list:
+    """
+    Get the PR number/s that belong to the commit
+    """
     endpoint = f'https://api.github.com/repos/letsdeel/data/commits/{COMMIT_SHA}/pulls'
     headers = {
         'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
@@ -16,6 +19,9 @@ def get_pr_from_commit() -> list:
 
 
 def drop_pr_dbs(pr_number):
+    """
+    Drop databases related with the PR
+    """
     con = snowflake_connection()
     [con.cursor().execute(f'drop database if exists PR{pr_number}_{db}') for db in PROD_DBS]        
     return
@@ -23,5 +29,5 @@ def drop_pr_dbs(pr_number):
 
 if __name__ == '__main__':
     pulls = get_pr_from_commit()
-    [drop_pr_dbs(pr) for pr in pulls]
+    if pulls: [drop_pr_dbs(pr) for pr in pulls]
     
