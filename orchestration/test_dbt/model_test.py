@@ -38,8 +38,8 @@ def create_dbt_command(dbt_files: list) -> str:
     #!/usr/bin/env bash
     set -e
     mkdir /root/.dbt
-    mv /dbt/profiles.yml /root/.dbt/profiles.yml
-    cd /dbt;
+    mv dbt/profiles.yml /root/.dbt/profiles.yml
+    cd dbt;
     dbt debug;
     dbt deps; dbt run -m {dbt_model_str}; dbt test -m {dbt_model_str}
     """    
@@ -104,7 +104,7 @@ if __name__ == '__main__':
         
     dbt_script_path = create_dbt_command(dbt_files)
     db_prefix = clone_db_for_pull_request()
-    update_dbt_profile('/drone/src/dbt/profiles.yml', db_prefix)
+    update_dbt_profile('drone/src/dbt/profiles.yml', db_prefix)
     set_db_env_variables(PROD_DBS, db_prefix)
     
     # Execute dbt commands
@@ -117,6 +117,5 @@ if __name__ == '__main__':
     dbt_run.wait()
     (stdout, stderr) = dbt_run.communicate()
 
-    print(stdout)
     if dbt_run.returncode != 0:
         sys.exit('Oops.. dbt failed: {}'.format(stderr))
