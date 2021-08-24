@@ -1,5 +1,6 @@
 import os
-from subprocess import call
+import sys
+import subprocess
 
 from snowflake_utils import snowflake_connection
 from dbt_utils import update_dbt_profile, set_db_env_variables, PROD_DBS
@@ -108,6 +109,12 @@ if __name__ == '__main__':
     
     # Execute dbt commands
     log.info('Running dbt models')
-    call(['sh', dbt_script_path])
+    dbt_run = subprocess.Popen(
+        ['sh', dbt_script_path], 
+        stdout=subprocess.PIPE, 
+        stderr=subprocess.PIPE
+    )
+    dbt_run.wait()
 
-    call(['dbt', 'debug'])
+    if dbt_run.returncode != 0:
+        sys.exit('Oops.. dbt failed')
