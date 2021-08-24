@@ -54,7 +54,7 @@ def clone_db_for_pull_request() -> str:
     """
     prefix = f'PR{PR_NUMBER}_'
     con = snowflake_connection()
-    [con.cursor().execute(f'create or replace database {prefix}_{db} clone {db};') for db in PROD_DBS]
+    [con.cursor().execute(f'create or replace database {prefix}{db} clone {db};') for db in PROD_DBS]
     
     return prefix
 
