@@ -72,4 +72,6 @@ if __name__ == '__main__':
     set_db_env_variables(PROD_DBS, db_prefix)
     
     # Execute dbt commands
+    log.info('Running dbt models')
+    call(['cat', dbt_script_path])
     call(['sh', dbt_script_path])
