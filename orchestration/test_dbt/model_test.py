@@ -106,7 +106,7 @@ if __name__ == '__main__':
     update_dbt_profile('/drone/src/dbt/profiles.yml', db_prefix)
     set_db_env_variables(PROD_DBS, db_prefix)
     
-    
+
     # Execute dbt commands
     log.info('Running dbt models')
     dbt_run = subprocess.Popen(
@@ -119,5 +119,5 @@ if __name__ == '__main__':
     
     if dbt_run.returncode != 0:
         sys.exit('Oops.. dbt failed: \nERROR: {} \nPUTPUT: {} '.format(stderr, stdout))
-
-    # log.info(stdout)
+    else:
+        log.info(stdout)
