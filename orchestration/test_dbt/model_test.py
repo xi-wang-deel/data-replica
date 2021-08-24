@@ -1,25 +1,27 @@
 import os
-from subprocess import call
+import sys
+import subprocess
 
 from snowflake_utils import snowflake_connection
-from dbt_utils import update_dbt_profile, set_db_env_variables, PROD_DBS
+from dbt_utils import update_dbt_profile, set_db_env_variables
 from utils import log, make_request
-from secrets import GITHUB_AUTH_TOKEN, PR_NUMBER
+from secrets import GITHUB_AUTH_TOKEN, PR_NUMBER, PROD_DBS
 
 
 def new_dbt_models() -> list:  
     """
     Get the dbt files from the pull request 
     """
-    pr_endpoint = 'https://api.github.com/repos/letsdeel/data/pulls/{PR_NUMBER}/files'
+    pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls/{PR_NUMBER}/files'
     headers = {
         'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
         'Accept': 'application/vnd.github.v3+json',
     }
     file_response = make_request(pr_endpoint, headers=headers).json()
-    
+
     dbt_files = []
     for file in file_response:
+        print(file)
         if 'dbt/models' in file['filename'] and '.sql' in file['filename']:
             dbt_files.append(file['filename'].split('/')[-1].replace('.sql',''))
 
@@ -36,12 +38,12 @@ def create_dbt_command(dbt_files: list) -> str:
     #!/usr/bin/env bash
     set -e
     mkdir /root/.dbt
-    mv /dbt/profiles.yml /root/.dbt/profiles.yml
-    cd /dbt;
+    mv dbt/profiles.yml /root/.dbt/profiles.yml
+    cd dbt;
     dbt deps; dbt run -m {dbt_model_str}; dbt test -m {dbt_model_str}
     """    
 
-    dbt_script_path = os.path.join('/dbt', 'dbt_commands.sh')
+    dbt_script_path = os.path.join('dbt', 'dbt_commands.sh')
     with open(dbt_script_path, 'w+') as f: f.write(dbt_command)
 
     return dbt_script_path
@@ -49,14 +51,48 @@ def create_dbt_command(dbt_files: list) -> str:
 
 def clone_db_for_pull_request() -> str:
     """
-    Cone the production databases to use for the PR
+    Clone the production databases to use for the PR
     """
-    prefix = f'PR{PR_NUMBER}_'
     con = snowflake_connection()
-    [con.cursor().execute(f'create or replace database {prefix}_{db} clone {db};') for db in PROD_DBS]
-    
-    return prefix
+    prefix = f'PR{PR_NUMBER}_'
+    base_qry = """
+    -- Init
+    create or replace database {prefix}{db} clone {db};
+    grant usage on database {prefix}{db} to {role};
 
+    -- Schemas
+    grant ownership on all schemas in database {prefix}{db} to role {role} revoke current grants;
+    grant ownership on future schemas in database {prefix}{db} to role {role} revoke current grants;
+
+    -- Tables
+    grant ownership on all tables in database {prefix}{db} to role {role} revoke current grants;
+    grant ownership on future tables in database {prefix}{db} to role {role} revoke current grants;
+
+    -- Views
+    grant ownership on all views in database {prefix}{db} to role {role} revoke current grants;
+    grant ownership on future views in database {prefix}{db} to role {role} revoke current grants;
+    
+    -- Functions
+    grant ownership on all functions in database {prefix}{db} to role {role} revoke current grants;
+    grant ownership on future functions in database {prefix}{db} to role {role} revoke current grants;
+
+    -- Privileges
+    grant all privileges on database {prefix}{db} to role {role};
+    """
+
+    for db in PROD_DBS:
+        for query in base_qry.split('\n'):
+            if '--' not in query and query != '':
+                con.cursor().execute(
+                    query.format(
+                        prefix=prefix,
+                        db=db,
+                        role='cloner'
+                    )
+                )
+    con.close()
+
+    return prefix
 
 
 if __name__ == '__main__':
@@ -70,5 +106,18 @@ if __name__ == '__main__':
     update_dbt_profile('/drone/src/dbt/profiles.yml', db_prefix)
     set_db_env_variables(PROD_DBS, db_prefix)
     
+
     # Execute dbt commands
-    call(['sh', dbt_script_path])
+    log.info('Running dbt models')
+    dbt_run = subprocess.Popen(
+        ['sh', dbt_script_path], 
+        stdout=subprocess.PIPE, 
+        stderr=subprocess.PIPE
+    )
+    dbt_run.wait()
+    (stdout, stderr) = dbt_run.communicate()
+    
+    if dbt_run.returncode != 0:
+        sys.exit('Oops.. dbt failed: \nERROR: {} \nOUTPUT: {} '.format(stderr, stdout))
+    else:
+        log.info(stdout)

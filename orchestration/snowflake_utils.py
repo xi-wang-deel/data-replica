@@ -2,7 +2,7 @@ import snowflake.connector
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
 
-from utils import(
+from secrets import(
     SNOWFLAKE_ACCOUNT,
     SNOWFLAKE_DRONE_USER,
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,

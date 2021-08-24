@@ -1,7 +1,6 @@
 from utils import make_request
 from snowflake_utils import snowflake_connection
-from secrets import COMMIT_SHA, GITHUB_AUTH_TOKEN
-from dbt_utils import PROD_DBS
+from secrets import COMMIT_SHA, GITHUB_AUTH_TOKEN, PROD_DBS
 
 
 def get_pr_from_commit() -> list:
@@ -23,7 +22,8 @@ def drop_pr_dbs(pr_number):
     Drop databases related with the PR
     """
     con = snowflake_connection()
-    [con.cursor().execute(f'drop database if exists PR{pr_number}_{db}') for db in PROD_DBS]        
+    [con.cursor().execute(f'drop database if exists PR{pr_number}_{db}') for db in PROD_DBS]  
+    con.close()      
     return
 
 
