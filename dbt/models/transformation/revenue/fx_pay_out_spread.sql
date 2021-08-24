@@ -13,7 +13,7 @@ with v1 as (
   join {{ref('payments_payment')}} p on p.client_ref = CAST(tr.id AS TEXT)
   where tr.transaction_type = 'pay_out'
     and w.status = 'paid'
-)
+)payment_fees.sql
 
 select 'fxPayoutSpread' as revenue_stream, transaction_id, paid_at, amount, currency, user_id, fx_wrate,round(fx_spread / fx_wrate ,2) as amount_usd
 from v1

@@ -15,3 +15,5 @@ models:
           description: timestamp
         - name: rates
           description: Currency rates at the moment of withdrawal
+        - name: payment_method
+          description: Method used for withdrawal

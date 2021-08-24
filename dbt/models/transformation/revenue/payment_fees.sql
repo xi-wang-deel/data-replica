@@ -11,7 +11,7 @@ with v1 as (
   from {{ref('public_transactions')}} tr
   join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
     where inv.status = 'paid'
-    --and tr.created_at >= '2000-01-01' and tr.created_at <= '2021-04-22'
+    and tr.created_at >= '2000-01-01' and tr.created_at <= '2021-04-22'
     and tr.transaction_type = 'pay_in'
     and inv.root_invoice_id is null
     and inv.payment_method is not null
