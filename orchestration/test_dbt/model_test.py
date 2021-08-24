@@ -3,9 +3,9 @@ import sys
 import subprocess
 
 from snowflake_utils import snowflake_connection
-from dbt_utils import update_dbt_profile, set_db_env_variables, PROD_DBS
+from dbt_utils import update_dbt_profile, set_db_env_variables
 from utils import log, make_request
-from secrets import GITHUB_AUTH_TOKEN, PR_NUMBER
+from secrets import GITHUB_AUTH_TOKEN, PR_NUMBER, PROD_DBS
 
 
 def new_dbt_models() -> list:  
