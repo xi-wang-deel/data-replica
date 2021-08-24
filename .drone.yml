@@ -147,7 +147,7 @@ steps:
     target: airflow/plugins.zip
 
 - mame: dbt test clean
-  image: python:3.7.10-slim
+  image: python:3.7.10
   commands:
     - |
       export PYTHONPATH=/drone/src/orchestration
@@ -156,9 +156,9 @@ steps:
 #       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
 #       pip3 install -r orchestration/clean_dbt_test/requirements.txt
 #       python3 orchestration/clean_dbt_test/drop_dbs.py
-#   when:
-#     event:
-#       - push
+  when:
+    event:
+      - push
 #   environment:
 #     SNOWFLAKE_ACCOUNT:
 #       from_secret: SNOWFLAKE_ACCOUNT
