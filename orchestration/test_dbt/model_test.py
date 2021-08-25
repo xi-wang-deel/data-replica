@@ -100,10 +100,6 @@ if __name__ == '__main__':
         log.info('No dbt models to test. Exiting..')
         exit()
 
-    if len(dbt_files) == 0:
-        log.info('No dbt models to test. Exiting!')
-        exit()    
-
     dbt_script_path = create_dbt_command(dbt_files)
     db_prefix = clone_db_for_pull_request()
     update_dbt_profile('/drone/src/dbt/profiles.yml', db_prefix)
