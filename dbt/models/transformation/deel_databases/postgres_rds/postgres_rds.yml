@@ -14,3 +14,7 @@ sources:
     database: raw
     tables:
       - name: payment
+  - name: postgres_rds_cards
+    database: raw
+    tables:
+      - name: users
