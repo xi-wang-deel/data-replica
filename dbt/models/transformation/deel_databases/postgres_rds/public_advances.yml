@@ -1,0 +1,11 @@
+version: 2
+
+models:
+    - name: public_advances
+      description: "Clean advances table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID of the advance
+          tests:
+            - unique
+            - not_null

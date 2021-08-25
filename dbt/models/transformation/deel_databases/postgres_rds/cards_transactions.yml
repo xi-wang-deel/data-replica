@@ -1,0 +1,25 @@
+version: 2
+
+models:
+    - name: cards_transactions
+      description: "Clean card transactions table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID of the card transaction
+          tests:
+            - unique
+            - not_null
+        - name: transactionCurrency
+          description: Currency transaction was settled
+        - name: transactionAmount
+          description: transaction Amount
+        - name: timestamp
+          description: transaction time
+        - name: type
+          description: FEE, Withdrawal, Deposit, POS_TX
+        - name: accountAmount
+          description: Amount left in account
+        - name: status
+          description: transaction status
+        - name: UserId
+          description: User technical ID identifier

@@ -1,10 +1,8 @@
-# TODO: one file per table or all tables in one yml file?
-# TODO: is that possible to list data tests here?
 version: 2
 
 models:
     - name: cards_users
-      description: "Clean contracts table on transformation DB"
+      description: "Clean card users table on transformation DB"
       columns:
         - name: id
           description: Technical ID of the card user
@@ -15,3 +13,5 @@ models:
           description: user first name
         - name: lastName
           description: user family Name
+        - name: ServiceId
+          description: technical service ID

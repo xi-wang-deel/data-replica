@@ -10,6 +10,8 @@ sources:
       - name: profile
       - name: withdrawal
       - name: teams
+      - name: repayments
+      - name: advances
   - name: postgres_rds_payments
     database: raw
     tables:
@@ -18,3 +20,4 @@ sources:
     database: raw
     tables:
       - name: users
+      - name: transactions

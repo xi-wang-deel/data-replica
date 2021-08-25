@@ -27,3 +27,5 @@ models:
           description: date of transaction
         - name: deleted_at
           description: date of transaction deletion
+        - name: repayment_id
+          description: technical identifier for repayment
