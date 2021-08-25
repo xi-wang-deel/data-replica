@@ -1,9 +1,0 @@
-version: 2
-
-models:
-    - name: stg_salesforce_leads
-      description: "Salesforce Leads generated from inbound sources"
-
-    - name: stg_inbound_gtm_funnel
-      description: "Salesforce Leads generated from inbound sources"
-

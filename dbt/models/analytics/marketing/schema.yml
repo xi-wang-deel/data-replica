@@ -2,9 +2,43 @@ version: 2
 
 models:
     - name: paid_performance
-      description: "something"
+      description: "Final table with the performance of paid campaigns, ad platform and session data joined"
+      columns:
+        - name: day
+          description: Day of the performance metrics aggregated
+          tests:
+            - not_null
+        - name: campaign
+          description: Name of campaign specified in campaign platform
+          tests:
+            - not_null
+        - name: campaign_type
+          description: Type of the campaign
+          tests:
+            - not_null
+        - name: channel
+          description: Platform the metrics are from
+          tests:
+            - not_null
+            - accepted_values:
+                values: ['linkedin_paid_ads','google_paid_ads','facebook_paid_ads']
 
     - name: multi_channel_ovierview_dashboard
-      description: "something"
+      description: "Channels of all leads with other category split accordingly between the rest"
+      columns:
+        - name: period
+          description: Day of the aggregation
+          tests:
+            - not_null
+        - name: channel
+          description: channel aggregation for GTM funnel data
+          tests:
+            - not_null
+        - name: category
+          description: Step of the funnel
+          tests:
+            - not_null
+            - accepted_values:
+                values: ['attribution_uniques','attribution_closed_won','attribution_demo_booked','attribution_demo_form_submissions','attribution_demo_completed','attribution_sqo']
 
 
