@@ -43,6 +43,10 @@ models:
           description: Link to contracts table
         - name: internal_tx_id
           description: Link to transactions table
+        - name: deel_fee
+          description: Fees to pay to deel (in USD)
+        - name: payment_method
+          description: Method used to pay for this invoice
         - name: payment_method_fees
           description: Fee according to the payment method selected to pay the invoice
         - name: fee

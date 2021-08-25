@@ -7,7 +7,7 @@
 with v1 as (
   select tr.id transaction_id, tr.created_at, tr.user_id, inv.id invoice_id, inv.paid_at, inv.payment_currency,
     abs(tr.amount) amount,
-    coalesce(json_extract_path_text(inv.rates, 'rates.'||inv.payment_currency),1)::float fx_rate,
+    coalesce(json_extract_path_text(inv.rates, 'rates.'||inv.payment_currency)::float,1)::float fx_rate,
     json_extract_path_text(inv.rates, 'risks.'||inv.payment_currency)::float fx_risks,
     json_extract_path_text(inv.rates, 'risk')::float fx_risk
   from {{ref('public_transactions')}} tr

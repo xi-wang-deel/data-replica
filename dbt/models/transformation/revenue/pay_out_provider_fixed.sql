@@ -6,7 +6,7 @@
 
 with v1 as (
   select tr.id transaction_id, w.paid_at, abs(tr.amount) amount, tr.currency, tr.user_id,
-    coalesce(json_extract_path_text(w.rates, 'rates.'||tr.currency),1)::float fx_wrate,
+    coalesce(json_extract_path_text(w.rates, 'rates.'||tr.currency)::float,1)::float fx_wrate,
     json_extract_path_text(p.fees, 'providerFixed')::float providerFixed
   from {{ref('public_transactions')}} tr
   join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id

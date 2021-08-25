@@ -5,8 +5,8 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, w.paid_at, abs(tr.amount) amount, tr.currency, tr.user_id,
-    coalesce(json_extract_path_text(w.rates, 'rates.'||tr.currency),1)::float fx_wrate,
+  select tr.id transaction_id, tr.created_at, w.paid_at, abs(tr.amount) amount, tr.currency, tr.user_id,
+    coalesce(json_extract_path_text(w.rates, 'rates.'||tr.currency)::float, 1::float) fx_wrate,
     json_extract_path_text(p.fees, 'fxSpread')::float fx_spread
   from {{ref('public_transactions')}} tr
   join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
@@ -15,7 +15,7 @@ with v1 as (
     and w.status = 'paid'
 )payment_fees.sql
 
-select 'fxPayoutSpread' as revenue_stream, transaction_id, paid_at, amount, currency, user_id, fx_wrate,round(fx_spread / fx_wrate ,2) as amount_usd
+select 'fxPayoutSpread' as revenue_stream, transaction_id, created_at, paid_at, amount, currency, user_id, fx_wrate,round(fx_spread / fx_wrate ,2) as amount_usd
 from v1
 where fx_Spread IS NOT NULL
 
