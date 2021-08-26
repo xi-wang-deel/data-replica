@@ -5,7 +5,7 @@
 ) }}
 
 WITH revenue_union AS (
-    SELECT transaction_id, null as invoice_id, revenue_stream, user_id, paid_at::date as paid_at, currency, amount, amount_usd
+    SELECT transaction_id, null as invoice_id, revenue_stream, user_id, paid_at::date as paid_at, currency, amount, amount_usd as revenue_in_usd
     FROM {{ref('fx_advance_fee')}}
     UNION ALL
     SELECT transaction_id, null as invoice_id, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
@@ -49,7 +49,7 @@ WITH revenue_union AS (
                when te.name like '%Deel Shield%' or te.ISDEELSHIELD = true then 'deelShield'
                else revenue_stream
            end revenue_stream,
-           user_id, paid_at::date as paid_at, currency, amount as revenue, amount_usd as revenue_in_usd
+           user_id, paid_at::date as paid_at, currency, amount as revenue, amount_usd
     FROM {{ref('saas_fees')}} sf
     LEFT JOIN {{ref('public_teams')}} te on te.id = sf.team_id
     UNION ALL
@@ -58,7 +58,7 @@ WITH revenue_union AS (
                when te.name like '%Deel Shield%' or te.ISDEELSHIELD = true then 'deelShield'
                else revenue_stream
            end revenue_stream,
-           user_id, paid_at::date as paid_at, currency, deel_fee as revenue, amount_usd as revenue_in_usd
+           user_id, paid_at::date as paid_at, currency, deel_fee as revenue, amount_usd
     FROM {{ref('service_fees')}} sf
     LEFT JOIN {{ref('public_teams')}} te on te.id = sf.team_id
 )
