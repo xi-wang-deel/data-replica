@@ -7,7 +7,7 @@
 with v1 as (
     select tr.id transaction_id, tr.created_at, w.paid_at, abs(tr.amount) amount, tr.currency, tr.user_id,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_wrate,
-    p.fees['exchangeFixed']::numeric(38,8) fx_spread
+    p.fees['exchangeFixed']::numeric(38,8) exchangeFixed
   from {{ref('public_transactions')}} tr
   join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
   join {{ref('payments_payment')}} p on p.client_ref = CAST(tr.id AS TEXT)
@@ -16,9 +16,9 @@ with v1 as (
     and w.paid_at is not null
 )
 
-select 'payoutExchangeFixed' as revenue_stream, transaction_id, created_at, paid_at, amount, currency, user_id, fx_wrate,round(fx_spread / fx_wrate ,2) as amount_usd
+select 'payoutExchangeFixed' as revenue_stream, transaction_id, created_at, paid_at, amount, currency, user_id, fx_wrate,round(exchangeFixed / fx_wrate ,2) as amount_usd
 from v1
-where fx_spread IS NOT NULL
+where exchangeFixed IS NOT NULL
 
 
 /*

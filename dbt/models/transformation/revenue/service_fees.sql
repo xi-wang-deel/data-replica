@@ -7,7 +7,7 @@
 with v1 as (
   select tr.id transaction_id, tr.created_at, tr.user_id, inv.team_id, inv.id invoice_id, inv.paid_at, tr.currency,
     inv.deel_fee,
-    coalesce(json_extract_path_text(inv.rates, 'rates.'||tr.currency)::float,1)::float fx_rate
+    coalesce(inv.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
   join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
   where tr.transaction_type = 'pay_in'
@@ -16,7 +16,7 @@ with v1 as (
   and inv.status = 'paid'
 )
 
-select 'serviceFees' as revenue_stream, transaction_id, invoice_id, user_id, team_id, paid_at, currency, deel_fee, fx_rate, round(deel_fee / fx_rate ,2) as amount_usd, 'v1' as version
+select 'serviceFees' as revenue_stream, transaction_id, created_at, invoice_id, user_id, team_id, paid_at, currency, deel_fee, fx_rate, round(deel_fee / fx_rate ,2) as amount_usd, 'v1' as version
 from v1
 
 

@@ -5,9 +5,9 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency,
     abs(tr.amount) amount,
-    coalesce(json_extract_path_text(w.rates, 'rates.'||tr.currency),1)::float fx_rate
+    coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
   join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
     where w.status = 'paid'
@@ -16,7 +16,7 @@ with v1 as (
     and w.payment_method::varchar = 'coinbase'
 )
 
-select 'fxDeelCrypto' as revenue_stream, transaction_id, created_at, amount, user_id, paid_at, fx_rate,round(amount / fx_rate ,1) *0.02 as amount_usd
+select 'fxDeelCrypto' as revenue_stream, transaction_id, created_at, amount, currency, user_id, paid_at, fx_rate, round(round(amount / fx_rate ,1) *0.02,2) as amount_usd
 from v1
 
 

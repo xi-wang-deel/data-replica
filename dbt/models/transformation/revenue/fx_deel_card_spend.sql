@@ -5,7 +5,7 @@
 ) }}
 
 with v1 as (
-  select t.id internal_transaction_id, t.timestamp as transaction_at, t.timestamp as paid_at, t.UserId,
+  select t.id transaction_id, t.timestamp as transaction_at, t.timestamp as paid_at, t.UserId as user_id, t.transactionCurrency as currency,
     abs(t.accountAmount)::float amount
   from {{ref('cards_transactions')}} t
   join {{ref('cards_users')}} u on u.id = t.UserId
@@ -14,31 +14,71 @@ with v1 as (
     and t.status = 'APPROVED'
     and u.ServiceId = 4
 )
-
-select 'fxDeelCardSpend' as revenue_stream, internal_transaction_id, transaction_at, amount, UserId, paid_at, amount *0.01 as amount_usd
+-- TODO move 0.01 do a separate table with historical values
+select 'fxDeelCardSpend' as revenue_stream, transaction_id, transaction_at, amount, currency, user_id, paid_at, round(amount *0.01,2) as amount_usd
 from v1
 
 
 /*
-TEST: New VS OLD data:
-https://docs.google.com/spreadsheets/d/1Ij_ihFfm_-Oyl2I00nHV-DrBBz37AtXlkJbSAS_mceM/edit#gid=1666443392
-NEW:
-    select to_char(paid_at, 'YYYY-MM'), sum(amount_usd)
-    from dev_transformation.dbt_revenue.fx_Deel_Card_Spend
-    group by 1
-    order by 1
-
-OLD:
-    select to_char(rev."transactionAt", 'YYYY-MM'), sum(amount)
-    from revenues_rds."Revenues" rev
-    where rev."deletedAt" is null and rev.type = 'fxDeelCardSpend'
-    group by 1
-    order by 1
-
-Test 2:
-select table1.transaction_id, table1.amount_usd
-from dev_transformation.dbt_revenue.fx_Deel_Card_Spend table1
-where table1.amount_usd not IN (0)
-and table1.transaction_id NOT IN (SELECT table2.internaltransactionid FROM DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES table2)
+-- COMPARISON new VS old
+with old as (
+    select to_char(TRANSACTIONAT::date, 'YYYY-MM') transaction_date, type, sum(amount) amount_usd
+    from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
+    where transactionat < '2021-08-01' and type = 'fxDeelCardSpend' and amount <> 0
+    group by 1,2
+), new as (
+    select to_char(paid_at, 'YYYY-MM') paid_date, revenue_stream, sum(amount_usd) amount_usd
+    from dev_transformation.dbt_revenue.fx_deel_card_spend
+    where paid_at < '2021-08-01' and amount_usd <> 0
+    group by 1,2
+)
+select new.paid_date, new.amount_usd, old.transaction_date, old.amount_usd, new.amount_usd - old.amount_usd as diff
+from new
+full outer join old on old.transaction_date = new.paid_date and old.type = new.revenue_stream
 order by 1
+;
+
+
+-- TEST 1: different amounts
+select old.INTERNALTRANSACTIONID, old.createdat, old.paidat, old.amount old_amount, new.paid_at, new.amount_usd new_amount, new.amount_usd - old.amount diff
+from dev_transformation.dbt_revenue.fx_deel_card_spend new
+join DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES old on old.INTERNALTRANSACTIONID = new.TRANSACTION_ID
+where old.type = new.REVENUE_STREAM
+and old.amount <> new.amount_usd;
+
+
+-- TEST 2: are there any transactions that are in the new table and were not in the old one?
+with old as (
+    select *
+    from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
+    where transactionat < '2021-08-01' and type = 'fxDeelCardSpend' and amount <> 0
+), new as (
+    select *
+    from dev_transformation.dbt_revenue.fx_deel_card_spend
+    where paid_at < '2021-08-01' and amount_usd <> 0
+)
+select new.transaction_id, to_char(new.paid_at, 'YYYY-MM-DD') paid_at, new.user_id, new.amount_usd
+from new
+left join old on old.internaltransactionid = new.transaction_id
+where old.internaltransactionid is null
+order by 2 asc;
+
+
+-- TEST 3: are there any missing transactions in the new table
+with old as (
+    select *
+    from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
+    where transactionat < '2021-08-01' and type = 'fxDeelCardSpend' and amount <> 0
+), new as (
+    select *
+    from dev_transformation.dbt_revenue.fx_deel_card_spend
+    where paid_at < '2021-08-01' and amount_usd <> 0
+)
+
+select distinct old.internaltransactionid as transactionid, to_char(old.transactionat::date, 'YYYY-MM-DD') transactionat, to_char(old.paidat::date,'YYYY-MM-DD') paidat, to_char(tr.deleted_at::date,'YYYY-MM-DD') transaction_deleted_date, old.amount, old.userid
+from old
+left join new on new.transaction_id = old.internaltransactionid
+left join raw.postgres_rds_public.transaction tr on tr.id = old.internaltransactionid
+where new.transaction_id is null
+and tr.deleted_at is not null;
  */

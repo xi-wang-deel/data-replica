@@ -7,9 +7,9 @@
 with v1 as (
   select null transaction_id, inv.id invoice_id, inv.user_id, inv.team_id,
     inv.paid_at, inv.currency, abs(inv.amount) amount,
-    coalesce(json_extract_path_text(inv.rates, 'rates.'||inv.currency)::float,1)::float fx_rate,
-    json_extract_path_text(inv.rates, 'risks.'||inv.currency)::float fx_risks,
-    json_extract_path_text(inv.rates, 'risk')::float fx_risk
+    coalesce(inv.rates['rates'][inv.currency],1)::numeric(38,8) fx_rate,
+    inv.rates['risks'][inv.currency]::numeric(38,8) fx_risks,
+    inv.rates['risk']::numeric(38,8) fx_risk
   from {{ref('public_invoices')}} inv
   where inv.created_at >= '2019-01-01' and inv.created_at < '2020-08-01'
     and inv.status = 'paid'
@@ -18,9 +18,9 @@ with v1 as (
 v2 as (
   select tr.id transaction_id, inv.id invoice_id, inv.user_id, inv.team_id,
     inv.paid_at, tr.currency, abs(tr.amount) amount,
-    coalesce(json_extract_path_text(inv.rates, 'rates.'||tr.currency)::float,1)::float fx_rate,
-    json_extract_path_text(inv.rates, 'risks.'||tr.currency)::float fx_risks,
-    json_extract_path_text(inv.rates, 'risk')::float fx_risk
+    coalesce(inv.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate,
+    inv.rates['risks'][tr.currency]::numeric(38,8) fx_risks,
+    inv.rates['risk']::numeric(38,8) fx_risk
   from {{ref('public_transactions')}} tr
   join {{ref('public_invoices')}} inv on inv.id = tr.item_id_int
   where inv.created_at >= '2020-08-01' and inv.created_at <= '9999-01-01'
