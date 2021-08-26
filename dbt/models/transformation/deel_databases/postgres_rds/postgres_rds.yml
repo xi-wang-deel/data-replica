@@ -21,3 +21,5 @@ sources:
     tables:
       - name: users
       - name: transactions
+      - name: fees
+      - name: cards
