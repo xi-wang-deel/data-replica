@@ -124,10 +124,16 @@ dbt_schema_test_attribution = BashOperator(
     dag=dag
 )
 
+dbt_data_test_attribution = BashOperator(
+    task_id='dbt_data_test_attribution',
+    bash_command=f'dbt test --data --models tag:attribution_model {DBT_CONFIG}',
+    dag=dag
+)
+
 stage_google >> google_sensor
 stage_linkedin >> linkedin_sensor
 stage_facebook >> facebook_sensor
 stage_salesforce >> salesforce_sensor
 [google_sensor,linkedin_sensor,facebook_sensor,salesforce_sensor] >> dbt_run_attribution
 [dbt_run_attribution] >> dbt_schema_test_attribution
-
+[dbt_schema_test_attribution] >> dbt_data_test_attribution
