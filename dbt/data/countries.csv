@@ -9,7 +9,7 @@ AO,AGO,Angola,Angola,24,Republic of Angola,"",EMEA,TRUE,Kwanza,AOA,973.0,High,20
 AI,AIA,Anguilla,Anguilla,660,"","",AMERICA,TRUE,East Carribbean Dollar,XCD,951.0,Low,2021-08-04 10:17:43.868000
 AQ,ATA,Antarctica,Antarctica,10,"","","",FALSE,No universal currency,"","",Low,2021-08-04 10:17:43.868000
 AG,ATG,Antigua and Barbuda,Antigua and Barbuda,28,"","",AMERICA,TRUE,East Carribean Dollar,XCD,951.0,Low,2021-08-04 10:17:43.868000
-AR,ARG,Argentina,Argentina,32,Argentine Republic,"",EMEA,TRUE,Argentine Peso,ARS,32.0,Medium,2021-08-04 10:17:43.868000
+AR,ARG,Argentina,Argentina,32,Argentine Republic,"",LATAM,TRUE,Argentine Peso,ARS,32.0,Medium,2021-08-04 10:17:43.868000
 AM,ARM,Armenia,Armenia,51,Republic of Armenia,"",EMEA,TRUE,Armenian Dram,AMD,51.0,Medium,2021-08-04 10:17:43.868000
 AW,ABW,Aruba,Aruba,533,"","",AMERICA,TRUE,Aruban Guilder,AWG,533.0,Low,2021-08-04 10:17:43.868000
 AU,AUS,Australia,Australia,36,"","",EMEA,TRUE,Australian Dollar,AUD,36.0,Low,2021-08-04 10:17:43.868000
@@ -30,7 +30,7 @@ BQ,BES,"Bonaire, Sint Eustatius and Saba","Bonaire, Sint Eustatius and Saba",535
 BA,BIH,Bosnia and Herzegovina,Bosnia and Herzegovina,70,Republic of Bosnia and Herzegovina,"",EMEA,TRUE,Convertible Marks,BAM,977.0,High,2021-08-04 10:17:43.868000
 BW,BWA,Botswana,Botswana,72,Republic of Botswana,"",EMEA,TRUE,Pula,BWP,72.0,High,2021-08-04 10:17:43.868000
 BV,BVT,Bouvet Island,Bouvet Island,74,"","",AMERICA,TRUE,Norvegian Krone,NOK,578.0,Low,2021-08-04 10:17:43.868000
-BR,BRA,Brazil,Brazil,76,Federative Republic of Brazil,"",EMEA,TRUE,Brazilian Real,BRL,986.0,Low,2021-08-04 10:17:43.868000
+BR,BRA,Brazil,Brazil,76,Federative Republic of Brazil,"",LATAM,TRUE,Brazilian Real,BRL,986.0,Low,2021-08-04 10:17:43.868000
 IO,IOT,British Indian Ocean Territory,British Indian Ocean Territory,86,"","","",FALSE,US Dollar,USD,840.0,Low,2021-08-04 10:17:43.868000
 BN,BRN,Brunei Darussalam,Brunei Darussalam,96,"","",EMEA,TRUE,Brunei Dollar,BND,96.0,Low,2021-08-04 10:17:43.868000
 BG,BGR,Bulgaria,Bulgaria,100,Republic of Bulgaria,"",EMEA,TRUE,Bulgarian Lev,BGN,975.0,Low,2021-08-04 10:17:43.868000
@@ -55,7 +55,7 @@ CK,COK,Cook Islands,Cook Islands,184,"","",EMEA,TRUE,New Zealand Dollar,NZD,554.
 CR,CRI,Costa Rica,Costa Rica,188,Republic of Costa Rica,"",LATAM,TRUE,Costa Rican Colon,CRC,188.0,Low,2021-08-04 10:17:43.868000
 CI,CIV,Côte d'Ivoire,Côte d'Ivoire,384,Republic of Côte d'Ivoire,"",EMEA,TRUE,CFA Franc BCEAO,XOF,952.0,High,2021-08-04 10:17:43.868000
 HR,HRV,Croatia,Croatia,191,Republic of Croatia,"",EMEA,TRUE,Croatian kuna,HRK,191.0,Low,2021-08-04 10:17:43.868000
-CU,CUB,Cuba,Cuba,192,Republic of Cuba,"","",FALSE,Cuban Peso,CUP,192.0,Extreme,2021-08-04 10:17:43.868000
+CU,CUB,Cuba,Cuba,192,Republic of Cuba,"",AMERICA,FALSE,Cuban Peso,CUP,192.0,Extreme,2021-08-04 10:17:43.868000
 CW,CUW,Curaçao,Curaçao,531,Curaçao,"",AMERICA,TRUE,"","","",Low,2021-08-04 10:17:43.868000
 CY,CYP,Cyprus,Cyprus,196,Republic of Cyprus,"",EMEA,TRUE,Cyprus Pound,CYP,196.0,Low,2021-08-04 10:17:43.868000
 CZ,CZE,Czechia,Czechia,203,Czech Republic,"",EMEA,TRUE,Czech Koruna,CZK,203.0,Low,2021-08-04 10:17:43.868000
