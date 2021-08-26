@@ -1,0 +1,27 @@
+version: 2
+
+models:
+    - name: cards_fees
+      description: "Clean card transactions table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID of the card fees
+          tests:
+            - unique
+            - not_null
+        - name: currency
+          description: Currency fee was settled
+        - name: amount
+          description: Fee Amount
+        - name: createdAt
+          description: Fee timestamp
+        - name: description
+          description: type of fee for new card or delivery fee
+        - name: CardId
+          description: link to card technical ID identifier
+        - name: deletedAt
+          description: timestamp for Fee deleted
+        - name: paymentDate
+          description: timestamp for payment
+        - name: paid
+          description: status true or false
