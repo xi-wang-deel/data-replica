@@ -5,7 +5,7 @@
 ) }}
 
 WITH revenue_union AS (
-    SELECT transaction_id, null as invoice_id, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    SELECT transaction_id, null as invoice_id, revenue_stream, user_id, paid_at::date as paid_at, currency, amount, amount_usd
     FROM {{ref('fx_advance_fee')}}
     UNION ALL
     SELECT transaction_id, null as invoice_id, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
