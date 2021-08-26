@@ -19,3 +19,5 @@ models:
           description: Method used for withdrawal
         - name: revenue
           description: revenue generated from withdrawal
+        - name: payload
+          description:  withdrawal details
