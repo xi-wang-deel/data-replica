@@ -6,3 +6,6 @@ sources:
     tables:
       - name: lead
       - name: opportunity
+
+    freshness:
+      warn_after: {count: 24, period: hour}

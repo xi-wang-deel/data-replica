@@ -6,3 +6,6 @@ sources:
     tables:
       - name: campaign_history
       - name: ad_analytics_by_campaign
+
+    freshness:
+      warn_after: {count: 24, period: hour}
