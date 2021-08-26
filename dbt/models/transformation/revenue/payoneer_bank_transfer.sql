@@ -50,7 +50,7 @@ order by 1
 
 -- TEST 1: different amounts
 select old.INTERNALTRANSACTIONID, old.createdat, old.paidat, old.amount old_amount, new.paid_at, new.amount_usd new_amount, new.amount_usd - old.amount diff
-from dev_transformation.dbt_revenue.fx_deel_cards new
+from dev_transformation.dbt_revenue.payoneer_bank_transfer new
 join DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES old on old.INTERNALTRANSACTIONID = new.TRANSACTION_ID
 where old.type = new.REVENUE_STREAM
 and old.amount <> new.amount_usd;
@@ -60,10 +60,10 @@ and old.amount <> new.amount_usd;
 with old as (
     select *
     from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
-    where transactionat < '2021-08-01' and type = 'fxDeelCards' and amount <> 0
+    where transactionat < '2021-08-01' and type = 'payoneerBankTransfer' and amount <> 0
 ), new as (
     select *
-    from dev_transformation.dbt_revenue.fx_deel_cards
+    from dev_transformation.dbt_revenue.payoneer_bank_transfer
     where paid_at < '2021-08-01' and amount_usd <> 0
 )
 select new.transaction_id, to_char(new.paid_at, 'YYYY-MM-DD') paid_at, new.user_id, new.currency, new.amount_usd
@@ -77,10 +77,10 @@ order by 2 asc;
 with old as (
     select *
     from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
-    where transactionat < '2021-08-01' and type = 'fxDeelCards' and amount <> 0
+    where transactionat < '2021-08-01' and type = 'payoneerBankTransfer' and amount <> 0
 ), new as (
     select *
-    from dev_transformation.dbt_revenue.fx_deel_cards
+    from dev_transformation.dbt_revenue.payoneer_bank_transfer
     where paid_at < '2021-08-01' and amount_usd <> 0
 )
 

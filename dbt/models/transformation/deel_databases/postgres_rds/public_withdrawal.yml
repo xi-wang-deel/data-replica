@@ -21,3 +21,5 @@ models:
           description: revenue generated from withdrawal
         - name: payload
           description:  withdrawal details
+        - name: used_psp
+          description: platform used for withdrawal
