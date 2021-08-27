@@ -4,5 +4,5 @@
     tags = ["postgres_rds"]
 )}}
 
-select id, transactionCurrency, transactionAmount, timestamp, type, accountAmount, status, UserId
+select id, transactionCurrency as transaction_currency, transactionAmount as transaction_amount, timestamp, type, accountAmount as account_amount, status, UserId as user_id
 from {{ source('postgres_rds_cards', 'transactions') }}

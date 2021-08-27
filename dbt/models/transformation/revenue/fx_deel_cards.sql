@@ -5,14 +5,14 @@
 ) }}
 
 with v1 as (
-  select t.id transaction_id, t.timestamp as transaction_at, t.timestamp as paid_at, t.UserId as user_id, t.transactionCurrency as currency,
-    abs(t.accountAmount)::float amount
+  select t.id transaction_id, t.timestamp as transaction_at, t.timestamp as paid_at, t.user_id, t.transaction_currency as currency,
+    abs(t.account_amount)::float amount
   from {{ref('cards_transactions')}} t
-  join {{ref('cards_users')}} u on u.id = t.UserId
+  join {{ref('cards_users')}} u on u.id = t.user_id
     where t.type IN ('DEPOSIT', 'WITHDRAWAL')
-    and t.transactionCurrency <> 'USD'
+    and t.transaction_currency <> 'USD'
     and t.status = 'APPROVED'
-    and u.ServiceId = 4
+    and u.service_id = 4
 )
 
 -- TODO move 0.994 and 0.006 do a separate table with historical values
