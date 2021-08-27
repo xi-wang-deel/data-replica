@@ -59,7 +59,7 @@ models:
             - accepted_values:
                 values: ['Part-time', 'Part time', 'Part-Time', 'Full time', 'full time', 'Full-time']
         - name: employee_qualification
-          description: 'EMPLOYEE' or "MANAGER"
+          description: EMPLOYEE or MANAGER
           tests: 
             - accepted_values:
                 values: ['EMPLOYEE', 'MANAGER']
