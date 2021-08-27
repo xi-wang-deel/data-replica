@@ -5,13 +5,10 @@
 )}}
 
 select 
-id,
-health_plan_group_id,
-created_at,
-updated_at,
-name,
-price,
-currency,
-index
+    id,
+    health_provider_id,
+    created_at,
+    updated_at,
+    name
 from {{ source('postgres_rds_public', 'health_plan_groups') }}
 where deleted_at is null

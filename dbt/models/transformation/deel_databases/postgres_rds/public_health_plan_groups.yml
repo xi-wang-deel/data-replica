@@ -1,0 +1,19 @@
+version: 2
+
+models:
+    - name: public_healh_plan_groups
+      description: "Clean health_plan_groups table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID
+          tests:
+            - unique
+            - not_null
+        - name: health_provider_id
+          description: Link to health_providers table
+        - name: created_at
+          description: Date of transaction
+        - name: updated_at
+          description: Date transaction row was updated
+        - name: name
+          description: Name of the health plan group

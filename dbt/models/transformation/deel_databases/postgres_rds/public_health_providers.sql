@@ -5,10 +5,10 @@
 )}}
 
 select 
-id,
-created_at,
-updated_at,
-name,
-home_page_url
+    id,
+    created_at,
+    updated_at,
+    name,
+    home_page_url
 from {{ source('postgres_rds_public', 'health_providers') }}
 where deleted_at is null
