@@ -15,7 +15,7 @@ select
     quoterequestedat as quote_requested_at,
     quoterespondedat as quote_responded_at,
     startdate as start_date,
-    exclusivityend as exclusivity_end
+    exclusivityend as exclusivity_end,
     employmentcountry as employment_country, 
     employmentstate as employment_state,
     firstmonthemployercost as first_month_employer_cost, 
