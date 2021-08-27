@@ -7,7 +7,7 @@
 select 
     id,
     userid as profile_id,
-    teamid as team_id
+    teamid as team_id,
     eortaxdataid as eortaxdata_id,
     healthproviderid as health_provider_id,
     country,

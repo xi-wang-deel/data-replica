@@ -13,7 +13,7 @@ select
     sentToClientAt as sent_to_client_at,
     sentToEmployeeAt as sent_to_employee_at,
     eorClientSignedAt as eor_client_signed_at,
-    eorEmployeeSignedAt as eor_employee_signed_at
+    eorEmployeeSignedAt as eor_employee_signed_at,
     clientSignedAt as client_signed_at,
     employeeSignedAt as employee_signed_at,
     effectiveDate as effective_date,
