@@ -25,14 +25,14 @@ TEST: New VS OLD data:
 https://docs.google.com/spreadsheets/d/1Ij_ihFfm_-Oyl2I00nHV-DrBBz37AtXlkJbSAS_mceM/edit#gid=1666443392
 NEW:
     select to_char(created_at, 'YYYY-MM'), sum(amount_usd)
-    from dev_transformation.dbt_revenue.payment_fees
+    from dev_transformation.dbt_revenue.early_pay_out
     group by 1
     order by 1
 
 OLD:
     select to_char(rev."transactionAt", 'YYYY-MM'), sum(amount)
     from revenues_rds."Revenues" rev
-    where rev."deletedAt" is null and rev.type = 'paymentFees'
+    where rev."deletedAt" is null and rev.type = 'earlyPayout'
     group by 1
     order by 1
 
