@@ -155,3 +155,5 @@ airflow/logs/
 dbt/.user.yml
 dbt/logs/*
 dbt/target/*
+dbt/dbt_modules
+packages.yml

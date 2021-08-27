@@ -58,6 +58,46 @@ final AS(
                 THEN 'prospecting'
             ELSE 'other'
             END as campaign_type,
+            CASE
+                WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'no_name_provided' THEN 'not_matched'
+                WHEN (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%nam%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) LIKE '%NA%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) LIKE 'US%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'RS_Prosp_FB_LAL1') AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) NOT ILIKE '%name%' THEN 'NAM'
+                WHEN (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%apac%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE 'SG%') THEN 'APAC'
+                WHEN (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%emea%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) LIKE '%EU%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) LIKE 'UK%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%baltic%') THEN 'EMEA'
+                WHEN (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%africa%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) LIKE '%SA%') THEN 'Africa'
+                WHEN (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%latam%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%brazil%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%mexico%') THEN 'LATAM'
+                WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%ww%' THEN 'Worldwide'
+                WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%row%' THEN 'Rest of World'
+                WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) IN (
+                                    'RS+_FB_RTG_Top5OnSite',
+                                    'FB_OOHTest_LAL_June2021+-+Version+B',
+                                    'FB_OOHTest_LAL_June2021 - Version A',
+                                    'RS _FB_RTG_Top5OnSite',
+                                    'Full Video_Awareness',
+                                    'FB_OOHTest_LAL_June2021+-+Version+C',
+                                    'RfH-Conference_LI_2021',
+                                    'RfH-Conference_FB_2021',
+                                    'KB - Website Visitors L60 - Demo Page  - Static',
+                                    'Full+Video_Awareness',
+                                    'OOH+Test',
+                                    'Tier2_Prospecting_Conversions',
+                                    'KB - Discovery -Remarketing',
+                                    'KB_Retargeting_Conversations_Ads',
+                                    'RS_FB_RTG_Request',
+                                    'RS_FB_RTG_EngagedPost',
+                                    'Website conversions - Jan 19, 2021',
+                                    'LI_OOHCreative-Test_June2021',
+                                    'FB_OOHTest_LAL_June2021 - Version B',
+                                    'FB_OOHTest_LAL_June2021 - Version D',
+                                    'FB_OOHTest_LAL_June2021+-+Version+D',
+                                    'Website Conversions - Jan 19th - Non list',
+                                    'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static',
+                                    'Brand awareness - May 21, 2021',
+                                    'FB_OOHTest_LAL_June2021',
+                                    'FB_OOHTest_LAL_June2021 - Version C',
+                                    'OOH+Test+Ad+Set')
+                THEN 'Worldwide'
+                ELSE 'not_matched'
+            END AS campaign_region,
         COALESCE(a.clicks,b.clicks,0) AS clicks,
         COALESCE(a.impressions,b.impressions,0) AS impressions,
         COALESCE(a.conversions,b.conversions,0) AS conversions,
@@ -77,7 +117,28 @@ final AS(
     ORDER BY 1 DESC,2,4 DESC
 )
 
-SELECT *
+SELECT
+    DAY,
+    CHANNEL,
+    CAMPAIGN,
+    CAMPAIGN_TYPE,
+    CASE
+        WHEN CAMPAIGN_TYPE IN ('prospecting','search-brand','retargeting','search-nonbrand')
+        THEN 'acquisition'
+        WHEN CAMPAIGN_TYPE IN ('branding')
+        THEN 'awareness'
+        ELSE 'other'
+    END AS CAMPAIGN_GROUP,
+    CAMPAIGN_REGION,
+    CLICKS,
+    IMPRESSIONS,
+    CONVERSIONS,
+    SPEND,
+    UNIQUES,
+    DEMOS_BOOKED,
+    DEMOS_COMPLITED,
+    SQOS,
+    CLOSED
 FROM final
 
 

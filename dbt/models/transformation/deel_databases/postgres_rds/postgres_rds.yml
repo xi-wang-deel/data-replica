@@ -12,6 +12,13 @@ sources:
       - name: teams
       - name: repayments
       - name: advances
+      - name: eorcontracts
+      - name: eors
+      - name: eorsow
+      - name: eortaxdata
+      - name: health_plan_groups
+      - name: health_plans
+      - name: health_providers
   - name: postgres_rds_payments
     database: raw
     tables:
