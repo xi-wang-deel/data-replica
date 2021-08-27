@@ -10,7 +10,7 @@ select
     name,
     countryOfIncorporation as country_of_incorporation,
     country,
-    companyType as company_type
+    companyType as company_type,
     -- ChapterFourStats as chapter_four_stats,
     address,
     state,
