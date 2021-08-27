@@ -1,0 +1,22 @@
+[sqlfluff]
+templater = dbt
+dialect = snowflake
+verbose = 1
+exclude_rules = L001,L009,L031,L046
+
+[sqlfluff:templater:dbt]
+project_dir = .
+profiles_dir = .
+profile = snowflake
+
+[tool.sqlfluff.templater.jinja]
+apply_dbt_builtins = true
+
+[sqlfluff:indentation]
+indented_joins = True
+
+[sqlfluff:rules:L010]
+capitalisation_policy = lower
+
+[sqlfluff:rules:L013]
+allow_scalar = False

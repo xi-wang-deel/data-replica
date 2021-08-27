@@ -9,3 +9,7 @@ models:
           tests:
             - unique
             - not_null
+        - name: approved_at
+          description: timestamp for approval date
+        - name: discount_amount
+          description: Fee for requesting a cash advance on the card
