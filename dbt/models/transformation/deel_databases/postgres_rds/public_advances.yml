@@ -1,0 +1,15 @@
+version: 2
+
+models:
+    - name: public_advances
+      description: "Clean advances table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID of the advance
+          tests:
+            - unique
+            - not_null
+        - name: approved_at
+          description: timestamp for approval date
+        - name: discount_amount
+          description: Fee for requesting a cash advance on the card

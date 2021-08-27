@@ -6,3 +6,6 @@ sources:
     tables:
       - name: session
       - name: event
+
+    freshness:
+      warn_after: {count: 24, period: hour}

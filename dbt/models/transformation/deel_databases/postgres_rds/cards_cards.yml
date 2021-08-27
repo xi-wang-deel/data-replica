@@ -1,0 +1,19 @@
+version: 2
+
+models:
+    - name: cards_cards
+      description: "Clean cards table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID of the card fees
+          tests:
+            - unique
+            - not_null
+        - name: UserId
+          description: link to user
+        - name: type
+          description: virtual or physical
+        - name: expiration
+          description: date of expiration
+        - name: terminationDate
+          description: date card was terminated

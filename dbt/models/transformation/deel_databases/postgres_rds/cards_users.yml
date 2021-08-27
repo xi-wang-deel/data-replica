@@ -1,0 +1,17 @@
+version: 2
+
+models:
+    - name: cards_users
+      description: "Clean card users table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID of the card user
+          tests:
+            - unique
+            - not_null
+        - name: firstName
+          description: user first name
+        - name: lastName
+          description: user family Name
+        - name: ServiceId
+          description: technical service ID

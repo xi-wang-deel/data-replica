@@ -5,6 +5,7 @@
 )}}
 
 select id, created_at, amount, rates, currency, exchange_fee, root_invoice_id,
-       payment_currency, user_id, contractor_id, paid_at, status, contract_id, internal_tx_id
+       payment_currency, user_id, team_id, contractor_id, paid_at, status, contract_id, internal_tx_id,
+       deel_fee, payment_method, payment_method_fees, fee
 from {{ source('postgres_rds_public', 'invoice') }}
 where deleted_at is null

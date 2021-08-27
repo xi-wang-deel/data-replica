@@ -10,31 +10,31 @@ select 'advanceFee' as revenue_stream, 'Fintech advance' as revenue_category, 1 
 select 'deelCardsDeliveryFee' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'deelCardsInterchange' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'deelCardsNewCardFee' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'deelShield' as revenue_stream, 'Deel shield' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'dlocal' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'dpaAgreement' as revenue_stream, 'DPA Agreement' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'earlyPayout' as revenue_stream, 'Fintech advance' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'eorRevenues' as revenue_stream, 'EOR' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'eorRevenuesGrid' as revenue_stream, 'EOR' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'equipment' as revenue_stream, 'Equipment' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'fxAdvanceFee' as revenue_stream, 'Fintech advance' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'fxDeelCards' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'fxDeelCardSpend' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'fxDeelCrypto' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'fxPayinSpread' as revenue_stream, 'Fintech invoice' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'fxPayoutSpread' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'payinProviderFixed' as revenue_stream, 'Fintech invoice' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'payinProviderVariable' as revenue_stream, 'Fintech invoice' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'paymentFees' as revenue_stream, 'Fintech invoice' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'fxAdvanceFee' as revenue_stream, 'Fintech advance' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'fxDeelCards' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'fxDeelCardSpend' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'fxDeelCrypto' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'fxPayinSpread' as revenue_stream, 'Fintech invoice' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'fxPayoutSpread' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'payinProviderFixed' as revenue_stream, 'Fintech invoice' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'payinProviderVariable' as revenue_stream, 'Fintech invoice' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'paymentFees' as revenue_stream, 'Fintech invoice' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'payoneer' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'payoneerBankTransfer' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'payoutExchangeFixed' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'payoutExchangeVariable' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'payoutProviderFixed' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'payoutProviderVariable' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'payoutExchangeFixed' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'payoutExchangeVariable' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'payoutProviderFixed' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'payoutProviderVariable' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'paypal' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'saasFees' as revenue_stream, 'SaaS fees' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'serviceFees' as revenue_stream, 'Service fees' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 'deelShield' as revenue_stream, 'Deel shield' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 'serviceFees' as revenue_stream, 'Service fees' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'transferwiseFee' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 'transferwiseRevenue' as revenue_stream, 'Fintech withdrawal' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to
 

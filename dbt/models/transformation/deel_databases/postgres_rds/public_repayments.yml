@@ -1,0 +1,21 @@
+version: 2
+
+models:
+    - name: public_repayments
+      description: "Clean repayments table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID
+          tests:
+            - unique
+            - not_null
+        - name: AdvanceId
+          description: Link to Advances
+        - name: created_at
+          description: timestamp
+        - name: deleted_at
+          description: timestamp
+        - name: rates
+          description: Currency rates at the moment of advances repayments
+        - name: leftToPay
+          description: Amount Left to Pay

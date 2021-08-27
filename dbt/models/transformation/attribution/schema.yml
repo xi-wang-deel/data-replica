@@ -1,26 +1,117 @@
 version: 2
 
 models:
-    - name: stg_salesforce_heap.sql
-      description: "something"
+    - name: stg_salesforce_heap
+      description: "Salesforce Inbound Leads with Heap channel intelligence added"
+      columns:
+        - name: sf_email
+          description: Email of a person who applied for demo
+          tests:
+            - unique
+            - not_null
+        - name: sf_lead_source
+          description: Source of the lead
+          tests:
+            - accepted_values:
+                values: ['Inbound-Deel website']
 
-    - name: attribution_demo_booked.sql
-      description: "something"
 
-    - name: attribution_demo_completed.sql
-      description: "something"
+    - name: attribution_demo_booked
+      description: "Attribution of all Leads with demo booked"
+      columns:
+        - name: period
+          description: Day of the occurence
+          tests:
+            - not_null
+        - name: channel
+          description: Channel dimension for occurences
+          tests:
+            - not_null
+        - name: category
+          description: Category of occurence
+          tests:
+            - accepted_values:
+                values: ['attribution_demo_booked']
 
-    - name: attribution_sqo.sql
-      description: "something"
+    - name: attribution_demo_completed
+      description: "Attribution of all Leads with completed demos"
+      columns:
+        - name: period
+          description: Day of the occurence
+          tests:
+            - not_null
+        - name: channel
+          description: Channel dimension for occurences
+          tests:
+            - not_null
+        - name: category
+          description: Category of occurence
+          tests:
+            - accepted_values:
+                values: ['attribution_demo_completed']
 
-    - name: attribution_closed.sql
-      description: "something"
+    - name: attribution_sqo
+      description: "Attribution of all Leads converted to SQO"
+      columns:
+        - name: period
+          description: Day of the occurence
+          tests:
+            - not_null
+        - name: channel
+          description: Channel dimension for occurences
+          tests:
+            - not_null
+        - name: category
+          description: Category of occurence
+          tests:
+            - accepted_values:
+                values: ['attribution_sqo']
 
-    - name: attribution_whole_funnel.sql
-      description: "something"
+    - name: attribution_closed
+      description: "Attribution of all Leads with demo closed won"
+      columns:
+        - name: period
+          description: Day of the occurence
+          tests:
+            - not_null
+        - name: channel
+          description: Channel dimension for occurences
+          tests:
+            - not_null
+        - name: category
+          description: Category of occurence
+          tests:
+            - accepted_values:
+                values: ['attribution_closed_won']
 
-    - name: attribution_whole_funnel_pivot.sql
-      description: "something"
+    - name: attribution_whole_funnel
+      description: "attribution for each step of GTM funnel unioned"
+      columns:
+        - name: period
+          description: Day of the occurences
+          tests:
+            - not_null
+        - name: channel
+          description: Channel dimension for occurences
+          tests:
+            - not_null
+        - name: category
+          description: Categories of all occurences
+          tests:
+            - accepted_values:
+                values: ['attribution_uniques','attribution_demo_booked','attribution_demo_completed','attribution_sqo','attribution_closed_won']
+
+    - name: attribution_whole_funnel_pivot
+      description: "attribution for each step of the GTM funnel pivoted"
+      columns:
+        - name: period
+          description: Day of the occurences
+          tests:
+            - not_null
+        - name: channel
+          description: Channel dimension for occurences
+          tests:
+            - not_null
 
     - name: paid_performance.sql
       description: "something"

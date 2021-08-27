@@ -1,20 +1,120 @@
 version: 2
 
 models:
-    - name: base_sessions.sql
-      description: "something"
+    - name: base_sessions
+      description: "Cleaned session data with channel logic applied"
+      columns:
+        - name: heap_session_id
+          description: Unique ID of each session
+          tests:
+            - unique
+            - not_null
+        - name: heap_user_id
+          description: ID unique for each user, but shared within all user's sessions
+          tests:
+            - not_null
+        - name: landing_page
+          description: The initial page of the session
+          tests:
+            - not_null
+        - name: referrer
+          description: If available, returns the page visited before entering deel website
+        - name: utm_campaign
+          description: utm parameter for campaign
+        - name: utm_content
+          description: utm parameter for ad name or id
+        - name: utm_medium
+          description: utm parameter for medium
+        - name: utm_source
+          description: utm parameter for source
+        - name: utm_term
+          description: utm parameter for keyword
+        - name: channel
+          description: Channel the user came from and started the session
+          tests:
+            - not_null
 
-    - name: channels_per_user.sql
-      description: "something"
 
-    - name: users_who_submitted_demo_form.sql
-      description: "something"
+    - name: channels_per_user
+      description: "First touch and last touch of channels which led to demo form submission"
+      columns:
+        - name: heap_user_id
+          description: Heap user id of user who submitted demo form
+          tests:
+            - unique
+            - not_null
+        - name: time_first_touch
+          description: Timestamp of first touch
+        - name: time_last_touch
+          description: Timestamp of last touch
+        - name: channel_first_touch
+          description: Channel of first touch
+        - name: channel_last_touch
+          description: Channel of last touch
+        - name: campaign_first_touch
+          description: Campaign of first touch (specified in UTM)
+        - name: campaign_last_touch
+          description: Campaign of last touch (specified in UTM)
+        - name: ad_first_touch
+          description: Ad of first touch (specified in UTM)
+        - name: ad_last_touch
+          description: Ad of last touch (specified in UTM)
 
-    - name: channels_before_submission.sql
-      description: "something"
+    - name: users_who_submitted_demo_form
+      description: "List of all users identified in Heap who submitted any of our webforms"
+      columns:
+        - name: user_id
+          description: Heap user id of user who submitted demo form
+          tests:
+            - unique
+            - not_null
+        - name: time_of_submission
+          description: Timestamp of demo form submission
+        - name: work_email
+          description: Email used in the form while submitting
+          tests:
+            - unique
+            - not_null
 
-    - name: attribution_uniques.sql
-      description: "something"
+    - name: channels_before_submission
+      description: "First touch and last touch of channels which led to demo form submission"
+      columns:
+        - name: work_email
+          description: Email used in the form while submitting
+          tests:
+            - unique
+            - not_null
+        - name: time_of_submission
+          description: Timestamp of demo form submission
+        - name: channel_first_touch
+          description: Channel of first touch
+        - name: channel_last_touch
+          description: Channel of last touch
+        - name: campaign_first_touch
+          description: Campaign of first touch (specified in UTM)
+        - name: campaign_last_touch
+          description: Campaign of last touch (specified in UTM)
+        - name: ad_first_touch
+          description: Ad of first touch (specified in UTM)
+        - name: ad_last_touch
+          description: Ad of last touch (specified in UTM)
+
+    - name: attribution_uniques
+      description: "Attribution of all unique visitors to date"
+      columns:
+        - name: period
+          description: Day of the occurence
+          tests:
+            - not_null
+        - name: channel
+          description: Channel dimension for occurences
+          tests:
+            - not_null
+        - name: category
+          description: Category of occurence
+          tests:
+            - accepted_values:
+                values: ['attribution_uniques']
 
 
 

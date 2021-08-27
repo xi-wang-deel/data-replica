@@ -28,6 +28,8 @@ models:
           description: when not null, this is the root invoice when part of a mass-payment invoice
         - name: user_id
           description: Link to clients table (that is created based on profiles table)
+        - name: team_id
+          description: Link to teams table
         - name: contractor_id
           description: Link to contractors table
         - name: paid_at
@@ -41,3 +43,11 @@ models:
           description: Link to contracts table
         - name: internal_tx_id
           description: Link to transactions table
+        - name: deel_fee
+          description: Fees to pay to deel (in USD)
+        - name: payment_method
+          description: Method used to pay for this invoice
+        - name: payment_method_fees
+          description: Fee according to the payment method selected to pay the invoice
+        - name: fee
+          description: invoice fee

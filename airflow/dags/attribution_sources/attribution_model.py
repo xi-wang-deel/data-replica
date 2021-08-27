@@ -32,7 +32,7 @@ default_args = {
 dag = DAG(
     dag_id='attribution_model',
     default_args=default_args,
-    schedule_interval='@daily',
+    schedule_interval="0 */4 * * *",
     tags=["marketing", "raw", "dbt"],
     description='Update source data for attribution and transform it in dbt'
 )
@@ -118,9 +118,22 @@ dbt_run_attribution = BashOperator(
     dag=dag
 )
 
+dbt_schema_test_attribution = BashOperator(
+    task_id='dbt_schema_test_attribution',
+    bash_command=f'dbt test --models tag:attribution_model {DBT_CONFIG}',
+    dag=dag
+)
+
+dbt_data_test_attribution = BashOperator(
+    task_id='dbt_data_test_attribution',
+    bash_command=f'dbt test --data --models tag:attribution_model {DBT_CONFIG}',
+    dag=dag
+)
+
 stage_google >> google_sensor
 stage_linkedin >> linkedin_sensor
 stage_facebook >> facebook_sensor
 stage_salesforce >> salesforce_sensor
 [google_sensor,linkedin_sensor,facebook_sensor,salesforce_sensor] >> dbt_run_attribution
-
+[dbt_run_attribution] >> dbt_schema_test_attribution
+[dbt_schema_test_attribution] >> dbt_data_test_attribution

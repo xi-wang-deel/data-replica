@@ -9,7 +9,17 @@ sources:
       - name: transaction
       - name: profile
       - name: withdrawal
+      - name: teams
+      - name: repayments
+      - name: advances
   - name: postgres_rds_payments
     database: raw
     tables:
       - name: payment
+  - name: postgres_rds_cards
+    database: raw
+    tables:
+      - name: users
+      - name: transactions
+      - name: fees
+      - name: cards

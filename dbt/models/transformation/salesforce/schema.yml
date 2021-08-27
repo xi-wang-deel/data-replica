@@ -1,0 +1,30 @@
+version: 2
+
+models:
+    - name: stg_salesforce_leads
+      description: "Salesforce Leads generated from all sources"
+      columns:
+        - name: sf_email
+          description: Email of a person who applied for demo
+          tests:
+            - unique
+            - not_null
+
+    - name: stg_inbound_gtm_funnel
+      description: "GTM funnel daily data for inbound leads"
+      columns:
+        - name: period
+          description: Day of the aggregation
+          tests:
+            - not_null
+        - name: category
+          tests:
+            - not_null
+            - accepted_values:
+                values: ['inbound_demo_form_submissions','inbound_demos_completed','inbound_demos_converted','inbound_demos_booked','inbound_demos_closed']
+        - name: attribution_category
+          tests:
+            - not_null
+            - accepted_values:
+                values: ['attribution_closed_won','attribution_demo_booked','attribution_demo_form_submissions','attribution_demo_completed','attribution_sqo']
+
