@@ -4,5 +4,5 @@
     tags = ["postgres_rds"]
 )}}
 
-select id, firstName, lastName, serviceId
+select id, firstName as first_name, lastName as last_name, serviceId as service_id
 from {{ source('postgres_rds_cards', 'users') }}

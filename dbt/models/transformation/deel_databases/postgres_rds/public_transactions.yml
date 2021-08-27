@@ -29,3 +29,5 @@ models:
           description: date of transaction deletion
         - name: repayment_id
           description: technical identifier for repayment
+        - name: advance_id
+          description: technical identifier for advance
