@@ -3,7 +3,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB')
 )}}
 
-select alpha_2, alpha_3, name, webflow_name, numeric, official_name, common_name,
-       deel_region, deel_supported, currency, currency_code, currency_number, rating
+select alpha_2, alpha_3, name, webflow_name, numeric as country_id, official_name, common_name,
+       deel_region, sub_region, deel_supported, currency, currency_code, currency_number as currency_id, rating
 from {{ ref('countries') }}
 order by 1
