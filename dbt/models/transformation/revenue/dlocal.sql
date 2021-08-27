@@ -51,7 +51,7 @@ conversion3 as (
                     ) as t(sourceCurrency, targetCurrency, fee, flatFee)),
 
  v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, c.fee, c.flatFee,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate,
     w.rates['risks'][tr.currency]::numeric(38,8) fx_risks,
@@ -66,7 +66,7 @@ conversion3 as (
     and w.status = 'paid'
 ),
 v2 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, c.fee, c.flatFee,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate,
     w.rates['risks'][tr.currency]::numeric(38,8) fx_risks,
@@ -81,7 +81,7 @@ v2 as (
     and w.status = 'paid'
 ),
 v3 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, c.fee, c.flatFee,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate,
     w.rates['risks'][tr.currency]::numeric(38,8) fx_risks,
@@ -98,19 +98,19 @@ v3 as (
 
 select 'dlocal' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate, fx_risks, fx_risk,
        case when revenue IS NOT NULL THEN revenue
-            else (round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) + 0.021 +3)
+            else (round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) * coalesce(fee,0.021) +coalesce(flatFee,3))
             end as amount_usd, 'dlocal1' as version
 from v1
 union all
 select 'dlocal' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate, fx_risks, fx_risk,
        case when revenue IS NOT NULL THEN revenue
-            else (round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) + 0.021 +3)
+            else (round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) * coalesce(fee,0.021) +coalesce(flatFee,3))
             end as amount_usd, 'dlocal20201014' as version
 from v2
 union all
 select 'dlocal' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate, fx_risks, fx_risk,
        case when revenue IS NOT NULL THEN revenue
-            else (round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) + 0.021 +3)
+            else (round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) * coalesce(fee,0.021) +coalesce(flatFee,3))
             end as amount_usd, 'dlocal20210201' as version
 from v3
 
