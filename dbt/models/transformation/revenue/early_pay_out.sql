@@ -16,7 +16,7 @@ with v1 as (
     and tr.transaction_type = 'pay_out'
 )
 
-select 'earlyPayout' as revenue_stream, transaction_id, created_at, paid_at, amount, currency, user_id, fx_rate, amount / fx_rate  * ( 1+coalesce(fx_risks, fx_risk,0))  as amount_usd
+select 'earlyPayout' as revenue_stream, transaction_id, created_at, paid_at, amount, currency, user_id, fx_rate, fx_risks, fx_risk, round(amount / fx_rate  * ( 1 + coalesce(fx_risks, fx_risk, 0)),2)  as amount_usd
 from v1
 
 
