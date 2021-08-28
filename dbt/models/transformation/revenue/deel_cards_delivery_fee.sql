@@ -11,7 +11,7 @@ with v1 as (
   join {{ref('cards_cards')}} c on c.id = f.card_id
   join {{ref('cards_users')}} u on u.id = c.user_id
     where f.paid = true
-    and u.ServiceId = 4
+    and u.service_id = 4
     and f.description IN ('delivery fee', 'Deel Inc. - Card Delivery Fee')
 )
 
