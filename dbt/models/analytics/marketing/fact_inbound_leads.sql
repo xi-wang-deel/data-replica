@@ -7,14 +7,14 @@
 
 WITH stg_salesforce_leads AS(
     SELECT *
-    FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS
-    --FROM {{ref('stg_salesforce_leads')}}
+    --FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS
+    FROM {{ref('stg_salesforce_leads')}}
 ),
 
 channels_before_submission AS (
     SELECT *
-    FROM DEV_TRANSFORMATION.DBT_HEAP.CHANNELS_BEFORE_SUBMISSION
-    --FROM {{ref('channels_before_submission')}}
+    --FROM DEV_TRANSFORMATION.DBT_HEAP.CHANNELS_BEFORE_SUBMISSION
+    FROM {{ref('channels_before_submission')}}
 )
 
 SELECT
@@ -29,7 +29,10 @@ SELECT
     SF_IS_CONVERTED,
     SF_OPP_STAGE_NAME,
     OPPORTUNITY_ID,
-    --WORK_EMAIL,
+    case
+        when WORK_EMAIL is not null then 1
+        else 0
+    end as is_heap_joined,
     --TIME_OF_SUBMISSION,
     --CHANNEL_FIRST_TOUCH,
     case
@@ -62,7 +65,27 @@ SELECT
     case
         when SF_PARTNER_REF_CODE is not null then null
         else AD_LAST_TOUCH
-    end as AD_LAST_TOUCH
+    end as AD_LAST_TOUCH,
+    1 as demo_form_submitted,
+    case
+        when SF_FIRST_DEMO_DATE IS NOT NULL then 1
+        else 0
+    end as demo_booked,
+    case
+        when SF_FIRST_DEMO_DATE IS NOT NULL
+            AND SF_NO_SHOW_DATE IS NULL
+            AND SF_FIRST_DEMO_DATE::timestamp <= current_timestamp
+        then 1
+        else 0
+    end as demo_completed,
+    case
+        when SF_IS_CONVERTED = True then 1
+        else 0
+    end as demo_converted,
+    case
+        when SF_OPP_STAGE_NAME = 'Closed Won' then 1
+        else 0
+    end as demo_closed
 FROM
      stg_salesforce_leads as sf
     LEFT JOIN channels_before_submission as h
