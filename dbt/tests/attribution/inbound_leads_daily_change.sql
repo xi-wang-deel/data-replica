@@ -11,7 +11,8 @@ WITH stg_inbound_gtm_funnel AS(
          TOTAL * 1.0 / LAG(TOTAL,1) OVER (ORDER BY PERIOD) as diff
     --FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_INBOUND_GTM_FUNNEL
     FROM {{ref('stg_inbound_gtm_funnel')}}
-    WHERE CATEGORY = 'inbound_demos_booked'
+    WHERE PERIOD > '2021-06-01' AND PERIOD < current_date -- TODO only yesterday?
+    AND CATEGORY = 'inbound_demos_booked'
     AND DAYOFWEEK(PERIOD) != 6
     AND DAYOFWEEK(PERIOD) != 0
     ORDER BY 1 DESC
@@ -23,7 +24,4 @@ SELECT
     inbound_demos_booked_yesterday,
     diff
 FROM stg_inbound_gtm_funnel
-WHERE
-    PERIOD < current_date
-    AND PERIOD > '2021-06-01'
-    AND diff < 0.5
+WHERE diff < 0.5
