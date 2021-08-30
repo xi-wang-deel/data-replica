@@ -4,6 +4,7 @@
     tags = ["revenue"]
 ) }}
 
+select 1
 /* commented due to errors
 with v1 as (
   select t.id as transaction_id, s.created_at, s.paid_at,
