@@ -69,6 +69,3 @@ FROM
         ON sf.SF_EMAIL = h.WORK_EMAIL
 WHERE sf.sf_lead_source IN ('Inbound-Deel website','Inbound-Partnerships')
 ORDER BY sf_lead_created_date DESC
-
-
--- KUUUUUUUUPA
