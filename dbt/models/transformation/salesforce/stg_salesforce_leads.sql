@@ -7,7 +7,9 @@
     SELECT
            l.EMAIL AS sf_email,
            l.NAME AS sf_name,
+           l.COUNTRY as sf_country,
            l.LEAD_SOURCE AS sf_lead_source,
+           l.PARTNER_LEAD_SOURCE_C as sf_partner_ref_code,
            l.CREATED_DATE AS sf_lead_created_date,
            l.FIRST_DEMO_DATE_C AS sf_first_demo_date,
            l.NO_SHOW_DATE_C AS sf_no_show_date,
