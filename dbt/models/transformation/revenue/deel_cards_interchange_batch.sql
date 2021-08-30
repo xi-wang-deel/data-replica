@@ -4,6 +4,7 @@
     tags = ["revenue"]
 ) }}
 
+/* commented due to errors
 with v1 as (
   select t.id as transaction_id, s.created_at, s.paid_at,
     s.amount,
@@ -14,7 +15,7 @@ with v1 as (
 
 select 'deelCardsInterchangeBatch' as revenue_stream, transaction_id, created_at, paid_at, amount as amount_usd
 from v1
-
+*/
 
 /*
 -- COMPARISON new VS old

@@ -50,8 +50,17 @@ other_split_logic_applied AS(
         attribution_whole_funnel.period,
         attribution_whole_funnel.channel,
         attribution_whole_funnel.OCCURENCES AS attributed,
-        (CASE WHEN stg_inbound_gtm_funnel.total IS NOT NULL THEN coalesce(stg_inbound_gtm_funnel.total,0) - coalesce(other_only.total,0) + coalesce(other_only.other_total,0) ELSE coalesce(other_only.other_total,0) END) * (attribution_whole_funnel.OCCURENCES * 1.0 / sum(attribution_whole_funnel.OCCURENCES) over(PARTITION BY attribution_whole_funnel.category, attribution_whole_funnel.period)) AS unattributed,
-        (attribution_whole_funnel.OCCURENCES + ((CASE WHEN stg_inbound_gtm_funnel.total IS NOT NULL THEN coalesce(stg_inbound_gtm_funnel.total,0) - coalesce(other_only.total,0) + coalesce(other_only.other_total,0) ELSE coalesce(other_only.other_total,0) END) * (attribution_whole_funnel.OCCURENCES * 1.0 / sum(attribution_whole_funnel.OCCURENCES) over(PARTITION BY attribution_whole_funnel.category, attribution_whole_funnel.period)))) as unattributed_and_attributed,
+        (CASE
+            WHEN stg_inbound_gtm_funnel.total IS NOT NULL THEN
+                coalesce(stg_inbound_gtm_funnel.total,0) - coalesce(other_only.total,0) + coalesce(other_only.other_total,0)
+            ELSE coalesce(other_only.other_total,0)
+        END) * (attribution_whole_funnel.OCCURENCES * 1.0 / sum(attribution_whole_funnel.OCCURENCES) over(PARTITION BY attribution_whole_funnel.category, attribution_whole_funnel.period)) AS unattributed,
+        (attribution_whole_funnel.OCCURENCES +
+        ((CASE
+            WHEN stg_inbound_gtm_funnel.total IS NOT NULL THEN
+                coalesce(stg_inbound_gtm_funnel.total,0) - coalesce(other_only.total,0) + coalesce(other_only.other_total,0)
+            ELSE coalesce(other_only.other_total,0)
+        END) * (attribution_whole_funnel.OCCURENCES * 1.0 / sum(attribution_whole_funnel.OCCURENCES) over(PARTITION BY attribution_whole_funnel.category, attribution_whole_funnel.period)))) as unattributed_and_attributed,
         attribution_whole_funnel.category,
         COALESCE(ad_spend_usd,0) AS ad_spend,
         attribution_whole_funnel.OCCURENCES * 1.0 / sum(attribution_whole_funnel.OCCURENCES) over(PARTITION BY attribution_whole_funnel.category, attribution_whole_funnel.period) share_chan_day,

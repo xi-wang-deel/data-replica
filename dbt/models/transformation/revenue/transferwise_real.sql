@@ -4,6 +4,7 @@
     tags = ["revenue"]
 ) }}
 
+/*  commented due to errors
 with v1 as (
   select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, trw.fee,
     abs(tr.amount) amount,
@@ -20,6 +21,7 @@ with v1 as (
 
 select 'transferwiseReal' as revenue_stream, transaction_id, created_at, amount, currency, user_id, paid_at, fx_rate, (fee / fx_rate)::float as amount_usd
 from v1
+ */
 
 
 /*

@@ -4,6 +4,7 @@
     tags = ["revenue"]
 ) }}
 
+/*  commented due to errors
 with v1 as (
   select null as transaction_id, ft.created_at, null as user_id, ft.created_at as paid_at,
     abs(ft.amount)::float amount,
@@ -14,6 +15,7 @@ with v1 as (
 
 select 'fxHedging' as revenue_stream, transaction_id, created_at, user_id, paid_at, amount as amount_usd
 from v1
+ */
 
 
 /*
