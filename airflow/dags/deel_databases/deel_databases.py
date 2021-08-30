@@ -20,7 +20,7 @@ default_args = {
 # TODO should every single EL / ELT pipeline start with elt?
 dag = DAG(
     'elt_deel_databases',
-    schedule_interval="0 */4 * * *",
+    schedule_interval="0 */1 * * *",
     tags=["deel_platform"],
     default_args=default_args,
     description='Extract, load and transform tables from deel databases',
