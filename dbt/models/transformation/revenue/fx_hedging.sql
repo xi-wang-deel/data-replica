@@ -6,6 +6,9 @@
 
 select 1
 /*  commented due to errors
+    ,
+    tags = ["revenue"]
+
 with v1 as (
   select null as transaction_id, ft.created_at, null as user_id, ft.created_at as paid_at,
     abs(ft.amount)::float amount,

@@ -1,11 +1,13 @@
 {{ config(
     materialized = "table",
-    schema = "revenue",
-    tags = ["revenue"]
+    schema = "revenue"
 ) }}
 
 select 1
 /* commented due to errors
+   ,
+    tags = ["revenue"]
+
 with v1 as (
   select t.id as transaction_id, s.created_at, s.paid_at,
     s.amount,
