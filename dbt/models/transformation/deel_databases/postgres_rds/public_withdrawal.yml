@@ -23,3 +23,5 @@ models:
           description:  withdrawal details
         - name: used_psp
           description: platform used for withdrawal
+        - name: tx_id
+          description: id to link to transactions external id
