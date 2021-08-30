@@ -6,14 +6,13 @@
 
 with v1 as (
   select tr.id transaction_id, tr.created_at, tr.user_id, a.approved_at AS paid_at, tr.currency,
-    abs(a.discount_amount)::float amount
+    abs(a.discount_amount) amount
   from {{ref('public_transactions')}} tr
-  --join {{ref('public_repayments')}} r on r.id = tr.repayment_id
   join {{ref('public_advances')}} a on a.id = tr.advance_id
     where tr.contract_id = -210
     and tr.transaction_type = 'pay_in'
 )
-select 'advanceFees' as revenue_stream, transaction_id, created_at, currency, user_id, paid_at, amount as amount_usd
+select 'advanceFees' as revenue_stream, transaction_id, created_at, user_id, paid_at, currency, amount, amount as amount_usd
 from v1
 
 

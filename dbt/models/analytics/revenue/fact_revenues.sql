@@ -5,7 +5,25 @@
 ) }}
 
 WITH revenue_union AS (
-    SELECT transaction_id, null as invoice_id, revenue_stream, user_id, paid_at::date as paid_at, currency, amount, amount_usd as revenue_in_usd
+    SELECT transaction_id, null as invoice_id, revenue_stream, user_id, created_at::date as revenue_date, currency, amount, amount_usd as revenue_in_usd
+    FROM {{ref('advance_fees')}}
+    UNION ALL
+    SELECT transaction_id, null as invoice_id, revenue_stream, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
+    FROM {{ref('deel_cards_delivery_fee')}}
+    UNION ALL
+    SELECT transaction_id, null as invoice_id, revenue_stream, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
+    FROM {{ref('deel_cards_new_card_fee')}}
+    UNION ALL
+    SELECT transaction_id, invoice_id, revenue_stream, user_id, created_at::date, currency, amount_usd, amount_usd as revenue_in_usd
+    FROM {{ref('dpa_agreement')}}
+    UNION ALL
+    SELECT transaction_id, invoice_id, revenue_stream, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
+    FROM {{ref('early_pay_out')}}
+    UNION ALL
+    SELECT transaction_id, invoice_id, revenue_stream, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
+    FROM {{ref('equipment')}}
+    UNION ALL
+    SELECT transaction_id, null as invoice_id, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd as revenue_in_usd
     FROM {{ref('fx_advance_fee')}}
     UNION ALL
     SELECT transaction_id, null as invoice_id, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
