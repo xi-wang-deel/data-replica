@@ -5,13 +5,7 @@
     tags = ["attribution_model"]
 ) }}
 
-WITH stg_inbound_gtm_funnel AS(
-    SELECT *
-    --FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_INBOUND_GTM_FUNNEL
-    FROM {{ref('stg_inbound_gtm_funnel')}}
-),
-
-stg_paid_campaign_day_aggr AS(
+with stg_paid_campaign_day_aggr AS(
     SELECT
         DAY,
         CHANNEL,
