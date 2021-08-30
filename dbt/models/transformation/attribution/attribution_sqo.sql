@@ -7,7 +7,7 @@
 WITH stg_salesforce_heap AS(
     SELECT *
     --FROM TRANSFORMATION.DBT_ATTRIBUTION.STG_SALESFORCE_HEAP
-    FROM {{ref('stg_salesforce_heap')}}
+    FROM {{ref('fact_inbound_leads')}}
 ),
 
 all_together AS (
