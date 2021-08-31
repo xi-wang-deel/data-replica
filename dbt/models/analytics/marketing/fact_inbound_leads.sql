@@ -7,14 +7,14 @@
 
 WITH stg_salesforce_leads AS(
     SELECT *
-    FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS
-    --FROM {{ref('stg_salesforce_leads')}}
+    --FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS
+    FROM {{ref('stg_salesforce_leads')}}
 ),
 
 channels_before_submission AS (
     SELECT *
-    FROM DEV_TRANSFORMATION.DBT_HEAP.CHANNELS_BEFORE_SUBMISSION
-    --FROM {{ref('channels_before_submission')}}
+    --FROM DEV_TRANSFORMATION.DBT_HEAP.CHANNELS_BEFORE_SUBMISSION
+    FROM {{ref('channels_before_submission')}}
 )
 
 SELECT
