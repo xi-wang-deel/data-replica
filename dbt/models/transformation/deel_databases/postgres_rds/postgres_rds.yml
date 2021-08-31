@@ -30,3 +30,15 @@ sources:
       - name: transactions
       - name: fees
       - name: cards
+  - name: stitch_rds
+    database: raw
+    tables:
+      - name: forexTransactions
+  - name: stitch_niumsettlementdata
+    database: raw
+    tables:
+      - name: settlement
+  - name: stitch_transferwisedata
+    database: raw
+    tables:
+      - name: transfers__2_
