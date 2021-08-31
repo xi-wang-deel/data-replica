@@ -2,32 +2,15 @@
     tags = ["attribution_model"]
 )}}
 
-WITH stg_inbound_gtm_funnel AS (
-    SELECT *
-    --FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_INBOUND_GTM_FUNNEL
-    FROM {{ref('stg_inbound_gtm_funnel')}}
-    WHERE CATEGORY = 'inbound_demos_booked'
-    AND PERIOD > '2021-07-01' AND PERIOD < CURRENT_DATE  -- TODO only yesterday?
-),
+select
+    date_trunc('day',sf_lead_created_date) as day,
+    sum(demo_booked) as demo_booked,
+    sum(case when is_heap_joined = 1 then demo_booked end) as demo_booked_heap,
+    sum(case when is_heap_joined = 1 then demo_booked end) * 1.0 / nullif(sum(demo_booked),0) as diff
 
-attribution_demo_booked AS(
-    SELECT
-        PERIOD,
-        SUM(OCCURENCES) as inbound_demos_heap
-    --FROM DEV_TRANSFORMATION.DBT_ATTRIBUTION.ATTRIBUTION_DEMO_BOOKED
-    FROM {{ref('attribution_demo_booked')}}
-    WHERE PERIOD > '2021-07-01' AND PERIOD < CURRENT_DATE  -- TODO only yesterday?
-    GROUP BY 1
-    ORDER BY 1 DESC
-)
-
-SELECT
-    stg_inbound_gtm_funnel.PERIOD,
-    SUM(total) AS inbound_demos_sf,
-    SUM(inbound_demos_heap) AS inbound_demos_heap,
-    SUM(inbound_demos_heap) * 1.0 / SUM(total) as percentage
-FROM stg_inbound_gtm_funnel
-LEFT JOIN attribution_demo_booked USING (PERIOD)
-GROUP BY 1
-HAVING percentage < 0.4
-ORDER BY 1 DESC
+--from dev_analytics.dbt_marketing.fact_inbound_leads
+from {{ref('fact_inbound_leads')}}
+where date_trunc('day',sf_lead_created_date) = current_date - interval '1 days'
+group by 1
+having diff < 0.6
+order by 1 desc

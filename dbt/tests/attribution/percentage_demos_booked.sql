@@ -2,16 +2,15 @@
     tags = ["attribution_model"]
 )}}
 
-SELECT
-    PERIOD,
-    SUM(CASE WHEN CATEGORY = 'inbound_demos_booked' THEN total ELSE NULL END) * 1.0 /
-    SUM(CASE WHEN CATEGORY = 'inbound_demo_form_submissions' THEN total ELSE NULL END) AS percentage
---FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_INBOUND_GTM_FUNNEL
-FROM {{ref('stg_inbound_gtm_funnel')}}
-WHERE
-    PERIOD >= '2021-07-01' AND PERIOD < CURRENT_DATE   -- TODO only yesterday?
-
-GROUP BY 1
-HAVING percentage < 0.6
-ORDER BY 1 DESC
+select
+    date_trunc('day',sf_lead_created_date) as day,
+    sum(demo_form_submitted) as demo_form_submitted,
+    sum(demo_booked) as demo_booked,
+    sum(demo_booked) * 1.0 / sum(demo_form_submitted) as diff
+--from dev_analytics.dbt_marketing.fact_inbound_leads
+from {{ref('fact_inbound_leads')}}
+where date_trunc('day',sf_lead_created_date) = current_date - interval '1 days'
+group by 1
+having diff < 0.7
+order by 1 desc
 
