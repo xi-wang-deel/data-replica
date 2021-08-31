@@ -5,13 +5,7 @@
     tags = ["attribution_model"]
 ) }}
 
-WITH stg_inbound_gtm_funnel AS(
-    SELECT *
-    --FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_INBOUND_GTM_FUNNEL
-    FROM {{ref('stg_inbound_gtm_funnel')}}
-),
-
-stg_paid_campaign_day_aggr AS(
+with stg_paid_campaign_day_aggr AS(
     SELECT
         DAY,
         CHANNEL,
@@ -50,34 +44,18 @@ other_split_logic_applied AS(
         attribution_whole_funnel.period,
         attribution_whole_funnel.channel,
         attribution_whole_funnel.OCCURENCES AS attributed,
-        (CASE
-            WHEN stg_inbound_gtm_funnel.total IS NOT NULL THEN
-                coalesce(stg_inbound_gtm_funnel.total,0) - coalesce(other_only.total,0) + coalesce(other_only.other_total,0)
-            ELSE coalesce(other_only.other_total,0)
-        END) * (attribution_whole_funnel.OCCURENCES * 1.0 / sum(attribution_whole_funnel.OCCURENCES) over(PARTITION BY attribution_whole_funnel.category, attribution_whole_funnel.period)) AS unattributed,
-        (attribution_whole_funnel.OCCURENCES +
-        ((CASE
-            WHEN stg_inbound_gtm_funnel.total IS NOT NULL THEN
-                coalesce(stg_inbound_gtm_funnel.total,0) - coalesce(other_only.total,0) + coalesce(other_only.other_total,0)
-            ELSE coalesce(other_only.other_total,0)
-        END) * (attribution_whole_funnel.OCCURENCES * 1.0 / sum(attribution_whole_funnel.OCCURENCES) over(PARTITION BY attribution_whole_funnel.category, attribution_whole_funnel.period)))) as unattributed_and_attributed,
+        coalesce(other_only.other_total,0) * (attribution_whole_funnel.OCCURENCES * 1.0 / sum(attribution_whole_funnel.OCCURENCES) over(PARTITION BY attribution_whole_funnel.category, attribution_whole_funnel.period)) AS unattributed,
+        (attribution_whole_funnel.OCCURENCES + ((coalesce(other_only.other_total,0)) * (attribution_whole_funnel.OCCURENCES * 1.0 / sum(attribution_whole_funnel.OCCURENCES) over(PARTITION BY attribution_whole_funnel.category, attribution_whole_funnel.period)))) as unattributed_and_attributed,
         attribution_whole_funnel.category,
         COALESCE(ad_spend_usd,0) AS ad_spend,
         attribution_whole_funnel.OCCURENCES * 1.0 / sum(attribution_whole_funnel.OCCURENCES) over(PARTITION BY attribution_whole_funnel.category, attribution_whole_funnel.period) share_chan_day,
         coalesce(other_only.total,0) as heap_total,
-        COALESCE(other_only.other_total,0) as heap_other_total,
-        stg_inbound_gtm_funnel.total as sf_total,
-        CASE
-            WHEN stg_inbound_gtm_funnel.total IS NOT NULL THEN stg_inbound_gtm_funnel.total - coalesce(other_only.total,0) + coalesce(other_only.other_total,0)
-            ELSE coalesce(other_only.other_total,0)
-        END as other_total
+        coalesce(other_only.other_total,0) as other_total
 
     FROM attribution_whole_funnel
     JOIN other_only ON other_only.period=attribution_whole_funnel.period and other_only.category=attribution_whole_funnel.category
-    LEFT JOIN stg_inbound_gtm_funnel ON stg_inbound_gtm_funnel.period = attribution_whole_funnel.period AND stg_inbound_gtm_funnel.ATTRIBUTION_CATEGORY = attribution_whole_funnel.category
     LEFT JOIN stg_paid_campaign_day_aggr ON stg_paid_campaign_day_aggr.day = attribution_whole_funnel.period AND stg_paid_campaign_day_aggr.channel = attribution_whole_funnel.channel
     WHERE attribution_whole_funnel.channel != 'other'
-    AND attribution_whole_funnel.PERIOD = '2021-08-16'
 )
 
 SELECT

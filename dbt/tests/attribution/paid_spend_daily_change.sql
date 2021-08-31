@@ -9,7 +9,7 @@ WITH stg_paid_campaign_day_aggr AS (
     --FROM DEV_TRANSFORMATION.DBT_ATTRIBUTION.STG_PAID_CAMPAIGN_DAY_AGGR
     FROM {{ref('stg_paid_campaign_day_aggr')}}
     WHERE
-        DAY > '2021-07-01' AND DAY < current_date   -- TODO only yesterday?
+        DAY > current_date - interval '3 days'
     GROUP BY 1, 2
     ORDER BY 1 DESC
 ),
@@ -23,7 +23,7 @@ lag_added AS(
         spend * 1.0 / NULLIF(LAG(spend,1) OVER (PARTITION BY CHANNEL ORDER BY DAY),0) AS diff
     FROM stg_paid_campaign_day_aggr
     WHERE
-        DAY > '2021-07-01' AND DAY < current_date -- TODO only yesterday?
+        DAY > current_date - interval '3 days'
     ORDER BY 1 DESC
 )
 
@@ -34,5 +34,6 @@ SELECT
     spend_yesterday,
     diff
 FROM lag_added
-WHERE
-    (diff > 3 OR diff < 0.2)
+where
+    day = current_date - interval '1 days'
+    and (diff > 3 OR diff < 0.2)
