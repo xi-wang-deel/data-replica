@@ -6,7 +6,7 @@
 
 WITH revenue_union AS (
     SELECT transaction_id, null as invoice_id, revenue_stream, user_id, created_at::date as revenue_date, currency, amount, amount_usd as revenue_in_usd
-    FROM {{ref('advance_fees')}}
+    FROM {{ref('advance_fee')}}
     UNION ALL
     SELECT transaction_id, null as invoice_id, revenue_stream, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
     FROM {{ref('deel_cards_delivery_fee')}}
