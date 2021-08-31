@@ -12,7 +12,7 @@ with v1 as (
     where tr.contract_id = -210
     and tr.transaction_type = 'pay_in'
 )
-select 'advanceFees' as revenue_stream, transaction_id, created_at, user_id, paid_at, currency, amount, amount as amount_usd
+select 'advanceFee' as revenue_stream, transaction_id, created_at, user_id, paid_at, currency, amount, amount as amount_usd
 from v1
 
 
