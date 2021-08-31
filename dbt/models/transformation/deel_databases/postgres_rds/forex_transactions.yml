@@ -1,0 +1,24 @@
+version: 2
+
+models:
+    - name: forex_transactiions
+      description: "Forex Exchanges table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID
+          tests:
+            - unique
+            - not_null
+        - name: created_at
+          description: timestamp
+        - name: amount
+          description: amount of exchange
+        - name: notes
+          description: detail for exchange done
+        - name: type
+          description: transfer or redund
+        - name: provider
+          description: detail for provider
+        - name: state
+          description: completed, pending or failed
+

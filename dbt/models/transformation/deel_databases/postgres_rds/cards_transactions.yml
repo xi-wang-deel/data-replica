@@ -17,9 +17,11 @@ models:
           description: transaction time
         - name: type
           description: FEE, Withdrawal, Deposit, POS_TX
-        - name: accountAmount
+        - name: account_amount
           description: Amount left in account
         - name: status
           description: transaction status
-        - name: UserId
+        - name: user_id
           description: User technical ID identifier
+        - name: auth_code
+          description: transaction ID identifier
