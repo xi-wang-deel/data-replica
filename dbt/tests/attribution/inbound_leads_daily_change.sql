@@ -11,8 +11,8 @@ with aggregations as (
                 sum(demo_booked) * 1.0 /
                 nullif(lag(sum(demo_booked), 1) over (order by date_trunc('day', sf_lead_created_date)), 0) diff
     from
-        dev_analytics.dbt_marketing.fact_inbound_leads
-        --FROM {{ref('fact_inbound_leads')}}
+        --dev_analytics.dbt_marketing.fact_inbound_leads
+        FROM {{ref('fact_inbound_leads')}}
     where
         date_trunc('day', sf_lead_created_date) < current_date
         and date_trunc('day', sf_lead_created_date) >= current_date - interval '5 days'
