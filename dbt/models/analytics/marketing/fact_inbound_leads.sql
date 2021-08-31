@@ -21,15 +21,22 @@ SELECT
     SF_EMAIL,
     SF_NAME,
     SF_COUNTRY,
+    SF_NO_OF_CONTRACTORS,
+    SF_STAUS,
+    SF_UNQUALIFIED_RESON,
     SF_LEAD_SOURCE,
     SF_PARTNER_REF_CODE,
     SF_LEAD_CREATED_DATE,
     SF_FIRST_DEMO_DATE,
     SF_NO_SHOW_DATE,
     SF_IS_CONVERTED,
+    SF_CONVERTED_DATE,
     SF_OPP_STAGE_NAME,
     OPPORTUNITY_ID,
-    --WORK_EMAIL,
+    case
+        when WORK_EMAIL is not null then 1
+        else 0
+    end as is_heap_joined,
     --TIME_OF_SUBMISSION,
     --CHANNEL_FIRST_TOUCH,
     case
@@ -62,7 +69,27 @@ SELECT
     case
         when SF_PARTNER_REF_CODE is not null then null
         else AD_LAST_TOUCH
-    end as AD_LAST_TOUCH
+    end as AD_LAST_TOUCH,
+    1 as demo_form_submitted,
+    case
+        when SF_FIRST_DEMO_DATE IS NOT NULL then 1
+        else 0
+    end as demo_booked,
+    case
+        when SF_FIRST_DEMO_DATE IS NOT NULL
+            AND SF_NO_SHOW_DATE IS NULL
+            AND SF_FIRST_DEMO_DATE::timestamp <= current_timestamp
+        then 1
+        else 0
+    end as demo_completed,
+    case
+        when SF_IS_CONVERTED = True then 1
+        else 0
+    end as demo_converted,
+    case
+        when SF_OPP_STAGE_NAME = 'Closed Won' then 1
+        else 0
+    end as demo_closed
 FROM
      stg_salesforce_leads as sf
     LEFT JOIN channels_before_submission as h

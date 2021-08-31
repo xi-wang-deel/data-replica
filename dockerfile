@@ -15,6 +15,7 @@ COPY ./sql /home/airflow/sql
 
 # Add other python packages included in MWAA
 RUN pip3 install apache-airflow-providers-amazon==1.4.0
+# RUN pip3 install apache-airflow-providers-slack[http]==3.0.0
 
 
 # Update and install git

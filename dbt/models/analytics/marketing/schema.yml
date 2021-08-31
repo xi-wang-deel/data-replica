@@ -44,3 +44,5 @@ models:
     - name: fact_inbound_leads
       description: "Inbound leads enriched with Heap channel data"
 
+    - name: fact_inbound_leads_attribution
+      description: "Inbound leads enriched with Heap channel data and split to have row for first touch and row for last touch"
