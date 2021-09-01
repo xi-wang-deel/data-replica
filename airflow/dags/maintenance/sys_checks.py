@@ -15,7 +15,7 @@ DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
 
 
 def show_path():
-    pprint.pprint(sys.path)
+    pprint(sys.path)
     return
 
 def ls_dags_dir():
