@@ -19,6 +19,7 @@ sources:
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers
+      - name: hourly_report
   - name: postgres_rds_payments
     database: raw
     tables:

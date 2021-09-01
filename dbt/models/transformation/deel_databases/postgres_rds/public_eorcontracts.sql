@@ -23,5 +23,6 @@ select
     signingbonus as signing_bonus,
     depositmonths as deposit_months, 
     workvisa as has_work_visa, 
-    quote
+    quote,
+    eorid as eor_id
 from {{ source('postgres_rds_public', 'eorcontracts') }}

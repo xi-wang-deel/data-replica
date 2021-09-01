@@ -51,3 +51,9 @@ models:
           description: Fee according to the payment method selected to pay the invoice
         - name: fee
           description: invoice fee
+        - name: reactivated_id
+          description: id for  reactivated
+        - name: issued_at
+          description: timestamp for issue
+        - name: type
+          description:  payment, eor_deposit, eor_first_payment
