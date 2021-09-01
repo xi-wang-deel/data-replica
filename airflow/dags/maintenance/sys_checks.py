@@ -1,6 +1,8 @@
 import os
+import sys
 import datetime
 import subprocess
+from pprint import pprint
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.bash import BashOperator
@@ -12,6 +14,9 @@ DBT_HOME = Variable.get('dbt_home')
 DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
 
 
+def show_path():
+    pprint.pprint(sys.path)
+    return
 
 def ls_dags_dir():
     airflow_home = os.environ['AIRFLOW_HOME']
@@ -55,6 +60,13 @@ check_dags_dir = PythonOperator(
     dag=dag
 )
 
+check_path = PythonOperator(
+    task_id='check_path',
+    python_callable=show_path,
+    do_xcom_push=False,
+    dag=dag
+)
+
 check_pip = BashOperator(
     task_id='check_pip',
     bash_command='pip3 list',
@@ -76,6 +88,7 @@ check_envs = BashOperator(
     dag=dag
 )
   
+check_path
 check_dbt_dir
 check_dags_dir
 check_pip
