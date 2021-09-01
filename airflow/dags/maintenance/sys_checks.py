@@ -1,11 +1,30 @@
+import os
+import datetime
+import subprocess
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.bash import BashOperator
-import datetime
+from airflow.operators.python import PythonOperator
+
+# from dbt_utils import DBT_HOME, DBT_CONFIG
 
 DBT_HOME = Variable.get('dbt_home')
 DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
 
+
+
+def ls_dags_dir():
+    airflow_home = os.environ['AIRFLOW_HOME']
+    ls_dags = subprocess.Popen(
+        ['ls', os.path.join(airflow_home, 'dags')], 
+        stdout=subprocess.PIPE, 
+        stderr=subprocess.PIPE
+    )
+    ls_dags.wait()
+    (stdout, stderr) = ls_dags.communicate()
+
+    print('ERROR:\n{} \nOUTPUT:\n{}'.format(stderr.decode("utf-8") , stdout.decode("utf-8")))
+    return
 
 default_args = {
     'depends_on_past': False,
@@ -23,8 +42,15 @@ dag = DAG(
 
 
 check_dbt_dir = BashOperator(
-    task_id='check_dir',
+    task_id='check_dbt_dir',
     bash_command=f'ls {DBT_HOME}',
+    do_xcom_push=False,
+    dag=dag
+)
+
+check_dags_dir = PythonOperator(
+    task_id='check_dags_dir',
+    python_callable=ls_dags_dir,
     do_xcom_push=False,
     dag=dag
 )
@@ -51,6 +77,7 @@ check_envs = BashOperator(
 )
   
 check_dbt_dir
+check_dags_dir
 check_pip
 check_dbt
 check_envs
