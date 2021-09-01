@@ -6,6 +6,7 @@ from airflow.models import Variable
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 from airflow.operators.bash import BashOperator
+from slack_utils import slack_alert
 
 '''
 Stage data into Snowflake from paid platforms.
@@ -24,6 +25,7 @@ default_args = {
     'depends_on_past': False,
     'email': ['mateusz@letsdeel.com'],
     'email_on_failure': True,
+    'on_failure_callback': slack_alert,
     'retries': 1,
     'retry_delay': timedelta(minutes=5),
     'start_date': datetime.datetime(2021, 8, 10)
