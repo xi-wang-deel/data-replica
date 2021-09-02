@@ -37,8 +37,8 @@ with main_data as (
     select 'serviceFees' as revenue_stream, 'Service fees' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
     select 'transferwiseFee' as revenue_stream, 'Fintech withdrawal' as revenue_category, 0 as active, 1 as migrated, '2000-01-01' as valid_from, '2021-04-30 08:16:10' valid_to union all
     select 'transferwiseRevenue' as revenue_stream, 'Fintech withdrawal' as revenue_category, 0 as active, 1 as migrated, '2000-01-01' as valid_from, '2021-04-30 08:15:33' valid_to union all
-    select 'sorted' as revenue_stream, 'Zeitgold' as revenue_category, 1 as active, 1 as migrated, '2021-08-01' as valid_from, '2999-12-31' valid_to union all
-    select 'subrental' as revenue_stream, 'Zeitgold' as revenue_category, 1 as active, 1 as migrated, '2000-08-01' as valid_from, '2999-12-31' valid_to
+    select 'sorted' as revenue_stream, 'Zeitgold' as revenue_category, 1 as active, 0 as migrated, '2021-08-01' as valid_from, '2999-12-31' valid_to union all
+    select 'subrental' as revenue_stream, 'Zeitgold' as revenue_category, 1 as active, 0 as migrated, '2000-08-01' as valid_from, '2999-12-31' valid_to
 ), rev_stats_history as (
     select revenue_stream,
         sum(case when date_part('day', revenue_date) <= date_part('day', CURRENT_TIMESTAMP)-1 then revenue_in_usd else 0 end) collected_mtd_last_3_months,
