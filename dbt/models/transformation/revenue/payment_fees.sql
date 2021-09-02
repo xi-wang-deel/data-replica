@@ -17,7 +17,7 @@ with v1 as (
     and inv.payment_method is not null
 )
 
-select 'paymentFees' as revenue_stream, transaction_id, created_at, paid_at, amount, currency, user_id, fx_rate,round(amount / fx_rate ,2) as amount_usd
+select 20 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, fx_rate,round(amount / fx_rate ,2) as amount_usd
 from v1
 
 

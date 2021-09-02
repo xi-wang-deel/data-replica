@@ -15,7 +15,7 @@ with v1 as (
     and f.description IN ('delivery fee', 'Deel Inc. - Card Delivery Fee')
 )
 
-select 'deelCardsDeliveryFee' as revenue_stream, transaction_id, created_at, paid_at, user_id, currency, amount, amount as amount_usd
+select 2 as revenue_stream_id, transaction_id, created_at, paid_at, user_id, currency, amount, amount as amount_usd
 from v1
 
 

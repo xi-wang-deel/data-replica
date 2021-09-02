@@ -16,7 +16,7 @@ with v1 as (
 )
 
 -- TODO move 0.994 and 0.006 do a separate table with historical values
-select 'fxDeelCards' as revenue_stream, transaction_id, transaction_at, amount, currency, user_id, paid_at, round((amount/0.994) * 0.006,2) as amount_usd
+select 13 as revenue_stream_id, transaction_id, transaction_at, amount, currency, user_id, paid_at, round((amount/0.994) * 0.006,2) as amount_usd
 from v1
 
 

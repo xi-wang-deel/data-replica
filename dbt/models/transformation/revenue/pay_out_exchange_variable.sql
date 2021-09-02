@@ -16,7 +16,7 @@ with v1 as (
     and w.paid_at is not null
 )
 
-select 'payoutExchangeVariable' as revenue_stream, transaction_id, created_at, paid_at, amount, currency, user_id, fx_wrate,round(exchangeVariable / fx_wrate ,2) as amount_usd
+select 24 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, fx_wrate,round(exchangeVariable / fx_wrate ,2) as amount_usd
 from v1
 where exchangeVariable IS NOT NULL
 
