@@ -8,6 +8,7 @@ from airflow.models import Variable
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 
+from slack_utils import slack_alert
 # from dbt_utils import DBT_HOME, DBT_CONFIG
 
 DBT_HOME = Variable.get('dbt_home')
@@ -31,10 +32,12 @@ def ls_dags_dir():
     print('ERROR:\n{} \nOUTPUT:\n{}'.format(stderr.decode("utf-8") , stdout.decode("utf-8")))
     return
 
+
 default_args = {
     'depends_on_past': False,
     'email': ['leonardo.chacin@letsdeel.com', 'amit@letsdeel.com'],
     'email_on_failure': True,
+    'on_failure_callback': slack_alert,
     'start_date': datetime.datetime(2021,1,1)
 }
 
