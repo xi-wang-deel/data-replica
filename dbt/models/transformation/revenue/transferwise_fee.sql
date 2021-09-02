@@ -202,7 +202,7 @@ fees_params3 as (
                     ) as t(transaction_currency, withdrawal_currency, flat_fee, fee)),
 
  v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, tf.fee::float as fee, tf.flat_fee::float as flat_fee, w.payload, tf.transaction_currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, tf.fee::numeric(38,8) as fee, tf.flat_fee::numeric(38,8) as flat_fee, w.payload, tf.transaction_currency,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
@@ -226,7 +226,7 @@ v1b as (
     and w.status = 'paid'
 ),
 v2 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, tf.fee::float as fee, tf.flat_fee::float as flat_fee, w.payload, tf.transaction_currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, tf.fee::numeric(38,8) as fee, tf.flat_fee::numeric(38,8) as flat_fee, w.payload, tf.transaction_currency,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
@@ -250,7 +250,7 @@ v2b as (
     and w.status = 'paid'
 ),
 v3 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, tf.fee::float as fee, tf.flat_fee::float as flat_fee, w.payload, tf.transaction_currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, tf.fee::numeric(38,8) as fee, tf.flat_fee::numeric(38,8) as flat_fee, w.payload, tf.transaction_currency,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
@@ -276,57 +276,111 @@ v3b as (
 )
 
 select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
-       case when currency = 'USD'and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
-            when transaction_currency IS NOT NULL THEN (flat_fee + coalesce(amount * fee, 0) / fx_rate)
+       round(case
+                when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
+                when transaction_currency IS NOT NULL THEN (flat_fee + coalesce(abs(amount) * fee, 0)) / fx_rate
             else  0
-            end as amount_usd, 'transferwise' as version
+            end,2) as amount_usd, 'transferwise_bank_transfer' as version
 from v1
 union all
 select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
-       case when currency = 'USD'and payload['currency'] = 'USD'  and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
+       round(case when currency = 'USD' and payload['currency'] = 'USD'  and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
             else  0
-            end as amount_usd, 'transferwise' as version
+            end,2) as amount_usd, 'transferwise_tr' as version
 from v1b
+
 union all
 select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
-       case when currency = 'USD'and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
-            when transaction_currency IS NOT NULL THEN (flat_fee + coalesce(amount * fee, 0) / fx_rate)
+       round(case when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
+            when transaction_currency IS NOT NULL THEN (flat_fee + coalesce(abs(amount) * fee, 0)) / fx_rate
             else  0
-            end as amount_usd, 'transferwise20200601' as version
+            end,2) as amount_usd, 'transferwise20200601_bank_transfer' as version
 from v2
 union all
 select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
-       case when currency = 'USD'and payload['currency'] = 'USD'  and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
+       round(case when currency = 'USD' and payload['currency'] = 'USD'  and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
             else  0
-            end as amount_usd, 'transferwise20200601' as version
+            end,2) as amount_usd, 'transferwise20200601_tr' as version
 from v2b
+
 union all
 select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
-       case when currency = 'USD'and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
-            when transaction_currency IS NOT NULL THEN (flat_fee + coalesce(amount * fee, 0) / fx_rate)
+       round(case
+            when revenue is not null then revenue
+            when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
+            when transaction_currency IS NOT NULL THEN (flat_fee + coalesce(abs(amount) * fee, 0)) / fx_rate
             else  0
-            end as amount_usd, 'transferwise20201001' as version
+            end,2) as amount_usd, 'transferwise20201001_bank_transfer' as version
 from v3
 union all
 select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
-       case when currency = 'USD'and payload['currency'] = 'USD'  and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
+       round(case
+            when revenue is not null then revenue
+            when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
             else  0
-            end as amount_usd, 'transferwise20201001' as version
+            end,2) as amount_usd, 'transferwise20201001_tr' as version
 from v3b
 
 /*
-TEST: New VS OLD data: https://docs.google.com/spreadsheets/d/1VSyZBZ6AHQBI5OYT2RpkSY3G3CyV1RfNC1-aQYzf448/edit#gid=0
-NEW:
-    select to_char(PAID_AT, 'YYYY-MM'), sum(amount_usd)
-    from analytics.dbt_revenue.fact_revenues
-    where revenue_stream = 'saasFees'
-    group by 1
-    order by 1
+-- COMPARISON new VS old
+with old as (
+    select to_char(TRANSACTIONAT::date, 'YYYY-MM') transaction_date, type, count(1) cnt, sum(amount) amount_usd
+    from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
+    where transactionat < '2021-08-01' and type = 'transferwiseFee' and amount <> 0
+    group by 1,2
+), new as (
+    select to_char(paid_at, 'YYYY-MM') paid_date, revenue_stream, count(1) cnt, sum(amount_usd) amount_usd
+    from dev_transformation.dbt_revenue.transferwise_fee
+    where paid_at < '2021-08-01' and amount_usd <> 0
+    group by 1,2
+)
+select new.paid_date, new.amount_usd, old.transaction_date, old.amount_usd, new.amount_usd - old.amount_usd as diff, new.cnt - old.cnt cnt_diff
+from new
+full outer join old on old.transaction_date = new.paid_date and old.type = new.revenue_stream
+order by 1
+;
 
-OLD:
-    select to_char(rev."transactionAt", 'YYYY-MM'), sum(amount)
-    from revenues_rds."Revenues" rev
-    where rev."deletedAt" is null and rev.type = 'saasFees'
-    group by 1
-    order by 1
+
+-- TEST 1: different amounts
+select old.INTERNALTRANSACTIONID, old.createdat, old.paidat, old.amount old_amount, new.paid_at, new.amount_usd new_amount, new.amount_usd - old.amount diff, new.version
+from dev_transformation.dbt_revenue.transferwise_fee new
+join DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES old on old.INTERNALTRANSACTIONID = new.TRANSACTION_ID
+where old.type = new.REVENUE_STREAM
+and old.amount <> new.amount_usd;
+
+
+-- TEST 2: are there any transactions that are in the new table and were not in the old one?
+with old as (
+    select *
+    from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
+    where transactionat < '2021-08-01' and type = 'transferwiseFee' and amount <> 0
+), new as (
+    select *
+    from dev_transformation.dbt_revenue.transferwise_fee
+    where paid_at < '2021-08-01' and amount_usd <> 0
+)
+select new.transaction_id, to_char(new.paid_at, 'YYYY-MM-DD') paid_at, new.user_id, new.currency, new.amount_usd
+from new
+left join old on old.internaltransactionid = new.transaction_id
+where old.internaltransactionid is null
+order by 2 asc;
+
+
+-- TEST 3: are there any missing transactions in the new table
+with old as (
+    select *
+    from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
+    where transactionat < '2021-08-01' and type = 'transferwiseFee' and amount <> 0
+), new as (
+    select *
+    from dev_transformation.dbt_revenue.transferwise_fee
+    where paid_at < '2021-08-01' and amount_usd <> 0
+)
+
+select distinct old.internaltransactionid as transactionid, to_char(old.transactionat::date, 'YYYY-MM-DD') transactionat, to_char(old.paidat::date,'YYYY-MM-DD') paidat, to_char(tr.deleted_at::date,'YYYY-MM-DD') transaction_deleted_date, old.amount, old.userid
+from old
+left join new on new.transaction_id = old.internaltransactionid
+left join raw.postgres_rds_public.transaction tr on tr.id = old.internaltransactionid
+where new.transaction_id is null
+and tr.deleted_at is not null;
  */

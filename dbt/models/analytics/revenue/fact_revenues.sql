@@ -14,6 +14,9 @@ WITH revenue_union AS (
     SELECT transaction_id, null as invoice_id, revenue_stream, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
     FROM {{ref('deel_cards_new_card_fee')}}
     UNION ALL
+    SELECT transaction_id, null as invoice_id, revenue_stream, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
+    FROM {{ref('dlocal')}}
+    UNION ALL
     SELECT transaction_id, invoice_id, revenue_stream, user_id, created_at::date, currency, amount_usd, amount_usd as revenue_in_usd
     FROM {{ref('dpa_agreement')}}
     UNION ALL
@@ -62,6 +65,15 @@ WITH revenue_union AS (
     SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
     FROM {{ref('payment_fees')}}
     UNION ALL
+    SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('payoneer')}}
+    UNION ALL
+    SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('payoneer_bank_transfer')}}
+    UNION ALL
+    SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('paypal')}}
+    UNION ALL
     SELECT transaction_id, invoice_id,
            case
                when te.name like '%Deel Shield%' or te.ISDEELSHIELD = true then 'deelShield'
@@ -79,6 +91,12 @@ WITH revenue_union AS (
            user_id, paid_at::date as paid_at, currency, deel_fee as revenue, amount_usd
     FROM {{ref('service_fees')}} sf
     LEFT JOIN {{ref('public_teams')}} te on te.id = sf.team_id
+    UNION ALL
+    SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('transferwise_fee')}}
+    UNION ALL
+    SELECT transaction_id, null, revenue_stream, user_id, paid_at::date, currency, amount, amount_usd
+    FROM {{ref('transferwise_revenue')}}
 )
 
 SELECT *
