@@ -15,7 +15,7 @@ with v1 as (
     and u.service_id = 4
 )
 -- TODO move 0.01 do a separate table with historical values
-select 'fxDeelCardSpend' as revenue_stream, transaction_id, transaction_at, amount, currency, user_id, paid_at, round(amount *0.01,2) as amount_usd
+select 14 as revenue_stream_id, transaction_id, transaction_at, amount, currency, user_id, paid_at, round(amount *0.01,2) as amount_usd
 from v1
 
 

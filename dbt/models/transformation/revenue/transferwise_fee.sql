@@ -275,7 +275,7 @@ v3b as (
     and w.status = 'paid'
 )
 
-select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
        round(case
                 when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
                 when transaction_currency IS NOT NULL THEN (flat_fee + coalesce(abs(amount) * fee, 0)) / fx_rate
@@ -283,28 +283,28 @@ select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, cu
             end,2) as amount_usd, 'transferwise_bank_transfer' as version
 from v1
 union all
-select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
        round(case when currency = 'USD' and payload['currency'] = 'USD'  and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
             else  0
             end,2) as amount_usd, 'transferwise_tr' as version
 from v1b
 
 union all
-select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
        round(case when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
             when transaction_currency IS NOT NULL THEN (flat_fee + coalesce(abs(amount) * fee, 0)) / fx_rate
             else  0
             end,2) as amount_usd, 'transferwise20200601_bank_transfer' as version
 from v2
 union all
-select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
        round(case when currency = 'USD' and payload['currency'] = 'USD'  and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
             else  0
             end,2) as amount_usd, 'transferwise20200601_tr' as version
 from v2b
 
 union all
-select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
        round(case
             when revenue is not null then revenue
             when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
@@ -313,7 +313,7 @@ select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, cu
             end,2) as amount_usd, 'transferwise20201001_bank_transfer' as version
 from v3
 union all
-select 'transferwiseFee' as revenue_stream, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
        round(case
             when revenue is not null then revenue
             when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)

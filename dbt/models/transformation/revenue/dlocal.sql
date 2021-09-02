@@ -96,19 +96,19 @@ v3 as (
     and w.status = 'paid'
 )
 
-select 'dlocal' as revenue_stream, transaction_id, user_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
+select 6 as revenue_stream_id, transaction_id, user_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
        round(case when revenue IS NOT NULL THEN revenue
             else (amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) * coalesce(fee,0.021) +coalesce(flatFee,3))
             end,2) as amount_usd, 'dlocal1' as version
 from v1
 union all
-select 'dlocal' as revenue_stream, transaction_id, user_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
+select 6 as revenue_stream_id, transaction_id, user_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
        round(case when revenue IS NOT NULL THEN revenue
             else (amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) * coalesce(fee,0.021) +coalesce(flatFee,3))
             end,2) as amount_usd, 'dlocal20201014' as version
 from v2
 union all
-select 'dlocal' as revenue_stream, transaction_id, user_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
+select 6 as revenue_stream_id, transaction_id, user_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
        round(case when revenue IS NOT NULL THEN revenue
             else (amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) * coalesce(fee,0.021) +coalesce(flatFee,3))
             end,2) as amount_usd, 'dlocal20210201' as version

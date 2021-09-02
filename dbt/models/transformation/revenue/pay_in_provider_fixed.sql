@@ -16,7 +16,7 @@ with v1 as (
     and inv.payment_method_fees is not null
 )
 
-select 'payinProviderFixed' as revenue_stream, transaction_id, created_at, paid_at, amount, currency, user_id, fx_rate,round(providerFixed / fx_rate ,2) as amount_usd
+select 18 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, fx_rate,round(providerFixed / fx_rate ,2) as amount_usd
 from v1
 where providerFixed IS NOT NULL
 

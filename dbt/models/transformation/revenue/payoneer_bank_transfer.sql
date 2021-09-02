@@ -19,7 +19,7 @@ with v1 as (
     and w.payload ilike '%payoneer%'
 )
 
-select 'payoneerBankTransfer' as revenue_stream, transaction_id, created_at, user_id, paid_at,
+select 22 as revenue_stream_id, transaction_id, created_at, user_id, paid_at,
        currency, amount, fx_rate, fx_risks, fx_risk,
        round(CASE
            WHEN revenue IS NOT NULL THEN revenue

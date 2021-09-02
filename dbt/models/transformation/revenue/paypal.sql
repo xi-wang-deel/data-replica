@@ -18,7 +18,7 @@ with v1 as (
     and w.payment_method = 'pay_pal'
 )
 
-select 'paypal' as revenue_stream, transaction_id, created_at, user_id, paid_at,
+select 27 as revenue_stream_id, transaction_id, created_at, user_id, paid_at,
        currency, amount, fx_rate, fx_risks, fx_risk,
        round(
        CASE

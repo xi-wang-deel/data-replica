@@ -42,7 +42,7 @@ v3 as (
     and w.status = 'paid'
 )
 
-select 'transferwiseRevenue' as revenue_stream, transaction_id, user_id, paid_at, currency, amount,
+select 31 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount,
        round(case
                 when currency = 'USD' and ( payload['currency'] = 'GBP' OR payload['currency'] = 'EUR' )
                     THEN coalesce(amount * 0.0065, 0) + floor(coalesce(amount, 0)/ 500) * 1 + 1
@@ -50,7 +50,7 @@ select 'transferwiseRevenue' as revenue_stream, transaction_id, user_id, paid_at
             end,2) as amount_usd, 'transferwise' as version
 from v1
 union all
-select 'transferwiseRevenue' as revenue_stream, transaction_id, user_id, paid_at, currency, amount,
+select 31 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount,
        round(case
                 when currency = 'USD'and (payload['currency'] = 'GBP' OR payload['currency'] = 'EUR' )
                     THEN coalesce(amount * 0.0065, 0) + 1.5 + floor(coalesce(amount, 0)/ 500) * 1.5
@@ -58,7 +58,7 @@ select 'transferwiseRevenue' as revenue_stream, transaction_id, user_id, paid_at
             end,2) as amount_usd, 'transferwise20200601' as version
 from v2
 union all
-select 'transferwiseRevenue' as revenue_stream, transaction_id, user_id, paid_at, currency, amount,
+select 31 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount,
        round(case
                 when revenue is not null then 0
                 when currency = 'USD'and (payload['currency'] = 'GBP' OR payload['currency'] = 'EUR' )
