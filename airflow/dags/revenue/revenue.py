@@ -44,6 +44,11 @@ dbt_data_test_revenue_streams = BashOperator(
     dag=dag
 )
 
+dbt_seed_forecasts = BashOperator(
+    task_id='dbt_seed_forecasts',
+    bash_command=f'dbt seed --select revenue_forecasts {DBT_CONFIG}',
+    dag=dag
+)
 dbt_run_fact_revenues = BashOperator(
     task_id='dbt_run_revenue_merge',
     bash_command=f'dbt run --models fact_revenues {DBT_CONFIG}',
@@ -55,4 +60,4 @@ dbt_run_revenue_stream_dimension = BashOperator(
     dag=dag
 )
 
-start >> dbt_clean >> dbt_run_revenue_streams >> dbt_data_test_revenue_streams >> dbt_run_fact_revenues >> dbt_run_revenue_stream_dimension >> end
+start >> dbt_clean >> dbt_run_revenue_streams >> dbt_data_test_revenue_streams >> dbt_seed_forecasts >> dbt_run_fact_revenues >> dbt_run_revenue_stream_dimension >> end
