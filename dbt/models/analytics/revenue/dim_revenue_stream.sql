@@ -36,7 +36,9 @@ with main_data as (
     select 'saasFees' as revenue_stream, 'SaaS fees' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
     select 'serviceFees' as revenue_stream, 'Service fees' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
     select 'transferwiseFee' as revenue_stream, 'Fintech withdrawal' as revenue_category, 0 as active, 1 as migrated, '2000-01-01' as valid_from, '2021-04-30 08:16:10' valid_to union all
-    select 'transferwiseRevenue' as revenue_stream, 'Fintech withdrawal' as revenue_category, 0 as active, 1 as migrated, '2000-01-01' as valid_from, '2021-04-30 08:15:33' valid_to
+    select 'transferwiseRevenue' as revenue_stream, 'Fintech withdrawal' as revenue_category, 0 as active, 1 as migrated, '2000-01-01' as valid_from, '2021-04-30 08:15:33' valid_to union all
+    select 'sorted' as revenue_stream, 'Zeitgold' as revenue_category, 1 as active, 1 as migrated, '2021-08-01' as valid_from, '2999-12-31' valid_to union all
+    select 'subrental' as revenue_stream, 'Zeitgold' as revenue_category, 1 as active, 1 as migrated, '2000-08-01' as valid_from, '2999-12-31' valid_to
 ), rev_stats_history as (
     select revenue_stream,
         sum(case when date_part('day', revenue_date) <= date_part('day', CURRENT_TIMESTAMP)-1 then revenue_in_usd else 0 end) collected_mtd_last_3_months,
@@ -54,14 +56,17 @@ with main_data as (
     group by 1
     order by 1
 ), rev_target as (
-    select 1
+    select revenue_stream, month, target
+    from {{ref('revenue_forecasts')}}
 )
 select md.revenue_stream, md.revenue_category, md.active, md.migrated, md.valid_from, md.valid_to,
        rd.revenue_mtd_this_month,
-       round(rd.revenue_mtd_this_month / (rs.collected_mtd_last_3_months / rs.collected_total_last_3_months)) eom_projection
+       round(rd.revenue_mtd_this_month / (rs.collected_mtd_last_3_months / rs.collected_total_last_3_months)) eom_projection,
+       rt.target
 from main_data md
 left join rev_stats_history rs on rs.revenue_stream = md.revenue_stream
 left join rev_stats_this_month rd on rd.revenue_stream = md.revenue_stream
+left join rev_target rt on rt.revenue_stream = md.revenue_stream and rt.month = to_char(CURRENT_TIMESTAMP, 'YYYY-MM')
 
 /*
 QUERY TO GENERATE INSERTS
