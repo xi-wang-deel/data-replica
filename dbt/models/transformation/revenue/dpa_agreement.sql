@@ -15,7 +15,7 @@ with v1 as (
     and inv.contract_id = -215
 )
 
-select 'dpaAgreement' as revenue_stream, transaction_id, invoice_id, created_at, paid_at, user_id, currency, amount, amount as amount_usd
+select 7 as revenue_stream_id, transaction_id, invoice_id, created_at, paid_at, user_id, currency, amount, amount as amount_usd
 from v1
 
 

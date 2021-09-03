@@ -16,7 +16,7 @@ with v1 as (
   and inv.status = 'paid'
 )
 
-select 'serviceFees' as revenue_stream, transaction_id, created_at, invoice_id, user_id, team_id, paid_at, currency, deel_fee, fx_rate, round(deel_fee / fx_rate ,2) as amount_usd, 'v1' as version
+select 29 as revenue_stream_id, transaction_id, created_at, invoice_id, user_id, team_id, paid_at, currency, deel_fee, fx_rate, round(deel_fee / fx_rate ,2) as amount_usd, 'v1' as version
 from v1
 
 

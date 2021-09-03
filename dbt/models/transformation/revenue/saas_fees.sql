@@ -30,10 +30,10 @@ v2 as (
   and inv.contractor_id = -100
 )
 
-select 'saasFees' as revenue_stream, transaction_id, invoice_id, user_id, team_id, paid_at, currency, amount, fx_rate, fx_risks, fx_risk, round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v1' as version
+select 28 as revenue_stream_id, transaction_id, invoice_id, user_id, team_id, paid_at, currency, amount, fx_rate, fx_risks, fx_risk, round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v1' as version
 from v1
 union all
-select 'saasFees' as revenue_stream, transaction_id, invoice_id, user_id, team_id, paid_at, currency, amount, fx_rate, fx_risks, fx_risk, round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v2' as version
+select 28 as revenue_stream_id, transaction_id, invoice_id, user_id, team_id, paid_at, currency, amount, fx_rate, fx_risks, fx_risk, round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v2' as version
 from v2
 
 

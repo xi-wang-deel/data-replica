@@ -15,7 +15,7 @@ with v1 as (
     and tr.transaction_type = 'pay_out'
 )
 -- TODO move 0.006 do a separate table with historical values
-select 'fxAdvanceFee' as revenue_stream, transaction_id, created_at, amount, currency, user_id, paid_at, round((amount/fx_rate) * 0.006,2) as amount_usd
+select 12 as revenue_stream_id, transaction_id, created_at, amount, currency, user_id, paid_at, round((amount/fx_rate) * 0.006,2) as amount_usd
 from v1
 
 

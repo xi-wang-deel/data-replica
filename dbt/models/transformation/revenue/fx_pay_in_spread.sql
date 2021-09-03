@@ -31,10 +31,10 @@ v2 as (
     and inv.exchange_fee > 0
 )
 
-select 'fxPayinSpread' as revenue_stream, transaction_id, invoice_id, created_at, user_id, paid_at, payment_currency as currency, amount, fx_rate, round(amount / fx_rate * ( coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v1' as version
+select 16 as revenue_stream_id, transaction_id, invoice_id, created_at, user_id, paid_at, payment_currency as currency, amount, fx_rate, round(amount / fx_rate * ( coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v1' as version
 from v1
 union all
-select 'fxPayinSpread' as revenue_stream, transaction_id, invoice_id, created_at, user_id, paid_at, payment_currency as currency, exchange_fee, fx_rate, round(exchange_fee / fx_rate ,2) as amount_usd, 'v2' as version
+select 16 as revenue_stream_id, transaction_id, invoice_id, created_at, user_id, paid_at, payment_currency as currency, exchange_fee, fx_rate, round(exchange_fee / fx_rate ,2) as amount_usd, 'v2' as version
 from v2
 
 

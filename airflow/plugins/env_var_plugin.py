@@ -1,5 +1,4 @@
 import os
-import sys
 from airflow.plugins_manager import AirflowPlugin
 
 os.environ["PATH"] = os.getenv("PATH") + ":/usr/local/airflow/.local/lib/python3.7/site-packages:/usr/local/airflow/plugins/"

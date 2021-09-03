@@ -16,7 +16,7 @@ with v1 as (
     and w.paid_at is not null
 )
 
-select 'fxPayoutSpread' as revenue_stream, transaction_id, created_at, paid_at, amount, currency, user_id, fx_wrate,round(fx_spread / fx_wrate ,2) as amount_usd
+select 17 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, fx_wrate,round(fx_spread / fx_wrate ,2) as amount_usd
 from v1
 where fx_Spread IS NOT NULL
 
