@@ -1,7 +1,8 @@
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "revenue"
+    schema = "revenue",
+    tags = ["fact_revenues"]
 ) }}
 
 WITH revenue_union AS (
