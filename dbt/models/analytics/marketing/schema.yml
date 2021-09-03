@@ -34,12 +34,6 @@ models:
           description: channel aggregation for GTM funnel data
           tests:
             - not_null
-        - name: category
-          description: Step of the funnel
-          tests:
-            - not_null
-            - accepted_values:
-                values: ['attribution_uniques','attribution_closed_won','attribution_demo_booked','attribution_demo_form_submissions','attribution_demo_completed','attribution_sqo']
 
     - name: fact_inbound_leads
       description: "Inbound leads enriched with Heap channel data"

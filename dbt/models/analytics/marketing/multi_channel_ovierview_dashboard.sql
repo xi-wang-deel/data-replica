@@ -64,13 +64,18 @@ other_split_logic_applied AS(
     WHERE attribution_whole_funnel.channel != 'other'
 )
 
+--pivot
 SELECT
     PERIOD,
-    CATEGORY,
     CHANNEL,
-    attributed,
-    ROUND(unattributed,1) AS unattributed,
-    ROUND(unattributed_and_attributed,1) as unattributed_and_attributed,
-    ad_spend
+    sum(case when category = 'attribution_uniques' then ROUND(unattributed_and_attributed,1) else 0 end) as attribution_uniques,
+    sum(case when category = 'attribution_demo_booked' then ROUND(unattributed_and_attributed,1) else 0 end) as attribution_demo_booked,
+    sum(case when category = 'attribution_demo_completed' then ROUND(unattributed_and_attributed,1) else 0 end) as attribution_demo_completed,
+    sum(case when category = 'attribution_sqo' then ROUND(unattributed_and_attributed,1) else 0 end) as attribution_sqo,
+    sum(case when category = 'attribution_closed_won' then ROUND(unattributed_and_attributed,1) else 0 end) as attribution_closed_won,
+    sum(case when category = 'attribution_uniques' then ad_spend else 0 end) as ad_spend
 FROM other_split_logic_applied
-ORDER BY 1 DESC, 2, 3
+group by
+    period,
+    channel
+ORDER BY 1 DESC, 2
