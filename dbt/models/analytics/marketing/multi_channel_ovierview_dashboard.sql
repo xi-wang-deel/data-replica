@@ -52,9 +52,15 @@ other_split_logic_applied AS(
         coalesce(other_only.total,0) as heap_total,
         coalesce(other_only.other_total,0) as other_total
 
-    FROM attribution_whole_funnel
-    JOIN other_only ON other_only.period=attribution_whole_funnel.period and other_only.category=attribution_whole_funnel.category
-    LEFT JOIN stg_paid_campaign_day_aggr ON stg_paid_campaign_day_aggr.day = attribution_whole_funnel.period AND stg_paid_campaign_day_aggr.channel = attribution_whole_funnel.channel
+    FROM
+        attribution_whole_funnel
+        JOIN other_only
+            ON other_only.period=attribution_whole_funnel.period
+            and other_only.category=attribution_whole_funnel.category
+        LEFT JOIN stg_paid_campaign_day_aggr
+            ON stg_paid_campaign_day_aggr.day = attribution_whole_funnel.period
+            AND stg_paid_campaign_day_aggr.channel = attribution_whole_funnel.channel
+            and other_only.category = 'attribution_uniques'
     WHERE attribution_whole_funnel.channel != 'other'
 )
 
@@ -64,6 +70,7 @@ SELECT
     CHANNEL,
     attributed,
     ROUND(unattributed,1) AS unattributed,
-    ROUND(unattributed_and_attributed,1) as unattributed_and_attributed
+    ROUND(unattributed_and_attributed,1) as unattributed_and_attributed,
+    ad_spend
 FROM other_split_logic_applied
 ORDER BY 1 DESC, 2, 3
