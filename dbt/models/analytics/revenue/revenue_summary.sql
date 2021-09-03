@@ -26,7 +26,7 @@ with rev_development as (
 
 select rf.revenue_stream, rf.month,
     case when rf.month = (to_char(CURRENT_TIMESTAMP, 'YYYY-MM')) then 1 else 0 end is_current_month,
-    rf.target as target_revenue,
+    rf.target as target_revenue, actual_revenue,
     case when rf.month = (to_char(CURRENT_TIMESTAMP, 'YYYY-MM')) then round(rs.actual_revenue_mtd / ( revenue_mtd_last_3_months / revenue_total_last_3_months)) else null end eom_projected_revenue
 from {{ref('revenue_forecasts')}} rf
 left join rev_stats rs on rs.revenue_stream = rf.revenue_stream and rs.mth = rf.month
