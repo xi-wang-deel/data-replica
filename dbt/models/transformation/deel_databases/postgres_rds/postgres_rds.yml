@@ -24,6 +24,7 @@ sources:
     database: raw
     tables:
       - name: payment
+      - name: CreditCard
   - name: postgres_rds_cards
     database: raw
     tables:
@@ -35,6 +36,7 @@ sources:
     database: raw
     tables:
       - name: forexTransactions
+      - name: forex
   - name: stitch_niumsettlementdata
     database: raw
     tables:

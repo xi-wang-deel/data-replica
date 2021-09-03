@@ -1,0 +1,31 @@
+version: 2
+
+models:
+    - name: payments_credit_card
+      description: "Clean creditcard table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID
+          tests:
+            - unique
+            - not_null
+        - name: status
+          description: success or failed
+        - name: created_at
+          description: timestamp
+        - name: reference
+          description:  link to payment external reference
+        - name: interchange_fee
+          description:  fee amount
+        - name: data
+          description:  payment details
+        - name: card
+          description:  link to card
+        - name: client
+          description:   link to client
+        - name: paid_at
+          description: timestamp
+        - name: currency
+          description: transaction currency
+        - name: settlement_currency
+          description: transaction settlement currency
