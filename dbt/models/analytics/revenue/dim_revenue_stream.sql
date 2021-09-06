@@ -6,7 +6,7 @@
 
 select 1 as revenue_stream_id, 'advanceFee' as revenue_stream, 'Fintech advance' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 2 as revenue_stream_id, 'deelCardsDeliveryFee' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 3 as revenue_stream_id, 'deelCardsInterchange' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 3 as revenue_stream_id, 'deelCardsInterchange' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 4 as revenue_stream_id, 'deelCardsNewCardFee' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 5 as revenue_stream_id, 'deelShield' as revenue_stream, 'Deel shield' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 6 as revenue_stream_id, 'dlocal' as revenue_stream, 'Fintech withdrawal' as revenue_category, 0 as active, 1 as migrated, '2000-01-01' as valid_from, '2021-04-06 10:33:14' valid_to union all

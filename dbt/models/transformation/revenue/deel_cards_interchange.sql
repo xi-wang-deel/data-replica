@@ -5,7 +5,7 @@
 ) }}
 
 with v1 as (
-  select  'deelCardsInterchange' as revenue_stream, c.id as transaction_id, cr.user_id,  c.created_at, c.paid_at, c.interchange_fee::float as amount_sgd, c.currency, c.settlement_currency,
+  select  c.id as transaction_id, cr.user_id,  c.created_at, c.paid_at, c.interchange_fee::float as amount_sgd, c.currency, c.settlement_currency,
   OBJECT_CONSTRUCT('refNumber', c.reference, 'authCode', c.data['authorization_code'], 'cardHashId', c.card, 'clientHashId', c.client) as payload
   from {{ref('payments_credit_card')}} c
   left join {{ref('cards_cards')}} cr on cr.id = c.id
@@ -22,7 +22,7 @@ conversion as(select fxt.created_at::date as created_at_fx, fxt.from_currency, f
 
 v3 as (
 
-select e.revenue_stream, e.transaction_id, e.user_id, e.created_at, e.settlement_currency, e.currency,
+select e.transaction_id, e.user_id, e.created_at, e.settlement_currency, e.currency,
     e.paid_at, e.amount_sgd, e.payload, fxt.created_at_fx, fxt.to_currency, fxt.rate
 from v1 e
 left join conversion fxt
@@ -30,39 +30,24 @@ on e.settlement_currency = fxt.to_currency and fxt.created_at_fx = e.created_at
     )
 
 
-select revenue_stream, transaction_id, currency, created_at, paid_at,
+select 3 as revenue_stream_id, transaction_id, currency, created_at, paid_at,
     user_id, rate,
-    (amount_sgd/ rate) as amount_usd
+    round(amount_sgd/ rate, 2) as amount_usd
 from v3
 
 
 
 /*
-TEST: New VS OLD data: https://docs.google.com/spreadsheets/d/1VSyZBZ6AHQBI5OYT2RpkSY3G3CyV1RfNC1-aQYzf448/edit#gid=0
-NEW:
-    select to_char(PAID_AT, 'YYYY-MM'), sum(amount_usd)
-    from analytics.dbt_revenue.fact_revenues
-    where revenue_stream = 'deelCardsInterchange'
-    group by 1
-    order by 1
-
-OLD:
-    select to_char(rev."transactionAt", 'YYYY-MM'), sum(amount)
-    from revenues_rds."Revenues" rev
-    where rev."deletedAt" is null and rev.type = 'deelCardsInterchange'
-    group by 1
-    order by 1
- /*
 -- COMPARISON new VS old
 with old as (
     select to_char(TRANSACTIONAT::date, 'YYYY-MM') transaction_date, type, sum(amount) amount_usd
     from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
-    where transactionat < '2021-09-01' and type = 'deelCardsInterchange' and amount <> 0
+    where transactionat < '2021-08-01' and type = 'deelCardsInterchange' and amount <> 0
     group by 1,2
 ), new as (
     select to_char(created_at, 'YYYY-MM') created_at, revenue_stream, sum(amount_usd) amount_usd
     from dev_transformation.dbt_revenue.deel_cards_interchange
-    where created_at < '2021-09-01' and amount_usd <> 0
+    where created_at < '2021-08-01' and amount_usd <> 0
     group by 1,2
 )
 select new.created_at, new.amount_usd, old.transaction_date, old.amount_usd, new.amount_usd - old.amount_usd as diff
