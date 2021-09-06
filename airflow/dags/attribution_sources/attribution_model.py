@@ -18,6 +18,7 @@ google_id = 'grease_jealous'
 linkedin_id = 'sandworm_swab'
 facebook_id = 'accompaniment_reversible'
 salesforce_id ='fairer_aviation'
+bing_id = 'unsoiled_luckily'
 # heap_id = 'balm_helplessness'
 
 default_args = {
@@ -99,6 +100,21 @@ salesforce_sensor = FivetranSensor(
     dag=dag
 )
 
+stage_bing = FivetranOperator(
+    task_id='Stage_Bing',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=bing_id,
+    dag=dag
+)
+
+bing_sensor = FivetranSensor(
+    task_id='Bing_Sensor',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=bing_id,
+    poke_interval=5,
+    dag=dag
+)
+
 # stage_heap = FivetranOperator(
 #     task_id='Stage_Heap',
 #     fivetran_conn_id='fivetran_conn',
@@ -136,6 +152,7 @@ stage_google >> google_sensor
 stage_linkedin >> linkedin_sensor
 stage_facebook >> facebook_sensor
 stage_salesforce >> salesforce_sensor
-[google_sensor,linkedin_sensor,facebook_sensor,salesforce_sensor] >> dbt_run_attribution
+stage_bing >> bing_sensor
+[google_sensor,linkedin_sensor,facebook_sensor,salesforce_sensor,bing_sensor] >> dbt_run_attribution
 [dbt_run_attribution] >> dbt_schema_test_attribution
 [dbt_schema_test_attribution] >> dbt_data_test_attribution

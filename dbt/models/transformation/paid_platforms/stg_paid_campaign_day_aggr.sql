@@ -4,30 +4,15 @@
   })
 }}
 
-WITH linkedin AS (
-    SELECT *
-    --FROM TRANSFORMATION.DBT_ATTRIBUTION.STG_LINKEDIN_CAMPAIGN_DAY_AGGR
-    FROM {{ref('stg_linkedin_campaign_day_aggr')}}
-),
-
-facebook AS (
-    SELECT *
-    --FROM TRANSFORMATION.DBT_ATTRIBUTION.STG_FACEBOOK_CAMPAIGN_DAY_AGGR
-    FROM {{ref('stg_facebook_campaign_day_aggr')}}
-),
-
-google AS (
-    SELECT *
-    --FROM TRANSFORMATION.DBT_ATTRIBUTION.STG_GOOGLE_CAMPAIGN_DAY_AGGR
-    FROM {{ref('stg_google_campaign_day_aggr')}}
-),
-
-unioned AS (
-    SELECT * FROM linkedin
+with unioned AS (
+    SELECT * FROM {{ref('stg_linkedin_campaign_day_aggr')}}
     UNION ALL
-    SELECT * FROM facebook
+    SELECT * FROM {{ref('stg_facebook_campaign_day_aggr')}}
     UNION ALL
-    SELECT * FROM google)
+    SELECT * FROM {{ref('stg_google_campaign_day_aggr')}}
+    UNION ALL
+    SELECT * FROM {{ref('stg_bing_campaign_day_aggr')}}
+)
 
 SELECT
     DAY,
