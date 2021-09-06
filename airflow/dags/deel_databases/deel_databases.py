@@ -58,7 +58,7 @@ dbt_run_postgres_rds = BashOperator(
     dag=dag
 )
 dbt_run_stitch_rds = BashOperator(
-    task_id='dbt_run_postgres_rds',
+    task_id='dbt_run_stitch_rds',
     bash_command=f'dbt run --models tag:stitch_rds {DBT_CONFIG}',
     dag=dag
 )
