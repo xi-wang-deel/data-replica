@@ -16,7 +16,7 @@ with v1 as (
     and w.payment_method::varchar = 'coinbase'
 )
 
-select 'fxDeelCrypto' as revenue_stream, transaction_id, created_at, amount, currency, user_id, paid_at, fx_rate, round(round(amount / fx_rate ,1) *0.02,2) as amount_usd
+select 15 as revenue_stream_id, transaction_id, created_at, amount, currency, user_id, paid_at, fx_rate, round(round(amount / fx_rate ,1) *0.02,2) as amount_usd
 from v1
 
 

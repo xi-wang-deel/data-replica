@@ -33,6 +33,11 @@ dbt_clean = BashOperator(
     dag=dag
 )
 
+dbt_run_revenue_stream_dimension = BashOperator(
+    task_id='dbt_run_revenue_stream_dimension',
+    bash_command=f'dbt run --models dim_revenue_stream {DBT_CONFIG}',
+    dag=dag
+)
 dbt_run_revenue_streams = BashOperator(
     task_id='dbt_run_revenue_streams',
     bash_command=f'dbt run --models tag:revenue {DBT_CONFIG}',
@@ -46,13 +51,8 @@ dbt_data_test_revenue_streams = BashOperator(
 
 dbt_run_fact_revenues = BashOperator(
     task_id='dbt_run_revenue_merge',
-    bash_command=f'dbt run --models fact_revenues {DBT_CONFIG}',
-    dag=dag
-)
-dbt_run_revenue_stream_dimension = BashOperator(
-    task_id='dbt_run_revenue_stream_dimension',
-    bash_command=f'dbt run --models tag:revenue_dimensions {DBT_CONFIG}',
+    bash_command=f'dbt run --models tag:fact_revenues {DBT_CONFIG}',
     dag=dag
 )
 
-start >> dbt_clean >> dbt_run_revenue_streams >> dbt_data_test_revenue_streams >> dbt_run_fact_revenues >> dbt_run_revenue_stream_dimension >> end
+start >> dbt_clean >> dbt_run_revenue_stream_dimension >> dbt_run_revenue_streams >> dbt_data_test_revenue_streams >> dbt_run_fact_revenues >> end

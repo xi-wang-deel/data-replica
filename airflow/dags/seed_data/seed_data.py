@@ -3,8 +3,6 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.dummy_operator import DummyOperator
 from airflow.operators.bash import BashOperator
-from fivetran_provider.operators.fivetran import FivetranOperator
-from fivetran_provider.sensors.fivetran import FivetranSensor
 
 DBT_HOME = Variable.get('dbt_home')
 DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'

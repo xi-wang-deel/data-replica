@@ -6,7 +6,7 @@ def slack_alert(context):
     slack_webhook_token = BaseHook.get_connection('slack_conn').password
     
     slack_msg = """
-        :poop: Shit.. Something Failed!
+        :poop: Shit.. Something failed!!
         *Task*: {task}  
         *Dag*: {dag} 
         *Execution Time*: {exec_date}  

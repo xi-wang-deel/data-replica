@@ -57,6 +57,12 @@ dbt_run_postgres_rds = BashOperator(
     bash_command=f'dbt run --models tag:postgres_rds {DBT_CONFIG}',
     dag=dag
 )
+
+dbt_run_stitch_rds = BashOperator(
+    task_id='dbt_run_stitch_rds',
+    bash_command=f'dbt run --models tag:stitch_rds {DBT_CONFIG}',
+    dag=dag
+)
 dbt_schema_test_postgres_rds = BashOperator(
     task_id='dbt_schema_test_postgres_rds',
     bash_command=f'dbt test --models tag:postgres_rds {DBT_CONFIG}',
@@ -80,4 +86,4 @@ dbt_test_dimensions = BashOperator(
     dag=dag
 )
 
-start >> dbt_clean >> stage_rds >> rds_sensor >> dbt_run_postgres_rds >> dbt_schema_test_postgres_rds >> dbt_data_tests_postgres_rds >> dbt_run_dimensions >> dbt_test_dimensions >> end
+start >> dbt_clean >> stage_rds >> rds_sensor >> dbt_run_postgres_rds >> dbt_run_stitch_rds >> dbt_schema_test_postgres_rds >> dbt_data_tests_postgres_rds >> dbt_run_dimensions >> dbt_test_dimensions >> end

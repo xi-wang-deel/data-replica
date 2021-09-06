@@ -52,18 +52,30 @@ other_split_logic_applied AS(
         coalesce(other_only.total,0) as heap_total,
         coalesce(other_only.other_total,0) as other_total
 
-    FROM attribution_whole_funnel
-    JOIN other_only ON other_only.period=attribution_whole_funnel.period and other_only.category=attribution_whole_funnel.category
-    LEFT JOIN stg_paid_campaign_day_aggr ON stg_paid_campaign_day_aggr.day = attribution_whole_funnel.period AND stg_paid_campaign_day_aggr.channel = attribution_whole_funnel.channel
+    FROM
+        attribution_whole_funnel
+        JOIN other_only
+            ON other_only.period=attribution_whole_funnel.period
+            and other_only.category=attribution_whole_funnel.category
+        LEFT JOIN stg_paid_campaign_day_aggr
+            ON stg_paid_campaign_day_aggr.day = attribution_whole_funnel.period
+            AND stg_paid_campaign_day_aggr.channel = attribution_whole_funnel.channel
+            and other_only.category = 'attribution_uniques'
     WHERE attribution_whole_funnel.channel != 'other'
 )
 
+--pivot
 SELECT
     PERIOD,
-    CATEGORY,
     CHANNEL,
-    attributed,
-    ROUND(unattributed,1) AS unattributed,
-    ROUND(unattributed_and_attributed,1) as unattributed_and_attributed
+    sum(case when category = 'attribution_uniques' then ROUND(unattributed_and_attributed,1) else 0 end) as attribution_uniques,
+    sum(case when category = 'attribution_demo_booked' then ROUND(unattributed_and_attributed,1) else 0 end) as attribution_demo_booked,
+    sum(case when category = 'attribution_demo_completed' then ROUND(unattributed_and_attributed,1) else 0 end) as attribution_demo_completed,
+    sum(case when category = 'attribution_sqo' then ROUND(unattributed_and_attributed,1) else 0 end) as attribution_sqo,
+    sum(case when category = 'attribution_closed_won' then ROUND(unattributed_and_attributed,1) else 0 end) as attribution_closed_won,
+    sum(case when category = 'attribution_uniques' then ad_spend else 0 end) as ad_spend
 FROM other_split_logic_applied
-ORDER BY 1 DESC, 2, 3
+group by
+    period,
+    channel
+ORDER BY 1 DESC, 2

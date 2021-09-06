@@ -3,6 +3,7 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
+from slack_utils import slack_alert
 
 DBS = Variable.get('snowflake_dev_dbs')
 
@@ -39,6 +40,7 @@ for db in DBS.split(','):
 
 default_args = {
     "owner": "Airflow",
+    'on_failure_callback': slack_alert,
     "start_date": datetime.datetime(2021,8,16)
 }
 
