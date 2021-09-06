@@ -67,6 +67,7 @@ on e.contract_currency = fxt.to_currency and fxt.created_at_fx = e.created_at
 
 
 
+
 select 9 as revenue_stream_id, transaction_id, contract_currency as currency, created_at,
     user_id, rates, contract_amount, rate,
     round(CASE when amount_usd is null
