@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: forex_transactiions
+    - name: forex_transactions
       description: "Forex Exchanges table on transformation DB"
       columns:
         - name: id

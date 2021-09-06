@@ -19,10 +19,12 @@ sources:
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers
+      - name: hourly_report
   - name: postgres_rds_payments
     database: raw
     tables:
       - name: payment
+      - name: CreditCard
   - name: postgres_rds_cards
     database: raw
     tables:
@@ -34,6 +36,7 @@ sources:
     database: raw
     tables:
       - name: forexTransactions
+      - name: forex
   - name: stitch_niumsettlementdata
     database: raw
     tables:
