@@ -67,34 +67,19 @@ on e.contract_currency = fxt.to_currency and fxt.created_at_fx = e.created_at
 
 
 
-select revenue_stream, transaction_id, contract_currency, created_at,
+select 9 as revenue_stream_id, transaction_id, contract_currency as currency, created_at,
     user_id, rates, contract_amount, rate,
-    CASE when amount_usd is null
+    round(CASE when amount_usd is null
     then (contract_amount/ rate)
     else
     amount_usd
-    end
+    end,2)
     as amount_usd
 from v3
 
 
 
 /*
-TEST: New VS OLD data: https://docs.google.com/spreadsheets/d/1VSyZBZ6AHQBI5OYT2RpkSY3G3CyV1RfNC1-aQYzf448/edit#gid=0
-NEW:
-    select to_char(PAID_AT, 'YYYY-MM'), sum(amount_usd)
-    from analytics.dbt_revenue.fact_revenues
-    where revenue_stream = 'eorRevenues'
-    group by 1
-    order by 1
-
-OLD:
-    select to_char(rev."transactionAt", 'YYYY-MM'), sum(amount)
-    from revenues_rds."Revenues" rev
-    where rev."deletedAt" is null and rev.type = 'eorRevenues'
-    group by 1
-    order by 1
- /*
 -- COMPARISON new VS old
 with old as (
     select to_char(TRANSACTIONAT::date, 'YYYY-MM') transaction_date, type, sum(amount) amount_usd

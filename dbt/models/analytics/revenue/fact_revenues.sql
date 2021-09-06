@@ -12,6 +12,9 @@ WITH revenue_union AS (
     SELECT transaction_id, null as invoice_id, revenue_stream_id, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
     FROM {{ref('deel_cards_delivery_fee')}}
     UNION ALL
+    SELECT transaction_id, null as invoice_id, revenue_stream_id, user_id, created_at::date, currency, amount_usd, amount_usd as revenue_in_usd
+    FROM {{ref('deel_cards_interchange')}}
+    UNION ALL
     SELECT transaction_id, null as invoice_id, revenue_stream_id, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
     FROM {{ref('deel_cards_new_card_fee')}}
     UNION ALL
@@ -23,6 +26,9 @@ WITH revenue_union AS (
     UNION ALL
     SELECT transaction_id, invoice_id, revenue_stream_id, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
     FROM {{ref('early_pay_out')}}
+    UNION ALL
+    SELECT transaction_id, null as invoice_id, revenue_stream_id, user_id, created_at::date, currency, amount_usd, amount_usd as revenue_in_usd
+    FROM {{ref('eor_revenues')}}
     UNION ALL
     SELECT transaction_id, invoice_id, revenue_stream_id, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
     FROM {{ref('equipment')}}
