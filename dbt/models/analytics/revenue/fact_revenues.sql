@@ -30,6 +30,9 @@ WITH revenue_union AS (
     SELECT transaction_id, null as invoice_id, revenue_stream_id, user_id, created_at::date, currency, amount_usd, amount_usd as revenue_in_usd
     FROM {{ref('eor_revenues')}}
     UNION ALL
+    SELECT transaction_id, null as invoice_id, revenue_stream_id, user_id, created_at::date, currency, amount_usd, amount_usd as revenue_in_usd
+    FROM {{ref('eor_revenues_grid')}}
+    UNION ALL
     SELECT transaction_id, invoice_id, revenue_stream_id, user_id, created_at::date, currency, amount, amount_usd as revenue_in_usd
     FROM {{ref('equipment')}}
     UNION ALL
