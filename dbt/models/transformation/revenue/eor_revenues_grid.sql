@@ -17,7 +17,7 @@ with v1 as (
 ),
 
  usa as (
-select 10 as revenue_stream_id, transaction_id, currency, created_at, paid_at, type, country,
+select 'eorRevenuesGrid' as revenue_stream, transaction_id, currency, created_at, paid_at, type, country,
     user_id, rates,
     --coalesce(rates['rates'][contract_currency],1)::numeric(38,8) as fx_rate,
     --rates['risks'][contract_currency]::numeric(38,8) as fx_risks,

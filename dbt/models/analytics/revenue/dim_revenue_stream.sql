@@ -13,7 +13,7 @@ select 6 as revenue_stream_id, 'dlocal' as revenue_stream, 'Fintech withdrawal' 
 select 7 as revenue_stream_id, 'dpaAgreement' as revenue_stream, 'DPA Agreement' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 8 as revenue_stream_id, 'earlyPayout' as revenue_stream, 'Fintech advance' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 9 as revenue_stream_id, 'eorRevenues' as revenue_stream, 'EOR' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
-select 10 as revenue_stream_id, 'eorRevenuesGrid' as revenue_stream, 'EOR' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
+select 10 as revenue_stream_id, 'eorRevenuesGrid' as revenue_stream, 'EOR' as revenue_category, 1 as active, 0 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 11 as revenue_stream_id, 'equipment' as revenue_stream, 'Equipment' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 12 as revenue_stream_id, 'fxAdvanceFee' as revenue_stream, 'Fintech advance' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
 select 13 as revenue_stream_id, 'fxDeelCards' as revenue_stream, 'Fintech cards' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all
