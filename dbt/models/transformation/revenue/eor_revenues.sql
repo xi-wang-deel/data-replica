@@ -4,78 +4,114 @@
     tags = ["revenue"]
 ) }}
 
+
 with eor_invoices as (
-  select inv.id , inv.status, inv.internal_tx_id, COALESCE(parent_invoice.issued_at, inv.issued_at) as created_at, inv.currency as contract_currency,
-    inv.user_id, COALESCE(eor.management_comission, 0) as management_comission, inv.rates,
-    parent_invoice.id as reactivated_invoice_id,
-    SUM( CASE
-        when hr.type = 'management_fee' then hr.total
-        else 0
-        end) as management_fee,
-    sum(COALESCE(hr.deel_commission, 0)) as adjustments
-  from {{ref('public_invoices')}} inv
-  inner join {{ref('public_contracts')}} c on inv.contract_id = c.id and c.contract_type = 'eor'
-  inner join {{ref('public_eorcontracts')}} eor_c on eor_c.contract_id = c.id
-  inner join {{ref('public_eors')}} eor on eor_c.eor_id = eor.id
-  left join {{ref('public_hourly_report')}} hr on hr.invoice_id = inv.id
-  left join {{ref('public_invoices')}} parent_invoice on parent_invoice.reactivated_id = inv.id
-    where inv.status IN ('pending','preprocessing','processing','paid','open')
-    and inv.type <> 'EOR_DEPOSIT'
-    GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9
+  select 
+    inv.id , 
+    inv.status, 
+    inv.internal_tx_id, 
+    coalesce(pi.issued_at, inv.issued_at) as created_at, 
+    inv.currency as contract_currency,
+    inv.user_id, 
+    coalesce(eor.management_comission, 0) as management_comission, 
+    inv.rates,
+    pi.id as reactivated_invoice_id,
+    sum(iff(hr.type = 'management_fee', hr.total, 0)) as management_fee,
+    sum(coalesce(hr.deel_commission, 0)) as adjustments
+  from 
+    {{ ref('public_invoices') }} inv
+    join {{ ref('public_contracts') }} c 
+        on inv.contract_id = c.id 
+        and c.contract_type = 'eor'
+    join {{ ref('public_eorcontracts') }} eor_c 
+        on eor_c.contract_id = c.id
+    join {{ ref('public_eors') }} eor 
+        on eor_c.eor_id = eor.id
+    left join {{ ref('public_hourly_report') }} hr 
+        on hr.invoice_id = inv.id
+    left join {{ ref('public_invoices') }} pi 
+        on pi.reactivated_id = inv.id
+    where 
+        inv.status in ('pending','preprocessing','processing','paid','open')
+        and inv.type <> 'EOR_DEPOSIT'
+    group by 
+        1, 2, 3, 4, 5, 6, 7, 8, 9
 ),
 
  eor_2 as (
-           select 'eorRevenues' as revenue_stream, internal_tx_id as transaction_id, contract_currency, created_at,
-           user_id, rates,
-           OBJECT_CONSTRUCT('invoiceId', id, 'status', status, 'reactivatedInvoiceId', reactivated_invoice_id) as payload,
-           (management_fee * management_comission + adjustments) as contract_amount,
-           coalesce(rates['rates'][contract_currency],1)::numeric(38,8) as fx_rate,
-           rates['risks'][contract_currency]::numeric(38,8) as fx_risks,
-           rates['risk']::numeric(38,8) as fx_risk
-from eor_invoices
-    ),
+    select 
+        'eorRevenues' as revenue_stream, 
+        internal_tx_id as transaction_id, 
+        contract_currency, 
+        created_at,
+        user_id, 
+        rates,
+        object_construct('invoiceId', id, 'status', status, 'reactivatedInvoiceId', reactivated_invoice_id) as payload,
+        management_fee * management_comission + adjustments as contract_amount,
+        coalesce(rates['rates'][contract_currency],1)::numeric(38,8) as fx_rate,
+        rates['risks'][contract_currency]::numeric(38,8) as fx_risks,
+        rates['risk']::numeric(38,8) as fx_risk
+    from eor_invoices
+),
 
-conversion as(select fxt.created_at::date as created_at_fx, fxt.from_currency, fxt.to_currency, max(fxt.rate) as rate
-                from {{ref('forex')}} fxt
-                where fxt.to_currency not IN ('USD')
-                and  fxt.from_currency  in ('USD')
-                group by 1,2,3
-    ),
+conversion as(
+    select 
+        fxt.created_at::date as created_at_fx, 
+        fxt.from_currency, 
+        fxt.to_currency, 
+        max(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    where 
+        fxt.to_currency not in ('USD')
+        and fxt.from_currency in ('USD')
+    group by 1,2,3
+),
 
 eor_3 as (
-select e.revenue_stream, e.transaction_id, e.contract_currency, e.created_at::date as created_at,
-    e.user_id, e.rates, e.contract_amount,
-    CASE when e.rates is null then null
-    else
-    ( e.contract_amount/ e.fx_rate * ( 1 + coalesce(e.fx_risks, e.fx_risk, 0 )))
-    end
-    as amount_usd
-from eor_2 e
-
-    ),
-
+    select 
+        e.revenue_stream, 
+        e.transaction_id, 
+        e.contract_currency, 
+        e.created_at::date as created_at,
+        e.user_id, 
+        e.rates, 
+        e.contract_amount,
+        iff(e.rates is null, null, e.contract_amount/ e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as amount_usd
+    from eor_2 e
+),
 
 v3 as (
+    select 
+        e.revenue_stream, 
+        e.transaction_id, 
+        e.contract_currency, 
+        e.created_at,
+        e.user_id, 
+        e.rates, 
+        e.contract_amount, 
+        fxt.created_at_fx, 
+        e.amount_usd, 
+        fxt.to_currency, 
+        fxt.rate
+    from 
+        eor_3 e
+        left join conversion fxt
+            on e.contract_currency = fxt.to_currency 
+            and fxt.created_at_fx = e.created_at
+)
 
-select e.revenue_stream, e.transaction_id, e.contract_currency, e.created_at,
-    e.user_id, e.rates, e.contract_amount, fxt.created_at_fx, e.amount_usd, fxt.to_currency, fxt.rate
-from eor_3 e
-left join conversion fxt
-on e.contract_currency = fxt.to_currency and fxt.created_at_fx = e.created_at
-    )
 
-
-
-
-
-select 9 as revenue_stream_id, transaction_id, contract_currency as currency, created_at,
-    user_id, rates, contract_amount, rate,
-    round(CASE when amount_usd is null
-    then (contract_amount/ rate)
-    else
-    amount_usd
-    end,2)
-    as amount_usd
+select 
+    9 as revenue_stream_id, 
+    transaction_id, 
+    contract_currency as currency, 
+    created_at,
+    user_id, 
+    rates, 
+    contract_amount, 
+    rate,
+    round(iff(amount_usd is null, contract_amount/rate, amount_usd), 2) as amount,
+    round(iff(amount_usd is null, contract_amount/rate, amount_usd), 2) as amount_usd
 from v3
 
 
