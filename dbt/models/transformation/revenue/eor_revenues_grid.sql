@@ -4,38 +4,68 @@
     tags = ["revenue"]
 ) }}
 
+
 with v1 as (
-  select inv.id , inv.status, inv.internal_tx_id as transaction_id, inv.created_at, inv.paid_at,
-    inv.user_id, inv.rates, inv.currency, c.oid, hr.type, eor_c.employment_country as country,
-    inv.rates['risks'][inv.currency]::numeric(38,8) fx_risks
-  from {{ref('public_hourly_report')}} hr
-  inner join {{ref('public_invoices')}} inv on hr.invoice_id = inv.id
-  inner join {{ref('public_contracts')}} c on inv.contract_id = c.id
-  inner join {{ref('public_eorcontracts')}} eor_c on eor_c.contract_id = c.id
-    where inv.status IN ('paid')
-    and hr.type IN ('pension', 'health_benefit')
+    select 
+        inv.id, 
+        inv.status, 
+        inv.internal_tx_id as transaction_id, 
+        inv.created_at, 
+        inv.paid_at,
+        inv.user_id, 
+        inv.rates, 
+        inv.currency, 
+        c.oid, 
+        hr.type, 
+        eor_c.employment_country as country,
+        inv.rates['risks'][inv.currency]::numeric(38,8) fx_risks
+    from 
+        {{ ref('public_hourly_report') }} hr
+        join {{ref('public_invoices')}} inv 
+            on hr.invoice_id = inv.id
+        join {{ref('public_contracts')}} c 
+            on inv.contract_id = c.id
+        join {{ref('public_eorcontracts')}} eor_c 
+            on eor_c.contract_id = c.id
+    where 
+        inv.status in ('paid')
+        and hr.type in ('pension', 'health_benefit')
 ),
 
- usa as (
-select 10 as revenue_stream_id, transaction_id, currency, created_at, paid_at, type, country,
-    user_id, rates,
-    --coalesce(rates['rates'][contract_currency],1)::numeric(38,8) as fx_rate,
-    --rates['risks'][contract_currency]::numeric(38,8) as fx_risks,
-    --rates['risk']::numeric(38,8) as fx_risk
-    CASE when country = 'US' and currency = 'USD' and type = 'health_benefit'
-    then 30
-    when country = 'US' and currency = 'USD' and type = 'pension'
-    then 15
-    end
-    as amount_usd
-from v1
-    )
+usa as (
+    select 
+        10 as revenue_stream_id, 
+        transaction_id, 
+        currency, 
+        created_at, 
+        paid_at, 
+        type, 
+        country,
+        user_id, 
+        rates,
+        --coalesce(rates['rates'][contract_currency],1)::numeric(38,8) as fx_rate,
+        --rates['risks'][contract_currency]::numeric(38,8) as fx_risks,
+        --rates['risk']::numeric(38,8) as fx_risk
+        case 
+            when country = 'US' and currency = 'USD' and type = 'health_benefit' then 30
+            when country = 'US' and currency = 'USD' and type = 'pension' then 15
+        end as amount
+    from v1
+)
 
-select *
+select 
+    revenue_stream_id, 
+    transaction_id, 
+    currency, 
+    created_at, 
+    paid_at, 
+    type, 
+    country,
+    user_id, 
+    rates,
+    amount,
+    amount amount_usd
 from usa
-
-
-
 
 
 
