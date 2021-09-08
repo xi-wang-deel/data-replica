@@ -5,6 +5,8 @@ from airflow.operators.dummy_operator import DummyOperator
 from airflow.operators.bash import BashOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
+from slack_utils import slack_alert
+
 
 DBT_HOME = Variable.get('dbt_home')
 DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
@@ -14,7 +16,8 @@ default_args = {
     'depends_on_past': False,
     'start_date': datetime.datetime(2021, 8, 11),
     "email": ["piotr@letsdeel.com"],
-    "email_on_failure": False
+    "email_on_failure": False,
+    'on_failure_callback': slack_alert 
 }
 
 # TODO should every single EL / ELT pipeline start with elt?
@@ -52,6 +55,7 @@ dbt_clean = BashOperator(
 )
 
 # TODO dbt_run_contracts or create_clean_contracts or transtofmation_contracts
+# Postgres
 dbt_run_postgres_rds = BashOperator(
     task_id='dbt_run_postgres_rds',
     bash_command=f'dbt run --models tag:postgres_rds {DBT_CONFIG}',
@@ -74,16 +78,28 @@ dbt_data_tests_postgres_rds = BashOperator(
     dag=dag
 )
 
+# Dimension tables
 dbt_run_dimensions = BashOperator(
     task_id='dbt_run_dimensions',
     bash_command=f'dbt run --models tag:postgres_rds_dimensions {DBT_CONFIG}',
     dag=dag
 )
-
 dbt_test_dimensions = BashOperator(
     task_id='dbt_test_dimensions',
     bash_command=f'dbt test --models tag:postgres_rds_dimensions {DBT_CONFIG}',
     dag=dag
 )
 
-start >> dbt_clean >> stage_rds >> rds_sensor >> dbt_run_postgres_rds >> dbt_run_stitch_rds >> dbt_schema_test_postgres_rds >> dbt_data_tests_postgres_rds >> dbt_run_dimensions >> dbt_test_dimensions >> end
+# Base tables
+dbt_run_base = BashOperator(
+    task_id='dbt_run_base',
+    bash_command=f'dbt run --models tag:base {DBT_CONFIG}',
+    dag=dag
+)
+dbt_test_base = BashOperator(
+    task_id='dbt_test_base',
+    bash_command=f'dbt test --models tag:base {DBT_CONFIG}',
+    dag=dag
+)
+
+start >> dbt_clean >> stage_rds >> rds_sensor >> dbt_run_postgres_rds >> dbt_run_stitch_rds >> dbt_schema_test_postgres_rds >> dbt_data_tests_postgres_rds >> dbt_run_dimensions >> dbt_test_dimensions >> dbt_run_base >> dbt_test_base >> end

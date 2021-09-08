@@ -25,7 +25,7 @@ with v1 as (
             on hr.invoice_id = inv.id
         join {{ref('public_contracts')}} c 
             on inv.contract_id = c.id
-        join {{ref('public_eorcontracts')}} eor_c 
+        join {{ref('public_eor_contracts')}} eor_c 
             on eor_c.contract_id = c.id
     where 
         inv.status in ('paid')

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: public_eortaxdata
+    - name: public_eor_taxdata
       description: "Clean eortaxdata table on transformation DB"
       columns:
         - name: id

@@ -29,6 +29,8 @@ models:
           description: Country where contract is registered
         - name: effective_date
           description: Start date of the contract
+        - name: completed_at
+          description: Completion date of the contract
         - name: currency
           description: Currency to use on this contract
         - name: contract_status

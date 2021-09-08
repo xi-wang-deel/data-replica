@@ -1,0 +1,49 @@
+version: 2
+
+models:
+    - name: public_eor_contracts
+      description: "Clean eorcontracts table on transformation DB"
+      columns:
+        - name: id
+          description: Technical ID
+          tests:
+            - unique
+            - not_null
+        - name: contract_id
+          description: Link to contracts table for contract between client and entity
+        - name: employee_contract_id
+          description: Link to contracts table for contract between entity and employee
+        - name: employee_profile_id
+          description: Link to profile table
+        - name: eor_id
+          description: Link to eors table
+        - name: health_plan_id
+          description: Link to healthplan table
+        - name: created_at
+          description: Date of transaction
+        - name: updated_at
+          description: Date transaction row was last updated
+        - name: quote_requested_at
+          description: Date quote was requested
+        - name: quote_responded_at
+          description: Date quote was responded to
+        - name: start_date
+          description: Start date of the eor contracts
+        - name: exclusivity_end
+          description: End date of exclusivity with deel (1 free employee for a year), if applicable 
+        - name: employment_country
+          description: Country of employment
+        - name: employment_state
+          description: State of employment
+        - name: first_month_employer_cost
+          description: Initial cost to client
+        - name: first_month_salary
+          description: Initial salary amount for the first month
+        - name: signing_bonus
+          description: Signing bonus
+        - name: deposit_months
+          description: Months of salary held as deposit
+        - name: has_work_visa
+          description: Does the employee have a work visa
+        - name: quote
+          description: Name of quote pdf provided

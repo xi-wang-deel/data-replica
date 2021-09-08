@@ -16,9 +16,15 @@ sources:
       - name: eors
       - name: eorsow
       - name: eortaxdata
+      - name: eor_health_providers
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers
+      - name: deposits
+      - name: depositaccruals
+      - name: eor_contract_deposit_refund_reports
+      - name: eor_contract_deposit_refunds
+      - name: employee_onboarding_steps
       - name: hourly_report
   - name: postgres_rds_payments
     database: raw

@@ -8,7 +8,8 @@ select
     id, 
     contractid as contract_id, 
     employeecontractid as employee_contract_id, 
-    employeeid as profile_id, 
+    employeeid as employee_profile_id, 
+    EORId as eor_id,
     healthplanid as health_plan_id,
     createdat as created_at, 
     updatedat as updated_at,
@@ -23,6 +24,5 @@ select
     signingbonus as signing_bonus,
     depositmonths as deposit_months, 
     workvisa as has_work_visa, 
-    quote,
-    eorid as eor_id
+    quote
 from {{ source('postgres_rds_public', 'eorcontracts') }}

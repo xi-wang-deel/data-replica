@@ -23,7 +23,7 @@ with eor_invoices as (
     join {{ ref('public_contracts') }} c 
         on inv.contract_id = c.id 
         and c.contract_type = 'eor'
-    join {{ ref('public_eorcontracts') }} eor_c 
+    join {{ ref('public_eor_contracts') }} eor_c 
         on eor_c.contract_id = c.id
     join {{ ref('public_eors') }} eor 
         on eor_c.eor_id = eor.id
