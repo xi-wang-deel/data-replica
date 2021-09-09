@@ -8,6 +8,11 @@
 with active_contractor_contracts as (
     select 
         d.date,
+        case
+            when d.date = last_day(d.date) then 1
+            when d.date = current_date() - 1 then 1
+            else 0
+        end as is_month_last_day_or_now,
         c.contractor_id,
         count(*) as count_total_contracts_active,
         count(distinct c.client_id) as count_unique_contracts_active,
@@ -33,7 +38,7 @@ with active_contractor_contracts as (
         and p.profile_type = 'contractor'
         and c.id > 0
     group by
-        1,2
+        1,2,3
 )
 
 select * from active_contractor_contracts
