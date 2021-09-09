@@ -19,6 +19,8 @@ models:
           description: Timestamp when the row was created
         - name: client_id
           description: Link to clients table (that is created based on profiles table)
+        - name: contractor_id
+          description: Link to contractors table (that is created based on profiles table)
         - name: contract_type
           description: "{{ doc('contract_type') }}"
           tests:
@@ -29,6 +31,10 @@ models:
           description: Country where contract is registered
         - name: effective_date
           description: Start date of the contract
+        - name: client_signed_at
+          description: Date client signed contract
+        - name: contractor_signed_at
+          description: Date contractor signed contract
         - name: completed_at
           description: Completion date of the contract
         - name: currency

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: public_healh_plan_groups
+    - name: public_health_plan_groups
       description: "Clean health_plan_groups table on transformation DB"
       columns:
         - name: id

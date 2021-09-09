@@ -78,18 +78,6 @@ dbt_data_tests_postgres_rds = BashOperator(
     dag=dag
 )
 
-# Dimension tables
-dbt_run_dimensions = BashOperator(
-    task_id='dbt_run_dimensions',
-    bash_command=f'dbt run --models tag:postgres_rds_dimensions {DBT_CONFIG}',
-    dag=dag
-)
-dbt_test_dimensions = BashOperator(
-    task_id='dbt_test_dimensions',
-    bash_command=f'dbt test --models tag:postgres_rds_dimensions {DBT_CONFIG}',
-    dag=dag
-)
-
 # Base tables
 dbt_run_base = BashOperator(
     task_id='dbt_run_base',
@@ -102,4 +90,28 @@ dbt_test_base = BashOperator(
     dag=dag
 )
 
-start >> dbt_clean >> stage_rds >> rds_sensor >> dbt_run_postgres_rds >> dbt_run_stitch_rds >> dbt_schema_test_postgres_rds >> dbt_data_tests_postgres_rds >> dbt_run_dimensions >> dbt_test_dimensions >> dbt_run_base >> dbt_test_base >> end
+# Dimension tables
+dbt_run_dimensions = BashOperator(
+    task_id='dbt_run_dimensions',
+    bash_command=f'dbt run --models tag:postgres_rds_dimensions {DBT_CONFIG}',
+    dag=dag
+)
+dbt_test_dimensions = BashOperator(
+    task_id='dbt_test_dimensions',
+    bash_command=f'dbt test --models tag:postgres_rds_dimensions {DBT_CONFIG}',
+    dag=dag
+)
+
+# Aggregation tables
+dbt_run_aggregations = BashOperator(
+    task_id='dbt_run_aggregations',
+    bash_command=f'dbt run --models tag:aggregation {DBT_CONFIG}',
+    dag=dag
+)
+dbt_test_aggregations = BashOperator(
+    task_id='dbt_test_aggregations',
+    bash_command=f'dbt test --models tag:aggregation {DBT_CONFIG}',
+    dag=dag
+)
+
+start >> dbt_clean >> stage_rds >> rds_sensor >> dbt_run_postgres_rds >> dbt_run_stitch_rds >> dbt_schema_test_postgres_rds >> dbt_data_tests_postgres_rds >> dbt_run_base >> dbt_test_base >> dbt_run_dimensions >> dbt_test_dimensions >> dbt_run_aggregations >> dbt_test_aggregations >> end

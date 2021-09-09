@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: public_eorsow
+    - name: public_eor_sow
       description: "Clean eorsow table on transformation DB"
       columns:
         - name: id

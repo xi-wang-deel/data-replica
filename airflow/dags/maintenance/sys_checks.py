@@ -46,6 +46,7 @@ dag = DAG(
     schedule_interval=None,
     default_args=default_args,
     description='Execute some batch commands to check the sys config.',
+    catchup=False,
 )
 
 

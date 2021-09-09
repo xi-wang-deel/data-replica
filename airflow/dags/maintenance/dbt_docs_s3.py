@@ -72,7 +72,7 @@ default_args = {
     'owner':'Leo',
     'depends_on_past': False,
     'on_failure_callback': slack_alert,
-    'start_date': datetime.datetime(2021,8,29)
+    'start_date': datetime.datetime(2021,8,29),
 }
 
 dag = DAG(
@@ -81,6 +81,7 @@ dag = DAG(
     default_args=default_args,
     tags= ["maintenance", "dbt"],
     description='Create manifest file and move to s3',
+    catchup=False,
 )
 
 export_dbt_docs = PythonOperator(

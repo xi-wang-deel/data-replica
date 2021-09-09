@@ -50,6 +50,7 @@ dag = DAG(
     schedule_interval='@daily',
     tags= ["maintenance", "snowflake"],
     description='Recreate develompent databases in Snowflake',
+    catchup=False,
 )
 
 
