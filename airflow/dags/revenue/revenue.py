@@ -1,18 +1,17 @@
 import datetime
 from airflow import DAG
-from airflow.models import Variable
-from airflow.operators.dummy_operator import DummyOperator
-from airflow.operators.bash import BashOperator
 
-DBT_HOME = Variable.get('dbt_home')
-DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
+from dbt_utils import DbtTaskGenerator
+from slack_utils import slack_alert
+
 
 default_args = {
     'owner':'Piotr',
     'depends_on_past': False,
     'start_date': datetime.datetime(2021, 8, 11),
     "email": ["piotr@letsdeel.com"],
-    "email_on_failure": False
+    "email_on_failure": False,
+    'on_failure_callback': slack_alert,
 }
 
 dag = DAG(
@@ -24,35 +23,9 @@ dag = DAG(
     catchup=False,
 )
 
-start = DummyOperator(task_id="start", dag=dag)
-end = DummyOperator(task_id="end", dag=dag)
-
-dbt_clean = BashOperator(
-    task_id='dbt_clean',
-    bash_command=f'dbt clean {DBT_CONFIG}',
-    dag=dag
+revenue_tasks = DbtTaskGenerator(
+    dag=dag,
+    tag='revenue'
 )
 
-dbt_run_revenue_stream_dimension = BashOperator(
-    task_id='dbt_run_revenue_stream_dimension',
-    bash_command=f'dbt run --models dim_revenue_stream {DBT_CONFIG}',
-    dag=dag
-)
-dbt_run_revenue_streams = BashOperator(
-    task_id='dbt_run_revenue_streams',
-    bash_command=f'dbt run --models tag:revenue {DBT_CONFIG}',
-    dag=dag
-)
-dbt_data_test_revenue_streams = BashOperator(
-    task_id='dbt_data_test_saas_fees',
-    bash_command=f'dbt test --data --models tag:revenue {DBT_CONFIG}',
-    dag=dag
-)
-
-dbt_run_fact_revenues = BashOperator(
-    task_id='dbt_run_revenue_merge',
-    bash_command=f'dbt run --models tag:fact_revenues {DBT_CONFIG}',
-    dag=dag
-)
-
-start >> dbt_clean >> dbt_run_revenue_stream_dimension >> dbt_run_revenue_streams >> dbt_data_test_revenue_streams >> dbt_run_fact_revenues >> end
+revenue_tasks.map_tasks()
