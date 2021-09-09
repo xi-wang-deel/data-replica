@@ -56,11 +56,13 @@ def main():
             stderr.decode("utf-8"), stdout.decode("utf-8")))
 
     # Write manifest to s3
+    bucket_name = Variable.get('s3_bucket')
+    key_folder = Variable.get('s3_dbt_folder')
     for file_name in dbt_files:
         copy_to_s3(
             file_path='/tmp/dbt_target/' + file_name,
-            s3_key='dbt_docs/' + file_name,
-            s3_bucket=Variable.get('s3_bucket')
+            s3_key=key_folder + '/' + file_name,
+            s3_bucket=bucket_name
         )
     return
 
