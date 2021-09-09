@@ -1,7 +1,8 @@
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "revenue"
+    schema = "revenue",
+    tags = ["revenue"]
 )}}
 
 select 1 as revenue_stream_id, 'advanceFee' as revenue_stream, 'Fintech advance' as revenue_category, 1 as active, 1 as migrated, '2000-01-01' as valid_from, '2999-12-31' valid_to union all

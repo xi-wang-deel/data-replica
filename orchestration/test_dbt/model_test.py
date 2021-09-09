@@ -117,6 +117,7 @@ if __name__ == '__main__':
     (stdout, stderr) = dbt_run.communicate()
     
     if dbt_run.returncode != 0:
-        sys.exit('Oops.. dbt failed: \nERROR: {} \nOUTPUT: {} '.format(stderr, stdout))
+        sys.exit('***** Oops.. dbt failed: *****\nERROR:\n{}\nOUTPUT:\n{}'.format(
+            stderr.decode("utf-8"), stdout.decode("utf-8")))
     else:
-        log.info(stdout)
+        log.info(stdout.decode("utf-8"))
