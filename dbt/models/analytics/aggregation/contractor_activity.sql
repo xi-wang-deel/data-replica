@@ -24,8 +24,9 @@ with active_contractor_contracts as (
         {{ ref('dim_date') }} d
         left join {{ ref('public_contracts') }} c 
             on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
-            and (c.completed_at >= d.date or c.completed_at is null)  -- completed_at is actual, completion_date is planned
+            and (c.completed_at >= d.date or c.completed_at is null)  -- finished or still 'in_progress'
             and c.id > 0
+            and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
             and (
                 (c.contract_status in ('in_progress', 'processing_payment', 'waiting_for_client_payment'))
                 or (c.contract_status in ('completed', 'cancelled', 'user_cancelled') 
