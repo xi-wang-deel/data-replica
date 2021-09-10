@@ -18,14 +18,6 @@ dbt_files = [
     'index.html'
 ]
 
-
-def copy_to_s3(file_path, s3_key, s3_bucket):
-    s3 = S3Hook(aws_conn_id='s3_conn')
-    s3.load_file(file_path, s3_key, s3_bucket, True)
-    
-    return
-
-
 def dbt_commands():
     dbt_command = f"""
     #!/usr/bin/env bash
@@ -38,10 +30,7 @@ def dbt_commands():
     return dbt_script_path
 
 
-def main():
-    # Create sh file with dbt commands
-    dbt_script_path = dbt_commands()
-
+def run_shell(dbt_script_path):
     # Run dbt commands to compile the project
     dbt_run = subprocess.Popen(
         ['sh', dbt_script_path], 
@@ -55,17 +44,27 @@ def main():
         raise AirflowException('Oops.. dbt failed:\nERROR:\n{}\nOUTPUT:\n{}'.format(
             stderr.decode("utf-8"), stdout.decode("utf-8")))
 
+    return
+
+
+def main():
+    # Create sh file with dbt commands and run it
+    dbt_script_path = dbt_commands()
+    run_shell(dbt_script_path)
+
     # Write manifest to s3
     bucket_name = Variable.get('s3_bucket')
     key_folder = Variable.get('s3_dbt_folder')
+    s3 = S3Hook(aws_conn_id='s3_conn')
+    
     for file_name in dbt_files:
-        copy_to_s3(
-            file_path='/tmp/dbt_target/' + file_name,
-            s3_key=key_folder + '/' + file_name,
-            s3_bucket=bucket_name
+        s3.load_file(
+            filename='/tmp/dbt_target/' + file_name, 
+            key=key_folder + '/' + file_name, 
+            bucket_name=bucket_name, 
+            replace=True
         )
     return
-
 
 
 default_args = {
@@ -79,9 +78,9 @@ dag = DAG(
     'refresh_dbt_docs',
     schedule_interval='@daily',
     default_args=default_args,
-    tags= ["maintenance", "dbt"],
+    tags=['dbt', 'maintenance'],
     description='Create manifest file and move to s3',
-    catchup=False,
+    catchup=False
 )
 
 export_dbt_docs = PythonOperator(
