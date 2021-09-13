@@ -12,7 +12,8 @@ with eor_invoices as (
     inv.internal_tx_id, 
     coalesce(pi.issued_at, inv.issued_at) as created_at, 
     inv.currency as contract_currency,
-    inv.user_id, 
+    inv.user_id,
+    inv.team_id,
     coalesce(eor.management_comission, 0) as management_comission, 
     inv.rates,
     pi.id as reactivated_invoice_id,
@@ -35,7 +36,7 @@ with eor_invoices as (
         inv.status in ('pending','preprocessing','processing','paid','open')
         and inv.type <> 'EOR_DEPOSIT'
     group by 
-        1, 2, 3, 4, 5, 6, 7, 8, 9
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 ),
 
  eor_2 as (
@@ -44,7 +45,8 @@ with eor_invoices as (
         internal_tx_id as transaction_id, 
         contract_currency, 
         created_at,
-        user_id, 
+        user_id,
+        team_id,
         rates,
         object_construct('invoiceId', id, 'status', status, 'reactivatedInvoiceId', reactivated_invoice_id) as payload,
         management_fee * management_comission + adjustments as contract_amount,
@@ -73,7 +75,8 @@ eor_3 as (
         e.transaction_id, 
         e.contract_currency, 
         e.created_at::date as created_at,
-        e.user_id, 
+        e.user_id,
+        e.team_id,
         e.rates, 
         e.contract_amount,
         iff(e.rates is null, null, e.contract_amount/ e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as amount_usd
@@ -86,7 +89,8 @@ v3 as (
         e.transaction_id, 
         e.contract_currency, 
         e.created_at,
-        e.user_id, 
+        e.user_id,
+        e.team_id,
         e.rates, 
         e.contract_amount, 
         fxt.created_at_fx, 
@@ -106,7 +110,8 @@ select
     transaction_id, 
     contract_currency as currency, 
     created_at,
-    user_id, 
+    user_id,
+    team_id,
     rates, 
     contract_amount, 
     rate,

@@ -5,12 +5,13 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, inv.id invoice_id, inv.paid_at, inv.payment_currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, coalesce(inv.team_id, c.team_id) team_id, inv.id invoice_id, inv.paid_at, inv.payment_currency,
     abs(tr.amount) amount,
     coalesce(inv.rates['rates'][inv.payment_currency],1)::numeric(38,8) fx_rate,
     inv.rates['risks'][inv.payment_currency]::numeric(38,8) fx_risks,
     inv.rates['risk']::numeric(38,8) fx_risk
   from {{ref('public_transactions')}} tr
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
   where inv.created_at >= '1900-01-01' and inv.created_at < '2020-09-09'
     and (inv.exchange_fee IS NULL OR inv.exchange_fee = 0)
@@ -19,11 +20,12 @@ with v1 as (
     and inv.currency <> inv.payment_currency
 ),
 v2 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, inv.id invoice_id, inv.paid_at, inv.payment_currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, coalesce(inv.team_id, c.team_id) team_id, inv.id invoice_id, inv.paid_at, inv.payment_currency,
     abs(tr.amount) amount,
     inv.exchange_fee,
     coalesce(inv.rates['rates'][inv.payment_currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
   where inv.created_at >= '2020-08-17' and inv.created_at <= '9999-01-01'
     and inv.status = 'paid'
@@ -31,10 +33,10 @@ v2 as (
     and inv.exchange_fee > 0
 )
 
-select 16 as revenue_stream_id, transaction_id, invoice_id, created_at, user_id, paid_at, payment_currency as currency, amount, fx_rate, round(amount / fx_rate * ( coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v1' as version
+select 16 as revenue_stream_id, transaction_id, invoice_id, created_at, user_id, team_id, paid_at, payment_currency as currency, amount, fx_rate, round(amount / fx_rate * ( coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v1' as version
 from v1
 union all
-select 16 as revenue_stream_id, transaction_id, invoice_id, created_at, user_id, paid_at, payment_currency as currency, exchange_fee, fx_rate, round(exchange_fee / fx_rate ,2) as amount_usd, 'v2' as version
+select 16 as revenue_stream_id, transaction_id, invoice_id, created_at, user_id, team_id, paid_at, payment_currency as currency, exchange_fee, fx_rate, round(exchange_fee / fx_rate ,2) as amount_usd, 'v2' as version
 from v2
 
 

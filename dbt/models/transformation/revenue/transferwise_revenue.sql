@@ -5,10 +5,11 @@
 ) }}
 
  with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, w.payload,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, w.paid_at, tr.currency, w.revenue, w.payload,
     abs(tr.amount) amount
   from {{ref('public_transactions')}} tr
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   where tr.created_at >= '2019-01-01' and tr.created_at < '2020-06-01'
     and tr.transaction_type = 'pay_out'
     and w.payment_method = 'bank_transfer'
@@ -17,10 +18,11 @@
     and w.status = 'paid'
 ),
 v2 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, w.payload,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, w.paid_at, tr.currency, w.revenue, w.payload,
     abs(tr.amount) amount
   from {{ref('public_transactions')}} tr
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   where tr.created_at >= '2020-06-01' and tr.created_at < '2020-10-01'
     and tr.transaction_type = 'pay_out'
     and w.payment_method = 'bank_transfer'
@@ -30,10 +32,11 @@ v2 as (
 ),
 
 v3 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, w.payload,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, w.paid_at, tr.currency, w.revenue, w.payload,
     abs(tr.amount) amount
   from {{ref('public_transactions')}} tr
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   where tr.created_at >= '2020-10-01' and tr.created_at < '2021-04-28'
     and tr.transaction_type = 'pay_out'
     and w.payment_method = 'bank_transfer'
@@ -42,7 +45,7 @@ v3 as (
     and w.status = 'paid'
 )
 
-select 31 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount,
+select 31 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, currency, amount,
        round(case
                 when currency = 'USD' and ( payload['currency'] = 'GBP' OR payload['currency'] = 'EUR' )
                     THEN coalesce(amount * 0.0065, 0) + floor(coalesce(amount, 0)/ 500) * 1 + 1
@@ -50,7 +53,7 @@ select 31 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amou
             end,2) as amount_usd, 'transferwise' as version
 from v1
 union all
-select 31 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount,
+select 31 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, currency, amount,
        round(case
                 when currency = 'USD'and (payload['currency'] = 'GBP' OR payload['currency'] = 'EUR' )
                     THEN coalesce(amount * 0.0065, 0) + 1.5 + floor(coalesce(amount, 0)/ 500) * 1.5
@@ -58,7 +61,7 @@ select 31 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amou
             end,2) as amount_usd, 'transferwise20200601' as version
 from v2
 union all
-select 31 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount,
+select 31 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, currency, amount,
        round(case
                 when revenue is not null then 0
                 when currency = 'USD'and (payload['currency'] = 'GBP' OR payload['currency'] = 'EUR' )

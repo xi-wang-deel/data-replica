@@ -5,11 +5,13 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, inv.team_id, inv.id invoice_id, inv.paid_at, tr.currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, coalesce(inv.team_id, c.team_id, c2.team_id) team_id, inv.id invoice_id, inv.paid_at, tr.currency,
     inv.deel_fee,
     coalesce(inv.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
   join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
+  left join {{ref('public_contracts')}} c on c.id = inv.contract_id
+  left join {{ref('public_contracts')}} c2 on c2.id = tr.contract_id
   where tr.transaction_type = 'pay_in'
   and inv.root_invoice_id is null
   and inv.payment_method is not null

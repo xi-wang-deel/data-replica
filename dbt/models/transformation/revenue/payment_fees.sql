@@ -5,7 +5,7 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, inv.id invoice_id, inv.paid_at, inv.payment_currency as currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, inv.team_id, inv.id invoice_id, inv.paid_at, inv.payment_currency as currency,
     abs(inv.fee) amount,
     coalesce(inv.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
@@ -17,7 +17,7 @@ with v1 as (
     and inv.payment_method is not null
 )
 
-select 20 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, fx_rate,round(amount / fx_rate ,2) as amount_usd
+select 20 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, team_id, fx_rate,round(amount / fx_rate ,2) as amount_usd
 from v1
 
 

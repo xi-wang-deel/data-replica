@@ -3,6 +3,7 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.dummy_operator import DummyOperator
 from airflow.operators.bash import BashOperator
+from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 from slack_utils import slack_alert
@@ -22,7 +23,7 @@ default_args = {
 
 # TODO should every single EL / ELT pipeline start with elt?
 dag = DAG(
-    'elt_deel_databases',
+    dag_id="elt_deel_databases",
     schedule_interval="0 */1 * * *",
     tags=["deel_platform"],
     default_args=default_args,
@@ -114,4 +115,13 @@ dbt_test_aggregations = BashOperator(
     dag=dag
 )
 
-start >> dbt_clean >> stage_rds >> rds_sensor >> dbt_run_postgres_rds >> dbt_run_stitch_rds >> dbt_schema_test_postgres_rds >> dbt_data_tests_postgres_rds >> dbt_run_base >> dbt_test_base >> dbt_run_dimensions >> dbt_test_dimensions >> dbt_run_aggregations >> dbt_test_aggregations >> end
+trigger = TriggerDagRunOperator(
+    task_id="trigger_revenue_dag",
+    trigger_dag_id="revenue",
+    reset_dag_run=True,
+    wait_for_completion=True,
+    poke_interval=60,
+    dag=dag
+)
+
+start >> dbt_clean >> stage_rds >> rds_sensor >> dbt_run_postgres_rds >> dbt_run_stitch_rds >> dbt_schema_test_postgres_rds >> dbt_data_tests_postgres_rds >> dbt_run_base >> dbt_test_base >> dbt_run_dimensions >> dbt_test_dimensions >> dbt_run_aggregations >> dbt_test_aggregations >> trigger >> end

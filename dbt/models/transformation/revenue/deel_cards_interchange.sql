@@ -18,7 +18,7 @@ with v1 as (
   from 
     {{ ref('payments_credit_card') }} c
     left join {{ ref('cards_cards') }} cr 
-        on cr.id = c.id
+        on cr.external_id = c.card
     where c.status = 'SUCCESS'
     --GROUP BY 1, 2,3
 ),

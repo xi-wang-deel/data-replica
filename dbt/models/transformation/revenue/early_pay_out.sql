@@ -5,7 +5,7 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, inv.id invoice_id, inv.paid_at, tr.currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, inv.team_id, inv.id invoice_id, inv.paid_at, tr.currency,
     abs(tr.amount)::numeric(38,8) amount,
     coalesce(inv.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate,
     inv.rates['risks'][tr.currency]::numeric(38,8) fx_risks,
@@ -16,7 +16,7 @@ with v1 as (
     and tr.transaction_type = 'pay_out'
 )
 
-select 8 as revenue_stream_id, transaction_id, invoice_id, created_at, paid_at, amount, currency, user_id, fx_rate, fx_risks, fx_risk,
+select 8 as revenue_stream_id, transaction_id, invoice_id, created_at, paid_at, amount, currency, user_id, team_id, fx_rate, fx_risks, fx_risk,
        round(amount / fx_rate  * ( 1 + coalesce(fx_risks, fx_risk, 0)),2)  as amount_usd
 from v1
 

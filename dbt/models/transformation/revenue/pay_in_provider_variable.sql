@@ -5,7 +5,7 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, inv.id invoice_id, inv.paid_at, inv.payment_currency as currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, inv.team_id, inv.id invoice_id, inv.paid_at, inv.payment_currency as currency,
     abs(tr.amount) amount,
     coalesce(inv.rates['rates'][inv.payment_currency],1)::numeric(38,8) fx_rate,
     inv.payment_method_fees['variable']::numeric(38,8) providerVariable
@@ -16,7 +16,7 @@ with v1 as (
     and inv.payment_method_fees is not null
 )
 
-select 19 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, fx_rate,round(providerVariable / fx_rate ,2) as amount_usd
+select 19 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, team_id, fx_rate,round(providerVariable / fx_rate ,2) as amount_usd
 from v1
 where providerVariable IS NOT NULL
 
