@@ -16,8 +16,12 @@ select
     effective_date, 
     client_signed_at,
     contractor_signed_at,
-    completed_at, 
-    currency, 
+    case 
+        when status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') then null
+        else coalesce(completed_at, completion_date) 
+    end as completed_at,
+    completion_date,
+    currency,
     status as contract_status
 from {{ source('postgres_rds_public', 'contract') }}
 where deleted_at is null

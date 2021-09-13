@@ -38,7 +38,9 @@ models:
         - name: contractor_signed_at
           description: Date contractor signed contract
         - name: completed_at
-          description: Completion date of the contract
+          description: Completion date of the contract. Clean cases where active contracts have a past completion date.
+        - name: completion_date
+          description: Planned completion date of the contract
         - name: currency
           description: Currency to use on this contract
         - name: contract_status
