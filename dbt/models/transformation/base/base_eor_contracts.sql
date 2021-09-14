@@ -56,6 +56,7 @@ select
     es.employee_personal_id,
     es.employment_type,
     es.employee_qualification,
+    c.currency as currency,
     ec.first_month_employer_cost, 
     ec.first_month_salary, 
     es.employer_cost,
@@ -87,7 +88,7 @@ select
     hp.home_page_url as health_provider_url,
     ed.created_at as deposit_created_at,
     ed.due as deposit_due_at,
-    eda.created_at as deposit_accrual_created_at,
+    eda.created_at as deposit_accrual_created_at,  -- accruals are however only tracked as deposits when complete, need to derive from hourly_report
     eda.total_months as accrual_total_months,
     eda.months_left as accrual_months_left,
     eda.status as accrual_status,

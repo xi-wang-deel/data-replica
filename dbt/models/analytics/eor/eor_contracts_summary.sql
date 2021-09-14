@@ -9,7 +9,26 @@ with deel_eor_countries as (
     select distinct country
     from {{ ref('public_eors') }}
     where is_deel = 'true'
+),
+
+eor_contract_accruing_deposits as (
+    select
+        ec.id as eor_contract_id,
+        i.currency,  -- same as ec.currency below
+        i.payment_currency,
+        sum(hr.total) as total_deposit_paid,
+        sum(hr.total / coalesce(i.rates['rates'][i.currency],1)::numeric(38,8)) as total_deposit_paid_usd
+    from 
+        {{ ref('base_eor_contracts') }} ec
+        join {{ ref('public_hourly_report') }} hr
+            on hr.contract_id = ec.contract_id
+            and hr.status = 'paid'
+            and hr.type = 'deposit'
+        join {{ ref('public_invoices') }} i
+            on i.id = hr.invoice_id
+    group by 1,2,3
 )
+
 select
     ec.id, 
     ec.contract_id, 
@@ -51,6 +70,7 @@ select
     ec.employee_personal_id,
     ec.employment_type,
     ec.employee_qualification,
+    ec.currency,
     ec.first_month_employer_cost, 
     ec.first_month_salary, 
     ec.employer_cost,
@@ -91,6 +111,8 @@ select
     ec.health_provider_url,
     ec.deposit_created_at,
     ec.deposit_due_at,
+    ecad.total_deposit_paid,
+    ecad.total_deposit_paid_usd,
     ec.deposit_accrual_created_at,
     ec.accrual_total_months,
     ec.accrual_months_left,
@@ -116,3 +138,5 @@ from
         on con.id = c.contractor_id
     left join deel_eor_countries deorc
         on deorc.country = ec.employment_country
+    left join eor_contract_accruing_deposits ecad
+        on ecad.eor_contract_id = ec.id
