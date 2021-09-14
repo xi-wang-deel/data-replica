@@ -13,6 +13,7 @@ WITH channels_per_user AS(
 unioned AS(
     SELECT
         HEAP_USER_ID,
+        COUNTRY_FIRST_TOUCH,
         TIME_FIRST_TOUCH,
         CHANNEL_FIRST_TOUCH,
         CAMPAIGN_FIRST_TOUCH,
@@ -21,33 +22,21 @@ unioned AS(
     UNION ALL
     SELECT
         HEAP_USER_ID,
+        COUNTRY_LAST_TOUCH,
         TIME_LAST_TOUCH,
         CHANNEL_LAST_TOUCH,
         CAMPAIGN_LAST_TOUCH,
         AD_LAST_TOUCH
-    FROM CHANNELS_PER_USER),
+    FROM CHANNELS_PER_USER)
 
-cleaned AS(
+
     SELECT
         HEAP_USER_ID,
+        COUNTRY_FIRST_TOUCH as country,
         TIME_FIRST_TOUCH as period,
         CHANNEL_FIRST_TOUCH as channel,
         CAMPAIGN_FIRST_TOUCH as campaign,
         AD_FIRST_TOUCH as ad,
         0.5 as weight
-    FROM unioned),
+    FROM unioned
 
-final AS(
-    SELECT
-    DATE_TRUNC('day',period) as period,
-    channel,
-    campaign,
-    sum(weight) as occurences,
-    'attribution_uniques' as category
-    FROM cleaned
-    GROUP BY 1,2,3
-    ORDER BY 1 DESC
-)
-
-SELECT *
-FROM final

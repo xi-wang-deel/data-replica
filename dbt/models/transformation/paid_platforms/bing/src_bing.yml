@@ -6,6 +6,7 @@ sources:
     tables:
       - name: campaign_history
       - name: campaign_performance_daily_report
+      - name: user_location_performance_daily_report
 
     freshness:
       warn_after: {count: 24, period: hour}

@@ -37,6 +37,8 @@ SELECT
         when WORK_EMAIL is not null then 1
         else 0
     end as is_heap_joined,
+    country_first_touch,
+    country_last_touch,
     --TIME_OF_SUBMISSION,
     --CHANNEL_FIRST_TOUCH,
     case

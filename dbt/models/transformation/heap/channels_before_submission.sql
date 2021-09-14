@@ -31,6 +31,7 @@ joined AS(
     work_email,
     time_of_submission,
     HEAP_SESSION_TIME,
+    country,
     CHANNEL,
     UTM_CAMPAIGN,
     UTM_CONTENT
@@ -65,6 +66,7 @@ other_cleaned AS(
         WORK_EMAIL,
         TIME_OF_SUBMISSION,
         HEAP_SESSION_TIME,
+        country,
         CHANNEL,
         UTM_CAMPAIGN,
         UTM_CONTENT,
@@ -82,6 +84,8 @@ other_cleaned AS(
 attribution_added AS(
     SELECT
         *,
+        FIRST_VALUE(country RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS country_first_touch,
+        LAST_VALUE(country RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS country_last_touch,
         FIRST_VALUE(channel RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS channel_first_touch,
         LAST_VALUE(channel RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS channel_last_touch,
         FIRST_VALUE(UTM_CAMPAIGN RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS campaign_first_touch,
@@ -94,6 +98,8 @@ final AS(
     SELECT DISTINCT
         WORK_EMAIL,
         TIME_OF_SUBMISSION,
+        country_first_touch,
+        country_last_touch,
         channel_first_touch,
         channel_last_touch,
         campaign_first_touch,

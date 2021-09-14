@@ -49,8 +49,16 @@ models:
           description: Timestamp of last touch
         - name: channel_first_touch
           description: Channel of first touch
+          tests:
+            - not_null
         - name: channel_last_touch
           description: Channel of last touch
+          tests:
+            - not_null
+        - name: country_first_touch
+          description: Country of first touch
+        - name: country_last_touch
+          description: Country of last touch
         - name: campaign_first_touch
           description: Campaign of first touch (specified in UTM)
         - name: campaign_last_touch
@@ -88,8 +96,16 @@ models:
           description: Timestamp of demo form submission
         - name: channel_first_touch
           description: Channel of first touch
+          tests:
+            - not_null
         - name: channel_last_touch
           description: Channel of last touch
+          tests:
+            - not_null
+        - name: country_first_touch
+          description: Country of first touch
+        - name: country_last_touch
+          description: Country of last touch
         - name: campaign_first_touch
           description: Campaign of first touch (specified in UTM)
         - name: campaign_last_touch
@@ -102,6 +118,10 @@ models:
     - name: attribution_uniques
       description: "Attribution of all unique visitors to date"
       columns:
+        - name: heap_user_id
+          description: ID of heap user
+          tests:
+            - not_null
         - name: period
           description: Day of the occurence
           tests:
@@ -110,11 +130,6 @@ models:
           description: Channel dimension for occurences
           tests:
             - not_null
-        - name: category
-          description: Category of occurence
-          tests:
-            - accepted_values:
-                values: ['attribution_uniques']
 
 
 

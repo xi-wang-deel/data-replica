@@ -22,3 +22,6 @@ models:
             - not_null
             - accepted_values:
                 values: ['facebook_paid_ads']
+
+    - name: stg_facebook_campaign_day_country_aggr
+      description: "POC"

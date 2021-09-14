@@ -23,6 +23,36 @@ models:
             - accepted_values:
                 values: ['linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads']
 
+    - name: paid_performance_with_countries
+      description: "Final table with the performance of paid campaigns, ad platform and session data joined"
+      columns:
+        - name: day
+          description: Day of the performance metrics aggregated
+          tests:
+            - not_null
+        - name: campaign
+          description: Name of campaign specified in campaign platform
+          tests:
+            - not_null
+        - name: campaign_type
+          description: Type of the campaign
+          tests:
+            - not_null
+        - name: campaign_group
+          description: Group of the campaign
+          tests:
+            - not_null
+        - name: campaign_region
+          description: Region of the campaign
+          tests:
+            - not_null
+        - name: channel
+          description: Platform the metrics are from
+          tests:
+            - not_null
+            - accepted_values:
+                values: ['linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads']
+
     - name: multi_channel_ovierview_dashboard
       description: "Channels of all leads with other category split accordingly between the rest"
       columns:

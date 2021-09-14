@@ -19,6 +19,10 @@ models:
     - name: attribution_demo_booked
       description: "Attribution of all Leads with demo booked"
       columns:
+        - name: sf_email
+          description: Email of lead
+          tests:
+            - not_null
         - name: period
           description: Day of the occurence
           tests:
@@ -27,15 +31,14 @@ models:
           description: Channel dimension for occurences
           tests:
             - not_null
-        - name: category
-          description: Category of occurence
-          tests:
-            - accepted_values:
-                values: ['attribution_demo_booked']
 
     - name: attribution_demo_completed
       description: "Attribution of all Leads with completed demos"
       columns:
+        - name: sf_email
+          description: Email of lead
+          tests:
+            - not_null
         - name: period
           description: Day of the occurence
           tests:
@@ -44,15 +47,14 @@ models:
           description: Channel dimension for occurences
           tests:
             - not_null
-        - name: category
-          description: Category of occurence
-          tests:
-            - accepted_values:
-                values: ['attribution_demo_completed']
 
     - name: attribution_sqo
       description: "Attribution of all Leads converted to SQO"
       columns:
+        - name: sf_email
+          description: Email of lead
+          tests:
+            - not_null
         - name: period
           description: Day of the occurence
           tests:
@@ -61,15 +63,14 @@ models:
           description: Channel dimension for occurences
           tests:
             - not_null
-        - name: category
-          description: Category of occurence
-          tests:
-            - accepted_values:
-                values: ['attribution_sqo']
 
     - name: attribution_closed
       description: "Attribution of all Leads with demo closed won"
       columns:
+        - name: sf_email
+          description: Email of lead
+          tests:
+            - not_null
         - name: period
           description: Day of the occurence
           tests:
@@ -78,11 +79,6 @@ models:
           description: Channel dimension for occurences
           tests:
             - not_null
-        - name: category
-          description: Category of occurence
-          tests:
-            - accepted_values:
-                values: ['attribution_closed_won']
 
     - name: attribution_whole_funnel
       description: "attribution for each step of GTM funnel unioned"
@@ -113,7 +109,18 @@ models:
           tests:
             - not_null
 
-    - name: paid_performance.sql
-      description: "something"
+    - name: attribution_whole_funnel_countries
+      description: "attribution for each step of the GTM funnel pivoted, with countries"
+      columns:
+        - name: period
+          description: Day of the occurences
+          tests:
+            - not_null
+        - name: country
+          description: Country for occurences
+        - name: channel
+          description: Channel dimension for occurences
+          tests:
+            - not_null
 
 

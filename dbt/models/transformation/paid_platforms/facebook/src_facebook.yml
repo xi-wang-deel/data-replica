@@ -6,6 +6,7 @@ sources:
     tables:
       - name: adset_insights
       - name: adset_insights_actions
+      - name: adset_country_insights
 
     freshness:
       warn_after: {count: 24, period: hour}
