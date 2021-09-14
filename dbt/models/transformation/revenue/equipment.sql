@@ -5,7 +5,7 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at, inv.user_id, inv.id invoice_id, inv.paid_at, inv.payment_currency as currency,
+  select tr.id transaction_id, tr.created_at, inv.user_id, inv.team_id, inv.id invoice_id, inv.paid_at, inv.payment_currency as currency,
     abs(inv.amount)::integer amount
   from {{ref('public_transactions')}} tr
   join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
@@ -15,7 +15,7 @@ with v1 as (
     and inv.contract_id = -214
 )
 
-select 11 as revenue_stream_id, transaction_id, invoice_id, created_at, paid_at, user_id, currency, amount, amount as amount_usd
+select 11 as revenue_stream_id, transaction_id, invoice_id, created_at, paid_at, user_id, team_id, currency, amount, amount as amount_usd
 from v1
 
 

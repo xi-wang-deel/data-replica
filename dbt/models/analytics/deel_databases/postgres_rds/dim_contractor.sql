@@ -5,6 +5,9 @@
     tags = ["postgres_rds_dimensions"]
 )}}
 
-select id, email, name, country
-from {{ source('postgres_rds_public', 'profile') }}
+select id,
+       email,
+       name,
+       country
+from {{ref('public_profiles')}}
 where profile_type = 'contractor'

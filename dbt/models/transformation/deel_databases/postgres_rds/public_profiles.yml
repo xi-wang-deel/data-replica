@@ -1,0 +1,20 @@
+version: 2
+
+models:
+    - name: public_profiles
+      description: "Clean users table on transformation DB"
+      columns:
+        - name: id
+          description: 'Technical ID'
+        - name: created_at
+          description: 'Created timestamp'
+        - name: updated_at
+          description: 'Updated timestamp'
+        - name: email
+          description: 'email'
+        - name: name
+          description: '?'
+        - name: profile_type
+          description: 'Client / contractor'
+        - name: country
+          description: 'Client / contractor country'

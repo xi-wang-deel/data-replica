@@ -1,0 +1,14 @@
+version: 2
+
+models:
+    - name: public_team_profiles
+      description: "Link between profiles and teams table"
+      columns:
+        - name: role
+          description: '?'
+        - name: profile_id
+          description: Link to profiles table
+        - name: team_id
+          description: Link to teams table
+        - name: approver
+          description: '?'

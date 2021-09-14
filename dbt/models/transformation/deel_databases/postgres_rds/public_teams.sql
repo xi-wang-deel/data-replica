@@ -4,5 +4,10 @@
     tags = ["postgres_rds"]
 )}}
 
-select id, name, ISDEELSHIELD
+select id,
+       name,
+       ownerid as owner_id,
+       country as country_code,
+       organizationid as organization_id,
+       ISDEELSHIELD as is_deel_shield
 from {{ source('postgres_rds_public', 'teams') }}

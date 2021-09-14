@@ -5,14 +5,15 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, a.approved_at AS paid_at, tr.currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, a.approved_at AS paid_at, tr.currency,
     abs(a.discount_amount) amount
   from {{ref('public_transactions')}} tr
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   join {{ref('public_advances')}} a on a.id = tr.advance_id
     where tr.contract_id = -210
     and tr.transaction_type = 'pay_in'
 )
-select 1 as revenue_stream_id, transaction_id, created_at, user_id, paid_at, currency, amount, amount as amount_usd
+select 1 as revenue_stream_id, transaction_id, created_at, user_id, team_id, paid_at, currency, amount, amount as amount_usd
 from v1
 
 

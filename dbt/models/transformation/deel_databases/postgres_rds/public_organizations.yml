@@ -1,0 +1,20 @@
+version: 2
+
+models:
+    - name: public_organizations
+      description: "List of all organizations"
+      columns:
+        - name: id
+          description: 'Technical organization ID'
+        - name: created_at
+          description: 'Created timestamp'
+        - name: updated_at
+          description: 'Last update timesatmp'
+        - name: name
+          description: 'Company name'
+        - name: legal_company_name
+          description: 'Extraqcted legal company name'
+        - name: domain
+          description: 'Extracted domain'
+        - name: type
+          description: 'Individual or a company'

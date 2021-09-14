@@ -202,11 +202,12 @@ fees_params3 as (
                     ) as t(transaction_currency, withdrawal_currency, flat_fee, fee)),
 
  v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, tf.fee::numeric(38,8) as fee, tf.flat_fee::numeric(38,8) as flat_fee, w.payload, tf.transaction_currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, w.paid_at, tr.currency, w.revenue, tf.fee::numeric(38,8) as fee, tf.flat_fee::numeric(38,8) as flat_fee, w.payload, tf.transaction_currency,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   left join fees_params1 tf on w.payload['currency'] = tf.withdrawal_currency and tr.currency = tf.transaction_currency
   where tr.created_at >= '2019-01-01' and tr.created_at < '2020-06-01'
     and tr.transaction_type = 'pay_out'
@@ -215,10 +216,11 @@ fees_params3 as (
     and w.status = 'paid'
 ),
 v1b as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, w.payload,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, w.paid_at, tr.currency, w.revenue, w.payload,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
   where tr.created_at >= '2019-01-01' and tr.created_at < '2020-06-01'
     and tr.transaction_type = 'pay_out'
@@ -226,10 +228,11 @@ v1b as (
     and w.status = 'paid'
 ),
 v2 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, tf.fee::numeric(38,8) as fee, tf.flat_fee::numeric(38,8) as flat_fee, w.payload, tf.transaction_currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, w.paid_at, tr.currency, w.revenue, tf.fee::numeric(38,8) as fee, tf.flat_fee::numeric(38,8) as flat_fee, w.payload, tf.transaction_currency,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
   left join fees_params2 tf on w.payload['currency'] = tf.withdrawal_currency and tr.currency = tf.transaction_currency
   where tr.created_at >= '2020-06-01' and tr.created_at < '2020-10-01'
@@ -239,10 +242,11 @@ v2 as (
     and w.status = 'paid'
 ),
 v2b as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, w.payload,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, w.paid_at, tr.currency, w.revenue, w.payload,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
   where tr.created_at >= '2020-06-01' and tr.created_at < '2020-10-01'
     and tr.transaction_type = 'pay_out'
@@ -250,10 +254,11 @@ v2b as (
     and w.status = 'paid'
 ),
 v3 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, tf.fee::numeric(38,8) as fee, tf.flat_fee::numeric(38,8) as flat_fee, w.payload, tf.transaction_currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, w.paid_at, tr.currency, w.revenue, tf.fee::numeric(38,8) as fee, tf.flat_fee::numeric(38,8) as flat_fee, w.payload, tf.transaction_currency,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
   left join fees_params3 tf on w.payload['currency'] = tf.withdrawal_currency and tr.currency = tf.transaction_currency
   where tr.created_at >= '2020-10-01' and tr.created_at < '2021-04-28'
@@ -263,10 +268,11 @@ v3 as (
     and w.status = 'paid'
 ),
 v3b as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, w.payload,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, w.paid_at, tr.currency, w.revenue, w.payload,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
   left join fees_params3 tf on w.payload['currency'] = tf.withdrawal_currency and tr.currency = tf.transaction_currency
   where tr.created_at >= '2020-10-01' and tr.created_at < '2021-04-28'
@@ -275,7 +281,7 @@ v3b as (
     and w.status = 'paid'
 )
 
-select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, currency, amount, fx_rate,
        round(case
                 when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
                 when transaction_currency IS NOT NULL THEN (flat_fee + coalesce(abs(amount) * fee, 0)) / fx_rate
@@ -283,28 +289,28 @@ select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amou
             end,2) as amount_usd, 'transferwise_bank_transfer' as version
 from v1
 union all
-select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, currency, amount, fx_rate,
        round(case when currency = 'USD' and payload['currency'] = 'USD'  and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
             else  0
             end,2) as amount_usd, 'transferwise_tr' as version
 from v1b
 
 union all
-select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, currency, amount, fx_rate,
        round(case when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
             when transaction_currency IS NOT NULL THEN (flat_fee + coalesce(abs(amount) * fee, 0)) / fx_rate
             else  0
             end,2) as amount_usd, 'transferwise20200601_bank_transfer' as version
 from v2
 union all
-select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, currency, amount, fx_rate,
        round(case when currency = 'USD' and payload['currency'] = 'USD'  and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
             else  0
             end,2) as amount_usd, 'transferwise20200601_tr' as version
 from v2b
 
 union all
-select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, currency, amount, fx_rate,
        round(case
             when revenue is not null then revenue
             when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)
@@ -313,7 +319,7 @@ select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amou
             end,2) as amount_usd, 'transferwise20201001_bank_transfer' as version
 from v3
 union all
-select 30 as revenue_stream_id, transaction_id, user_id, paid_at, currency, amount, fx_rate,
+select 30 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, currency, amount, fx_rate,
        round(case
             when revenue is not null then revenue
             when currency = 'USD' and payload['currency'] = 'USD' and payload['type'] = 'swift_code' THEN (4.6 / fx_rate)

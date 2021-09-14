@@ -5,17 +5,18 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, r.created_at AS paid_at, tr.currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, r.created_at AS paid_at, tr.currency,
     abs(tr.amount)::float amount,
     coalesce(r.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
+  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   join {{ref('public_repayments')}} r on r.id = tr.repayment_id
   join {{ref('public_advances')}} a on a.id = r.advance_id
     where tr.contract_id = -206
     and tr.transaction_type = 'pay_out'
 )
 -- TODO move 0.006 do a separate table with historical values
-select 12 as revenue_stream_id, transaction_id, created_at, amount, currency, user_id, paid_at, round((amount/fx_rate) * 0.006,2) as amount_usd
+select 12 as revenue_stream_id, transaction_id, created_at, amount, currency, user_id, team_id, paid_at, round((amount/fx_rate) * 0.006,2) as amount_usd
 from v1
 
 
