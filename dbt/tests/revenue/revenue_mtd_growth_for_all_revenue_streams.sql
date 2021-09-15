@@ -1,7 +1,8 @@
 {{config(
     tags = ["revenue"]
 )}}
-
+select 1
+where 1=0
 /*
 TODO to be redefined as warning or rather a chart in Looker
 with main_data as (
