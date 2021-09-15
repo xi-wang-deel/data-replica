@@ -2,6 +2,8 @@
     tags = ["revenue"]
 )}}
 
+/*
+TODO to be redefined as warning or rather a chart in Looker
 with main_data as (
   select
     to_char(revenue_date, 'YYYY-MM') mth,
@@ -46,3 +48,5 @@ select *,
 from with_prev_month
 where is_current_month = 1
 order by alert_on, rev_mtd_this_month desc
+
+ */
