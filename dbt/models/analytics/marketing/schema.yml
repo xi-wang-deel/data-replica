@@ -70,3 +70,18 @@ models:
 
     - name: fact_inbound_leads_attribution
       description: "Inbound leads enriched with Heap channel data and split to have row for first touch and row for last touch"
+
+    - name: gtm_funnel_action_date
+      description: "All steps of the funnel with corresponding action dates so in specific day how many demos were booked, how many demos were converted etc"
+      columns:
+        - name: date
+          description: day of the actions
+          tests:
+          - not_null
+        - name: sf_country
+        - name: sf_no_of_contractors
+        - name: channel
+          tests:
+            - not_null
+        - name: campaign
+        - name: ad
