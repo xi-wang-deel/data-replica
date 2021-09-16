@@ -44,6 +44,8 @@ with active_eor_contracts as (
         d.date <= current_date()
         and c.contract_type = 'eor'
         and c.id > 0
+        and cli.profile_type is not null
+        and con.profile_type is not null
 )
 
 select * from active_eor_contracts
