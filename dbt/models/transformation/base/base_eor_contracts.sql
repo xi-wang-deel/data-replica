@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     schema = "base",
-    tags = ["base"]
+    tags = ["eor"]
 ) }}
 
 with pivoted_onboarding_steps as (
@@ -15,6 +15,18 @@ with pivoted_onboarding_steps as (
         max(case when name = 'sign_up' then status end) as sign_up
     from {{ ref('public_eor_onboarding_steps') }}
     group by 1
+),
+
+grouped_deposits as (
+    select
+        eor_contract_id,
+        min(created_at) as first_deposit_created_at,
+        min(due) as first_deposit_due_at,
+        max(updated_at) as updated_at,
+        count(*) as count_deposits
+    from {{ ref('public_eor_deposits') }}
+    group by 1
+
 )
 
 select
@@ -26,7 +38,6 @@ select
     eor.profile_id as eor_profile_id,
     eor.team_id as eor_team_id,
     eor.eor_taxdata_id,
-    ed.invoice_id as deposit_invoice_id,
     edr.hourly_report_id as refund_hourly_report_id,
     greatest(ec.updated_at, es.updated_at, hp.updated_at, ed.updated_at, eda.updated_at, edr.updated_at) as updated_at,
     ec.created_at as created_at, 
@@ -86,8 +97,9 @@ select
     hp.created_at as health_provider_created_at,
     hp.name as health_provider,
     hp.home_page_url as health_provider_url,
-    ed.created_at as deposit_created_at,
-    ed.due as deposit_due_at,
+    ed.first_deposit_created_at ,
+    ed.first_deposit_due_at,
+    ed.count_deposits,
     eda.created_at as deposit_accrual_created_at,  -- accruals are however only tracked as deposits when complete, need to derive from hourly_report
     eda.total_months as accrual_total_months,
     eda.months_left as accrual_months_left,
@@ -107,13 +119,14 @@ from
     {{ ref('public_eor_contracts') }} ec
     left join {{ ref('public_eor_sow') }} es
         on es.eor_contract_id = ec.id
+        and es.status = 'active'
     left join {{ ref('public_contracts') }} c
         on c.id = ec.contract_id and c.contract_type = 'eor'
     left join {{ ref('public_eors') }} eor
         on eor.id = ec.eor_id
     left join {{ ref('public_health_providers') }} hp
         on hp.id = eor.health_provider_id
-    left join {{ ref('public_eor_deposits') }} ed
+    left join grouped_deposits ed
         on ed.eor_contract_id = ec.id
     left join {{ ref('public_eor_deposit_accruals') }} eda
         on eda.eor_contract_id = ec.id
