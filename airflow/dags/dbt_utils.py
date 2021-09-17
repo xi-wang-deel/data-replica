@@ -41,6 +41,11 @@ class DbtTaskGenerator(TaskMixin):
 
     parent_ui_color = '#DBE0E6'
     child_ui_color = '#D7EAFF'
+    wanted_objects = set(['model', 'snapshot'])
+    dbt_commands = {
+        'model': 'run -m',
+        'snapshot': 'snapshot -s',
+    }
 
     def __init__(
         self, 
@@ -62,16 +67,15 @@ class DbtTaskGenerator(TaskMixin):
         if downstream: dependencies = set()
 
         for node in self.nodes:
-            # Set dependency to run tests on a model after model runs finishes
-            schema_test = node.replace('model', 'schema_test')
-            data_test = node.replace('model', 'data_test')
-            self.dbt_tasks[node] >> self.dbt_tasks[schema_test] >> self.dbt_tasks[data_test]
+            # Set dependency to run tests
+            test = node.replace(self.obj_type, 'test')
+            self.dbt_tasks[node] >> self.dbt_tasks[test]
             
             # Set all model -> model dependencies
             upstream_nodes = self.data['nodes'][node]['depends_on']['nodes']
 
             for upstream_node in upstream_nodes:
-                if upstream_node.split('.')[0] == 'model' and upstream_node in self.nodes:
+                if upstream_node.split('.')[0] in self.wanted_objects and upstream_node in self.nodes:
                     self.dbt_tasks[upstream_node] >> self.dbt_tasks[node]
 
                     if downstream: dependencies.add(upstream_node)
@@ -89,16 +93,15 @@ class DbtTaskGenerator(TaskMixin):
         return
 
 
-    def _make_dbt_task(self, node: str, group: TaskGroup, dbt_action: str, flag: str='') -> BashOperator:
-        """Returns an Airflow operator either run and test an individual model"""
-        model = node.split('.')[-1]
-        flag_name = flag.replace('--','_')
-        if dbt_action != 'run': node = node.replace('model', dbt_action + flag_name)
+    def _make_dbt_task(self, node: str, dbt_cmd: str) -> BashOperator:
+        """Returns an Airflow operator either run and test an individual object"""
+        obj_name = node.split('.')[-1]
+        if 'test' in dbt_cmd: node = node.replace(self.obj_type, 'test')
 
         return BashOperator(
             task_id=node.replace('.snowflake',''),
-            task_group=group,
-            bash_command=f'dbt {dbt_action} {flag} --models {model} {DBT_CONFIG}',
+            task_group=self.child_group,
+            bash_command=f'dbt {dbt_cmd} {obj_name} {DBT_CONFIG}',
             dag=self.dag,
         )
 
@@ -113,24 +116,24 @@ class DbtTaskGenerator(TaskMixin):
         ) as self.parent_group:
             
             for node in self.nodes:
-                child_group = TaskGroup(
+                self.child_group = TaskGroup(
                     group_id=node.replace('.snowflake',''), 
                     dag=self.dag, 
                     ui_color=self.child_ui_color
                 )
 
-                schema_test = node.replace('model', 'schema_test')
-                data_test = node.replace('model', 'data_test')
+                self.obj_type = node.split('.')[0] # wanted_objects
+                cmd = self.dbt_commands.get(self.obj_type)
+                test = node.replace(self.obj_type, 'test')
 
-                dbt_tasks[node] = self._make_dbt_task(node, child_group, 'run')
-                dbt_tasks[schema_test] = self._make_dbt_task(node, child_group, 'test')
-                dbt_tasks[data_test] = self._make_dbt_task(node, child_group, 'test', '--data')
+                dbt_tasks[node] = self._make_dbt_task(node, cmd)
+                dbt_tasks[test] = self._make_dbt_task(node, 'test -m')
 
         return dbt_tasks
 
 
-    def _filter_nodes(self) -> list:
-        """Filter wanted dbt models"""
-        return [node for node in self.data['nodes'].keys() 
-                if node.split(".")[0] == 'model'
-                    and (not self.tag or self.tag in self.data['nodes'][node]['tags'])]
+    def _filter_nodes(self) -> set:
+        """Filter wanted dbt objects"""
+        return set(node for node in self.data['nodes'].keys() 
+                if node.split(".")[0] in self.wanted_objects
+                    and (not self.tag or self.tag in self.data['nodes'][node]['tags']))
