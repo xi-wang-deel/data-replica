@@ -5,11 +5,10 @@
 ) }}
 
 with v1 as (
-    select tr.id transaction_id, tr.created_at, w.paid_at, abs(tr.amount) amount, tr.currency, tr.user_id, c.team_id,
+    select tr.id transaction_id, tr.created_at, w.paid_at, abs(tr.amount) amount, tr.currency, tr.user_id,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_wrate,
     p.fees['providerFixed']::numeric(38,8) providerFixed
   from {{ref('public_transactions')}} tr
-  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
   join {{ref('payments_payment')}} p on p.client_ref = CAST(tr.id AS TEXT)
   where tr.transaction_type = 'pay_out'
@@ -17,7 +16,7 @@ with v1 as (
     and w.paid_at is not null
 )
 
-select 25 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, team_id, fx_wrate,round(providerFixed / fx_wrate ,2) as amount_usd
+select 25 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, fx_wrate,round(providerFixed / fx_wrate ,2) as amount_usd
 from v1
 where providerFixed IS NOT NULL
 
