@@ -5,11 +5,10 @@
 ) }}
 
 with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, c.team_id, w.paid_at, tr.currency,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
   from {{ref('public_transactions')}} tr
-  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
   join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
     where w.status = 'paid'
     and tr.created_at >= '2000-01-01' and tr.created_at <= '2021-04-20'
@@ -17,7 +16,7 @@ with v1 as (
     and w.payment_method::varchar = 'coinbase'
 )
 
-select 15 as revenue_stream_id, transaction_id, created_at, amount, currency, user_id, team_id, paid_at, fx_rate, round(round(amount / fx_rate ,1) *0.02,2) as amount_usd
+select 15 as revenue_stream_id, transaction_id, created_at, amount, currency, user_id, paid_at, fx_rate, round(round(amount / fx_rate ,1) *0.02,2) as amount_usd
 from v1
 
 

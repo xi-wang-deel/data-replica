@@ -51,13 +51,12 @@ conversion3 as (
                     ) as t(sourceCurrency, targetCurrency, fee, flatFee)),
 
  v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, con.team_id, w.paid_at, tr.currency, w.revenue, c.fee::numeric(38,8) fee, c.flatFee::numeric(38,8) flatFee,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, c.fee::numeric(38,8) fee, c.flatFee::numeric(38,8) flatFee,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate,
     w.rates['risks'][tr.currency]::numeric(38,8) fx_risks,
     w.rates['risk']::numeric(38,8) fx_risk
   from {{ref('public_transactions')}} tr
-  left join {{ref('public_contracts')}} con on con.id = tr.contract_id
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
   left join conversion1 c on w.payload['currency'] = c.targetCurrency and tr.currency = c.sourceCurrency
   where tr.created_at >= '2019-01-01' and tr.created_at < '2020-10-14'
@@ -67,13 +66,12 @@ conversion3 as (
     and w.status = 'paid'
 ),
 v2 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, con.team_id, w.paid_at, tr.currency, w.revenue, c.fee::numeric(38,8) fee, c.flatFee::numeric(38,8) flatFee,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, c.fee::numeric(38,8) fee, c.flatFee::numeric(38,8) flatFee,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate,
     w.rates['risks'][tr.currency]::numeric(38,8) fx_risks,
     w.rates['risk']::numeric(38,8) fx_risk
   from {{ref('public_transactions')}} tr
-  left join {{ref('public_contracts')}} con on con.id = tr.contract_id
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
   left join conversion2 c on w.payload['currency'] = c.targetCurrency and tr.currency = c.sourceCurrency
   where tr.created_at >= '2020-10-14' and tr.created_at < '2021-01-31'
@@ -83,13 +81,12 @@ v2 as (
     and w.status = 'paid'
 ),
 v3 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, con.team_id, w.paid_at, tr.currency, w.revenue, c.fee::numeric(38,8) fee, c.flatFee::numeric(38,8) flatFee,
+  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency, w.revenue, c.fee::numeric(38,8) fee, c.flatFee::numeric(38,8) flatFee,
     abs(tr.amount) amount,
     coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate,
     w.rates['risks'][tr.currency]::numeric(38,8) fx_risks,
     w.rates['risk']::numeric(38,8) fx_risk
   from {{ref('public_transactions')}} tr
-  left join {{ref('public_contracts')}} con on con.id = tr.contract_id
   left join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
   left join conversion3 c on w.payload['currency'] = c.targetCurrency and tr.currency = c.sourceCurrency
   where tr.created_at >= '2021-02-01' and tr.created_at < '2021-04-16'
@@ -99,19 +96,19 @@ v3 as (
     and w.status = 'paid'
 )
 
-select 6 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
+select 6 as revenue_stream_id, transaction_id, user_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
        round(case when revenue IS NOT NULL THEN revenue
             else (amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) * coalesce(fee,0.021) +coalesce(flatFee,3))
             end,2) as amount_usd, 'dlocal1' as version
 from v1
 union all
-select 6 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
+select 6 as revenue_stream_id, transaction_id, user_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
        round(case when revenue IS NOT NULL THEN revenue
             else (amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) * coalesce(fee,0.021) +coalesce(flatFee,3))
             end,2) as amount_usd, 'dlocal20201014' as version
 from v2
 union all
-select 6 as revenue_stream_id, transaction_id, user_id, team_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
+select 6 as revenue_stream_id, transaction_id, user_id, paid_at, created_at, currency, amount, fx_rate, fx_risks, fx_risk,
        round(case when revenue IS NOT NULL THEN revenue
             else (amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) * coalesce(fee,0.021) +coalesce(flatFee,3))
             end,2) as amount_usd, 'dlocal20210201' as version
