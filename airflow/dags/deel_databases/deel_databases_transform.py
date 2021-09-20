@@ -16,7 +16,7 @@ default_args = {
 
 dag = DAG(
     dag_id="transform_deel_databases",
-    schedule_interval="5 */1 * * *",
+    schedule_interval="0 */1 * * *",
     tags=["transform", "deel_platform"],
     default_args=default_args,
     description='Transform tables from deel databases',

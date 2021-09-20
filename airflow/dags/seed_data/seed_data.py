@@ -21,7 +21,7 @@ default_args = {
 
 dag = DAG(
     'seed_csv_to_snowflake',
-    schedule_interval="0 */4 * * *",
+    schedule_interval="0 0 * * *",
     tags=["manual", "csv"],
     default_args=default_args,
     description='Loads all csv files from data folder into snowflake',
