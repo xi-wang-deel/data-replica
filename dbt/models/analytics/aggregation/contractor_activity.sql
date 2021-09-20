@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "aggregation",
-    tags = ["aggregation"]
+    tags = ["aggregation", "transform"]
 )}}
 
 with active_contractor_contracts as (

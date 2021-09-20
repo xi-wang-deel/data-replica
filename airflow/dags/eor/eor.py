@@ -2,6 +2,7 @@ import datetime
 from airflow import DAG
 from dbt_utils import DbtTaskGenerator
 from slack_utils import slack_alert
+from airflow.sensors.external_task import ExternalTaskSensor
 
 
 default_args = {
@@ -10,16 +11,22 @@ default_args = {
     'start_date': datetime.datetime(2021, 9, 8),
     "email": ["anthony@letsdeel.com"],
     "email_on_failure": False,
-    'on_failure_callback': slack_alert 
+    'on_failure_callback': slack_alert,
 }
 
 dag = DAG(
     dag_id='eor',
     schedule_interval="15 */1 * * *",
-    tags=["operations"],
+    tags=["analytics", "operations"],
     default_args=default_args,
     description='Generate, test and store different eor metrics',
     catchup=False,
+)
+
+wait_for_transform = ExternalTaskSensor(
+    dag=dag,
+    task_id='wait_for_transform',
+    external_dag_id='transform_deel_databases',
 )
 
 eor_tasks = DbtTaskGenerator(
@@ -27,4 +34,4 @@ eor_tasks = DbtTaskGenerator(
     tag='eor'
 )
 
-eor_tasks.map_tasks()
+eor_tasks.map_tasks(upstream=wait_for_transform)

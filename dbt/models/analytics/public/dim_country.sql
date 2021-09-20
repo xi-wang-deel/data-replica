@@ -1,6 +1,7 @@
 {{config(
     materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB')
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    tags=["seed"]
 )}}
 
 select alpha_2, alpha_3, name, webflow_name, numeric as country_id, official_name, common_name,

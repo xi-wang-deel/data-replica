@@ -1,8 +1,8 @@
 import datetime
 from airflow import DAG
-
 from dbt_utils import DbtTaskGenerator
 from slack_utils import slack_alert
+from airflow.sensors.external_task import ExternalTaskSensor
 
 
 default_args = {
@@ -16,11 +16,17 @@ default_args = {
 
 dag = DAG(
     dag_id="revenue",
-    #schedule_interval="15 */1 * * *",
-    tags=["deel_platform"],
+    schedule_interval="15 */1 * * *",
+    tags=["analytics", "deel_platform"],
     default_args=default_args,
     description='Generate, test and store different revenue streams',
     catchup=False,
+)
+
+wait_for_transform = ExternalTaskSensor(
+    dag=dag,
+    task_id='wait_for_transform',
+    external_dag_id='transform_deel_databases',
 )
 
 revenue_tasks = DbtTaskGenerator(
@@ -28,4 +34,4 @@ revenue_tasks = DbtTaskGenerator(
     tag='revenue'
 )
 
-revenue_tasks.map_tasks()
+revenue_tasks.map_tasks(upstream=wait_for_transform)

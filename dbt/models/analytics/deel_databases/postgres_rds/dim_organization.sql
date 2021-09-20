@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions"]
+    tags = ["postgres_rds_dimensions", "transform"]
 )}}
 
 select id,

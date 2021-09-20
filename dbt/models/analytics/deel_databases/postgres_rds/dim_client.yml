@@ -15,7 +15,7 @@ models:
           description: Client name
         - name: country_code
           description: Link to country dimension
-          tests:
-            - relationships:
-                to: ref('dim_country')
-                field: country_code
+          # tests:
+          #   - relationships:
+          #       to: ref('dim_country')
+          #       field: alpha_2
