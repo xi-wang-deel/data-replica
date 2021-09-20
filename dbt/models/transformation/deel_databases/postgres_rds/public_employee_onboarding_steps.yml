@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: public_eor_onboarding_steps
+    - name: public_employee_onboarding_steps
       description: "Clean employee_onboarding_steps table on transformation DB"
       columns:
         - name: id

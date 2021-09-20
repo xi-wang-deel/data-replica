@@ -6,6 +6,9 @@ sources:
     tables:
       - name: advances
       - name: contract
+      - name: contractfiles
+      - name: contractorfiles
+      - name: contractrequirements
       - name: deposits
       - name: depositaccruals
       - name: eorcontracts
@@ -16,6 +19,7 @@ sources:
       - name: eor_contract_deposit_refund_reports
       - name: eor_contract_deposit_refunds
       - name: employee_onboarding_steps
+      - name: employeebankinfo
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers

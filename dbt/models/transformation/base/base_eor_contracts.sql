@@ -7,13 +7,13 @@
 with pivoted_onboarding_steps as (
     select
         eor_contract_id,
-        max(case when name = 'additional_details' then status end) as additional_details,
-        max(case when name = 'bank_details' then status end) as bank_details,
-        max(case when name = 'compliance_docs' then status end) as compliance_docs,
-        max(case when name = 'sexual_harassment_training' then status end) as sexual_harassment_training,
-        max(case when name = 'sign_contract' then status end) as sign_contract,
-        max(case when name = 'sign_up' then status end) as sign_up
-    from {{ ref('public_eor_onboarding_steps') }}
+        max(case when name = 'additional_details' then status end) as step_additional_details,
+        max(case when name = 'bank_details' then status end) as step_bank_details,
+        max(case when name = 'compliance_docs' then status end) as step_compliance_docs,
+        max(case when name = 'sexual_harassment_training' then status end) as step_sexual_harassment_training,
+        max(case when name = 'sign_contract' then status end) as step_sign_contract,
+        max(case when name = 'sign_up' then status end) as step_sign_up
+    from {{ ref('public_employee_onboarding_steps') }}
     group by 1
 ),
 
@@ -26,7 +26,54 @@ grouped_deposits as (
         count(*) as count_deposits
     from {{ ref('public_eor_deposits') }}
     group by 1
+),
 
+has_uptodate_bank_info as (
+    select
+        employee_profile_id,
+        count(*) as uptodate_bank_info_count
+    from {{ ref('public_employee_bank_info') }}
+    where status not in ('cancelled', 'outdated')
+    group by 1
+),
+
+_temp_contract_requirements as (
+    select
+        ec.id as eor_contract_id,
+        ec.contract_id,
+        ec.employee_profile_id,
+        c.country,
+        c.state,
+        cr.id as requirement_id,
+        cr.is_optional,
+        coalesce(ctf.filename, conf.filename) as filename
+    from 
+        {{ ref('public_eor_contracts') }} ec
+        left join {{ ref('public_contracts') }} c
+            on c.id = ec.contract_id and c.contract_type = 'eor'
+        join {{ ref('public_contract_requirements') }} cr
+            on cr.country = c.country
+            and (cr.state = c.state or cr.state is null or c.state is null)
+            and cr.type = 'employee'
+        left join {{ ref('public_contract_files') }} ctf
+            on ctf.contract_id = c.id
+            and ctf.contract_requirement_id = cr.id
+        left join {{ ref('public_contractor_files') }} conf
+            on conf.profile_id = ec.employee_profile_id
+),
+
+contract_requirements_summary as (
+    select
+        eor_contract_id,
+        contract_id,
+        count(distinct requirement_id) as total_requirements,
+        count(distinct case when (is_optional <> 'true' or is_optional is null) then requirement_id end) as total_non_optional_requirements,
+        count(distinct case when filename is not null then requirement_id end) as total_uploaded_files,
+        count(distinct case when (is_optional <> 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_uploaded_files,
+        count(distinct requirement_id) - count(distinct case when filename is not null then requirement_id end) as total_missing_files,
+        count(distinct case when(is_optional <> 'true' or is_optional is null) then requirement_id end) - count(distinct case when (is_optional <> 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_missing_files
+    from _temp_contract_requirements
+    group by 1,2
 )
 
 select
@@ -67,6 +114,7 @@ select
     es.employee_personal_id,
     es.employment_type,
     es.employee_qualification,
+    hubi.uptodate_bank_info_count,
     c.currency as currency,
     ec.first_month_employer_cost, 
     ec.first_month_salary, 
@@ -97,6 +145,12 @@ select
     hp.created_at as health_provider_created_at,
     hp.name as health_provider,
     hp.home_page_url as health_provider_url,
+    crs.total_requirements,
+    crs.total_non_optional_requirements,
+    crs.total_uploaded_files,
+    crs.total_non_optional_uploaded_files,
+    crs.total_missing_files,
+    crs.total_non_optional_missing_files,
     ed.first_deposit_created_at ,
     ed.first_deposit_due_at,
     ed.count_deposits,
@@ -109,12 +163,12 @@ select
     edr.months_accrued,
     edr.months_refunded,
     edr.amount_refunded,
-    pos.additional_details,
-    pos.bank_details,
-    pos.compliance_docs,
-    pos.sexual_harassment_training,
-    pos.sign_contract,
-    pos.sign_up
+    pos.step_additional_details,
+    pos.step_bank_details,
+    pos.step_compliance_docs,
+    pos.step_sexual_harassment_training,
+    pos.step_sign_contract,
+    pos.step_sign_up
 from 
     {{ ref('public_eor_contracts') }} ec
     left join {{ ref('public_eor_sow') }} es
@@ -134,3 +188,7 @@ from
          on edr.eor_contract_id = ec.id
     left join pivoted_onboarding_steps pos
         on pos.eor_contract_id = ec.id
+    left join has_uptodate_bank_info as hubi
+        on hubi.employee_profile_id = ec.employee_profile_id
+    left join contract_requirements_summary crs
+        on crs.eor_contract_id = ec.id

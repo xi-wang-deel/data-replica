@@ -1,0 +1,18 @@
+version: 2
+
+models:
+    - name: public_contract_files
+      description: "Clean ContractFiles table on transformation DB"
+      columns:
+        - name: contract_id
+          description: Link to contract table
+        - name: contract_requirement_id
+          description: Link to contract_requirements table
+        - name: owner_id
+          description: Link to profile table
+        - name: created_at
+          description: Date of transaction
+        - name: updated_at
+          description: Date transaction row was last updated
+        - name: filename
+          description: Name of file

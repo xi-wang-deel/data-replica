@@ -13,6 +13,7 @@ select
     contractor_id, 
     contract_type, 
     country, 
+    state,
     effective_date, 
     client_signed_at,
     contractor_signed_at,

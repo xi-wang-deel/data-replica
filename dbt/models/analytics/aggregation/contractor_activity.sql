@@ -32,7 +32,7 @@ with active_contractor_contracts as (
                 or (c.contract_status in ('completed', 'cancelled', 'user_cancelled') 
                     and c.completed_at is not null)
                 )
-        left join {{ source('postgres_rds_public', 'profile') }} p 
+        left join {{ ref('public_profiles') }} p
             on c.contractor_id = p.id
     where 
         d.date <= current_date()

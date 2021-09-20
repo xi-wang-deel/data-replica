@@ -69,6 +69,7 @@ select
     ec.employee_personal_id,
     ec.employment_type,
     ec.employee_qualification,
+    ec.uptodate_bank_info_count,
     ec.currency,
     ec.first_month_employer_cost, 
     ec.first_month_salary, 
@@ -108,6 +109,12 @@ select
     ec.health_provider_created_at,
     ec.health_provider,
     ec.health_provider_url,
+    ec.total_requirements,
+    ec.total_non_optional_requirements,
+    ec.total_uploaded_files,
+    ec.total_non_optional_uploaded_files,
+    ec.total_missing_files,
+    ec.total_non_optional_missing_files,
     ec.first_deposit_created_at ,
     ec.first_deposit_due_at,
     ec.count_deposits,
@@ -122,12 +129,12 @@ select
     ec.months_accrued,
     ec.months_refunded,
     ec.amount_refunded,
-    ec.additional_details,
-    ec.bank_details,
-    ec.compliance_docs,
-    ec.sexual_harassment_training,
-    ec.sign_contract,
-    ec.sign_up
+    ec.step_additional_details,
+    ec.step_bank_details,
+    ec.step_compliance_docs,
+    ec.step_sexual_harassment_training,
+    ec.step_sign_contract,
+    ec.step_sign_up
 from 
     {{ ref('base_eor_contracts') }} ec
     left join {{ ref('public_contracts') }} c

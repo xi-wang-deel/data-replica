@@ -31,6 +31,8 @@ models:
                            'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks', 'time_based', 'unknown']
         - name: country
           description: Country where contract is registered
+        - name: state
+          description: Country state where contract is registered
         - name: effective_date
           description: Start date of the contract
         - name: client_signed_at
