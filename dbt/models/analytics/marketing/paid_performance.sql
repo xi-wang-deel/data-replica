@@ -11,7 +11,7 @@ WITH final_heap_model AS(
     FROM {{ref('attribution_whole_funnel_pivot')}}
     WHERE
         period >= '2021-06-01'
-        AND channel IN ('linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads')
+        AND channel IN ('linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads','twitter_paid_ads')
     ORDER BY 1 DESC
 ),
 
@@ -112,7 +112,7 @@ final AS(
         COALESCE(attribution_sqo,0) AS sqos,
         COALESCE(attribution_closed_won,0) AS closed
     FROM final_heap_model
-             FULL OUTER JOIN (SELECT * FROM all_platform_data WHERE channel IN ('linkedin_paid_ads','facebook_paid_ads','bing_paid_ads')) a
+             FULL OUTER JOIN (SELECT * FROM all_platform_data WHERE channel IN ('linkedin_paid_ads','facebook_paid_ads','bing_paid_ads','twitter_paid_ads')) a
                              ON a.day::date = final_heap_model.period::date
                                  AND a.campaign_name = final_heap_model.campaign
              FULL OUTER JOIN (SELECT * FROM all_platform_data WHERE channel IN ('google_paid_ads')) b

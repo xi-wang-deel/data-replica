@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: twitter_ads
+    database: raw
+    tables:
+      - name: line_item_history
+      - name: line_item_report
+
+    freshness:
+      warn_after: {count: 24, period: hour}

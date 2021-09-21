@@ -45,6 +45,7 @@ select
                 and (utm_medium = 'cpc' or utm_medium = 'cpm') then 'other_paid_ads'
         when (landing_page_query LIKE '%gclid%' OR referrer LIKE '%gclid%') then 'google_paid_ads'
         when referrer LIKE '%letsdeel%' AND referrer LIKE '%facebook%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%') then 'facebook_paid_ads'
+        when referrer LIKE '%letsdeel%' AND referrer LIKE '%twitter%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%') then 'twitter_paid_ads'
         when referrer LIKE '%letsdeel%' AND referrer LIKE '%linkedin%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%') then 'linkedin_paid_ads'
         when referrer LIKE '%letsdeel%' AND referrer LIKE '%quora%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%' OR referrer LIKE '%utm_medium=article%') then 'quora_paid_ads'
         when referrer LIKE '%letsdeel%' AND referrer LIKE '%reddit%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%') then 'reddit_paid_ads'

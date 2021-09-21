@@ -13,8 +13,9 @@ Stage data into Snowflake from paid platforms.
 google_id = 'grease_jealous'
 linkedin_id = 'sandworm_swab'
 facebook_id = 'accompaniment_reversible'
-salesforce_id ='fairer_aviation'
+salesforce_id = 'fairer_aviation'
 bing_id = 'unsoiled_luckily'
+twitter_id = 'helper_humorous'
 
 default_args = {
     'owner': 'Mat',
@@ -96,7 +97,23 @@ bing_sensor = FivetranSensor(
     dag=dag
 )
 
+stage_twitter = FivetranOperator(
+    task_id='Stage_Twitter',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=twitter_id,
+    dag=dag
+)
+
+twitter_sensor = FivetranSensor(
+    task_id='Twitter_Sensor',
+    fivetran_conn_id='fivetran_conn',
+    connector_id=twitter_id,
+    poke_interval=5,
+    dag=dag
+)
+
 stage_google >> google_sensor
 stage_linkedin >> linkedin_sensor
 stage_facebook >> facebook_sensor
 stage_bing >> bing_sensor
+stage_twitter >> twitter_sensor
