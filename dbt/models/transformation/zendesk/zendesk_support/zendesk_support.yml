@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: zendesk_support
+    database: raw
+    tables:
+      - name: user
+      - name: ticket_tag_history
+      - name: ticket_tag
+      - name: ticket_field_history
+      - name: ticket_comment
+      - name: ticket_field_option
+      - name: ticket
+      - name: organization
+      - name: organization_tag
+      - name: organization_member
+      - name: group
+      - name: group_member
+      - name: forum_topic
+      - name: brand
