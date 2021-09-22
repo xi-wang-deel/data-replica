@@ -10,6 +10,7 @@ with pivoted_onboarding_steps as (
         max(case when name = 'additional_details' then status end) as step_additional_details,
         max(case when name = 'bank_details' then status end) as step_bank_details,
         max(case when name = 'compliance_docs' then status end) as step_compliance_docs,
+        max(case when name = 'deposit' then status end) as step_deposit,
         max(case when name = 'sexual_harassment_training' then status end) as step_sexual_harassment_training,
         max(case when name = 'sign_contract' then status end) as step_sign_contract,
         max(case when name = 'sign_up' then status end) as step_sign_up
@@ -166,6 +167,7 @@ select
     pos.step_additional_details,
     pos.step_bank_details,
     pos.step_compliance_docs,
+    pos.step_deposit,
     pos.step_sexual_harassment_training,
     pos.step_sign_contract,
     pos.step_sign_up

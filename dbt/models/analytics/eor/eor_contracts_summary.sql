@@ -132,6 +132,7 @@ select
     ec.step_additional_details,
     ec.step_bank_details,
     ec.step_compliance_docs,
+    ec.step_deposit,
     ec.step_sexual_harassment_training,
     ec.step_sign_contract,
     ec.step_sign_up
