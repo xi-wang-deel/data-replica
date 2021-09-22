@@ -7,7 +7,7 @@
 
 WITH unioned AS(
     SELECT
-        DATE_TRUNC('day',period) as period,
+        DATE_TRUNC('day',period::timestamp) as period,
         channel,
         campaign,
         sum(weight) as occurences,
@@ -16,7 +16,7 @@ WITH unioned AS(
     GROUP BY 1,2,3
     UNION ALL
     SELECT
-        DATE_TRUNC('day',period) as period,
+        DATE_TRUNC('day',period::timestamp) as period,
         channel,
         campaign,
         sum(weight) as occurences,
@@ -25,7 +25,7 @@ WITH unioned AS(
     GROUP BY 1,2,3
     UNION ALL
     SELECT
-        DATE_TRUNC('day',period) as period,
+        DATE_TRUNC('day',period::timestamp) as period,
         channel,
         campaign,
         sum(weight) as occurences,
@@ -34,7 +34,7 @@ WITH unioned AS(
     GROUP BY 1,2,3
     UNION ALL
     SELECT
-        DATE_TRUNC('day',period) as period,
+        DATE_TRUNC('day',period::timestamp) as period,
         channel,
         campaign,
         sum(weight) as occurences,
@@ -43,7 +43,7 @@ WITH unioned AS(
     GROUP BY 1,2,3
     UNION ALL
     SELECT
-        DATE_TRUNC('day',period) as period,
+        DATE_TRUNC('day',period::timestamp) as period,
         channel,
         campaign,
         sum(weight) as occurences,

@@ -7,7 +7,7 @@
 
 WITH unioned AS(
     SELECT
-        DATE_TRUNC('day',period) as period,
+        DATE_TRUNC('day',period::timestamp) as period,
         country,
         channel,
         campaign,
@@ -17,7 +17,7 @@ WITH unioned AS(
     GROUP BY 1,2,3,4
     UNION ALL
     SELECT
-        DATE_TRUNC('day',period) as period,
+        DATE_TRUNC('day',period::timestamp) as period,
         country,
         channel,
         campaign,
@@ -27,7 +27,7 @@ WITH unioned AS(
     GROUP BY 1,2,3,4
     UNION ALL
     SELECT
-        DATE_TRUNC('day',period) as period,
+        DATE_TRUNC('day',period::timestamp) as period,
         country,
         channel,
         campaign,
@@ -37,7 +37,7 @@ WITH unioned AS(
     GROUP BY 1,2,3,4
     UNION ALL
     SELECT
-        DATE_TRUNC('day',period) as period,
+        DATE_TRUNC('day',period::timestamp) as period,
         country,
         channel,
         campaign,
@@ -47,7 +47,7 @@ WITH unioned AS(
     GROUP BY 1,2,3,4
     UNION ALL
     SELECT
-        DATE_TRUNC('day',period) as period,
+        DATE_TRUNC('day',period::timestamp) as period,
         country,
         channel,
         campaign,

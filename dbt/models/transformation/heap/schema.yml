@@ -7,7 +7,6 @@ models:
         - name: heap_session_id
           description: Unique ID of each session
           tests:
-            - unique
             - not_null
         - name: heap_user_id
           description: ID unique for each user, but shared within all user's sessions
