@@ -2,6 +2,7 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from airflow.sensors.external_task import ExternalTaskSensor
 
 from slack_utils import slack_alert
 
@@ -39,16 +40,16 @@ for db in DBS.split(','):
 
 
 default_args = {
-    "owner": "Airflow",
+    'owner': 'Leo',
     'on_failure_callback': slack_alert,
-    "start_date": datetime.datetime(2021,8,16)
+    'start_date': datetime.datetime(2021,8,16)
 }
 
 dag = DAG(
     dag_id='refresh_dev_dbs',
     default_args=default_args,
     schedule_interval='@daily',
-    tags= ["maintenance", "snowflake"],
+    tags= ['maintenance', 'snowflake'],
     description='Recreate develompent databases in Snowflake',
     catchup=False,
 )
@@ -61,4 +62,10 @@ refresh_dbs = SnowflakeOperator(
     sql=sql_dev_dbs
 )
 
-refresh_dbs
+wait_db_cleanup = ExternalTaskSensor(
+    dag=dag,
+    task_id='wait_db_cleanup',
+    external_dag_id='clean_snowflake',
+)
+
+wait_db_cleanup >> refresh_dbs
