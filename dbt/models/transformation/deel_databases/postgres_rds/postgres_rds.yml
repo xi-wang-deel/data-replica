@@ -45,6 +45,7 @@ sources:
       - name: transactions
       - name: fees
       - name: cards
+      - name: balances
   - name: stitch_rds
     database: raw
     tables:
