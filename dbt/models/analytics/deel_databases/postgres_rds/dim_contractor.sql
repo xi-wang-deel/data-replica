@@ -7,6 +7,7 @@
 
 select id,
        email,
+       split_part(split_part(email, '@', 2), '.', 1) domain,
        name,
        country
 from {{ref('public_profiles')}}
