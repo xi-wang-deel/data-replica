@@ -31,6 +31,7 @@ def create_dbt_command(dbt_files: list) -> str:
     """
     Write a file containig the dbt run and test conmmands
     """
+    # TODO: Check if there are csv files in PR. If so, run dbt seed
     dbt_models = [model + '+' for model in dbt_files] # + to run downstream deps
     dbt_model_str = ' '.join(dbt_models)
     dbt_command = f"""
@@ -39,7 +40,7 @@ def create_dbt_command(dbt_files: list) -> str:
     mkdir /root/.dbt
     mv dbt/profiles.yml /root/.dbt/profiles.yml
     cd dbt;
-    dbt deps; dbt run -m {dbt_model_str}; dbt test -m {dbt_model_str}
+    dbt deps; dbt seed; dbt run -m {dbt_model_str}; dbt test -m {dbt_model_str}
     """    
 
     dbt_script_path = os.path.join('dbt', 'dbt_commands.sh')
