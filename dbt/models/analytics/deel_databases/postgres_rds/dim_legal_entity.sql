@@ -1,0 +1,20 @@
+{{config(
+    materialized = "view",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "postgres_rds",
+    tags = ["postgres_rds_dimensions", "transform"]
+)}}
+
+select
+    legal_entity_id,
+    organization_id,
+    legal_entity_name,
+    legal_type,
+    registration_number,
+    vat_id,
+    is_deel_shield,
+    country_code,
+    province,
+    city
+from
+    {{ref('public_legal_entities')}}

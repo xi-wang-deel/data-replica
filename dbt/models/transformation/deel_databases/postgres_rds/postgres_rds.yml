@@ -25,6 +25,7 @@ sources:
       - name: health_providers
       - name: hourly_report
       - name: invoice
+      - name: legalentities
       - name: organizations
       - name: profile
       - name: repayments
