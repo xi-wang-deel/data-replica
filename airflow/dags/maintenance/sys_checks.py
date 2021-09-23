@@ -9,10 +9,7 @@ from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 
 from slack_utils import slack_alert
-# from dbt_utils import DBT_HOME, DBT_CONFIG
-
-DBT_HOME = Variable.get('dbt_home')
-DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
+from dbt_utils import DBT_HOME, DBT_CONFIG
 
 
 def show_path():

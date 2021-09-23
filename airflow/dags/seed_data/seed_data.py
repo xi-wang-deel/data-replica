@@ -1,13 +1,9 @@
 import datetime
 from airflow import DAG
-from airflow.models import Variable
 from airflow.operators.bash import BashOperator
-from dbt_utils import DbtTaskGenerator
-from slack_utils import slack_alert
-from airflow.sensors.external_task import ExternalTaskSensor
 
-DBT_HOME = Variable.get('dbt_home')
-DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
+from dbt_utils import DbtTaskGenerator
+from slack_utils import slack_alert, DBT_CONFIG
 
 
 default_args = {
