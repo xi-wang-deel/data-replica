@@ -11,6 +11,8 @@ models:
             - not_null
         - name: email
           description: Client email
+        - name: domain
+          description: Email domain for client
         - name: name
           description: Client name
         - name: country_code
