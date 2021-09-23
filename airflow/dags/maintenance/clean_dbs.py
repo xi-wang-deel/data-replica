@@ -1,27 +1,17 @@
+import re
 import datetime
-import json
-import snowflake.connector
 from airflow import DAG
 from airflow.models import Variable
-from airflow.hooks.base import BaseHook
 from airflow.operators.python import PythonOperator
 from airflow.sensors.external_task import ExternalTaskSensor
 
+from utils import make_request, snowflake_connection
 from dbt_utils import get_manifest
 from slack_utils import slack_alert
 
 
-snowflake_config = BaseHook.get_connection("snowflake_conn")
-extra = json.loads(snowflake_config.get_extra())
-
-con = snowflake.connector.connect(
-    user=snowflake_config.login,
-    password=snowflake_config.password,
-    account=extra['account'] + '.' + extra['region'],
-    warehouse='transforming',
-    role='transformer',
-)
-cur = con.cursor()
+tran_con = snowflake_connection(role='transformer', warehouse='transforming')
+clone_con = snowflake_connection(role='cloner', warehouse='dev')
 
 
 def dbt_models() -> set:
@@ -42,6 +32,7 @@ def snowflake_objs() -> list:
             table_owner = 'TRANSFORMER'
             and table_schema like 'DBT%'
     """
+    cur = clone_con.cursor()
     all_objs = list()
     for db in Variable.get('snowflake_dev_dbs').split(','):
         cur.execute(sql.format(db=db))
@@ -51,7 +42,40 @@ def snowflake_objs() -> list:
     return all_objs
 
 
-def main() -> str:
+def pr_dbs():
+    """Yields the current pull-request-dbs"""
+    sql = """
+        select
+            database_name
+        from
+            util_db.information_schema.databases
+        where
+            database_owner = 'CLONER'
+            and database_name like 'PR%'
+    """
+    cur = clone_con.cursor()
+    cur.execute(sql)
+    pr_dbs = cur.fetchall()
+    for db in pr_dbs:
+        yield db[0]
+
+
+def open_pr_numbers() -> set:  
+    """Returns a list containing the open pull-request numbers"""
+    pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls'
+    headers = {
+        'Authorization': 'token ' + Variable.get('data/prod/doppler/github_auth_token'),
+        'Accept': 'application/vnd.github.v3+json',
+    }
+    pr_response = make_request(pr_endpoint, headers=headers).json()
+    pr_nums = set()
+    for pr in pr_response:
+        pr_nums.add(pr['number'])
+
+    return pr_nums
+
+
+def drop_obsolete_models() -> str:
     """Returns a sql command to drop obsolete objects"""
     models = dbt_models()
     objs = snowflake_objs()
@@ -60,20 +84,38 @@ def main() -> str:
     if not old_models:
         return 'No obsolete objects!'
     
+    cur = tran_con.cursor()
     msg = 'Dropped:\n'
     for model in old_models:
         msg += f'{model[1]} {model[2]}.{model[3]}.{model[0]}\n'
 
-        cur.execute('DROP {obj} {db}.{schema}.{tbl};'.format(
+        cur.execute('drop {obj} {db}.{schema}.{tbl};'.format(
             tbl = model[0],
             obj = model[1].replace('BASE',''),
             db  = model[2],
             schema = model[3],
         ))
 
-    con.close()
     return msg
-        
+
+
+def drop_obsolete_pr_dbs() -> str:
+    """Drop PR-dbs if they do not have an open PR"""
+    open_prs = open_pr_numbers()
+    cur = clone_con.cursor()
+
+    dropped = list()
+    for db in pr_dbs():
+        if not re.match(r'PR[0-9]+_', db): continue
+            
+        db_pr = db.split('_')[0]
+        if int(db_pr.replace('PR','')) not in open_prs:
+            cur.execute(f'drop database {db};')
+            dropped.append(db)
+
+    return 'Dropped dbs:\n' + '\n'.join(dropped)
+
+
 
 default_args = {
     'owner': 'Leo',
@@ -90,10 +132,16 @@ dag = DAG(
     catchup=False,
 )
 
-drop_obsolete_objects = PythonOperator(
+drop_obsolete_tables = PythonOperator(
     task_id='drop_obsolete_objects', 
     dag=dag, 
-    python_callable=main
+    python_callable=drop_obsolete_models
+)
+
+drop_obsolete_databases = PythonOperator(
+    task_id='drop_obsolete_databases', 
+    dag=dag, 
+    python_callable=drop_obsolete_pr_dbs
 )
 
 wait_dbt_docs = ExternalTaskSensor(
@@ -102,4 +150,4 @@ wait_dbt_docs = ExternalTaskSensor(
     external_dag_id='refresh_dbt_docs',
 )
 
-wait_dbt_docs >> drop_obsolete_objects
+wait_dbt_docs >> [drop_obsolete_tables, drop_obsolete_databases]
