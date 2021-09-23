@@ -10,3 +10,51 @@ models:
             - unique
             - not_null
 
+    - name: stg_salesforce_opportunities
+      description: "Base table for Salesforce Opportunities Object"
+      columns:
+        - name: opportunity_id
+          description: Unique identifier of opportunity
+          tests:
+            - unique
+            - not_null
+
+    - name: stg_salesforce_accounts
+      description: "Base table for Salesforce Accounts Object"
+      columns:
+        - name: account_id
+          description: Unique identifier of account
+          tests:
+            - unique
+            - not_null
+
+    - name: stg_salesforce_contacts
+      description: "Base table for Salesforce Contacts Object"
+      columns:
+        - name: contact_id
+          description: Unique identifier of contact
+          tests:
+            - unique
+            - not_null
+
+    - name: stg_salesforce_account_history
+      description: "Table consisting of all changes done to on the account table"
+      columns:
+        - name: action_id
+          description: Unique identifier of execution
+          tests:
+            - unique
+            - not_null
+        - name: account_id
+          description: Identified of account that was created/modified
+          tests:
+            - not_null
+
+    - name: stg_salesforce_users
+      description: "Base table for Salesforce User Object"
+      columns:
+        - name: user_id
+          description: Unique identifier of execution
+          tests:
+            - unique
+            - not_null

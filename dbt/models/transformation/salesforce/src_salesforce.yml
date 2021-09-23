@@ -6,6 +6,10 @@ sources:
     tables:
       - name: lead
       - name: opportunity
+      - name: account
+      - name: contact
+      - name: user
+      - name: account_history
 
     freshness:
       warn_after: {count: 24, period: hour}
