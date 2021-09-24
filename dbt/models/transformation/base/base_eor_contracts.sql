@@ -13,7 +13,8 @@ with pivoted_onboarding_steps as (
         max(case when name = 'deposit' then status end) as step_deposit,
         max(case when name = 'sexual_harassment_training' then status end) as step_sexual_harassment_training,
         max(case when name = 'sign_contract' then status end) as step_sign_contract,
-        max(case when name = 'sign_up' then status end) as step_sign_up
+        max(case when name = 'sign_up' then status end) as step_sign_up,
+        max(case when name = 'signing_bonus' then status end) as step_signing_bonus
     from {{ ref('public_employee_onboarding_steps') }}
     group by 1
 ),
@@ -170,7 +171,8 @@ select
     pos.step_deposit,
     pos.step_sexual_harassment_training,
     pos.step_sign_contract,
-    pos.step_sign_up
+    pos.step_sign_up,
+    pos.step_signing_bonus
 from 
     {{ ref('public_eor_contracts') }} ec
     left join {{ ref('public_eor_sow') }} es

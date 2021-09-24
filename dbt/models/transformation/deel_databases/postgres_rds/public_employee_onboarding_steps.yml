@@ -19,7 +19,7 @@ models:
           description: Onboarding step
           tests:
             - accepted_values:
-                values: ['additional_details', 'bank_details', 'compliance_docs', 'deposit', 'sexual_harassment_training', 'sign_contract', 'sign_up']
+                values: ['additional_details', 'bank_details', 'compliance_docs', 'deposit', 'sexual_harassment_training', 'sign_contract', 'sign_up', 'signing_bonus']
         - name: status
           description: Current status of step
           tests:

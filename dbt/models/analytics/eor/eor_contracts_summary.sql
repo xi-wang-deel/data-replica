@@ -135,7 +135,8 @@ select
     ec.step_deposit,
     ec.step_sexual_harassment_training,
     ec.step_sign_contract,
-    ec.step_sign_up
+    ec.step_sign_up,
+    ec.step_signing_bonus
 from 
     {{ ref('base_eor_contracts') }} ec
     left join {{ ref('public_contracts') }} c
