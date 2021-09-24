@@ -2,17 +2,19 @@ import json
 import requests
 import logging
 import snowflake.connector
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.backends import default_backend
-from airflow.models import Variable
+from airflow import AirflowException
 from airflow.hooks.base import BaseHook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
+from botocore.exceptions import ClientError
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s:%(message)s')
 log = logging.getLogger(__name__)
+
+snowflake_config = BaseHook.get_connection("snowflake_conn")
+extra = json.loads(snowflake_config.get_extra())
 
 
 def make_request(url: str, headers: dict=None) -> requests.models.Response:
@@ -40,17 +42,22 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
 
 def read_aws_secret(secret_id: str):
     """Returns a secrent string from AWS under data/prod/doppler"""
-    secret_id_name = 'data/prod/doppler/' + secret_id
+    secret_name = 'data/prod/doppler/' + secret_id
     hook = AwsBaseHook(client_type='secretsmanager')
-    client = hook.get_client_type('secretsmanager')
-    response = client.get_secret_value(SecretId=secret_id_name)
-
-    return response["SecretString"]
+    client = hook.get_client_type(region_name=extra['region'])
+    try:
+        secret_response = client.get_secret_value(SecretId=secret_name)
+    except ClientError as e:
+        raise e
+    
+    if 'SecretString' in secret_response:
+        return secret_response['SecretString']
+    
+    if 'SecretBinary' in secret_response:
+        raise AirflowException('It is a binary secret.\n Try using: return base64.b64decode(secret_response["SecretBinary"])')
 
 
 def snowflake_connection(role: str, warehouse: str) -> snowflake.connector.connection.SnowflakeConnection:
-    snowflake_config = BaseHook.get_connection("snowflake_conn")
-    extra = json.loads(snowflake_config.get_extra())
 
     return snowflake.connector.connect(
         user=snowflake_config.login,
