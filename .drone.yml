@@ -161,7 +161,7 @@ steps:
       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
     GITHUB_AUTH_TOKEN:
       from_secret: GITHUB_AUTH_TOKEN
-    PRIVATE_KEY_PATH: dbt/rsa_key.p8
+    PRIVATE_KEY_PATH: airflow/dag/dbt/rsa_key.p8
 
 
 ### Pull request
@@ -180,6 +180,7 @@ steps:
       python3 orchestration/test_dbt/model_test.py
   environment:
     <<: *python-common
+    PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
 
 ---
