@@ -68,7 +68,7 @@ def open_pr_numbers() -> set:
     """Returns a list containing the open pull-request numbers"""
     pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls'
     headers = {
-        'Authorization': 'token ' + read_aws_secret('data/prod/doppler/github_auth_token'),
+        'Authorization': 'token ' + read_aws_secret('GITHUB_AUTH_TOKEN'),
         'Accept': 'application/vnd.github.v3+json',
     }
     pr_response = make_request(pr_endpoint, headers=headers).json()
