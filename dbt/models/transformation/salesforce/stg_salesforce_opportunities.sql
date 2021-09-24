@@ -36,7 +36,7 @@ select
     o.client_first_payment_date_c as client_first_payment_date
 --from RAW.SALESFORCE.OPPORTUNITY o
 from {{source('salesforce','opportunity')}} o
-where o.is_deleted is null
+where o.is_deleted = false
 order by created_date desc
 
 

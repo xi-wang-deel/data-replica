@@ -15,7 +15,7 @@ select
     c.phone as phone_number -- 45% null
 --from RAW.SALESFORCE.CONTACT c
 from {{source('salesforce','contact')}} as c
-where c.is_deleted is null
+where c.is_deleted = false
 order by created_date desc
 
 

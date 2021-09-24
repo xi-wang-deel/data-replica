@@ -37,7 +37,7 @@ select
     a.specialties_c as specialities -- TO DISCUSS
 --from RAW.SALESFORCE.ACCOUNT a
 from {{source('salesforce','account')}} a
-where a.is_deleted is null
+where a.is_deleted = false
 order by created_date desc
 
 
