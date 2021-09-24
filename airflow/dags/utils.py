@@ -2,6 +2,9 @@ import json
 import requests
 import logging
 import snowflake.connector
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.backends import default_backend
+from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
 from requests.adapters import HTTPAdapter

@@ -2,8 +2,8 @@ import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
 
-from dbt_utils import DbtTaskGenerator
-from slack_utils import slack_alert, DBT_CONFIG
+from dbt_utils import DbtTaskGenerator, DBT_CONFIG
+from slack_utils import slack_alert
 
 
 default_args = {
@@ -17,7 +17,7 @@ default_args = {
 
 dag = DAG(
     'seed_csv_to_snowflake',
-    schedule_interval="0 0 * * *",
+    schedule_interval=None,
     tags=["manual", "csv"],
     default_args=default_args,
     description='Loads all csv files from data folder into snowflake',
