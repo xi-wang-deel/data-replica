@@ -44,7 +44,8 @@ def read_aws_secret(secret_id: str):
     """Returns a secrent string from AWS under data/prod/doppler"""
     secret_name = 'data/prod/doppler/' + secret_id
     hook = AwsBaseHook(client_type='secretsmanager')
-    client = hook.get_client_type(region_name=extra['region'])
+    client = hook.get_client_type('secretsmanager', region_name=extra['region'])
+
     try:
         secret_response = client.get_secret_value(SecretId=secret_name)
     except ClientError as e:
