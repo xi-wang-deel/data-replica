@@ -3,6 +3,7 @@ import requests
 import logging
 import snowflake.connector
 from airflow.hooks.base import BaseHook
+from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
@@ -32,6 +33,16 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
         raise
 
     return response
+
+
+def read_aws_secret(secret_id: str):
+    """Returns a secrent string from AWS under data/prod/doppler"""
+    secret_id_name = 'data/prod/doppler/' + secret_id
+    hook = AwsBaseHook(client_type='secretsmanager')
+    client = hook.get_client_type('secretsmanager')
+    response = client.get_secret_value(SecretId=secret_id_name)
+
+    return response["SecretString"]
 
 
 def snowflake_connection(role: str, warehouse: str) -> snowflake.connector.connection.SnowflakeConnection:

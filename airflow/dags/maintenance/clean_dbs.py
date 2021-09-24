@@ -5,9 +5,13 @@ from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 from airflow.sensors.external_task import ExternalTaskSensor
 
-from utils import make_request, snowflake_connection
 from dbt_utils import get_manifest
 from slack_utils import slack_alert
+from utils import (
+    make_request, 
+    snowflake_connection, 
+    read_aws_secret
+)
 
 
 tran_con = snowflake_connection(role='transformer', warehouse='transforming')
@@ -64,7 +68,7 @@ def open_pr_numbers() -> set:
     """Returns a list containing the open pull-request numbers"""
     pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls'
     headers = {
-        'Authorization': 'token ' + Variable.get('data/prod/doppler/github_auth_token'),
+        'Authorization': 'token ' + read_aws_secret('data/prod/doppler/github_auth_token'),
         'Accept': 'application/vnd.github.v3+json',
     }
     pr_response = make_request(pr_endpoint, headers=headers).json()
