@@ -1,0 +1,32 @@
+{{config(
+    materialized = "view",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "fintech",
+    tags = ["fintech"]
+)}}
+
+select 
+    id, 
+    card_id,
+    contractor_id,
+    created_at,
+    updated_at,
+    transaction_currency,
+    transaction_amount, 
+    account_currency,
+    account_amount,
+    timestamp, 
+    type, 
+    status,
+    declined_reason,
+    auth_code,
+    merchant_country,
+    merchant_city,
+    merchant_id,
+    transaction_type,
+    acquirer_country_code,
+    mcc,
+    combined_description,
+    irs_description,
+    is_irs_reportable
+from {{ ref('cards_transactions') }}

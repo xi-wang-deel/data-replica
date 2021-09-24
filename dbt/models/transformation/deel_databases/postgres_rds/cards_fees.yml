@@ -9,6 +9,8 @@ models:
           tests:
             - unique
             - not_null
+        - name: card_id
+          description: link to cards cards table
         - name: currency
           description: Currency fee was settled
         - name: amount
@@ -17,11 +19,7 @@ models:
           description: Fee timestamp
         - name: description
           description: type of fee for new card or delivery fee
-        - name: CardId
-          description: link to card technical ID identifier
-        - name: deletedAt
-          description: timestamp for Fee deleted
-        - name: paymentDate
+        - name: payment_date
           description: timestamp for payment
-        - name: paid
+        - name: is_paid
           description: status true or false

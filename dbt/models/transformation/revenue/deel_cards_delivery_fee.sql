@@ -6,12 +6,11 @@
 
 with v1 as (
   select f.id transaction_id, f.created_at, f.currency, f.card_id, f.payment_date as paid_at, f.description as type,
-    f.amount::float amount, coalesce(try_to_number(u.reference), -1) user_id
+    f.amount::float amount, u.contractor_id as user_id
   from {{ref('cards_fees')}} f
   join {{ref('cards_cards')}} c on c.id = f.card_id
-  join {{ref('cards_users')}} u on u.id = c.user_id
-    where f.paid = true
-    and u.service_id = 4
+  join {{ref('cards_users')}} u on u.id = c.card_user_id
+    where f.is_paid = true
     and f.description IN ('delivery fee', 'Deel Inc. - Card Delivery Fee')
 )
 

@@ -9,11 +9,15 @@ models:
           tests:
             - unique
             - not_null
-        - name: UserId
-          description: link to user
+        - name: card_user_id
+          description: link to card user
         - name: type
           description: virtual or physical
+        - name: is_blocked
+          description: Whether card is blocked
+        - name: is_active
+          description: Whether card is active
         - name: expiration
           description: date of expiration
-        - name: terminationDate
+        - name: termination_date
           description: date card was terminated

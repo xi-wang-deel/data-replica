@@ -4,5 +4,15 @@
     tags = ["postgres_rds"]
 )}}
 
-select id, firstName as first_name, lastName as last_name, serviceId as service_id, reference
+select 
+    id, 
+    reference as contractor_id,
+    billingAddressId as billing_address_id,
+    deliveryAddressId as delivery_address_id,
+    createdAt as created_at,
+    updatedAt as updated_at,
+    firstName as first_name, 
+    lastName as last_name, 
+    email
 from {{ source('postgres_rds_cards', 'users') }}
+where ServiceId = 4  -- PROD

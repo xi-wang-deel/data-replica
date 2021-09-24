@@ -8,7 +8,7 @@
 with v1 as (
   select  
     c.id as transaction_id, 
-    cr.user_id,  
+    cr.card_user_id as user_id,  
     c.created_at, 
     c.paid_at, 
     c.interchange_fee::float as amount_sgd, 
@@ -19,7 +19,7 @@ with v1 as (
     {{ ref('payments_credit_card') }} c
     left join {{ ref('cards_cards') }} cr 
         on cr.external_id = c.card
-    where c.status = 'SUCCESS'
+    where c.status = 'success'
     --GROUP BY 1, 2,3
 ),
 

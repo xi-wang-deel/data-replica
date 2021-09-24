@@ -25,14 +25,14 @@ with active_eor_contracts as (
     from 
         {{ ref('dim_date') }} d
         left join {{ ref('public_contracts') }} c 
-            on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards 
-            and (c.completed_at >= d.date or c.completed_at is null)  -- finished or still 'in_progress'
-            and c.id > 0
+            on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
             and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
+            and c.id > 0
             and (
-                (c.contract_status in ('in_progress', 'processing_payment', 'waiting_for_client_payment'))
-                or (c.contract_status in ('completed', 'cancelled', 'user_cancelled') 
-                    and c.completed_at is not null)
+                (c.contract_status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
+                    and c.completed_at is null)  
+                or (c.contract_status in ('completed', 'cancelled', 'user_cancelled')
+                    and c.completed_at >= d.date)
                 )
         left join {{ ref('public_profiles') }} cli
             on c.client_id = cli.id

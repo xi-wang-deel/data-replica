@@ -5,14 +5,13 @@
 ) }}
 
 with v1 as (
-  select t.id transaction_id, t.timestamp as transaction_at, t.timestamp as paid_at, t.user_id, t.transaction_currency as currency,
+  select t.id transaction_id, t.timestamp as transaction_at, t.timestamp as paid_at, t.card_user_id as user_id, t.transaction_currency as currency,
     abs(t.account_amount)::float amount
   from {{ref('cards_transactions')}} t
-  join {{ref('cards_users')}} u on u.id = t.user_id
-    where t.type IN ('POS_TX')
+  join {{ref('cards_users')}} u on u.id = t.card_user_id
+    where t.type IN ('pos_tx')
     and t.transaction_currency <> 'USD'
-    and t.status = 'APPROVED'
-    and u.service_id = 4
+    and t.status = 'approved'
 )
 -- TODO move 0.01 do a separate table with historical values
 select 14 as revenue_stream_id, transaction_id, transaction_at, amount, currency, user_id, paid_at, round(amount *0.01,2) as amount_usd

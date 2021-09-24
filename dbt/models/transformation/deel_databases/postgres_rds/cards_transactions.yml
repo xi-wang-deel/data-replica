@@ -9,19 +9,41 @@ models:
           tests:
             - unique
             - not_null
-        - name: transactionCurrency
+        - name: created_at
+          description: Timestamp of transaction entry into table
+        - name: updated_At
+          description: Timestamp transaction entry updated in table
+        - name: transaction_currency
           description: Currency transaction was settled
-        - name: transactionAmount
+        - name: transaction_amount
           description: transaction Amount
-        - name: timestamp
-          description: transaction time
-        - name: type
-          description: FEE, Withdrawal, Deposit, POS_TX
+        - name: account_currency
+          description: Currency of account transaction
         - name: account_amount
-          description: Amount left in account
+          description: Transaction amount in account currency
+        - name: timestamp
+          description: Timestamp of transaction
+        - name: type
+          description: pos_tx, withdarwal, deposit, fee, refund
         - name: status
-          description: transaction status
-        - name: user_id
-          description: User technical ID identifier
-        - name: auth_code
-          description: transaction ID identifier
+          description: approved or declined
+        - name: declined_reason
+          description: If transaction was declined, what was the reason
+        - name: merchant_country
+          description: Country of transaction merchant
+        - name: merchant_city
+          description: City of transaction merchant
+        - name: merchant_id
+          description: Id of merchant
+        - name: transaction_type
+          description: digital or in_person
+        - name: acquirer_country_code
+          description: Country id
+        - name: mcc
+          description: Merchant category code
+        - name: combined_description
+          description: Description of merchant category
+        - name: irs_description
+          description: IRS description of merchant category
+        - name: is_irs_reportable
+          description: Boolean
