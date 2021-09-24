@@ -157,6 +157,7 @@ wait_dbt_docs = ExternalTaskSensor(
     dag=dag,
     task_id='wait_dbt_docs',
     external_dag_id='refresh_dbt_docs',
+    timeout=60*50,
 )
 
 wait_dbt_docs >> [drop_obsolete_tables, drop_obsolete_databases]

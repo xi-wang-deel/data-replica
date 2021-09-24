@@ -6,7 +6,7 @@
 )}}
 
 select 
-    id, 
+    id as advance_id, 
     contract_id,
     contractor_id,
     created_at,

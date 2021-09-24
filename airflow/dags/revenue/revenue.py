@@ -27,6 +27,7 @@ wait_for_transform = ExternalTaskSensor(
     dag=dag,
     task_id='wait_for_transform',
     external_dag_id='transform_deel_databases',
+    timeout=60*50,
 )
 
 revenue_tasks = DbtTaskGenerator(

@@ -66,6 +66,7 @@ wait_db_cleanup = ExternalTaskSensor(
     dag=dag,
     task_id='wait_db_cleanup',
     external_dag_id='clean_snowflake',
+    timeout=60*50,
 )
 
 wait_db_cleanup >> refresh_dbs

@@ -6,7 +6,7 @@
 )}}
 
 select 
-    id, 
+    id as card_transaction_id, 
     card_id,
     contractor_id,
     created_at,

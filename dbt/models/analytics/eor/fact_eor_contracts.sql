@@ -13,7 +13,7 @@ with deel_eor_countries as (
 
 eor_contract_accruing_deposits as (
     select
-        ec.id as eor_contract_id,
+        ec.eor_contract_id,
         i.currency,  -- same as ec.currency below
         i.payment_currency,
         sum(hr.total) as total_deposit_paid,
@@ -30,7 +30,7 @@ eor_contract_accruing_deposits as (
 )
 
 select
-    ec.id, 
+    ec.eor_contract_id, 
     ec.contract_id, 
     ec.employee_contract_id, 
     ec.employee_profile_id, 
@@ -148,4 +148,4 @@ from
     left join deel_eor_countries deorc
         on deorc.country = ec.employment_country
     left join eor_contract_accruing_deposits ecad
-        on ecad.eor_contract_id = ec.id
+        on ecad.eor_contract_id = ec.eor_contract_id

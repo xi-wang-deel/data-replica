@@ -32,12 +32,14 @@ wait_for_paid_platforms = ExternalTaskSensor(
     dag=dag,
     task_id='wait_for_paid_platforms',
     external_dag_id='paid_platforms',
+    timeout=60*50,
 )
 
 wait_for_salesforce = ExternalTaskSensor(
     dag=dag,
     task_id='wait_for_salesforce',
     external_dag_id='salesforce',
+    timeout=60*50,
 )
 
 attribution_model = DbtTaskGenerator(

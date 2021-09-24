@@ -79,7 +79,7 @@ contract_requirements_summary as (
 )
 
 select
-    ec.id, 
+    ec.id as eor_contract_id, 
     ec.contract_id, 
     ec.employee_contract_id, 
     ec.employee_profile_id, 

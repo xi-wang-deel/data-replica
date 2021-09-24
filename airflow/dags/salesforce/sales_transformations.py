@@ -32,6 +32,7 @@ wait_for_salesforce = ExternalTaskSensor(
     dag=dag,
     task_id='wait_for_salesforce',
     external_dag_id='salesforce',
+    timeout=60*50,
 )
 
 sales_transformations = DbtTaskGenerator(
