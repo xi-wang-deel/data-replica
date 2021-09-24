@@ -66,9 +66,14 @@ def pr_dbs():
 
 def open_pr_numbers() -> set:  
     """Returns a list containing the open pull-request numbers"""
-    pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls'
+    pr_endpoint = 'https://api.github.com/repos/letsdeel/data/pulls'
+    
+    # TODO: Get github_token from AWS instead
+    # github_token = read_aws_secret('GITHUB_AUTH_TOKEN')
+    github_token = Variable.get('github_token')
+    
     headers = {
-        'Authorization': 'token ' + read_aws_secret('GITHUB_AUTH_TOKEN'),
+        'Authorization': 'token ' + github_token,
         'Accept': 'application/vnd.github.v3+json',
     }
     pr_response = make_request(pr_endpoint, headers=headers).json()
