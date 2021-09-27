@@ -65,10 +65,10 @@ def snowflake_connection(user: str=None) -> snowflake.connector.connection.Snowf
     }
 
     if user == 'dbt':
-        with open(aws_secret('SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH'), "rb") as key:
+        with open(aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH'), "rb") as key:
             p_key= serialization.load_pem_private_key(
                 key.read(),
-                password=aws_secret('SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE').encode(),
+                password=aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE').encode(),
                 backend=default_backend()
             )
 
@@ -78,7 +78,7 @@ def snowflake_connection(user: str=None) -> snowflake.connector.connection.Snowf
             encryption_algorithm=serialization.NoEncryption())
        
         config = {
-            'user': aws_secret('SNOWFLAKE_DRONE_USER'),
+            'user': aws_secret('SNOWFLAKE_DBT_USER'),
             'account': aws_secret('SNOWFLAKE_ACCOUNT'),
             'private_key': pkb,
         }
