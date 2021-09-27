@@ -47,13 +47,12 @@ def aws_secret(secret_id: str):
     hook = AwsBaseHook(client_type='secretsmanager')
     client = hook.get_client_type('secretsmanager', region_name=extra['region'])
     secret_response = client.get_secret_value(SecretId=secret_name)
-
-    print(secret_response)
     
     if 'SecretString' not in secret_response:
         raise AirflowException(f'Oops.. SecretString not found!\nResponse: {secret_response}')
 
-    return secret_response['SecretString'][secret_id]
+    secrets = json.loads(secret_response['SecretString'])
+    return secrets[secret_id]
 
 
 def snowflake_connection(role: str, warehouse: str) -> snowflake.connector.connection.SnowflakeConnection:

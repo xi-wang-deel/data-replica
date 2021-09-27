@@ -4,23 +4,13 @@ import datetime
 import subprocess
 from pprint import pprint
 from airflow import DAG
-from airflow.models import Variable
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 
 from slack_utils import slack_alert
 from dbt_utils import DBT_HOME, DBT_CONFIG
 
-from utils import aws_secret
 
-
-def test_secret():
-    scr = aws_secret('GITHUB_AUTH_TOKEN')
-    print('got secret')
-    print(scr)    
-    return
-
-  
 def show_path():
     pprint(sys.path)
     return
@@ -94,13 +84,6 @@ check_dbt = BashOperator(
 check_envs = BashOperator(
     task_id='check_envs',
     bash_command='env',
-    do_xcom_push=False,
-    dag=dag
-)
-  
-test_aws_secret = PythonOperator(
-    task_id='test_secret',
-    python_callable=test_secret,
     do_xcom_push=False,
     dag=dag
 )
