@@ -13,9 +13,8 @@ from utils import (
     aws_secret
 )
 
-
-tran_con = snowflake_connection(role='transformer', warehouse='transforming')
-clone_con = snowflake_connection(role='cloner', warehouse='dev')
+con = snowflake_connection()
+dbt_con = snowflake_connection('dbt')
 
 
 def dbt_models() -> set:
@@ -36,7 +35,7 @@ def snowflake_objs() -> list:
             table_owner = 'TRANSFORMER'
             and table_schema like 'DBT%'
     """
-    cur = clone_con.cursor()
+    cur = con.cursor()
     all_objs = list()
     for db in Variable.get('snowflake_dev_dbs').split(','):
         cur.execute(sql.format(db=db))
@@ -57,7 +56,7 @@ def pr_dbs():
             database_owner = 'CLONER'
             and database_name like 'PR%'
     """
-    cur = clone_con.cursor()
+    cur = con.cursor()
     cur.execute(sql)
     pr_dbs = cur.fetchall()
     for db in pr_dbs:
@@ -88,7 +87,7 @@ def drop_obsolete_models() -> str:
     if not old_models:
         return 'No obsolete objects!'
     
-    cur = tran_con.cursor()
+    cur = dbt_con.cursor()
     msg = 'Dropped:\n'
     for model in old_models:
         msg += f'{model[1]} {model[2]}.{model[3]}.{model[0]}\n'
@@ -106,7 +105,7 @@ def drop_obsolete_models() -> str:
 def drop_obsolete_pr_dbs() -> str:
     """Drop PR-dbs if they do not have an open PR"""
     open_prs = open_pr_numbers()
-    cur = clone_con.cursor()
+    cur = con.cursor()
 
     dropped = list()
     for db in pr_dbs():

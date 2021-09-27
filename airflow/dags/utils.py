@@ -2,11 +2,11 @@ import json
 import requests
 import logging
 import snowflake.connector
-from airflow.models import Variable
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.backends import default_backend
 from airflow import AirflowException
 from airflow.hooks.base import BaseHook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
-from botocore.exceptions import ClientError
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
@@ -19,6 +19,7 @@ extra = json.loads(snowflake_config.get_extra())
 
 
 def make_request(url: str, headers: dict=None) -> requests.models.Response:
+    """Helper function for HTTP requests"""
     session = requests.Session()
     retry = Retry(
         total=3,
@@ -41,7 +42,7 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
     return response
 
 
-def aws_secret(secret_id: str):
+def aws_secret(secret_id: str) -> str:
     """Returns a secrent string from AWS"""
     secret_name = 'data/prod/doppler'
     hook = AwsBaseHook(client_type='secretsmanager')
@@ -55,12 +56,31 @@ def aws_secret(secret_id: str):
     return secrets[secret_id]
 
 
-def snowflake_connection(role: str, warehouse: str) -> snowflake.connector.connection.SnowflakeConnection:
+def snowflake_connection(user: str=None) -> snowflake.connector.connection.SnowflakeConnection:
+    """Returns a Snowflake connector"""
+    config = {
+        'user': snowflake_config.login,
+        'password': snowflake_config.password,
+        'account': extra['account'] + '.' + extra['region'],
+    }
 
-    return snowflake.connector.connect(
-        user=snowflake_config.login,
-        password=snowflake_config.password,
-        account=extra['account'] + '.' + extra['region'],
-        role=role,
-        warehouse=warehouse,
-    )
+    if user == 'dbt':
+        with open(aws_secret('SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH'), "rb") as key:
+            p_key= serialization.load_pem_private_key(
+                key.read(),
+                password=aws_secret('SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE').encode(),
+                backend=default_backend()
+            )
+
+        pkb = p_key.private_bytes(
+            encoding=serialization.Encoding.DER,
+            format=serialization.PrivateFormat.PKCS8,
+            encryption_algorithm=serialization.NoEncryption())
+       
+        config = {
+            'user': aws_secret('SNOWFLAKE_DRONE_USER'),
+            'account': aws_secret('SNOWFLAKE_ACCOUNT'),
+            'private_key': pkb,
+        }
+
+    return snowflake.connector.connect(**config)
