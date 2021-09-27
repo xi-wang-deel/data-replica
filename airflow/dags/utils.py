@@ -43,7 +43,7 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
 
 def read_aws_secret(secret_id: str):
     """Returns a secrent string from AWS under data/prod/doppler"""
-    secret_name = Variable('data_arn') #+ secret_id
+    secret_name = 'arn:aws:secretsmanager:eu-west-1:221581667315:secret:data/prod/doppler-tBfDpQ' #+ secret_id
     hook = AwsBaseHook(client_type='secretsmanager')
     client = hook.get_client_type('secretsmanager', region_name=extra['region'])
     secret_response = client.get_secret_value(SecretId=secret_name)

@@ -13,17 +13,20 @@ from dbt_utils import DBT_HOME, DBT_CONFIG
 
 from utils import read_aws_secret
 
-# Test
-try:
-    arn = Variable('data_arn')
-    var = Variable(arn + '/GITHUB_AUTH_TOKEN')
-    print(type(var))
-except:
-    pass
 
-read_aws_secret('GITHUB_AUTH_TOKEN')    
+def test_secret():
+    # Test
+    try:
+        arn = Variable('data_arn')
+        var = Variable(arn + '/GITHUB_AUTH_TOKEN')
+        print(type(var))
+    except:
+        pass
 
+    read_aws_secret('GITHUB_AUTH_TOKEN')    
+    return
 
+  
 def show_path():
     pprint(sys.path)
     return
@@ -101,3 +104,9 @@ check_envs = BashOperator(
     dag=dag
 )
   
+test_aws_secret = PythonOperator(
+    task_id='test_secret',
+    python_callable=test_secret,
+    do_xcom_push=False,
+    dag=dag
+)
