@@ -11,19 +11,13 @@ from airflow.operators.python import PythonOperator
 from slack_utils import slack_alert
 from dbt_utils import DBT_HOME, DBT_CONFIG
 
-from utils import read_aws_secret
+from utils import aws_secret
 
 
 def test_secret():
-    # Test
-    try:
-        arn = Variable('data_arn')
-        var = Variable(arn + '/GITHUB_AUTH_TOKEN')
-        print(type(var))
-    except:
-        pass
-
-    read_aws_secret('GITHUB_AUTH_TOKEN')    
+    scr = aws_secret('GITHUB_AUTH_TOKEN')
+    print('got secret')
+    print(scr)    
     return
 
   
