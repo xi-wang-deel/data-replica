@@ -2,6 +2,7 @@ import json
 import requests
 import logging
 import snowflake.connector
+from airflow.models import Variable
 from airflow import AirflowException
 from airflow.hooks.base import BaseHook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
@@ -42,20 +43,19 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
 
 def read_aws_secret(secret_id: str):
     """Returns a secrent string from AWS under data/prod/doppler"""
-    secret_name = 'data/prod/doppler/' + secret_id
+    secret_name = Variable('data_arn') #+ secret_id
     hook = AwsBaseHook(client_type='secretsmanager')
     client = hook.get_client_type('secretsmanager', region_name=extra['region'])
+    secret_response = client.get_secret_value(SecretId=secret_name)
 
-    try:
-        secret_response = client.get_secret_value(SecretId=secret_name)
-    except ClientError as e:
-        raise e
+    print(secret_response)
+
     
-    if 'SecretString' in secret_response:
-        return secret_response['SecretString']
+    # if 'SecretString' in secret_response:
+    #     return secret_response['SecretString']
     
-    if 'SecretBinary' in secret_response:
-        raise AirflowException('It is a binary secret.\n Try using: return base64.b64decode(secret_response["SecretBinary"])')
+    # if 'SecretBinary' in secret_response:
+    #     raise AirflowException('It is a binary secret.\n Try using: return base64.b64decode(secret_response["SecretBinary"])')
 
 
 def snowflake_connection(role: str, warehouse: str) -> snowflake.connector.connection.SnowflakeConnection:

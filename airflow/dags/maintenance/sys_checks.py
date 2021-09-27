@@ -14,9 +14,14 @@ from dbt_utils import DBT_HOME, DBT_CONFIG
 from utils import read_aws_secret
 
 # Test
-var = Variable('data/prod/doppler/GITHUB_AUTH_TOKEN')
-sec = read_aws_secret('GITHUB_AUTH_TOKEN')
-print(type(var), type(sec))
+try:
+    arn = Variable('data_arn')
+    var = Variable(arn + '/GITHUB_AUTH_TOKEN')
+    print(type(var))
+except:
+    pass
+
+read_aws_secret('GITHUB_AUTH_TOKEN')    
 
 
 def show_path():
@@ -39,7 +44,7 @@ def ls_dags_dir():
 
 default_args = {
     'depends_on_past': False,
-    'email': ['leonardo.chacin@letsdeel.com', 'amit@letsdeel.com'],
+    'email': ['deel_data@letsdeel.com'],
     'email_on_failure': True,
     'on_failure_callback': slack_alert,
     'start_date': datetime.datetime(2021,1,1)
