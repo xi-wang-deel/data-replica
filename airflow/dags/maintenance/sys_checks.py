@@ -11,6 +11,13 @@ from airflow.operators.python import PythonOperator
 from slack_utils import slack_alert
 from dbt_utils import DBT_HOME, DBT_CONFIG
 
+from utils import read_aws_secret
+
+# Test
+var = Variable('data/prod/doppler/GITHUB_AUTH_TOKEN')
+sec = read_aws_secret('GITHUB_AUTH_TOKEN')
+print(type(var), type(sec))
+
 
 def show_path():
     pprint(sys.path)
@@ -89,9 +96,3 @@ check_envs = BashOperator(
     dag=dag
 )
   
-check_path
-check_dbt_dir
-check_dags_dir
-check_pip
-check_dbt
-check_envs
