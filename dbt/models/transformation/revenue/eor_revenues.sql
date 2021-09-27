@@ -63,9 +63,7 @@ conversion as(
         fxt.to_currency, 
         max(fxt.rate) as rate
     from {{ ref('forex') }} fxt
-    where 
-        fxt.to_currency not in ('USD')
-        and fxt.from_currency in ('USD')
+    where fxt.from_currency in ('USD')
     group by 1,2,3
 ),
 
