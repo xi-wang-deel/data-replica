@@ -6,7 +6,7 @@
 
 select
     a.id as account_id,
-    a.deel_company_id_c as deel_organization_id,
+    a.deel_company_id_c as deel_organization_id, -- TODO IT NEEDS TO BE DEDUPED HERE
     a.name as account_name,
     a.created_date as created_date,
     a.owner_id as owner_id,
