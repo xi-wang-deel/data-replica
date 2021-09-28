@@ -10,5 +10,7 @@ select id,
        email,
        name,
        profile_type,
-       country
+       country,
+       last_team,
+       lower(kyc)as kyc
 from {{ source('postgres_rds_public', 'profile') }}

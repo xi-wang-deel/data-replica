@@ -32,6 +32,7 @@ sources:
       - name: teams
       - name: teamprofiles
       - name: transaction
+      - name: users
       - name: withdrawal
   - name: postgres_rds_payments
     database: raw
@@ -46,6 +47,16 @@ sources:
       - name: fees
       - name: cards
       - name: balances
+  - name: postgres_rds_accounting
+    database: raw
+    tables:
+      - name: integrations
+      - name: vendors
+  - name: postgres_rds_hr
+    database: raw
+    tables:
+      - name: integrations
+      - name: employeemappings
   - name: stitch_rds
     database: raw
     tables:

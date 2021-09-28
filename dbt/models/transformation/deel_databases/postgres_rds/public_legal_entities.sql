@@ -14,7 +14,8 @@ select
     isdeelshield as is_deel_shield,
     replace(address['country'], '"', '') country_code,
     replace(address['province'], '"', '') province,
-    replace(address['city'], '"', '') city
+    replace(address['city'], '"', '') city,
+    createdAt as created_at
 from
     --"RAW"."POSTGRES_RDS_PUBLIC"."LEGALENTITIES"
     {{ source('postgres_rds_public', 'legalentities') }}

@@ -18,3 +18,7 @@ models:
           description: 'Client / contractor'
         - name: country
           description: 'Client / contractor country'
+        - name: last_team
+          description: Last team assocated with
+        - name: kyc
+          description: Trusted, verified, or blocked
