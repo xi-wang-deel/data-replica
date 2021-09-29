@@ -34,6 +34,7 @@ sources:
       - name: transaction
       - name: users
       - name: withdrawal
+      - name: salesforceaccounts
   - name: postgres_rds_payments
     database: raw
     tables:
