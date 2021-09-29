@@ -2,8 +2,9 @@ import os
 import datetime
 import subprocess
 from airflow import DAG
-from airflow import AirflowException
 from airflow.models import Variable
+from airflow import AirflowException
+from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 
@@ -79,7 +80,7 @@ dag = DAG(
     schedule_interval='@daily',
     default_args=default_args,
     tags=['dbt', 'maintenance'],
-    description='Create manifest file and move to s3',
+    description='Clean dbt, create the manifest file and move to s3, as well as installing dbt deps',
     catchup=False
 )
 
@@ -89,4 +90,10 @@ export_dbt_docs = PythonOperator(
     python_callable=main
 )
 
-export_dbt_docs
+dbt_deps = BashOperator(
+    task_id='install_dbt_deps',
+    bash_command=f'dbt deps {DBT_CONFIG}',
+    dag=dag
+)
+
+export_dbt_docs >> dbt_deps
