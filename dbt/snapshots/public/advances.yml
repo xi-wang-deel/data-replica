@@ -1,0 +1,71 @@
+version: 2
+
+models:
+    - name: advances_snapshot
+      description: Advances snapshot from the Deel app
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - advance_id
+              - _fivetran_synced
+              
+      columns:
+        - name: advance_id
+          description: Natural ID
+          tests:
+            - not_null
+
+        - name: profile_id
+          tests:
+          - not_null
+        
+        - name: contract_id
+
+        - name: status
+
+        - name: purchased_amount
+
+        - name: advance_amount
+
+        - name: discount_rate
+
+        - name: discount_amount
+          description: Fee for requesting a cash advance on the card
+
+        - name: agreed_at
+
+        - name: created_at
+
+        - name: updated_at
+
+        - name: pending_at
+
+        - name: approved_at
+          description: timestamp for approval date
+
+        - name: settled_at
+
+        - name: declined_at
+
+        - name: due_date
+
+        - name: _fivetran_deleted
+          description: ""
+
+        - name: _fivetran_synced
+          description: ""
+
+        - name: dbt_snapshot_at
+          description: ""
+
+        - name: dbt_scd_id
+          description: ""
+
+        - name: dbt_updated_at
+          description: ""
+
+        - name: dbt_valid_from
+          description: ""
+
+        - name: dbt_valid_to
+          description: ""

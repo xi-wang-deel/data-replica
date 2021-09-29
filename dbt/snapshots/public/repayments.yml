@@ -1,0 +1,31 @@
+version: 2
+
+models:
+    - name: repayments_snapshot
+      description: Repayments snapshot
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - payment_id
+              - _fivetran_synced
+
+      columns:
+        - name: payment_id
+          description: Technical ID
+          tests:
+            - not_null
+
+        - name: advance_id
+          description: Link to Advances
+
+        - name: created_at
+          description: timestamp
+
+        - name: deleted_at
+          description: timestamp
+
+        - name: currency_rates
+          description: Currency rates at the moment of advances repayments
+
+        - name: left_to_pay
+          description: Amount Left to Pay

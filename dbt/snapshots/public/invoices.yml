@@ -1,0 +1,189 @@
+version: 2
+
+models:
+    - name: invoices_snapshot
+      description: Invoices snapshot
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - invoice_id
+              - _fivetran_synced
+              
+      columns:
+        - name: invoice_id
+          description: Technical ID of the invoice
+          tests:
+            - not_null
+
+        - name: created_at
+          description: Timestamp when the row was created
+
+        - name: amount
+          description: Total amount in USD
+
+        - name: currency_rates
+          description: Currency exchange rate when this invoice was created
+
+        - name: currency
+          description: Currency to use for invoice (contract currency)
+
+        - name: exchange_fee
+          descritpion: Exchange fee detrmined by invoice and payment currencies
+
+        - name: payment_currency
+          description: Currency to use for receipts  (client paid)
+
+        - name: root_invoice_id
+          description: when not null, this is the root invoice when part of a mass-payment invoice
+
+        - name: user_id
+          description: Link to clients table (that is created based on profiles table)
+
+        - name: team_id
+          description: Link to teams table
+
+        - name: contractor_id
+          description: Link to contractors table
+
+        - name: paid_at
+          description: Timestamp when client paid invoice
+
+        - name: status
+          description: "{{ doc('invoice_status') }}"
+          tests:
+            - accepted_values:
+                values: ['cancelled', 'failed', 'open', 'paid', 'pending', 'preprocessing', 'processing', 'skipped']
+
+        - name: contract_id
+          description: Link to contracts table
+
+        - name: internal_tx_id
+          description: Link to transactions table
+
+        - name: deel_fee
+          description: Fees to pay to deel (in USD)
+
+        - name: payment_method
+          description: Method used to pay for this invoice
+
+        - name: payment_method_fees
+          description: Fee according to the payment method selected to pay the invoice
+
+        - name: fee
+          description: invoice fee
+
+        - name: reactivated_id
+          description: id for  reactivated
+
+        - name: issued_at
+          description: timestamp for issue
+
+        - name: type
+          description:  payment, eor_deposit, eor_first_payment
+
+
+        - name: invoice_id
+          description: ""
+
+        - name: tx_id
+          description: ""
+
+        - name: payment_method_id
+          description: ""
+
+        - name: contractor_tx_id
+          description: ""
+
+        - name: eor_team_id
+          description: ""
+
+        - name: payments_transaction_id
+          description: ""
+
+        - name: approval_required_reason
+          description: ""
+
+
+        - name: actual_amount_paid
+          description: ""
+
+        - name: exchange_fees
+          description: ""
+
+
+        - name: payment_fees
+          description: ""
+
+
+        - name: beneficiary_details
+          description: ""
+
+        - name: money_received_at
+          description: ""
+
+
+        - name: is_auto
+          description: ""
+
+        - name: is_early_paid
+          description: ""
+
+        - name: is_paid_to_contractor
+          description: ""
+
+        - name: adjustment
+          description: ""
+
+        - name: period_end
+          description: ""
+
+        - name: period_start
+          description: ""
+
+        - name: filename
+          description: ""
+
+        - name: ref
+          description: ""
+
+        - name: description
+          description: ""
+
+        - name: charge_back
+          description: ""
+
+
+        - name: terminate_contract_after_payment
+          description: ""
+
+        - name: preserve
+          description: ""
+
+
+        - name: cancellation_reason
+          description: ""
+
+        - name: cancelled_at
+          description: ""
+
+
+        - name: deleted_at
+          description: ""
+
+        - name: _fivetran_deleted
+          description: ""
+
+        - name: _fivetran_synced
+          description: ""
+
+        - name: dbt_scd_id
+          description: ""
+
+        - name: dbt_updated_at
+          description: ""
+
+        - name: dbt_valid_from
+          description: ""
+
+        - name: dbt_valid_to
+          description: ""

@@ -4,6 +4,7 @@ import logging
 import snowflake.connector
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
+from airflow.models import Variable
 from airflow import AirflowException
 from airflow.hooks.base import BaseHook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
@@ -64,7 +65,7 @@ def snowflake_connection(user: str=None) -> snowflake.connector.connection.Snowf
         'account': extra['account'] + '.' + extra['region'],
     }
 
-    if user == 'dbt':
+    if user == 'dbt' and Variable.get('is_prod') == 'true':
         with open(aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH'), "rb") as key:
             p_key= serialization.load_pem_private_key(
                 key.read(),

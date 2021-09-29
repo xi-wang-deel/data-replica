@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: withdrawal_snapshot
+    description: ""
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - withdrawal_id
+            - _fivetran_synced
+
+    columns:
+      - name: withdrawal_id
+        description: ""
+
+      - name: transaction_id
+        description: ""
+
+      - name: automation_rule_id
+        description: ""
+
+      - name: external_transaction_id
+        description: ""
+
+      - name: status
+        description: ""
+
+      - name: reference
+        description: ""
+
+      - name: payment_method
+        description: ""
+
+      - name: payload
+        description: ""
+
+      - name: rates
+        description: ""
+
+      - name: withdrawal_method
+        description: ""
+
+      - name: settlement_amount
+        description: ""
+
+      - name: paid_at
+        description: ""
+
+      - name: revenue
+        description: ""
+
+      - name: used_psp
+        description: ""
+
+      - name: settlement_currency
+        description: ""
+
+      - name: purpose
+        description: ""
+
+      - name: approval_required_reason
+        description: ""
+
+      - name: client_method
+        description: ""
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: _fivetran_deleted
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""
+
+      - name: dbt_snapshot_at
+        description: ""
+
+      - name: dbt_scd_id
+        description: ""
+
+      - name: dbt_updated_at
+        description: ""
+
+      - name: dbt_valid_from
+        description: ""
+
+      - name: dbt_valid_to
+        description: ""

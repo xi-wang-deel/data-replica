@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: hourly_report_snapshot
+    description: ""
+    tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - hourly_report_id
+              - _fivetran_synced
+
+    columns:
+      - name: hourly_report_id
+        description: Natural key
+
+      - name: contract_id
+        description: ""
+
+      - name: invoice_id
+        description: ""
+
+      - name: reporter_profile_id
+        description: ""
+
+      - name: reviewer_profile_id
+        description: ""
+
+      - name: remover_profile_id
+        description: ""
+
+      - name: deposit_id
+        description: ""
+
+      - name: payment_cycle_id
+        description: ""
+
+      - name: recurring_report_id
+        description: ""
+
+      - name: reported_at
+        description: ""
+
+      - name: is_confirmed
+        description: ""
+
+      - name: description
+        description: ""
+
+      - name: status
+        description: ""
+
+      - name: bonus_amount
+        description: ""
+
+      - name: amount
+        description: ""
+
+      - name: total
+        description: ""
+
+      - name: filename
+        description: ""
+
+      - name: deel_commission
+        description: ""
+
+      - name: title
+        description: ""
+
+      - name: review_reason
+        description: ""
+
+      - name: reviewed_at
+        description: ""
+
+      - name: type
+        description: ""
+
+      - name: accounting_integrations_data
+        description: ""
+
+      - name: created_at
+        description: ""
+
+      - name: delete_reason
+        description: ""
+
+      - name: deleted_at
+        description: ""
+
+      - name: _fivetran_deleted
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""
+
+      - name: dbt_snapshot_at
+        description: ""
+
+      - name: dbt_scd_id
+        description: ""
+
+      - name: dbt_updated_at
+        description: ""
+
+      - name: dbt_valid_from
+        description: ""
+
+      - name: dbt_valid_to
+        description: ""

@@ -1,7 +1,9 @@
 import datetime
 from airflow import DAG
+from airflow.utils.task_group import TaskGroup
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
+
 from dbt_utils import DbtTaskGenerator
 from slack_utils import slack_alert
 
@@ -10,25 +12,28 @@ default_args = {
     'owner':'Piotr',
     'depends_on_past': False,
     'start_date': datetime.datetime(2021, 8, 11),
-    "email": ["piotr@letsdeel.com"],
-    "email_on_failure": False,
     'on_failure_callback': slack_alert,
 }
 
-# TODO should every single EL / ELT pipeline start with elt?
 dag = DAG(
-    dag_id="elt_deel_databases",
-    schedule_interval="0 */1 * * *",
-    tags=["raw", "deel_platform"],
+    dag_id='elt_deel_databases',
+    schedule_interval='0 */1 * * *',
+    tags=['raw', 'deel_platform'],
     default_args=default_args,
     description='Extract and load from deel databases',
     catchup=False,
+)
+
+load_group = TaskGroup(
+    group_id='Fivetran', 
+    dag=dag
 )
 
 stage_rds = FivetranOperator(
     task_id='stage_rds',
     fivetran_conn_id='fivetran_conn',
     connector_id='enjoying_staff',
+    task_group=load_group,
     dag=dag
 )
 
@@ -37,6 +42,7 @@ rds_sensor = FivetranSensor(
     fivetran_conn_id='fivetran_conn',
     connector_id='enjoying_staff',
     poke_interval=5,
+    task_group=load_group,
     dag=dag
 )
 
@@ -50,6 +56,12 @@ stitch_rds_tasks = DbtTaskGenerator(
     tag='stitch_rds'
 )
 
+deel_snapshots = DbtTaskGenerator(
+    dag=dag,
+    tag='snapshot'
+)
+
 stage_rds >> rds_sensor
 postgres_rds_tasks.map_tasks(upstream=rds_sensor)
 stitch_rds_tasks.map_tasks(upstream=rds_sensor)
+deel_snapshots.map_tasks(upstream=rds_sensor)

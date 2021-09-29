@@ -1,0 +1,37 @@
+version: 2
+
+models:
+    - name: eor_deposit_accruals_snapshot
+      description: EOR deposit accrial snapshot
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - deposit_accrual_id
+              - _fivetran_synced
+
+      columns:
+        - name: deposit_accrual_id
+          description: Technical ID
+          tests:
+            - not_null
+
+        - name: eor_contract_id
+          description: Link to eor_contracts table
+
+        - name: created_at
+          description: Date of transaction
+
+        - name: updated_at
+          description: Date transaction row was last updated
+
+        - name: total_months
+          description: Total months to accrue
+
+        - name: months_left
+          description: Months left to accrue
+
+        - name: status
+          description: Active, cancelled, or pending
+          tests:
+            - accepted_values:
+                values: ['active', 'cancelled', 'pending']

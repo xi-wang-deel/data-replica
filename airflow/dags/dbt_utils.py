@@ -1,6 +1,5 @@
 import json
 from typing import Optional
-
 from airflow.models import Variable
 from airflow.models.dag import DagContext
 from airflow.utils.task_group import TaskGroup

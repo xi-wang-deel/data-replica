@@ -1,0 +1,62 @@
+{% snapshot profile_snapshot %}
+
+{{ config(
+    tags = ['deel_snapshot', 'snapshot'],
+    target_schema = 'deel_public',
+    unique_key = 'profile_id',
+    strategy='timestamp',
+    updated_at='_fivetran_synced',
+  )
+}}
+
+select 
+    id as profile_id,
+    user_id,
+    personal_team as team_id,
+    last_team as last_team_id,
+    last_organization_id,
+    company_id,
+    address_id,
+    profile_type,
+    name,
+    email,
+    pic_url,
+    dob,
+    phone as phone_number,
+    job_title,
+    username,
+    stripe_customer_id,
+    stripe_gb_customer_id,
+    signature,
+    last_login,
+    timezone,
+    currency,
+    country,
+    nullIf(citizen, '') as citizen_contry,
+    lower(kyc) as kyc,
+    flags,
+    
+    signature_url,
+    invitation_message,
+    advance_approval_type,
+    deel_fee_percent,
+    is_eor,
+    is_auto_withdraw_enabled,
+    
+    is_auto_pay_enabled,
+    is_own_shareholder,
+    employee as is_employee,
+    auto_approve_withdrawal as has_auto_approve_withdrawal,
+    compliance_review_confirmed as is_compliance_review_confirmed,
+    company as company_data,
+    data,
+    dashboard,
+    created_at,
+    updated_at,
+    _fivetran_deleted,
+    _fivetran_synced,
+    current_timestamp() as dbt_snapshot_at
+from 
+    {{ source('postgres_rds_public', 'profile') }}
+
+{% endsnapshot %}

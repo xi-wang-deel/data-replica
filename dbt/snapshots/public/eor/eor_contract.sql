@@ -1,0 +1,60 @@
+{% snapshot eor_contract_snapshot %}
+
+{{ config(
+    tags = ['deel_snapshot', 'snapshot'],
+    target_schema = 'deel_public',
+    unique_key = 'eor_contract_id',
+    strategy='timestamp',
+    updated_at='_fivetran_synced',
+  )
+}}
+
+select 
+    id as eor_contract_id,
+    contractid as contract_id, -- contractor?
+    employeecontractid as employee_contract_id,
+    employeeid as employee_profile_id,
+    EORId as eor_id,
+    healthplanid as health_plan_id,
+    refundmethodid as refund_method_id,
+    resignationlettertemplateid as resignation_letter_template_id,
+    
+    quoterequestedat as quote_requested_at,
+    quoterespondedat as quote_responded_at,
+    startdate as start_date,
+    
+    exclusivityend as exclusivity_end,
+    employmentcountry as employment_country, 
+    employmentstate as employment_state,
+    firstmonthemployercost as first_month_employer_cost, 
+    firstmonthsalary as first_month_salary, 
+    signingbonus as signing_bonus,
+    depositmonths as deposit_months, 
+    workvisa as has_work_visa, 
+    quote,
+    quotestartdate as quote_start_date,
+    signfees as sign_fees,
+    endingtype as ending_type,
+    endingadditionalinfo as ending_additional_info,
+    endingapprovalstatus as ending_approval_status,
+    endingapprovedat as ending_approved_at,
+    enddateconfirmedat as end_date_confirmed_at,
+    endingdocumentsconfirmedat as ending_documents_confirmed_at,
+    endingfinalpaymentconfirmedat as ending_final_payment_confirmed_at,
+    completedonboarding as completed_onboarding,
+    payrolleligible as payroll_eligible,
+    
+    resignationletterattachment as resignation_letteratt_achment,
+    resignationlettersignedat as resignation_letter_signed_at,
+
+    resignationlettersignature as resignation_letter_signature,
+    data,
+    createdat as created_at, 
+    updatedat as updated_at,
+    _fivetran_deleted,
+    _fivetran_synced,
+    current_timestamp() as dbt_snapshot_at
+from 
+    {{ source('postgres_rds_public', 'eorcontracts') }}
+
+{% endsnapshot %}

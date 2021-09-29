@@ -1,0 +1,31 @@
+version: 2
+
+models:
+    - name: eor_deposits_snapshot
+      description: EOR deposits snapshot
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - deposit_id
+              - _fivetran_synced
+
+      columns:
+        - name: deposit_id
+          description: Technical ID
+          tests:
+            - not_null
+
+        - name: eor_contract_id
+          description: Link to eor_contracts table
+
+        - name: invoice_id
+          description: Link to invoices table
+
+        - name: created_at
+          description: Date of transaction
+
+        - name: updated_at
+          description: Date transaction row was last updated
+
+        - name: due
+          description: Deposit due date

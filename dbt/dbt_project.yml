@@ -34,6 +34,6 @@ clean-targets:         # directories to be removed by `dbt clean`
 # using the `{{ config(...) }}` macro.
 models:
   snowflake:
-      # Applies to all files under models/test/
-      test:
+      # Applies to all files under models/analytics/
+      analytics:
           materialized: view

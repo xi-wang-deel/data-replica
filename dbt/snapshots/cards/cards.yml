@@ -1,0 +1,85 @@
+version: 2
+
+models:
+    - name: cards_snapshot
+      description: Cards snapshot
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - card_id
+              - _fivetran_synced
+              
+      columns:
+        - name: card_id
+          description: Technical ID of the card fees
+          tests:
+            - not_null
+
+        - name: card_user_id
+          description: link to card_user_snapshot.user_id
+
+        - name: terminationDate
+          description: date card was terminated
+
+        - name: external_card_id
+          description: Maps to credit_card_snapshot.card_id
+
+        - name: logo_id
+          description: ""
+
+        - name: issuer
+          description: ""
+
+        - name: name
+          description: ""
+
+        - name: pin
+          description: ""
+
+        - name: is_active
+          description: ""
+
+        - name: last_4
+          description: ""
+
+        - name: type
+          description: ""
+
+        - name: is_blocked
+          description: ""
+
+        - name: expiration_date
+          description: date of expiration
+
+        - name: termination_date
+          description: ""
+
+        - name: created_at
+          description: ""
+
+        - name: updated_at
+          description: ""
+
+        - name: deleted_at
+          description: ""
+
+        - name: _fivetran_deleted
+          description: ""
+
+        - name: _fivetran_synced
+          description: ""
+
+        - name: dbt_snapshot_at
+          description: ""
+
+        - name: dbt_scd_id
+          description: ""
+
+        - name: dbt_updated_at
+          description: ""
+
+        - name: dbt_valid_from
+          description: ""
+
+        - name: dbt_valid_to
+          description: ""

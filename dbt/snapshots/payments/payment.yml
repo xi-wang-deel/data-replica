@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: payment_snapshot
+    description: ""
+    tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - payment_id
+              - _fivetran_synced
+
+    columns:
+      - name: payment_id
+        description: ""
+
+      - name: status
+        description: ""
+
+      - name: provider
+        description: ""
+
+      - name: provider_ref
+        description: ""
+
+      - name: amount
+        description: ""
+
+      - name: currency
+        description: ""
+
+      - name: settlement_amount
+        description: ""
+
+      - name: settlement_currency
+        description: ""
+
+      - name: result
+        description: ""
+
+      - name: client_ref
+        description: ""
+
+      - name: fees
+        description: ""
+
+      - name: data
+        description: ""
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: deleted_at
+        description: ""
+
+      - name: _fivetran_deleted
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""
+
+      - name: dbt_snapshot_at
+        description: ""
+
+      - name: dbt_scd_id
+        description: ""
+
+      - name: dbt_updated_at
+        description: ""
+
+      - name: dbt_valid_from
+        description: ""
+
+      - name: dbt_valid_to
+        description: ""
