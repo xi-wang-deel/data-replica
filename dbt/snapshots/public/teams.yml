@@ -3,11 +3,11 @@ version: 2
 models:
   - name: teams_snapshot
     description: Teams snapshot
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - team_id
-            - _fivetran_synced
+    # tests:
+    #   - dbt_utils.unique_combination_of_columns:
+    #       combination_of_columns:
+    #         - team_id
+    #         - _fivetran_synced
               
     columns:
       - name: team_id

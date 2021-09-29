@@ -3,11 +3,11 @@ version: 2
 models:
     - name: eor_deposit_refunds_snapshot
       description: EOR deposit refunds snapshot
-      tests:
-        - dbt_utils.unique_combination_of_columns:
-            combination_of_columns:
-              - deposit_refund_id
-              - _fivetran_synced
+      # tests:
+      #   - dbt_utils.unique_combination_of_columns:
+      #       combination_of_columns:
+      #         - deposit_refund_id
+      #         - _fivetran_synced
 
       columns:
         - name: deposit_refund_id

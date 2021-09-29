@@ -3,11 +3,11 @@ version: 2
 models:
   - name: legal_entities_snapshot
     description: ""
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - legal_entity_id
-            - _fivetran_synced
+    # tests:
+    #   - dbt_utils.unique_combination_of_columns:
+    #       combination_of_columns:
+    #         - legal_entity_id
+    #         - _fivetran_synced
 
     columns:
       - name: legal_entity_id

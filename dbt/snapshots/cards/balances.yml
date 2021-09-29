@@ -4,10 +4,10 @@ models:
   - name: card_balance_snapshot
     description: ""
     tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - card_balance_id
-            - _fivetran_synced
+      # - dbt_utils.unique_combination_of_columns:
+      #     combination_of_columns:
+      #       - card_balance_id
+      #       - _fivetran_synced
 
     columns:
       - name: card_balance_id

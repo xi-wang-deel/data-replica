@@ -3,11 +3,11 @@ version: 2
 models:
   - name: user_snapshot
     description: ""
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - user_id
-            - _fivetran_synced
+    # tests:
+    #   - dbt_utils.unique_combination_of_columns:
+    #       combination_of_columns:
+    #         - user_id
+    #         - _fivetran_synced
 
     columns:
       - name: user_id

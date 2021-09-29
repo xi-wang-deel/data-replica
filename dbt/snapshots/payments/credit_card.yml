@@ -3,11 +3,11 @@ version: 2
 models:
   - name: credit_card_snapshot
     description: ""
-    tests:
-        - dbt_utils.unique_combination_of_columns:
-            combination_of_columns:
-              - card_transaction_id
-              - _fivetran_synced
+    # tests:
+    #     - dbt_utils.unique_combination_of_columns:
+    #         combination_of_columns:
+    #           - card_transaction_id
+    #           - _fivetran_synced
 
     columns:
       - name: card_transaction_id
