@@ -46,7 +46,7 @@ _temp_contract_requirements as (
         ec.employee_profile_id,
         c.country,
         c.state,
-        cr.id as requirement_id,
+        cr.contract_requirement_id as requirement_id,
         cr.is_optional,
         coalesce(ctf.filename, conf.filename) as filename
     from 
@@ -59,7 +59,7 @@ _temp_contract_requirements as (
             and cr.type = 'employee'
         left join {{ ref('public_contract_files') }} ctf
             on ctf.contract_id = c.id
-            and ctf.contract_requirement_id = cr.id
+            and ctf.contract_requirement_id = cr.contract_requirement_id
         left join {{ ref('public_contractor_files') }} conf
             on conf.profile_id = ec.employee_profile_id
 ),

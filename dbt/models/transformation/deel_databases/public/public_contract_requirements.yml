@@ -4,7 +4,7 @@ models:
     - name: public_contract_requirements
       description: "Clean ContractRequirements table on transformation DB"
       columns:
-        - name: id
+        - name: contract_requirement_id
           description: Technical ID
           tests:
             - unique
