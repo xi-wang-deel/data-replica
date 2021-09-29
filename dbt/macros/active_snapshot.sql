@@ -8,7 +8,7 @@
     {% set query %}
         select 1
         from 
-            "{{ env_var('SNOWFLAKE_TRANSFORMATION_DB') }}".information_schema.columns
+            "{{ env_var('SNOWFLAKE_TRANSFORMATION_DB')|upper }}".information_schema.columns
         where 
             table_name = upper('{{ object_name }}')
             and column_name = 'DELETED_AT'
