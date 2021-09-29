@@ -16,7 +16,5 @@ select
     is_optional,
     is_required_for_payroll,
     is_required_in_30_days
-from 
-    {{ ref('contract_requirements_snapshot') }} 
-where
-    {{ active_snapshot('contract_requirements_snapshot') }} 
+from
+    {{ active_snapshot('contract_requirements_snapshot') }}
