@@ -1,0 +1,48 @@
+version: 2
+
+models:
+    - name: eor_payrolls_snapshot
+      description: EOR payrolls snapshot
+      # tests:
+      #   - dbt_utils.unique_combination_of_columns:
+      #       combination_of_columns:
+      #         - deposit_id
+      #         - _fivetran_synced
+
+      columns:
+        - name: payroll
+          description: Technical ID
+          tests:
+            - not_null
+
+        - name: eor_contract_id
+          description: Link to eor_contracts table
+
+        - name: payment_cycle_id
+          description: Link to payment cycle table
+
+        - name: status
+          description: upcoming, active, locked, completed, manually_removed
+
+        - name: start
+          description: Payroll start date
+
+        - name: lock
+          description: Payroll lock date
+
+        - name: end
+          description: Payroll end date
+
+        - name: created_at
+          description: Date of transaction
+
+        - name: updated_at
+          description: Date transaction row was last updated
+
+        - name: net_payment
+
+        - name: amendment_user_id
+          description: User who amended payroll
+
+        - name: is_amended
+          description: Payroll amended boolean

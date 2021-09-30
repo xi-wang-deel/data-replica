@@ -14,6 +14,8 @@ models:
             - not_null
         - name: created_at
           description: Timestamp when the row was created
+        - name: updated_at
+          description: Timestamp when the row was updated_at
         - name: amount
           description: Total amount in USD
         - name: rates

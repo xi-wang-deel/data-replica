@@ -27,6 +27,8 @@ sources:
       - name: invoice
       - name: legalentities
       - name: organizations
+      - name: payrolls
+      - name: payslips
       - name: profile
       - name: repayments
       - name: teams

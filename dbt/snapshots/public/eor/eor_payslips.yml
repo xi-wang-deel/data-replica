@@ -1,0 +1,55 @@
+version: 2
+
+models:
+    - name: eor_payslips_snapshot
+      description: EOR payslips snapshot
+      # tests:
+      #   - dbt_utils.unique_combination_of_columns:
+      #       combination_of_columns:
+      #         - deposit_id
+      #         - _fivetran_synced
+
+      columns:
+        - name: payslip_id
+          description: Technical ID
+          tests:
+            - not_null
+
+        - name: eor_contract_id
+          description: Link to eor_contracts table
+
+        - name: employee_profile_id
+          description: Link to profiles table
+
+        - name: from
+          description: Payslip start date
+
+        - name: to
+          description: Payslip end date
+
+        - name: filename
+          description: Payslip filename uploaded
+
+        - name: created_at
+          description: Date of transaction
+
+        - name: updated_at
+          description: Date transaction row was last updated
+
+        - name: status
+          description: pending_approval, approved, rejected
+
+        - name: rejected_by_user_id
+          description: User who rejected payslip
+
+        - name: rejected_at
+          description: Date of rejection
+
+        - name: rejected_reason
+          description: Reason for rejection freeflow text
+
+        - name: uploader_user_id
+          description: User who uploaded file
+
+        - name: uploaded_at
+          description: Date of file upload

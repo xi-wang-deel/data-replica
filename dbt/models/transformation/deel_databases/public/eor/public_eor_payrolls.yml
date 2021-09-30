@@ -1,0 +1,43 @@
+version: 2
+
+models:
+    - name: public_eor_payrolls
+      description: EOR payrolls
+
+      columns:
+        - name: id
+          description: Technical ID
+          tests:
+            - not_null
+
+        - name: eor_contract_id
+          description: Link to eor_contracts table
+
+        - name: payment_cycle_id
+          description: Link to payment cycle table
+
+        - name: status
+          description: upcoming, active, locked, completed, manually_removed
+
+        - name: start
+          description: Payroll start date
+
+        - name: lock
+          description: Payroll lock date
+
+        - name: end
+          description: Payroll end date
+
+        - name: created_at
+          description: Date of transaction
+
+        - name: updated_at
+          description: Date transaction row was last updated
+
+        - name: net_payment
+
+        - name: amendment_user_id
+          description: User who amended payroll
+
+        - name: is_amended
+          description: Payroll amended boolean

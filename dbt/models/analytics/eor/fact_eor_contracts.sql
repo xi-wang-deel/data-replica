@@ -27,6 +27,61 @@ eor_contract_accruing_deposits as (
         join {{ ref('public_invoices') }} i
             on i.id = hr.invoice_id
     group by 1,2,3
+),
+
+active_payroll as (
+    select distinct
+        eor_contract_id
+    from {{ ref('public_eor_payrolls') }}
+    where 
+        "start" <= current_date()
+        and end >= current_date()
+),
+
+active_payslips as (
+    select
+        eor_contract_id,
+        count(*) as total_active_payslips,
+        sum(
+            case 
+                when status = 'pending_approval' then 1
+                else 0
+            end
+        ) as total_active_payslips_pending_approval,
+        sum(
+            case 
+                when status = 'approved' then 1
+                else 0
+            end
+        ) as total_active_payslips_approved
+    from {{ ref('public_eor_payslips') }}
+    where 
+        "from" <= current_date()
+        and "to" >= current_date()
+    group by 1
+),
+
+invoices_updated as (
+    select
+        ec.id as eor_contract_id,
+        max(i.updated_at) as latest_invoice_updated_at
+    from 
+        {{ ref('public_invoices') }} i
+        join {{ ref('public_eor_contracts') }} ec
+            on ec.contract_id = i.contract_id
+    group by 1
+),
+
+invoices_updated as (
+    select
+        ec.id as eor_contract_id,
+        max(i.updated_at) as latest_invoice_updated_at
+    from 
+        {{ ref('public_invoices') }} i
+        join {{ ref('public_eor_contracts') }} ec
+            on ec.contract_id = i.contract_id
+    where date_trunc('month', i.updated_at) = date_trunc('month', current_date())
+    group by 1
 )
 
 select
@@ -136,7 +191,19 @@ select
     ec.step_sexual_harassment_training,
     ec.step_sign_contract,
     ec.step_sign_up,
-    ec.step_signing_bonus
+    ec.step_signing_bonus,
+    case
+        when date_part('day', invup.latest_invoice_updated_at) >= 15 then 1
+        when date_part('day', invup.latest_invoice_updated_at) < 15 then 0
+        else null  -- no invoice this month
+    end as invoice_updated_after_15th,
+    case 
+        when aproll.eor_contract_id is not null then 1
+        else 0
+    end as is_active_payroll,
+    apslip.total_active_payslips,
+    apslip.total_active_payslips_pending_approval,
+    apslip.total_active_payslips_approved 
 from 
     {{ ref('base_eor_contracts') }} ec
     left join {{ ref('public_contracts') }} c
@@ -149,3 +216,9 @@ from
         on deorc.country = ec.employment_country
     left join eor_contract_accruing_deposits ecad
         on ecad.eor_contract_id = ec.eor_contract_id
+    left join active_payroll aproll
+        on aproll.eor_contract_id = ec.eor_contract_id
+    left join active_payslips apslip
+        on apslip.eor_contract_id = ec.eor_contract_id
+    left join invoices_updated invup
+        on invup.eor_contract_id = ec.eor_contract_id
