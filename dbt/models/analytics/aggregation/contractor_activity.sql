@@ -96,7 +96,7 @@ select
     coalesce(acc.contractor_id, cip.contractor_id) as contractor_id,
     case
         when day = last_day(day) then 1
-        when day = current_date() - 1 then 1
+        when day = current_date() - 1 and last_day(day) <> current_date() then 1
         else 0
     end as is_month_last_day_or_now,
     -- Contracts
