@@ -26,7 +26,7 @@ select
 from 
     {{ source('postgres_rds_hr', 'employeemappings') }} e
 where
-    exists (select 1 from {{ ref('hr_integrations_snapshot') }} i where i.hr_integration_id = e.hr_integration_id)
+    exists (select 1 from {{ ref('hr_integrations_snapshot') }} i where i.hr_integration_id = e.integrationid)
 
 {% endsnapshot %}
 

@@ -4,7 +4,7 @@ models:
     - name: hr_integrations_snapshot
       description: "Clean hr.integrations table on transformation DB"
       columns:
-        - name: id
+        - name: hr_integration_id
           description: Technical id for the accounting integration
           tests:
             - not_null

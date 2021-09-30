@@ -24,7 +24,6 @@ select
 from 
     {{ source('postgres_rds_accounting', 'vendors') }} v
 where 
-    exists (select 1 from {{ ref('accounting_integrations_snapshot') }} i where i.accounting_integration_id = v.accounting_integration_id)
-
+    exists (select 1 from {{ ref('accounting_integrations_snapshot') }} i where i.accounting_integration_id = v.integrationid)
 
 {% endsnapshot %}
