@@ -9,8 +9,7 @@ select
     createdat as created_at,
     updatedat as updated_at,
     accountid as account_id,
-    organizationid as organization_id,
-    industry
+    organizationid as organization_id
 --from RAW.POSTGRES_RDS_PUBLIC.SALESFORCEACCOUNTS
 from {{ source('postgres_rds_public', 'salesforceaccounts') }}
 where deletedAt is null
