@@ -11,7 +11,7 @@
 
 select 
     id as employee_bank_id,
-    employeeid as employee_id,
+    employeeid as employee_profile_id,
     payload,
     status,
     createdat as created_at,

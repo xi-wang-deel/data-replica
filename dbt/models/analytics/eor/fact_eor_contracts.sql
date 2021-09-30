@@ -84,7 +84,7 @@ select
     ec.management_fee,
     ec.health_benefit,
     ec.variable,
-    ec.organisation_type,
+    ec.organization_type,
     ec.holidays_type,
     ec.probation_period_type,
     con.email as eor_email,
@@ -94,7 +94,7 @@ select
         when deorc.country is not null then 1
         else 0
     end as is_deel_covered_country,
-    ec.eor_management_comission,
+    ec.eor_management_commission,
     ec.eor_payment_due_day,
     case
         when ec.eor_is_affiliate = 'true' then 'affiliate'

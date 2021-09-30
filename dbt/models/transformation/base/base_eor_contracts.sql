@@ -15,7 +15,7 @@ with pivoted_onboarding_steps as (
         max(case when name = 'sign_contract' then status end) as step_sign_contract,
         max(case when name = 'sign_up' then status end) as step_sign_up,
         max(case when name = 'signing_bonus' then status end) as step_signing_bonus
-    from {{ ref('public_employee_onboarding_steps') }}
+    from {{ active_snapshot('employee_onboarding_steps_snapshot') }}
     group by 1
 ),
 
@@ -23,10 +23,10 @@ grouped_deposits as (
     select
         eor_contract_id,
         min(created_at) as first_deposit_created_at,
-        min(due) as first_deposit_due_at,
+        min(due_date) as first_deposit_due_at,
         max(updated_at) as updated_at,
         count(*) as count_deposits
-    from {{ ref('public_eor_deposits') }}
+    from {{ active_snapshot('eor_deposits_snapshot') }}
     group by 1
 ),
 
@@ -34,14 +34,14 @@ has_uptodate_bank_info as (
     select
         employee_profile_id,
         count(*) as uptodate_bank_info_count
-    from {{ ref('public_employee_bank_info') }}
+    from {{ active_snapshot('employee_bank_snapshot') }}
     where status not in ('cancelled', 'outdated')
     group by 1
 ),
 
 _temp_contract_requirements as (
     select
-        ec.id as eor_contract_id,
+        ec.eor_contract_id,
         ec.contract_id,
         ec.employee_profile_id,
         c.country,
@@ -50,17 +50,18 @@ _temp_contract_requirements as (
         cr.is_optional,
         coalesce(ctf.filename, conf.filename) as filename
     from 
-        {{ ref('public_eor_contracts') }} ec
-        left join {{ ref('public_contracts') }} c
-            on c.id = ec.contract_id and c.contract_type = 'eor'
-        join {{ ref('public_contract_requirements') }} cr
+        {{ active_snapshot('eor_contract_snapshot') }} ec
+        left join {{ active_snapshot('contract_snapshot') }} c
+            on c.contract_id = ec.contract_id 
+            and c.contract_type = 'eor'
+        join {{ active_snapshot('contract_requirements_snapshot') }} cr
             on cr.country = c.country
             and (cr.state = c.state or cr.state is null or c.state is null)
             and cr.type = 'employee'
-        left join {{ ref('public_contract_files') }} ctf
-            on ctf.contract_id = c.id
+        left join {{ active_snapshot('contract_files_snapshot') }} ctf
+            on ctf.contract_id = c.contract_id
             and ctf.contract_requirement_id = cr.contract_requirement_id
-        left join {{ ref('public_contractor_files') }} conf
+        left join {{ active_snapshot('contractor_files_snapshot') }} conf
             on conf.profile_id = ec.employee_profile_id
 ),
 
@@ -79,7 +80,7 @@ contract_requirements_summary as (
 )
 
 select
-    ec.id as eor_contract_id, 
+    ec.eor_contract_id, 
     ec.contract_id, 
     ec.employee_contract_id, 
     ec.employee_profile_id, 
@@ -104,7 +105,7 @@ select
     ec.employment_state,
     es.status as sow_status,
     c.created_at as contract_created_at,
-    c.contract_status,
+    c.status as contract_status,
     c.effective_date as contract_effective_at,
     c.completed_at as contract_completed_at,
     es.scope,
@@ -131,11 +132,11 @@ select
     es.management_fee,
     es.health_benefit,
     es.variable,
-    es.organisation_type,
+    es.organization_type,
     es.holidays_type,
     es.probation_period_type,
     eor.country as eor_country,
-    eor.management_comission as eor_management_comission,
+    eor.management_commission as eor_management_commission,
     eor.payment_due_day as eor_payment_due_day,
     eor.is_affiliate as eor_is_affiliate,
     eor.is_deel as eor_is_deel,
@@ -174,25 +175,26 @@ select
     pos.step_sign_up,
     pos.step_signing_bonus
 from 
-    {{ ref('public_eor_contracts') }} ec
-    left join {{ ref('public_eor_sow') }} es
-        on es.eor_contract_id = ec.id
+    {{ active_snapshot('eor_contract_snapshot') }} ec
+    left join {{ active_snapshot('eor_sow_snapshot') }} es
+        on es.eor_contract_id = ec.eor_contract_id
         and es.status = 'active'
-    left join {{ ref('public_contracts') }} c
-        on c.id = ec.contract_id and c.contract_type = 'eor'
-    left join {{ ref('public_eors') }} eor
-        on eor.id = ec.eor_id
-    left join {{ ref('public_health_providers') }} hp
-        on hp.id = eor.health_provider_id
+    left join {{ active_snapshot('contract_snapshot') }} c
+        on c.contract_id = ec.contract_id 
+        and c.contract_type = 'eor'
+    left join {{ active_snapshot('eor_snapshot') }} eor
+        on eor.eor_id = ec.eor_id
+    left join {{ active_snapshot('health_providers_snapshot') }} hp
+        on hp.health_provider_id = eor.health_provider_id
     left join grouped_deposits ed
-        on ed.eor_contract_id = ec.id
-    left join {{ ref('public_eor_deposit_accruals') }} eda
-        on eda.eor_contract_id = ec.id
-    left join {{ ref('public_eor_deposit_refunds') }} edr
-         on edr.eor_contract_id = ec.id
+        on ed.eor_contract_id = ec.eor_contract_id
+    left join {{ active_snapshot('eor_deposit_accruals_snapshot') }} eda
+        on eda.eor_contract_id = ec.eor_contract_id
+    left join {{ active_snapshot('eor_deposit_refunds_snapshot') }} edr
+         on edr.eor_contract_id = ec.eor_contract_id
     left join pivoted_onboarding_steps pos
-        on pos.eor_contract_id = ec.id
+        on pos.eor_contract_id = ec.eor_contract_id
     left join has_uptodate_bank_info as hubi
         on hubi.employee_profile_id = ec.employee_profile_id
     left join contract_requirements_summary crs
-        on crs.eor_contract_id = ec.id
+        on crs.eor_contract_id = ec.eor_contract_id

@@ -1,4 +1,4 @@
-{% snapshot eor_sow_snapshot %} -- should this be eor?
+{% snapshot eor_sow_snapshot %}
 
 {{ config(
     tags = ['deel_snapshot', 'snapshot'],
@@ -25,7 +25,7 @@ select
     employeelegalname as employee_legal_name,
     employeeemail as employee_email,
     employeeaddress as employee_address,
-    employeenationality as employee_natio_nality,
+    employeenationality as employee_nationality,
     lower(replace(employmentType, '-', ' ')) as employment_type,
     effectivedate as effective_date,
     employercost as employer_cost,

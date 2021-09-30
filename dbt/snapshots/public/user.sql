@@ -20,7 +20,7 @@ select
     resettedat as resetted_at,
     firebase,
     normalizedemail as normalized_email,
-    blocked,
+    blocked as is_blocked,
     source,
     ip,
     useragent as user_agent,

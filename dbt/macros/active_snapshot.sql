@@ -13,6 +13,10 @@
 {% if execute %}
     {% set schema_results = run_query(schema_query) %}
     {% set schema = schema_results.columns[0].values()[0] %}
+
+    {% if not schema %}
+        {{ exceptions.raise_compiler_error("The snapshot name provided looks invalid: " ~ object_name) }}
+    {% endif %}
 {% endif %}
 
 (
