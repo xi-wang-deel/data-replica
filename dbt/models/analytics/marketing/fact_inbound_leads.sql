@@ -5,34 +5,54 @@
     tags = ["attribution_model"]
 ) }}
 
-WITH stg_salesforce_leads AS(
-    SELECT *
-    --FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS
-    FROM {{ref('stg_salesforce_leads')}}
+with stg_salesforce_leads as(
+    select
+        l.lead_id,
+        l.lead_email,
+        l.lead_name,
+        l.lead_country,
+        l.no_of_contractors,
+        l.status,
+        l.unqualified_reason,
+        l.lead_source,
+        l.partner_ref_code,
+        l.lead_created_date,
+        l.first_demo_date,
+        l.no_show_date,
+        l.is_converted,
+        l.converted_date,
+        l.opportunity_id,
+        o.stage_name
+--     FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS l
+--     left join DEV_TRANSFORMATION.DBT_SALESFORCE.stg_salesforce_opportunities o
+--         on l.opportunity_id = o.opportunity_id
+    from {{ref('stg_salesforce_leads')}} as l
+        left join {{ref('stg_salesforce_opportunities')}} as o
+            on l.opportunity_id = o.opportunity_id
 ),
 
 channels_before_submission AS (
-    SELECT *
+    select *
     --FROM DEV_TRANSFORMATION.DBT_HEAP.CHANNELS_BEFORE_SUBMISSION
-    FROM {{ref('channels_before_submission')}}
+    from {{ref('channels_before_submission')}}
 )
 
-SELECT
-    SF_EMAIL,
-    SF_NAME,
-    SF_COUNTRY,
-    SF_NO_OF_CONTRACTORS,
-    SF_STAUS,
-    SF_UNQUALIFIED_RESON,
-    SF_LEAD_SOURCE,
-    SF_PARTNER_REF_CODE,
-    SF_LEAD_CREATED_DATE,
-    SF_FIRST_DEMO_DATE,
-    SF_NO_SHOW_DATE,
-    SF_IS_CONVERTED,
-    SF_CONVERTED_DATE,
-    SF_OPP_STAGE_NAME,
-    OPPORTUNITY_ID,
+select
+    sf.lead_email,
+    sf.lead_name,
+    sf.lead_country,
+    sf.no_of_contractors,
+    sf.status,
+    sf.unqualified_reason,
+    sf.lead_source,
+    sf.partner_ref_code,
+    sf.lead_created_date,
+    sf.first_demo_date,
+    sf.no_show_date,
+    sf.is_converted,
+    sf.converted_date,
+    sf.opportunity_id,
+    sf.stage_name,
     case
         when WORK_EMAIL is not null then 1
         else 0
@@ -42,59 +62,59 @@ SELECT
     --TIME_OF_SUBMISSION,
     --CHANNEL_FIRST_TOUCH,
     case
-        when SF_PARTNER_REF_CODE is not null then 'partnerships'
+        when sf.partner_ref_code is not null then 'partnerships'
         when CHANNEL_FIRST_TOUCH is null then 'other'
         else CHANNEL_FIRST_TOUCH
     end as CHANNEL_FIRST_TOUCH,
     --CHANNEL_LAST_TOUCH,
     case
-        when SF_PARTNER_REF_CODE is not null then 'partnerships'
+        when sf.partner_ref_code is not null then 'partnerships'
         when CHANNEL_LAST_TOUCH is null then 'other'
         else CHANNEL_LAST_TOUCH
     end as CHANNEL_LAST_TOUCH,
     --CAMPAIGN_FIRST_TOUCH,
     case
-        when SF_PARTNER_REF_CODE is not null then null
+        when sf.partner_ref_code is not null then null
         else CAMPAIGN_FIRST_TOUCH
     end as CAMPAIGN_FIRST_TOUCH,
     --CAMPAIGN_LAST_TOUCH,
     case
-        when SF_PARTNER_REF_CODE is not null then null
+        when sf.partner_ref_code is not null then null
         else CAMPAIGN_LAST_TOUCH
     end as CAMPAIGN_LAST_TOUCH,
     --AD_FIRST_TOUCH,
     case
-        when SF_PARTNER_REF_CODE is not null then null
+        when sf.partner_ref_code is not null then null
         else AD_FIRST_TOUCH
     end as AD_FIRST_TOUCH,
     --AD_LAST_TOUCH,
     case
-        when SF_PARTNER_REF_CODE is not null then null
+        when sf.partner_ref_code is not null then null
         else AD_LAST_TOUCH
     end as AD_LAST_TOUCH,
     1 as demo_form_submitted,
     case
-        when SF_FIRST_DEMO_DATE IS NOT NULL then 1
+        when sf.first_demo_date IS NOT NULL then 1
         else 0
     end as demo_booked,
     case
-        when SF_FIRST_DEMO_DATE IS NOT NULL
-            AND SF_NO_SHOW_DATE IS NULL
-            AND SF_FIRST_DEMO_DATE::timestamp <= current_timestamp
+        when sf.first_demo_date IS NOT NULL
+            AND sf.no_show_date IS NULL
+            AND sf.first_demo_date::timestamp <= current_timestamp
         then 1
         else 0
     end as demo_completed,
     case
-        when SF_IS_CONVERTED = True then 1
+        when sf.is_converted = True then 1
         else 0
     end as demo_converted,
     case
-        when SF_OPP_STAGE_NAME = 'Closed Won' then 1
+        when sf.stage_name = 'Closed Won' then 1
         else 0
     end as demo_closed
 FROM
      stg_salesforce_leads as sf
-    LEFT JOIN channels_before_submission as h
-        ON sf.SF_EMAIL = h.WORK_EMAIL
-WHERE sf.sf_lead_source IN ('Inbound-Deel website','Inbound-Partnerships')
-ORDER BY sf_lead_created_date DESC
+    left join channels_before_submission as h
+        on sf.lead_email = h.WORK_EMAIL
+where sf.lead_source in ('Inbound-Deel website','Inbound-Partnerships')
+order by lead_created_date desc

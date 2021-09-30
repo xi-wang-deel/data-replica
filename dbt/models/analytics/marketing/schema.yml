@@ -78,8 +78,8 @@ models:
           description: day of the actions
           tests:
           - not_null
-        - name: sf_country
-        - name: sf_no_of_contractors
+        - name: lead_country
+        - name: no_of_contractors
         - name: channel
           tests:
             - not_null

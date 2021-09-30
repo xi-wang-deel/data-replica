@@ -13,9 +13,9 @@ with leads_data as(
 
 unioned as (
     select
-        date_trunc('day', sf_lead_created_date) as date,
-        sf_country,
-        sf_no_of_contractors,
+        date_trunc('day', lead_created_date) as date,
+        lead_country,
+        no_of_contractors,
         channel,
         campaign,
         ad,
@@ -26,9 +26,9 @@ unioned as (
     group by 1, 2, 3, 4, 5, 6, 7
     union all
     select
-        date_trunc('day', sf_lead_created_date) as date,
-        sf_country,
-        sf_no_of_contractors,
+        date_trunc('day', lead_created_date) as date,
+        lead_country,
+        no_of_contractors,
         channel,
         campaign,
         ad,
@@ -39,9 +39,9 @@ unioned as (
     group by 1, 2, 3, 4, 5, 6, 7
     union all
     select
-        date_trunc('day', sf_first_demo_date) as date,
-        sf_country,
-        sf_no_of_contractors,
+        date_trunc('day', first_demo_date) as date,
+        lead_country,
+        no_of_contractors,
         channel,
         campaign,
         ad,
@@ -52,9 +52,9 @@ unioned as (
     group by 1, 2, 3, 4, 5, 6
     union all
     select
-        date_trunc('day', sf_converted_date) as date,
-        sf_country,
-        sf_no_of_contractors,
+        date_trunc('day', converted_date) as date,
+        lead_country,
+        no_of_contractors,
         channel,
         campaign,
         ad,
@@ -68,8 +68,8 @@ unioned as (
  -- pivoted
  select
     unioned.date,
-    unioned.sf_country,
-    unioned.sf_no_of_contractors,
+    unioned.lead_country,
+    unioned.no_of_contractors,
     unioned.channel,
     unioned.campaign,
     unioned.ad,

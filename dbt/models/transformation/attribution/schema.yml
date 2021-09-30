@@ -1,25 +1,10 @@
 version: 2
 
 models:
-    - name: stg_salesforce_heap
-      description: "Salesforce Inbound Leads with Heap channel intelligence added"
-      columns:
-        - name: sf_email
-          description: Email of a person who applied for demo
-          tests:
-            - unique
-            - not_null
-        - name: sf_lead_source
-          description: Source of the lead
-          tests:
-            - accepted_values:
-                values: ['Inbound-Deel website']
-
-
     - name: attribution_demo_booked
       description: "Attribution of all Leads with demo booked"
       columns:
-        - name: sf_email
+        - name: lead_email
           description: Email of lead
           tests:
             - not_null
@@ -35,7 +20,7 @@ models:
     - name: attribution_demo_completed
       description: "Attribution of all Leads with completed demos"
       columns:
-        - name: sf_email
+        - name: lead_email
           description: Email of lead
           tests:
             - not_null
@@ -51,7 +36,7 @@ models:
     - name: attribution_sqo
       description: "Attribution of all Leads converted to SQO"
       columns:
-        - name: sf_email
+        - name: lead_email
           description: Email of lead
           tests:
             - not_null
@@ -67,7 +52,7 @@ models:
     - name: attribution_closed
       description: "Attribution of all Leads with demo closed won"
       columns:
-        - name: sf_email
+        - name: lead_email
           description: Email of lead
           tests:
             - not_null

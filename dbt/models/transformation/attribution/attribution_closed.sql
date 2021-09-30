@@ -13,13 +13,13 @@ WITH stg_salesforce_heap AS(
 all_together AS (
     SELECT *
     FROM stg_salesforce_heap
-    WHERE SF_OPP_STAGE_NAME = 'Closed Won'
+    WHERE stage_name = 'Closed Won'
 ),
 
 unioned AS(
     SELECT
-        SF_EMAIL,
-        SF_LEAD_CREATED_DATE,
+        lead_email,
+        lead_created_date,
         COUNTRY_FIRST_TOUCH,
         CHANNEL_FIRST_TOUCH,
         CAMPAIGN_FIRST_TOUCH,
@@ -27,8 +27,8 @@ unioned AS(
     FROM all_together
     UNION ALL
     SELECT
-        SF_EMAIL,
-        SF_LEAD_CREATED_DATE,
+        lead_email,
+        lead_created_date,
         COUNTRY_LAST_TOUCH,
         CHANNEL_LAST_TOUCH,
         CAMPAIGN_LAST_TOUCH,
@@ -36,8 +36,8 @@ unioned AS(
     FROM all_together)
 
     SELECT
-        SF_EMAIL,
-        SF_LEAD_CREATED_DATE as period,
+        lead_email,
+        lead_created_date as period,
         COUNTRY_FIRST_TOUCH AS country,
         CHANNEL_FIRST_TOUCH as channel,
         CAMPAIGN_FIRST_TOUCH as campaign,

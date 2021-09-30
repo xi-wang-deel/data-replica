@@ -11,14 +11,14 @@ WHERE user_type = 'website_user'
 ),
 base_salesforce as (
     select * from (
-    select "Email" as sf_email,
-           "Name" as sf_name,
-           "LeadSource" as sf_lead_source,
-           "CreatedDate" as sf_lead_created_date,
-           rank() over (partition by "Email" order by "CreatedDate" desc) as sf_lead_created_date_rank,
-           "First_Demo_Date__c" as sf_first_demo_date,
-           "No_Show_Date__c" as sf_no_show_date,
-           "IsConverted" as sf_is_converted,
+    select "Email" as lead_email,
+           "Name" as lead_name,
+           "LeadSource" as lead_source,
+           "CreatedDate" as lead_created_date,
+           rank() over (partition by "Email" order by "CreatedDate" desc) as lead_created_date_rank,
+           "First_Demo_Date__c" as first_demo_date,
+           "No_Show_Date__c" as no_show_date,
+           "IsConverted" as is_converted,
            "ConvertedOpportunityId" as opportunity_id
     from "deel_salesfroce"."Lead"
     where lower("Name") not like '%test%'
@@ -27,7 +27,7 @@ base_salesforce as (
     AND "Email" NOT ILIKE '%letsdeel%'
     AND "First_Demo_Date__c" IS NOT NULL
     ) tmp
-    where tmp.sf_lead_created_date_rank = 1
+    where tmp.lead_created_date_rank = 1
 ),
 
 channels_all as (
@@ -165,7 +165,7 @@ select
     weights
 FROM (
 SELECT
-    date_trunc('day',sf_lead_created_date::date)::date period,
+    date_trunc('day',lead_created_date::date)::date period,
     channel_array[1] as first_touch,
             CASE
         WHEN array_length(array_remove(channel_array,'other'),1) > 0
@@ -194,7 +194,7 @@ SELECT
     END AS ad_last_touch,
     0.5 as weights
 FROM base_salesforce
-JOIN channels_before_submission ON lower(trim(base_salesforce.sf_email)) = lower(trim(channels_before_submission.work_email))) a),
+JOIN channels_before_submission ON lower(trim(base_salesforce.lead_email)) = lower(trim(channels_before_submission.work_email))) a),
 
 attribution_demo_completed as(
 select
@@ -205,7 +205,7 @@ select
     weights
 FROM (
 SELECT
-    date_trunc('day',sf_lead_created_date::date)::date period,
+    date_trunc('day',lead_created_date::date)::date period,
     channel_array[1] as first_touch,
             CASE
         WHEN array_length(array_remove(channel_array,'other'),1) > 0
@@ -234,10 +234,10 @@ SELECT
     END AS ad_last_touch,
     0.5 as weights
 FROM base_salesforce
-JOIN channels_before_submission ON lower(trim(base_salesforce.sf_email)) = lower(trim(channels_before_submission.work_email))
+JOIN channels_before_submission ON lower(trim(base_salesforce.lead_email)) = lower(trim(channels_before_submission.work_email))
 where
-    sf_no_show_date is null
-    and sf_first_demo_date::timestamp <= now()) a
+    no_show_date is null
+    and first_demo_date::timestamp <= now()) a
 ),
 
 attribution_sqo as(
@@ -249,7 +249,7 @@ select
     weights
 FROM (
 SELECT
-    date_trunc('day',sf_lead_created_date::date)::date period,
+    date_trunc('day',lead_created_date::date)::date period,
     channel_array[1] as first_touch,
             CASE
         WHEN array_length(array_remove(channel_array,'other'),1) > 0
@@ -278,9 +278,9 @@ SELECT
     END AS ad_last_touch,
     0.5 as weights
 FROM base_salesforce
-JOIN channels_before_submission ON lower(trim(base_salesforce.sf_email)) = lower(trim(channels_before_submission.work_email))
+JOIN channels_before_submission ON lower(trim(base_salesforce.lead_email)) = lower(trim(channels_before_submission.work_email))
 where
-    sf_is_converted IS TRUE) a
+    is_converted IS TRUE) a
 ),
 
 attribution_closed as(
@@ -292,7 +292,7 @@ select
     weights
 FROM (
 SELECT
-    date_trunc('day',sf_lead_created_date::date)::date period,
+    date_trunc('day',lead_created_date::date)::date period,
     channel_array[1] as first_touch,
             CASE
         WHEN array_length(array_remove(channel_array,'other'),1) > 0
@@ -321,7 +321,7 @@ SELECT
     END AS ad_last_touch,
     0.5 as weights
 FROM base_salesforce
-JOIN channels_before_submission ON lower(trim(base_salesforce.sf_email)) = lower(trim(channels_before_submission.work_email))
+JOIN channels_before_submission ON lower(trim(base_salesforce.lead_email)) = lower(trim(channels_before_submission.work_email))
 LEFT JOIN deel_salesfroce."Opportunity" o on o."Id" = base_salesforce.opportunity_id
 where o."StageName" = 'Closed Won') a
 

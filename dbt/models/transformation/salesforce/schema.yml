@@ -4,7 +4,7 @@ models:
     - name: stg_salesforce_leads
       description: "Salesforce Leads generated from all sources"
       columns:
-        - name: sf_email
+        - name: lead_email
           description: Email of a person who applied for demo
           tests:
             - unique
