@@ -18,11 +18,12 @@ select
     ct.timestamp, 
     lower(ct.type) as type, 
     lower(ct.status) as status,
-    ct.declineReason as declined_reason,
+    lower(replace(ct.declineReason, '.', '')) as declined_reason,
     ct.authCode as auth_code,
     ct.merchantCountry as merchant_country,
     ct.merchantCity as merchant_city,
     ct.merchantId as merchant_id,
+    ct.merchantName as merchant_name,
     case
         when ct.posConditionCode = '' then null
         when ct.posConditionCode = '59' then 'digital'

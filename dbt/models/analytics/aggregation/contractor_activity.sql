@@ -41,22 +41,59 @@ contractor_invoices_paid_at as (
     select
         date_trunc('day', paid_at) as date,
         contractor_id,
-        count(*) as count_contractor_invoices_paid_at,
-        sum(amount / coalesce(rates['rates'][currency],1)::numeric(38,8)) as sum_contractor_invoices_paid_at_usd,
-        sum(case
-                when currency <> payment_currency then 1 
+        count(*) as invoices_paid_at,
+        sum(case 
+                when contract_id > 0 and root_invoice_id is not null then 1 
+                else 0 
+            end) as count_contractor_invoices_paid_at,
+        sum(case 
+                when contract_id > 0 and root_invoice_id is not null then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                else 0 
+            end) as sum_contractor_invoices_paid_at_usd,
+        sum(case 
+                when contract_id > 0 and root_invoice_id is not null and currency <> payment_currency then 1 
                 else 0 
             end) as count_contractor_fx_invoices_paid_at,
-        sum(case
-                when currency <> payment_currency then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+        sum(case 
+                when contract_id > 0 and root_invoice_id is not null and currency <> payment_currency then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
                 else 0 
-            end) as sum_contractor_fx_invoices_paid_at_usd
+            end) as sum_contractor_fx_invoices_paid_at_usd,
+        sum(case 
+                when contract_id < 0 and root_invoice_id is not null then 1 
+                else 0 
+            end) as count_deel_invoices_paid_at,
+        sum(case 
+                when contract_id < 0 and root_invoice_id is not null then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                else 0 
+            end) as sum_deel_invoices_paid_at_usd,
+        sum(case 
+                when contract_id < 0 and root_invoice_id is not null and currency <> payment_currency then 1 
+                else 0 
+            end) as count_deel_fx_invoices_paid_at,
+        sum(case 
+                when contract_id < 0 and root_invoice_id is not null and currency <> payment_currency then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                else 0 
+            end) as sum_deel_fx_invoices_paid_at_usd,
+        sum(case 
+                when root_invoice_id is null then 1 
+                else 0 
+            end) as count_mass_pay_invoices_paid_at,
+        sum(case 
+                when root_invoice_id is null then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                else 0 
+            end) as sum_mass_pay_invoices_paid_at_usd,
+        sum(case 
+                when root_invoice_id is null and currency <> payment_currency then 1 
+                else 0 
+            end) as count_mass_pay_fx_invoices_paid_at,
+        sum(case 
+                when root_invoice_id is null and currency <> payment_currency then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                else 0 
+            end) as sum_mass_pay_fx_invoices_paid_at_usd
     from {{ ref('public_invoices') }}
     where 
         status = 'paid'
         and paid_at is not null
-        and contract_id > 0
-        and root_invoice_id is not null
     group by 1,2
     order by 1,2
 ),
@@ -111,6 +148,14 @@ select
     coalesce(sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
     coalesce(count_contractor_fx_invoices_paid_at, 0) as count_contractor_fx_invoices_paid_at,
     coalesce(sum_contractor_fx_invoices_paid_at_usd, 0) as sum_contractor_fx_invoices_paid_at_usd,
+    coalesce(count_deel_invoices_paid_at, 0) as count_deel_invoices_paid_at,
+    coalesce(sum_deel_invoices_paid_at_usd, 0) as sum_deel_invoices_paid_at_usd,
+    coalesce(count_deel_fx_invoices_paid_at, 0) as count_deel_fx_invoices_paid_at,
+    coalesce(sum_deel_fx_invoices_paid_at_usd, 0) as sum_deel_fx_invoices_paid_at_usd,
+    coalesce(count_mass_pay_invoices_paid_at, 0) as count_mass_pay_invoices_paid_at,
+    coalesce(sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
+    coalesce(count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
+    coalesce(sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd,
     -- Advances
     coalesce(count_total_advances_active, 0) as count_total_advances_active,
     coalesce(sum_total_advance_amount_active_usd, 0) as sum_total_advance_amount_active_usd,

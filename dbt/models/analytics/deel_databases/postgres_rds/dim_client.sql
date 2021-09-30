@@ -5,10 +5,12 @@
     tags = ["postgres_rds_dimensions", "transform"]
 )}}
 
-select id,
-       email,
-       split_part(split_part(email, '@', 2), '.', 1) domain,
-       name,
-       country as country_code
+select 
+    id,
+    created_at,
+    email,
+    split_part(split_part(email, '@', 2), '.', 1) domain,
+    name,
+    country as country_code
 from {{ref('public_profiles')}}
 where profile_type = 'client'

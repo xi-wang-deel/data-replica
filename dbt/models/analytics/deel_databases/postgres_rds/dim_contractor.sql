@@ -7,6 +7,7 @@
 
 select 
     con.id,
+    con.created_at,
     con.email,
     split_part(split_part(con.email, '@', 2), '.', 1) domain,
     con.name,
@@ -14,7 +15,8 @@ select
     case
         when cu.contractor_id is not null then 1
         else 0
-    end as is_deel_card_user
+    end as is_deel_card_user,
+    cu.created_at as got_deel_card_at
 from 
     {{ref ('public_profiles') }} con
     left join {{ref ('cards_users') }} cu

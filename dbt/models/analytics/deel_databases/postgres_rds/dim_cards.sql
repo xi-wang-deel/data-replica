@@ -7,6 +7,7 @@
 
 select 
        id,
+       created_at,
        type,
        external_id,
        is_blocked,

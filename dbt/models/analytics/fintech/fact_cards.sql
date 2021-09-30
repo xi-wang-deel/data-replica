@@ -23,6 +23,7 @@ select
     merchant_country,
     merchant_city,
     merchant_id,
+    merchant_name,
     transaction_type,
     acquirer_country_code,
     mcc,

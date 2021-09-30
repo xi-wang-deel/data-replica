@@ -41,6 +41,7 @@ client_invoices_paid_at as (
     select
         date_trunc('day', paid_at) as date,
         user_id as client_id,
+        count(*) as invoices_paid_at,
         sum(case 
                 when contract_id > 0 and root_invoice_id is not null then 1 
                 else 0 
