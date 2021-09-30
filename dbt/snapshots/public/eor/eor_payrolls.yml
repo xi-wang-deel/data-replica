@@ -10,7 +10,7 @@ models:
       #         - _fivetran_synced
 
       columns:
-        - name: payroll
+        - name: payroll_id
           description: Technical ID
           tests:
             - not_null
