@@ -34,6 +34,9 @@ select
     via_source_from_id,
     via_source_from_title,
     via_source_rel,
+    custom_root_cause_employee_experience_,
+    custom_root_cause_support,
+    custom_role,
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
     'test' as custom_ticket_type
