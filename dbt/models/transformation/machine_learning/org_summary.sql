@@ -200,7 +200,7 @@ select
     org.created_at as org_deel_created_at,
     sfacc.company_size_segment,
     sfacc.industry,
-    sfacc.billing_country,
+    sfacc.billing_country_code,
     sfacc.specialities,
     case when sfacc.deel_organization_id is not null then 1 else 0 end as has_sf_data,
     le.total_entities,

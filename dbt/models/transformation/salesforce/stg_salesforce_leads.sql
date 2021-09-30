@@ -4,11 +4,11 @@
   })
 }}
 
-SELECT
+select
     l.id as lead_id,
     l.EMAIL AS lead_email,
     l.NAME AS lead_name,
-    l.COUNTRY as lead_country, -- TO DISCUSS
+    coalesce(ifcc.map_to, 'Unknown') as lead_country_code, --l.COUNTRY as country, -- TO DISCUSS
     l.no_of_contractors_c as no_of_contractors, -- TO DISCUSS // AFAIK Kevin to clean
     l.status as status, -- TO DISCUSS // looks cleaned
     l.unqualified_sub_reason_c as unqualified_reason, -- TO DISCUSS // looks cleaned
@@ -19,13 +19,18 @@ SELECT
     l.NO_SHOW_DATE_C AS no_show_date, -- TO DISCUSS
     l.IS_CONVERTED AS is_converted,
     l.converted_date as converted_date,
+    o.STAGE_NAME AS opp_stage_name,
     l.CONVERTED_OPPORTUNITY_ID AS opportunity_id
-FROM {{source('salesforce','lead')}} as l
-WHERE l.NAME NOT ILIKE '%test%'
-    AND EMAIL IS NOT NULL
-    AND EMAIL NOT ILIKE '%test%'
-    AND l.LEAD_SOURCE != 'EOR - CSM Assignment'
-    AND EMAIL NOT ILIKE '%letsdeel%'
+from {{source('salesforce','lead')}} as l
+left join {{source('salesforce','opportunity')}} as o
+    on l.CONVERTED_OPPORTUNITY_ID = o.ID
+left join {{ref('input_for_clean_countries')}} ifcc
+    on lower(ifcc.map_from) = lower(l.COUNTRY)
+where l.NAME not ilike '%test%'
+    and email is not null
+    and email not ilike '%test%'
+    and email not ilike '%letsdeel%'
+    and l.LEAD_SOURCE != 'EOR - CSM Assignment'
     --AND l.FIRST_DEMO_DATE_C IS NOT NULL
-    AND l.IS_DELETED = False
-QUALIFY ROW_NUMBER() OVER (PARTITION BY l.EMAIL ORDER BY l.CREATED_DATE DESC) = 1
+    and l.IS_DELETED = False
+qualify row_number() over (partition by l.EMAIL order by l.CREATED_DATE desc) = 1

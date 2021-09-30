@@ -9,7 +9,7 @@ with fact_inbound_leads as(
     select
         fil.lead_email,
         fil.lead_name,
-        fil.lead_country,
+        fil.lead_country_code,
         fil.no_of_contractors,
         fil.status,
         fil.unqualified_reason,
@@ -52,7 +52,7 @@ with fact_inbound_leads as(
 select
     fact_inbound_leads.lead_email,
     fact_inbound_leads.lead_name,
-    fact_inbound_leads.lead_country,
+    fact_inbound_leads.lead_country_code,
     fact_inbound_leads.no_of_contractors,
     fact_inbound_leads.status,
     fact_inbound_leads.unqualified_reason,
@@ -80,7 +80,7 @@ union all
 select
     lead_email,
     lead_name,
-    lead_country,
+    lead_country_code,
     no_of_contractors,
     status,
     unqualified_reason,
@@ -108,7 +108,7 @@ union all
 select
     lead_email,
     lead_name,
-    lead_country,
+    lead_country_code,
     no_of_contractors,
     status,
     unqualified_reason,

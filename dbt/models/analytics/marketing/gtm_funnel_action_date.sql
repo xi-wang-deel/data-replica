@@ -14,7 +14,7 @@ with leads_data as(
 unioned as (
     select
         date_trunc('day', lead_created_date) as date,
-        lead_country,
+        lead_country_code,
         no_of_contractors,
         channel,
         campaign,
@@ -27,7 +27,7 @@ unioned as (
     union all
     select
         date_trunc('day', lead_created_date) as date,
-        lead_country,
+        lead_country_code,
         no_of_contractors,
         channel,
         campaign,
@@ -40,7 +40,7 @@ unioned as (
     union all
     select
         date_trunc('day', first_demo_date) as date,
-        lead_country,
+        lead_country_code,
         no_of_contractors,
         channel,
         campaign,
@@ -53,7 +53,7 @@ unioned as (
     union all
     select
         date_trunc('day', converted_date) as date,
-        lead_country,
+        lead_country_code,
         no_of_contractors,
         channel,
         campaign,
@@ -68,7 +68,7 @@ unioned as (
  -- pivoted
  select
     unioned.date,
-    unioned.lead_country,
+    unioned.lead_country_code,
     unioned.no_of_contractors,
     unioned.channel,
     unioned.campaign,
