@@ -40,8 +40,8 @@ from
     {{ source('postgres_rds_cards', 'transactions') }} ct
     left join {{ ref('cards_cards') }} cc
         on cc.id = ct.CardId
+    join {{ ref('cards_users') }} cu  -- filter to prod users
+        on cu.id = coalesce(ct.UserId, cc.card_user_id)
     left join {{ ref('card_mcc_codes') }} cmc
         on cmc.mcc::varchar = ct.mcc
-    left join {{ ref('cards_users') }} cu
-        on cu.id = coalesce(ct.UserId, cc.card_user_id)
 where ct.deletedAt is null

@@ -20,4 +20,4 @@ from
     -- filter PROD cards only
     join {{ ref('cards_users') }} cu
         on cu.id = cc.UserId
-where deletedAt is null
+where cc.deletedAt is null

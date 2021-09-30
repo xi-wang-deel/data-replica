@@ -5,10 +5,18 @@
     tags = ["postgres_rds_dimensions", "transform"]
 )}}
 
-select id,
-       email,
-       split_part(split_part(email, '@', 2), '.', 1) domain,
-       name,
-       country
-from {{ref('public_profiles')}}
-where profile_type = 'contractor'
+select 
+    con.id,
+    con.email,
+    split_part(split_part(con.email, '@', 2), '.', 1) domain,
+    con.name,
+    con.country,
+    case
+        when cu.contractor_id is not null then 1
+        else 0
+    end as is_deel_card_user
+from 
+    {{ref ('public_profiles') }} con
+    left join {{ref ('cards_users') }} cu
+        on cu.contractor_id = con.id
+where con.profile_type = 'contractor'

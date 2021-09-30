@@ -6,7 +6,7 @@
 
 select 
     id, 
-    reference as contractor_id,
+    reference::int as contractor_id,
     billingAddressId as billing_address_id,
     deliveryAddressId as delivery_address_id,
     createdAt as created_at,
