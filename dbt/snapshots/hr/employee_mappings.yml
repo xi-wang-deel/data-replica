@@ -1,0 +1,29 @@
+version: 2
+
+models:
+    - name: hr_employee_mappings_snapshot
+      description: "Clean hr.EmployeeMappings table on transformation DB"
+      columns:
+        - name: employee_mapping_id
+          description: Technical id for the employee mapping
+          tests:
+            - not_null
+
+        - name: hr_integration_id
+          description: Link to integrations table
+
+        - name: provider_id
+          description: Id of provider (not sure which internal table)
+
+        - name: contractor_id
+          description: Link to profiles table
+
+        - name: team_id
+          description: Link to teams table
+
+        - name: name
+          descipriont: Name of employee mapping
+          
+        - name: created_at
+          desciprion: Mapping created timestamp
+

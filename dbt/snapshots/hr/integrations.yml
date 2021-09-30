@@ -1,0 +1,22 @@
+version: 2
+
+models:
+    - name: hr_integrations_snapshot
+      description: "Clean hr.integrations table on transformation DB"
+      columns:
+        - name: id
+          description: Technical id for the accounting integration
+          tests:
+            - not_null
+
+        - name: type
+          description: bamboohr
+
+        - name: reference
+          description: client_id or oauth2 flow status
+
+        - name: status
+          description: ready, setting_up, failed
+          
+        - name: created_at
+          description: Integration creation timestamp
