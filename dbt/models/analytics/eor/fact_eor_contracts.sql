@@ -34,8 +34,8 @@ active_payroll as (
         eor_contract_id
     from {{ ref('public_eor_payrolls') }}
     where 
-        "start" <= current_date()
-        and end >= current_date()
+        date_trunc('day', "start") <= date_trunc('day',current_date())
+        and date_trunc('day', end) >= date_trunc('day',current_date())
 ),
 
 active_payslips as (
@@ -56,8 +56,8 @@ active_payslips as (
         ) as total_active_payslips_approved
     from {{ ref('public_eor_payslips') }}
     where 
-        "from" <= current_date()
-        and "to" >= current_date()
+        date_trunc('day',"from") <= date_trunc('day',current_date())
+        and date_trunc('day',"to") >= date_trunc('day',current_date())
     group by 1
 ),
 
