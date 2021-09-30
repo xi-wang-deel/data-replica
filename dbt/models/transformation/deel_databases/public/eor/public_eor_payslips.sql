@@ -20,4 +20,4 @@ select
     uploaderId as uploader_user_id,
     uploadedAt as uploaded_at
 from {{ source('postgres_rds_public', 'payslips') }}
-where deletedAt is not null
+where deletedAt is null

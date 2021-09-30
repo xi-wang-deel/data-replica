@@ -19,4 +19,4 @@ select
     amended as is_amended
     
 from {{ source('postgres_rds_public', 'payrolls') }}
-where deletedAt is not null
+where deletedAt is null
