@@ -64,9 +64,11 @@ select
     rs.actual_revenue,
     case
         when rf.month = (to_char(CURRENT_TIMESTAMP, 'YYYY-MM')) and rf.revenue_stream in ('eorRevenues') then
-            round(eci.count_eor_contracts_active_this_month * (eri.eor_revenue_in_usd_last_3_months / eci.count_eor_contracts_active_in_last_3_mths))
+            greatest(round(eci.count_eor_contracts_active_this_month * (eri.eor_revenue_in_usd_last_3_months / nullif(eci.count_eor_contracts_active_in_last_3_mths,0))),
+                           rs.actual_revenue)
         when rf.month = (to_char(CURRENT_TIMESTAMP, 'YYYY-MM'))
-            then round(rs.actual_revenue_mtd / ( revenue_mtd_last_3_months / revenue_total_last_3_months)) else null
+            then round(rs.actual_revenue_mtd / nullif((revenue_mtd_last_3_months / nullif(revenue_total_last_3_months,0)),0))
+        else null
     end as eom_projected_revenue
 from
     {{ref('revenue_forecasts')}} rf
