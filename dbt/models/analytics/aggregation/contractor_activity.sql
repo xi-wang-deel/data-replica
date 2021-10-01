@@ -41,7 +41,7 @@ contractor_invoices_paid_at as (
     select
         date_trunc('day', paid_at) as date,
         contractor_id,
-        count(*) as invoices_paid_at,
+        count(*) as count_total_invoices_paid_at,
         sum(case 
                 when contract_id > 0 and root_invoice_id is not null then 1 
                 else 0 
@@ -129,11 +129,11 @@ active_contractor_advances as (
 
 select
     -- Groupings, should only duplicate columns here
-    coalesce(acc.date, cip.date) as day,
-    coalesce(acc.contractor_id, cip.contractor_id) as contractor_id,
+    coalesce(acc.date, cip.date, aca.date) as day,
+    coalesce(acc.contractor_id, cip.contractor_id, aca.contractor_id) as contractor_id,
     case
         when day = last_day(day) then 1
-        when day = current_date() - 1 and last_day(day) <> current_date() then 1
+        when day = current_date() then 1
         else 0
     end as is_month_last_day_or_now,
     -- Contracts
@@ -144,6 +144,7 @@ select
     coalesce(count_fixed_contracts_active, 0) as count_fixed_contracts_active,
     coalesce(count_payg_contracts_active, 0) as count_payg_contracts_active,
     -- Invoices
+    coalesce(count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
     coalesce(count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
     coalesce(sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
     coalesce(count_contractor_fx_invoices_paid_at, 0) as count_contractor_fx_invoices_paid_at,

@@ -10,7 +10,7 @@ with active_eor_contracts as (
         d.date,
         case
             when d.date = last_day(d.date) then 1
-            when d.date = current_date() - 1 and last_day(d.date) <> current_date() then 1
+            when d.date = current_date() then 1
             else 0
         end as is_month_last_day_or_now,
         c.id as contract_id,
