@@ -1,0 +1,24 @@
+{{config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "sales",
+    tags = ["salesforce"]
+)}}
+
+select
+    u.user_id,
+    u.created_date,
+    u.user_role_id,
+    u.user_name,
+    u.user_email,
+    u.department,
+    u.title,
+    u.segment,
+    u.region,
+    u.sales_lead,
+    u.user_timezone,
+    u.is_active
+from {{ref('stg_salesforce_users')}} as u
+
+
+
