@@ -16,7 +16,7 @@ select
     user_id as profile_id,
     
     root_invoice_id,
-    internal_tx_id,
+    internal_tx_id as transaction_id,
     contractor_tx_id,
     team_id,
     eor_team_id,
