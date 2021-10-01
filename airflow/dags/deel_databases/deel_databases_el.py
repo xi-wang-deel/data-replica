@@ -46,6 +46,23 @@ rds_sensor = FivetranSensor(
     dag=dag
 )
 
+stage_stitch = FivetranOperator(
+    task_id='stage_stitch',
+    fivetran_conn_id='fivetran_conn',
+    connector_id='watery_unfailing',
+    task_group=load_group,
+    dag=dag
+)
+
+stitch_sensor = FivetranSensor(
+    task_id='stitch_sensor',
+    fivetran_conn_id='fivetran_conn',
+    connector_id='watery_unfailing',
+    poke_interval=5,
+    task_group=load_group,
+    dag=dag
+)
+
 postgres_rds_tasks = DbtTaskGenerator(
     dag=dag,
     tag='postgres_rds'
@@ -61,7 +78,8 @@ deel_snapshots = DbtTaskGenerator(
     tag='snapshot'
 )
 
+stage_stitch >> stitch_sensor
 stage_rds >> rds_sensor
-postgres_rds_tasks.map_tasks(upstream=rds_sensor)
-stitch_rds_tasks.map_tasks(upstream=rds_sensor)
-deel_snapshots.map_tasks(upstream=rds_sensor)
+postgres_rds_tasks.map_tasks(upstream=[rds_sensor, stitch_sensor])
+stitch_rds_tasks.map_tasks(upstream=[rds_sensor, stitch_sensor])
+deel_snapshots.map_tasks(upstream=[rds_sensor, stitch_sensor]) # snapshots do not depend on the stitch load (need to clean)
