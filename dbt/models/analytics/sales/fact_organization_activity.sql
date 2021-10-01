@@ -1,0 +1,163 @@
+{{config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "sales",
+    tags = ["revenue"]
+)}}
+
+with base_revenues as (
+    select
+        date_trunc('month', revenue_date) date,
+        organization_id,
+        sum(revenue_in_usd) total_revenue,
+        sum(case when date_part('day', current_date) >= date_part('day', revenue_date) then r.revenue_in_usd end) as total_revenue_mtd,
+        sum(case when rs.revenue_category ilike '%fintech%' then r.revenue_in_usd end) fintech_revenue,
+        sum(case
+                when
+                    rs.revenue_category ilike '%fintech%'
+                    and date_part('day', current_date) >= date_part('day', revenue_date)
+                then r.revenue_in_usd end) fintech_revenue_mtd,
+        sum(case when rs.revenue_category = 'EOR' then r.revenue_in_usd end) eor_revenue,
+        sum(case
+                when
+                    rs.revenue_category = 'EOR'
+                    and date_part('day', current_date) >= date_part('day', revenue_date)
+                then r.revenue_in_usd end) eor_revenue_mtd,
+        sum(case when rs.revenue_category = 'Contractor fees' then r.revenue_in_usd end) contractor_revenue,
+        sum(case
+                when
+                    rs.revenue_category = 'Contractor fees'
+                    and date_part('day', current_date) >= date_part('day', revenue_date)
+                then r.revenue_in_usd end) contractor_revenue_mtd,
+        sum(case when rs.revenue_category = 'Deel shield' then r.revenue_in_usd end) shield_revenue,
+        sum(case
+                when
+                    rs.revenue_category = 'Deel shield'
+                    and date_part('day', current_date) >= date_part('day', revenue_date)
+                then r.revenue_in_usd end) shield_revenue_mtd,
+        sum(case when rs.revenue_category = 'Equipment' then r.revenue_in_usd end) equipment_revenue,
+        sum(case
+                when
+                    rs.revenue_category = 'Equipment'
+                    and date_part('day', current_date) >= date_part('day', revenue_date)
+                then r.revenue_in_usd end) equipment_revenue_mtd,
+        sum(case when rs.revenue_category = 'DPA Agreement' then r.revenue_in_usd end) dpa_revenue,
+        sum(case
+                when
+                    rs.revenue_category = 'DPA Agreement'
+                    and date_part('day', current_date) >= date_part('day', revenue_date)
+                then r.revenue_in_usd end) dpa_revenue_mtd,
+        sum(case when
+                rs.revenue_category not ilike '%fintech%' and
+                rs.revenue_category != 'EOR' and
+                rs.revenue_category != 'Contractor fees' and
+                rs.revenue_category != 'Deel shield' and
+                rs.revenue_category != 'Equipment' and
+                rs.revenue_category != 'DPA Agreement'
+            then r.revenue_in_usd end) other_revenue,
+            sum(case when
+                rs.revenue_category not ilike '%fintech%' and
+                rs.revenue_category != 'EOR' and
+                rs.revenue_category != 'Contractor fees' and
+                rs.revenue_category != 'Deel shield' and
+                rs.revenue_category != 'Equipment' and
+                rs.revenue_category != 'DPA Agreement' and
+                date_part('day', current_date) >= date_part('day', revenue_date)
+            then r.revenue_in_usd end) other_revenue_mtd
+    from {{ref('fact_revenues')}} as r --analytics.dbt_revenue.fact_revenues r
+            left join {{ref('dim_revenue_stream')}} as rs --analytics.dbt_revenue.dim_revenue_stream rs
+            on r.revenue_stream_id = rs.revenue_stream_id
+    group by 1, 2
+    order by 1 desc
+),
+
+dim_date_month as(
+    select distinct date_trunc('month',date) as date
+    from {{ ref('dim_date') }} as d --ANALYTICS.DBT.DIM_DATE as d
+    order by 1 desc
+),
+
+/*
+ --##################################################################################################################################
+ --##################################################################################################################################
+ gmv as (
+    select
+        date_trunc('day', paid_at) as date,
+        team_id,
+        sum(case
+                when root_invoice_id is null then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                else 0
+            end) as sum_mass_pay_invoices_paid_at_usd
+    from TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_INVOICES  --{{ ref('public_invoices') }} as i
+    where
+        status = 'paid'
+        and paid_at is not null
+        and root_invoice_id is null
+        --and contract_id = -200
+        and team_id is null
+    group by 1,2
+    order by 1 desc
+),
+ --##################################################################################################################################
+ --##################################################################################################################################
+*/
+
+base_contracts as (
+    select
+        d.date,
+        t.organization_id,
+        count(*) total_contracts_active,
+        --round(count(*) * 100.0 / sum(count(*)) over(partition by date),2) || '%' as pct,
+        sum(case when contract_type = 'eor' then 1 else 0 end) eor_contracts_active,
+        sum(case when contract_type in ('payg_milestones','ongoing_time_based','pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) contractor_contracts_active,
+        sum(case when t.name like '%Deel Shield%' or t.is_deel_shield = true then 1 else 0 end) shield_contracts_active
+    from dim_date_month d
+            left join {{ ref('public_contracts') }} as c --transformation.dbt_postgres_rds.public_contracts c
+            on date_trunc('month', greatest(c.client_signed_at, c.contractor_signed_at)) <= d.date -- 'in_progress' from here onwards
+                and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
+                and c.id > 0
+                and (
+                       (c.contract_status in ('in_progress', 'processing_payment',
+                                              'waiting_for_client_payment') -- finished or still 'in_progress'
+                           and c.completed_at is null)
+                       or (c.contract_status in ('completed', 'cancelled', 'user_cancelled')
+                       and date_trunc('month', c.completed_at) >= d.date)
+                   )
+            left join {{ ref('public_teams') }} as t --transformation.dbt_postgres_rds.public_teams t
+            on c.team_id = t.id
+    where
+        d.date <= current_date()
+        and c.id > 0
+        and c.contract_type != 'employee'
+        and t.organization_id is not null
+    group by 1, 2
+    order by 1 desc
+)
+
+select
+    coalesce(bc.date, br.date) as date,
+    coalesce(bc.organization_id, br.organization_id) as organization_id,
+    coalesce(bc.total_contracts_active,0) as total_contracts_active,
+    coalesce(bc.eor_contracts_active,0) as eor_contracts_active,
+    coalesce(bc.contractor_contracts_active,0) as contractor_contracts_active,
+    coalesce(bc.shield_contracts_active,0) as shield_contracts_active,
+    coalesce(round(br.total_revenue,2),0) as total_revenue,
+    coalesce(round(br.total_revenue_mtd,2),0) as total_revenue_mtd,
+    coalesce(round(br.fintech_revenue,2),0) as fintech_revenue,
+    coalesce(round(br.fintech_revenue_mtd,2),0) as fintech_revenue_mtd,
+    coalesce(round(br.eor_revenue,2),0) as eor_revenue,
+    coalesce(round(br.eor_revenue_mtd,2),0) as eor_revenue_mtd,
+    coalesce(round(br.contractor_revenue,2),0) as contractor_revenue,
+    coalesce(round(br.contractor_revenue_mtd,2),0) as contractor_revenue_mtd,
+    coalesce(round(br.shield_revenue,2),0) as shield_revenue,
+    coalesce(round(br.shield_revenue_mtd,2),0) as shield_revenue_mtd,
+    coalesce(round(br.equipment_revenue,2),0) as equipment_revenue,
+    coalesce(round(br.equipment_revenue_mtd,2),0) as equipment_revenue_mtd,
+    coalesce(round(br.dpa_revenue,2),0) as dpa_revenue,
+    coalesce(round(br.dpa_revenue_mtd,2),0) as dpa_revenue_mtd,
+    coalesce(round(br.other_revenue,2),0) as other_revenue,
+    coalesce(round(br.other_revenue_mtd,2),0) as other_revenue_mtd
+from base_contracts bc
+    full outer join base_revenues br
+        on bc.date = br.date
+        and bc.organization_id = br.organization_id
