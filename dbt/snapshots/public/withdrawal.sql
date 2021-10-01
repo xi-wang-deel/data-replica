@@ -11,9 +11,9 @@
 
 select
     id as withdrawal_id,
-    tx_id as transaction_id,
     automation_rule_id,
-    internal_tx_id as external_transaction_id,
+    internal_tx_id as transaction_id,
+    tx_id as external_transaction_id,
     status,
     reference,
     payment_method,
