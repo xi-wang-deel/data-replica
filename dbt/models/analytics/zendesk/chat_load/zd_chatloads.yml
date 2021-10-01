@@ -1,0 +1,13 @@
+version: 2
+
+models:
+    - name: zd_chatloads_30days
+      description: Counts the chatloads for each team for the last 30 days
+    - name: zd_chatloads_monthly
+      description: Counts the chatloads by month
+    - name: zd_chatloads_per_active_contract
+      description: Percentage of chatloads per active contract for all teams
+    - name: zd_home_chatloadas_per_contract
+      description: Percentage of chatloads per active contract for Home team
+    - name: zd_payments_chatload_peruser
+      description: Percentage of chatloads per active user for Payments team
