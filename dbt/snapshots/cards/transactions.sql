@@ -61,7 +61,7 @@ from
         and cc._fivetran_deleted is null
         and cc.deleted_at is null
         and cc.dbt_valid_to is null
-    left join {{ ref('card_user_snapshot') }} cu
+    join {{ ref('card_user_snapshot') }} cu
         on cu.card_user_id = ifNull(ct.UserId, cc.card_user_id)
         and cu._fivetran_deleted is null
         and cu.deleted_at is null
