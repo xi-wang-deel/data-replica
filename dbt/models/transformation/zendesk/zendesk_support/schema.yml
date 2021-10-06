@@ -6,9 +6,6 @@ models:
       columns:
         - name: id
           description: User ID. Automatically assigned upon creation
-          tests:
-            - unique
-            - not_null
         - name: name
           description: name detail
         - name: active

@@ -18,8 +18,8 @@ with chatloads_monthly as (
                                  AND lower(tag.tag) NOT LIKE '%payment%' AND lower(tag.tag) NOT LIKE '%withdrawal%'))
                                  THEN 'Contracts' ELSE 'Other' END AS team_name,
        count(*) as counts
-from {{ref('tickets_tag')}} as tag
-left join {{ref('tickets')}} as tic ON tag.ticket_id = tic.id
+from {{ref('zd_tickets_tag')}} as tag
+left join {{ref('zd_tickets')}} as tic ON tag.ticket_id = tic.id
 where lower(tag.tag) NOT IN ('migrated_from_intercom','payments__deel_card__general_information','e-mail_documentations_to_eor_accountants_')
 and tic.via_channel = 'api'
 group by 1,2
