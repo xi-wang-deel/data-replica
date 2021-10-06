@@ -14,7 +14,7 @@ select
     teamid as team_id,
     name as name,
     type as type,
-    "Values" as "values",
+    "VALUES" as "values",
     createdat as created_at,
     updatedat as updated_at,
     _fivetran_deleted,
