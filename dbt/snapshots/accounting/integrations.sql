@@ -20,9 +20,9 @@ select
     refreshtoken as refresh_token,
     refreshexpiredat as refresh_expired_at,
     data,
-    createdat,
-    updatedat,
-    deletedat,
+    createdat as created_at,
+    updatedat as updated_at,
+    deletedat as deleted_at,
     _fivetran_deleted,
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
