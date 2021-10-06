@@ -9,6 +9,8 @@ sources:
       - name: contractfiles
       - name: contractorfiles
       - name: contractrequirements
+      - name: customdatareports
+      - name: customfields
       - name: deposits
       - name: depositaccruals
       - name: eorcontracts
@@ -20,6 +22,7 @@ sources:
       - name: eor_contract_deposit_refunds
       - name: employee_onboarding_steps
       - name: employeebankinfo
+      - name: equities
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers

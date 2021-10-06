@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: equities_snapshot
+    description: ""
+    columns:
+      - name: equity_id
+        description: ""
+      - name: client_id
+        description: ""
+      - name: contractor_id
+        description: ""
+      - name: contract_id
+        description: ""
+      - name: entity_id
+        description: ""
+      - name: legal_entity_id
+        description: ""
+      - name: entity_name
+        description: ""
+      - name: name
+        description: ""
+      - name: currency
+        description: ""
+      - name: amount
+        description: ""
+      - name: stocks_number
+        description: ""
+      - name: vesting_started_at
+        description: ""
+      - name: vesting_total_months
+        description: ""
+      - name: vesting_cliff_months
+        description: ""
+      - name: status
+        description: ""
+      - name: granted_at
+        description: ""
+      - name: updated_at
+        description: ""
+      - name: created_at
+        description: ""
+      - name: deleted_at
+        description: ""
+      - name: _fivetran_synced
+        description: ""
+      - name: _fivetran_deleted
+        description: ""
+      - name: dbt_updated_at
+        description: ""
+      - name: dbt_valid_from
+        description: ""
+      - name: dbt_valid_to
+        description: ""
