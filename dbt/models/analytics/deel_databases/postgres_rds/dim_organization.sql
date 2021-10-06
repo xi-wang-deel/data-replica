@@ -19,6 +19,7 @@ select distinct po.id organization_id,
        ssu_ao.user_name account_owner,
        ssa.csm_id,
        ssu_csm.user_name csm,
+       ssa.cs_customer_tier,
        first_value(fil.channel_last_touch) over(partition by po.id order by fil.lead_created_date desc) marketing_channel,
        first_value(fil.campaign_last_touch) over(partition by po.id order by fil.lead_created_date desc) marketing_campaign,
        first_value(fil.ad_last_touch) over(partition by po.id order by fil.lead_created_date desc) marketing_ad

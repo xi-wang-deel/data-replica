@@ -12,6 +12,7 @@ select distinct
     a.owner_id as owner_id,
     a.sdr_owner_user_c as sdr_owner,
     a.user_c as csm_id,
+    a.cs_customer_tier_c as cs_customer_tier,
     a.ex_owner_c as experience_owner,
     a.type as account_type, -- TO DISCUSS
     a.account_source as source, -- TO DISCUSS // 56% null
