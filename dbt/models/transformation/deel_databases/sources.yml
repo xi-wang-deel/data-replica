@@ -23,6 +23,7 @@ sources:
       - name: employee_onboarding_steps
       - name: employeebankinfo
       - name: equities
+      - name: guarantees
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers
