@@ -71,15 +71,14 @@ with base_revenues as (
     order by 1 desc
 ),
 
+/*
 dim_date_month as(
     select distinct date_trunc('month',date) as date
     from {{ ref('dim_date') }} as d --ANALYTICS.DBT.DIM_DATE as d
     order by 1 desc
 ),
 
-/*
- --##################################################################################################################################
- --##################################################################################################################################
+--GMV logic
  gmv as (
     select
         date_trunc('day', paid_at) as date,
@@ -98,10 +97,8 @@ dim_date_month as(
     group by 1,2
     order by 1 desc
 ),
- --##################################################################################################################################
- --##################################################################################################################################
-*/
 
+-- active contracts based on statuses and dates
 base_contracts as (
     select
         d.date,
@@ -133,10 +130,37 @@ base_contracts as (
     group by 1, 2
     order by 1 desc
 )
+*/
+
+-- active contracts based on invoice
+base_contracts as (
+    select
+        date_trunc('month', paid_at) as date,
+        t.organization_id as organization_id,
+        count(*) as total_invoices_paid,
+        count(distinct case when i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) as total_contracts_active,
+        count(distinct case when contract_type = 'eor' and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) eor_contracts_active,
+        count(distinct case when contract_type in ('payg_milestones','ongoing_time_based','pay_as_you_go_time_based', 'payg_tasks') and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) contractor_contracts_active,
+        count(distinct case when t.name like '%Deel Shield%' or t.is_deel_shield = true and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) shield_contracts_active
+    from {{ ref('public_invoices') }} as i --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_INVOICES as i --
+        left join {{ ref('public_contracts') }} as c --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_CONTRACTS as c
+            on i.contract_id = c.id
+        left join {{ ref('public_teams') }} as t --transformation.dbt_postgres_rds.public_teams t
+            on c.team_id = t.id
+    where
+        status = 'paid'
+        and paid_at is not null
+        and i.team_id is not null
+        --and i.contract_id > 0 and i.root_invoice_id is not null
+
+    group by 1,2
+    order by 1 desc
+)
 
 select
     coalesce(bc.date, br.date) as date,
     coalesce(bc.organization_id, br.organization_id) as organization_id,
+    coalesce(bc.total_invoices_paid,0) as total_invoices_paid,
     coalesce(bc.total_contracts_active,0) as total_contracts_active,
     coalesce(bc.eor_contracts_active,0) as eor_contracts_active,
     coalesce(bc.contractor_contracts_active,0) as contractor_contracts_active,
