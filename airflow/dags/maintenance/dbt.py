@@ -4,7 +4,6 @@ import subprocess
 from airflow import DAG
 from airflow.models import Variable
 from airflow import AirflowException
-from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 
@@ -89,11 +88,3 @@ export_dbt_docs = PythonOperator(
     dag=dag, 
     python_callable=main
 )
-
-dbt_deps = BashOperator(
-    task_id='install_dbt_deps',
-    bash_command=f'dbt deps {DBT_CONFIG}',
-    dag=dag
-)
-
-export_dbt_docs >> dbt_deps
