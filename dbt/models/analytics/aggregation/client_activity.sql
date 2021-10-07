@@ -8,31 +8,31 @@
 with active_client_contracts as (
     select 
         d.date,
-        c.client_id,
+        c.client_profile_id,
         count(*) as count_total_contracts_active,
-        count(distinct c.contractor_id) as count_unique_contracts_active,
+        count(distinct c.contractor_profile_id) as count_unique_contracts_active,
         sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active,
         sum(case when contract_type = 'payg_milestones' then 1 else 0 end) as count_milestone_contracts_active,
         sum(case when contract_type = 'ongoing_time_based' then 1 else 0 end) as count_fixed_contracts_active,
         sum(case when contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active
     from 
         {{ ref('dim_date') }} d
-        left join {{ ref('public_contracts') }} c 
+        left join {{active_snapshot('contract_snapshot') }} c
             on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
             and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
-            and c.id > 0
+            and c.contract_id > 0
             and (
-                (c.contract_status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
+                (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
                     and c.completed_at is null)  
-                or (c.contract_status in ('completed', 'cancelled', 'user_cancelled')
+                or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
-        left join {{ ref('public_profiles') }} p
-            on c.client_id = p.id
+        left join {{active_snapshot('profile_snapshot') }} p
+            on c.client_profile_id = p.profile_id
     where 
         d.date <= current_date()
         and p.profile_type = 'client'
-        and c.id > 0
+        and c.contract_id > 0
     group by 1,2
     order by 1,2
 ),
@@ -40,14 +40,14 @@ with active_client_contracts as (
 client_invoices_paid_at as (
     select
         date_trunc('day', paid_at) as date,
-        user_id as client_id,
+        profile_id as client_id,
         count(*) as count_total_invoices_paid_at,
         sum(case 
                 when contract_id > 0 and root_invoice_id is not null then 1 
                 else 0 
             end) as count_contractor_invoices_paid_at,
         sum(case 
-                when contract_id > 0 and root_invoice_id is not null then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                when contract_id > 0 and root_invoice_id is not null then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
                 else 0 
             end) as sum_contractor_invoices_paid_at_usd,
         sum(case 
@@ -55,7 +55,7 @@ client_invoices_paid_at as (
                 else 0 
             end) as count_contractor_fx_invoices_paid_at,
         sum(case 
-                when contract_id > 0 and root_invoice_id is not null and currency <> payment_currency then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                when contract_id > 0 and root_invoice_id is not null and currency <> payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
                 else 0 
             end) as sum_contractor_fx_invoices_paid_at_usd,
         sum(case 
@@ -63,7 +63,7 @@ client_invoices_paid_at as (
                 else 0 
             end) as count_deel_invoices_paid_at,
         sum(case 
-                when contract_id < 0 and root_invoice_id is not null then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                when contract_id < 0 and root_invoice_id is not null then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
                 else 0 
             end) as sum_deel_invoices_paid_at_usd,
         sum(case 
@@ -71,7 +71,7 @@ client_invoices_paid_at as (
                 else 0 
             end) as count_deel_fx_invoices_paid_at,
         sum(case 
-                when contract_id < 0 and root_invoice_id is not null and currency <> payment_currency then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                when contract_id < 0 and root_invoice_id is not null and currency <> payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
                 else 0 
             end) as sum_deel_fx_invoices_paid_at_usd,
         sum(case 
@@ -79,7 +79,7 @@ client_invoices_paid_at as (
                 else 0 
             end) as count_mass_pay_invoices_paid_at,
         sum(case 
-                when root_invoice_id is null then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                when root_invoice_id is null then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
                 else 0 
             end) as sum_mass_pay_invoices_paid_at_usd,
         sum(case 
@@ -87,10 +87,10 @@ client_invoices_paid_at as (
                 else 0 
             end) as count_mass_pay_fx_invoices_paid_at,
         sum(case 
-                when root_invoice_id is null and currency <> payment_currency then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
+                when root_invoice_id is null and currency <> payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
                 else 0 
             end) as sum_mass_pay_fx_invoices_paid_at_usd
-    from {{ ref('public_invoices') }}
+    from {{active_snapshot('invoices_snapshot') }}
     where 
         status = 'paid'
         and paid_at is not null
@@ -101,13 +101,21 @@ client_invoices_paid_at as (
 select
     -- Groupings, should only duplicate columns here
     coalesce(acc.date, cip.date) as day,
-    coalesce(acc.client_id, cip.client_id) as client_id,
+    coalesce(acc.client_profile_id, cip.client_id) as client_id,
     case
         when day = last_day(day) then 1
         when day = current_date() then 1
         else 0
     end as is_month_last_day_or_now,
     -- Contracts
+    case when count_total_contracts_active <= 1 then '1'
+         when count_total_contracts_active <= 5 then '2-5'
+         when count_total_contracts_active <= 10 then '6-10'
+         when count_total_contracts_active <= 50 then '11-50'
+         when count_total_contracts_active <= 100 then '51-100'
+         when count_total_contracts_active <= 200 then '101-200'
+         when count_total_contracts_active <= 500 then '201-500'
+         else '500+' end as client_buckets,
     coalesce(count_total_contracts_active, 0) as count_total_contracts_active,
     coalesce(count_unique_contracts_active, 0) as count_unique_contracts_active,
     coalesce(count_eor_contracts_active, 0) as count_eor_contracts_active,
@@ -132,5 +140,5 @@ from
     active_client_contracts acc
     full outer join client_invoices_paid_at cip
         on acc.date = cip.date
-        and acc.client_id = cip.client_id
+        and acc.client_profile_id = cip.client_id
 order by 1 desc, 2
