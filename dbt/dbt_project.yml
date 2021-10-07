@@ -19,7 +19,7 @@ data-paths: ["data"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
-# modules-path: "packages"
+modules-path: "packages"
 log-path: "/tmp/dbt_logs"
 target-path: "/tmp/dbt_target"  # directory which will store compiled SQL files
 

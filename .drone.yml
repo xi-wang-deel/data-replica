@@ -9,7 +9,6 @@ trigger:
     - push
     - pull_request
 
-
 # Push
 steps:
 - name: sync
@@ -46,9 +45,6 @@ steps:
       yq eval ".snowflake.outputs.transformation.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
       mv dbt/ airflow/dags/dbt/
-  when:
-    event:
-      - push
   environment:
     SNOWFLAKE_ACCOUNT:
       from_secret: SNOWFLAKE_ACCOUNT
@@ -60,6 +56,15 @@ steps:
       from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
     SNOWFLAKE_DBT_USER_PRIVATE_KEY:
       from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY
+
+- name: build dbt
+  image: fishtownanalytics/dbt:0.20.1
+  when:
+    event: 
+      - push
+  commands:
+    - |
+      dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
 
 - name: sync dags
   image: plugins/s3-sync:latest
