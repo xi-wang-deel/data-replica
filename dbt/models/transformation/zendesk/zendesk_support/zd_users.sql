@@ -6,7 +6,6 @@
 )}}
 
 select
-
     name,
     id,
     active,

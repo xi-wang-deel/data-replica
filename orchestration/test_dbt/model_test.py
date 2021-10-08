@@ -1,5 +1,5 @@
-import os
 import sys
+import json
 import subprocess
 
 from snowflake_utils import snowflake_connection
@@ -8,45 +8,99 @@ from utils import log, make_request
 from secrets import GITHUB_AUTH_TOKEN, PR_NUMBER, PROD_DBS
 
 
-def new_dbt_models() -> list:  
-    """
-    Get the dbt files from the pull request 
-    """
-    pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls/{PR_NUMBER}/files'
+def new_dbt_files():  
+    """Get the dbt files from the pull request"""
+    wanted = ['models', 'snapshots']
+    pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls/{PR_NUMBER}/files?per_page=100'
     headers = {
         'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
         'Accept': 'application/vnd.github.v3+json',
     }
     file_response = make_request(pr_endpoint, headers=headers).json()
 
-    dbt_files = []
+    seed_file = False
+    dbt_models, dbt_snapshots = [], []
     for file in file_response:
-        if 'dbt/models' in file['filename'] and '.sql' in file['filename']:
-            dbt_files.append(file['filename'].split('/')[-1].replace('.sql',''))
+        file_parts = file['filename'].split('/')
 
-    return dbt_files
+        if file_parts[0] == 'dbt' and file_parts[1] in wanted and file_parts[-1][-4:] == '.sql':
+            if file_parts[1] == 'models':
+                dbt_models.append(file_parts[-1][:-4])
+            if file_parts[1] == 'snapshots':
+                dbt_snapshots.append(file_parts[-1])
+
+        if file_parts[0] == 'dbt' and file_parts[1] == 'data' and seed_file is False:
+            seed_file = True
+
+    return dbt_models, dbt_snapshots, seed_file
 
 
-def create_dbt_command(dbt_files: list) -> str:
-    """
-    Write a file containig the dbt run and test conmmands
-    """
-    # TODO: Check if there are csv files in PR. If so, run dbt seed
-    dbt_models = [model + '+' for model in dbt_files] # + to run downstream deps
-    dbt_model_str = ' '.join(dbt_models)
-    dbt_command = f"""
+def exe_cmd(file_name: str, cmd: str) -> None:
+    """Create a .sh file and run it"""
+    with open(file_name, 'w+') as f: f.write(cmd)
+
+    cmd_run = subprocess.Popen(
+        ['sh', file_name], 
+        stdout=subprocess.PIPE, 
+        stderr=subprocess.PIPE
+    )
+    cmd_run.wait()
+    (stdout, stderr) = cmd_run.communicate()
+    
+    if cmd_run.returncode != 0:
+        sys.exit('***** Oops.. something failed: *****\nERROR:\n{}\nOUTPUT:\n{}'.format(
+            stderr.decode("utf-8"), stdout.decode("utf-8")))
+    else:
+        log.info(stdout.decode("utf-8"))
+
+    return
+
+
+def prep_env(db_prefix: str) -> None:
+    """Prep dbt env"""
+    log.info('Prepping environment')
+    update_dbt_profile('/drone/src/dbt/profiles.yml', db_prefix)
+    set_db_env_variables(PROD_DBS, db_prefix)
+
+    env_cmd = """
     #!/usr/bin/env bash
     set -e
     mkdir /root/.dbt
     mv dbt/profiles.yml /root/.dbt/profiles.yml
-    cd dbt;
-    dbt deps; dbt seed; dbt run -m {dbt_model_str}; dbt test -m {dbt_model_str}
-    """    
+    cd dbt; dbt deps; dbt compile
+    """
+    exe_cmd('env.sh', env_cmd)
+    return
 
-    dbt_script_path = os.path.join('dbt', 'dbt_commands.sh')
-    with open(dbt_script_path, 'w+') as f: f.write(dbt_command)
 
-    return dbt_script_path
+def snapshot_str(snapshots: list) -> str:
+    """Create a str containing the snapshots"""
+    if not snapshots:
+        return
+
+    snapshots = set(snapshots)
+    manifest_path = '/tmp/dbt_target/manifest.json'
+    with open(manifest_path) as json_file:
+        manifest = json.load(json_file)
+
+    snapshot_names = []
+    for node in manifest['nodes']:
+        if 'snapshot.snowflake.' in node and \
+            manifest['nodes'][node]['original_file_path'].split('/')[-1] in snapshots:
+            snapshot_names.append(node.replace('snapshot.snowflake.','') + '+')
+
+    return ' '.join(snapshot_names)
+
+
+def model_str(models: list) -> str:
+    """
+    Write a file containig the dbt run and test conmmands
+    """
+    if not models:
+        return
+
+    dbt_models = [model + '+' for model in models] # + to run downstream deps
+    return ' '.join(dbt_models)
 
 
 def clone_db_for_pull_request() -> str:
@@ -95,30 +149,38 @@ def clone_db_for_pull_request() -> str:
     return prefix
 
 
-if __name__ == '__main__':
-    dbt_files = new_dbt_models()
-    if not dbt_files:
-        log.info('No dbt models to test. Exiting..')
+def main():
+    dbt_models, dbt_snapshots, seed = new_dbt_files()
+    if not dbt_models and not dbt_snapshots:
+        log.info('No dbt models or snapshots to test. Exiting..')
         exit()
-
-    dbt_script_path = create_dbt_command(dbt_files)
+    
     db_prefix = clone_db_for_pull_request()
-    update_dbt_profile('/drone/src/dbt/profiles.yml', db_prefix)
-    set_db_env_variables(PROD_DBS, db_prefix)
-    
+    prep_env(db_prefix)
 
-    # Execute dbt commands
-    log.info('Running dbt models')
-    dbt_run = subprocess.Popen(
-        ['sh', dbt_script_path], 
-        stdout=subprocess.PIPE, 
-        stderr=subprocess.PIPE
-    )
-    dbt_run.wait()
-    (stdout, stderr) = dbt_run.communicate()
+    snapshots_str = snapshot_str(dbt_snapshots)
+    models_str = model_str(dbt_models)
+
+    dbt_cmd = """
+    #!/usr/bin/env bash
+    set -e
+    cd dbt;
+    """
     
-    if dbt_run.returncode != 0:
-        sys.exit('***** Oops.. dbt failed: *****\nERROR:\n{}\nOUTPUT:\n{}'.format(
-            stderr.decode("utf-8"), stdout.decode("utf-8")))
-    else:
-        log.info(stdout.decode("utf-8"))
+    if seed:
+        dbt_cmd += 'dbt seed;\n'
+
+    if snapshots_str: 
+        dbt_cmd += f'dbt snapshot -s {snapshots_str}; dbt test -m {snapshots_str};\n'
+
+    if models_str:
+        dbt_cmd += f'dbt run -m {models_str}; dbt test -m {models_str};\n'
+    
+    log.info('Testing dbt changes')
+    exe_cmd('dbt_test', dbt_cmd)    
+
+    return
+
+
+if __name__ == '__main__':
+    main()

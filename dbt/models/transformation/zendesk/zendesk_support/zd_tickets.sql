@@ -6,8 +6,8 @@
 )}}
 
 select
-
-    id, allow_channelback,
+    id, 
+    allow_channelback,
     assignee_id,
     brand_id,
     created_at,
