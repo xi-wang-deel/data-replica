@@ -21,6 +21,7 @@ with DAG(
     template_searchpath=SQL_HOME,
     schedule_interval="30 7 * * *",
     catchup=False,
+    tags=['metabase'],
     description='Execute SQL to maintain the paid model.',
 ) as dag:
 
