@@ -12,13 +12,21 @@ select distinct
     cs.creator_profile_id,
     cs.team_id,
     ts.organization_id,
-    case when cs.client_signed_at is not null and cs.contractor_signed_at is not null then datediff('day', cs.created_at, greatest(cs.client_signed_at, cs.contractor_signed_at)) else null end as time_to_countersign,
-    case when cs.contract_type in ('payg_milestones') then 'milestone'
-         when cs.contract_type in ('ongoing_time_based') then 'fixed'
-         when cs.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
-         when cs.contract_type in ('eor') then 'eor'
-         else 'other' end as contract_type_group,
-    cs."STATUS" as "status",
+    case
+        when cs.client_signed_at is not null and cs.contractor_signed_at is not null then datediff('day', cs.created_at, greatest(cs.client_signed_at, cs.contractor_signed_at))
+    end as time_to_countersign,
+    case
+        when cs.contract_type in ('payg_milestones') then 'milestone'
+        when cs.contract_type in ('ongoing_time_based') then 'fixed'
+        when cs.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
+        when cs.contract_type in ('eor') then 'eor'
+        else 'other'
+    end as contract_type_group,
+    cs."STATUS" as status,
+    case
+        when cs.invited_contractor_email is not null then 1
+        else 0
+    end as is_contractor_invited,
     case
         when first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) is null then 'no_payment'
         when date_trunc('month',first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at)) = date_trunc('month',current_date) then 'new'
