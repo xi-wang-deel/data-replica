@@ -34,11 +34,8 @@ select
     adv.discount_amount,
     adv.discount_rate,
     adv.purchased_amount,
-    rep.repayment_amount,
-    case
-        when status = 'overdue' then datediff('day', adv.due_date, current_timestamp()) 
-        else null
-    end as days_past_due,
+    coalesce(rep.repayment_amount, 0) as repayment_amount,
+    datediff('day', current_timestamp(), adv.due_date) as days_until_due,
     case  
         when adv.advance_amount <= 50 then '1. 0-50'
         when adv.advance_amount <= 500 then '2. 51-500'
