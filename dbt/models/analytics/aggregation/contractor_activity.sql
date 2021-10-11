@@ -101,18 +101,20 @@ contractor_invoices_paid_at as (
 active_contractor_advances as (
     select 
         d.date,
-        a.profile_id as contractor_id,
+        a.contractor_id,
         count(*) as count_total_advances_active,
-        sum(advance_amount) as sum_total_advance_amount_active_usd,
-        sum(discount_amount) as sum_total_advance_revenue_active_usd
+        sum(a.advance_amount) as sum_total_advance_amount_active_usd,
+        sum(a.discount_amount) as sum_total_advance_revenue_active_usd,
+        sum(a.purchased_amount) as sum_total_advance_purchased_active_usd,
+        sum(a.purchased_amount - a.repayment_amount) as sum_total_advance_outstanding_usd
     from 
         {{ ref('dim_date') }} d
-        left join {{ active_snapshot('advances_snapshot') }} a
+        left join {{ ref('fact_advances') }} a
             on a.approved_at <= d.date
             and a.approved_at is not null  -- approved so money is lent
             and (
                 (a.status in ('active', 'overdue')  -- repaid or pending repayment, then can become 'paid' or 'lost'
-                    and a.settled_at is null)  
+                    and a.settled_at is null)
                 or (a.status = 'paid'
                     and a.settled_at >= d.date)
                 or (a.status = 'lost'
@@ -122,64 +124,6 @@ active_contractor_advances as (
         d.date <= current_date()
     group by 1,2
     order by 1,2
-),
-
-contractor_advances_auto_approved as (
-    select
-        approved_at as date,
-        profile_id as contractor_id,
-        count(*) as count_total_advances_auto_approved,
-        sum(advance_amount) as sum_total_advance_amount_auto_approved_usd
-    from 
-        {{ active_snapshot('advances_snapshot') }}
-    where 
-        approved_at is not null
-        and pending_at is null
-    group by 1,2
-    order by 1,2
-),
-
-contractor_advances_manual_approved as (
-    select
-        approved_at as date,
-        profile_id as contractor_id,
-        count(*) as count_total_advances_manual_approved,
-        sum(advance_amount) as sum_total_advance_amount_manual_approved_usd
-    from 
-        {{ active_snapshot('advances_snapshot') }}
-    where 
-        approved_at is not null
-        and pending_at is not null
-    group by 1,2
-    order by 1,2
-),
-
-contractor_advances_declined as (
-    select
-        declined_at as date,
-        profile_id as contractor_id,
-        count(*) as count_total_advances_declined,
-        sum(advance_amount) as sum_total_advance_amount_declined_usd
-    from 
-        {{ active_snapshot('advances_snapshot') }}
-    where 
-        declined_at is not null
-    group by 1,2
-    order by 1,2
-),
-
-contractor_advances_settled as (
-    select
-        settled_at as date,
-        profile_id as contractor_id,
-        count(*) as count_total_advances_settled,
-        sum(advance_amount) as sum_total_advance_amount_settled_usd
-    from 
-        {{ active_snapshot('advances_snapshot') }}
-    where 
-        settled_at is not null
-    group by 1,2
-    order by 1,2
 )
 
 -- active_cards 
@@ -187,8 +131,8 @@ contractor_advances_settled as (
 
 select
     -- Groupings, should only duplicate columns here
-    coalesce(acc.date, cip.date, aca.date, caaa.date, cama.date, cad.date, cas.date) as day,
-    coalesce(acc.contractor_id, cip.contractor_id, aca.contractor_id, caaa.contractor_id, cama.contractor_id, cad.contractor_id, cas.contractor_id) as contractor_id,
+    coalesce(acc.date, cip.date, aca.date) as day,
+    coalesce(acc.contractor_id, cip.contractor_id, aca.contractor_id) as contractor_id,
     case
         when day = last_day(day) then 1
         when day = current_date() then 1
@@ -219,16 +163,8 @@ select
     coalesce(count_total_advances_active, 0) as count_total_advances_active,
     coalesce(sum_total_advance_amount_active_usd, 0) as sum_total_advance_amount_active_usd,
     coalesce(sum_total_advance_revenue_active_usd, 0) as sum_total_advance_revenue_active_usd,
-    coalesce(count_total_advances_auto_approved, 0) as count_total_advances_auto_approved,
-    coalesce(sum_total_advance_amount_auto_approved_usd, 0) as sum_total_advance_amount_auto_approved_usd,
-    coalesce(count_total_advances_manual_approved, 0) as count_total_advances_manual_approved,
-    coalesce(sum_total_advance_amount_manual_approved_usd, 0) as sum_total_advance_amount_manual_approved_usd,
-    coalesce(count_total_advances_auto_approved + count_total_advances_manual_approved, 0) as count_total_advances_approved,
-    coalesce(sum_total_advance_amount_auto_approved_usd + sum_total_advance_amount_manual_approved_usd, 0) as sum_total_advance_amount_approved_usd,
-    coalesce(count_total_advances_declined, 0) as count_total_advances_declined,
-    coalesce(sum_total_advance_amount_declined_usd, 0) as sum_total_advance_amount_declined_usd,
-    coalesce(count_total_advances_settled, 0) as count_total_advances_settled,
-    coalesce(sum_total_advance_amount_settled_usd, 0) as sum_total_advance_amount_settled_usd
+    coalesce(sum_total_advance_purchased_active_usd, 0) as sum_total_advance_purchased_active_usd,
+    coalesce(sum_total_advance_outstanding_usd, 0) as sum_total_advance_outstanding_usd
 
 from 
     active_contractor_contracts acc
@@ -238,17 +174,5 @@ from
     full outer join active_contractor_advances aca
         on acc.date = aca.date
         and acc.contractor_id = aca.contractor_id
-    full outer join contractor_advances_auto_approved caaa
-        on acc.date = caaa.date
-        and acc.contractor_id = caaa.contractor_id
-    full outer join contractor_advances_manual_approved cama
-        on acc.date = cama.date
-        and acc.contractor_id = cama.contractor_id
-    full outer join contractor_advances_declined cad
-        on acc.date = cad.date
-        and acc.contractor_id = cad.contractor_id
-    full outer join contractor_advances_settled cas
-        on acc.date = cas.date
-        and acc.contractor_id = cas.contractor_id
 
 order by 1 desc, 2

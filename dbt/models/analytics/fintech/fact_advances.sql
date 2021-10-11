@@ -29,6 +29,11 @@ select
     adv.settled_at,
     adv.declined_at,
     adv.status,
+    case 
+        when adv.approved_at is not null and adv.pending_at is null then 'auto_approved'
+        when adv.approved_at is not null and adv.pending_at is not null then 'manual_approval'
+        else null
+    end as approval_type,
     adv.due_date,
     adv.advance_amount,
     adv.discount_amount,
