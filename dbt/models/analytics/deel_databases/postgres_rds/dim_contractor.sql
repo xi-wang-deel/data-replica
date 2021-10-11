@@ -5,20 +5,40 @@
     tags = ["postgres_rds_dimensions", "transform"]
 )}}
 
+with contractor_advances as (
+    select
+        profile_id as contractor_id,
+        count(*) as total_advances
+    from {{ active_snapshot('advances_snapshot') }}
+    where approved_at is not null
+    group by 1
+)
+
 select 
-    con.id,
+    con.profile_id as contractor_id,
     con.created_at,
     con.email,
-    split_part(split_part(con.email, '@', 2), '.', 1) domain,
+    split_part(split_part(con.email, '@', 2), '.', 1) as domain,
     con.name,
     con.country,
+    con.company_data['phone'] as phone_number,
     case
         when cu.contractor_id is not null then 1
         else 0
     end as is_deel_card_user,
-    cu.created_at as got_deel_card_at
+    cu.created_at as got_deel_card_at,
+    cadv.total_advances,
+    case 
+        when cadv.total_advances = 1 then 'one-time'
+        when cadv.total_advances > 1 then 'repeat'
+        else 'no advances'
+    end as advance_user_type
+
 from 
-    {{ref ('public_profiles') }} con
-    left join {{ref ('cards_users') }} cu
-        on cu.contractor_id = con.id
+    {{ active_snapshot('profile_snapshot') }} con
+    left join {{ active_snapshot('card_user_snapshot') }} cu
+        on cu.contractor_id = con.profile_id
+    left join contractor_advances cadv
+        on cadv.contractor_id = con.profile_id
+
 where con.profile_type = 'contractor'

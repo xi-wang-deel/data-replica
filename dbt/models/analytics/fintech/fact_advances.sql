@@ -5,21 +5,50 @@
     tags = ["fintech"]
 )}}
 
+with repayments as (
+    select
+        adv.advance_id,
+        sum(abs(t.amount)) as repayment_amount
+    from
+        {{ active_snapshot('advances_snapshot') }} adv
+        left join {{ active_snapshot('transactions_snapshot') }} t
+            on t.advance_id = adv.advance_id
+            and t.transaction_type = 'pay_out'
+    group by 1
+)
+
 select 
-    id as advance_id, 
-    contract_id,
-    contractor_id,
-    created_at,
-    pending_at,
-    updated_at,
-    agreed_at,
-    approved_at, 
-    settled_at,
-    declined_at,
-    status,
-    due_date,
-    advance_amount,
-    discount_amount,
-    discount_rate,
-    purchased_amount
-from {{ ref('public_advances') }}
+    adv.advance_id, 
+    adv.contract_id,
+    adv.profile_id as contractor_id,
+    adv.created_at,
+    adv.pending_at,
+    adv.updated_at,
+    adv.agreed_at,
+    adv.approved_at, 
+    adv.settled_at,
+    adv.declined_at,
+    adv.status,
+    adv.due_date,
+    adv.advance_amount,
+    adv.discount_amount,
+    adv.discount_rate,
+    adv.purchased_amount,
+    rep.repayment_amount,
+    case
+        when status = 'overdue' then datediff('day', adv.due_date, current_timestamp()) 
+        else null
+    end as days_past_due,
+    case  
+        when adv.advance_amount <= 50 then '1. 0-50'
+        when adv.advance_amount <= 500 then '2. 51-500'
+        when adv.advance_amount <= 1000 then '3. 501-1000'
+        when adv.advance_amount <= 2500 then '4. 1001-2500'
+        when adv.advance_amount <= 5000 then '5. 2501-5000'
+        else '7. 5000+' 
+    end as advance_amount_bucket
+
+from 
+    {{ active_snapshot('advances_snapshot') }} adv
+    left join repayments rep
+        on rep.advance_id = adv.advance_id

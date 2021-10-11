@@ -32,6 +32,12 @@ select distinct
         when date_trunc('month',first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at)) = date_trunc('month',current_date) then 'new'
         else 'renewal'
     end as new_or_renewal_payment,
+    case 
+        when cs.termination_notice_days = 0 then '1. 0'
+        when cs.termination_notice_days <= 9 then '2. 1-9'
+        when cs.termination_notice_days >= 10 then '3. 10+'
+        else null
+    end termination_notice_days_group,
     cs.created_at as created_at,
     cs.updated_at as updated_at,
     cs.deleted_at as deleted_at,
@@ -43,16 +49,14 @@ select distinct
     last_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) last_payment_at,
     last_value(pcs.due_at) over(partition by pcs.contract_id order by pcs.created_at) next_payment_due_at,
     last_value(pcs.status) over(partition by pcs.contract_id order by pcs.created_at) payment_cycle_status
-from {{active_snapshot('contract_snapshot')}} as cs
-    --TRANSFORMATION.DEEL_PUBLIC.CONTRACT_SNAPSHOT cs
+
+from 
+    {{active_snapshot('contract_snapshot')}} as cs
     left join {{active_snapshot('teams_snapshot')}} as ts
-            --TRANSFORMATION.DEEL_PUBLIC.TEAMS_SNAPSHOT ts
         on cs.team_id = ts.team_id
     left join {{active_snapshot('invoices_snapshot')}} as ivs
-            --TRANSFORMATION.DEEL_PUBLIC.INVOICES_SNAPSHOT ivs
         on cs.contract_id = ivs.contract_id
         and ivs.status = 'paid'
         and ivs.paid_at is not null
     left join {{active_snapshot('payment_cycle_snapshot')}} as pcs
-            --TRANSFORMATION.DEEL_PUBLIC.PAYMENT_CYCLE_SNAPSHOT pcs
         on cs.contract_id = pcs.contract_id
