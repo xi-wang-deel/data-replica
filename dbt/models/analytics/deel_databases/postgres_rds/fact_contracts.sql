@@ -15,6 +15,7 @@ select distinct
     case
         when cs.client_signed_at is not null and cs.contractor_signed_at is not null then datediff('day', cs.created_at, greatest(cs.client_signed_at, cs.contractor_signed_at))
     end as time_to_countersign,
+    cs.contract_type,
     case
         when cs.contract_type in ('payg_milestones') then 'milestone'
         when cs.contract_type in ('ongoing_time_based') then 'fixed'

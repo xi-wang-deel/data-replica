@@ -187,8 +187,8 @@ contractor_advances_settled as (
 
 select
     -- Groupings, should only duplicate columns here
-    coalesce(acc.date, cip.date, aca.date) as day,
-    coalesce(acc.contractor_id, cip.contractor_id, aca.contractor_id) as contractor_id,
+    coalesce(acc.date, cip.date, aca.date, caaa.date, cama.date, cad.date, cas.date) as day,
+    coalesce(acc.contractor_id, cip.contractor_id, aca.contractor_id, caaa.contractor_id, cama.contractor_id, cad.contractor_id, cas.contractor_id) as contractor_id,
     case
         when day = last_day(day) then 1
         when day = current_date() then 1
