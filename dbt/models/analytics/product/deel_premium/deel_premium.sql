@@ -17,6 +17,8 @@ select
          when g.plan_notice_period is not null and g.plan_notice_period < current_date() then 'downgrade_over' else null end as down_or_upgrade,
     g.eligible,
     g.assessment,
+    g.plan,
+    g.plan_notice_period,
     c.created_at as contract_created_at,
     g.created_at as guaran_created_at
 

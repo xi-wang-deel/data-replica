@@ -22,6 +22,10 @@ models:
           description: If a contract is eligible for becoming premium ( i.e US or Canada)
         - name: assessment
           description: Approved or rejected based on the 10 questions in the product
+        - name: plan
+          description: Contract plan (when not null, premium)
+        - name: plan_notice_period
+          description: when contract gets downgraded
         - name: contract_created_at
           description: ""
         - name: guaran_created_at
