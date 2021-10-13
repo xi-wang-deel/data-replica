@@ -7,6 +7,7 @@
 
 select
     c.contract_id,
+    g.contract_id as guaran_contract_id,
     c.client_profile_id,
     c.contractor_profile_id,
     c.status,
