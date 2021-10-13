@@ -74,6 +74,7 @@ select distinct
        po.extracted_legal_company_name as legal_company_name,
        po.extracted_domain as domain,
        po.type,
+       ssa.account_name,
        ssa.billing_country_code,
        ssa.source,
        ssa.company_size_segment,
