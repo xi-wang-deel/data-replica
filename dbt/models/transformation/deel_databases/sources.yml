@@ -46,6 +46,7 @@ sources:
     database: raw
     tables:
       - name: payment
+      - name: method
       - name: CreditCard
   - name: postgres_rds_cards
     database: raw
