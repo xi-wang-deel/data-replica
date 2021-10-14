@@ -21,12 +21,16 @@ with pivoted_onboarding_steps as (
 
 grouped_deposits as (
     select
-        eor_contract_id,
-        min(created_at) as first_deposit_created_at,
-        min(due_date) as first_deposit_due_at,
-        max(updated_at) as updated_at,
-        count(*) as count_deposits
-    from {{ active_snapshot('eor_deposits_snapshot') }}
+        ed.eor_contract_id,
+        min(ed.created_at) as first_deposit_created_at,
+        min(ed.due_date) as first_deposit_due_at,
+        max(ed.updated_at) as updated_at,
+        count(*) as count_deposits,
+        sum(i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)) as total_deposit_paid_usd
+    from 
+        {{ active_snapshot('eor_deposits_snapshot') }} ed
+        left join {{ active_snapshot('invoices_snapshot') }} i
+            on i.invoice_id = ed.invoice_id
     group by 1
 ),
 
@@ -91,6 +95,7 @@ select
     edr.hourly_report_id as refund_hourly_report_id,
     greatest(ec.updated_at, es.updated_at, hp.updated_at, ed.updated_at, eda.updated_at, edr.updated_at) as updated_at,
     ec.created_at as created_at, 
+    ec.updated_at as eor_contract_updated_at,
     ec.quote_requested_at,
     ec.quote_responded_at,
     es.created_at as sow_created_at,
@@ -157,6 +162,7 @@ select
     ed.first_deposit_created_at ,
     ed.first_deposit_due_at,
     ed.count_deposits,
+    ed.total_deposit_paid_usd,
     eda.created_at as deposit_accrual_created_at,  -- accruals are however only tracked as deposits when complete, need to derive from hourly_report
     eda.total_months as accrual_total_months,
     eda.months_left as accrual_months_left,
