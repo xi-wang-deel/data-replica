@@ -14,8 +14,9 @@ with contractor_advances as (
     group by 1
 )
 
-select 
+select distinct
     con.profile_id as contractor_id,
+    con.last_organization_id,
     con.created_at,
     con.email,
     split_part(split_part(con.email, '@', 2), '.', 1) as domain,
@@ -32,7 +33,8 @@ select
         when cadv.total_advances = 1 then 'one-time'
         when cadv.total_advances > 1 then 'repeat'
         else 'no advances'
-    end as advance_user_type
+    end as advance_user_type,
+    first_value(wms.payment_method) over(partition by con.profile_id order by wms.created_at desc) as preferred_withdrawal_method
 
 from 
     {{ active_snapshot('profile_snapshot') }} con
@@ -40,5 +42,8 @@ from
         on cu.contractor_id = con.profile_id
     left join contractor_advances cadv
         on cadv.contractor_id = con.profile_id
+    left join {{ active_snapshot('withdraw_method_snapshot') }} wms
+        on wms.profile_id - con.profile_id
+        and wms.is_default = true
 
 where con.profile_type = 'contractor'

@@ -46,7 +46,6 @@ select distinct
     cs.client_signed_at as client_signed_at,
     cs.contractor_signed_at as contractor_signed_at,
     cs.completion_date as completion_date,
-    first_value(pms.provider) over(partition by cs.contract_id order by pms.created_at) default_withdrawal_method,
     first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) first_payment_at,
     last_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) last_payment_at,
     last_value(pcs.due_at) over(partition by pcs.contract_id order by pcs.created_at) next_payment_due_at,
@@ -62,6 +61,3 @@ from
         and ivs.paid_at is not null
     left join {{active_snapshot('payment_cycle_snapshot')}} as pcs
         on cs.contract_id = pcs.contract_id
-    left join {{active_snapshot('payment_method_snapshot')}} pms
-        on pms.profile_id = cs.contractor_profile_id
-        and pms.is_default = true
