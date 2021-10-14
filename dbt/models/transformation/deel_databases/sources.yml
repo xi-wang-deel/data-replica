@@ -31,17 +31,18 @@ sources:
       - name: invoice
       - name: legalentities
       - name: organizations
+      - name: payment_cycle
       - name: payrolls
       - name: payslips
       - name: profile
       - name: repayments
+      - name: salesforceaccounts
       - name: teams
       - name: teamprofiles
       - name: transaction
       - name: users
       - name: withdrawal
-      - name: salesforceaccounts
-      - name: payment_cycle
+      - name: withdraw_method
   - name: postgres_rds_payments
     database: raw
     tables:
