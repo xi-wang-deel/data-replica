@@ -13,7 +13,7 @@ select
     c.status,
     c.contract_type,
     co.country,
-    case when CAST(g.created_at as date) >= CAST(c.created_at as date) then 'upgrade'
+    case when CAST(g.created_at as date) >= CAST(c.created_at as date) AND g.plan_notice_period is NULL then 'upgrade'
          when g.plan_notice_period is not null and g.plan_notice_period > current_date() then 'downgrade'
          when g.plan_notice_period is not null and g.plan_notice_period < current_date() then 'downgrade_over' else null end as down_or_upgrade,
     g.eligible,
