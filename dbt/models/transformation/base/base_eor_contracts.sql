@@ -26,6 +26,7 @@ grouped_deposits as (
         min(ed.due_date) as first_deposit_due_at,
         max(ed.updated_at) as updated_at,
         count(*) as count_deposits,
+        sum(i.amount) as total_deposit_paid,
         sum(i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)) as total_deposit_paid_usd
     from 
         {{ active_snapshot('eor_deposits_snapshot') }} ed
@@ -162,6 +163,7 @@ select
     ed.first_deposit_created_at ,
     ed.first_deposit_due_at,
     ed.count_deposits,
+    ed.total_deposit_paid,
     ed.total_deposit_paid_usd,
     eda.created_at as deposit_accrual_created_at,  -- accruals are however only tracked as deposits when complete, need to derive from hourly_report
     eda.total_months as accrual_total_months,

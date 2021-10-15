@@ -16,6 +16,7 @@ eor_contract_accruing_deposits as (
         ec.eor_contract_id,
         i.currency,  -- same as ec.currency below
         i.payment_currency,
+        sum(hr.total) as total_acrrual_deposit_paid,
         sum(hr.total / coalesce(i.rates['rates'][i.currency],1)::numeric(38,8)) as total_acrrual_deposit_paid_usd
     from 
         {{ ref('base_eor_contracts') }} ec
@@ -172,7 +173,9 @@ select
     ec.first_deposit_created_at ,
     ec.first_deposit_due_at,
     ec.count_deposits,
+    ec.total_deposit_paid,
     ec.total_deposit_paid_usd,
+    ecad.total_acrrual_deposit_paid,
     ecad.total_acrrual_deposit_paid_usd,
     ec.deposit_accrual_created_at,
     ec.accrual_total_months,
