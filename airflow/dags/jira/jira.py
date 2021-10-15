@@ -1,0 +1,57 @@
+import datetime
+from airflow import DAG
+from datetime import timedelta
+from airflow.utils.task_group import TaskGroup
+from fivetran_provider.operators.fivetran import FivetranOperator
+from fivetran_provider.sensors.fivetran import FivetranSensor
+
+from slack_utils import slack_alert
+from dbt_utils import DbtTaskGenerator
+
+default_args = {
+    'owner':'Piotr',
+    'depends_on_past': False,
+    'start_date': datetime.datetime(2021, 10, 15),
+    "email": ["piotr@letsdeel.com"],
+    "email_on_failure": False,
+    'on_failure_callback': slack_alert,
+}
+
+dag = DAG(
+    dag_id='jira',
+    schedule_interval='0 */6 * * *',
+    tags=['jira'],
+    default_args=default_args,
+    description='Extract, load & Transform for jira databases',
+    catchup=False,
+)
+
+load_group = TaskGroup(
+    group_id='Fivetran',
+    dag=dag
+)
+
+stage_jira = FivetranOperator(
+    task_id='stage_jira',
+    fivetran_conn_id='fivetran_conn',
+    connector_id='catch_magazine',
+    task_group=load_group,
+    dag=dag
+)
+
+jira_sensor = FivetranSensor(
+    task_id='jira_sensor',
+    fivetran_conn_id='fivetran_conn',
+    connector_id='catch_magazine',
+    poke_interval=5,
+    task_group=load_group,
+    dag=dag
+)
+
+jira_tasks = DbtTaskGenerator(
+    dag=dag,
+    tag='jira'
+)
+
+stage_jira >> jira_sensor
+jira_tasks.map_tasks(upstream=[jira_sensor])

@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: jira
+    database: raw
+    tables:
+      - name: issue
+      - name: issue_type
+      - name: priority
+      - name: project
+      - name: resolution
+      - name: status
+      - name: status_category
