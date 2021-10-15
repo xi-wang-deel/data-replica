@@ -12,6 +12,14 @@ with contractor_advances as (
     from {{ active_snapshot('advances_snapshot') }}
     where approved_at is not null
     group by 1
+),
+
+contractor_withdrawal_method as (
+    select
+        wms.profile_id,
+        first_value(wms.payment_method) over(partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_method
+    from {{ active_snapshot('withdraw_method_snapshot') }} wms
+    where wms.is_default = true
 )
 
 select distinct
@@ -34,7 +42,7 @@ select distinct
         when cadv.total_advances > 1 then 'repeat'
         else 'no advances'
     end as advance_user_type,
-    first_value(wms.payment_method) over(partition by con.profile_id order by wms.created_at desc) as preferred_withdrawal_method
+    cwm.preferred_withdrawal_method
 
 from 
     {{ active_snapshot('profile_snapshot') }} con
@@ -42,8 +50,7 @@ from
         on cu.contractor_id = con.profile_id
     left join contractor_advances cadv
         on cadv.contractor_id = con.profile_id
-    left join {{ active_snapshot('withdraw_method_snapshot') }} wms
-        on wms.profile_id - con.profile_id
-        and wms.is_default = true
+    left join contractor_withdrawal_method cwm
+        on cwm.profile_id = con.profile_id
 
 where con.profile_type = 'contractor'

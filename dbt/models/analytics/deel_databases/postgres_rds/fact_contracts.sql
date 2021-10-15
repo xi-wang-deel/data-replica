@@ -7,6 +7,7 @@
 
 select distinct
     cs.contract_id,
+    'https://admin.deel.network/contracts_new/'||cs.contract_oid admin_dash_link,
     cs.client_profile_id,
     cs.contractor_profile_id,
     cs.creator_profile_id,
