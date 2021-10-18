@@ -138,7 +138,8 @@ last_team_created as (
     select
         te.organization_id,
         max(te.created_at) as last_team_created_at,
-        count(*) as total_teams
+        count(*) as total_teams,
+        array_agg(company['country']) as team_countries_array
     from 
         {{ active_snapshot('teams_snapshot') }} te
         left join last_invoice_paid lip 
@@ -223,6 +224,7 @@ select
     coalesce(sfacc.billing_country_code, '') as billing_country_code,
     coalesce(sfacc.specialities, '') as org_specialties,
     case when sfacc.account_id is not null then 1 else 0 end as has_sf_data,
+    ltc.team_countries_array,
     lip.last_invoice_paid_at,
     invm.last_invoice_paid_at as window_last_invoice_paid_at,
     coalesce(le.total_entities, 0) as total_entities,
