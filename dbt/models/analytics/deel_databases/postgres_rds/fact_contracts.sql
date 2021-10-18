@@ -45,7 +45,7 @@ select distinct
     cs.deleted_at as deleted_at,
     cs.effective_date as effective_date,
     case
-        when current_timestamp() < cs.effective_date then datediff('day', current_timestamp(), cs.effective_date)
+        when datediff('day', current_timestamp(), cs.effective_date) >= 0 then datediff('day', current_timestamp(), cs.effective_date)
         else null
     end as days_to_start,
     case
