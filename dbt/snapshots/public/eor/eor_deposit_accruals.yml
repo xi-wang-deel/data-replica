@@ -32,6 +32,6 @@ models:
 
         - name: status
           description: Active, cancelled, or pending
-          tests:
-            - accepted_values:
-                values: ['active', 'cancelled', 'pending']
+          # tests:
+          #   - accepted_values:
+          #       values: ['active', 'cancelled', 'pending']
