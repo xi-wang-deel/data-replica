@@ -44,6 +44,18 @@ select distinct
     cs.updated_at as updated_at,
     cs.deleted_at as deleted_at,
     cs.effective_date as effective_date,
+    case
+        when current_timestamp() < cs.effective_date then datediff('day', current_timestamp(), cs.effective_date)
+        else null
+    end as days_to_start,
+    case
+        when datediff('day', current_timestamp(), cs.effective_date) between 0 and 1 then 'a) Starting in 1 day'
+        when datediff('day', current_timestamp(), cs.effective_date) between 2 and 3 then 'b) Starting in 3 days'
+        when datediff('day', current_timestamp(), cs.effective_date) between 4 and 5 then 'c) Starting in 5 days'
+        when datediff('day', current_timestamp(), cs.effective_date) between 6 and 10 then 'd) Starting in 10 days'
+        when datediff('day', current_timestamp(), cs.effective_date) > 10 then 'e) Starting after 10 days'
+        else null
+    end as days_to_start_bucket,
     cs.client_signed_at as client_signed_at,
     cs.contractor_signed_at as contractor_signed_at,
     cs.completion_date as completion_date,
