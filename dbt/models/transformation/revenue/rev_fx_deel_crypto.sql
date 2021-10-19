@@ -1,23 +1,33 @@
 {{ config(
-    materialized = "table",
+    materialized = "view",
     schema = "revenue",
     tags = ["revenue"]
 ) }}
 
-with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, w.paid_at, tr.currency,
-    abs(tr.amount) amount,
-    coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate
-  from {{ref('public_transactions')}} tr
-  join {{ref('public_withdrawal')}} w on w.internal_tx_id = tr.id
-    where w.status = 'paid'
-    and tr.created_at >= '2000-01-01' and tr.created_at <= '2021-04-20'
+-- 15
+select 
+    tr.transaction_id, 
+    tr.created_at, 
+    tr.profile_id,
+    tr.invoice_id,
+    tr.team_id,
+    w.paid_at, 
+    tr.currency,
+    abs(tr.amount) as amount,
+    coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) fx_rate,
+    round(round(abs(tr.amount) / coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) ,1) * 0.02, 2) as amount_usd,
+    greatest(tr.dbt_valid_from, w.dbt_valid_from) as valid_from,
+    {{ stop_date([{'tr':true}, {'w':false}]) }} as stop_date
+from 
+    {{ ref('transactions_snapshot') }} tr
+    join {{ ref('withdrawal_snapshot') }} w 
+        on w.transaction_id = tr.transaction_id
+        and {{ join_snapshots('tr', 'w') }}
+where 
+    w.status = 'paid'
+    and tr.created_at between '2000-01-01' and '2021-04-20'
     and tr.transaction_type = 'pay_out'
     and w.payment_method::varchar = 'coinbase'
-)
-
-select 15 as revenue_stream_id, transaction_id, created_at, amount, currency, user_id, paid_at, fx_rate, round(round(amount / fx_rate ,1) *0.02,2) as amount_usd
-from v1
 
 
 /*

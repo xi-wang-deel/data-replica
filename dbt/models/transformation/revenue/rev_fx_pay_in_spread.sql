@@ -1,45 +1,65 @@
 {{ config(
-    materialized = "table",
+    materialized = "view",
     schema = "revenue",
     tags = ["revenue"]
 ) }}
 
-with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, coalesce(inv.team_id, c.team_id) team_id, inv.id invoice_id, inv.paid_at, inv.payment_currency,
-    abs(tr.amount) amount,
-    coalesce(inv.rates['rates'][inv.payment_currency],1)::numeric(38,8) fx_rate,
-    inv.rates['risks'][inv.payment_currency]::numeric(38,8) fx_risks,
-    inv.rates['risk']::numeric(38,8) fx_risk
-  from {{ref('public_transactions')}} tr
-  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
-  join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
-  where inv.created_at >= '1900-01-01' and inv.created_at < '2020-09-09'
-    and (inv.exchange_fee IS NULL OR inv.exchange_fee = 0)
-    and inv.status = 'paid'
-    and inv.root_invoice_id is null
-    and inv.currency <> inv.payment_currency
-),
-v2 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, coalesce(inv.team_id, c.team_id) team_id, inv.id invoice_id, inv.paid_at, inv.payment_currency,
-    abs(tr.amount) amount,
-    inv.exchange_fee,
-    coalesce(inv.rates['rates'][inv.payment_currency],1)::numeric(38,8) fx_rate
-  from {{ref('public_transactions')}} tr
-  left join {{ref('public_contracts')}} c on c.id = tr.contract_id
-  join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
-  where inv.created_at >= '2020-08-17' and inv.created_at <= '9999-01-01'
-    and inv.status = 'paid'
-    and inv.root_invoice_id is null
-    and inv.exchange_fee > 0
+-- 16
+with spread as (
+  select 
+      tr.transaction_id, 
+      inv.invoice_id,
+      tr.created_at, 
+      tr.profile_id, 
+      tr.team_id as team_id,  
+      inv.paid_at, 
+      inv.payment_currency as currency,
+      inv.exchange_fee,
+      abs(tr.amount) as amount,
+      coalesce(inv.currency_rates['rates'][inv.payment_currency],1)::numeric(38,8) as fx_rate,
+      inv.currency_rates['risks'][inv.payment_currency]::numeric(38,8) as fx_risks,
+      inv.currency_rates['risk']::numeric(38,8) fx_risk,
+      case 
+          when inv.created_at < '2020-09-09' and ifNull(inv.exchange_fee, 0) = 0 and inv.currency != inv.payment_currency then 'v1'
+          when inv.created_at >= '2020-08-17' and inv.exchange_fee > 0 then 'v2'  
+      end as version,
+      greatest(tr.dbt_valid_from, inv.dbt_valid_from) as valid_from,
+      {{ stop_date([{'tr':true}, {'inv':true}]) }} as stop_date
+  from 
+      {{ ref('transactions_snapshot') }} tr
+      join {{ ref('invoices_snapshot') }} inv 
+          on inv.transaction_id = tr.transaction_id
+          and {{ join_snapshots('inv', 'tr') }}
+  where 
+      inv.status = 'paid'
+      and inv.root_invoice_id is null
 )
 
-select 16 as revenue_stream_id, transaction_id, invoice_id, created_at, user_id, team_id, paid_at, payment_currency as currency, amount, fx_rate, round(amount / fx_rate * ( coalesce(fx_risks, fx_risk, 0)),2) as amount_usd, 'v1' as version
-from v1
-union all
-select 16 as revenue_stream_id, transaction_id, invoice_id, created_at, user_id, team_id, paid_at, payment_currency as currency, exchange_fee, fx_rate, round(exchange_fee / fx_rate ,2) as amount_usd, 'v2' as version
-from v2
-
-
+select 
+    transaction_id, 
+    invoice_id,
+    created_at, 
+    profile_id, 
+    team_id,  
+    paid_at, 
+    currency,
+    exchange_fee,
+    fx_rate,
+    fx_risks,
+    fx_risk,
+    version,
+    case version 
+        when 'v1' then amount
+        when 'v2' then exchange_fee
+    end as amount,
+    case version 
+        when 'v1' then round(amount / fx_rate * (coalesce(fx_risks, fx_risk, 0)), 2) 
+        when 'v2' then round(exchange_fee / fx_rate ,2)
+    end as amount_usd,
+    valid_from,
+    stop_date
+from spread
+where version is not null
 
 
 /*

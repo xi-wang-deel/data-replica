@@ -1,0 +1,82 @@
+{{ config(
+    materialized = "view",
+    schema = "revenue",
+    tags = ["revenue"]
+) }}
+
+-- 30
+with fee_types as(
+    select distinct
+        start_date,
+        end_date,
+        bank_transfer_type,
+        transfer_type
+    from {{ ref('lkp_transferwise_currency_fees') }}
+),
+
+fees as(
+    select
+        tr.transaction_id,
+        tr.created_at,
+        tr.profile_id,
+        tr.team_id,
+        tr.invoice_id,
+        w.paid_at,
+        tr.currency,
+        w.revenue,
+        w.payload,
+        w.payment_method,
+        cf.bank_transfer_type,
+        cf.transfer_type,
+        abs(tr.amount) as amount,
+        ifNull(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,
+        {{ dbt_greatest(['tr.dbt_valid_from', 'w.dbt_valid_from']) }} as valid_from,
+        {{ stop_date([{'tr':true}, {'w':false}]) }} as stop_date
+    from 
+        {{ ref('transactions_snapshot') }} tr
+        join fee_types cf
+            on tr.created_at >= cf.start_date 
+            and tr.created_at < cf.end_date 
+        left join {{ ref('withdrawal_snapshot') }} w 
+            on w.transaction_id = tr.transaction_id
+            and {{ join_snapshots('w', 'tr') }}
+    where 
+        tr.transaction_type = 'pay_out'
+        and w.status = 'paid'
+        and (w.payment_method = 'transferwise'
+            or (w.payment_method = 'bank_transfer' and w.payload['transferwise'] is not null)
+        )
+)
+
+select 
+    f.transaction_id,
+    f.created_at,
+    f.profile_id,
+    f.team_id,
+    f.invoice_id,
+    f.paid_at,
+    f.currency,
+    f.revenue,
+    cf.fee::numeric(38,8) as fee,
+    cf.flat_fee::numeric(38,8) as flat_fee,
+    f.payload,
+    cf.transaction_currency,
+    f.amount,
+    f.fx_rate,
+    round(case
+            when f.transfer_type like 'transferwise20201001%' and f.revenue is not null then f.revenue
+            when f.currency = 'USD' and f.payload['currency'] = 'USD' and f.payload['type'] = 'swift_code' then (4.6 / f.fx_rate)
+            when f.payment_method = 'bank_transfer' and cf.transaction_currency is not null 
+                then (cf.flat_fee::numeric(38,8) + ifNull(abs(f.amount) * cf.fee::numeric(38,8), 0)) / f.fx_rate
+            else 0
+          end,
+    2) as amount_usd,
+    iff(f.payment_method = 'bank_transfer', f.bank_transfer_type, f.transfer_type) as version,
+    f.valid_from,
+    f.stop_date
+from 
+    fees f
+    left join {{ ref('lkp_transferwise_currency_fees') }} cf
+        on f.payload['currency'] = cf.withdrawal_currency 
+        and f.currency = cf.transaction_currency
+        and f.transfer_type = cf.transfer_type

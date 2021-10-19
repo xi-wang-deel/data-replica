@@ -1,25 +1,29 @@
 {{ config(
-    materialized = "table",
+    materialized = "view",
     schema = "revenue",
     tags = ["revenue"]
 ) }}
 
-with v1 as (
-  select tr.id transaction_id, tr.created_at, tr.user_id, inv.team_id, inv.id invoice_id, inv.paid_at, inv.payment_currency as currency,
-    abs(tr.amount) amount,
-    coalesce(inv.rates['rates'][inv.payment_currency],1)::numeric(38,8) fx_rate,
-    inv.payment_method_fees['fixed']::numeric(38,8) providerFixed
-  from {{ref('public_transactions')}} tr
-  join {{ref('public_invoices')}} inv on inv.internal_tx_id = tr.id
-    where inv.status = 'paid'
-    and inv.root_invoice_id is null
-    and inv.payment_method_fees is not null
-)
 
-select 18 as revenue_stream_id, transaction_id, created_at, paid_at, amount, currency, user_id, team_id, fx_rate,round(providerFixed / fx_rate ,2) as amount_usd
-from v1
-where providerFixed IS NOT NULL
-
+select 
+    tr.transaction_id,
+    tr.created_at, 
+    tr.invoice_id,
+    tr.profile_id, 
+    tr.team_id,
+    a.approved_at as paid_at, 
+    tr.currency,
+    abs(a.discount_amount) as amount_usd,
+    greatest(tr.dbt_valid_from, a.dbt_valid_from) as valid_from,
+    {{ stop_date([{'tr':true}, {'a':false}]) }} as stop_date
+from 
+    {{ ref('transactions_snapshot') }} tr
+    join {{ ref('advances_snapshot') }} a 
+        on a.advance_id = tr.advance_id
+        and {{ join_snapshots('tr', 'a') }}
+where 
+    tr.contract_id = -210
+    and tr.transaction_type = 'pay_in'
 
 
 /*
@@ -27,11 +31,11 @@ where providerFixed IS NOT NULL
 with old as (
     select to_char(TRANSACTIONAT::date, 'YYYY-MM') transaction_date, type, sum(amount) amount_usd
     from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
-    where transactionat < '2021-08-01' and type = 'payinProviderFixed' and amount <> 0
+    where transactionat < '2021-08-01' and type = 'fxAdvanceFee' and amount <> 0
     group by 1,2
 ), new as (
     select to_char(paid_at, 'YYYY-MM') paid_date, revenue_stream, sum(amount_usd) amount_usd
-    from dev_transformation.dbt_revenue.pay_in_provider_fixed
+    from dev_transformation.dbt_revenue.fx_advance_fee
     where paid_at < '2021-08-01' and amount_usd <> 0
     group by 1,2
 )
@@ -43,8 +47,8 @@ order by 1
 
 
 -- TEST 1: different amounts
-select old.INTERNALTRANSACTIONID, old.type, old.paidat, old.amount, new.paid_at, new.amount_usd, new.amount_usd - old.amount diff
-from dev_transformation.dbt_revenue.pay_in_provider_fixed new
+select old.INTERNALTRANSACTIONID, old.createdat, old.paidat, old.amount old_amount, new.paid_at, new.amount_usd new_amount, new.amount_usd - old.amount diff
+from dev_transformation.dbt_revenue.fx_advance_fee new
 join DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES old on old.INTERNALTRANSACTIONID = new.TRANSACTION_ID
 where old.type = new.REVENUE_STREAM
 and old.amount <> new.amount_usd;
@@ -54,13 +58,13 @@ and old.amount <> new.amount_usd;
 with old as (
     select *
     from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
-    where transactionat < '2021-08-01' and type = 'payinProviderFixed' and amount <> 0
+    where transactionat < '2021-08-01' and type = 'fxAdvanceFee' and amount <> 0
 ), new as (
     select *
-    from dev_transformation.dbt_revenue.pay_in_provider_fixed
+    from dev_transformation.dbt_revenue.fx_advance_fee
     where paid_at < '2021-08-01' and amount_usd <> 0
 )
-select new.transaction_id, to_char(new.created_at, 'YYYY-MM-DD') created_at, to_char(new.paid_at, 'YYYY-MM-DD') paid_at, new.user_id, new.currency, new.amount_usd
+select new.transaction_id, to_char(new.paid_at, 'YYYY-MM-DD') paid_at, new.user_id, new.amount_usd
 from new
 left join old on old.internaltransactionid = new.transaction_id
 where old.internaltransactionid is null
@@ -71,10 +75,10 @@ order by 2 asc;
 with old as (
     select *
     from DEV_TRANSFORMATION.DBT.STITCH_REVENUES_RDS_REVENUES
-    where transactionat < '2021-08-01' and type = 'payinProviderFixed' and amount <> 0
+    where transactionat < '2021-08-01' and type = 'fxAdvanceFee' and amount <> 0
 ), new as (
     select *
-    from dev_transformation.dbt_revenue.pay_in_provider_fixed
+    from dev_transformation.dbt_revenue.fx_advance_fee
     where paid_at < '2021-08-01' and amount_usd <> 0
 )
 

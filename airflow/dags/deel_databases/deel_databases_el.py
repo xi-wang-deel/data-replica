@@ -1,6 +1,7 @@
 import datetime
 from airflow import DAG
 from airflow.utils.task_group import TaskGroup
+from airflow.operators.dummy_operator import DummyOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
@@ -18,7 +19,7 @@ default_args = {
 dag = DAG(
     dag_id='elt_deel_databases',
     schedule_interval='0 */1 * * *',
-    tags=['raw', 'deel_platform'],
+    tags=['raw', 'fivetran', 'deel_platform'],
     default_args=default_args,
     description='Extract and load from deel databases',
     catchup=False,
@@ -78,8 +79,15 @@ deel_snapshots = DbtTaskGenerator(
     tag='snapshot'
 )
 
+start_sapshots = DummyOperator(task_id="start_sapshots", dag=dag) # This allows clearing all the tasks at once if needed
+finish_sapshots = DummyOperator(task_id="finish_sapshots", dag=dag)
+
 stage_stitch >> stitch_sensor
 stage_rds >> rds_sensor
+
 postgres_rds_tasks.map_tasks(upstream=[rds_sensor, stitch_sensor])
 stitch_rds_tasks.map_tasks(upstream=[rds_sensor, stitch_sensor])
-deel_snapshots.map_tasks(upstream=[rds_sensor, stitch_sensor]) # snapshots do not depend on the stitch load (need to clean)
+
+deel_snapshots.map_tasks(
+    upstream = [rds_sensor, stitch_sensor] >> start_sapshots,   # snapshots do not depend on the stitch load (need to clean)
+    downstream = finish_sapshots) 

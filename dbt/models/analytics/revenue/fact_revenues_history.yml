@@ -1,0 +1,11 @@
+version: 2
+
+models:
+    - name: fact_revenues_history
+      description: History of revenue records
+
+      columns:
+        - name: valid_from
+          description: start date of a record
+          tests:
+            - not_null

@@ -1,74 +1,47 @@
 {{ config(
-    materialized = "table",
+    materialized = "view",
     schema = "revenue",
     tags = ["revenue"]
 ) }}
 
-
-with v1 as (
-    select 
-        inv.id, 
-        inv.status, 
-        inv.internal_tx_id as transaction_id, 
-        inv.created_at, 
-        inv.paid_at,
-        inv.user_id,
-        inv.team_id,
-        inv.rates, 
-        inv.currency, 
-        c.oid, 
-        hr.type, 
-        eor_c.employment_country as country,
-        inv.rates['risks'][inv.currency]::numeric(38,8) fx_risks
-    from 
-        {{ ref('public_hourly_report') }} hr
-        join {{ref('public_invoices')}} inv 
-            on hr.invoice_id = inv.id
-        join {{ref('public_contracts')}} c 
-            on inv.contract_id = c.id
-        join {{ref('public_eor_contracts')}} eor_c 
-            on eor_c.contract_id = c.id
-    where 
-        inv.status in ('paid')
-        and hr.type in ('pension', 'health_benefit')
-),
-
-usa as (
-    select 
-        10 as revenue_stream_id, 
-        transaction_id, 
-        currency, 
-        created_at, 
-        paid_at, 
-        type, 
-        country,
-        user_id,
-        team_id,
-        rates,
-        --coalesce(rates['rates'][contract_currency],1)::numeric(38,8) as fx_rate,
-        --rates['risks'][contract_currency]::numeric(38,8) as fx_risks,
-        --rates['risk']::numeric(38,8) as fx_risk
-        case 
-            when country = 'US' and currency = 'USD' and type = 'health_benefit' then 30
-            when country = 'US' and currency = 'USD' and type = 'pension' then 15
-        end as amount
-    from v1
-)
-
+-- 10
 select 
-    revenue_stream_id, 
-    transaction_id, 
-    currency, 
-    created_at, 
-    paid_at, 
-    type, 
-    country,
-    user_id,
-    team_id,
-    rates,
-    amount,
-    amount amount_usd
-from usa
+    inv.invoice_id,
+    hr.type as hr_type,
+    inv.status, 
+    inv.transaction_id, 
+    inv.created_at, 
+    inv.paid_at,
+    inv.profile_id,
+    inv.team_id,
+    inv.currency_rates, 
+    inv.currency, 
+    c.contract_oid,  
+    eor_c.employment_country as country,
+    inv.currency_rates['risks'][inv.currency]::numeric(38,8) fx_risks,
+    case when eor_c.employment_country = 'US' and inv.currency = 'USD' then
+        case hr.type 
+            when 'health_benefit' then 30
+            when 'pension' then 15
+        end
+    end as amount_usd,
+    greatest(inv.dbt_valid_from, c.dbt_valid_from, eor_c.dbt_valid_from, hr.dbt_valid_from) as valid_from,
+    {{ stop_date([{'inv':true}, {'c':true}, {'eor_c':false}, {'hr':true}]) }} as stop_date
+from
+    {{ ref('invoices_snapshot') }} inv 
+    join {{ ref('contract_snapshot') }} c 
+        on inv.contract_id = c.contract_id
+        and {{ join_snapshots('inv', 'c') }} 
+    join {{ ref('eor_contract_snapshot') }} eor_c 
+        on eor_c.contract_id = c.contract_id
+        and {{ join_snapshots('eor_c', 'c') }} 
+    join {{ ref('hourly_report_snapshot') }} hr
+        on hr.invoice_id = inv.invoice_id
+        and {{ join_snapshots('hr', 'inv') }} 
+where 
+    inv.status = 'paid'
+    and hr.type in ('pension', 'health_benefit')
+
 
 
 
