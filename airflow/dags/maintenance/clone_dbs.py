@@ -54,14 +54,6 @@ dag = DAG(
     catchup=False,
 )
 
-
-refresh_dbs = SnowflakeOperator(
-    task_id='refresh_dbs', 
-    dag=dag, 
-    snowflake_conn_id='snowflake_conn', 
-    sql=sql_dev_dbs
-)
-
 wait_db_cleanup = ExternalTaskSensor(
     dag=dag,
     task_id='wait_db_cleanup',
@@ -69,4 +61,10 @@ wait_db_cleanup = ExternalTaskSensor(
     timeout=60*50,
 )
 
-wait_db_cleanup >> refresh_dbs
+for db in DBS.split(','):
+    wait_db_cleanup >> SnowflakeOperator(
+        task_id='refresh_dev_' + db, 
+        dag=dag, 
+        snowflake_conn_id='snowflake_conn', 
+        sql=base_sql.format(db=db)
+    )
