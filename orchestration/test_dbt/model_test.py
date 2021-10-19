@@ -172,6 +172,7 @@ def main():
 
     if snapshots_str: 
         dbt_cmd += f'dbt snapshot -s {snapshots_str}; dbt test -m {snapshots_str};\n'
+        if models_str: dbt_cmd += 'dbt compile;\n'
 
     if models_str:
         dbt_cmd += f'dbt run -m {models_str}; dbt test -m {models_str};\n'
