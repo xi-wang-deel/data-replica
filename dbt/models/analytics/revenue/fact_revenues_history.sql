@@ -1,21 +1,9 @@
 {{ config(
-    materialized = "incremental",
+    materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "revenue",
-    tags = ["revenue"],
-    unique_key = "revenue_id"
+    tags = ["revenue"]
 ) }}
-
--- Get max valid date
-{% if is_incremental() %}
-    {% call statement('max_valid_date', fetch_result=True) %}
-        select max(valid_from) from {{ this }}
-    {% endcall %}
-
-    {% set current_valid = load_result('max_valid_date')['data'][0][0] %}
-
-    {{ log("Processing records greater than: " ~ current_valid, true) }}
-{% endif %}
 
 
 -- TODO: We could use a loop to simplify the unions
@@ -33,9 +21,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_advance_fee') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
     
     union all
     select 
@@ -54,9 +39,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_deel_cards_fee') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
     
     union all
     select 
@@ -72,9 +54,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_deel_cards_interchange') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -90,9 +69,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_dlocal') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -111,9 +87,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_contractual_rev') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -129,9 +102,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ref('rev_early_pay_out')}}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -147,9 +117,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_eor_revenues') }} r
-    {% if is_incremental() %}
-        where exists (select 1 from {{ ref('rev_eor_revenues') }} i where valid_from > '{{ current_valid }}' and r.invoice_id = i.invoice_id)
-    {% endif %}
 
     union all
     select 
@@ -165,9 +132,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_eor_revenue_grid') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
     
     union all
     select 
@@ -183,9 +147,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ref('rev_fx_advance_fee')}}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -204,9 +165,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_fx_deel_card') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
     
     union all
     select 
@@ -222,9 +180,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_fx_deel_crypto') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -240,9 +195,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_fx_pay_in_spread') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -264,9 +216,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_fx_pay_out') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -285,9 +234,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_pay_in_provider') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -303,9 +249,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_payment_fees') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -325,9 +268,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_third_party_transactions') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -343,9 +283,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_saas_fees') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
     
     union all
     select 
@@ -361,9 +298,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_service_fees') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -379,9 +313,6 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_transferwise_fee') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 
     union all
     select 
@@ -397,14 +328,11 @@ with revenue_union as (
         valid_from,
         stop_date
     from {{ ref('rev_transferwise_revenue') }}
-    {% if is_incremental() %}
-        where valid_from > '{{ current_valid }}'
-    {% endif %}
 ),
 
 final as(
     select
-        {{ dbt_utils.surrogate_key(['ru.ref_id', 'ru.invoice_id', 'ru.revenue_stream_id', 'ifNull(ru.team_id, t.team_id)', 'ru.type', 'ru.stop_date']) }} as revenue_id,
+        {{ dbt_utils.surrogate_key(['ru.ref_id', 'ru.invoice_id', 'ru.revenue_stream_id', 'ifNull(ru.team_id, t.team_id)', 'ru.type']) }} as revenue_id,
         ru.revenue_stream_id,
         ru.ref_id,
         ru.invoice_id,
