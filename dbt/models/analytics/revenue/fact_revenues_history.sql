@@ -13,6 +13,8 @@
     {% endcall %}
 
     {% set current_valid = load_result('max_valid_date')['data'][0][0] %}
+
+    {{ log("Processing records greater than: " ~ current_valid, true) }}
 {% endif %}
 
 
@@ -402,7 +404,7 @@ with revenue_union as (
 
 final as(
     select
-        {{ dbt_utils.surrogate_key(['ru.ref_id', 'ru.invoice_id', 'ru.revenue_stream_id', 'ifNull(ru.team_id, t.team_id)', 'ru.type', 'ru.valid_from']) }} as revenue_id,
+        {{ dbt_utils.surrogate_key(['ru.ref_id', 'ru.invoice_id', 'ru.revenue_stream_id', 'ifNull(ru.team_id, t.team_id)', 'ru.type', 'ru.stop_date']) }} as revenue_id,
         ru.revenue_stream_id,
         ru.ref_id,
         ru.invoice_id,
@@ -466,7 +468,7 @@ select
     organization_created_date,
     profile_created_date,
     revenue_in_usd,
-    min(valid_from) as valid_from,
+    max(valid_from) as valid_from,
     min(stop_date) as stop_date
 from
     final
