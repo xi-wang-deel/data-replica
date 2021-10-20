@@ -10,6 +10,7 @@ select
     normalized_email as email,
     signup_route,
     source,
+    other_source_input,
     created_at,
     updated_at,
     verified_at,

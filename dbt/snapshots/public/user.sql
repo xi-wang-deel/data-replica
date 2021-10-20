@@ -22,6 +22,7 @@ select
     normalizedemail as normalized_email,
     blocked as is_blocked,
     source,
+    othersource as other_source_input,
     ip,
     useragent as user_agent,
     fingerprint as finger_print,
