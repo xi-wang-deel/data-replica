@@ -1,0 +1,19 @@
+{{config(
+    materialized = "view",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "postgres_rds",
+    tags = ["postgres_rds_dimensions", "transform"]
+)}}
+
+select
+    user_id,
+    normalized_email as email,
+    signup_route,
+    source,
+    created_at,
+    updated_at,
+    verified_at,
+    logged_out_at,
+    resetted_at
+
+from {{active_snapshot('user_snapshot')}}
