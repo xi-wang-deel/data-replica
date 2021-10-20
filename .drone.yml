@@ -67,6 +67,9 @@ steps:
     - |
       dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
       dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+  environment:
+    SNOWFLAKE_ANALYTICS_DB: ANALYTICS
+    SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
 
 - name: sync dags
   image: plugins/s3-sync:latest
