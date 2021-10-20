@@ -14,18 +14,13 @@ DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
 
 def get_manifest():
     """
-    Get manifest json from s3
+    Get manifest json
     """
-    bucket_name = Variable.get('s3_bucket')
-    key_folder = Variable.get('s3_dbt_folder')
-    s3 = S3Hook(aws_conn_id='s3_conn')
+    manifest_path = DBT_HOME + 'target/manifest.json'
+    with open(manifest_path) as manifest_file:
+        data = json.load(manifest_file)
 
-    manifest_file = s3.read_key(
-        key=key_folder + '/manifest.json', 
-        bucket_name=bucket_name
-    )
-    return json.loads(manifest_file)
-
+    return data
 
 class DbtTaskGenerator(TaskMixin):
     """

@@ -45,6 +45,7 @@ steps:
       yq eval ".snowflake.outputs.transformation.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
       mv dbt/ airflow/dags/dbt/
+      mv sql/ airflow/dags/sql/
   environment:
     SNOWFLAKE_ACCOUNT:
       from_secret: SNOWFLAKE_ACCOUNT
@@ -65,6 +66,7 @@ steps:
   commands:
     - |
       dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+      dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
 
 - name: sync dags
   image: plugins/s3-sync:latest
@@ -81,21 +83,6 @@ steps:
     source: ./airflow/dags
     target: airflow/dags
     delete: true
-
-- name: sync sql
-  image: plugins/s3-sync:latest
-  when:
-    event:
-      - push
-  settings:
-    bucket: deel-data
-    region: eu-west-1
-    access_key:
-      from_secret: aws_access_key_id
-    secret_key:
-      from_secret: aws_secret_access_key
-    source: ./sql
-    target: airflow/dags/sql
 
 - name: sync requirements.txt
   image: plugins/s3-sync:1

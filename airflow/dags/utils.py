@@ -7,6 +7,7 @@ from cryptography.hazmat.backends import default_backend
 from airflow.models import Variable
 from airflow import AirflowException
 from airflow.hooks.base import BaseHook
+from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
@@ -85,3 +86,17 @@ def snowflake_connection(user: str=None) -> snowflake.connector.connection.Snowf
         }
 
     return snowflake.connector.connect(**config)
+
+
+def read_s3(folder_name: str, file_name: str):
+    """
+    Get a file from s3
+    """
+    bucket_name = Variable.get('s3_bucket')
+    key_folder = Variable.get(folder_name)
+    s3 = S3Hook(aws_conn_id='s3_conn')
+
+    return s3.read_key(
+        key=key_folder + '/' + file_name, 
+        bucket_name=bucket_name
+    )
