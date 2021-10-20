@@ -24,11 +24,10 @@ dag = DAG(
     catchup=False,
 )
 
-wait_raw_load = ExternalTaskSensor(
+wait_for_transform = ExternalTaskSensor(
     dag=dag,
-    task_id='wait_raw_load',
-    external_dag_id='elt_deel_databases',
-    external_task_id='finish_sapshots',
+    task_id='wait_for_transform',
+    external_dag_id='transform_deel_databases',
     timeout=60*50,
 )
 
@@ -37,4 +36,4 @@ revenue_tasks = DbtTaskGenerator(
     tag='revenue'
 )
 
-revenue_tasks.map_tasks(upstream=wait_raw_load)
+revenue_tasks.map_tasks(upstream=wait_for_transform)
