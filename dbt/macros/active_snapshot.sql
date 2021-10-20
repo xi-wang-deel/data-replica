@@ -15,10 +15,11 @@
     {% set schema = schema_results.columns[0].values()[0] %}
 
     {% if not schema %}
-        {{ exceptions.raise_compiler_error("The snapshot name provided looks invalid: " ~ object_name) }}
+        {{ exceptions.warn("The snapshot name provided looks invalid: " ~ object_name) }}
     {% endif %}
-{% endif %}
 
+{% endif %}
+{% if schema %}
 (
     select *
     from 
@@ -48,4 +49,8 @@
 
         {% endif %}
 )
+{% else %}
+    this_is_not_valid
+{% endif %}
+
 {% endmacro %}
