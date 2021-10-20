@@ -29,7 +29,7 @@ steps:
       - "*.sql"
       - "*.ipynb"
 
-- name: update profiles
+- name: dbt config
   image: mikefarah/yq
   when:
     event:
@@ -46,29 +46,43 @@ steps:
       yq eval ".snowflake.outputs.transformation.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
       mv dbt/ airflow/dags/dbt/
   environment:
+    &dbt-config
     SNOWFLAKE_ACCOUNT:
       from_secret: SNOWFLAKE_ACCOUNT
     SNOWFLAKE_DBT_USER:
       from_secret: SNOWFLAKE_DBT_USER
     SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE:
       from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
-    SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH:
-      from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
     SNOWFLAKE_DBT_USER_PRIVATE_KEY:
       from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY
+    SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: /drone/src/airflow/dags/dbt/rsa_dbt_enc_key.p8
 
 - name: build dbt
   image: fishtownanalytics/dbt:0.20.1
   when:
-    event: 
+    event:
       - push
   commands:
     - |
       dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-#       dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+      dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
   environment:
     SNOWFLAKE_ANALYTICS_DB: ANALYTICS
     SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
+    SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
+    
+- name: set key path
+  image: mikefarah/yq
+  when:
+    event:
+      - push
+  user: 0
+  commands: 
+    - yq eval ".snowflake.outputs.transformation.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i airflow/dags/dbt/profiles.yml
+  environment:
+    <<: *dbt-config
+    SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH:
+      from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
 
 
 - name: sync dags
