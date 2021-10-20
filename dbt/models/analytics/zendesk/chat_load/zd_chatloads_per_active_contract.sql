@@ -41,12 +41,12 @@ active_contracts as (
     t.day,
     count(*) as total
     from date_base t
-    left join {{ref('public_contracts')}} c on c.created_at <= t.day
+    left join {{ active_snapshot('contract_snapshot') }} c on c.created_at <= t.day
         and (c.completed_at >= t.day or c.completed_at is null)
-        and c.id > 0
-        and c.contract_status in ('in_progress', 'completed', 'processing_payment', 'waiting_for_client_payment')
-    left join {{ref('public_profiles')}} p on c.client_id = p.id
-    where c.id > 0
+        and c.contract_id > 0
+        and c.status in ('in_progress', 'completed', 'processing_payment', 'waiting_for_client_payment')
+    left join {{ active_snapshot('profile_snapshot') }} p on c.client_profile_id = p.profile_id
+    where c.contract_id > 0
     group by 1
 ),
 

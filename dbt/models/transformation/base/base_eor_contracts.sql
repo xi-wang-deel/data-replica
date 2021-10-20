@@ -40,7 +40,7 @@ has_uptodate_bank_info as (
     select
         employee_profile_id,
         count(*) as uptodate_bank_info_count
-    from {{ active_snapshot('employee_bank_snapshot') }}
+    from {{ active_snapshot('employee_bank_info_snapshot') }}
     where status not in ('cancelled', 'outdated')
     group by 1
 ),
@@ -111,10 +111,6 @@ select
     ec.employment_country, 
     ec.employment_state,
     es.status as sow_status,
-    c.created_at as contract_created_at,
-    c.status as contract_status,
-    c.effective_date as contract_effective_at,
-    c.completed_at as contract_completed_at,
     es.scope,
     es.job_title,
     es.employee_legal_name,

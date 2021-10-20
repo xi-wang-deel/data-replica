@@ -7,7 +7,7 @@
 
 with deel_eor_countries as (
     select distinct country
-    from {{ ref('public_eors') }}
+    from {{ active_snapshot('eor_snapshot') }}
     where is_deel = 'true'
 ),
 
@@ -17,22 +17,22 @@ eor_contract_accruing_deposits as (
         i.currency,  -- same as ec.currency below
         i.payment_currency,
         sum(hr.total) as total_acrrual_deposit_paid,
-        sum(hr.total / coalesce(i.rates['rates'][i.currency],1)::numeric(38,8)) as total_acrrual_deposit_paid_usd
+        sum(hr.total / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)) as total_acrrual_deposit_paid_usd
     from 
         {{ ref('base_eor_contracts') }} ec
-        join {{ ref('public_hourly_report') }} hr
+        join {{ active_snapshot('hourly_report_snapshot') }} hr
             on hr.contract_id = ec.contract_id
             and hr.status = 'paid'
             and hr.type = 'deposit'
-        join {{ ref('public_invoices') }} i
-            on i.id = hr.invoice_id
+        join {{ active_snapshot('invoices_snapshot') }} i
+            on i.invoice_id = hr.invoice_id
     group by 1,2,3
 ),
 
 active_payroll as (
     select distinct
         eor_contract_id
-    from {{ ref('public_eor_payrolls') }}
+    from {{ active_snapshot('eor_payrolls_snapshot') }}
     where 
         date_trunc('day', "start") <= date_trunc('day',current_date())
         and date_trunc('day', end) >= date_trunc('day',current_date())
@@ -54,7 +54,7 @@ active_payslips as (
                 else 0
             end
         ) as total_active_payslips_approved
-    from {{ ref('public_eor_payslips') }}
+    from {{ active_snapshot('eor_payslips_snapshot') }}
     where 
         date_trunc('day',"from") <= date_trunc('day',current_date())
         and date_trunc('day',"to") >= date_trunc('day',current_date())
@@ -63,22 +63,22 @@ active_payslips as (
 
 invoices_updated as (
     select
-        ec.id as eor_contract_id,
+        ec.eor_contract_id,
         max(i.updated_at) as latest_invoice_updated_at
     from 
-        {{ ref('public_invoices') }} i
-        join {{ ref('public_eor_contracts') }} ec
+        {{ active_snapshot('invoices_snapshot') }} i
+        join {{ active_snapshot('eor_contract_snapshot') }} ec
             on ec.contract_id = i.contract_id
     group by 1
 ),
 
 invoices_updated as (
     select
-        ec.id as eor_contract_id,
+        ec.eor_contract_id,
         max(i.updated_at) as latest_invoice_updated_at
     from 
-        {{ ref('public_invoices') }} i
-        join {{ ref('public_eor_contracts') }} ec
+        {{ active_snapshot('invoices_snapshot') }} i
+        join {{ active_snapshot('eor_contract_snapshot') }} ec
             on ec.contract_id = i.contract_id
     where date_trunc('month', i.updated_at) = date_trunc('month', current_date())
     group by 1
@@ -109,10 +109,6 @@ select
     ec.employment_country, 
     ec.employment_state,
     ec.sow_status,
-    ec.contract_created_at,
-    ec.contract_status,
-    ec.contract_effective_at,
-    ec.contract_completed_at,
     ec.scope,
     ec.job_title,
     cli.email as client_email,
@@ -208,12 +204,12 @@ select
     apslip.total_active_payslips_approved 
 from 
     {{ ref('base_eor_contracts') }} ec
-    left join {{ ref('public_contracts') }} c
-        on c.id = ec.contract_id
-    left join {{ source('postgres_rds_public', 'profile') }} cli 
-        on cli.id = c.client_id
-    left join {{ source('postgres_rds_public', 'profile') }} con
-        on con.id = c.contractor_id
+    left join {{ active_snapshot('contract_snapshot') }} c
+        on c.contract_id = ec.contract_id
+    left join {{ active_snapshot('profile_snapshot') }} cli 
+        on cli.profile_id = c.client_profile_id
+    left join {{ active_snapshot('profile_snapshot') }} con
+        on con.profile_id = c.contractor_profile_id
     left join deel_eor_countries deorc
         on deorc.country = ec.employment_country
     left join eor_contract_accruing_deposits ecad

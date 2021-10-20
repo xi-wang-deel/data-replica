@@ -13,7 +13,7 @@ models:
       - name: card_balance_id
         description: ""
 
-      - name: cards_user_id
+      - name: card_user_id
         description: ""
 
       - name: balance

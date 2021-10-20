@@ -8,7 +8,7 @@
 -- 13 and 14
 with base as(
     select 
-        t.transaction_id,
+        t.card_transaction_id as transaction_id,
         t.card_id,
         t.created_at,
         t.card_user_id as profile_id, 

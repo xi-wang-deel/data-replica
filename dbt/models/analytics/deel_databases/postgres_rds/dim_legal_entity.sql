@@ -8,7 +8,7 @@
 select
     legal_entity_id,
     organization_id,
-    legal_entity_name,
+    name as legal_entity_name,
     legal_type,
     registration_number,
     vat_id,
@@ -17,4 +17,4 @@ select
     province,
     city
 from
-    {{ref('public_legal_entities')}}
+    {{ active_snapshot('legal_entities_snapshot')}}

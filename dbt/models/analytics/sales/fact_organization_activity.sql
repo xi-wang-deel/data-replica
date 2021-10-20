@@ -87,7 +87,7 @@ dim_date_month as(
                 when root_invoice_id is null then amount / coalesce(rates['rates'][currency],1)::numeric(38,8)
                 else 0
             end) as sum_mass_pay_invoices_paid_at_usd
-    from TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_INVOICES  --{{ ref('public_invoices') }} as i
+    from {{ active_snapshot('invoices_snapshot') }}  as i
     where
         status = 'paid'
         and paid_at is not null
@@ -109,22 +109,22 @@ base_contracts as (
         sum(case when contract_type in ('payg_milestones','ongoing_time_based','pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) contractor_contracts_active,
         sum(case when t.name like '%Deel Shield%' or t.is_deel_shield = true then 1 else 0 end) shield_contracts_active
     from dim_date_month d
-            left join {{ ref('public_contracts') }} as c --transformation.dbt_postgres_rds.public_contracts c
+            left join {{ active_snapshot('contract_snapshot') }} as c --transformation.dbt_postgres_rds.public_contracts c
             on date_trunc('month', greatest(c.client_signed_at, c.contractor_signed_at)) <= d.date -- 'in_progress' from here onwards
                 and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
-                and c.id > 0
+                and c.contract_id > 0
                 and (
-                       (c.contract_status in ('in_progress', 'processing_payment',
+                       (c.status in ('in_progress', 'processing_payment',
                                               'waiting_for_client_payment') -- finished or still 'in_progress'
                            and c.completed_at is null)
-                       or (c.contract_status in ('completed', 'cancelled', 'user_cancelled')
+                       or (c.status in ('completed', 'cancelled', 'user_cancelled')
                        and date_trunc('month', c.completed_at) >= d.date)
                    )
-            left join {{ ref('public_teams') }} as t --transformation.dbt_postgres_rds.public_teams t
-            on c.team_id = t.id
+            left join {{ active_snapshot('teams_snapshot') }} as t --transformation.dbt_postgres_rds.public_teams t
+            on c.team_id = t.team_id
     where
         d.date <= current_date()
-        and c.id > 0
+        and c.contract_id > 0
         and c.contract_type != 'employee'
         and t.organization_id is not null
     group by 1, 2
@@ -142,14 +142,14 @@ base_contracts as (
         count(distinct case when contract_type = 'eor' and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) eor_contracts_active,
         count(distinct case when contract_type in ('payg_milestones','ongoing_time_based','pay_as_you_go_time_based', 'payg_tasks') and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) contractor_contracts_active,
         count(distinct case when t.name like '%Deel Shield%' or t.is_deel_shield = true and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) shield_contracts_active
-    from {{ ref('public_invoices') }} as i --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_INVOICES as i --
-        left join {{ ref('public_contracts') }} as c --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_CONTRACTS as c
-            on i.contract_id = c.id
-        left join {{ ref('public_teams') }} as t --transformation.dbt_postgres_rds.public_teams t
-            on c.team_id = t.id
+    from {{ active_snapshot('invoices_snapshot') }} as i --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_INVOICES as i --
+        left join {{ active_snapshot('contract_snapshot') }} as c --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_CONTRACTS as c
+            on i.contract_id = c.contract_id
+        left join {{ active_snapshot('teams_snapshot') }} as t --transformation.dbt_postgres_rds.public_teams t
+            on c.team_id = t.team_id
     where
-        status = 'paid'
-        and paid_at is not null
+        i.status = 'paid'
+        and i.paid_at is not null
         and i.team_id is not null
         --and i.contract_id > 0 and i.root_invoice_id is not null
 

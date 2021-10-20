@@ -210,14 +210,14 @@ hr_integrations_synced as (
 )
 
 select 
-    org.id as organization_id,
+    org.organization_id,
     org.created_at as org_deel_created_at,
     case 
         when lip.last_invoice_paid_at >= date_trunc('month', current_date() - interval '2 month') then 0
         else 1
     end as churned,
     coalesce(org.name, '') as org_name,
-    coalesce(org.domain, '') as org_domain,
+    coalesce(org.extracted_domain, '') as org_domain,
     coalesce(org.type, '') as org_type,
     coalesce(sfacc.company_size_segment, '') as org_size_segment,
     coalesce(sfacc.industry, '') as org_industry,
@@ -274,27 +274,27 @@ select
     coalesce(his.total_synced_contractors, 0) as total_synced_hr_contractors
 
 from 
-    {{ ref('public_organizations') }} org
+    {{ active_snapshot('organizations_snapshot') }} org
     left join {{ ref('dim_organization') }} dimorg
-        on dimorg.organization_id = org.id
+        on dimorg.organization_id = org.organization_id
     left join {{ ref('stg_salesforce_accounts') }} sfacc 
         on sfacc.account_id = dimorg.account_id
     left join last_invoice_paid lip
-        on lip.organization_id = org.id
+        on lip.organization_id = org.organization_id
     left join legal_entities le 
-        on le.organization_id = org.id
+        on le.organization_id = org.organization_id
     left join invoice_metrics invm
-        on invm.organization_id = org.id
+        on invm.organization_id = org.organization_id
     left join last_contract_created lcc
-        on lcc.organization_id = org.id
+        on lcc.organization_id = org.organization_id
     left join last_team_created ltc
-        on ltc.organization_id = org.id
+        on ltc.organization_id = org.organization_id
     left join last_profile_created lpc
-        on lpc.organization_id = org.id
+        on lpc.organization_id = org.organization_id
     left join accounting_integrations_synced ais
-        on ais.organization_id = org.id
+        on ais.organization_id = org.organization_id
     left join hr_integrations_synced his
-        on his.organization_id = org.id
+        on his.organization_id = org.organization_id
 
 where 
     lip.last_invoice_paid_at is not null  -- has paid at least 1 invoice

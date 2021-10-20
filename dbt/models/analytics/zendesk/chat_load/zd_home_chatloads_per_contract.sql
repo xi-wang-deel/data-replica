@@ -41,9 +41,9 @@ active_contracts as (
     t.day,
     count(*) as total
     from date_base t
-    left join {{ref('public_profiles')}} p on p.created_at <= t.day
-    left join {{ref('public_contracts')}} c on c.client_id = p.id
-    where c.id > 0
+    left join {{ active_snapshot('profile_snapshot') }} p on p.created_at <= t.day
+    left join {{ active_snapshot('contract_snapshot')}} c on c.client_profile_id = p.profile_id
+    where c.contract_id > 0
     group by 1
 ),
 

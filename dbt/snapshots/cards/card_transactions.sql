@@ -3,23 +3,21 @@
 {{ config(
     tags = ['card_snapshot', 'snapshot'],
     target_schema = 'deel_card',
-    unique_key = 'transaction_id',
+    unique_key = 'card_transaction_id',
     strategy='timestamp',
     updated_at='_fivetran_synced',
   )
 }}
 
 select 
-    ct.id as transaction_id,
+    ct.id as card_transaction_id,
     ct.cardid as card_id,
     ifNull(ct.UserId, cc.card_user_id) as card_user_id,
     cu.contractor_id,
 
     ct.transactioncurrency as transaction_currency,
     ct.transactionamount as transaction_amount,
-    -- timestamp,
     ct.merchantname as merchant_name,
-    
     ct.declinereason as decline_reason,
     lower(ct.type) as type, 
     lower(ct.status) as status,
@@ -48,6 +46,8 @@ select
     
     ct.acquiringinstitutioncode as acquiring_institution_code,
     ct.acquirercountrycode as acquirer_country_code,
+
+    "TIMESTAMP" as transaction_at,
     ct.createdat as created_at,
     ct.updatedat as updated_at,
     ct.deletedat as deleted_at,

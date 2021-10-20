@@ -79,8 +79,8 @@ deel_snapshots = DbtTaskGenerator(
     tag='snapshot'
 )
 
-start_sapshots = DummyOperator(task_id="start_sapshots", dag=dag) # This allows clearing all the tasks at once if needed
-finish_sapshots = DummyOperator(task_id="finish_sapshots", dag=dag)
+start_snapshots = DummyOperator(task_id="start_snapshots", dag=dag) # This allows clearing all the tasks at once if needed
+finish_snapshots = DummyOperator(task_id="finish_snapshots", dag=dag)
 
 stage_stitch >> stitch_sensor
 stage_rds >> rds_sensor
@@ -89,5 +89,5 @@ postgres_rds_tasks.map_tasks(upstream=[rds_sensor, stitch_sensor])
 stitch_rds_tasks.map_tasks(upstream=[rds_sensor, stitch_sensor])
 
 deel_snapshots.map_tasks(
-    upstream = [rds_sensor, stitch_sensor] >> start_sapshots,   # snapshots do not depend on the stitch load (need to clean)
-    downstream = finish_sapshots) 
+    upstream = [rds_sensor, stitch_sensor] >> start_snapshots,   # snapshots do not depend on the stitch load (need to clean)
+    downstream = finish_snapshots) 

@@ -6,19 +6,19 @@
 )}}
 
 select 
-    id as card_transaction_id, 
+    card_transaction_id, 
     card_id,
     contractor_id,
     created_at,
     updated_at,
+    transaction_at,
     transaction_currency,
     transaction_amount, 
     account_currency,
     account_amount,
-    timestamp, 
     type, 
     status,
-    declined_reason,
+    decline_reason,
     auth_code,
     merchant_country,
     merchant_city,
@@ -30,4 +30,4 @@ select
     combined_description,
     irs_description,
     is_irs_reportable
-from {{ ref('cards_transactions') }}
+from {{ active_snapshot('card_transactions_snapshot') }}

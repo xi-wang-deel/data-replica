@@ -11,7 +11,7 @@
 
 select 
     id as card_balance_id,
-    ownerid as cards_user_id,
+    ownerid as card_user_id,
     balance,
     holder,
     createdat as created_at,

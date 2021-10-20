@@ -13,7 +13,7 @@ with active_eor_contracts as (
             when d.date = current_date() then 1
             else 0
         end as is_month_last_day_or_now,
-        c.id as contract_id,
+        c.contract_id,
         cli.country as client_country,
         ec.employment_country,
         con.name as eor_name,
@@ -24,26 +24,26 @@ with active_eor_contracts as (
         end as eor_type
     from 
         {{ ref('dim_date') }} d
-        left join {{ ref('public_contracts') }} c 
+        left join {{ active_snapshot('contract_snapshot') }} c 
             on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
             and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
-            and c.id > 0
+            and c.contract_id > 0
             and (
-                (c.contract_status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
+                (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
                     and c.completed_at is null)  
-                or (c.contract_status in ('completed', 'cancelled', 'user_cancelled')
+                or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
-        left join {{ ref('public_profiles') }} cli
-            on c.client_id = cli.id
+        left join {{ active_snapshot('profile_snapshot') }} cli
+            on c.client_profile_id = cli.profile_id
         left join {{ ref('base_eor_contracts') }} ec
-            on ec.contract_id = c.id
-        left join {{ ref('public_profiles') }} con
-            on con.id = c.contractor_id
+            on ec.contract_id = c.contract_id
+        left join {{  active_snapshot('profile_snapshot') }} con
+            on c.contractor_profile_id = con.profile_id
     where 
         d.date <= current_date()
         and c.contract_type = 'eor'
-        and c.id > 0
+        and c.contract_id > 0
 )
 
 select * from active_eor_contracts

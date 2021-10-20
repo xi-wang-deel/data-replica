@@ -6,11 +6,11 @@
 )}}
 
 select 
-    id,
+    profile_id as client_id,
     created_at,
     email,
     split_part(split_part(email, '@', 2), '.', 1) domain,
     name,
     country as country_code
-from {{ref('public_profiles')}}
+from {{active_snapshot('profile_snapshot')}}
 where profile_type = 'client'

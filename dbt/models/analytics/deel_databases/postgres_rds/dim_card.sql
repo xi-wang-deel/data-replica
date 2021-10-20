@@ -6,10 +6,10 @@
 )}}
 
 select 
-       id,
+       card_id,
        created_at,
        type,
-       external_id,
+       external_card_id,
        is_blocked,
        is_active
-from {{ ref('cards_cards') }}
+from {{ active_snapshot('cards_snapshot') }}

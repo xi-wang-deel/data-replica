@@ -1,16 +1,16 @@
 version: 2
 
 models:
-  - name: employee_bank_snapshot
+  - name: employee_bank_info_snapshot
     description: ""
     # tests:
     #   - dbt_utils.unique_combination_of_columns:
     #       combination_of_columns:
-    #         - employee_bank_id
+    #         - employee_bank_info_id
     #         - _fivetran_synced
 
     columns:
-      - name: employee_bank_id
+      - name: employee_bank_info_id
         description: ""
 
       - name: employee_id

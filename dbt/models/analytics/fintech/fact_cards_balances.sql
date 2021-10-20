@@ -6,9 +6,12 @@
 )}}
 
 select 
-    id as cards_balances_id,
-    contractor_id,
-    balance,
-    holder,
-    created_at
-from {{ ref('cards_balances') }}
+    cb.card_balance_id,
+    cu.contractor_id,
+    cb.balance,
+    cb.holder,
+    cb.created_at
+from 
+    {{ active_snapshot('card_balance_snapshot') }} cb
+    join {{ active_snapshot('card_user_snapshot') }} cu
+        on cu.card_user_id = cb.card_user_id

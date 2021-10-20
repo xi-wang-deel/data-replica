@@ -1,16 +1,16 @@
-{% snapshot employee_bank_snapshot %}
+{% snapshot employee_bank_info_snapshot %}
 
 {{ config(
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
-    unique_key = 'employee_bank_id',
+    unique_key = 'employee_bank_info_id',
     strategy = 'timestamp',
     updated_at = '_fivetran_synced',
   )
 }}
 
 select 
-    id as employee_bank_id,
+    id as employee_bank_info_id,
     employeeid as employee_profile_id,
     payload,
     status,

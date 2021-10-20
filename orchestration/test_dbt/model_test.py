@@ -16,7 +16,11 @@ def new_dbt_files():
         'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
         'Accept': 'application/vnd.github.v3+json',
     }
-    file_response = make_request(pr_endpoint, headers=headers).json()
+    res = make_request(pr_endpoint, headers=headers)
+    file_response = res.json()
+    while 'next' in res.links.keys():
+        res = make_request(res.links['next']['url'], headers=headers)
+        file_response.extend(res.json())
 
     seed_file = False
     dbt_models, dbt_snapshots = [], []
@@ -27,7 +31,7 @@ def new_dbt_files():
             if file_parts[1] == 'models':
                 dbt_models.append(file_parts[-1][:-4])
             if file_parts[1] == 'snapshots':
-                dbt_snapshots.append(file_parts[-1])
+                dbt_snapshots.append(file_parts[-1][:-4])
 
         if file_parts[0] == 'dbt' and file_parts[1] == 'data' and seed_file is False:
             seed_file = True
@@ -46,8 +50,25 @@ def exe_cmd(file_name: str, cmd: str) -> None:
     )
     cmd_run.wait()
     (stdout, stderr) = cmd_run.communicate()
-    
-    if cmd_run.returncode != 0:
+
+    snapshots_not_found = ''
+    CRED = '\033[91m'
+    CEND = '\033[0m'
+    for line in stdout.decode("utf-8").split('\n'):
+        if 'selection criterion' in line and 'snapshot' in line:
+            snapshots_not_found += line.split("'")[1] + '\n'
+
+    if snapshots_not_found:
+        sys.exit(f"""
+                ***** Oops.. something failed: *****\n
+                {CRED}
+                Looks like snapshot names do not follow the *filename_snapshot* format:\n
+                {snapshots_not_found}\n
+                {CEND}
+                ERROR:\n{stderr.decode("utf-8")}\n
+                OUTPUT:\n{stdout.decode("utf-8")}
+                """)
+    elif cmd_run.returncode != 0:
         sys.exit('***** Oops.. something failed: *****\nERROR:\n{}\nOUTPUT:\n{}'.format(
             stderr.decode("utf-8"), stdout.decode("utf-8")))
     else:
@@ -67,7 +88,7 @@ def prep_env(db_prefix: str) -> None:
     set -e
     mkdir /root/.dbt
     mv dbt/profiles.yml /root/.dbt/profiles.yml
-    cd dbt; dbt deps; dbt compile
+    cd dbt; dbt deps
     """
     exe_cmd('env.sh', env_cmd)
     return
@@ -78,18 +99,8 @@ def snapshot_str(snapshots: list) -> str:
     if not snapshots:
         return
 
-    snapshots = set(snapshots)
-    manifest_path = '/tmp/dbt_target/manifest.json'
-    with open(manifest_path) as json_file:
-        manifest = json.load(json_file)
-
-    snapshot_names = []
-    for node in manifest['nodes']:
-        if 'snapshot.snowflake.' in node and \
-            manifest['nodes'][node]['original_file_path'].split('/')[-1] in snapshots:
-            snapshot_names.append(node.replace('snapshot.snowflake.','') + '+')
-
-    return ' '.join(snapshot_names)
+    dbt_snapshots = [snapshot + '_snapshot+' for snapshot in snapshots] # + to run downstream deps
+    return ' '.join(dbt_snapshots)
 
 
 def model_str(models: list) -> str:
@@ -113,15 +124,12 @@ def clone_db_for_pull_request() -> str:
     -- Init
     create or replace database {prefix}{db} clone {db};
     grant usage on database {prefix}{db} to {role};
-
     -- Schemas
     grant ownership on all schemas in database {prefix}{db} to role {role} revoke current grants;
     grant ownership on future schemas in database {prefix}{db} to role {role} revoke current grants;
-
     -- Tables
     grant ownership on all tables in database {prefix}{db} to role {role} revoke current grants;
     grant ownership on future tables in database {prefix}{db} to role {role} revoke current grants;
-
     -- Views
     grant ownership on all views in database {prefix}{db} to role {role} revoke current grants;
     grant ownership on future views in database {prefix}{db} to role {role} revoke current grants;
@@ -129,7 +137,6 @@ def clone_db_for_pull_request() -> str:
     -- Functions
     grant ownership on all functions in database {prefix}{db} to role {role} revoke current grants;
     grant ownership on future functions in database {prefix}{db} to role {role} revoke current grants;
-
     -- Privileges
     grant all privileges on database {prefix}{db} to role {role};
     """
@@ -172,11 +179,10 @@ def main():
 
     if snapshots_str: 
         dbt_cmd += f'dbt snapshot -s {snapshots_str}; dbt test -m {snapshots_str};\n'
-        if models_str: dbt_cmd += 'dbt compile;\n'
 
     if models_str:
         dbt_cmd += f'dbt run -m {models_str}; dbt test -m {models_str};\n'
-    
+
     log.info('Testing dbt changes')
     exe_cmd('dbt_test', dbt_cmd)    
 
