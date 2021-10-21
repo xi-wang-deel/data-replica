@@ -4,11 +4,11 @@ models:
     - name: transferwise_data
       description: "Transferwise transfers table on transformation DB"
       columns:
-        - name: id
-          description: Technical ID
-          tests:
-            - unique
-            - not_null
+        # - name: id
+        #   description: Technical ID
+        #   tests:
+        #     - unique
+        #     - not_null
         - name: created_at
           description: timestamp
         - name: paid_at

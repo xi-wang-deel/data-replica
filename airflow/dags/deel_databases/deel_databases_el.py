@@ -25,16 +25,14 @@ dag = DAG(
     catchup=False,
 )
 
-load_group = TaskGroup(
-    group_id='Fivetran', 
-    dag=dag
-)
+deel_dbs_group = TaskGroup(group_id='deel_dbs', dag=dag)
+stitch_db_group = TaskGroup(group_id='stitch_db', dag=dag)
 
 stage_rds = FivetranOperator(
     task_id='stage_rds',
     fivetran_conn_id='fivetran_conn',
     connector_id='enjoying_staff',
-    task_group=load_group,
+    task_group=deel_dbs_group,
     dag=dag
 )
 
@@ -43,7 +41,7 @@ rds_sensor = FivetranSensor(
     fivetran_conn_id='fivetran_conn',
     connector_id='enjoying_staff',
     poke_interval=5,
-    task_group=load_group,
+    task_group=deel_dbs_group,
     dag=dag
 )
 
@@ -51,7 +49,7 @@ stage_stitch = FivetranOperator(
     task_id='stage_stitch',
     fivetran_conn_id='fivetran_conn',
     connector_id='watery_unfailing',
-    task_group=load_group,
+    task_group=stitch_db_group,
     dag=dag
 )
 
@@ -60,13 +58,8 @@ stitch_sensor = FivetranSensor(
     fivetran_conn_id='fivetran_conn',
     connector_id='watery_unfailing',
     poke_interval=5,
-    task_group=load_group,
+    task_group=stitch_db_group,
     dag=dag
-)
-
-postgres_rds_tasks = DbtTaskGenerator(
-    dag=dag,
-    tag='postgres_rds'
 )
 
 stitch_rds_tasks = DbtTaskGenerator(
@@ -79,15 +72,8 @@ deel_snapshots = DbtTaskGenerator(
     tag='snapshot'
 )
 
-start_snapshots = DummyOperator(task_id="start_snapshots", dag=dag) # This allows clearing all the tasks at once if needed
-finish_snapshots = DummyOperator(task_id="finish_snapshots", dag=dag)
-
 stage_stitch >> stitch_sensor
 stage_rds >> rds_sensor
 
-postgres_rds_tasks.map_tasks(upstream=[rds_sensor, stitch_sensor])
-stitch_rds_tasks.map_tasks(upstream=[rds_sensor, stitch_sensor])
-
-deel_snapshots.map_tasks(
-    upstream = [rds_sensor, stitch_sensor] >> start_snapshots,   # snapshots do not depend on the stitch load (need to clean)
-    downstream = finish_snapshots) 
+stitch_rds_tasks.map_tasks(upstream=stitch_sensor)
+deel_snapshots.map_tasks(upstream = rds_sensor) 

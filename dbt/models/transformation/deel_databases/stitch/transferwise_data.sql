@@ -1,7 +1,7 @@
 {{config(
     materialized = "table",
-    schema = "stitch_transferwisedata",
-    tags = ["stitch_transferwisedata"]
+    schema = "stitch_rds",
+    tags = ["stitch_rds"]
 )}}
 
 select 

@@ -1,7 +1,7 @@
 {{config(
     materialized = "table",
-    schema = "stitch_niumsettlementdata",
-    tags = ["stitch_niumsettlementdata"]
+    schema = "stitch_rds",
+    tags = ["stitch_rds"]
 )}}
 
 select 
