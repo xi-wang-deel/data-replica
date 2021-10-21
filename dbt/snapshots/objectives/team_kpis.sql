@@ -1,8 +1,8 @@
 {% snapshot team_kpis_snapshot %}
 
 {{ config(
-    tags = ['metrics_snapshot', 'snapshot'],
-    target_schema = 'deel_metrics',
+    tags = ['okr_snapshot', 'okr'],
+    target_schema = 'deel_objectives',
     unique_key = 'kpi_id',
     strategy='timestamp',
     updated_at='_fivetran_synced',
