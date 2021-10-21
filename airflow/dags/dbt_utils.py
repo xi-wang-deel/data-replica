@@ -63,7 +63,9 @@ class DbtTaskGenerator(TaskMixin):
 
         for node in self.nodes:
             # Set dependency to run tests
-            test = node.replace(self.obj_type, 'test')
+            obj_type = node.split('.')[0]
+            test = node.replace(obj_type, 'test')
+            
             self.dbt_tasks[node] >> self.dbt_tasks[test]
             
             # Set all model -> model dependencies
@@ -88,10 +90,10 @@ class DbtTaskGenerator(TaskMixin):
         return
 
 
-    def _make_dbt_task(self, node: str, dbt_cmd: str) -> BashOperator:
+    def _make_dbt_task(self, node: str, obj_type: str, dbt_cmd: str) -> BashOperator:
         """Returns an Airflow operator either run and test an individual object"""
         obj_name = node.split('.')[-1]
-        if 'test' in dbt_cmd: node = node.replace(self.obj_type, 'test')
+        if 'test' in dbt_cmd: node = node.replace(obj_type, 'test')
 
         return BashOperator(
             task_id=node.replace('.snowflake',''),
@@ -117,12 +119,12 @@ class DbtTaskGenerator(TaskMixin):
                     ui_color=self.child_ui_color
                 )
 
-                self.obj_type = node.split('.')[0] # wanted_objects
-                cmd = self.dbt_commands.get(self.obj_type)
-                test = node.replace(self.obj_type, 'test')
+                obj_type = node.split('.')[0] # wanted_objects
+                cmd = self.dbt_commands.get(obj_type)
+                test = node.replace(obj_type, 'test')
 
-                dbt_tasks[node] = self._make_dbt_task(node, cmd)
-                dbt_tasks[test] = self._make_dbt_task(node, 'test -m')
+                dbt_tasks[node] = self._make_dbt_task(node, obj_type, cmd)
+                dbt_tasks[test] = self._make_dbt_task(node, obj_type, 'test -m')
 
         return dbt_tasks
 
