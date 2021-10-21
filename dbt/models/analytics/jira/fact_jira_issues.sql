@@ -5,16 +5,18 @@
     tags = ["jira"]
 )}}
 
-select 
-    issue_id,
-    created_at,
-    resolved_at,
-    issue_key,
-    resolution,
-    project_key,
-    project_name,
-    priority,
-    status_category,
-    status_name,
-    issue_type
-from {{ ref('jira_issues') }}
+select
+    ji.issue_id,
+    ji.created_at,
+    ji.resolved_at,
+    ji.issue_key,
+    ji.resolution,
+    ji.project_key,
+    ji.project_name,
+    ji.user_name,
+    ji.priority,
+    ji.status_category,
+    ji.status_name,
+    ji.issue_type
+from {{ ref('jira_issues') }} ji
+

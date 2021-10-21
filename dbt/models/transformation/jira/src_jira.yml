@@ -11,3 +11,11 @@ sources:
       - name: resolution
       - name: status
       - name: status_category
+      - name: user
+      - name: field
+      - name: issue_field_history
+      - name: epic
+      - name: board
+      - name: sprint
+      - name: issue_board
+      - name: field_option
