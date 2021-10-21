@@ -25,6 +25,8 @@ select distinct
         else 'other'
     end as contract_type_group,
     cs."STATUS" as status,
+    ss.seniority_level as seniority_level,
+    ss.seniority_name as seniority_name,
     case
         when cs.invited_contractor_email is not null then 1
         else 0
@@ -74,3 +76,5 @@ from
         and ivs.paid_at is not null
     left join {{active_snapshot('payment_cycle_snapshot')}} as pcs
         on cs.contract_id = pcs.contract_id
+    left join {{active_snapshot('seniority_snapshot')}} as ss
+        on cs.seniority_id = ss.seniority_id

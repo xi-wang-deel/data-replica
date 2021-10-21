@@ -43,6 +43,7 @@ sources:
       - name: users
       - name: withdrawal
       - name: withdraw_method
+      - name: seniority
   - name: postgres_rds_payments
     database: raw
     tables:
