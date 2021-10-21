@@ -16,7 +16,7 @@ def get_manifest():
     """
     Get manifest json
     """
-    manifest_path = DBT_HOME + 'target/manifest.json'
+    manifest_path = DBT_HOME + '/target/manifest.json'
     with open(manifest_path) as manifest_file:
         data = json.load(manifest_file)
         
