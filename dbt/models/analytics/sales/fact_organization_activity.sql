@@ -9,6 +9,11 @@ with base_revenues as (
     select
         date_trunc('month', revenue_date) date,
         organization_id,
+        case
+            when is_new_company = true then 'New_Company'
+            when is_new_company = false then 'Existing_Company'
+            else 'No_Rev_this_Period'
+        end as new_or_existing_company,
         sum(revenue_in_usd) total_revenue,
         sum(case when date_part('day', current_date) >= date_part('day', revenue_date) then r.revenue_in_usd end) as total_revenue_mtd,
         sum(case when rs.revenue_category ilike '%fintech%' then r.revenue_in_usd end) fintech_revenue,
@@ -67,7 +72,8 @@ with base_revenues as (
     from {{ref('fact_revenues')}} as r --analytics.dbt_revenue.fact_revenues r
             left join {{ref('dim_revenue_stream')}} as rs --analytics.dbt_revenue.dim_revenue_stream rs
             on r.revenue_stream_id = rs.revenue_stream_id
-    group by 1, 2
+    where organization_id is not null
+    group by 1, 2, 3
     order by 1 desc
 ),
 
@@ -132,25 +138,46 @@ base_contracts as (
 )
 */
 
+-- first taking all invoices to mark contracts as new or existing
+base_inoivces as (
+    select
+        *,
+        case
+            when date_trunc('month',first_value(i.paid_at) over (partition by i.contract_id order by i.paid_at)) = date_trunc('month',i.paid_at)
+                then 'New_Contract'
+            when date_trunc('month',first_value(i.paid_at) over (partition by i.contract_id order by i.paid_at)) != date_trunc('month',i.paid_at)
+                then 'Existing Contract'
+            else 'Error'
+        end as new_or_existing_contract
+    from {{ active_snapshot('invoices_snapshot') }} as i
+    where
+        i.status = 'paid'
+        and i.paid_at is not null
+        and i.team_id is not null
+    ),
+
 -- active contracts based on invoice
 base_contracts as (
     select
         date_trunc('month', paid_at) as date,
         t.organization_id as organization_id,
         count(*) as total_invoices_paid,
+
         count(distinct case when i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) as total_contracts_active,
         count(distinct case when contract_type = 'eor' and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) eor_contracts_active,
         count(distinct case when contract_type in ('payg_milestones','ongoing_time_based','pay_as_you_go_time_based', 'payg_tasks') and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) contractor_contracts_active,
-        count(distinct case when t.name like '%Deel Shield%' or t.is_deel_shield = true and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) shield_contracts_active
-    from {{ active_snapshot('invoices_snapshot') }} as i --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_INVOICES as i --
+        count(distinct case when t.name like '%Deel Shield%' or t.is_deel_shield = true and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) shield_contracts_active,
+
+        count(distinct case when i.contract_id > 0 and i.root_invoice_id is not null and i.new_or_existing_contract = 'New_Contract' then i.contract_id end) as new_total_contracts_active,
+        count(distinct case when contract_type = 'eor' and i.contract_id > 0 and i.root_invoice_id is not null and i.new_or_existing_contract = 'New_Contract' then i.contract_id end) new_eor_contracts_active,
+        count(distinct case when contract_type in ('payg_milestones','ongoing_time_based','pay_as_you_go_time_based', 'payg_tasks') and i.contract_id > 0 and i.root_invoice_id is not null and i.new_or_existing_contract = 'New_Contract' then i.contract_id end) new_contractor_contracts_active,
+        count(distinct case when t.name like '%Deel Shield%' or t.is_deel_shield = true and i.contract_id > 0 and i.root_invoice_id is not null and i.new_or_existing_contract = 'New_Contract' then i.contract_id end) new_shield_contracts_active
+    from base_inoivces as i --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_INVOICES as i --
         left join {{ active_snapshot('contract_snapshot') }} as c --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_CONTRACTS as c
             on i.contract_id = c.contract_id
         left join {{ active_snapshot('teams_snapshot') }} as t --transformation.dbt_postgres_rds.public_teams t
             on c.team_id = t.team_id
-    where
-        i.status = 'paid'
-        and i.paid_at is not null
-        and i.team_id is not null
+    where organization_id is not null
         --and i.contract_id > 0 and i.root_invoice_id is not null
 
     group by 1,2
@@ -160,11 +187,20 @@ base_contracts as (
 select
     coalesce(bc.date, br.date) as date,
     coalesce(bc.organization_id, br.organization_id) as organization_id,
+    coalesce(new_or_existing_company, 'No_Rev_this_Period') as new_or_existing_company,
+
     coalesce(bc.total_invoices_paid,0) as total_invoices_paid,
+
     coalesce(bc.total_contracts_active,0) as total_contracts_active,
     coalesce(bc.eor_contracts_active,0) as eor_contracts_active,
     coalesce(bc.contractor_contracts_active,0) as contractor_contracts_active,
     coalesce(bc.shield_contracts_active,0) as shield_contracts_active,
+
+    coalesce(bc.new_total_contracts_active,0) as new_total_contracts_active,
+    coalesce(bc.new_eor_contracts_active,0) as new_eor_contracts_active,
+    coalesce(bc.new_contractor_contracts_active,0) as new_contractor_contracts_active,
+    coalesce(bc.new_shield_contracts_active,0) as new_shield_contracts_active,
+
     coalesce(round(br.total_revenue,2),0) as total_revenue,
     coalesce(round(br.total_revenue_mtd,2),0) as total_revenue_mtd,
     coalesce(round(br.fintech_revenue,2),0) as fintech_revenue,
