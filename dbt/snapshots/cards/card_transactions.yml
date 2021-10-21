@@ -6,11 +6,11 @@ models:
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
-            - transaction_id
+            - card_transaction_id
             - dbt_valid_from
 
     columns:
-      - name: transaction_id
+      - name: card_transaction_id
         description: ""
 
       - name: card_id

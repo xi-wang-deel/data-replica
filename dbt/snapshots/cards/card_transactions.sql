@@ -4,10 +4,12 @@
     tags = ['card_snapshot', 'snapshot'],
     target_schema = 'deel_card',
     unique_key = 'card_transaction_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = ['_fivetran_synced', 'transaction_at'],
   )
 }}
+
+-- Change the strategy back to timestamp
 
 select 
     ct.id as card_transaction_id,
