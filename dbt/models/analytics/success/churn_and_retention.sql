@@ -77,6 +77,7 @@ final_q as (
 select
     analysed_month,
     organization_id,
+    activity_type,
     count(distinct case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn') then ORGANIZATION_ID end) orgs_at_the_beginning,
     count(distinct case when activity_type in ('Flat', 'Downsell', 'Upsell') then ORGANIZATION_ID end) ratained_orgs,
     -1 * count(distinct case when activity_type = 'Churn' then ORGANIZATION_ID end) churned_orgs,
@@ -94,5 +95,5 @@ select
 from final_q
 where
       analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month')
-group by 1,2
+group by 1,2,3
 order by 1,2
