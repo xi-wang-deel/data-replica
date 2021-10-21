@@ -3,11 +3,11 @@ version: 2
 models:
     - name: advances_snapshot
       description: Advances snapshot from the Deel app
-      # tests:
-      #   - dbt_utils.unique_combination_of_columns:
-      #       combination_of_columns:
-      #         - advance_id
-      #         - _fivetran_synced
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - advance_id
+              - dbt_valid_from
               
       columns:
         - name: advance_id

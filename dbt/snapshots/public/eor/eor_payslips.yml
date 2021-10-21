@@ -3,11 +3,11 @@ version: 2
 models:
     - name: eor_payslips_snapshot
       description: EOR payslips snapshot
-      # tests:
-      #   - dbt_utils.unique_combination_of_columns:
-      #       combination_of_columns:
-      #         - deposit_id
-      #         - _fivetran_synced
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - deposit_id
+              - dbt_valid_from
 
       columns:
         - name: payslip_id

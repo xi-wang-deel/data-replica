@@ -3,11 +3,11 @@ version: 2
 models:
   - name: hourly_report_snapshot
     description: ""
-    # tests:
-    #     - dbt_utils.unique_combination_of_columns:
-    #         combination_of_columns:
-    #           - hourly_report_id
-    #           - _fivetran_synced
+    tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - hourly_report_id
+              - dbt_valid_from
 
     columns:
       - name: hourly_report_id

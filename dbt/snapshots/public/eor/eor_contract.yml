@@ -3,11 +3,11 @@ version: 2
 models:
     - name: eor_contract_snapshot
       description: "EOR contracts snapshot"
-      # tests:
-      #   - dbt_utils.unique_combination_of_columns:
-      #       combination_of_columns:
-      #         - eor_contract_id
-      #         - _fivetran_synced
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - eor_contract_id
+              - dbt_valid_from
 
       columns:
         - name: eor_contract_id

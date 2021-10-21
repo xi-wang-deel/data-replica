@@ -3,11 +3,11 @@ version: 2
 models:
     - name: eor_snapshot
       description: Employees On Record Snapshots
-      # tests:
-      #   - dbt_utils.unique_combination_of_columns:
-      #       combination_of_columns:
-      #         - eor_id
-      #         - _fivetran_synced
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - eor_id
+              - dbt_valid_from
 
       columns:
         - name: eor_id

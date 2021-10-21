@@ -3,29 +3,39 @@ version: 2
 models:
   - name: guarantees_snapshot
     description: ""
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - guarantees_id
+            - dbt_valid_from
+
     columns:
       - name: guarantees_id
         description: Id for guarantees unique
+
       - name: contract_id
         description: key identifier for contracts
+
       - name: policy_id
         description: Policies id
+
       - name: answers
         description: Answers
+
       - name: eligiblie
         description: Eligibility of contracts
+
       - name: assessment
         description: ""
+
       - name: plan_notice_period
         description: Plan notice period
-      - name: created_at
-      - name: updated_at
-      - name: deleted_at
-      - name: _fivetran_synced
-      - name: _fivetran_deleted
+
       - name: dbt_updated_at
         description: ""
+
       - name: dbt_valid_from
         description: ""
+
       - name: dbt_valid_to
         description: ""

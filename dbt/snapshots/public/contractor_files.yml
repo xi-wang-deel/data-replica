@@ -3,12 +3,12 @@ version: 2
 models:
   - name: contractor_files_snapshot
     description: ""
-    # tests:
-    #   - dbt_utils.unique_combination_of_columns:
-    #       combination_of_columns:
-    #         - profile_id
-    #         - requirement_id
-    #         - _fivetran_synced
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - profile_id
+            - requirement_id
+            - dbt_valid_from
 
     columns:
       - name: profile_id

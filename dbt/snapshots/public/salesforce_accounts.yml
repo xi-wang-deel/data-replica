@@ -3,11 +3,11 @@ version: 2
 models:
     - name: salesforce_accounts_snapshot
       description: Salesforce snapshot
-      # tests:
-      #   - dbt_utils.unique_combination_of_columns:
-      #       combination_of_columns:
-      #         - repayment_id
-      #         - _fivetran_synced
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - salesforce_accounts_id
+              - dbt_valid_from
 
       columns:
         - name: salesforce_accounts_id

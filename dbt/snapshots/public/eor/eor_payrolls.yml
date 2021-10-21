@@ -3,11 +3,11 @@ version: 2
 models:
     - name: eor_payrolls_snapshot
       description: EOR payrolls snapshot
-      # tests:
-      #   - dbt_utils.unique_combination_of_columns:
-      #       combination_of_columns:
-      #         - deposit_id
-      #         - _fivetran_synced
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - payroll_id
+              - dbt_valid_from
 
       columns:
         - name: payroll_id

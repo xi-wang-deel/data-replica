@@ -3,11 +3,11 @@ version: 2
 models:
     - name: eor_deposit_accruals_snapshot
       description: EOR deposit accrial snapshot
-      # tests:
-      #   - dbt_utils.unique_combination_of_columns:
-      #       combination_of_columns:
-      #         - deposit_accrual_id
-      #         - _fivetran_synced
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - deposit_accrual_id
+              - dbt_valid_from
 
       columns:
         - name: deposit_accrual_id

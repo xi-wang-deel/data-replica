@@ -19,7 +19,8 @@ select
     updatedat as updated_at,
     deletedat as deleted_at,
     _fivetran_synced,
-    _fivetran_deleted
+    _fivetran_deleted,
+    current_timestamp() as dbt_snapshot_at
 from
      {{source('postgres_rds_public', 'customdatareports')}}
 

@@ -3,6 +3,12 @@ version: 2
 models:
     - name: hr_employee_mappings_snapshot
       description: "Clean hr.EmployeeMappings table on transformation DB"
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - hr_integration_id
+              - dbt_valid_from
+
       columns:
         - name: employee_mapping_id
           description: Technical id for the employee mapping

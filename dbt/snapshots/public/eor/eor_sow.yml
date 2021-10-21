@@ -3,11 +3,11 @@ version: 2
 models:
     - name: eor_sow_snapshot
       description: EOR Statement Of Work Snapshot
-      # tests:
-      #   - dbt_utils.unique_combination_of_columns:
-      #       combination_of_columns:
-      #         - eor_sow_id
-      #         - _fivetran_synced
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - eor_sow_id
+              - dbt_valid_from
 
       columns:
         - name: eor_sow_id

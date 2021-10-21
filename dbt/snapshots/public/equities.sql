@@ -11,10 +11,10 @@
 
 select
     id as equity_id,
-    clientid as client_id,
-    contractorid as contractor_id,
+    clientid as client_profile_id,
+    contractorid as contractor_profile_id,
     contractid as contract_id,
-    entityid as entity_id,
+    entityid as team_id,
     legalentityid as legal_entity_id,
     entityname as entity_name,
     name as name,

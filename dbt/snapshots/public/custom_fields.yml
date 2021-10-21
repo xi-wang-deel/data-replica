@@ -3,26 +3,42 @@ version: 2
 models:
   - name: custom_fields_snapshot
     description: ""
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - custom_field_id
+            - dbt_valid_from
+
     columns:
       - name: custom_field_id
         description: ""
+
       - name: team_id
         description: ""
+
       - name: type
         description: ""
-      - name: "VALUES"
+
+      - name: values
         description: ""
+
       - name: created_at
         description: ""
+
       - name: updated_at
         description: ""
+
       - name: _fivetran_synced
         description: ""
+
       - name: _fivetran_deleted
         description: ""
+
       - name: dbt_updated_at
         description: ""
+
       - name: dbt_valid_from
         description: ""
+
       - name: dbt_valid_to
         description: ""

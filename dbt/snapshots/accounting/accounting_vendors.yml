@@ -3,6 +3,12 @@ version: 2
 models:
     - name: accounting_vendors_snapshot
       description: "Clean accounting.vendors table on transformation DB"
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - vendor_id
+              - dbt_valid_from
+
       columns:
         - name: vendor_id
           description: Technical id for the vendor
