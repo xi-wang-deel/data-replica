@@ -168,6 +168,7 @@ select
     ec.total_non_optional_missing_files,
     ec.first_deposit_created_at ,
     ec.first_deposit_due_at,
+    ec.first_deposit_paid_at,
     ec.count_deposits,
     ec.total_deposit_paid,
     ec.total_deposit_paid_usd,
