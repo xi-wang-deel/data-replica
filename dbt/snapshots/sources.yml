@@ -1,0 +1,79 @@
+version: 2
+
+sources:
+  - name: postgres_rds_public
+    database: raw
+    tables:
+      - name: advances
+      - name: contract
+      - name: contractfiles
+      - name: contractorfiles
+      - name: contractrequirements
+      - name: customdatareports
+      - name: customfields
+      - name: deposits
+      - name: depositaccruals
+      - name: eorcontracts
+      - name: eors
+      - name: eorsow
+      - name: eortaxdata
+      - name: eor_health_providers
+      - name: eor_contract_deposit_refund_reports
+      - name: eor_contract_deposit_refunds
+      - name: employee_onboarding_steps
+      - name: employeebankinfo
+      - name: equities
+      - name: guarantees
+      - name: health_plan_groups
+      - name: health_plans
+      - name: health_providers
+      - name: hourly_report
+      - name: invoice
+      - name: legalentities
+      - name: organizations
+      - name: payment_cycle
+      - name: payrolls
+      - name: payslips
+      - name: profile
+      - name: repayments
+      - name: salesforceaccounts
+      - name: teams
+      - name: teamprofiles
+      - name: transaction
+      - name: users
+      - name: withdrawal
+      - name: withdraw_method
+      - name: seniority
+
+  - name: postgres_rds_payments
+    database: raw
+    tables:
+      - name: payment
+      - name: method
+      - name: CreditCard
+
+  - name: postgres_rds_cards
+    database: raw
+    tables:
+      - name: users
+      - name: transactions
+      - name: fees
+      - name: cards
+      - name: balances
+
+  - name: postgres_rds_accounting
+    database: raw
+    tables:
+      - name: integrations
+      - name: vendors
+
+  - name: postgres_rds_hr
+    database: raw
+    tables:
+      - name: integrations
+      - name: employeemappings
+      
+  - name: google_sheets
+    database: raw
+    tables:
+      - name: team_kpis

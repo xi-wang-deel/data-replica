@@ -6,17 +6,16 @@ def slack_alert(context):
     slack_webhook_token = BaseHook.get_connection('slack_conn').password
     
     slack_msg = """
-        :poop: Shit.. Something failed!!
-        *Task*: {task}  
-        *Dag*: {dag} 
+        :poop: Dag *{dag}* failed!
+        *Task*: {task}   
         *Execution Time*: {exec_date}  
-        *Log Url*: {log_url} 
+        :scroll: {log_url} 
     """.format(
         task=context.get('task_instance').task_id,
         dag=context.get('task_instance').dag_id,
         ti=context.get('task_instance'),
-        exec_date=context.get('execution_date'),
-        log_url=context.get('task_instance').log_url,
+        exec_date='{0:%Y-%m-%d %H:%M:%S}'.format(context.get('execution_date')),
+        log_url=f'<{context.get("task_instance").log_url}|*Task logs*>',
     )
     
     failed_alert = SlackWebhookOperator(

@@ -1,0 +1,9 @@
+version: 2
+
+models:
+    - name: team_kpis_snapshot
+      description: Snapshot of KPIs from google sheet
+
+      columns:
+        - name: kpi_id
+          description: Google sheet ID
