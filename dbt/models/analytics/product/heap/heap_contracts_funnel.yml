@@ -6,6 +6,7 @@ models:
       columns:
         - name: date_x
         - name: action_type
+        - name: users_started_creating
         - name: users_general_info
         - name: users_payment_details
         - name: users_define_dates

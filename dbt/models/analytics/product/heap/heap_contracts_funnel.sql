@@ -10,6 +10,7 @@
             select
                 cast(init.session_time as date) as date_x,
                 'fixed-creation' as action_type,
+                count(distinct init.user_id) as users_started_creating,
                 count(distinct general_info.user_id) as users_general_info,
                 count(distinct payment_details.user_id) as users_payment_details,
                 count(distinct define_dates.user_id) as users_define_dates,
@@ -36,13 +37,14 @@
                         {{source('heap','web_app_app_click_fixed_compliance_create_contract')}} as compliance
                         on benefits.user_id = compliance.user_id
             group by 1,2
-            order by 3,4,5,6,7,8,9,10,11)
+            order by 3,4,5,6,7,8,9,10,11,12)
 
         union all
 
             (select
             cast(init.session_time as date) as date_x,
             'payg-creation' as action_type,
+            count(distinct init.user_id) as users_started_creating,
             count(distinct general_info.user_id) as users_general_info,
             count(distinct payment_details.user_id) as users_payment_details,
             count(distinct define_dates.user_id) as users_define_dates,
@@ -69,7 +71,7 @@
                         {{source('heap','web_app_app_click_paye_compliance_create_contract')}} as compliance
                         on benefits.user_id = compliance.user_id
             group by 1,2
-            order by 3,4,5,6,7,8,9,10,11)
+            order by 3,4,5,6,7,8,9,10,11,12)
 
 
         union all
@@ -77,6 +79,7 @@
             (select
             cast(init.session_time as date) as date_x,
             'milestone-creation' as action_type,
+            count(distinct init.user_id) as users_started_creating,
             count(distinct general_info.user_id) as users_general_info,
             count(distinct payment_details.user_id) as users_payment_details,
             0 as users_define_dates,
@@ -100,7 +103,7 @@
                         {{source('heap','web_app_app_click_milestone_compliance_create_contract')}} as compliance
                         on benefits.user_id = compliance.user_id
             group by 1,2
-            order by 3,4,5,6,7,8,9,10,11)
+            order by 3,4,5,6,7,8,9,10,11,12)
 
 
         union all -- SIGN A CONTRACT MODEL
@@ -108,6 +111,7 @@
             (select
             cast(review.session_time as date) as date_x,
             'fixed-client-sign' as action_type,
+            0 as users_started_creating,
             0 as users_general_info,
             0 as users_payment_details,
             0 as users_define_dates,
@@ -122,13 +126,14 @@
             left join {{source('heap','web_app_app_click_fixed_client_invite_contractor')}} as invite on agree.user_id = invite.user_id
             left join {{source('heap','web_app_app_click_fixed_client_submit_invitation')}} as submit on invite.user_id = submit.user_id
             group by 1,2
-            order by 3,4,5,6,7,8,9,10,11)
+            order by 3,4,5,6,7,8,9,10,11,12)
 
          union all
 
             (select
             cast(review.session_time as date) as date_x,
             'payg-client-sign' as action_type,
+            0 as users_started_creating,
             0 as users_general_info,
             0 as users_payment_details,
             0 as users_define_dates,
@@ -143,13 +148,14 @@
             left join {{source('heap','web_app_app_click_paye_client_invite_contractor')}} as invite on agree.user_id = invite.user_id
             left join {{source('heap','web_app_app_click_paye_client_submit_invitation')}} as submit on invite.user_id = submit.user_id
             group by 1,2
-            order by 3,4,5,6,7,8,9,10,11)
+            order by 3,4,5,6,7,8,9,10,11,12)
 
          union all
 
             (select
             cast(review.session_time as date) as date_x,
             'milestone-client-sign' as action_type,
+            0 as users_started_creating,
             0 as users_general_info,
             0 as users_payment_details,
             0 as users_define_dates,
@@ -164,13 +170,14 @@
             left join {{source('heap','web_app_app_click_milestone_client_invite_contractor')}} as invite on agree.user_id = invite.user_id
             left join {{source('heap','web_app_app_click_milestone_client_submit_invitation')}} as submit on invite.user_id = submit.user_id
             group by 1,2
-            order by 3,4,5,6,7,8,9,10,11)
+            order by 3,4,5,6,7,8,9,10,11,12)
 
          union all
 
             (select
             cast(review.session_time as date) as date_x,
             'fixed-contractor-sign' as action_type,
+            0 as users_started_creating,
             0 as users_general_info,
             0 as users_payment_details,
             0 as users_define_dates,
@@ -183,13 +190,14 @@
             from {{source('heap','web_app_app_click_fixed_contractor_review_sign')}} as review
             left join {{source('heap','web_app_app_click_fixed_contractor_agree_sign')}} as agree on review.user_id = agree.user_id
             group by 1,2
-            order by 3,4,5,6,7,8,9,10,11)
+            order by 3,4,5,6,7,8,9,10,11,12)
 
          union all
 
             (select
             cast(review.session_time as date) as date_x,
             'payg-contractor-sign' as action_type,
+            0 as users_started_creating,
             0 as users_general_info,
             0 as users_payment_details,
             0 as users_define_dates,
@@ -202,13 +210,14 @@
             from {{source('heap','web_app_app_click_paye_contractor_review_sign')}} as review
             left join {{source('heap','web_app_app_click_paye_contractor_agree_sign')}} as agree on review.user_id = agree.user_id
             group by 1,2
-            order by 3,4,5,6,7,8,9,10,11)
+            order by 3,4,5,6,7,8,9,10,11,12)
 
          union all
 
             (select
             cast(review.session_time as date) as date_x,
             'milestone-contractor-sign' as action_type,
+            0 as users_started_creating,
             0 as users_general_info,
             0 as users_payment_details,
             0 as users_define_dates,
@@ -221,4 +230,4 @@
             from {{source('heap','web_app_app_click_milestone_contractor_review_sign')}} as review
             left join {{source('heap','web_app_app_click_milestone_contractor_agree_sign')}} as agree on review.user_id = agree.user_id
             group by 1,2
-            order by 3,4,5,6,7,8,9,10,11)
+            order by 3,4,5,6,7,8,9,10,11,12)
