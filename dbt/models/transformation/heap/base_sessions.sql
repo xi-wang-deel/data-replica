@@ -42,7 +42,7 @@ select
                 and utm_source not like '%twitter%' and utm_source <> 'tw'
                 and utm_source not like '%linkedin%' and utm_source <> 'li'
                 and utm_source not like '%bing%')
-                and (utm_medium = 'cpc' or utm_medium = 'cpm') then 'other_paid_ads'
+                and (utm_medium = 'cpc' or utm_medium = 'cpm' or utm_medium = 'email-newsletter') then 'other_paid_ads'
         when (landing_page_query LIKE '%gclid%' OR referrer LIKE '%gclid%') then 'google_paid_ads'
         when referrer LIKE '%letsdeel%' AND referrer LIKE '%facebook%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%') then 'facebook_paid_ads'
         when referrer LIKE '%letsdeel%' AND referrer LIKE '%twitter%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%') then 'twitter_paid_ads'
@@ -57,7 +57,7 @@ select
         when referrer LIKE '%letsdeel%' AND referrer LIKE '%utm_source=bing&utm_medium=cpc%' then 'bing_paid_ads'
         when landing_page like '%letsdeel.com/partner%' then 'partnerships'
         when landing_page_query like '%?source=%' then 'affiliates'
-        when utm_medium like '%email%' or referrer like 'sendgrid.com' then 'email'
+        when referrer like 'sendgrid.com' then 'sendgrid_email'
         when (utm_source like '%google%'
             or utm_source like '%facebook%' or utm_source = 'fb' or referrer like '%facebook%'
             or utm_source like '%instagram%' or utm_source = 'ig' or referrer like '%instagram%'
@@ -65,8 +65,8 @@ select
             or utm_source like '%linkedin%' or utm_source = 'li' or referrer like '%linkedin%'
             or utm_source  like '%bing%') and (utm_medium is null) then 'organic_social'
         when (utm_source = 'deel_blog' and utm_medium = 'banner') then 'blog_banners'
-        when (referrer like '%google%' or utm_source like '%google%') and (landing_page like '%tutorials%' or landing_page like '%blog%') then 'organic_content'
-        when (referrer like '%google%' or utm_source like '%google%') and (landing_page not like '%tutorials%' and landing_page not like '%blog%') then 'organic_core'
+        when (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%' or utm_source like '%google%') and (landing_page like '%tutorials%' or landing_page like '%blog%' or landing_page ilike '%deel-resources%') then 'organic_content'
+        when (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%' or utm_source like '%google%') and (landing_page not like '%tutorials%' and landing_page not like '%blog%' or landing_page not ilike '%deel-resources%') then 'organic_core'
         WHEN (referrer IS NULL AND landing_page_query IS NULL) OR (referrer ILIKE '%letsdeel%' AND landing_page_query IS NULL) THEN 'other'
         else 'long_tail'
     end as channel
