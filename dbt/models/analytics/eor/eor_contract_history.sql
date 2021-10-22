@@ -29,12 +29,33 @@ select
     case when previous_employee_legal_name <> employee_legal_name then object_construct(previous_employee_legal_name, employee_legal_name) end as employee_legal_name_changed,
     case when previous_employee_email <> employee_email then object_construct(previous_employee_email, employee_email) end as employee_email_changed,
     case when previous_employee_nationality <> employee_nationality then object_construct(previous_employee_nationality, employee_nationality) end as employee_nationality_changed,
-    case when previous_employee_address <> employee_address then object_construct(previous_employee_address, employee_address) end as employee_address_changed,
-    case when previous_employee_personal_id <> employee_personal_id then object_construct(previous_employee_personal_id, employee_personal_id) end as employee_personal_id_changed
+    case 
+        when previous_employee_address <> employee_address 
+            and previous_employee_address is not null 
+            and previous_employee_address not in ('Employee address', '., ., .')
+            and employee_address not in ('Employee address', '., ., .')
+            then object_construct(previous_employee_address, employee_address) 
+    end as employee_address_changed,
+    case 
+        when previous_employee_personal_id <> employee_personal_id 
+            and previous_employee_personal_id is not null
+            and previous_employee_personal_id <> '.'
+            and employee_personal_id <> '.'
+            then object_construct(previous_employee_personal_id, employee_personal_id) 
+    end as employee_legal_personal_id
 from eor_sow_history
 where 
-    previous_employee_legal_name <> employee_legal_name
-    or previous_employee_email <> employee_email
-    or previous_employee_nationality <> employee_nationality
-    or previous_employee_address <> employee_address
-    or previous_employee_personal_id <> employee_personal_id
+    (previous_employee_legal_name <> employee_legal_name 
+        and previous_employee_legal_name is not null)
+    or (previous_employee_email <> employee_email 
+        and previous_employee_email is not null)
+    or (previous_employee_nationality <> employee_nationality 
+        and previous_employee_nationality is not null)
+    or (previous_employee_address <> employee_address 
+         and previous_employee_address is not null 
+         and previous_employee_address not in ('Employee address', '., ., .')
+         and employee_address not in ('Employee address', '., ., .'))
+    or (previous_employee_personal_id <> employee_personal_id 
+        and previous_employee_personal_id is not null
+        and previous_employee_personal_id <> '.'
+        and employee_personal_id <> '.')
