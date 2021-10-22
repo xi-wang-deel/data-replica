@@ -40,10 +40,10 @@ grouped_deposits as (
 has_uptodate_bank_info as (
     select
         employee_profile_id,
-        count(*) as uptodate_bank_info_count
+        updated_at as bank_info_updated_at,
+        payload as bank_info_payload
     from {{ active_snapshot('employee_bank_info_snapshot') }}
-    where status not in ('cancelled', 'outdated')
-    group by 1
+    where status = 'approved'
 ),
 
 _temp_contract_requirements as (
@@ -121,7 +121,8 @@ select
     es.employee_personal_id,
     es.employment_type,
     es.employee_qualification,
-    hubi.uptodate_bank_info_count,
+    hubi.bank_info_updated_at,
+    hubi.bank_info_payload,
     c.currency as currency,
     ec.first_month_employer_cost, 
     ec.first_month_salary, 
