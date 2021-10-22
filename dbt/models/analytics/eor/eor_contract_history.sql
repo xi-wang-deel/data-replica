@@ -42,7 +42,7 @@ select
             and previous_employee_personal_id <> '.'
             and employee_personal_id <> '.'
             then object_construct(previous_employee_personal_id, employee_personal_id) 
-    end as employee_legal_personal_id
+    end as employee_personal_id_changed
 from eor_sow_history
 where 
     (previous_employee_legal_name <> employee_legal_name 
