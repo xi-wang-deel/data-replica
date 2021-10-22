@@ -11,6 +11,41 @@ sources:
       - name: submit_request_a_demo
       - name: website_submit_book_a_demo_get_domain
       - name: website_submit_book_a_demo_getv2
+      - name: web_app_app_click_start_fixed_contract
+      - name: web_app_app_click_fixed_general_info_next
+      - name: web_app_app_click_fixed_payment_details_next
+      - name: web_app_app_click_fixed_define_dates_next
+      - name: web_app_app_click_fixed_benefits_extras_next
+      - name: web_app_app_click_fixed_compliance_create_contract
+      - name: web_app_app_click_start_payg_contract
+      - name: web_app_app_click_paye_general_info_next
+      - name: web_app_app_click_paye_payment_details_next
+      - name: web_app_app_click_paye_define_dates_next
+      - name: web_app_app_click_paye_benefits_extras_next
+      - name: web_app_app_click_paye_compliance_create_contract
+      - name: web_app_app_click_start_milestone_contract
+      - name: web_app_app_click_milestone_general_info_next
+      - name: web_app_app_click_milestone_payment_details_next
+      - name: web_app_app_click_milestone_benefits_extras_next
+      - name: web_app_app_click_milestone_compliance_create_contract
+      - name: web_app_app_click_fixed_client_review_sign
+      - name: web_app_app_click_fixed_client_agree_sign
+      - name: web_app_app_click_fixed_client_invite_contractor
+      - name: web_app_app_click_fixed_client_submit_invitation
+      - name: web_app_app_click_paye_client_review_sign
+      - name: web_app_app_click_paye_client_agree_sign
+      - name: web_app_app_click_paye_client_invite_contractor
+      - name: web_app_app_click_paye_client_submit_invitation
+      - name: web_app_app_click_milestone_client_review_sign
+      - name: web_app_app_click_milestone_client_agree_sign
+      - name: web_app_app_click_milestone_client_invite_contractor
+      - name: web_app_app_click_milestone_client_submit_invitation
+      - name: web_app_app_click_fixed_contractor_review_sign
+      - name: web_app_app_click_fixed_contractor_agree_sign
+      - name: web_app_app_click_paye_contractor_review_sign
+      - name: web_app_app_click_paye_contractor_agree_sign
+      - name: web_app_app_click_milestone_contractor_review_sign
+      - name: web_app_app_click_milestone_contractor_agree_sign
 
 
     freshness:
