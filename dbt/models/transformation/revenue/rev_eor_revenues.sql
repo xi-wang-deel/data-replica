@@ -68,7 +68,7 @@ conversion as(
         fxt.created_at::date as created_at_fx, 
         fxt.from_currency, 
         fxt.to_currency, 
-        max(fxt.rate) as rate
+        avg(fxt.rate) as rate
     from {{ ref('forex') }} fxt
     where fxt.from_currency in ('USD')
     group by 1, 2, 3
@@ -94,7 +94,7 @@ eor_conversion as (
         eor e
         left join conversion fxt
             on e.contract_currency = fxt.to_currency 
-            and fxt.created_at_fx = e.created_at
+            and fxt.created_at_fx = e.created_at::date
 )
 
 select 
