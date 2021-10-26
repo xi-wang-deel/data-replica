@@ -10,7 +10,8 @@ select
     coalesce(spr.name, 'No Sprint') as sprint_name,
     fi.name as field_name,
     st.name as status_update,
-    date(ifh.time) as field_updated_at,
+    ifh.time as field_updated_at,
+    ifh.is_active as update_is_active,
     ifh.value as field_value_updated, --to be erased post test
     fo.name as field_option_name,
     case

@@ -19,3 +19,5 @@ sources:
       - name: sprint
       - name: issue_board
       - name: field_option
+      - name: issue_multiselect_history
+

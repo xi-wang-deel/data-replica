@@ -14,21 +14,22 @@ with base as (
            jcl.field_updated_at,
            jcl.field_option_name,
            jcl.status_update
-    from {{ ref('jira_issues') }} ji
-    join {{ ref('jira_changelogs') }} jcl on jcl.issue_id = ji.issue_id
+    from {{ ref('jira_issues') }} as ji
+        join {{ ref('jira_changelogs') }} as jcl
+                on jcl.issue_id = ji.issue_id
     where ji.project_name in ('CS-DEV')
     and ((jcl.field_name = 'Status' and jcl.status_update = 'Escalated') or (jcl.field_name = 'Team Handling'))
 
 ),
 
 pivot as (
-            select b.issue_id,
-                   b.created_at,
-                   max(case when b.field_name = 'Status' then b.status_update end) as status,
-                    max(case when b.field_name = 'Team Handling' then b.field_option_name end) as team_handling
-                    from base b
-                    where (b.field_option_name in ( 'Admin Team', 'Contract Team', 'EOR Team', 'Integrations Team',  'Payments Team',  'DEV')) OR (b.status_update in ('Escalated'))
-                    group by 1,2
+    select  b.issue_id,
+            b.created_at,
+            max(case when b.field_name = 'Status' then b.status_update end) as status,
+            max(case when b.field_name = 'Team Handling' then b.field_option_name end) as team_handling
+    from base b
+    where (b.field_option_name in ( 'Admin Team', 'Contract Team', 'EOR Team', 'Integrations Team',  'Payments Team',  'DEV')) OR (b.status_update in ('Escalated'))
+    group by 1,2
         ),
 
 main as (
@@ -43,18 +44,15 @@ main as (
                 when team_handling = 'Payments Team'  then 'CS-DEV Payments'
                 else null
            end as bug_type
-           --count(*) as total
     from pivot p
     where p.status is not null
-    --group by 1,2
 ),
 
 
 admin as (
     select
-    ji.issue_id,
-    ji.created_at,
-    --'Contracts' as type,
+            ji.issue_id,
+            ji.created_at,
             case
                 when ji.project_name in ('Contracts') then 'Contracts'
                 when ji.project_name in ('Product-EOR' ,'PRODUCT-EOR', 'EOR-Employee App', 'EOR Service Desk')  then 'EOR'
@@ -63,11 +61,8 @@ admin as (
                 when ji.project_name in ('Payments')  then 'Payments'
                 else null
            end as bug_type
-           --count(*) as total
     from {{ ref('jira_issues') }} ji
-    --where ji."fields__project__name"  in ('Contracts')
     where ji.issue_type = 'Bug'
-    --group by 1,2
 ),
 
 combined as (

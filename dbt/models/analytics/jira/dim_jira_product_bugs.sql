@@ -7,4 +7,4 @@
 
 
 select *
-    from {{ ref('jira_bugs') }}
+    from {{ ref('jira_product_bugs') }}
