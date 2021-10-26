@@ -31,14 +31,14 @@ select distinct
     con.name,
     con.country,
     con.company_data['phone'] as phone_number,
-    con.company_data['personal']['firstName'] as first_name,
-    con.company_data['personal']['lastName'] as last_name,
-    con.company_data['personal']['birthDate'] as birth_date,
-    con.company_data['personal']['country'] as residential_country,
-    con.company_data['personal']['province'] as residential_province,
-    con.company_data['personal']['city'] as city,
-    con.company_data['personal']['street'] as street,
-    con.company_data['personal']['zip'] as zip,
+    con.company_data['personal']['firstName']::varchar as first_name,
+    con.company_data['personal']['lastName']::varchar as last_name,
+    con.company_data['personal']['birthDate']::varchar as birth_date,
+    con.company_data['personal']['country']::varchar as residential_country,
+    con.company_data['personal']['province']::varchar as residential_province,
+    con.company_data['personal']['city']::varchar as city,
+    con.company_data['personal']['street']::varchar as street,
+    con.company_data['personal']['zip']::varchar as zip,
     case
         when cu.contractor_id is not null then 1
         else 0
