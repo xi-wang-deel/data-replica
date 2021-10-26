@@ -13,6 +13,7 @@ select
     team,
     baseline,
     objective,
+    goal,
     result,
     period,
     owner,

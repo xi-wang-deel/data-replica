@@ -12,6 +12,7 @@ select
     department,
     team,
     baseline,
+    goal,
     objective,
     result,
     period,

@@ -4,10 +4,12 @@
     tags = ['okr_snapshot', 'okr'],
     target_schema = 'deel_objectives',
     unique_key = 'kpi_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = ['goal', '_fivetran_synced'],
   )
 }}
+
+-- TODO: Change strategy back to timestamp
 
 select
     _row as kpi_id,
@@ -15,6 +17,7 @@ select
     nullIf(department, '-') as department,
     nullIf(team, '-') as team,
     nullIf(baseline, '-') as baseline,
+    nullIf(goal, '-') as goal,
     nullIf(objective, '-') as objective,
     nullIf(result, '-') as result,
     nullIf(period, '-') as period,
