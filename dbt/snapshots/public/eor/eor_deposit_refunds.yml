@@ -24,7 +24,7 @@ models:
         - name: deposit_accrual_id
           description: Link to depositacrruals table
 
-        - name: hourly_report_id
+        - name: hourly_report_id # TODO: Remove when removed in PG
           description: Link to hourly_reports table
 
         - name: created_at

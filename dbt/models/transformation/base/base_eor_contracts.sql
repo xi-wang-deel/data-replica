@@ -95,7 +95,6 @@ select
     eor.profile_id as eor_profile_id,
     eor.team_id as eor_team_id,
     eor.eor_taxdata_id,
-    edr.hourly_report_id as refund_hourly_report_id,
     greatest(ec.updated_at, es.updated_at, hp.updated_at, ed.updated_at, eda.updated_at, edr.updated_at) as updated_at,
     ec.created_at as created_at, 
     ec.updated_at as eor_contract_updated_at,
