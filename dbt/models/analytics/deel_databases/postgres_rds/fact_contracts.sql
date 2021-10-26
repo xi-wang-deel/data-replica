@@ -13,9 +13,7 @@ select distinct
     cs.creator_profile_id,
     cs.team_id,
     ts.organization_id,
-    case
-        when cs.client_signed_at is not null and cs.contractor_signed_at is not null then datediff('day', cs.created_at, greatest(cs.client_signed_at, cs.contractor_signed_at))
-    end as time_to_countersign,
+    cs.contract_oid,
     cs.contract_type,
     case
         when cs.contract_type in ('payg_milestones') then 'milestone'
@@ -46,6 +44,9 @@ select distinct
     cs.updated_at as updated_at,
     cs.deleted_at as deleted_at,
     cs.effective_date as effective_date,
+    case
+        when cs.client_signed_at is not null and cs.contractor_signed_at is not null then datediff('day', cs.created_at, greatest(cs.client_signed_at, cs.contractor_signed_at))
+    end as time_to_countersign,
     case
         when datediff('day', current_timestamp(), cs.effective_date) >= 0 then datediff('day', current_timestamp(), cs.effective_date)
         else null
