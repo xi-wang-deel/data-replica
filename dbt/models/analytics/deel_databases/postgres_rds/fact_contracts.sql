@@ -61,7 +61,7 @@ select distinct
     end as days_to_start_bucket,
     cs.client_signed_at as client_signed_at,
     cs.contractor_signed_at as contractor_signed_at,
-    cs.completion_date as completion_date,
+    cs.completed_at,
     first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) first_payment_at,
     last_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) last_payment_at,
     last_value(pcs.due_at) over(partition by pcs.contract_id order by pcs.created_at) next_payment_due_at,
