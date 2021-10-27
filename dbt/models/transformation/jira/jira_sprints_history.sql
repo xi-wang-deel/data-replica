@@ -69,16 +69,22 @@ issue_last_status_in_sprint as(
                 ji.priority,
                 ji.project_name,
                 ji.issue_key,
-                case when ji.resolved_at <= ls.sprint_end_date then 'Closed'
-                     when (date(ji.created_at)<= ls.sprint_start_date
+                case
+                    when ji.resolved_at <= ls.sprint_end_date
+                        and  ji.resolved_at>= ls.sprint_start_date then 'Closed'
+                end as issue_sprint_status_closed,
+                case
+                     when (ji.created_at<= ls.sprint_start_date
                         and  ji.resolved_at is null) then 'Open'
-                     when (date(ji.created_at)<= ls.sprint_start_date
-                        and  ji.resolved_at >= ls.sprint_start_date) then 'Open'
-                     when (date(ji.created_at)>= ls.sprint_start_date
-                        and  ji.resolved_at is null) then 'Created'
-                     when (date(ji.created_at)>= ls.sprint_start_date
-                        and   ji.resolved_at<= ls.sprint_end_date) then 'Created'
-                end as issue_sprint_status
+                     when (ji.created_at<= ls.sprint_start_date
+                        and  ji.resolved_at >= ls.sprint_start_date and ji.resolved_at >= ls.sprint_end_date) then 'Open'
+                    when (ji.created_at >= ls.sprint_start_date and ji.created_at<= ls.sprint_end_date
+                        and  ji.resolved_at >= ls.sprint_end_date ) then 'Open'
+                end as issue_sprint_status_open,
+                case
+                    when (ji.created_at between ls.sprint_start_date
+                        and  ls.sprint_end_date) then 'Created'
+                end as issue_sprint_status_created
         from last_sprint as ls
                 left join {{ ref('jira_issues') }} as ji
                             on ji.issue_id = ls.issue_id
@@ -98,9 +104,10 @@ story_points as (
 
 combine as (
         select  ilsp.*,
-                case when ilsp.issue_sprint_status in ('Closed') then -(sp.story_points)
-                    else sp.story_points
-                end as story_points
+                sp.story_points
+                --case when ilsp.issue_sprint_status in ('Closed') then -(sp.story_points)
+                --    else sp.story_points
+                --end as story_points
         from issue_last_status_in_sprint as ilsp
             left join  story_points as sp
                     on ilsp.issue_id =  sp.issue_id
@@ -109,7 +116,7 @@ combine as (
 
 select *
 from combine c
-where c.sprint_start_date is not null
+where c.sprint_start_date is not null and (issue_sprint_status_open is not null or issue_sprint_status_closed is not null or issue_sprint_status_created is not null)
 order by 1 desc, 2 desc
 
 

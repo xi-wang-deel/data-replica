@@ -15,6 +15,7 @@ select
     ji.resolved resolved_at,
     pr.key as project_key,
     pr.name as project_name,
+    proy.name as project_category,
     u.name as assignee_name,
     u2.name as lead_name,
     coalesce(prio.name, 'No priority') as priority,
@@ -33,6 +34,8 @@ select
         on re.id = ji.resolution
     left join {{source('jira','project')}} pr
         on pr.id = ji.project
+    left join {{source('jira','project_category')}} proy
+        on pr.project_category_id = proy.id
     left join {{source('jira','priority')}} prio
         on prio.id = ji.priority
     left join {{source('jira','status')}} st
