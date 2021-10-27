@@ -15,18 +15,18 @@
 -- })
 -- ';
 
-WITH users_who_submitted_demo_from AS(
-    SELECT *
-    FROM {{ref('users_who_submitted_demo_form')}}
+with users_who_submitted_demo_from as(
+    select *
+    from {{ref('users_who_submitted_demo_form')}}
 ),
 
-base_sessions AS(
-    SELECT *
-    FROM {{ref('base_sessions')}}
+base_sessions as(
+    select *
+    from {{ref('base_sessions')}}
 ),
 
-joined AS(
-  SELECT
+joined as(
+  select
     user_id,
     work_email,
     time_of_submission,
@@ -34,35 +34,38 @@ joined AS(
     country,
     CHANNEL,
     UTM_CAMPAIGN,
-    UTM_CONTENT
-    --row_number() OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC)
+    UTM_CONTENT,
+    utm_term
+    --row_number() over (partition by WORK_EMAIL order by HEAP_SESSION_TIME ASC)
 --     array_agg(channel)WITHIN GROUP (order by heap_session_time::timestamp asc) channel_array,
 --     array_agg(utm_campaign)WITHIN GROUP (order by heap_session_time::timestamp asc) campaign_array,
 --     array_agg(utm_content)WITHIN GROUP (order by heap_session_time::timestamp asc) ad_array
-    FROM users_who_submitted_demo_from
-    JOIN base_sessions ON base_sessions.heap_user_id = users_who_submitted_demo_from.user_id AND users_who_submitted_demo_from.time_of_submission >= base_sessions.heap_session_time
+    from users_who_submitted_demo_from
+    join base_sessions
+        on base_sessions.heap_user_id = users_who_submitted_demo_from.user_id
+        and users_who_submitted_demo_from.time_of_submission >= base_sessions.heap_session_time
     ),
 
-channel_array AS(
-    SELECT
+channel_array as(
+    select
         work_email,
-        array_agg(channel)WITHIN GROUP (order by heap_session_time::timestamp asc) channel_array
+        array_agg(channel)within group (order by heap_session_time::timestamp asc) channel_array
     FROM joined
     GROUP BY 1),
 
 other_check AS(
-    SELECT
+    select
         WORK_EMAIL,
         --CHANNEL_ARRAY,
-        CASE
-            WHEN array_size(ARRAY_REMOVE_JS(channel_array,'other'::variant)) > 0
-            THEN 'not_only_other'
-            ELSE 'only_other'
+        case
+            when array_size(ARRAY_REMOVE_JS(channel_array,'other'::variant)) > 0
+                then 'not_only_other'
+                else 'only_other'
         END AS other_check
     FROM channel_array),
 
-other_cleaned AS(
-    SELECT
+other_cleaned as(
+    select
         WORK_EMAIL,
         TIME_OF_SUBMISSION,
         HEAP_SESSION_TIME,
@@ -70,43 +73,44 @@ other_cleaned AS(
         CHANNEL,
         UTM_CAMPAIGN,
         UTM_CONTENT,
-        row_number() OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) order_of_sessions
-    FROM (
-    SELECT *,
-           CASE WHEN other_check = 'not_only_other' AND channel = 'other'
-               THEN 'to_be_removed'
-            ELSE 'to_stay'
-            END AS other_removal
-    FROM joined
-    JOIN other_check USING (work_email))
-    WHERE other_removal = 'to_stay'),
+        utm_term,
+        row_number() over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) order_of_sessions
+    from (
+    select *,
+           case when other_check = 'not_only_other' and channel = 'other'
+               then 'to_be_removed'
+            else 'to_stay'
+            end as other_removal
+    from joined
+    join other_check using (work_email))
+    where other_removal = 'to_stay'),
 
-attribution_added AS(
-    SELECT
+attribution_added as(
+    select
         *,
-        FIRST_VALUE(country RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS country_first_touch,
-        LAST_VALUE(country RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS country_last_touch,
-        FIRST_VALUE(channel RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS channel_first_touch,
-        LAST_VALUE(channel RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS channel_last_touch,
-        FIRST_VALUE(UTM_CAMPAIGN RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS campaign_first_touch,
-        LAST_VALUE(UTM_CAMPAIGN RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS campaign_last_touch,
-        FIRST_VALUE(UTM_CONTENT RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS ad_first_touch,
-        LAST_VALUE(UTM_CONTENT RESPECT NULLS) OVER (PARTITION BY WORK_EMAIL ORDER BY HEAP_SESSION_TIME ASC) AS ad_last_touch
-    FROM other_cleaned),
+        FIRST_VALUE(country respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as country_first_touch,
+        LAST_VALUE(country respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as country_last_touch,
+        FIRST_VALUE(channel respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as channel_first_touch,
+        LAST_VALUE(channel respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as channel_last_touch,
+        FIRST_VALUE(UTM_CAMPAIGN respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as campaign_first_touch,
+        LAST_VALUE(UTM_CAMPAIGN respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as campaign_last_touch,
+        FIRST_VALUE(UTM_CONTENT respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as ad_first_touch,
+        LAST_VALUE(UTM_CONTENT respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as ad_last_touch,
+        FIRST_VALUE(utm_term respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as keyword_first_touch,
+        LAST_VALUE(utm_term respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as keyword_last_touch
+    from other_cleaned)
 
-final AS(
-    SELECT DISTINCT
-        WORK_EMAIL,
-        TIME_OF_SUBMISSION,
-        country_first_touch,
-        country_last_touch,
-        channel_first_touch,
-        channel_last_touch,
-        campaign_first_touch,
-        campaign_last_touch,
-        ad_first_touch,
-        ad_last_touch
-    FROM attribution_added)
-
-SELECT *
-FROM final
+select distinct
+    WORK_EMAIL,
+    TIME_OF_SUBMISSION,
+    country_first_touch,
+    country_last_touch,
+    channel_first_touch,
+    channel_last_touch,
+    campaign_first_touch,
+    campaign_last_touch,
+    ad_first_touch,
+    ad_last_touch,
+    keyword_first_touch,
+    keyword_last_touch
+from attribution_added

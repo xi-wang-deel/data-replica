@@ -92,6 +92,14 @@ select
         when sf.partner_ref_code is not null then null
         else AD_LAST_TOUCH
     end as AD_LAST_TOUCH,
+    case
+        when sf.partner_ref_code is not null then null
+        else keyword_first_touch
+    end as keyword_first_touch,
+    case
+        when sf.partner_ref_code is not null then null
+        else keyword_last_touch
+    end as keyword_last_touch,
     1 as demo_form_submitted,
     case
         when sf.first_demo_date IS NOT NULL then 1
@@ -104,15 +112,9 @@ select
         then 1
         else 0
     end as demo_completed,
-    case
-        when sf.is_converted = True then 1
-        else 0
-    end as demo_converted,
-    case
-        when sf.stage_name = 'Closed Won' then 1
-        else 0
-    end as demo_closed
-FROM
+    iff(sf.is_converted = true, 1, 0) as demo_converted,
+    iff(sf.stage_name = 'Closed Won', 1, 0) as demo_closed
+from
      stg_salesforce_leads as sf
     left join channels_before_submission as h
         on sf.lead_email = h.WORK_EMAIL

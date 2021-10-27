@@ -31,11 +31,14 @@ with fact_inbound_leads as(
         fil.campaign_last_touch,
         fil.ad_first_touch,
         fil.ad_last_touch,
+        fil.keyword_first_touch,
+        fil.keyword_last_touch,
         case when
                 coalesce(fil.country_first_touch,'empty') = coalesce(fil.country_last_touch,'empty')
                 and coalesce(fil.channel_first_touch,'empty') = coalesce(fil.channel_last_touch,'empty')
                 and coalesce(fil.campaign_first_touch,'empty') = coalesce(fil.campaign_last_touch,'empty')
                 and coalesce(fil.ad_first_touch,'empty') = coalesce(fil.ad_last_touch,'empty')
+                and coalesce(fil.keyword_first_touch,'empty') = coalesce(fil.keyword_last_touch,'empty')
             then 0
             else 1
         end as to_split,
@@ -69,6 +72,7 @@ select
     fact_inbound_leads.channel_first_touch                  as channel,
     fact_inbound_leads.campaign_first_touch                 as campaign,
     fact_inbound_leads.ad_first_touch                       as ad,
+    fact_inbound_leads.keyword_first_touch                  as keyword,
     fact_inbound_leads.demo_form_submitted                  as demo_form_submitted,
     fact_inbound_leads.demo_booked                          as demo_booked,
     fact_inbound_leads.demo_completed                       as demo_completed,
@@ -97,6 +101,7 @@ select
     channel_first_touch                         as channel,
     campaign_first_touch                        as campaign,
     ad_first_touch                              as ad,
+    keyword_first_touch                         as keyword,
     demo_form_submitted * 0.5                   as demo_form_submitted,
     demo_booked * 0.5                           as demo_booked,
     demo_completed * 0.5                        as demo_completed,
@@ -125,6 +130,7 @@ select
     channel_last_touch,
     campaign_last_touch,
     ad_last_touch,
+    keyword_last_touch,
     demo_form_submitted * 0.5 as demo_form_submitted,
     demo_booked * 0.5 as demo_booked,
     demo_completed * 0.5 as demo_completed,
