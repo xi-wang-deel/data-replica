@@ -9,6 +9,8 @@ with fact_inbound_leads as(
     select
         fil.lead_email,
         fil.lead_name,
+        fil.industry,
+        fil.job_title,
         fil.lead_country_code,
         fil.no_of_contractors,
         fil.status,
@@ -55,6 +57,8 @@ with fact_inbound_leads as(
 select
     fact_inbound_leads.lead_email,
     fact_inbound_leads.lead_name,
+    fact_inbound_leads.industry,
+    fact_inbound_leads.job_title,
     fact_inbound_leads.lead_country_code,
     fact_inbound_leads.no_of_contractors,
     fact_inbound_leads.status,
@@ -84,6 +88,8 @@ union all
 select
     lead_email,
     lead_name,
+    industry,
+    job_title,
     lead_country_code,
     no_of_contractors,
     status,
@@ -113,6 +119,8 @@ union all
 select
     lead_email,
     lead_name,
+    industry,
+    job_title,
     lead_country_code,
     no_of_contractors,
     status,

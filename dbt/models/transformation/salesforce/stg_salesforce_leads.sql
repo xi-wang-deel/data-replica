@@ -8,6 +8,8 @@ select
     l.id as lead_id,
     l.EMAIL AS lead_email,
     l.NAME AS lead_name,
+    l.industry as industry,
+    l.title as job_title,
     coalesce(ifcc.map_to, 'Unknown') as lead_country_code, --l.COUNTRY as country, -- TO DISCUSS
     l.no_of_contractors_c as no_of_contractors, -- TO DISCUSS // AFAIK Kevin to clean
     l.status as status, -- TO DISCUSS // looks cleaned

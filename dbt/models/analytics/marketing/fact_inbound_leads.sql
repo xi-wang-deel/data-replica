@@ -10,6 +10,8 @@ with stg_salesforce_leads as(
         l.lead_id,
         l.lead_email,
         l.lead_name,
+        l.industry,
+        l.job_title,
         l.lead_country_code,
         l.no_of_contractors,
         l.status,
@@ -40,6 +42,8 @@ channels_before_submission AS (
 select
     sf.lead_email,
     sf.lead_name,
+    sf.industry,
+    sf.job_title,
     sf.lead_country_code,
     sf.no_of_contractors,
     sf.status,
