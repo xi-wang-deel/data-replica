@@ -1,0 +1,14 @@
+version: 2
+
+models:
+    - name: payment_rfis_snapshot
+      description: Snapshot of Payment RFIs from google sheet
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - rfi_id
+              - dbt_valid_from
+
+      columns:
+        - name: rfi_id
+          description: Google sheet ID
