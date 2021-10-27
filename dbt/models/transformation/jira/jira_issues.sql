@@ -4,6 +4,7 @@
     tags = ["jira"]
 )}}
 
+with issues as (
 select
     ji.id as issue_id,
     ji.created created_at,
@@ -44,3 +45,122 @@ select
         on u.id = ji.assignee
     left join {{source('jira','user')}} u2
         on u2.id = pr.lead_id
+
+),
+
+bug_discovery as (
+        select
+                ifh.issue_id,
+                fo.name
+        from
+            {{source('jira','issue_field_history')}} as ifh
+            left join {{source('jira','field_option')}} as fo
+                    on fo.id  = ifh.value
+        where lower(ifh.field_id) in ('customfield_10079') and ifh.is_active ilike '%true%'
+),
+
+epic as (
+        select  ji.id as issue_id,
+                ep.name as epic_name,
+                TRY_CAST(ifh.value as integer ) as epic_value
+        from {{source('jira','issue')}} as ji
+            left join {{source('jira','epic')}} as ep
+                on ep.key= ji.key
+            left join {{source('jira','issue_field_history')}} as ifh
+                on ifh.issue_id= ji.id
+        where lower(ifh.field_id) in ('customfield_10011', 'customfield_10014')
+              and ifh.is_active ilike '%true%' and ifh.value is not null
+),
+
+epic1 as(
+        select  id,
+                epic1.name,
+                count(*)
+        from {{source('jira','epic')}} as epic1
+            left join epic
+                on epic.epic_value = epic1.id
+        group by 1,2
+),
+
+  commits_pr as (
+        select ifh.issue_id,
+                case
+                    when value is not null and value not ilike'{}'
+                    then 1
+                    else 0
+                end as has_code_changes
+        from {{source('jira','issue_field_history')}} as ifh
+        where ifh.field_id ilike '%customfield_10000%' and value is not null and value not ilike'{}' and is_active = 'True'
+
+
+  ),
+
+team_handling as (
+        select  jcl.issue_id,
+                max(case when jcl.field_name = 'Team Handling' then jcl.field_option_name end) as team_handling
+        from {{ ref('jira_changelogs') }} as jcl
+        where  jcl.field_name = 'Team Handling' and jcl.field_option_name is not null and jcl.update_is_active = 'TRUE'
+        group by 1
+    ),
+
+ escalated as (
+        select  jcl.issue_id,
+                jcl.status_update,
+                count(*)
+        from {{ ref('jira_changelogs') }} as jcl
+        where (jcl.field_name = 'Status' and jcl.status_update = 'Escalated') --and jcl.update_is_active = 'TRUE'
+        group by 1,2
+
+ ),
+
+
+combine as (
+        select  ilsp.*,
+                bd.name as bug_discovered_on,
+                case
+                    when e.epic_name is null then e1.name
+                    else e.epic_name
+                end as epic_name,
+                com.has_code_changes,
+                th.team_handling,
+                es.status_update,
+                case
+                    when ilsp.project_name in ('Contracts') and ilsp.issue_type = 'Bug' then 'Contracts'
+                    when ilsp.project_name in ('Product-EOR' ,'PRODUCT-EOR', 'EOR-Employee App', 'EOR Service Desk') and ilsp.issue_type = 'Bug' then 'EOR'
+                    when ilsp.project_name in ('Admin Dashboard')  and ilsp.issue_type = 'Bug' then 'Admin'
+                    when ilsp.project_name in ('Product-Integrations')  and ilsp.issue_type = 'Bug' then 'Integrations'
+                    when ilsp.project_name in ('Payments') and ilsp.issue_type = 'Bug'  then 'Payments'
+                    when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Contract Team' and es.status_update = 'Escalated' then 'CS-DEV Contracts'
+                    when ilsp.project_name in ('CS-DEV') and th.team_handling = 'EOR Team'  and es.status_update = 'Escalated' then 'CS-DEV EOR'
+                    when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Admin Team'  and es.status_update = 'Escalated'  then 'CS-DEV Admin'
+                    when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Integrations Team' and es.status_update = 'Escalated' then 'CS-DEV Integrations'
+                    when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Payments Team'  and es.status_update = 'Escalated' then 'CS-DEV Payments'
+                end as product_bug_type,
+                case
+                    when ilsp.project_name in ('CS-DEV')
+                        and ilsp.issue_type in ('Bug')
+                        and com.has_code_changes = 1
+                  then 'CS Production Bug'
+                  else null
+                end as production_bug
+        from issues as ilsp
+                  left join bug_discovery as bd
+                            on ilsp.issue_id = bd.issue_id
+                  left join epic as e
+                            on ilsp.issue_id = e.issue_id
+                  left join epic1 as e1
+                            on ilsp.issue_id = e1.id
+                  left join commits_pr as com
+                            on ilsp.issue_id = com.issue_id
+                  left join team_handling as th
+                            on ilsp.issue_id = th.issue_id
+                  left join escalated as es
+                            on ilsp.issue_id = es.issue_id
+                  --left join "DEV_TRANSFORMATION"."DBT_JIRA"."JIRA_PRODUCT_BUGS" as pb
+                      --     on ilsp.issue_id = pb.issue_id
+         order by 1
+)
+
+
+select *
+from combine
