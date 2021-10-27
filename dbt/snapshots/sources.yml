@@ -5,6 +5,7 @@ sources:
     database: raw
     tables:
       - name: advances
+      - name: automationrules
       - name: contract
       - name: contractfiles
       - name: contractorfiles

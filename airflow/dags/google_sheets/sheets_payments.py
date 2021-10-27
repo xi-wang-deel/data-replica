@@ -19,7 +19,7 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='Google Sheets Payment',
+    dag_id='google_sheets_payments',
     default_args=default_args,
     schedule_interval='30 */6 * * *',
     tags=['sheets_payments', 'fivetran'],
