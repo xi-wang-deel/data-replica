@@ -136,6 +136,17 @@ reopened_status as (
         group by 1
 ),
 
+category_of_the_issue as (
+        select  ji.id as issue_id,
+                fo.name as issue_category
+        from {{source('jira','issue')}} as ji
+            left join {{source('jira','issue_field_history')}}  as ifh
+                        on ji.id = ifh.issue_id
+            left join {{source('jira','field_option')}} as fo
+                    on fo.id  = ifh.value
+        where lower(ifh.field_id) in ('customfield_10080') and ifh.is_active ilike '%true%'
+),
+
 
 combine as (
         select  ilsp.*,
@@ -145,6 +156,7 @@ combine as (
                     else e.epic_name
                 end as epic_name,
                 com.has_code_changes,
+                cat.issue_category,
                 th.team_handling,
                 sp.story_points,
                 es.status_update as was_escalated,
@@ -186,9 +198,14 @@ combine as (
                             on ilsp.issue_id = sp.issue_id
                   left join  reopened_status as rs
                             on ilsp.issue_id = rs.issue_id
+                  left join category_of_the_issue  as cat
+                        on ilsp.issue_id = cat.issue_id
          order by 1
 )
 
 
 select *
 from combine
+
+
+
