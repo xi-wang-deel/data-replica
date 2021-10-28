@@ -4,7 +4,7 @@
   })
 }}
 
-WITH base_sessions as (
+
 select
     s.session_id as heap_session_id,
     s.user_id as heap_user_id,
@@ -19,11 +19,31 @@ select
     s.library,
     s.platform,
     s.referrer,
-    s.utm_campaign,
-    s.utm_content,
-    s.utm_medium,
-    s.utm_source,
-    s.utm_term,
+    --s.utm_campaign,
+    case
+        when s.utm_campaign is not null then s.utm_campaign
+        when s.referrer ilike '%utm_campaign%' then split_part(split_part(s.referrer, 'utm_campaign=', 2), '&', 1)
+    end as utm_campaign,
+    --s.utm_content,
+    case
+        when s.utm_content is not null then s.utm_content
+        when s.referrer ilike '%utm_content%' then split_part(split_part(s.referrer, 'utm_content=', 2), '&', 1)
+    end as utm_content,
+    --s.utm_medium,
+    case
+        when s.utm_medium is not null then s.utm_medium
+        when s.referrer ilike '%utm_medium%' then split_part(split_part(s.referrer, 'utm_medium=', 2), '&', 1)
+    end as utm_medium,
+    --s.utm_source,
+    case
+        when s.utm_source is not null then s.utm_source
+        when s.referrer ilike '%utm_source%' then split_part(split_part(s.referrer, 'utm_source=', 2), '&', 1)
+    end as utm_source,
+    --s.utm_term,
+    case
+        when s.utm_term is not null then s.utm_term
+        when s.referrer ilike '%utm_term%' then split_part(split_part(s.referrer, 'utm_term=', 2), '&', 1)
+    end as utm_term,
     case
         when (utm_source like '%google%') and (utm_medium = 'cpc') then 'google_paid_ads'
         when (utm_source like '%twitter%' or utm_source = 'tw') and (utm_medium = 'social') then 'organic_twitter'
@@ -43,37 +63,33 @@ select
                 and utm_source not like '%linkedin%' and utm_source <> 'li'
                 and utm_source not like '%bing%')
                 and (utm_medium = 'cpc' or utm_medium = 'cpm' or utm_medium = 'email-newsletter') then 'other_paid_ads'
-        when (landing_page_query LIKE '%gclid%' OR referrer LIKE '%gclid%') then 'google_paid_ads'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%facebook%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%') then 'facebook_paid_ads'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%twitter%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%') then 'twitter_paid_ads'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%linkedin%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%') then 'linkedin_paid_ads'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%quora%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%' OR referrer LIKE '%utm_medium=article%') then 'quora_paid_ads'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%reddit%' and (referrer LIKE '%utm_medium=cpc%' OR referrer LIKE '%utm_medium=cpm%') then 'reddit_paid_ads'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%trustpilot%' and referrer LIKE '%utm_medium=company_profile%' then 'trustpilot'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%capterra%' and referrer LIKE '%utm_medium=company_profile%' then 'capterra'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%g2%' and referrer LIKE '%utm_medium=company_profile%' then 'g2'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%geekonomy%' and referrer LIKE '%utm_medium=podcast%' then 'geekonomy'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%utm_source=sendgrid.com&utm_medium=email%' then 'email'
-        when referrer LIKE '%letsdeel%' AND referrer LIKE '%utm_source=bing&utm_medium=cpc%' then 'bing_paid_ads'
+        when (landing_page_query like '%gclid%' or referrer like '%gclid%') then 'google_paid_ads'
+        when referrer like '%letsdeel%' AND referrer like '%facebook%' and (referrer like '%utm_medium=cpc%' OR referrer like '%utm_medium=cpm%') then 'facebook_paid_ads'
+        when referrer like '%letsdeel%' AND referrer like '%twitter%' and (referrer like '%utm_medium=cpc%' OR referrer like '%utm_medium=cpm%') then 'twitter_paid_ads'
+        when referrer like '%letsdeel%' AND referrer like '%linkedin%' and (referrer like '%utm_medium=cpc%' OR referrer like '%utm_medium=cpm%') then 'linkedin_paid_ads'
+        when referrer like '%letsdeel%' AND referrer like '%quora%' and (referrer like '%utm_medium=cpc%' OR referrer like '%utm_medium=cpm%' OR referrer like '%utm_medium=article%') then 'quora_paid_ads'
+        when referrer like '%letsdeel%' AND referrer like '%reddit%' and (referrer like '%utm_medium=cpc%' OR referrer like '%utm_medium=cpm%') then 'reddit_paid_ads'
+        when referrer like '%letsdeel%' AND referrer like '%trustpilot%' and referrer like '%utm_medium=company_profile%' then 'trustpilot'
+        when referrer like '%letsdeel%' AND referrer like '%capterra%' and referrer like '%utm_medium=company_profile%' then 'capterra'
+        when referrer like '%letsdeel%' AND referrer like '%g2%' and referrer like '%utm_medium=company_profile%' then 'g2'
+        when referrer like '%letsdeel%' AND referrer like '%geekonomy%' and referrer like '%utm_medium=podcast%' then 'geekonomy'
+        when referrer like '%letsdeel%' AND referrer like '%utm_source=sendgrid.com&utm_medium=email%' then 'sendgrid_email'
+        when referrer like '%letsdeel%' AND referrer like '%utm_source=bing&utm_medium=cpc%' then 'bing_paid_ads'
         when landing_page like '%letsdeel.com/partner%' then 'partnerships'
         when landing_page_query like '%?source=%' then 'affiliates'
-        when referrer like 'sendgrid.com' then 'sendgrid_email'
+        when referrer like 'sendgrid.com' or utm_source = 'sendgrid.com' then 'sendgrid_email'
         when (utm_source like '%google%'
             or utm_source like '%facebook%' or utm_source = 'fb' or referrer like '%facebook%'
             or utm_source like '%instagram%' or utm_source = 'ig' or referrer like '%instagram%'
             or utm_source like '%twitter%' or utm_source = 'tw'  or referrer like '%t.co%'
             or utm_source like '%linkedin%' or utm_source = 'li' or referrer like '%linkedin%'
-            or utm_source  like '%bing%') and (utm_medium is null) then 'organic_social'
+            or utm_source  like '%bing%') and (utm_medium is null or utm_medium = 'social') then 'organic_social'
         when (utm_source = 'deel_blog' and utm_medium = 'banner') then 'blog_banners'
         when (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%' or utm_source like '%google%') and (landing_page like '%tutorials%' or landing_page like '%blog%' or landing_page ilike '%deel-resources%') then 'organic_content'
         when (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%' or utm_source like '%google%') and (landing_page not like '%tutorials%' and landing_page not like '%blog%' or landing_page not ilike '%deel-resources%') then 'organic_core'
-        WHEN (referrer IS NULL AND landing_page_query IS NULL) OR (referrer ILIKE '%letsdeel%' AND landing_page_query IS NULL) THEN 'other'
+        when (referrer is null and landing_page_query is null) or (referrer Ilike '%letsdeel%' and referrer not ilike '%?%' and landing_page_query is null) then 'other'
         else 'long_tail'
     end as channel
 from {{source('heap','sessions')}} s
 where landing_page like '%letsdeel%' --only care about main page
-and split_part(landing_page, '.', 1) not in ('demo', 'app', 'microverse') --excluding test and misc visits
-)
-
-SELECT *
-FROM base_sessions
+    and split_part(landing_page, '.', 1) not in ('demo', 'app', 'microverse') --excluding test and misc visits
