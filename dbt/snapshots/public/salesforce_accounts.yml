@@ -1,16 +1,21 @@
 version: 2
 
 models:
-    - name: salesforce_accounts_snapshot
-      description: Salesforce snapshot
-      tests:
-        - dbt_utils.unique_combination_of_columns:
-            combination_of_columns:
-              - salesforce_accounts_id
-              - dbt_valid_from
+  - name: salesforce_accounts_snapshot
+    description: Salesforce snapshot
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - organization_id
+            - dbt_valid_from
 
-      columns:
-        - name: salesforce_accounts_id
-          description: Technical ID
-          tests:
-            - not_null
+    columns:
+      - name: salesforce_accounts_id
+        description: Technical ID
+        tests:
+          - not_null
+          
+      - name: organization_id
+        description: Org ID -  Used as the PK
+        tests:
+          - not_null

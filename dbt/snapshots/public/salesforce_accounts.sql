@@ -3,9 +3,9 @@
 {{ config(
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
-    unique_key = 'salesforce_accounts_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    unique_key = 'organization_id',
+    strategy = 'timestamp',
+    updated_at = '_fivetran_synced',
   )
 }}
 
