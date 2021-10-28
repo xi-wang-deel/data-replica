@@ -146,6 +146,7 @@ combine as (
                 end as epic_name,
                 com.has_code_changes,
                 th.team_handling,
+                sp.story_points,
                 es.status_update as was_escalated,
                 rs.times_reopened,
                 datediff('hours',ilsp.created_at,ilsp.resolved_at) as hours_to_resolution,
