@@ -1,0 +1,67 @@
+{{config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "postgres_rds",
+    tags = ["transform"]
+)}}
+
+select 
+    invoice_id,
+    contract_id,
+    contractor_profile_id,
+    profile_id as client_profile_id,
+    
+    transaction_id,
+    contractor_tx_id,
+    team_id,
+    eor_team_id,
+    payment_method_id,
+    
+    reactivated_invoice_id,
+    payments_transaction_id,
+    automation_rule_id,
+    invoice_oid,
+
+    type,
+    status,
+    amount,
+    actual_amount_paid,
+    currency,
+    payment_currency,
+    exchange_fee,
+    fee,
+    deel_fee,
+    payment_method_fees,
+    payment_method,
+    external_transaction_id,
+    approval_required_reason,
+    
+    issued_at,
+    paid_at,
+    beneficiary_details,
+    money_received_at,
+    period_end,
+    period_start,
+    
+    is_auto,
+    is_early_paid,
+    is_paid_to_contractor,
+    adjustment,
+    filename,
+    ref,
+    
+    charge_back,
+    terminate_contract_after_payment,
+    preserve,
+    description,
+    cancellation_reason,
+    cancelled_at,
+    
+    currency_rates,
+    payment_fees,
+    exchange_fees,
+    created_at,
+    updated_at
+from 
+    {{ active_snapshot('invoices_snapshot') }}
+

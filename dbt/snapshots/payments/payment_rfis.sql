@@ -1,7 +1,7 @@
 {% snapshot payment_rfis_snapshot %}
 
 {{ config(
-    tags = ['google_sheets_snapshot', 'snapshot'],
+    tags = ['google_sheets_snapshot', 'sheets_payments'],
     target_schema = 'deel_payment',
     unique_key = 'rfi_id',
     strategy = 'check',
