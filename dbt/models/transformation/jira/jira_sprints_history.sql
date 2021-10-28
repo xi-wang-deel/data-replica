@@ -91,7 +91,7 @@ issue_last_status_in_sprint as(
 
 
     ),
-
+/*
 story_points as (
         select  ji.id as issue_id,
                 round(coalesce(ifh.value,1),2) as story_points
@@ -100,23 +100,26 @@ story_points as (
                         on ji.id = ifh.issue_id
         where lower(ifh.field_id) in ('customfield_10026') and ifh.is_active ilike '%true%'
 ),
-
+*/
 
 combine as (
-        select  ilsp.*,
-                sp.story_points
+        select  ilsp.*
+                --sp.story_points
                 --case when ilsp.issue_sprint_status in ('Closed') then -(sp.story_points)
                 --    else sp.story_points
                 --end as story_points
         from issue_last_status_in_sprint as ilsp
-            left join  story_points as sp
-                    on ilsp.issue_id =  sp.issue_id
+            --left join  story_points as sp
+                   -- on ilsp.issue_id =  sp.issue_id
 
     )
 
 select *
 from combine c
-where c.sprint_start_date is not null and (issue_sprint_status_open is not null or issue_sprint_status_closed is not null or issue_sprint_status_created is not null)
+where c.sprint_start_date is not null
+    and (issue_sprint_status_open is not null
+    or issue_sprint_status_closed is not null
+    or issue_sprint_status_created is not null)
 order by 1 desc, 2 desc
 
 

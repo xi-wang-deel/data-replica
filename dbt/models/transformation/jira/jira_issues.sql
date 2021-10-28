@@ -116,6 +116,26 @@ team_handling as (
 
  ),
 
+story_points as (
+        select  ji.id as issue_id,
+                round(coalesce(ifh.value,1),2) as story_points
+        from {{source('jira','issue')}} as ji
+            left join {{source('jira','issue_field_history')}}  as ifh
+                        on ji.id = ifh.issue_id
+        where lower(ifh.field_id) in ('customfield_10026') and ifh.is_active ilike '%true%'
+),
+
+
+reopened_status as (
+        select  ji.id as issue_id,
+                count(*) as times_reopened
+        from {{source('jira','issue')}} as ji
+            left join {{ ref('jira_changelogs') }} as jcl
+                    on jcl.issue_id = ji.id
+        where (jcl.field_name = 'Status' and jcl.status_update ilike 'reopened')
+        group by 1
+),
+
 
 combine as (
         select  ilsp.*,
@@ -126,7 +146,9 @@ combine as (
                 end as epic_name,
                 com.has_code_changes,
                 th.team_handling,
-                es.status_update,
+                es.status_update as was_escalated,
+                rs.times_reopened,
+                datediff('hours',ilsp.created_at,ilsp.resolved_at) as hours_to_resolution,
                 case
                     when ilsp.project_name in ('Contracts') and ilsp.issue_type = 'Bug' then 'Contracts'
                     when ilsp.project_name in ('Product-EOR' ,'PRODUCT-EOR', 'EOR-Employee App', 'EOR Service Desk') and ilsp.issue_type = 'Bug' then 'EOR'
@@ -159,8 +181,10 @@ combine as (
                             on ilsp.issue_id = th.issue_id
                   left join escalated as es
                             on ilsp.issue_id = es.issue_id
-                  --left join "DEV_TRANSFORMATION"."DBT_JIRA"."JIRA_PRODUCT_BUGS" as pb
-                      --     on ilsp.issue_id = pb.issue_id
+                  left join  story_points as sp
+                            on ilsp.issue_id = sp.issue_id
+                  left join  reopened_status as rs
+                            on ilsp.issue_id = rs.issue_id
          order by 1
 )
 

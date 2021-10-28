@@ -7,17 +7,12 @@
 select
     ji.id as issue_id,
     ji.created created_at,
-    coalesce(spr.name, 'No Sprint') as sprint_name,
     fi.name as field_name,
     st.name as status_update,
     ifh.time as field_updated_at,
     ifh.is_active as update_is_active,
     ifh.value as field_value_updated, --to be erased post test
-    fo.name as field_option_name,
-    case
-        when lower(ifh.field_id) in ('customfield_10026') then ifh.value
-        else 0
-    end as story_points_value
+    fo.name as field_option_name
     from {{source('jira','issue')}} ji
     left join {{source('jira','issue_field_history')}} ifh
         on ji.id = ifh.issue_id

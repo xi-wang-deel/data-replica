@@ -12,8 +12,7 @@
            jsp.sprint_end_date,
            jsp.sprint_new_name as sprint_name,
            jsp.board_name,
-           jsp.is_last_sprint,
-           jsp.story_points
+           jsp.is_last_sprint
     from {{ ref('jira_sprints_history') }} as jsp
 
 
