@@ -12,7 +12,10 @@
            jsp.sprint_end_date,
            jsp.sprint_new_name as sprint_name,
            jsp.board_name,
-           jsp.is_last_sprint
+           jsp.is_last_sprint,
+           jsp.issue_sprint_status_closed,
+           jsp.issue_sprint_status_open,
+           jsp.issue_sprint_status_created
     from {{ ref('jira_sprints_history') }} as jsp
 
 
