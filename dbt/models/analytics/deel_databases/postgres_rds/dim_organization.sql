@@ -64,34 +64,90 @@ first_date_for_organization as (
             on ii.organization_id = pt.organization_id
     group by 1
     order by 1 desc
+),
+
+legal_entities_active_contracts as (
+    select
+        t.debuglegalentityid as legal_entity_id,
+        count(distinct cs.contract_id) as active_contracts
+    from {{active_snapshot('contract_snapshot')}} as cs
+        join {{ source('postgres_rds_public', 'teams') }} as t
+        on cs.team_id = t.id
+    where
+        team_id is not null
+        and greatest(cs.client_signed_at, cs.contractor_signed_at) <= current_date
+        and t.debuglegalentityid is not null
+        and (cs.client_signed_at is not null and cs.contractor_signed_at is not null) -- contract started
+        and cs.contract_id > 0
+        and (
+            (cs.status in
+             ('in_progress', 'processing_payment', 'waiting_for_client_payment') -- finished or still 'in_progress'
+                and cs.completed_at is null)
+            or (cs.status in ('completed', 'cancelled', 'user_cancelled')
+            and cs.completed_at >= current_date)
+        )
+    group by 1
+    order by 2 desc
+),
+
+organization_country_from_legal_entity as (
+select
+    organization_id,
+    country_code
+from
+    (
+    select
+        le.organization_id,
+        country_code,
+        count(*) cnt,
+        sum(
+        leac.active_contracts) active_contracts
+    from {{ref('dim_legal_entity')}} as le
+        left join legal_entities_active_contracts leac
+            on le.legal_entity_id = leac.legal_entity_id
+    group by 1, 2
+    qualify rank() over (partition by le.organization_id order by cnt desc) = 1)
+qualify row_number() over (partition by organization_id order by active_contracts desc) = 1
 )
+--------
 
 select distinct
-       po.organization_id,
-       coalesce(fdfo.first_org_date, po.created_at) as created_date,
-       ssa.account_id,
-       po.name,
-       po.extracted_legal_company_name as legal_company_name,
-       po.extracted_domain as domain,
-       po.type,
-       ssa.account_name,
-       ssa.billing_country_code,
-       ssa.source,
-       ssa.company_size_segment,
-       ssa.industry as industry,
-       ssa.owner_id,
-       ssu_ao.user_name account_owner,
-       ssa.csm_id,
-       ssu_csm.user_name csm,
-       ssa.cs_customer_tier,
-       first_value(fil.channel_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) marketing_channel,
-       first_value(fil.campaign_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) marketing_campaign,
-       first_value(fil.ad_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) marketing_ad
+    po.organization_id,
+    coalesce(fdfo.first_org_date, po.created_at) as created_date,
+    ssa.account_id,
+    po.name,
+    po.extracted_legal_company_name as legal_company_name,
+    po.extracted_domain as domain,
+    po.type,
+    ssa.account_name,
+    ssa.billing_country_code,
+    coalesce(ocfle.country_code,'Unknown') as legal_entity_coutry_code,
+    ssa.source,
+    ssa.company_size_segment,
+    ssa.industry as industry,
+    ssa.owner_id,
+    ssu_ao.user_name account_owner,
+    ssa.csm_id,
+    ssu_csm.user_name csm,
+    ssa.cs_customer_tier,
+    first_value(fil.channel_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) marketing_channel,
+    first_value(fil.campaign_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) marketing_campaign,
+    first_value(fil.ad_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) marketing_ad
 from {{active_snapshot('organizations_snapshot')}} po
-left join {{ active_snapshot('salesforce_accounts_snapshot') }} psa on psa.organization_id = po.organization_id
-left join {{ref('stg_salesforce_accounts')}} ssa on ssa.account_id = psa.sf_account_id
-left join {{ref('stg_salesforce_users')}} ssu_ao on ssu_ao.user_id = ssa.owner_id
-left join {{ref('stg_salesforce_users')}} ssu_csm on ssu_csm.user_id = ssa.csm_id
-left join {{ref('stg_salesforce_opportunities')}} sso on sso.account_id = ssa.account_id
-left join {{ref('fact_inbound_leads')}} fil on fil.opportunity_id = sso.opportunity_id
-left join first_date_for_organization fdfo on fdfo.organization_id = po.organization_id and first_org_date is not null
+    left join {{ active_snapshot('salesforce_accounts_snapshot') }} psa
+        on psa.organization_id = po.organization_id
+    left join {{ref('stg_salesforce_accounts')}} ssa
+        on ssa.account_id = psa.sf_account_id
+    left join {{ref('stg_salesforce_users')}} ssu_ao
+        on ssu_ao.user_id = ssa.owner_id
+    left join {{ref('stg_salesforce_users')}} ssu_csm
+        on ssu_csm.user_id = ssa.csm_id
+    left join {{ref('stg_salesforce_opportunities')}} sso
+        on sso.account_id = ssa.account_id
+    left join {{ref('fact_inbound_leads')}} fil
+        on fil.opportunity_id = sso.opportunity_id
+    left join first_date_for_organization fdfo
+        on fdfo.organization_id = po.organization_id
+        and first_org_date is not null
+    left join organization_country_from_legal_entity ocfle
+        on po.organization_id = ocfle.organization_id
