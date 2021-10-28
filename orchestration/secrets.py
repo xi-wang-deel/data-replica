@@ -7,7 +7,7 @@ SNOWFLAKE_ACCOUNT = os.environ['SNOWFLAKE_ACCOUNT']
 SNOWFLAKE_DRONE_USER = os.environ['SNOWFLAKE_DRONE_USER']
 SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH = os.environ['PRIVATE_KEY_PATH']
 SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE = os.environ['SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE']
-PROD_DBS = ['transformation', 'analytics']
+PROD_DBS = ['transformation', 'analytics', 'outbound_integrations']
 
 #GitHub
 GITHUB_AUTH_TOKEN = os.environ['GITHUB_AUTH_TOKEN']

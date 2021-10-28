@@ -22,6 +22,10 @@ models:
           description: If a contract is eligible for becoming premium ( i.e US or Canada)
         - name: assessment
           description: Approved or rejected based on the 10 questions in the product
+        - name: questionnaire_status
+          description: If approved or rejected for Deel Premium based on the answers given
+        - name: answers
+          description: Answers to all questions
         - name: plan
           description: Contract plan (when not null, premium)
         - name: plan_notice_period
