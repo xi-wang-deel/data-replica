@@ -65,4 +65,5 @@ select
     updated_at
 from 
     {{ active_snapshot('invoices_snapshot') }}
-
+where
+    root_invoice_id is not null
