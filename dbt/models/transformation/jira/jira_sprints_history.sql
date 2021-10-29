@@ -114,7 +114,7 @@ combine as (
 
     )
 
-select *
+select {{ dbt_utils.surrogate_key(['c.issue_id', 'c.sprint_id', 'c.sprint_new_name']) }} as sprint_history_pk_id, *
 from combine c
 where c.sprint_start_date is not null
     and (issue_sprint_status_open is not null

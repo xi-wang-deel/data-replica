@@ -6,7 +6,9 @@
 )}}
 
 
-    select jsp.issue_id,
+    select distinct
+           jsp.sprint_history_pk_id,
+           jsp.issue_id,
            jsp.sprint_id,
            jsp.sprint_start_date,
            jsp.sprint_end_date,
