@@ -25,4 +25,3 @@ from
     {{ ref('team_kpis_snapshot') }}
 where
     is_active = true
-    and dbt_valid_to is not null

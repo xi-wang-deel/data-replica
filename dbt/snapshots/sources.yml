@@ -36,6 +36,7 @@ sources:
       - name: payrolls
       - name: payslips
       - name: profile
+      - name: proofofaddressverifications
       - name: repayments
       - name: salesforceaccounts
       - name: teams
@@ -45,6 +46,7 @@ sources:
       - name: withdrawal
       - name: withdraw_method
       - name: seniority
+      - name: screenings
 
   - name: postgres_rds_payments
     database: raw
