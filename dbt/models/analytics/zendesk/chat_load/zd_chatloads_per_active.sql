@@ -1,0 +1,65 @@
+{{config(
+    materialized = "view",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "zendesk_support",
+    tags = ["zendesk_support"]
+)}}
+
+with chat_load as (
+    select
+        cast(date_trunc('month', tic.updated_at) as date) as month,
+        tic.tag_name as tag_name,
+        tic.team_name as team_name,
+        count(*) as counts
+    from 
+        {{ref('zd_tickets')}} as tic
+    where 
+        lower(tic.tag_name) NOT IN ('migrated_from_intercom','payments__deel_card__general_information','e-mail_documentations_to_eor_accountants_')
+        and tic.via_channel = 'api'
+    group by 1,2,3
+),
+
+active_contracts as (
+    select
+        date_trunc('month', day) as month,
+        sum(count_total_contracts_active) as total
+    from {{ref('client_activity')}}
+    where is_month_last_day_or_now = 1
+    group by 1
+    order by 1 desc
+),
+
+active_clients as (
+    select
+        date_trunc('month',day) as month,
+        count(distinct client_id) as counts
+    from {{ref('client_activity')}}
+    where count_total_invoices_paid_at > 0
+    group by 1
+),
+
+active_contractors as (
+    select
+        date_trunc('month', day) as month,
+        count(distinct contractor_id) as counts
+    from {{ref('contractor_activity')}}
+    where count_total_invoices_paid_at > 0
+    group by 1
+)
+
+select
+    b.month,
+    b.team_name,
+    b.tag_name,
+    b.counts,
+    a.total as total_contracts,
+    c.counts as clients,
+    d.counts as contractors
+from
+     active_contracts a
+     left join chat_load b
+        on a.month = b.month
+     left join active_clients c
+        on a.month = c.month
+     left join active_contractors d
+        on a.month = d.month

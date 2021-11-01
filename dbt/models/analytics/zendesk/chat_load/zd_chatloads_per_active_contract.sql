@@ -62,3 +62,4 @@ select
 a.month,a.team_name, a.counts::float / b.total as chat_load_over_active_contracts
 from chat_load a
 left join active_contracts_month b on a.month = b.month
+
