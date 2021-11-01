@@ -9,21 +9,27 @@ with main_data as (
     select
            date_trunc('month', revenue_date) mth,
            organization_id,
-           --revenue_stream_id, -- TODO to be added later
+           case
+               when dr.revenue_category in ('Contractor fees', 'EOR', 'Deel shield') then dr.revenue_category
+               else 'Other'
+           end product_type,
            sum(revenue_in_usd) revenue_in_usd
-    from {{ref('fact_revenues')}}
+    from {{ref('fact_revenues')}} fr
+        join {{ref('dim_revenue_stream')}} dr
+            on dr.revenue_stream_id = fr.revenue_stream_id
     where
         revenue_in_usd > 0
         --and to_char(revenue_date, 'YYYY-MM') in ('2019-04', '2019-05', '2019-06', '2019-07')
         --and organization_id in (8828, 10570, 4140, 6031, 11294, 12443)
-    group by 1, 2
-    order by 1, 2
+    group by 1, 2, 3
+    order by 1, 2, 3
 ),
 
 with_prev_activity as (
     select
         prev.mth + interval '1 month' analysed_month,
         prev.organization_id,
+        prev.product_type,
         prev.revenue_in_usd prev_revenue,
         curr.revenue_in_usd current_revenue,
         case
@@ -37,12 +43,14 @@ with_prev_activity as (
         left join main_data curr
             on curr.mth = prev.mth + interval '1 month'
             and curr.organization_id = prev.organization_id
+            and curr.product_type = prev.product_type
 
     union all
 
     select
         prev.mth + interval '2 month' analysed_month,
         prev.organization_id,
+        prev.product_type,
         prev.revenue_in_usd prev_revenue,
         curr.revenue_in_usd current_revenue,
         case
@@ -53,39 +61,44 @@ with_prev_activity as (
         left join main_data curr
             on curr.mth = prev.mth + interval '2 month'
             and curr.organization_id = prev.organization_id
+            and curr.product_type = prev.product_type
     where
         curr.organization_id is null
-    order by 1, 2, 3
+    order by 1, 2, 3, 4
 ),
 
 new_orgs as (
     select
         curr.mth,
         curr.organization_id,
+        curr.product_type,
         sum(curr.revenue_in_usd) revenue_in_usd
     from main_data curr
         left join main_data prev
             on prev.mth = curr.mth - interval '1 month'
             and prev.organization_id = curr.organization_id
+            and prev.product_type = curr.product_type
     where
         prev.organization_id is null
-    group by 1,2
+    group by 1, 2, 3
 ),
 
 final_q as (
     select
         analysed_month,
         organization_id,
+        product_type,
         prev_revenue,
         current_revenue,
         activity_type,
         revenue_diff
     from with_prev_activity
-    qualify row_number() over(partition by analysed_month, organization_id order by activity_type) = 1 -- if one org is duplicated it means it has churn 1 + 2 months, we should keep only 2mths
+    qualify row_number() over(partition by analysed_month, organization_id, product_type order by activity_type) = 1 -- if one org is duplicated it means it has churn 1 + 2 months, we should keep only 2mths
     union all
     select
         mth,
         organization_id,
+        product_type,
         null,
         revenue_in_usd,
         'New',
@@ -96,6 +109,7 @@ final_q as (
 select
     analysed_month,
     organization_id,
+    product_type,
     activity_type,
 
     -- 1 month churn & retention
@@ -125,8 +139,8 @@ select
 from final_q
 where
       analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month')
-group by 1,2,3
-order by 1,2
+group by 1, 2, 3, 4
+order by 1, 2, 3
 
 /*
 TEST RESULTS:

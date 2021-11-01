@@ -124,6 +124,7 @@ select distinct
     coalesce(ocfle.country_code,'Unknown') as legal_entity_coutry_code,
     ssa.source,
     ssa.company_size_segment,
+    ssa.company_segment,
     ssa.industry as industry,
     ssa.owner_id,
     ssu_ao.user_name account_owner,

@@ -33,6 +33,23 @@ select distinct
             when CAST(a.company_size_c as INT) > 2000 then '5. Ent: 2000+'
             else 'N/A'
     end as company_size_segment,
+    case
+            when a.company_size_c in ('Writing & Editing','Computer Games','Entertainment','Financial Services','Internet','Computer Software','Techmo') then ''
+            when a.company_size_c = '0-1' then 'SMB'
+            when a.company_size_c in ('1-10','2-10') then 'SMB'
+            when a.company_size_c = '11-50' then 'SMB'
+            when a.company_size_c = '51-200' then 'SMB'
+            when a.company_size_c = '201-500' then 'MM'
+            when a.company_size_c = '501-1000' then 'MM'
+            when a.company_size_c = '1001-5000' then 'MM'
+            when a.company_size_c in ('5001-10000','5001-10,000','10,001+','1K+','10000+','31K+','10001+') then 'MM'
+            when CAST(a.company_size_c as INT) >= 0 and CAST(a.company_size_c as INT) <=50 then 'SMB'
+            when CAST(a.company_size_c as INT) >= 51 and CAST(a.company_size_c as INT) <= 200 then 'SMB'
+            when CAST(a.company_size_c as INT) >= 201 and CAST(a.company_size_c as INT) <= 500 then 'SMB'
+            when CAST(a.company_size_c as INT) >= 501 and CAST(a.company_size_c as INT) <= 2000 then 'MM'
+            when CAST(a.company_size_c as INT) > 2000 then 'ENT'
+            else 'N/A'
+    end as company_segment,
     coalesce(ifcc.map_to, 'Unknown') as billing_country_code,
     a.industry as industry, -- TO DISCUSS
     a.specialties_c as specialities -- TO DISCUSS

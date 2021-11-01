@@ -36,6 +36,26 @@ last_profile_activity as (
     where
         revenue_date < to_char(current_timestamp(), 'YYYY-MM-01')
         and profile_id is not null
+),
+
+fake_accounts_definition as ( -- fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
+    select
+        profile_id,
+        count(distinct to_char(revenue_date, 'YYYY-MM')) unique_revenue_months,
+        sum(revenue_in_usd)
+    from base
+        left join {{ ref('dim_client') }} cl
+            on cl.client_id = base.profile_id
+            and cl.domain in ('gmail', 'hotmail', 'me', 'yahoo', 'qq', 'outlook', 'live')
+        left join {{ ref('dim_contractor') }} cn
+            on cn.contractor_id = base.profile_id
+            and cn.domain in ('gmail', 'hotmail', 'me', 'yahoo', 'qq', 'outlook', 'live')
+    where
+        (cl.client_id is not null or cn.contractor_id is not null)
+    group by 1
+    having
+        sum(revenue_in_usd) < 10
+        and count(distinct to_char(revenue_date, 'YYYY-MM')) = 1
 )
 
 select
@@ -44,6 +64,10 @@ select
     b.invoice_id,
     b.revenue_stream_id,
     b.profile_id,
+    case
+        when fad.profile_id is not null then 1
+        else 0
+    end is_fake_account,
     b.team_id,
     b.organization_id,
     b.is_new_company,
@@ -65,3 +89,5 @@ from
         on pa.profile_id = b.profile_id
         and pa.revenue_stream_id = b.revenue_stream_id
         and pa.revenue_date = to_char(b.revenue_date - interval '1 month', 'YYYY-MM')
+    left join fake_accounts_definition fad
+        on fad.profile_id = b.profile_id
