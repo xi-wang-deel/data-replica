@@ -18,6 +18,7 @@ select
     proy.name as project_category,
     u.name as assignee_name,
     u2.name as lead_name,
+    gr.group_name as user_group_dev,
     coalesce(prio.name, 'No priority') as priority,
     sc.name as status_category,
     case
@@ -48,6 +49,9 @@ select
         on u.id = ji.assignee
     left join {{source('jira','user')}} u2
         on u2.id = pr.lead_id
+    left join {{source('jira','user_group')}} gr
+        on gr.user_id = u.id
+        and lower(gr.group_name) = 'dev'
 
 ),
 
@@ -71,8 +75,9 @@ epic as (
                 on ep.key= ji.key
             left join {{source('jira','issue_field_history')}} as ifh
                 on ifh.issue_id= ji.id
-        where lower(ifh.field_id) in ('customfield_10011', 'customfield_10014')
-              and ifh.is_active ilike '%true%' and ifh.value is not null
+                and lower(ifh.field_id) in ('customfield_10011', 'customfield_10014')
+                and ifh.is_active ilike '%true%' and ifh.value is not null
+
 ),
 
 epic1 as(
@@ -83,6 +88,22 @@ epic1 as(
             left join epic
                 on epic.epic_value = epic1.id
         group by 1,2
+),
+
+epic_parent as(
+        select  ji2.id as issue_id,
+                ji.id as epic_issue_id,
+                ji2.key,
+                ji.summary  as epic_parent_id_summary,
+                ji2.summary as summary2
+        from {{source('jira','issue')}} as ji
+             left join {{source('jira','issue_type')}} as it
+                on it.id = ji.id
+                and it.name = 'Epic'
+             left join {{source('jira','issue')}} as ji2
+                on ji2.parent_id = ji.id
+                and ji2.parent_id is not null
+        where summary2 is not null
 ),
 
   commits_pr as (
@@ -152,9 +173,17 @@ combine as (
         select  ilsp.*,
                 bd.name as bug_discovered_on,
                 case
-                    when e.epic_name is null then e1.name
+                    when ilsp.issue_type = 'Epic'
+                    and e.epic_name is null
+                        then ilsp.issue_summary
+                    when e.epic_name is null
+                    and e1.name is null
+                        then epic_parent.epic_parent_id_summary
+                    when e.epic_name is null
+                        then e1.name
                     else e.epic_name
                 end as epic_name,
+                epic_parent.epic_issue_id,
                 com.has_code_changes,
                 cat.issue_category,
                 th.team_handling,
@@ -188,6 +217,8 @@ combine as (
                             on ilsp.issue_id = e.issue_id
                   left join epic1 as e1
                             on ilsp.issue_id = e1.id
+                  left join epic_parent as epic_parent
+                            on ilsp.issue_id = epic_parent.issue_id
                   left join commits_pr as com
                             on ilsp.issue_id = com.issue_id
                   left join team_handling as th
