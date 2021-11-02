@@ -91,23 +91,25 @@ legal_entities_active_contracts as (
 ),
 
 organization_country_from_legal_entity as (
-select
+ select
     organization_id,
     country_code
-from
-    (
-    select
-        le.organization_id,
-        country_code,
-        count(*) cnt,
-        sum(
-        leac.active_contracts) active_contracts
-    from {{ref('dim_legal_entity')}} as le
-        left join legal_entities_active_contracts leac
-            on le.legal_entity_id = leac.legal_entity_id
-    group by 1, 2
-    qualify rank() over (partition by le.organization_id order by cnt desc) = 1)
-qualify row_number() over (partition by organization_id order by active_contracts desc) = 1
+from (
+    select *
+    from
+        (
+        select
+            le.organization_id,
+            country_code,
+            count(*) cnt,
+            ifnull(sum(leac.active_contracts),0) active_contracts
+        from {{ref('dim_legal_entity')}} as le
+            left join legal_entities_active_contracts leac
+                on le.legal_entity_id = leac.legal_entity_id
+        where country_code is not null
+        group by 1, 2)
+    qualify rank() over (partition by organization_id order by active_contracts desc) = 1)
+qualify row_number() over (partition by organization_id order by cnt desc) = 1
 )
 --------
 
