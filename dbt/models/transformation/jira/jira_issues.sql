@@ -81,13 +81,14 @@ epic as (
 ),
 
 epic1 as(
-        select  id,
-                epic1.name,
+        select  epic.issue_id,  ----
+                epic1.id as epic_issue_id, ---
+                 epic1.name,
                 count(*)
         from {{source('jira','epic')}} as epic1
             left join epic
                 on epic.epic_value = epic1.id
-        group by 1,2
+        group by 1,2,3
 ),
 
 epic_parent as(
@@ -183,7 +184,11 @@ combine as (
                         then e1.name
                     else e.epic_name
                 end as epic_name,
-                epic_parent.epic_issue_id,
+                case
+                    when e.epic_value is null
+                        then epic_parent.epic_issue_id
+                        else e.epic_value
+                end as epic_issue_id,
                 com.has_code_changes,
                 cat.issue_category,
                 th.team_handling,
@@ -216,7 +221,7 @@ combine as (
                   left join epic as e
                             on ilsp.issue_id = e.issue_id
                   left join epic1 as e1
-                            on ilsp.issue_id = e1.id
+                            on ilsp.issue_id = e1.issue_id
                   left join epic_parent as epic_parent
                             on ilsp.issue_id = epic_parent.issue_id
                   left join commits_pr as com
