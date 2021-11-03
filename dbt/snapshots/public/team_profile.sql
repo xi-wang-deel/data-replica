@@ -3,7 +3,7 @@
 {{ config(
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
-    unique_key = 'profile_id || team_id',
+    unique_key = "profile_id || ' - ' || team_id",
     strategy = 'timestamp',
     updated_at = '_fivetran_synced',
   )
@@ -18,6 +18,6 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_public', 'teamprofiles') }}
+    {{ source('deel_public', 'teamprofiles') }}
 
 {% endsnapshot %}

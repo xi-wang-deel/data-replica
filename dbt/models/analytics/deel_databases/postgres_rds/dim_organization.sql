@@ -71,7 +71,7 @@ legal_entities_active_contracts as (
         t.debuglegalentityid as legal_entity_id,
         count(distinct cs.contract_id) as active_contracts
     from {{active_snapshot('contract_snapshot')}} as cs
-        join {{ source('postgres_rds_public', 'teams') }} as t
+        join {{ source('deel_public', 'teams') }} as t
         on cs.team_id = t.id
     where
         team_id is not null

@@ -22,7 +22,7 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_accounting', 'vendors') }} v
+    {{ source('deel_accounting', 'vendors') }} v
 where 
     exists (select 1 from {{ ref('accounting_integrations_snapshot') }} i where i.accounting_integration_id = v.integrationid)
 

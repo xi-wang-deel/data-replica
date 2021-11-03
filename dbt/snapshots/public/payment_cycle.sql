@@ -28,6 +28,6 @@ select
     _fivetran_deleted,
     _fivetran_synced,
      current_timestamp() as dbt_snapshot_at
-from {{ source('postgres_rds_public', 'payment_cycle') }}
+from {{ source('deel_public', 'payment_cycle') }}
 
 {% endsnapshot %}

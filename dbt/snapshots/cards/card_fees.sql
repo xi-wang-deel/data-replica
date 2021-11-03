@@ -26,7 +26,7 @@ select
     cf._fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_cards', 'fees') }} cf
+    {{ source('deel_cards', 'fees') }} cf
 where 
     description != 'TEST'
     and exists (select 1 from {{ ref('cards_snapshot') }} cc where cc.card_id = cf.CardId) -- prod

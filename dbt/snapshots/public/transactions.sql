@@ -35,16 +35,16 @@ select
     t._fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_public', 'transaction') }} t
-    left join {{ source('postgres_rds_public', 'invoice') }} i
+    {{ source('deel_public', 'transaction') }} t
+    left join {{ source('deel_public', 'invoice') }} i
         on try_to_number(t.item_id) = i.id
-    left join {{ source('postgres_rds_public', 'contract') }} c
+    left join {{ source('deel_public', 'contract') }} c
         on c.id = i.contract_id
-    left join {{ source('postgres_rds_public', 'contract') }} c2
+    left join {{ source('deel_public', 'contract') }} c2
         on c2.id = t.contract_id
     
     -- -- https://github.com/letsdeel/reporting/blob/00c5df9568ee400d7acd32922bd45b0f610d4b21/Finance/Revenue%20Total.sql#L115
-    -- left join {{ source('postgres_rds_public', 'invoice') }} tx
+    -- left join {{ source('deel_public', 'invoice') }} tx
     --     on try_to_number(t.item_id) = tx.internal_tx_id    
 
 {% endsnapshot %}

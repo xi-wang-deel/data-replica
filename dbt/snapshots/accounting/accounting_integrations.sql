@@ -11,7 +11,7 @@
 
 select 
     id as accounting_integration_id,
-    serviceid as service_id,
+    -- serviceid as service_id, -- Removed in PG
     lower(type) as type,
     lower(status) as status,
     reference,
@@ -27,8 +27,6 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_accounting', 'integrations') }}
-where 
-    ServiceId = 34  -- prod
+    {{ source('deel_accounting', 'integrations') }}
 
 {% endsnapshot %}

@@ -30,7 +30,7 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_cards', 'cards') }} c
+    {{ source('deel_cards', 'cards') }} c
 where 
     exists (select 1 from {{ ref('card_user_snapshot') }} cu where cu.card_user_id = c.UserId) -- prod
 

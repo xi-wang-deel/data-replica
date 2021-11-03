@@ -35,6 +35,6 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_payments', 'CreditCard') }}
+    {{ source('deel_payments', 'CreditCard') }}
 
 {% endsnapshot %}

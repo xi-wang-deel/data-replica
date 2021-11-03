@@ -15,7 +15,7 @@ least(
             {% endif %}
 
             ifNull( {{ table_name }}dbt_valid_to, current_timestamp()),
-            iff({{ table_name }}_fivetran_deleted is null, current_timestamp(), {{ table_name }}_fivetran_synced),
+            iff({{ table_name }}_fivetran_deleted = false, current_timestamp(), {{ table_name }}_fivetran_synced),
 
         {% endfor %}
     {% endfor %}

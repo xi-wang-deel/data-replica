@@ -26,6 +26,6 @@ select
     d._fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_public', 'eor_contract_deposit_refunds') }} d
+    {{ source('deel_public', 'eor_contract_deposit_refunds') }} d
 
 {% endsnapshot %}

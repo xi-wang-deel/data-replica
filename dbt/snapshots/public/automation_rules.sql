@@ -19,6 +19,6 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_public', 'automationrules') }}
+    {{ source('deel_public', 'automationrules') }}
 
 {% endsnapshot %}

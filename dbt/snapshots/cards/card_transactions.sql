@@ -5,11 +5,9 @@
     target_schema = 'deel_card',
     unique_key = 'card_transaction_id',
     strategy = 'check',
-    check_cols = ['_fivetran_synced', 'transaction_at'],
+    check_cols = ['_fivetran_synced', 'card_user_id', 'contractor_id', 'combined_description', 'irs_description', 'is_irs_reportable'],
   )
 }}
-
--- Change the strategy back to timestamp
 
 select 
     ct.id as card_transaction_id,
@@ -57,17 +55,11 @@ select
     ct._fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_cards', 'transactions') }} ct
-    left join {{ ref('cards_snapshot') }} cc
+    {{ source('deel_cards', 'transactions') }} ct
+    left join {{ active_snapshot('cards_snapshot') }} cc
         on cc.card_id = ct.CardId
-        and cc._fivetran_deleted is null
-        and cc.deleted_at is null
-        and cc.dbt_valid_to is null
-    join {{ ref('card_user_snapshot') }} cu
+    join {{ active_snapshot('card_user_snapshot') }} cu
         on cu.card_user_id = ifNull(ct.UserId, cc.card_user_id)
-        and cu._fivetran_deleted is null
-        and cu.deleted_at is null
-        and cu.dbt_valid_to is null 
     left join {{ ref('card_mcc_codes') }} cmc
         on cmc.mcc = nullIf(ct.mcc, '')::int
 

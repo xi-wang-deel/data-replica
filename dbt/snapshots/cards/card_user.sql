@@ -34,7 +34,7 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_cards', 'users') }}
+    {{ source('deel_cards', 'users') }}
 where 
     ServiceId = 4  -- prod
 

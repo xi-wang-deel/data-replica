@@ -23,8 +23,8 @@ select
     hp._fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_public', 'health_plans') }} hp
-    left join {{ source('postgres_rds_public', 'health_plan_groups') }} hpg
+    {{ source('deel_public', 'health_plans') }} hp
+    left join {{ source('deel_public', 'health_plan_groups') }} hpg
         on hpg.id = hp.health_plan_group_id
 
 {% endsnapshot %}

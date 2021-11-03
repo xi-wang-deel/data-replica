@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: postgres_rds_public
+  - name: deel_public
     database: raw
     tables:
       - name: advances
@@ -48,14 +48,14 @@ sources:
       - name: seniority
       - name: screenings
 
-  - name: postgres_rds_payments
+  - name: deel_payments
     database: raw
     tables:
       - name: payment
       - name: method
       - name: CreditCard
 
-  - name: postgres_rds_cards
+  - name: deel_cards
     database: raw
     tables:
       - name: users
@@ -64,13 +64,13 @@ sources:
       - name: cards
       - name: balances
 
-  - name: postgres_rds_accounting
+  - name: deel_accounting
     database: raw
     tables:
       - name: integrations
       - name: vendors
 
-  - name: postgres_rds_hr
+  - name: deel_hr
     database: raw
     tables:
       - name: integrations

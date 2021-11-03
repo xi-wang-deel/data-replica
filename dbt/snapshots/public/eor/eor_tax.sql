@@ -27,6 +27,6 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_public', 'eortaxdata') }}
+    {{ source('deel_public', 'eortaxdata') }}
 
 {% endsnapshot %}

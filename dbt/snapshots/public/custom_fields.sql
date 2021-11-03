@@ -20,6 +20,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from
-     {{source('postgres_rds_public', 'customfields')}}
+     {{source('deel_public', 'customfields')}}
 
 {% endsnapshot %}

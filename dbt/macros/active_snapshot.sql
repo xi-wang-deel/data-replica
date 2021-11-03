@@ -26,7 +26,7 @@
         {{ env_var('SNOWFLAKE_TRANSFORMATION_DB') }}.{{ schema }}.{{ object_name }}
     where
         dbt_valid_to is null
-        and _fivetran_deleted is null
+        and _fivetran_deleted = false
             
             
         -- {# Check if the table has DELETED_AT #}

@@ -163,7 +163,7 @@ with old as (
 select distinct old.internaltransactionid as transactionid, to_char(old.transactionat::date, 'YYYY-MM-DD') transactionat, to_char(old.paidat::date,'YYYY-MM-DD') paidat, to_char(tr.deleted_at::date,'YYYY-MM-DD') transaction_deleted_date, old.amount, old.userid
 from old
 left join new on new.transaction_id = old.internaltransactionid
-left join raw.postgres_rds_public.transaction tr on tr.id = old.internaltransactionid
+left join raw.deel_public.transaction tr on tr.id = old.internaltransactionid
 where new.transaction_id is null
 and tr.deleted_at is not null;
  */

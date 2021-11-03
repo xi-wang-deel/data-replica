@@ -30,6 +30,6 @@ select
     current_timestamp() as dbt_snapshot_at
 
 from 
-    {{ source('postgres_rds_public', 'payslips') }}
+    {{ source('deel_public', 'payslips') }}
 
 {% endsnapshot %}

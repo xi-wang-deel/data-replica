@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'eor_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = ['_fivetran_synced', 'health_provider_id'],
   )
 }}
 
@@ -27,12 +27,12 @@ select
     e.isaffiliate as is_affiliate,
     e.internal as is_internal,
     e._fivetran_deleted,
-    greatest(ifNull(e._fivetran_synced, '1/1/1900'), ifNull(h._fivetran_synced, '1/1/1900')) as _fivetran_synced,
+    e._fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from
-    {{ source('postgres_rds_public', 'eors') }} e
-    left join {{ source('postgres_rds_public', 'eor_health_providers') }} h
+    {{ source('deel_public', 'eors') }} e
+    left join {{ source('deel_public', 'eor_health_providers') }} h
         on e.id = h.eor_id
-        and h._fivetran_deleted is null
+        and h._fivetran_deleted = false
 
 {% endsnapshot %}

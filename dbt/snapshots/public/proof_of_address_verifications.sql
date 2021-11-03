@@ -22,6 +22,6 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_public', 'proofofaddressverifications') }}
+    {{ source('deel_public', 'proofofaddressverifications') }}
 
 {% endsnapshot %}

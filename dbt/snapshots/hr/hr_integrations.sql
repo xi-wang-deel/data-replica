@@ -14,7 +14,7 @@ select
     serviceid as service_id,
     lower(type) as type,
     lower(status) as status,
-    reference,
+    -- reference, -- Removed from PG
     auth,
     settings,
     createdat as created_at,
@@ -24,7 +24,7 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_hr', 'integrations') }}
+    {{ source('deel_hr', 'integrations') }}
 where 
     ServiceId = 34  -- prod
 

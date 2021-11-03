@@ -23,7 +23,7 @@ select
     payment_method_id,
     
     reactivated_id as reactivated_invoice_id,
-    payments_transaction_id,
+    -- payments_transaction_id, -- Removed from PG
     automation_rule_id,
     invoice_id as invoice_oid,
 
@@ -72,6 +72,6 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_public', 'invoice') }}
+    {{ source('deel_public', 'invoice') }}
 
 {% endsnapshot %}

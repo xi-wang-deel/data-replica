@@ -31,7 +31,7 @@ select
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('postgres_rds_public', 'salesforceaccounts') }}
+    {{ source('deel_public', 'salesforceaccounts') }}
 qualify ROW_NUMBER() over (partition by organization_id order by created_at desc) = 1  -- remove duplicate organization_id from manual error
 
 {% endsnapshot %}
