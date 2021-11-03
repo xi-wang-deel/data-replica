@@ -21,6 +21,7 @@ with issues as (
         gr.group_name as user_group_dev,
         coalesce(prio.name, 'No priority') as priority,
         sc.name as status_category,
+        multi.value as label_tag,
         case
             when lower(st.name) in ('to do') then 'To Do'
             when lower(st.name) in ('work in progress') then 'In Progress'
@@ -46,6 +47,10 @@ with issues as (
             on sc.id = st.status_category_id
         left join {{source('jira','issue_type')}} it
             on it.id = ji.issue_type
+        left join {{source('jira','issue_multiselect_history')}} multi
+            on multi.issue_id = ji.id
+            and lower(multi.field_id) like '%label%'
+            and lower(multi.value) like '%q4_2021%'
         left join {{source('jira','user')}} u
             on u.id = ji.assignee
         left join {{source('jira','user')}} u2
