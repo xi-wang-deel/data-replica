@@ -9,6 +9,7 @@ with chat_load as (
     select
         cast(date_trunc('month', tic.updated_at) as date) as month,
         tic.tag_name as tag_name,
+        tic.custom_root_cause_support as custom_root_cause_support,
         tic.team_name as team_name,
         count(*) as counts
     from 
@@ -16,7 +17,7 @@ with chat_load as (
     where 
         lower(tic.tag_name) NOT IN ('migrated_from_intercom','payments__deel_card__general_information','e-mail_documentations_to_eor_accountants_')
         and tic.via_channel = 'api'
-    group by 1,2,3
+    group by 1,2,3,4
 ),
 
 active_contracts as (
@@ -51,6 +52,7 @@ select
     b.month,
     b.team_name,
     b.tag_name,
+    b.custom_root_cause_support,
     b.counts,
     a.total as total_contracts,
     c.counts as clients,
