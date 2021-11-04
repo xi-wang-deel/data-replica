@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = 'eor_contract_id',
     strategy='check',
-    check_cols=['_fivetran_synced']
+    check_cols=['_fivetran_synced', 'health_allowance_usd']
   )
 }}
 
