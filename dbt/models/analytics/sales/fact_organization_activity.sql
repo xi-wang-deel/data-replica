@@ -52,13 +52,20 @@ with base_revenues as (
                     rs.revenue_category = 'DPA Agreement'
                     and date_part('day', current_date) >= date_part('day', revenue_date)
                 then r.revenue_in_usd end) dpa_revenue_mtd,
+        sum(case when rs.revenue_category = 'Premium' then r.revenue_in_usd end) premium_revenue,
+        sum(case
+                when
+                    rs.revenue_category = 'Premium'
+                    and date_part('day', current_date) >= date_part('day', revenue_date)
+                then r.revenue_in_usd end) premium_revenue_mtd,
         sum(case when
                 rs.revenue_category not ilike '%fintech%' and
                 rs.revenue_category != 'EOR' and
                 rs.revenue_category != 'Contractor fees' and
                 rs.revenue_category != 'Deel shield' and
                 rs.revenue_category != 'Equipment' and
-                rs.revenue_category != 'DPA Agreement'
+                rs.revenue_category != 'DPA Agreement' and
+                rs.revenue_category != 'Premium'
             then r.revenue_in_usd end) other_revenue,
             sum(case when
                 rs.revenue_category not ilike '%fintech%' and
@@ -67,12 +74,15 @@ with base_revenues as (
                 rs.revenue_category != 'Deel shield' and
                 rs.revenue_category != 'Equipment' and
                 rs.revenue_category != 'DPA Agreement' and
+                rs.revenue_category != 'Premium' and
                 date_part('day', current_date) >= date_part('day', revenue_date)
             then r.revenue_in_usd end) other_revenue_mtd
-    from {{ref('fact_revenues')}} as r --analytics.dbt_revenue.fact_revenues r
-            left join {{ref('dim_revenue_stream')}} as rs --analytics.dbt_revenue.dim_revenue_stream rs
+    from 
+        {{ ref('fact_revenues') }} as r --analytics.dbt_revenue.fact_revenues r
+        left join {{ ref('dim_revenue_stream') }} as rs --analytics.dbt_revenue.dim_revenue_stream rs
             on r.revenue_stream_id = rs.revenue_stream_id
-    where organization_id is not null
+    where 
+        organization_id is not null
     group by 1, 2, 3
     order by 1 desc
 ),
@@ -215,6 +225,8 @@ select
     coalesce(round(br.equipment_revenue_mtd,2),0) as equipment_revenue_mtd,
     coalesce(round(br.dpa_revenue,2),0) as dpa_revenue,
     coalesce(round(br.dpa_revenue_mtd,2),0) as dpa_revenue_mtd,
+    coalesce(round(br.premium_revenue,2),0) as premium_revenue,
+    coalesce(round(br.premium_revenue_mtd,2),0) as premium_revenue_mtd,
     coalesce(round(br.other_revenue,2),0) as other_revenue,
     coalesce(round(br.other_revenue_mtd,2),0) as other_revenue_mtd
 from base_contracts bc

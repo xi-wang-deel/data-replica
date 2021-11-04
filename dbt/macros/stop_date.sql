@@ -1,4 +1,4 @@
-{% macro least_qry(tbls, dummy_date) %}
+{% macro least_qry(tbls) %}
 
 -- {# Get the least column #}
 least(
@@ -15,7 +15,7 @@ least(
             {% endif %}
 
             ifNull( {{ table_name }}dbt_valid_to, current_timestamp()),
-            iff({{ table_name }}_fivetran_deleted = false, current_timestamp(), {{ table_name }}_fivetran_synced),
+            iff(ifNull({{ table_name }}_fivetran_deleted, false) = false, current_timestamp(), {{ table_name }}_fivetran_synced),
 
         {% endfor %}
     {% endfor %}
@@ -43,6 +43,6 @@ least(
 {% endif %}
 
 -- {# Null if least = dummy_date #}
-nullIf({{ least_qry(tbls, dummy_date) }}, current_timestamp())
+nullIf({{ least_qry(tbls) }}, current_timestamp())
 
 {% endmacro %}

@@ -28,18 +28,18 @@ dag = DAG(
 deel_dbs_group = TaskGroup(group_id='deel_dbs', dag=dag)
 stitch_db_group = TaskGroup(group_id='stitch_db', dag=dag)
 
-stage_rds = FivetranOperator(
-    task_id='stage_rds',
+stage_deel = FivetranOperator(
+    task_id='stage_deel',
     fivetran_conn_id='fivetran_conn',
-    connector_id='enjoying_staff',
+    connector_id='palm_continually',
     task_group=deel_dbs_group,
     dag=dag
 )
 
-rds_sensor = FivetranSensor(
-    task_id='rds_sensor',
+deel_sensor = FivetranSensor(
+    task_id='deel_sensor',
     fivetran_conn_id='fivetran_conn',
-    connector_id='enjoying_staff',
+    connector_id='palm_continually',
     poke_interval=5,
     task_group=deel_dbs_group,
     dag=dag
@@ -73,7 +73,7 @@ deel_snapshots = DbtTaskGenerator(
 )
 
 stage_stitch >> stitch_sensor
-stage_rds >> rds_sensor
+stage_deel >> deel_sensor
 
 stitch_rds_tasks.map_tasks(upstream=stitch_sensor)
-deel_snapshots.map_tasks(upstream = rds_sensor) 
+deel_snapshots.map_tasks(upstream = deel_sensor) 

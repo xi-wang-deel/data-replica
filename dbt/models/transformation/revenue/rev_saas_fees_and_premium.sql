@@ -4,17 +4,19 @@
     tags = ["revenue"]
 ) }}
 
--- 28
+-- 28+34
 with fees as (
     select
         inv.transaction_id,
-        inv.invoice_id, 
+        inv.invoice_id,
+        inv.contract_id,
         inv.profile_id,
         inv.team_id,
         'v1' as version,
         inv.paid_at,
         inv.currency,
         abs(inv.amount) as amount,
+        iff(inv.contract_id = -221, 'deel_premium', 'saas_fee') as saas_type,
         ifNull(inv.currency_rates['rates'][inv.currency], 1)::numeric(38,8) as fx_rate,
         inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
@@ -36,12 +38,14 @@ with fees as (
     select 
         tr.transaction_id,
         inv.invoice_id,
+        inv.contract_id,
         inv.profile_id,
         tr.team_id,
         'v2' as version,
         inv.paid_at,
         tr.currency,
         abs(tr.amount) as amount,
+        iff(inv.contract_id = -221, 'deel_premium', 'saas_fee') as saas_type,
         coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
@@ -61,19 +65,21 @@ with fees as (
         inv.created_at >= '2020-08-01'
         and tr.transaction_type = 'pay_out'
         and inv.status = 'paid'
-        and inv.contract_id in (-207, -208)
+        and inv.contract_id in (-207, -208, -221)
         and inv.contractor_profile_id = -100
 )
 
 select 
     transaction_id,
     invoice_id,
+    contract_id,
     profile_id,
     team_id,
     version,
     paid_at,
     currency,
     amount,
+    saas_type,
     fx_rate,
     fx_risks,
     fx_risk,

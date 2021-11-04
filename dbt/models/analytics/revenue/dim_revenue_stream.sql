@@ -37,7 +37,8 @@ select 29 as revenue_stream_id, 'serviceFees' as revenue_stream, 'Contractor fee
 select 30 as revenue_stream_id, 'transferwiseFee' as revenue_stream, 'Fintech withdrawal' as revenue_category, 'Individual' as revenue_type, 0 as active, 1 as migrated, '2000-01-01' as valid_from, '2021-04-30 08:16:10' valid_to union all
 select 31 as revenue_stream_id, 'transferwiseRevenue' as revenue_stream, 'Fintech withdrawal' as revenue_category, 'Individual' as revenue_type, 0 as active, 1 as migrated, '2000-01-01' as valid_from, '2021-04-30 08:15:33' valid_to union all
 select 32 as revenue_stream_id, 'sorted' as revenue_stream, 'Zeitgold' as revenue_category, 'Company' as revenue_type, 1 as active, 0 as migrated, '2021-08-01' as valid_from, '2999-12-31' valid_to union all
-select 33 as revenue_stream_id, 'subrental' as revenue_stream, 'Zeitgold' as revenue_category, 'Company' as revenue_type, 1 as active, 0 as migrated, '2000-08-01' as valid_from, '2999-12-31' valid_to
+select 33 as revenue_stream_id, 'subrental' as revenue_stream, 'Zeitgold' as revenue_category, 'Company' as revenue_type, 1 as active, 0 as migrated, '2000-08-01' as valid_from, '2999-12-31' valid_to union all
+select 34 as revenue_stream_id, 'deelPremium' as revenue_stream, 'Premium' as revenue_category, 'Company' as revenue_type, 1 as active, 1 as migrated, '2021-10-01' as valid_from, '2999-12-31' valid_to
 
 /*
 QUERY TO GENERATE INSERTS
