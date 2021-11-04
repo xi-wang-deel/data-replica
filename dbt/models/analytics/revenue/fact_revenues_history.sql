@@ -273,7 +273,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
-        iff(team_name like '%Deel Shield%' or is_deel_shield = true, 5, iff(saas_type = 'deel premium', 34, 28)) as revenue_stream_id,
+        iff(team_name like '%Deel Shield%' or is_deel_shield = true, 5, iff(saas_type = 'deel_premium', 34, 28)) as revenue_stream_id,
         profile_id,
         team_id,
         paid_at::date,
