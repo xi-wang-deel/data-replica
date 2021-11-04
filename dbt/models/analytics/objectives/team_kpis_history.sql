@@ -19,6 +19,10 @@ select
     owner,
     state,
     metric_method,
+    case 
+        when dbt_valid_from = last_value(dbt_valid_from) over (partition by date_trunc('month', dbt_valid_from) order by dbt_valid_from) then true
+        else false
+    end as month_latest_result,
     dbt_valid_from as valid_from,
     dbt_valid_to as valid_to
 from
