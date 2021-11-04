@@ -23,6 +23,7 @@ select distinct
         else 'other'
     end as contract_type_group,
     cs."STATUS" as status,
+    cs.timezone,
     ss.seniority_level as seniority_level,
     ss.seniority_name as seniority_name,
     case

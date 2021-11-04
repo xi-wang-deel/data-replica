@@ -4,10 +4,12 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'eor_contract_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy='check',
+    check_cols=['_fivetran_synced']
   )
 }}
+
+  -- TODO: Change back to timestamp
 
 select 
     id as eor_contract_id,
@@ -30,6 +32,7 @@ select
     firstmonthsalary as first_month_salary, 
     signingbonus as signing_bonus,
     depositmonths as deposit_months, 
+    healthAllowanceUSD as health_allowance_usd,
     workvisa as has_work_visa, 
     quote,
     quotestartdate as quote_start_date,
@@ -43,10 +46,8 @@ select
     endingfinalpaymentconfirmedat as ending_final_payment_confirmed_at,
     completedonboarding as completed_onboarding,
     payrolleligible as payroll_eligible,
-    
     resignationletterattachment as resignation_letteratt_achment,
     resignationlettersignedat as resignation_letter_signed_at,
-
     resignationlettersignature as resignation_letter_signature,
     data,
     createdat as created_at, 

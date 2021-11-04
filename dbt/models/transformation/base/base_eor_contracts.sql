@@ -129,6 +129,7 @@ select
     es.salary,
     ec.signing_bonus,
     ec.deposit_months, 
+    ec.health_allowance_usd,
     ec.has_work_visa, 
     ec.quote,
     es.management_fee_usd,

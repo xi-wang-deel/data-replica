@@ -34,6 +34,7 @@ sources:
       - name: organizations
       - name: organizationprofiles
       - name: payment_cycle
+      - name: payrollhourlyreport
       - name: payrolls
       - name: payslips
       - name: profile
