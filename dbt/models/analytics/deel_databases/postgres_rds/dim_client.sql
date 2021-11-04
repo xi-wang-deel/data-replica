@@ -87,6 +87,16 @@ select
         when fpwd.profile_id is not null then true
         else false
     end as is_first_profile_with_domain,
+    case
+        when
+            domain_type = 'professional_domain' and
+            team_status in ('no_team','team_owner') and
+            org_status in ('no_org','org_owner') and
+            is_opportunity_with_that_domain = false and
+            is_first_profile_with_domain = true
+        then true
+        else false
+    end as is_self_signup,
     ps.name,
     ps.country as country_code
 from
