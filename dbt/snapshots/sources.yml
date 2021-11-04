@@ -32,6 +32,7 @@ sources:
       - name: invoice
       - name: legalentities
       - name: organizations
+      - name: organizationprofiles
       - name: payment_cycle
       - name: payrolls
       - name: payslips
