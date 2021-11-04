@@ -197,26 +197,15 @@ category_of_the_issue as (
         and ifh.is_active ilike '%true%'
     ),
 
-first_assign as (
+time_to_assign as (
     select
         issue_id,
         min(time) as first_assigned_at
     from 
         {{source('jira','issue_field_history')}}
-    group by 1
-),
-
-time_to_assign as (
-    select
-        ifh.issue_id,
-        min(ifh.time) as first_assigned_at
-    from 
-        {{source('jira','issue_field_history')}} ifh
-        left join first_assign fa
-            on fa.issue_id = ifh.issue_id
     where 
-        ifh.field_id = 'assignee'
-        and ifh.time > fa.first_assigned_at
+        field_id = 'assignee'
+        and value is not null
     group by 1
 ),
 
