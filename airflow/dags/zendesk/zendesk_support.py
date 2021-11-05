@@ -18,7 +18,7 @@ default_args = {
 
 dag = DAG(
     dag_id="zendesk_refresh",
-    schedule_interval="5 06 * * *",
+    schedule_interval="@hourly",
     tags=[ "zendesk","dbt","fivetran"],
     default_args=default_args,
     description='Generate, test and store zendesk support tickets',

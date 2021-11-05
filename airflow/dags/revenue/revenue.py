@@ -17,7 +17,7 @@ default_args = {
 
 dag = DAG(
     dag_id="revenue",
-    schedule_interval="0 */1 * * *",
+    schedule_interval="@hourly",
     tags=["analytics", "deel_platform"],
     default_args=default_args,
     description='Generate, test and store different revenue streams',

@@ -18,7 +18,7 @@ default_args = {
 
 dag = DAG(
     dag_id='elt_deel_databases',
-    schedule_interval='0 */1 * * *',
+    schedule_interval='@hourly',
     tags=['raw', 'fivetran', 'deel_platform'],
     default_args=default_args,
     description='Extract and load from deel databases',
@@ -26,7 +26,6 @@ dag = DAG(
 )
 
 deel_dbs_group = TaskGroup(group_id='deel_dbs', dag=dag)
-stitch_db_group = TaskGroup(group_id='stitch_db', dag=dag)
 
 stage_deel = FivetranOperator(
     task_id='stage_deel',
@@ -45,30 +44,10 @@ deel_sensor = FivetranSensor(
     dag=dag
 )
 
-stage_stitch = FivetranOperator(
-    task_id='stage_stitch',
-    fivetran_conn_id='fivetran_conn',
-    connector_id='watery_unfailing',
-    task_group=stitch_db_group,
-    dag=dag
-)
-
-stitch_sensor = FivetranSensor(
-    task_id='stitch_sensor',
-    fivetran_conn_id='fivetran_conn',
-    connector_id='watery_unfailing',
-    poke_interval=5,
-    task_group=stitch_db_group,
-    dag=dag
-)
-
 deel_snapshots = DbtTaskGenerator(
     dag=dag,
     tag='snapshot'
 )
 
-# TODO: remove stitch
-stage_stitch >> stitch_sensor
 stage_deel >> deel_sensor
-
-deel_snapshots.map_tasks(upstream = deel_sensor) 
+deel_snapshots.map_tasks(upstream=deel_sensor) 

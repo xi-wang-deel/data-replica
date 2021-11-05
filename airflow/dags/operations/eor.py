@@ -16,7 +16,7 @@ default_args = {
 
 dag = DAG(
     dag_id='eor',
-    schedule_interval="0 */1 * * *",
+    schedule_interval="@hourly",
     tags=["analytics", "operations"],
     default_args=default_args,
     description='Generate, test and store different eor metrics',

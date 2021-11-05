@@ -16,7 +16,7 @@ default_args = {
 
 dag = DAG(
     dag_id='product',
-    schedule_interval="0 */1 * * *",
+    schedule_interval="@hourly",
     tags=["product"],
     default_args=default_args,
     description='Generate, test and store different product related metrics',
