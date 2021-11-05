@@ -82,7 +82,7 @@ default_args = {
 
 dag = DAG(
     dag_id='forex_load',
-    schedule_interval='* */10 * * *',
+    schedule_interval='*/10 * * * *',
     tags=['api', 'forex'],
     default_args=default_args,
     description='Load forex rates from fixer.io',
