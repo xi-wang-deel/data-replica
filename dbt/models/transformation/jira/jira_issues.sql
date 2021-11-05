@@ -14,7 +14,10 @@ with issues as (
         re.name as resolution,
         ji.resolved resolved_at,
         pr.key as project_key,
-        pr.name as project_name,
+        case
+            when lower(pr.name) in ('product-growth', 'growth-prod') then 'Product-Growth'
+            else pr.name
+        end as project_name,
         proy.name as project_category,
         u.name as assignee_name,
         u2.name as lead_name,
