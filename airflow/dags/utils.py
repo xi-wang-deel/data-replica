@@ -1,16 +1,18 @@
+import os
 import json
 import requests
 import logging
 import snowflake.connector
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
+
 from airflow.models import Variable
 from airflow import AirflowException
 from airflow.hooks.base import BaseHook
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
-from requests.adapters import HTTPAdapter
-from urllib3.util import Retry
 
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s:%(message)s')
@@ -46,6 +48,9 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
 
 def aws_secret(secret_id: str) -> str:
     """Returns a secrent string from AWS"""
+    if Variable.get('is_prod') != 'true':
+        return Variable.get('secret_id')
+
     secret_name = 'data/prod/doppler'
     hook = AwsBaseHook(client_type='secretsmanager')
     client = hook.get_client_type('secretsmanager', region_name=extra['region'])
@@ -100,3 +105,9 @@ def read_s3(folder_name: str, file_name: str):
         key=key_folder + '/' + file_name, 
         bucket_name=bucket_name
     ) 
+
+# Looker SDK
+os.environ['LOOKERSDK_BASE_URL'] = aws_secret('LOOKER_BASE_URL')
+os.environ['LOOKERSDK_CLIENT_ID'] = aws_secret('AIRFLOW_LOOKER_CLIENT_ID')
+os.environ['LOOKERSDK_CLIENT_SECRET'] = aws_secret('AIRFLOW_LOOKER_CLIENT_SECRET')
+os.environ['LOOKERSDK_VERIFY_SSL'] = aws_secret('LOOKER_VERIFY_SSL')
