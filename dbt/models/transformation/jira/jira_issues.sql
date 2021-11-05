@@ -18,7 +18,11 @@ with issues as (
             when lower(pr.name) in ('product-growth', 'growth-prod') then 'Product-Growth'
             else pr.name
         end as project_name,
-        proy.name as project_category,
+        case
+            when pr.name = 'Home'
+                then 'Product'
+                else proy.name
+        end as project_category,
         u.name as assignee_name,
         u2.name as lead_name,
         gr.group_name as user_group_dev,
@@ -26,8 +30,10 @@ with issues as (
         sc.name as status_category,
         multi.value as label_tag,
         case
-            when lower(st.name) in ('to do') then 'To Do'
-            when lower(st.name) in ('work in progress') then 'In Progress'
+            when lower(st.name) in ('to do')
+                then 'To Do'
+            when lower(st.name) in ('work in progress')
+                then 'In Progress'
             else st.name
         end as status_name,
         case
@@ -77,44 +83,46 @@ bug_discovery as (
 ),
 
 epic as (
-        select  ji.id as issue_id,
-                ep.name as epic_name,
-                TRY_CAST(ifh.value as integer ) as epic_value
-        from {{source('jira','issue')}} as ji
-            left join {{source('jira','epic')}} as ep
-                on ep.key= ji.key
-            left join {{source('jira','issue_field_history')}} as ifh
-                on ifh.issue_id= ji.id
-                and lower(ifh.field_id) in ('customfield_10011', 'customfield_10014')
-                and ifh.is_active ilike '%true%' and ifh.value is not null
+    select  ji.id as issue_id,
+            ep.name as epic_name,
+            try_cast(ifh.value as integer ) as epic_value
+    from {{source('jira','issue')}} as ji
+        left join {{source('jira','epic')}} as ep
+            on ep.key= ji.key
+        left join {{source('jira','issue_field_history')}} as ifh
+            on ifh.issue_id= ji.id
+            and lower(ifh.field_id) in ('customfield_10011', 'customfield_10014')
+            and ifh.is_active ilike '%true%' and ifh.value is not null
 
 ),
 
 epic1 as(
-        select  epic.issue_id,  ----
-                epic1.id as epic_issue_id, ---
-                 epic1.name,
-                count(*)
-        from {{source('jira','epic')}} as epic1
-            left join epic
-                on epic.epic_value = epic1.id
-        group by 1,2,3
+    select
+        epic.issue_id,
+        epic1.id as epic_issue_id,
+         epic1.name,
+        count(*)
+    from {{source('jira','epic')}} as epic1
+        left join epic
+            on epic.epic_value = epic1.id
+    group by 1,2,3
 ),
 
 epic_parent as(
-        select  ji2.id as issue_id,
-                ji.id as epic_issue_id,
-                ji2.key,
-                ji.summary  as epic_parent_id_summary,
-                ji2.summary as summary2
-        from {{source('jira','issue')}} as ji
-             left join {{source('jira','issue_type')}} as it
-                on it.id = ji.id
-                and it.name = 'Epic'
-             left join {{source('jira','issue')}} as ji2
-                on ji2.parent_id = ji.id
-                and ji2.parent_id is not null
-        where summary2 is not null
+    select
+        ji2.id as issue_id,
+        ji.id as epic_issue_id,
+        ji2.key,
+        ji.summary  as epic_parent_id_summary,
+        ji2.summary as summary2
+    from {{source('jira','issue')}} as ji
+         left join {{source('jira','issue_type')}} as it
+            on it.id = ji.id
+            and it.name = 'Epic'
+         left join {{source('jira','issue')}} as ji2
+            on ji2.parent_id = ji.id
+            and ji2.parent_id is not null
+    where summary2 is not null
 ),
 
 commits_pr as (
@@ -146,9 +154,10 @@ team_handling as (
 ),
 
 escalated as (
-    select  jcl.issue_id,
-            jcl.status_update,
-            count(*)
+    select
+        jcl.issue_id,
+        jcl.status_update,
+        count(*)
     from {{ ref('jira_changelogs') }} as jcl
     where 
         (jcl.field_name = 'Status' 
@@ -169,7 +178,6 @@ story_points as (
         lower(ifh.field_id) in ('customfield_10026') 
         and ifh.is_active ilike '%true%'
 ),
-
 
 reopened_status as (
     select  
@@ -194,7 +202,7 @@ category_of_the_issue as (
         left join {{source('jira','issue_field_history')}}  as ifh
             on ji.id = ifh.issue_id
         left join {{source('jira','field_option')}} as fo
-                on fo.id  = ifh.value
+            on fo.id  = ifh.value
     where 
         lower(ifh.field_id) in ('customfield_10080') 
         and ifh.is_active ilike '%true%'
@@ -241,16 +249,26 @@ combine as (
         tta.first_assigned_at,
         datediff('hours',ilsp.created_at,ilsp.resolved_at) as hours_to_resolution,
         case
-            when ilsp.project_name in ('Contracts') and ilsp.issue_type = 'Bug' then 'Contracts'
-            when ilsp.project_name in ('Product-EOR' ,'PRODUCT-EOR', 'EOR-Employee App', 'EOR Service Desk') and ilsp.issue_type = 'Bug' then 'EOR'
-            when ilsp.project_name in ('Admin Dashboard')  and ilsp.issue_type = 'Bug' then 'Admin'
-            when ilsp.project_name in ('Product-Integrations')  and ilsp.issue_type = 'Bug' then 'Integrations'
-            when ilsp.project_name in ('Payments') and ilsp.issue_type = 'Bug'  then 'Payments'
-            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Contract Team' and es.status_update = 'Escalated' then 'CS-DEV Contracts'
-            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'EOR Team'  and es.status_update = 'Escalated' then 'CS-DEV EOR'
-            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Admin Team'  and es.status_update = 'Escalated'  then 'CS-DEV Admin'
-            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Integrations Team' and es.status_update = 'Escalated' then 'CS-DEV Integrations'
-            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Payments Team'  and es.status_update = 'Escalated' then 'CS-DEV Payments'
+            when ilsp.project_name in ('Contracts') and ilsp.issue_type = 'Bug'
+                then 'Contracts'
+            when ilsp.project_name in ('Product-EOR' ,'PRODUCT-EOR', 'EOR-Employee App', 'EOR Service Desk') and ilsp.issue_type = 'Bug'
+                then 'EOR'
+            when ilsp.project_name in ('Admin Dashboard')  and ilsp.issue_type = 'Bug'
+                then 'Admin'
+            when ilsp.project_name in ('Product-Integrations')  and ilsp.issue_type = 'Bug'
+                then 'Integrations'
+            when ilsp.project_name in ('Payments') and ilsp.issue_type = 'Bug'
+                then 'Payments'
+            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Contract Team' and es.status_update = 'Escalated'
+                then 'CS-DEV Contracts'
+            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'EOR Team'  and es.status_update = 'Escalated'
+                then 'CS-DEV EOR'
+            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Admin Team'  and es.status_update = 'Escalated'
+                then 'CS-DEV Admin'
+            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Integrations Team' and es.status_update = 'Escalated'
+                then 'CS-DEV Integrations'
+            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Payments Team'  and es.status_update = 'Escalated'
+                then 'CS-DEV Payments'
         end as product_bug_type,
         case
             when ilsp.project_name in ('CS-DEV')
