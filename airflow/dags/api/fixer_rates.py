@@ -4,6 +4,7 @@ from datetime import datetime
 from airflow import DAG
 from airflow import AirflowException
 from airflow.models import Variable
+from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
@@ -47,21 +48,30 @@ def write_csv(fx) -> int:
                 val
             ))
 
+    s3_write(file_path, file_name)
+
     return len(fx['rates'])
 
+
+def s3_write(file_path, file_name):
+    bucket_name = Variable.get('s3_bucket')
+    s3 = S3Hook(aws_conn_id='s3_conn')
+    s3.load_file(
+            filename=file_path + file_name, 
+            key='staging/' + file_name, 
+            bucket_name=bucket_name, 
+            replace=True
+        )
+    return
 
 copy_sql = f"""
     use schema api;
 
-    put file://{file_path}{file_name} @csv_stage auto_compress=true;
-
     copy into raw.api.forex_rates(conversion_date, from_currency, to_currency, rate)
-    from @csv_stage/{file_name}.gz
+    from @s3_stage/{file_name}
     file_format = (format_name = csv_format)
-    on_error = 'skip_file';
-
-    remove @csv_stage pattern='.*.csv.gz';
 """
+
 
 default_args = {
     'owner':'Leo',

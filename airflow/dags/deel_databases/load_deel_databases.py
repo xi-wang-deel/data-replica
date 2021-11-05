@@ -62,18 +62,13 @@ stitch_sensor = FivetranSensor(
     dag=dag
 )
 
-stitch_rds_tasks = DbtTaskGenerator(
-    dag=dag,
-    tag='stitch_rds'
-)
-
 deel_snapshots = DbtTaskGenerator(
     dag=dag,
     tag='snapshot'
 )
 
+# TODO: remove stitch
 stage_stitch >> stitch_sensor
 stage_deel >> deel_sensor
 
-stitch_rds_tasks.map_tasks(upstream=stitch_sensor)
 deel_snapshots.map_tasks(upstream = deel_sensor) 
