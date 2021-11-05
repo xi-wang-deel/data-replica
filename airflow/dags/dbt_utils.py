@@ -5,7 +5,6 @@ from airflow.models.dag import DagContext
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
 from airflow.models.taskmixin import TaskMixin
-from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.models.baseoperator import BaseOperator
 
 DBT_HOME = Variable.get('dbt_home')

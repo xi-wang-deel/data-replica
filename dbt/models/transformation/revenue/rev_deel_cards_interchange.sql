@@ -7,16 +7,15 @@
 
 with conversion as (
     select 
-        fxt.created_at::date as created_at_fx, 
+        fxt.conversion_date::date as created_at_fx, 
         fxt.from_currency, 
         fxt.to_currency, 
-        max(fxt.rate) as rate
+        avg(fxt.rate) as rate
     from 
         {{ ref('forex') }} fxt
     where 
-        fxt.to_currency in ('SGD')
-        and fxt.from_currency in ('USD')
-    group by 1,2,3
+        fxt.to_currency = 'SGD'
+    group by 1, 2, 3
 ),
 
 base as (

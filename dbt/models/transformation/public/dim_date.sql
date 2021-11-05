@@ -1,6 +1,5 @@
 {{ config(
     materialized = "table",
-    schema = "adhoc",
     tags = ["adhoc"]
 ) }}
 

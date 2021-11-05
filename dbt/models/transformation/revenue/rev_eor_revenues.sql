@@ -65,12 +65,11 @@ with eor_invoices as (
 
 conversion as(
     select 
-        fxt.created_at::date as created_at_fx, 
+        fxt.conversion_date::date as created_at_fx, 
         fxt.from_currency, 
         fxt.to_currency, 
         avg(fxt.rate) as rate
     from {{ ref('forex') }} fxt
-    where fxt.from_currency in ('USD')
     group by 1, 2, 3
 ),
 

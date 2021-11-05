@@ -1,18 +1,7 @@
 version: 2
 
 sources:
-  - name: stitch_rds
+  - name: api
     database: raw
     tables:
-      - name: forexTransactions
-      - name: forex
-
-  - name: stitch_niumsettlementdata
-    database: raw
-    tables:
-      - name: settlement
-      
-  - name: stitch_transferwisedata
-    database: raw
-    tables:
-      - name: transfers__2_
+      - name: forex_rates

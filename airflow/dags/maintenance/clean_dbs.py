@@ -3,7 +3,6 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
-from airflow.sensors.external_task import ExternalTaskSensor
 
 from dbt_utils import get_manifest
 from slack_utils import slack_alert
