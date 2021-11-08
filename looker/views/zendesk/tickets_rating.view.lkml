@@ -32,7 +32,7 @@ view: tickets_rating {
 
   dimension: comment {
     type: string
-    sql: ${TABLE}.comment ;;
+    sql: ${TABLE}.comment;;
   }
 
   dimension: ticket_id {

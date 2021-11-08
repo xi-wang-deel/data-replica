@@ -83,6 +83,13 @@ explore: tickets {
     sql_on: ${tickets_history_fact.ticket_id} = ${tickets.id} ;;
   }
 
+
+  join: tickets_first_time_solved {
+    relationship: one_to_one
+    sql_on: ${tickets_first_time_solved.ticket_id} = ${tickets.id} ;;
+  }
+
+
   join: organizations {
     type: left_outer
     sql_on: ${tickets.organization_id} = ${organizations.id} ;;
