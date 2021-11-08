@@ -19,6 +19,12 @@ explore: revenues {
     sql_on: ${organization.id} = ${revenues.organization_id} ;;
   }
 
+  join: org_country {
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
+  }
+
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
@@ -37,18 +43,6 @@ explore: revenues {
     from: dim_legal_entity
     relationship: one_to_many
     sql_on: ${legal_entity.organization_id} = ${organization.id} ;;
-  }
-
-  join: client {
-    from: dim_client
-    relationship: many_to_one
-    sql_on: ${revenues.profile_id} = ${client.id} ;;
-  }
-
-  join: client_country {
-    from:  dim_country
-    relationship: many_to_one
-    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
   }
 
   join: revenue_monthly_targets {
