@@ -6,6 +6,8 @@
 
 select
     l.id as lead_id,
+    l.owner_id as lead_owner,
+    l.sdr_owner_user_c as lead_sdr,
     l.EMAIL AS lead_email,
     l.NAME AS lead_name,
     l.industry as industry,

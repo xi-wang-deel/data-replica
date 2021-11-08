@@ -1,0 +1,91 @@
+{{config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "sales",
+    tags = ["revenue"]
+)}}
+
+select
+    l.lead_id,
+    l.lead_email,
+    l.lead_name,
+    l.industry as lead_industry,
+    l.job_title,
+    l.lead_country_code,
+    l.no_of_contractors,
+    l.status,
+    l.unqualified_reason,
+
+    l.lead_source as lead_source,
+    o.lead_source as opp_lead_source,
+    least(ifnull(l.first_demo_date,'2999-01-01'),ifnull(o.first_demo_date,'2999-01-01')) as first_demo_date,
+    coalesce(l.partner_ref_code,o.partner_ref_code) as partner_ref_code,
+
+    l.lead_created_date,
+    l.no_show_date,
+    l.is_converted,
+    l.converted_date,
+    1 as demo_form_submitted,
+    case
+        when l.first_demo_date IS NOT NULL then 1
+        else 0
+    end as demo_booked,
+    case
+        when l.first_demo_date IS NOT NULL
+            AND l.no_show_date IS NULL
+            AND l.first_demo_date::timestamp <= current_timestamp
+        then 1
+        else 0
+    end as demo_completed,
+    iff(l.is_converted = true, 1, 0) as demo_converted,
+    iff(l.opp_stage_name = 'Closed Won', 1, 0) as demo_closed,
+
+    o.opportunity_id,
+    o.created_date as opportunity_created_date,
+    o.owner_id as opportunity_owner_id,
+    o.sdr_owner as opportunity_sdr_owner,
+    o.opportunity_name,
+    o.stage_name,
+    o.probability,
+    o.is_closed,
+    o.close_date,
+    o.is_won,
+    o.type,
+    o.fiscal,
+    o.loss_reason,
+    o.offered_platform,
+    o.closed_won_competitor_list,
+    o.closed_lost_competitor_list,
+    o.eor_pricing,
+    o.eor_partner,
+    o.expected_ftes,
+    o.contractor_pricing,
+    o.expected_contractors,
+    o.expected_shield,
+    o.ready_for_onboarding,
+    o.onboarding_start_date,
+    o.onboarding_completed_date,
+    o.client_first_payment_date,
+
+    a.account_id,
+    a.deel_organization_id,
+    a.account_name,
+    a.created_date as account_created_date,
+    a.owner_id as account_owner_id,
+    a.sdr_owner as account_sdr_owner,
+    a.csm_id,
+    a.cs_customer_tier,
+    a.experience_owner,
+    a.account_type,
+    a.source,
+    a.company_size_segment,
+    a.company_segment,
+    a.billing_country_code,
+    a.industry as account_industry,
+    a.specialities
+from
+    {{ref('stg_salesforce_opportunities')}} as o --dev_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_OPPORTUNITIES as o
+    left join {{ref('stg_salesforce_accounts')}} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_ACCOUNTS as a
+        on o.account_id = a.account_id
+    full outer join {{ref('stg_salesforce_leads')}} as l --TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS as l
+        on l.opportunity_id = o.opportunity_id

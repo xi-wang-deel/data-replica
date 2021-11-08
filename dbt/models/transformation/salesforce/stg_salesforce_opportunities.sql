@@ -12,6 +12,9 @@ select
     o.account_id as account_id,
     o.name as opportunity_name,
     o.stage_name as stage_name, -- TO DISCUSS // ETL CHANGE
+    o.lead_source as lead_source,
+    o.partner_lead_source_c as partner_ref_code,
+    o.first_demo_date_c as first_demo_date,
     o.probability as probability, -- TO DISCUSS
     o.is_closed as is_closed,
     o.close_date as close_date,
