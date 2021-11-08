@@ -14,7 +14,8 @@ with main_data as (
                else 'Other'
            end product_type,
            sum(revenue_in_usd) revenue_in_usd
-    from {{ref('fact_revenues')}} fr
+    from
+        {{ref('fact_revenues')}} fr
         join {{ref('dim_revenue_stream')}} dr
             on dr.revenue_stream_id = fr.revenue_stream_id
     where
@@ -39,7 +40,8 @@ with_prev_activity as (
            when curr.revenue_in_usd - prev.revenue_in_usd > 10 then 'Upsell'
         end as activity_type,
         curr.revenue_in_usd - prev.revenue_in_usd as revenue_diff
-    from main_data prev
+    from
+        main_data prev
         left join main_data curr
             on curr.mth = prev.mth + interval '1 month'
             and curr.organization_id = prev.organization_id
@@ -57,7 +59,8 @@ with_prev_activity as (
            when curr.revenue_in_usd is null then 'Churn 2 mths'
         end as activity_type,
         curr.revenue_in_usd - prev.revenue_in_usd as revenue_diff
-    from main_data prev
+    from
+        main_data prev
         left join main_data curr
             on curr.mth = prev.mth + interval '2 month'
             and curr.organization_id = prev.organization_id
@@ -73,7 +76,8 @@ new_orgs as (
         curr.organization_id,
         curr.product_type,
         sum(curr.revenue_in_usd) revenue_in_usd
-    from main_data curr
+    from
+        main_data curr
         left join main_data prev
             on prev.mth = curr.mth - interval '1 month'
             and prev.organization_id = curr.organization_id

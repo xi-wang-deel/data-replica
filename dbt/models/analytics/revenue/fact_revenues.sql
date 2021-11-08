@@ -15,7 +15,6 @@ with base as (
         r.team_id,
         r.profile_id,
         r.organization_id,
-        r.organization_created_date,
         r.profile_created_date,
         iff(to_char(r.revenue_date, 'YYYY-MM') = to_char(first_value(r.revenue_date) over (partition by r.organization_id order by r.revenue_date),'YYYY-MM'), true, false) as is_new_company,
         r.revenue_in_usd

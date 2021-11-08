@@ -110,12 +110,33 @@ from (
         group by 1, 2)
     qualify rank() over (partition by organization_id order by active_contracts desc) = 1)
 qualify row_number() over (partition by organization_id order by cnt desc) = 1
+),
+
+fake_org_definition as ( -- fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
+    select
+        re.organization_id,
+        count(distinct to_char(re.revenue_date, 'YYYY-MM')) unique_revenue_months,
+        sum(re.revenue_in_usd)
+    from {{ ref('fact_revenues') }} re
+        left join {{ ref('dim_client') }} cl
+            on cl.client_id = re.profile_id
+            and cl.domain in ('gmail', 'hotmail', 'me', 'yahoo', 'qq', 'outlook', 'live')
+        left join {{ ref('dim_contractor') }} cn
+            on cn.contractor_id = re.profile_id
+            and cn.domain in ('gmail', 'hotmail', 'me', 'yahoo', 'qq', 'outlook', 'live')
+    where
+        (cl.client_id is not null or cn.contractor_id is not null)
+    group by 1
+    having
+        sum(re.revenue_in_usd) < 10
+        and count(distinct to_char(re.revenue_date, 'YYYY-MM')) = 1
 )
 --------
 
 select distinct
     po.organization_id,
     coalesce(fdfo.first_org_date, po.created_at) as created_date,
+    iff(fod.organization_id is not null, true, false) is_fake_org,
     ssa.account_id,
     po.name,
     po.extracted_legal_company_name as legal_company_name,
@@ -154,3 +175,5 @@ from {{active_snapshot('organizations_snapshot')}} po
         and first_org_date is not null
     left join organization_country_from_legal_entity ocfle
         on po.organization_id = ocfle.organization_id
+    left join fake_org_definition fod
+        on fod.organization_id = po.organization_id

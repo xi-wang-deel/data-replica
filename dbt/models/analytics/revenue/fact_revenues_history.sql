@@ -341,7 +341,6 @@ final as(
         te.organization_id,
         ru.type,
         ru.revenue_date,
-        org.created_date as organization_created_date,
         p.created_at as profile_created_date,
         ru.revenue_in_usd / iff(ru.team_id is not null, 1, ifNull(t.team_count, 1)) as revenue_in_usd,
         ru.valid_from,
@@ -353,8 +352,6 @@ final as(
             and ru.team_id is null
         left join {{ active_snapshot('teams_snapshot') }} te
             on te.team_id = ifNull(ru.team_id, t.team_id)
-        left join {{ ref('dim_organization') }} org 
-            on org.organization_id = te.organization_id
         left join {{ active_snapshot('profile_snapshot') }} p
             on p.profile_id = ru.profile_id
     where
@@ -372,7 +369,6 @@ select
     organization_id,
     type,
     revenue_date,
-    organization_created_date,
     profile_created_date,
     revenue_in_usd,
     valid_from,
@@ -393,7 +389,6 @@ select
     organization_id,
     type,
     revenue_date,
-    organization_created_date,
     profile_created_date,
     revenue_in_usd,
     max(valid_from) as valid_from,
@@ -403,4 +398,4 @@ from
 where
     stop_date is not null
 group by
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
