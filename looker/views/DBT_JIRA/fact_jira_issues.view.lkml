@@ -243,12 +243,17 @@ view: fact_jira_issues {
     sql: case when ${is_cs_dev_bug} = 'Yes' then ${id} end ;;
   }
 
+  measure: count_cs_dev_tickets {
+    type: count_distinct
+    sql: case when ${project_name} = 'CS-DEV' then ${id} end ;;
+  }
 
-  measure: cs_dev_bug_rate {
+
+  measure: cs_dev_tickets_rate {
     type: number
     value_format: "0.0%"
-    sql: ${count_cs_dev_bug}* 1.0 /NULLIF(${count},0) ;;
-    drill_fields: [csdevbug_detail*]
+    sql: ${count_cs_dev_tickets}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [csdev_detail*]
   }
 
   measure: count_bugs {
@@ -388,8 +393,8 @@ view: fact_jira_issues {
     drill_fields: [issue_detail*]
   }
 
-  set: csdevbug_detail {
-    fields: [jira_issue_link, created_day_date,is_cs_dev_bug, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
+  set: csdev_detail {
+    fields: [jira_issue_link, created_day_date, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
 
   }
 
