@@ -326,62 +326,416 @@ view: fact_eor_sow {
     drill_fields: [employee_legal_name]
   }
 
-# EOR EX DASHBOARD: TIME FROM AMENDMENT REQUESTED TO AMENDMENT RESPONDED [MINUTES]
-  measure: quote_responded_time_p10 {
+# 1) EOR EX DASHBOARD: TIME FROM AMENDMENT REQUESTED TO AMENDMENT RESPONDED [MINUTES]
+  measure: time_to_amendment_review_p10 {
     type: percentile
     percentile: 10
     label: "p10"
-    group_label: "Time to amendment review [minutes]"
+    group_label: "1) Time to amendment review [minutes]"
     sql: case when datediff(millisecond, ${created_time}, ${sent_to_client_time}) > 0 then
                    datediff(minute, ${created_time}, ${sent_to_client_time})
               end;;
   }
 
-  measure: quote_responded_time_p25 {
+  measure: time_to_amendment_review_p25 {
     type: percentile
     percentile: 25
     label: "p25"
-    group_label: "Time to amendment review [minutes]"
+    group_label: "1) Time to amendment review [minutes]"
     sql: case when datediff(millisecond, ${created_time}, ${sent_to_client_time}) > 0 then
                    datediff(minute, ${created_time}, ${sent_to_client_time})
               end;;
   }
 
-  measure: quote_responded_time_median {
+  measure: time_to_amendment_review_median {
     type: median
     label: "p50 (median)"
-    group_label: "Time to amendment review [minutes]"
+    group_label: "1) Time to amendment review [minutes]"
     sql: case when datediff(millisecond, ${created_time}, ${sent_to_client_time}) > 0 then
                    datediff(minute, ${created_time}, ${sent_to_client_time})
               end;;
   }
 
-  measure: quote_responded_time_p75 {
+  measure: time_to_amendment_review_p75 {
     type: percentile
     percentile: 75
     label: "p75"
-    group_label: "Time to amendment review [minutes]"
+    group_label: "1) Time to amendment review [minutes]"
     sql: case when datediff(millisecond, ${created_time}, ${sent_to_client_time}) > 0 then
                    datediff(minute, ${created_time}, ${sent_to_client_time})
               end;;
   }
 
-  measure: quote_responded_time_p90 {
+  measure: time_to_amendment_review_p90 {
     type: percentile
     percentile: 90
     label: "p90"
-    group_label: "Time to amendment review [minutes]"
+    group_label: "1) Time to amendment review [minutes]"
     sql: case when datediff(millisecond, ${created_time}, ${sent_to_client_time}) > 0 then
                    datediff(minute, ${created_time}, ${sent_to_client_time})
               end;;
   }
 
-  measure: quote_responded_time_AVG {
+  measure: time_to_amendment_review_AVG {
     type: average
     label: "AVG"
-    group_label: "Time to amendment review [minutes]"
+    group_label: "1) Time to amendment review [minutes]"
     sql: case when datediff(millisecond, ${created_time}, ${sent_to_client_time}) > 0 then
                    datediff(minute, ${created_time}, ${sent_to_client_time})
+              end;;
+  }
+
+# 2) EOR EX DASHBOARD: TIME FROM AMENDMENT SENT TO CLIENT TO SIGNED BY CLIENT [MINUTES]
+  measure: time_amendment_sent_to_client_to_signed_by_client_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "2) Time from amendment sent to client to signed by client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_client_time}, ${client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_client_time}, ${client_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_sent_to_client_to_signed_by_client_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "2) Time from amendment sent to client to signed by client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_client_time}, ${client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_client_time}, ${client_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_sent_to_client_to_signed_by_client_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "2) Time from amendment sent to client to signed by client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_client_time}, ${client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_client_time}, ${client_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_sent_to_client_to_signed_by_client_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "2) Time from amendment sent to client to signed by client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_client_time}, ${client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_client_time}, ${client_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_sent_to_client_to_signed_by_client_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "2) Time from amendment sent to client to signed by client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_client_time}, ${client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_client_time}, ${client_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_sent_to_client_to_signed_by_client_AVG {
+    type: average
+    label: "AVG"
+    group_label: "2) Time from amendment sent to client to signed by client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_client_time}, ${client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_client_time}, ${client_signed_time})
+              end;;
+  }
+
+# 3) EOR EX DASHBOARD: TIME FROM AMENDMENT SIGNED BY CLIENT TO SENT TO EMPLOYEE [MINUTES]
+  measure: time_amendment_signed_by_client_to_sent_to_employee_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "3) Time from amendment signed by client to sent to employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_client_to_sent_to_employee_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "3) Time from amendment signed by client to sent to employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_client_to_sent_to_employee_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "3) Time from amendment signed by client to sent to employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_client_to_sent_to_employee_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "3) Time from amendment signed by client to sent to employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_client_to_sent_to_employee_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "3) Time from amendment signed by client to sent to employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_client_to_sent_to_employee_AVG {
+    type: average
+    label: "AVG"
+    group_label: "3) Time from amendment signed by client to sent to employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+# 4) EOR EX DASHBOARD: TIME FROM AMENDMENT SENT TO EMPLOYEE TO SIGNED BY EMPLOYEE [MINUTES]
+  measure: time_amendment_sent_to_employee_to_signed_by_employee_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+  measure: time_amendment_sent_to_employee_to_signed_by_employee_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+  measure: time_amendment_sent_to_employee_to_signed_by_employee_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+  measure: time_amendment_sent_to_employee_to_signed_by_employee_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+  measure: time_amendment_sent_to_employee_to_signed_by_employee_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+  measure: time_amendment_sent_to_employee_to_signed_by_employee_AVG {
+    type: average
+    label: "AVG"
+    group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
+    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
+                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+              end;;
+  }
+
+# 5) EOR EX DASHBOARD: TIME FROM AMENDMENT SIGNED BY EMPLOYEE TO SIGNED BY EOR CLIENT [MINUTES]
+  measure: time_amendment_signed_by_employee_to_signed_by_eor_client_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_employee_to_signed_by_eor_client_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_employee_to_signed_by_eor_client_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_employee_to_signed_by_eor_client_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_employee_to_signed_by_eor_client_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_employee_to_signed_by_eor_client_AVG {
+    type: average
+    label: "AVG"
+    group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+              end;;
+  }
+
+# 6) EOR EX DASHBOARD: TIME FROM AMENDMENT SIGNED BY EOR CLIENT TO SIGNED BY EOR EMPLOYEE [MINUTES]
+  measure: time_amendment_signed_by_eor_client_to_signed_by_eor_employee_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "6) Time from amendment signed by EOR client to signed by EOR employee [minutes]"
+    sql: case when datediff(millisecond, ${eor_client_signed_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${eor_client_signed_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_eor_client_to_signed_by_eor_employee_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "6) Time from amendment signed by EOR client to signed by EOR employee [minutes]"
+    sql: case when datediff(millisecond, ${eor_client_signed_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${eor_client_signed_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_eor_client_to_signed_by_eor_employee_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "6) Time from amendment signed by EOR client to signed by EOR employee [minutes]"
+    sql: case when datediff(millisecond, ${eor_client_signed_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${eor_client_signed_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_eor_client_to_signed_by_eor_employee_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "6) Time from amendment signed by EOR client to signed by EOR employee [minutes]"
+    sql: case when datediff(millisecond, ${eor_client_signed_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${eor_client_signed_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_eor_client_to_signed_by_eor_employee_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "6) Time from amendment signed by EOR client to signed by EOR employee [minutes]"
+    sql: case when datediff(millisecond, ${eor_client_signed_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${eor_client_signed_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_signed_by_eor_client_to_signed_by_eor_employee_AVG {
+    type: average
+    label: "AVG"
+    group_label: "6) Time from amendment signed by EOR client to signed by EOR employee [minutes]"
+    sql: case when datediff(millisecond, ${eor_client_signed_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${eor_client_signed_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+# KPI) EOR EX DASHBOARD: TIME FROM AMENDMENT REQUESTED TO SIGNED BY ALL PARTIES [MINUTES]
+  measure: time_amendment_requested_to_signed_by_all_parties_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_requested_to_signed_by_all_parties_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_requested_to_signed_by_all_parties_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_requested_to_signed_by_all_parties_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_requested_to_signed_by_all_parties_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_requested_to_signed_by_all_parties_AVG {
+    type: average
+    label: "AVG"
+    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
               end;;
   }
 }

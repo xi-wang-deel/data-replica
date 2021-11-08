@@ -102,6 +102,12 @@ explore: fact_eor_contracts {
     sql_where: ${locked_payrolls.status} = 'locked' ;;
     relationship: one_to_one
   }
+  join: fact_eor_sow {
+    from: fact_eor_sow
+    type: left_outer
+    sql_on: ${fact_eor_contracts.contract_id} = ${fact_eor_sow.eor_contract_id} ;;
+    relationship: one_to_many
+  }
 }
 
 explore: dim_equities {
