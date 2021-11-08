@@ -7,13 +7,24 @@
 
 select distinct
     cs.contract_id,
-    'https://admin.deel.network/contracts_new/'||cs.contract_oid admin_dash_link,
     cs.client_profile_id,
     cs.contractor_profile_id,
     cs.creator_profile_id,
     cs.team_id,
+    cs.eor_team_id,
     ts.organization_id,
+
+    cs.template_id,
+    cs.job_title_id,
+    cs.seniority_id,
+
     cs.contract_oid,
+    'https://admin.deel.network/contracts_new/'||cs.contract_oid as admin_dash_link,
+    cs.name,
+    cs.state,
+    cs.job_title_name,
+    ss.seniority_level as seniority_level,
+    ss.seniority_name as seniority_name,
     cs.contract_type,
     case
         when cs.contract_type in ('payg_milestones') then 'milestone'
@@ -22,14 +33,49 @@ select distinct
         when cs.contract_type in ('eor') then 'eor'
         else 'other'
     end as contract_type_group,
-    cs."STATUS" as status,
+    cs.completed_at,
+    cs.completion_date,
+    
+    cs.effective_date,
+    cs.client_signed_at,
+    cs.contractor_signed_at,
+    cs.first_sign,
+    cs.status,
+    
+    cs.currency,
+    cs.country,
     cs.timezone,
-    ss.seniority_level as seniority_level,
-    ss.seniority_name as seniority_name,
+    
+    cs.termination_notice_date,
+    cs.termination_notice_days,
+    
+    cs.withholding_tax_percentage,
+    cs.invited_client_email,
+    cs.note,
+    cs.who_reports,
+    cs.approves,
+    
+    cs.invited_contractor_email,
     case
         when cs.invited_contractor_email is not null then 1
         else 0
     end as is_contractor_invited,
+    cs.may_have_equity,
+    cs.description,
+    cs.special_clause,
+    cs.client_signature,
+    cs.pdf,
+    cs.attachment,
+    cs.additional_information_reviewed_at,
+    cs.signed_completion_date,
+    cs.contractor_signature,
+    cs.is_main_income,
+    cs.country_specific_check_items_done,
+
+    cs.data,
+    cs.created_at,
+    cs.updated_at,
+
     case
         when first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) is null then 'no_payment'
         when date_trunc('month',first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at)) = date_trunc('month',current_date) then 'new'
@@ -41,12 +87,10 @@ select distinct
         when cs.termination_notice_days >= 10 then '3. 10+'
         else null
     end termination_notice_days_group,
-    cs.created_at as created_at,
-    cs.updated_at as updated_at,
-    cs.deleted_at as deleted_at,
-    cs.effective_date as effective_date,
     case
-        when cs.client_signed_at is not null and cs.contractor_signed_at is not null then datediff('day', cs.created_at, greatest(cs.client_signed_at, cs.contractor_signed_at))
+        when cs.client_signed_at is not null 
+            and cs.contractor_signed_at is not null 
+            then datediff('day', cs.created_at, greatest(cs.client_signed_at, cs.contractor_signed_at))
     end as time_to_countersign,
     case
         when datediff('day', current_timestamp(), cs.effective_date) >= 0 then datediff('day', current_timestamp(), cs.effective_date)
@@ -60,14 +104,11 @@ select distinct
         when datediff('day', current_timestamp(), cs.effective_date) > 10 then 'e) Starting after 10 days'
         else null
     end as days_to_start_bucket,
-    cs.client_signed_at as client_signed_at,
-    cs.contractor_signed_at as contractor_signed_at,
-    cs.completed_at,
     first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) first_payment_at,
     last_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) last_payment_at,
     last_value(pcs.due_at) over(partition by pcs.contract_id order by pcs.created_at) next_payment_due_at,
     last_value(pcs.status) over(partition by pcs.contract_id order by pcs.created_at) payment_cycle_status
-
+    
 from 
     {{active_snapshot('contract_snapshot')}} as cs
     left join {{active_snapshot('teams_snapshot')}} as ts
