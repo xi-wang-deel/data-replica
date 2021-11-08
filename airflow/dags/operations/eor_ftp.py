@@ -66,7 +66,7 @@ def load_to_s3(target_file:str, filename:str) -> None:
     key_folder = Variable.get('s3_ftp_folder')
     s3 = S3Hook(aws_conn_id='s3_conn')
 
-    date_folder = datetime.now().strftime('%Y%m%d')
+    date_folder = datetime.datetime.utcnow().strftime('%Y%m%d')
     filename = filename.replace('.csv', '_') + datetime.datetime.utcnow().strftime('%Y-%m-%d_%H-%M-%S') + '.csv'
 
     s3.load_file(
