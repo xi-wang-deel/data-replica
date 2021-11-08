@@ -223,13 +223,6 @@ view: tickets{
     description: "The original recipient e-mail address of the ticket"
   }
 
-
-  dimension: custom_root_cause_support {
-    type: string
-    sql: ${TABLE}.custom_root_cause_support ;;
-    description: "Custom root cause for support tickets creation"
-  }
-
   dimension: requester_id {
     type: number
     sql: ${TABLE}.requester_id ;;

@@ -66,19 +66,19 @@ view: fact_jira_issues {
       html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
       label: "View in Jira"
   }
-  
+
   dimension: team_name {
       type: string
       sql: ${TABLE}."PROJECT_NAME" ;;
       description: "Indicates Team/Project Name"
     }
-    
+
   dimension: label_tag {
     type: string
     sql: ${TABLE}."LABEL_TAG" ;;
     description: "Label tag"
   }
-  
+
   dimension: priority {
       type: string
       sql: ${TABLE}."PRIORITY" ;;
@@ -228,6 +228,7 @@ view: fact_jira_issues {
     sql: ${TABLE}."USER_GROUP_DEV" in ('dev')  ;;
     description: "Indicates if the user is from dev group"
   }
+
 
   measure: bug_percentage {
     type: number
