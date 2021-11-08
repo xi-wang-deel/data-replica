@@ -1,0 +1,60 @@
+view: dim_cards {
+  sql_table_name: "DBT_POSTGRES_RDS"."DIM_CARD"
+    ;;
+  drill_fields: [id]
+
+  dimension: id {
+    primary_key: yes
+    type: number
+    sql: ${TABLE}."CARD_ID" ;;
+  }
+
+  dimension: external_id {
+    type: string
+    sql: ${TABLE}."EXTERNAL_ID" ;;
+  }
+
+  dimension: is_active {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIVE" ;;
+  }
+
+  dimension: is_blocked {
+    type: yesno
+    sql: ${TABLE}."IS_BLOCKED" ;;
+  }
+
+  dimension: type {
+    type: string
+    sql: ${TABLE}."TYPE" ;;
+    description: "Physical or virtual."
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [id]
+  }
+
+  measure: count_active {
+    type: sum
+    sql: case
+          when ${is_active} = 'true' then 1
+          else 0
+        end;;
+    drill_fields: [id, type]
+  }
+}

@@ -1,0 +1,271 @@
+view: fact_advances {
+  sql_table_name: "DBT_FINTECH"."FACT_ADVANCES" ;;
+  drill_fields: [advance_id]
+
+  measure: count {
+    type: count
+    drill_fields: [detail*]
+  }
+
+  dimension: advance_id {
+    type: number
+    sql: ${TABLE}."ADVANCE_ID" ;;
+    primary_key: yes
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+    description: "Link to fact_contracts."
+  }
+
+  dimension: contractor_id {
+    type: number
+    sql: ${TABLE}."CONTRACTOR_ID" ;;
+    description: "Link to dim_contractors."
+  }
+
+  dimension_group: created_at {
+    type: time
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: pending_at {
+    type: time
+    sql: ${TABLE}."PENDING_AT" ;;
+  }
+
+  dimension_group: updated_at {
+    type: time
+    sql: ${TABLE}."UPDATED_AT" ;;
+  }
+
+  dimension_group: agreed_at {
+    type: time
+    sql: ${TABLE}."AGREED_AT" ;;
+  }
+
+  dimension_group: approved_at {
+    type: time
+    sql: ${TABLE}."APPROVED_AT" ;;
+  }
+
+  dimension_group: settled_at {
+    type: time
+    sql: ${TABLE}."SETTLED_AT" ;;
+  }
+
+  dimension_group: declined_at {
+    type: time
+    sql: ${TABLE}."DECLINED_AT" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+
+  dimension: approval_type {
+    type: string
+    sql: ${TABLE}."APPROVAL_TYPE" ;;
+    description: "Auto-approved or manual."
+  }
+
+  dimension_group: due_date {
+    type: time
+    sql: ${TABLE}."DUE_DATE" ;;
+  }
+
+  dimension: advance_amount {
+    type: number
+    sql: ${TABLE}."ADVANCE_AMOUNT" ;;
+    description: "Amount requested to advance."
+  }
+
+  dimension: discount_amount {
+    type: number
+    sql: ${TABLE}."DISCOUNT_AMOUNT" ;;
+    description: "Cost to advance user in USD."
+  }
+
+  dimension: discount_rate {
+    type: number
+    sql: ${TABLE}."DISCOUNT_RATE" ;;
+    description: "Percentage cost to advance user."
+  }
+
+  dimension: purchased_amount {
+    type: number
+    sql: ${TABLE}."PURCHASED_AMOUNT" ;;
+    description: "Total to repay (advance amount + cost)."
+  }
+
+  dimension: repayment_amount {
+    type: number
+    sql: coalesce(${TABLE}."REPAYMENT_AMOUNT", 0) ;;
+    description: "Amount repaid to date."
+  }
+
+  dimension: days_until_due {
+    type: number
+    sql: ${TABLE}."DAYS_UNTIL_DUE" ;;
+  }
+
+  dimension: advance_amount_bucket {
+    type: string
+    sql: ${TABLE}."ADVANCE_AMOUNT_BUCKET" ;;
+    description: "Buckets based on advance amount from 0-50, 51-500, 501-1000, 1001-2000, 2001-5000, 5000+"
+  }
+
+  measure: total_advance_amount_requested {
+    type: sum
+    sql: ${advance_amount} ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: approved {
+    type: sum
+    sql: case
+          when ${status} not in ('new', 'declined') then 1
+          else 0
+        end;;
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: distinct_users {
+    type: count_distinct
+    sql: ${contractor_id};;
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: count_auto_approvals {
+    type: sum
+    sql: case
+          when ${approval_type} = 'auto_approved' then 1
+          else 0
+        end;;
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_advance_amount {
+    type: sum
+    sql: case
+          when status not in ('new', 'pending', 'declined') then ${advance_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_purchased_amount {
+    type: sum
+    sql: case
+          when status not in ('new', 'pending', 'declined') then ${purchased_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: average_advance_amount {
+    type: average
+    sql: case
+          when status not in ('new', 'pending', 'declined') then ${advance_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_revenue_amount {
+    type: sum
+    sql: case
+          when status not in ('new', 'pending', 'declined') then ${discount_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_settled_amount {
+    type: sum
+    sql: case
+          when ${status} = 'paid' then ${purchased_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_oustanding_amount {
+    type: sum
+    sql: case
+          when ${status} in ('active', 'overdue') then ${purchased_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_lost_amount {
+    type: sum
+    sql: case
+          when ${status} = 'lost' then ${advance_amount} - ${repayment_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_left_to_repay {
+    type: sum
+    sql: case
+          when ${status} not in ('new', 'pending', 'declined') then ${purchased_amount} - ${repayment_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: avg_minutes_to_respond {
+    type: average
+    sql: case
+        when ${approved_at_date} is not null or ${declined_at_date} is not null then datediff('minute', ${pending_at_date}, coalesce(${approved_at_date}, ${declined_at_date}))
+        else null
+        end;;
+    value_format: "00.00"
+    drill_fields: [contractor_id, status]
+    description: "Time in minutes to approve or declined from pending_at."
+  }
+
+  measure: avg_days_to_repay {
+    type: average
+    sql: datediff('day', ${approved_at_date}, ${settled_at_date});;
+    value_format: "00.00"
+    drill_fields: [contractor_id, status]
+    description: "Time in days to settle after apporved_at."
+  }
+
+  set: detail {
+    fields: [
+      advance_id,
+      contract_id,
+      contractor_id,
+      created_at_time,
+      pending_at_time,
+      updated_at_time,
+      agreed_at_time,
+      approved_at_time,
+      settled_at_time,
+      declined_at_time,
+      status,
+      due_date_time,
+      advance_amount,
+      discount_amount,
+      discount_rate,
+      purchased_amount
+    ]
+  }
+}

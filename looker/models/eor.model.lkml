@@ -1,0 +1,80 @@
+connection: "snowflake_analytics"
+
+include: "../views/DBT_EOR/*.view.lkml"
+include: "../views/DBT_AGGREGATION/*.view.lkml"
+include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
+include: "../views/DBT/*.view.lkml"
+
+explore: contractor_activity {
+  join: contractor {
+    from: dim_contractor
+    relationship: many_to_one
+    sql_on: ${contractor_activity.contractor_id} = ${contractor.id} ;;
+  }
+}
+
+explore: client_activity {
+  join: client {
+    from: dim_client
+    relationship: many_to_one
+    sql_on: ${client_activity.client_id} = ${client.id} ;;
+  }
+}
+
+explore: eor_contracts_activity {
+  join: derived_active_entity_count {
+    type: left_outer
+    sql_on: ${eor_contracts_activity.eor_name} = ${derived_active_entity_count.eor_name} ;;
+    relationship: many_to_one
+  }
+}
+
+explore: fact_eor_contracts {
+  join: contract {
+    from: fact_contracts
+    type: left_outer
+    sql_on: ${fact_eor_contracts.contract_id} = ${contract.contract_id} ;;
+    relationship: many_to_one
+  }
+  join: dim_organization {
+    type: left_outer
+    sql_on: ${contract.organization_id} = ${dim_organization.id} ;;
+    relationship: many_to_one
+  }
+  join: dim_contractor {
+    type: left_outer
+    sql_on: ${fact_eor_contracts.employee_profile_id} = ${dim_contractor.id} ;;
+    relationship: many_to_one
+  }
+  join: derived_active_nondeel_country_count {
+    type: left_outer
+    sql_on: ${fact_eor_contracts.employment_country} = ${derived_active_nondeel_country_count.employment_country} ;;
+    relationship: many_to_one
+  }
+  join: health_plan {
+    from: dim_health_plan
+    type: left_outer
+    sql_on: ${fact_eor_contracts.health_plan_id} = ${health_plan.health_plan_id} ;;
+    relationship: many_to_one
+  }
+  join: country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${fact_eor_contracts.employment_country} = ${country.alpha_2} ;;
+    relationship: many_to_one
+  }
+  join: eor_contract_history {
+    type: left_outer
+    sql_on: ${fact_eor_contracts.eor_contract_id} = ${eor_contract_history.eor_contract_id} ;;
+    relationship: one_to_many
+  }
+}
+
+explore: dim_equities {
+  join: client {
+    from: dim_equities
+    type: left_outer
+    sql_on: ${dim_equities.client_id} = ${client.id} ;;
+    relationship: many_to_one
+  }
+}

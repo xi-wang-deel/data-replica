@@ -1,0 +1,290 @@
+view: fact_jira_issues {
+    sql_table_name: "DBT_JIRA"."FACT_JIRA_ISSUES"
+      ;;
+
+    dimension_group: created_day{
+      type: time
+      timeframes: [
+        raw,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      convert_tz: no
+      datatype: date
+      sql: ${TABLE}."CREATED_AT" ;;
+    }
+
+  dimension_group: resolution_day{
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."RESOLVED_AT" ;;
+  }
+
+    dimension: id {
+      type: number
+      primary_key: yes
+      sql: ${TABLE}."ISSUE_ID" ;;
+    }
+
+
+  dimension: jira_issue_link {
+    type: string
+    sql: ${TABLE}."ISSUE_KEY"  ;;
+      html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+      label: "View in Jira"
+  }
+
+    dimension: team_name {
+      type: string
+      sql: ${TABLE}."PROJECT_NAME" ;;
+      description: "Indicates Team/Project Name"
+    }
+
+    dimension: priority {
+      type: string
+      sql: ${TABLE}."PRIORITY" ;;
+      description: "Low, Medium or High"
+    }
+
+  dimension: project_category {
+    type: string
+    sql: ${TABLE}."PROJECT_CATEGORY" ;;
+    description: "If project is related to product."
+  }
+
+    dimension: status_category {
+      type: string
+      sql: ${TABLE}."STATUS_CATEGORY" ;;
+      description: "To Do, In Progress, Done."
+    }
+
+  dimension: epic_name {
+    type: string
+    sql: ${TABLE}."EPIC_NAME" ;;
+    description: "Epic Issue name"
+  }
+
+  dimension: team_handling {
+    type: string
+    sql: ${TABLE}."TEAM_HANDLING" ;;
+    description: "Parent Team Category Name"
+  }
+
+
+    dimension: status_name {
+      type: string
+      sql: ${TABLE}."STATUS_NAME" ;;
+      description: "Open, Escalated, Backlog, To Do, In Progress, Others."
+    }
+
+    dimension: issue_type {
+      type: string
+      sql: ${TABLE}."ISSUE_TYPE" ;;
+      description: "Task, Epic, Story, Bug, Others."
+    }
+
+  dimension: resolution_comment {
+    type: string
+    sql: ${TABLE}."RESOLUTION" ;;
+    description: "Comment on resolution"
+  }
+
+  dimension: assignee {
+    type: string
+    sql: ${TABLE}."ASSIGNEE_NAME" ;;
+    description: "Person Assigned."
+  }
+
+  dimension: team_lead {
+    type: string
+    sql: ${TABLE}."LEAD_NAME" ;;
+    description: "Person Assigned."
+  }
+
+  dimension: project_name {
+    type: string
+    sql: ${TABLE}."PROJECT_NAME" ;;
+    description: "Project involved."
+  }
+
+  dimension: issue_type_is_task {
+    type: yesno
+    sql: ${TABLE}."ISSUE_TYPE" = 'Task' ;;
+  }
+
+  dimension: issue_type_is_bug {
+    type: yesno
+    sql: ${TABLE}."ISSUE_TYPE" = 'Bug' ;;
+  }
+
+  dimension: issue_type_is_task_subtask {
+    type: yesno
+    sql: ${TABLE}."ISSUE_TYPE" in ('Task', 'Subtask');;
+  }
+
+  dimension: issue_category {
+    type: string
+    sql: ${TABLE}."ISSUE_CATEGORY";;
+  }
+
+  dimension: bug_discovered_on {
+    type: string
+    sql: ${TABLE}."BUG_DISCOVERED_ON";;
+    description: "Indicates environment where the bug was found"
+  }
+
+  dimension: has_code_changes {
+    type: yesno
+    sql: ${TABLE}."HAS_CODE_CHANGES" = 1   ;;
+    description: "Is true if bug had any pull request linked in Jira"
+  }
+
+  dimension: was_escalated {
+    type: yesno
+    sql: ${TABLE}."WAS_ESCALATED" = 'Escalated'   ;;
+    description: "Is true if issue had status Escalated in Jira"
+  }
+
+  dimension: story_points {
+    type: number
+    sql: ${TABLE}."STORY_POINTS" ;;
+  }
+
+  dimension: times_reopened {
+    type: number
+    sql: ${TABLE}."TIMES_REOPENED" ;;
+    description: "Indicates the number of times an issue was reoponed in Jira"
+  }
+
+  dimension: is_reopened {
+    type: yesno
+    sql: ${TABLE}."TIMES_REOPENED" > 0  ;;
+    description: "Indicates if issues were reopened"
+  }
+
+  dimension: is_cs_dev_production_bug {
+    type: yesno
+    sql: ${TABLE}."PRODUCTION_BUG" in ('CS Production Bug')   ;;
+    description: "Indicates issues of type Bug, with Code Changes/PR in Github and assigned to CS-Dev"
+  }
+
+  dimension: hs_to_resolution {
+    type: number
+    sql: ${TABLE}."HOURS_TO_RESOLUTION" ;;
+    description: "Indicates the number of hours from ticket creation to resolution"
+  }
+
+#
+#measure: count_reopened {
+#  type: sum
+#  sql: CASE
+#          WHEN times_reopened is not null THEN 1
+#          ELSE 0
+#       END;;
+#  drill_fields: [issue_detail*]
+#}
+#
+#
+
+
+  measure: count {
+    type: count
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_and_percentage_hovering {
+    type: count
+    drill_fields: [issue_detail*]
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+  }
+
+  measure: number_of_open_issues {
+    type: count
+
+    filters: {
+      field: status_category
+      value: "-Done"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: number_of_closed_issues {
+    type: count
+
+    filters: {
+      field: status_category
+      value: "Done"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: distinct_issues {
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_escalated_to_payments_team {
+    type: sum
+    sql: case
+          when ${was_escalated} = true and ${team_handling} = 'Payments Team' then 1
+          else 0
+        end;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: number_of_tasks {
+    type: count_distinct
+    sql:
+      CASE WHEN ${issue_type} = 'Task'
+      THEN ${id}
+      END ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: done_vs_total_issues {
+    type: number
+    value_format: "0.0%"
+    sql:${number_of_closed_issues}/NULLIF(${distinct_issues},0);;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: closed_vs_open_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${number_of_closed_issues}/NULLIF(${number_of_open_issues},0) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_percent {
+    type: percent_of_total
+    sql: ${count} ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: avg_hs_to_resolution {
+    type: average
+    precision: 2
+    value_format: "0.00"
+    sql: ${hs_to_resolution} ;;
+    drill_fields: [issue_detail*]
+  }
+
+
+  set: issue_detail {
+    fields: [jira_issue_link, created_day_date, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name ]
+  }
+
+  }

@@ -1,0 +1,126 @@
+view: fact_payments {
+  sql_table_name: "DBT_PAYMENTS"."FACT_PAYMENTS"
+    ;;
+
+  dimension: amount {
+    type: number
+    sql: ${TABLE}."AMOUNT" ;;
+  }
+
+  dimension: client_ref {
+    type: string
+    sql: ${TABLE}."CLIENT_REF" ;;
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}."CURRENCY" ;;
+  }
+
+  dimension: data {
+    type: string
+    sql: ${TABLE}."DATA" ;;
+  }
+
+  dimension_group: deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: fees {
+    type: string
+    sql: ${TABLE}."FEES" ;;
+  }
+
+  dimension: is_error {
+    type: number
+    sql: ${TABLE}."IS_ERROR" ;;
+  }
+
+  dimension: payment_id {
+    type: number
+    sql: ${TABLE}."PAYMENT_ID" ;;
+    primary_key: yes
+  }
+
+  dimension: provider {
+    type: string
+    sql: ${TABLE}."PROVIDER" ;;
+  }
+
+  dimension: provider_ref {
+    type: string
+    sql: ${TABLE}."PROVIDER_REF" ;;
+  }
+
+  dimension: result {
+    type: string
+    sql: ${TABLE}."RESULT" ;;
+  }
+
+  dimension: settlement_amount {
+    type: number
+    sql: ${TABLE}."SETTLEMENT_AMOUNT" ;;
+  }
+
+  dimension: settlement_currency {
+    type: string
+    sql: ${TABLE}."SETTLEMENT_CURRENCY" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [client_ref, currency, amount]
+  }
+
+  measure: count_failed_payments {
+    type: sum
+    sql: case
+          when ${status} = 'FAILED' then 1
+          else 0
+        end;;
+    drill_fields: [client_ref, currency, amount]
+  }
+}

@@ -1,0 +1,41 @@
+connection: "snowflake_analytics"
+
+include: "../views/dbt_marketing/*.view.lkml"                # include all views in the views/ folder in this project
+include: "../views/DBT/*.view.lkml"                # include all views in the views/ folder in this project
+
+# # Select the views that should be a part of this model,
+# # and define the joins that connect them together.
+#
+explore: inbound_leads {
+  join: dim_client_country {
+    type: left_outer
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${inbound_leads.country} = ${dim_client_country.alpha_2} ;;
+  }
+}
+
+explore: gtm_funnel_action_date {
+  join: dim_client_country {
+    type: left_outer
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${gtm_funnel_action_date.country} = ${dim_client_country.alpha_2} ;;
+  }
+}
+
+explore: multi_channel_ovierview_dashboard {}
+
+explore: paid_performance {}
+
+explore: paid_performance_with_countries {}
+#   join: orders {
+#     relationship: many_to_one
+#     sql_on: ${orders.id} = ${order_items.order_id} ;;
+#   }
+#
+#   join: users {
+#     relationship: many_to_one
+#     sql_on: ${users.id} = ${orders.user_id} ;;
+#   }
+# }

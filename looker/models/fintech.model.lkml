@@ -1,0 +1,57 @@
+connection: "snowflake_analytics"
+
+include: "../views/DBT_FINTECH/*.view.lkml"
+include: "../views/DBT_AGGREGATION/*.view.lkml"
+include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
+include: "../views/DBT/*.view.lkml"
+
+explore: fact_advances {
+  join: contractor {
+    from: dim_contractor
+    relationship: many_to_one
+    sql_on: ${fact_advances.contractor_id} = ${contractor.id} ;;
+  }
+  join: contract {
+    from: fact_contracts
+    relationship: many_to_one
+    sql_on: ${fact_advances.contract_id} = ${contract.contract_id} ;;
+  }
+  join: client {
+    from: dim_client
+    relationship: many_to_one
+    sql_on: ${contract.client_profile_id} = ${client.id} ;;
+  }
+}
+
+explore: fact_cards {
+  join: contractor {
+    from: dim_contractor
+    type:  full_outer
+    relationship: many_to_one
+    sql_on: ${fact_cards.contractor_id} = ${contractor.id} ;;
+  }
+  join: cards {
+    from: dim_cards
+    type:  full_outer
+    relationship: many_to_one
+    sql_on: ${fact_cards.card_id} = ${cards.id} ;;
+  }
+}
+
+explore: fact_cards_balances {
+  join: contractor {
+    from: dim_contractor
+    type:  full_outer
+    relationship: many_to_one
+    sql_on: ${fact_cards_balances.contractor_id} = ${contractor.id} ;;
+  }
+}
+
+explore: monthly_cards_costs {
+  join: contractor {
+    from: dim_contractor
+    type:  full_outer
+    relationship: many_to_one
+    sql_on: ${monthly_cards_costs.contractor_id} = ${contractor.id} ;;
+  }
+}

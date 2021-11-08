@@ -1,0 +1,243 @@
+view: churn_and_retention {
+  sql_table_name: "DBT_SUCCESS"."CHURN_AND_RETENTION"
+    ;;
+
+  dimension: primary_key {
+    primary_key: yes
+    hidden:  yes
+    sql: CONCAT(${TABLE}."ANALYSED_MONTH", ${TABLE}."ORGANIZATION_ID") ;;
+  }
+
+  dimension_group: analysed_month {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."ANALYSED_MONTH" ;;
+  }
+
+  dimension: activity_type {
+    type: string
+    sql: ${TABLE}."ACTIVITY_TYPE" ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  measure: orgs_at_the_beginning {
+    type: sum
+    sql: ${TABLE}."ORGS_AT_THE_BEGINNING" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, orgs_at_the_beginning]
+  }
+
+  measure: orgs_at_the_beginning_v2 {
+    type: sum
+    sql: ${TABLE}."ORGS_AT_THE_BEGINNING_V2" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, orgs_at_the_beginning_v2]
+  }
+
+  measure: ratained_orgs {
+    type: sum
+    sql: ${TABLE}."RATAINED_ORGS" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, ratained_orgs]
+  }
+
+  measure: ratained_orgs_v2 {
+    type: sum
+    sql: ${TABLE}."RATAINED_ORGS_V2" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, ratained_orgs_v2]
+  }
+
+  measure: churned_orgs {
+    type: sum
+    sql: ${TABLE}."CHURNED_ORGS" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_orgs]
+  }
+
+  measure: churned_orgs_v2 {
+    type: sum
+    sql: ${TABLE}."CHURNED_ORGS_V2" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_orgs_v2]
+  }
+
+  measure: new_orgs {
+    type: sum
+    sql: ${TABLE}."NEW_ORGS" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, new_orgs]
+  }
+
+  measure: upsell_orgs {
+    type: sum
+    sql: ${TABLE}."UPSELL_ORGS" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, upsell_orgs]
+  }
+
+  measure: downsell_orgs {
+    type: sum
+    sql: ${TABLE}."DOWNSELL_ORGS" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, downsell_orgs]
+  }
+
+  measure: logo_retention {
+    type:  number
+    value_format_name: percent_2
+    sql: ${ratained_orgs} * 1.0 / nullif(${orgs_at_the_beginning},0)   ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, ratained_orgs, orgs_at_the_beginning]
+  }
+
+  measure: logo_retention_v2 {
+    type:  number
+    value_format_name: percent_2
+    sql: ${ratained_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, ratained_orgs_v2, orgs_at_the_beginning_v2]
+  }
+
+  measure: logo_churn {
+    type:  number
+    value_format_name: percent_2
+    sql: -1 * ${churned_orgs} * 1.0 / nullif(${orgs_at_the_beginning},0)   ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_orgs, orgs_at_the_beginning]
+  }
+
+  measure: logo_churn_v2 {
+    type:  number
+    value_format_name: percent_2
+    sql: -1 * ${churned_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_orgs_v2, orgs_at_the_beginning_v2]
+  }
+
+
+  measure: mrr_at_the_beginning {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."MRR_AT_THE_BEGINNING" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, mrr_at_the_beginning]
+  }
+
+  measure: mrr_at_the_beginning_v2 {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."MRR_AT_THE_BEGINNING_V2" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, mrr_at_the_beginning_v2]
+  }
+
+  measure: retained_mrr {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."RETAINED_MRR" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_mrr]
+  }
+
+  measure: retained_mrr_v2 {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."RETAINED_MRR_V2" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_mrr_v2]
+  }
+
+  measure: churned_mrr {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."CHURNED_MRR" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_mrr]
+  }
+
+  measure: churned_mrr_v2 {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."CHURNED_MRR_V2" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_mrr_v2]
+  }
+
+  measure: new_mrr {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."NEW_MRR" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, new_mrr]
+  }
+
+  measure: upsell_mrr {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."UPSELL_MRR" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, upsell_mrr]
+  }
+
+  measure: downsell_mrr {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."DOWNSELL_MRR" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, downsell_mrr]
+  }
+
+  measure: mrr_retention {
+    type:  number
+    value_format_name: percent_2
+    sql: ${retained_mrr} * 1.0 / nullif(${mrr_at_the_beginning},0)   ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_mrr, mrr_at_the_beginning]
+  }
+
+  measure: mrr_retention_v2 {
+    type:  number
+    value_format_name: percent_2
+    sql: ${retained_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2},0)   ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_mrr_v2, mrr_at_the_beginning_v2]
+  }
+
+  measure: mrr_churn {
+    type:  number
+    value_format_name: percent_2
+    sql: -1 * ${churned_mrr} * 1.0 / nullif(${mrr_at_the_beginning},0)   ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_mrr, mrr_at_the_beginning]
+  }
+
+  measure: mrr_churn_v2 {
+    type:  number
+    value_format_name: percent_2
+    sql: -1 * ${churned_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2},0)   ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_mrr_v2, mrr_at_the_beginning_v2]
+  }
+
+  measure: net_revenue_retention {
+    type:  number
+    value_format_name: percent_2
+    sql: (nullif(${mrr_at_the_beginning},0) + nullif(${upsell_mrr},0) + nullif(${downsell_mrr},0) + nullif(${churned_mrr},0) ) / nullif(${mrr_at_the_beginning},0);;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, mrr_at_the_beginning, upsell_mrr, downsell_mrr, churned_mrr]
+  }
+
+  measure: net_revenue_retention_v2 {
+    type:  number
+    value_format_name: percent_2
+    sql: (nullif(${mrr_at_the_beginning_v2},0) + nullif(${upsell_mrr},0) + nullif(${downsell_mrr},0) + nullif(${churned_mrr_v2},0) ) / nullif(${mrr_at_the_beginning_v2},0);;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, mrr_at_the_beginning_v2, upsell_mrr, downsell_mrr, churned_mrr_v2]
+  }
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+
+  measure: count_distinct_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [organization.company_name,account_owner.user_name,account_owner.team,account_owner.sales_lead,customer_success_manager.user_name,organization.company_size,]
+  }
+}

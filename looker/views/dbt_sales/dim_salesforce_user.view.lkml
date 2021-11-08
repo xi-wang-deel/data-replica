@@ -1,0 +1,93 @@
+view: dim_salesforce_user {
+  sql_table_name: "DBT_SALES"."DIM_SALESFORCE_USER"
+    ;;
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: department {
+    type: string
+    sql: ${TABLE}."DEPARTMENT" ;;
+  }
+
+  dimension: is_active {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIVE" ;;
+  }
+
+  dimension: manager_id {
+    type: string
+    hidden: yes
+    sql: ${TABLE}."MANAGER_ID" ;;
+  }
+
+  dimension: region {
+    type: string
+    sql: ${TABLE}."REGION" ;;
+  }
+
+  dimension: sales_lead {
+    type: string
+    sql: ${TABLE}."SALES_LEAD" ;;
+  }
+
+  dimension: segment {
+    type: string
+    sql: ${TABLE}."SEGMENT" ;;
+  }
+
+  dimension: team {
+    type: string
+    sql: ${TABLE}."TEAM" ;;
+  }
+
+  dimension: title {
+    type: string
+    sql: ${TABLE}."TITLE" ;;
+  }
+
+  dimension: user_email {
+    type: string
+    sql: ${TABLE}."USER_EMAIL" ;;
+  }
+
+  dimension: user_id {
+    type: string
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}."USER_ID" ;;
+  }
+
+  dimension: user_name {
+    type: string
+    sql: ${TABLE}."USER_NAME" ;;
+  }
+
+  dimension: user_role_id {
+    type: string
+    hidden: yes
+    sql: ${TABLE}."USER_ROLE_ID" ;;
+  }
+
+  dimension: user_timezone {
+    type: string
+    sql: ${TABLE}."USER_TIMEZONE" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+
+}

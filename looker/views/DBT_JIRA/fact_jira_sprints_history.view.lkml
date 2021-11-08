@@ -1,0 +1,147 @@
+view: fact_jira_sprints_history {
+  sql_table_name: "DBT_JIRA"."FACT_JIRA_SPRINTS_HISTORY"
+    ;;
+
+  dimension_group: sprint_start_date{
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."SPRINT_START_DATE" ;;
+  }
+
+  dimension_group: sprint_end_date{
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."SPRINT_END_DATE" ;;
+  }
+
+  dimension: issue_id {
+    type: number
+  #primary_key: yes
+    sql: ${TABLE}."ISSUE_ID" ;;
+  }
+
+  dimension: sprint_id {
+    type: number
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}."SPRINT_ID" ;;
+  }
+
+  dimension: sprint_name {
+    type: number
+    sql: ${TABLE}."SPRINT_NAME" ;;
+    description: "Indicates Sprint Name"
+  }
+
+  dimension: board_name {
+    type: string
+    sql: ${TABLE}."BOARD_NAME" ;;
+    description: "Indicates Board Name"
+  }
+
+  dimension: is_issue_last_sprint {
+    type: yesno
+    sql: ${TABLE}."IS_LAST_SPRINT" = 1   ;;
+    description: "Is true if issue was closed in this sprint"
+  }
+
+  dimension: is_open_in_sprint {
+    type: yesno
+    sql: ${TABLE}."ISSUE_SPRINT_STATUS_OPEN" = 'Open'   ;;
+    description: "Is true if issue was open in sprint"
+  }
+
+  dimension: is_created_in_sprint {
+    type: yesno
+    sql: ${TABLE}."ISSUE_SPRINT_STATUS_CREATED" = 'Created'  ;;
+    description: "Is true if issue was created in sprint"
+  }
+
+  dimension: is_closed_in_sprint {
+    type: yesno
+    sql: ${TABLE}."ISSUE_SPRINT_STATUS_CLOSED" = 'Closed'   ;;
+    description: "Is true if issue was closed in sprint"
+  }
+
+
+
+
+  measure: count {
+    type: count
+    drill_fields: [sprint_detail*]
+  }
+
+  measure: number_of_open_issues {
+    type: count
+
+    filters: {
+      field: is_open_in_sprint
+      value: "yes"
+    }
+    drill_fields: [sprint_detail*]
+  }
+
+  measure: number_of_created_issues {
+    type: count
+
+    filters: {
+      field: is_created_in_sprint
+      value: "yes"
+    }
+    drill_fields: [sprint_detail*]
+  }
+
+  measure: number_of_closed_issues {
+    type: count
+
+    filters: {
+      field: is_closed_in_sprint
+      value: "yes"
+    }
+    drill_fields: [sprint_detail*]
+  }
+
+  measure: distinct_issues {
+    type: count_distinct
+    sql: ${issue_id} ;;
+    drill_fields: [sprint_detail*]
+  }
+
+  measure: total_story_points {
+    type: sum_distinct
+    sql: ${fact_jira_issues.story_points} ;;
+    drill_fields: [sprint_detail*]
+  }
+
+
+
+  measure: closed_vs_open_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${number_of_closed_issues}/NULLIF(${number_of_open_issues},0) ;;
+    drill_fields: [sprint_detail*]
+  }
+
+  set: sprint_detail {
+    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.created_day_date, fact_jira_issues.status_name,fact_jira_issues.status_category, fact_jira_issues.priority,fact_jira_issues.issue_category,fact_jira_issues.team_handling, fact_jira_issues.assignee,fact_jira_issues.issue_type, fact_jira_issues.project_name, fact_jira_issues.epic_name ]
+  }
+
+}

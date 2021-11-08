@@ -1,0 +1,561 @@
+view: fact_organization_activity {
+  sql_table_name: "DBT_SALES"."FACT_ORGANIZATION_ACTIVITY"
+    ;;
+
+###############<<<<<<<<<<<DIMENSIONS>>>>>>>>>>###############
+
+  dimension: h_contractor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."CONTRACTOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: new_or_existing_company {
+    type: string
+    sql: ${TABLE}."NEW_OR_EXISTING_COMPANY" ;;
+  }
+
+  dimension: h_new_contractor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_CONTRACTOR_CONTRACTS_ACTIVE" ;;
+  }
+
+
+  dimension: h_contractor_revenue {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."CONTRACTOR_REVENUE" ;;
+  }
+
+  dimension: h_contractor_revenue_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."CONTRACTOR_REVENUE_MTD" ;;
+  }
+
+  dimension_group: activity {
+    type: time
+    timeframes: [
+      month
+      # ,quarter,
+      # year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."DATE" ;;
+  }
+
+  dimension: h_dpa_revenue {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."DPA_REVENUE" ;;
+  }
+
+  dimension: h_dpa_revenue_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."DPA_REVENUE_MTD" ;;
+  }
+
+  dimension: h_eor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_new_eor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_eor_revenue {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."EOR_REVENUE" ;;
+  }
+
+  dimension: h_eor_revenue_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."EOR_REVENUE_MTD" ;;
+  }
+
+  dimension: h_equipment_revenue {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."EQUIPMENT_REVENUE" ;;
+  }
+
+  dimension: h_equipment_revenue_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."EQUIPMENT_REVENUE_MTD" ;;
+  }
+
+  dimension: h_fintech_revenue {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."FINTECH_REVENUE" ;;
+  }
+
+  dimension: h_fintech_revenue_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."FINTECH_REVENUE_MTD" ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  dimension: h_other_revenue {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."OTHER_REVENUE" ;;
+  }
+
+  dimension: h_other_revenue_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."OTHER_REVENUE_MTD" ;;
+  }
+
+  dimension: h_shield_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."SHIELD_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_new_shield_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_SHIELD_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_shield_revenue {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."SHIELD_REVENUE" ;;
+  }
+
+  dimension: h_shield_revenue_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."SHIELD_REVENUE_MTD" ;;
+  }
+
+  dimension: h_total_contracts_active {
+    type: number
+    label: "total_contracts_active_for_org"
+    sql: ${TABLE}."TOTAL_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_new_total_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_TOTAL_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_total_revenue {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."TOTAL_REVENUE" ;;
+  }
+
+  dimension: h_total_revenue_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."TOTAL_REVENUE_MTD" ;;
+  }
+
+  dimension: Revenue_Types{
+    case: {
+      when: {
+        label: "Total Revenue"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "EOR Revenue"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "Contractor Revenue"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "FinTech Revenue"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "Shield Revenue"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "Equipment Revenue"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "DPA Revenue"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "Other Revenue"
+        sql: 1=1 ;;
+      }
+    }
+  }
+
+  dimension: Contract_and_Client_Types{
+    case: {
+      when: {
+        label: "Total"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "EOR"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "Contractor"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "Shield"
+        sql: 1=1 ;;
+      }
+    }
+  }
+
+###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
+########REVENUE
+
+  measure: total_revenue {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_total_revenue} ;;
+    drill_fields: []
+  }
+
+  measure: ARR {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_total_revenue}*12 ;;
+    drill_fields: []
+  }
+
+  measure: total_revenue_MTD {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_total_revenue_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: fintech_revenue {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_fintech_revenue} ;;
+    drill_fields: []
+  }
+
+  measure: fintech_revenue_MTD {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_fintech_revenue_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: eor_revenue {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_eor_revenue} ;;
+    drill_fields: []
+  }
+
+  measure: eor_revenue_MTD {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_eor_revenue_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: contractor_revenue {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_contractor_revenue} ;;
+    drill_fields: []
+  }
+
+  measure: contractor_revenue_MTD {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_contractor_revenue_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: shield_revenue {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_shield_revenue} ;;
+    drill_fields: []
+  }
+
+  measure: shield_revenue_MTD {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_shield_revenue_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: equipment_revenue {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_equipment_revenue} ;;
+    drill_fields: []
+  }
+
+  measure: equipment_revenue_MTD {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_equipment_revenue_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: dpa_revenue {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_dpa_revenue} ;;
+    drill_fields: []
+  }
+
+  measure: dpa_revenue_MTD {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_dpa_revenue_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: other_revenue {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_other_revenue} ;;
+    drill_fields: []
+  }
+
+  measure: other_revenue_MTD {
+    type: sum
+    group_label: "Revenue"
+    precision: 2
+    value_format: "$###,###"
+    sql: ${h_other_revenue_mtd} ;;
+    drill_fields: []
+  }
+
+###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
+########CONTRACTS
+
+  measure: total_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_total_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: eor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: contractor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_contractor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: shield_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_shield_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: new_total_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_total_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: new_eor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: new_contractor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_contractor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: new_shield_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_shield_contracts_active} ;;
+    drill_fields: []
+  }
+
+###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
+########CLIENTS
+
+  measure: total_clients_active {
+    type: sum
+    group_label: "Clients"
+    sql:
+      CASE WHEN
+                  ${h_total_contracts_active} > 0
+                  OR ${h_eor_contracts_active} > 0
+                  OR ${h_contractor_contracts_active} > 0
+                  OR ${h_shield_contracts_active} >0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure:eor_clients_active {
+    type: sum
+    group_label: "Clients"
+    sql:
+      CASE WHEN
+                  ${h_eor_contracts_active} > 0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure: contractor_clients_active {
+    type: sum
+    group_label: "Clients"
+    sql:
+      CASE WHEN
+                  ${h_contractor_contracts_active} > 0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure: shield_clients_active {
+    type: sum
+    group_label: "Clients"
+    sql:
+      CASE WHEN
+                  ${h_shield_contracts_active} >0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
+########CALCULATED
+
+  measure: avg_revenue_per_client {
+    type: number
+    group_label: "Averages"
+    value_format: "$###,###.00"
+    sql: ${total_revenue}/NULLIF(${total_clients_active},0) ;;
+    drill_fields: []
+  }
+
+  measure: avg_eor_revenue_per_client {
+    type: number
+    group_label: "Averages"
+    value_format: "$###,###.00"
+    sql: ${eor_revenue}/NULLIF(${eor_clients_active},0) ;;
+    drill_fields: []
+  }
+
+  measure: avg_contractor_revenue_per_client {
+    type: number
+    group_label: "Averages"
+    value_format: "$###,###.00"
+    sql: ${contractor_revenue}/NULLIF(${contractor_clients_active},0) ;;
+    drill_fields: []
+  }
+
+  measure: avg_shield_revenue_per_client {
+    type: number
+    group_label: "Averages"
+    value_format: "$###,###.00"
+    sql: ${shield_revenue}/NULLIF(${shield_clients_active},0) ;;
+    drill_fields: []
+  }
+
+  measure: avg_revenue_per_contract {
+    type: number
+    group_label: "Averages"
+    value_format: "$###,###.00"
+    sql: ${total_revenue}/NULLIF(${total_contracts_active},0) ;;
+    drill_fields: []
+  }
+
+  measure: avg_eor_revenue_per_contract {
+    type: number
+    group_label: "Averages"
+    value_format: "$###,###.00"
+    sql: ${eor_revenue}/NULLIF(${eor_contracts_active},0) ;;
+    drill_fields: []
+  }
+
+  measure: avg_contractor_revenue_per_contract {
+    type: number
+    group_label: "Averages"
+    value_format: "$###,###.00"
+    sql: ${contractor_revenue}/NULLIF(${contractor_contracts_active},0) ;;
+    drill_fields: []
+  }
+
+  measure: avg_shield_revenue_per_contract {
+    type: number
+    group_label: "Averages"
+    value_format: "$###,###.00"
+    sql: ${shield_revenue}/NULLIF(${shield_contracts_active},0) ;;
+    drill_fields: []
+  }
+
+}

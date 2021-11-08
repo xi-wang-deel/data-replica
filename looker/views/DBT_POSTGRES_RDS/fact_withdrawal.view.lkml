@@ -1,0 +1,163 @@
+view: fact_withdrawal {
+  sql_table_name: "DBT_POSTGRES_RDS"."FACT_WITHDRAWAL"
+    ;;
+
+  dimension: approval_required_reason {
+    type: string
+    sql: ${TABLE}."APPROVAL_REQUIRED_REASON" ;;
+  }
+
+  dimension: automation_rule_id {
+    type: number
+    sql: ${TABLE}."AUTOMATION_RULE_ID" ;;
+  }
+
+  dimension: client_method {
+    type: number
+    sql: ${TABLE}."CLIENT_METHOD" ;;
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension: external_transaction_id {
+    type: string
+    sql: ${TABLE}."EXTERNAL_TRANSACTION_ID" ;;
+  }
+
+  dimension_group: paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."PAID_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: payload {
+    type: string
+    sql: ${TABLE}."PAYLOAD" ;;
+  }
+
+  dimension: payment_method {
+    type: string
+    sql: ${TABLE}."PAYMENT_METHOD" ;;
+  }
+
+  dimension: purpose {
+    type: string
+    sql: ${TABLE}."PURPOSE" ;;
+  }
+
+  dimension: rates {
+    type: string
+    sql: ${TABLE}."RATES" ;;
+  }
+
+  dimension: reference {
+    type: string
+    sql: ${TABLE}."REFERENCE" ;;
+  }
+
+  dimension: revenue {
+    type: number
+    sql: ${TABLE}."REVENUE" ;;
+  }
+
+  dimension: settlement_amount {
+    type: number
+    sql: ${TABLE}."SETTLEMENT_AMOUNT" ;;
+  }
+
+  dimension: settlement_currency {
+    type: string
+    sql: ${TABLE}."SETTLEMENT_CURRENCY" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: transaction_id {
+    type: number
+    sql: ${TABLE}."TRANSACTION_ID" ;;
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: used_psp {
+    type: string
+    sql: ${TABLE}."USED_PSP" ;;
+  }
+
+  dimension: withdrawal_id {
+    type: number
+    sql: ${TABLE}."WITHDRAWAL_ID" ;;
+  }
+
+  dimension: withdrawal_method {
+    type: number
+    sql: ${TABLE}."WITHDRAWAL_METHOD" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [withdrawal_id, withdrawal_method]
+  }
+
+  measure: count_paid {
+    type: sum
+    sql: case
+          when ${status} = 'paid'  then 1
+          else 0
+        end;;
+    drill_fields: [withdrawal_id, withdrawal_method]
+  }
+
+  measure: count_cancelled {
+    type: sum
+    sql: case
+            when ${status} = 'cancelled' then 1
+            else 0
+          end;;
+    drill_fields: [withdrawal_id, withdrawal_method]
+  }
+
+  measure: count_automated {
+    type: sum
+    sql: case
+          when ${automation_rule_id} > 0 then 1
+          else 0
+        end;;
+    drill_fields: [withdrawal_id, withdrawal_method]
+  }
+}

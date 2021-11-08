@@ -1,0 +1,134 @@
+view: revenues {
+  sql_table_name: "DBT_REVENUE"."FACT_REVENUES" ;;
+
+  dimension: primary_key {
+    primary_key: yes
+    hidden:  yes
+    sql: ${TABLE}."REVENUE_ID" ;;
+  }
+
+  dimension: ref_id {
+    type: number
+    sql: ${TABLE}."REF_ID" ;;
+  }
+
+  dimension: invoice_id {
+    type: number
+    sql: ${TABLE}."INVOICE_ID" ;;
+  }
+
+  dimension: revenue_stream_id {
+    type: number
+    sql: ${TABLE}."REVENUE_STREAM_ID" ;;
+  }
+
+  dimension: profile_id {
+    type: number
+    sql: ${TABLE}."PROFILE_ID" ;;
+  }
+
+  dimension: team_id {
+    type: number
+    sql: ${TABLE}."TEAM_ID" ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  dimension: is_new_company {
+    type: string
+    sql: ${TABLE}."IS_NEW_COMPANY" ;;
+  }
+
+  dimension: revenue_activity_type {
+    type: string
+    sql: ${TABLE}."REVENUE_ACTIVITY_TYPE" ;;
+  }
+
+  dimension: company_description {
+    type: string
+    sql: ${TABLE}."COMPANY_DESCRIPTION" ;;
+  }
+
+  dimension_group: revenue {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REVENUE_DATE" ;;
+  }
+
+  dimension_group: rev_day_of_month {
+    type: time
+    view_label: "_PoP"
+    timeframes: [
+      raw,
+      time,
+      date,
+      day_of_month,
+    ]
+    sql: ${TABLE}."REVENUE_DATE" ;;
+  }
+
+  dimension: revenue_usd {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."REVENUE_IN_USD" ;;
+  }
+
+  measure: revenue_in_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${revenue_usd} ;;
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
+      organization.company_name, organization.company_size,
+      revenue_in_usd]
+  }
+
+  measure: revenue_mtd_in_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${revenue_raw})
+      THEN ${revenue_usd} ELSE NULL END ;;
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
+      organization.company_name, organization.company_size,
+      revenue_mtd_in_usd]
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
+      organization.company_name, organization.company_size,
+      revenue_mtd_in_usd]
+  }
+
+  measure: arr {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${revenue_usd}*12 ;;
+  }
+
+  measure: eor_revenue_in_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+       ${revenue_stream.revenue_category} in ('EOR')
+      THEN ${revenue_usd} ELSE 0 END;;
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream, organization.company_name, organization.company_size, revenue_mtd_in_usd]
+  }
+
+
+}

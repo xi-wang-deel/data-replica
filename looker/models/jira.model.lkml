@@ -1,0 +1,35 @@
+connection: "snowflake_analytics"
+
+include: "../views/DBT_JIRA/*.view.lkml"                # include all views in the views/ folder in this project
+include: "../views/DBT/*.view.lkml"
+include: "../views/DBT_JIRA/*.dashboard"
+
+                                              # include all views in the views/ folder in this project
+
+explore: fact_jira_issues {
+  join: fact_jira_sprints_history {
+    from: fact_jira_sprints_history
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${fact_jira_sprints_history.issue_id} ;;
+    relationship: one_to_many
+  }
+}
+
+explore: dim_jira_bugs {
+  join: fact_jira_issues {
+    from: fact_jira_issues
+    type: left_outer
+    sql_on: ${dim_jira_bugs.id} = ${fact_jira_issues.id} ;;
+    relationship: many_to_one
+  }
+}
+
+
+explore: fact_jira_sprints_history {
+  join: fact_jira_issues {
+    from: fact_jira_issues
+    type: left_outer
+    sql_on:  ${fact_jira_sprints_history.issue_id} = ${fact_jira_issues.id} ;;
+    relationship: many_to_many
+  }
+}

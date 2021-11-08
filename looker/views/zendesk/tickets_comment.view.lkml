@@ -1,0 +1,79 @@
+include: "tickets_comment.view.lkml"
+
+
+view: tickets_comment {
+  sql_table_name: dbt_zendesk_support.zd_tickets_comment ;;
+
+  dimension: id {
+    primary_key: yes
+    type: number
+    sql: ${TABLE}.id ;;
+  }
+
+  dimension: comment_author {
+    type: string
+    sql: CASE WHEN ${requester.id} = ${user_id} THEN 'Requester'
+              WHEN ${assignee.id} = ${user_id} THEN 'Assignee'
+              ELSE 'Other'
+              END
+    ;;
+  }
+
+  dimension: body {
+    type: string
+    sql: ${TABLE}.body ;;
+  }
+
+  dimension_group: created {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created ;;
+  }
+
+  dimension: facebook_comment {
+    type: yesno
+    sql: ${TABLE}.facebook_comment ;;
+  }
+
+  dimension: public {
+    type: yesno
+    sql: ${TABLE}.public ;;
+  }
+
+  dimension: ticket_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.ticket_id ;;
+  }
+
+  dimension: tweet {
+    type: yesno
+    sql: ${TABLE}.tweet ;;
+  }
+
+  dimension: user_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.user_id ;;
+  }
+
+  dimension: voice_comment {
+    type: yesno
+    sql: ${TABLE}.voice_comment ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [id, users.id, users.custom_lead_or_contact_first_name, users.name, tickets.id]
+  }
+
+}
