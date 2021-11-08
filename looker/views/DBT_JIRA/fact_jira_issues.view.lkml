@@ -52,6 +52,12 @@ view: fact_jira_issues {
       description: "Indicates Team/Project Name"
     }
 
+  dimension: label_tag {
+    type: string
+    sql: ${TABLE}."LABEL_TAG" ;;
+    description: "Label tag"
+  }
+
     dimension: priority {
       type: string
       sql: ${TABLE}."PRIORITY" ;;
