@@ -81,7 +81,7 @@ def load_to_s3(target_file:str, filename:str) -> None:
 
 def ftp_file(target_file:str, filename:str, host:str, username:str, password:str, path:str='incoming') -> None:
     """Upload to folder in FTP."""
-    with ftplib.TLS(host, username, password) as session, open(target_file, 'rb') as file:
+    with ftplib.FTP_TLS(host, username, password) as session, open(target_file, 'rb') as file:
         session.storlines(f'STOR /{path}/{filename}', file)
     return
 
@@ -126,7 +126,7 @@ eor_healthcare_unisure = PythonOperator(
 )
 
 eor_healthcare_sterling = PythonOperator(
-    task_id='sftp_unisure', 
+    task_id='sftp_sterling', 
     dag=dag,
     python_callable=load_provider_ftp,
     op_kwargs={'provider': 'Sterling'}
