@@ -828,6 +828,17 @@ view: fact_eor_contracts {
     sql: ${contract.contractor_signed_raw};;
   }
 
+
+
+########################
+# CUSTOM DIMENSIONS
+########################
+
+  dimension: is_deposit_paid {
+    type:  yesno
+    sql: ${total_deposit_paid} > 0 ;;
+  }
+
   dimension: hours_from_sent_to_sign_by_client {
     type:  string
     sql:  case
@@ -846,6 +857,14 @@ view: fact_eor_contracts {
     sql:  case when datediff(hour, ${sent_to_employee_time}, ${contract.contractor_signed_time})  <= 0 then 'Diff <= 0' else 'Diff > 0' end ;;
   }
 
+  dimension_group: start_timezone {
+    type: time
+    timeframes: [
+      date,
+      time,
+    ]
+    sql: convert_timezone(${contract.timezone}, COALESCE(${TABLE}."LATE_START_DATE", ${TABLE}."START_DATE")) ;;
+  }
 
 # Null fields for insurer values
 
@@ -896,6 +915,7 @@ view: fact_eor_contracts {
     group_label: "EOR Insurer fields"
     sql: ${contract.effective_date_date} ;;
   }
+
 
 # Payroll filter fields
 

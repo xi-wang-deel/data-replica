@@ -330,6 +330,28 @@ view: fact_invoice_real {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  ########################
+  # CUSTOM DIMENSIONS
+  ########################
+
+  dimension: time_from_issued {
+    type: number
+    label: "In days"
+    group_label: "Time from issued"
+    sql: datediff(day, ${issued_date}, CURRENT_DATE()) ;;
+  }
+
+  dimension: time_from_created {
+    type: number
+    label: "In days"
+    group_label: "Time from created"
+    sql: datediff(day, ${created_date}, CURRENT_DATE()) ;;
+  }
+
+  ########################
+  # MEASURES
+  ########################
+
   measure: count {
     type: count
     drill_fields: [filename]
