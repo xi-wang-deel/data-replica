@@ -19,6 +19,13 @@ explore: client_activity {
     relationship: many_to_one
     sql_on: ${client_activity.client_id} = ${client.id} ;;
   }
+
+  join: client_country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: eor_contracts_activity {
