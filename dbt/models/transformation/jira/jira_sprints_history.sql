@@ -87,7 +87,8 @@ issue_last_status_in_sprint as(
         end as issue_sprint_status_closed,
         case
             when (ji.created_at<= ls.sprint_start_date
-                and  ji.resolved_at is null)
+                and  ji.resolved_at is null
+                and  current_date() > ls.sprint_start_date)
                 then 'Open'
             when (ji.created_at<= ls.sprint_start_date
                 and  ji.resolved_at >= ls.sprint_start_date
@@ -114,7 +115,7 @@ combine as (
     select
         ilsp.*,
         max(case when sprint_start_date is not null then try_cast(ilsp.sprint_new_name as integer) end) over() as max_sprint,
-        (max_sprint - try_cast(ilsp.sprint_new_name as integer)) as diff_to_newest_srpint
+        (max_sprint - try_cast(ilsp.sprint_new_name as integer)) as diff_to_newest_sprint
     from issue_last_status_in_sprint as ilsp
 )
 
