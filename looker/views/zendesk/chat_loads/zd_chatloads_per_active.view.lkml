@@ -53,6 +53,14 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."TOTAL_CONTRACTS" ;;
   }
 
+  dimension: official_team_name {
+    type: string
+    sql: CASE WHEN team_name = 'Other'
+              AND ${custom_root_cause_support} like '%payments%'
+              THEN 'Payments' ELSE ${TABLE}."TEAM_NAME" END;;
+  }
+
+
   measure: calc_chatload_per_user {
     type: sum
     value_format: "0.0%"
