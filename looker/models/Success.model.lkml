@@ -73,10 +73,41 @@ explore: churn_and_retention {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
-  join: client_country {
+  join: org_country {
     from:  dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.billing_country_code} = ${client_country.alpha_2} ;;
+    sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
+  }
+}
+
+
+explore: churn_and_retention_org_and_prod_level {
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${churn_and_retention_org_and_prod_level.organization_id} ;;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
+  }
+
+  join: org_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
   }
 }
