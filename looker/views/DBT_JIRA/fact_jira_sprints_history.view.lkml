@@ -38,9 +38,16 @@ view: fact_jira_sprints_history {
     sql: ${TABLE}."ISSUE_ID" ;;
   }
 
+  dimension: SPRINT_PK_ID {
+    type: string
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}."SPRINT_HISTORY_PK_ID" ;;
+  }
+
+
   dimension: sprint_id {
     type: number
-    primary_key: yes
     hidden: yes
     sql: ${TABLE}."SPRINT_ID" ;;
   }
@@ -126,7 +133,37 @@ view: fact_jira_sprints_history {
   }
 
   measure: total_story_points {
-    type: sum_distinct
+    type: sum
+    sql: ${fact_jira_issues.story_points} ;;
+    drill_fields: [sprint_detail*]
+  }
+
+  measure: total_story_points_created {
+    type: sum
+    filters: {
+      field: is_created_in_sprint
+      value: "yes"
+    }
+    sql: ${fact_jira_issues.story_points} ;;
+    drill_fields: [sprint_detail*]
+  }
+
+  measure: total_story_points_open {
+    type: sum
+    filters: {
+      field: is_open_in_sprint
+      value: "yes"
+    }
+    sql: ${fact_jira_issues.story_points} ;;
+    drill_fields: [sprint_detail*]
+  }
+
+  measure: total_story_points_closed {
+    type: sum
+    filters: {
+      field: is_closed_in_sprint
+      value: "yes"
+    }
     sql: ${fact_jira_issues.story_points} ;;
     drill_fields: [sprint_detail*]
   }
@@ -140,8 +177,30 @@ view: fact_jira_sprints_history {
     drill_fields: [sprint_detail*]
   }
 
+
+  measure: last_8_sprints {
+    type: number
+    hidden: yes
+    sql:  (max(TRY_CAST(${TABLE}."SPRINT_NAME" as integer)) -8) ;;
+    description: "Calculates last X Sprints"
+  }
+
+  measure: is_in_last_8_sprints {
+    type: yesno
+    sql: TRY_CAST(${sprint_name} as integer) >= TRY_CAST(${last_8_sprints}as integer)  ;;
+    description: "Filters only latest 8 Sprints"
+  }
+
+
+  filter: sprint_filter {
+    type: number
+    suggest_dimension: last_8_sprints
+  }
+
+
+
   set: sprint_detail {
-    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.created_day_date, fact_jira_issues.status_name,fact_jira_issues.status_category, fact_jira_issues.priority,fact_jira_issues.issue_category,fact_jira_issues.team_handling, fact_jira_issues.assignee,fact_jira_issues.issue_type, fact_jira_issues.project_name, fact_jira_issues.epic_name ]
+    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.created_day_date, fact_jira_issues.status_name,fact_jira_issues.status_category, fact_jira_issues.priority,fact_jira_issues.issue_category,fact_jira_issues.team_handling, fact_jira_issues.assignee,fact_jira_issues.issue_type, fact_jira_issues.project_name, fact_jira_issues.issue_summary ]
   }
 
 }

@@ -8,6 +8,12 @@ view: tickets_field_history {
     sql: ${TABLE}.field_name ;;
   }
 
+  dimension: root_cause {
+    type: string
+    sql: CASE WHEN ${TABLE}.field_name in ('360026775198') THEN ${TABLE}.value
+    END;;
+  }
+
   dimension: ticket_id {
     type: number
     # hidden: yes

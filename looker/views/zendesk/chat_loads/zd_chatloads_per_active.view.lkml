@@ -1,0 +1,80 @@
+view: zd_chatloads_per_active {
+  sql_table_name: "DBT_ZENDESK_SUPPORT"."ZD_CHATLOADS_PER_ACTIVE"
+    ;;
+
+  dimension: clients {
+    type: number
+    sql: ${TABLE}."CLIENTS" ;;
+  }
+
+  dimension: contractors {
+    type: number
+    sql: ${TABLE}."CONTRACTORS" ;;
+  }
+
+  dimension: counts {
+    type: number
+    sql: ${TABLE}."COUNTS" ;;
+  }
+
+  dimension_group: month {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."MONTH" ;;
+  }
+
+  dimension: tag_name {
+    type: string
+    sql: ${TABLE}."TAG_NAME" ;;
+  }
+
+  dimension: custom_root_cause_support {
+    type: string
+    sql: ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" ;;
+  }
+
+  dimension: team_name {
+    type: string
+    sql: ${TABLE}."TEAM_NAME" ;;
+  }
+
+  dimension: total_contracts {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."TOTAL_CONTRACTS" ;;
+  }
+
+  measure: calc_chatload_per_user {
+    type: sum
+    value_format: "0.0%"
+    sql: ${counts}/NULLIF(${clients} + ${contractors}, 0) ;;
+    drill_fields: [team_name,custom_root_cause_support, tag_name, counts, month_month]
+  }
+
+  measure: calc_chatload_per_active_contract {
+    type: sum
+    value_format: "0.00%"
+    sql: ${counts}/NULLIF(${total_contracts}, 0) ;;
+    drill_fields: [team_name, custom_root_cause_support, tag_name, counts, month_month]
+  }
+
+  measure: overall_contracts {
+    type: average
+    sql: ${total_contracts};;
+  }
+
+
+  measure: count {
+    type: count
+    drill_fields: [tag_name, team_name]
+  }
+}

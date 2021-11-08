@@ -10,6 +10,11 @@ explore: fact_invoice_components {
     relationship: many_to_one
     sql_on: ${fact_invoice_components.real_invoice_id} = ${fact_invoice_real.invoice_id} ;;
   }
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_components.contract_id} = ${fact_contracts.contract_id} ;;
+  }
 }
 
 explore: fact_withdrawal {
@@ -24,3 +29,7 @@ explore: fact_withdrawal {
     sql_on: ${fact_withdrawal.automation_rule_id} = ${dim_automation_rule.automation_rule_id};;
   }
 }
+
+explore: fact_screenings {}
+
+explore: fact_poa_verifications {}

@@ -562,3 +562,13 @@
     explore: fact_jira_issues
     listens_to_filters: []
     field: fact_jira_issues.created_day_date
+  - name: Last 8 Sprints
+    title: Last 8 Sprints
+    type: field_filter
+    default_value:  fact_jira_sprints_history.sprint_name >= fact_jira_sprints_history.last_8_sprints
+    allow_multiple_values: false
+    required: true
+    model: jira
+    explore: fact_jira_sprints_history
+    listens_to_filters: []
+    field: fact_jira_sprints_history.last_8_sprints

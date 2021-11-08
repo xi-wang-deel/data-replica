@@ -393,6 +393,12 @@ view: fact_eor_contracts {
     sql: ${TABLE}."HAS_WORK_VISA" ;;
   }
 
+  dimension: health_allowance_usd {
+    type: number
+    sql: ${TABLE}."HEALTH_ALLOWANCE_USD" ;;
+  }
+
+
   dimension: health_benefit {
     type: number
     sql: ${TABLE}."HEALTH_BENEFIT" ;;
@@ -574,6 +580,11 @@ view: fact_eor_contracts {
   dimension: salary {
     type: number
     sql: ${TABLE}."SALARY" ;;
+  }
+
+  dimension: salary_number_2dp {
+    type: number
+    sql: replace(replace(round(${salary}, 2)::text, '.', ''), ',', '');;
   }
 
   dimension: scope {
@@ -835,6 +846,91 @@ view: fact_eor_contracts {
     sql:  case when datediff(hour, ${sent_to_employee_time}, ${contract.contractor_signed_time})  <= 0 then 'Diff <= 0' else 'Diff > 0' end ;;
   }
 
+
+# Null fields for insurer values
+
+  dimension: payroll_file_number {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql:  null ;;
+  }
+
+  dimension: position_id {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql:  null ;;
+  }
+
+  dimension: middle_name {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql:  null ;;
+  }
+
+  dimension: known_as {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql:  null ;;
+  }
+
+  dimension: residential_address2 {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql:  null ;;
+  }
+
+  dimension: mobile_phone_number {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql:  null ;;
+  }
+
+  dimension: payroll_group {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql:  null ;;
+  }
+
+  dimension: hire_date {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: ${contract.effective_date_date} ;;
+  }
+
+# Payroll filter fields
+
+  dimension_group: eor_mid_month {
+    type: time
+    timeframes: [
+      time,
+      date,
+    ]
+    label: "US, MX, CA date filter"
+    group_label: "Payroll report filters"
+    sql: case
+          when ${employment_country} in ('US', 'CA', 'MX') then ${fact_hourly_report.created_date}
+          else null
+        end;;
+  }
+
+  dimension_group: eor_mid_month_timezone {
+    type: time
+    timeframes: [
+      time,
+      date,
+    ]
+    label: "Mid-month date filter"
+    group_label: "Payroll report filters"
+    sql: case
+          when ${fact_hourly_report.recurring_report_id} is not null
+            and ${fact_hourly_report.reviewed_time} is null
+            then convert_timezone(${contract.timezone}, ${fact_payment_cycle.start_time})
+          else coalesce(${fact_hourly_report.reviewed_time}, ${fact_hourly_report.created_time})
+        end;;
+  }
+
+# Measures
+
   measure: count {
     type: count
     drill_fields: [employee_legal_name, eor_name, employment_country]
@@ -945,102 +1041,401 @@ view: fact_eor_contracts {
          END;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
-
-  measure: median_quote_responded_time_minutes {
-    type: median
-    label: "In minutes"
-    group_label: "Median time to quote responded"
-    sql: case
-            when ${quote_requested_time} is not null
-            and ${quote_responded_time} is not null then datediff(minute, ${quote_requested_time}, ${quote_responded_time})
-         END;;
+# EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO QUOTE RESPONDED [MINUTES]
+  measure: quote_responded_time_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "Time to quote responded [minutes]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
+                   datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
+              end;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
-  measure: median_quote_responded_time_hours {
-    type: median
-    label: "In hours"
-    group_label: "Median time to quote responded"
-    sql: case
-            when ${quote_requested_time} is not null
-            and ${quote_responded_time} is not null then datediff(hour, ${quote_requested_time}, ${quote_responded_time})
-         END;;
+  measure: quote_responded_time_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "Time to quote responded [minutes]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
+                   datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
+              end;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
-  measure: median_time_quote_responded_to_deposit_paid_hours {
+  measure: quote_responded_time_median {
     type: median
-    label: "In hours"
-    group_label: "Median time from quote responded to deposit paid"
-    sql: case
-            when ${first_deposit_paid_at_time} is not null
-            and ${quote_responded_time} is not null then datediff(hour, ${quote_responded_time}, ${first_deposit_paid_at_time})
-         END;;
+    label: "p50 (median)"
+    group_label: "Time to quote responded [minutes]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0
+              then datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
+              end;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
-  measure: median_time_quote_responded_to_deposit_paid_days {
-    type: median
-    label: "In days"
-    group_label: "Median time from quote responded to deposit paid"
-    sql: case
-            when ${first_deposit_paid_at_time} is not null
-            and ${quote_responded_time} is not null then datediff(day, ${quote_responded_time}, ${first_deposit_paid_at_time})
-         END;;
+  measure: quote_responded_time_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "Time to quote responded [minutes]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
+                   datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
+              end;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
-  measure: median_time_contract_sent_to_signed_by_employee_minute {
-    type: median
-    label: "In minutes"
-    group_label: "Median time between contract sent and signed by employee"
-    sql: case
-            when ${sent_to_employee_time} is not null
-            and ${contract.contractor_signed_time} is not null
-            and ${sent_to_employee_time} <= ${contract.contractor_signed_time} then datediff(minute, ${sent_to_employee_time}, ${contract.contractor_signed_time})
-        END;;
+  measure: quote_responded_time_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "Time to quote responded [minutes]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
+                   datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
+              end;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
-  measure: median_time_contract_sent_to_signed_by_employee_hour {
-    type: median
-    label: "In hours"
-    group_label: "Median time between contract sent and signed by employee"
-    sql: case
-            when ${sent_to_employee_time} is not null
-            and ${contract.contractor_signed_time} is not null
-            and ${sent_to_employee_time} <= ${contract.contractor_signed_time} then datediff(hour, ${sent_to_employee_time}, ${contract.contractor_signed_time})
-        END;;
+  measure: quote_responded_time_AVG {
+    type: average
+    label: "AVG"
+    group_label: "Time to quote responded [minutes]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
+                   datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
+              end;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
-  measure: median_time_contract_sent_to_signed_by_client_minute {
+# EOR EX DASHBOARD: TIME FROM QUOTE RESPONDED TO MSA SIGNED BY CLIENT [HOURS]
+  measure: time_quote_responded_to_client_signs_msa_median {
     type: median
-    label: "In minutes"
-    group_label: "Median time between contract sent and signed by client"
-    sql: case
-            when ${sent_to_client_time} is not null
-            and ${contract.client_signed_time} is not null
-            and ${sent_to_client_time} <= ${contract.client_signed_time} then datediff(minute, ${sent_to_client_time}, ${contract.client_signed_time})
-        END;;
+    label: "p50 (median)"
+    group_label: "Time from quote responded to client signs MSA [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
+              end;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
-  measure: median_time_contract_sent_to_signed_by_client_hour {
-    type: median
-    label: "In hours"
-    group_label: "Median time between contract sent and signed by client"
-    sql: case
-            when ${sent_to_client_time} is not null
-            and ${contract.client_signed_time} is not null
-            and ${sent_to_client_time} <= ${contract.client_signed_time} then datediff(hour, ${sent_to_client_time}, ${contract.client_signed_time})
-        END;;
+  measure: time_quote_responded_to_client_signs_msa_avg {
+    type: average
+    label: "AVG"
+    group_label: "Time from quote responded to client signs MSA [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_responded_to_client_signs_msa_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "Time from quote responded to client signs MSA [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_responded_to_client_signs_msa_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "Time from quote responded to client signs MSA [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_responded_to_client_signs_msa_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "Time from quote responded to client signs MSA [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_responded_to_client_signs_msa_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "Time from quote responded to client signs MSA [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
+              end;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
 
+# EOR EX DASHBOARD: TIME FROM MSA SIGNED BY CLIENT TO DEPOSIT PAID [HOURS]
+
+  measure: time_client_signs_msa_to_deposit_paid_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
+                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_client_signs_msa_to_deposit_paid_avg {
+    type: average
+    label: "AVG"
+    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
+                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_client_signs_msa_to_deposit_paid_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
+                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_client_signs_msa_to_deposit_paid_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
+                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_client_signs_msa_to_deposit_paid_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
+                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_client_signs_msa_to_deposit_paid_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time}) >= 0 then
+                   datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+# EOR EX DASHBOARD: TIME FROM EA SIGNED BY EMPLOYEE TO DEEL COUNTERSIGN [HOURS]
+
+  measure: time_employee_signs_ea_to_client_signs_ea_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "Time from employee signs EA to Deel signs EA [hours]"
+    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
+                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_employee_signs_ea_to_client_signs_ea_avg {
+    type: average
+    label: "AVG"
+    group_label: "Time from employee signs EA to Deel signs EA [minutes]"
+    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
+                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_employee_signs_ea_to_client_signs_ea_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "Time from employee signs EA to Deel signs EA [minutes]"
+    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
+                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_employee_signs_ea_to_client_signs_ea_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "Time from employee signs EA to Deel signs EA [minutes]"
+    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
+                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_employee_signs_ea_to_client_signs_ea_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "Time from employee signs EA to Deel signs EA [minutes]"
+    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
+                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_employee_signs_ea_to_client_signs_ea_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "Time from employee signs EA to Deel signs EA [minutes]"
+    sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
+                   datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+# EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO EA SIGNED BY BOTH PARTIES [HOURS]
+
+  measure: time_quote_requested_to_ea_sign_by_both_parties_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_requested_to_ea_sign_by_both_parties_avg {
+    type: average
+    label: "AVG"
+    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_requested_to_ea_sign_by_both_parties_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_requested_to_ea_sign_by_both_parties_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_requested_to_ea_sign_by_both_parties_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_requested_to_ea_sign_by_both_parties_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
 
 
+# EOR EX DASHBOARD: TIME FROM FIRST DEPOSIT PAID TO EA SIGNED BY BOTH PARTIES [HOURS]
+
+  measure: time_deposit_paid_to_ea_sign_by_both_parties_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_deposit_paid_to_ea_sign_by_both_parties_avg {
+    type: average
+    label: "AVG"
+    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_deposit_paid_to_ea_sign_by_both_parties_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_deposit_paid_to_ea_sign_by_both_parties_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_deposit_paid_to_ea_sign_by_both_parties_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_deposit_paid_to_ea_sign_by_both_parties_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
+                   datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
 
 
 }
@@ -1093,41 +1488,3 @@ view: derived_active_nondeel_country_count {
   }
 
 }
-
-# select
-#           ec."EOR_CONTRACT_ID" AS "Employee ID",
-#           ec."EMPLOYEE_EMAIL" AS "Email",
-#           split_part(ec."EMPLOYEE_LEGAL_NAME", ' ', 1)  AS "First Name",
-#           reverse(split_part(reverse(ec."EMPLOYEE_LEGAL_NAME"), ' ', 1)) AS "Last Name",
-#           '' as "Gender",
-#           '' as "Birth Date",
-#           '' as "Working Province",
-#           wcoun."NAME" as "Working Country",
-#           '' as "Residential Country",
-#           '' as "Residential Province",
-#           '' as "Residential City",
-#           ec."EMPLOYEE_ADDRESS" as "Residential Address 1",
-#           '' as "Residential Postal Code",
-#           (TO_CHAR(TO_DATE(CAST(ec."CONTRACT_EFFECTIVE_AT" AS TIMESTAMP_NTZ) ), 'YYYY-MM-DD')) as "First Hire Date",
-#           case
-#               when ec."CONTRACT_STATUS" in ('in_progress', 'processing_payment') then 'Active'
-#               when ec."CONTRACT_STATUS" in ('completed', 'cancelled', 'user_cancelled') then 'Terminated'
-#               else 'Inactive'
-#             end as "Status",
-#           ec."CONTRACT_COMPLETED_AT" as "Termination Date",
-#           ec."SALARY" as "Base Remuneration (salary)",
-#           hp."NAME" as "Benefit Class",
-#           (TO_CHAR(TO_DATE(CAST(ec."CONTRACT_EFFECTIVE_AT" AS TIMESTAMP_NTZ) ), 'YYYY-MM-DD')) as "Benefit Effective Date",
-#           ec."CONTRACT_COMPLETED_AT" as "Benefit End Date",
-#           '' as "Salary Effective Date",
-#           '' as "Inactive Date",
-#           '' as "Rehire Date"
-
-#       from
-#         "DBT_EOR"."FACT_EOR_CONTRACTS" ec
-#         left join "DBT_POSTGRES_RDS"."DIM_HEALTH_PLAN" hp
-#           on ec."HEALTH_PLAN_ID" = hp."HEALTH_PLAN_ID"
-#         left join "DBT"."DIM_COUNTRY" wcoun
-#           on wcoun."ALPHA_2" = ec."EMPLOYMENT_COUNTRY"
-#       where ec."HEALTH_PLAN_ID" is not null
-# ;;

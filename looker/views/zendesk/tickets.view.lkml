@@ -102,6 +102,18 @@ view: tickets{
       ;;
   }
 
+  dimension: team_name {
+    type:  string
+    sql: ${TABLE}.team_name ;;
+    description: "Team names"
+  }
+
+  dimension: tag_name {
+    type:  string
+    sql: ${TABLE}.tag_name ;;
+    description: "Tag names"
+  }
+
   dimension: description {
     type: string
     sql: ${TABLE}.description ;;
@@ -225,6 +237,13 @@ view: tickets{
     type: string
     sql: ${TABLE}.recipient ;;
     description: "The original recipient e-mail address of the ticket"
+  }
+
+
+  dimension: custom_root_cause_support {
+    type: string
+    sql: ${TABLE}.custom_root_cause_support ;;
+    description: "Custom root cause for support tickets creation"
   }
 
   dimension: requester_id {
@@ -449,21 +468,29 @@ view: tickets{
     type: average
     sql: ${days_to_solve} ;;
     value_format_name: decimal_2
-    drill_fields: [ticket_detail*]
+    filters: {
+      field: tickets.is_solved
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
   }
 
   measure: avg_minutes_to_solve {
     type: average
     sql:  1.00 * TIMESTAMPDIFF(minute, ${created_raw}, ${tickets_history_fact.solved_raw}) ;;
     value_format_name: decimal_2
-    drill_fields: [ticket_detail*]
+    filters: {
+      field: tickets.is_solved
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
   }
 
   measure: avg_hours_to_solve {
     type: average
     sql:  1.00 * TIMESTAMPDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) ;;
     value_format_name: decimal_2
-    drill_fields: [ticket_detail*]
+    drill_fields: [response_detail*]
   }
 
   measure: my_avg_days_to_solve {
@@ -471,21 +498,29 @@ view: tickets{
     sql: CASE WHEN ${assignee.name} = {% parameter name_select %} THEN ${days_to_solve}
       ELSE NULL END ;;
     value_format_name: decimal_2
-    drill_fields: [ticket_detail*]
+    filters: {
+      field: is_solved
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
   }
 
   measure: avg_minutes_to_first_response {
     type: average
     sql: ${minutes_to_first_response} ;;
     value_format_name: decimal_2
-    drill_fields: [ticket_detail*]
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
   }
 
   measure: avg_hours_to_first_response {
     type: average
     sql: ${hours_to_first_response} ;;
     value_format_name: decimal_2
-    drill_fields: [ticket_detail*]
+    drill_fields: [response_detail*]
   }
 
 
@@ -511,11 +546,11 @@ view: tickets{
   }
 
   set: ticket_detail {
-    fields: [ticket_link, created_date, status, via_channel, requester.name, subject,tickets_tag.tag,days_since_updated, assignee.name, groups.name ]
+    fields: [ticket_link, team_name, tag_name, created_date, status, via_channel, requester.name, subject,tickets_tag.tag,days_since_updated, assignee.name, groups.name ]
   }
 
   set: response_detail {
-    fields: [ticket_link, created_date, status, via_channel, requester.name, subject,tickets_tag.tag,days_since_updated, assignee.name, groups.name, hours_to_first_response]
+    fields: [ticket_link, created_date, status, via_channel, requester.name, subject,tickets_tag.tag, assignee.name, groups.name, avg_minutes_to_first_response, avg_minutes_to_solve]
   }
 
   # Customize: Configure your ticket priority settings

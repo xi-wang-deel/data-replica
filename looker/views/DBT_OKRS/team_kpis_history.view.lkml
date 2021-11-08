@@ -118,4 +118,9 @@ view: team_kpis_history {
     type: count
     drill_fields: []
   }
-}
+
+  measure: max_date {
+    type: max
+    sql: ${as_of_date} ;;
+    drill_fields: []
+  }

@@ -52,6 +52,37 @@ view: tickets_rating {
           when ${score} = 'good' then 1
           else 0
         end;;
+    filters: {
+      field: score
+      value: "good"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: good_percentage {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_good}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [response_detail*]
+  }
+
+  measure: count_bad {
+    type: sum
+    sql: case
+          when ${score} = 'bad' then 1
+          else 0
+        end;;
+    filters: {
+      field: score
+      value: "bad"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: bad_percentage {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_bad}* 1.0 /NULLIF(${count},0) ;;
     drill_fields: [response_detail*]
   }
 

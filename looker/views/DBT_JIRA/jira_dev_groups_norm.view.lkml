@@ -1,0 +1,54 @@
+# view: jira_dev_groups_norm  {
+#   view_label: "Team_Normalization"
+#   derived_table: {
+#     sql: SELECT
+#       assignee_id
+#       , count(*) as lifetime_tickets
+#       , min(created_at) as first_ticket
+#       , max(created_at) as latest_ticket
+#       , 1.0 * COUNT(*) / NULLIF(DATEDIFF(day,CURRENT_DATE, MIN(EXTRACT(date from created_at))), 0) AS avg_tickets_per_day
+#     FROM ${tickets.SQL_TABLE_NAME}
+#     GROUP BY 1
+#      ;;
+#   }
+#
+#   dimension: assignee_id {
+#     primary_key: yes
+#     sql: ${TABLE}.assignee_id ;;
+#     hidden: yes
+#   }
+#
+#   dimension: lifetime_tickets {
+#     type: number
+#     value_format_name: id
+#     sql: ${TABLE}.lifetime_tickets ;;
+#   }
+#
+#   dimension_group: first_ticket {
+#     type: time
+#     timeframes: [time, date, week, month]
+#     sql: ${TABLE}.first_ticket ;;
+#   }
+#
+#   dimension_group: latest_ticket {
+#     type: time
+#     timeframes: [time, date, week, month]
+#     sql: ${TABLE}.latest_ticket ;;
+#   }
+#
+#   dimension: avg_tickets_per_day {
+#     type: number
+#     sql: ${TABLE}.avg_tickets_per_day ;;
+#   }
+#
+#   measure: total_lifetime_tickets {
+#     type: sum
+#     sql: ${lifetime_tickets} ;;
+#     drill_fields: [detail*]
+#   }
+#
+#   set: detail {
+#     fields: [assignee_id, lifetime_tickets, first_ticket_time, latest_ticket_time, avg_tickets_per_day]
+#   }
+# }
+# #

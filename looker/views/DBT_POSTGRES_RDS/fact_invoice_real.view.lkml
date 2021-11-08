@@ -356,7 +356,7 @@ view: fact_invoice_real {
   measure: count_automated {
     type: sum
     sql: case
-          when ${automation_rule_id} > 0 then 1
+          when ${automation_rule_id} > 0 or ${automation_rule_id} = -202 then 1
           else 0
         end;;
     drill_fields: [invoice_id, type]

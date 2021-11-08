@@ -56,6 +56,11 @@ view: dim_organization {
     sql: ${TABLE}."COMPANY_SIZE_SEGMENT" ;;
   }
 
+  dimension: company_segment {
+    type: string
+    sql: ${TABLE}."COMPANY_SEGMENT" ;;
+  }
+
   dimension: industry {
     type: string
     sql: ${TABLE}."INDUSTRY" ;;

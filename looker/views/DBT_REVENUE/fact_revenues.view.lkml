@@ -42,6 +42,11 @@ view: revenues {
     sql: ${TABLE}."IS_NEW_COMPANY" ;;
   }
 
+  dimension: is_fake_account {
+    type: yesno
+    sql: ${TABLE}."IS_FAKE_ACCOUNT" = 1 ;;
+  }
+
   dimension: revenue_activity_type {
     type: string
     sql: ${TABLE}."REVENUE_ACTIVITY_TYPE" ;;

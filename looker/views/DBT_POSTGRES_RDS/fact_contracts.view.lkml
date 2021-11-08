@@ -71,6 +71,19 @@ view: fact_contracts {
       end;;
   }
 
+  dimension: is_insurer_list {
+    type: yesno
+    sql:  (${status} in ('in_progress', 'processing_payment'))
+          or (${status} in ('completed', 'cancelled', 'user_cancelled')
+            and ${completed_at_date} >= current_date() - interval '2 week'
+            and ${completed_at_date} <= current_date())
+      ;;
+  }
+
+  dimension: timezone {
+    type: string
+    sql: ${TABLE}."TIMEZONE" ;;
+  }
 
   dimension: status_order {
     type: number

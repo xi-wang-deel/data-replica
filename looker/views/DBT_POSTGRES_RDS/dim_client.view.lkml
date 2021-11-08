@@ -19,6 +19,11 @@ view: dim_client {
     sql: ${TABLE}."DOMAIN" ;;
   }
 
+  dimension: is_self_signup {
+    type:  yesno
+    sql:${TABLE}."IS_SELF_SIGNUP" ;;
+  }
+
   dimension: name {
     type: string
     sql: ${TABLE}."NAME" ;;

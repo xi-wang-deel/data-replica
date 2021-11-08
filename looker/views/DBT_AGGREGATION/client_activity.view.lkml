@@ -83,7 +83,6 @@ view: client_activity {
   dimension: count_contractor_invoices_paid_at {
     type: number
     sql: ${TABLE}."COUNT_CONTRACTOR_INVOICES_PAID_AT" ;;
-    hidden: yes
   }
 
   dimension: sum_contractor_invoices_paid_at_usd {

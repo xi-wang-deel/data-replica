@@ -1,0 +1,172 @@
+view: fact_hourly_report {
+  sql_table_name: "DBT_POSTGRES_RDS"."FACT_HOURLY_REPORT"
+    ;;
+
+  dimension: accounting_integrations_data {
+    type: string
+    sql: ${TABLE}."ACCOUNTING_INTEGRATIONS_DATA" ;;
+  }
+
+  dimension: amount {
+    type: number
+    sql: ${TABLE}."AMOUNT" ;;
+  }
+
+  dimension: bonus_amount {
+    type: number
+    sql: ${TABLE}."BONUS_AMOUNT" ;;
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension: deel_commission {
+    type: number
+    sql: ${TABLE}."DEEL_COMMISSION" ;;
+  }
+
+  dimension: delete_reason {
+    type: string
+    sql: ${TABLE}."DELETE_REASON" ;;
+  }
+
+  dimension: deposit_id {
+    type: number
+    sql: ${TABLE}."DEPOSIT_ID" ;;
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}."DESCRIPTION" ;;
+  }
+
+  dimension: filename {
+    type: string
+    sql: ${TABLE}."FILENAME" ;;
+  }
+
+  dimension: hourly_report_id {
+    type: number
+    sql: ${TABLE}."HOURLY_REPORT_ID" ;;
+  }
+
+  dimension: invoice_id {
+    type: number
+    sql: ${TABLE}."INVOICE_ID" ;;
+  }
+
+  dimension: is_confirmed {
+    type: yesno
+    sql: ${TABLE}."IS_CONFIRMED" ;;
+  }
+
+  dimension: is_on_payroll {
+    type: yesno
+    sql: ${TABLE}."IS_ON_PAYROLL" ;;
+  }
+
+  dimension: payment_cycle_id {
+    type: number
+    sql: ${TABLE}."PAYMENT_CYCLE_ID" ;;
+  }
+
+  dimension: recurring_report_id {
+    type: number
+    sql: ${TABLE}."RECURRING_REPORT_ID" ;;
+  }
+
+  dimension: remover_profile_id {
+    type: number
+    sql: ${TABLE}."REMOVER_PROFILE_ID" ;;
+  }
+
+  dimension_group: reported {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REPORTED_AT" ;;
+  }
+
+  dimension: reporter_profile_id {
+    type: number
+    sql: ${TABLE}."REPORTER_PROFILE_ID" ;;
+  }
+
+  dimension: review_reason {
+    type: string
+    sql: ${TABLE}."REVIEW_REASON" ;;
+  }
+
+  dimension_group: reviewed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."REVIEWED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: reviewer_profile_id {
+    type: number
+    sql: ${TABLE}."REVIEWER_PROFILE_ID" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: title {
+    type: string
+    sql: ${TABLE}."TITLE" ;;
+  }
+
+  dimension: total {
+    type: number
+    sql: ${TABLE}."TOTAL" ;;
+  }
+
+  dimension: type {
+    type: string
+    sql: ${TABLE}."TYPE" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [filename]
+  }
+
+  measure: sum_total {
+    type: sum
+    sql:  ${total} ;;
+    drill_fields: [filename]
+  }
+}

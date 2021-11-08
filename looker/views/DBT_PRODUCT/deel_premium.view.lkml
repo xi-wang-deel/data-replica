@@ -52,12 +52,24 @@ view: deel_premium {
     type: string
     sql: ${TABLE}."QUESTION_ONE_ANSWER" ;;
   }
+  measure: question_1 {
+    type: sum
+    sql: case when ${TABLE}."QUESTION_ONE_ANSWER" = 'Yes' then 1 else 0 end ;;
+  }
   dimension: question_two_answer {
     type: string
     sql: ${TABLE}."QUESTION_TO_ANSWER" ;;
   }
+  measure: question_2 {
+    type: string
+    sql: case when ${TABLE}."QUESTION_TO_ANSWER" = 'None of the above' then 1 else 0 end;;
+  }
 
   dimension: question_three_answer {
+    type: string
+    sql: case when ${TABLE}."QUESTION_THREE_ANSWER" = 'Yes' then 1 else 0 end ;;
+  }
+  dimension: question_3 {
     type: string
     sql: ${TABLE}."QUESTION_THREE_ANSWER" ;;
   }

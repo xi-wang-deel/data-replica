@@ -6,6 +6,12 @@ include: "../views/DBT_POSTGRES_RDS/*"                # include all views in the
 
 explore: deel_premium {}
 
-explore: dim_user {}
+explore: dim_user {
+  label: "Product Users"
+}
+
+explore: dim_client {
+  label: "Product Clients"
+}
 
 explore: heap_contracts_funnel {}

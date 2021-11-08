@@ -335,6 +335,11 @@ view: fact_invoice_components {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: time_from_issued {
+    type: number
+    sql: datediff(day, ${issued_date}, CURRENT_DATE()) ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [filename]

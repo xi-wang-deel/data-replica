@@ -17,6 +17,21 @@ view: fact_jira_issues {
       sql: ${TABLE}."CREATED_AT" ;;
     }
 
+  dimension_group: first_assigned {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_ASSIGNED_AT" ;;
+  }
+
   dimension_group: resolution_day{
     type: time
     timeframes: [
@@ -39,26 +54,32 @@ view: fact_jira_issues {
     }
 
 
+  dimension: issue_project_key {
+    type: string
+    sql: ${TABLE}."PROJECT_KEY" ;;
+  }
+
+
   dimension: jira_issue_link {
     type: string
     sql: ${TABLE}."ISSUE_KEY"  ;;
       html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
       label: "View in Jira"
   }
-
-    dimension: team_name {
+  
+  dimension: team_name {
       type: string
       sql: ${TABLE}."PROJECT_NAME" ;;
       description: "Indicates Team/Project Name"
     }
-
+    
   dimension: label_tag {
     type: string
     sql: ${TABLE}."LABEL_TAG" ;;
     description: "Label tag"
   }
-
-    dimension: priority {
+  
+  dimension: priority {
       type: string
       sql: ${TABLE}."PRIORITY" ;;
       description: "Low, Medium or High"
@@ -87,7 +108,6 @@ view: fact_jira_issues {
     sql: ${TABLE}."TEAM_HANDLING" ;;
     description: "Parent Team Category Name"
   }
-
 
     dimension: status_name {
       type: string
@@ -145,6 +165,11 @@ view: fact_jira_issues {
     sql: ${TABLE}."ISSUE_CATEGORY";;
   }
 
+  dimension: issue_summary {
+    type: string
+    sql: ${TABLE}."ISSUE_SUMMARY";;
+  }
+
   dimension: bug_discovered_on {
     type: string
     sql: ${TABLE}."BUG_DISCOVERED_ON";;
@@ -180,7 +205,13 @@ view: fact_jira_issues {
     description: "Indicates if issues were reopened"
   }
 
-  dimension: is_cs_dev_production_bug {
+  dimension: issue_reopened {
+    type: string
+    sql: case when ${is_reopened} = 'Yes' then TRUE end   ;;
+    description: "Indicates if issues were reopened"
+  }
+
+  dimension: is_cs_dev_bug {
     type: yesno
     sql: ${TABLE}."PRODUCTION_BUG" in ('CS Production Bug')   ;;
     description: "Indicates issues of type Bug, with Code Changes/PR in Github and assigned to CS-Dev"
@@ -191,6 +222,58 @@ view: fact_jira_issues {
     sql: ${TABLE}."HOURS_TO_RESOLUTION" ;;
     description: "Indicates the number of hours from ticket creation to resolution"
   }
+
+  dimension: user_is_dev {
+    type: yesno
+    sql: ${TABLE}."USER_GROUP_DEV" in ('dev')  ;;
+    description: "Indicates if the user is from dev group"
+  }
+
+  measure: bug_percentage {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_bugs}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [issue_detail*]
+  }
+
+
+  measure: count_cs_dev_bug {
+    type: count_distinct
+    sql: case when ${is_cs_dev_bug} = 'Yes' then ${id} end ;;
+  }
+
+
+  measure: cs_dev_bug_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_cs_dev_bug}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [csdevbug_detail*]
+  }
+
+  measure: count_bugs {
+    type: count_distinct
+    sql: case when ${issue_type_is_bug} = 'Yes' then ${id} end ;;
+    drill_fields: []
+  }
+
+
+  measure: count_reopened {
+    type: count_distinct
+    sql: case when ${is_reopened} = 'Yes' then ${id} end ;;
+    filters: {
+      field: is_reopened
+      value: "yes"
+    }
+    drill_fields: [reopen_detail*]
+  }
+
+  measure: reopen_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_reopened}* 1.0 /NULLIF(${count},0) ;;
+
+  }
+
 
 #
 #measure: count_reopened {
@@ -242,6 +325,24 @@ view: fact_jira_issues {
     drill_fields: [issue_detail*]
   }
 
+  measure: avg_minutes_to_assign {
+    type: average
+    label: "Avg minutes to assign"
+    group_label: "Avg time to assign"
+    value_format: "0.00"
+    sql: datediff('minute', ${created_day_raw}, ${first_assigned_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: handled_by_service_ops {
+    type: sum
+    sql: case
+          when ${team_handling} = 'Service Ops' then 1
+          else 0
+        end;;
+    drill_fields: [issue_detail*]
+  }
+
   measure: count_escalated_to_payments_team {
     type: sum
     sql: case
@@ -269,9 +370,7 @@ view: fact_jira_issues {
 
   measure: closed_vs_open_rate {
     type: number
-    value_format: "0.0%"
-    sql: ${number_of_closed_issues}/NULLIF(${number_of_open_issues},0) ;;
-    drill_fields: [issue_detail*]
+
   }
 
   measure: count_percent {
@@ -288,9 +387,20 @@ view: fact_jira_issues {
     drill_fields: [issue_detail*]
   }
 
+  set: csdevbug_detail {
+    fields: [jira_issue_link, created_day_date,is_cs_dev_bug, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
+
+  }
+
+
+  set: reopen_detail {
+    fields: [jira_issue_link, created_day_date,issue_reopened, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
+
+  }
+
 
   set: issue_detail {
-    fields: [jira_issue_link, created_day_date, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name ]
+    fields: [jira_issue_link, created_day_date, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
   }
 
-  }
+}
