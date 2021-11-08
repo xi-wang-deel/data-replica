@@ -81,6 +81,11 @@ view: tickets{
     sql: ${TABLE}.custom_relevant_integration ;;
   }
 
+  dimension: custom_root_cause_support {
+    type: string
+    sql: ${TABLE}.custom_root_cause_support ;;
+  }
+
   dimension: custom_ticket_type {
     type: string
     sql: ${TABLE}.custom_ticket_type ;;
