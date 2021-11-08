@@ -166,6 +166,11 @@ view: dim_jira_issues_labels {
     sql: ${TABLE}."PRODUCTION_BUG" ;;
   }
 
+  set: issue_detail {
+    fields: [status_name,status_category, priority,issue_category,team_handling,issue_type, project_name, issue_summary ]
+  }
+
+
   set: detail {
     fields: [
       issue_id,
@@ -200,5 +205,37 @@ view: dim_jira_issues_labels {
       product_bug_type,
       production_bug
     ]
+  }
+
+
+  #############################
+  # CUSTOM MEASURES FOR TICKETS
+  #############################
+
+
+  measure: number_of_open_issues {
+    type: count
+
+    filters: {
+      field: status_category
+      value: "-Done"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: number_of_closed_issues {
+    type: count
+
+    filters: {
+      field: status_category
+      value: "Done"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: distinct_issues {
+    type: count_distinct
+    sql: ${issue_id} ;;
+    drill_fields: [issue_detail*]
   }
 }
