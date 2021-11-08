@@ -76,11 +76,6 @@ view: tickets{
     sql: ${TABLE}.custom_github_issue ;;
   }
 
-  dimension: custom_root_cause_support {
-    type: string
-    sql: ${TABLE}.custom_root_cause_support ;;
-  }
-
   dimension: custom_relevant_integration {
     type: string
     sql: ${TABLE}.custom_relevant_integration ;;
@@ -118,17 +113,6 @@ view: tickets{
     type: string
     sql: ${TABLE}.description ;;
     description: "The first comment on a ticket"
-  }
-
-  dimension: team_name {
-    type: string
-    sql: ${TABLE}.team_name ;;
-    description: ""
-  }
-  dimension: tag_name {
-    type: string
-    sql: ${TABLE}.tag_name ;;
-    description: ""
   }
 
   dimension_group: due {

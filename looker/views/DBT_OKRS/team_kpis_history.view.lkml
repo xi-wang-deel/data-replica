@@ -124,3 +124,4 @@ view: team_kpis_history {
     sql: ${as_of_date} ;;
     drill_fields: []
   }
+}

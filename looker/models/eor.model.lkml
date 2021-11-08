@@ -96,6 +96,12 @@ explore: fact_eor_contracts {
     sql_on: ${fact_payment_cycle.payment_cycle_id} = ${fact_hourly_report.payment_cycle_id} ;;
     relationship: one_to_many
   }
+  join: locked_payrolls {
+    from: fact_eor_payrolls
+    sql_on: ${fact_eor_contracts.eor_contract_id} = ${locked_payrolls.eor_contract_id} ;;
+    sql_where: ${locked_payrolls.status} = 'locked' ;;
+    relationship: one_to_one
+  }
 }
 
 explore: dim_equities {
