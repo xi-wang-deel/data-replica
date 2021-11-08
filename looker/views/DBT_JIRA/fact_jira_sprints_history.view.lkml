@@ -178,24 +178,12 @@ view: fact_jira_sprints_history {
   }
 
 
-  measure: last_8_sprints {
+  dimension: show_last_sprints {
     type: number
-    hidden: yes
-    sql:  (max(TRY_CAST(${TABLE}."SPRINT_NAME" as integer)) -8) ;;
-    description: "Calculates last X Sprints"
+    sql:  ${TABLE}."DIFF_TO_NEWEST_SPRINT" ;;
+    description: "Shows last  Sprints"
   }
 
-  measure: is_in_last_8_sprints {
-    type: yesno
-    sql: TRY_CAST(${sprint_name} as integer) >= TRY_CAST(${last_8_sprints}as integer)  ;;
-    description: "Filters only latest 8 Sprints"
-  }
-
-
-  filter: sprint_filter {
-    type: number
-    suggest_dimension: last_8_sprints
-  }
 
 
 
