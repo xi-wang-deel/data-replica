@@ -1,5 +1,5 @@
 view: churn_and_retention {
-  sql_table_name: "DBT_SUCCESS"."CHURN_AND_RETENTION"
+  sql_table_name: "DBT_SUCCESS"."CHURN_AND_RETENTION_ORG_LEVEL"
     ;;
 
   dimension: primary_key {
