@@ -113,7 +113,7 @@ class DbtTaskGenerator(TaskMixin):
             
             for node in self.nodes:
                 self.child_group = TaskGroup(
-                    group_id=node.replace('.snowflake',''), 
+                    group_id=node.split('.')[-1], 
                     dag=self.dag, 
                     ui_color=self.child_ui_color
                 )
