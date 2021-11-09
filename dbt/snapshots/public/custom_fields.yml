@@ -7,7 +7,7 @@ models:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - custom_field_id
-            - dbt_valid_to
+            - dbt_valid_from
 
     columns:
       - name: custom_field_id

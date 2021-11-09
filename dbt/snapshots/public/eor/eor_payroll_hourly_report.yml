@@ -8,7 +8,7 @@ models:
           combination_of_columns:
             - payroll_id
             - hourly_report_id
-            - dbt_valid_to
+            - dbt_snapshot_at
 
     columns:
       - name: profile_id

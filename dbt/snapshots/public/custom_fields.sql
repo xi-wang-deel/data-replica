@@ -18,7 +18,8 @@ select
     createdat as created_at,
     updatedat as updated_at,
     _fivetran_deleted,
-    _fivetran_synced
+    _fivetran_synced,
+    current_timestamp() as dbt_snapshot_at -- do not use for the dbt test!!
 from
      {{source('deel_public', 'customfields')}}
 

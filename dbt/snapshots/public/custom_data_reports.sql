@@ -20,7 +20,7 @@ select
     deletedat as deleted_at,
     _fivetran_synced,
     _fivetran_deleted,
-    current_timestamp() as dbt_snapshot_at
+    current_timestamp() as dbt_snapshot_at -- do not use for dbt test!!
 from
      {{source('deel_public', 'customdatareports')}}
 

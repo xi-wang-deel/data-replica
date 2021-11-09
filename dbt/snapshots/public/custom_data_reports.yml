@@ -7,7 +7,7 @@ models:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - custom_data_reports_id
-            - dbt_valid_to
+            - dbt_valid_from
 
     columns:
       - name: custom_data_reports_id
