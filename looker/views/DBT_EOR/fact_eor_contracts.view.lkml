@@ -866,7 +866,7 @@ view: fact_eor_contracts {
     sql: convert_timezone(${contract.timezone}, COALESCE(${TABLE}."LATE_START_DATE", ${TABLE}."START_DATE")) ;;
   }
 
-# Null fields for insurer values
+# Fields for insurer values
 
   dimension: payroll_file_number {
     type:  string
@@ -916,6 +916,71 @@ view: fact_eor_contracts {
     sql: ${contract.effective_date_date} ;;
   }
 
+  dimension: benefit_class {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: concat(coalesce(${dim_organization.company_name}, ''), ' - ', coalesce(${health_plan.name}, '')) ;;
+  }
+
+  dimension: benefit_effective_date {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: ${contract.effective_date_date} ;;
+  }
+
+  dimension: benefit_end_date {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: ${contract.completed_at_date} ;;
+  }
+
+  dimension: salary_effective_date {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: ${contract.effective_date_date} ;;
+  }
+
+  dimension: salary_end_date {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: ${contract.completed_at_date} ;;
+  }
+
+  dimension: inactive_date {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: null ;;
+  }
+
+  dimension: rehire_date {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: null ;;
+  }
+
+  dimension: smoker {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: null ;;
+  }
+
+  dimension: disabled {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: null ;;
+  }
+
+  dimension: tax_exempt {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: null ;;
+  }
+
+  dimension: division_code {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: null ;;
+  }
 
 # Payroll filter fields
 
