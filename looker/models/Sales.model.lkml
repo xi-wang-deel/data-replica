@@ -14,7 +14,7 @@ explore: fact_organization_activity {
 
   join: account_owner {
     from: dim_salesforce_user
-    type: left_outer
+    type: full_outer
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
