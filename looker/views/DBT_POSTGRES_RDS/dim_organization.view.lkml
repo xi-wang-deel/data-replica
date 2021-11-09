@@ -28,7 +28,7 @@ view: dim_organization {
 
   dimension: is_fake_org {
     type: yesno
-    sql: ${TABLE}."is_fake_org" ;;
+    sql: ${TABLE}."IS_FAKE_ORG" ;;
   }
 
   dimension: domain {
