@@ -509,8 +509,8 @@ view: fact_eor_sow {
     percentile: 10
     label: "p10"
     group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
-    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
-                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${employee_signed_time})
               end;;
   }
 
@@ -519,8 +519,8 @@ view: fact_eor_sow {
     percentile: 25
     label: "p25"
     group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
-    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
-                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${employee_signed_time})
               end;;
   }
 
@@ -528,8 +528,8 @@ view: fact_eor_sow {
     type: median
     label: "p50 (median)"
     group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
-    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
-                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${employee_signed_time})
               end;;
   }
 
@@ -538,8 +538,8 @@ view: fact_eor_sow {
     percentile: 75
     label: "p75"
     group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
-    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
-                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${employee_signed_time})
               end;;
   }
 
@@ -548,8 +548,8 @@ view: fact_eor_sow {
     percentile: 90
     label: "p90"
     group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
-    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
-                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${employee_signed_time})
               end;;
   }
 
@@ -557,8 +557,8 @@ view: fact_eor_sow {
     type: average
     label: "AVG"
     group_label: "4) Time from amendment sent to employee to signed by employee [minutes]"
-    sql: case when datediff(millisecond, ${client_signed_time}, ${sent_to_employee_time}) > 0 then
-                   datediff(minute, ${client_signed_time}, ${sent_to_employee_time})
+    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${sent_to_employee_time}, ${employee_signed_time})
               end;;
   }
 
@@ -568,8 +568,8 @@ view: fact_eor_sow {
     percentile: 10
     label: "p10"
     group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
-    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
-                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+    sql: case when datediff(millisecond, ${employee_signed_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${employee_signed_time}, ${eor_client_signed_time})
               end;;
   }
 
@@ -578,8 +578,8 @@ view: fact_eor_sow {
     percentile: 25
     label: "p25"
     group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
-    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
-                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+    sql: case when datediff(millisecond, ${employee_signed_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${employee_signed_time}, ${eor_client_signed_time})
               end;;
   }
 
@@ -587,8 +587,8 @@ view: fact_eor_sow {
     type: median
     label: "p50 (median)"
     group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
-    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
-                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+    sql: case when datediff(millisecond, ${employee_signed_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${employee_signed_time}, ${eor_client_signed_time})
               end;;
   }
 
@@ -597,8 +597,8 @@ view: fact_eor_sow {
     percentile: 75
     label: "p75"
     group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
-    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
-                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+    sql: case when datediff(millisecond, ${employee_signed_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${employee_signed_time}, ${eor_client_signed_time})
               end;;
   }
 
@@ -607,8 +607,8 @@ view: fact_eor_sow {
     percentile: 90
     label: "p90"
     group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
-    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
-                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+    sql: case when datediff(millisecond, ${employee_signed_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${employee_signed_time}, ${eor_client_signed_time})
               end;;
   }
 
@@ -616,8 +616,8 @@ view: fact_eor_sow {
     type: average
     label: "AVG"
     group_label: "5) Time from amendment signed by employee to signed by EOR client [minutes]"
-    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${eor_client_signed_time}) > 0 then
-                   datediff(minute, ${sent_to_employee_time}, ${eor_client_signed_time})
+    sql: case when datediff(millisecond, ${employee_signed_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${employee_signed_time}, ${eor_client_signed_time})
               end;;
   }
 
@@ -686,8 +686,8 @@ view: fact_eor_sow {
     percentile: 10
     label: "p10"
     group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
-    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${employee_signed_time})
               end;;
   }
 
@@ -696,8 +696,8 @@ view: fact_eor_sow {
     percentile: 25
     label: "p25"
     group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
-    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${employee_signed_time})
               end;;
   }
 
@@ -705,8 +705,8 @@ view: fact_eor_sow {
     type: median
     label: "p50 (median)"
     group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
-    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${employee_signed_time})
               end;;
   }
 
@@ -715,8 +715,8 @@ view: fact_eor_sow {
     percentile: 75
     label: "p75"
     group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
-    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${employee_signed_time})
               end;;
   }
 
@@ -725,8 +725,8 @@ view: fact_eor_sow {
     percentile: 90
     label: "p90"
     group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
-    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${employee_signed_time})
               end;;
   }
 
@@ -734,8 +734,8 @@ view: fact_eor_sow {
     type: average
     label: "AVG"
     group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
-    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${eor_employee_signed_time})
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${employee_signed_time})
               end;;
   }
 }
