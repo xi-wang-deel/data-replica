@@ -7,7 +7,7 @@ models:
         - dbt_utils.unique_combination_of_columns:
             combination_of_columns:
               - employee_mapping_id
-              - dbt_valid_from
+              - dbt_valid_to
 
       columns:
         - name: employee_mapping_id

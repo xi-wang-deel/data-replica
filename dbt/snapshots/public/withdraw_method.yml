@@ -7,7 +7,7 @@ models:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - withdraw_method_id
-            - dbt_valid_from
+            - dbt_valid_to
 
     columns:
       - name: withdraw_method_id

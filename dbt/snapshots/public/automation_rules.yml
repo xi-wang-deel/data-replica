@@ -7,7 +7,7 @@ models:
         - dbt_utils.unique_combination_of_columns:
             combination_of_columns:
               - automation_rule_id
-              - dbt_valid_from
+              - dbt_valid_to
               
       columns:
         - name: automation_rule_id

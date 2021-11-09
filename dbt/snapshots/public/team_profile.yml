@@ -8,7 +8,7 @@ models:
           combination_of_columns:
             - profile_id
             - team_id
-            - dbt_valid_from
+            - dbt_valid_to
 
     columns:
       - name: profile_id

@@ -7,7 +7,7 @@ models:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - seniority_id
-            - dbt_valid_from
+            - dbt_valid_to
 
     columns:
       - name: seniority_id

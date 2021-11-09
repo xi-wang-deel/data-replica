@@ -8,7 +8,7 @@ models:
             combination_of_columns:
               - contract_id
               - contract_requirement_id
-              - dbt_valid_from
+              - dbt_valid_to
 
     columns:
       - name: contract_id

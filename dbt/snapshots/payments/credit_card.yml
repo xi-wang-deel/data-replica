@@ -7,7 +7,7 @@ models:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - card_transaction_id
-            - dbt_valid_from
+            - dbt_valid_to
 
     columns:
       - name: card_transaction_id
