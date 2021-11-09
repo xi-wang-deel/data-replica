@@ -9,7 +9,7 @@ include: "../views/DBT_JIRA/*.dashboard"
 
 
 
-explore: dim_jira_issues_labels {}
+explore: product_roadmap_labels {}
 
 explore: fact_jira_issues {
   join: fact_jira_sprints_history {

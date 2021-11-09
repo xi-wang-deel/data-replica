@@ -1,4 +1,4 @@
-view: dim_jira_issues_labels {
+view: product_roadmap_labels {
   derived_table: {
     sql: select a.* from
       "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as a
