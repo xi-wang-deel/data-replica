@@ -32,5 +32,14 @@ explore: fact_organization_activity {
     relationship: many_to_one
     sql_on: ${organization.legal_entity_country_code} = ${client_country.alpha_2} ;;
   }
+}
+
+explore: fact_opportunities {
+  join: opportunity_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_opportunities.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
+  }
 
 }

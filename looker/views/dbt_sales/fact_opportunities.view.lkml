@@ -419,8 +419,37 @@ view: fact_opportunities {
     sql: ${TABLE}."UNQUALIFIED_REASON" ;;
   }
 
+############
+# MEASURES #
+############
   measure: count {
     type: count
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: closed {
+    type: sum
+    sql:
+    CASE WHEN
+    ${is_closed} = true
+    then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: closed_won {
+    type: sum
+    sql:
+    CASE WHEN
+    ${is_closed} = true
+    and ${is_won} = true
+    then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: closed_won_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${closed_won}/nullif(${closed},0) ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 }
