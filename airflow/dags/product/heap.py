@@ -15,7 +15,7 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='product',
+    dag_id='product_heap',
     schedule_interval="0 6 * * *",
     tags=["product", "heap"],
     default_args=default_args,
