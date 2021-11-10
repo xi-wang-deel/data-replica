@@ -18,7 +18,7 @@ select
     account_amount,
     type, 
     status,
-    decline_reason,
+    replace(lower(decline_reason), '.', '') as decline_reason,
     auth_code,
     merchant_country,
     merchant_city,
