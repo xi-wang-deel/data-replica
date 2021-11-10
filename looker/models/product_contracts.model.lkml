@@ -27,6 +27,20 @@ explore: fact_contracts {
     sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
   }
 
+  join: contractor {
+    from:  dim_contractor
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contractor.id} = ${fact_contracts.contractor_profile_id} ;;
+  }
+
+  join: contractor_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contractor.country} = ${client_country.alpha_2} ;;
+  }
+
   join: client_activity {
     from: client_activity
     relationship: many_to_one
