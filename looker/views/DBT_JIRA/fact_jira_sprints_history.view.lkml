@@ -138,6 +138,16 @@ view: fact_jira_sprints_history {
     drill_fields: [sprint_detail*]
   }
 
+  measure: total_story_points_csdev {
+    type: sum
+    sql: ${fact_jira_issues.story_points} ;;
+    filters: {
+      field: fact_jira_issues.project_name
+      value: "CS-DEV"
+    }
+    drill_fields: [sprint_detail*]
+  }
+
   measure: total_story_points_created {
     type: sum
     filters: {

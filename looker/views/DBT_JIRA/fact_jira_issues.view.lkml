@@ -246,7 +246,14 @@ view: fact_jira_issues {
   measure: count_cs_dev_tickets {
     type: count_distinct
     sql: case when ${project_name} = 'CS-DEV' then ${id} end ;;
+    filters: {
+      field: fact_jira_issues.project_name
+      value: "CS-DEV"
+    }
+    drill_fields: [csdev_detail*]
   }
+
+
 
 
   measure: cs_dev_tickets_rate {
