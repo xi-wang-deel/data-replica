@@ -38,7 +38,7 @@ explore: fact_contracts {
     from:  dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contractor.country} = ${client_country.alpha_2} ;;
+    sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
   }
 
   join: client_activity {
