@@ -16,10 +16,10 @@ default_args = {
 
 dag = DAG(
     dag_id='product_heap',
-    schedule_interval="0 6 * * *",
+    schedule_interval="0 3 * * *",
     tags=["product", "heap"],
     default_args=default_args,
-    description='Generate, test and store different product related metrics',
+    description='Heap aggregations, incremental load',
     catchup=False,
 )
 
