@@ -148,6 +148,14 @@ view: fact_jira_sprints_history {
     drill_fields: [sprint_detail*]
   }
 
+
+  measure: cs_dev_story_points_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${total_story_points_csdev}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [sprint_detail*]
+  }
+
   measure: total_story_points_created {
     type: sum
     filters: {
