@@ -990,10 +990,10 @@ view: fact_eor_contracts {
       time,
       date,
     ]
-    label: "US, MX, CA date filter"
+    label: "US, CA, MX, RU, PR date filter"
     group_label: "Payroll report filters"
     sql: case
-          when ${employment_country} in ('US', 'CA', 'MX') then ${fact_hourly_report.created_date}
+          when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR') then ${fact_hourly_report.created_date}
           else null
         end;;
   }
