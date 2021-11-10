@@ -102,6 +102,10 @@ view: fact_payment_cycle {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  ############################
+  # MEASURES
+  ############################
+
   measure: count {
     type: count
     drill_fields: []

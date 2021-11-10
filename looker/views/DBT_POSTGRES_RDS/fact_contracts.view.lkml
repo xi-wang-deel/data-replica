@@ -166,7 +166,16 @@ view: fact_contracts {
 
   dimension: timezone {
     type: string
-    sql: ${TABLE}."TIMEZONE" ;;
+    sql: CASE
+          WHEN ${TABLE}."TIMEZONE" = 'Europe/Saratov' THEN 'Etc/GMT-4'
+          WHEN ${TABLE}."TIMEZONE" = 'Asia/Atyrau' THEN 'Etc/GMT-5'
+          WHEN ${TABLE}."TIMEZONE" = 'Asia/Qostanay' THEN 'Etc/GMT-6'
+          WHEN ${TABLE}."TIMEZONE" = 'Asia/Yangon' THEN 'Asia/Rangoon'
+          WHEN ${TABLE}."TIMEZONE" = 'Asia/Famagusta' THEN 'Asia/Nicosia'
+          WHEN ${TABLE}."TIMEZONE" = 'America/Nuuk' THEN 'America/Godthab'
+          WHEN ${TABLE}."TIMEZONE" = 'America/Punta_Arenas' THEN 'America/Santiago'
+          ELSE ${TABLE}."TIMEZONE" END
+          ;;
   }
 
   dimension_group: termination_notice_date {
@@ -368,6 +377,16 @@ view: fact_contracts {
   #####################
   # CUSTOM DIMENSIONS
   #####################
+
+  dimension: admin_web_link {
+    type: string
+    sql: concat(${TABLE}."ADMIN_DASH_LINK", '/details');;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
+  }
+
 
   dimension_group: contractor_signed_timezone {
     type: time

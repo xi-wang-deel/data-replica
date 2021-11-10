@@ -159,6 +159,28 @@ view: fact_hourly_report {
     sql: ${TABLE}."TYPE" ;;
   }
 
+  ############################
+  # CUSTOM DIMENSIONS
+  ############################
+
+  dimension: is_recurring {
+    type: yesno
+    sql: ${recurring_report_id} is not null ;;
+  }
+
+  dimension_group: created_approved {
+    type: time
+    timeframes: [
+      time,
+      date,
+    ]
+    sql: coalesce(${reviewed_time}, ${created_time});;
+  }
+
+  ############################
+  # MEASURES
+  ############################
+
   measure: count {
     type: count
     drill_fields: [filename]

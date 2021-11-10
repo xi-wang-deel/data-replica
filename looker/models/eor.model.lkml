@@ -98,8 +98,9 @@ explore: fact_eor_contracts {
   }
   join: locked_payrolls {
     from: fact_eor_payrolls
-    sql_on: ${fact_eor_contracts.eor_contract_id} = ${locked_payrolls.eor_contract_id} ;;
-    sql_where: ${locked_payrolls.status} = 'locked' ;;
+    type: left_outer
+    sql_on: ${fact_eor_contracts.eor_contract_id} = ${locked_payrolls.eor_contract_id}
+      and ${locked_payrolls.status} = 'locked' ;;
     relationship: one_to_one
   }
   join: fact_eor_sow {

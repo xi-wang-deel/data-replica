@@ -990,10 +990,10 @@ view: fact_eor_contracts {
       time,
       date,
     ]
-    label: "US, CA, MX, RU, PR date filter"
+    label: "Mid-month date"
     group_label: "Payroll report filters"
     sql: case
-          when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR') then ${fact_hourly_report.created_date}
+          when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR') then coalesce(${fact_hourly_report.reviewed_time}, ${fact_hourly_report.created_time})
           else null
         end;;
   }
@@ -1004,7 +1004,7 @@ view: fact_eor_contracts {
       time,
       date,
     ]
-    label: "Mid-month date filter"
+    label: "Created/approved date"
     group_label: "Payroll report filters"
     sql: case
           when ${fact_hourly_report.recurring_report_id} is not null
