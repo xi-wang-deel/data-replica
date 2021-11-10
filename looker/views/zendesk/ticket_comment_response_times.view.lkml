@@ -68,7 +68,7 @@ view: ticket_comment_response_times {
   dimension: response_time {
     label: "In Hours (includes weekends by default)"
     type: number
-    sql: TIMESTAMPDIFF(hour,${next_agent_response_raw}, ${created_raw} ) ;;
+    sql: TIMESTAMPDIFF(minutes,${created_raw},${next_agent_response_raw} ) ;;
     #   sql: (((UNIX_DATE(DATE(${next_agent_response_raw})) - UNIX_DATE(DATE(${created_raw}))) + 1)
     # -((EXTRACT(WEEK FROM ${next_agent_response_raw}) - EXTRACT(WEEK FROM ${created_raw})) * 2)
     # -(CASE WHEN EXTRACT(DAYOFWEEK FROM ${created_raw}) = 1 THEN 1 ELSE 0 END)*24.0
