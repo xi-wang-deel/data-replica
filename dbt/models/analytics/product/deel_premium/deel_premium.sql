@@ -14,6 +14,7 @@ select
     c.status,
     c.contract_type,
     co.country,
+    org.legal_entity_coutry_code as org_country,
     case when CAST(g.created_at as date) >= CAST(c.created_at as date) AND g.plan_notice_period is NULL then 'upgrade'
          when g.plan_notice_period is not null and g.plan_notice_period > current_date() then 'downgrade'
          when g.plan_notice_period is not null and g.plan_notice_period < current_date() then 'downgrade_over' else null end as down_or_upgrade,
@@ -46,3 +47,7 @@ select
                   on g.contract_id = c.contract_id
          left join {{ref('dim_contractor')}} as co
                   on c.contractor_profile_id = co.contractor_id
+         left join {{ref('teams_snapshot')}} as tm
+                  on c.team_id = tm.team_id
+         left join {{ref('dim_organization')}} as org
+                  on tm.organization_id = org.organization_id
