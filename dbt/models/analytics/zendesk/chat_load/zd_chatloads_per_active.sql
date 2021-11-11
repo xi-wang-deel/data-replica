@@ -9,14 +9,15 @@ with chat_load as (
     select
         cast(date_trunc('month', tic.updated_at) as date) as month,
         tic.tag_name as tag_name,
-        tic.custom_root_cause_support as custom_root_cause_support,
+        his.value as custom_root_cause_support,
         tic.team_name as team_name,
         count(*) as counts
     from 
         {{ref('zd_tickets')}} as tic
-    where 
+        left join {{ref('zd_tickets_field_history')}} as his
+        on tic.id = his.ticket_id and his.field_name IN ('360026775198')
+    where
         lower(tic.tag_name) NOT IN ('migrated_from_intercom','payments__deel_card__general_information','e-mail_documentations_to_eor_accountants_')
-        and tic.via_channel = 'api'
     group by 1,2,3,4
 ),
 
