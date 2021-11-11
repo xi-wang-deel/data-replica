@@ -31,8 +31,8 @@ view: tickets_close_dates {
 
   dimension_group: to_resolution {
     type: duration
-    sql_start: ${close_raw} ;;
-    sql_end: ${created_raw} ;;
+    sql_start: ${created_raw} ;;
+    sql_end: ${close_raw} ;;
   }
 
   # In Hours
