@@ -233,6 +233,11 @@ view: product_roadmap_labels {
     drill_fields: [issue_detail*]
   }
 
+  measure: distinct_epics {
+    type: count_distinct
+    sql: ${epic_name} ;;
+  }
+
   measure: distinct_issues {
     type: count_distinct
     sql: ${issue_id} ;;

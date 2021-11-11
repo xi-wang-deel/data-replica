@@ -338,6 +338,8 @@ view: fact_jira_issues {
     drill_fields: [issue_detail*]
   }
 
+
+
   measure: avg_minutes_to_assign {
     type: average
     label: "Avg minutes to assign"
