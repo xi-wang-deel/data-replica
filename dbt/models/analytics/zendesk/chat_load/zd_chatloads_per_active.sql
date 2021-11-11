@@ -24,7 +24,8 @@ with chat_load as (
 active_contracts as (
     select
         date_trunc('month', day) as month,
-        sum(count_total_contracts_active) as total
+        sum(count_total_contracts_active) as total,
+        sum(count_eor_contracts_active) as total_eor
     from {{ref('client_activity')}}
     where is_month_last_day_or_now = 1
     group by 1
@@ -56,6 +57,7 @@ select
     b.custom_root_cause_support,
     b.counts,
     a.total as total_contracts,
+    a.total_eor as total_eor_contracts,
     c.counts as clients,
     d.counts as contractors
 from
