@@ -119,6 +119,12 @@ view: deel_premium {
     sql: ${TABLE}."COUNTRY" ;;
   }
 
+  dimension: org_country {
+    type: string
+    map_layer_name: countries
+    sql: ${TABLE}."ORG_COUNTRY" ;;
+  }
+
   dimension: down_or_upgrade {
     type: string
     sql: ${TABLE}."DOWN_OR_UPGRADE" ;;
