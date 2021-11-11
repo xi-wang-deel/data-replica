@@ -149,4 +149,5 @@ explore: tickets {
     sql_on: ${tickets_slas_policy_metrics_history.sla_policy_id} = ${tickets_slas_policy.sla_policy_id} ;;
     relationship: one_to_one
   }
+
 }

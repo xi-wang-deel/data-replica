@@ -49,7 +49,6 @@ view: zd_chatloads_per_active {
 
   dimension: total_contracts {
     type: number
-    hidden: yes
     sql: ${TABLE}."TOTAL_CONTRACTS" ;;
   }
 
@@ -68,8 +67,9 @@ view: zd_chatloads_per_active {
     drill_fields: [team_name,custom_root_cause_support, tag_name, counts, month_month]
   }
 
+
   measure: calc_chatload_per_active_contract {
-    type: sum
+    type: number
     value_format: "0.00%"
     sql: ${counts}/NULLIF(${total_contracts}, 0) ;;
     drill_fields: [team_name, custom_root_cause_support, tag_name, counts, month_month]
@@ -78,6 +78,15 @@ view: zd_chatloads_per_active {
   measure: overall_contracts {
     type: average
     sql: ${total_contracts};;
+  }
+  measure: overall_counts {
+    type: sum
+    sql: ${counts};;
+  }
+
+  measure: all_users {
+    type:  sum
+    sql:(${clients} + ${contractors}) ;;
   }
 
 
