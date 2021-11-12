@@ -17,6 +17,11 @@ view: revenues {
     sql: ${TABLE}."INVOICE_ID" ;;
   }
 
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
   dimension: revenue_stream_id {
     type: number
     sql: ${TABLE}."REVENUE_STREAM_ID" ;;
