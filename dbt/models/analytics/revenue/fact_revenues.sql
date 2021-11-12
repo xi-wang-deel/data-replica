@@ -12,6 +12,7 @@ with base as (
         r.revenue_stream_id,
         r.ref_id,
         r.invoice_id,
+        r.contract_id,
         r.team_id,
         r.profile_id,
         r.organization_id,
@@ -68,6 +69,7 @@ select
     b.revenue_id,
     b.ref_id,
     b.invoice_id,
+    b.contract_id,
     b.revenue_stream_id,
     b.profile_id,
     case

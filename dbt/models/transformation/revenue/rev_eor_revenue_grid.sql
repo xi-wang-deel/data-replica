@@ -7,6 +7,7 @@
 -- 10
 select 
     inv.invoice_id,
+    inv.contract_id,
     hr.type as hr_type,
     inv.status, 
     inv.transaction_id, 

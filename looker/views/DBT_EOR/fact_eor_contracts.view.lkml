@@ -350,7 +350,7 @@ view: fact_eor_contracts {
     type: string
     sql: ${TABLE}."EOR_TYPE" ;;
     order_by_field: eor_type_order
-    description: "Deel, partner, or affiliate."
+    description: "Deel, partner, exclusivity (free) or affiliate."
   }
 
   dimension: eor_type_order {
@@ -359,6 +359,7 @@ view: fact_eor_contracts {
             WHEN eor_type = 'deel' THEN 0
             WHEN eor_type = 'partner' THEN 1
             WHEN eor_type = 'affiliate' THEN 2
+            WHEN eor_type = 'exclusivity' THEN 3
           END;;
   }
 

@@ -11,6 +11,7 @@ with revenue_union as (
     select
         transaction_id as ref_id,
         invoice_id,
+        null as contract_id,
         1 as revenue_stream_id,
         profile_id::int as profile_id,
         team_id, 
@@ -26,6 +27,7 @@ with revenue_union as (
     select 
         transaction_id, 
         null as invoice_id,
+        null as contract_id,
         case type
             when 'Deel Inc. - New Card Fee' then 4
             when 'Deel Inc. - Card Delivery Fee' then 2
@@ -43,7 +45,8 @@ with revenue_union as (
     union all
     select 
         transaction_id,
-        null as invoice_id, 
+        null as invoice_id,
+        null as contract_id,
         3 as revenue_stream_id,
         profile_id, 
         team_id, 
@@ -59,6 +62,7 @@ with revenue_union as (
     select 
         transaction_id,
         invoice_id,
+        null as contract_id,
         6 as revenue_stream_id, 
         profile_id, 
         team_id, 
@@ -74,6 +78,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        null as contract_id,
         case revenue_stream_type
             when 'dpa_agreement' then 7
             when 'equipment' then 11
@@ -91,7 +96,8 @@ with revenue_union as (
     union all
     select 
         transaction_id, 
-        invoice_id, 
+        invoice_id,
+        null as contract_id,
         8 as revenue_stream_id, 
         profile_id, 
         team_id, 
@@ -106,7 +112,8 @@ with revenue_union as (
     union all
     select 
         transaction_id,
-        invoice_id, 
+        invoice_id,
+        contract_id,
         9 as revenue_stream_id, 
         profile_id, 
         team_id,
@@ -121,7 +128,8 @@ with revenue_union as (
     union all
     select 
         transaction_id, 
-        invoice_id, 
+        invoice_id,
+        contract_id,
         10 as revenue_stream_id, 
         profile_id, 
         team_id, 
@@ -136,7 +144,8 @@ with revenue_union as (
     union all
     select 
         transaction_id,
-        invoice_id, 
+        invoice_id,
+        null as contract_id,
         12 as revenue_stream_id, 
         profile_id, 
         team_id, 
@@ -152,6 +161,7 @@ with revenue_union as (
     select 
         transaction_id, 
         null as invoice_id,
+        null as contract_id,
         case revenue_type 
             when 'deel_card' then 13
             when 'expenditure' then 14
@@ -169,7 +179,8 @@ with revenue_union as (
     union all
     select 
         transaction_id, 
-        invoice_id, 
+        invoice_id,
+        null as contract_id,
         15 as revenue_stream_id, 
         profile_id, 
         team_id, 
@@ -184,7 +195,8 @@ with revenue_union as (
     union all
     select 
         transaction_id, 
-        invoice_id, 
+        invoice_id,
+        null as contract_id,
         16 as revenue_stream_id, 
         profile_id, 
         team_id, 
@@ -199,7 +211,8 @@ with revenue_union as (
     union all
     select 
         transaction_id, 
-        invoice_id, 
+        invoice_id,
+        null as contract_id,
         case payment_type
             when 'fx_spread' then 17 
             when 'exchange_fixed' then 23
@@ -220,7 +233,8 @@ with revenue_union as (
     union all
     select 
         transaction_id,
-        invoice_id, 
+        invoice_id,
+        null as contract_id,
         case provider_type 
             when 'Fixed' then 18 
             when 'Variable' then 19
@@ -238,7 +252,8 @@ with revenue_union as (
     union all
     select 
         transaction_id, 
-        invoice_id, 
+        invoice_id,
+        null as contract_id,
         20 as revenue_stream_id, 
         profile_id,
         team_id,
@@ -254,6 +269,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        null as contract_id,
         case payment_method
             when 'payoneer' then 21
             when 'payoneer_bank_transfer' then 22
@@ -273,6 +289,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        null as contract_id,
         iff(team_name like '%Deel Shield%' or is_deel_shield = true, 5, iff(saas_type = 'deel_premium', 34, 28)) as revenue_stream_id,
         profile_id,
         team_id,
@@ -288,6 +305,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        null as contract_id,
         iff(team_name like '%Deel Shield%' or is_deel_shield = true, 5, 29) as revenue_stream_id,
         profile_id, 
         team_id, 
@@ -303,6 +321,7 @@ with revenue_union as (
     select 
         transaction_id,
         invoice_id,
+        null as contract_id,
         30 as revenue_stream_id,
         profile_id,
         team_id, 
@@ -318,6 +337,7 @@ with revenue_union as (
     select 
         transaction_id,
         invoice_id,
+        null as contract_id,
         31 as revenue_stream_id,
         profile_id,
         team_id,
@@ -336,6 +356,7 @@ final as(
         ru.revenue_stream_id,
         ru.ref_id,
         ru.invoice_id,
+        ru.contract_id,
         ifNull(ru.team_id, t.team_id) as team_id,
         ru.profile_id::int as profile_id,
         te.organization_id,
@@ -364,6 +385,7 @@ select
     revenue_stream_id,
     ref_id,
     invoice_id,
+    contract_id,
     team_id,
     profile_id,
     organization_id,
@@ -384,6 +406,7 @@ select
     revenue_stream_id,
     ref_id,
     invoice_id,
+    contract_id,
     team_id,
     profile_id,
     organization_id,
@@ -398,4 +421,4 @@ from
 where
     stop_date is not null
 group by
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
