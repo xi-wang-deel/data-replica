@@ -4,6 +4,7 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/DBT_REVENUE/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/DBT/*.view.lkml"                # include all views in the views/ folder in this project
+include: "../views/DBT_EOR/*.view.lkml"                # include all views in the views/ folder in this project
 
 explore: revenues {
    join: revenue_stream {
