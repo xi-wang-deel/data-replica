@@ -1,8 +1,8 @@
 view: product_roadmap_labels {
   derived_table: {
-    sql: select a.* from
+    sql: select a.*,b.epic_link  from
       "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as a
-      inner join  (select distinct(epic_name) from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" WHERE lower(label_tag) LIKE '%q4_2021%') as b on lower(a.epic_name) = lower(b.epic_name)
+      inner join  (select distinct(epic_name), concat('https://letsdeel.atlassian.net/browse/',issue_key) as epic_link from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" WHERE lower(label_tag) LIKE '%q4_2021%') as b on lower(a.epic_name) = lower(b.epic_name)
        ;;
   }
 
@@ -106,8 +106,7 @@ view: product_roadmap_labels {
   ########################
   dimension: epic_link {
     type: string
-    sql: CASE WHEN ${issue_type} = 'Epic'
-              THEN concat('https://letsdeel.atlassian.net/browse/',${issue_key}) ELSE NULL END;;
+    sql: ${TABLE}."EPIC_LINK";;
   }
 
   dimension: bug_discovered_on {
