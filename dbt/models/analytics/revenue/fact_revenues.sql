@@ -16,7 +16,6 @@ with base as (
         r.profile_id,
         r.organization_id,
         r.profile_created_date,
-        iff(to_char(r.revenue_date, 'YYYY-MM') = to_char(first_value(r.revenue_date) over (partition by r.organization_id order by r.revenue_date),'YYYY-MM'), true, false) as is_new_company,
         r.revenue_in_usd
     from
         {{ ref('fact_revenues_history') }} r
@@ -24,6 +23,14 @@ with base as (
             on rs.revenue_stream_id = r.revenue_stream_id
     where
         r.stop_date is null
+),
+
+first_revenue_date_per_org as (
+    select
+        organization_id,
+        min(revenue_date) first_revenue_date
+    from base
+    group by 1
 ),
 
 last_profile_activity as (
@@ -69,9 +76,9 @@ select
     end is_fake_account,
     b.team_id,
     b.organization_id,
-    b.is_new_company,
+    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company,
     case
-        when b.is_new_company = true then 'New activity'
+        when is_new_company = true then 'New activity'
         when pa.profile_id is not null then 'Returning revenue'
         else 'Upsell'
     end as revenue_activity_type,
@@ -90,3 +97,5 @@ from
         and pa.revenue_date = to_char(b.revenue_date - interval '1 month', 'YYYY-MM')
     left join fake_accounts_definition fad
         on fad.profile_id = b.profile_id
+    left join first_revenue_date_per_org frdpo
+        on frdpo.organization_id = b.organization_id

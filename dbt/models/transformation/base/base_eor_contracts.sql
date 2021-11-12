@@ -141,7 +141,36 @@ select
     es.holidays_type,
     es.probation_period_type,
     eor.country as eor_country,
-    eor.management_commission as eor_management_commission,
+    case
+        when ec.exclusivity_end is not null then 'exclusivity'
+        when eor.is_affiliate = 'true' then 'affiliate'
+        when eor.is_deel = 'true' then 'deel'
+        else 'partner'
+    end as eor_type,
+    case
+        when eor.is_affiliate = true then 1
+        when eor.management_commission is not null then eor.management_commission
+        when eor.country in ('AM', 'AL', 'ZA', 'BR', 'NZ', 'HR', 'PL', 'DK', 'NO', 'LT', 'IN', 'TR', 'KE', 'NG', 'RO', 'RU', 'LV', 'MY', 'RS',
+                             'TN', 'UA', 'BY', 'AT', 'PA', 'UY', 'FI', 'CZ', 'CY', 'AQ', 'BG', 'SK', 'MA', 'BA', 'RW', 'KR', 'CR', 'CL', 'LK',
+                             'VN', 'HU') then 1
+        when eor.country in ('ID', 'CN', 'PR') then 0.3
+        when eor.country in ('CH') then 0.18
+        when eor.country = 'AE' and ec.exclusivity_end is not null then 0.3
+        when eor.country = 'AE' and eor.is_deel = false then 0.2
+        when eor.country = 'AE' then 1
+        when eor.country = 'US' and ec.exclusivity_end is not null then 1
+        when eor.country = 'US' then 0
+        when eor.country = 'CA' and ec.exclusivity_end is not null then 1
+        when eor.country = 'CA' then 0
+        when eor.country = 'DE' and ec.exclusivity_end is not null then 1
+        when eor.country = 'DE' then 0
+        when eor.country = 'GB' and ec.exclusivity_end is not null then 1
+        when eor.country = 'GB' then 0
+        when eor.country = 'IL' and ec.exclusivity_end is not null then 1
+        when eor.country = 'IL' then 0
+        else 0
+    end eor_management_commission,
+    eor.management_commission as original_eor_management_commission,
     eor.payment_due_day as eor_payment_due_day,
     eor.is_affiliate as eor_is_affiliate,
     eor.is_deel as eor_is_deel,

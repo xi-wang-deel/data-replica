@@ -149,11 +149,7 @@ select
     end as is_deel_covered_country,
     ec.eor_management_commission,
     ec.eor_payment_due_day,
-    case
-        when ec.eor_is_affiliate = 'true' then 'affiliate'
-        when ec.eor_is_deel = 'true' then 'deel'
-        else 'partner'
-    end as eor_type,
+    ec.eor_type,
     ec.eor_is_deposit_accrual_enabled,
     ec.eor_is_enabled,
     ec.eor_is_internal,
