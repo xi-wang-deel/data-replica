@@ -399,6 +399,13 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+  measure: count_distinct_tickets {
+    label: "Count Distinct Tickets"
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [ticket_detail*]
+  }
+
   measure: count_pending_tickets {
     type: count
     drill_fields: [ticket_detail*]
@@ -554,11 +561,11 @@ view: tickets{
   }
 
   set: ticket_detail {
-    fields: [ticket_link, team_name, tag_name, created_date, status, via_channel, requester.name, subject,tickets_tag.tag,days_since_updated, assignee.name, groups.name ]
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
   }
 
   set: response_detail {
-    fields: [ticket_link, created_date, status, via_channel, requester.name, subject,tickets_tag.tag, assignee.name, groups.name, avg_minutes_to_first_response, avg_minutes_to_solve]
+    fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, avg_minutes_to_first_response, avg_minutes_to_solve]
   }
 
   # Customize: Configure your ticket priority settings

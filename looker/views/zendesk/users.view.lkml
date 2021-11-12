@@ -251,6 +251,12 @@ view: users {
     sql: ${organization_id} = 360477782178 ;;
   }
 
+ dimension: profile_type {
+   type: string
+   sql: ${TABLE}.PROFILE_TYPE ;;
+   description: "The user's profile type in Admin Integration, matched by email"
+ }
+
 
   measure: count {
     type: count
