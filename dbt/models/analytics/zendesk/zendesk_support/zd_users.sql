@@ -45,3 +45,5 @@ select
 from {{ source('zendesk_support', 'user') }} as u
 left join {{active_snapshot('profile_snapshot') }} as p
         on u.email = p.email
+where p.profile_type not in ('icp')
+
