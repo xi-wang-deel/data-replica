@@ -101,6 +101,15 @@ view: product_roadmap_labels {
     sql: ${TABLE}."ISSUE_TYPE" ;;
   }
 
+  ########################
+  # Dimension Custom #####
+  ########################
+  dimension: epic_link {
+    type: string
+    sql: CASE WHEN ${issue_type} = 'Epic'
+              THEN concat('https://letsdeel.atlassian.net/browse/',${issue_key}) ELSE NULL END;;
+  }
+
   dimension: bug_discovered_on {
     type: string
     sql: ${TABLE}."BUG_DISCOVERED_ON" ;;
