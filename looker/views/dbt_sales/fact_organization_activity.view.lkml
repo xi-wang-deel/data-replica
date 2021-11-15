@@ -61,13 +61,61 @@ view: fact_organization_activity {
   dimension: h_eor_contracts_active {
     type: number
     hidden:  yes
-    sql: ${TABLE}."EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."TOTAL_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_deel_eor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."DEEL_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_partner_eor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."PARTNER_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_affiliate_eor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."AFFILIATE_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_free_eor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."FREE_EOR_CONTRACTS_ACTIVE" ;;
   }
 
   dimension: h_new_eor_contracts_active {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."NEW_TOTAL_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_new_deel_eor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_DEEL_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_new_partner_eor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_PARTNER_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_new_affiliate_eor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_AFFILIATE_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: h_new_free_eor_contracts_active {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_FREE_EOR_CONTRACTS_ACTIVE" ;;
   }
 
   dimension: h_eor_revenue {
@@ -397,9 +445,38 @@ view: fact_organization_activity {
   }
 
   measure: eor_contracts_active {
+    label: "Total Eor Contracts Active"
     type: sum
     group_label: "Contracts"
     sql: ${h_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: deel_eor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_deel_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: partner_eor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_partner_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: affiliate_eor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_affiliate_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: free_eor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_free_eor_contracts_active} ;;
     drill_fields: []
   }
 
@@ -425,11 +502,41 @@ view: fact_organization_activity {
   }
 
   measure: new_eor_contracts_active {
+    label: "New Total Eor Contracts Active"
     type: sum
     group_label: "Contracts"
     sql: ${h_new_eor_contracts_active} ;;
     drill_fields: []
   }
+
+  measure: new_deel_eor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_deel_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: new_partner_eor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_partner_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: new_affiliate_eor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_affiliate_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: new_free_eor_contracts_active {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_free_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
 
   measure: new_contractor_contracts_active {
     type: sum
