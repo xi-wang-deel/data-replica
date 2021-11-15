@@ -52,4 +52,12 @@ explore: revenues {
     relationship: many_to_many
     sql_on: ${revenue_stream.revenue_stream} = ${revenue_monthly_targets.revenue_stream}  ;;
   }
+
+  join: eor_revenue_details {
+    from: fact_eor_revenues
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.invoice_id} = ${eor_revenue_details.invoice_id} ;;
+    sql_where: ${revenue_stream.revenue_stream_id} = 9 ;;
+  }
 }
