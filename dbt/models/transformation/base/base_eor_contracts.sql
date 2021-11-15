@@ -142,7 +142,6 @@ select
     es.probation_period_type,
     eor.country as eor_country,
     case
-        when ec.exclusivity_end is not null then 'exclusivity'
         when eor.is_affiliate = 'true' then 'affiliate'
         when eor.is_deel = 'true' then 'deel'
         else 'partner'
