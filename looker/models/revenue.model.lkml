@@ -52,11 +52,4 @@ explore: revenues {
     relationship: many_to_many
     sql_on: ${revenue_stream.revenue_stream} = ${revenue_monthly_targets.revenue_stream}  ;;
   }
-
-  join: eor_contracts {
-    from: fact_eor_contracts
-     type: full_outer
-     relationship: many_to_one
-     sql_on: ${revenues.contract_id} = ${eor_contracts.contract_id} ;;
-   }
 }
