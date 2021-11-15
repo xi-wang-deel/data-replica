@@ -780,6 +780,11 @@ view: fact_eor_contracts {
     sql: ${TABLE}."INVOICE_UPDATED_AFTER_15TH" ;;
   }
 
+  dimension: invoice_updated_after_25th {
+    type: number
+    sql: ${TABLE}."INVOICE_UPDATED_AFTER_25TH" ;;
+  }
+
   dimension: is_active_payroll {
     type: number
     sql: ${TABLE}."IS_ACTIVE_PAYROLL" ;;
@@ -800,6 +805,10 @@ view: fact_eor_contracts {
     sql: ${TABLE}."TOTAL_ACTIVE_PAYSLIPS_APPROVED" ;;
   }
 
+  dimension: is_termination_in_progress {
+    type: number
+    sql: ${TABLE}."IS_TERMINATION_IN_PROGRESS" ;;
+  }
 
   dimension_group: client_signed_at {
     type: time
@@ -828,6 +837,8 @@ view: fact_eor_contracts {
     ]
     sql: ${contract.contractor_signed_raw};;
   }
+
+
 
 
 
