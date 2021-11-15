@@ -246,6 +246,12 @@ view: product_roadmap_labels {
     sql: ${epic_name} ;;
   }
 
+  measure: distinct_complete_epics {
+    type: count_distinct
+    sql: CASE WHEN ${resolved_at_date} IS NOT NULL then ${epic_name} end;;
+  }
+
+
   measure: distinct_issues {
     type: count_distinct
     sql: ${issue_id} ;;
