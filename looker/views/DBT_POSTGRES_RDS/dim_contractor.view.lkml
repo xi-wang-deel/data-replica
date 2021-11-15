@@ -53,7 +53,12 @@ view: dim_contractor {
 
   dimension: birth_date {
     type: string
-    sql: ${TABLE}."BIRTH_DATE" ;;
+    sql: case
+          when try_to_numeric(split_part(${TABLE}."BIRTH_DATE", '/', 2)) > 12
+            then concat(split_part(${TABLE}."BIRTH_DATE", '/', 3), '-', split_part(${TABLE}."BIRTH_DATE", '/', 1), '-', split_part(${TABLE}."BIRTH_DATE", '/', 2))
+          else ${TABLE}."BIRTH_DATE"
+        end;;
+    html: {{ rendered_value | date: "%Y-%m-%d" }} ;;
   }
 
   dimension: residential_country {
@@ -64,6 +69,24 @@ view: dim_contractor {
   dimension: residential_province {
     type: string
     sql: ${TABLE}."RESIDENTIAL_PROVINCE" ;;
+  }
+
+  dimension: residential_province_name {
+    type: string
+    sql: case
+          when ${TABLE}."RESIDENTIAL_PROVINCE" = 'ON' then 'Ontario'
+          when ${TABLE}."RESIDENTIAL_PROVINCE" = 'QC' then 'Quebec'
+          when ${TABLE}."RESIDENTIAL_PROVINCE" = 'NS' then 'Nova Scotia'
+          when ${TABLE}."RESIDENTIAL_PROVINCE" = 'NB' then 'New Brunswick'
+          when ${TABLE}."RESIDENTIAL_PROVINCE" = 'MB' then 'Manitoba'
+          when ${TABLE}."RESIDENTIAL_PROVINCE" = 'BC' then 'British Columbia'
+          when ${TABLE}."RESIDENTIAL_PROVINCE" = 'PE' then 'Prince Edward Island'
+          when ${TABLE}."RESIDENTIAL_PROVINCE" = 'SK' then 'Saskatchewan'
+          when ${TABLE}."RESIDENTIAL_PROVINCE" = 'AB' then 'Alberta'
+          when ${TABLE}."RESIDENTIAL_PROVINCE" = 'NL' then 'Newfoundland and Labrador'
+          else ${TABLE}."RESIDENTIAL_PROVINCE"
+        end
+          ;;
   }
 
   dimension: city {
@@ -78,7 +101,11 @@ view: dim_contractor {
 
   dimension: zip {
     type: string
-    sql: ${TABLE}."ZIP" ;;
+    sql: case
+          when ${residential_country} = 'CA' then
+            insert(replace(replace(upper(${TABLE}."ZIP"), ' ', ''), 'AB,', ''), 4, 0, ' ')
+          else ${TABLE}."ZIP"
+        end ;;
   }
 
   dimension: is_deel_card_user {

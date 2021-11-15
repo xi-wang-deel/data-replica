@@ -835,6 +835,24 @@ view: fact_eor_contracts {
 # CUSTOM DIMENSIONS
 ########################
 
+  dimension: employment_state_name {
+    type: string
+    sql: case
+          when ${TABLE}."EMPLOYMENT_STATE" = 'ON' then 'Ontario'
+          when ${TABLE}."EMPLOYMENT_STATE" = 'QC' then 'Quebec'
+          when ${TABLE}."EMPLOYMENT_STATE" = 'NS' then 'Nova Scotia'
+          when ${TABLE}."EMPLOYMENT_STATE" = 'NB' then 'New Brunswick'
+          when ${TABLE}."EMPLOYMENT_STATE" = 'MB' then 'Manitoba'
+          when ${TABLE}."EMPLOYMENT_STATE" = 'BC' then 'British Columbia'
+          when ${TABLE}."EMPLOYMENT_STATE" = 'PE' then 'Prince Edward Island'
+          when ${TABLE}."EMPLOYMENT_STATE" = 'SK' then 'Saskatchewan'
+          when ${TABLE}."EMPLOYMENT_STATE" = 'AB' then 'Alberta'
+          when ${TABLE}."EMPLOYMENT_STATE" = 'NL' then 'Newfoundland and Labrador'
+          else ${TABLE}."EMPLOYMENT_STATE"
+        end
+          ;;
+  }
+
   dimension: is_deposit_paid {
     type:  yesno
     sql: ${total_deposit_paid} > 0 ;;
