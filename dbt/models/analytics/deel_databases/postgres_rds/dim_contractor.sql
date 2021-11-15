@@ -31,7 +31,7 @@ select distinct
     con.name,
     con.country,
     case
-        when con.company_data['phone']['code'] is not null then concat(con.company_data['phone']['code']::varchar, con.company_data['phone']['number']::varchar)
+        when con.company_data['phone']['number'] is not null then concat(con.company_data['phone']['code']::varchar, con.company_data['phone']['number']::varchar)
         else con.company_data['phone']::varchar
     end as phone_number,
     con.company_data['personal']['firstName']::varchar as first_name,
