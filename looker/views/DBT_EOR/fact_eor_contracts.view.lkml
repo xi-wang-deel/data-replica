@@ -1541,6 +1541,12 @@ view: fact_eor_contracts {
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
+  measure: total_contracts_with_active_payslips {
+    type: sum
+    sql: case when ${total_active_payslips} > 0 then 1 else 0 end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
 
 }
 
