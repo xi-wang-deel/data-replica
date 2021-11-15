@@ -189,11 +189,17 @@ select
     ec.step_sign_contract,
     ec.step_sign_up,
     ec.step_signing_bonus,
+    ec.is_termination_in_progress,
     case
         when date_part('day', invup.latest_invoice_updated_at) >= 15 then 1
         when date_part('day', invup.latest_invoice_updated_at) < 15 then 0
         else null  -- no invoice this month
     end as invoice_updated_after_15th,
+    case
+        when date_part('day', invup.latest_invoice_updated_at) >= 25 then 1
+        when date_part('day', invup.latest_invoice_updated_at) < 25 then 0
+        else null  -- no invoice this month
+    end as invoice_updated_after_25th,
     case 
         when aproll.eor_contract_id is not null then 1
         else 0

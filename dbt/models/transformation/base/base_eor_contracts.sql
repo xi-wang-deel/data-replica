@@ -100,6 +100,10 @@ select
     ec.updated_at as eor_contract_updated_at,
     ec.quote_requested_at,
     ec.quote_responded_at,
+    case
+        when ec.data['terminationInProgress']::boolean = true then 1
+        else 0
+    end as is_termination_in_progress,
     es.created_at as sow_created_at,
     es.sent_to_client_at,
     es.sent_to_employee_at,
