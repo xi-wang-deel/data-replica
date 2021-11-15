@@ -869,6 +869,11 @@ view: fact_eor_contracts {
     sql: ${total_deposit_paid} > 0 ;;
   }
 
+  dimension: is_active_payslip {
+    type:  yesno
+    sql: ${total_active_payslips} > 0;;
+  }
+
   dimension: hours_from_sent_to_sign_by_client {
     type:  string
     sql:  case
@@ -1048,7 +1053,7 @@ view: fact_eor_contracts {
 
   measure: count {
     type: count
-    drill_fields: [employee_legal_name, eor_name, employment_country]
+    drill_fields: [contract.admin_dash_link,employee_legal_name, eor_name, employment_country]
   }
 
   measure: count_deel {
@@ -1549,12 +1554,6 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, ${first_deposit_paid_at_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, eor_name, employment_country]
-  }
-
-  measure: total_contracts_with_active_payslips {
-    type: sum
-    sql: case when ${total_active_payslips} > 0 then 1 else 0 end;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
