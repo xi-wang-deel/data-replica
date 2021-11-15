@@ -66,19 +66,19 @@ view: fact_eor_revenues {
 
   measure: avg_eor_revenue {
     type:  number
-    value_format: ".00$"
+    value_format_name:  usd_0
     sql: ${eor_revenue} / ${eor_contracts} ;;
   }
 
   measure: avg_management_fee {
     type:  average
-    value_format: ".00$"
+    value_format_name:  usd_0
     sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
   }
 
   measure: avg_management_commission {
     type:  average
-    value_format: ".00%"
+    value_format_name: percent_0
     sql: ${TABLE}."EOR_MANAGEMENT_COMMISSION" ;;
   }
 
