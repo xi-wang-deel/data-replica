@@ -278,6 +278,43 @@ view: fact_organization_activity {
     }
   }
 
+  dimension: Contract_Types{
+    case: {
+      when: {
+        label: "Total"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "EOR - Total"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "EOR - Deel"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "EOR - Partner"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "EOR - Affiliate"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "EOR - Free"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "Contractor"
+        sql: 1=1 ;;
+      }
+      when: {
+        label: "Shield"
+        sql: 1=1 ;;
+      }
+    }
+  }
+
 ###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
 ########REVENUE
 
