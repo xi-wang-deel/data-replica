@@ -277,6 +277,77 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."END_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: end_date_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."END_DATE_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: ending_additional_info {
+    type: string
+    sql: ${TABLE}."ENDING_ADDITIONAL_INFO" ;;
+  }
+
+  dimension: ending_approval_status {
+    type: string
+    sql: ${TABLE}."ENDING_APPROVAL_STATUS" ;;
+  }
+
+  dimension_group: ending_approved {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ENDING_APPROVED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ending_documents_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ENDING_DOCUMENTS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ending_final_payment_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ENDING_FINAL_PAYMENT_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: ending_type {
+    type: string
+    sql: ${TABLE}."ENDING_TYPE" ;;
+  }
+
   dimension: eor_country {
     type: string
     sql: ${TABLE}."EOR_COUNTRY" ;;

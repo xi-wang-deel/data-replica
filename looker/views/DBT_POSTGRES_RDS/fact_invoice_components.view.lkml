@@ -335,6 +335,11 @@ view: fact_invoice_components {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: invoice_updated_after_25th {
+    type: yesno
+    sql: ${TABLE}."INVOICE_UPDATED_AFTER_25TH" ;;
+  }
+
   ########################
   # CUSTOM DIMENSIONS
   ########################
