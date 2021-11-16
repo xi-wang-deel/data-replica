@@ -69,6 +69,7 @@ sources:
   - name: deel_accounting
     database: raw
     tables:
+      - name: bills
       - name: integrations
       - name: vendors
 

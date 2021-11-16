@@ -56,10 +56,12 @@ def main():
     
     if view_explores:
         obj_str += ' '.join(view_explores)
+
+    if obj_str == '':
+        log.info(colored('\nNo changes to test', 'green'))
+        return  
     
-
     log.info('Beginning content and sql tests')
-
     cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --explores {obj_str}'
 
     error_code = False

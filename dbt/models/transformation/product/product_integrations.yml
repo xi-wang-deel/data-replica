@@ -1,0 +1,9 @@
+version: 2
+
+models:
+    - name: dim_contracts_activities
+      description: contracts activities details by date
+    - name: product_accounting_integrations
+      description: All information regarding accounting integrations
+    - name: product_hr_integrations
+      description: All information regarding hr integrations

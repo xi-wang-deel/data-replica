@@ -1,0 +1,31 @@
+version: 2
+
+models:
+    - name: accounting_bills_snapshot
+      description: "Clean accounting.bills table on transformation DB"
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - accounting_bill_id
+              - dbt_snapshot_at
+
+      columns:
+        - name: accounting_bill_id
+          description: Technical id for the accounting bill
+          tests:
+            - not_null
+
+        - name: IntegrationId
+          description: nTechnical id for the accounting integration
+
+        - name: invoice_reference
+          description: invoice reference
+
+        - name: vendor_id
+          description: vendor reference
+
+        - name: status
+          description: ready, setting_up, failed
+
+        - name: created_at
+          description: bill creation timestamp
