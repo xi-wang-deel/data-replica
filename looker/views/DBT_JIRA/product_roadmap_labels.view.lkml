@@ -1,8 +1,8 @@
 view: product_roadmap_labels {
   derived_table: {
-    sql: select a.*,b.epic_link  from
+    sql: select a.*,b.epic_link, b.priority_epic, b.status_epic  from
       "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as a
-      inner join  (select distinct(epic_name), concat('https://letsdeel.atlassian.net/browse/',issue_key) as epic_link from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" WHERE lower(label_tag) LIKE '%q4_2021%') as b on lower(a.epic_name) = lower(b.epic_name)
+      inner join  (select distinct(epic_name), concat('https://letsdeel.atlassian.net/browse/',issue_key) as epic_link, priority AS priority_epic, status_name as status_epic from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" WHERE lower(label_tag) LIKE '%q4_2021%') as b on lower(a.epic_name) = lower(b.epic_name)
        ;;
   }
 
@@ -104,10 +104,21 @@ view: product_roadmap_labels {
   ########################
   # Dimension Custom #####
   ########################
+
   dimension: epic_link {
     type: string
     sql: ${TABLE}."EPIC_LINK";;
   }
+  dimension: priority_epic {
+    type: string
+    sql: ${TABLE}."PRIORITY_EPIC";;
+  }
+
+  dimension: status_epic {
+    type: string
+    sql: ${TABLE}."STATUS_EPIC";;
+  }
+
 
   dimension: bug_discovered_on {
     type: string
