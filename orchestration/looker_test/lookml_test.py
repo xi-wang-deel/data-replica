@@ -1,0 +1,284 @@
+import os
+import sys
+import time
+import logging
+import looker_sdk
+from termcolor import colored
+
+from utils import (
+    BColors,
+    get_pr_files, 
+    exe_cmd
+)
+from secrets import (
+    SOURCE_BRANCH, 
+    PR_NUMBER,
+    LOOKER_USERS,
+)
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s: %(message)s')
+log = logging.getLogger(__name__)
+sdk = looker_sdk.init31()
+
+project_id = 'deel'
+db_att = 'analytics_db'
+db_att_id = 14
+
+
+def main():
+    pr_files = get_pr_files(['dbt', 'looker'])
+    looker_files = new_looker_files(pr_files.get('looker'))
+    dbt_models = new_dbt_files(pr_files.get('dbt'))
+
+    if not looker_files and not dbt_models:
+        log.info(colored('\nNo changes to test', 'green'))
+        return
+
+    if not looker_files:
+        looker_files = (None,) *3
+        
+    model_names, views_paths, explore_paths = looker_files
+
+    user_id = set_drone_user(pr_files.get('dbt'))
+    sync_looker()
+    validate_project()
+
+    explore_names = get_objs_from_files(explore_paths, 'explore')
+    view_names = get_objs_from_files(views_paths, 'view')
+    view_explores = get_model_explores(view_names, dbt_models, model_names)
+
+    obj_str = ''
+    if model_names:
+        obj_str += ' '.join([f'{m}/* ' for m in model_names])
+    
+    if explore_names:
+        obj_str += ' '.join([f'*/{e} ' for e in explore_names])
+    
+    if view_explores:
+        obj_str += ' '.join(view_explores)
+    
+
+    log.info('Beginning content and sql tests')
+
+    cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --explores {obj_str}'
+
+    error_code = False
+    stdout, stderr = ('', '')
+    for test in ['content', 'sql']: # 'assert'
+        cmd = f'spectacles {test} {cmd_common};'
+        returncode, stdout_, stderr_ = exe_cmd('spectacles.sh', cmd, False)
+
+        stdout += '\n' + stdout_
+        stderr += '\n' + stderr_
+        if returncode != 0: error_code = True
+
+    open_looker_user(user_id)
+    log.info(colored('\n\nPassed lookml validation!\n','green'))
+
+    if error_code:
+        sys.exit('\n***** Oops.. something failed: *****\nERROR:\n{}\nOUTPUT:\n{}'
+            .format(stderr, stdout))
+    else:
+        log.info(stdout)
+    
+    return
+
+
+def sync_looker():
+    """Sync Looker's branch to remote repo"""
+    log.info('Syncing Looker branch')
+    
+    # Connect to PR Branch in looker
+    sdk.update_session({'workspace_id':'dev'})
+    sdk.update_git_branch(project_id, body={'name':SOURCE_BRANCH})
+
+    active_branch = sdk.git_branch(project_id)
+    log.info('Using branch:' + active_branch.name)
+
+    # make sure that looker's brach matches github's
+    sdk.reset_project_to_remote(project_id)
+    return
+    
+
+def validate_project():
+    log.info('Validating lookml')
+
+    errors = sdk.validate_project(project_id).errors
+    if not errors:
+        log.info('No validation errors found!')
+        return
+
+    err_meg = ' Found {} lookml validation errors '.format(len(errors))
+    fills = '=' * ((80 - len(err_meg)) //2)
+    log.error('\n\n' + fills + BColors.BOLD + \
+        colored(err_meg, 'red') + BColors.ENDC + fills + '\n\n')
+
+    for err in errors:
+        print(f'\n{BColors.BOLD}{err.message}{BColors.ENDC} \
+            \n{BColors.BOLD}File: {BColors.ENDC}{err.file_path} \
+            \n{BColors.BOLD}Line: {BColors.ENDC}{err.line_number} \n')
+
+    sys.exit(colored('Faild lookml validation', 'red'))
+
+
+def open_looker_user(user_id: int) -> None:
+    """Set the db user attribute value to open"""
+    user_att_val = sdk.set_user_attribute_user_value(
+        user_id, db_att_id, body={'value': 'open'})
+    assert user_att_val.value == 'open'
+    return
+
+
+def set_drone_user(dbt_models: list) -> int:
+    """Get an available drone user and set env vars"""
+    pr_db = 'ANALYTICS'
+    if dbt_models:
+        pr_db = f'PR{PR_NUMBER}_{pr_db}'
+
+    drone_user = None
+    while not drone_user:
+        drone_users = sdk.search_users_names(pattern='drone')
+        for user in drone_users:
+            user_name = user.first_name
+            user_id = user.id
+
+            user_val = sdk.user_attribute_user_values(
+                user_id, user_attribute_ids=db_att_id)[0]
+
+            assert user_val.name == db_att
+            if not user_val.value in ('open', pr_db):
+                log.info(f'User {user_name} is already connected to {user_val.value}')
+                continue
+
+            user_att_val = sdk.set_user_attribute_user_value(
+                user_id, db_att_id, body={'value': pr_db})
+            
+            if user_att_val.value == pr_db:
+                drone_user = user_name
+                break
+        
+        if not drone_user:
+            log.info('There are no Drone users available. Sleeping!')
+            time.sleep(5)
+
+    if drone_user not in LOOKER_USERS:
+        sys.exit(f'The credentials for the drone user "{drone_user}" were not found.')
+
+    log.info(f'Using user: "{drone_user}" and db: "{pr_db}" to test lookml')
+
+    user_keys = LOOKER_USERS[drone_user]
+
+    # Looker API
+    # os.environ['LOOKERSDK_CLIENT_ID'] = user_keys['client_id']
+    # os.environ['LOOKERSDK_CLIENT_SECRET'] = user_keys['client_secret']
+
+    # Spectacles
+    os.environ['LOOKER_CLIENT_ID'] = user_keys['client_id']
+    os.environ['LOOKER_CLIENT_SECRET'] = user_keys['client_secret']
+
+    return user_id
+
+
+def new_looker_files(files: list) -> tuple:  
+    """Filter the looker files from the pull request"""
+    if not files:
+        return
+
+    models, views, explores = [],[],[]
+    for file in files:
+        file_parts = file['filename'].split('/')
+
+        if file_parts[0] == 'looker' and file_parts[-1][-5:] == '.lkml':
+            if file_parts[-1].split('.')[-2] == 'model':
+                models.append(file_parts[-1].split('.')[0])
+
+            if file_parts[-1].split('.')[-2] == 'view':
+                views.append(file['filename'])
+                
+            if file_parts[-1].split('.')[-2] == 'explore':
+                explores.append(file['filename'])
+
+    return (models, views, explores)
+
+
+def new_dbt_files(files: list) -> list:  
+    """Filter the dbt files from the pull request"""
+    dbt_models = []
+    if not files:
+        return dbt_models
+        
+    for file in files:
+        file_parts = file['filename'].split('/')
+        if len(file_parts) > 2 and file_parts[2] == 'analytics' and file_parts[-1][-4:] == '.sql':
+            dbt_models.append(file_parts[-1][:-4].lower())
+
+    return dbt_models
+
+
+def get_objs_from_files(file_names: list, obj_type: str) -> list:
+    "Get the view or explorer names from .lkml files"
+    if not file_names:
+        return
+
+    obj_names = []
+    for file in file_names:
+        f = open(file, 'r')
+        lines = f.readlines()
+        f.close()
+        
+        view_name_next_line = False
+        for line in lines:
+            if f'{obj_type}:' in line: 
+                if len(line.strip()) > 5:
+                    obj_names.append(line.split(':')[1].replace('{', '').strip())
+                else:
+                    view_name_next_line = True
+                    continue
+
+            if view_name_next_line and line.strip() != '':
+                obj_names.append(line.replace('{', '').strip())
+                view_name_next_line = False
+
+    return obj_names
+
+
+def get_model_explores(
+    views: list,
+    dbt_models: list,
+    exclude_models: list=None
+) -> set:
+    """Get a list of model/explore to test"""
+    model_exp = set()
+    if not views and not dbt_models:
+        return model_exp
+
+    models = [model.name for model in sdk.all_lookml_models()]
+    for model in models:
+        if exclude_models and model in exclude_models:
+            continue
+
+        model_explores = sdk.lookml_model(model).explores
+
+        for model_explore in model_explores:
+            explore = sdk.lookml_model_explore(
+                lookml_model_name=model, 
+                explore_name=model_explore.name
+            )
+
+            if views and [1 for s in explore.scopes if s in views]:
+                model_exp.add(f'{model}/{model_explore.name}')
+
+            if views and [1 for j in explore.joins if j['from'] in views]:
+                model_exp.add(f'{model}/{model_explore.name}')
+
+            if dbt_models and [1 for s in explore.sets if s.name in dbt_models]:
+                model_exp.add(f'{model}/{model_explore.name}')
+
+            time.sleep(.75)
+        time.sleep(.75)
+    
+    return model_exp
+
+
+if __name__ == '__main__':
+    main()

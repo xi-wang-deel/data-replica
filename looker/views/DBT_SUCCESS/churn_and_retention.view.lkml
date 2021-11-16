@@ -33,10 +33,10 @@ view: churn_and_retention {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
-  dimension: product_type {
-    type: string
-    sql: ${TABLE}."PRODUCT_TYPE" ;;
-  }
+  # dimension: product_type {
+  #   type: string
+  #   sql: ${TABLE}."PRODUCT_TYPE" ;;
+  # }
 
   measure: orgs_at_the_beginning {
     type: sum

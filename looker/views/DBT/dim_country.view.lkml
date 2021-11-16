@@ -30,11 +30,11 @@ view: dim_country {
     sql: ${TABLE}."CURRENCY_CODE" ;;
   }
 
-  dimension: currency_number {
-    type: number
-    hidden: yes
-    sql: ${TABLE}."CURRENCY_NUMBER" ;;
-  }
+  # dimension: currency_number {
+  #   type: number
+  #   hidden: yes
+  #   sql: ${TABLE}."CURRENCY_NUMBER" ;;
+  # }
 
   dimension: deel_region {
     type: string

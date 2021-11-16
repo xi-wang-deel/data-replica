@@ -174,7 +174,7 @@ view: fact_hourly_report {
       time,
       date,
     ]
-    sql: coalesce(${reviewed_time}, ${created_time});;
+    sql: coalesce(${reviewed_raw}, ${created_raw});;
   }
 
   ############################

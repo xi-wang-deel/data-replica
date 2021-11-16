@@ -2,6 +2,7 @@ import os
 import yaml
 
 from secrets import (
+    PROD_DBS,
     SNOWFLAKE_ACCOUNT,
     SNOWFLAKE_DRONE_USER,
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,
@@ -28,7 +29,7 @@ def update_dbt_profile(file_path: str, db_prefix: str) -> str:
     return 
 
 
-def set_db_env_variables(dbs: list, db_prefix: str):
-    for db in dbs:
+def set_db_env_variables(db_prefix: str=''):
+    for db in PROD_DBS:
         os.environ['SNOWFLAKE_'+db.upper()+'_DB'] = db_prefix + db.upper()
     return

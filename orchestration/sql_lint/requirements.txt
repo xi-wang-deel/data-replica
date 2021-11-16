@@ -1,0 +1,2 @@
+sqlfluff[dbt]==0.7.1
+sqlfluff-templater-dbt==0.7.1

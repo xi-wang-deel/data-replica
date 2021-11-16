@@ -162,7 +162,7 @@ steps:
       pip3 install -r orchestration/clean_dbt_test/requirements.txt
       python3 orchestration/clean_dbt_test/drop_dbs.py
   environment:
-    &python-common
+    &snowflake-common
     SNOWFLAKE_ACCOUNT:
       from_secret: SNOWFLAKE_ACCOUNT
     SNOWFLAKE_DRONE_USER:
@@ -185,14 +185,58 @@ steps:
   commands:
     - |
       export PYTHONPATH=/drone/src/orchestration
+      export DBT_PROFILES_DIR=/drone/src/dbt
       touch "$PRIVATE_KEY_PATH"
       chmod 777 "$PRIVATE_KEY_PATH"
       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
-      pip3 install -r orchestration/test_dbt/requirements.txt
-      python3 orchestration/test_dbt/model_test.py
+      pip3 install -r orchestration/dbt_test/requirements.txt
+      python3 orchestration/dbt_test/model_test.py
   environment:
-    <<: *python-common
+    <<: *snowflake-common
     PRIVATE_KEY_PATH: dbt/rsa_key.p8
+
+- name: sql lint
+  image: python:3.7.10-slim
+  depends_on: 
+    - dbt test
+  when:
+    event:
+      - pull_request
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      export DBT_PROFILES_DIR=/drone/src/dbt
+      touch "$PRIVATE_KEY_PATH"
+      chmod 777 "$PRIVATE_KEY_PATH"
+      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
+      pip3 install -r orchestration/sql_lint/requirements.txt
+      python3 orchestration/sql_lint/SQLFluff.py
+  environment:
+    <<: *snowflake-common
+    PRIVATE_KEY_PATH: dbt/rsa_key.p8
+
+- name: looker test
+  image: python:3.7.10-slim
+  depends_on: 
+    - dbt test
+  when:
+    event:
+      - pull_request
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      pip3 install -r orchestration/looker_test/requirements.txt
+      python3 orchestration/looker_test/lookml_test.py      
+  environment:
+    <<: *snowflake-common
+    LOOKERSDK_BASE_URL:
+      from_secret: LOOKER_BASE_URL
+    LOOKERSDK_CLIENT_ID:
+      from_secret: DRONE_LOOKER_CLIENT_ID
+    LOOKERSDK_CLIENT_SECRET:
+      from_secret: DRONE_LOOKER_CLIENT_SECRET
+    LOOKERSDK_VERIFY_SSL:
+      from_secret: LOOKER_VERIFY_SSL
 
 
 ---
@@ -261,3 +305,27 @@ name: GITHUB_AUTH_TOKEN
 get:
   path: data/prod/doppler
   name: GITHUB_AUTH_TOKEN
+---
+kind: secret
+name: LOOKER_BASE_URL
+get:
+  path: data/prod/doppler
+  name: LOOKER_BASE_URL
+---
+kind: secret
+name: DRONE_LOOKER_CLIENT_ID
+get:
+  path: data/prod/doppler
+  name: DRONE_LOOKER_CLIENT_ID
+---
+kind: secret
+name: DRONE_LOOKER_CLIENT_SECRET
+get:
+  path: data/prod/doppler
+  name: DRONE_LOOKER_CLIENT_SECRET
+---
+kind: secret
+name: LOOKER_VERIFY_SSL
+get:
+  path: data/prod/doppler
+  name: LOOKER_VERIFY_SSL

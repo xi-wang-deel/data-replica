@@ -183,10 +183,10 @@ view: inbound_leads {
     sql: ${TABLE}."NO_SHOW_DATE" ;;
   }
 
-  dimension: opp_stage_name {
-    type: string
-    sql: ${TABLE}."OPP_STAGE_NAME" ;;
-  }
+  # dimension: opp_stage_name {
+  #   type: string
+  #   sql: ${TABLE}."OPP_STAGE_NAME" ;;
+  # }
 
   dimension: partner_ref_code {
     type: string

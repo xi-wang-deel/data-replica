@@ -157,3 +157,6 @@ dbt/logs/*
 dbt/target/*
 dbt/dbt_modules
 dbt/packages/
+
+# CI
+orchestration/*/*.ini

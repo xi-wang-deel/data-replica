@@ -65,19 +65,19 @@ view: fact_eor_contracts {
     description: "Has reached 'compliance_docs' step."
   }
 
-  dimension_group: eor_contract_updated {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."EOR_CONTRACT_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
+  # dimension_group: eor_contract_updated {
+  #   type: time
+  #   timeframes: [
+  #     raw,
+  #     time,
+  #     date,
+  #     week,
+  #     month,
+  #     quarter,
+  #     year
+  #   ]
+  #   sql: CAST(${TABLE}."EOR_CONTRACT_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  # }
 
   dimension: currency {
     type: string
@@ -119,19 +119,19 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."DEPOSIT_ACCRUAL_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: deposit_created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."DEPOSIT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
+  # dimension_group: deposit_created {
+  #   type: time
+  #   timeframes: [
+  #     raw,
+  #     time,
+  #     date,
+  #     week,
+  #     month,
+  #     quarter,
+  #     year
+  #   ]
+  #   sql: CAST(${TABLE}."DEPOSIT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  # }
 
   dimension_group: first_deposit_created_at {
     type: time
@@ -312,11 +312,11 @@ view: fact_eor_contracts {
     sql: ${TABLE}."EOR_IS_INTERNAL" ;;
   }
 
-  dimension: eor_management_comission {
-    type: number
-    sql: ${TABLE}."EOR_MANAGEMENT_COMISSION" ;;
-    description: "Percentage taken as management commission (100% for Deel EORs)."
-  }
+  # dimension: eor_management_comission {
+  #   type: number
+  #   sql: ${TABLE}."EOR_MANAGEMENT_COMISSION" ;;
+  #   description: "Percentage taken as management commission (100% for Deel EORs)."
+  # }
 
   dimension: eor_name {
     type: string
@@ -495,11 +495,11 @@ view: fact_eor_contracts {
     description: "Months refuneded for a deposit refund."
   }
 
-  dimension: organisation_type {
-    type: string
-    sql: ${TABLE}."ORGANISATION_TYPE" ;;
-    description: "Agreed work schedule."
-  }
+  # dimension: organisation_type {
+  #   type: string
+  #   sql: ${TABLE}."ORGANISATION_TYPE" ;;
+  #   description: "Agreed work schedule."
+  # }
 
   dimension: probation_period_type {
     type: string
@@ -559,10 +559,10 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."REFUND_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: refund_hourly_report_id {
-    type: number
-    sql: ${TABLE}."REFUND_HOURLY_REPORT_ID" ;;
-  }
+  # dimension: refund_hourly_report_id {
+  #   type: number
+  #   sql: ${TABLE}."REFUND_HOURLY_REPORT_ID" ;;
+  # }
 
   dimension_group: refunded {
     type: time
@@ -705,11 +705,11 @@ view: fact_eor_contracts {
     sql: ${TABLE}."TOTAL_DEPOSIT_PAID_USD" ;;
   }
 
-  dimension: total_requirements {
-    type: number
-    sql: ${TABLE}."TOTAL_REQIUREMENTS" ;;
-    description: "Total documents required."
-  }
+  # dimension: total_requirements {
+  #   type: number
+  #   sql: ${TABLE}."TOTAL_REQIUREMENTS" ;;
+  #   description: "Total documents required."
+  # }
 
   dimension: total_non_optional_requirements {
     type: number
@@ -1028,7 +1028,7 @@ view: fact_eor_contracts {
     label: "Mid-month date"
     group_label: "Payroll report filters"
     sql: case
-          when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR') then coalesce(${fact_hourly_report.reviewed_time}, ${fact_hourly_report.created_time})
+          when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR') then coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw})
           else null
         end;;
   }
@@ -1044,8 +1044,8 @@ view: fact_eor_contracts {
     sql: case
           when ${fact_hourly_report.recurring_report_id} is not null
             and ${fact_hourly_report.reviewed_time} is null
-            then convert_timezone(${contract.timezone}, ${fact_payment_cycle.start_time})
-          else coalesce(${fact_hourly_report.reviewed_time}, ${fact_hourly_report.created_time})
+            then convert_timezone(${contract.timezone}, ${fact_payment_cycle.start_raw})
+          else coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw})
         end;;
   }
 

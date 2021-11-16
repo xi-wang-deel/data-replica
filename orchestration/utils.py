@@ -1,10 +1,54 @@
-import requests
+import sys
 import logging
+import requests
+import subprocess
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
-logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s:%(message)s')
+from secrets import PR_NUMBER, GITHUB_AUTH_TOKEN
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s: %(message)s')
 log = logging.getLogger(__name__)
+
+
+class BColors:
+    HEADER = '\033[95m'
+    OKBLUE = '\033[94m'
+    OKCYAN = '\033[96m'
+    OKGREEN = '\033[92m'
+    WARNING = '\033[93m'
+    FAIL = '\033[91m'
+    ENDC = '\033[0m'
+    BOLD = '\033[1m'
+    UNDERLINE = '\033[4m'
+
+
+def get_pr_files(wanted_folder: list=None) -> dict:  
+    """Get the files from the pull request by folders"""
+    pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls/{PR_NUMBER}/files?per_page=100'
+    headers = {
+        'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
+        'Accept': 'application/vnd.github.v3+json',
+    }
+    res = make_request(pr_endpoint, headers=headers)
+    file_response = res.json()
+    while 'next' in res.links.keys():
+        res = make_request(res.links['next']['url'], headers=headers)
+        file_response.extend(res.json())
+
+    files = dict()
+    for f in file_response:
+        file_parts = f['filename'].split('/')
+
+        if wanted_folder and file_parts[0] not in wanted_folder:
+            continue
+
+        if file_parts[0] not in files:
+            files[file_parts[0]] = []
+
+        files[file_parts[0]].append({'filename':f['filename'], 'status':f['status']})
+
+    return files
 
 
 def make_request(url: str, headers: dict=None) -> requests.models.Response:
@@ -14,7 +58,6 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
         status_forcelist=[429, 500, 502, 503, 504],
         method_whitelist=["HEAD", "GET", "OPTIONS"]
     )
-    
     adapter = HTTPAdapter(max_retries=retry)
 
     if headers: session.headers.update(headers)
@@ -28,3 +71,26 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
         raise
 
     return response
+
+
+def exe_cmd(file_name: str, cmd: str, output: bool=True):
+    """Create a .sh file and run it"""
+    with open(file_name, 'w+') as f: f.write(cmd)
+
+    cmd_run = subprocess.Popen(
+        ['sh', file_name], 
+        stdout=subprocess.PIPE, 
+        stderr=subprocess.PIPE,
+    )
+
+    cmd_run.wait()
+    stdout, stderr = cmd_run.communicate()
+
+    if output:
+        if cmd_run.returncode != 0:
+            sys.exit('***** Oops.. something failed: *****\nERROR:\n{}\nOUTPUT:\n{}'.format(
+                stderr.decode("utf-8"), stdout.decode("utf-8")))
+        else:
+            log.info(stdout.decode("utf-8"))
+
+    return cmd_run.returncode, stdout.decode("utf-8"), stderr.decode("utf-8")

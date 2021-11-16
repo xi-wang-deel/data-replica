@@ -9,7 +9,18 @@ SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH = os.environ['PRIVATE_KEY_PATH']
 SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE = os.environ['SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE']
 PROD_DBS = ['transformation', 'analytics', 'outbound_integrations']
 
-#GitHub
-GITHUB_AUTH_TOKEN = os.environ['GITHUB_AUTH_TOKEN']
+# GitHub
+GITHUB_AUTH_TOKEN = os.getenv('GITHUB_AUTH_TOKEN')
 PR_NUMBER = os.getenv('DRONE_PULL_REQUEST')
 COMMIT_SHA = os.getenv('DRONE_COMMIT_SHA')
+SOURCE_BRANCH = os.getenv('DRONE_SOURCE_BRANCH')
+GIT_BUILD_EVENT = os.getenv('DRONE_BUILD_EVENT')
+
+# Looker/Spectacles
+LOOKER_USERS = {
+    'Drone': {
+        'client_id': os.getenv('LOOKERSDK_CLIENT_ID'),
+        'client_secret': os.getenv('LOOKERSDK_CLIENT_SECRET'),
+    },
+}
+os.environ['LOOKER_BASE_URL'] = os.getenv('LOOKERSDK_BASE_URL', 'missing')

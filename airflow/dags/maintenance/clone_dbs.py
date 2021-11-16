@@ -13,6 +13,13 @@ base_sql="""
     create or replace database dev_{db} clone {db};
     grant usage on database dev_{db} to developer;
 
+     -- Looker
+    grant usage on database dev_analytics to role reporter;
+    grant usage on all schemas in database dev_analytics to role reporter;
+
+    grant select on all tables in database dev_analytics to role reporter;
+    grant select on all views in database dev_analytics to role reporter;
+
     -- Schemas
     grant ownership on all schemas in database dev_{db} to role developer revoke current grants;
     grant ownership on future schemas in database dev_{db} to role developer revoke current grants;
@@ -31,12 +38,7 @@ base_sql="""
 
     -- Privileges
     grant all privileges on database dev_{db} to role developer;
-
 """
-
-sql_dev_dbs = ""
-for db in DBS.split(','):
-    sql_dev_dbs += base_sql.format(db=db)
 
 
 default_args = {
