@@ -60,6 +60,8 @@ steps:
 
 - name: build dbt
   image: fishtownanalytics/dbt:0.20.1
+  depends_on: 
+    - dbt config
   when:
     event:
       - push
@@ -74,6 +76,8 @@ steps:
     
 - name: set key path
   image: mikefarah/yq
+  depends_on: 
+    - build dbt
   when:
     event:
       - push
@@ -90,6 +94,8 @@ steps:
 
 - name: sync dags
   image: plugins/s3-sync:latest
+  depends_on: 
+    - set key path
   when:
     event:
       - push
@@ -135,6 +141,8 @@ steps:
 
 - name: sync plugins.zip
   image: plugins/s3-sync:1
+  depends_on: 
+    - zip plugins
   when:
     event:
       - push
@@ -150,6 +158,8 @@ steps:
 
 - name: dbt clean
   image: python:3.7.10-slim
+  depends_on: 
+    - dbt config
   when:
     event:
       - push

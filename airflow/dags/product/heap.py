@@ -12,6 +12,8 @@ default_args = {
     "email": ["tasos.valtinos@letsdeel.com"],
     "email_on_failure": False,
     'on_failure_callback': slack_alert,
+    'retries': 1,
+    'retry_delay': datetime.timedelta(minutes=5),
 }
 
 dag = DAG(

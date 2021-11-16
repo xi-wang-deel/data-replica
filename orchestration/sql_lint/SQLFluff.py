@@ -13,6 +13,10 @@ log = logging.getLogger(__name__)
 def main():
     """Run SQLFluf for the desired files"""
     pr_files = get_pr_files(['dbt'])
+    if 'dbt' not in pr_files:
+        log.info('No dbt files to lint')
+        return
+
     files = [file['filename'] for file in pr_files['dbt']
         if file['filename'][-4:] == '.sql' and file['status'] != 'removed']
 

@@ -79,7 +79,7 @@ def main():
         sys.exit('\n***** Oops.. something failed: *****\nERROR:\n{}\nOUTPUT:\n{}'
             .format(stderr, stdout))
     else:
-        log.info(stdout)
+        log.info(f'\n{stdout}\n\n{stderr}')
     
     return
 
@@ -146,7 +146,7 @@ def set_drone_user(dbt_models: list) -> int:
                 user_id, user_attribute_ids=db_att_id)[0]
 
             assert user_val.name == db_att
-            if not user_val.value in ('open', pr_db):
+            if not user_val.value == 'open':
                 log.info(f'User {user_name} is already connected to {user_val.value}')
                 continue
 
