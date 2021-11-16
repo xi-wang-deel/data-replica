@@ -355,7 +355,7 @@ view: fact_invoice_components {
 
   dimension: is_updated_after_25th {
     type: yesno
-    sql: extract_days(${updated_date}) >= 25 ;;
+    sql: date_part(day,${updated_date}) >= 25 ;;
   }
 
   ########################
