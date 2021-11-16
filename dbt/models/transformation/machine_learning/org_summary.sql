@@ -8,6 +8,7 @@
 with last_invoice_paid as (
     select
         te.organization_id,
+        min(i.paid_at) as first_invoice_paid_at,
         max(i.paid_at) as last_invoice_paid_at
     from 
         {{ active_snapshot('invoices_snapshot') }} i
@@ -139,7 +140,7 @@ last_team_created as (
         te.organization_id,
         max(te.created_at) as last_team_created_at,
         count(*) as total_teams,
-        array_agg(company['country']) as team_countries_array
+        array_agg(te.company['country']) as team_countries_array
     from 
         {{ active_snapshot('teams_snapshot') }} te
         left join last_invoice_paid lip 
@@ -224,6 +225,11 @@ select
     coalesce(sfacc.billing_country_code, '') as billing_country_code,
     coalesce(sfacc.specialities, '') as org_specialties,
     case when sfacc.account_id is not null then 1 else 0 end as has_sf_data,
+    datediff('month', 
+            lip.first_invoice_paid_at, 
+            least(date_trunc('month', current_date() - interval '2 month'), 
+                 coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    ) as month_tenure,
     ltc.team_countries_array,
     lip.last_invoice_paid_at,
     invm.last_invoice_paid_at as window_last_invoice_paid_at,
@@ -235,7 +241,7 @@ select
             least(date_trunc('month', current_date() - interval '2 month'), 
                  coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
     ) as days_since_last_invoice_paid,
-    coalesce(invm.total_invoices, 0)  as total_invoices,
+    coalesce(invm.total_invoices, 0) as total_invoices,
     coalesce(invm.invoices_paid_3_months, 0) as invoice_paid_3_months,
     coalesce(invm.invoices_paid_6_months, 0) as invoices_paid_6_months,
     coalesce(invm.invoices_paid_12_months, 0) as invoices_paid_12_months,
