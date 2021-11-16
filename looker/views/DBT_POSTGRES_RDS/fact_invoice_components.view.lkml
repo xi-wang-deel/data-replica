@@ -353,6 +353,11 @@ view: fact_invoice_components {
     sql: datediff(day, ${created_date}, CURRENT_DATE()) ;;
   }
 
+  dimension: is_updated_after_25th {
+    type: yesno
+    sql: extract_days(${updated_date}) >= 25 ;;
+  }
+
   ########################
   # MEASURES
   ########################
