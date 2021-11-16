@@ -213,7 +213,14 @@ select
     pos.step_sexual_harassment_training,
     pos.step_sign_contract,
     pos.step_sign_up,
-    pos.step_signing_bonus
+    pos.step_signing_bonus,
+    ec.ending_type,
+    ec.ending_additional_info,
+    ec.ending_approval_status,
+    ec.ending_approved_at,
+    ec.end_date_confirmed_at,
+    ec.ending_documents_confirmed_at,
+    ec.ending_final_payment_confirmed_at
 from 
     {{ active_snapshot('eor_contract_snapshot') }} ec
     left join {{ active_snapshot('eor_sow_snapshot') }} es

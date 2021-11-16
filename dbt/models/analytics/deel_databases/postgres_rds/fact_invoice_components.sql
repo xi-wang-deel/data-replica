@@ -62,7 +62,13 @@ select
     payment_fees,
     exchange_fees,
     created_at,
-    updated_at
+    updated_at,
+    case
+        when updated_at is null then null
+        when date_part('day', updated_at) >= 25 then true
+        when date_part('day', updated_at) < 25 then false
+        else null  -- no updated date
+    end as invoice_updated_after_25th
 from 
     {{ active_snapshot('invoices_snapshot') }}
 where

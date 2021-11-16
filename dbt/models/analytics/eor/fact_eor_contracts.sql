@@ -190,6 +190,13 @@ select
     ec.step_sign_up,
     ec.step_signing_bonus,
     ec.is_termination_in_progress,
+    ec.ending_type,
+    ec.ending_additional_info,
+    ec.ending_approval_status,
+    ec.ending_approved_at,
+    ec.end_date_confirmed_at,
+    ec.ending_documents_confirmed_at,
+    ec.ending_final_payment_confirmed_at,
     case
         when date_part('day', invup.latest_invoice_updated_at) >= 15 then 1
         when date_part('day', invup.latest_invoice_updated_at) < 15 then 0
