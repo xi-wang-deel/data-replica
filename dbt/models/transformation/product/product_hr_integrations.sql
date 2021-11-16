@@ -32,7 +32,7 @@ from
     left join hr_int_distinct_id as v
           on v.hr_integration_id = i.hr_integration_id
     left join {{ active_snapshot('profile_snapshot') }} as p
-          on i.reference = p.profile_id::varchar
+          on i.creator_reference = p.profile_id::varchar
     left join {{ active_snapshot('teams_snapshot') }} as t
           on t.team_id::varchar = v.team_id
     left join {{ active_snapshot('organizations_snapshot') }} as org
