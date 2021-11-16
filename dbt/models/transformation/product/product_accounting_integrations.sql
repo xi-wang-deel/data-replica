@@ -52,7 +52,8 @@ from
     left join {{active_snapshot('teams_snapshot') }}  as t
           on t.team_id::varchar = v.team_id
     left join {{active_snapshot('organizations_snapshot') }}  as org
-          on org.organization_id = v.team_id
+          on org.organization_id = t.organization_id
     left join integration_billing_timeframe as b
           on b.accounting_integration_id = i.accounting_integration_id
+where i.deleted_at is null
 order by 1

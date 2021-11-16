@@ -16,7 +16,7 @@ select
     -- serviceid as service_id, -- Removed from PG 
     lower(type) as type,
     lower(status) as status,
-    creatorreference as creator_reference,
+    creatorReference as creator_reference,
     auth,
     settings,
     createdat as created_at,
