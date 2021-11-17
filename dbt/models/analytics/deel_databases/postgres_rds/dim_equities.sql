@@ -15,9 +15,8 @@ select
     e.stocks_number,
     e.created_at
 from
-     {{active_snapshot('equities_snapshot')}} as e
-     join {{active_snapshot('profile_snapshot')}} as p
-         on e.contractor_profile_id = p.profile_id
+    {{ active_snapshot('equities_snapshot') }} as e
+    join {{ active_snapshot('profile_snapshot') }} as p
+        on e.contractor_profile_id = p.profile_id
 where
-     p.email not like '%letsdeel.com'
-     and deleted_at is null
+    p.email not like '%letsdeel.com'

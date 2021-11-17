@@ -27,17 +27,12 @@ db_att_id = 14
 
 def main():
     pr_files = get_pr_files(['dbt', 'looker'])
-    looker_files = new_looker_files(pr_files.get('looker'))
+    model_names, views_paths, explore_paths = new_looker_files(pr_files.get('looker'))
     dbt_models = new_dbt_files(pr_files.get('dbt'))
 
-    if not looker_files and not dbt_models:
+    if not model_names and not views_paths and not explore_paths and not dbt_models:
         log.info(colored('\nNo changes to test', 'green'))
         return
-
-    if not looker_files:
-        looker_files = (None,) *3
-        
-    model_names, views_paths, explore_paths = looker_files
 
     user_id = set_drone_user(pr_files.get('dbt'))
     sync_looker()
@@ -56,10 +51,6 @@ def main():
     
     if view_explores:
         obj_str += ' '.join(view_explores)
-
-    if obj_str == '':
-        log.info(colored('\nNo changes to test', 'green'))
-        return  
     
     log.info('Beginning content and sql tests')
     cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --explores {obj_str}'
@@ -184,7 +175,7 @@ def set_drone_user(dbt_models: list) -> int:
 def new_looker_files(files: list) -> tuple:  
     """Filter the looker files from the pull request"""
     if not files:
-        return
+        return (None,) *3
 
     models, views, explores = [],[],[]
     for file in files:

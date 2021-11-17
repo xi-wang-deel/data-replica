@@ -20,6 +20,7 @@ def main():
     dbt_models, dbt_snapshots, dbt_deleted, seed = new_files
     
     db_prefix = clone_db_for_pull_request()
+    looker_permission(db_prefix)
     drop_deleted_models(dbt_deleted, db_prefix)
     prep_env(db_prefix)
 
@@ -164,26 +165,11 @@ def clone_db_for_pull_request() -> str:
     prefix = f'PR{PR_NUMBER}_'
     base_qry = """
     create or replace database {prefix}{db} clone {db};
-    grant usage on database {prefix}{db} to cloner;
-    grant usage on database {prefix}{db} to reporter;
     
-    grant ownership on all schemas in database {prefix}{db} to role cloner revoke current grants;
-    grant ownership on future schemas in database {prefix}{db} to role cloner revoke current grants;
-    
+    grant ownership on database {prefix}{db} to role cloner;
     grant ownership on all tables in database {prefix}{db} to role cloner revoke current grants;
-    grant ownership on future tables in database {prefix}{db} to role cloner revoke current grants;
-    
     grant ownership on all views in database {prefix}{db} to role cloner revoke current grants;
-    grant ownership on future views in database {prefix}{db} to role cloner revoke current grants;
-    
-    grant ownership on all functions in database {prefix}{db} to role cloner revoke current grants;
-    grant ownership on future functions in database {prefix}{db} to role cloner revoke current grants;
-    
-    grant all privileges on database {prefix}{db} to role cloner;
-
-    grant usage on all schemas in database {prefix}{db} to role reporter;
-    grant select on all tables in database {prefix}{db} to role reporter;
-    grant select on all views in database {prefix}{db} to role reporter;
+    grant ownership on all schemas in database {prefix}{db} to role cloner revoke current grants;
     """
 
     for db in PROD_DBS:
@@ -196,6 +182,31 @@ def clone_db_for_pull_request() -> str:
             )
 
     return prefix
+
+def looker_permission(prefix):
+    """
+    Grant permissions to the looker user role
+    """
+    base_qry = """
+    grant usage on database {prefix}analytics to reporter;
+
+    grant usage on all schemas in database {prefix}analytics to role reporter;
+    grant select on all tables in database {prefix}analytics to role reporter;
+    grant select on all views in database {prefix}analytics to role reporter;
+
+    grant usage on future schemas in database {prefix}analytics to role reporter;
+    grant select on future tables in database {prefix}analytics to role reporter;
+    grant select on future views in database {prefix}analytics to role reporter;
+    """
+
+    for query in base_qry.split(';'):
+        con.cursor().execute(
+            query.format(
+                prefix=prefix,
+            )
+        )
+
+    return
 
 
 if __name__ == '__main__':
