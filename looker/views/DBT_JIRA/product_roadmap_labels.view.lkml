@@ -1,8 +1,8 @@
 view: product_roadmap_labels {
   derived_table: {
-    sql: select a.*,b.epic_link, b.priority_epic, b.status_epic  from
+    sql: select a.*,b.epic_name as epic_name_needed,b.project_epic_name, b.epic_link, b.priority_epic, b.status_epic  from
       "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as a
-      inner join  (select distinct(epic_name), concat('https://letsdeel.atlassian.net/browse/',issue_key) as epic_link, priority AS priority_epic, status_name as status_epic from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" WHERE lower(label_tag) LIKE '%q4_2021%') as b on lower(a.epic_name) = lower(b.epic_name)
+      inner join  (select distinct(epic_name), concat('https://letsdeel.atlassian.net/browse/',issue_key) as epic_link, priority AS priority_epic, status_name as status_epic, project_name as project_epic_name from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" WHERE lower(label_tag) LIKE '%q4_2021%') as b on lower(a.epic_name) = lower(b.epic_name)
        ;;
   }
 
@@ -119,6 +119,15 @@ view: product_roadmap_labels {
     sql: ${TABLE}."STATUS_EPIC";;
   }
 
+  dimension: desired_epic {
+    type: string
+    sql: ${TABLE}."EPIC_NAME_NEEDED";;
+  }
+
+  dimension: project_epic_name {
+    type: string
+    sql: ${TABLE}."PROJECT_EPIC_NAME";;
+  }
 
   dimension: bug_discovered_on {
     type: string
@@ -254,13 +263,9 @@ view: product_roadmap_labels {
 
   measure: distinct_epics {
     type: count_distinct
-    sql: ${epic_name} ;;
+    sql: ${desired_epic} ;;
   }
 
-  measure: distinct_complete_epics {
-    type: count_distinct
-    sql: CASE WHEN ${resolved_at_date} IS NOT NULL then ${epic_name} end;;
-  }
 
 
   measure: distinct_issues {
