@@ -156,6 +156,7 @@ view: fact_organization_activity {
 
   dimension: organization_id {
     type: number
+    primary_key: yes
     hidden:  yes
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
