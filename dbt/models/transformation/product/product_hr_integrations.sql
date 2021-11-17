@@ -4,7 +4,7 @@
     tags = ["product"]
 )}}
 
-with hr_int_distinct_id as(
+with hr_int_distinct_id as (
     select distinct
         hr_integration_id,
         team_id

@@ -2,18 +2,18 @@
 templater = dbt
 dialect = snowflake
 verbose = 1
-exclude_rules = L001,L003,L007,L008,L009,L011,L016,L031,L034
+exclude_rules = L001,L003,L007,L008,L009,L011,L016,L029,L031,L034
 
 [sqlfluff:templater:dbt]
 project_dir = .
 profiles_dir = .
 profile = snowflake
 
-[sqlfluff:rules]
-max_line_length = 300
-
 [tool.sqlfluff.templater.jinja]
 apply_dbt_builtins = True
+
+[sqlfluff:rules]
+max_line_length = 300
 
 [sqlfluff:indentation]
 indented_joins = True

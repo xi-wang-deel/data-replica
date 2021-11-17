@@ -1,6 +1,11 @@
 version: 2
 
 sources:
+  - name: api
+    database: raw
+    tables:
+      - name: forex_rates
+
   - name: heap
     database: heap_raw
     tables:
@@ -46,7 +51,5 @@ sources:
       - name: web_app_app_click_paye_contractor_agree_sign
       - name: web_app_app_click_milestone_contractor_review_sign
       - name: web_app_app_click_milestone_contractor_agree_sign
-
-
     freshness:
       warn_after: {count: 24, period: hour}

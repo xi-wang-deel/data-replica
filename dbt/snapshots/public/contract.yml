@@ -45,12 +45,12 @@ models:
       - name: job_title_name
         description: ""
 
-      - name: contract_type
-        description: "{{ doc('contract_type') }}"
-        tests:
-          - accepted_values:
-              values: ['commission', 'employee', 'eor', 'milestones', 'ongoing_time_based',
-                      'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks', 'time_based', 'unknown']
+      # - name: contract_type
+      #   description: "{{ doc('contract_type') }}"
+      #   tests:
+      #     - accepted_values:
+      #         values: ['commission', 'employee', 'eor', 'milestones', 'ongoing_time_based',
+      #                 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks', 'time_based', 'unknown']
 
       - name: completed_at
         description: Completion date of the contract. Clean cases where active contracts have a past completion date.
@@ -67,13 +67,13 @@ models:
       - name: first_sign
         description: ""
 
-      - name: status
-        description: "{{ doc('contract_status') }}"
-        tests:
-          - accepted_values:
-              values: ['new', 'under_review', 'waiting_for_employee_contract', 'waiting_for_client_sign', 'processing_payment', 'waiting_for_contractor_sign',
-                        'waiting_for_eor_sign', 'waiting_for_employee_sign', 'awaiting_deposit_payment', 'in_progress', 'completed',
-                        'cancelled', 'user_cancelled', 'rejected', 'waiting_for_client_payment']
+      # - name: status
+      #   description: "{{ doc('contract_status') }}"
+      #   tests:
+      #     - accepted_values:
+      #         values: ['new', 'under_review', 'waiting_for_employee_contract', 'waiting_for_client_sign', 'processing_payment', 'waiting_for_contractor_sign',
+      #                   'waiting_for_eor_sign', 'waiting_for_employee_sign', 'awaiting_deposit_payment', 'in_progress', 'completed',
+      #                   'cancelled', 'user_cancelled', 'rejected', 'waiting_for_client_payment']
 
       - name: completion_date
         description: Planned completion date of the contract

@@ -4,8 +4,8 @@
     tags = ['hr_snapshot', 'snapshot'],
     target_schema = 'deel_hr',
     unique_key = 'hr_integration_id',
-    strategy = 'check',
-    check_cols = 'all',
+    strategy = 'timestamp',
+    updated_at = '_fivetran_synced',
   )
 }}
 
@@ -16,7 +16,7 @@ select
     -- serviceid as service_id, -- Removed from PG 
     lower(type) as type,
     lower(status) as status,
-    creatorReference as creator_reference,
+    creatorreference as creator_reference,
     auth,
     settings,
     createdat as created_at,

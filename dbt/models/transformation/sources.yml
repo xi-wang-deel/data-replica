@@ -1,7 +1,0 @@
-version: 2
-
-sources:
-  - name: api
-    database: raw
-    tables:
-      - name: forex_rates
