@@ -47,7 +47,8 @@ select
                   on g.contract_id = c.contract_id
          left join {{ref('dim_contractor')}} as co
                   on c.contractor_profile_id = co.contractor_id
-         left join {{ref('teams_snapshot')}} as tm
+         left join {{active_snapshot('teams_snapshot')}} as tm
                   on c.team_id = tm.team_id
+                  and tm.dbt_valid_to is null
          left join {{ref('dim_organization')}} as org
                   on tm.organization_id = org.organization_id
