@@ -1,2 +1,3 @@
 # data
-Core repository for Deel data infra
+
+Core repository for Deel data infra.
