@@ -79,7 +79,7 @@ view: fact_all_integrations {
   }
 
   set: integrations_detail {
-    fields: [organization_name, percent_synced]
+    fields: [organization_id, organization_name, percent_synced]
   }
 
 

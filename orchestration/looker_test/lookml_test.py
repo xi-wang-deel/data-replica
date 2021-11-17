@@ -42,6 +42,13 @@ def main():
     view_names = get_objs_from_files(views_paths, 'view')
     view_explores = get_model_explores(view_names, dbt_models, model_names)
 
+    if not view_explores and (view_names or dbt_models):
+        log.warning(colored('\nNo models were found for these objects:\n', 'yellow') + 
+            BColors.BOLD + 'views:\n' + BColors.ENDC + '\n'.join(view_names) + '\n' +
+            BColors.BOLD + 'dbt models:\n' + BColors.ENDC + '\n'.join(dbt_models) + '\n'
+        )
+
+
     obj_str = ''
     if model_names:
         obj_str += ' '.join([f'{m}/* ' for m in model_names])
@@ -51,6 +58,11 @@ def main():
     
     if view_explores:
         obj_str += ' '.join(view_explores)
+
+    if obj_str == '':
+        log.info(colored('\nNo changes to test', 'green'))
+        open_looker_user(user_id)
+        return
     
     log.info('Beginning content and sql tests')
     cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --explores {obj_str}'
@@ -152,7 +164,7 @@ def set_drone_user(dbt_models: list) -> int:
         
         if not drone_user:
             log.info('There are no Drone users available. Sleeping!')
-            time.sleep(5)
+            time.sleep(15)
 
     if drone_user not in LOOKER_USERS:
         sys.exit(f'The credentials for the drone user "{drone_user}" were not found.')

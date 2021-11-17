@@ -54,12 +54,6 @@ view: fact_accounting_integrations {
     description: "Indicates percentage of Contractors synced for an organization on a given day"
   }
 
-  dimension: is_company_active {
-    type: yesno
-    sql: ${TABLE}."IS_COMPANY_ACTIVE" = 1 ;;
-    description: "Indicates  if  an organization was still active on a given day"
-  }
-
   dimension: is_synced_over_80 {
     type: number
     sql: case when ${TABLE}."PERCENT_SYNCED" >= 0.8 then 1 else 0
@@ -78,21 +72,7 @@ view: fact_accounting_integrations {
     drill_fields: [integrations_detail*]
   }
 
-  measure: count_distinct_integrations {
-    type: count_distinct
-    sql:coalesce(${organization_id},${fact_hr_integrations.organization_id})  ;;
-    drill_fields: [integrations_detail*]
-  }
 
-
-  measure: number_of_active_companies {
-    type: count
-
-    filters: {
-      field: is_company_active
-      value: "Yes"
-    }
-  }
 
   measure: number_of_companies_synced_over_80 {
     type: count
@@ -101,21 +81,6 @@ view: fact_accounting_integrations {
       field: is_synced_over_80
       value: "1"
     }
-    drill_fields: [integrations_detail*]
-  }
-
-
-  measure: distinct_organizations {
-    type: count_distinct
-    sql: ${organization_id} ;;
-    drill_fields: [integrations_detail*]
-  }
-
-
-  measure: synced_over_80_vs_total {
-    type: number
-    value_format: "0.0%"
-    sql:${number_of_companies_synced_over_80}/NULLIF(sum(${count_distinct},${fact_hr_integrations.count_distinct}),0);;
     drill_fields: [integrations_detail*]
   }
 
