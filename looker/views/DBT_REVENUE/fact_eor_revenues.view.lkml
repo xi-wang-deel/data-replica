@@ -38,54 +38,58 @@ view: fact_eor_revenues {
     sql: ${TABLE}."EOR_COUNTRY" ;;
   }
 
-  measure: management_fee_usd {
+  dimension: eor_management_commission {
+    type: number
+    sql: ${TABLE}."EOR_MANAGEMENT_COMMISSION" ;;
+  }
+
+  measure: sum_management_fee_usd {
     type: sum
     sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
   }
 
-  measure: eor_management_commission {
-    type: sum
-    sql: ${TABLE}."EOR_MANAGEMENT_COMMISSION" ;;
-  }
-
-  measure: adjustments_usd {
+  measure: sum_adjustments_usd {
     type: sum
     sql: ${TABLE}."ADJUSTMENTS_USD" ;;
   }
 
-  measure: eor_revenue {
+  measure: sum_eor_revenue {
     type: sum
     sql: ${TABLE}."AMOUNT_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    drill_fields: [eor_country, eor_type, eor_revenue, management_fee_usd, eor_management_commission, adjustments_usd]
+    drill_fields: [eor_country, eor_type, sum_eor_revenue, sum_management_fee_usd, eor_management_commission, sum_adjustments_usd]
   }
 
-  measure: eor_contracts {
+  measure: count_eor_contracts {
     type:  count
   }
 
   measure: avg_eor_revenue {
     type:  number
     value_format_name:  usd_0
-    sql: ${eor_revenue} / ${eor_contracts} ;;
+    sql: ${sum_eor_revenue} / ${count_eor_contracts} ;;
+    group_label: "AVG metrics"
   }
 
   measure: avg_management_fee {
     type:  average
     value_format_name:  usd_0
     sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
+    group_label: "AVG metrics"
   }
 
   measure: avg_management_commission {
     type:  average
     value_format_name: percent_0
     sql: ${TABLE}."EOR_MANAGEMENT_COMMISSION" ;;
+    group_label: "AVG metrics"
   }
 
   measure: avg_adjustment {
     type:  average
     value_format: ".00$"
     sql: ${TABLE}."ADJUSTMENTS_USD" ;;
+    group_label: "AVG metrics"
   }
 
 
