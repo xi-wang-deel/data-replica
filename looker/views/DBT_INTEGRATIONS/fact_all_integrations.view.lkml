@@ -27,7 +27,7 @@ view: fact_all_integrations {
 
   dimension: organization_id {
     type: number
-    primary_key: yes
+    #primary_key: yes
     hidden:  yes
     sql: ${TABLE}."ORGANIZATION_ID" ;;
     description: "Indicates Organization ID"
@@ -69,17 +69,21 @@ view: fact_all_integrations {
 
 
   measure: number_of_companies_synced_over_80 {
-    type: count
-
+    type: count_distinct
+    sql: ${organization_id};;
     filters: {
       field: is_synced_over_80
       value: "1"
     }
-    drill_fields: [integrations_detail*]
+    drill_fields: [synced_detail*]
   }
 
   set: integrations_detail {
-    fields: [organization_id, organization_name, percent_synced]
+    fields: [organization_id, organization_name]
+  }
+
+  set: synced_detail {
+    fields: [organization_id, organization_name]
   }
 
 
