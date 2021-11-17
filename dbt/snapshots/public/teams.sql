@@ -22,6 +22,7 @@ select
     invoicereviewdays as invoicereviewdays,
     isautopayenabled as is_auto_pay_enabled,
     isdeelshield as is_deel_shield,
+    massapprove as mass_approve,
     createdat as created_at,
     updatedat as updated_at,
     _fivetran_deleted,
