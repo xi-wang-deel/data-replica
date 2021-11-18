@@ -7,12 +7,12 @@
 with issues as (
     select
         ji.id as issue_id,
-        ji.created created_at,
+        ji.created as created_at,
         ji.key as issue_key,
         ji.summary as issue_summary,
         ji.description as issue_description,
         re.name as resolution,
-        ji.resolved resolved_at,
+        ji.resolved as resolved_at,
         pr.key as project_key,
         case
             when lower(pr.name) in ('product-growth', 'growth-prod') then 'Growth'
@@ -41,31 +41,31 @@ with issues as (
             when lower(it.name) in ('sub-task', 'subtask') then 'Subtask'
             else it.name
         end as issue_type
-    from 
-        {{source('jira','issue')}} ji
-        left join {{source('jira','resolution')}} re
+    from
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','resolution') }} as re
             on re.id = ji.resolution
-        left join {{source('jira','project')}} pr
+        left join {{ source('jira','project') }} as pr
             on pr.id = ji.project
-        left join {{source('jira','project_category')}} proy
+        left join {{ source('jira','project_category') }} as proy
             on pr.project_category_id = proy.id
-        left join {{source('jira','priority')}} prio
+        left join {{ source('jira','priority') }} as prio
             on prio.id = ji.priority
-        left join {{source('jira','status')}} st
+        left join {{ source('jira','status') }} as st
             on st.id = ji.status
-        left join {{source('jira','status_category')}} sc
+        left join {{ source('jira','status_category') }} as sc
             on sc.id = st.status_category_id
-        left join {{source('jira','issue_type')}} it
+        left join {{ source('jira','issue_type') }} as it
             on it.id = ji.issue_type
-        left join {{source('jira','issue_multiselect_history')}} multi
+        left join {{ source('jira','issue_multiselect_history') }} as multi
             on multi.issue_id = ji.id
             and lower(multi.field_id) like '%label%'
             and lower(multi.value) like '%q4_2021%'
-        left join {{source('jira','user')}} u
+        left join {{ source('jira','user') }} as u
             on u.id = ji.assignee
-        left join {{source('jira','user')}} u2
+        left join {{ source('jira','user') }} as u2
             on u2.id = pr.lead_id
-        left join {{source('jira','user_group')}} gr
+        left join {{ source('jira','user_group') }} as gr
             on gr.user_id = u.id
             and lower(gr.group_name) = 'dev'
 ),
@@ -75,75 +75,77 @@ bug_discovery as (
         ifh.issue_id,
         fo.name
     from
-        {{source('jira','issue_field_history')}} as ifh
-        left join {{source('jira','field_option')}} as fo
-                on fo.id  = ifh.value
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
     where 
         lower(ifh.field_id) in ('customfield_10079') 
         and ifh.is_active ilike '%true%'
 ),
 
 epic as (
-    select  ji.id as issue_id,
-            ep.name as epic_name,
-            try_cast(ifh.value as integer ) as epic_value
-    from {{source('jira','issue')}} as ji
-        left join {{source('jira','epic')}} as ep
-            on ep.key= ji.key
-        left join {{source('jira','issue_field_history')}} as ifh
-            on ifh.issue_id= ji.id
+    select
+        ji.id as issue_id,
+        ep.name as epic_name,
+        try_cast(ifh.value as integer ) as epic_value
+    from 
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','epic') }} as ep
+            on ep.key = ji.key
+        left join {{ source('jira','issue_field_history') }} as ifh
+            on ifh.issue_id = ji.id
             and lower(ifh.field_id) in ('customfield_10011', 'customfield_10014')
             and ifh.is_active ilike '%true%' and ifh.value is not null
 
 ),
 
-epic1 as(
+epic1 as (
     select
         epic.issue_id,
         epic1.id as epic_issue_id,
-         epic1.name,
-        count(*)
-    from {{source('jira','epic')}} as epic1
+        epic1.name as name,
+        count(*) as count
+    from {{ source('jira','epic') }} as epic1
         left join epic
             on epic.epic_value = epic1.id
     group by 1,2,3
 ),
 
-epic_parent as(
+epic_parent as (
     select
         ji2.id as issue_id,
         ji.id as epic_issue_id,
         ji2.key,
-        ji.summary  as epic_parent_id_summary,
+        ji.summary as epic_parent_id_summary,
         ji2.summary as summary2
-    from {{source('jira','issue')}} as ji
-         left join {{source('jira','issue_type')}} as it
+    from {{ source('jira','issue') }} as ji
+         left join {{ source('jira','issue_type') }} as it
             on it.id = ji.id
             and it.name = 'Epic'
-         left join {{source('jira','issue')}} as ji2
+         left join {{ source('jira','issue') }} as ji2
             on ji2.parent_id = ji.id
             and ji2.parent_id is not null
     where summary2 is not null
 ),
 
 commits_pr as (
-    select 
+    select
         ifh.issue_id,
         case
-            when value is not null and value not ilike'{}'
+            when ifh.value is not null and ifh.value not ilike '{}'
             then 1
             else 0
         end as has_code_changes
-    from {{source('jira','issue_field_history')}} as ifh
+    from {{ source('jira','issue_field_history') }} as ifh
     where 
         ifh.field_id ilike '%customfield_10000%' 
-        and value is not null 
-        and value not ilike'{}' 
-        and is_active = 'True'
-  ),
+        and ifh.value is not null
+        and ifh.value not ilike '{}'
+        and ifh.is_active = 'True'
+),
 
 team_handling as (
-    select  
+    select
         jcl.issue_id,
         max(case when jcl.field_name = 'Team Handling' then jcl.field_option_name end) as team_handling
     from {{ ref('jira_changelogs') }} as jcl
@@ -158,22 +160,22 @@ escalated as (
     select
         jcl.issue_id,
         jcl.status_update,
-        count(*)
+        count(*) as count
     from {{ ref('jira_changelogs') }} as jcl
     where 
-        (jcl.field_name = 'Status' 
-        and jcl.status_update = 'Escalated') --and jcl.update_is_active = 'TRUE'
+        jcl.field_name = 'Status' 
+        and jcl.status_update = 'Escalated' --and jcl.update_is_active = 'TRUE'
     group by 1,2
 
- ),
+),
 
 story_points as (
-    select  
+    select
         ji.id as issue_id,
         round(coalesce(ifh.value,1),2) as story_points
     from 
-        {{source('jira','issue')}} as ji
-        left join {{source('jira','issue_field_history')}} as ifh
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','issue_field_history') }} as ifh
             on ji.id = ifh.issue_id
     where 
         lower(ifh.field_id) in ('customfield_10026') 
@@ -181,11 +183,11 @@ story_points as (
 ),
 
 reopened_status as (
-    select  
+    select
         ji.id as issue_id,
         count(*) as times_reopened
     from 
-        {{source('jira','issue')}} as ji
+        {{ source('jira','issue') }} as ji
         left join {{ ref('jira_changelogs') }} as jcl
             on jcl.issue_id = ji.id
     where 
@@ -195,35 +197,78 @@ reopened_status as (
 ),
 
 category_of_the_issue as (
-    select  
+    select
         ji.id as issue_id,
         fo.name as issue_category
     from
-        {{source('jira','issue')}} as ji
-        left join {{source('jira','issue_field_history')}}  as ifh
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','issue_field_history') }} as ifh
             on ji.id = ifh.issue_id
-        left join {{source('jira','field_option')}} as fo
-            on fo.id  = ifh.value
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
     where 
         lower(ifh.field_id) in ('customfield_10080') 
         and ifh.is_active ilike '%true%'
-    ),
+),
 
 time_to_assign as (
     select
         issue_id,
         min(time) as first_assigned_at
     from 
-        {{source('jira','issue_field_history')}}
+        {{ source('jira','issue_field_history') }}
     where 
         field_id = 'assignee'
         and value is not null
     group by 1
 ),
 
+client_name_request as (
+    select
+        ifh.issue_id,
+        ifh.value
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10172')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+legal_request_type as (
+    select
+        ifh.issue_id,
+        fo.name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+        on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10203')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 combine as (
-    select  
-        ilsp.*,
+    select
+        ilsp.issue_id,
+        ilsp.created_at,
+        ilsp.issue_key,
+        ilsp.issue_summary,
+        ilsp.issue_description,
+        ilsp.resolution,
+        ilsp.resolved_at,
+        ilsp.project_key,
+        ilsp.project_name,
+        ilsp.project_category,
+        ilsp.assignee_name,
+        ilsp.lead_name,
+        ilsp.user_group_dev,
+        ilsp.priority,
+        ilsp.status_category,
+        ilsp.label_tag,
+        ilsp.status_name,
+        ilsp.issue_type,
         bd.name as bug_discovered_on,
         case
             when ilsp.issue_type = 'Epic'
@@ -252,23 +297,23 @@ combine as (
         case
             when ilsp.project_name in ('Contracts') and ilsp.issue_type = 'Bug'
                 then 'Contracts'
-            when ilsp.project_name in ('Product-EOR' ,'PRODUCT-EOR', 'EOR-Employee App', 'EOR Service Desk') and ilsp.issue_type = 'Bug'
+            when ilsp.project_name in ('Product-EOR', 'PRODUCT-EOR', 'EOR-Employee App', 'EOR Service Desk') and ilsp.issue_type = 'Bug'
                 then 'EOR'
-            when ilsp.project_name in ('Admin Dashboard')  and ilsp.issue_type = 'Bug'
+            when ilsp.project_name in ('Admin Dashboard') and ilsp.issue_type = 'Bug'
                 then 'Admin'
-            when ilsp.project_name in ('Product-Integrations')  and ilsp.issue_type = 'Bug'
+            when ilsp.project_name in ('Product-Integrations') and ilsp.issue_type = 'Bug'
                 then 'Integrations'
             when ilsp.project_name in ('Payments') and ilsp.issue_type = 'Bug'
                 then 'Payments'
             when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Contract Team' and es.status_update = 'Escalated'
                 then 'CS-DEV Contracts'
-            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'EOR Team'  and es.status_update = 'Escalated'
+            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'EOR Team' and es.status_update = 'Escalated'
                 then 'CS-DEV EOR'
-            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Admin Team'  and es.status_update = 'Escalated'
+            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Admin Team' and es.status_update = 'Escalated'
                 then 'CS-DEV Admin'
             when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Integrations Team' and es.status_update = 'Escalated'
                 then 'CS-DEV Integrations'
-            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Payments Team'  and es.status_update = 'Escalated'
+            when ilsp.project_name in ('CS-DEV') and th.team_handling = 'Payments Team' and es.status_update = 'Escalated'
                 then 'CS-DEV Payments'
         end as product_bug_type,
         case
@@ -276,8 +321,10 @@ combine as (
                 and ilsp.issue_type in ('Bug')
                 and com.has_code_changes = 1
             then 'CS Production Bug'
-            else null
-        end as production_bug
+            --else null
+        end as production_bug,
+        cnr.value as client_name_requester,
+        lrt.name as legal_request_type
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -294,14 +341,18 @@ combine as (
             on ilsp.issue_id = th.issue_id
         left join escalated as es
             on ilsp.issue_id = es.issue_id
-        left join  story_points as sp
+        left join story_points as sp
             on ilsp.issue_id = sp.issue_id
-        left join  reopened_status as rs
+        left join reopened_status as rs
             on ilsp.issue_id = rs.issue_id
-        left join category_of_the_issue  as cat
+        left join category_of_the_issue as cat
             on ilsp.issue_id = cat.issue_id
         left join time_to_assign tta
             on tta.issue_id = ilsp.issue_id
+        left join client_name_request cnr
+            on cnr.issue_id = ilsp.issue_id
+        left join legal_request_type lrt
+            on lrt.issue_id = ilsp.issue_id
         order by 1
 )
 

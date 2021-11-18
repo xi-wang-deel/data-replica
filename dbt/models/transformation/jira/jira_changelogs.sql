@@ -4,30 +4,31 @@
     tags = ["jira"]
 )}}
 
-select
+select distinct
     ji.id as issue_id,
-    ji.created created_at,
+    ji.created as created_at,
     fi.name as field_name,
     st.name as status_update,
     ifh.time as field_updated_at,
     ifh.is_active as update_is_active,
-    ifh.value as field_value_updated, --to be erased post test
+    ifh.value as field_value_updated,
     fo.name as field_option_name
-    from {{source('jira','issue')}} ji
-    left join {{source('jira','issue_field_history')}} ifh
+from
+    {{ source('jira','issue') }} as ji
+    left join {{ source('jira','issue_field_history') }} as ifh
         on ji.id = ifh.issue_id
-    left join {{source('jira','status')}} st  ------addeddddd
-        on st.id = TRY_CAST(ifh.value as INTEGER)
-    left join {{source('jira','field_option')}} fo
-        on CAST(fo.id as int) = TRY_CAST(ifh.value as INTEGER)
-    left join {{source('jira','field')}} fi
+    left join {{ source('jira','status') }} as st
+        on st.id = try_cast(ifh.value as int)
+    left join {{ source('jira','field_option') }} as fo
+        on cast(fo.id as int) = try_cast(ifh.value as int)
+    left join {{ source('jira','field') }} as fi
         on fi.id = ifh.field_id
-    left join {{source('jira','issue_board')}} ib
+    left join {{ source('jira','issue_board') }} as ib
         on ib.issue_id= ji.id
-    left join {{source('jira','board')}} bo
+    left join {{ source('jira','board') }} as bo
         on bo.id= ib.board_id
-    left join {{source('jira','sprint')}} spr
+    left join {{ source('jira','sprint') }} as spr
         on spr.board_id= bo.id
-    left join {{source('jira','epic')}} epi
+    left join {{ source('jira','epic') }} as epi
         on epi.key= ji.key
 
