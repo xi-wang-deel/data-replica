@@ -36,7 +36,11 @@ def main():
 
     user_id = set_drone_user(pr_files.get('dbt'))
     sync_looker()
-    validate_project()
+
+    valid = validate_project()
+    if not valid:
+        open_looker_user(user_id)
+        sys.exit(colored('Faild lookml validation', 'red'))
 
     explore_names = get_objs_from_files(explore_paths, 'explore')
     view_names = get_objs_from_files(views_paths, 'view')
@@ -48,7 +52,6 @@ def main():
             BColors.BOLD + 'dbt models:\n' + BColors.ENDC + '\n'.join(dbt_models) + '\n'
         )
 
-
     obj_str = ''
     if model_names:
         obj_str += ' '.join([f'{m}/* ' for m in model_names])
@@ -59,16 +62,19 @@ def main():
     if view_explores:
         obj_str += ' '.join(view_explores)
 
+    # Might want to remove this step!
     if obj_str == '':
-        log.info(colored('\nNo changes to test', 'green'))
         open_looker_user(user_id)
+        log.info(colored('\nNo changes to test', 'green'))
         return
-    
-    log.info('Beginning content and sql tests')
-    cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --explores {obj_str}'
 
+    log.info(BColors.BOLD + '\nValidating the following model/explors:' +
+        BColors.ENDC + '\n' + '\n'.join(obj_str.split()) + '\n')
+
+    cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --explores {obj_str}'
     error_code = False
     stdout, stderr = ('', '')
+
     for test in ['content', 'sql']: # 'assert'
         cmd = f'spectacles {test} {cmd_common};'
         returncode, stdout_, stderr_ = exe_cmd('spectacles.sh', cmd, False)
@@ -105,13 +111,13 @@ def sync_looker():
     return
     
 
-def validate_project():
+def validate_project() -> bool:
     log.info('Validating lookml')
 
     errors = sdk.validate_project(project_id).errors
     if not errors:
         log.info('No validation errors found!')
-        return
+        return True
 
     err_meg = ' Found {} lookml validation errors '.format(len(errors))
     fills = '=' * ((80 - len(err_meg)) //2)
@@ -123,8 +129,8 @@ def validate_project():
             \n{BColors.BOLD}File: {BColors.ENDC}{err.file_path} \
             \n{BColors.BOLD}Line: {BColors.ENDC}{err.line_number} \n')
 
-    sys.exit(colored('Faild lookml validation', 'red'))
-
+    return False
+    
 
 def open_looker_user(user_id: int) -> None:
     """Set the db user attribute value to open"""
@@ -187,7 +193,7 @@ def set_drone_user(dbt_models: list) -> int:
 def new_looker_files(files: list) -> tuple:  
     """Filter the looker files from the pull request"""
     if not files:
-        return (None,) *3
+        return ([],) *3
 
     models, views, explores = [],[],[]
     for file in files:
@@ -222,10 +228,10 @@ def new_dbt_files(files: list) -> list:
 
 def get_objs_from_files(file_names: list, obj_type: str) -> list:
     "Get the view or explorer names from .lkml files"
-    if not file_names:
-        return
-
     obj_names = []
+    if not file_names:
+        return obj_names
+
     for file in file_names:
         f = open(file, 'r')
         lines = f.readlines()
