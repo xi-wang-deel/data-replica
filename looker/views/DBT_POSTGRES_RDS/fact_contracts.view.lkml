@@ -125,7 +125,9 @@ view: fact_contracts {
       week,
       month,
       quarter,
-      year
+      year,
+      hour_of_day,
+      day_of_week
     ]
     sql: CAST(${TABLE}."CLIENT_SIGNED_AT" AS TIMESTAMP_NTZ) ;;
   }
@@ -139,7 +141,9 @@ view: fact_contracts {
       week,
       month,
       quarter,
-      year
+      year,
+      hour_of_day,
+      day_of_week
     ]
     sql: CAST(${TABLE}."CONTRACTOR_SIGNED_AT" AS TIMESTAMP_NTZ) ;;
   }
