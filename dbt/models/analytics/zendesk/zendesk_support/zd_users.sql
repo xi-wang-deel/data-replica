@@ -41,9 +41,12 @@ select
     case
         when p.is_employee in ('true') then 'employee'
         else p.profile_type
-    end as profile_type
+    end as profile_type,
+    org.name as organization_name
 from {{ source('zendesk_support', 'user') }} as u
-left join {{active_snapshot('profile_snapshot') }} as p
+left join {{ active_snapshot('profile_snapshot') }} as p
         on u.email = p.email
+left join {{ active_snapshot('organizations_snapshot') }} as org
+        on org.organization_id = p.last_organization_id
 where p.profile_type not in ('icp')
 
