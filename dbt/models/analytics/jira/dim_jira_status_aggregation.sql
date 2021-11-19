@@ -13,11 +13,15 @@ with base as (
         cl.field_name,
         cl.status_update,
         cl.field_updated_at,
-        cl.update_is_active
+        cl.update_is_active,
+        ji.legal_request_type
     from {{ ref('jira_changelogs') }} as cl
+        left join {{ ref('jira_issues') }} as ji
+            on ji.issue_id = cl.issue_id
     where cl.field_name = 'Status'
     and cl.status_update not in ('Cancelled', 'Resolved', 'Closed')
-    order by cl.issue_id desc, cl.field_updated_at desc
+    and ji.legal_request_type is not null
+    order by cl.issue_id desc, cl.field_updated_at asc
 ),
 
 day_diff_calculation as (
@@ -30,7 +34,7 @@ day_diff_calculation as (
         update_is_active,
         lag(field_updated_at) over (partition by issue_id order by issue_id) as diff_day
     from base
-    order by issue_id desc, field_updated_at desc
+    order by issue_id desc, field_updated_at asc
 ),
 
 add_status_from as (
@@ -44,6 +48,8 @@ add_status_from as (
         diff_day,
         lag(status_update) over (partition by issue_id order by field_updated_at) as status_update_from
     from day_diff_calculation
+
+    where diff_day is not null
 ),
 
 estimation as (
@@ -57,20 +63,20 @@ estimation as (
         diff_day,
         status_update_from,
         case
-            when status_update_from = 'Backlog' and status_update = 'In Progress'
-            or status_update_from = 'Backlog' and status_update = 'Pending'
-                    then timestampdiff(day,created_at,field_updated_at)
+            when status_update_from = 'Backlog'
+                    then timestampdiff(hour,created_at,field_updated_at)
         end as days_as_backlog,
         case
             when status_update_from = 'In Progress' and status_update = 'Pending'
-                    then timestampdiff(day,diff_day,field_updated_at)
+                    then timestampdiff(hour,diff_day,field_updated_at)
         end as days_in_progress,
         case
             when status_update_from = 'Pending' and status_update = 'In Progress'
-                    then timestampdiff(day,diff_day,field_updated_at)
+                    then timestampdiff(hour,diff_day,field_updated_at)
         end as days_pending
     from add_status_from
     where status_update_from is not null
+        --and status_update_from <> status_update
 ),
 
 consolidation as (
@@ -97,10 +103,10 @@ final_overall_count as (
 
 select
     issue_id,
-    total_days_in_backlog,
-    total_days_in_pending,
-    total_days_in_progress,
-    overall_duration
+    (total_days_in_backlog / 24) as total_days_in_backlog,
+    (total_days_in_pending / 24) as total_days_in_pending,
+    (total_days_in_progress / 24) as total_days_in_progress,
+    (overall_duration / 24) as overall_duration
 from final_overall_count
 order by 5 desc
 
