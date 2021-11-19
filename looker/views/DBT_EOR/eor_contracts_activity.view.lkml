@@ -80,11 +80,7 @@ view: derived_active_entity_count {
 
   dimension: eor_name {
     type: string
-    sql:
-        case
-          when ${TABLE}.eor_name = "Credit Control" then "People 2.0"
-          else ${TABLE}.eor_name
-        end;;
+    sql: ${TABLE}.eor_name ;;
   }
 
   dimension: total_count {
