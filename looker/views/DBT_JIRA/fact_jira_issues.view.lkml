@@ -242,6 +242,12 @@ view: fact_jira_issues {
     description: "Indicates the type of request from Legal Customfield"
   }
 
+  dimension: days_open {
+    type: number
+    sql: ${TABLE}."DAYS_OPEN"  ;;
+    description: "# of days since ticket was created"
+  }
+
 
   measure: bug_percentage {
     type: number
