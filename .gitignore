@@ -159,5 +159,8 @@ dbt/target/*
 dbt/dbt_modules
 dbt/packages/
 
+# looker
+looker/queries/
+
 # CI
 orchestration/*/*.ini

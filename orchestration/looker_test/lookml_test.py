@@ -23,6 +23,7 @@ sdk = looker_sdk.init31()
 project_id = 'deel'
 db_att = 'analytics_db'
 db_att_id = 14
+spectacles_tests = ['content', 'sql'] # 'assert'
 
 
 def main():
@@ -42,15 +43,27 @@ def main():
         open_looker_user(user_id)
         sys.exit(colored('Faild lookml validation', 'red'))
 
+
     explore_names = get_objs_from_files(explore_paths, 'explore')
     view_names = get_objs_from_files(views_paths, 'view')
-    view_explores = get_model_explores(view_names, dbt_models, model_names)
+    model_explores = get_model_explores(view_names, dbt_models, model_names)
 
-    if not view_explores and (view_names or dbt_models):
+    if dbt_models and (not model_explores or 
+        (model_explores and not [v for v in model_explores if v[0] == 'dbt'])
+    ):
         log.warning(colored('\nNo models were found for these objects:\n', 'yellow') + 
-            BColors.BOLD + 'views:\n' + BColors.ENDC + '\n'.join(view_names) + '\n' +
             BColors.BOLD + 'dbt models:\n' + BColors.ENDC + '\n'.join(dbt_models) + '\n'
         )
+    
+    if view_names and (not model_explores or 
+        (model_explores and not [v for v in model_explores if v[0] == 'view'])
+    ):
+        open_looker_user(user_id)
+        sys.exit(colored('\nNo models were found for these objects:\n', 'yellow') +
+            'Check the model configuration\n' + BColors.BOLD +
+            'looker views:\n' + BColors.ENDC + '\n'.join(view_names) + '\n'
+        )
+
 
     obj_str = ''
     if model_names:
@@ -59,38 +72,38 @@ def main():
     if explore_names:
         obj_str += ' '.join([f'*/{e} ' for e in explore_names])
     
-    if view_explores:
-        obj_str += ' '.join(view_explores)
+    if model_explores:
+        obj_str += ' '.join([v[1] for v in model_explores])
 
-    # Might want to remove this step!
-    if obj_str == '':
-        open_looker_user(user_id)
-        log.info(colored('\nNo changes to test', 'green'))
-        return
+    log.info(BColors.BOLD + '\nValidating the following model/explors:\n' +
+        BColors.ENDC + '\n'.join(obj_str.split()) + '\n')
 
-    log.info(BColors.BOLD + '\nValidating the following model/explors:' +
-        BColors.ENDC + '\n' + '\n'.join(obj_str.split()) + '\n')
-
-    cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --explores {obj_str}'
+    cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH}'
     error_code = False
     stdout, stderr = ('', '')
 
-    for test in ['content', 'sql']: # 'assert'
-        cmd = f'spectacles {test} {cmd_common};'
+    for test in spectacles_tests:
+        cmd = f'spectacles {test} {cmd_common} --explores {obj_str};'
         returncode, stdout_, stderr_ = exe_cmd('spectacles.sh', cmd, False)
 
-        stdout += '\n' + stdout_
+        if test == 'sql' and returncode != 0:
+            stderr += BColors.BOLD + colored('\n\nThere might be more errors!\n' +
+                'Run this command to get the SQL errors locally\n:', 'yelow')
+            stderr += BColors.ENDC + f'spectacles sql {cmd_common}'
+            stderr += ' --mode hybrid --explores [model/explore]\n'
+
         stderr += '\n' + stderr_
+        stdout += '\n' + stdout_
         if returncode != 0: error_code = True
 
     open_looker_user(user_id)
-    log.info(colored('\n\nPassed lookml validation!\n','green'))
+    log.info(colored('\nPassed lookml validation!\n','green'))
 
     if error_code:
-        sys.exit('\n***** Oops.. something failed: *****\nERROR:\n{}\nOUTPUT:\n{}'
-            .format(stderr, stdout))
+        sys.exit(colored('\n***** Oops.. something failed: *****\n', 'red') +
+            'ERROR:\n{}\nOUTPUT:\n{}'.format(stderr, stdout))
     else:
-        log.info(f'\n{stdout}\n\n{stderr}')
+        log.info(f'\n{stdout}\n{stderr}')
     
     return
 
@@ -125,9 +138,11 @@ def validate_project() -> bool:
         colored(err_meg, 'red') + BColors.ENDC + fills + '\n\n')
 
     for err in errors:
-        print(f'\n{BColors.BOLD}{err.message}{BColors.ENDC} \
-            \n{BColors.BOLD}File: {BColors.ENDC}{err.file_path} \
-            \n{BColors.BOLD}Line: {BColors.ENDC}{err.line_number} \n')
+        print(
+            colored(f'\n{BColors.BOLD}{err.message}{BColors.ENDC}\n', 'red') +
+            colored('File:', 'red') + err.file_path + '\n' +
+            colored('Line:', 'red') + err.line_number + '\n'
+        )
 
     return False
     
@@ -257,9 +272,9 @@ def get_model_explores(
     views: list,
     dbt_models: list,
     exclude_models: list=None
-) -> set:
+) -> list:
     """Get a list of model/explore to test"""
-    model_exp = set()
+    model_exp = list()
     if not views and not dbt_models:
         return model_exp
 
@@ -277,13 +292,13 @@ def get_model_explores(
             )
 
             if views and [1 for s in explore.scopes if s in views]:
-                model_exp.add(f'{model}/{model_explore.name}')
+                model_exp.add(('view', f'{model}/{model_explore.name}'))
 
             if views and [1 for j in explore.joins if j['from'] in views]:
-                model_exp.add(f'{model}/{model_explore.name}')
+                model_exp.add(('view', f'{model}/{model_explore.name}'))
 
             if dbt_models and [1 for s in explore.sets if s.name in dbt_models]:
-                model_exp.add(f'{model}/{model_explore.name}')
+                model_exp.add(('dbt', f'{model}/{model_explore.name}'))
 
             time.sleep(.75)
         time.sleep(.75)
