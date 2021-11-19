@@ -1,5 +1,5 @@
 {{ config(
-    materialized = "view",
+    materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "revenue",
     tags = ["revenue"],
@@ -29,7 +29,15 @@ with base as (
 first_revenue_date_per_org as (
     select
         organization_id,
-        min(revenue_date) first_revenue_date
+        min(revenue_date) as first_revenue_date
+    from base
+    group by 1
+),
+
+first_revenue_date_per_contract as (
+    select
+        contract_id,
+        min(revenue_date) as first_revenue_date_per_contract
     from base
     group by 1
 ),
@@ -47,9 +55,9 @@ last_profile_activity as (
 
 fake_accounts_definition as ( -- fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
     select
-        profile_id,
-        count(distinct to_char(revenue_date, 'YYYY-MM')) unique_revenue_months,
-        sum(revenue_in_usd)
+        base.profile_id,
+        count(distinct to_char(base.revenue_date, 'YYYY-MM')) as unique_revenue_months,
+        sum(base.revenue_in_usd) as revenue_in_usd
     from base
         left join {{ ref('dim_client') }} cl
             on cl.client_id = base.profile_id
@@ -61,8 +69,8 @@ fake_accounts_definition as ( -- fake: revenue generated only in one month, lowe
         (cl.client_id is not null or cn.contractor_id is not null)
     group by 1
     having
-        sum(revenue_in_usd) < 10
-        and count(distinct to_char(revenue_date, 'YYYY-MM')) = 1
+        sum(base.revenue_in_usd) < 10
+        and count(distinct to_char(base.revenue_date, 'YYYY-MM')) = 1
 )
 
 select
@@ -75,10 +83,11 @@ select
     case
         when fad.profile_id is not null then 1
         else 0
-    end is_fake_account,
+    end as is_fake_account,
     b.team_id,
     b.organization_id,
     iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company,
+    iff(to_char(b.revenue_date, 'YYYY-MM') = to_char(frdpc.first_revenue_date_per_contract, 'YYYY-MM'), true, false) as is_new_contract,
     case
         when is_new_company = true then 'New activity'
         when pa.profile_id is not null then 'Returning revenue'
@@ -88,7 +97,7 @@ select
         when true then 'New company'
         when false and pa.profile_id is not null then 'Existing company - returning revenue'
         when false and pa.profile_id is null then 'Existing company - upsell'
-    end company_description,
+    end as company_description,
     b.revenue_date,
     b.revenue_in_usd
 from
@@ -101,3 +110,5 @@ from
         on fad.profile_id = b.profile_id
     left join first_revenue_date_per_org frdpo
         on frdpo.organization_id = b.organization_id
+    left join first_revenue_date_per_contract frdpc
+        on frdpc.contract_id = b.contract_id

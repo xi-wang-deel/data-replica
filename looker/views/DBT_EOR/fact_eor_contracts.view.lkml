@@ -383,11 +383,11 @@ view: fact_eor_contracts {
     sql: ${TABLE}."EOR_IS_INTERNAL" ;;
   }
 
-  # dimension: eor_management_comission {
-  #   type: number
-  #   sql: ${TABLE}."EOR_MANAGEMENT_COMISSION" ;;
-  #   description: "Percentage taken as management commission (100% for Deel EORs)."
-  # }
+  dimension: eor_management_comission {
+    type: number
+    sql: ${TABLE}."EOR_MANAGEMENT_COMMISSION" ;;
+    description: "Percentage taken as management commission"
+  }
 
   dimension: eor_name {
     type: string
@@ -421,7 +421,7 @@ view: fact_eor_contracts {
     type: string
     sql: ${TABLE}."EOR_TYPE" ;;
     order_by_field: eor_type_order
-    description: "Deel, partner, exclusivity (free) or affiliate."
+    description: "Deel, partner or affiliate."
   }
 
   dimension: eor_type_order {

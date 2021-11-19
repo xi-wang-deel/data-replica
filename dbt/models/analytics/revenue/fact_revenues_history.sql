@@ -34,7 +34,7 @@ with revenue_union as (
         end as revenue_stream_id,
         profile_id, 
         team_id, 
-        created_at::date, 
+        created_at::date as revenue_date,
         type,
         currency,
         amount_usd,
@@ -50,7 +50,7 @@ with revenue_union as (
         3 as revenue_stream_id,
         profile_id, 
         team_id, 
-        created_at::date, 
+        created_at::date as revenue_date,
         'card_interchange' as type,
         currency, 
         amount_usd,
@@ -66,7 +66,7 @@ with revenue_union as (
         6 as revenue_stream_id, 
         profile_id, 
         team_id, 
-        created_at::date, 
+        created_at::date as revenue_date,
         'dlocal' as type,
         currency,
         amount_usd,
@@ -85,7 +85,7 @@ with revenue_union as (
         end as revenue_stream_id, 
         profile_id, 
         team_id, 
-        created_at::date, 
+        created_at::date as revenue_date,
         revenue_stream_type as type,
         currency, 
         amount_usd,
@@ -101,13 +101,13 @@ with revenue_union as (
         8 as revenue_stream_id, 
         profile_id, 
         team_id, 
-        created_at::date, 
+        created_at::date as revenue_date,
         'early_pay_out' as type,
         currency,
         amount_usd,
         valid_from,
         stop_date
-    from {{ref('rev_early_pay_out')}}
+    from {{ ref('rev_early_pay_out') }}
 
     union all
     select 
@@ -117,13 +117,13 @@ with revenue_union as (
         9 as revenue_stream_id, 
         profile_id, 
         team_id,
-        created_at::date, 
+        created_at::date as revenue_date,
         'eor' as type,
         currency, 
         amount_usd,
         valid_from,
         stop_date
-    from {{ ref('rev_eor_revenues') }} r
+    from {{ ref('rev_eor_revenues') }}
 
     union all
     select 
@@ -133,7 +133,7 @@ with revenue_union as (
         10 as revenue_stream_id, 
         profile_id, 
         team_id, 
-        created_at::date, 
+        created_at::date as revenue_date,
         hr_type as type,
         currency, 
         amount_usd,
@@ -149,13 +149,13 @@ with revenue_union as (
         12 as revenue_stream_id, 
         profile_id, 
         team_id, 
-        created_at::date, 
+        created_at::date as revenue_date,
         'fx_advance_fee' as type,
         currency, 
         amount_usd,
         valid_from,
         stop_date
-    from {{ref('rev_fx_advance_fee')}}
+    from {{ ref('rev_fx_advance_fee') }}
 
     union all
     select 
@@ -168,7 +168,7 @@ with revenue_union as (
         end as revenue_stream_id, 
         profile_id, 
         team_id, 
-        created_at::date, 
+        created_at::date as revenue_date,
         revenue_type as type,
         currency, 
         amount_usd,
@@ -184,7 +184,7 @@ with revenue_union as (
         15 as revenue_stream_id, 
         profile_id, 
         team_id, 
-        paid_at::date, 
+        paid_at::date as revenue_date,
         'fx_deel_crypto' as type,
         currency, 
         amount_usd,
@@ -200,7 +200,7 @@ with revenue_union as (
         16 as revenue_stream_id, 
         profile_id, 
         team_id, 
-        paid_at::date, 
+        paid_at::date as revenue_date,
         'fx_pay_in_spread' as type,
         currency,
         amount_usd,
@@ -222,7 +222,7 @@ with revenue_union as (
         end as revenue_stream_id, 
         profile_id,
         team_id, 
-        paid_at::date,
+        paid_at::date as revenue_date,
         payment_type as type, 
         currency,
         amount_usd,
@@ -241,7 +241,7 @@ with revenue_union as (
         end as revenue_stream_id, 
         profile_id,
         team_id,
-        paid_at::date,
+        paid_at::date as revenue_date,
         provider_type as type,
         currency, 
         amount_usd,
@@ -257,7 +257,7 @@ with revenue_union as (
         20 as revenue_stream_id, 
         profile_id,
         team_id,
-        paid_at::date,
+        paid_at::date as revenue_date,
         'payment_fees' as type,
         currency,
         amount_usd,
@@ -277,7 +277,7 @@ with revenue_union as (
         end as revenue_stream_id,
         profile_id, 
         team_id,
-        paid_at::date,
+        paid_at::date as revenue_date,
         payment_method as type,
         currency,
         amount_usd,
@@ -289,11 +289,11 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
-        null as contract_id,
-        iff(team_name like '%Deel Shield%' or is_deel_shield = true, 5, iff(saas_type = 'deel_premium', 34, 28)) as revenue_stream_id,
+        real_contract_id as contract_id,
+        iff(team_name like '%Deel Shield%' or team_id in (28804, 110111, 110113, 110116, 110293, 110447, 112149, 112592) or is_deel_shield = true, 5, iff(saas_type = 'deel_premium', 34, 28)) as revenue_stream_id,
         profile_id,
         team_id,
-        paid_at::date,
+        paid_at::date as revenue_date,
         saas_type,
         currency,
         amount_usd,
@@ -306,10 +306,10 @@ with revenue_union as (
         transaction_id, 
         invoice_id,
         null as contract_id,
-        iff(team_name like '%Deel Shield%' or is_deel_shield = true, 5, 29) as revenue_stream_id,
+        iff(team_name like '%Deel Shield%' or team_id in (28804, 110111, 110113, 110116, 110293, 110447, 112149, 112592) or is_deel_shield = true, 5, 29) as revenue_stream_id,
         profile_id, 
         team_id, 
-        paid_at::date, 
+        paid_at::date as revenue_date,
         'service_fees' as type,
         currency,
         amount_usd,
@@ -325,7 +325,7 @@ with revenue_union as (
         30 as revenue_stream_id,
         profile_id,
         team_id, 
-        paid_at::date,
+        paid_at::date as revenue_date,
         'transferwise_fee' as type,
         currency,
         amount_usd,
@@ -341,7 +341,7 @@ with revenue_union as (
         31 as revenue_stream_id,
         profile_id,
         team_id,
-        paid_at::date,
+        paid_at::date as revenue_date,
         'transferwise' as type,
         currency,
         amount_usd,
@@ -350,20 +350,30 @@ with revenue_union as (
     from {{ ref('rev_transferwise_revenue') }}
 ),
 
-final as(
+final as (
     select
-        {{ dbt_utils.surrogate_key(['ru.ref_id', 'ru.invoice_id', 'ru.revenue_stream_id', 'ifNull(ru.team_id, t.team_id)', 'ru.type']) }} as revenue_id,
+        {{ dbt_utils.surrogate_key(['ru.ref_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_stream_id', 'ifNull(ru.team_id, t.team_id)', 'ru.type']) }} as revenue_id,
         ru.revenue_stream_id,
         ru.ref_id,
         ru.invoice_id,
         ru.contract_id,
-        ifNull(ru.team_id, t.team_id) as team_id,
+        ifnull(ru.team_id, t.team_id) as team_id,
         ru.profile_id::int as profile_id,
-        te.organization_id,
+        case
+            when ru.revenue_stream_id = 5 and te.team_id = 28804 then 7594
+            when ru.revenue_stream_id = 5 and te.team_id = 110111 then 25710
+            when ru.revenue_stream_id = 5 and te.team_id = 110113 then 25022
+            when ru.revenue_stream_id = 5 and te.team_id = 110116 then 3562
+            when ru.revenue_stream_id = 5 and te.team_id = 110293 then 9644
+            when ru.revenue_stream_id = 5 and te.team_id = 110447 then 28893
+            when ru.revenue_stream_id = 5 and te.team_id = 112149 then 5123
+            when ru.revenue_stream_id = 5 and te.team_id = 112592 then 26627
+            else te.organization_id
+        end as organization_id,
         ru.type,
         ru.revenue_date,
         p.created_at as profile_created_date,
-        ru.revenue_in_usd / iff(ru.team_id is not null, 1, ifNull(t.team_count, 1)) as revenue_in_usd,
+        ru.revenue_in_usd / iff(ru.team_id is not null, 1, ifnull(t.team_count, 1)) as revenue_in_usd,
         ru.valid_from,
         ru.stop_date
     from
@@ -372,7 +382,7 @@ final as(
             on t.profile_id = ru.profile_id
             and ru.team_id is null
         left join {{ active_snapshot('teams_snapshot') }} te
-            on te.team_id = ifNull(ru.team_id, t.team_id)
+            on te.team_id = ifnull(ru.team_id, t.team_id)
         left join {{ active_snapshot('profile_snapshot') }} p
             on p.profile_id = ru.profile_id
     where

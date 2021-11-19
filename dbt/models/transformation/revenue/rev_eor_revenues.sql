@@ -1,5 +1,5 @@
 {{ config(
-    materialized = "view",
+    materialized = "table",
     schema = "revenue",
     tags = ["revenue"]
 ) }}
@@ -138,3 +138,4 @@ select
     valid_from,
     stop_date
 from eor_conversion
+order by 2
