@@ -19,7 +19,7 @@ default_args = {
 
 dag = DAG(
     dag_id='jira',
-    schedule_interval='0 */2 * * *',
+    schedule_interval='0 */1 * * *',
     tags=['jira'],
     default_args=default_args,
     description='Extract, load & Transform for jira databases',
