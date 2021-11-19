@@ -321,6 +321,10 @@ view: fact_eor_sow {
     sql: ${TABLE}."VARIABLE" ;;
   }
 
+##################
+#    MEASURES    #
+##################
+
   measure: count {
     type: count
     drill_fields: [employee_legal_name]
@@ -680,14 +684,14 @@ view: fact_eor_sow {
               end;;
   }
 
-# KPI) EOR EX DASHBOARD: TIME FROM AMENDMENT REQUESTED TO SIGNED BY ALL PARTIES [MINUTES]
+# KPI) EOR EX DASHBOARD: TIME FROM AMENDMENT REQUESTED TO SIGNED BY ALL PARTIES [HOURS]
   measure: time_amendment_requested_to_signed_by_all_parties_p10 {
     type: percentile
     percentile: 10
     label: "p10"
-    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${employee_signed_time})
+                   datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
   }
 
@@ -695,18 +699,18 @@ view: fact_eor_sow {
     type: percentile
     percentile: 25
     label: "p25"
-    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${employee_signed_time})
+                   datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
   }
 
   measure: time_amendment_requested_to_signed_by_all_parties_median {
     type: median
     label: "p50 (median)"
-    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${employee_signed_time})
+                   datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
   }
 
@@ -714,9 +718,9 @@ view: fact_eor_sow {
     type: percentile
     percentile: 75
     label: "p75"
-    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${employee_signed_time})
+                   datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
   }
 
@@ -724,18 +728,18 @@ view: fact_eor_sow {
     type: percentile
     percentile: 90
     label: "p90"
-    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${employee_signed_time})
+                   datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
   }
 
   measure: time_amendment_requested_to_signed_by_all_parties_AVG {
     type: average
     label: "AVG"
-    group_label: "KPI) Time from amendment requested to signed by all parties [minutes]"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${employee_signed_time})
+                   datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
   }
 }
