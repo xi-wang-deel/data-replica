@@ -1,5 +1,7 @@
 view: fact_accounting_integrations {
+  label: "Accounting Integrations"
   sql_table_name: "DBT_PRODUCT"."FACT_ACCOUNTING_INTEGRATIONS"
+
   ;;
 
   dimension_group: day{

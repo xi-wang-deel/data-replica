@@ -1,5 +1,6 @@
 view: fact_jira_issues {
     sql_table_name: "DBT_JIRA"."FACT_JIRA_ISSUES"
+
       ;;
 
     dimension_group: created_day{
@@ -227,6 +228,18 @@ view: fact_jira_issues {
     type: yesno
     sql: ${TABLE}."USER_GROUP_DEV" in ('dev')  ;;
     description: "Indicates if the user is from dev group"
+  }
+
+  dimension: client_name_requester {
+    type: string
+    sql: ${TABLE}."CLIENT_NAME_REQUESTER"  ;;
+    description: "Indicates the client name of the requester from Legal Customfield"
+  }
+
+  dimension: legal_request_type {
+    type: string
+    sql: ${TABLE}."LEGAL_REQUEST_TYPE"  ;;
+    description: "Indicates the type of request from Legal Customfield"
   }
 
 

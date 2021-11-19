@@ -94,10 +94,14 @@ def main():
             stderr += colored('Run this command to get the SQL errors locally:\n', 'yellow')
             stderr += f'spectacles sql {cmd_common} --mode hybrid'
             stderr += ' --explores' + BColors.ENDC + ' [model/explore]\n'
+            error_code = True
+
+        if test == 'content' and returncode != 0:
+            stderr += BColors.BOLD + colored('\nWARNING - Content validation faild!\n', 'yellow') 
+            stderr += 'Please check the errors below!\n' + BColors.ENDC
 
         stderr += '\n' + stderr_
         stdout += '\n' + stdout_
-        if returncode != 0: error_code = True
 
     open_looker_user(user_id)
     log.info(colored('\nPassed lookml validation!\n','green'))
@@ -144,7 +148,7 @@ def validate_project() -> bool:
         print(
             colored(f'\n{BColors.BOLD}{err.message}{BColors.ENDC}\n', 'red') +
             colored('File:', 'red') + err.file_path + '\n' +
-            colored('Line:', 'red') + err.line_number + '\n'
+            colored('Line:', 'red') + str(err.line_number) + '\n'
         )
 
     return False

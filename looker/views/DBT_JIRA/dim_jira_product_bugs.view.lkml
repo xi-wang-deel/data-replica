@@ -36,7 +36,7 @@ view: dim_jira_bugs {
     }
 
   set: bug_detail {
-    fields: [fact_jira_issues.jira_issue_link, created_day_date, bug_type, fact_jira_issues.status_name,fact_jira_issues.status_category, fact_jira_issues.priority, fact_jira_issues.assignee,fact_jira_issues.issue_type, fact_jira_issues.project ]
+    fields: [fact_jira_issues.jira_issue_link, created_day_date, bug_type, fact_jira_issues.status_name,fact_jira_issues.status_category, fact_jira_issues.priority, fact_jira_issues.assignee,fact_jira_issues.issue_type, fact_jira_issues.project_name]
   }
 
 

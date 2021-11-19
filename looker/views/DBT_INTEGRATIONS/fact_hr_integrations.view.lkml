@@ -1,5 +1,7 @@
 view: fact_hr_integrations {
+  label: "HR Integrations"
   sql_table_name: "DBT_PRODUCT"."FACT_HR_INTEGRATIONS"
+
   ;;
 
   dimension_group: day{

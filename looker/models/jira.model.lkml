@@ -2,7 +2,6 @@ connection: "snowflake_analytics"
 
 include: "../views/DBT_JIRA/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/DBT/*.view.lkml"
-include: "../views/DBT_JIRA/*.dashboard"
 
                                               # include all views in the views/ folder in this project
 

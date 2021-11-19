@@ -1,4 +1,5 @@
 view: fact_all_integrations {
+  label: "All Integrations Aggregated"
 
     derived_table: {
       sql:
