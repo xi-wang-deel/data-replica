@@ -43,8 +43,13 @@ view: revenues {
   }
 
   dimension: is_new_company {
-    type: string
-    sql: ${TABLE}."IS_NEW_COMPANY" ;;
+    type: yesno
+    sql: ${TABLE}."IS_NEW_COMPANY" = 1 ;;
+  }
+
+  dimension: is_new_contract {
+    type: yesno
+    sql: ${TABLE}."IS_NEW_CONTRACT" = 1 ;;
   }
 
   dimension: is_fake_account {
