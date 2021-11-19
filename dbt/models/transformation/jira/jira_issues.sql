@@ -324,7 +324,11 @@ combine as (
             --else null
         end as production_bug,
         cnr.value as client_name_requester,
-        lrt.name as legal_request_type
+        lrt.name as legal_request_type,
+        case
+            when ilsp.resolved_at is null
+            then timestampdiff(day,ilsp.created_at,current_date())
+        end as days_open
     from 
         issues as ilsp
         left join bug_discovery as bd
