@@ -29,11 +29,11 @@ view: groups {
     description: "The time the group was created"
   }
 
-  dimension: deleted {
-    type: yesno
-    sql: ${TABLE}.deleted ;;
-    description: "Deleted groups get marked as such"
-  }
+  # dimension: deleted {
+  #   type: yesno
+  #   sql: ${TABLE}.deleted ;;
+  #   description: "Deleted groups get marked as such"
+  # }
 
   dimension: name {
     type: string

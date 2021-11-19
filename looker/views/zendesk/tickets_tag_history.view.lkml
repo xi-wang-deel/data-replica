@@ -20,20 +20,20 @@ view: tickets_tag_history {
     sql: ${TABLE}.ticket_id ;;
   }
 
-  dimension_group: updated {
-    type: time
-    datatype: timestamp
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.created_at ;;
-  }
+  # dimension_group: updated {
+  #   type: time
+  #   datatype: timestamp
+  #   timeframes: [
+  #     raw,
+  #     time,
+  #     date,
+  #     week,
+  #     month,
+  #     quarter,
+  #     year
+  #   ]
+  #   sql: ${TABLE}.created_at ;;
+  # }
 
   dimension: user_id {
     type: number

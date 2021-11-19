@@ -68,10 +68,10 @@ view: users {
     description: "The time the user was created"
   }
 
-  dimension: custom_lead_or_contact_first_name {
-    type: string
-    sql: ${TABLE}.custom_lead_or_contact_first_name ;;
-  }
+ #dimension: custom_lead_or_contact_first_name {
+  #  type: string
+  #  sql: ${TABLE}.custom_lead_or_contact_first_name ;;
+  #}
 
   dimension: custom_role_id {
     type: number
@@ -256,6 +256,12 @@ view: users {
    sql: ${TABLE}.PROFILE_TYPE ;;
    description: "The user's profile type in Admin Integration, matched by email"
  }
+
+  dimension: user_organization_name {
+    type: string
+    sql: ${TABLE}.ORGANIZATION_NAME ;;
+    description: "The user's organization name in Admin Integration, matched by email"
+  }
 
 
   measure: count {

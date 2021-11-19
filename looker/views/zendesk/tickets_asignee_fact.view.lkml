@@ -7,7 +7,7 @@ view: tickets_assignee_fact {
         , count(*) as lifetime_tickets
         , min(created_at) as first_ticket
         , max(created_at) as latest_ticket
-        , 1.0 * COUNT(*) / NULLIF(DATEDIFF(day,CURRENT_DATE, MIN(EXTRACT(date from created_at))), 0) AS avg_tickets_per_day
+        , 1.0 * COUNT(*) / nullif(datediff(day, min(created_at), current_date), 0) AS avg_tickets_per_day --
       FROM ${tickets.SQL_TABLE_NAME}
       GROUP BY 1
        ;;

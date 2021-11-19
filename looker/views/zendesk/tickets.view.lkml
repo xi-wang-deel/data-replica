@@ -356,7 +356,7 @@ view: tickets{
 
   dimension: official_team_name {
     type: string
-    sql: CASE WHEN team_name = 'Other'
+    sql: CASE WHEN ${TABLE}."TEAM_NAME" = 'Other'
               AND ${custom_root_cause_support} like '%payments%'
               THEN 'Payments' ELSE ${TABLE}."TEAM_NAME" END;;
   }

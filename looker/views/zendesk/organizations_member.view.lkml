@@ -1,7 +1,7 @@
 include: "organizations_member.view.lkml"
 
 view: organizations_member {
-  sql_table_name: dbt_zendesk_support.zd_organization_member ;;
+  sql_table_name: dbt_zendesk_support.zd_organizations_member ;;
 
   ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/organization_memberships
 

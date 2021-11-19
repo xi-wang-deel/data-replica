@@ -24,9 +24,12 @@ project_id = 'deel'
 db_att = 'analytics_db'
 db_att_id = 14
 spectacles_tests = ['content', 'sql'] # 'assert'
+user_id = int()
 
 
 def main():
+    global user_id
+
     pr_files = get_pr_files(['dbt', 'looker'])
     model_names, views_paths, explore_paths = new_looker_files(pr_files.get('looker'))
     dbt_models = new_dbt_files(pr_files.get('dbt'))
@@ -59,7 +62,7 @@ def main():
         (model_explores and not [v for v in model_explores if v[0] == 'view'])
     ):
         open_looker_user(user_id)
-        sys.exit(colored('\nNo models were found for these objects:\n', 'yellow') +
+        sys.exit(colored('\nNo models were found for these objects:\n', 'red') +
             'Check the model configuration\n' + BColors.BOLD +
             'looker views:\n' + BColors.ENDC + '\n'.join(view_names) + '\n'
         )
@@ -87,10 +90,10 @@ def main():
         returncode, stdout_, stderr_ = exe_cmd('spectacles.sh', cmd, False)
 
         if test == 'sql' and returncode != 0:
-            stderr += BColors.BOLD + colored('\n\nThere might be more errors!\n' +
-                'Run this command to get the SQL errors locally\n:', 'yelow')
-            stderr += BColors.ENDC + f'spectacles sql {cmd_common}'
-            stderr += ' --mode hybrid --explores [model/explore]\n'
+            stderr += BColors.BOLD + colored('\n\nThere might be more SQL errors!\n', 'yellow')
+            stderr += colored('Run this command to get the SQL errors locally:\n', 'yellow')
+            stderr += f'spectacles sql {cmd_common} --mode hybrid'
+            stderr += ' --explores' + BColors.ENDC + ' [model/explore]\n'
 
         stderr += '\n' + stderr_
         stdout += '\n' + stdout_
@@ -100,8 +103,8 @@ def main():
     log.info(colored('\nPassed lookml validation!\n','green'))
 
     if error_code:
-        sys.exit(colored('\n***** Oops.. something failed: *****\n', 'red') +
-            'ERROR:\n{}\nOUTPUT:\n{}'.format(stderr, stdout))
+        sys.exit(BColors.BOLD + '\n***** Oops.. something failed: *****\n' +
+            BColors.ENDC + 'ERROR:\n{}\nOUTPUT:\n{}'.format(stderr, stdout))
     else:
         log.info(f'\n{stdout}\n{stderr}')
     
@@ -292,13 +295,20 @@ def get_model_explores(
             )
 
             if views and [1 for s in explore.scopes if s in views]:
-                model_exp.add(('view', f'{model}/{model_explore.name}'))
+                model_exp.append(('view', f'{model}/{model_explore.name}'))
 
             if views and [1 for j in explore.joins if j['from'] in views]:
-                model_exp.add(('view', f'{model}/{model_explore.name}'))
+                model_exp.append(('view', f'{model}/{model_explore.name}'))
 
             if dbt_models and [1 for s in explore.sets if s.name in dbt_models]:
-                model_exp.add(('dbt', f'{model}/{model_explore.name}'))
+                model_exp.append(('dbt', f'{model}/{model_explore.name}'))
+
+            if dbt_models and explore.sql_table_name:
+                sql_table_name = explore.sql_table_name.lower().replace('"', '').split()[0]
+                if '.' in sql_table_name: sql_table_name = sql_table_name.split('.')[1]
+                                
+                if sql_table_name in dbt_models:
+                    model_exp.append(('dbt', f'{model}/{model_explore.name}'))
 
             time.sleep(.75)
         time.sleep(.75)

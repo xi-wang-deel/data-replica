@@ -25,11 +25,11 @@ view: brands {
     description: "The URL of the brand"
   }
 
-  dimension: default {
-    type: yesno
-    sql: ${TABLE}.``default`` ;;
-    description: "Is the brand the default brand for this account"
-  }
+  #dimension: default {
+  #  type: yesno
+  #  sql: ${TABLE}.``default`` ;;
+  #  description: "Is the brand the default brand for this account"
+  #}
 
   dimension: name {
     type: string

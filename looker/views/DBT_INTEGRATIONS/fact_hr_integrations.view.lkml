@@ -56,7 +56,7 @@ view: fact_hr_integrations {
 
 
   dimension: is_synced_over_80 {
-    type: yesno
+    type: number
     sql: case when ${TABLE}."PERCENT_SYNCED" >= 0.8 then 1 else 0
     end;;
     description: "Indicates  if  an organization has more than 80% of contractors synced"

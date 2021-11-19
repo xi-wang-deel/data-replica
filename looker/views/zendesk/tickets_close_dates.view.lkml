@@ -45,9 +45,9 @@ view: tickets_close_dates {
     label: "Time To Resolution"
     type: string
     sql:  CONCAT(
-          CONCAT(CAST(FLOOR(${hours_to_resolution}/7/24) AS STRING), " Weeks "),
-          CONCAT(CAST(FLOOR(MOD(${hours_to_resolution},7*24)/24) AS STRING), " Days "),
-          CONCAT(CAST(MOD(MOD(${hours_to_resolution},7*24),24) AS STRING), " Hours"));;
+          CONCAT(CAST(FLOOR(${hours_to_resolution}/7/24) AS STRING), ' Weeks '),
+          CONCAT(CAST(FLOOR(MOD(${hours_to_resolution},7*24)/24) AS STRING), ' Days '),
+          CONCAT(CAST(MOD(MOD(${hours_to_resolution},7*24),24) AS STRING), ' Hours '));;
   }
 
   measure: median_time_to_resolution {
