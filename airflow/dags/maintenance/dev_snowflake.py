@@ -51,7 +51,7 @@ dag = DAG(
     dag_id='refresh_dev_dbs',
     default_args=default_args,
     schedule_interval='@daily',
-    tags= ['maintenance', 'snowflake'],
+    tags= ['maintenance', 'snowflake', 'db'],
     description='Recreate develompent databases in Snowflake',
     catchup=False,
 )

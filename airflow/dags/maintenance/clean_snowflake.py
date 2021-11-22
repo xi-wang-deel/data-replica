@@ -129,7 +129,7 @@ dag = DAG(
     dag_id='clean_snowflake',
     default_args=default_args,
     schedule_interval='@daily',
-    tags= ['maintenance', 'snowflake'],
+    tags= ['maintenance', 'snowflake', 'db'],
     description='Drop old Snowflake objects',
     catchup=False,
 )
