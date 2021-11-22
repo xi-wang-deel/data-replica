@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'team_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy='check',
+    check_cols=['_fivetran_synced','mass_approve'],
   )
 }}
 
