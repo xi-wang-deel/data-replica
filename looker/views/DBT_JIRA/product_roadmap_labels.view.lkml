@@ -2,7 +2,7 @@ view: product_roadmap_labels {
   derived_table: {
     sql: select a.*,b.epic_name as epic_name_needed,b.project_epic_name, b.epic_link, b.priority_epic, b.status_epic  from
       "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as a
-      inner join  (select distinct(epic_name), concat('https://letsdeel.atlassian.net/browse/',issue_key) as epic_link, priority AS priority_epic, status_name as status_epic, project_name as project_epic_name from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" WHERE lower(label_tag) LIKE '%q4_2021%') as b on lower(a.epic_name) = lower(b.epic_name)
+      inner join  (select distinct(epic_name), concat('https://letsdeel.atlassian.net/browse/',issue_key) as epic_link, priority AS priority_epic, status_name as status_epic, project_name as project_epic_name from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" WHERE lower(label_tag) LIKE '%q4_2021%' and issue_type = 'Epic') as b on lower(a.epic_name) = lower(b.epic_name)
        ;;
   }
 
@@ -252,7 +252,8 @@ view: product_roadmap_labels {
   }
 
   measure: number_of_closed_issues {
-    type: count
+    type: count_distinct
+    sql:  ${issue_id};;
 
     filters: {
       field: status_category
