@@ -19,6 +19,11 @@ view: dim_revenue_stream {
     sql: ${TABLE}."REVENUE_CATEGORY" ;;
   }
 
+  dimension: bod_revenue_category {
+    type: string
+    sql: ${TABLE}."BOD_REVENUE_CATEGORY" ;;
+  }
+
   dimension: revenue_stream {
     type: string
     sql: ${TABLE}."REVENUE_STREAM" ;;
