@@ -50,6 +50,12 @@ view: eor_contracts_activity {
     description: "Use this flag if using '_active' fields to prevent duplication over periods greater than a day."
   }
 
+  dimension: eor_active_type {
+    type: string
+    sql: ${TABLE}."EOR_ACTIVE_TYPE" ;;
+    description: "Waiting for deposit, start date in the future or live employee."
+  }
+
   measure: count {
     type: count
     drill_fields: [eor_name, eor_type]
@@ -63,7 +69,10 @@ view: derived_active_entity_count {
   derived_table: {
     sql:
         select
-          eor_name,
+          case
+            when eor_name = 'Credit Control' then 'People 2.0'
+            else eor_name
+          end as eor_name,
           count(*) as total_count,
           rank() over (order by count(*) desc) AS rnk
         from "DBT_EOR"."EOR_CONTRACTS_ACTIVITY"

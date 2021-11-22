@@ -1,3 +1,4 @@
+--
 {{config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -21,7 +22,12 @@ with active_eor_contracts as (
             when ec.eor_is_affiliate = 'true' then 'affiliate'
             when ec.eor_is_deel = 'true' then 'deel'
             else 'partner'
-        end as eor_type
+        end as eor_type,
+        case
+            when ec.first_deposit_paid_at is null then 'awaiting_deposit'
+            when ec.start_date > current_date() then 'start_date_in_future'
+            else 'live_employee'
+        end as eor_active_type
     from 
         {{ ref('dim_date') }} d
         left join {{ active_snapshot('contract_snapshot') }} c 
@@ -38,7 +44,7 @@ with active_eor_contracts as (
             on c.client_profile_id = cli.profile_id
         left join {{ ref('base_eor_contracts') }} ec
             on ec.contract_id = c.contract_id
-        left join {{  active_snapshot('profile_snapshot') }} con
+        left join {{ active_snapshot('profile_snapshot') }} con
             on c.contractor_profile_id = con.profile_id
     where 
         d.date <= current_date()
