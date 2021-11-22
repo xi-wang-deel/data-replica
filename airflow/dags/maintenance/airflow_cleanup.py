@@ -63,7 +63,7 @@ DATABASE_OBJECTS = [
     {
         "airflow_db_model": DagRun,
         "age_check_column": DagRun.execution_date,
-        "keep_last": True,
+        "keep_last": False,
         "keep_last_filters": [DagRun.external_trigger.is_(False)],
         "keep_last_group_by": DagRun.dag_id
     },
@@ -197,7 +197,7 @@ default_args = {
 }
 
 dag = DAG(
-    'airflow_db_cleanup',
+    'airflow_cleanup',
     default_args=default_args,
     schedule_interval='@daily',
     start_date=airflow.utils.dates.days_ago(1),
@@ -211,8 +211,10 @@ if hasattr(dag, 'catchup'):
 
 def print_configuration_function(**context):
     logging.info("Loading Configurations...")
+    
     dag_run_conf = context.get("dag_run").conf
     logging.info("dag_run.conf: " + str(dag_run_conf))
+    
     max_db_entry_age_in_days = None
     if dag_run_conf:
         max_db_entry_age_in_days = dag_run_conf.get(
