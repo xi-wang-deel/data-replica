@@ -78,6 +78,12 @@ def main():
     if model_explores:
         obj_str += ' '.join([v[1] for v in model_explores])
 
+    if not obj_str and not view_names:
+        open_looker_user(user_id)
+        log.info(colored('\nNo changes to test. The dbt model found is not used in Looker', 'green'))
+        return
+        
+
     log.info(BColors.BOLD + '\nValidating the following model/explors:\n' +
         BColors.ENDC + '\n'.join(obj_str.split()) + '\n')
 
