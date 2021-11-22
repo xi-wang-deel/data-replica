@@ -9,10 +9,7 @@ with main_data as (
     select
            date_trunc('month', revenue_date) mth,
            organization_id,
-           case
-               when dr.revenue_category in ('Contractor fees', 'EOR', 'Deel shield') then dr.revenue_category
-               else 'Other'
-           end product_type,
+           dr.bod_revenue_category product_type,
            sum(revenue_in_usd) revenue_in_usd
     from
         {{ref('fact_revenues')}} fr
