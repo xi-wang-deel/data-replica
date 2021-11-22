@@ -316,6 +316,84 @@ view: fact_organization_activity {
     }
   }
 
+  ########INVOICES
+
+  dimension: count_total_invoices_paid_at {
+    type: number
+    sql: ${TABLE}."COUNT_TOTAL_INVOICES_PAID_AT" ;;
+  }
+
+  dimension: count_contractor_invoices_paid_at {
+    type: number
+    sql: ${TABLE}."COUNT_CONTRACTOR_INVOICES_PAID_AT" ;;
+  }
+
+  dimension: sum_contractor_invoices_paid_at_usd {
+    type: number
+    sql: ${TABLE}."SUM_CONTRACTOR_INVOICES_PAID_AT_USD" ;;
+    hidden: yes
+  }
+
+  dimension: count_contractor_fx_invoices_paid_at {
+    type: number
+    sql: ${TABLE}."COUNT_CONTRACTOR_FX_INVOICES_PAID_AT" ;;
+    hidden: yes
+  }
+
+  dimension: sum_contractor_fx_invoices_paid_at_usd {
+    type: number
+    sql: ${TABLE}."SUM_CONTRACTOR_FX_INVOICES_PAID_AT_USD" ;;
+    hidden: yes
+  }
+
+  dimension: count_deel_invoices_paid_at {
+    type: number
+    sql: ${TABLE}."COUNT_DEEL_INVOICES_PAID_AT" ;;
+    hidden: yes
+  }
+
+  dimension: sum_deel_invoices_paid_at_usd {
+    type: number
+    sql: ${TABLE}."SUM_DEEL_INVOICES_PAID_AT_USD" ;;
+    hidden: yes
+  }
+
+  dimension: count_deel_fx_invoices_paid_at {
+    type: number
+    sql: ${TABLE}."COUNT_DEEL_FX_INVOICES_PAID_AT" ;;
+    hidden: yes
+  }
+
+  dimension: sum_deel_fx_invoices_paid_at_usd {
+    type: number
+    sql: ${TABLE}."SUM_DEEL_FX_INVOICES_PAID_AT_USD" ;;
+    hidden: yes
+  }
+
+  dimension: count_mass_pay_invoices_paid_at {
+    type: number
+    sql: ${TABLE}."COUNT_MASS_PAY_INVOICES_PAID_AT" ;;
+    hidden: yes
+  }
+
+  dimension: sum_mass_pay_invoices_paid_at_usd {
+    type: number
+    sql: ${TABLE}."SUM_MASS_PAY_INVOICES_PAID_AT_USD" ;;
+    hidden: yes
+  }
+
+  dimension: count_mass_pay_fx_invoices_paid_at {
+    type: number
+    sql: ${TABLE}."COUNT_MASS_PAY_FX_INVOICES_PAID_AT" ;;
+    hidden: yes
+  }
+
+  dimension: sum_mass_pay_fx_invoices_paid_at_usd {
+    type: number
+    sql: ${TABLE}."SUM_MASS_PAY_FX_INVOICES_PAID_AT_USD" ;;
+    hidden: yes
+  }
+
 ###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
 ########REVENUE
 
@@ -636,6 +714,7 @@ view: fact_organization_activity {
     drill_fields: []
   }
 
+
 ###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
 ########CALCULATED
 
@@ -701,6 +780,91 @@ view: fact_organization_activity {
     value_format: "$###,###.00"
     sql: ${shield_revenue}/NULLIF(${shield_contracts_active},0) ;;
     drill_fields: []
+  }
+
+  measure: total_invoices_paid_at {
+    type: sum
+    precision: 2
+    value_format: "0.00"
+    sql: ${count_total_invoices_paid_at} ;;
+  }
+
+  measure: contractor_invoices_paid_at {
+    type: sum
+    precision: 2
+    sql: ${count_contractor_invoices_paid_at} ;;
+  }
+
+  measure: contractor_invoices_paid_at_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${sum_contractor_invoices_paid_at_usd} ;;
+  }
+
+  measure: contractor_fx_invoices_paid_at {
+    type: sum
+    precision: 2
+    sql: ${count_contractor_fx_invoices_paid_at} ;;
+  }
+
+  measure: fx_invoices_paid_at_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${sum_contractor_fx_invoices_paid_at_usd} ;;
+  }
+
+  measure: deel_invoices_paid_at {
+    type: sum
+    precision: 2
+    sql: ${count_deel_invoices_paid_at} ;;
+  }
+
+  measure: deel_invoices_paid_at_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${sum_deel_invoices_paid_at_usd} ;;
+  }
+
+  measure: deel_fx_invoices_paid_at {
+    type: sum
+    precision: 2
+    sql: ${count_deel_fx_invoices_paid_at} ;;
+  }
+
+  measure: deel_fx_invoices_paid_at_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${sum_deel_fx_invoices_paid_at_usd} ;;
+  }
+
+  measure: mass_pay_invoices_paid_at {
+    type: sum
+    precision: 2
+    sql: ${count_mass_pay_invoices_paid_at} ;;
+  }
+
+  measure: mass_pay_invoices_paid_at_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${sum_mass_pay_invoices_paid_at_usd} ;;
+  }
+
+  measure: mass_pay_fx_invoices_paid_at {
+    type: sum
+    precision: 2
+    sql: ${count_mass_pay_fx_invoices_paid_at} ;;
+  }
+
+  measure: mass_pay_fx_invoices_paid_at_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${sum_mass_pay_fx_invoices_paid_at_usd} ;;
   }
 
 }

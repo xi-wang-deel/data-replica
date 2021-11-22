@@ -122,4 +122,10 @@ view: dim_organization {
     type: count
     drill_fields: [id, legal_company_name, company_name, account_owner, csm]
   }
+
+  measure: count_distinct {
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [id, legal_company_name, company_name, account_owner, csm]
+  }
 }

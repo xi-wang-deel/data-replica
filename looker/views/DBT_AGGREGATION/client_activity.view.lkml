@@ -231,7 +231,7 @@ view: client_activity {
     type: sum
     precision: 2
     value_format: "0.00"
-    sql: ${count_total_contracts_active} ;;
+    sql: ${count_total_invoices_paid_at} ;;
     drill_fields: [day_date, client_id, client.name,organization.company_name]
   }
 
