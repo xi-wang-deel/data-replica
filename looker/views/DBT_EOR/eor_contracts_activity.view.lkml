@@ -35,7 +35,10 @@ view: eor_contracts_activity {
 
   dimension: eor_name {
     type: string
-    sql: ${TABLE}."EOR_NAME" ;;
+    sql: case
+          when ${TABLE}."EOR_NAME" = 'Credit Control' then 'People 2.0'
+          else ${TABLE}."EOR_NAME"
+         end ;;
   }
 
   dimension: eor_type {
