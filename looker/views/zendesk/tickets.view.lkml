@@ -609,7 +609,25 @@ view: tickets{
   }
 
   set: response_detail {
-    fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, avg_minutes_to_first_response, avg_minutes_to_solve]
+    fields: [
+      ticket_link,
+      created_date,
+      status,
+      via_channel,
+      requester.name,
+      subject,
+      assignee.name,
+      groups.name,
+      avg_minutes_to_first_response,
+      avg_minutes_to_solve,
+      tickets_history_fact.first_response,
+      tickets_history_fact.last_updated_status,
+      tickets_history_fact.last_updated_by_assignee,
+      tickets_history_fact.last_updated_by_requester,
+      tickets_history_fact.solved,
+      tickets_history_fact.updated,
+      tickets_history_fact.initially_assigned
+    ]
   }
 
   # Customize: Configure your ticket priority settings
