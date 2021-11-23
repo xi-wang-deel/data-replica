@@ -6,7 +6,11 @@
 )}}
 
 select
+    -- LEADS SECTION
     l.lead_id,
+    l.lead_created_date,
+    l.lead_owner as lead_owner_id,
+    l.lead_sdr as lead_sdr_owner,
     l.lead_email,
     l.lead_name,
     l.industry as lead_industry,
@@ -15,31 +19,24 @@ select
     l.no_of_contractors,
     l.status,
     l.unqualified_reason,
+    l.no_show_date,
+    l.is_converted,
+    l.converted_date,
+    1 as demo_form_submitted,
+    iff(l.is_converted = true or l.first_demo_date is not null, 1, 0) as demo_booked,
+    iff(l.is_converted = true or (l.first_demo_date is not null
+            and l.no_show_date is null
+            and l.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
+    iff(l.is_converted = true, 1, 0) as demo_converted,
+    iff(l.opp_stage_name = 'Closed Won', 1, 0) as demo_closed,
 
+    -- SHARED SECTION
     l.lead_source as lead_source,
     o.lead_source as opp_lead_source,
     least(ifnull(l.first_demo_date,'2999-01-01'),ifnull(o.first_demo_date,'2999-01-01')) as first_demo_date,
     coalesce(l.partner_ref_code,o.partner_ref_code) as partner_ref_code,
 
-    l.lead_created_date,
-    l.no_show_date,
-    l.is_converted,
-    l.converted_date,
-    1 as demo_form_submitted,
-    case
-        when l.first_demo_date IS NOT NULL then 1
-        else 0
-    end as demo_booked,
-    case
-        when l.first_demo_date IS NOT NULL
-            AND l.no_show_date IS NULL
-            AND l.first_demo_date::timestamp <= current_timestamp
-        then 1
-        else 0
-    end as demo_completed,
-    iff(l.is_converted = true, 1, 0) as demo_converted,
-    iff(l.opp_stage_name = 'Closed Won', 1, 0) as demo_closed,
-
+    -- OPPORTUNITIES SECTION
     o.opportunity_id,
     o.created_date as opportunity_created_date,
     o.owner_id as opportunity_owner_id,
@@ -47,6 +44,7 @@ select
     o.opportunity_name,
     o.stage_name,
     o.probability,
+    o.is_sales_qualified,
     o.is_closed,
     o.close_date,
     o.is_won,
@@ -67,6 +65,7 @@ select
     o.onboarding_completed_date,
     o.client_first_payment_date,
 
+    -- ACCOUNTS SECTION
     a.account_id,
     a.deel_organization_id,
     a.account_name,

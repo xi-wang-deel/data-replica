@@ -57,10 +57,7 @@ select
     sf.converted_date,
     sf.opportunity_id,
     sf.stage_name,
-    case
-        when WORK_EMAIL is not null then 1
-        else 0
-    end as is_heap_joined,
+    iff(work_email is not null, 1, 0) as is_heap_joined,
     country_first_touch,
     country_last_touch,
     --TIME_OF_SUBMISSION,
@@ -105,17 +102,10 @@ select
         else keyword_last_touch
     end as keyword_last_touch,
     1 as demo_form_submitted,
-    case
-        when sf.first_demo_date IS NOT NULL then 1
-        else 0
-    end as demo_booked,
-    case
-        when sf.first_demo_date IS NOT NULL
-            AND sf.no_show_date IS NULL
-            AND sf.first_demo_date::timestamp <= current_timestamp
-        then 1
-        else 0
-    end as demo_completed,
+    iff(sf.is_converted = true or sf.first_demo_date is not null, 1, 0) as demo_booked,
+    iff(sf.is_converted = true or (sf.first_demo_date is not null
+            and sf.no_show_date is null
+            and sf.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
     iff(sf.is_converted = true, 1, 0) as demo_converted,
     iff(sf.stage_name = 'Closed Won', 1, 0) as demo_closed
 from

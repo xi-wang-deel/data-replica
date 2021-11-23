@@ -16,6 +16,7 @@ select
     o.partner_lead_source_c as partner_ref_code,
     o.first_demo_date_c as first_demo_date,
     o.probability as probability, -- TO DISCUSS
+    o.sales_qualified_opportunity_c as is_sales_qualified,
     o.is_closed as is_closed,
     o.close_date as close_date,
     o.is_won as is_won,
