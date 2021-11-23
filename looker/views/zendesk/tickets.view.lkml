@@ -538,6 +538,50 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: minutes_to_first_response_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "Time to FTR [minutes]"
+    sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: minutes_to_first_response_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "Time to FTR [minutes]"
+    sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: minutes_to_first_response_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "Time to FTR [minutes]"
+    sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: minutes_to_first_response_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "Time to FTR [minutes]"
+    sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: minutes_to_first_response_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "Time to FTR [minutes]"
+    sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
 
 
 
