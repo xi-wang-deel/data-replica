@@ -253,12 +253,7 @@ view: product_roadmap_labels {
 
   measure: number_of_closed_issues {
     type: count_distinct
-    sql:  ${issue_id};;
-
-    filters: {
-      field: status_category
-      value: "Done"
-    }
+    sql:  CASE WHEN ${status_name} = 'Closed' AND ${issue_type} NOT IN ('Epic') THEN ${issue_id} END;;
     drill_fields: [issue_detail*]
   }
 
@@ -267,11 +262,9 @@ view: product_roadmap_labels {
     sql: ${desired_epic} ;;
   }
 
-
-
   measure: distinct_issues {
     type: count_distinct
-    sql: ${issue_id} ;;
+    sql: CASE WHEN ${issue_type} NOT IN ('Epic') THEN ${issue_id} END;;
     drill_fields: [issue_detail*]
   }
 }
