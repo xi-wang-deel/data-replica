@@ -27,3 +27,16 @@ def slack_alert(context):
     )
 
     return failed_alert.execute(context=context)
+
+
+def slack_notification(message, context):
+
+    slack_notification = SlackWebhookOperator(
+        task_id='slack_notification',
+        dag=context.get('dag'),
+        http_conn_id='slack_conn',
+        webhook_token=BaseHook.get_connection('slack_conn').password,
+        message=message,
+        username='Airflow',
+    )
+    return slack_notification.execute(context=context)
