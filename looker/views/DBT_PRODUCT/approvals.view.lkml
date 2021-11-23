@@ -200,6 +200,20 @@ view: approvals {
     drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
   }
 
+  measure: days_pending_to_approved {
+    type: average
+    value_format: "0.0"
+    sql:  ${daydiff_pending_to_approved} ;;
+    drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
+  }
+
+  measure: days_pending_to_declined {
+    type: average
+    value_format: "0.0"
+    sql:  ${daydiff_pending_to_declined} ;;
+    drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
+  }
+
   measure: count {
     type: count
     drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
