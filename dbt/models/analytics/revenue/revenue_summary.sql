@@ -30,7 +30,7 @@ with rev_development as (
         join {{ref('dim_revenue_stream')}} rs
             on rs.revenue_stream_id = fr.revenue_stream_id
     where
-        to_char(revenue_date, 'YYYY-MM') >= '2021-08'
+        to_char(revenue_date, 'YYYY-MM') >= '2021-01'
     group by 1,2,3
     order by 1
 ), eor_contracts_input as (
