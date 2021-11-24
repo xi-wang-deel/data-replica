@@ -1,14 +1,14 @@
-{{ config(
+{{config(
     schema = "marketing",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = "table",
     tags = ["attribution_model"]
-) }}
+)}}
 
-with leads_data as(
+with leads_data as (
     select *
     --from DEV_ANALYTICS.DBT_MARKETING.FACT_INBOUND_LEADS_ATTRIBUTION
-    from {{ref('fact_inbound_leads_attribution')}}
+    from {{ ref('fact_inbound_leads_attribution') }}
 ),
 
 unioned as (
@@ -39,7 +39,7 @@ unioned as (
     group by 1, 2, 3, 4, 5, 6, 7
     union all
     select
-        date_trunc('day', first_demo_date) as date,
+        date_trunc('day', coalesce(first_demo_date,lead_created_date)) as date,
         lead_country_code,
         no_of_contractors,
         channel,
@@ -63,8 +63,8 @@ unioned as (
      from leads_data
     where demo_converted > 0
     group by 1, 2, 3, 4, 5, 6
-    order by 1 desc, 7 desc
 )
+
  -- pivoted
  select
     unioned.date,
@@ -73,10 +73,10 @@ unioned as (
     unioned.channel,
     unioned.campaign,
     unioned.ad,
-    COALESCE(SUM(case when category = 'demo_forms_submitted' then occurences end),0) as demo_forms_submitted,
-    COALESCE(SUM(case when category = 'demos_booked' then occurences end),0) as demos_booked,
-    COALESCE(SUM(case when category = 'demos_completed' then occurences end),0) as demos_completed,
-    COALESCE(SUM(case when category = 'demos_converted' then occurences end),0) as demos_converted
+    coalesce(sum(case when unioned.category = 'demo_forms_submitted' then unioned.occurences end),0) as demo_forms_submitted,
+    coalesce(sum(case when unioned.category = 'demos_booked' then unioned.occurences end),0) as demos_booked,
+    coalesce(sum(case when unioned.category = 'demos_completed' then unioned.occurences end),0) as demos_completed,
+    coalesce(sum(case when unioned.category = 'demos_converted' then unioned.occurences end),0) as demos_converted
 from unioned
 group by 1,2,3,4,5,6
 order by 1 desc
