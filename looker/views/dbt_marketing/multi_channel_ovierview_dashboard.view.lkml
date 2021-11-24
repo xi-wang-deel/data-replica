@@ -43,6 +43,29 @@ view: multi_channel_ovierview_dashboard {
     sql: ${TABLE}."CHANNEL" ;;
   }
 
+  dimension: channel_bod {
+    type: string
+    sql: case
+          when ${channel} = 'google_paid_ads' then 'Google'
+          when ${channel} = 'facebook_paid_ads' then 'Facebook'
+          when ${channel} = 'linkedin_paid_ads' then 'LinkedIn'
+          when ${channel} = 'partnerships' then 'Partnerships'
+          when (${channel} = 'organic_core' or ${channel} = 'organic_content')  then 'SEO'
+          when (${channel} = 'organic_social' or ${channel} = 'organic_twitter')  then 'Social'
+          else 'Longtail'
+        end
+          ;;
+  }
+
+  dimension: channel_bod_seo {
+    type: string
+    sql: case
+          when (${channel} = 'organic_core' or ${channel} = 'organic_content')  then 'SEO'
+          else 'The Rest'
+        end
+          ;;
+  }
+
   dimension_group: period {
     type: time
     timeframes: [
