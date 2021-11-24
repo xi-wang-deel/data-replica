@@ -49,7 +49,7 @@ def main():
 
     explore_names = get_objs_from_files(explore_paths, 'explore')
     view_names = get_objs_from_files(views_paths, 'view')
-    model_explores = get_model_explores(view_names, dbt_models, model_names)
+    model_explores = get_model_explores(view_names, dbt_models)
 
     if dbt_models and (not model_explores or 
         (model_explores and not [v for v in model_explores if v[0] == 'dbt'])
@@ -281,11 +281,7 @@ def get_objs_from_files(file_names: list, obj_type: str) -> list:
     return obj_names
 
 
-def get_model_explores(
-    views: list,
-    dbt_models: list,
-    exclude_models: list=None
-) -> list:
+def get_model_explores(views: list, dbt_models: list) -> list:
     """Get a list of model/explore to test"""
     model_exp = list()
     if not views and not dbt_models:
@@ -293,8 +289,6 @@ def get_model_explores(
 
     models = [model.name for model in sdk.all_lookml_models()]
     for model in models:
-        if exclude_models and model in exclude_models:
-            continue
 
         model_explores = sdk.lookml_model(model).explores
 

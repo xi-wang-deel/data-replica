@@ -170,6 +170,7 @@ def clone_db_for_pull_request() -> str:
     grant ownership on all tables in database {prefix}{db} to role cloner revoke current grants;
     grant ownership on all views in database {prefix}{db} to role cloner revoke current grants;
     grant ownership on all schemas in database {prefix}{db} to role cloner revoke current grants;
+    grant ownership on all functions in database {prefix}{db} to role cloner revoke current grants;
     """
 
     for db in PROD_DBS:

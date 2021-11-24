@@ -67,11 +67,14 @@ view: deel_premium {
 
   dimension: question_three_answer {
     type: string
-    sql: case when ${TABLE}."QUESTION_THREE_ANSWER" = 'Yes' then 1 else 0 end ;;
+    sql:${TABLE}."QUESTION_THREE_ANSWER" ;;
   }
+
   dimension: question_3 {
     type: string
-    sql: ${TABLE}."QUESTION_THREE_ANSWER" ;;
+    sql: case when ${TABLE}."QUESTION_THREE_ANSWER" = 'Yes' then '1'
+              when ${TABLE}."QUESTION_THREE_ANSWER" = 'No' then '2'
+              when ${TABLE}."QUESTION_THREE_ANSWER" is null then '3' end;;
   }
 
   dimension: question_four_answer {
