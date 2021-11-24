@@ -199,6 +199,18 @@ view: multi_channel_ovierview_dashboard {
     sql: ${SQOs}/NULLIF(${leads},0) ;;
   }
 
+  measure: Ratio_SQO_to_closed_won {
+    type:  number
+    value_format_name: percent_2
+    sql: ${closed_won}/NULLIF(${SQOs},0) ;;
+  }
+
+  measure: Ratio_Leads_to_closed_won {
+    type:  number
+    value_format_name: percent_2
+    sql: ${closed_won}/NULLIF(${leads},0) ;;
+  }
+
   measure: Ratio_Uniques_to_Leads {
     type:  number
     value_format_name: percent_2
