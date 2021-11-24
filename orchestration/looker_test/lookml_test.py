@@ -225,6 +225,10 @@ def new_looker_files(files: list) -> tuple:
 
     models, views, explores = [],[],[]
     for file in files:
+
+        if file['status'] == 'removed':
+            continue
+
         file_parts = file['filename'].split('/')
 
         if file_parts[0] == 'looker' and file_parts[-1][-5:] == '.lkml':
