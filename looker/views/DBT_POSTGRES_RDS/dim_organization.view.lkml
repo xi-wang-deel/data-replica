@@ -118,6 +118,11 @@ view: dim_organization {
     sql: ${TABLE}."MARKETING_AD" ;;
   }
 
+  dimension: partner_ref_code {
+    type: string
+    sql: ${TABLE}."PARTNER_REF_CODE" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [id, legal_company_name, company_name, account_owner, csm]
