@@ -34,7 +34,7 @@ acc_date_series as (
 
 acc_int as (
     select
-        date_trunc('month',date) as date,
+        date_trunc('week',date) as date,
         organization_id,
         organization_name,
         type as integration_type,
@@ -71,7 +71,7 @@ hr_date_series as (
 
 hr_int as (
     select
-        date_trunc('month',date) as date,
+        date_trunc('week',date) as date,
         organization_id,
         organization_name,
         type as integration_type,
