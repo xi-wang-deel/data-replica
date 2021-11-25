@@ -45,6 +45,13 @@ explore: fact_invoice_components {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
   }
 
+  join: client {
+    from:  dim_client
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_real.client_profile_id} = ${client.id} ;;
+  }
+
 
 }
 
