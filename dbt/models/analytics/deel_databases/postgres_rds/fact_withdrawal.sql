@@ -1,3 +1,4 @@
+--
 {{config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -6,25 +7,30 @@
 )}}
 
 select
-    withdrawal_id,
-    automation_rule_id,
-    transaction_id,
-    external_transaction_id,
-    status,
-    reference,
-    payment_method,
-    payload,
-    rates,
-    withdrawal_method,
-    settlement_amount,
-    paid_at,
-    revenue,
-    used_psp,
-    settlement_currency,
-    purpose,
-    approval_required_reason,
-    client_method,
-    created_at,
-    updated_at
-from 
-    {{ active_snapshot('withdrawal_snapshot') }}
+    w.withdrawal_id,
+    w.automation_rule_id,
+    w.transaction_id,
+    w.external_transaction_id,
+    w.status,
+    w.reference,
+    w.payment_method,
+    w.payload,
+    w.rates,
+    w.withdrawal_method,
+    w.settlement_amount,
+    w.paid_at,
+    w.revenue,
+    w.used_psp,
+    w.settlement_currency,
+    w.purpose,
+    w.approval_required_reason,
+    w.client_method,
+    w.created_at,
+    w.updated_at,
+    t.currency as transaction_currency,
+    (t.amount * -1) as transaction_amount,
+    round(abs(t.amount / (coalesce(w.rates['rates'][t.currency],1)::numeric(38,8))),2) as withdrawal_amount_usd
+from {{ active_snapshot('withdrawal_snapshot') }} as w
+left join {{ active_snapshot('transactions_snapshot') }} as t
+    on t.transaction_id = w.transaction_id
+
