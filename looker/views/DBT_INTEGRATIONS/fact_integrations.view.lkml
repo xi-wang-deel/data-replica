@@ -7,6 +7,7 @@ view: integrations {
     dimension_group: day{
       type: time
       timeframes: [
+        week,
         month,
         quarter,
         year
