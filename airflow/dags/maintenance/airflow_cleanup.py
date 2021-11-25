@@ -35,8 +35,8 @@ except ImportError:
     now = datetime.utcnow
 
 
-DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS = int(
-    Variable.get("airflow_db_cleanup__max_db_entry_age_in_days", 30)
+DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS = float(
+    Variable.get("airflow_db_cleanup__max_db_entry_age_in_days", 14)
 )
 # Prints the database entries which will be getting deleted; set to False to avoid printing large lists and slowdown process
 PRINT_DELETES = True

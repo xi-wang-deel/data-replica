@@ -49,7 +49,7 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
 def aws_secret(secret_id: str) -> str:
     """Returns a secrent string from AWS"""
     if Variable.get('is_prod') != 'true':
-        return Variable.get(secret_id)
+        return Variable.get(secret_id, default_var='missing')
 
     secret_name = 'data/prod/doppler'
     hook = AwsBaseHook(client_type='secretsmanager')
