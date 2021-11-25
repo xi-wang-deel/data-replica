@@ -129,6 +129,11 @@ view: fact_withdrawal {
     sql: ${TABLE}."WITHDRAWAL_METHOD" ;;
   }
 
+  dimension: withdrawal_amount_usd {
+    type: number
+    sql: ${TABLE}."WITHDRAWAL_AMOUNT_USD" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [withdrawal_id, withdrawal_method]
@@ -160,4 +165,13 @@ view: fact_withdrawal {
         end;;
     drill_fields: [withdrawal_id, withdrawal_method]
   }
+
+  measure: sum_withdrawal_amount_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${withdrawal_amount_usd};;
+    drill_fields: [withdrawal_id, withdrawal_method,withdrawal_amount_usd]
+  }
+
 }
