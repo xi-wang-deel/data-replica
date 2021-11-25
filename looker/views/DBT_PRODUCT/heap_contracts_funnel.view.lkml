@@ -19,7 +19,7 @@ view: heap_contracts_funnel {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."DATE_X" ;;
+    sql: ${TABLE}."SESSION_DATE" ;;
   }
 
   dimension: users_agreed {
