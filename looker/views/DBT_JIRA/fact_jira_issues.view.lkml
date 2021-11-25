@@ -7,6 +7,7 @@ view: fact_jira_issues {
       type: time
       timeframes: [
         raw,
+        time,
         date,
         week,
         month,
@@ -22,6 +23,7 @@ view: fact_jira_issues {
     type: time
     timeframes: [
       raw,
+      time,
       date,
       week,
       month,
@@ -37,6 +39,7 @@ view: fact_jira_issues {
     type: time
     timeframes: [
       raw,
+      time,
       date,
       week,
       month,
@@ -258,6 +261,29 @@ view: fact_jira_issues {
     description: "# of days since ticket was created"
   }
 
+#######################
+#  CUSTOM DIMENSIONS  #
+#######################
+
+  dimension_group: time_since_created {
+    type: duration
+    intervals: [minute,hour,day]
+    sql_start: ${created_day_raw} ;;
+    sql_end: CURRENT_TIMESTAMP::TIMESTAMP;;
+    description: "Time since ticket was created"
+  }
+
+  dimension_group: time_since_assigned {
+    type: duration
+    intervals: [minute,hour,day]
+    sql_start: ${created_day_raw} ;;
+    sql_end: CURRENT_TIMESTAMP::TIMESTAMP;;
+    description: "Time since ticket was created"
+  }
+
+#######################
+#      MEASURES       #
+#######################
 
   measure: bug_percentage {
     type: number
