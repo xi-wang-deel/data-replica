@@ -110,11 +110,21 @@ view: fact_jira_issues {
     description: "Parent Team Category Name"
   }
 
-    dimension: status_name {
-      type: string
-      sql: ${TABLE}."STATUS_NAME" ;;
-      description: "Open, Escalated, Backlog, To Do, In Progress, Others."
-    }
+  dimension: status_name {
+    type: string
+    sql: ${TABLE}."STATUS_NAME" ;;
+    description: "Open, Escalated, Backlog, To Do, In Progress, Others."
+    html: {% if value == 'Closed' or value == 'Done' or value == 'Resolved'%}
+      <div style="color: black; background-color: #bbff66; font-size:100%; text-align:center">{{ rendered_value }}</div>
+      {% elsif value == 'Open' or value =='In Progress' %}
+      <div style="color: black; background-color: #ffe77c; font-size:100%; text-align:center">{{ rendered_value }}</div>
+      {% elsif value == 'Pending' %}
+      <div style="color: black; background-color: #ffa29c; font-size:100%; text-align:center">{{ rendered_value }}</div>
+      {% else %}
+      <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+      {% endif %}
+      ;;
+  }
 
     dimension: issue_type {
       type: string
