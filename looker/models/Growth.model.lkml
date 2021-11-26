@@ -1,5 +1,6 @@
 connection: "snowflake_analytics"
 
+include: "../views/dbt_partnerships/*.view.lkml"
 include: "../views/dbt_marketing/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/DBT/*.view.lkml"                # include all views in the views/ folder in this project
 
@@ -12,6 +13,12 @@ explore: inbound_leads {
     from:  dim_country
     relationship: many_to_one
     sql_on: ${inbound_leads.country} = ${dim_client_country.alpha_2} ;;
+  }
+  join: partner_pricebook {
+    from: partner_pricebook
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${inbound_leads.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
   }
 }
 

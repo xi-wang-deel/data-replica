@@ -1,23 +1,31 @@
 connection: "snowflake_analytics"
 
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_partnerships/*.view.lkml"
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/DBT_REVENUE/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/DBT/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/DBT_EOR/*.view.lkml"                # include all views in the views/ folder in this project
 
 explore: revenues {
-   join: revenue_stream {
+  join: revenue_stream {
     from: dim_revenue_stream
-     type: full_outer
-     relationship: many_to_one
-     sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
-   }
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+  }
 
   join: organization {
     from: dim_organization
     relationship: many_to_one
     sql_on: ${organization.id} = ${revenues.organization_id} ;;
+  }
+
+  join: partner_pricebook {
+    from: partner_pricebook
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
   }
 
   join: org_country {
