@@ -30,10 +30,8 @@ select distinct
     split_part(split_part(con.email, '@', 2), '.', 1) as domain,
     con.name,
     con.country,
-    case
-        when con.company_data['phone']['number'] is not null then concat(con.company_data['phone']['code']::varchar, con.company_data['phone']['number']::varchar)
-        else con.company_data['phone']::varchar
-    end as phone_number,
+    con.company_data['phone']['code']::varchar as phone_code,
+    coalesce(con.company_data['phone']['number']::varchar, con.company_data['phone']::varchar) as phone_number,
     con.company_data['personal']['firstName']::varchar as first_name,
     con.company_data['personal']['lastName']::varchar as last_name,
     con.company_data['personal']['birthDate']::varchar as birth_date,

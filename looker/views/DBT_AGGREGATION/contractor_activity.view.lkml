@@ -171,7 +171,7 @@ view: contractor_activity {
 
   dimension: sum_total_advance_outstanding_usd {
     type: number
-    sql: ${TABLE}."SUM_TOTAL_ADVANCE_OUSTANDING_USD" ;;
+    sql: ${TABLE}."SUM_TOTAL_ADVANCE_OUTSTANDING_USD" ;;
     hidden: yes
   }
 

@@ -9,9 +9,9 @@ view: dim_cards {
     sql: ${TABLE}."CARD_ID" ;;
   }
 
-  dimension: external_id {
+  dimension: external_card_id {
     type: string
-    sql: ${TABLE}."EXTERNAL_ID" ;;
+    sql: ${TABLE}."EXTERNAL_CARD_ID" ;;
   }
 
   dimension: is_active {

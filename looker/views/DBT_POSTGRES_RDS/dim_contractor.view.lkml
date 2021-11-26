@@ -141,6 +141,11 @@ view: dim_contractor {
     sql: CAST(${TABLE}."GOT_DEEL_CARD_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: phone_code {
+    type: string
+    sql: ${TABLE}."PHONE_CODE" ;;
+  }
+
   dimension: phone_number {
     type: string
     sql: ${TABLE}."PHONE_NUMBER" ;;
@@ -162,6 +167,19 @@ view: dim_contractor {
     sql: ${TABLE}."PREFERRED_WITHDRAWAL_METHOD" ;;
     description: "Default withdrawal method selected by contractor in the platform"
   }
+
+  ######################
+  # CUSTOM DIMENSIONS
+  ######################
+
+  dimension: phone_number_with_code {
+    type: string
+    sql: concat(${phone_code}, ${phone_number}) ;;
+  }
+
+  ######################
+  # MEASURES
+  ######################
 
   measure: count {
     type: count

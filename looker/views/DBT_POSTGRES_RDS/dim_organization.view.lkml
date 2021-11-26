@@ -31,6 +31,11 @@ view: dim_organization {
     sql: ${TABLE}."LEGAL_COMPANY_NAME" ;;
   }
 
+  dimension: legal_company_name_clean {
+    type: string
+    sql: ${TABLE}."LEGAL_COMPANY_NAME_CLEAN" ;;
+  }
+
   dimension: is_fake_org {
     type: yesno
     sql: ${TABLE}."IS_FAKE_ORG" ;;

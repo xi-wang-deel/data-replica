@@ -154,6 +154,7 @@ select distinct
     ssa.account_id,
     po.name,
     po.extracted_legal_company_name as legal_company_name,
+    replace(replace(coalesce(po.extracted_legal_company_name, po.name), ',', ''), '.', '') as legal_company_name_clean,
     po.extracted_domain as domain,
     po.type,
     ssa.account_name,

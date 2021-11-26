@@ -8,9 +8,9 @@ view: fact_cards_balances {
     description: "Balance amount."
   }
 
-  dimension: cards_balances_id {
+  dimension: card_balance_id {
     type: number
-    sql: ${TABLE}."CARDS_BALANCES_ID" ;;
+    sql: ${TABLE}."CARD_BALANCE_ID" ;;
     primary_key: yes
   }
 
