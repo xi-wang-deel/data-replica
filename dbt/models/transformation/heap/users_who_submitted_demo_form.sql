@@ -59,8 +59,15 @@ from (
                 select
                     user_id,
                     time as time_of_submission,
-                    COALESCE(WORK_EMAIL,WORK_MAIL,WORK_MAIL_2,WORK_MAIL_3,WORK_EMAILX) as work_email
-                from {{source('heap','website_submit_book_a_demo_getv2')}}) unions
+                    work_email
+                from {{source('heap','demo_form_submission_main')}}
+                union all
+                select
+                    user_id,
+                    time as time_of_submission,
+                    work_email
+                from {{source('heap','demo_form_submission_partners')}}
+                ) unions
         where work_email is not null) dedups
     where submission_per_user = 1) dedups_2)
 where submission_per_user = 1
