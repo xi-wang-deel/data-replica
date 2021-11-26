@@ -117,23 +117,13 @@ view: fact_jira_issues {
     type: string
     sql: ${TABLE}."STATUS_NAME" ;;
     description: "Open, Escalated, Backlog, To Do, In Progress, Others."
-    html: {% if value == 'Closed' or value == 'Done' or value == 'Resolved'%}
-      <div style="color: black; background-color: #bbff66; font-size:100%; text-align:center">{{ rendered_value }}</div>
-      {% elsif value == 'Open' or value =='In Progress' %}
-      <div style="color: black; background-color: #ffe77c; font-size:100%; text-align:center">{{ rendered_value }}</div>
-      {% elsif value == 'Pending' %}
-      <div style="color: black; background-color: #ffa29c; font-size:100%; text-align:center">{{ rendered_value }}</div>
-      {% else %}
-      <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
-      {% endif %}
-      ;;
   }
 
-    dimension: issue_type {
-      type: string
-      sql: ${TABLE}."ISSUE_TYPE" ;;
-      description: "Task, Epic, Story, Bug, Others."
-    }
+  dimension: issue_type {
+    type: string
+    sql: ${TABLE}."ISSUE_TYPE" ;;
+    description: "Task, Epic, Story, Bug, Others."
+  }
 
   dimension: resolution_comment {
     type: string
@@ -279,6 +269,31 @@ view: fact_jira_issues {
     sql_start: ${created_day_raw} ;;
     sql_end: CURRENT_TIMESTAMP::TIMESTAMP;;
     description: "Time since ticket was created"
+  }
+
+  dimension: status_category_modified {
+    type: string
+    sql: case
+            when ${status_name} = 'Ops Queue' then 'B) In Progress'
+            when ${status_name} = 'Pre-Onboarding' then 'B) In Progress'
+            when ${status_name} = 'Service OPs reviewing' then 'B) In Progress'
+            when ${status_name} = 'Updating Fields' then 'B) In Progress'
+            when ${status_category} = 'To Do' then 'A) To Do'
+            when ${status_category} = 'In Progress' then 'B) In Progress'
+            when ${status_category} = 'Done' then 'C) Done'
+            else ${status_category}
+        end;;
+    description: "Status category field modified in order to be used in Looker dashboards. A) To Do, B) In Progress, C) Done"
+    html: {% if value == 'A) To Do' %}
+    <div style="color: black; background-color: #fcdfdf; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% elsif value == 'B) In Progress' %}
+    <div style="color: black; background-color: #fbeec1; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% elsif value == 'C) Done' %}
+    <div style="color: black; background-color: #deecba; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% else %}
+    <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% endif %}
+    ;;
   }
 
 #######################
