@@ -10,6 +10,36 @@ view: dim_organization {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension_group: first_revenue_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_REVENUE_DATE" ;;
+  }
+
+  dimension_group: first_not_zero_revenue_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_NOT_ZERO_REVENUE_DATE" ;;
+  }
+
   dimension: account_id {
     type: number
     hidden:  yes

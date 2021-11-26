@@ -132,12 +132,25 @@ fake_org_definition as ( -- fake: revenue generated only in one month, lower tha
     having
         sum(re.revenue_in_usd) < 10
         and count(distinct to_char(re.revenue_date, 'YYYY-MM')) = 1
+),
+
+first_revenue_date as (
+    select
+        re.organization_id,
+        min(re.revenue_date) as first_revenue_date,
+        min(case
+                when re.revenue_in_usd > 0 then re.revenue_date
+            end) as first_not_zero_revenue_date
+    from {{ ref('fact_revenues') }} re
+    group by 1
 )
 --------
 
 select distinct
     po.organization_id,
     coalesce(fdfo.first_org_date, po.created_at) as created_date,
+    frd.first_revenue_date,
+    frd.first_not_zero_revenue_date,
     iff(fod.organization_id is not null, true, false) as is_fake_org,
     ssa.account_id,
     po.name,
@@ -180,3 +193,5 @@ from {{ active_snapshot('organizations_snapshot') }} po
         on po.organization_id = ocfle.organization_id
     left join fake_org_definition fod
         on fod.organization_id = po.organization_id
+    left join first_revenue_date frd
+        on frd.organization_id = po.organization_id
