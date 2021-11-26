@@ -118,6 +118,24 @@ view: fact_advances {
     description: "Buckets based on advance amount from 0-50, 51-500, 501-1000, 1001-2000, 2001-5000, 5000+"
   }
 
+  ######################
+  # CUSTOM DIMENSIONS
+  ######################
+
+  dimension: grouped_status {
+    type: string
+    sql: case
+          when ${status} = 'declined' then 'declined'
+          when ${status} = 'paid' then 'settled'
+          when ${status} = 'new' then 'new'
+          else 'approved'
+        end;;
+  }
+
+  ######################
+  #  MEASURES
+  ######################
+
   measure: total_advance_amount_requested {
     type: sum
     sql: ${advance_amount} ;;
