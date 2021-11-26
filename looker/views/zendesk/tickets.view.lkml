@@ -323,6 +323,21 @@ view: tickets{
     sql: ${TABLE}.via_source_rel ;;
   }
 
+  #### CUSTOM DIMENSIONS ####
+
+  dimension: status_description_ordered {
+    type: string
+    sql: case
+            when ${status} = 'new' then '1) New - (no action has been taken)'
+            when ${status} = 'open' then '2) Open - (assigned and in progress)'
+            when ${status} = 'pending' then '3) Pending - (waiting for customer)'
+            when ${status} = 'hold' then '4) On-hold - (waiting for deel/partner)'
+            when ${status} = 'solved' then '5) Solved - (done)'
+            when ${status} = 'closed' then '6) Closed - (closed after being solved)'
+          end;;
+    description: "Descriptive information about statuses with proper order."
+  }
+
   #### TIME TO X fields ####
 
   dimension: days_to_solve {

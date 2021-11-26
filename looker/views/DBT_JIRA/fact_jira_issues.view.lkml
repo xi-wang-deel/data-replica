@@ -285,11 +285,11 @@ view: fact_jira_issues {
         end;;
     description: "Status category field modified in order to be used in Looker dashboards. A) To Do, B) In Progress, C) Done"
     html: {% if value == 'A) To Do' %}
-    <div style="color: black; background-color: #fcdfdf; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    <div style="color: #cc0000; font-size:100%; text-align:center">{{ rendered_value }}</div>
     {% elsif value == 'B) In Progress' %}
-    <div style="color: black; background-color: #fbeec1; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    <div style="color: #e1ae14; font-size:100%; text-align:center">{{ rendered_value }}</div>
     {% elsif value == 'C) Done' %}
-    <div style="color: black; background-color: #deecba; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    <div style="color: #58933f; font-size:100%; text-align:center">{{ rendered_value }}</div>
     {% else %}
     <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
     {% endif %}
