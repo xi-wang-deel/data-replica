@@ -82,14 +82,14 @@ view: multi_channel_ovierview_dashboard {
 
   measure: ad_spend {
     type: sum
-    precision: 2
-    value_format: "$#.00"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${h_ad_spend} ;;
     drill_fields: []
   }
 
   measure: closed_won {
     type: sum
+    value_format: "#########"
     sql: ${h_attribution_closed_won} ;;
     drill_fields: []
   }
@@ -124,14 +124,14 @@ view: multi_channel_ovierview_dashboard {
 
   measure: ad_spend_MTD {
     type: sum
-    precision: 2
-    value_format: "$#.00"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${h_ad_spend} ;;
     drill_fields: []
   }
 
   measure: closed_won_MTD {
     type: sum
+    value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
@@ -141,6 +141,7 @@ view: multi_channel_ovierview_dashboard {
 
   measure: leads_MTD {
     type: sum
+    value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
@@ -150,6 +151,7 @@ view: multi_channel_ovierview_dashboard {
 
   measure: demos_completed_MTD {
     type: sum
+    value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
@@ -159,6 +161,7 @@ view: multi_channel_ovierview_dashboard {
 
   measure: SQOs_MTD {
     type: sum
+    value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
@@ -168,6 +171,7 @@ view: multi_channel_ovierview_dashboard {
 
   measure: uniques_MTD {
     type: sum
+    value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
