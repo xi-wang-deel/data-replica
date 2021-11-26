@@ -9,30 +9,22 @@ from slack_utils import slack_alert
 DBS = Variable.get('snowflake_dev_dbs')
 
 base_sql="""
-    -- Init
     create or replace database dev_{db} clone {db};
     grant usage on database dev_{db} to developer;
 
-    -- Schemas
     grant ownership on all schemas in database dev_{db} to role developer revoke current grants;
     grant ownership on future schemas in database dev_{db} to role developer revoke current grants;
 
-    -- Tables
     grant ownership on all tables in database dev_{db} to role developer revoke current grants;
     grant ownership on future tables in database dev_{db} to role developer revoke current grants;
 
-    -- Views
     grant ownership on all views in database dev_{db} to role developer revoke current grants;
     grant ownership on future views in database dev_{db} to role developer revoke current grants;
     
-    -- Functions
     grant ownership on all functions in database dev_{db} to role developer revoke current grants;
     grant ownership on future functions in database dev_{db} to role developer revoke current grants;
 
-    -- Privileges
-    grant all privileges on database dev_{db} to role developer;
 
-    -- Looker
     grant usage on database dev_{db} to role reporter;
 
     grant usage on all schemas in database dev_{db} to role reporter;

@@ -1,3 +1,4 @@
+from datetime import time
 import json
 from typing import Optional
 from airflow.models import Variable
@@ -31,6 +32,9 @@ class DbtTaskGenerator(TaskMixin):
     
     :param tag: a dbt tag.
     :type tag: string.
+
+    :param execution_timeout: time for the execution to timeout.
+    :type execution_timeout: time_delta.
     """
 
     parent_ui_color = '#DBE0E6'
@@ -47,9 +51,10 @@ class DbtTaskGenerator(TaskMixin):
         tag: str = '',
         **kwargs
     ):
-        super().__init__(**kwargs)
+        super().__init__()
         self.dag = dag or DagContext.get_current_dag()
         self.tag = tag
+        self.kwargs = kwargs
 
         self.data = get_manifest()
         self.nodes = self._filter_nodes()
@@ -99,6 +104,7 @@ class DbtTaskGenerator(TaskMixin):
             task_group=self.child_group,
             bash_command=f'dbt {dbt_cmd} {obj_name} {DBT_CONFIG}',
             dag=self.dag,
+            execution_timeout=self.kwargs.get('execution_timeout'),
         )
 
 

@@ -1,4 +1,4 @@
-import datetime
+from datetime import datetime, timedelta
 from airflow import DAG
 
 from dbt_utils import DbtTaskGenerator
@@ -8,12 +8,10 @@ from slack_utils import slack_alert
 default_args = {
     'owner':'Tasos',
     'depends_on_past': False,
-    'start_date': datetime.datetime(2021, 10, 12),
-    "email": ["tasos.valtinos@letsdeel.com"],
-    "email_on_failure": False,
+    'start_date': datetime(2021, 10, 12),
     'on_failure_callback': slack_alert,
     'retries': 1,
-    'retry_delay': datetime.timedelta(minutes=5),
+    'retry_delay': timedelta(minutes=1),
 }
 
 dag = DAG(
@@ -25,5 +23,9 @@ dag = DAG(
     catchup=False,
 )
 
-product_tasks = DbtTaskGenerator(dag=dag, tag='heap')
+product_tasks = DbtTaskGenerator(
+    dag=dag,
+    tag='heap',
+    execution_timeout=timedelta(minutes=10),
+)
 product_tasks.map_tasks()

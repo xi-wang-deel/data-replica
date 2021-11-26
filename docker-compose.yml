@@ -61,9 +61,9 @@ x-airflow-common:
     _PIP_ADDITIONAL_REQUIREMENTS: ${_PIP_ADDITIONAL_REQUIREMENTS:-}
     SNOWFLAKE_ANALYTICS_DB: DEV_ANALYTICS
     SNOWFLAKE_TRANSFORMATION_DB: DEV_TRANSFORMATION
+    SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: DEV_OUTBOUND_INTEGRATIONS
   volumes:
     - ./airflow/dags:/opt/airflow/dags
-    # - ./logs:/opt/airflow/logs
     # - ./airflow/plugins:/opt/airflow/plugins
   user: "${AIRFLOW_UID:-50000}:${AIRFLOW_GID:-50000}"
   depends_on:
