@@ -448,6 +448,14 @@ view: fact_contracts {
           END;;
   }
 
+  dimension: payment_cycle_status_is_overdue_or_on_time {
+    type: string
+    sql:  case when ${payment_cycle_status} in ('overdue') then 'Overdue'
+          else 'On_Time'
+    end   ;;
+    description: "Groups to Indicates if payment was made on time or overdue"
+  }
+
   ###############
   # MEASURES
   ###############

@@ -348,6 +348,14 @@ view: fact_invoice_real {
     sql: datediff(day, ${created_date}, CURRENT_DATE()) ;;
   }
 
+  dimension: payment_method_is_manual_or_direct_debit {
+    type: string
+    sql:  case when ${payment_method} in ('stripe_card','transferwise','bank_transfer','mercury_wire') then 'manual'
+          else 'direct_debit'
+    end   ;;
+    description: "Indicates if payment was manual or direct debit"
+  }
+
   ########################
   # MEASURES
   ########################
