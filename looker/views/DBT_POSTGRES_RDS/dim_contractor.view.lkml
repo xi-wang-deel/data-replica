@@ -141,11 +141,6 @@ view: dim_contractor {
     sql: CAST(${TABLE}."GOT_DEEL_CARD_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: phone_code {
-    type: string
-    sql: ${TABLE}."PHONE_CODE" ;;
-  }
-
   dimension: phone_number {
     type: string
     sql: ${TABLE}."PHONE_NUMBER" ;;
@@ -172,9 +167,10 @@ view: dim_contractor {
   # CUSTOM DIMENSIONS
   ######################
 
-  dimension: phone_number_with_code {
+  dimension: phone_number_no_code {
     type: string
-    sql: concat(${phone_code}, ${phone_number}) ;;
+    group_label: "EOR Insurer fields"
+    sql: right(phone_number, 10) ;;
   }
 
   ######################
