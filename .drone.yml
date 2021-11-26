@@ -241,12 +241,16 @@ steps:
     <<: *snowflake-common
     LOOKERSDK_BASE_URL:
       from_secret: LOOKER_BASE_URL
+    LOOKERSDK_VERIFY_SSL:
+      from_secret: LOOKER_VERIFY_SSL
     LOOKERSDK_CLIENT_ID:
       from_secret: DRONE_LOOKER_CLIENT_ID
     LOOKERSDK_CLIENT_SECRET:
       from_secret: DRONE_LOOKER_CLIENT_SECRET
-    LOOKERSDK_VERIFY_SSL:
-      from_secret: LOOKER_VERIFY_SSL
+    LOOKERSDK_CLIENT_ID_2:
+      from_secret: DRONE_LOOKER_CLIENT_ID_2
+    LOOKERSDK_CLIENT_SECRET_2:
+      from_secret: DRONE_LOOKER_CLIENT_SECRET_2
 
 
 ---
@@ -323,6 +327,12 @@ get:
   name: LOOKER_BASE_URL
 ---
 kind: secret
+name: LOOKER_VERIFY_SSL
+get:
+  path: data/prod/doppler
+  name: LOOKER_VERIFY_SSL
+---
+kind: secret
 name: DRONE_LOOKER_CLIENT_ID
 get:
   path: data/prod/doppler
@@ -335,7 +345,13 @@ get:
   name: DRONE_LOOKER_CLIENT_SECRET
 ---
 kind: secret
-name: LOOKER_VERIFY_SSL
+name: DRONE_LOOKER_CLIENT_ID_2
 get:
   path: data/prod/doppler
-  name: LOOKER_VERIFY_SSL
+  name: DRONE_LOOKER_CLIENT_ID_2
+---
+kind: secret
+name: DRONE_LOOKER_CLIENT_SECRET_2
+get:
+  path: data/prod/doppler
+  name: DRONE_LOOKER_CLIENT_SECRET_2

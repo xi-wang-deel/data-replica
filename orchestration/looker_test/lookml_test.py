@@ -181,6 +181,10 @@ def set_drone_user(dbt_models: list) -> int:
             user_name = user.first_name
             user_id = user.id
 
+            if user_name not in LOOKER_USERS:
+                log.warning(f'Picked up invalid user {drone_user}. Try rebasing')
+                continue
+
             user_val = sdk.user_attribute_user_values(
                 user_id, user_attribute_ids=db_att_id)[0]
 
