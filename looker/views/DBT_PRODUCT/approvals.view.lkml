@@ -37,11 +37,6 @@ view: approvals {
     sql: ${TABLE}."COUNT_PAID_ITEMS" ;;
   }
 
-  dimension: count_pending_items {
-    type: number
-    sql: ${TABLE}."COUNT_PENDING_ITEMS" ;;
-  }
-
   dimension: count_processing_items {
     type: number
     sql: ${TABLE}."COUNT_PROCESSING_ITEMS" ;;
@@ -170,9 +165,9 @@ view: approvals {
     sql: ${TABLE}."REVIEWER_PROFILE_ID" ;;
   }
 
-  #####################
-  ## Custom Measures ##
-  #####################
+  ####################
+  # Custom Measures ##
+  ####################
 
   measure: approved_items {
     type: sum
@@ -182,11 +177,6 @@ view: approvals {
   measure: declined_items {
     type: sum
     sql:  ${count_declined_items} ;;
-    drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
-  }
-  measure: pending_items {
-    type: sum
-    sql:  ${count_pending_items} ;;
     drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
   }
   measure: overdue_invoices {
