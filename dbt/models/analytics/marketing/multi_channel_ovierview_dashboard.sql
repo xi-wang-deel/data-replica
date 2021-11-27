@@ -9,9 +9,10 @@ with stg_paid_campaign_day_aggr AS(
     SELECT
         DAY,
         CHANNEL,
-        SUM(AMOUNT_USD) AS ad_spend_usd
-    FROM {{ref('stg_paid_campaign_day_aggr')}}
+        SUM(SPEND) AS ad_spend_usd
+    FROM {{ref('paid_performance')}}
     --FROM DEV_TRANSFORMATION.DBT_ATTRIBUTION.STG_PAID_CAMPAIGN_DAY_AGGR
+    WHERE CAMPAIGN_GROUP in ('acquisition','other')
     GROUP BY 1,2
     ORDER BY 1 DESC
 ),

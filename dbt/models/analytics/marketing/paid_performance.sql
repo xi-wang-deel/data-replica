@@ -44,7 +44,7 @@ final AS(
                 THEN 'retargeting'
             WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%brand%'
                 THEN 'branding'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Full Video_Awareness'
+            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%awareness%'
                 THEN 'branding'
             WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Full Video'
                 THEN 'branding'
