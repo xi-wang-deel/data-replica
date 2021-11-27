@@ -36,6 +36,8 @@ explore: multi_channel_ovierview_dashboard {}
 explore: paid_performance {}
 
 explore: paid_performance_with_countries {}
+
+explore: inbound_leads_forecast_q421 {}
 #   join: orders {
 #     relationship: many_to_one
 #     sql_on: ${orders.id} = ${order_items.order_id} ;;

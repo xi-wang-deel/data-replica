@@ -17,6 +17,15 @@ view: paid_performance {
     sql: ${TABLE}."CAMPAIGN_GROUP" ;;
   }
 
+  dimension: campaign_group_bod {
+    type: string
+    sql: case
+          when ${campaign_group} in ('acquisition','other') then 'acquisition'
+          when ${campaign_group} in ('awareness') then 'awareness'
+          end
+    ;;
+  }
+
   dimension: campaign_region {
     type: string
     sql: ${TABLE}."CAMPAIGN_REGION" ;;
