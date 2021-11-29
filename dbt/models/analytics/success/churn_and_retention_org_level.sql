@@ -7,15 +7,14 @@
 
 with main_data as (
     select
-           date_trunc('month', revenue_date) mth,
-           organization_id,
-           sum(revenue_in_usd) revenue_in_usd
+           date_trunc('month', fr.revenue_date) as mth,
+           fr.organization_id,
+           sum(fr.revenue_in_usd) as revenue_in_usd
     from
-        {{ref('fact_revenues')}} fr
-        join {{ref('dim_revenue_stream')}} dr
-            on dr.revenue_stream_id = fr.revenue_stream_id
+        {{ ref('fact_revenues') }} fr
     where
-        revenue_in_usd > 0
+        fr.revenue_in_usd > 0
+        and fr.is_org_active_in_revenue_month = true
         --and to_char(revenue_date, 'YYYY-MM') in ('2019-04', '2019-05', '2019-06', '2019-07')
         --and organization_id in (8828, 10570, 4140, 6031, 11294, 12443)
     group by 1, 2
@@ -24,10 +23,10 @@ with main_data as (
 
 with_prev_activity as (
     select
-        prev.mth + interval '1 month' analysed_month,
+        prev.mth + interval '1 month' as analysed_month,
         prev.organization_id,
-        prev.revenue_in_usd prev_revenue,
-        curr.revenue_in_usd current_revenue,
+        prev.revenue_in_usd as prev_revenue,
+        curr.revenue_in_usd as current_revenue,
         case
            when curr.revenue_in_usd is null then 'Churn 1 mth'
            when curr.revenue_in_usd - prev.revenue_in_usd < -10 then 'Downsell'
@@ -44,10 +43,10 @@ with_prev_activity as (
     union all
 
     select
-        prev.mth + interval '2 month' analysed_month,
+        prev.mth + interval '2 month' as analysed_month,
         prev.organization_id,
-        prev.revenue_in_usd prev_revenue,
-        curr.revenue_in_usd current_revenue,
+        prev.revenue_in_usd as prev_revenue,
+        curr.revenue_in_usd as current_revenue,
         case
            when curr.revenue_in_usd is null then 'Churn 2 mths'
         end as activity_type,
@@ -59,14 +58,14 @@ with_prev_activity as (
             and curr.organization_id = prev.organization_id
     where
         curr.organization_id is null
-    order by 1, 2, 3
+    order by 1, 2
 ),
 
 new_orgs as (
     select
         curr.mth,
         curr.organization_id,
-        sum(curr.revenue_in_usd) revenue_in_usd
+        sum(curr.revenue_in_usd) as revenue_in_usd
     from
         main_data curr
         left join main_data prev
@@ -91,9 +90,9 @@ final_q as (
     select
         mth,
         organization_id,
-        null,
+        null as prev_revenue,
         revenue_in_usd,
-        'New',
+        'New' as activity_type,
         revenue_in_usd
     from new_orgs
 )
@@ -104,28 +103,28 @@ select
     activity_type,
 
     -- 1 month churn & retention
-    count(distinct case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth') then ORGANIZATION_ID end) orgs_at_the_beginning,
-    count(distinct case when activity_type in ('Flat', 'Downsell', 'Upsell') then ORGANIZATION_ID end) ratained_orgs,
-    -1 * count(distinct case when activity_type = 'Churn 1 mth' then ORGANIZATION_ID end) churned_orgs,
-    count(distinct case when activity_type = 'New' then ORGANIZATION_ID end) new_orgs,
-    count(distinct case when activity_type = 'Upsell' then ORGANIZATION_ID end) upsell_orgs,
-    -1 * count(distinct case when activity_type = 'Downsell' then ORGANIZATION_ID end) downsell_orgs,
+    count(distinct case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth') then organization_id end) as orgs_at_the_beginning,
+    count(distinct case when activity_type in ('Flat', 'Downsell', 'Upsell') then organization_id end) as retained_orgs,
+    -1 * count(distinct case when activity_type = 'Churn 1 mth' then organization_id end) as churned_orgs,
+    count(distinct case when activity_type = 'New' then organization_id end) as new_orgs,
+    count(distinct case when activity_type = 'Upsell' then organization_id end) as upsell_orgs,
+    -1 * count(distinct case when activity_type = 'Downsell' then organization_id end) as downsell_orgs,
 
-    coalesce(sum(case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth') then coalesce(prev_revenue, 0) end), 0) mrr_at_the_beginning,
-    coalesce(sum(case when activity_type in ('Flat', 'Downsell', 'Upsell') then coalesce(prev_revenue, 0) end), 0) retained_mrr,
-    -1 * coalesce(sum(case when activity_type = 'Churn 1 mth' then coalesce(prev_revenue, 0) end), 0) churned_mrr,
-    coalesce(sum(case when activity_type = 'New' then coalesce(revenue_diff, 0) end), 0) new_mrr,
-    coalesce(sum(case when activity_type = 'Upsell' then revenue_diff end), 0) upsell_mrr,
-    coalesce(sum(case when activity_type = 'Downsell' then revenue_diff end), 0) downsell_mrr,
+    coalesce(sum(case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth') then coalesce(prev_revenue, 0) end), 0) as mrr_at_the_beginning,
+    coalesce(sum(case when activity_type in ('Flat', 'Downsell', 'Upsell') then coalesce(prev_revenue, 0) end), 0) as retained_mrr,
+    -1 * coalesce(sum(case when activity_type = 'Churn 1 mth' then coalesce(prev_revenue, 0) end), 0) as churned_mrr,
+    coalesce(sum(case when activity_type = 'New' then coalesce(revenue_diff, 0) end), 0) as new_mrr,
+    coalesce(sum(case when activity_type = 'Upsell' then revenue_diff end), 0) as upsell_mrr,
+    coalesce(sum(case when activity_type = 'Downsell' then revenue_diff end), 0) as downsell_mrr,
 
     -- 2 months churn & retention
-    count(distinct case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth', 'Churn 2 mths') then ORGANIZATION_ID end) orgs_at_the_beginning_v2,
-    count(distinct case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth') then ORGANIZATION_ID end) ratained_orgs_v2,
-    -1 * count(distinct case when activity_type = 'Churn 2 mths' then ORGANIZATION_ID end) churned_orgs_v2,
+    count(distinct case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth', 'Churn 2 mths') then organization_id end) as orgs_at_the_beginning_v2,
+    count(distinct case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth') then organization_id end) as retained_orgs_v2,
+    -1 * count(distinct case when activity_type = 'Churn 2 mths' then organization_id end) as churned_orgs_v2,
 
-    coalesce(sum(case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth', 'Churn 2 mths') then coalesce(prev_revenue, 0) end), 0) mrr_at_the_beginning_v2,
-    coalesce(sum(case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth') then coalesce(prev_revenue, 0) end), 0) retained_mrr_v2,
-    -1 * coalesce(sum(case when activity_type = 'Churn 2 mths' then coalesce(prev_revenue, 0) end), 0) churned_mrr_v2
+    coalesce(sum(case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth', 'Churn 2 mths') then coalesce(prev_revenue, 0) end), 0) as mrr_at_the_beginning_v2,
+    coalesce(sum(case when activity_type in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth') then coalesce(prev_revenue, 0) end), 0) as retained_mrr_v2,
+    -1 * coalesce(sum(case when activity_type = 'Churn 2 mths' then coalesce(prev_revenue, 0) end), 0) as churned_mrr_v2
 
 from final_q
 where
@@ -161,7 +160,7 @@ select analysed_month,
 
        sum(mrr_at_the_beginning + upsell_mrr + downsell_mrr + churned_mrr) / nullif(sum(mrr_at_the_beginning), 0) net_retention_rate,
        sum(mrr_at_the_beginning_v2 + upsell_mrr + downsell_mrr + churned_mrr_v2) / nullif(sum(mrr_at_the_beginning_v2), 0) net_retention_rate_v2
-from DEV_ANALYTICS.dbt_success.churn_and_retention
+from DEV_ANALYTICS.dbt_success.churn_and_retention_org_level
 group by 1
 order by 1;
 

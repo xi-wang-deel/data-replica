@@ -71,6 +71,20 @@ fake_accounts_definition as ( -- fake: revenue generated only in one month, lowe
     having
         sum(base.revenue_in_usd) < 10
         and count(distinct to_char(base.revenue_date, 'YYYY-MM')) = 1
+),
+
+active_org_input as ( -- should be taken from fact_organization_activity but had a cycle
+    select distinct
+        te.organization_id,
+        date_trunc('month', i.paid_at) as activity_month
+    from
+        {{ active_snapshot('invoices_snapshot') }} i
+        left join {{ active_snapshot('teams_snapshot') }} te
+            on te.team_id = i.team_id
+    where
+        i.status = 'paid'
+        and i.paid_at is not null
+    order by 1,2
 )
 
 select
@@ -88,6 +102,7 @@ select
     b.organization_id,
     iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company,
     iff(to_char(b.revenue_date, 'YYYY-MM') = to_char(frdpc.first_revenue_date_per_contract, 'YYYY-MM'), true, false) as is_new_contract,
+    iff(aoi.activity_month is not null, true, false) as is_org_active_in_revenue_month,
     case
         when is_new_company = true then 'New activity'
         when pa.profile_id is not null then 'Returning revenue'
@@ -112,3 +127,6 @@ from
         on frdpo.organization_id = b.organization_id
     left join first_revenue_date_per_contract frdpc
         on frdpc.contract_id = b.contract_id
+    left join active_org_input aoi
+        on aoi.organization_id = b.organization_id
+        and to_char(b.revenue_date, 'YYYY-MM') = to_char(aoi.activity_month, 'YYYY-MM')

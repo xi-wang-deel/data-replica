@@ -52,6 +52,11 @@ view: revenues {
     sql: ${TABLE}."IS_NEW_CONTRACT" = 1 ;;
   }
 
+  dimension: is_org_active_in_revenue_month {
+    type: yesno
+    sql: ${TABLE}."IS_ORG_ACTIVE_IN_REVENUE_MONTH" = 1 ;;
+  }
+
   dimension: is_fake_account {
     type: yesno
     sql: ${TABLE}."IS_FAKE_ACCOUNT" = 1 ;;

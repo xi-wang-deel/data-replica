@@ -50,16 +50,16 @@ view: churn_and_retention_org_and_prod_level {
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, orgs_at_the_beginning_v2]
   }
 
-  measure: ratained_orgs {
+  measure: retained_orgs {
     type: sum
-    sql: ${TABLE}."RATAINED_ORGS" ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, ratained_orgs]
+    sql: ${TABLE}."RETAINED_ORGS" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_orgs]
   }
 
-  measure: ratained_orgs_v2 {
+  measure: retained_orgs_v2 {
     type: sum
-    sql: ${TABLE}."RATAINED_ORGS_V2" ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, ratained_orgs_v2]
+    sql: ${TABLE}."RETAINED_ORGS_V2" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_orgs_v2]
   }
 
   measure: churned_orgs {
@@ -95,15 +95,15 @@ view: churn_and_retention_org_and_prod_level {
   measure: logo_retention {
     type:  number
     value_format_name: percent_2
-    sql: ${ratained_orgs} * 1.0 / nullif(${orgs_at_the_beginning},0)   ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, ratained_orgs, orgs_at_the_beginning]
+    sql: ${retained_orgs} * 1.0 / nullif(${orgs_at_the_beginning},0)   ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_orgs, orgs_at_the_beginning]
   }
 
   measure: logo_retention_v2 {
     type:  number
     value_format_name: percent_2
-    sql: ${ratained_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, ratained_orgs_v2, orgs_at_the_beginning_v2]
+    sql: ${retained_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_orgs_v2, orgs_at_the_beginning_v2]
   }
 
   measure: logo_churn {
