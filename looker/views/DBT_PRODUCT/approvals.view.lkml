@@ -17,6 +17,11 @@ view: approvals {
     sql: ${TABLE}."COUNT_CLIENTS" ;;
   }
 
+  dimension: total_items {
+    type: number
+    sql: ${TABLE}."TOTAL_ITEMS" ;;
+  }
+
   dimension: count_declined_items {
     type: number
     sql: ${TABLE}."COUNT_DECLINED_ITEMS" ;;
@@ -187,6 +192,18 @@ view: approvals {
   measure: total_clients {
     type: sum
     sql:  ${count_clients} ;;
+    drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
+  }
+
+  measure: overall_items {
+    type: sum
+    sql:  ${total_items} ;;
+    drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
+  }
+
+  measure: pending_items {
+    type: sum
+    sql:  CASE WHEN ${current_status_name} = 'pending' THEN ${total_items} end ;;
     drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
   }
 
