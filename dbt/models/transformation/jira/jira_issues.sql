@@ -84,6 +84,19 @@ bug_discovery as (
         and ifh.is_active ilike '%true%'
 ),
 
+ticket_legal_region as (
+    select
+        ifh.issue_id,
+        fo.name as assigned_region_legal
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10316')
+        and ifh.is_active ilike '%true%'
+),
+
 epic as (
     select
         ji.id as issue_id,
@@ -282,11 +295,7 @@ combine as (
                 then e1.name
             else e.epic_name
         end as epic_name,
-        case
-            when e.epic_value is null
-                then epic_parent.epic_issue_id
-            else e.epic_value
-        end as epic_issue_id,
+        coalesce(e.epic_value,epic_parent.epic_issue_id) as epic_issue_id,
         com.has_code_changes,
         cat.issue_category,
         th.team_handling,
@@ -326,6 +335,7 @@ combine as (
         end as production_bug,
         cnr.value as client_name_requester,
         lrt.name as legal_request_type,
+        lar.assigned_region_legal,
         case
             when ilsp.resolved_at is null
             then timestampdiff(day,ilsp.created_at,current_date())
@@ -358,6 +368,8 @@ combine as (
             on cnr.issue_id = ilsp.issue_id
         left join legal_request_type lrt
             on lrt.issue_id = ilsp.issue_id
+        left join ticket_legal_region lar
+            on lar.issue_id = ilsp.issue_id
         order by 1
 )
 
