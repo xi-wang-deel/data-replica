@@ -1,0 +1,38 @@
+version: 2
+
+models:
+    - name: invoices_payment_cycles_snapshot
+      description: Invoices Payment Cycle snapshot
+      tests:
+        - dbt_utils.unique_combination_of_columns:
+            combination_of_columns:
+              - invoice_id
+              - payment_cycle_id
+              - dbt_snapshot_at
+              
+      columns:
+        - name: invoice_id
+          description: Technical ID of the invoice
+          tests:
+            - not_null
+
+        - name: payment_cycle_id
+          description: payment cycle id for each invoice
+
+        - name: _fivetran_deleted
+          description: ""
+
+        - name: _fivetran_synced
+          description: ""
+
+        - name: dbt_scd_id
+          description: ""
+
+        - name: dbt_updated_at
+          description: ""
+
+        - name: dbt_valid_from
+          description: ""
+
+        - name: dbt_valid_to
+          description: ""

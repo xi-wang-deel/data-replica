@@ -30,6 +30,7 @@ sources:
       - name: health_providers
       - name: hourly_report
       - name: invoice
+      - name: invoicepaymentcycles
       - name: legalentities
       - name: organizations
       - name: organizationprofiles
