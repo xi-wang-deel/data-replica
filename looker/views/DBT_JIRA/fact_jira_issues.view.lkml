@@ -251,6 +251,12 @@ view: fact_jira_issues {
     description: "# of days since ticket was created"
   }
 
+  dimension: region_legal {
+    type: string
+    sql: ${TABLE}."ASSIGNED_REGION_LEGAL"  ;;
+    description: "Ticket assigned Region by Legal"
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
