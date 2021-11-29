@@ -3,7 +3,7 @@
 {{ config(
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
-    unique_key = 'invoice_id',
+    unique_key = "invoice_id || ' - ' || payment_cycle_id",
     strategy='timestamp',
     updated_at='_fivetran_synced',
   )

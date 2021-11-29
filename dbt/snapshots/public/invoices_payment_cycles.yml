@@ -13,8 +13,6 @@ models:
       columns:
         - name: invoice_id
           description: Technical ID of the invoice
-          tests:
-            - not_null
 
         - name: payment_cycle_id
           description: payment cycle id for each invoice
