@@ -1099,7 +1099,7 @@ view: fact_eor_contracts {
     label: "Mid-month date"
     group_label: "Payroll report filters"
     sql: case
-          when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR') then coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw})
+          when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR', 'BY') then coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw})
           else null
         end;;
   }
