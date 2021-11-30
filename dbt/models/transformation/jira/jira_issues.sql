@@ -15,7 +15,7 @@ with issues as (
         ji.resolved as resolved_at,
         pr.key as project_key,
         case
-            when lower(pr.name) in ('product-growth', 'growth-prod', 'Growth (Product)') then 'Growth'
+            when lower(pr.name) in ('product-growth', 'growth-prod', 'growth (product)') then 'Growth'
             when lower(pr.name) in ('product-integrations') then 'Integrations'
             else pr.name
         end as project_name,
