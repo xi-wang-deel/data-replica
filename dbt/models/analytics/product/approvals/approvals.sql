@@ -38,11 +38,12 @@ a.hourly_report_id,
 )
 
 select
-hist.hourly_report_id,
+       hist.hourly_report_id,
        hist.contract_id,
        hist.invoice_id,
        hist.payment_cycle_id,
        hist.reviewer_profile_id,
+       prof.last_organization_id,
        hist.current_status_name,
        hist.created_at,
        hist.reviewed_at,
@@ -127,6 +128,6 @@ from
         and prof.dbt_valid_to is null
         and prof._fivetran_deleted = false
 group by
-    1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18
+    1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
 order by
     1,2,3
