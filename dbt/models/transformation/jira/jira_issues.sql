@@ -15,14 +15,14 @@ with issues as (
         ji.resolved as resolved_at,
         pr.key as project_key,
         case
-            when lower(pr.name) in ('product-growth', 'growth-prod') then 'Growth'
+            when lower(pr.name) in ('product-growth', 'growth-prod', 'Growth (Product)') then 'Growth'
             when lower(pr.name) in ('product-integrations') then 'Integrations'
             else pr.name
         end as project_name,
         case
-            when pr.name = 'Home'
-                then 'Product'
-                else proy.name
+            when pr.name in ('Home', 'Treasury')
+            then 'Product'
+            else proy.name
         end as project_category,
         u.name as assignee_name,
         u2.name as lead_name,
@@ -298,7 +298,11 @@ combine as (
         coalesce(e.epic_value,epic_parent.epic_issue_id) as epic_issue_id,
         com.has_code_changes,
         cat.issue_category,
-        th.team_handling,
+        case
+            when th.team_handling in ('DEV', 'Infra', 'Admin Team')
+            then 'DEV'
+            else th.team_handling
+        end as team_handling,
         sp.story_points,
         es.status_update as was_escalated,
         rs.times_reopened,
