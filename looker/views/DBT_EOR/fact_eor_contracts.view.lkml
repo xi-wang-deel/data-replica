@@ -969,7 +969,7 @@ view: fact_eor_contracts {
       date,
       time,
     ]
-    sql: convert_timezone(${contract.timezone}, COALESCE(${TABLE}."LATE_START_DATE", ${TABLE}."START_DATE")) ;;
+    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, COALESCE(${TABLE}."LATE_START_DATE", ${TABLE}."START_DATE"))) ;;
   }
 
 # Fields for insurer values
@@ -1100,7 +1100,7 @@ view: fact_eor_contracts {
     group_label: "Payroll report filters"
     sql: case
           when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR', 'BY')
-            then convert_timezone(${contract.timezone}, coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw}))
+            then to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw})))
           else null
         end;;
   }
@@ -1113,7 +1113,7 @@ view: fact_eor_contracts {
     ]
     label: "Created/approved date"
     group_label: "Payroll report filters"
-    sql: convert_timezone(${contract.timezone}, coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw}));;
+    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw})));;
   }
 
 # Measures
