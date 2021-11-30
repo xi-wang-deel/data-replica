@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = "profile_id || ' - ' || team_id",
-    strategy = 'timestamp',
-    updated_at = '_fivetran_synced',
+    strategy = 'check',
+    check_cols = ['_fivetran_synced', 'has_item_approver'],
   )
 }}
 
@@ -14,6 +14,7 @@ select
     teamid as team_id,
     role,
     approver,
+    itemapprover as has_item_approver,
     _fivetran_deleted,
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at

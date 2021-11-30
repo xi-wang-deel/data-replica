@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'team_id',
-    strategy='check',
-    check_cols=['_fivetran_synced','mass_approve'],
+    strategy = 'check',
+    check_cols = ['_fivetran_synced','approves_required'],
   )
 }}
 
@@ -23,6 +23,7 @@ select
     isautopayenabled as is_auto_pay_enabled,
     isdeelshield as is_deel_shield,
     massapprove as mass_approve,
+    approvesrequired as approves_required,
     createdat as created_at,
     updatedat as updated_at,
     _fivetran_deleted,
