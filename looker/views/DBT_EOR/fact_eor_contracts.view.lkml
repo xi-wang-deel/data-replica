@@ -1099,7 +1099,8 @@ view: fact_eor_contracts {
     label: "Mid-month date"
     group_label: "Payroll report filters"
     sql: case
-          when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR', 'BY') then coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw})
+          when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR', 'BY')
+            then convert_timezone(${contract.timezone}, coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw}))
           else null
         end;;
   }
@@ -1112,12 +1113,7 @@ view: fact_eor_contracts {
     ]
     label: "Created/approved date"
     group_label: "Payroll report filters"
-    sql: case
-          when ${fact_hourly_report.recurring_report_id} is not null
-            and ${fact_hourly_report.reviewed_time} is null
-            then convert_timezone(${contract.timezone}, ${fact_payment_cycle.start_raw})
-          else coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw})
-        end;;
+    sql: convert_timezone(${contract.timezone}, coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw}));;
   }
 
 # Measures
