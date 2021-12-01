@@ -116,6 +116,11 @@ view: approvals {
     sql: ${TABLE}."INVOICE_ID" ;;
   }
 
+  dimension: last_organization_id {
+    type: number
+    sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
+  }
+
   dimension: mass_approve {
     type: string
     sql: ${TABLE}."MASS_APPROVE" ;;
@@ -198,6 +203,23 @@ view: approvals {
   measure: overall_items {
     type: sum
     sql:  ${total_items} ;;
+    drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
+  }
+  measure: total_organizations {
+    type: count_distinct
+    sql:  ${last_organization_id} ;;
+    drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
+  }
+
+  measure: mass_approve_orgs {
+    type: count_distinct
+    sql:  CASE WHEN ${mass_approve} is not null THEN ${last_organization_id} end ;;
+    drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
+  }
+
+  measure: non_mass_approve_orgs {
+    type: count_distinct
+    sql:  CASE WHEN ${mass_approve} is null THEN ${last_organization_id} end ;;
     drill_fields: [current_status_name, previous_status_name, current_status_date, created_date]
   }
 
