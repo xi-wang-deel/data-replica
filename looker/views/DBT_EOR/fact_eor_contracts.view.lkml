@@ -1025,7 +1025,7 @@ view: fact_eor_contracts {
   dimension: benefit_class {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: concat(coalesce(${dim_organization.company_name}, ''), ' - ', coalesce(${health_plan.name}, '')) ;;
+    sql: concat(coalesce(${dim_organization.legal_company_name_clean}, ''), ' - ', coalesce(${health_plan.health_plan_group}, '')) ;;
   }
 
   dimension: benefit_effective_date {
