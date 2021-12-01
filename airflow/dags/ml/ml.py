@@ -15,7 +15,7 @@ default_args = {
 
 dag = DAG(
     dag_id='ml',
-    schedule_interval="0 0 * * 0",
+    schedule_interval='@monthly',
     tags=["ml"],
     default_args=default_args,
     description='Prepare transformed data for ml projects',
