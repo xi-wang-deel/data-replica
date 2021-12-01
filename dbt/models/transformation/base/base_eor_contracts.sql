@@ -152,6 +152,7 @@ select
     end as eor_type,
     case
         when eor.is_affiliate = true then 1
+        when eor.is_deel = true then 1
         when eor.management_commission is not null then eor.management_commission
         when eor.country in ('AM', 'AL', 'ZA', 'BR', 'NZ', 'HR', 'PL', 'DK', 'NO', 'LT', 'IN', 'TR', 'KE', 'NG', 'RO', 'RU', 'LV', 'MY', 'RS',
                              'TN', 'UA', 'BY', 'AT', 'PA', 'UY', 'FI', 'CZ', 'CY', 'AQ', 'BG', 'SK', 'MA', 'BA', 'RW', 'KR', 'CR', 'CL', 'LK',

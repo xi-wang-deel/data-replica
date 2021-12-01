@@ -18,7 +18,7 @@ with eor_invoices as (
     inv.type invoice_type,
     eor_c.eor_country,
     iff(eor_c.exclusivity_end > ifNull(pi.issued_at, inv.issued_at), 'free', eor_c.eor_type) as eor_type,
-    eor_c.eor_management_commission,
+    iff(eor_c.exclusivity_end > ifNull(pi.issued_at, inv.issued_at), 0, eor_c.eor_management_commission) as eor_management_commission, -- TODO should be due date from invoice cycle, not issue date
     eor_c.original_eor_management_commission,
     inv.currency_rates as rates,
     pi.invoice_id as reactivated_invoice_id,

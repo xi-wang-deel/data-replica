@@ -24,6 +24,7 @@ with base as (
             on rs.revenue_stream_id = r.revenue_stream_id
     where
         r.stop_date is null
+        and (r.revenue_stream_id = 16 and r.organization_id in (3536, 18019, 24217) ) = false
 ),
 
 first_revenue_date_per_org as (
