@@ -1,8 +1,8 @@
-{{config(
+{{ config(
     materialized = "table",
     schema = "jira",
     tags = ["jira"]
-)}}
+) }}
 
 with boards as (
     select
