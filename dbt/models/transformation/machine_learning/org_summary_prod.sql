@@ -214,7 +214,7 @@ select
     org.organization_id,
     org.created_at as org_deel_created_at,
     case 
-        when lip.last_invoice_paid_at >= date_trunc('month', current_date()) then 0
+        when lip.last_invoice_paid_at >= date_trunc('month', current_date() - interval '2 month') then 0
         else 1
     end as churned,
     coalesce(org.name, '') as org_name,
