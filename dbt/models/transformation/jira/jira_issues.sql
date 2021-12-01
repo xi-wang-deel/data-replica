@@ -70,6 +70,7 @@ with issues as (
         left join {{ source('jira','user_group') }} as gr
             on gr.user_id = u.id
             and lower(gr.group_name) = 'dev'
+    where ji._fivetran_deleted = false
 ),
 
 bug_discovery as (
