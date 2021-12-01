@@ -8,6 +8,7 @@ with issues as (
     select
         ji.id as issue_id,
         ji.created as created_at,
+        ji.due_date as due_date,
         ji.key as issue_key,
         ji.summary as issue_summary,
         ji.description as issue_description,
@@ -249,6 +250,18 @@ client_name_request as (
         and ifh.value is not null
 ),
 
+ticket_start_date as (
+    select distinct
+        ifh.issue_id,
+        ifh.value as ticket_start_date
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10015')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 legal_request_type as (
     select
         ifh.issue_id,
@@ -272,6 +285,7 @@ combine as (
         ilsp.issue_description,
         ilsp.resolution,
         ilsp.resolved_at,
+        ilsp.due_date,
         ilsp.project_key,
         ilsp.project_name,
         ilsp.project_category,
@@ -306,6 +320,7 @@ combine as (
         sp.story_points,
         es.status_update as was_escalated,
         rs.times_reopened,
+        tsd.ticket_start_date,
         tta.first_assigned_at,
         datediff('hours',ilsp.created_at,ilsp.resolved_at) as hours_to_resolution,
         case
@@ -370,6 +385,8 @@ combine as (
             on tta.issue_id = ilsp.issue_id
         left join client_name_request cnr
             on cnr.issue_id = ilsp.issue_id
+        left join ticket_start_date as tsd
+            on ilsp.issue_id = tsd.issue_id
         left join legal_request_type lrt
             on lrt.issue_id = ilsp.issue_id
         left join ticket_legal_region lar
