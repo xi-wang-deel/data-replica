@@ -342,7 +342,7 @@ view: fact_jira_issues {
   measure: count_bugs {
     type: count_distinct
     sql: case when ${issue_type_is_bug} = 'Yes' then ${id} end ;;
-    drill_fields: []
+    drill_fields: [issue_detail*]
   }
 
 

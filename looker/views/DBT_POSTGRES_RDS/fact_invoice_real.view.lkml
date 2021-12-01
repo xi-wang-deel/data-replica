@@ -362,7 +362,7 @@ view: fact_invoice_real {
 
   measure: count {
     type: count
-    drill_fields: [filename]
+    drill_fields: [invoice_id, type,filename]
   }
 
   measure: count_cancelled {
