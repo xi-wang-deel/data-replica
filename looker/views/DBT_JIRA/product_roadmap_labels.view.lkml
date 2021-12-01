@@ -1,9 +1,9 @@
 view: product_roadmap_labels {
   derived_table: {
-    sql: select a.*,b.epic_name as epic_name_needed,b.project_epic_name, b.epic_due_date, b.epic_start_date,b.epic_link, b.priority_epic, b.status_epic  from
-      "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as a
-      inner join  (select distinct(epic_name), ticket_start_date as epic_start_date, due_date as epic_due_date,concat('https://letsdeel.atlassian.net/browse/',issue_key) as epic_link, priority AS priority_epic, status_name as status_epic, project_name as project_epic_name from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" WHERE lower(label_tag) LIKE '%q4_2021%' and issue_type = 'Epic') as b on lower(a.epic_name) = lower(b.epic_name)
-       ;;
+    sql: select issues.*,epics.epic_name as epic_name_needed, epics.ticket_start_date as epic_start_date, epics.due_date as epic_due_date, epics.project_name as project_epic_name, concat('https://letsdeel.atlassian.net/browse/',epics.issue_key) as epic_link, epics.priority AS priority_epic, epics.status_name as status_epic from
+       "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as epics
+        inner join "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as issues on issues.EPIC_ISSUE_ID = epics.ISSUE_ID where epics.ISSUE_TYPE = 'Epic' and lower(epics.label_tag) LIKE '%q4_2021%'
+        ;;
   }
 
   measure: count {
