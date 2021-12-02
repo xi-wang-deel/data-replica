@@ -7,12 +7,6 @@
 
 select
        bd.month,
-       bd.payments,
-       bd.fx,
-       bd.saas_contractor,
-       bd.saas_eor,
-       bd.card,
-       bd.advance,
-       bd.zeitgold,
-       bd.total
+       bd.bod_category,
+       bd.revenue
 from {{ ref('bod_q321_revenues') }} bd

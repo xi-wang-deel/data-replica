@@ -14,60 +14,16 @@ view: bod_revenues {
     sql: ${TABLE}."MONTH" ;;
   }
 
-  measure: payments_rev {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."PAYMENTS" ;;
+  dimension: bod_category {
+    type: string
+    sql: ${TABLE}."BOD_CATEGORY" ;;
   }
 
-  measure: fx_rev {
+  measure: revenue_amount {
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."FX" ;;
-  }
-
-  measure: saas_contractor_rev {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."SAAS_CONTRACTOR" ;;
-  }
-
-  measure: saas_eor_rev {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."SAAS_EOR"  ;;
-  }
-
-  measure: card_rev {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."CARD" ;;
-  }
-
-  measure: advance_rev {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."ADVANCE" ;;
-  }
-
-  measure: zeitgold_rev {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."ZEITGOLD" ;;
-  }
-
-  measure: total_rev {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."TOTAL" ;;
+    sql: ${TABLE}."REVENUE" ;;
   }
 
 }
