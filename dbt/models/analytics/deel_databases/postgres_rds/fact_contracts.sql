@@ -5,6 +5,13 @@
     tags = ["postgres_rds_dimensions", "transform"]
 )}}
 
+with contracts_with_last_info as (
+    select
+        *,
+        iff(row_number() over (partition by contractor_profile_id order by created_at desc) = 1, true, false) as is_latest_contract_for_contractor
+    from {{ active_snapshot('contract_snapshot') }}
+)
+
 select distinct
     cs.contract_id,
     cs.client_profile_id,
@@ -19,7 +26,7 @@ select distinct
     cs.seniority_id,
 
     cs.contract_oid,
-    'https://admin.deel.network/contracts_new/'||cs.contract_oid as admin_dash_link,
+    'https://admin.deel.network/contracts_new/' || cs.contract_oid as admin_dash_link,
     cs.name,
     cs.state,
     cs.job_title_name,
@@ -33,6 +40,7 @@ select distinct
         when cs.contract_type in ('eor') then 'eor'
         else 'other'
     end as contract_type_group,
+    cs.is_latest_contract_for_contractor,
     cs.completed_at,
     cs.completion_date,
     
@@ -85,8 +93,7 @@ select distinct
         when cs.termination_notice_days = 0 then '1. 0'
         when cs.termination_notice_days <= 9 then '2. 1-9'
         when cs.termination_notice_days >= 10 then '3. 10+'
-        else null
-    end termination_notice_days_group,
+    end as termination_notice_days_group,
     case
         when cs.client_signed_at is not null 
             and cs.contractor_signed_at is not null 
@@ -94,7 +101,6 @@ select distinct
     end as time_to_countersign,
     case
         when datediff('day', current_timestamp(), cs.effective_date) >= 0 then datediff('day', current_timestamp(), cs.effective_date)
-        else null
     end as days_to_start,
     case
         when datediff('day', current_timestamp(), cs.effective_date) between 0 and 1 then 'a) Starting in 1 day'
@@ -102,22 +108,21 @@ select distinct
         when datediff('day', current_timestamp(), cs.effective_date) between 4 and 5 then 'c) Starting in 5 days'
         when datediff('day', current_timestamp(), cs.effective_date) between 6 and 10 then 'd) Starting in 10 days'
         when datediff('day', current_timestamp(), cs.effective_date) > 10 then 'e) Starting after 10 days'
-        else null
     end as days_to_start_bucket,
-    first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) first_payment_at,
-    last_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) last_payment_at,
-    last_value(pcs.due_at) over(partition by pcs.contract_id order by pcs.created_at) next_payment_due_at,
-    last_value(pcs.status) over(partition by pcs.contract_id order by pcs.created_at) payment_cycle_status
+    first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) as first_payment_at,
+    last_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) as last_payment_at,
+    last_value(pcs.due_at) over(partition by pcs.contract_id order by pcs.created_at) as next_payment_due_at,
+    last_value(pcs.status) over(partition by pcs.contract_id order by pcs.created_at) as payment_cycle_status
     
 from 
-    {{active_snapshot('contract_snapshot')}} as cs
-    left join {{active_snapshot('teams_snapshot')}} as ts
+    contracts_with_last_info as cs
+    left join {{ active_snapshot('teams_snapshot') }} as ts
         on cs.team_id = ts.team_id
-    left join {{active_snapshot('invoices_snapshot')}} as ivs
+    left join {{ active_snapshot('invoices_snapshot') }} as ivs
         on cs.contract_id = ivs.contract_id
         and ivs.status = 'paid'
         and ivs.paid_at is not null
-    left join {{active_snapshot('payment_cycle_snapshot')}} as pcs
+    left join {{ active_snapshot('payment_cycle_snapshot') }} as pcs
         on cs.contract_id = pcs.contract_id
-    left join {{active_snapshot('seniority_snapshot')}} as ss
+    left join {{ active_snapshot('seniority_snapshot') }} as ss
         on cs.seniority_id = ss.seniority_id
