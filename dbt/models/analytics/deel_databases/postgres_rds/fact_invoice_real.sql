@@ -25,6 +25,11 @@ select
     type,
     status,
     amount,
+    case
+        when currency_rates is null
+        then null
+        else amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+    end as amount_usd,
     actual_amount_paid,
     currency,
     payment_currency,

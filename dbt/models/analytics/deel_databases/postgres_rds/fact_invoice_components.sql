@@ -26,6 +26,11 @@ select
     type,
     status,
     amount,
+    case
+        when currency_rates is null
+        then null
+        else amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+    end as amount_usd,
     actual_amount_paid,
     currency,
     payment_currency,
@@ -67,7 +72,6 @@ select
         when updated_at is null then null
         when date_part('day', updated_at) >= 25 then true
         when date_part('day', updated_at) < 25 then false
-        else null  -- no updated date
     end as invoice_updated_after_25th
 from 
     {{ active_snapshot('invoices_snapshot') }}
