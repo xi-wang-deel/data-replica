@@ -11,6 +11,7 @@ select
     w.automation_rule_id,
     w.transaction_id,
     w.external_transaction_id,
+    t.profile_id as withdrawer_profile_id,
     w.status,
     w.reference,
     w.payment_method,
