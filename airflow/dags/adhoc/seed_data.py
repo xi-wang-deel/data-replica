@@ -26,7 +26,7 @@ dag = DAG(
 
 dbt_seed = BashOperator(
     task_id='dbt_seed',
-    bash_command=f'dbt seed {DBT_CONFIG}',
+    bash_command=f'dbt seed --full-refresh {DBT_CONFIG}',
     dag=dag
 )
 
