@@ -2,9 +2,15 @@ view: bod_revenues {
   sql_table_name: "DBT_REVENUE"."BOD_REVENUE"
     ;;
 
-  dimension: revenue_month {
-    primary_key: yes
-    hidden: no
+  dimension_group: revenue_d {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}."MONTH" ;;
   }
 
