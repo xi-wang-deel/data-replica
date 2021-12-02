@@ -148,11 +148,28 @@ view: fact_jira_sprints_history {
     drill_fields: [sprint_detail*]
   }
 
+  measure: total_story_points_csdev_bugs {
+    type: sum
+    sql: ${fact_jira_issues.story_points} ;;
+    filters: {
+      field: fact_jira_issues.is_cs_dev_bug
+      value: "Yes"
+    }
+    drill_fields: [sprint_detail*]
+  }
+
 
   measure: cs_dev_story_points_rate {
     type: number
     value_format: "0.0%"
     sql: ${total_story_points_csdev}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [sprint_detail*]
+  }
+
+  measure: cs_dev_production_bugs_story_points_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${total_story_points_csdev_bugs}* 1.0 /NULLIF(${count},0) ;;
     drill_fields: [sprint_detail*]
   }
 
@@ -185,8 +202,6 @@ view: fact_jira_sprints_history {
     sql: ${fact_jira_issues.story_points} ;;
     drill_fields: [sprint_detail*]
   }
-
-
 
   measure: closed_vs_open_rate {
     type: number

@@ -339,6 +339,14 @@ view: fact_jira_issues {
     drill_fields: [csdev_detail*]
   }
 
+  measure: cs_dev_production_bug_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_cs_dev_bug}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [csdev_detail*]
+  }
+
+
   measure: count_bugs {
     type: count_distinct
     sql: case when ${issue_type_is_bug} = 'Yes' then ${id} end ;;
