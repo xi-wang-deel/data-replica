@@ -8,6 +8,7 @@
 select
        bd.month,
        bd.payments,
+       bd.fx,
        bd.saas_contractor,
        bd.saas_eor,
        bd.card,
