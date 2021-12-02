@@ -369,6 +369,6 @@ view: fact_invoice_components {
 
   measure: count {
     type: count
-    drill_fields: [filename]
+    drill_fields: [invoice_id, type,filename]
   }
 }
