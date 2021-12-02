@@ -1,5 +1,5 @@
 view: bod_revenues {
-  sql_table_name: "DBT_REVENUE"."BOD_REVENUE"
+  sql_table_name: "DBT_REVENUE"."BOD_REVENUES"
     ;;
 
   dimension_group: revenue_d {
