@@ -2,9 +2,9 @@ view: bod_revenues {
   sql_table_name: "DBT_REVENUE"."BOD_REVENUE"
     ;;
 
-  dimension: primary_key {
-    primary_key: no
-    hidden:  yes
+  dimension: revenue_month {
+    primary_key: yes
+    hidden: no
     sql: ${TABLE}."MONTH" ;;
   }
 
