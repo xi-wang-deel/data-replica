@@ -69,3 +69,5 @@ explore: revenues {
     sql_where: ${revenue_stream.revenue_stream_id} = 9 ;;
   }
 }
+
+explore: bod_revenues {}
