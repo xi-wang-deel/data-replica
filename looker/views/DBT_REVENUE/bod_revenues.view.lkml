@@ -3,7 +3,7 @@ view: bod_revenues {
     ;;
 
   dimension: primary_key {
-    primary_key: yes
+    primary_key: no
     hidden:  yes
     sql: ${TABLE}."MONTH" ;;
   }
