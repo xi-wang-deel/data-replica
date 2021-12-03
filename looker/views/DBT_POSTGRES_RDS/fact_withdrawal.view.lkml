@@ -36,6 +36,11 @@ view: fact_withdrawal {
     sql: ${TABLE}."EXTERNAL_TRANSACTION_ID" ;;
   }
 
+  dimension: withdrawer_profile_id {
+    type: string
+    sql: ${TABLE}."WITHDRAWER_PROFILE_ID" ;;
+  }
+
   dimension_group: paid {
     type: time
     timeframes: [
@@ -88,6 +93,16 @@ view: fact_withdrawal {
   dimension: settlement_currency {
     type: string
     sql: ${TABLE}."SETTLEMENT_CURRENCY" ;;
+  }
+
+  dimension: transaction_currency {
+    type: string
+    sql: ${TABLE}."TRANSACTION_CURRENCY" ;;
+  }
+
+  dimension: transaction_currency_with_crypto {
+    type: string
+    sql: ${TABLE}."TRANSACTION_CURRENCY_WITH_CRYPTO" ;;
   }
 
   dimension: status {
@@ -172,6 +187,11 @@ view: fact_withdrawal {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${withdrawal_amount_usd};;
     drill_fields: [withdrawal_id, withdrawal_method,withdrawal_amount_usd]
+  }
+
+  measure: active_contractors {
+    type: count_distinct
+    sql:  ${withdrawer_profile_id} ;;
   }
 
 }

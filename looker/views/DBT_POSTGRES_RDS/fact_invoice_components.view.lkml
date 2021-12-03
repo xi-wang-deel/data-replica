@@ -371,4 +371,9 @@ view: fact_invoice_components {
     type: count
     drill_fields: [invoice_id, type,filename]
   }
+
+  measure: active_contracts {
+    type: count_distinct
+    sql:  ${contract_id} ;;
+  }
 }

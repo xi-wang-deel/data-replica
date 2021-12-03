@@ -227,6 +227,11 @@ view: fact_contracts {
     sql: ${TABLE}."IS_CONTRACTOR_INVITED" ;;
   }
 
+  dimension: is_latest_contract_for_contractor {
+    type: number
+    sql: ${TABLE}."IS_LATEST_CONTRACT_FOR_CONTRACTOR" ;;
+  }
+
   dimension: may_have_equity {
     type: string
     sql: ${TABLE}."MAY_HAVE_EQUITY" ;;
