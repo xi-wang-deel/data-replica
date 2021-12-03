@@ -115,6 +115,12 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.eor_contract_id} = ${fact_eor_sow.eor_contract_id} ;;
     relationship: one_to_many
   }
+  join: fact_eor_payslips {
+    from: fact_eor_payslips
+    type: left_outer
+    sql_on: ${fact_eor_contracts.eor_contract_id} = ${fact_eor_payslips.eor_contract_id} ;;
+    relationship: one_to_many
+  }
 }
 
 explore: dim_equities {
