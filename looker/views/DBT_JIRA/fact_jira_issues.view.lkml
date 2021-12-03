@@ -3,21 +3,21 @@ view: fact_jira_issues {
 
       ;;
 
-    dimension_group: created_day{
-      type: time
-      timeframes: [
-        raw,
-        time,
-        date,
-        week,
-        month,
-        quarter,
-        year
-      ]
-      convert_tz: no
-      datatype: date
-      sql: ${TABLE}."CREATED_AT" ;;
-    }
+  dimension_group: created_day{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    #convert_tz: no
+    #datatype: date
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
 
   dimension_group: first_assigned {
     type: time
@@ -30,8 +30,8 @@ view: fact_jira_issues {
       quarter,
       year
     ]
-    convert_tz: no
-    datatype: date
+    #convert_tz: no
+    #datatype: date
     sql: ${TABLE}."FIRST_ASSIGNED_AT" ;;
   }
 
@@ -46,8 +46,8 @@ view: fact_jira_issues {
       quarter,
       year
     ]
-    convert_tz: no
-    datatype: date
+    #convert_tz: no
+    #datatype: date
     sql: ${TABLE}."RESOLVED_AT" ;;
   }
 
