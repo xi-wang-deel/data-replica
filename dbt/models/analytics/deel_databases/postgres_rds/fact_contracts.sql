@@ -31,6 +31,16 @@ salary_missing_jobtitle as (
         seniority_id,
         country
     from {{ ref('salary_model_new_20211129') }}
+),
+
+conversion as (
+    select 
+        fxt.conversion_date::date as created_at_fx, 
+        fxt.from_currency, 
+        fxt.to_currency,
+        avg(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
 )
 
 select distinct
@@ -153,18 +163,17 @@ select distinct
         when ws.scale = 'monthly' then 1 
     end as month_scaling,
     case 
-        when ws.rate * month_scaling * 12 < smn.d1 then 0
-        when ws.rate * month_scaling * 12 <= smn.d1 + ((smn.d9 - smn.d1) / 10) then 1
-        when ws.rate * month_scaling * 12 <= smn.d1 + (2 * (smn.d9 - smn.d1) / 10) then 2
-        when ws.rate * month_scaling * 12 <= smn.d1 + (3 * (smn.d9 - smn.d1) / 10) then 3
-        when ws.rate * month_scaling * 12 <= smn.d1 + (4 * (smn.d9 - smn.d1) / 10) then 4
-        when ws.rate * month_scaling * 12 <= smn.d1 + (5 * (smn.d9 - smn.d1) / 10) then 5
-        when ws.rate * month_scaling * 12 <= smn.d1 + (6 * (smn.d9 - smn.d1) / 10) then 6
-        when ws.rate * month_scaling * 12 <= smn.d1 + (7 * (smn.d9 - smn.d1) / 10) then 7
-        when ws.rate * month_scaling * 12 <= smn.d1 + (8 * (smn.d9 - smn.d1) / 10) then 8
-        when ws.rate * month_scaling * 12 <= smn.d1 + (9 * (smn.d9 - smn.d1) / 10) then 9
-        when ws.rate * month_scaling * 12 <= smn.d9 then 10
-        when ws.rate * month_scaling * 12 > smn.d9 then 11
+        when (ws.rate / fxcs.rate) * month_scaling * 12 < ((smn.d1 / fxsmn.rate) / fxsmn.rate) then 0
+        when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d1 / fxsmn.rate) + (((smn.d9 / fxsmn.rate) - (smn.d1 / fxsmn.rate)) / 10) then 1
+        when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d1 / fxsmn.rate) + (2 * ((smn.d9 / fxsmn.rate) - (smn.d1 / fxsmn.rate)) / 10) then 2
+        when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d1 / fxsmn.rate) + (4 * ((smn.d9 / fxsmn.rate) - (smn.d1 / fxsmn.rate)) / 10) then 4
+        when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d1 / fxsmn.rate) + (5 * ((smn.d9 / fxsmn.rate) - (smn.d1 / fxsmn.rate)) / 10) then 5
+        when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d1 / fxsmn.rate) + (6 * ((smn.d9 / fxsmn.rate) - (smn.d1 / fxsmn.rate)) / 10) then 6
+        when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d1 / fxsmn.rate) + (7 * ((smn.d9 / fxsmn.rate) - (smn.d1 / fxsmn.rate)) / 10) then 7
+        when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d1 / fxsmn.rate) + (8 * ((smn.d9 / fxsmn.rate) - (smn.d1 / fxsmn.rate)) / 10) then 8
+        when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d1 / fxsmn.rate) + (9 * ((smn.d9 / fxsmn.rate) - (smn.d1 / fxsmn.rate)) / 10) then 9
+        when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d9 / fxsmn.rate) then 10
+        when (ws.rate / fxcs.rate) * month_scaling * 12 > (smn.d9 / fxsmn.rate) then 11
     end as salary_histogram_bucket
     
 from 
@@ -179,6 +188,7 @@ from
         on cs.contract_id = pcs.contract_id
     left join {{ active_snapshot('seniority_snapshot') }} as ss
         on cs.seniority_id = ss.seniority_id
+    -- Salary insight joins
     left join {{ ref('salary_model_new_20211129') }} as smn
         on lower(smn.jobtitle) = lower(cs.job_title_name)
         and smn.seniority_id = cs.seniority_id
@@ -199,3 +209,9 @@ from
     left join {{ active_snapshot('work_statements_snapshot') }} as ws
         on ws.contract_id = cs.contract_id
         and ws.status = 'active'
+    left join conversion fxcs
+        on fxcs.to_currency = cs.currency
+        and fxcs.created_at_fx = cs.created_at::date
+    left join conversion fxsmn
+        on fxsmn.to_currency = smn.currency
+        and fxsmn.created_at_fx = '2021-11-29'
