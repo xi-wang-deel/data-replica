@@ -10,6 +10,27 @@ with contracts_with_last_info as (
         *,
         iff(row_number() over (partition by contractor_profile_id order by created_at desc) = 1, true, false) as is_latest_contract_for_contractor
     from {{ active_snapshot('contract_snapshot') }}
+),
+
+salary_missing_country as (
+    select distinct
+        jobtitle,
+        seniority_id
+    from {{ ref('salary_model_new_20211129') }}
+), 
+
+salary_missing_seniority as (
+    select distinct
+        jobtitle,
+        country
+    from {{ ref('salary_model_new_20211129') }}
+), 
+
+salary_missing_jobtitle as (
+    select distinct
+        seniority_id,
+        country
+    from {{ ref('salary_model_new_20211129') }}
 )
 
 select distinct
@@ -115,10 +136,16 @@ select distinct
     last_value(pcs.status) over(partition by pcs.contract_id order by pcs.created_at) as payment_cycle_status,
 
     -- Salary Insights
-    iff(smn.jobtitle is not null, true, false) as is_salary_insight_match,
-    smn.confidence,
     case 
-        when ws.scale = 'hourly' then 744
+        when date(cs.created_at) < '2021-11-29' then null  -- not in product before this date
+        else iff(smn.jobtitle is not null, true, false) 
+    end as is_salary_insight_match,
+    smn.confidence,
+    iff(smc.jobtitle is not null, true, false) as is_only_missing_country,
+    iff(sms.jobtitle is not null, true, false) as is_only_missing_seniority,
+    iff(smj.seniority_id is not null, true, false) as is_only_missing_jobtitle,
+    case 
+        when ws.scale = 'hourly' then 240
         when ws.scale = 'daily' then 30
         when ws.scale = 'weekly' then 4
         when ws.scale = 'biweekly' then 2 
@@ -127,17 +154,17 @@ select distinct
     end as month_scaling,
     case 
         when ws.rate * month_scaling * 12 < smn.d1 then 0
-        when ws.rate * month_scaling * 12 < smn.d1 + ((smn.d9 - smn.d1) / 10) then 1
-        when ws.rate * month_scaling * 12 < smn.d1 + (2 * (smn.d9 - smn.d1) / 10) then 2
-        when ws.rate * month_scaling * 12 < smn.d1 + (3 * (smn.d9 - smn.d1) / 10) then 3
-        when ws.rate * month_scaling * 12 < smn.d1 + (4 * (smn.d9 - smn.d1) / 10) then 4
-        when ws.rate * month_scaling * 12 < smn.d1 + (5 * (smn.d9 - smn.d1) / 10) then 5
-        when ws.rate * month_scaling * 12 < smn.d1 + (6 * (smn.d9 - smn.d1) / 10) then 6
-        when ws.rate * month_scaling * 12 < smn.d1 + (7 * (smn.d9 - smn.d1) / 10) then 7
-        when ws.rate * month_scaling * 12 < smn.d1 + (8 * (smn.d9 - smn.d1) / 10) then 8
-        when ws.rate * month_scaling * 12 < smn.d1 + (9 * (smn.d9 - smn.d1) / 10) then 9
-        when ws.rate * month_scaling * 12 < smn.d9 then 10
-        else 11 -- >d9
+        when ws.rate * month_scaling * 12 <= smn.d1 + ((smn.d9 - smn.d1) / 10) then 1
+        when ws.rate * month_scaling * 12 <= smn.d1 + (2 * (smn.d9 - smn.d1) / 10) then 2
+        when ws.rate * month_scaling * 12 <= smn.d1 + (3 * (smn.d9 - smn.d1) / 10) then 3
+        when ws.rate * month_scaling * 12 <= smn.d1 + (4 * (smn.d9 - smn.d1) / 10) then 4
+        when ws.rate * month_scaling * 12 <= smn.d1 + (5 * (smn.d9 - smn.d1) / 10) then 5
+        when ws.rate * month_scaling * 12 <= smn.d1 + (6 * (smn.d9 - smn.d1) / 10) then 6
+        when ws.rate * month_scaling * 12 <= smn.d1 + (7 * (smn.d9 - smn.d1) / 10) then 7
+        when ws.rate * month_scaling * 12 <= smn.d1 + (8 * (smn.d9 - smn.d1) / 10) then 8
+        when ws.rate * month_scaling * 12 <= smn.d1 + (9 * (smn.d9 - smn.d1) / 10) then 9
+        when ws.rate * month_scaling * 12 <= smn.d9 then 10
+        when ws.rate * month_scaling * 12 > smn.d9 then 11
     end as salary_histogram_bucket
     
 from 
@@ -155,6 +182,19 @@ from
     left join {{ ref('salary_model_new_20211129') }} as smn
         on lower(smn.jobtitle) = lower(cs.job_title_name)
         and smn.seniority_id = cs.seniority_id
+        and smn.country = cs.country
+        and date(cs.created_at) >= '2021-11-29'
+    left join salary_missing_country smc
+        on lower(smc.jobtitle) = lower(cs.job_title_name)
+        and smc.seniority_id = cs.seniority_id
+        and date(cs.created_at) >= '2021-11-29'
+    left join salary_missing_seniority sms
+        on lower(sms.jobtitle) = lower(cs.job_title_name)
+        and sms.country = cs.country
+        and date(cs.created_at) >= '2021-11-29'
+    left join salary_missing_jobtitle smj
+        on smj.seniority_id = cs.seniority_id
+        and smj.country = cs.country
         and date(cs.created_at) >= '2021-11-29'
     left join {{ active_snapshot('work_statements_snapshot') }} as ws
         on ws.contract_id = cs.contract_id
