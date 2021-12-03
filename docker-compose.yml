@@ -47,7 +47,7 @@ x-airflow-common:
   &airflow-common
 #   image: apache/airflow:2.0.2  # Same as MWAA
   build: ./
-  user: root
+  # user: root
   environment:
     &airflow-common-env
     AIRFLOW__CORE__EXECUTOR: CeleryExecutor

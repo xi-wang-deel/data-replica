@@ -13,10 +13,20 @@ COPY ./dbt /home/airflow/dbt
 RUN mkdir /home/airflow/sql
 COPY ./sql /home/airflow/sql
 
+# Create and copy the ochestration folder
+RUN mkdir /home/airflow/orchestration
+COPY ./orchestration /home/airflow/orchestration
+
+# Copy entrypoint
+COPY ./docker_entrypoint.sh ./entrypoint.sh
+
 # Add other python packages included in MWAA
 RUN pip3 install apache-airflow-providers-amazon==1.4.0
 # RUN pip3 install apache-airflow-providers-slack[http]==3.0.0
 
+# ENTRYPOINT sh ./entrypoint.sh
+ENV DBT_PROFILES_DIR /home/airflow/dbt
+RUN python3 /home/airflow/orchestration/dbt_cd/pickle_tests.py
 
 # Update and install git
 # This is here so that sys_checks runs successfully

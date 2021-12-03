@@ -1,5 +1,5 @@
-from datetime import time
 import json
+import pickle
 from typing import Optional
 from airflow.models import Variable
 from airflow.models.dag import DagContext
@@ -58,26 +58,32 @@ class DbtTaskGenerator(TaskMixin):
 
         self.data = get_manifest()
         self.nodes = self._filter_nodes()
+        self.test_models = self._get_test_models()
         self.dbt_tasks = self._prep_tasks()
         
     
     def map_tasks(self, upstream: BaseOperator=None, downstream: BaseOperator=None) -> None:
         """Creates all of the DAG's mappings"""
         if downstream: dependencies = set()
+        if upstream: self.nodes = set(self.nodes)
 
         for node in self.nodes:
             # Set dependency to run tests
             obj_type = node.split('.')[0]
-            test = node.replace(obj_type, 'test')
             
-            self.dbt_tasks[node] >> self.dbt_tasks[test]
+            if node.split('.')[-1] in self.test_models:
+                test = node.replace(obj_type, 'test')
+                self.dbt_tasks[node] >> self.dbt_tasks[test]
             
             # Set all model -> model dependencies
             upstream_nodes = self.data['nodes'][node]['depends_on']['nodes']
 
             for upstream_node in upstream_nodes:
                 if upstream_node.split('.')[0] in self.wanted_objects and upstream_node in self.nodes:
-                    self.dbt_tasks[upstream_node] >> self.dbt_tasks[node]
+                    
+                    upstream_type = upstream_node.split('.')[0]
+                    upstream_test = upstream_node.replace(upstream_type, 'test')
+                    (self.dbt_tasks[upstream_test] if upstream_node.split('.')[-1] in self.test_models else self.dbt_tasks[upstream_node]) >> self.dbt_tasks[node]
 
                     if downstream: dependencies.add(upstream_node)
 
@@ -118,24 +124,36 @@ class DbtTaskGenerator(TaskMixin):
         ) as self.parent_group:
             
             for node in self.nodes:
-                self.child_group = TaskGroup(
-                    group_id=node.split('.')[-1], 
-                    dag=self.dag, 
-                    ui_color=self.child_ui_color
-                )
 
                 obj_type = node.split('.')[0] # wanted_objects
-                cmd = self.dbt_commands.get(obj_type)
-                test = node.replace(obj_type, 'test')
+                self.child_group = None
 
+                if node.split('.')[-1] in self.test_models:
+                    self.child_group = TaskGroup(
+                        group_id=node.split('.')[-1], 
+                        dag=self.dag, 
+                        ui_color=self.child_ui_color
+                    )
+                    test = node.replace(obj_type, 'test')
+                    dbt_tasks[test] = self._make_dbt_task(node, obj_type, 'test -m')
+                
+                cmd = self.dbt_commands.get(obj_type)       
                 dbt_tasks[node] = self._make_dbt_task(node, obj_type, cmd)
-                dbt_tasks[test] = self._make_dbt_task(node, obj_type, 'test -m')
 
         return dbt_tasks
 
 
-    def _filter_nodes(self) -> set:
+    def _filter_nodes(self) -> list:
         """Filter wanted dbt objects"""
-        return set(node for node in self.data['nodes'].keys() 
+        return [node for node in self.data['nodes'].keys() 
                 if node.split(".")[0] in self.wanted_objects
-                    and (not self.tag or self.tag in self.data['nodes'][node]['tags']))
+                    and (not self.tag or self.tag in self.data['nodes'][node]['tags'])]
+
+
+    def _get_test_models(self) -> set:
+        """Get models with tests from pickle file"""
+        file_name = DBT_HOME + 'models_to_test.pickle'
+        with open(file_name, "rb") as f:
+            models = pickle.load(f)
+
+        return models

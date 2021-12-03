@@ -92,10 +92,23 @@ steps:
       from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
     DBT_TARGET: /tmp/dbt_target
 
+- name: pickle test set
+  image: python:3.7.10-slim
+  depends_on:
+    - set key path
+  when:
+    event:
+      - push
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      export DBT_PROFILES_DIR=/drone/src/airflow/dags/dbt
+      python3 orchestration/dbt_cd/pickle_tests.py
+
 - name: sync dags
   image: plugins/s3-sync:latest
   depends_on: 
-    - set key path
+    - pickle test set
   when:
     event:
       - push
@@ -169,8 +182,8 @@ steps:
       touch "$PRIVATE_KEY_PATH"
       chmod 777 "$PRIVATE_KEY_PATH"
       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
-      pip3 install -r orchestration/clean_dbt_test/requirements.txt
-      python3 orchestration/clean_dbt_test/drop_dbs.py
+      pip3 install -r orchestration/dbt_cd/clean_dbt_test/requirements.txt
+      python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
   environment:
     &snowflake-common
     SNOWFLAKE_ACCOUNT:
