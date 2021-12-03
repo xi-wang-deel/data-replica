@@ -152,7 +152,7 @@ class DbtTaskGenerator(TaskMixin):
 
     def _get_test_models(self) -> set:
         """Get models with tests from pickle file"""
-        file_name = DBT_HOME + 'models_to_test.pickle'
+        file_name = DBT_HOME + '/models_to_test.pickle'
         with open(file_name, "rb") as f:
             models = pickle.load(f)
 
