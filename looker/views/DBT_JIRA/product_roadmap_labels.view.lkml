@@ -1,14 +1,11 @@
 view: product_roadmap_labels {
   derived_table: {
-    sql: select issues.*,epics.epic_name as epic_name_needed, epics.ticket_start_date as epic_start_date, epics.due_date as epic_due_date, epics.project_name as project_epic_name, concat('https://letsdeel.atlassian.net/browse/',epics.issue_key) as epic_link, epics.priority AS priority_epic, epics.status_name as status_epic from
-       "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as epics
-        inner join "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as issues on issues.EPIC_ISSUE_ID = epics.ISSUE_ID where epics.ISSUE_TYPE = 'Epic' and lower(epics.label_tag) LIKE '%q4_2021%'
+    sql: select issues.*,
+        epics.issue_summary as epic_summary, epics.epic_name as epic_name_needed, epics.ticket_start_date as epic_start_date, epics.due_date as epic_due_date, epics.project_name as epic_project_name, concat('https://letsdeel.atlassian.net/browse/',epics.issue_key) as epic_link, epics.priority AS epic_priority, epics.status_name as epic_status
+        from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as epics
+        inner join "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as issues on issues.EPIC_ISSUE_ID = epics.ISSUE_ID
+        where epics.ISSUE_TYPE = 'Epic' and lower(epics.label_tag) LIKE '%q4_2021%'
         ;;
-  }
-
-  measure: count {
-    type: count
-    drill_fields: [detail*]
   }
 
   dimension: issue_id {
@@ -118,14 +115,14 @@ view: product_roadmap_labels {
     type: string
     sql: ${TABLE}."EPIC_LINK";;
   }
-  dimension: priority_epic {
+  dimension: epic_priority {
     type: string
-    sql: ${TABLE}."PRIORITY_EPIC";;
+    sql: ${TABLE}."EPIC_PRIORITY";;
   }
 
-  dimension: status_epic {
+  dimension: epic_status {
     type: string
-    sql: ${TABLE}."STATUS_EPIC";;
+    sql: ${TABLE}."EPIC_STATUS";;
   }
 
   dimension: desired_epic {
@@ -133,14 +130,19 @@ view: product_roadmap_labels {
     sql: ${TABLE}."EPIC_NAME_NEEDED";;
   }
 
-  dimension: project_epic_name {
+  dimension: epic_project_name {
     type: string
-    sql: ${TABLE}."PROJECT_EPIC_NAME";;
+    sql: ${TABLE}."EPIC_PROJECT_NAME";;
   }
 
   dimension: bug_discovered_on {
     type: string
     sql: ${TABLE}."BUG_DISCOVERED_ON" ;;
+  }
+
+  dimension: epic_summary {
+    type: string
+    sql: ${TABLE}."EPIC_SUMMARY" ;;
   }
 
   dimension: epic_name {
@@ -249,6 +251,16 @@ view: product_roadmap_labels {
   # CUSTOM MEASURES FOR TICKETS
   #############################
 
+  measure: distinct_epics {
+    type: count_distinct
+    sql: ${epic_issue_id} ;;
+  }
+
+  measure: distinct_issues {
+    type: count_distinct
+    sql: CASE WHEN ${issue_type} NOT IN ('Epic') THEN ${issue_id} END;;
+    drill_fields: [issue_detail*]
+  }
 
   measure: number_of_open_issues {
     type: count
@@ -266,14 +278,25 @@ view: product_roadmap_labels {
     drill_fields: [issue_detail*]
   }
 
-  measure: distinct_epics {
+  measure: number_of_closed_epics {
     type: count_distinct
-    sql: ${desired_epic} ;;
-  }
-
-  measure: distinct_issues {
-    type: count_distinct
-    sql: CASE WHEN ${issue_type} NOT IN ('Epic') THEN ${issue_id} END;;
+    sql:  CASE WHEN ${epic_status} = 'Closed' THEN ${epic_issue_id} END;;
     drill_fields: [issue_detail*]
   }
+
+  measure: epics_completion_rate {
+    type: number
+    value_format_name: percent_2
+    sql:  ${number_of_closed_epics} / ${distinct_epics};;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: issues_completion_rate {
+    type: number
+    value_format_name: percent_2
+    sql:  ${number_of_closed_issues} / ${distinct_issues};;
+    drill_fields: [issue_detail*]
+  }
+
+
 }
