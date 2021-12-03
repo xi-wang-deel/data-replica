@@ -112,7 +112,33 @@ select distinct
     first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) as first_payment_at,
     last_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) as last_payment_at,
     last_value(pcs.due_at) over(partition by pcs.contract_id order by pcs.created_at) as next_payment_due_at,
-    last_value(pcs.status) over(partition by pcs.contract_id order by pcs.created_at) as payment_cycle_status
+    last_value(pcs.status) over(partition by pcs.contract_id order by pcs.created_at) as payment_cycle_status,
+
+    -- Salary Insights
+    iff(smn.jobtitle is not null, true, false) as is_salary_insight_match,
+    smn.confidence,
+    case 
+        when ws.scale = 'hourly' then 744
+        when ws.scale = 'daily' then 30
+        when ws.scale = 'weekly' then 4
+        when ws.scale = 'biweekly' then 2 
+        when ws.scale = 'semimonthly' then 2
+        when ws.scale = 'monthly' then 1 
+    end as month_scaling,
+    case 
+        when ws.rate * month_scaling * 12 < smn.d1 then 0
+        when ws.rate * month_scaling * 12 < smn.d1 + ((smn.d9 - smn.d1) / 10) then 1
+        when ws.rate * month_scaling * 12 < smn.d1 + (2 * (smn.d9 - smn.d1) / 10) then 2
+        when ws.rate * month_scaling * 12 < smn.d1 + (3 * (smn.d9 - smn.d1) / 10) then 3
+        when ws.rate * month_scaling * 12 < smn.d1 + (4 * (smn.d9 - smn.d1) / 10) then 4
+        when ws.rate * month_scaling * 12 < smn.d1 + (5 * (smn.d9 - smn.d1) / 10) then 5
+        when ws.rate * month_scaling * 12 < smn.d1 + (6 * (smn.d9 - smn.d1) / 10) then 6
+        when ws.rate * month_scaling * 12 < smn.d1 + (7 * (smn.d9 - smn.d1) / 10) then 7
+        when ws.rate * month_scaling * 12 < smn.d1 + (8 * (smn.d9 - smn.d1) / 10) then 8
+        when ws.rate * month_scaling * 12 < smn.d1 + (9 * (smn.d9 - smn.d1) / 10) then 9
+        when ws.rate * month_scaling * 12 < smn.d9 then 10
+        else 11 -- >d9
+    end as salary_histogram_bucket
     
 from 
     contracts_with_last_info as cs
@@ -126,3 +152,10 @@ from
         on cs.contract_id = pcs.contract_id
     left join {{ active_snapshot('seniority_snapshot') }} as ss
         on cs.seniority_id = ss.seniority_id
+    left join {{ ref('salary_model_new_20211129') }} as smn
+        on lower(smn.jobtitle) = lower(cs.job_title_name)
+        and smn.seniority_id = cs.seniority_id
+        and date(cs.created_at) >= '2021-11-29'
+    left join {{ active_snapshot('work_statements_snapshot') }} as ws
+        on ws.contract_id = cs.contract_id
+        and ws.status = 'active'

@@ -42,14 +42,15 @@ sources:
       - name: proofofaddressverifications
       - name: repayments
       - name: salesforceaccounts
+      - name: screenings
+      - name: seniority
       - name: teams
       - name: teamprofiles
       - name: transaction
       - name: users
       - name: withdrawal
       - name: withdraw_method
-      - name: seniority
-      - name: screenings
+      - name: workstatements
 
   - name: deel_payments
     database: raw
