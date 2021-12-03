@@ -347,6 +347,41 @@ view: fact_contracts {
     sql: ${TABLE}."PAYMENT_CYCLE_STATUS" ;;
   }
 
+  dimension: is_salary_insight_match {
+    type: string
+    sql: ${TABLE}."IS_SALARY_INSIGHT_MATCH" ;;
+  }
+
+  dimension: confidence {
+    type: string
+    sql: ${TABLE}."CONFIDENCE" ;;
+  }
+
+  dimension: is_only_missing_country {
+    type: string
+    sql: ${TABLE}."IS_ONLY_MISSING_COUNTRY" ;;
+  }
+
+  dimension: is_only_missing_seniority {
+    type: string
+    sql: ${TABLE}."IS_ONLY_MISSING_SENIORITY" ;;
+  }
+
+  dimension: is_only_missing_jobtitle {
+    type: string
+    sql: ${TABLE}."IS_ONLY_MISSING_JOBTITLE" ;;
+  }
+
+  dimension: month_scaling {
+    type: number
+    sql: ${TABLE}."MONTH_SCALING" ;;
+  }
+
+  dimension: salary_histogram_bucket {
+    type: number
+    sql: ${TABLE}."SALARY_HISTOGRAM_BUCKET" ;;
+  }
+
   ################
   # SETS
   ################
@@ -470,6 +505,27 @@ view: fact_contracts {
     drill_fields: [detail*]
   }
 
+  measure: count_missing_country {
+    type: sum
+    group_label: "Salary insight measures"
+    sql: case when ${is_only_missing_country} = 'true' then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_missing_seniority {
+    type: sum
+    group_label: "Salary insight measures"
+    sql: case when ${is_only_missing_seniority} = 'true' then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_missing_jobtitle {
+    type: sum
+    group_label: "Salary insight measures"
+    sql: case when ${is_only_missing_jobtitle} = 'true' then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
   measure: avg_time_countersign {
     type:  average
     precision: 2
@@ -477,4 +533,6 @@ view: fact_contracts {
     sql: ${time_to_countersign} ;;
     drill_fields: [details*]
   }
+
+
 }
