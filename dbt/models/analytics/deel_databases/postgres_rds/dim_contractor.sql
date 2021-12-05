@@ -38,7 +38,7 @@ select distinct
     con.company_data['personal']['lastName']::varchar as last_name,
     con.company_data['personal']['birthDate']::varchar as birth_date,
     con.company_data['personal']['country']::varchar as residential_country,
-    con.company_data['personal']['province']::varchar as residential_province,
+    coalesce(con.company_data['personal']['province']::varchar, con.company_data['province']::varchar) as residential_province,
     con.company_data['personal']['city']::varchar as city,
     con.company_data['personal']['street']::varchar as street,
     con.company_data['personal']['zip']::varchar as zip,
