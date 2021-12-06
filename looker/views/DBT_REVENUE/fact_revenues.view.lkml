@@ -44,7 +44,26 @@ view: revenues {
 
   dimension: is_new_company {
     type: yesno
+    group_label: "Is new company?"
     sql: ${TABLE}."IS_NEW_COMPANY" = 1 ;;
+  }
+
+  dimension: is_new_company_1mth {
+    type: yesno
+    group_label: "Is new company?"
+    sql: ${TABLE}."IS_NEW_COMPANY_1MTH" = 1 ;;
+  }
+
+  dimension: is_new_company_2mths {
+    type: yesno
+    group_label: "Is new company?"
+    sql: ${TABLE}."IS_NEW_COMPANY_2MTHS" = 1 ;;
+  }
+
+  dimension: is_new_company_4mths {
+    type: yesno
+    group_label: "Is new company?"
+    sql: ${TABLE}."IS_NEW_COMPANY_4MTHS" = 1 ;;
   }
 
   dimension: is_new_contract {
