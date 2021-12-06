@@ -144,6 +144,10 @@ select distinct
     last_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) as last_payment_at,
     last_value(pcs.due_at) over(partition by pcs.contract_id order by pcs.created_at) as next_payment_due_at,
     last_value(pcs.status) over(partition by pcs.contract_id order by pcs.created_at) as payment_cycle_status,
+    case
+        when datediff('day',cs.created_at,current_date()) > 30 then ' 30 days +'
+        else to_char(cs.created_at,'yyyy-mm-dd')
+    end as created_date_category,
 
     -- Salary Insights
     case 

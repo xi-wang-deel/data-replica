@@ -30,8 +30,7 @@ eor_contract_accruing_deposits as (
 ),
 
 active_payroll as (
-    select distinct
-        eor_contract_id
+    select distinct eor_contract_id
     from {{ active_snapshot('eor_payrolls_snapshot') }}
     where 
         date_trunc('day', "start") <= date_trunc('day',current_date())
@@ -164,7 +163,7 @@ select
     ec.total_non_optional_uploaded_files,
     ec.total_missing_files,
     ec.total_non_optional_missing_files,
-    ec.first_deposit_created_at ,
+    ec.first_deposit_created_at,
     ec.first_deposit_due_at,
     ec.first_deposit_paid_at,
     ec.count_deposits,
@@ -200,12 +199,10 @@ select
     case
         when date_part('day', invup.latest_invoice_updated_at) >= 15 then 1
         when date_part('day', invup.latest_invoice_updated_at) < 15 then 0
-        else null  -- no invoice this month
     end as invoice_updated_after_15th,
     case
         when date_part('day', invup.latest_invoice_updated_at) >= 25 then 1
         when date_part('day', invup.latest_invoice_updated_at) < 25 then 0
-        else null  -- no invoice this month
     end as invoice_updated_after_25th,
     case 
         when aproll.eor_contract_id is not null then 1
@@ -213,7 +210,11 @@ select
     end as is_active_payroll,
     apslip.total_active_payslips,
     apslip.total_active_payslips_pending_approval,
-    apslip.total_active_payslips_approved 
+    apslip.total_active_payslips_approved,
+    case
+        when datediff('day',ec.created_at,current_date()) > 30 then ' 30 days +'
+        else to_char(ec.created_at,'yyyy-mm-dd')
+    end as created_date_category
 from 
     {{ ref('base_eor_contracts') }} ec
     left join {{ active_snapshot('contract_snapshot') }} c

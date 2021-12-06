@@ -41,7 +41,12 @@ with issues as (
         case
             when lower(it.name) in ('sub-task', 'subtask') then 'Subtask'
             else it.name
-        end as issue_type
+        end as issue_type,
+        case
+            when datediff('day',created_at,current_date()) > 30 then ' 30 days +'
+            else to_char(created_at,'yyyy-mm-dd')
+        end as created_date_category
+
     from
         {{ source('jira','issue') }} as ji
         left join {{ source('jira','resolution') }} as re

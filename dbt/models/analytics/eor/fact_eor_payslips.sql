@@ -21,7 +21,11 @@ select
     created_at,
     updated_at,
     deleted_at,
-    iff(row_number() over (partition by eor_contract_id order by created_at desc) = 1, true, false) as is_most_recent
+    iff(row_number() over (partition by eor_contract_id order by created_at desc) = 1, true, false) as is_most_recent,
+    case
+        when datediff('day',created_at,current_date()) > 30 then ' 30 days +'
+        else to_char(created_at,'yyyy-mm-dd')
+    end as created_date_category
 from
     {{ active_snapshot('eor_payslips_snapshot') }}
 where eor_contract_id is not null
