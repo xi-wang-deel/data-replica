@@ -22,7 +22,7 @@ LOOKER_USERS = {
         'client_id': os.getenv('LOOKERSDK_CLIENT_ID'),
         'client_secret': os.getenv('LOOKERSDK_CLIENT_SECRET'),
     },
-    'Drone_2': {
+    'Drone II': {
         'client_id': os.getenv('LOOKERSDK_CLIENT_ID_2'),
         'client_secret': os.getenv('LOOKERSDK_CLIENT_SECRET_2'),
     },

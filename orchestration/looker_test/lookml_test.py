@@ -176,7 +176,7 @@ def set_drone_user(dbt_models: list) -> int:
 
     drone_user = None
     while not drone_user:
-        drone_users = sdk.search_users_names(pattern='drone')
+        drone_users = sdk.search_users_names(pattern='drone%')
         for user in drone_users:
             user_name = user.first_name
             user_id = user.id
