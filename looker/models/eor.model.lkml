@@ -59,6 +59,11 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.employee_profile_id} = ${dim_contractor.id} ;;
     relationship: many_to_one
   }
+  join: dim_contract_creator {
+    type: left_outer
+    sql_on: ${contract.creator_profile_id} = ${dim_contract_creator.id} ;;
+    relationship: many_to_one
+  }
   join: resident_country {
     from: dim_country
     type: left_outer
