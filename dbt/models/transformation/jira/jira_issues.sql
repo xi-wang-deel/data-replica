@@ -303,6 +303,7 @@ combine as (
         ilsp.label_tag,
         ilsp.status_name,
         ilsp.issue_type,
+        ilsp.created_date_category,
         bd.name as bug_discovered_on,
         case
             when ilsp.issue_type = 'Epic'
