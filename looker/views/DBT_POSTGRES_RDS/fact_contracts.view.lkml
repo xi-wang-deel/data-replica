@@ -418,6 +418,11 @@ view: fact_contracts {
     ]
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
   #####################
   # CUSTOM DIMENSIONS
   #####################

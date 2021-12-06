@@ -321,6 +321,11 @@ view: fact_eor_sow {
     sql: ${TABLE}."VARIABLE" ;;
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
 ##################
 #    MEASURES    #
 ##################

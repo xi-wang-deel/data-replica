@@ -257,6 +257,11 @@ view: fact_jira_issues {
     description: "Ticket assigned Region by Legal"
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

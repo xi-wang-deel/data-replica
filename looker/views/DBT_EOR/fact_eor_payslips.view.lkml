@@ -148,6 +148,11 @@ view: fact_eor_payslips {
     sql: ${TABLE}."UPLOADER_USER_ID" ;;
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
   #####################
   #       MEASURES    #
   #####################

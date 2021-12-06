@@ -323,6 +323,11 @@ view: tickets{
     sql: ${TABLE}.via_source_rel ;;
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
   #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {

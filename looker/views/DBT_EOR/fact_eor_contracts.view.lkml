@@ -909,9 +909,10 @@ view: fact_eor_contracts {
     sql: ${contract.contractor_signed_raw};;
   }
 
-
-
-
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
 
 ########################
 # CUSTOM DIMENSIONS
