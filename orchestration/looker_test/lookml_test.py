@@ -49,7 +49,15 @@ def main():
 
     explore_names = get_objs_from_files(explore_paths, 'explore')
     view_names = get_objs_from_files(views_paths, 'view')
-    model_explores = get_model_explores(view_names, dbt_models)
+
+    try:
+        model_explores = get_model_explores(view_names, dbt_models)
+    except Exception as e:
+        time.sleep(30)
+        open_looker_user(user_id)
+        log.error(e)
+        sys.exit(colored('Oops.. There was an error with the API, please try again in a bit', 'red'))
+
 
     if dbt_models and (not model_explores or 
         (model_explores and not [v for v in model_explores if v[0] == 'dbt'])
@@ -182,7 +190,7 @@ def set_drone_user(dbt_models: list) -> int:
             user_id = user.id
 
             if user_name not in LOOKER_USERS:
-                log.warning(f'Picked up invalid user: {user_name}. Try rebasing')
+                log.warning(colored(f'Picked up invalid user: {user_name}. Try rebasing', 'yellow'))
                 continue
 
             user_val = sdk.user_attribute_user_values(
@@ -190,7 +198,7 @@ def set_drone_user(dbt_models: list) -> int:
 
             assert user_val.name == db_att
             if not user_val.value == 'open':
-                log.info(f'User {user_name} is already connected to {user_val.value}')
+                log.info(colored(f'User {user_name} is already connected to {user_val.value}', 'green'))
                 continue
 
             user_att_val = sdk.set_user_attribute_user_value(
@@ -205,9 +213,9 @@ def set_drone_user(dbt_models: list) -> int:
             time.sleep(15)
 
     if drone_user not in LOOKER_USERS:
-        sys.exit(f'The credentials for the drone user "{drone_user}" were not found.')
+        sys.exit(colored(f'The credentials for the drone user "{drone_user}" were not found.', 'red'))
 
-    log.info(f'Using user: "{drone_user}" and db: "{pr_db}" to test lookml')
+    log.info(colored(f'Using user: "{drone_user}" and db: "{pr_db}" to test lookml', 'green'))
 
     user_keys = LOOKER_USERS[drone_user]
 
@@ -322,8 +330,8 @@ def get_model_explores(views: list, dbt_models: list) -> list:
                 if sql_table_name in dbt_models:
                     model_exp.append(('dbt', f'{model}/{model_explore.name}'))
 
-            time.sleep(.75)
-        time.sleep(.75)
+            time.sleep(1)
+        time.sleep(1)
     
     return model_exp
 
