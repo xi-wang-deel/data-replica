@@ -67,7 +67,7 @@ view: fact_poa_verifications {
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [poa_verification_id, profile_id, status]
   }
 
   measure: median_time_to_decision_hours {
