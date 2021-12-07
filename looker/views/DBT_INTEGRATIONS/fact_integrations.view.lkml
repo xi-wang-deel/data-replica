@@ -44,6 +44,12 @@ view: integrations {
     description: "Is true if org has an HR integration"
   }
 
+  dimension: has_onboarding_integration {
+    type: yesno
+    sql: ${TABLE}."HAS_ONBOARDING_INTEGRATION" = 1   ;;
+    description: "Is true if org has an Onboarding integration"
+  }
+
     dimension: accounting_integration_type {
       type: string
       sql: ${TABLE}."ACCOUNTING_INTEGRATION_TYPE" ;;
@@ -55,6 +61,12 @@ view: integrations {
       sql: ${TABLE}."HR_INTEGRATION_TYPE" ;;
       description: "Indicates HR Integration Type"
     }
+
+  dimension: onboarding_integration_type {
+    type: string
+    sql: ${TABLE}."ONBOARDING_INTEGRATION_TYPE" ;;
+    description: "Indicates HR Integration Type"
+  }
 
     dimension: accounting_contractors_synced {
       type: number
@@ -140,6 +152,12 @@ view: integrations {
     drill_fields: [accounting_detail*]
   }
 
+  measure: count_distinct_onboarding_integrations {
+    type: count_distinct
+    sql: case when ${has_onboarding_integration} = 'Yes' then ${organization_id} end ;;
+    drill_fields: [onboarding_detail*]
+  }
+
 
     measure: number_of_orgs_accounting_synced_over_80 {
       type: count
@@ -177,6 +195,10 @@ view: integrations {
     set: hr_detail {
       fields: [organization_name, hr_integration_type, hr_contractors_synced,hr_contractors_not_synced, hr_contractors_percent_synced]
     }
+
+  set: onboarding_detail {
+    fields: [organization_name, onboarding_integration_type]
+  }
 
     set: integrations_detail {
       fields: [organization_name, accounting_integration_type,accounting_contractors_percent_synced, hr_integration_type, hr_contractors_percent_synced]
