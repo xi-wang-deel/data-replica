@@ -118,6 +118,11 @@ view: fact_advances {
     description: "Buckets based on advance amount from 0-50, 51-500, 501-1000, 1001-2000, 2001-5000, 5000+"
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
   ######################
   # CUSTOM DIMENSIONS
   ######################

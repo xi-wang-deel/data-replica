@@ -7,6 +7,7 @@
 
 select 
     invoice_id,
+    'https://admin.deel.network/invoices/single/' || invoice_id as admin_dash_link,
     contract_id,
     contractor_profile_id,
     profile_id as client_profile_id,

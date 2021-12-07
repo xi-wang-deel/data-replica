@@ -32,7 +32,6 @@ select
     case 
         when adv.approved_at is not null and adv.pending_at is null then 'auto_approved'
         when adv.approved_at is not null and adv.pending_at is not null then 'manual_approval'
-        else null
     end as approval_type,
     adv.due_date,
     adv.advance_amount,
@@ -48,7 +47,11 @@ select
         when adv.advance_amount <= 2500 then '4. 1001-2500'
         when adv.advance_amount <= 5000 then '5. 2501-5000'
         else '7. 5000+' 
-    end as advance_amount_bucket
+    end as advance_amount_bucket,
+    case
+        when datediff('day',adv.created_at,current_date()) > 30 then ' 30 days +'
+        else to_char(adv.created_at,'yyyy-mm-dd')
+    end as created_date_category --Column for back-office cleanliness dashboard
 
 from 
     {{ active_snapshot('advances_snapshot') }} adv
