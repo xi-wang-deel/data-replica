@@ -149,6 +149,11 @@ view: fact_withdrawal {
     sql: ${TABLE}."WITHDRAWAL_AMOUNT_USD" ;;
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [withdrawal_id, withdrawal_method]

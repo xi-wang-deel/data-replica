@@ -60,6 +60,11 @@ view: fact_poa_verifications {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: []

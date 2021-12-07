@@ -27,6 +27,10 @@ select
     w.approval_required_reason,
     w.client_method,
     w.created_at,
+    case
+        when datediff('day',w.created_at,current_date()) > 30 then ' 30 days +'
+        else to_char(w.created_at,'yyyy-mm-dd')
+    end as created_date_category, --Column for back-office cleanliness dashboard
     w.updated_at,
     t.currency as transaction_currency,
     iff((w.used_psp = 'coinbase' or w.payment_method = 'coinbase'), coalesce(w.payload['currency'], w.payload['withdrawalCurrency'])::string, t.currency) as transaction_currency_with_crypto,

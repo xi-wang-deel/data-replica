@@ -103,6 +103,11 @@ view: fact_screenings {
     sql: ${TABLE}."UPDATED_BY_USER_ID" ;;
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: []

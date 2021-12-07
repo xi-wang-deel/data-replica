@@ -72,7 +72,11 @@ select
         when updated_at is null then null
         when date_part('day', updated_at) >= 25 then true
         when date_part('day', updated_at) < 25 then false
-    end as invoice_updated_after_25th
+    end as invoice_updated_after_25th,
+    case
+        when datediff('day',created_at,current_date()) > 30 then ' 30 days +'
+        else to_char(created_at,'yyyy-mm-dd')
+    end as created_date_category --Column for back-office cleanliness dashboard
 from 
     {{ active_snapshot('invoices_snapshot') }}
 where

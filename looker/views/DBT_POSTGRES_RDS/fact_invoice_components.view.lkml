@@ -340,6 +340,11 @@ view: fact_invoice_components {
     sql: ${TABLE}."INVOICE_UPDATED_AFTER_25TH" ;;
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
   ########################
   # CUSTOM DIMENSIONS
   ########################
