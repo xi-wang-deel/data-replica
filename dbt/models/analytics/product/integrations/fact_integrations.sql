@@ -98,7 +98,6 @@ onboarding_date_series as (
         {{ ref('dim_contracts_activity') }} as c
     inner join {{ ref('product_onboarding_integrations') }} as ci
         on ci.created_at <= c.date
-        and c.client_profile_id = ci.profile_id
     order by 1,2,3
 ),
 
