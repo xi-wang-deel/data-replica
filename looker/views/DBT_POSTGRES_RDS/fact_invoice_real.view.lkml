@@ -330,6 +330,11 @@ view: fact_invoice_real {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
   ########################
   # CUSTOM DIMENSIONS
   ########################
