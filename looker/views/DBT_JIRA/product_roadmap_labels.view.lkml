@@ -116,6 +116,11 @@ view: product_roadmap_labels {
     sql: ${TABLE}."EPIC_LINK";;
   }
 
+  dimension: custom_team_name {
+    type: string
+    sql: CASE WHEN ${project_name} = 'Home' THEN 'Onboarding & Platform' ELSE ${project_name} END ;;
+  }
+
   dimension: epic_label_tag {
     type: string
     sql: ${TABLE}."EPIC_LABEL_TAG" ;;
