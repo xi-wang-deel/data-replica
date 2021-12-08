@@ -66,7 +66,8 @@ with issues as (
         left join {{ source('jira','issue_multiselect_history') }} as multi
             on multi.issue_id = ji.id
             and lower(multi.field_id) like '%label%'
-            and lower(multi.value) like '%q4_2021%'
+            and (lower(multi.value) like '%q4_2021%'
+            or lower(multi.value) like '%q1_2022%')
             and multi.is_active ilike '%true%'
         left join {{ source('jira','user') }} as u
             on u.id = ji.assignee
