@@ -1,10 +1,10 @@
 view: product_roadmap_labels {
   derived_table: {
     sql: select issues.*,
-        epics.issue_summary as epic_summary, epics.epic_name as epic_name_needed, epics.ticket_start_date as epic_start_date, epics.due_date as epic_due_date, epics.project_name as epic_project_name, concat('https://letsdeel.atlassian.net/browse/',epics.issue_key) as epic_link, epics.priority AS epic_priority, epics.status_name as epic_status
+        epics.issue_summary as epic_summary, epics.epic_name as epic_name_needed, epics.ticket_start_date as epic_start_date, epics.due_date as epic_due_date, epics.project_name as epic_project_name, concat('https://letsdeel.atlassian.net/browse/',epics.issue_key) as epic_link, epics.priority AS epic_priority, epics.status_name as epic_status, epics.label_tag as epic_label_tag
         from "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as epics
         inner join "ANALYTICS"."DBT_JIRA"."FACT_JIRA_ISSUES" as issues on issues.EPIC_ISSUE_ID = epics.ISSUE_ID
-        where epics.ISSUE_TYPE = 'Epic' and lower(epics.label_tag) LIKE '%q4_2021%'
+        where epics.ISSUE_TYPE = 'Epic' and (lower(epics.label_tag) LIKE '%q4_2021%' OR lower(epics.label_tag) LIKE '%q1_2022%')
         ;;
   }
 
@@ -115,6 +115,12 @@ view: product_roadmap_labels {
     type: string
     sql: ${TABLE}."EPIC_LINK";;
   }
+
+  dimension: epic_label_tag {
+    type: string
+    sql: ${TABLE}."EPIC_LABEL_TAG" ;;
+  }
+
   dimension: epic_priority {
     type: string
     sql: ${TABLE}."EPIC_PRIORITY";;
