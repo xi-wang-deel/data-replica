@@ -1,10 +1,17 @@
-from termcolor import colored
+import configparser
 import snowflake.connector
+from pathlib import Path
+from termcolor import colored
 
-key_path = '/Path/to/rsa_snowflake_key.p8'
-user = 'your.email@letsdeel.com'
-sf_account = 'snowflake account'
-db = 'dev_transformation'
+data_folder = Path(__file__).parents[2]
+
+config = configparser.ConfigParser()
+config.read(data_folder / 'snowflake_user.ini')
+
+key_path = config.get('user', 'keypath')
+user = config.get('user', 'user')
+sf_account = config.get('user', 'account')
+db = config.get('user', 'db')
 
 tbls_keys = {
     'ACCOUNTING_INTEGRATIONS_SNAPSHOT': 'ACCOUNTING_INTEGRATION_ID',
@@ -66,7 +73,10 @@ tbls_keys = {
     'ACCOUNTING_BILLS_SNAPSHOT': 'ACCOUNTING_BILL_ID',
     'EOR_PAYROLL_HOURLY_REPORT_SNAPSHOT': 'PAYROLL_ID, HOURLY_REPORT_ID',
     'ORGANIZATION_PROFILE_SNAPSHOT': 'ORGANIZATION_PROFILE_ID',
-    'INVOICES_PAYMENT_CYCLES_SNAPSHOT': 'INVOICE_ID, PAYMENT_CYCLE_ID'
+    'INVOICES_PAYMENT_CYCLES_SNAPSHOT': 'INVOICE_ID, PAYMENT_CYCLE_ID',
+    'WORK_STATEMENTS_SNAPSHOT': 'WORK_STATEMENT_ID',
+    'TEAM_KPIS_SNAPSHOT': 'KPI_ID',
+    'PAYMENT_RFIS_SNAPSHOT': 'RFI_ID',
 }
 
 
@@ -77,12 +87,12 @@ con = snowflake.connector.connect(
     database=db,
 )
 
+
 def get_tables():
     qry = """
-        select table_schema, table_name
-        from information_schema.tables
-        where table_schema like 'DEEL_%' and table_name like '%_SNAPSHOT'
-        and table_name not in ('TEAM_KPIS_SNAPSHOT', 'PAYMENT_RFIS_SNAPSHOT', 'EOR_ONBOARDING_STEPS_SNAPSHOT')
+    select table_schema, table_name
+    from information_schema.tables
+    where table_schema like 'DEEL_%' and table_name like '%_SNAPSHOT'
     """
     tbls = {}
     results = con.cursor().execute(qry).fetchall()
@@ -107,12 +117,14 @@ def get_dups():
         limit 1;
     """
 
+    missing_pk, has_dups = [], []
+
     for schema, tables in schema_tbls.items():
         for table in tables:
             print(f'Checking table {schema}.{table}')
 
             if table not in tbls_keys:
-                print(colored(f'\n*********** Missing PK: {schema}.{table} ***********\n', 'yellow'))
+                missing_pk.append(colored(f'\n*********** Missing PK: {schema}.{table} ***********\n', 'yellow'))
                 continue
 
             pk = tbls_keys[table]
@@ -126,7 +138,13 @@ def get_dups():
             ).fetchall()
 
             if resuls:
-                print(colored(f'\n*********** Dups found in {schema}.{table} ***********\n', 'red'))
+                has_dups.append(colored(f'\n*********** Dups found in {schema}.{table} ***********\n', 'red'))
+
+    if has_dups:
+        print('\n'.join(has_dups))
+
+    if missing_pk:
+        print('\n'.join(missing_pk))
 
 
 if __name__ == '__main__':

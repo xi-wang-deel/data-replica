@@ -162,5 +162,5 @@ dbt/packages/
 # looker
 looker/queries/
 
-# CI
-orchestration/*/*.ini
+# Config
+*.ini
