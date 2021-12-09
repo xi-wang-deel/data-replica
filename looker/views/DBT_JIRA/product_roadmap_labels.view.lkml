@@ -143,7 +143,7 @@ view: product_roadmap_labels {
 
   dimension: epic_project_name {
     type: string
-    sql: ${TABLE}."EPIC_PROJECT_NAME";;
+    sql: CASE WHEN ${TABLE}."EPIC_PROJECT_NAME" = 'Home' THEN 'Onboarding & Platform' ELSE ${TABLE}."EPIC_PROJECT_NAME" END;;
   }
 
   dimension: bug_discovered_on {
