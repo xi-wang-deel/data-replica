@@ -201,7 +201,7 @@ view: integrations {
   }
 
     set: integrations_detail {
-      fields: [organization_name, accounting_integration_type,accounting_contractors_percent_synced, hr_integration_type, hr_contractors_percent_synced]
+      fields: [organization_name, accounting_integration_type,accounting_contractors_percent_synced, hr_integration_type, hr_contractors_percent_synced,onboarding_integration_type]
     }
 
   }
