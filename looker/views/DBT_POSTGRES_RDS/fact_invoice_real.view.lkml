@@ -334,6 +334,34 @@ view: fact_invoice_real {
     type: string
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
+  
+  dimension_group: first_due_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_DUE_DATE" ;;
+  }
+
+  dimension_group: last_due_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_DUE_DATE" ;;
+  }
 
   ########################
   # CUSTOM DIMENSIONS
