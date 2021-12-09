@@ -103,14 +103,14 @@ view: fact_screenings {
     sql: ${TABLE}."UPDATED_BY_USER_ID" ;;
   }
 
-  dimension: created_date_category {
+  dimension: screening_date_category {
     type: string
-    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+    sql: ${TABLE}."SCREENING_DATE_CATEGORY" ;;
   }
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [screening_id, status, type]
   }
 
   measure: median_time_to_screening_hours {

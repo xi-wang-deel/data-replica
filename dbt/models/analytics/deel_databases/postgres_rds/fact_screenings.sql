@@ -20,8 +20,8 @@ select
     created_at,
     updated_at,
     case
-        when datediff('day',created_at,current_date()) > 30 then ' 30 days +'
-        else to_char(created_at,'yyyy-mm-dd')
-    end as created_date_category --Column for back-office cleanliness dashboard
+        when datediff('day',screening_at,current_date()) > 30 then ' 30 days +'
+        else to_char(screening_at,'yyyy-mm-dd')
+    end as screening_date_category --Column for back-office cleanliness dashboard
 from 
     {{ active_snapshot('screenings_snapshot') }}
