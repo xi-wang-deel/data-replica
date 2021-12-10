@@ -71,6 +71,12 @@ view: fact_jira_issues {
       label: "View in Jira"
   }
 
+  dimension: issue_key {
+    type: string
+    sql: ${TABLE}."ISSUE_KEY"  ;;
+    description: "Project Key & Ticket ID number in Jira"
+  }
+
   dimension: team_name {
       type: string
       sql: ${TABLE}."PROJECT_NAME" ;;

@@ -4,6 +4,7 @@ include: "../views/DBT_EOR/*.view.lkml"
 include: "../views/DBT_AGGREGATION/*.view.lkml"
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../views/DBT/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
 
 explore: contractor_activity {
   join: contractor {
@@ -129,10 +130,52 @@ explore: fact_eor_contracts {
 }
 
 explore: dim_equities {
+  label: "Equities"
   join: client {
-    from: dim_equities
+    from: dim_client
     type: left_outer
     sql_on: ${dim_equities.client_id} = ${client.id} ;;
     relationship: many_to_one
+  }
+
+  join: contractor {
+    from: dim_contractor
+    relationship: many_to_one
+    sql_on: ${dim_equities.contractor_id} = ${contractor.id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
+  }
+
+
+  join: fact_organization_activity {
+    type: full_outer
+    sql_on: ${fact_organization_activity.organization_id} = ${dim_equities.organization_id};;
+    relationship: one_to_one
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
+  }
+
+  join: client_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${client_country.alpha_2} ;;
   }
 }

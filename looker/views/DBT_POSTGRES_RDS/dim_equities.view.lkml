@@ -24,6 +24,16 @@ view: dim_equities {
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}."CURRENCY" ;;
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;
@@ -37,6 +47,16 @@ view: dim_equities {
   dimension: stocks_number {
     type: number
     sql: ${TABLE}."STOCKS_NUMBER" ;;
+  }
+
+  dimension: vesting_total_months {
+    type: number
+    sql: ${TABLE}."VESTING_TOTAL_MONTHS" ;;
+  }
+
+  dimension: vesting_cliff_months {
+    type: number
+    sql: ${TABLE}."VESTING_CLIFF_MONTHS" ;;
   }
 
   dimension_group: created {
@@ -53,16 +73,64 @@ view: dim_equities {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: granted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GRANTED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: vesting_start {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."VESTING_STARTED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   measure: count {
     type: count
-    drill_fields: [id, client_id,contractor_id,status,amount,stocks_number,organization.company_name]
+    drill_fields: [id,client_id,client.name,contractor_id, contractor.name,status,amount,stocks_number,organization.company_name]
+  }
+
+  measure: avg_amount {
+    type: average
+    precision: 2
+    value_format: "0.00"
+    sql: ${amount} ;;
+    drill_fields: [id,client_id,client.name,contractor_id, contractor.name,status,amount,stocks_number,organization.company_name]
+  }
+
+  measure: count_distinct_clients {
+    type: count_distinct
+    sql: ${client_id} ;;
+    drill_fields: [client_id, client.name]
+    }
+
+  measure: count_distinct_contractors {
+    type: count_distinct
+    sql: ${contractor_id} ;;
+    drill_fields: [contractor_id]
   }
 
   measure: average {
     type: average
     precision: 2
     value_format: "0.00"
-    drill_fields: [id, client_id,contractor_id,status,amount,stocks_number, organization.company_name]
+    drill_fields: [id, client_id,client.name,contractor_id,status,amount,stocks_number, organization.company_name]
   }
 
 
