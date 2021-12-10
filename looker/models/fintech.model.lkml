@@ -36,6 +36,12 @@ explore: fact_cards {
     relationship: many_to_one
     sql_on: ${fact_cards.card_id} = ${cards.id} ;;
   }
+  join: card_user {
+    from: dim_card_user
+    type:  full_outer
+    relationship: many_to_one
+    sql_on: ${card_user.card_user_id} = ${cards.card_user_id} ;;
+  }
 }
 
 explore: fact_cards_balances {

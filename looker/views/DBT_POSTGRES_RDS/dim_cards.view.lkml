@@ -9,6 +9,11 @@ view: dim_cards {
     sql: ${TABLE}."CARD_ID" ;;
   }
 
+  dimension: card_user_id {
+    type: number
+    sql: ${TABLE}."CARD_USER_ID" ;;
+  }
+
   dimension: external_card_id {
     type: string
     sql: ${TABLE}."EXTERNAL_CARD_ID" ;;
