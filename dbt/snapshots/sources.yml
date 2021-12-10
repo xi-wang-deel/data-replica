@@ -67,6 +67,7 @@ sources:
       - name: fees
       - name: cards
       - name: balances
+      - name: addresses
 
   - name: deel_accounting
     database: raw
