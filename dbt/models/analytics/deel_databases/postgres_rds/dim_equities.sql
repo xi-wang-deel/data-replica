@@ -26,7 +26,7 @@ select
 from
     {{ active_snapshot('equities_snapshot') }} as e
     join {{ active_snapshot('profile_snapshot') }} as p
-        on e.contractor_profile_id = p.profile_id
+        on e.client_profile_id = p.profile_id
     left join {{ active_snapshot('teams_snapshot') }} as t
         on t.team_id = e.team_id
 where
