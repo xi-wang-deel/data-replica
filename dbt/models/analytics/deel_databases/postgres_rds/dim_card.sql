@@ -7,6 +7,7 @@
 
 select 
        card_id,
+       card_user_id,
        created_at,
        type,
        external_card_id,
