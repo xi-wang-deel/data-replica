@@ -113,14 +113,12 @@ final as (
         coalesce(final_heap_model.attribution_closed_won,0) as closed
     from
         final_heap_model
-        full outer join all_platform_data a
+        full outer join (select * from all_platform_data where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'capterra', 'quora_paid_ads')) a
             on a.day::date = final_heap_model.period::date
             and a.campaign_name = final_heap_model.campaign
-            and a.channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra')
-        full outer join all_platform_data b
+        full outer join (select * from all_platform_data where channel in ('google_paid_ads')) b
             on b.day::date = final_heap_model.period::date
             and b.campaign_id::text = final_heap_model.campaign::text
-            and b.channel in ('google_paid_ads')
     order by 1 desc,2,4 desc
 )
 
