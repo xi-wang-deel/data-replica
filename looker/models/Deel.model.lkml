@@ -70,4 +70,17 @@ explore: fact_withdrawal {
 
 explore: fact_screenings {}
 
-explore: fact_poa_verifications {}
+explore: fact_poa_verifications {
+  join: contractor {
+    from:  dim_contractor
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_poa_verifications.profile_id} = ${contractor.id} ;;
+  }
+  join: card_user {
+    from:  dim_card_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_poa_verifications.profile_id} = ${card_user.contractor_id} ;;
+  }
+}
