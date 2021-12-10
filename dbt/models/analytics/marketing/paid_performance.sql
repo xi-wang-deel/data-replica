@@ -5,73 +5,73 @@
     tags = ["attribution_model"]
 ) }}
 
-WITH final_heap_model AS(
-    SELECT *
+with final_heap_model as (
+    select *
     --FROM TRANSFORMATION.DBT_ATTRIBUTION.ATTRIBUTION_WHOLE_FUNNEL_PIVOT
-    FROM {{ref('attribution_whole_funnel_pivot')}}
-    WHERE
+    from {{ ref('attribution_whole_funnel_pivot') }}
+    where
         period >= '2021-06-01'
-        AND channel IN ('linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads','twitter_paid_ads')
-    ORDER BY 1 DESC
+        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra')
+    order by 1 desc
 ),
 
-all_platform_data AS(
-    SELECT *
+all_platform_data as (
+    select *
     --FROM TRANSFORMATION.DBT_ATTRIBUTION.STG_PAID_CAMPAIGN_DAY_AGGR
-    FROM {{ref('stg_paid_campaign_day_aggr')}}
-    WHERE day >= '2021-06-01'
+    from {{ ref('stg_paid_campaign_day_aggr') }}
+    where day >= '2021-06-01'
 ),
 
-final AS(
-    SELECT
-        COALESCE(a.day,b.day,final_heap_model.period)::date AS day,
-        COALESCE(a.channel,b.channel,final_heap_model.channel) AS channel,
-        COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign,'campaign_not_available') AS campaign,
-        CASE
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'google_paid_ads' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%brand%' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%search%' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) NOT ILIKE '%non%'
-                THEN 'search-brand'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'google_paid_ads' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%search%'
-                THEN 'search-nonbrand'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'bing_paid_ads' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%brand%' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%search%' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) NOT ILIKE '%non%'
-                THEN 'search-brand'
-            WHEN COALESCE(a.channel,b.channel,final_heap_model.channel) = 'bing_paid_ads' AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%search%'
-                THEN 'search-nonbrand'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%prosp%'
-                THEN 'prospecting'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%retarget%'
-                OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%rtg%'
-                OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%remarket%'
-                THEN 'retargeting'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign)  ILIKE '%brand%'
-                THEN 'branding'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%awareness%'
-                THEN 'branding'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Full Video'
-                THEN 'branding'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Website Visitors L60 - Demo Page  - Static'
-                THEN 'retargeting'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static'
-                THEN 'retargeting'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Job Titles - Conversation Ads - NA'
-                THEN 'prospecting'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Target List - Conversation Ads - NA'
-                THEN 'prospecting'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website Conversions - Jan 19th - Non list'
-                THEN 'prospecting'
-            WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website conversions - Jan 19, 2021'
-                THEN 'prospecting'
-            ELSE 'other'
-            END as campaign_type,
-            CASE
-                WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'no_name_provided' THEN 'not_matched'
-                WHEN (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%nam%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) LIKE '%NA%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) LIKE 'US%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'RS_Prosp_FB_LAL1') AND COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) NOT ILIKE '%name%' THEN 'NAM'
-                WHEN (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%apac%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE 'SG%') THEN 'APAC'
-                WHEN (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%emea%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) LIKE '%EU%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) LIKE 'UK%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%baltic%') THEN 'EMEA'
-                WHEN (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%africa%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) LIKE '%SA%') THEN 'Africa'
-                WHEN (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%latam%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%brazil%' OR COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%mexico%') THEN 'LATAM'
-                WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%ww%' THEN 'Worldwide'
-                WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ILIKE '%row%' THEN 'Rest of World'
-                WHEN COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) IN (
+final as (
+    select
+        coalesce(a.day,b.day,final_heap_model.period)::date as day,
+        coalesce(a.channel,b.channel,final_heap_model.channel) as channel,
+        coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign,'campaign_not_available') as campaign,
+        case
+            when coalesce(a.channel,b.channel,final_heap_model.channel) = 'google_paid_ads' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%non%'
+                then 'search-brand'
+            when coalesce(a.channel,b.channel,final_heap_model.channel) = 'google_paid_ads' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%'
+                then 'search-nonbrand'
+            when coalesce(a.channel,b.channel,final_heap_model.channel) = 'bing_paid_ads' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%non%'
+                then 'search-brand'
+            when coalesce(a.channel,b.channel,final_heap_model.channel) = 'bing_paid_ads' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%'
+                then 'search-nonbrand'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%prosp%'
+                then 'prospecting'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%retarget%'
+                or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%rtg%'
+                or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%remarket%'
+                then 'retargeting'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%'
+                then 'branding'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%awareness%'
+                then 'branding'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Full Video'
+                then 'branding'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Website Visitors L60 - Demo Page  - Static'
+                then 'retargeting'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static'
+                then 'retargeting'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Job Titles - Conversation Ads - NA'
+                then 'prospecting'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Target List - Conversation Ads - NA'
+                then 'prospecting'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website Conversions - Jan 19th - Non list'
+                then 'prospecting'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website conversions - Jan 19, 2021'
+                then 'prospecting'
+            else 'other'
+            end as campaign_type,
+            case
+                when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'no_name_provided' then 'not_matched'
+                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%nam%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%NA%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'US%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'RS_Prosp_FB_LAL1') and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%name%' then 'NAM'
+                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%apac%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike 'SG%') then 'APAC'
+                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%emea%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%EU%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'UK%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%baltic%') then 'EMEA'
+                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%africa%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%SA%') then 'Africa'
+                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%latam%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brazil%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%mexico%') then 'LATAM'
+                when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%ww%' then 'Worldwide'
+                when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%row%' then 'Rest of World'
+                when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
                                     'RS+_FB_RTG_Top5OnSite',
                                     'FB_OOHTest_LAL_June2021+-+Version+B',
                                     'FB_OOHTest_LAL_June2021 - Version A',
@@ -99,51 +99,54 @@ final AS(
                                     'FB_OOHTest_LAL_June2021',
                                     'FB_OOHTest_LAL_June2021 - Version C',
                                     'OOH+Test+Ad+Set')
-                THEN 'Worldwide'
-                ELSE 'not_matched'
-            END AS campaign_region,
-        COALESCE(a.clicks,b.clicks,0) AS clicks,
-        COALESCE(a.impressions,b.impressions,0) AS impressions,
-        COALESCE(a.conversions,b.conversions,0) AS conversions,
-        COALESCE(a.amount_usd,b.amount_usd,0) AS spend,
-        COALESCE(attribution_uniques,0) AS uniques,
-        COALESCE(attribution_demo_booked,0) AS demos_booked,
-        COALESCE(attribution_demo_completed,0) AS demos_complited,
-        COALESCE(attribution_sqo,0) AS sqos,
-        COALESCE(attribution_closed_won,0) AS closed
-    FROM final_heap_model
-             FULL OUTER JOIN (SELECT * FROM all_platform_data WHERE channel IN ('linkedin_paid_ads','facebook_paid_ads','bing_paid_ads','twitter_paid_ads')) a
-                             ON a.day::date = final_heap_model.period::date
-                                 AND a.campaign_name = final_heap_model.campaign
-             FULL OUTER JOIN (SELECT * FROM all_platform_data WHERE channel IN ('google_paid_ads')) b
-                             ON b.day::date = final_heap_model.period::date
-                                 AND b.campaign_id::text = final_heap_model.campaign::text
-    ORDER BY 1 DESC,2,4 DESC
+                then 'Worldwide'
+                else 'not_matched'
+            end as campaign_region,
+        coalesce(a.clicks,b.clicks,0) as clicks,
+        coalesce(a.impressions,b.impressions,0) as impressions,
+        coalesce(a.conversions,b.conversions,0) as conversions,
+        coalesce(a.amount_usd,b.amount_usd,0) as spend,
+        coalesce(final_heap_model.attribution_uniques,0) as uniques,
+        coalesce(final_heap_model.attribution_demo_booked,0) as demos_booked,
+        coalesce(final_heap_model.attribution_demo_completed,0) as demos_complited,
+        coalesce(final_heap_model.attribution_sqo,0) as sqos,
+        coalesce(final_heap_model.attribution_closed_won,0) as closed
+    from
+        final_heap_model
+        full outer join all_platform_data a
+            on a.day::date = final_heap_model.period::date
+            and a.campaign_name = final_heap_model.campaign
+            and a.channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra')
+        full outer join all_platform_data b
+            on b.day::date = final_heap_model.period::date
+            and b.campaign_id::text = final_heap_model.campaign::text
+            and b.channel in ('google_paid_ads')
+    order by 1 desc,2,4 desc
 )
 
-SELECT
-    DAY,
-    CHANNEL,
-    CAMPAIGN,
-    CAMPAIGN_TYPE,
-    CASE
-        WHEN CAMPAIGN_TYPE IN ('prospecting','search-brand','retargeting','search-nonbrand')
-        THEN 'acquisition'
-        WHEN CAMPAIGN_TYPE IN ('branding')
-        THEN 'awareness'
-        ELSE 'other'
-    END AS CAMPAIGN_GROUP,
-    CAMPAIGN_REGION,
-    CLICKS,
-    IMPRESSIONS,
-    CONVERSIONS,
-    SPEND,
-    UNIQUES,
-    DEMOS_BOOKED,
-    DEMOS_COMPLITED,
-    SQOS,
-    CLOSED
-FROM final
+select
+    day,
+    channel,
+    campaign,
+    campaign_type,
+    case
+        when campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand')
+        then 'acquisition'
+        when campaign_type in ('branding')
+        then 'awareness'
+        else 'other'
+    end as campaign_group,
+    campaign_region,
+    clicks,
+    impressions,
+    conversions,
+    spend,
+    uniques,
+    demos_booked,
+    demos_complited,
+    sqos,
+    closed
+from final
 
 
 

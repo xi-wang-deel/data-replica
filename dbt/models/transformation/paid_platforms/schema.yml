@@ -21,7 +21,7 @@ models:
           tests:
             - not_null
             - accepted_values:
-                values: ['linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads','twitter_paid_ads']
+                values: ['linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads','twitter_paid_ads','quora_paid_ads','capterra']
 
     - name: stg_paid_campaign_day_country_aggr
       description: "Aggregated daily data from ALL paid platforms with campaigns performance, split by country"
