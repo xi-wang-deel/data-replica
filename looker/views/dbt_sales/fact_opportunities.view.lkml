@@ -2,423 +2,456 @@ view: fact_opportunities {
   sql_table_name: "DBT_SALES"."FACT_OPPORTUNITIES"
     ;;
 
+  dimension: primary_key {
+    primary_key: yes
+    hidden:  yes
+    sql: CONCAT(${TABLE}."OPPORTUNITY_ID", ${TABLE}."LEAD_ID") ;;
+  }
+
   dimension: lead_id {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."LEAD_ID" ;;
   }
 
-  dimension_group: lead_created_date {
+  dimension_group: lead_created {
+    group_label: "Leads"
     type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}."LEAD_CREATED_DATE" ;;
   }
 
   dimension: lead_owner_id {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."LEAD_OWNER_ID" ;;
   }
 
   dimension: lead_sdr_owner {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."LEAD_SDR_OWNER" ;;
   }
 
   dimension: lead_email {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."LEAD_EMAIL" ;;
   }
 
   dimension: lead_name {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."LEAD_NAME" ;;
   }
 
   dimension: lead_industry {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."LEAD_INDUSTRY" ;;
   }
 
   dimension: job_title {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."JOB_TITLE" ;;
   }
 
   dimension: lead_country_code {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."LEAD_COUNTRY_CODE" ;;
   }
 
   dimension: no_of_contractors {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
   }
 
   dimension: status {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."STATUS" ;;
   }
 
   dimension: unqualified_reason {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."UNQUALIFIED_REASON" ;;
   }
 
   dimension: no_show_date {
+    group_label: "Leads"
     type: date
     sql: ${TABLE}."NO_SHOW_DATE" ;;
   }
 
   dimension: is_converted {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."IS_CONVERTED" ;;
   }
 
   dimension: converted_date {
+    group_label: "Leads"
     type: date
     sql: ${TABLE}."CONVERTED_DATE" ;;
   }
 
-  dimension: demo_form_submitted {
+  dimension: h_demo_form_submitted {
     type: number
+    hidden:  yes
     sql: ${TABLE}."DEMO_FORM_SUBMITTED" ;;
   }
 
-  dimension: demo_booked {
+  dimension: h_demo_booked {
     type: number
+    hidden:  yes
     sql: ${TABLE}."DEMO_BOOKED" ;;
   }
 
-  dimension: demo_completed {
+  dimension: h_demo_completed {
     type: number
+    hidden:  yes
     sql: ${TABLE}."DEMO_COMPLETED" ;;
   }
 
-  dimension: demo_converted {
+  dimension: h_demo_converted {
     type: number
+    hidden:  yes
     sql: ${TABLE}."DEMO_CONVERTED" ;;
   }
 
-  dimension: demo_closed {
+  dimension: h_demo_closed {
     type: number
+    hidden:  yes
     sql: ${TABLE}."DEMO_CLOSED" ;;
   }
 
   dimension: lead_source {
+    group_label: "Leads"
     type: string
     sql: ${TABLE}."LEAD_SOURCE" ;;
   }
 
   dimension: opp_lead_source {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."OPP_LEAD_SOURCE" ;;
   }
 
   dimension: first_demo_date {
+    group_label: "Global"
     type: date
     sql: ${TABLE}."FIRST_DEMO_DATE" ;;
   }
 
   dimension: partner_ref_code {
+    group_label: "Global"
     type: string
     sql: ${TABLE}."PARTNER_REF_CODE" ;;
   }
 
   dimension: opportunity_id {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
   }
 
   dimension_group: opportunity_created_date {
+    group_label: "Opportunities"
     type: time
     sql: ${TABLE}."OPPORTUNITY_CREATED_DATE" ;;
   }
 
   dimension: opportunity_owner_id {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_ID" ;;
   }
 
   dimension: opportunity_sdr_owner {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER" ;;
   }
 
   dimension: opportunity_name {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."OPPORTUNITY_NAME" ;;
   }
 
   dimension: stage_name {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."STAGE_NAME" ;;
   }
 
   dimension: probability {
+    group_label: "Opportunities"
     type: number
     sql: ${TABLE}."PROBABILITY" ;;
   }
 
   dimension: is_sales_qualified {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."IS_SALES_QUALIFIED" ;;
   }
 
   dimension: is_closed {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."IS_CLOSED" ;;
   }
 
   dimension: close_date {
+    group_label: "Opportunities"
     type: date
     sql: ${TABLE}."CLOSE_DATE" ;;
   }
 
   dimension: is_won {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."IS_WON" ;;
   }
 
   dimension: type {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."TYPE" ;;
   }
 
   dimension: fiscal {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."FISCAL" ;;
   }
 
   dimension: loss_reason {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."LOSS_REASON" ;;
   }
 
   dimension: offered_platform {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."OFFERED_PLATFORM" ;;
   }
 
   dimension: closed_won_competitor_list {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."CLOSED_WON_COMPETITOR_LIST" ;;
   }
 
   dimension: closed_lost_competitor_list {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."CLOSED_LOST_COMPETITOR_LIST" ;;
   }
 
   dimension: eor_pricing {
+    group_label: "Opportunities"
     type: number
     sql: ${TABLE}."EOR_PRICING" ;;
   }
 
   dimension: eor_partner {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."EOR_PARTNER" ;;
   }
 
   dimension: expected_ftes {
+    group_label: "Opportunities"
     type: number
     sql: ${TABLE}."EXPECTED_FTES" ;;
   }
 
   dimension: contractor_pricing {
+    group_label: "Opportunities"
     type: number
     sql: ${TABLE}."CONTRACTOR_PRICING" ;;
   }
 
   dimension: expected_contractors {
+    group_label: "Opportunities"
     type: number
     sql: ${TABLE}."EXPECTED_CONTRACTORS" ;;
   }
 
   dimension: expected_shield {
+    group_label: "Opportunities"
     type: number
     sql: ${TABLE}."EXPECTED_SHIELD" ;;
   }
 
   dimension: ready_for_onboarding {
+    group_label: "Opportunities"
     type: string
     sql: ${TABLE}."READY_FOR_ONBOARDING" ;;
   }
 
   dimension: onboarding_start_date {
+    group_label: "Opportunities"
     type: date
     sql: ${TABLE}."ONBOARDING_START_DATE" ;;
   }
 
   dimension: onboarding_completed_date {
+    group_label: "Opportunities"
     type: date
     sql: ${TABLE}."ONBOARDING_COMPLETED_DATE" ;;
   }
 
   dimension: client_first_payment_date {
+    group_label: "Opportunities"
     type: date
     sql: ${TABLE}."CLIENT_FIRST_PAYMENT_DATE" ;;
   }
 
   dimension: account_id {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
   dimension: deel_organization_id {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."DEEL_ORGANIZATION_ID" ;;
   }
 
   dimension: account_name {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."ACCOUNT_NAME" ;;
   }
 
   dimension_group: account_created_date {
+    group_label: "Accounts"
     type: time
     sql: ${TABLE}."ACCOUNT_CREATED_DATE" ;;
   }
 
   dimension: account_owner_id {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
   }
 
   dimension: account_sdr_owner {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."ACCOUNT_SDR_OWNER" ;;
   }
 
   dimension: csm_id {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."CSM_ID" ;;
   }
 
   dimension: cs_customer_tier {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
   }
 
   dimension: experience_owner {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."EXPERIENCE_OWNER" ;;
   }
 
   dimension: account_type {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."ACCOUNT_TYPE" ;;
   }
 
   dimension: source {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."SOURCE" ;;
   }
 
   dimension: company_size_segment {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."COMPANY_SIZE_SEGMENT" ;;
   }
 
   dimension: company_segment {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."COMPANY_SEGMENT" ;;
   }
 
   dimension: billing_country_code {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."BILLING_COUNTRY_CODE" ;;
   }
 
   dimension: account_industry {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."ACCOUNT_INDUSTRY" ;;
   }
 
   dimension: specialities {
+    group_label: "Accounts"
     type: string
     sql: ${TABLE}."SPECIALITIES" ;;
   }
-
-  set: detail {
-    fields: [
-      lead_id,
-      lead_created_date_time,
-      lead_owner_id,
-      lead_sdr_owner,
-      lead_email,
-      lead_name,
-      lead_industry,
-      job_title,
-      lead_country_code,
-      no_of_contractors,
-      status,
-      unqualified_reason,
-      no_show_date,
-      is_converted,
-      converted_date,
-      demo_form_submitted,
-      demo_booked,
-      demo_completed,
-      demo_converted,
-      demo_closed,
-      lead_source,
-      opp_lead_source,
-      first_demo_date,
-      partner_ref_code,
-      opportunity_id,
-      opportunity_created_date_time,
-      opportunity_owner_id,
-      opportunity_sdr_owner,
-      opportunity_name,
-      stage_name,
-      probability,
-      is_sales_qualified,
-      is_closed,
-      close_date,
-      is_won,
-      type,
-      fiscal,
-      loss_reason,
-      offered_platform,
-      closed_won_competitor_list,
-      closed_lost_competitor_list,
-      eor_pricing,
-      eor_partner,
-      expected_ftes,
-      contractor_pricing,
-      expected_contractors,
-      expected_shield,
-      ready_for_onboarding,
-      onboarding_start_date,
-      onboarding_completed_date,
-      client_first_payment_date,
-      account_id,
-      deel_organization_id,
-      account_name,
-      account_created_date_time,
-      account_owner_id,
-      account_sdr_owner,
-      csm_id,
-      cs_customer_tier,
-      experience_owner,
-      account_type,
-      source,
-      company_size_segment,
-      company_segment,
-      billing_country_code,
-      account_industry,
-      specialities
-    ]
-  }
-
 
 ############
 # MEASURES #
 ############
   measure: count {
+    group_label: "Global"
     type: count
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
+  measure: Created {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+    CASE WHEN
+    ${opportunity_id} is not null
+    then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: Converted {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+    CASE WHEN
+    ${opportunity_id} is not null
+    and ${is_sales_qualified} = true
+    then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+
   measure: closed {
+    group_label: "Opportunities"
     type: sum
     sql:
     CASE WHEN
@@ -428,6 +461,7 @@ view: fact_opportunities {
   }
 
   measure: closed_won {
+    group_label: "Opportunities"
     type: sum
     sql:
     CASE WHEN
@@ -438,9 +472,124 @@ view: fact_opportunities {
   }
 
   measure: closed_won_rate {
+    group_label: "Opportunities"
     type: number
     value_format_name: percent_2
     sql: ${closed_won}/nullif(${closed},0) ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
+
+  measure: demos_booked  {
+    group_label: "Leads"
+    type: sum
+    sql: ${h_demo_booked} ;;
+    drill_fields: []
+  }
+
+  measure: demos_closed  {
+    group_label: "Leads"
+    type: sum
+    sql: ${h_demo_closed} ;;
+    drill_fields: []
+  }
+
+  measure: demos_completed  {
+    group_label: "Leads"
+    type: sum
+    sql: ${h_demo_completed} ;;
+    drill_fields: []
+  }
+
+  measure: demos_converted  {
+    group_label: "Leads"
+    type: sum
+    sql: ${h_demo_converted} ;;
+    drill_fields: []
+  }
+
+  measure: demo_forms_submitted  {
+    group_label: "Leads"
+    type: sum
+    sql: ${h_demo_form_submitted} ;;
+    drill_fields: []
+  }
+
+  measure: demos_booked_MTD  {
+    group_label: "Leads"
+    type: sum
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    THEN ${h_demo_booked} ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: demos_closed_MTD  {
+    group_label: "Leads"
+    type: sum
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    THEN ${h_demo_closed} ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: demos_completed_MTD  {
+    group_label: "Leads"
+    type: sum
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    THEN ${h_demo_completed} ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: demos_converted_MTD  {
+    group_label: "Leads"
+    type: sum
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    THEN ${h_demo_converted} ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: demo_forms_submitted_MTD  {
+    group_label: "Leads"
+    type: sum
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    THEN ${h_demo_form_submitted} ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: ratio_form_to_demo_booked {
+    group_label: "Leads"
+    type: number
+    value_format_name: percent_2
+    sql: ${demos_booked}/NULLIF(${demo_forms_submitted},0) ;;
+  }
+
+  measure: ratio_demo_booked_to_sqo {
+    group_label: "Leads"
+    type: number
+    value_format_name: percent_2
+    sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
+  }
+
+  measure: ratio_SQO_to_closed {
+    group_label: "Leads"
+    type: number
+    value_format_name: percent_2
+    sql: ${demos_closed}/NULLIF(${demos_converted},0) ;;
+  }
+
+  measure: ratio_demo_booked_to_closed {
+    group_label: "Leads"
+    type: number
+    value_format_name: percent_2
+    sql: ${demos_closed}/NULLIF(${demos_booked},0) ;;
+  }
+
 }

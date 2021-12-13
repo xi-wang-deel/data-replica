@@ -1,0 +1,33 @@
+connection: "snowflake_analytics"
+
+include: "../views/dbt_sales/*.view.lkml"
+include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
+include: "../views/DBT/*.view.lkml"
+include: "../views/dbt_partnerships/*.view.lkml"
+include: "../views/dbt_marketing/*.view.lkml"
+
+explore: fact_opportunities {
+  sql_always_where: ${partner_ref_code} is not null ;;
+  label: "Leads and Opportunities"
+  join: partner_pricebook {
+    from: partner_pricebook
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_opportunities.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.account_id} = ${fact_opportunities.account_id} ;;
+  }
+
+    join: fact_organization_activity {
+      from: fact_organization_activity
+      type: left_outer
+      relationship: many_to_many
+      sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
+    }
+
+}

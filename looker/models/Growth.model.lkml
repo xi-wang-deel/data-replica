@@ -3,6 +3,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt_partnerships/*.view.lkml"
 include: "../views/dbt_marketing/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/DBT/*.view.lkml"                # include all views in the views/ folder in this project
+include: "../views/dbt_sales/*.view.lkml"
 
 # # Select the views that should be a part of this model,
 # # and define the joins that connect them together.
@@ -20,6 +21,13 @@ explore: inbound_leads {
     relationship: many_to_one
     sql_on: ${inbound_leads.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
   }
+  join: lead_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${inbound_leads.lead_owner} = ${lead_owner.user_id} ;;
+  }
+
 }
 
 explore: gtm_funnel_action_date {
