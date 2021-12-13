@@ -313,6 +313,20 @@ view: fact_jira_issues {
     ;;
   }
 
+
+
+  dimension: sla_calculation {
+    type: string
+    sql: case when
+        ((${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.hours_time_since_created} > 4) OR
+        (${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.hours_time_since_created} > 12) OR
+        (${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.hours_time_since_created} > 60) OR
+        (${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.hours_time_since_created} > 72))  then 'Outside SLA'
+    else 'Inside SLA'
+    end;;
+    description: "Calculate if ticket if inside/outside SLA"
+  }
+
 #######################
 #      MEASURES       #
 #######################
@@ -399,6 +413,11 @@ view: fact_jira_issues {
   measure: count {
     type: count
     drill_fields: [issue_detail*]
+  }
+
+  measure: count_sla {
+    type: count
+    drill_fields: [issue_detail_sla*]
   }
 
   measure: count_and_percentage_hovering {
@@ -511,6 +530,10 @@ view: fact_jira_issues {
 
   set: issue_detail {
     fields: [jira_issue_link, created_day_date, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
+  }
+
+  set: issue_detail_sla {
+    fields: [jira_issue_link, created_day_date, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary, sla_calculation ]
   }
 
 }
