@@ -5,7 +5,7 @@
     tags = ["attribution_model"]
 ) }}
 
-with fact_inbound_leads as(
+with fact_inbound_leads as (
     select
         fil.lead_email,
         fil.lead_name,
@@ -16,6 +16,7 @@ with fact_inbound_leads as(
         fil.status,
         fil.unqualified_reason,
         fil.lead_source,
+        fil.lead_owner,
         fil.partner_ref_code,
         fil.lead_created_date,
         fil.first_demo_date,
@@ -50,7 +51,7 @@ with fact_inbound_leads as(
         fil.demo_converted,
         fil.demo_closed
     --from DEV_ANALYTICS.DBT_MARKETING.FACT_INBOUND_LEADS fil
-    from {{ref('fact_inbound_leads')}} as fil
+    from {{ ref('fact_inbound_leads') }} as fil
 )
 --select to_split, count(*),round(count(*) * 100.0 / sum(count(*)) over(),2) || '%' as pct from fact_inbound_leads group by 1;
 
@@ -64,6 +65,7 @@ select
     fact_inbound_leads.status,
     fact_inbound_leads.unqualified_reason,
     fact_inbound_leads.lead_source,
+    fact_inbound_leads.lead_owner,
     fact_inbound_leads.partner_ref_code,
     fact_inbound_leads.lead_created_date,
     fact_inbound_leads.first_demo_date,
@@ -73,15 +75,15 @@ select
     fact_inbound_leads.stage_name,
     fact_inbound_leads.opportunity_id,
     fact_inbound_leads.is_heap_joined,
-    fact_inbound_leads.channel_first_touch                  as channel,
-    fact_inbound_leads.campaign_first_touch                 as campaign,
-    fact_inbound_leads.ad_first_touch                       as ad,
-    fact_inbound_leads.keyword_first_touch                  as keyword,
-    fact_inbound_leads.demo_form_submitted                  as demo_form_submitted,
-    fact_inbound_leads.demo_booked                          as demo_booked,
-    fact_inbound_leads.demo_completed                       as demo_completed,
-    fact_inbound_leads.demo_converted                       as demo_converted,
-    fact_inbound_leads.demo_closed                          as demo_closed
+    fact_inbound_leads.channel_first_touch as channel,
+    fact_inbound_leads.campaign_first_touch as campaign,
+    fact_inbound_leads.ad_first_touch as ad,
+    fact_inbound_leads.keyword_first_touch as keyword,
+    fact_inbound_leads.demo_form_submitted as demo_form_submitted,
+    fact_inbound_leads.demo_booked as demo_booked,
+    fact_inbound_leads.demo_completed as demo_completed,
+    fact_inbound_leads.demo_converted as demo_converted,
+    fact_inbound_leads.demo_closed as demo_closed
 from fact_inbound_leads
 where fact_inbound_leads.to_split = 0
 union all
@@ -95,6 +97,7 @@ select
     status,
     unqualified_reason,
     lead_source,
+    lead_owner,
     partner_ref_code,
     lead_created_date,
     first_demo_date,
@@ -104,17 +107,17 @@ select
     stage_name,
     opportunity_id,
     is_heap_joined,
-    channel_first_touch                         as channel,
-    campaign_first_touch                        as campaign,
-    ad_first_touch                              as ad,
-    keyword_first_touch                         as keyword,
-    demo_form_submitted * 0.5                   as demo_form_submitted,
-    demo_booked * 0.5                           as demo_booked,
-    demo_completed * 0.5                        as demo_completed,
-    demo_converted * 0.5                        as demo_converted,
-    demo_closed * 0.5                           as demo_closed
+    channel_first_touch as channel,
+    campaign_first_touch as campaign,
+    ad_first_touch as ad,
+    keyword_first_touch as keyword,
+    demo_form_submitted * 0.5 as demo_form_submitted,
+    demo_booked * 0.5 as demo_booked,
+    demo_completed * 0.5 as demo_completed,
+    demo_converted * 0.5 as demo_converted,
+    demo_closed * 0.5 as demo_closed
 from fact_inbound_leads
-where fact_inbound_leads.to_split = 1
+where to_split = 1
 union all
 select
     lead_email,
@@ -126,6 +129,7 @@ select
     status,
     unqualified_reason,
     lead_source,
+    lead_owner,
     partner_ref_code,
     lead_created_date,
     first_demo_date,
@@ -145,4 +149,4 @@ select
     demo_converted * 0.5 as demo_converted,
     demo_closed * 0.5 as demo_closed
 from fact_inbound_leads
-where fact_inbound_leads.to_split = 1
+where to_split = 1

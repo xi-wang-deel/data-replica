@@ -5,7 +5,7 @@
     tags = ["attribution_model"]
 ) }}
 
-with stg_salesforce_leads as(
+with stg_salesforce_leads as (
     select
         l.lead_id,
         l.lead_email,
@@ -17,6 +17,7 @@ with stg_salesforce_leads as(
         l.status,
         l.unqualified_reason,
         l.lead_source,
+        l.lead_owner,
         l.partner_ref_code,
         l.lead_created_date,
         l.first_demo_date,
@@ -28,15 +29,15 @@ with stg_salesforce_leads as(
 --     FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS l
 --     left join DEV_TRANSFORMATION.DBT_SALESFORCE.stg_salesforce_opportunities o
 --         on l.opportunity_id = o.opportunity_id
-    from {{ref('stg_salesforce_leads')}} as l
-        left join {{ref('stg_salesforce_opportunities')}} as o
+    from {{ ref('stg_salesforce_leads') }} as l
+        left join {{ ref('stg_salesforce_opportunities') }} as o
             on l.opportunity_id = o.opportunity_id
 ),
 
-channels_before_submission AS (
+channels_before_submission as (
     select *
     --FROM DEV_TRANSFORMATION.DBT_HEAP.CHANNELS_BEFORE_SUBMISSION
-    from {{ref('channels_before_submission')}}
+    from {{ ref('channels_before_submission') }}
 )
 
 select
@@ -49,6 +50,7 @@ select
     sf.status,
     sf.unqualified_reason,
     sf.lead_source,
+    sf.lead_owner,
     sf.partner_ref_code,
     sf.lead_created_date,
     sf.first_demo_date,
@@ -57,49 +59,49 @@ select
     sf.converted_date,
     sf.opportunity_id,
     sf.stage_name,
-    iff(work_email is not null, 1, 0) as is_heap_joined,
-    country_first_touch,
-    country_last_touch,
+    iff(h.work_email is not null, 1, 0) as is_heap_joined,
+    h.country_first_touch,
+    h.country_last_touch,
     --TIME_OF_SUBMISSION,
     --CHANNEL_FIRST_TOUCH,
     case
         when sf.partner_ref_code is not null then 'partnerships'
-        when CHANNEL_FIRST_TOUCH is null then 'other'
-        else CHANNEL_FIRST_TOUCH
-    end as CHANNEL_FIRST_TOUCH,
+        when h.channel_first_touch is null then 'other'
+        else h.channel_first_touch
+    end as channel_first_touch,
     --CHANNEL_LAST_TOUCH,
     case
         when sf.partner_ref_code is not null then 'partnerships'
-        when CHANNEL_LAST_TOUCH is null then 'other'
-        else CHANNEL_LAST_TOUCH
-    end as CHANNEL_LAST_TOUCH,
+        when h.channel_last_touch is null then 'other'
+        else h.channel_last_touch
+    end as channel_last_touch,
     --CAMPAIGN_FIRST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
-        else CAMPAIGN_FIRST_TOUCH
-    end as CAMPAIGN_FIRST_TOUCH,
+        else h.campaign_first_touch
+    end as campaign_first_touch,
     --CAMPAIGN_LAST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
-        else CAMPAIGN_LAST_TOUCH
-    end as CAMPAIGN_LAST_TOUCH,
+        else h.campaign_last_touch
+    end as campaign_last_touch,
     --AD_FIRST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
-        else AD_FIRST_TOUCH
-    end as AD_FIRST_TOUCH,
+        else h.ad_first_touch
+    end as ad_first_touch,
     --AD_LAST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
-        else AD_LAST_TOUCH
-    end as AD_LAST_TOUCH,
+        else h.ad_last_touch
+    end as ad_last_touch,
     case
         when sf.partner_ref_code is not null then null
-        else keyword_first_touch
+        else h.keyword_first_touch
     end as keyword_first_touch,
     case
         when sf.partner_ref_code is not null then null
-        else keyword_last_touch
+        else h.keyword_last_touch
     end as keyword_last_touch,
     1 as demo_form_submitted,
     iff(sf.is_converted = true or sf.first_demo_date is not null, 1, 0) as demo_booked,
@@ -111,6 +113,6 @@ select
 from
      stg_salesforce_leads as sf
     left join channels_before_submission as h
-        on sf.lead_email = h.WORK_EMAIL
-where sf.lead_source in ('Inbound-Deel website','Inbound-Partnerships')
-order by lead_created_date desc
+        on sf.lead_email = h.work_email
+where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships')
+order by sf.lead_created_date desc
