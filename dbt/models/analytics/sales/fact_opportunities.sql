@@ -35,6 +35,7 @@ select
     o.lead_source as opp_lead_source,
     least(ifnull(l.first_demo_date,'2999-01-01'),ifnull(o.first_demo_date,'2999-01-01')) as first_demo_date,
     coalesce(l.partner_ref_code,o.partner_ref_code) as partner_ref_code,
+    iff((l.is_converted = true or o.is_sales_qualified = true),true,false) as is_converted_or_sales_qualified,
 
     -- OPPORTUNITIES SECTION
     o.opportunity_id,
