@@ -155,6 +155,12 @@ view: fact_opportunities {
     sql: ${TABLE}."FIRST_DEMO_DATE" ;;
   }
 
+  dimension: is_converted_or_sales_qualified {
+    group_label: "Global"
+    type: yesno
+    sql: ${TABLE}."IS_CONVERTED_OR_SALES_QUALIFIED" ;;
+  }
+
   dimension: partner_ref_code {
     group_label: "Global"
     type: string
@@ -167,9 +173,18 @@ view: fact_opportunities {
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
   }
 
-  dimension_group: opportunity_created_date {
+  dimension_group: opportunity_created {
     group_label: "Opportunities"
     type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}."OPPORTUNITY_CREATED_DATE" ;;
   }
 
@@ -443,8 +458,7 @@ view: fact_opportunities {
     type: sum
     sql:
     CASE WHEN
-    ${opportunity_id} is not null
-    and ${is_sales_qualified} = true
+    ${is_converted_or_sales_qualified} = true
     then 1 else 0 end ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
@@ -467,6 +481,52 @@ view: fact_opportunities {
     CASE WHEN
     ${is_closed} = true
     and ${is_won} = true
+    then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: Created_MTD {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+    CASE WHEN
+    ${opportunity_id} is not null
+    and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
+    then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: Converted_MTD {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+    CASE WHEN
+    ${is_converted_or_sales_qualified} = true
+    and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
+    then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+
+  measure: closed_MTD {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+    CASE WHEN
+    ${is_closed} = true
+    and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
+    then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: closed_won_MTD {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+    CASE WHEN
+    ${is_closed} = true
+    and ${is_won} = true
+    and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
     then 1 else 0 end ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
