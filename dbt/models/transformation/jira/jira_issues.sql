@@ -269,6 +269,42 @@ ticket_start_date as (
         and ifh.value is not null
 ),
 
+impact_field as (
+    select distinct
+        ifh.issue_id,
+        ifh.value as impact_field
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10393')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+target_kpi as (
+    select distinct
+        ifh.issue_id,
+        ifh.value as target_kpi
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10391')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+ticket_size as (
+    select distinct
+        ifh.issue_id,
+        ifh.value as ticket_size
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10390')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 legal_request_type as (
     select
         ifh.issue_id,
@@ -329,6 +365,9 @@ combine as (
         es.status_update as was_escalated,
         rs.times_reopened,
         tsd.ticket_start_date,
+        kpi.target_kpi,
+        tsz.ticket_size,
+        imf.impact_field,
         tta.first_assigned_at,
         datediff('hours',ilsp.created_at,ilsp.resolved_at) as hours_to_resolution,
         case
@@ -395,6 +434,12 @@ combine as (
             on cnr.issue_id = ilsp.issue_id
         left join ticket_start_date as tsd
             on ilsp.issue_id = tsd.issue_id
+        left join impact_field as imf
+            on ilsp.issue_id = imf.issue_id
+        left join target_kpi as kpi
+            on ilsp.issue_id = kpi.issue_id
+        left join ticket_size as tsz
+            on ilsp.issue_id = tsz.issue_id
         left join legal_request_type lrt
             on lrt.issue_id = ilsp.issue_id
         left join ticket_legal_region lar
