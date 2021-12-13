@@ -22,7 +22,7 @@ select
     l.no_show_date,
     l.is_converted,
     l.converted_date,
-    1 as demo_form_submitted,
+    iff(l.lead_id is not null, 1,0) as demo_form_submitted,
     iff(l.is_converted = true or l.first_demo_date is not null, 1, 0) as demo_booked,
     iff(l.is_converted = true or (l.first_demo_date is not null
             and l.no_show_date is null
@@ -83,8 +83,8 @@ select
     a.industry as account_industry,
     a.specialities
 from
-    {{ref('stg_salesforce_opportunities')}} as o --dev_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_OPPORTUNITIES as o
-    left join {{ref('stg_salesforce_accounts')}} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_ACCOUNTS as a
+    {{ ref('stg_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_OPPORTUNITIES as o
+    left join {{ ref('stg_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_ACCOUNTS as a
         on o.account_id = a.account_id
-    full outer join {{ref('stg_salesforce_leads')}} as l --TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS as l
+    full outer join {{ ref('stg_salesforce_leads') }} as l --TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS as l
         on l.opportunity_id = o.opportunity_id
