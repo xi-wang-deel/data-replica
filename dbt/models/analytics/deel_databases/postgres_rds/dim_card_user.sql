@@ -20,6 +20,8 @@ select
     mobile,
     country_code,
     is_active,
-    is_verified
+    is_verified,
+    integrations['NIUM']['complianceStatus'] as nium_compliance_status,
+    integrations['NIUM']['customerHashId'] as customer_hash_id
 
 from {{ active_snapshot('card_user_snapshot') }}

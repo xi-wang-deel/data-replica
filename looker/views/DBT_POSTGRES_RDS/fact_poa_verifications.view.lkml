@@ -86,4 +86,16 @@ view: fact_poa_verifications {
     sql: datediff(hour, ${created_raw}, ${updated_raw}) ;;
     drill_fields: [poa_verification_id, profile_id, status]
   }
+
+  measure: count_distinct {
+    type: count_distinct
+    drill_fields: [poa_verification_id, profile_id, status]
+  }
+
+  measure: max_updated_date {
+    type: date
+    sql: MAX(${updated_raw}) ;;
+    drill_fields: [poa_verification_id, profile_id, status]
+    convert_tz: no
+  }
 }

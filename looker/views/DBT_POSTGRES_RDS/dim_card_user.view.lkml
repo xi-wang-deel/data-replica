@@ -86,6 +86,16 @@ view: dim_card_user {
     sql: ${TABLE}."SERVICE_ID" ;;
   }
 
+  dimension: nium_compliance_status {
+    type: string
+    sql: ${TABLE}."NIUM_COMPLIANCE_STATUS" ;;
+  }
+
+  dimension: customer_hash_id {
+    type: string
+    sql: ${TABLE}."CUSTOMER_HASH_ID" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [last_name, first_name]
