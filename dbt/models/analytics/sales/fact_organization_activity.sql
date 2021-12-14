@@ -347,51 +347,101 @@ base_invoices_paid_at as (
         and i.paid_at is not null
     group by 1,2
     order by 1,2
+),
+
+first_full_outer as (
+    select
+        -- Groupings, should only duplicate columns here
+        coalesce(bc.date, br.date) as date,
+        coalesce(bc.organization_id, br.organization_id) as organization_id,
+        -- Contracts
+        coalesce(br.new_or_existing_company, 'No_Rev_this_Period') as new_or_existing_company,
+        coalesce(bc.total_invoices_paid,0) as total_invoices_paid,
+        coalesce(bc.total_contracts_active,0) as total_contracts_active,
+        coalesce(bc.total_eor_contracts_active,0) as total_eor_contracts_active,
+        coalesce(bc.deel_eor_contracts_active,0) as deel_eor_contracts_active,
+        coalesce(bc.partner_eor_contracts_active,0) as partner_eor_contracts_active,
+        coalesce(bc.affiliate_eor_contracts_active,0) as affiliate_eor_contracts_active,
+        coalesce(bc.free_eor_contracts_active,0) as free_eor_contracts_active,
+        coalesce(bc.contractor_contracts_active,0) as contractor_contracts_active,
+        coalesce(bc.shield_contracts_active,0) as shield_contracts_active,
+        coalesce(bc.new_total_contracts_active,0) as new_total_contracts_active,
+        coalesce(bc.new_total_eor_contracts_active,0) as new_total_eor_contracts_active,
+        coalesce(bc.new_deel_eor_contracts_active,0) as new_deel_eor_contracts_active,
+        coalesce(bc.new_partner_eor_contracts_active,0) as new_partner_eor_contracts_active,
+        coalesce(bc.new_affiliate_eor_contracts_active,0) as new_affiliate_eor_contracts_active,
+        coalesce(bc.new_free_eor_contracts_active,0) as new_free_eor_contracts_active,
+        coalesce(bc.new_contractor_contracts_active,0) as new_contractor_contracts_active,
+        coalesce(bc.new_shield_contracts_active,0) as new_shield_contracts_active,
+        -- Revenues
+        coalesce(round(br.total_revenue,2),0) as total_revenue,
+        coalesce(round(br.total_revenue_mtd,2),0) as total_revenue_mtd,
+        coalesce(round(br.fintech_revenue,2),0) as fintech_revenue,
+        coalesce(round(br.fintech_revenue_mtd,2),0) as fintech_revenue_mtd,
+        coalesce(round(br.eor_revenue,2),0) as eor_revenue,
+        coalesce(round(br.eor_revenue_mtd,2),0) as eor_revenue_mtd,
+        coalesce(round(br.contractor_revenue,2),0) as contractor_revenue,
+        coalesce(round(br.contractor_revenue_mtd,2),0) as contractor_revenue_mtd,
+        coalesce(round(br.shield_revenue,2),0) as shield_revenue,
+        coalesce(round(br.shield_revenue_mtd,2),0) as shield_revenue_mtd,
+        coalesce(round(br.equipment_revenue,2),0) as equipment_revenue,
+        coalesce(round(br.equipment_revenue_mtd,2),0) as equipment_revenue_mtd,
+        coalesce(round(br.dpa_revenue,2),0) as dpa_revenue,
+        coalesce(round(br.dpa_revenue_mtd,2),0) as dpa_revenue_mtd,
+        coalesce(round(br.premium_revenue,2),0) as premium_revenue,
+        coalesce(round(br.premium_revenue_mtd,2),0) as premium_revenue_mtd,
+        coalesce(round(br.other_revenue,2),0) as other_revenue,
+        coalesce(round(br.other_revenue_mtd,2),0) as other_revenue_mtd
+    from
+        base_contracts bc
+        full outer join base_revenues br
+            on bc.date = br.date
+            and bc.organization_id = br.organization_id
 )
 
+-- second full outer
 select
-    -- Groupings, should only duplicate columns here
-    coalesce(bc.date, br.date, bipa.date) as date,
-    coalesce(bc.organization_id, br.organization_id, bipa.organization_id) as organization_id,
+    coalesce(ffo.date, bipa.date) as date,
+    coalesce(ffo.organization_id, bipa.organization_id) as organization_id,
     -- Contracts
-    coalesce(br.new_or_existing_company, 'No_Rev_this_Period') as new_or_existing_company,
-    coalesce(bc.total_invoices_paid,0) as total_invoices_paid,
-    coalesce(bc.total_contracts_active,0) as total_contracts_active,
-    coalesce(bc.total_eor_contracts_active,0) as total_eor_contracts_active,
-    coalesce(bc.deel_eor_contracts_active,0) as deel_eor_contracts_active,
-    coalesce(bc.partner_eor_contracts_active,0) as partner_eor_contracts_active,
-    coalesce(bc.affiliate_eor_contracts_active,0) as affiliate_eor_contracts_active,
-    coalesce(bc.free_eor_contracts_active,0) as free_eor_contracts_active,
-    coalesce(bc.contractor_contracts_active,0) as contractor_contracts_active,
-    coalesce(bc.shield_contracts_active,0) as shield_contracts_active,
-    coalesce(bc.new_total_contracts_active,0) as new_total_contracts_active,
-    coalesce(bc.new_total_eor_contracts_active,0) as new_total_eor_contracts_active,
-    coalesce(bc.new_deel_eor_contracts_active,0) as new_deel_eor_contracts_active,
-    coalesce(bc.new_partner_eor_contracts_active,0) as new_partner_eor_contracts_active,
-    coalesce(bc.new_affiliate_eor_contracts_active,0) as new_affiliate_eor_contracts_active,
-    coalesce(bc.new_free_eor_contracts_active,0) as new_free_eor_contracts_active,
-    coalesce(bc.new_contractor_contracts_active,0) as new_contractor_contracts_active,
-    coalesce(bc.new_shield_contracts_active,0) as new_shield_contracts_active,
+    ffo.new_or_existing_company,
+    ffo.total_invoices_paid,
+    ffo.total_contracts_active,
+    ffo.total_eor_contracts_active,
+    ffo.deel_eor_contracts_active,
+    ffo.partner_eor_contracts_active,
+    ffo.affiliate_eor_contracts_active,
+    ffo.free_eor_contracts_active,
+    ffo.contractor_contracts_active,
+    ffo.shield_contracts_active,
+    ffo.new_total_contracts_active,
+    ffo.new_total_eor_contracts_active,
+    ffo.new_deel_eor_contracts_active,
+    ffo.new_partner_eor_contracts_active,
+    ffo.new_affiliate_eor_contracts_active,
+    ffo.new_free_eor_contracts_active,
+    ffo.new_contractor_contracts_active,
+    ffo.new_shield_contracts_active,
     -- Revenues
-    coalesce(round(br.total_revenue,2),0) as total_revenue,
-    coalesce(round(br.total_revenue_mtd,2),0) as total_revenue_mtd,
-    coalesce(round(br.fintech_revenue,2),0) as fintech_revenue,
-    coalesce(round(br.fintech_revenue_mtd,2),0) as fintech_revenue_mtd,
-    coalesce(round(br.eor_revenue,2),0) as eor_revenue,
-    coalesce(round(br.eor_revenue_mtd,2),0) as eor_revenue_mtd,
-    coalesce(round(br.contractor_revenue,2),0) as contractor_revenue,
-    coalesce(round(br.contractor_revenue_mtd,2),0) as contractor_revenue_mtd,
-    coalesce(round(br.shield_revenue,2),0) as shield_revenue,
-    coalesce(round(br.shield_revenue_mtd,2),0) as shield_revenue_mtd,
-    coalesce(round(br.equipment_revenue,2),0) as equipment_revenue,
-    coalesce(round(br.equipment_revenue_mtd,2),0) as equipment_revenue_mtd,
-    coalesce(round(br.dpa_revenue,2),0) as dpa_revenue,
-    coalesce(round(br.dpa_revenue_mtd,2),0) as dpa_revenue_mtd,
-    coalesce(round(br.premium_revenue,2),0) as premium_revenue,
-    coalesce(round(br.premium_revenue_mtd,2),0) as premium_revenue_mtd,
-    coalesce(round(br.other_revenue,2),0) as other_revenue,
-    coalesce(round(br.other_revenue_mtd,2),0) as other_revenue_mtd,
-    -- Invoices
+    ffo.total_revenue,
+    ffo.total_revenue_mtd,
+    ffo.fintech_revenue,
+    ffo.fintech_revenue_mtd,
+    ffo.eor_revenue,
+    ffo.eor_revenue_mtd,
+    ffo.contractor_revenue,
+    ffo.contractor_revenue_mtd,
+    ffo.shield_revenue,
+    ffo.shield_revenue_mtd,
+    ffo.equipment_revenue,
+    ffo.equipment_revenue_mtd,
+    ffo.dpa_revenue,
+    ffo.dpa_revenue_mtd,
+    ffo.premium_revenue,
+    ffo.premium_revenue_mtd,
+    ffo.other_revenue,
+    ffo.other_revenue_mtd,
+     -- Invoices
     coalesce(bipa.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
     coalesce(bipa.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
     coalesce(bipa.sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
@@ -405,10 +455,8 @@ select
     coalesce(bipa.sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
     coalesce(bipa.count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
     coalesce(bipa.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd
-from base_contracts bc
-    full outer join base_revenues br
-        on bc.date = br.date
-        and bc.organization_id = br.organization_id
+from
+    first_full_outer ffo
     full outer join base_invoices_paid_at bipa
-        on bc.date = bipa.date
-        and bc.organization_id = bipa.organization_id
+        on ffo.date = bipa.date
+        and ffo.organization_id = bipa.organization_id
