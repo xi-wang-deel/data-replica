@@ -148,6 +148,11 @@ view: inbound_leads {
     sql: ${TABLE}."LEAD_SOURCE" ;;
   }
 
+  dimension: lead_source_details {
+    type: string
+    sql: ${TABLE}."LEAD_SOURCE_DETAILS" ;;
+  }
+
   dimension: lead_owner {
     type: string
     sql: ${TABLE}."LEAD_OWNER" ;;
