@@ -29,11 +29,6 @@ view: dim_equities {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
-  dimension: company_name {
-    type: string
-    sql: ${TABLE}."COMPANY_NAME" ;;
-  }
-
   dimension: currency {
     type: string
     sql: ${TABLE}."CURRENCY" ;;
@@ -108,21 +103,6 @@ view: dim_equities {
 
   measure: count {
     type: count
-    drill_fields: [id,client_id,contractor_id,status,amount,stocks_number,company_name]
-  }
-
-  measure: count_distinct_id {
-    type: count_distinct
-    sql: ${id} ;;
-    drill_fields: [id,client_id,contractor_id,status,amount,stocks_number,company_name]
-  }
-
-  measure: avg_amount {
-    type: average
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${amount} ;;
-    drill_fields: [id,client_id,client.name,contractor_id, contractor.name,status,amount,stocks_number,company_name]
   }
 
   measure: count_distinct_clients {
@@ -147,7 +127,7 @@ view: dim_equities {
     type: average
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    drill_fields: [id, client_id,client.name,contractor_id,status,amount,stocks_number,company_name]
+    drill_fields: [id, client_id,client.name,contractor_id,status,amount,stocks_number]
   }
 
 
