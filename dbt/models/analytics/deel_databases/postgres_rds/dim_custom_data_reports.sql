@@ -10,7 +10,7 @@ with base as (
         custom_data_reports_id,
         source_report_id,
         profile_id as client_profile_id,
-        cell_names_to_include, -- Flatten function not exists
+        cell_names_to_include,
         name as report_name,
         created_at,
         updated_at,
@@ -26,6 +26,6 @@ select
     b.created_at,
     b.updated_at,
     b.deleted_at,
-    xo.value as column_type
+    xo.value::string as column_type
 from base as b,
-    lateral flatten(b.cell_names_to_include) as xo
+    lateral flatten(cell_names_to_include) as xo
