@@ -415,8 +415,15 @@ view: fact_jira_issues {
     drill_fields: [issue_detail*]
   }
 
-  measure: count_sla {
-    type: count
+  measure: count_outside_sla {
+    type: count_distinct
+    sql: case
+          when ${sla_calculation} = 'Outside SLA' then ${id}
+    end;;
+    filters: {
+      field: sla_calculation
+      value: "Outside SLA"
+    }
     drill_fields: [issue_detail_sla*]
   }
 

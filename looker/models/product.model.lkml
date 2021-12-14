@@ -83,6 +83,9 @@ explore: integrations {
     relationship: many_to_one
     sql_on: ${organization.id} = ${churn_and_retention.organization_id} ;;
   }
-
-
 }
+
+
+  explore: dim_custom_data_reports {
+    label: "Custom Data Reports"
+    }
