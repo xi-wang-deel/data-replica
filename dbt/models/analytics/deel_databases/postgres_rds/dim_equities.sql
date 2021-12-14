@@ -11,8 +11,7 @@ select
     e.contractor_profile_id as contractor_id,
     e.contract_id,
     e.team_id,
-    org.organization_id,
-    org.name as company_name,
+    t.organization_id,
     e.legal_entity_id,
     e.entity_name,
     e.currency,
@@ -28,10 +27,8 @@ from
     {{ active_snapshot('equities_snapshot') }} as e
     join {{ active_snapshot('profile_snapshot') }} as p
         on e.client_profile_id = p.profile_id
-    left join {{ active_snapshot('organization_profile_snapshot') }} as op
-        on op.profile_id = p.profile_id
-    left join {{ active_snapshot('organizations_snapshot') }} as org
-        on org.organization_id = op.organization_id
+    left join {{ active_snapshot('teams_snapshot') }} as t
+        on t.team_id = e.team_id
 where
     p.email not like '%letsdeel.com'
 
