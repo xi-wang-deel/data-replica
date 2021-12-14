@@ -103,12 +103,13 @@ view: dim_equities {
 
   measure: count {
     type: count
+    drill_fields: [client_id, client.name, organization.company_name]
   }
 
   measure: count_distinct_clients {
     type: count_distinct
     sql: ${client_id} ;;
-    drill_fields: [client_id, client.name]
+    drill_fields: [client_id, client.name, organization.company_name]
     }
 
   measure: count_distinct_contractors {
@@ -128,6 +129,14 @@ view: dim_equities {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     drill_fields: [id, client_id,client.name,contractor_id,status,amount,stocks_number]
+  }
+
+  measure: avg_amount {
+    type: average
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${amount} ;;
+    drill_fields: [id, client_id,client.name,contractor_id,status,amount,stocks_number, organization.company_name]
   }
 
 
