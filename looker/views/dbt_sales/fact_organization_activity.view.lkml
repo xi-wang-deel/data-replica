@@ -4,6 +4,12 @@ view: fact_organization_activity {
 
 ###############<<<<<<<<<<<DIMENSIONS>>>>>>>>>>###############
 
+  dimension: primary_key {
+    primary_key: yes
+    hidden:  yes
+    sql: CONCAT(${TABLE}."DATE", ${TABLE}."ORGANIZATION_ID") ;;
+  }
+
   dimension: h_contractor_contracts_active {
     type: number
     hidden:  yes
@@ -156,7 +162,6 @@ view: fact_organization_activity {
 
   dimension: organization_id {
     type: number
-    primary_key: yes
     hidden:  yes
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
