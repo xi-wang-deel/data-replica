@@ -296,9 +296,11 @@ target_kpi as (
 ticket_size as (
     select distinct
         ifh.issue_id,
-        ifh.value as ticket_size
+        fo.name as ticket_size
     from
         {{ source('jira','issue_field_history') }} as ifh
+    join {{ source('jira','field_option') }} as fo
+        on fo.id::string = ifh.value::string
     where
         lower(ifh.field_id) in ('customfield_10390')
         and ifh.is_active ilike '%true%'
