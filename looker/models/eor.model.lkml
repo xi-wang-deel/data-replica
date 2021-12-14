@@ -154,7 +154,8 @@ explore: dim_equities {
 
   join: fact_organization_activity {
     type: full_outer
-    sql_on: ${fact_organization_activity.organization_id} = ${dim_equities.organization_id};;
+    sql_on: ${fact_organization_activity.organization_id} = ${dim_equities.organization_id}
+    and ${fact_organization_activity.activity_month} = ${dim_equities.created_month};;
     relationship: one_to_one
   }
 
