@@ -37,7 +37,7 @@ view: dim_custom_data_reports {
   }
 
   dimension: column_type {
-    type: number
+    type: string
     sql: ${TABLE}."COLUMN_TYPE" ;;
   }
 
