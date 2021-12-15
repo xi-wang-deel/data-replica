@@ -179,7 +179,7 @@ select distinct
         when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d9 / fxsmn.rate) then 10
         when (ws.rate / fxcs.rate) * month_scaling * 12 > (smn.d9 / fxsmn.rate) then 11
     end as salary_histogram_bucket
-    
+
 from 
     contracts_with_last_info as cs
     left join {{ active_snapshot('teams_snapshot') }} as ts
@@ -195,9 +195,10 @@ from
     -- Salary insight joins
     left join {{ ref('salary_model_new_20211129') }} as smn
         on lower(smn.jobtitle) = lower(cs.job_title_name)
-        and smn.seniority_id = cs.seniority_id
+        and smn.seniority_id = iff(cs.seniority_id = 34, 2, cs.seniority_id)
         and smn.country = cs.country
         and date(cs.created_at) >= '2021-11-29'
+        and smn.created_at <= cs.created_at
     left join salary_missing_country smc
         on lower(smc.jobtitle) = lower(cs.job_title_name)
         and smc.seniority_id = cs.seniority_id

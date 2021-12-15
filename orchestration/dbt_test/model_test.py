@@ -35,7 +35,7 @@ def main():
     """
     
     if seed:
-        dbt_cmd += 'dbt seed;\n'
+        dbt_cmd += 'dbt seed --full-refresh;\n'
 
     if snapshots_str: 
         dbt_cmd += f'dbt snapshot -s {snapshots_str}; dbt test -m {snapshots_str};\n'

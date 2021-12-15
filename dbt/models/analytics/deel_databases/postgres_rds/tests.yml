@@ -18,3 +18,12 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: fact_contracts
+    description: "Main contracts table"
+    columns:
+      - name: contract_id
+        description: Technical ID
+        tests:
+          - unique
+          - not_null
