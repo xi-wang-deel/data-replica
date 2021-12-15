@@ -147,7 +147,7 @@ select
     f.campaign_region,
     case
         when ldws.last_paid_day < current_date - 4
-            then 'Finished'
+            then 'Inactive'
         when ldws.last_paid_day >= current_date - 4
             then 'Running'
         else 'No Spend'
