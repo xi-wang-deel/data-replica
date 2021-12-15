@@ -120,31 +120,51 @@ final as (
             on b.day::date = final_heap_model.period::date
             and b.campaign_id::text = final_heap_model.campaign::text
     order by 1 desc,2,4 desc
+),
+
+last_day_with_spend as (
+    select
+        campaign,
+        max(day) as last_paid_day
+    from final
+    where spend != 0
+    group by
+        campaign
 )
 
 select
-    day,
-    channel,
-    campaign,
-    campaign_type,
+    f.day,
+    f.channel,
+    f.campaign,
+    f.campaign_type,
     case
-        when campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand')
+        when f.campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand')
         then 'acquisition'
-        when campaign_type in ('branding')
+        when f.campaign_type in ('branding')
         then 'awareness'
         else 'other'
     end as campaign_group,
-    campaign_region,
-    clicks,
-    impressions,
-    conversions,
-    spend,
-    uniques,
-    demos_booked,
-    demos_complited,
-    sqos,
-    closed
-from final
+    f.campaign_region,
+    case
+        when ldws.last_paid_day < current_date - 4
+            then 'Finished'
+        when ldws.last_paid_day >= current_date - 4
+            then 'Running'
+        else 'No Spend'
+    end as campaign_status,
+    f.clicks,
+    f.impressions,
+    f.conversions,
+    f.spend,
+    f.uniques,
+    f.demos_booked,
+    f.demos_complited,
+    f.sqos,
+    f.closed
+from
+    final f
+    left join last_day_with_spend ldws
+        on f.campaign = ldws.campaign
 
 
 

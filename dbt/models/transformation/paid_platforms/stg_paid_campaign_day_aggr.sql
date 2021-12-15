@@ -70,20 +70,20 @@ with unioned as (
         conversions,
         amount_usd
     from {{ ref('stg_funnel_io_campaign_day_aggr') }}
+    where not(clicks = 0
+        and impressions = 0
+        and conversions = 0
+        and amount_usd = 0)
 )
 
 select
-    day,
-    campaign_id,
-    campaign_name,
-    channel,
-    clicks,
-    impressions,
-    conversions,
-    amount_usd
-from unioned
-where not(clicks = 0
-    and impressions = 0
-    and conversions = 0
-    and amount_usd = 0)
-
+    u.day,
+    u.campaign_id,
+    u.campaign_name,
+    u.channel,
+    u.clicks,
+    u.impressions,
+    u.conversions,
+    u.amount_usd
+from
+    unioned u

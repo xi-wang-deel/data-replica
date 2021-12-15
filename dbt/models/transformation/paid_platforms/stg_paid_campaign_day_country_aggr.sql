@@ -4,20 +4,20 @@
   })
 }}
 
-with unioned AS (
-    SELECT * FROM {{ref('stg_facebook_campaign_day_country_aggr')}}
-    UNION ALL
-    SELECT * FROM {{ref('stg_bing_campaign_day_country_aggr')}}
+with unioned as (
+    select * from {{ ref('stg_facebook_campaign_day_country_aggr') }}
+    union all
+    select * from {{ ref('stg_bing_campaign_day_country_aggr') }}
 )
 
-SELECT
-    DAY,
-    COUNTRY,
-    CAMPAIGN_ID::int as CAMPAIGN_ID,
-    CAMPAIGN_NAME,
-    CHANNEL,
-    CLICKS,
-    IMPRESSIONS,
-    AMOUNT_USD
-FROM unioned
+select
+    day,
+    country,
+    campaign_id::int as campaign_id,
+    campaign_name,
+    channel,
+    clicks,
+    impressions,
+    amount_usd
+from unioned
 
