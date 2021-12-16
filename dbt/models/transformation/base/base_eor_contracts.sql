@@ -107,7 +107,7 @@ select
     es.created_at as sow_created_at,
     es.sent_to_client_at,
     es.sent_to_employee_at,
-    coalesce(ec.start_date, es.start_date) as start_date,  -- ec.start_date subset of es.start_date
+    coalesce(es.start_date, ec.start_date) as start_date,  -- ec.start_date subset of es.start_date
     es.effective_date,
     es.late_start_date,
     es.end_date,
