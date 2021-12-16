@@ -9,11 +9,11 @@ include: "../views/dbt_sales/*.view.lkml"
 # # and define the joins that connect them together.
 #
 explore: inbound_leads {
-  join: dim_client_country {
+  join: lead_country {
     type: left_outer
     from:  dim_country
     relationship: many_to_one
-    sql_on: ${inbound_leads.country} = ${dim_client_country.alpha_2} ;;
+    sql_on: ${inbound_leads.country} = ${lead_country.alpha_2} ;;
   }
   join: partner_pricebook {
     from: partner_pricebook

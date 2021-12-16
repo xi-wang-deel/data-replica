@@ -294,13 +294,13 @@ view: inbound_leads {
     sql: ${demos_booked}/NULLIF(${demo_forms_submitted},0) ;;
   }
 
-  measure: ratio_demo_booked_to_sqo {
+  measure: ratio_demo_booked_to_converted {
     type: number
     value_format_name: percent_2
     sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
   }
 
-  measure: ratio_SQO_to_closed {
+  measure: ratio_demo_converted_to_closed {
     type: number
     value_format_name: percent_2
     sql: ${demos_closed}/NULLIF(${demos_converted},0) ;;
