@@ -26,11 +26,11 @@ explore: fact_organization_activity {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
   }
 
-  join: client_country {
+  join: organization_country {
     from:  dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.legal_entity_country_code} = ${client_country.alpha_2} ;;
+    sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
   }
 }
 
@@ -40,6 +40,27 @@ explore: fact_opportunities {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_opportunities.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.account_id} = ${fact_opportunities.account_id} ;;
+  }
+
+  join: organization_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
+  }
+
+  join: lead_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_opportunities.lead_owner_id} = ${lead_owner.user_id} ;;
   }
 
 }

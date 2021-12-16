@@ -204,6 +204,7 @@ view: fact_organization_activity {
 
   dimension: h_total_contracts_active {
     type: number
+    group_label: "Technical - Don't Use In Explore"
     label: "total_contracts_active_for_org"
     sql: ${TABLE}."TOTAL_CONTRACTS_ACTIVE" ;;
   }
@@ -227,6 +228,7 @@ view: fact_organization_activity {
   }
 
   dimension: Revenue_Types{
+    group_label: "Technical - Don't Use In Explore"
     case: {
       when: {
         label: "Total Revenue"
@@ -264,6 +266,7 @@ view: fact_organization_activity {
   }
 
   dimension: Contract_and_Client_Types{
+    group_label: "Technical - Don't Use In Explore"
     case: {
       when: {
         label: "Total"
@@ -285,6 +288,7 @@ view: fact_organization_activity {
   }
 
   dimension: Contract_Types{
+    group_label: "Technical - Don't Use In Explore"
     case: {
       when: {
         label: "Total"
@@ -324,11 +328,13 @@ view: fact_organization_activity {
   ########INVOICES
 
   dimension: count_total_invoices_paid_at {
+    group_label: "Technical - Don't Use In Explore"
     type: number
     sql: ${TABLE}."COUNT_TOTAL_INVOICES_PAID_AT" ;;
   }
 
   dimension: count_contractor_invoices_paid_at {
+    group_label: "Technical - Don't Use In Explore"
     type: number
     sql: ${TABLE}."COUNT_CONTRACTOR_INVOICES_PAID_AT" ;;
   }
