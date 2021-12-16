@@ -789,6 +789,7 @@ view: fact_organization_activity {
 
   measure: total_invoices_paid_at {
     type: sum
+    group_label: "Invoices"
     precision: 2
     value_format: "0.00"
     sql: ${count_total_invoices_paid_at} ;;
@@ -796,12 +797,14 @@ view: fact_organization_activity {
 
   measure: contractor_invoices_paid_at {
     type: sum
+    group_label: "Invoices"
     precision: 2
     sql: ${count_contractor_invoices_paid_at} ;;
   }
 
   measure: contractor_invoices_paid_at_usd {
     type: sum
+    group_label: "Invoices"
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_contractor_invoices_paid_at_usd} ;;
@@ -809,12 +812,14 @@ view: fact_organization_activity {
 
   measure: contractor_fx_invoices_paid_at {
     type: sum
+    group_label: "Invoices"
     precision: 2
     sql: ${count_contractor_fx_invoices_paid_at} ;;
   }
 
   measure: fx_invoices_paid_at_usd {
     type: sum
+    group_label: "Invoices"
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_contractor_fx_invoices_paid_at_usd} ;;
@@ -822,12 +827,14 @@ view: fact_organization_activity {
 
   measure: deel_invoices_paid_at {
     type: sum
+    group_label: "Invoices"
     precision: 2
     sql: ${count_deel_invoices_paid_at} ;;
   }
 
   measure: deel_invoices_paid_at_usd {
     type: sum
+    group_label: "Invoices"
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_deel_invoices_paid_at_usd} ;;
@@ -835,12 +842,14 @@ view: fact_organization_activity {
 
   measure: deel_fx_invoices_paid_at {
     type: sum
+    group_label: "Invoices"
     precision: 2
     sql: ${count_deel_fx_invoices_paid_at} ;;
   }
 
   measure: deel_fx_invoices_paid_at_usd {
     type: sum
+    group_label: "Invoices"
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_deel_fx_invoices_paid_at_usd} ;;
@@ -848,12 +857,14 @@ view: fact_organization_activity {
 
   measure: mass_pay_invoices_paid_at {
     type: sum
+    group_label: "Invoices"
     precision: 2
     sql: ${count_mass_pay_invoices_paid_at} ;;
   }
 
   measure: mass_pay_invoices_paid_at_usd {
     type: sum
+    group_label: "Invoices"
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_mass_pay_invoices_paid_at_usd} ;;
@@ -861,12 +872,14 @@ view: fact_organization_activity {
 
   measure: mass_pay_fx_invoices_paid_at {
     type: sum
+    group_label: "Invoices"
     precision: 2
     sql: ${count_mass_pay_fx_invoices_paid_at} ;;
   }
 
   measure: mass_pay_fx_invoices_paid_at_usd {
     type: sum
+    group_label: "Invoices"
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_mass_pay_fx_invoices_paid_at_usd} ;;

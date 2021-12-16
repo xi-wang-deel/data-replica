@@ -145,13 +145,6 @@ view: revenues {
       revenue_mtd_in_usd]
   }
 
-  measure: count {
-    type: count
-    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
-      organization.company_name, organization.company_size,
-      revenue_mtd_in_usd]
-  }
-
   measure: arr {
     type: sum
     precision: 2

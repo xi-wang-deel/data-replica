@@ -48,12 +48,6 @@ explore: revenues {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
-  join: legal_entity {
-    from: dim_legal_entity
-    relationship: one_to_many
-    sql_on: ${legal_entity.organization_id} = ${organization.id} ;;
-  }
-
   join: revenue_monthly_targets {
     from:  revenue_summary
     type: full_outer
