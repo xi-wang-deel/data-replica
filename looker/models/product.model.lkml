@@ -12,6 +12,7 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/DBT_INTEGRATIONS/*.view"
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../views/DBT_SUCCESS/*.view.lkml"
+include: "../views/DBT_REVENUE/*.view.lkml"
 
 
 explore: deel_premium {
@@ -83,8 +84,34 @@ explore: integrations {
     relationship: many_to_one
     sql_on: ${organization.id} = ${churn_and_retention.organization_id} ;;
   }
+
+
 }
 
+
+explore: integrations_revenues {
+  label: "Integrations Revenues"
+  from: integrations
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${integrations_revenues.organization_id} = ${organization.id} ;;
+  }
+
+  join: revenues {
+    from: revenues
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${revenues.organization_id} ;;
+  }
+
+  join: revenue_stream {
+    from: dim_revenue_stream
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+  }
+}
 
   explore: dim_custom_data_reports {
     label: "Custom Data Reports"

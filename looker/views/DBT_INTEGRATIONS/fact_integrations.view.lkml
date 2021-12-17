@@ -50,6 +50,14 @@ view: integrations {
     description: "Is true if org has an Onboarding integration"
   }
 
+  dimension: has_any_integration {
+    type: yesno
+    sql: ${TABLE}."HAS_ONBOARDING_INTEGRATION" = 1
+        OR ${TABLE}."HAS_HR_INTEGRATION" = 1
+        OR ${TABLE}."HAS_ACCOUNTING_INTEGRATION" = 1;;
+    description: "Is true if org has any kind of integration"
+  }
+
     dimension: accounting_integration_type {
       type: string
       sql: ${TABLE}."ACCOUNTING_INTEGRATION_TYPE" ;;
