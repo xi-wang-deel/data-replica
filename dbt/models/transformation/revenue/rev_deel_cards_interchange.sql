@@ -4,46 +4,78 @@
     tags = ["revenue"]
 ) }}
 
+with transactions as (
+    select
+        t.card_transaction_id,
+        r.card_transaction_id as refunded_card_transaction_id,
+        c.card_user_id as profile_id,
+        t.card_id,
+        t.created_at,
 
-with conversion as (
-    select 
-        fxt.conversion_date::date as created_at_fx, 
-        fxt.from_currency, 
-        fxt.to_currency, 
-        avg(fxt.rate) as rate
-    from 
-        {{ ref('forex') }} fxt
+        case
+            when r.card_transaction_id is not null and r.transaction_currency = t.transaction_currency
+                then t.transaction_amount - r.transaction_amount     -- These are converted to USD later on
+            when r.card_transaction_id is not null and r.transaction_currency != t.transaction_currency
+                then t.account_amount - r.transaction_amount_usd
+            when r.card_transaction_id is null then t.account_amount
+        end as transaction_amount,
+
+        iff(r.card_transaction_id is not null and r.transaction_currency = t.transaction_currency,
+            t.transaction_currency, t.account_currency  -- account_currency is always USD
+        ) as transaction_currency,
+
+        t.transaction_currency as original_transaction_currency,
+        t.transaction_amount as original_transaction_amount,
+
+        r.transaction_amount_usd * -1 as refunded_amount_usd,
+        r.transaction_amount * -1 as refunded_amount,
+        r.transaction_currency as refunded_currency,
+        t.dbt_valid_from as valid_from
+    from
+        {{ active_snapshot('card_transactions_snapshot') }} t
+        join {{ active_snapshot('cards_snapshot') }} c
+            on t.card_id = c.card_id
+        left join {{ ref('rev_refunded_card_transactions') }} r
+            on t.card_transaction_id = r.original_card_transaction_id
+    where
+        t.type = 'pos_tx'
+        and t.status = 'approved'
+),
+
+-- Only get the needed conversion rates
+conversion_dates as (
+    select
+        t.card_transaction_id,
+        (select max(conversion_date) as mx from {{ ref('forex') }} where conversion_date <= t.created_at) as conversion_date
+    from transactions t
     where 
-        fxt.to_currency = 'SGD'
-    group by 1, 2, 3
+        t.transaction_currency != 'USD'
+        and t.transaction_amount > 0
 ),
 
 base as (
-    select  
-        c.card_transaction_id as transaction_id, 
-        cr.card_user_id as profile_id,  
-        cr.card_id,
-        c.created_at, 
-        c.interchange_fee::float as amount_sgd, 
-        c.currency, 
-        c.settlement_currency,
-        object_construct('refNumber', c.reference, 'authCode', c.data['authorization_code'], 'cardHashId', c.card_id, 'clientHashId', c.client_id) as payload,
-        fxt.rate,
-        fxt.created_at_fx, 
-        fxt.to_currency,
-        round(c.interchange_fee::float / fxt.rate, 2) as amount_usd,
-        {{ dbt_greatest(['c.dbt_valid_from', 'cr.dbt_valid_from']) }} as valid_from,
-        {{ stop_date([{'c':false}, {'cr':true}]) }} as stop_date
+    select
+        t.card_transaction_id,
+        t.profile_id,
+        t.card_id,
+        t.created_at,
+        t.original_transaction_amount,
+        t.original_transaction_currency,
+        t.transaction_amount,
+        iff(t.refunded_card_transaction_id is not null and t.transaction_currency != 'USD' and t.transaction_amount > 0,
+            t.transaction_amount / fx.rate, t.transaction_amount) as transaction_amount_usd,
+        t.transaction_currency,
+        t.refunded_amount_usd,
+        t.refunded_amount,
+        t.refunded_currency,
+        t.valid_from
     from
-        {{ ref('credit_card_snapshot') }} c  -- payments
-        left join {{ ref('cards_snapshot') }} cr 
-            on cr.external_card_id = c.card_id
-            and {{ join_snapshots('c', 'cr') }} 
-        left join conversion fxt
-            on c.settlement_currency = fxt.to_currency 
-            and c.created_at = fxt.created_at_fx
-    where 
-        lower(c.status) = 'success'
+        transactions t
+        left join conversion_dates d
+            on t.card_transaction_id = d.card_transaction_id
+        left join {{ ref('forex') }} fx
+            on d.conversion_date = fx.conversion_date
+            and t.transaction_currency = fx.to_currency
 )
 
 
@@ -53,25 +85,34 @@ base as (
 -- This menas that a card_id can have multiple teams.
 -- To account for it, the fee "amount" evenly distributed among those teams.
 
+
 select
-    b.transaction_id, 
+    b.card_transaction_id as transaction_id, 
     b.profile_id,  
     b.card_id,
     m.team_id,
-    b.created_at, 
-    b.amount_sgd, 
-    b.currency, 
-    b.settlement_currency,
-    b.payload,
-    b.rate,
-    b.created_at_fx, 
-    b.to_currency,
-    b.amount_usd / ifNull(nullIf(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd, 
-    {{ dbt_greatest(['b.valid_from', 'm.valid_from']) }} as valid_from,
-    nullIf(least(ifNull(b.stop_date, current_timestamp()), ifNull(m.stop_date, current_timestamp())), current_timestamp()) as stop_date
+    b.created_at,
+    b.transaction_amount_usd as total_transaction_amount_usd,
+    b.original_transaction_amount as total_transaction_amount, 
+    b.original_transaction_currency as currency,
+    
+    b.refunded_amount_usd,
+    b.refunded_amount,
+    b.refunded_currency,
+
+    b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050) as total_interchange_usd,
+    (b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
+         / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd, 
+
+    b.original_transaction_amount / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as original_transaction_amount_by_teams,
+    b.transaction_amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as transaction_amount_usd_by_teams,
+
+
+    b.valid_from,
+    null as stop_date
 from 
     base b
     left join {{ ref('base_team_card_mapping') }} m
         on b.card_id = m.card_id
-        and b.valid_from < ifNull(m.stop_date, current_timestamp())
-        and m.valid_from < ifNull(b.stop_date, current_timestamp())
+where 
+    m.stop_date is null
