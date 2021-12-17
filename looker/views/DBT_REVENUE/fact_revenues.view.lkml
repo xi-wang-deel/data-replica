@@ -66,6 +66,18 @@ view: revenues {
     sql: ${TABLE}."IS_NEW_COMPANY_4MTHS" = 1 ;;
   }
 
+  dimension: is_new_company_6mths {
+    type: yesno
+    group_label: "Is new company?"
+    sql: ${TABLE}."IS_NEW_COMPANY_6MTHS" = 1 ;;
+  }
+
+  dimension: is_new_company_12mths {
+    type: yesno
+    group_label: "Is new company?"
+    sql: ${TABLE}."IS_NEW_COMPANY_12MTHS" = 1 ;;
+  }
+
   dimension: is_new_contract {
     type: yesno
     sql: ${TABLE}."IS_NEW_CONTRACT" = 1 ;;

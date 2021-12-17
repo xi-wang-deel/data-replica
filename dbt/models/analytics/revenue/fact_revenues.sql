@@ -105,6 +105,8 @@ select
     iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_company_1mth,
     iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '2 months', 'YYYY-MM'), true, false) as is_new_company_2mths,
     iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '4 months', 'YYYY-MM'), true, false) as is_new_company_4mths,
+    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '6 months', 'YYYY-MM'), true, false) as is_new_company_6mths,
+    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '12 months', 'YYYY-MM'), true, false) as is_new_company_12mths,
     iff(to_char(b.revenue_date, 'YYYY-MM') = to_char(frdpc.first_revenue_date_per_contract, 'YYYY-MM'), true, false) as is_new_contract,
     iff(aoi.activity_month is not null, true, false) as is_org_active_in_revenue_month,
     case
