@@ -27,14 +27,6 @@ with base as (
         and (r.revenue_stream_id = 16 and r.organization_id in (3536, 18019, 24217) ) = false
 ),
 
-first_revenue_date_per_org as (
-    select
-        organization_id,
-        min(revenue_date) as first_revenue_date
-    from base
-    group by 1
-),
-
 first_revenue_date_per_contract as (
     select
         contract_id,
@@ -86,6 +78,17 @@ active_org_input as ( -- should be taken from fact_organization_activity but had
         i.status = 'paid'
         and i.paid_at is not null
     order by 1,2
+),
+
+first_paid_invoice_per_org as ( -- THIS HAS TO BE REDESIGNED, WE HAVE TO USE DIM_ORGANIZATION.FIRST_PAYMENT_DATE
+    select
+        dt.organization_id,
+        min(ins.paid_at)::date as first_payment_date
+    from {{ active_snapshot('invoices_snapshot') }} ins
+        join {{ ref('dim_team') }} dt
+            on dt.team_id = ins.team_id
+    where ins.paid_at is not null
+    group by 1
 )
 
 select
@@ -101,12 +104,12 @@ select
     end as is_fake_account,
     b.team_id,
     b.organization_id,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_company_1mth,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '2 months', 'YYYY-MM'), true, false) as is_new_company_2mths,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '4 months', 'YYYY-MM'), true, false) as is_new_company_4mths,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '6 months', 'YYYY-MM'), true, false) as is_new_company_6mths,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(frdpo.first_revenue_date + interval '12 months', 'YYYY-MM'), true, false) as is_new_company_12mths,
+    iff(to_char(b.revenue_date, 'YYYY-MM-DD') < to_char(fpipo.first_payment_date + interval '3 months', 'YYYY-MM-DD'), true, false) as is_new_company, -- default Deel standard
+    iff(to_char(b.revenue_date, 'YYYY-MM-DD') < to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM-DD'), true, false) as is_new_company_1mth,
+    iff(to_char(b.revenue_date, 'YYYY-MM-DD') < to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM-DD'), true, false) as is_new_company_2mths,
+    iff(to_char(b.revenue_date, 'YYYY-MM-DD') < to_char(fpipo.first_payment_date + interval '4 months', 'YYYY-MM-DD'), true, false) as is_new_company_4mths,
+    iff(to_char(b.revenue_date, 'YYYY-MM-DD') < to_char(fpipo.first_payment_date + interval '6 months', 'YYYY-MM-DD'), true, false) as is_new_company_6mths,
+    iff(to_char(b.revenue_date, 'YYYY-MM-DD') < to_char(fpipo.first_payment_date + interval '12 months', 'YYYY-MM-DD'), true, false) as is_new_company_12mths,
     iff(to_char(b.revenue_date, 'YYYY-MM') = to_char(frdpc.first_revenue_date_per_contract, 'YYYY-MM'), true, false) as is_new_contract,
     iff(aoi.activity_month is not null, true, false) as is_org_active_in_revenue_month,
     case
@@ -129,8 +132,8 @@ from
         and pa.revenue_date = to_char(b.revenue_date - interval '1 month', 'YYYY-MM')
     left join fake_accounts_definition fad
         on fad.profile_id = b.profile_id
-    left join first_revenue_date_per_org frdpo
-        on frdpo.organization_id = b.organization_id
+    left join first_paid_invoice_per_org fpipo
+        on fpipo.organization_id = b.organization_id
     left join first_revenue_date_per_contract frdpc
         on frdpc.contract_id = b.contract_id
     left join active_org_input aoi
