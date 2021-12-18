@@ -113,6 +113,12 @@ view: fact_jira_issues {
     description: "Epic Issue name"
   }
 
+  dimension: epic_key {
+    type: string
+    sql: ${TABLE}."EPIC_KEY" ;;
+    description: "Epic key"
+  }
+
   dimension: team_handling {
     type: string
     sql: ${TABLE}."TEAM_HANDLING" ;;
