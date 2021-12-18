@@ -47,8 +47,7 @@ with issues as (
             else to_char(created_at,'yyyy-mm-dd')
         end as created_date_category
 
-    from
-        {{ source('jira','issue') }} as ji
+    from {{ source('jira','issue') }} as ji
         left join {{ source('jira','resolution') }} as re
             on re.id = ji.resolution
         left join {{ source('jira','project') }} as pr
@@ -109,9 +108,9 @@ epic as (
     select
         ji.id as issue_id,
         ep.name as epic_name,
+        ep.key as epic_key,
         try_cast(ifh.value as integer ) as epic_value
-    from 
-        {{ source('jira','issue') }} as ji
+    from {{ source('jira','issue') }} as ji
         left join {{ source('jira','epic') }} as ep
             on ep.key = ji.key
         left join {{ source('jira','issue_field_history') }} as ifh
@@ -125,23 +124,25 @@ epic1 as (
     select
         epic.issue_id,
         epic1.id as epic_issue_id,
+        epic1.key as epic_key,
         epic1.name as name,
         count(*) as count
     from {{ source('jira','epic') }} as epic1
         left join epic
             on epic.epic_value = epic1.id
-    group by 1,2,3
+    group by 1,2,3,4
 ),
 
 epic_parent as (
     select
         ji2.id as issue_id,
         ji.id as epic_issue_id,
+        ji.key as epic_key,
         ji2.key,
         ji.summary as epic_parent_id_summary,
         ji2.summary as summary2
     from {{ source('jira','issue') }} as ji
-         left join {{ source('jira','issue_type') }} as it
+        left join {{ source('jira','issue_type') }} as it
             on it.id = ji.id
             and it.name = 'Epic'
          left join {{ source('jira','issue') }} as ji2
@@ -195,8 +196,7 @@ story_points as (
     select
         ji.id as issue_id,
         round(coalesce(ifh.value,1),2) as story_points
-    from 
-        {{ source('jira','issue') }} as ji
+    from {{ source('jira','issue') }} as ji
         left join {{ source('jira','issue_field_history') }} as ifh
             on ji.id = ifh.issue_id
     where 
@@ -208,8 +208,7 @@ reopened_status as (
     select
         ji.id as issue_id,
         count(*) as times_reopened
-    from 
-        {{ source('jira','issue') }} as ji
+    from {{ source('jira','issue') }} as ji
         left join {{ ref('jira_changelogs') }} as jcl
             on jcl.issue_id = ji.id
     where 
@@ -222,8 +221,7 @@ category_of_the_issue as (
     select
         ji.id as issue_id,
         fo.name as issue_category
-    from
-        {{ source('jira','issue') }} as ji
+    from {{ source('jira','issue') }} as ji
         left join {{ source('jira','issue_field_history') }} as ifh
             on ji.id = ifh.issue_id
         left join {{ source('jira','field_option') }} as fo
@@ -237,8 +235,7 @@ time_to_assign as (
     select
         issue_id,
         min(time) as first_assigned_at
-    from 
-        {{ source('jira','issue_field_history') }}
+    from {{ source('jira','issue_field_history') }}
     where 
         field_id = 'assignee'
         and value is not null
@@ -355,7 +352,8 @@ combine as (
                 then e1.name
             else e.epic_name
         end as epic_name,
-        coalesce(e.epic_value,epic_parent.epic_issue_id) as epic_issue_id,
+        coalesce(e.epic_value, epic_parent.epic_issue_id) as epic_issue_id,
+        iff(ilsp.issue_type = 'Epic', null, coalesce(e.epic_key, e1.epic_key, epic_parent.epic_key)) as epic_key,
         com.has_code_changes,
         cat.issue_category,
         case
@@ -449,5 +447,48 @@ combine as (
         order by 1
 )
 
-select *
+select
+    issue_id,
+    created_at,
+    issue_key,
+    issue_summary,
+    issue_description,
+    resolution,
+    resolved_at,
+    due_date,
+    project_key,
+    project_name,
+    project_category,
+    assignee_name,
+    lead_name,
+    user_group_dev,
+    priority,
+    status_category,
+    label_tag,
+    status_name,
+    issue_type,
+    created_date_category,
+    bug_discovered_on,
+    epic_name,
+    epic_issue_id,
+    epic_key,
+    has_code_changes,
+    issue_category,
+    team_handling,
+    story_points,
+    was_escalated,
+    times_reopened,
+    ticket_start_date,
+    target_kpi,
+    ticket_size,
+    impact_field,
+    first_assigned_at,
+    hours_to_resolution,
+    product_bug_type,
+    production_bug,
+    client_name_requester,
+    legal_request_type,
+    assigned_region_legal,
+    days_open
+
 from combine
