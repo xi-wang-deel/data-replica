@@ -134,10 +134,11 @@ fake_org_definition as ( -- fake: revenue generated only in one month, lower tha
         and count(distinct to_char(re.revenue_date, 'YYYY-MM')) = 1
 ),
 
-first_paid_invoice_per_org as (
+first_and_last_paid_invoice_per_org as (
     select
         dt.organization_id,
-        min(ins.paid_at)::date as first_payment_date
+        min(ins.paid_at)::date as first_payment_date,
+        max(ins.paid_at)::date as last_payment_date
     from {{ active_snapshot('invoices_snapshot') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
@@ -149,7 +150,8 @@ first_paid_invoice_per_org as (
 select distinct
     po.organization_id,
     coalesce(fdfo.first_org_date, po.created_at) as created_date,
-    fpipo.first_payment_date,
+    falpipo.first_payment_date,
+    falpipo.last_payment_date,
     iff(fod.organization_id is not null, true, false) as is_fake_org,
     ssa.account_id,
     po.name,
@@ -193,5 +195,5 @@ from {{ active_snapshot('organizations_snapshot') }} po
         on po.organization_id = ocfle.organization_id
     left join fake_org_definition fod
         on fod.organization_id = po.organization_id
-    left join first_paid_invoice_per_org fpipo
-        on fpipo.organization_id = po.organization_id
+    left join first_and_last_paid_invoice_per_org falpipo
+        on falpipo.organization_id = po.organization_id

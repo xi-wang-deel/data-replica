@@ -123,7 +123,7 @@ select
         when false and pa.profile_id is null then 'Existing company - upsell'
     end as company_description,
     b.revenue_date,
-    b.revenue_in_usd
+    round(b.revenue_in_usd, 2) as revenue_in_usd
 from
     base b
     left join last_profile_activity pa
