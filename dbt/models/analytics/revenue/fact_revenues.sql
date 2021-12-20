@@ -17,8 +17,6 @@ with base as (
         r.organization_id,
         a.account_id,
         a.owner_id as account_owner_id,
-        a.account_name,
-        a.owner_name as account_owner_name,
         r.revenue_stream_type,
         r.profile_created_date,
         r.revenue_in_usd,
