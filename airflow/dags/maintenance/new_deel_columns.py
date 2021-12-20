@@ -7,7 +7,7 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from utils import snowflake_connection
 from slack_utils import (
     slack_alert, 
-    slack_notification
+    send_slack
 )
 
 
@@ -60,7 +60,7 @@ def get_new_cols(**context):
 
     slack_msg += '\n_Check raw.public.deel_columns for the full list_'
 
-    return slack_notification(slack_msg, context)
+    return send_slack(slack_msg, context)
 
 
 default_args = {

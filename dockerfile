@@ -17,9 +17,6 @@ COPY ./sql /home/airflow/sql
 RUN mkdir /home/airflow/orchestration
 COPY ./orchestration /home/airflow/orchestration
 
-# Copy entrypoint
-COPY ./docker_entrypoint.sh ./entrypoint.sh
-
 # Add other python packages included in MWAA
 RUN pip3 install apache-airflow-providers-amazon==1.4.0
 # RUN pip3 install apache-airflow-providers-slack[http]==3.0.0

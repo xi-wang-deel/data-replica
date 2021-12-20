@@ -1,9 +1,27 @@
+from typing import Any, Dict, List, Tuple, Optional
+from airflow import DAG
 from airflow.hooks.base_hook import BaseHook
+from airflow.models.taskinstance import TaskInstance
 from airflow.providers.slack.operators.slack_webhook import SlackWebhookOperator
 
 
-def slack_alert(context):
+def send_slack(message: str, context: Optional[Dict[str, Any]] = None):
+    
     slack_webhook_token = BaseHook.get_connection('slack_conn').password
+
+    slack_alert = SlackWebhookOperator(
+        task_id='slack_message',
+        dag=context.get('dag'),
+        http_conn_id='slack_conn',
+        webhook_token=slack_webhook_token,
+        message=message,
+        username='airflow'
+    )
+
+    return slack_alert.execute(context=context)
+
+
+def slack_alert(context: Dict[str, Any]):
     
     slack_msg = """
         :poop: The *{dag}* dag failed!
@@ -17,26 +35,31 @@ def slack_alert(context):
         exec_date='{0:%Y-%m-%d %H:%M:%S}'.format(context.get('execution_date')),
         log_url=f'<{context.get("task_instance").log_url}|*Task logs*>',
     )
-    
-    failed_alert = SlackWebhookOperator(
-        task_id='slack_message',
-        http_conn_id='slack_conn',
-        webhook_token=slack_webhook_token,
-        message=slack_msg,
-        username='Airflow'
-    )
 
-    return failed_alert.execute(context=context)
+    send_slack(slack_msg, context)
+    return
 
 
-def slack_notification(message, context):
+def slack_miss_sla(
+        dag: DAG,
+        task_list: str,
+        blocking_task_list: str,
+        slas: List[Tuple],
+        blocking_tis: List[TaskInstance],
+) -> None:
+    """Send SLA missed alert to Slack"""
 
-    slack_notification = SlackWebhookOperator(
-        task_id='slack_notification',
-        dag=context.get('dag'),
-        http_conn_id='slack_conn',
-        webhook_token=BaseHook.get_connection('slack_conn').password,
-        message=message,
-        username='Airflow',
-    )
-    return slack_notification.execute(context=context)
+    task_instance: TaskInstance = blocking_tis[0]
+    blocking_task_list = blocking_task_list.replace('\n', '\n\t\t')
+    slack_msg = f"""
+        :clock1: The *{dag.dag_id}* dag missed its SLA!
+        *Task*: {task_instance.task_id}
+        *Execution Time*: {task_instance.execution_date.strftime("%Y-%m-%d %H:%M:%S")}
+        *SLA Time*: {task_instance.task.sla}
+        *Task State*: {task_instance.state}
+        *Blocking Task List*: {blocking_task_list}
+        :scroll: <{task_instance.log_url}|*Task logs*>
+    """
+
+    send_slack(slack_msg, {'dag': dag})
+    return

@@ -6,16 +6,22 @@ from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
 from dbt_utils import DbtTaskGenerator
-from slack_utils import slack_alert
+from slack_utils import(
+    slack_alert,
+    slack_miss_sla
+)
 
 
 default_args = {
     'owner':'Piotr',
-    'depends_on_past': False,
+    'depends_on_past': True,
+    'wait_for_downstream': True,
+    'max_active_runs': 1,
     'start_date': datetime.datetime(2021, 8, 11),
     'on_failure_callback': slack_alert,
     'retries': 1,
     'retry_delay': datetime.timedelta(minutes=5),
+    'sla': datetime.timedelta(minutes=50),
 }
 
 dag = DAG(
@@ -24,6 +30,7 @@ dag = DAG(
     tags=['raw', 'fivetran', 'deel_platform'],
     default_args=default_args,
     description='Extract and load from deel databases',
+    sla_miss_callback=slack_miss_sla,
     catchup=False,
 )
 
