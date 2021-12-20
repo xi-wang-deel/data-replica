@@ -15,7 +15,7 @@ from slack_utils import(
 default_args = {
     'owner':'Piotr',
     'depends_on_past': True,
-    'wait_for_downstream': True,
+    'wait_for_downstream': False,
     'max_active_runs': 1,
     'start_date': datetime.datetime(2021, 8, 11),
     'on_failure_callback': slack_alert,
