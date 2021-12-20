@@ -15,6 +15,7 @@ include: "../views/DBT_SUCCESS/*.view.lkml"
 include: "../views/DBT_REVENUE/*.view.lkml"
 
 
+
 explore: deel_premium {
   join: dim_client {
     from: dim_client
@@ -111,6 +112,20 @@ explore: integrations_revenues {
     relationship: many_to_one
     sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
   }
+}
+
+explore: integrations_invoices {
+  label: "Integrations Invoices"
+  from: integrations
+  join: fact_organization_activity {
+    from: fact_organization_activity
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${integrations_invoices.organization_id} = ${fact_organization_activity.organization_id}
+            and ${fact_organization_activity.activity_month} = ${integrations_invoices.day_month};;
+  }
+
+
 }
 
   explore: dim_custom_data_reports {

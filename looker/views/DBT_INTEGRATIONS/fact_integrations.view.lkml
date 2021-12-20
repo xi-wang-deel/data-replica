@@ -12,7 +12,7 @@ view: integrations {
         quarter,
         year
       ]
-      convert_tz: no
+      convert_tz: yes
       datatype: date
       sql: ${TABLE}."DATE" ;;
     }

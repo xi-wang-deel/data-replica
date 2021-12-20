@@ -802,8 +802,7 @@ view: fact_organization_activity {
   measure: total_invoices_paid_at {
     type: sum
     group_label: "Invoices"
-    precision: 2
-    value_format: "0.00"
+    value_format: "0"
     sql: ${count_total_invoices_paid_at} ;;
   }
 
