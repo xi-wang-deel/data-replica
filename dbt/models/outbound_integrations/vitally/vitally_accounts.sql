@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = "vitally",
-    tags = ["transform"]
+    tags = ["vitally"]
 )}}
 
 with org_stats as (
@@ -35,7 +35,6 @@ reve_stats as (
     join {{ ref('dim_revenue_stream') }} rs
         on rs.revenue_stream_id = fr.revenue_stream_id
     group by 1
-
 )
 
 select
