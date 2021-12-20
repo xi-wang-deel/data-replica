@@ -22,15 +22,11 @@ with fees as (
         ifNull(inv.currency_rates['rates'][inv.currency], 1)::numeric(38,8) as fx_rate,
         inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        te.name as team_name,
-        te.is_deel_shield,
-        {{ dbt_greatest(['inv.dbt_valid_from', 'te.dbt_valid_from']) }} as valid_from,
-        {{ stop_date([{'inv':true}, {'te':false}]) }} as stop_date
+        te.is_deel_shield
     from
-        {{ ref('invoices_snapshot') }} inv
-        left join {{ ref('teams_snapshot') }} te
-            on te.team_id = inv.team_id
-            and {{ join_snapshots('te', 'inv') }}
+        {{ active_snapshot('invoices_snapshot') }} inv
+        left join {{ active_snapshot('teams_snapshot') }} te
+            on inv.team_id = te.team_id
     where
         inv.created_at >= '2019-01-01' and inv.created_at < '2020-08-01'
         and inv.status = 'paid'
@@ -58,22 +54,16 @@ with fees as (
         coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        te.name as team_name,
-        te.is_deel_shield,
-        {{ dbt_greatest(['tr.dbt_valid_from', 'inv.dbt_valid_from', 'te.dbt_valid_from', 'cs.dbt_valid_from']) }} as valid_from,
-        {{ stop_date([{'tr':true}, {'inv':true}, {'te':false}, {'cs':true}]) }} as stop_date
+        te.is_deel_shield
     from
-        {{ ref('transactions_snapshot') }} tr
-        join {{ ref('invoices_snapshot') }} inv
+        {{ active_snapshot('transactions_snapshot') }} tr
+        join {{ active_snapshot('invoices_snapshot') }} inv
             on inv.invoice_id = tr.invoice_id
-            and {{ join_snapshots('inv', 'tr') }}
-        left join {{ ref('teams_snapshot') }} te
-            on te.team_id = inv.team_id
-            and {{ join_snapshots('te', 'tr') }}
-        left join {{ ref('contract_snapshot') }} cs
+        left join {{ active_snapshot('teams_snapshot') }} te
+            on inv.team_id = te.team_id
+        left join {{ active_snapshot('contract_snapshot') }} cs
             on cs.team_id = te.team_id
-            and {{ join_snapshots('cs', 'te') }}
-            and coalesce(inv.issued_at, inv.created_at) between cs.effective_date and coalesce(cs.completed_at, '2999-12-12')
+            and ifnull(inv.issued_at, inv.created_at) between cs.effective_date and ifnull(cs.completed_at, '2999-12-12')
     where
         inv.created_at >= '2020-08-01'
         and tr.transaction_type = 'pay_out'
@@ -102,24 +92,18 @@ with fees as (
         coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        te.name as team_name,
-        te.is_deel_shield,
-        {{ dbt_greatest(['tr.dbt_valid_from', 'inv.dbt_valid_from', 'te.dbt_valid_from']) }} as valid_from,
-        {{ stop_date([{'tr':true}, {'inv':true}, {'te':false}]) }} as stop_date
+        te.is_deel_shield
     from
-        {{ ref('transactions_snapshot') }} tr
-        join {{ ref('invoices_snapshot') }} inv
+        {{ active_snapshot('transactions_snapshot') }} tr
+        join {{ active_snapshot('invoices_snapshot') }} inv
             on inv.invoice_id = tr.invoice_id
-            and {{ join_snapshots('inv', 'tr') }}
-        left join {{ ref('teams_snapshot') }} te
-            on te.team_id = tr.team_id
-            and {{ join_snapshots('te', 'tr') }}
-        left join {{ ref('contract_snapshot') }} cs
-            on cs.contract_oid = (case
-                    when inv.contract_id = -208 then trim(split_part(inv.description, 'for contract ', 2))
-                    when inv.contract_id = -221 then trim(replace(split_part(inv.description, 'for contract ', 2), ' plus remainder of the notice period', ''))
-                end)
-            and cs.dbt_valid_to is null
+        left join {{ active_snapshot('teams_snapshot') }} te
+            on inv.team_id = te.team_id
+        left join {{ active_snapshot('contract_snapshot') }} cs
+            on cs.contract_oid = case
+                                    when inv.contract_id = -208 then trim(split_part(inv.description, 'for contract ', 2))
+                                    when inv.contract_id = -221 then trim(replace(split_part(inv.description, 'for contract ', 2), ' plus remainder of the notice period', ''))
+                                end
     where
         inv.created_at >= '2020-08-01'
         and tr.transaction_type = 'pay_out'
@@ -144,28 +128,6 @@ select
     fx_rate,
     fx_risks,
     fx_risk,
-    team_name,
     is_deel_shield,
-    round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd,
-    valid_from,
-    stop_date
+    round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd
 from fees
-
-
-
-/*
-TEST: New VS OLD data: https://docs.google.com/spreadsheets/d/1VSyZBZ6AHQBI5OYT2RpkSY3G3CyV1RfNC1-aQYzf448/edit#gid=0
-NEW:
-    select to_char(PAID_AT, 'YYYY-MM'), sum(amount_usd)
-    from analytics.dbt_revenue.fact_revenues
-    where revenue_stream = 'saasFees'
-    group by 1
-    order by 1
-
-OLD:
-    select to_char(rev."transactionAt", 'YYYY-MM'), sum(amount)
-    from revenues_rds."Revenues" rev
-    where rev."deletedAt" is null and rev.type = 'saasFees'
-    group by 1
-    order by 1
- */

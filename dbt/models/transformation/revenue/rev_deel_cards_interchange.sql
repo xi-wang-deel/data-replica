@@ -105,14 +105,9 @@ select
          / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd, 
 
     b.original_transaction_amount / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as original_transaction_amount_by_teams,
-    b.transaction_amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as transaction_amount_usd_by_teams,
-
-
-    b.valid_from,
-    null as stop_date
+    b.transaction_amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as transaction_amount_usd_by_teams
 from 
     base b
     left join {{ ref('base_team_card_mapping') }} m
         on b.card_id = m.card_id
-where 
-    m.stop_date is null
+        and b.created_at = m.date

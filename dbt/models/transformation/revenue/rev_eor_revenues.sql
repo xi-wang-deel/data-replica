@@ -11,39 +11,35 @@ with eor_invoices as (
     inv.contract_id,
     inv.status, 
     inv.transaction_id, 
-    ifNull(pi.issued_at, inv.issued_at) as created_at, 
+    ifnull(pi.issued_at, inv.issued_at) as created_at, 
     inv.currency as contract_currency,
     inv.profile_id,
     inv.team_id,
-    inv.type invoice_type,
+    inv.type as invoice_type,
     eor_c.eor_country,
-    iff(eor_c.exclusivity_end > ifNull(pi.issued_at, inv.issued_at), 'free', eor_c.eor_type) as eor_type,
-    iff(eor_c.exclusivity_end > ifNull(pi.issued_at, inv.issued_at), 0, eor_c.eor_management_commission) as eor_management_commission, -- TODO should be due date from invoice cycle, not issue date
+    iff(eor_c.exclusivity_end > ifnull(pi.issued_at, inv.issued_at), 'free', eor_c.eor_type) as eor_type,
+    iff(eor_c.exclusivity_end > ifnull(pi.issued_at, inv.issued_at), 0, eor_c.eor_management_commission) as eor_management_commission, -- TODO should be due date from invoice cycle, not issue date
     eor_c.original_eor_management_commission,
     inv.currency_rates as rates,
     pi.invoice_id as reactivated_invoice_id,
-    {{ stop_date([{'inv':true}, {'hr':true}, {'pi':true}]) }} as stop_date,
-    max({{ dbt_greatest(['inv.dbt_valid_from', 'hr.dbt_valid_from', 'pi.dbt_valid_from']) }}) as valid_from,
     sum(iff(hr.type = 'management_fee', hr.total, 0)) as management_fee,
-    sum(ifNull(hr.deel_commission, 0)) as adjustments
+    sum(ifnull(hr.deel_commission, 0)) as adjustments
   from 
-    {{ ref('invoices_snapshot') }} inv
+    {{ active_snapshot('invoices_snapshot') }} inv
     join {{ active_snapshot('contract_snapshot') }} c
         on inv.contract_id = c.contract_id 
         and c.contract_type = 'eor'
     join {{ ref('base_eor_contracts') }} eor_c
         on eor_c.contract_id = c.contract_id
-    left join {{ ref('hourly_report_snapshot') }} hr
+    left join {{ active_snapshot('hourly_report_snapshot') }} hr
         on hr.invoice_id = inv.invoice_id
-        and {{ join_snapshots('hr', 'inv') }}
-    left join {{ ref('invoices_snapshot') }} pi 
+    left join {{ active_snapshot('invoices_snapshot') }} pi 
         on pi.reactivated_invoice_id = inv.invoice_id
-        and {{ join_snapshots('pi', 'inv') }}
     where 
-        inv.status in ('pending','preprocessing','processing','paid','open')
+        inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type != 'EOR_DEPOSIT'
     group by 
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
 ),
 
  eor as (
@@ -67,13 +63,11 @@ with eor_invoices as (
         management_fee * eor_management_commission + adjustments as contract_amount,
         coalesce(rates['rates'][contract_currency], 1)::numeric(38,8) as fx_rate,
         rates['risks'][contract_currency]::numeric(38, 8) as fx_risks,
-        rates['risk']::numeric(38, 8) as fx_risk,
-        valid_from,
-        stop_date
+        rates['risk']::numeric(38, 8) as fx_risk
     from eor_invoices
 ),
 
-conversion as(
+conversion as (
     select 
         fxt.conversion_date::date as created_at_fx, 
         fxt.from_currency, 
@@ -97,18 +91,16 @@ eor_conversion as (
         e.eor_country,
         e.eor_type,
         e.management_fee,
-        iff(e.rates is null, null, e.management_fee/ e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as management_fee_usd,
+        iff(e.rates is null, null, e.management_fee / e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as management_fee_usd,
         e.eor_management_commission,
         e.original_eor_management_commission,
         e.adjustments,
-        iff(e.rates is null, null, e.adjustments/ e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as adjustments_usd,
+        iff(e.rates is null, null, e.adjustments / e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as adjustments_usd,
         fxt.created_at_fx,
         fxt.to_currency, 
         fxt.rate,
         e.contract_amount,
-        iff(e.rates is null, null, e.contract_amount/ e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as amount_usd,
-        e.valid_from,
-        e.stop_date
+        iff(e.rates is null, null, e.contract_amount / e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as amount_usd
     from 
         eor e
         left join conversion fxt
@@ -128,14 +120,12 @@ select
     rates,
     eor_country,
     eor_type,
-    round(iff(management_fee_usd is null, management_fee/rate, management_fee_usd), 2) management_fee_usd,
+    round(iff(management_fee_usd is null, management_fee / rate, management_fee_usd), 2) as management_fee_usd,
     eor_management_commission,
     original_eor_management_commission,
-    round(iff(adjustments_usd is null, adjustments/rate, adjustments_usd), 2) adjustments_usd,
+    round(iff(adjustments_usd is null, adjustments / rate, adjustments_usd), 2) as adjustments_usd,
     contract_amount as amount, 
     rate,
-    round(iff(amount_usd is null, contract_amount/rate, amount_usd), 2) as amount_usd,
-    valid_from,
-    stop_date
+    round(iff(amount_usd is null, contract_amount / rate, amount_usd), 2) as amount_usd
 from eor_conversion
 order by 2

@@ -38,9 +38,9 @@ select
     o.onboarding_start_date_c as onboarding_start_date,
     o.onboarding_completed_date_c as onboarding_completed_date,
     o.client_first_payment_date_c as client_first_payment_date
---from RAW.SALESFORCE.OPPORTUNITY o
-from {{source('salesforce','opportunity')}} o
+from 
+  {{ source('salesforce','opportunity') }} o
 where o.is_deleted = false
-order by created_date desc
+order by 1
 
 

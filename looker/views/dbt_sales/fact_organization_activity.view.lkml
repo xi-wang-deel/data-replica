@@ -166,6 +166,12 @@ view: fact_organization_activity {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: account_owner_id {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
+  }
+
   dimension: h_other_revenue {
     type: number
     hidden:  yes

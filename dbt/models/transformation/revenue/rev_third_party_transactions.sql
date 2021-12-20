@@ -18,14 +18,11 @@ with payoneer as (
         abs(tr.amount) as amount,
         coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
         w.rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
-        w.rates['risk']::numeric(38,8) as fx_risk,
-        greatest(tr.dbt_valid_from, w.dbt_valid_from) as valid_from,
-        {{ stop_date([{'tr':true}, {'w':false}]) }} as stop_date
+        w.rates['risk']::numeric(38,8) as fx_risk
     from 
-        {{ ref('transactions_snapshot') }} tr
-        join {{ ref('withdrawal_snapshot') }} w 
+        {{ active_snapshot('transactions_snapshot') }} tr
+        join {{ active_snapshot('withdrawal_snapshot') }} w 
             on w.transaction_id = tr.transaction_id
-            and {{ join_snapshots('w', 'tr') }}
     where 
         tr.created_at between '1970-01-01' and '2021-04-16T15:19:00Z'
         and tr.transaction_type = 'pay_out'
@@ -59,7 +56,5 @@ select
             when 'pay_pal' then
                 amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) * 0.025
         end
-    ), 2) as amount_usd,
-    valid_from,
-    stop_date
+    ), 2) as amount_usd
 from payoneer

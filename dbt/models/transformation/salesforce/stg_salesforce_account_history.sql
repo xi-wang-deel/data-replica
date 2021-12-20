@@ -12,7 +12,7 @@ select
     ah.field as action_type,
     ah.old_value as old_value,
     ah.new_value as new_value
---from RAW.SALESFORCE.ACCOUNT_HISTORY ah
-from {{source('salesforce','account_history')}} as ah
+from 
+  {{ source('salesforce','account_history') }} as ah
 where ah.is_deleted = false
-order by created_date desc
+order by 1

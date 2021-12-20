@@ -20,17 +20,13 @@ with payout as(
         p.fees['exchangeFixed']::numeric(38,8) exchange_fixed,
         p.fees['exchangeVariable']::numeric(38,8) exchange_variable,
         p.fees['providerFixed']::numeric(38,8) provider_fixed,
-        p.fees['providerVariable']::numeric(38,8) provider_variable,
-        greatest(tr.dbt_valid_from, w.dbt_valid_from, p.dbt_valid_from) as valid_from,
-        {{ stop_date([{'tr':true}, {'w':false}, {'p':true}]) }} as stop_date
+        p.fees['providerVariable']::numeric(38,8) provider_variable
     from 
-        {{ ref('transactions_snapshot') }} tr
-        join {{ ref('withdrawal_snapshot') }} w 
+        {{ active_snapshot('transactions_snapshot') }} tr
+        join {{ active_snapshot('withdrawal_snapshot') }} w 
             on w.transaction_id = tr.transaction_id
-            and {{ join_snapshots('tr', 'w') }}
-        join {{ ref('payment_snapshot') }} p 
+        join {{ active_snapshot('payment_snapshot') }} p 
             on tr.transaction_id = try_to_number(p.client_ref)
-            and {{ join_snapshots('tr', 'p') }}
     where 
         tr.transaction_type = 'pay_out'
         and w.status = 'paid'
@@ -58,9 +54,7 @@ with payout as(
         amount, 
         currency, 
         profile_id,
-        round({{ type }} / fx_wrate, 2) as amount_usd,
-        valid_from,
-        stop_date
+        round({{ type }} / fx_wrate, 2) as amount_usd
     from payout
     where
         {{ type }} is not null

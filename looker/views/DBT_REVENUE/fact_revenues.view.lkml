@@ -4,7 +4,13 @@ view: revenues {
   dimension: primary_key {
     primary_key: yes
     hidden:  yes
-    sql: ${TABLE}."REVENUE_ID" ;;
+    sql: ${TABLE}."REVENUE_KEY" ;;
+  }
+
+  dimension: account_owner_id {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
   }
 
   dimension: ref_id {

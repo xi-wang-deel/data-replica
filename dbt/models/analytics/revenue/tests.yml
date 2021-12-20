@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fact_revenues
+    description: Eevenue records
+    columns:
+      - name: revenue_key
+        description: Revenue surrogate key
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_revenues_base
+    description: Base revenue records
+    columns:
+      - name: revenue_key
+        description: Revenue surrogate key
+        tests:
+          - unique
+          - not_null

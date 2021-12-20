@@ -1,54 +1,56 @@
 {{ config(
-    materialized = "view",
+    materialized = "table",
     schema = "base",
     tags = ["revenue"]
-) }}
-
+  )
+}}
 
 with contractor_team as (
     select
         contractor_profile_id,
         team_id,
-        max(completed_at) as completed_at
-    from
-        {{ active_snapshot('contract_snapshot') }}
-    where
-        client_signed_at is not null    -- active contracts
-        and contractor_signed_at is not null
-    group by 1, 2
-),
+        created_at::date as start_date,
+        dbt_valid_to::date as end_date
+    from 
+        {{ ref('contract_snapshot') }}
+    where 
+        team_id is not null
+        and contractor_profile_id is not null
+    qualify row_number() over (partition by contract_id order by dbt_valid_from) = 1
 
-mappings as (
-    select distinct
-        ct.card_id,
-        c.team_id,
-        sum(ct.transaction_amount) over (partition by card_id, team_id order by card_id, team_id) as total_transaction_amount,
-        ct.dbt_valid_from as valid_from,
-        {{ stop_date([{'ct':true}]) }} as stop_date
+    union all
+    select
+        contractor_profile_id,
+        team_id,
+        dbt_valid_from::date as start_date,
+        lag(dbt_valid_from::date) over (partition by contractor_profile_id, team_id order by dbt_valid_from desc) as end_date
     from
-        {{ ref('card_transactions_snapshot') }} ct
-        join contractor_team c
-            on ct.contractor_id = c.contractor_profile_id
-    --         and c.completed_at >= ct.created_at -- this skews aggregating transaction_amount
+        {{ ref('contract_snapshot') }}
+    where
+        team_id is not null
+        and contractor_profile_id is not null
+        and client_signed_at is not null
+        and contractor_signed_at is not null
+    qualify row_number() over (partition by contractor_profile_id, dbt_valid_from::date order by dbt_valid_from desc) = 1
+    order by 3
 )
 
--- remove snasphot join dups
-select
-    card_id,
-    team_id,
-    total_transaction_amount,
-    min(valid_from) as valid_from,
-    null as stop_date
-from mappings
-where stop_date is null
-group by 1, 2, 3
-
-union all
-select
-    card_id,
-    team_id,
-    total_transaction_amount,
-    valid_from,
-    stop_date
-from mappings
-where stop_date is not null
+select distinct
+    d.date,
+    cc.card_id,
+    c.contractor_profile_id,
+    c.team_id
+from
+    contractor_team c
+    join {{ ref('dim_date') }} d
+        on c.start_date <= d.date
+        and ifnull(c.end_date, current_date()) > d.date
+    join {{ active_snapshot('card_user_snapshot') }} u
+        on u.contractor_id = c.contractor_profile_id
+    join {{ active_snapshot('cards_snapshot') }} cc
+        on cc.card_user_id = u.card_user_id
+where
+    cc.card_id is not null
+order by 
+    cc.card_id,
+    d.date

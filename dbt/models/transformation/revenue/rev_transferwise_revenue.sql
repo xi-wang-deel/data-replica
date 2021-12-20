@@ -26,17 +26,14 @@ wise as (
         w.revenue, 
         w.payload,
         v.version_name,
-        abs(tr.amount) as amount,
-        {{ dbt_greatest(['tr.dbt_valid_from', 'w.dbt_valid_from']) }} as valid_from,
-        {{ stop_date([{'tr':true}, {'w':false}]) }} as stop_date
+        abs(tr.amount) as amount
     from 
-        {{ ref('transactions_snapshot') }} tr
+        {{ active_snapshot('transactions_snapshot') }} tr
         join versions v
             on tr.created_at >= start_date
             and tr.created_at < end_date
-        left join {{ ref('withdrawal_snapshot') }} w
+        left join {{ active_snapshot('withdrawal_snapshot') }} w
             on w.transaction_id = tr.transaction_id
-            and {{ join_snapshots('w', 'tr') }}
     where 
         tr.transaction_type = 'pay_out'
         and w.status = 'paid'
@@ -72,7 +69,5 @@ select
                     else floor(ifNull(amount, 0)/ 500) * 1 + 1
                 end
         end,
-    2) as amount_usd,
-    valid_from,
-    stop_date
+    2) as amount_usd
 from wise

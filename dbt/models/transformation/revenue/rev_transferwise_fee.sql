@@ -29,17 +29,14 @@ fees as(
         cf.bank_transfer_type,
         cf.transfer_type,
         abs(tr.amount) as amount,
-        ifNull(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,
-        {{ dbt_greatest(['tr.dbt_valid_from', 'w.dbt_valid_from']) }} as valid_from,
-        {{ stop_date([{'tr':true}, {'w':false}]) }} as stop_date
+        ifNull(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate
     from 
-        {{ ref('transactions_snapshot') }} tr
+        {{ active_snapshot('transactions_snapshot') }} tr
         join fee_types cf
             on tr.created_at >= cf.start_date 
             and tr.created_at < cf.end_date 
-        left join {{ ref('withdrawal_snapshot') }} w 
+        left join {{ active_snapshot('withdrawal_snapshot') }} w 
             on w.transaction_id = tr.transaction_id
-            and {{ join_snapshots('w', 'tr') }}
     where 
         tr.transaction_type = 'pay_out'
         and w.status = 'paid'
@@ -71,9 +68,7 @@ select
             else 0
           end,
     2) as amount_usd,
-    iff(f.payment_method = 'bank_transfer', f.bank_transfer_type, f.transfer_type) as version,
-    f.valid_from,
-    f.stop_date
+    iff(f.payment_method = 'bank_transfer', f.bank_transfer_type, f.transfer_type) as version
 from 
     fees f
     left join {{ ref('lkp_transferwise_currency_fees') }} cf

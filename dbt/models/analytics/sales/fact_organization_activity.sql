@@ -5,10 +5,31 @@
     tags = ["revenue"]
 )}}
 
-with base_revenues as (
+with one_owner_per_month_base as (
+    select
+        date_trunc('month', aoh.date) as month,
+        aoh.organization_id,
+        aoh.owner_id,
+        count(*) as days_owning
+    from {{ ref('sf_account_owner_history') }} aoh
+    group by 1, 2, 3
+    order by 1 desc, 2, 3
+),
+
+one_owner_per_month as (
+    select
+        aoh.month,
+        aoh.organization_id,
+        aoh.owner_id
+    from one_owner_per_month_base aoh
+    qualify row_number() over (partition by aoh.month,aoh.organization_id order by aoh.days_owning desc) = 1
+),
+
+base_revenues as (
     select
         date_trunc('month', r.revenue_date) as date,
         r.organization_id,
+        coalesce(r.account_owner_id::string,'no_owner_found') as account_owner_id,
         case
             when r.is_new_company = true then 'New_Company'
             when r.is_new_company = false then 'Existing_Company'
@@ -85,7 +106,7 @@ with base_revenues as (
             on r.revenue_stream_id = rs.revenue_stream_id
     where 
         r.organization_id is not null
-    group by 1, 2, 3
+    group by 1, 2, 3, 4
     order by 1,2
 ),
 
@@ -173,6 +194,7 @@ base_contracts as (
     select
         date_trunc('month', i.paid_at) as date,
         t.organization_id as organization_id,
+        coalesce(a.owner_id::string,'no_owner_found') as account_owner_id,
         count(*) as total_invoices_paid,
         -- TOTAL ACTIVE LOGIC
         count(distinct case when i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) as total_contracts_active,
@@ -279,9 +301,12 @@ base_contracts as (
             on i.contract_id = fec.contract_id
         left join {{ active_snapshot('teams_snapshot') }} as t --transformation.dbt_postgres_rds.public_teams t
             on c.team_id = t.team_id
-    where organization_id is not null
+        left join one_owner_per_month a
+            on t.organization_id = a.organization_id
+            and date_trunc('month',i.paid_at) = a.month
+    where t.organization_id is not null
         --and i.contract_id > 0 and i.root_invoice_id is not null
-    group by 1,2
+    group by 1,2,3
     order by 1,2
 ),
 
@@ -289,6 +314,7 @@ base_invoices_paid_at as (
     select
         date_trunc('month', i.paid_at) as date,
         te.organization_id,
+        coalesce(a.owner_id::string,'no_owner_found') as account_owner_id,
         count(*) as count_total_invoices_paid_at,
         sum(case 
                 when i.contract_id > 0 and i.root_invoice_id is not null then 1 
@@ -342,10 +368,14 @@ base_invoices_paid_at as (
         {{ active_snapshot('invoices_snapshot') }} i
         left join {{ active_snapshot('teams_snapshot') }} te
             on te.team_id = i.team_id
+        left join one_owner_per_month a
+            on te.organization_id = a.organization_id
+            and date_trunc('month',i.paid_at) = a.month
     where 
         i.status = 'paid'
         and i.paid_at is not null
-    group by 1,2
+        and te.organization_id is not null
+    group by 1,2,3
     order by 1,2
 ),
 
@@ -354,6 +384,7 @@ first_full_outer as (
         -- Groupings, should only duplicate columns here
         coalesce(bc.date, br.date) as date,
         coalesce(bc.organization_id, br.organization_id) as organization_id,
+        coalesce(bc.account_owner_id, br.account_owner_id) as account_owner_id,
         -- Contracts
         coalesce(br.new_or_existing_company, 'No_Rev_this_Period') as new_or_existing_company,
         coalesce(bc.total_invoices_paid,0) as total_invoices_paid,
@@ -397,12 +428,14 @@ first_full_outer as (
         full outer join base_revenues br
             on bc.date = br.date
             and bc.organization_id = br.organization_id
+            and bc.account_owner_id = br.account_owner_id
 )
 
 -- second full outer
 select
     coalesce(ffo.date, bipa.date) as date,
     coalesce(ffo.organization_id, bipa.organization_id) as organization_id,
+    coalesce(ffo.account_owner_id, bipa.account_owner_id) as account_owner_id,
     -- Contracts
     ffo.new_or_existing_company,
     ffo.total_invoices_paid,
@@ -460,3 +493,4 @@ from
     full outer join base_invoices_paid_at bipa
         on ffo.date = bipa.date
         and ffo.organization_id = bipa.organization_id
+        and ffo.account_owner_id = bipa.account_owner_id

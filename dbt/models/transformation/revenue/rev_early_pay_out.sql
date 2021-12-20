@@ -17,14 +17,11 @@ with base as (
         abs(tr.amount)::numeric(38,8) as amount,
         coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        greatest(tr.dbt_valid_from, inv.dbt_valid_from) as valid_from,
-        {{ stop_date([{'tr':true}, {'inv':true}]) }} as stop_date
+        inv.currency_rates['risk']::numeric(38,8) as fx_risk
     from 
-        {{ ref('transactions_snapshot') }} tr
-        join {{ ref('invoices_snapshot') }} inv 
+        {{ active_snapshot('transactions_snapshot') }} tr
+        join {{ active_snapshot('invoices_snapshot') }} inv 
             on inv.invoice_id = tr.invoice_id
-            and {{ join_snapshots('tr', 'inv') }} 
     where 
         tr.contract_id = -204
         and tr.transaction_type = 'pay_out'
@@ -42,9 +39,7 @@ select
     fx_rate,
     fx_risks,
     fx_risk,
-    round(amount / fx_rate  * ( 1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd,
-    valid_from,
-    stop_date
+    round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd
 from base
 
 

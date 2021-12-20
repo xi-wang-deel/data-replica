@@ -7,7 +7,6 @@
 
 with base as (
     select
-        r.revenue_id,
         r.revenue_date,
         r.revenue_stream_id,
         r.ref_id,
@@ -16,15 +15,23 @@ with base as (
         r.team_id,
         r.profile_id,
         r.organization_id,
+        a.account_id,
+        a.owner_id as account_owner_id,
+        a.account_name,
+        a.owner_name as account_owner_name,
+        r.revenue_stream_type,
         r.profile_created_date,
-        r.revenue_in_usd
+        r.revenue_in_usd,
+        r.revenue_key
     from
-        {{ ref('fact_revenues_history') }} r
+        {{ ref('fact_revenues_base') }} r
         join {{ ref('dim_revenue_stream') }} rs
             on rs.revenue_stream_id = r.revenue_stream_id
+        left join {{ ref('sf_account_owner_history') }} a
+            on r.organization_id = a.organization_id
+            and r.revenue_date = a.date
     where
-        r.stop_date is null
-        and (r.revenue_stream_id = 16 and r.organization_id in (3536, 18019, 24217) ) = false
+        (r.revenue_stream_id = 16 and r.organization_id in (3536, 18019, 24217) ) = false
 ),
 
 first_revenue_date_per_contract as (
@@ -92,7 +99,7 @@ first_paid_invoice_per_org as ( -- THIS HAS TO BE REDESIGNED, WE HAVE TO USE DIM
 )
 
 select
-    b.revenue_id,
+    b.revenue_date,
     b.ref_id,
     b.invoice_id,
     b.contract_id,
@@ -104,6 +111,10 @@ select
     end as is_fake_account,
     b.team_id,
     b.organization_id,
+    b.account_id,
+    b.account_owner_id,
+    b.account_name,
+    b.account_owner_name,
     iff(to_char(b.revenue_date, 'YYYY-MM-DD') < to_char(fpipo.first_payment_date + interval '3 months', 'YYYY-MM-DD'), true, false) as is_new_company, -- default Deel standard
     iff(to_char(b.revenue_date, 'YYYY-MM-DD') < to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM-DD'), true, false) as is_new_company_1mth,
     iff(to_char(b.revenue_date, 'YYYY-MM-DD') < to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM-DD'), true, false) as is_new_company_2mths,
@@ -122,8 +133,8 @@ select
         when false and pa.profile_id is not null then 'Existing company - returning revenue'
         when false and pa.profile_id is null then 'Existing company - upsell'
     end as company_description,
-    b.revenue_date,
-    round(b.revenue_in_usd, 2) as revenue_in_usd
+    round(b.revenue_in_usd, 2) as revenue_in_usd,
+    b.revenue_key
 from
     base b
     left join last_profile_activity pa

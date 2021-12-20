@@ -19,9 +19,9 @@ select
     u.sales_lead_c as sales_lead,
     u.time_zone_sid_key as user_timezone,
     u.is_active as is_active
---from RAW.SALESFORCE.USER u
-from {{source('salesforce','user')}} as u
-order by created_date desc
+from 
+    {{ source('salesforce','user') }} as u
+order by 1
 
 
 

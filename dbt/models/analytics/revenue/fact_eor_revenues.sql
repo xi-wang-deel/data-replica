@@ -18,5 +18,3 @@ select
     r.amount_usd
 from
     {{ ref('rev_eor_revenues') }} r
-where
-    r.stop_date is null
