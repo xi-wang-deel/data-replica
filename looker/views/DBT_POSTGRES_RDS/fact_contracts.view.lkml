@@ -510,6 +510,13 @@ view: fact_contracts {
     drill_fields: [detail*]
   }
 
+  measure: count_salary_match {
+    type: sum
+    group_label: "Salary insight measures"
+    sql: case when ${is_salary_insight_match} = 'true' then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
   measure: count_missing_country {
     type: sum
     group_label: "Salary insight measures"
