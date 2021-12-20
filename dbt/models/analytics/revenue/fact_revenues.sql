@@ -111,8 +111,6 @@ select
     b.organization_id,
     b.account_id,
     b.account_owner_id,
-    b.account_name,
-    b.account_owner_name,
     iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company, -- default Deel standard
     iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_company_1mth,
     iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM'), true, false) as is_new_company_2mths,
