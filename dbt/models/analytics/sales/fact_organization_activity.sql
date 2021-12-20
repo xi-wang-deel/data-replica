@@ -29,7 +29,7 @@ base_revenues as (
     select
         date_trunc('month', r.revenue_date) as date,
         r.organization_id,
-        coalesce(r.account_owner_id::string,'no_owner_found') as account_owner_id,
+        coalesce(a.owner_id::string,'no_owner_found') as account_owner_id,
         case
             when r.is_new_company = true then 'New_Company'
             when r.is_new_company = false then 'Existing_Company'
@@ -104,6 +104,9 @@ base_revenues as (
         {{ ref('fact_revenues') }} as r --analytics.dbt_revenue.fact_revenues r
         left join {{ ref('dim_revenue_stream') }} as rs --analytics.dbt_revenue.dim_revenue_stream rs
             on r.revenue_stream_id = rs.revenue_stream_id
+        left join one_owner_per_month a
+            on r.organization_id = a.organization_id
+            and date_trunc('month', r.revenue_date) = a.month
     where 
         r.organization_id is not null
     group by 1, 2, 3, 4
