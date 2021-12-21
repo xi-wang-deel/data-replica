@@ -3,17 +3,13 @@ version: 2
 models:
   - name: eor_payslips_snapshot
     description: EOR payslips snapshot
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - payslip_id
-            - dbt_snapshot_at
 
     columns:
       - name: payslip_id
         description: Technical ID
         tests:
-          - not_null
+          - unique:
+              where: "dbt_valid_to is null"
 
       - name: eor_contract_id
         description: Link to eor_contracts table

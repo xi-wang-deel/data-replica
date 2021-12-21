@@ -1,48 +1,44 @@
 version: 2
 
 models:
-    - name: eor_payrolls_snapshot
-      description: EOR payrolls snapshot
-      tests:
-        - dbt_utils.unique_combination_of_columns:
-            combination_of_columns:
-              - payroll_id
-              - dbt_snapshot_at
+  - name: eor_payrolls_snapshot
+    description: EOR payrolls snapshot
 
-      columns:
-        - name: payroll_id
-          description: Technical ID
-          tests:
-            - not_null
+    columns:
+      - name: payroll_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
 
-        - name: eor_contract_id
-          description: Link to eor_contracts table
+      - name: eor_contract_id
+        description: Link to eor_contracts table
 
-        - name: payment_cycle_id
-          description: Link to payment cycle table
+      - name: payment_cycle_id
+        description: Link to payment cycle table
 
-        - name: status
-          description: upcoming, active, locked, completed, manually_removed
+      - name: status
+        description: upcoming, active, locked, completed, manually_removed
 
-        - name: start
-          description: Payroll start date
+      - name: start
+        description: Payroll start date
 
-        - name: lock
-          description: Payroll lock date
+      - name: lock
+        description: Payroll lock date
 
-        - name: end
-          description: Payroll end date
+      - name: end
+        description: Payroll end date
 
-        - name: created_at
-          description: Date of transaction
+      - name: created_at
+        description: Date of transaction
 
-        - name: updated_at
-          description: Date transaction row was last updated
+      - name: updated_at
+        description: Date transaction row was last updated
 
-        - name: net_payment
+      - name: net_payment
 
-        - name: amendment_user_id
-          description: User who amended payroll
+      - name: amendment_user_id
+        description: User who amended payroll
 
-        - name: is_amended
-          description: Payroll amended boolean
+      - name: is_amended
+        description: Payroll amended boolean

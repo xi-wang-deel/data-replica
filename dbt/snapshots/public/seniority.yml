@@ -3,44 +3,10 @@ version: 2
 models:
   - name: seniority_snapshot
     description: Seniority snapshot
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - seniority_id
-            - dbt_snapshot_at
 
     columns:
       - name: seniority_id
         description: Technical ID
         tests:
-          - not_null
-
-      - name: seniority_level
-        description: ""
-
-      - name: seniority_name
-        description: ""
-
-      - name: enabled
-        description: ""
-
-      - name: _fivetran_deleted
-        description: ""
-
-      - name: _fivetran_synced
-        description: ""
-
-      - name: dbt_snapshot_at
-        description: ""
-
-      - name: dbt_scd_id
-        description: ""
-
-      - name: dbt_updated_at
-        description: ""
-
-      - name: dbt_valid_from
-        description: ""
-
-      - name: dbt_valid_to
-        description: ""
+          - unique:
+              where: "dbt_valid_to is null"

@@ -3,63 +3,10 @@ version: 2
 models:
   - name: organizations_snapshot
     description: ""
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - organization_id
-            - dbt_snapshot_at
 
     columns:
       - name: organization_id
         description: ""
-
-      - name: creator_profile_id
-        description: ""
-
-      - name: name
-        description: ""
-
-      - name: extracted_legal_company_name
-        description: ""
-
-      - name: extracted_domain
-        description: ""
-
-      - name: type
-        description: ""
-
-      - name: extracted_name
-        description: ""
-
-      - name: can_skip_deposit
-        description: ""
-
-      - name: created_at
-        description: ""
-
-      - name: updated_at
-        description: ""
-
-      - name: deleted_at
-        description: ""
-
-      - name: _fivetran_deleted
-        description: ""
-
-      - name: _fivetran_synced
-        description: ""
-
-      - name: dbt_snapshot_at
-        description: ""
-
-      - name: dbt_scd_id
-        description: ""
-
-      - name: dbt_updated_at
-        description: ""
-
-      - name: dbt_valid_from
-        description: ""
-
-      - name: dbt_valid_to
-        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

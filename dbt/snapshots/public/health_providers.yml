@@ -3,8 +3,9 @@ version: 2
 models:
   - name: health_providers_snapshot
     description: ""
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - health_provider_id
-            - dbt_snapshot_at
+
+    columns:
+      - name: health_provider_id
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

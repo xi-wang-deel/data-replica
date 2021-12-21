@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: organization_profile_snapshot
+    description: ""
+
+
+    columns:
+      - name: organization_profile_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

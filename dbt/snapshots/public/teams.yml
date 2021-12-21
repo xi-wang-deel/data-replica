@@ -3,74 +3,10 @@ version: 2
 models:
   - name: teams_snapshot
     description: Teams snapshot
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - team_id
-            - dbt_snapshot_at
               
     columns:
       - name: team_id
         description: Technical ID
         tests:
-          - not_null
-
-      - name: company_id
-        description: ""
-
-      - name: organization_id
-        description: ""
-
-      - name: owner_id
-        description: ""
-
-      - name: name
-        description: ""
-
-      - name: company
-        description: ""
-
-      - name: country
-        description: ""
-
-      - name: pic_url
-        description: ""
-
-      - name: deel_fee_percent
-        description: ""
-
-      - name: invoicereviewdays
-        description: ""
-
-      - name: is_auto_pay_enabled
-        description: ""
-
-      - name: is_deel_shield
-        description: ""
-
-      - name: created_at
-        description: ""
-
-      - name: updated_at
-        description: ""
-
-      - name: _fivetran_deleted
-        description: ""
-
-      - name: _fivetran_synced
-        description: ""
-
-      - name: dbt_snapshot_at
-        description: ""
-
-      - name: dbt_scd_id
-        description: ""
-
-      - name: dbt_updated_at
-        description: ""
-
-      - name: dbt_valid_from
-        description: ""
-
-      - name: dbt_valid_to
-        description: ""
+          - unique:
+              where: "dbt_valid_to is null"

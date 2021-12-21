@@ -28,3 +28,6 @@ LOOKER_USERS = {
     },
 }
 os.environ['LOOKER_BASE_URL'] = os.getenv('LOOKERSDK_BASE_URL', 'missing')
+
+# dbt
+DBT_PROFILES_DIR = os.getenv('DBT_PROFILES_DIR')

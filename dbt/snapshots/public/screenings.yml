@@ -3,71 +3,10 @@ version: 2
 models:
   - name: screenings_snapshot
     description:  Screenings snapshot
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - screening_id
-            - dbt_snapshot_at
               
     columns:
       - name: screening_id
         description: Technical ID
         tests:
-          - not_null
-
-      - name: updated_by_user_id
-        description: ""
-
-      - name: entity_id
-        description: ""
-
-      - name: entity_type
-        description: ""
-
-      - name: status
-        description: ""
-
-      - name: type
-        description: ""
-
-      - name: parameters
-        description: ""
-
-      - name: response
-        description: ""
-
-      - name: is_manual_update
-        description: ""
-
-      - name: screening_at
-        description: ""
-
-      - name: expired_at
-        description: ""
-
-      - name: created_at
-        description: ""
-
-      - name: updated_at
-        description: ""
-
-      - name: _fivetran_deleted
-        description: ""
-
-      - name: _fivetran_synced
-        description: ""
-
-      - name: dbt_snapshot_at
-        description: ""
-
-      - name: dbt_scd_id
-        description: ""
-
-      - name: dbt_updated_at
-        description: ""
-
-      - name: dbt_valid_from
-        description: ""
-
-      - name: dbt_valid_to
-        description: ""
+          - unique:
+              where: "dbt_valid_to is null"

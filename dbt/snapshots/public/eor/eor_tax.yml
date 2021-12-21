@@ -1,49 +1,13 @@
 version: 2
 
 models:
-    - name: eor_tax_snapshot
-      description: EOR taxdata snapshot
-      tests:
-        - dbt_utils.unique_combination_of_columns:
-            combination_of_columns:
-              - eor_tax_data_id
-              - dbt_snapshot_at
-              
-      columns:
-        - name: eor_tax_data_id
-          description: Technical ID
-          tests:
-            - not_null
+  - name: eor_tax_snapshot
+    description: EOR taxdata snapshot
 
-        - name: type
-          description: Tax form type
-
-        - name: company_name
-          description: Entity name tax form is for
-
-        - name: country_of_incorporation
-          description: Entity country
-
-        - name: country
-          description: Country
-
-        - name: company_type
-          description: Corporation or LLC
-
-        - name: address
-          description: House number and street name
-
-        - name: state
-          description: State
-
-        - name: city
-          description: City
-
-        - name: zip
-          description: Postcode
-
-        - name: signer
-          description: Signature on tax form
-
-        - name: identification_number
-          description: Entity tax form identification number
+            
+    columns:
+      - name: eor_tax_data_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

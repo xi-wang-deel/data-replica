@@ -3,44 +3,10 @@ version: 2
 models:
     - name: transactions_snapshot
       description: Transactions snapshot
-      tests:
-        - dbt_utils.unique_combination_of_columns:
-            combination_of_columns:
-              - transaction_id
-              - dbt_snapshot_at
 
       columns:
         - name: transaction_id
           description: Natural ID
           tests:
-            - not_null
-
-        - name: profile_id
-          description: Link to profiles
-
-        - name: item_id
-          description: Contains a number of IDs. (TODO need to find and clean them)
-
-        - name: amount
-          description: todooo
-          
-        - name: contract_id
-          description: Link to contracts table
-
-        - name: transaction_type
-          description: Pay in or pay out type of transaction
-
-        - name: currency
-          description: Currency of the transaction
-
-        - name: created_at
-          description: date of transaction
-
-        - name: deleted_at
-          description: date of transaction deletion
-
-        - name: repayment_id
-          description: technical identifier for repayment
-
-        - name: advance_id
-          description: technical identifier for advance
+          - unique:
+              where: "dbt_valid_to is null"

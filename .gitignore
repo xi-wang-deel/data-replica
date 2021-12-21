@@ -154,9 +154,8 @@ airflow/logs/
 
 # dbt
 dbt/.user.yml
-dbt/logs/*
-dbt/target/*
-dbt/dbt_modules
+dbt/logs/
+dbt/target/
 dbt/packages/
 
 # looker

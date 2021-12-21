@@ -1,31 +1,27 @@
 version: 2
 
 models:
-    - name: eor_deposits_snapshot
-      description: EOR deposits snapshot
-      tests:
-        - dbt_utils.unique_combination_of_columns:
-            combination_of_columns:
-              - deposit_id
-              - dbt_snapshot_at
+  - name: eor_deposits_snapshot
+    description: EOR deposits snapshot
 
-      columns:
-        - name: deposit_id
-          description: Technical ID
-          tests:
-            - not_null
+    columns:
+      - name: deposit_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
 
-        - name: eor_contract_id
-          description: Link to eor_contracts table
+      - name: eor_contract_id
+        description: Link to eor_contracts table
 
-        - name: invoice_id
-          description: Link to invoices table
+      - name: invoice_id
+        description: Link to invoices table
 
-        - name: created_at
-          description: Date of transaction
+      - name: created_at
+        description: Date of transaction
 
-        - name: updated_at
-          description: Date transaction row was last updated
+      - name: updated_at
+        description: Date transaction row was last updated
 
-        - name: due
-          description: Deposit due date
+      - name: due
+        description: Deposit due date

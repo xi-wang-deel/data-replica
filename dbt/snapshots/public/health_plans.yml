@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: health_plans_snapshot
-    description: ""
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - health_plan_id
-            - dbt_snapshot_at
+
+    columns:
+      - name: health_plan_id
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

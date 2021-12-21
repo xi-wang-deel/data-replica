@@ -3,8 +3,10 @@ version: 2
 models:
   - name: payment_cycle_snapshot
     description: ""
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - payment_cycle_id
-            - dbt_snapshot_at
+
+    columns:
+      - name: payment_cycle_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

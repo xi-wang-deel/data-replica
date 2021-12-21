@@ -63,7 +63,7 @@ steps:
     SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: /drone/src/airflow/dags/dbt/rsa_dbt_enc_key.p8
 
 - name: build dbt
-  image: fishtownanalytics/dbt:0.20.1
+  image: fishtownanalytics/dbt:1.0.0
   depends_on: 
     - dbt config
   when:

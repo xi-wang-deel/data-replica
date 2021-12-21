@@ -1,151 +1,147 @@
 version: 2
 
 models:
-    - name: eor_contract_snapshot
-      description: "EOR contracts snapshot"
-      tests:
-        - dbt_utils.unique_combination_of_columns:
-            combination_of_columns:
-              - eor_contract_id
-              - dbt_snapshot_at
+  - name: eor_contract_snapshot
+    description: "EOR contracts snapshot"
 
-      columns:
-        - name: eor_contract_id
-          description: EOR Contract ID
-          tests:
-            - not_null
+    columns:
+      - name: eor_contract_id
+        description: EOR Contract ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
 
-        - name: contract_id
-          description: Link to contracts table for contract between client and entity
+      - name: contract_id
+        description: Link to contracts table for contract between client and entity
 
-        - name: employee_contract_id
-          description: Link to contracts table for contract between entity and employee
+      - name: employee_contract_id
+        description: Link to contracts table for contract between entity and employee
 
-        - name: employee_profile_id
-          description: Link to profile table
+      - name: employee_profile_id
+        description: Link to profile table
 
-        - name: eor_id
-          description: Link to eors table
+      - name: eor_id
+        description: Link to eors table
 
-        - name: health_plan_id
-          description: Link to healthplan table
+      - name: health_plan_id
+        description: Link to healthplan table
+      
+      - name: refund_method_id
+        description: ""
+
+      - name: resignation_letter_template_id
+        description: ""
+
+      - name: quote_requested_at
+        description: Date quote was requested
+
+      - name: quote_responded_at
+        description: Date quote was responded to
+
+      - name: start_date
+        description: Start date of the eor contracts
+
+      - name: exclusivity_end
+        description: End date of exclusivity with deel (1 free employee for a year), if applicable 
+
+      - name: employment_country
+        description: Country of employment
+
+      - name: employment_state
+        description: State of employment
+
+      - name: first_month_employer_cost
+        description: Initial cost to client
+
+      - name: first_month_salary
+        description: Initial salary amount for the first month
+
+      - name: signing_bonus
+        description: Signing bonus
+
+      - name: deposit_months
+        description: Months of salary held as deposit
+
+      - name: has_work_visa
+        description: Does the employee have a work visa
+
+      - name: quote
+        description: Name of quote pdf provided
+
+      - name: created_at
+        description: Date of transaction
         
-        - name: refund_method_id
-          description: ""
+      - name: updated_at
+        description: Date transaction row was last updated
 
-        - name: resignation_letter_template_id
-          description: ""
+      - name: quote_start_date
+        description: ""
 
-        - name: quote_requested_at
-          description: Date quote was requested
+      - name: sign_fees
+        description: ""
 
-        - name: quote_responded_at
-          description: Date quote was responded to
+      - name: data
+        description: ""
 
-        - name: start_date
-          description: Start date of the eor contracts
+      - name: ending_type
+        description: ""
 
-        - name: exclusivity_end
-          description: End date of exclusivity with deel (1 free employee for a year), if applicable 
+      - name: ending_additional_info
+        description: ""
 
-        - name: employment_country
-          description: Country of employment
+      - name: ending_approval_status
+        description: ""
 
-        - name: employment_state
-          description: State of employment
+      - name: ending_approved_at
+        description: ""
 
-        - name: first_month_employer_cost
-          description: Initial cost to client
+      - name: end_date_confirmed_at
+        description: ""
 
-        - name: first_month_salary
-          description: Initial salary amount for the first month
+      - name: ending_documents_confirmed_at
+        description: ""
 
-        - name: signing_bonus
-          description: Signing bonus
+      - name: ending_final_payment_confirmed_at
+        description: ""
 
-        - name: deposit_months
-          description: Months of salary held as deposit
+      - name: completed_onboarding
+        description: ""
 
-        - name: has_work_visa
-          description: Does the employee have a work visa
+      - name: payroll_eligible
+        description: ""
 
-        - name: quote
-          description: Name of quote pdf provided
+      - name: resignation_letteratt_achment
+        description: ""
 
-        - name: created_at
-          description: Date of transaction
-          
-        - name: updated_at
-          description: Date transaction row was last updated
+      - name: resignation_letter_signed_at
+        description: ""
 
-        - name: quote_start_date
-          description: ""
+      - name: resignation_letter_signature
+        description: ""
 
-        - name: sign_fees
-          description: ""
+      - name: created_at
+        description: ""
 
-        - name: data
-          description: ""
+      - name: updated_at
+        description: ""
 
-        - name: ending_type
-          description: ""
+      - name: _fivetran_deleted
+        description: ""
 
-        - name: ending_additional_info
-          description: ""
+      - name: _fivetran_synced
+        description: ""
 
-        - name: ending_approval_status
-          description: ""
+      - name: dbt_snapshot_at
+        description: ""
 
-        - name: ending_approved_at
-          description: ""
+      - name: dbt_scd_id
+        description: ""
 
-        - name: end_date_confirmed_at
-          description: ""
+      - name: dbt_updated_at
+        description: ""
 
-        - name: ending_documents_confirmed_at
-          description: ""
+      - name: dbt_valid_from
+        description: ""
 
-        - name: ending_final_payment_confirmed_at
-          description: ""
-
-        - name: completed_onboarding
-          description: ""
-
-        - name: payroll_eligible
-          description: ""
-
-        - name: resignation_letteratt_achment
-          description: ""
-
-        - name: resignation_letter_signed_at
-          description: ""
-
-        - name: resignation_letter_signature
-          description: ""
-
-        - name: created_at
-          description: ""
-
-        - name: updated_at
-          description: ""
-
-        - name: _fivetran_deleted
-          description: ""
-
-        - name: _fivetran_synced
-          description: ""
-
-        - name: dbt_snapshot_at
-          description: ""
-
-        - name: dbt_scd_id
-          description: ""
-
-        - name: dbt_updated_at
-          description: ""
-
-        - name: dbt_valid_from
-          description: ""
-
-        - name: dbt_valid_to
-          description: ""
+      - name: dbt_valid_to
+        description: ""
