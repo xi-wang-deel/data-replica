@@ -52,7 +52,43 @@ explore: fact_invoice_components {
     sql_on: ${fact_invoice_real.client_profile_id} = ${client.id} ;;
   }
 
+  join: child_client {
+    from:  dim_client
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_components.client_profile_id} = ${child_client.id} ;;
+  }
 
+  join: child_contractor {
+    from: dim_contractor
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_components.contractor_profile_id} = ${child_contractor.id} ;;
+  }
+
+}
+
+explore: dim_team {
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
+  }
 }
 
 explore: fact_withdrawal {

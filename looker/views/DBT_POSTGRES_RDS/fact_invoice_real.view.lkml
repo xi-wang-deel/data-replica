@@ -334,7 +334,7 @@ view: fact_invoice_real {
     type: string
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
-  
+
   dimension_group: first_due_date {
     type: time
     timeframes: [
@@ -428,7 +428,7 @@ view: fact_invoice_real {
   measure: count_autopay {
     type: sum
     sql: case
-          when ${is_auto} = true then 1
+          when ${contract_id} = -223 then 1
           else 0
         end;;
     drill_fields: [invoice_id, type]
