@@ -1,0 +1,68 @@
+{{config(
+    materialized = "view",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "jira",
+    tags = ["jira"]
+)}}
+
+select
+    issues.issue_id,
+    issues.created_at,
+    issues.issue_key,
+    issues.issue_summary,
+    issues.issue_description,
+    issues.resolution,
+    issues.resolved_at,
+    issues.due_date,
+    issues.project_key,
+    issues.project_name,
+    issues.project_category,
+    issues.assignee_name,
+    issues.lead_name,
+    issues.user_group_dev,
+    issues.priority,
+    issues.status_category,
+    issues.label_tag,
+    issues.status_name,
+    issues.issue_type,
+    issues.created_date_category,
+    issues.bug_discovered_on,
+    issues.epic_name,
+    issues.epic_issue_id,
+    issues.has_code_changes,
+    issues.issue_category,
+    issues.team_handling,
+    issues.story_points,
+    issues.was_escalated,
+    issues.times_reopened,
+    issues.ticket_start_date,
+    issues.target_kpi,
+    issues.ticket_size,
+    issues.impact_field,
+    issues.first_assigned_at,
+    issues.hours_to_resolution,
+    issues.product_bug_type,
+    issues.production_bug,
+    issues.client_name_requester,
+    issues.legal_request_type,
+    issues.assigned_region_legal,
+    issues.days_open,
+    epics.issue_summary as epic_summary,
+    epics.epic_name as epic_name_needed,
+    epics.ticket_start_date as epic_start_date,
+    epics.due_date as epic_due_date,
+    epics.project_name as epic_project_name,
+    concat('https://letsdeel.atlassian.net/browse/',epics.issue_key) as epic_link,
+    epics.priority as epic_priority,
+    epics.status_name as epic_status,
+    epics.label_tag as epic_label_tag,
+    epics.impact_field as epic_impact_field,
+    epics.ticket_size as epic_ticket_size,
+    epics.target_kpi as epic_target_kpi
+    from
+        {{ ref('fact_jira_issues') }} as epics
+        join {{ ref('fact_jira_issues') }} as issues
+            on issues.epic_issue_id = epics.issue_id
+    where
+        epics.issue_type = 'Epic'
+        and (lower(epics.label_tag) like '%q4_2021%' or lower(epics.label_tag) like '%q1_2022%')
