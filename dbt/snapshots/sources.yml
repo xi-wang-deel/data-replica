@@ -41,6 +41,7 @@ sources:
       - name: profile
       - name: proofofaddressverifications
       - name: repayments
+      - name: saasfees
       - name: salesforceaccounts
       - name: screenings
       - name: seniority

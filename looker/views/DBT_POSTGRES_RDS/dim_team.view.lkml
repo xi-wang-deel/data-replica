@@ -2,6 +2,26 @@ view: dim_team {
   sql_table_name: "DBT_POSTGRES_RDS"."DIM_TEAM"
     ;;
 
+  dimension: amount_flat {
+    type: number
+    sql: ${TABLE}."AMOUNT_FLAT" ;;
+  }
+
+  dimension: amount_free {
+    type: number
+    sql: ${TABLE}."AMOUNT_FREE" ;;
+  }
+
+  dimension: amount_per_contract {
+    type: number
+    sql: ${TABLE}."AMOUNT_PER_CONTRACT" ;;
+  }
+
+  dimension: amount_per_equipment {
+    type: number
+    sql: ${TABLE}."AMOUNT_PER_EQUIPMENT" ;;
+  }
+
   dimension: company {
     type: string
     sql: ${TABLE}."COMPANY" ;;

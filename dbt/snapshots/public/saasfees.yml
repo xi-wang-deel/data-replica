@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: saasfees_snapshot
+    description: SaasFees snapshot
+
+    columns:
+      - name: saasfees_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
