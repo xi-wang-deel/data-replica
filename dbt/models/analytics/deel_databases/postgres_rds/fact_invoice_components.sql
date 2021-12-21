@@ -47,6 +47,7 @@ select
         then null
         else i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
     end as amount_usd,
+    i.payment_amount,
     i.actual_amount_paid,
     i.currency,
     i.payment_currency,
@@ -60,6 +61,7 @@ select
     
     i.issued_at,
     i.paid_at,
+    i.released_by_date,
     i.beneficiary_details,
     i.money_received_at,
     i.period_end,

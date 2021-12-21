@@ -218,6 +218,25 @@ view: fact_invoice_real {
     sql: ${TABLE}."PAID_AT" ;;
   }
 
+  dimension_group: released_by {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."RELEASED_BY_DATE" ;;
+  }
+
+  dimension: payment_amount {
+    type: number
+    sql: ${TABLE}."PAYMENT_AMOUNT" ;;
+  }
+
   dimension: payment_currency {
     type: string
     sql: ${TABLE}."PAYMENT_CURRENCY" ;;

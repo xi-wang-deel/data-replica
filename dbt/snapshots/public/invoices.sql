@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = 'invoice_id',
     strategy = 'check',
-    check_cols = ['_fivetran_synced', 'autopilot_root_invoice_id']
+    check_cols = ['_fivetran_synced', 'payment_amount', 'released_by_date']
   )
 }}
 
@@ -31,6 +31,7 @@ select
     type,
     status,
     amount,
+    payment_amount,
     actual_amount_paid,
     currency,
     payment_currency,
@@ -44,6 +45,7 @@ select
     
     issued_at,
     paid_at,
+    released_by_date,
     beneficiary_details,
     money_received_at,
     period_end,
