@@ -17,12 +17,12 @@
 
 with users_who_submitted_demo_from as(
     select *
-    from {{ref('users_who_submitted_demo_form')}}
+    from {{ ref('users_who_submitted_demo_form') }}
 ),
 
 base_sessions as(
     select *
-    from {{ref('base_sessions')}}
+    from {{ ref('base_sessions') }}
 ),
 
 joined as(
@@ -51,28 +51,28 @@ channel_array as(
         work_email,
         array_agg(channel)within group (order by heap_session_time::timestamp asc) channel_array
     FROM joined
-    GROUP BY 1),
+    group by 1),
 
 other_check AS(
     select
-        WORK_EMAIL,
+        work_email,
         --CHANNEL_ARRAY,
         case
             when array_size(ARRAY_REMOVE_JS(channel_array,'other'::variant)) > 0
                 then 'not_only_other'
                 else 'only_other'
-        END AS other_check
-    FROM channel_array),
+        end as other_check
+    from channel_array),
 
 other_cleaned as(
     select
-        WORK_EMAIL,
-        TIME_OF_SUBMISSION,
-        HEAP_SESSION_TIME,
+        work_email,
+        time_of_submission,
+        heap_session_time,
         country,
-        CHANNEL,
-        UTM_CAMPAIGN,
-        UTM_CONTENT,
+        channel,
+        utm_campaign,
+        utm_content,
         utm_term,
         row_number() over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) order_of_sessions
     from (
@@ -88,21 +88,53 @@ other_cleaned as(
 attribution_added as(
     select
         *,
-        FIRST_VALUE(country respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as country_first_touch,
-        LAST_VALUE(country respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as country_last_touch,
-        FIRST_VALUE(channel respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as channel_first_touch,
-        LAST_VALUE(channel respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as channel_last_touch,
-        FIRST_VALUE(UTM_CAMPAIGN respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as campaign_first_touch,
-        LAST_VALUE(UTM_CAMPAIGN respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as campaign_last_touch,
-        FIRST_VALUE(UTM_CONTENT respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as ad_first_touch,
-        LAST_VALUE(UTM_CONTENT respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as ad_last_touch,
-        FIRST_VALUE(utm_term respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as keyword_first_touch,
-        LAST_VALUE(utm_term respect nulls) over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) as keyword_last_touch
-    from other_cleaned)
+        first_value(country respect nulls) over (partition by work_email order by heap_session_time asc) as country_first_touch,
+        last_value(country respect nulls) over (partition by work_email order by heap_session_time asc) as country_last_touch,
+        first_value(channel respect nulls) over (partition by work_email order by heap_session_time asc) as channel_first_touch,
+        last_value(channel respect nulls) over (partition by work_email order by heap_session_time asc) as channel_last_touch,
+        first_value(utm_campaign respect nulls) over (partition by work_email order by heap_session_time asc) as campaign_first_touch,
+        last_value(utm_campaign respect nulls) over (partition by work_email order by heap_session_time asc) as campaign_last_touch,
+        first_value(utm_content respect nulls) over (partition by work_email order by heap_session_time asc) as ad_first_touch,
+        last_value(utm_content respect nulls) over (partition by work_email order by heap_session_time asc) as ad_last_touch,
+        first_value(utm_term respect nulls) over (partition by work_email order by heap_session_time asc) as keyword_first_touch,
+        last_value(utm_term respect nulls) over (partition by work_email order by heap_session_time asc) as keyword_last_touch
+    from other_cleaned),
+
+backfill as(
+    select
+        lower(lb.work_email) as work_email,
+        lb.date::timestamp as time_of_submission,
+        null as country_first_touch,
+        null as country_last_touch,
+        case
+            when lb.utm_source = 'google' then 'google_paid_ads'
+            when lb.utm_source = 'bing' then 'bing_paid_ads'
+            when lb.utm_source = 'facebook' then 'facebook_paid_ads'
+            when lb.utm_source = 'linkedin' then 'linkedin_paid_ads'
+            when lb.utm_source = 'capterra' then 'capterra_paid_ads'
+        end as channel_first_touch,
+        case
+            when lb.utm_source = 'google' then 'google_paid_ads'
+            when lb.utm_source = 'bing' then 'bing_paid_ads'
+            when lb.utm_source = 'facebook' then 'facebook_paid_ads'
+            when lb.utm_source = 'linkedin' then 'linkedin_paid_ads'
+            when lb.utm_source = 'capterra' then 'capterra_paid_ads'
+        end as channel_last_touch,
+        lb.utm_campaign as campaign_first_touch,
+        lb.utm_campaign as campaign_last_touch,
+        null as ad_first_touch,
+        null as ad_last_touch,
+        lb.utm_term as keyword_first_touch,
+        lb.utm_term as keyword_last_touch
+    from {{ ref('leads_backfill') }} as lb
+    where lb.utm_source not in ('sendgrid.com')
+        and lower(work_email) not in (select distinct work_email from attribution_added)
+    qualify row_number() over (partition by lower(lb.work_email) order by lb.date) = 1
+)
 
 select distinct
-    WORK_EMAIL,
-    TIME_OF_SUBMISSION,
+    work_email,
+    time_of_submission,
     country_first_touch,
     country_last_touch,
     channel_first_touch,
@@ -114,3 +146,6 @@ select distinct
     keyword_first_touch,
     keyword_last_touch
 from attribution_added
+union
+select *
+from backfill
