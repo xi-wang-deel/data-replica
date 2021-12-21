@@ -15,6 +15,11 @@ view: tickets_tag {
     sql: ${TABLE}.tag ;;
   }
 
+  dimension: team_name {
+    type: string
+    sql: ${TABLE}.team_name ;;
+  }
+
   dimension: ticket_id {
     type: number
     # hidden: yes

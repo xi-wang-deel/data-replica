@@ -102,18 +102,6 @@ view: tickets{
       ;;
   }
 
-  dimension: team_name {
-    type:  string
-    sql: ${TABLE}.team_name ;;
-    description: "Team names"
-  }
-
-  dimension: tag_name {
-    type:  string
-    sql: ${TABLE}.tag_name ;;
-    description: "Tag names"
-  }
-
   dimension: description {
     type: string
     sql: ${TABLE}.description ;;
@@ -371,15 +359,6 @@ view: tickets{
   }
 
   ##############################
-
-  #### Status Flags ####
-
-  dimension: official_team_name {
-    type: string
-    sql: CASE WHEN ${TABLE}."TEAM_NAME" = 'Other'
-              AND ${custom_root_cause_support} like '%payments%'
-              THEN 'Payments' ELSE ${TABLE}."TEAM_NAME" END;;
-  }
 
   dimension: is_hold {
     type: yesno
