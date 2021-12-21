@@ -452,4 +452,13 @@ view: fact_invoice_real {
         end;;
     drill_fields: [invoice_id, type]
   }
+
+  measure: count_exact_paid {
+    type: sum
+    sql: case
+          when ${actual_amount_paid} is null then 1
+          else 0
+        end;;
+    drill_fields: [invoice_id, type]
+  }
 }
