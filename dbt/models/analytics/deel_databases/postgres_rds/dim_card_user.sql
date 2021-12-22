@@ -21,8 +21,8 @@ select
     country_code,
     is_active,
     is_verified,
-    integrations['NIUM']['complianceStatus'] as nium_compliance_status,
-    integrations['NIUM']['customerHashId'] as customer_hash_id,
+    integrations['NIUM']['complianceStatus']::varchar as nium_compliance_status,
+    integrations['NIUM']['customerHashId']::varchar as customer_hash_id,
     created_at,
     updated_at
 
