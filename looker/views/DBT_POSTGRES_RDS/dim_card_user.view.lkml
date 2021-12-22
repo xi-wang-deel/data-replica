@@ -22,6 +22,20 @@ view: dim_card_user {
     sql: ${TABLE}."COUNTRY_CODE" ;;
   }
 
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: date_of_birth {
     type: time
     timeframes: [
@@ -94,6 +108,20 @@ view: dim_card_user {
   dimension: customer_hash_id {
     type: string
     sql: ${TABLE}."CUSTOMER_HASH_ID" ;;
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   measure: count {
