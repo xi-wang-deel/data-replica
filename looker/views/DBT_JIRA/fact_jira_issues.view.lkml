@@ -274,6 +274,11 @@ view: fact_jira_issues {
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+    dimension: contractor_email {
+    type: string
+    sql: ${TABLE}."CONTRACTOR_EMAIL" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

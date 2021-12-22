@@ -47,6 +47,7 @@ select
     client_name_requester,
     legal_request_type,
     assigned_region_legal,
-    days_open
+    days_open,
+    contractor_email
 from {{ ref('jira_issues') }}
 

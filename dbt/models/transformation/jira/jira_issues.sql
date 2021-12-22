@@ -318,6 +318,34 @@ legal_request_type as (
         and ifh.value is not null
 ),
 
+contractor_email1 as (
+    select distinct
+        ifh.issue_id,
+        trim(lower(ifh.value)) as contractor_email1
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10136')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+        and ifh.value ilike '%@%'
+        and trim(ifh.value) not like '% %'
+),
+
+contractor_email2 as (
+    select distinct
+        ifh.issue_id,
+        trim(lower(ifh.value)) as contractor_email2
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10197')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+        and ifh.value ilike '%@%'
+        and trim(ifh.value) not like '% %'
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -405,7 +433,8 @@ combine as (
         case
             when ilsp.resolved_at is null
             then timestampdiff(day,ilsp.created_at,current_date())
-        end as days_open
+        end as days_open,
+        coalesce(ce1.contractor_email1, ce2.contractor_email2) as contractor_email
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -444,6 +473,10 @@ combine as (
             on lrt.issue_id = ilsp.issue_id
         left join ticket_legal_region lar
             on lar.issue_id = ilsp.issue_id
+        left join contractor_email1 ce1
+            on ce1.issue_id = ilsp.issue_id
+        left join contractor_email2 ce2
+            on ce2.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -489,6 +522,7 @@ select
     client_name_requester,
     legal_request_type,
     assigned_region_legal,
-    days_open
+    days_open,
+    contractor_email
 
 from combine
