@@ -22,6 +22,8 @@ select
     is_active,
     is_verified,
     integrations['NIUM']['complianceStatus'] as nium_compliance_status,
-    integrations['NIUM']['customerHashId'] as customer_hash_id
+    integrations['NIUM']['customerHashId'] as customer_hash_id,
+    created_at,
+    updated_at
 
 from {{ active_snapshot('card_user_snapshot') }}
