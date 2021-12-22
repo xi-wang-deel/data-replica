@@ -14,6 +14,11 @@ view: dim_contractor {
     sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
   }
 
+  dimension: card_user_id {
+    type: number
+    sql: ${TABLE}."CARD_USER_ID" ;;
+  }
+
   dimension: email {
     type: string
     sql: ${TABLE}."EMAIL" ;;

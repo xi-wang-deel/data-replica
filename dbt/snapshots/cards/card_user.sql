@@ -19,12 +19,14 @@ select
 
     firstname as first_name,
     lastname as last_name,
-    integrations,
     dateofbirth as date_of_birth,
     nationality,
     email,
     mobile,
     countrycode as country_code,
+    integrations,
+    integrations['NIUM']['customerHashId']::varchar as customer_hash_id,
+    integrations['NIUM']['complianceStatus']::varchar as compliance_status,
     active as is_active,
     verified as is_verified,
     createdat as created_at,
@@ -36,6 +38,6 @@ select
 from 
     {{ source('deel_cards', 'users') }}
 where 
-    ServiceId = 4  -- prod
+    serviceid = 4  -- prod
 
 {% endsnapshot %}

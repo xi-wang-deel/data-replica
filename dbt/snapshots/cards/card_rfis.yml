@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: card_rfis_snapshot
+    description: ""
+
+    columns:
+      - name: card_rfi_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

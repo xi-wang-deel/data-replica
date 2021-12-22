@@ -69,6 +69,7 @@ sources:
       - name: cards
       - name: balances
       - name: addresses
+      - name: requestforinformations
 
   - name: deel_accounting
     database: raw

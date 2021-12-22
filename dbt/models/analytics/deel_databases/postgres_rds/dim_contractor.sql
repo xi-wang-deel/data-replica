@@ -25,6 +25,7 @@ contractor_withdrawal_method as (
 select distinct
     con.profile_id as contractor_id,
     con.last_organization_id,
+    cu.card_user_id,
     con.created_at,
     con.email,
     split_part(split_part(con.email, '@', 2), '.', 1) as domain,
