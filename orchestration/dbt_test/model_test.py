@@ -38,10 +38,13 @@ def main():
         dbt_cmd += 'dbt seed --full-refresh;\n'
 
     if snapshots_str: 
-        dbt_cmd += f'dbt snapshot -s {snapshots_str}; dbt test -m {snapshots_str};\n'
+        dbt_cmd += f'dbt snapshot -s {snapshots_str};\n'
+        dbt_cmd += f'dbt run -s {snapshots_str};\n'
+        dbt_cmd += f'dbt test -m {snapshots_str};\n'
 
     if models_str:
-        dbt_cmd += f'dbt run -m {models_str}; dbt test -m {models_str};\n'
+        dbt_cmd += f'dbt run -m {models_str};\n'
+        dbt_cmd += f'dbt test -m {models_str};\n'
 
     log.info('Testing dbt changes')
 
