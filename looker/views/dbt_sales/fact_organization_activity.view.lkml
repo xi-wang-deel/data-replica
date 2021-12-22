@@ -804,6 +804,7 @@ view: fact_organization_activity {
     group_label: "Invoices"
     value_format: "0"
     sql: ${count_total_invoices_paid_at} ;;
+    drill_fields: [invoices_detail*]
   }
 
   measure: contractor_invoices_paid_at {
@@ -895,5 +896,10 @@ view: fact_organization_activity {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_mass_pay_fx_invoices_paid_at_usd} ;;
   }
+
+  set: invoices_detail {
+    fields: [organization_id, organization.company_name ]
+  }
+
 
 }

@@ -116,16 +116,14 @@ explore: integrations_revenues {
 
 explore: integrations_invoices {
   label: "Integrations Invoices"
-  from: integrations
+  from: derived_monthly_integrations_count
   join: fact_organization_activity {
     from: fact_organization_activity
     type: full_outer
     relationship: one_to_one
-    sql_on: ${integrations_invoices.organization_id} = ${fact_organization_activity.organization_id}
-            and ${fact_organization_activity.activity_month} = ${integrations_invoices.day_month};;
+    sql_on: ${fact_organization_activity.organization_id} = ${integrations_invoices.organization_id}
+      and ${fact_organization_activity.activity_month} = ${integrations_invoices.month_month};;
   }
-
-
 }
 
   explore: dim_custom_data_reports {

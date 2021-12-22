@@ -212,4 +212,45 @@ view: integrations {
       fields: [organization_name, accounting_integration_type,accounting_contractors_percent_synced, hr_integration_type, hr_contractors_percent_synced,onboarding_integration_type]
     }
 
+}
+
+  view: derived_monthly_integrations_count {
+
+    derived_table: {
+      sql:
+        select
+           date_trunc('month', "DATE") as month,
+          "ORGANIZATION_ID" as organization_id,
+          "HAS_ACCOUNTING_INTEGRATION" as has_accounting_integration,
+          count(*) as total_count
+        from "DBT_PRODUCT"."FACT_INTEGRATIONS"
+        group by 1,2,3
+        order by 2 desc
+        ;;
+    }
+
+    dimension_group: month{
+      type: time
+      timeframes: [
+        month
+      ]
+      convert_tz: yes
+      datatype: date
+      sql: ${TABLE}.month ;;
+    }
+
+    dimension: organization_id {
+      type: number
+      primary_key: yes
+      hidden:  yes
+      sql: ${TABLE}.organization_id ;;
+      description: "Indicates Organization ID"
+    }
+
+    dimension: has_accounting_integration {
+      type: yesno
+      sql: ${TABLE}.has_accounting_integration = 1   ;;
+      description: "Is true if org has an accounting integration"
+    }
+
   }
