@@ -44,6 +44,7 @@ select
        cl.last_sf_contact_id,
        'client' as user_type,
        cl.last_organization_id as vitally_accounts_id,
+       va.name as account_name,
        cl.created_at,
        cl.email,
        cl.domain,
@@ -76,3 +77,5 @@ left join client_stats cs
     on cs.client_id = cl.client_id
 left join reve_stats rs
     on rs.profile_id = cl.client_id
+left join {{ ref('vitally_accounts') }} va
+    on va.organization_id = cl.last_organization_id

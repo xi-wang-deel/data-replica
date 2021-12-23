@@ -18,21 +18,14 @@ include: "../views/DBT_TREASURY/*.view.lkml"
 
    join: balances {
      from:  fact_treasury_balances
-     relationship: many_to_one
+     relationship: one_to_many
      sql_on: ${financial_account.financial_account_id} = ${balances.financial_account_id} ;;
    }
 
    join: transactions {
       from: fact_treasury_transactions
-      relationship: many_to_one
+      relationship: one_to_many
       sql_on: ${financial_account.financial_account_id} = ${transactions.financial_account_id} ;;
-   }
-
-   join: transaction_tags {
-     type:left_outer
-     from: fact_transaction_tags
-     relationship: many_to_one
-     sql_on:  ${transaction_tags.financial_transaction_id} = ${transaction_tags.financial_transaction_id};;
    }
 
  }
