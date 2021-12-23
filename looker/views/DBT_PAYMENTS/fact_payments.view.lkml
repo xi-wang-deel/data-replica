@@ -7,6 +7,16 @@ view: fact_payments {
     sql: ${TABLE}."AMOUNT" ;;
   }
 
+  dimension: bank_data_currency {
+    type: string
+    sql: ${TABLE}."BANK_DATA_CURRENCY" ;;
+  }
+
+  dimension: beneficiary_swift {
+    type: string
+    sql: ${TABLE}."BENEFICIARY_SWIFT" ;;
+  }
+
   dimension: client_ref {
     type: string
     sql: ${TABLE}."CLIENT_REF" ;;
@@ -53,6 +63,11 @@ view: fact_payments {
   dimension: fees {
     type: string
     sql: ${TABLE}."FEES" ;;
+  }
+
+  dimension: intermediary_swift {
+    type: string
+    sql: ${TABLE}."INTERMEDIARY_SWIFT" ;;
   }
 
   dimension: is_error {

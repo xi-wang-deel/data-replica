@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: withdrawal_notification_snapshot
+    description: ""
+
+    columns:
+      - name: withdrawal_notification_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

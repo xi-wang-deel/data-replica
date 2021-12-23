@@ -17,6 +17,16 @@ view: fact_withdrawal {
     sql: ${TABLE}."CLIENT_METHOD" ;;
   }
 
+  dimension: country {
+    type: string
+    sql: ${TABLE}."COUNTRY" ;;
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}."CURRENCY" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [

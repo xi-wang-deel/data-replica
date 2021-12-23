@@ -30,6 +30,9 @@ select
     client_ref,
     fees,
     data,
+    coalesce(data['method']['data']['bic']::varchar, data['bic']::varchar) as beneficiary_swift,
+    data['method']['data']['intermediary']['bic']::varchar as intermediary_swift,
+    data['method']['data']['currency']:varchar as bank_data_currency,
     case
         when result['error'] is not null then 1
         else 0

@@ -56,9 +56,10 @@ sources:
   - name: deel_payments
     database: raw
     tables:
-      - name: payment
+      - name: creditcard
       - name: method
-      - name: CreditCard
+      - name: payment
+      - name: withdrawalnotification
 
   - name: deel_cards
     database: raw

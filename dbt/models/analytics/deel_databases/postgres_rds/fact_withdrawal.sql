@@ -16,6 +16,8 @@ select
     w.reference,
     w.payment_method,
     w.payload,
+    w.payload['address']['country']::varchar as country,
+    w.payload['currency']::varchar as currency,
     w.rates,
     w.withdrawal_method,
     w.settlement_amount,
