@@ -1,0 +1,19 @@
+{{ config(
+    materialized = "view",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "treasury",
+    tags = ["postgres_rds_dimensions", "transform"]
+)}}
+
+select 
+    tb.balance_id,
+    tu.email as creator_email,
+    tb.creator_type,
+    tb.financial_account_id,
+    tb.balance,
+    tb.provider,
+    tb.name,
+    tb.currency
+from {{ active_snapshot('treasury_balances_snapshot') }} tb
+    left join {{ active_snapshot('treasury_users_snapshot') }} tu
+        on tu.user_id = tb.creator_user_id

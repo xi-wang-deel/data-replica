@@ -39,10 +39,10 @@ reve_stats as (
 
 select
        po.organization_id,
+       po.account_id as sf_account_id,
        po.created_date,
        po.first_payment_date,
        po.last_payment_date,
-       po.account_id as sf_account_id,
        po.name,
        po.domain,
        po.billing_country_code,

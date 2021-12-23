@@ -1,0 +1,22 @@
+{{ config(
+    materialized = "view",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "treasury",
+    tags = ["postgres_rds_dimensions", "transform"]
+)}}
+
+select 
+    tle.treasury_legal_entity_id,
+    tu.email as owner_email,
+    tle.country,
+    tle.zip_code,
+    tle.address,
+    tle.city,
+    tle.display_name,
+    tle.legal_name,
+    tle.vat_id,
+    tle.tax_code,
+    tle.state
+from {{ active_snapshot('treasury_legal_entities_snapshot') }} tle
+    left join {{ active_snapshot('treasury_users_snapshot') }} tu
+        on tu.user_id = tle.owner_user_id

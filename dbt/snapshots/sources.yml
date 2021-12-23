@@ -83,6 +83,19 @@ sources:
     tables:
       - name: integrations
       - name: employeemappings
+
+  - name: deel_treasury
+    database: raw
+    tables:
+      - name: balances
+      - name: currencies
+      - name: deellegalentities
+      - name: financialaccounts
+      - name: financialinstitutions
+      - name: financialtransactions
+      - name: financialtransactiontags
+      - name: tags
+      - name: users
       
   - name: google_sheets
     database: raw
