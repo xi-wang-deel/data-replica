@@ -108,7 +108,7 @@ class DbtTaskGenerator(TaskMixin):
         return BashOperator(
             task_id=node.replace('.snowflake',''),
             task_group=self.child_group,
-            bash_command=f'dbt {dbt_cmd} {obj_name} {DBT_CONFIG}',
+            bash_command=f'dbt --use-experimental-parser --no-write-json {dbt_cmd} {obj_name} {DBT_CONFIG}',
             dag=self.dag,
             execution_timeout=self.kwargs.get('execution_timeout'),
         )
