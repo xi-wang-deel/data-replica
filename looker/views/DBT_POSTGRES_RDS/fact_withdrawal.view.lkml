@@ -137,6 +137,7 @@ view: fact_withdrawal {
   dimension: withdrawal_id {
     type: number
     sql: ${TABLE}."WITHDRAWAL_ID" ;;
+    primary_key: yes
   }
 
   dimension: withdrawal_method {

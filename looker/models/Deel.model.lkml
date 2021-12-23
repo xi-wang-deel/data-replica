@@ -66,6 +66,13 @@ explore: fact_invoice_components {
     sql_on: ${fact_invoice_components.contractor_profile_id} = ${child_contractor.id} ;;
   }
 
+  join: automation_rules {
+    from: dim_automation_rule
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_real.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
+  }
+
 }
 
 explore: dim_team {

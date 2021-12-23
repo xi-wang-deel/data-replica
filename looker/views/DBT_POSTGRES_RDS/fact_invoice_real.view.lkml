@@ -166,6 +166,17 @@ view: fact_invoice_real {
     sql: ${TABLE}."IS_AUTO" ;;
   }
 
+  dimension: is_autopay {
+    type: yesno
+    sql: ${contract_id} = -223 ;;
+  }
+
+  dimension: is_direct_debit {
+    type: yesno
+    sql: ${payment_method} not in ('stripe_card','transferwise','bank_transfer','mercury_wire');;
+  }
+
+
   dimension: is_early_paid {
     type: yesno
     sql: ${TABLE}."IS_EARLY_PAID" ;;
@@ -397,6 +408,13 @@ view: fact_invoice_real {
     type: number
     label: "In days"
     group_label: "Time from created"
+    sql: datediff(day, ${created_date}, CURRENT_DATE()) ;;
+  }
+
+  dimension: time_from_paid {
+    type: number
+    label: "In days"
+    group_label: "Time from paid"
     sql: datediff(day, ${created_date}, CURRENT_DATE()) ;;
   }
 
