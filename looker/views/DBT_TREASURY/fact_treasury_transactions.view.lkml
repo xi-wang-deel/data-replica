@@ -23,8 +23,8 @@ view: fact_treasury_transactions {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: amount {
-    type: number
+  measure: amount {
+    type: sum
     sql: ${TABLE}."AMOUNT" ;;
   }
 

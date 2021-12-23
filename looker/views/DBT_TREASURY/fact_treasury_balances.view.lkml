@@ -39,8 +39,8 @@ view: fact_treasury_balances {
     sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
   }
 
-  dimension: balance {
-    type: number
+  measure: balance {
+    type: sum
     sql: ${TABLE}."BALANCE" ;;
   }
 
