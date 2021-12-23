@@ -7,6 +7,7 @@
 
 select 
     tft.financial_transaction_id,
+    tft.created_at,
     tft.amount,
     tft.currency,
     tft.creator_type,

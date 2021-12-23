@@ -7,6 +7,7 @@
 
 select 
     tfa.financial_account_id,
+    tfa.created_at,
     tfa.financial_institution_id,
     tfa.treasury_legal_entity_id,
     tc.code as currency_code,

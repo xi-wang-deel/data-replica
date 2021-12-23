@@ -7,6 +7,7 @@
 
 select 
     tb.balance_id,
+    tb.created_at,
     tu.email as creator_email,
     tb.creator_type,
     tb.financial_account_id,
