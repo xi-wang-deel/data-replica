@@ -109,6 +109,12 @@ explore: fact_withdrawal {
     relationship: many_to_one
     sql_on: ${fact_withdrawal.automation_rule_id} = ${dim_automation_rule.automation_rule_id};;
   }
+  join: withdrawal_notifications {
+    from: fact_withdrawal_notification
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawal_notifications.payment_id} = ${fact_payments.payment_id};;
+  }
 }
 
 explore: fact_screenings {}

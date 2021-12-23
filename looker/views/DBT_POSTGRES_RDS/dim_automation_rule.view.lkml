@@ -5,6 +5,7 @@ view: dim_automation_rule {
   dimension: automation_rule_id {
     type: number
     sql: ${TABLE}."AUTOMATION_RULE_ID" ;;
+    primary_key: yes
   }
 
   dimension: is_active {
