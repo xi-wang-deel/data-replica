@@ -37,6 +37,7 @@ select
         when result['error'] is not null then 1
         else 0
     end as is_error,
+    coalesce(result['rejection_reason_message']::varchar, result['error']::varchar, result['exceptions'][0]['addlInf']::varchar, result['baiType']['description']::varchar, result['status_reason']::varchar) as error_message,
     created_at,
     updated_at,
     deleted_at

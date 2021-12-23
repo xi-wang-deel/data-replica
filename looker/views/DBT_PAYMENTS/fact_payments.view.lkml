@@ -60,6 +60,11 @@ view: fact_payments {
     sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: error_message {
+    type: string
+    sql: ${TABLE}."ERROR_MESSAGE" ;;
+  }
+
   dimension: fees {
     type: string
     sql: ${TABLE}."FEES" ;;
