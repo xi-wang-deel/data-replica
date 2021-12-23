@@ -17,7 +17,7 @@ default_args = {
 
 dag = DAG(
     dag_id="outbound_integrations",
-    schedule_interval="* 03 * * *",
+    schedule_interval="0 3 * * *",
     tags=["outbound"],
     default_args=default_args,
     description='Prepare data for integration with external tools',
