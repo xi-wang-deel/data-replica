@@ -56,3 +56,18 @@ sources:
       - name: demo_form_submission_partners
     freshness:
       warn_after: {count: 24, period: hour}
+
+
+  - name: sendgrid
+    database: raw
+    tables:
+      - name: event
+    freshness:
+      warn_after: { count: 24, period: hour }
+
+  - name: sendgrid_events_historical
+    database: raw
+    tables:
+      - name: events
+    freshness:
+      warn_after: { count: 24, period: hour }
