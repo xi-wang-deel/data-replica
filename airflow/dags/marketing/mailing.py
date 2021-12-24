@@ -25,7 +25,7 @@ default_args = {
     'retries': 1,
     'retry_delay': timedelta(minutes=5),
     'start_date': datetime.datetime(2021, 8, 10),
-    'sla': datetime.timedelta(minutes=50),
+    'sla': datetime.timedelta(minutes=90),
 }
 
 dag = DAG(
