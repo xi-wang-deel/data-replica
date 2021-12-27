@@ -1,10 +1,8 @@
 {{ config(
-    materialized = "incremental",
+    materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "revenue",
-    tags = ["revenue"],
-    unique_key = "revenue_key",
-    on_schema_change = "append_new_columns",
+    tags = ["revenue"]
 ) }}
 
 
@@ -158,7 +156,7 @@ with revenue_union as (
         created_at::date as revenue_date,
         'eor' as type,
         currency, 
-        amount_usd
+        amount_usd                  -- TODO: #710 There are many records with no rate so the amount_usd comes in as null
     from {{ ref('rev_eor_revenues') }}
     where 
         revenue_date <= current_date()
