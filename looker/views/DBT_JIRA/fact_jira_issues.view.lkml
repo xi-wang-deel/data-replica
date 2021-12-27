@@ -302,14 +302,14 @@ view: fact_jira_issues {
   dimension: status_category_modified {
     type: string
     sql: case
-            when ${status_name} = 'Ops Queue' then 'B) In Progress'
-            when ${status_name} = 'Pre-Onboarding' then 'B) In Progress'
-            when ${status_name} = 'Service OPs reviewing' then 'B) In Progress'
-            when ${status_name} = 'Updating Fields' then 'B) In Progress'
-            when ${status_category} = 'To Do' then 'A) To Do'
-            when ${status_category} = 'In Progress' then 'B) In Progress'
-            when ${status_category} = 'Done' then 'C) Done'
-            else ${status_category}
+          when ${status_name} = 'Ops Queue' then 'B) In Progress'
+          when ${status_name} = 'Pre-Onboarding' then 'B) In Progress'
+          when ${status_name} = 'Service OPs reviewing' then 'B) In Progress'
+          when ${status_name} = 'Updating Fields' then 'B) In Progress'
+          when ${status_category} = 'To Do' then 'A) To Do'
+          when ${status_category} = 'In Progress' then 'B) In Progress'
+          when ${status_category} = 'Done' then 'C) Done'
+          else ${status_category}
         end;;
     description: "Status category field modified in order to be used in Looker dashboards. A) To Do, B) In Progress, C) Done"
     html: {% if value == 'A) To Do' %}
@@ -328,14 +328,24 @@ view: fact_jira_issues {
 
   dimension: sla_calculation {
     type: string
-    sql: case when
-        ((${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.hours_time_since_created} > 4) OR
-        (${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.hours_time_since_created} > 12) OR
-        (${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.hours_time_since_created} > 60) OR
-        (${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.hours_time_since_created} > 72))  then 'Outside SLA'
-    else 'Inside SLA'
-    end;;
+    sql: case
+          when ((${fact_jira_issues.issue_category} = 'Mass Update' and ${fact_jira_issues.days_time_since_created} > 4) OR
+            (${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 4) OR
+            (${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 12) OR
+            (${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 60) OR
+            (${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.days_time_since_created} > 7))
+            then 'Outside SLA'
+          else 'Inside SLA'
+          end;;
     description: "Calculate if ticket if inside/outside SLA"
+  }
+
+  dimension: created_month_half {
+    type: string
+    sql:  case
+           when extract(day from ${fact_jira_issues.created_day_raw}) between 1 and 15 then '1st half'
+           else '2nd half' end  ;;
+    description: "Specify if issue was created in 1st or 2nd half of the month."
   }
 
 #######################
