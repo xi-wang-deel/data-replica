@@ -18,8 +18,16 @@ contractor_withdrawal_method as (
     select
         wms.profile_id,
         first_value(wms.payment_method) over(partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_method
-    from {{ active_snapshot('withdraw_method_snapshot') }} wms
+    from {{ active_snapshot('withdraw_method_snapshot') }} as wms
     where wms.is_default = true
+),
+
+contractor_files_count as (
+    select
+        cf.profile_id,
+        count(*) as total_contractor_uploaded_files
+    from {{ active_snapshot('contractor_files_snapshot') }} as cf
+    group by 1
 )
 
 select distinct
@@ -54,15 +62,17 @@ select distinct
         when cadv.total_advances > 1 then 'repeat'
         else 'no advances'
     end as advance_user_type,
-    cwm.preferred_withdrawal_method
-
+    cwm.preferred_withdrawal_method,
+    cf.total_contractor_uploaded_files
 from 
-    {{ active_snapshot('profile_snapshot') }} con
-    left join {{ active_snapshot('card_user_snapshot') }} cu
+    {{ active_snapshot('profile_snapshot') }} as con
+    left join {{ active_snapshot('card_user_snapshot') }} as cu
         on cu.contractor_id = con.profile_id
-    left join contractor_advances cadv
+    left join contractor_advances as cadv
         on cadv.contractor_id = con.profile_id
-    left join contractor_withdrawal_method cwm
+    left join contractor_withdrawal_method as cwm
         on cwm.profile_id = con.profile_id
+    left join contractor_files_count as cf
+        on cf.profile_id = con.profile_id
 
 where con.profile_type = 'contractor'
