@@ -135,20 +135,30 @@ epic1 as (
 
 epic_parent as (
     select
-        ji2.id as issue_id,
-        ji.id as epic_issue_id,
-        ji.key as epic_key,
-        ji2.key,
-        ji.summary as epic_parent_id_summary,
-        ji2.summary as summary2
+        ji.id as issue_id,
+        ji.key,
+        ji2.id as epic_issue_id,
+        ji2.key as epic_key,
+        coalesce(ji5.id, ji4.id, ji3.id, ji2.id) as top_epic_issue_id,
+        coalesce(ji5.key, ji4.key, ji3.key, ji2.key) as top_epic_key,
+        ji.summary as summary,
+        ji2.summary as epic_parent_id_summary
+
     from {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_type') }} as it
-            on it.id = ji.id
-            and it.name = 'Epic'
-         left join {{ source('jira','issue') }} as ji2
-            on ji2.parent_id = ji.id
-            and ji2.parent_id is not null
-    where summary2 is not null
+        left join {{ source('jira','issue') }} as ji2
+            on ji2.id = ji.parent_id
+                and ji.parent_id is not null
+        left join {{ source('jira','issue') }} as ji3
+            on ji3.id = ji2.parent_id
+                and ji2.parent_id is not null
+        left join {{ source('jira','issue') }} as ji4
+            on ji4.id = ji3.parent_id
+                and ji3.parent_id is not null
+        left join {{ source('jira','issue') }} as ji5
+            on ji5.id = ji4.parent_id
+                and ji4.parent_id is not null
+    where
+        epic_issue_id is not null
 ),
 
 commits_pr as (
@@ -382,6 +392,8 @@ combine as (
         end as epic_name,
         coalesce(e.epic_value, epic_parent.epic_issue_id) as epic_issue_id,
         iff(ilsp.issue_type = 'Epic', null, coalesce(e.epic_key, e1.epic_key, epic_parent.epic_key)) as epic_key,
+        epic_parent.top_epic_key,
+        epic_parent.top_epic_issue_id,
         com.has_code_changes,
         cat.issue_category,
         case
@@ -505,6 +517,8 @@ select
     epic_name,
     epic_issue_id,
     epic_key,
+    top_epic_issue_id,
+    top_epic_key,
     has_code_changes,
     issue_category,
     team_handling,
