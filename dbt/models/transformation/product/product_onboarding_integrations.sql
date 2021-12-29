@@ -37,4 +37,4 @@ from
     left join {{ active_snapshot('organizations_snapshot') }} as org
           on org.organization_id = op.organization_id
 where i.deleted_at is null
-and i.type in ('greenhouse', 'ashbyhq')
+and i.type in ('greenhouse', 'ashbyhq', 'hibob')
