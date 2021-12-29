@@ -16,6 +16,7 @@ view: tickets_field_history {
 
   dimension: ticket_id {
     type: number
+    primary_key: yes
     # hidden: yes
     sql: ${TABLE}.ticket_id ;;
   }
@@ -26,6 +27,7 @@ view: tickets_field_history {
     timeframes: [
       raw,
       time,
+      hour_of_day,
       date,
       week,
       month,
@@ -49,6 +51,13 @@ view: tickets_field_history {
   measure: count {
     type: count
     drill_fields: [field_name, users.id, users.custom_lead_or_contact_first_name, users.name, tickets.id]
+  }
+
+  measure: count_distinct_tickets {
+    label: "Count Distinct Tickets"
+    type: count_distinct
+    sql: ${ticket_id} ;;
+    drill_fields: [tickets.ticket_detail*]
   }
 
   measure: max_updated_time {
