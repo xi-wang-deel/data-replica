@@ -29,6 +29,7 @@ view: tickets_comment {
     datatype: timestamp
     timeframes: [
       raw,
+      hour_of_day,
       time,
       date,
       week,
