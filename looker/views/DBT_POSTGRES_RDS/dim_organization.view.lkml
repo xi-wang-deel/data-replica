@@ -81,11 +81,6 @@ view: dim_organization {
     sql: ${TABLE}."INDUSTRY" ;;
   }
 
-  dimension: account_owner {
-    type: string
-    sql: ${TABLE}."ACCOUNT_OWNER" ;;
-  }
-
   dimension: owner_id {
     type: string
     hidden:  yes
