@@ -30,6 +30,7 @@ select
     epic_name,
     epic_issue_id,
     epic_key,
+    top_epic_name,
     top_epic_issue_id,
     top_epic_key,
     has_code_changes,

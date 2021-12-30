@@ -161,6 +161,22 @@ epic_parent as (
         epic_issue_id is not null
 ),
 
+epic_parent1 as (
+    select
+        epic_parent.issue_id,
+        epic_parent.key,
+        epic_parent.epic_issue_id,
+        epic_parent.epic_key,
+        epic_parent.top_epic_issue_id,
+        epic_parent.top_epic_key,
+        epic_parent.summary,
+        epic_parent.epic_parent_id_summary,
+        ep.name
+    from epic_parent
+    left join {{ source('jira','epic') }} as ep
+        on ep.key = epic_parent.top_epic_key
+),
+
 commits_pr as (
     select
         ifh.issue_id,
@@ -392,8 +408,19 @@ combine as (
         end as epic_name,
         coalesce(e.epic_value, epic_parent.epic_issue_id) as epic_issue_id,
         iff(ilsp.issue_type = 'Epic', null, coalesce(e.epic_key, e1.epic_key, epic_parent.epic_key)) as epic_key,
-        epic_parent.top_epic_key,
-        epic_parent.top_epic_issue_id,
+        case
+            when ilsp.issue_type = 'Epic'
+                and e.epic_name is null
+                then ilsp.issue_summary
+            when e.epic_name is null
+                and e1.name is null
+                then epic_parent.name
+            when e.epic_name is null
+                then e1.name
+            else e.epic_name
+        end as top_epic_name,
+        coalesce(epic_parent.top_epic_issue_id, e.issue_id) as top_epic_issue_id,
+        iff(ilsp.issue_type = 'Epic', null, coalesce(epic_parent.top_epic_key, e.epic_key, e1.epic_key)) as top_epic_key,
         com.has_code_changes,
         cat.issue_category,
         case
@@ -455,7 +482,7 @@ combine as (
             on ilsp.issue_id = e.issue_id
         left join epic1 as e1
             on ilsp.issue_id = e1.issue_id
-        left join epic_parent as epic_parent
+        left join epic_parent1 as epic_parent
             on ilsp.issue_id = epic_parent.issue_id
         left join commits_pr as com
             on ilsp.issue_id = com.issue_id
@@ -517,6 +544,7 @@ select
     epic_name,
     epic_issue_id,
     epic_key,
+    top_epic_name,
     top_epic_issue_id,
     top_epic_key,
     has_code_changes,

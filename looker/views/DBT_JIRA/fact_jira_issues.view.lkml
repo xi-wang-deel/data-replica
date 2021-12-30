@@ -119,6 +119,12 @@ view: fact_jira_issues {
     description: "Epic key"
   }
 
+  dimension: top_epic_name {
+    type: string
+    sql: ${TABLE}."TOP_EPIC_NAME" ;;
+    description: "Top epic name"
+  }
+
    dimension: top_epic_key {
     type: string
     sql: ${TABLE}."TOP_EPIC_KEY" ;;
