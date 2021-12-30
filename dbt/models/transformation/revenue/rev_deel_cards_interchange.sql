@@ -4,23 +4,37 @@
     tags = ["revenue"]
 ) }}
 
-with transactions as (
+
+with refunds as (
+    select
+        original_card_transaction_id,
+        transaction_currency,
+        listagg(card_transaction_id, ', ') as refunded_card_transaction_ids,
+        sum(transaction_amount) as transaction_amount,
+        sum(transaction_amount_usd) as transaction_amount_usd
+    from 
+        {{ ref('rev_refunded_card_transactions') }}
+    group by
+        1, 2
+),
+
+transactions as (
     select
         t.card_transaction_id,
-        r.card_transaction_id as refunded_card_transaction_id,
+        r.refunded_card_transaction_ids,
         c.card_user_id as profile_id,
         t.card_id,
         t.created_at,
 
         case
-            when r.card_transaction_id is not null and r.transaction_currency = t.transaction_currency
+            when r.refunded_card_transaction_ids is not null and r.transaction_currency = t.transaction_currency
                 then t.transaction_amount - r.transaction_amount     -- These are converted to USD later on
-            when r.card_transaction_id is not null and r.transaction_currency != t.transaction_currency
+            when r.refunded_card_transaction_ids is not null and r.transaction_currency != t.transaction_currency
                 then t.account_amount - r.transaction_amount_usd
-            when r.card_transaction_id is null then t.account_amount
+            when r.refunded_card_transaction_ids is null then t.account_amount
         end as transaction_amount,
 
-        iff(r.card_transaction_id is not null and r.transaction_currency = t.transaction_currency,
+        iff(r.refunded_card_transaction_ids is not null and r.transaction_currency = t.transaction_currency,
             t.transaction_currency, t.account_currency  -- account_currency is always USD
         ) as transaction_currency,
 
@@ -35,7 +49,7 @@ with transactions as (
         {{ active_snapshot('card_transactions_snapshot') }} t
         join {{ active_snapshot('cards_snapshot') }} c
             on t.card_id = c.card_id
-        left join {{ ref('rev_refunded_card_transactions') }} r
+        left join refunds r
             on t.card_transaction_id = r.original_card_transaction_id
     where
         t.type = 'pos_tx'
@@ -62,7 +76,7 @@ base as (
         t.original_transaction_amount,
         t.original_transaction_currency,
         t.transaction_amount,
-        iff(t.refunded_card_transaction_id is not null and t.transaction_currency != 'USD' and t.transaction_amount > 0,
+        iff(t.refunded_card_transaction_ids is not null and t.transaction_currency != 'USD' and t.transaction_amount > 0,
             t.transaction_amount / fx.rate, t.transaction_amount) as transaction_amount_usd,
         t.transaction_currency,
         t.refunded_amount_usd,

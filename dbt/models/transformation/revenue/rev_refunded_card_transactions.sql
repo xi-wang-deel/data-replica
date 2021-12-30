@@ -3,6 +3,7 @@
     schema = "revenue",
     tags = ["revenue"],
     unique_key = "card_transaction_id",
+    on_schema_change = "sync_all_columns",
 ) }}
 
 -- At the moment only one dup exists | card_id = 5013 and (original_authorization_code= '543298' or auth_code = '543298')
@@ -18,7 +19,8 @@ select distinct
     nullif(r.auth_code, '') as auth_code,
     nullif(r.original_authorization_code, '') as original_authorization_code,
     r.created_at,
-    t.dbt_valid_from as valid_from
+    coalesce(t.created_at, ta.created_at, th.created_at, tr.created_at) as original_created_at,
+    r.dbt_valid_from as valid_from
 from
     {{ active_snapshot('card_transactions_snapshot') }} r
     left join {{ active_snapshot('card_transactions_snapshot') }} t
@@ -47,5 +49,7 @@ where
     and r.card_id is not null
 
     {% if is_incremental() %}
-    and t.dbt_valid_from > (select max(valid_from) as mv from {{ this }})
+    and r.dbt_valid_from > (select max(valid_from) as mv from {{ this }})
     {% endif %}
+
+qualify row_number() over (partition by r.card_transaction_id order by original_created_at) = 1
