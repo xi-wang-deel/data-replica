@@ -129,7 +129,7 @@ select
         when false and pa.profile_id is not null then 'Existing company - returning revenue'
         when false and pa.profile_id is null then 'Existing company - upsell'
     end as company_description,
-    round(b.revenue_in_usd, 2) as revenue_in_usd,
+    round(b.revenue_in_usd, 8) as revenue_in_usd,
     b.revenue_key
 from
     base b
