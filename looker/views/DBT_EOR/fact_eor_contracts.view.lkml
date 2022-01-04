@@ -1625,6 +1625,71 @@ view: fact_eor_contracts {
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
+  # EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO FIRST DEPOSIT CREATED [hours]
+
+  measure: time_quote_requested_to_deposit_created_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "Time from quote requested to deposit created [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_requested_to_deposit_created_avg {
+    type: average
+    label: "AVG"
+    group_label: "Time from quote requested to deposit created [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_requested_to_deposit_created_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "Time from quote requested to deposit created [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_requested_to_deposit_created_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "Time from quote requested to deposit created [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_requested_to_deposit_created_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "Time from quote requested to deposit created [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: time_quote_requested_to_deposit_created_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "Time from quote requested to deposit created [hours]"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+              end;;
+    drill_fields: [employee_legal_name, eor_name, employment_country]
+  }
 
 }
 
