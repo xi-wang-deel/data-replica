@@ -306,14 +306,14 @@ view: product_roadmap_labels {
   measure: epics_completion_rate {
     type: number
     value_format_name: percent_2
-    sql:  ${number_of_closed_epics} / ${distinct_epics};;
+    sql:  ${number_of_closed_epics} / nullif(${distinct_epics},0);;
     drill_fields: [issue_detail*]
   }
 
   measure: issues_completion_rate {
     type: number
     value_format_name: percent_2
-    sql:  ${number_of_closed_issues} / ${distinct_issues};;
+    sql:  ${number_of_closed_issues} / nullif(${distinct_issues},0);;
     drill_fields: [issue_detail*]
   }
 
