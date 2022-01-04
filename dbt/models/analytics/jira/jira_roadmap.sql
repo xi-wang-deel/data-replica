@@ -61,7 +61,7 @@ select
     epics.target_kpi as epic_target_kpi
     from
         {{ ref('fact_jira_issues') }} as epics
-        join {{ ref('fact_jira_issues') }} as issues
+        left join {{ ref('fact_jira_issues') }} as issues
             on issues.epic_issue_id = epics.issue_id
     where
         epics.issue_type = 'Epic'
