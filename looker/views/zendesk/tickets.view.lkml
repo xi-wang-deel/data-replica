@@ -66,6 +66,7 @@ view: tickets{
       year,
       hour_of_day,
       day_of_week,
+      day_of_month,
       month_name
     ]
     sql: ${TABLE}.created_at ;;

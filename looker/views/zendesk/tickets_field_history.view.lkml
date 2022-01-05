@@ -28,6 +28,8 @@ view: tickets_field_history {
       raw,
       time,
       hour_of_day,
+      day_of_week,
+      day_of_month,
       date,
       week,
       month,
@@ -59,6 +61,7 @@ view: tickets_field_history {
     sql: ${ticket_id} ;;
     drill_fields: [tickets.ticket_detail*]
   }
+
 
   measure: max_updated_time {
     type: date
