@@ -1,5 +1,5 @@
 view: fact_cards_rfis {
-    sql_table_name: "DBT_FINTECH"."FACT_CRDS_RFIS"
+    sql_table_name: "DBT_FINTECH"."FACT_CARDS_RFIS"
     ;;
 
   dimension: card_rfi_id {
