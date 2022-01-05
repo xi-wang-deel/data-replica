@@ -152,5 +152,5 @@ from
         on p.valid_from <= d.date
         and p.valid_to > d.date
 {% if is_incremental() %}
-where not exists (select 1 as v from {{ this }} t where t.daily_key = daily_key)
+where not exists (select 1 as v from {{ this }} t where t.daily_key = {{ dbt_utils.surrogate_key(['d.date', 'p.profile_id', 'p.team_id']) }})
 {% endif %}
