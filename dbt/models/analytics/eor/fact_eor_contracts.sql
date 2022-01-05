@@ -196,6 +196,8 @@ select
     ec.end_date_confirmed_at,
     ec.ending_documents_confirmed_at,
     ec.ending_final_payment_confirmed_at,
+    ec.termination_requested_at,
+    ec.requested_termination_date,
     case
         when date_part('day', invup.latest_invoice_updated_at) >= 15 then 1
         when date_part('day', invup.latest_invoice_updated_at) < 15 then 0

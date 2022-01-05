@@ -173,7 +173,7 @@ select
         when eor.country = 'IL' and ec.exclusivity_end is not null then 1
         when eor.country = 'IL' then 0
         else 0
-    end eor_management_commission,
+    end as eor_management_commission,
     eor.management_commission as original_eor_management_commission,
     eor.payment_due_day as eor_payment_due_day,
     eor.is_affiliate as eor_is_affiliate,
@@ -192,7 +192,7 @@ select
     crs.total_non_optional_uploaded_files,
     crs.total_missing_files,
     crs.total_non_optional_missing_files,
-    ed.first_deposit_created_at ,
+    ed.first_deposit_created_at,
     ed.first_deposit_due_at,
     ed.first_deposit_paid_at,
     ed.count_deposits,
@@ -221,7 +221,9 @@ select
     ec.ending_approved_at,
     ec.end_date_confirmed_at,
     ec.ending_documents_confirmed_at,
-    ec.ending_final_payment_confirmed_at
+    ec.ending_final_payment_confirmed_at,
+    date_trunc(seconds,ec.ending_additional_info['requestedAt']::timestamp) as termination_requested_at,
+    date_trunc(seconds,ec.ending_additional_info['requestedTerminationDate']::timestamp) as requested_termination_date
 from 
     {{ active_snapshot('eor_contract_snapshot') }} ec
     left join {{ active_snapshot('eor_sow_snapshot') }} es

@@ -914,6 +914,34 @@ view: fact_eor_contracts {
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+  dimension_group: termination_requested_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."TERMINATION_REQUESTED_AT" ;;
+  }
+
+  dimension_group: requested_termination_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REQUESTED_TERMINATION_DATE" ;;
+  }
+
 ########################
 # CUSTOM DIMENSIONS
 ########################
