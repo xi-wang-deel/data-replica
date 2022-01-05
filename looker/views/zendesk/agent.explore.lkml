@@ -2,7 +2,7 @@ include: "../../views/zendesk/*.view.lkml"
 
 explore: agent {
   view_name: users
-  sql_always_where: ${is_agent} = TRUE ;;
+  sql_always_where: ${is_agent} = TRUE;;
   #extension: required
 
   join: ticket_comment_response_times {

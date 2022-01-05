@@ -248,7 +248,7 @@ view: users {
 
   dimension: is_agent {
     type: yesno
-    sql: ${organization_id} = 360477782178 ;;
+    sql: ${organization_id} = 360477782178 and ${profile_type} not in ('client');;
   }
 
  dimension: profile_type {

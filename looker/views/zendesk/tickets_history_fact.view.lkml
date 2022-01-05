@@ -1,6 +1,5 @@
 include: "tickets_history_fact.view.lkml"
 
-
 view: tickets_history_fact {
   view_label: "Tickets History Fact"
   derived_table: {
