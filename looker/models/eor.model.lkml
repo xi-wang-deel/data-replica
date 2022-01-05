@@ -27,6 +27,13 @@ explore: client_activity {
     sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
     relationship: many_to_one
   }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    sql_on: ${client.last_organization_id} = ${organization.id} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: eor_contracts_activity {

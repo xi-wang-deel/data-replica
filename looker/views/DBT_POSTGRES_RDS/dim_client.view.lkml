@@ -9,6 +9,11 @@ view: dim_client {
     sql: ${TABLE}."CLIENT_ID" ;;
   }
 
+  dimension: last_organization_id {
+    type: number
+    sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
+  }
+
   dimension: email {
     type: string
     sql: ${TABLE}."EMAIL" ;;
