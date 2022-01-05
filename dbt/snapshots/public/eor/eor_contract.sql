@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = 'eor_contract_id',
     strategy='check',
-    check_cols=['_fivetran_synced', 'health_allowance_usd']
+    check_cols=['_fivetran_synced', 'health_allowance']
   )
 }}
 
@@ -32,7 +32,7 @@ select
     firstmonthsalary as first_month_salary, 
     signingbonus as signing_bonus,
     depositmonths as deposit_months, 
-    healthAllowanceUSD as health_allowance_usd,
+    healthallowance as health_allowance,
     workvisa as has_work_visa, 
     quote,
     quotestartdate as quote_start_date,

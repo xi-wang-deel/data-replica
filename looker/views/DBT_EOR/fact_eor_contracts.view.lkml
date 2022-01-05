@@ -465,9 +465,9 @@ view: fact_eor_contracts {
     sql: ${TABLE}."HAS_WORK_VISA" ;;
   }
 
-  dimension: health_allowance_usd {
+  dimension: health_allowance {
     type: number
-    sql: ${TABLE}."HEALTH_ALLOWANCE_USD" ;;
+    sql: ${TABLE}."HEALTH_ALLOWANCE" ;;
   }
 
 
