@@ -1,4 +1,4 @@
-view: dim_health_plan {
+view: dim_health_provider {
   sql_table_name: "DBT_POSTGRES_RDS"."DIM_HEALTH_PROVIDER"
     ;;
   drill_fields: [health_provider_id, name]
