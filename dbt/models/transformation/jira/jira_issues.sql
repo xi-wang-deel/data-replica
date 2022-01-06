@@ -473,7 +473,25 @@ combine as (
             when ilsp.resolved_at is null
             then timestampdiff(day,ilsp.created_at,current_date())
         end as days_open,
-        coalesce(ce1.contractor_email1, ce2.contractor_email2) as contractor_email
+        coalesce(ce1.contractor_email1, ce2.contractor_email2) as contractor_email,
+        case
+            when ilsp.project_key in ('OSHD') and (ilsp.issue_type ilike '%TechOps%' and ilsp.issue_type not in ('TechOps - Deposit Refunds'))
+                then 'TechOps - Product Bug Reporting & Technical Operations Request'
+            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%EX%'
+                then 'Employee Experience Service Desk'
+            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Fintech%'
+                then 'Fintech Service Desk'
+            when ilsp.project_key in ('OSHD') and (ilsp.issue_type ilike '%Core Operations%' or ilsp.issue_type in ('TechOps - Deposit Refunds'))
+                then 'Core Operations Service Desk'
+            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Expansion Operations%'
+                then 'Expansion Operations Service Desk'
+            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Legal%'
+                then 'Legal Service Desk'
+            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Immigration and Mobility%'
+                then 'Immigration and Mobility Service Desk'
+            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Customer Success %'
+                then 'Customer Success Service Desk'
+        end as ops_service_help_desk_subgroup
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -565,6 +583,7 @@ select
     legal_request_type,
     assigned_region_legal,
     days_open,
-    contractor_email
+    contractor_email,
+    ops_service_help_desk_subgroup
 
 from combine
