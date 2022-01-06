@@ -24,7 +24,7 @@ with base as (
             when t.type = 'pos_tx' then 'expenditure' 
         end as revenue_type
     from 
-        {{ active_snapshot('card_transactions_snapshot') }} t
+        {{ date_snapshot('card_transactions_snapshot', 'card_transaction_id') }} t
     where
         t.transaction_currency != 'USD'
         and t.status = 'approved'

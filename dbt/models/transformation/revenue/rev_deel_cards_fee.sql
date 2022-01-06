@@ -15,10 +15,10 @@ with base as (
         f.amount::float as amount_usd, 
         u.contractor_id as profile_id
     from 
-        {{ active_snapshot('card_fees_snapshot') }} f
-        join {{ active_snapshot('cards_snapshot') }} c 
+        {{ date_snapshot('card_fees_snapshot', 'fee_id') }} f
+        join {{ date_snapshot('cards_snapshot', 'card_id') }} c 
             on c.card_id = f.card_id
-        join {{ active_snapshot('card_user_snapshot') }} u 
+        join {{ date_snapshot('card_user_snapshot', 'card_user_id') }} u 
             on u.card_user_id = c.card_user_id
     where 
         f.is_paid = true

@@ -46,8 +46,8 @@ transactions as (
         r.transaction_currency as refunded_currency,
         t.dbt_valid_from as valid_from
     from
-        {{ active_snapshot('card_transactions_snapshot') }} t
-        join {{ active_snapshot('cards_snapshot') }} c
+        {{ date_snapshot('card_transactions_snapshot', 'card_transaction_id') }} t
+        join {{ date_snapshot('cards_snapshot', 'card_id') }} c
             on t.card_id = c.card_id
         left join refunds r
             on t.card_transaction_id = r.original_card_transaction_id

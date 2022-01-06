@@ -6,6 +6,7 @@
     on_schema_change = "sync_all_columns",
 ) }}
 
+-- Need to move this one outside of revenue
 -- At the moment only one dup exists | card_id = 5013 and (original_authorization_code= '543298' or auth_code = '543298')
 select distinct
     r.card_transaction_id,

@@ -70,11 +70,11 @@ base as (
         w.rates['risk']::numeric(38,8) as fx_risk,
         v.version
     from 
-        {{ active_snapshot('transactions_snapshot') }} tr
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join versions v
             on tr.created_at >= v.start_date
             and tr.created_at < v.stop_date
-        left join {{ active_snapshot('withdrawal_snapshot') }} w 
+        left join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
             on w.transaction_id = tr.transaction_id
         left join conversions c 
             on w.payload['currency'] = c.target_currency 

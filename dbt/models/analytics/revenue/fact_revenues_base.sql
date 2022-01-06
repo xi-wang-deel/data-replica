@@ -5,9 +5,12 @@
     tags = ["revenue"]
 ) }}
 
+-- TODO:
+-- Make model incremental
+-- Get missing contract IDs
+-- We could use a loop to simplify the unions
 
 {%- if is_incremental() -%}
-
     {%- set date_query -%}
         select max(revenue_date) from {{ this }}
     {% endset %}
@@ -18,12 +21,17 @@
 
         {{ log("Processing date: " ~ processing_date, True) }}
     {% endif %}
-
 {% endif %}
 
--- TODO:
--- Get missing contract IDs
--- We could use a loop to simplify the unions
+
+{%- if var('lookup_date') -%}
+    {%- set max_date = var('lookup_date') -%}
+{% else %}
+    {%- set max_date = modules.datetime.date.today() -%}
+{% endif %}
+
+{{ log("Using max date: " ~ max_date, True) }}
+
 
 with revenue_union as (
     select
@@ -39,7 +47,7 @@ with revenue_union as (
         amount_usd as revenue_in_usd
     from {{ ref('rev_advance_fee') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}' 
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -61,7 +69,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_deel_cards_fee') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -80,7 +88,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_deel_cards_interchange') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -99,7 +107,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_dlocal') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -121,7 +129,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_contractual_rev') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -140,7 +148,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_early_pay_out') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -159,7 +167,7 @@ with revenue_union as (
         amount_usd                  -- TODO: #710 There are many records with no rate so the amount_usd comes in as null
     from {{ ref('rev_eor_revenues') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -178,7 +186,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_eor_revenue_grid') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -197,7 +205,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_fx_advance_fee') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -219,7 +227,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_fx_deel_card') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -238,7 +246,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_fx_deel_crypto') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -257,7 +265,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_fx_pay_in_spread') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -282,7 +290,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_fx_pay_out') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -304,7 +312,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_pay_in_provider') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -323,7 +331,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_payment_fees') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -346,7 +354,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_third_party_transactions') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -365,7 +373,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_saas_fees_and_premium') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -384,7 +392,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_service_fees') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -403,7 +411,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_transferwise_fee') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -422,7 +430,7 @@ with revenue_union as (
         amount_usd
     from {{ ref('rev_transferwise_revenue') }}
     where 
-        revenue_date <= current_date()
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -457,7 +465,7 @@ from
         on ru.profile_id = t.profile_id
         and ru.revenue_date = t.date
         and ru.team_id is null
-    left join {{ active_snapshot('teams_snapshot') }} te
+    left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
         on te.team_id = ifnull(ru.team_id, t.team_id)
-    left join {{ active_snapshot('profile_snapshot') }} p
+    left join {{ date_snapshot('profile_snapshot', 'profile_id') }} p
         on p.profile_id = ru.profile_id

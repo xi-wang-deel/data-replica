@@ -20,8 +20,8 @@ with payoneer as (
         w.rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         w.rates['risk']::numeric(38,8) as fx_risk
     from 
-        {{ active_snapshot('transactions_snapshot') }} tr
-        join {{ active_snapshot('withdrawal_snapshot') }} w 
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
             on w.transaction_id = tr.transaction_id
     where 
         tr.created_at between '1970-01-01' and '2021-04-16T15:19:00Z'

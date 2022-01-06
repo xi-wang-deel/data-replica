@@ -25,15 +25,15 @@ with eor_invoices as (
     sum(iff(hr.type = 'management_fee', hr.total, 0)) as management_fee,
     sum(ifnull(hr.deel_commission, 0)) as adjustments
   from 
-    {{ active_snapshot('invoices_snapshot') }} inv
+    {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
     join {{ active_snapshot('contract_snapshot') }} c
         on inv.contract_id = c.contract_id 
         and c.contract_type = 'eor'
     join {{ ref('base_eor_contracts') }} eor_c
         on eor_c.contract_id = c.contract_id
-    left join {{ active_snapshot('hourly_report_snapshot') }} hr
+    left join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
         on hr.invoice_id = inv.invoice_id
-    left join {{ active_snapshot('invoices_snapshot') }} pi 
+    left join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} pi 
         on pi.reactivated_invoice_id = inv.invoice_id
     where 
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')

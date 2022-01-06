@@ -24,8 +24,8 @@ with fees as (
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         te.is_deel_shield
     from
-        {{ active_snapshot('invoices_snapshot') }} inv
-        left join {{ active_snapshot('teams_snapshot') }} te
+        {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
+        left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
             on inv.team_id = te.team_id
     where
         inv.created_at >= '2019-01-01' and inv.created_at < '2020-08-01'
@@ -56,12 +56,12 @@ with fees as (
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         te.is_deel_shield
     from
-        {{ active_snapshot('transactions_snapshot') }} tr
-        join {{ active_snapshot('invoices_snapshot') }} inv
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
             on inv.invoice_id = tr.invoice_id
-        left join {{ active_snapshot('teams_snapshot') }} te
+        left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
             on inv.team_id = te.team_id
-        left join {{ active_snapshot('contract_snapshot') }} cs
+        left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
             on cs.team_id = te.team_id
             and ifnull(inv.issued_at, inv.created_at) between cs.effective_date and ifnull(cs.completed_at, '2999-12-12')
     where
@@ -94,12 +94,12 @@ with fees as (
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         te.is_deel_shield
     from
-        {{ active_snapshot('transactions_snapshot') }} tr
-        join {{ active_snapshot('invoices_snapshot') }} inv
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
             on inv.invoice_id = tr.invoice_id
-        left join {{ active_snapshot('teams_snapshot') }} te
+        left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
             on inv.team_id = te.team_id
-        left join {{ active_snapshot('contract_snapshot') }} cs
+        left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
             on cs.contract_oid = case
                                     when inv.contract_id = -208 then trim(split_part(inv.description, 'for contract ', 2))
                                     when inv.contract_id = -221 then trim(replace(split_part(inv.description, 'for contract ', 2), ' plus remainder of the notice period', ''))

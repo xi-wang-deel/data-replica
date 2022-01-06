@@ -1,9 +1,11 @@
 {{ config(
-    materialized = "incremental",
+    materialized = "table",
     schema = "base",
     tags = ["snapshot"],
     unique_key = "daily_key",
 ) }}
+
+-- TODO: Make into incremental
 
 {%- if is_incremental() -%}
 
@@ -48,13 +50,13 @@ with profiles_base as (
 
     union all
     select
-        profile_id,
-        ifnull(team_id, last_team_id) as team_id,
+        p.profile_id,
+        ifnull(p.team_id, p.last_team_id) as team_id,
         'profile' as source,
-        min(created_at::date) as valid_from,
-        max(ifnull(dbt_valid_to::date, current_date())) as valid_to,
-        max(dbt_valid_from) as dbt_valid_from
-    from {{ ref('profile_snapshot') }} 
+        min(p.created_at::date) as valid_from,
+        max(ifnull(p.dbt_valid_to::date, current_date())) as valid_to,
+        max(p.dbt_valid_from) as dbt_valid_from
+    from {{ ref('profile_snapshot') }} p
     where 
         ifnull(team_id, last_team_id) is not null
         and deleted_at is null
@@ -65,8 +67,8 @@ with profiles_base as (
         {% if rollover_run %}
             dbt_valid_to is null or
         {% endif %}
-
-        dbt_valid_from >= '{{ processing_date }}')
+            exists (select 1 from {{ ref('profile_snapshot') }} i where p.profile_id = i.profile_id and i.dbt_valid_from >= '{{ processing_date }}')
+        )
     {% endif %}
     group by 1, 2
 
@@ -145,12 +147,10 @@ select
     p.valid_to,
     p.dbt_valid_from,
     count(*) over (partition by d.date, p.profile_id order by p.profile_id) as team_count,
+    current_timestamp() as inserted_at,
     {{ dbt_utils.surrogate_key(['d.date', 'p.profile_id', 'p.team_id']) }} as daily_key
 from
     profiles p
     join {{ ref('dim_date') }} d
         on p.valid_from <= d.date
         and p.valid_to > d.date
-{% if is_incremental() %}
-where not exists (select 1 as v from {{ this }} t where t.daily_key = {{ dbt_utils.surrogate_key(['d.date', 'p.profile_id', 'p.team_id']) }})
-{% endif %}

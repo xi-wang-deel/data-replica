@@ -31,11 +31,11 @@ fees as(
         abs(tr.amount) as amount,
         ifNull(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate
     from 
-        {{ active_snapshot('transactions_snapshot') }} tr
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join fee_types cf
             on tr.created_at >= cf.start_date 
             and tr.created_at < cf.end_date 
-        left join {{ active_snapshot('withdrawal_snapshot') }} w 
+        left join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
             on w.transaction_id = tr.transaction_id
     where 
         tr.transaction_type = 'pay_out'

@@ -15,12 +15,12 @@ with providers as(
         inv.paid_at,
         inv.payment_currency as currency,
         abs(tr.amount) as amount,
-        coalesce(inv.currency_rates['rates'][inv.payment_currency],1)::numeric(38,8) as fx_rate,
-        inv.payment_method_fees['fixed']::numeric(38,8) as providerFixed,
-        inv.payment_method_fees['variable']::numeric(38,8) providerVariable
+        ifnull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,       
+        try_cast(inv.payment_method_fees['fixed']::text as numeric(38,8)) as providerFixed,
+        try_cast(inv.payment_method_fees['variable']::text as numeric(38,8)) as providerVariable
     from 
-        {{ active_snapshot('transactions_snapshot') }} tr
-        join {{ active_snapshot('invoices_snapshot') }} inv 
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
             on inv.transaction_id = tr.transaction_id
     where 
         inv.status = 'paid'

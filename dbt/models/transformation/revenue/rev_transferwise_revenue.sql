@@ -28,11 +28,11 @@ wise as (
         v.version_name,
         abs(tr.amount) as amount
     from 
-        {{ active_snapshot('transactions_snapshot') }} tr
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join versions v
             on tr.created_at >= start_date
             and tr.created_at < end_date
-        left join {{ active_snapshot('withdrawal_snapshot') }} w
+        left join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w
             on w.transaction_id = tr.transaction_id
     where 
         tr.transaction_type = 'pay_out'

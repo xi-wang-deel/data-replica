@@ -15,8 +15,8 @@ select
     tr.currency,
     abs(a.discount_amount) as amount_usd
 from 
-    {{ active_snapshot('transactions_snapshot') }} tr
-    join {{ active_snapshot('advances_snapshot') }} a 
+    {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+    join {{ date_snapshot('advances_snapshot', 'advance_id') }} a 
         on a.advance_id = tr.advance_id
 where 
     tr.contract_id = -210

@@ -16,7 +16,7 @@ with spread as (
       inv.payment_currency as currency,
       inv.exchange_fee,
       abs(tr.amount) as amount,
-      coalesce(inv.currency_rates['rates'][inv.payment_currency], 1)::numeric(38,8) as fx_rate,
+      coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,
       inv.currency_rates['risks'][inv.payment_currency]::numeric(38, 8) as fx_risks,
       inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
       case 
@@ -24,8 +24,8 @@ with spread as (
           when inv.created_at >= '2020-08-17' and inv.exchange_fee > 0 then 'v2'  
       end as version
   from 
-      {{ active_snapshot('transactions_snapshot') }} tr
-      join {{ active_snapshot('invoices_snapshot') }} inv 
+      {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+      join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
           on inv.transaction_id = tr.transaction_id
   where 
       inv.status = 'paid'

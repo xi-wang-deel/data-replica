@@ -19,8 +19,8 @@ with base as (
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk
     from 
-        {{ active_snapshot('transactions_snapshot') }} tr
-        join {{ active_snapshot('invoices_snapshot') }} inv 
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
             on inv.invoice_id = tr.invoice_id
     where 
         tr.contract_id = -204

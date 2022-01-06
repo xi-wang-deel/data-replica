@@ -22,10 +22,10 @@ with payout as(
         p.fees['providerFixed']::numeric(38,8) provider_fixed,
         p.fees['providerVariable']::numeric(38,8) provider_variable
     from 
-        {{ active_snapshot('transactions_snapshot') }} tr
-        join {{ active_snapshot('withdrawal_snapshot') }} w 
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
             on w.transaction_id = tr.transaction_id
-        join {{ active_snapshot('payment_snapshot') }} p 
+        join {{ date_snapshot('payment_snapshot', 'payment_id') }} p 
             on tr.transaction_id = try_to_number(p.client_ref)
     where 
         tr.transaction_type = 'pay_out'

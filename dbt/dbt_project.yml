@@ -38,3 +38,7 @@ models:
       # Applies to all files under models/analytics/
       analytics:
           materialized: view
+
+# Lookup date variable used in the dat_snapshot() macro. E.g: --vars '{"lookup_date": "2021-12-28 06:50:00"}'
+vars:
+  lookup_date: null

@@ -20,8 +20,8 @@ select
         when -214 then 'equipment'
     end as revenue_stream_type
 from 
-    {{ active_snapshot('transactions_snapshot') }} tr
-    join {{ active_snapshot('invoices_snapshot') }} inv 
+    {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+    join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
         on inv.transaction_id = tr.transaction_id
 where 
     inv.status = 'paid'

@@ -17,8 +17,8 @@ select
     coalesce(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,
     round(round(abs(tr.amount) / coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8), 1) * 0.02, 2) as amount_usd
 from 
-    {{ active_snapshot('transactions_snapshot') }} tr
-    join {{ active_snapshot('withdrawal_snapshot') }} w 
+    {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+    join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
         on w.transaction_id = tr.transaction_id
 where 
     w.status = 'paid'

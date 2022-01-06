@@ -19,10 +19,10 @@ select
     'v1' as version,
     te.is_deel_shield
 from 
-    {{ active_snapshot('transactions_snapshot') }} tr
-    join {{ active_snapshot('invoices_snapshot') }} inv 
+    {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+    join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
         on tr.transaction_id = inv.transaction_id   -- TODO: #617 Should it be invoice_id?
-    left join {{ active_snapshot('teams_snapshot') }} te 
+    left join {{ date_snapshot('teams_snapshot', 'team_id') }} te 
         on tr.team_id = te.team_id
 where 
     inv.status = 'paid'

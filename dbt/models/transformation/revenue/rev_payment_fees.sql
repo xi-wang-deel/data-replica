@@ -17,8 +17,8 @@ select
     ifNull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as fx_rate,
     round(abs(inv.fee) / ifNull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8), 2) as amount_usd
 from 
-    {{ active_snapshot('transactions_snapshot') }} tr
-    join {{ active_snapshot('invoices_snapshot') }} inv 
+    {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+    join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
         on inv.transaction_id = tr.transaction_id
 where 
       inv.status = 'paid'

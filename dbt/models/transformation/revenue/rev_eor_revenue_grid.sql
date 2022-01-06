@@ -27,12 +27,12 @@ select
         end
     end as amount_usd
 from
-    {{ active_snapshot('invoices_snapshot') }} inv 
-    join {{ active_snapshot('contract_snapshot') }} c 
+    {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
+    join {{ date_snapshot('contract_snapshot', 'contract_id') }} c 
         on inv.contract_id = c.contract_id
-    join {{ active_snapshot('eor_contract_snapshot') }} eor_c 
+    join {{ date_snapshot('eor_contract_snapshot', 'eor_contract_id') }} eor_c 
         on eor_c.contract_id = c.contract_id
-    join {{ active_snapshot('hourly_report_snapshot') }} hr
+    join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
         on hr.invoice_id = inv.invoice_id
 where 
     inv.status = 'paid'
