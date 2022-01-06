@@ -233,6 +233,7 @@ story_points as (
 reopened_status as (
     select
         ji.id as issue_id,
+        max(jcl.field_updated_at) as last_reopening,
         count(*) as times_reopened
     from {{ source('jira','issue') }} as ji
         left join {{ ref('jira_changelogs') }} as jcl
@@ -491,7 +492,8 @@ combine as (
                 then 'Immigration and Mobility Service Desk'
             when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Customer Success %'
                 then 'Customer Success Service Desk'
-        end as ops_service_help_desk_subgroup
+        end as ops_service_help_desk_subgroup,
+        coalesce(rs.last_reopening, ilsp.created_at) as sla_starting_timer
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -584,6 +586,7 @@ select
     assigned_region_legal,
     days_open,
     contractor_email,
-    ops_service_help_desk_subgroup
+    ops_service_help_desk_subgroup,
+    sla_starting_timer
 
 from combine

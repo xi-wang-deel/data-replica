@@ -52,6 +52,7 @@ select
     assigned_region_legal,
     days_open,
     contractor_email,
-    ops_service_help_desk_subgroup
+    ops_service_help_desk_subgroup,
+    sla_starting_timer
 from {{ ref('jira_issues') }}
 
