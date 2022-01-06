@@ -368,6 +368,11 @@ view: fact_eor_contracts {
     sql: ${TABLE}."EOR_HAS_WORK_VISA" ;;
   }
 
+  dimension: eor_id {
+    type: number
+    sql: ${TABLE}."EOR_ID" ;;
+  }
+
   dimension: eor_is_deposit_accrual_enabled {
     type: yesno
     sql: ${TABLE}."EOR_IS_DEPOSIT_ACCRUAL_ENABLED" ;;
@@ -481,12 +486,12 @@ view: fact_eor_contracts {
     sql: ${TABLE}."HEALTH_PLAN_ID" ;;
   }
 
-  dimension: health_provider {
+  dimension: last_health_provider {
     type: string
-    sql: ${TABLE}."HEALTH_PROVIDER" ;;
+    sql: ${TABLE}."LAST_HEALTH_PROVIDER" ;;
   }
 
-  dimension_group: health_provider_created {
+  dimension_group: last_health_provider_created {
     type: time
     timeframes: [
       raw,
@@ -497,12 +502,12 @@ view: fact_eor_contracts {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."HEALTH_PROVIDER_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."LAST_HEALTH_PROVIDER_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: health_provider_url {
+  dimension: last_health_provider_url {
     type: string
-    sql: ${TABLE}."HEALTH_PROVIDER_URL" ;;
+    sql: ${TABLE}."LAST_HEALTH_PROVIDER_URL" ;;
   }
 
   dimension: holidays_type {

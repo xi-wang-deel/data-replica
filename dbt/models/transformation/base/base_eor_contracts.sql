@@ -4,6 +4,9 @@
     tags = ["eor"]
 ) }}
 
+-- ToDo: Break up into multiple tables again
+-- ToDo: Multiple healthcare providers per EOR
+
 with pivoted_onboarding_steps as (
     select
         eor_contract_id,
@@ -92,6 +95,7 @@ select
     ec.employee_contract_id, 
     ec.employee_profile_id, 
     ec.health_plan_id,
+    eor.eor_id,
     eor.profile_id as eor_profile_id,
     eor.team_id as eor_team_id,
     eor.eor_taxdata_id,
@@ -183,9 +187,9 @@ select
     eor.is_internal as eor_is_internal,
     eor.has_health_insurance as eor_has_health_insurance,
     eor.has_work_visa as eor_has_work_visa,
-    hp.created_at as health_provider_created_at,
-    hp.name as health_provider,
-    hp.home_page_url as health_provider_url,
+    hp.created_at as last_health_provider_created_at,
+    hp.name as last_health_provider,
+    hp.home_page_url as last_health_provider_url,
     crs.total_requirements,
     crs.total_non_optional_requirements,
     crs.total_uploaded_files,
@@ -235,7 +239,7 @@ from
     left join {{ active_snapshot('eor_snapshot') }} eor
         on eor.eor_id = ec.eor_id
     left join {{ active_snapshot('health_providers_snapshot') }} hp
-        on hp.health_provider_id = eor.health_provider_id
+        on hp.health_provider_id = eor.last_health_provider_id
     left join grouped_deposits ed
         on ed.eor_contract_id = ec.eor_contract_id
     left join {{ active_snapshot('eor_deposit_accruals_snapshot') }} eda

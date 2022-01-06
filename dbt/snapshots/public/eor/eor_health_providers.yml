@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: eor_health_providers_snapshot
+    description: ""
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - eor_id
+            - health_provider_id
+            - _fivetran_deleted
+            - dbt_snapshot_at
