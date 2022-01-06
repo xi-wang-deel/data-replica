@@ -52,6 +52,7 @@ select
     i.reactivated_invoice_id,
     i.payments_transaction_id,
     i.automation_rule_id,
+    i.autopay_rule_id,
     i.invoice_oid,
 
     i.type,

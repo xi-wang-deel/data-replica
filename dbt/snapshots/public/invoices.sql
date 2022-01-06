@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'invoice_id',
-    strategy = 'check',
-    check_cols = ['_fivetran_synced', 'payment_amount', 'released_by_date']
+    strategy = 'timestamp',
+    updated_at = '_fivetran_synced',
   )
 }}
 
@@ -26,6 +26,7 @@ select
     reactivated_id as reactivated_invoice_id,
     -- payments_transaction_id, -- Removed from PG
     automation_rule_id,
+    autopay_rule_id,
     invoice_id as invoice_oid,
 
     type,
