@@ -26,6 +26,6 @@ dag = DAG(
 product_tasks = DbtTaskGenerator(
     dag=dag,
     tag='heap',
-    execution_timeout=timedelta(minutes=10),
+    execution_timeout=timedelta(minutes=60),
 )
 product_tasks.map_tasks()
