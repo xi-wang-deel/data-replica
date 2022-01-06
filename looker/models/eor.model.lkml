@@ -135,9 +135,16 @@ explore: fact_eor_contracts {
     relationship: one_to_many
   }
   join: fact_invoice_real {
+    from: fact_invoice_real
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_invoice_components.real_invoice_id} = ${fact_invoice_real.invoice_id} ;;
+  }
+  join: fact_invoice_root {
+    from: fact_invoice_real
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_eor_contracts.contract_id} = ${fact_invoice_root.contract_id} ;;
   }
   join: fact_eor_health_providers {
     type: left_outer
