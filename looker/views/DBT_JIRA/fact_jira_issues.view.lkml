@@ -297,6 +297,11 @@ view: fact_jira_issues {
     sql: ${TABLE}."CONTRACTOR_EMAIL" ;;
   }
 
+  dimension: OPS_SD_SubCategory {
+    type: string
+    sql: ${TABLE}."OPS_SERVICE_HELP_DESK_SUBGROUP" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
