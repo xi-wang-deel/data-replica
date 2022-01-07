@@ -8,8 +8,7 @@
 with active_payrolls as (
     select distinct
         d.date,
-        p.eor_contract_id,
-        p.status as payroll_status
+        p.eor_contract_id
     from {{ ref('eor_payrolls_snapshot') }} as p
     join {{ ref('dim_date') }} as d on d.date <= p.end and d.date >= p."start"
     where
@@ -40,7 +39,7 @@ active_eor_contracts as (
             when ec.start_date > current_date() then 'start_date_in_future'
             else 'live_employee'
         end as eor_active_type,
-        iff(p.payroll_status is null, false, true) as is_payroll_active
+        iff(p.eor_contract_id is null, false, true) as is_payroll_active
     from 
         {{ ref('dim_date') }} d
         left join {{ active_snapshot('contract_snapshot') }} c 
