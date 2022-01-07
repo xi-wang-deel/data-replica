@@ -86,6 +86,7 @@ view: derived_active_entity_count {
         from "DBT_EOR"."EOR_CONTRACTS_ACTIVITY"
         where
           is_month_last_day_or_now = 1
+          and date_trunc(month, date) = date_trunc(month, current_date())
         group by 1
         order by 2 desc
         ;;
