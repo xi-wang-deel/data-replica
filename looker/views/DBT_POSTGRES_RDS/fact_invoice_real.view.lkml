@@ -28,6 +28,11 @@ view: fact_invoice_real {
     sql: ${TABLE}."AUTOMATION_RULE_ID" ;;
   }
 
+  dimension: autopay_rule_id {
+    type: number
+    sql: ${TABLE}."AUTOPAY_RULE_ID" ;;
+  }
+
   dimension: beneficiary_details {
     type: string
     sql: ${TABLE}."BENEFICIARY_DETAILS" ;;
@@ -465,7 +470,7 @@ view: fact_invoice_real {
   measure: count_autopay {
     type: sum
     sql: case
-          when ${contract_id} = -223 then 1
+          when ${autopay_rule_id} = 6 then 1
           else 0
         end;;
     drill_fields: [invoice_id, type]

@@ -28,6 +28,11 @@ view: fact_invoice_components {
     sql: ${TABLE}."AUTOMATION_RULE_ID" ;;
   }
 
+  dimension: autopay_rule_id {
+    type: number
+    sql: ${TABLE}."AUTOPAY_RULE_ID" ;;
+  }
+
   dimension: beneficiary_details {
     type: string
     sql: ${TABLE}."BENEFICIARY_DETAILS" ;;
