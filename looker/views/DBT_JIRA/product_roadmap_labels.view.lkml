@@ -272,7 +272,7 @@ view: product_roadmap_labels {
 
   measure: distinct_epics {
     type: count_distinct
-    sql: ${epic_issue_id} ;;
+    sql: ${epic_summary} ;;
   }
 
   measure: distinct_issues {
@@ -299,7 +299,7 @@ view: product_roadmap_labels {
 
   measure: number_of_closed_epics {
     type: count_distinct
-    sql:  CASE WHEN ${epic_status} = 'Closed' THEN ${epic_issue_id} END;;
+    sql:  CASE WHEN ${epic_status} = 'Closed' THEN ${epic_summary} END;;
     drill_fields: [issue_detail*]
   }
 
