@@ -19,6 +19,23 @@ view: fact_jira_issues {
     sql: ${TABLE}."CREATED_AT" ;;
   }
 
+  dimension_group: sla_start_timer_day{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    #convert_tz: no
+    #datatype: date
+    sql: ${TABLE}."SLA_STARTING_TIMER" ;;
+    description: "Considers latest Creation/Reopening Date to start timing SLA Calculation"
+  }
+
   dimension_group: first_assigned {
     type: time
     timeframes: [
@@ -314,6 +331,14 @@ view: fact_jira_issues {
     description: "Time since ticket was created"
   }
 
+  dimension_group: time_since_sla_started {
+    type: duration
+    intervals: [minute,hour,day]
+    sql_start: ${sla_start_timer_day_raw} ;;
+    sql_end: CURRENT_TIMESTAMP::TIMESTAMP;;
+    description: "Time since ticket SLA timer started"
+  }
+
   dimension_group: time_since_assigned {
     type: duration
     intervals: [minute,hour,day]
@@ -348,15 +373,19 @@ view: fact_jira_issues {
   }
 
 
-
   dimension: sla_calculation {
     type: string
     sql: case
-          when ((${fact_jira_issues.issue_category} = 'Mass Update' and ${fact_jira_issues.days_time_since_created} > 4) OR
-            (${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 4) OR
-            (${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 12) OR
-            (${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 60) OR
-            (${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.days_time_since_created} > 7))
+          when ((${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.issue_category} = 'Mass Update' and ${fact_jira_issues.days_time_since_created} > 4) OR
+            (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 4) OR
+            (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 12) OR
+            (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 60) OR
+            (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.days_time_since_created} > 7) OR
+            (${fact_jira_issues.issue_project_key} = 'OSHD' AND ${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.hours_time_since_sla_started} > 4) OR
+            (${fact_jira_issues.issue_project_key} = 'OSHD' AND ${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.hours_time_since_sla_started} > 12) OR
+            (${fact_jira_issues.issue_project_key} = 'OSHD' AND ${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.days_time_since_sla_started} > 2) OR
+            (${fact_jira_issues.issue_project_key} = 'OSHD' AND ${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.days_time_since_sla_started} > 4)
+            )
             then 'Outside SLA'
           else 'Inside SLA'
           end;;
