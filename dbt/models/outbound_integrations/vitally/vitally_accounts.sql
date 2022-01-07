@@ -5,7 +5,7 @@
     tags = ["vitally"]
 )}}
 
-with org_stats as (
+with current_month_stats as (
     select
            foa.organization_id,
            foa.total_contracts_active,
@@ -52,17 +52,18 @@ select
        po.account_owner as sf_account_owner,
        po.csm_id as sf_csm_id,
        po.csm as sf_csm,
+       po.csm_email as sf_csm_email,
 
-       -- METRICS FROM SALES ACTIVITY
-       os.total_contracts_active,
-       os.eor_contracts_active,
-       os.contractor_contracts_active,
-       os.shield_contracts_active,
-       os.mrr,
-       os.eor_mrr,
-       os.contractor_mrr,
-       os.shield_mrr,
-       os.other_mrr,
+       -- METRICS FOR CURRENT MONTH
+       cms.total_contracts_active,
+       cms.eor_contracts_active,
+       cms.contractor_contracts_active,
+       cms.shield_contracts_active,
+       cms.mrr,
+       cms.eor_mrr,
+       cms.contractor_mrr,
+       cms.shield_mrr,
+       cms.other_mrr,
 
        -- METRICS FROM REVENUE
        rs.total_revenue,
@@ -72,7 +73,7 @@ select
        rs.total_other_revenue
 
 from {{ ref('dim_organization') }} po
-join org_stats os
-    on os.organization_id = po.organization_id
-join reve_stats rs
+left join current_month_stats cms
+    on cms.organization_id = po.organization_id
+left join reve_stats rs
     on rs.organization_id = po.organization_id

@@ -170,6 +170,7 @@ select distinct
     ssu_ao.user_name as account_owner,
     ssa.csm_id,
     ssu_csm.user_name as csm,
+    ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
     first_value(fil.channel_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_channel,
     first_value(fil.campaign_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_campaign,

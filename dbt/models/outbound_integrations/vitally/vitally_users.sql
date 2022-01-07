@@ -5,7 +5,7 @@
     tags = ["vitally"]
 )}}
 
-with client_stats as (
+with current_month_stats as (
     select
            ca.client_id,
            ca.count_total_contracts_active,
@@ -51,13 +51,15 @@ select
        cl.domain_type,
        cl.name,
        cl.country_code,
+       cl.last_paid_invoice,
+       iff(cl.is_churn = true, 'Churned', 'Not churned') as status,
 
        -- METRICS
-      cs.count_total_contracts_active,
-      cs.count_eor_contracts_active,
-      cs.count_milestone_contracts_active,
-      cs.count_fixed_contracts_active,
-      cs.count_payg_contracts_active,
+      cms.count_total_contracts_active,
+      cms.count_eor_contracts_active,
+      cms.count_milestone_contracts_active,
+      cms.count_fixed_contracts_active,
+      cms.count_payg_contracts_active,
 
       -- METRICS FROM REVENUE
       rs.mrr,
@@ -73,8 +75,8 @@ select
       rs.total_other_revenue
 
 from {{ ref('dim_client') }} cl
-left join client_stats cs
-    on cs.client_id = cl.client_id
+left join current_month_stats cms
+    on cms.client_id = cl.client_id
 left join reve_stats rs
     on rs.profile_id = cl.client_id
 left join {{ ref('vitally_accounts') }} va

@@ -61,6 +61,17 @@ clean_sf_contact_info as (
     where
         ssc.contact_email is not null
         and ssc.contact_id is not null
+),
+
+churn_input as (
+    select
+        profile_id,
+        max(paid_at) as last_paid_invoice
+    from {{ active_snapshot('invoices_snapshot') }}
+    where
+        status = 'paid'
+        and paid_at is not null
+    group by 1
 )
 
 select
@@ -105,7 +116,9 @@ select
         is_opportunity_with_that_domain = false and
         is_first_profile_with_domain = true, true, false) as is_self_signup,
     ps.name,
-    ps.country as country_code
+    ps.country as country_code,
+    ci.last_paid_invoice,
+    iff(date_trunc('month', ci.last_paid_invoice) < date_trunc('month', current_timestamp() - interval '2 months'), true, false) as is_churn
 from
     {{ active_snapshot('profile_snapshot') }} ps
     left join deduping_team_profile dtp
@@ -120,5 +133,7 @@ from
         on lco.profile_id = ps.profile_id
     left join clean_sf_contact_info csci
         on csci.contact_email = ps.email
+    left join churn_input ci
+        on ci.profile_id = ps.profile_id
 where ps.profile_type = 'client'
 
