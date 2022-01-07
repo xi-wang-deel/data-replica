@@ -13,7 +13,7 @@ with active_payrolls as (
     from {{ ref('eor_payrolls_snapshot') }} as p
     join {{ ref('dim_date') }} as d on d.date <= p.end and d.date >= p."start"
     where
-        p.status = 'active'
+        p.status in ('completed', 'active')
         and p.deleted_at is null
         and p.eor_contract_id is not null
 ),
