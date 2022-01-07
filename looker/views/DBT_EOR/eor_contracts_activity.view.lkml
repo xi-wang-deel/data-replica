@@ -59,6 +59,11 @@ view: eor_contracts_activity {
     description: "Waiting for deposit, start date in the future or live employee."
   }
 
+    dimension: is_payroll_active {
+    type: yesno
+    sql: ${TABLE}."IS_PAYROLL_ACTIVE" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [eor_name, eor_type]

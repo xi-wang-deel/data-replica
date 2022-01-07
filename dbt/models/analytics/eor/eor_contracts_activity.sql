@@ -5,8 +5,20 @@
     schema = "eor",
     tags = ["eor"]
 )}}
+with active_payrolls as (
+    select distinct
+        d.date,
+        p.eor_contract_id,
+        p.status as payroll_status
+    from {{ ref('eor_payrolls_snapshot') }} as p
+    join {{ ref('dim_date') }} as d on d.date <= p.end and d.date >= p."start"
+    where
+        p.status = 'active'
+        and p.deleted_at is null
+        and p.eor_contract_id is not null
+),
 
-with active_eor_contracts as (
+active_eor_contracts as (
     select 
         d.date,
         case
@@ -27,7 +39,8 @@ with active_eor_contracts as (
             when ec.first_deposit_paid_at is null then 'awaiting_deposit'
             when ec.start_date > current_date() then 'start_date_in_future'
             else 'live_employee'
-        end as eor_active_type
+        end as eor_active_type,
+        iff(p.payroll_status is null, false, true) as is_payroll_active
     from 
         {{ ref('dim_date') }} d
         left join {{ active_snapshot('contract_snapshot') }} c 
@@ -46,6 +59,9 @@ with active_eor_contracts as (
             on ec.contract_id = c.contract_id
         left join {{ active_snapshot('profile_snapshot') }} con
             on c.contractor_profile_id = con.profile_id
+        left join active_payrolls p
+            on p.eor_contract_id = ec.eor_contract_id
+            and p.date = d.date
     where 
         d.date <= current_date()
         and c.contract_type = 'eor'
