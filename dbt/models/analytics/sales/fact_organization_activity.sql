@@ -225,6 +225,34 @@ base_contracts as (
             end
         ) as contractor_contracts_active,
         count(distinct case when t.name like '%Deel Shield%' or t.is_deel_shield = true and i.contract_id > 0 and i.root_invoice_id is not null then i.contract_id end) as shield_contracts_active,
+        -- TOTAL ACTIVE MTD LOGIC
+        count(distinct case when i.contract_id > 0 and i.root_invoice_id is not null and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as total_contracts_active_mtd,
+
+        count(distinct case when c.contract_type = 'eor' and i.contract_id > 0 and i.root_invoice_id is not null and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as total_eor_contracts_active_mtd,
+        count(distinct case
+                when c.contract_type = 'eor'
+                    and fec.eor_type = 'deel'
+                    and (date_trunc('month',fec.exclusivity_end) <= date_trunc('month',i.paid_at)
+                        or fec.exclusivity_end is null)
+                    and i.contract_id > 0
+                    and i.root_invoice_id is not null
+                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    then i.contract_id
+            end
+        ) as deel_eor_contracts_active_mtd,
+        count(distinct case when c.contract_type = 'eor' and fec.eor_type = 'partner' and i.contract_id > 0 and i.root_invoice_id is not null and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as partner_eor_contracts_active_mtd,
+        count(distinct case when c.contract_type = 'eor' and fec.eor_type = 'affiliate' and i.contract_id > 0 and i.root_invoice_id is not null and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as affiliate_eor_contracts_active_mtd,
+        count(distinct case when c.contract_type = 'eor' and date_trunc('month',fec.exclusivity_end) > date_trunc('month',i.paid_at) and i.contract_id > 0 and i.root_invoice_id is not null and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as free_eor_contracts_active_mtd,
+        count(
+            distinct case
+                when c.contract_type in ('payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks')
+                    and i.contract_id > 0
+                    and i.root_invoice_id is not null
+                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    then i.contract_id
+            end
+        ) as contractor_contracts_active_mtd,
+        count(distinct case when t.name like '%Deel Shield%' or t.is_deel_shield = true and i.contract_id > 0 and i.root_invoice_id is not null and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as shield_contracts_active_mtd,
         -- NET NEW LOGIC
         count(distinct case 
                 when i.contract_id > 0 
@@ -296,7 +324,87 @@ base_contracts as (
                     and i.new_or_existing_contract = 'New_Contract' 
                     then i.contract_id 
             end
-        ) as new_shield_contracts_active
+        ) as new_shield_contracts_active,
+        -- NET NEW MTD LOGIC
+        count(distinct case
+                when i.contract_id > 0
+                    and i.root_invoice_id is not null
+                    and i.new_or_existing_contract = 'New_Contract'
+                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    then i.contract_id
+                end
+        ) as new_total_contracts_active_mtd,
+        count(distinct case
+                when c.contract_type = 'eor'
+                    and i.contract_id > 0
+                    and i.root_invoice_id is not null
+                    and i.new_or_existing_contract = 'New_Contract'
+                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    then i.contract_id
+                end
+        ) as new_total_eor_contracts_active_mtd,
+        count(distinct case
+                when c.contract_type = 'eor'
+                    and fec.eor_type = 'deel'
+                    and (date_trunc('month',fec.exclusivity_end) <= i.paid_at
+                        or date_trunc('month',fec.exclusivity_end) is null)
+                    and i.contract_id > 0
+                    and i.root_invoice_id is not null
+                    and i.new_or_existing_contract = 'New_Contract'
+                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    then i.contract_id
+                end
+            ) as new_deel_eor_contracts_active_mtd,
+        count(distinct case
+                when c.contract_type = 'eor'
+                    and fec.eor_type = 'partner'
+                    and i.contract_id > 0
+                    and i.root_invoice_id is not null
+                    and i.new_or_existing_contract = 'New_Contract'
+                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    then i.contract_id
+                end
+        ) as new_partner_eor_contracts_active_mtd,
+        count(distinct case
+                when c.contract_type = 'eor'
+                    and fec.eor_type = 'affiliate'
+                    and i.contract_id > 0
+                    and i.root_invoice_id is not null
+                    and i.new_or_existing_contract = 'New_Contract'
+                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    then i.contract_id
+                end
+        ) as new_affiliate_eor_contracts_active_mtd,
+        count(distinct case
+                when c.contract_type = 'eor'
+                    and date_trunc('month',fec.exclusivity_end) > date_trunc('month',i.paid_at)
+                    and i.contract_id > 0
+                    and i.root_invoice_id is not null
+                    and i.new_or_existing_contract = 'New_Contract'
+                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    then i.contract_id
+            end
+        ) as new_free_eor_contracts_active_mtd,
+        count(
+            distinct case
+                when c.contract_type in ('payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks')
+                and i.contract_id > 0
+                and i.root_invoice_id is not null
+                and i.new_or_existing_contract = 'New_Contract'
+                and date_part('day', current_date) >= date_part('day', i.paid_at)
+                then i.contract_id
+            end
+        ) as new_contractor_contracts_active_mtd,
+        count(distinct case
+                when (t.name like '%Deel Shield%'
+                    or t.is_deel_shield = true)
+                    and i.contract_id > 0
+                    and i.root_invoice_id is not null
+                    and i.new_or_existing_contract = 'New_Contract'
+                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    then i.contract_id
+            end
+        ) as new_shield_contracts_active_mtd
     from base_contract_invoices as i --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_INVOICES as i --
         left join {{ active_snapshot('contract_snapshot') }} as c --TRANSFORMATION.DBT_POSTGRES_RDS.PUBLIC_CONTRACTS as c
             on i.contract_id = c.contract_id
@@ -391,6 +499,7 @@ first_full_outer as (
         -- Contracts
         coalesce(br.new_or_existing_company, 'No_Rev_this_Period') as new_or_existing_company,
         coalesce(bc.total_invoices_paid,0) as total_invoices_paid,
+        --all active
         coalesce(bc.total_contracts_active,0) as total_contracts_active,
         coalesce(bc.total_eor_contracts_active,0) as total_eor_contracts_active,
         coalesce(bc.deel_eor_contracts_active,0) as deel_eor_contracts_active,
@@ -399,6 +508,16 @@ first_full_outer as (
         coalesce(bc.free_eor_contracts_active,0) as free_eor_contracts_active,
         coalesce(bc.contractor_contracts_active,0) as contractor_contracts_active,
         coalesce(bc.shield_contracts_active,0) as shield_contracts_active,
+        -- all active mtd
+        coalesce(bc.total_contracts_active_mtd,0) as total_contracts_active_mtd,
+        coalesce(bc.total_eor_contracts_active_mtd,0) as total_eor_contracts_active_mtd,
+        coalesce(bc.deel_eor_contracts_active_mtd,0) as deel_eor_contracts_active_mtd,
+        coalesce(bc.partner_eor_contracts_active_mtd,0) as partner_eor_contracts_active_mtd,
+        coalesce(bc.affiliate_eor_contracts_active_mtd,0) as affiliate_eor_contracts_active_mtd,
+        coalesce(bc.free_eor_contracts_active_mtd,0) as free_eor_contracts_active_mtd,
+        coalesce(bc.contractor_contracts_active_mtd,0) as contractor_contracts_active_mtd,
+        coalesce(bc.shield_contracts_active_mtd,0) as shield_contracts_active_mtd,
+        -- new active
         coalesce(bc.new_total_contracts_active,0) as new_total_contracts_active,
         coalesce(bc.new_total_eor_contracts_active,0) as new_total_eor_contracts_active,
         coalesce(bc.new_deel_eor_contracts_active,0) as new_deel_eor_contracts_active,
@@ -407,6 +526,15 @@ first_full_outer as (
         coalesce(bc.new_free_eor_contracts_active,0) as new_free_eor_contracts_active,
         coalesce(bc.new_contractor_contracts_active,0) as new_contractor_contracts_active,
         coalesce(bc.new_shield_contracts_active,0) as new_shield_contracts_active,
+        -- new active mtd
+        coalesce(bc.new_total_contracts_active_mtd,0) as new_total_contracts_active_mtd,
+        coalesce(bc.new_total_eor_contracts_active_mtd,0) as new_total_eor_contracts_active_mtd,
+        coalesce(bc.new_deel_eor_contracts_active_mtd,0) as new_deel_eor_contracts_active_mtd,
+        coalesce(bc.new_partner_eor_contracts_active_mtd,0) as new_partner_eor_contracts_active_mtd,
+        coalesce(bc.new_affiliate_eor_contracts_active_mtd,0) as new_affiliate_eor_contracts_active_mtd,
+        coalesce(bc.new_free_eor_contracts_active_mtd,0) as new_free_eor_contracts_active_mtd,
+        coalesce(bc.new_contractor_contracts_active_mtd,0) as new_contractor_contracts_active_mtd,
+        coalesce(bc.new_shield_contracts_active_mtd,0) as new_shield_contracts_active_mtd,
         -- Revenues
         coalesce(round(br.total_revenue,2),0) as total_revenue,
         coalesce(round(br.total_revenue_mtd,2),0) as total_revenue_mtd,
@@ -450,6 +578,14 @@ select
     ffo.free_eor_contracts_active,
     ffo.contractor_contracts_active,
     ffo.shield_contracts_active,
+    ffo.total_contracts_active_mtd,
+    ffo.total_eor_contracts_active_mtd,
+    ffo.deel_eor_contracts_active_mtd,
+    ffo.partner_eor_contracts_active_mtd,
+    ffo.affiliate_eor_contracts_active_mtd,
+    ffo.free_eor_contracts_active_mtd,
+    ffo.contractor_contracts_active_mtd,
+    ffo.shield_contracts_active_mtd,
     ffo.new_total_contracts_active,
     ffo.new_total_eor_contracts_active,
     ffo.new_deel_eor_contracts_active,
@@ -458,6 +594,14 @@ select
     ffo.new_free_eor_contracts_active,
     ffo.new_contractor_contracts_active,
     ffo.new_shield_contracts_active,
+    ffo.new_total_contracts_active_mtd,
+    ffo.new_total_eor_contracts_active_mtd,
+    ffo.new_deel_eor_contracts_active_mtd,
+    ffo.new_partner_eor_contracts_active_mtd,
+    ffo.new_affiliate_eor_contracts_active_mtd,
+    ffo.new_free_eor_contracts_active_mtd,
+    ffo.new_contractor_contracts_active_mtd,
+    ffo.new_shield_contracts_active_mtd,
     -- Revenues
     ffo.total_revenue,
     ffo.total_revenue_mtd,

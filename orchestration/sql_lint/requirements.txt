@@ -1,2 +1,2 @@
 dbt-snowflake==1.0.0
-sqlfluff-templater-dbt==0.9.0
+sqlfluff-templater-dbt==0.9.1
