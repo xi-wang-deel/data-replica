@@ -52,6 +52,8 @@ sources:
       - name: withdrawal
       - name: withdraw_method
       - name: workstatements
+      - name: edd1screenings
+      - name: edd2screenings
 
   - name: deel_payments
     database: raw
