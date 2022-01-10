@@ -115,6 +115,8 @@ class S3_Interface(S3Hook):
         """
         Write file into the s3 stging folder
         """
+        log.info(f'Staging file {file_name} in S3')
+
         self.load_file(
             filename=local_path + file_name, 
             key='staging/' + file_name, 
@@ -128,6 +130,7 @@ class S3_Interface(S3Hook):
         Write file into the s3 archive folder
         """
         s3_folder = Variable.get(s3_folder, s3_folder)
+        log.info(f'Archiving file {file_name} in S3')
 
         self.load_file(
             filename=local_path + file_name, 
@@ -151,22 +154,6 @@ def read_s3(folder_name: str, file_name: str) -> str:
         key=key_folder + '/' + file_name, 
         bucket_name=bucket_name
     ) 
-
-def s3_stage(file_path: str, file_name: str) -> str:
-    """
-    Write file into the s3 stging folder
-    """
-    log.info(f'Staging file {file_name} in S3')
-
-    s3 = S3Hook(aws_conn_id='s3_conn')
-    s3.load_file(
-        filename=file_path + file_name, 
-        key='staging/' + file_name, 
-        bucket_name=Variable.get('s3_bucket'), 
-        replace=True
-    )
-    return 'staging/' + file_name
-
 
 def s3_stage(file_path: str, file_name: str) -> str:
     """
