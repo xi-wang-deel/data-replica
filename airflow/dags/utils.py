@@ -94,6 +94,51 @@ def snowflake_connection(user: str=None) -> snowflake.connector.connection.Snowf
     return snowflake.connector.connect(**config)
 
 
+class S3_Interface(S3Hook):
+    bucket_name = Variable.get('s3_bucket')
+
+    def __init__(self):
+        super().__init__(aws_conn_id='s3_conn')
+
+    def read(self, folder_name, file_name):
+        """
+        Get a file from s3
+        """
+        key_folder = Variable.get(folder_name, folder_name)
+
+        return self.read_key(
+            key=key_folder + '/' + file_name, 
+            bucket_name=self.bucket_name
+        )
+
+    def stage(self, local_path, file_name, replace=True):
+        """
+        Write file into the s3 stging folder
+        """
+        self.load_file(
+            filename=local_path + file_name, 
+            key='staging/' + file_name, 
+            bucket_name=self.bucket_name, 
+            replace=replace
+        )
+        return
+
+    def archive(self, local_path, file_name, s3_folder, replace=True):
+        """
+        Write file into the s3 archive folder
+        """
+        s3_folder = Variable.get(s3_folder, s3_folder)
+
+        self.load_file(
+            filename=local_path + file_name, 
+            key=f'archive/{s3_folder}/{file_name}', 
+            bucket_name=self.bucket_name, 
+            replace=replace
+        )
+        return
+
+
+# Delete these two functions below and replace by class above
 def read_s3(folder_name: str, file_name: str) -> str:
     """
     Get a file from s3
@@ -106,6 +151,22 @@ def read_s3(folder_name: str, file_name: str) -> str:
         key=key_folder + '/' + file_name, 
         bucket_name=bucket_name
     ) 
+
+def s3_stage(file_path: str, file_name: str) -> str:
+    """
+    Write file into the s3 stging folder
+    """
+    log.info(f'Staging file {file_name} in S3')
+
+    s3 = S3Hook(aws_conn_id='s3_conn')
+    s3.load_file(
+        filename=file_path + file_name, 
+        key='staging/' + file_name, 
+        bucket_name=Variable.get('s3_bucket'), 
+        replace=True
+    )
+    return 'staging/' + file_name
+
 
 def s3_stage(file_path: str, file_name: str) -> str:
     """

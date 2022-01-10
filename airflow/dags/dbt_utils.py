@@ -62,6 +62,10 @@ class DbtTaskGenerator(TaskMixin):
         self.dbt_tasks = self._prep_tasks()
         
     
+    def __call__(self):
+        return self.map_tasks
+
+
     def map_tasks(self, upstream: BaseOperator=None, downstream: BaseOperator=None) -> None:
         """Creates all of the DAG's mappings"""
         if downstream: dependencies = set()

@@ -1,6 +1,5 @@
 import os
 import csv
-import logging
 from datetime import datetime
 from airflow import DAG
 from airflow.models import Variable
@@ -8,18 +7,16 @@ from airflow.operators.python_operator import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from slack_utils import slack_alert
+from dbt_utils import DbtTaskGenerator
 from utils import (
+    S3_Interface,
     aws_secret,
     make_request,
-    s3_stage
+    snowflake_connection
 )
 
 
-logging.basicConfig(level=logging.DEBUG, format='%(asctime)s %(name)s %(levelname)s: %(message)s')
-log = logging.getLogger(__name__)
-
-
-MAIN_TABLE_NAME = 'ticket_audit'
+MAIN_TABLE_NAME = 'zd_ticket_audit'
 STAGING_DIR = '/tmp/zendesk_task_audits/'
 ENDPINT_URL = 'https://letsdeel.zendesk.com/api/v2/ticket_audits'
 ZENDES_USER = aws_secret('DATA_EMAIL')
@@ -27,6 +24,8 @@ ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
 
 
 def main():
+
+    s3 = S3_Interface()
 
     # Clean staging folder
     if os.path.exists(STAGING_DIR):
@@ -36,14 +35,14 @@ def main():
     for audit_tables in generate_audits():
         csv_files = set(write_csv(name, data) for name, data in audit_tables.items())
     
-    s3_file_paths = [s3_stage(STAGING_DIR, os.path.basename(file)) for file in csv_files]
+    s3_file_paths = [s3.stage(STAGING_DIR, 'staging', os.path.basename(file)) for file in csv_files]
 
     # Load into Snowflake
     copy_sql = 'use schema api;'
-    for file in csv_files:
-        file_name = os.path.basename(file)
+    for file_path in csv_files:
+        file_name = os.path.basename(file_path)
         table_name = file_name.replace('.csv', '')
-        headers = get_csv_headers(file)
+        headers = get_csv_headers(file_path)
 
         copy_sql += f"""
             truncate table raw.api.{table_name};
@@ -52,6 +51,9 @@ def main():
             from @s3_stage/{file_name}
             file_format = (format_name = csv_format skip_header = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"');
         """
+
+        s3.archive(os.path.realpath(file_path), file_name, 'zendesk')
+
     Variable.set("zendesk_ticket_copy", copy_sql)
 
     return
@@ -65,14 +67,18 @@ def get_csv_headers(file_path):
 
 def get_last_audit_date():
     # Query Snowflake to get the max audit date to use as a stopping point
-    # datetimeObj = datetime.strptime('2018-09-11T15::11::45.456777', '%Y-%m-%dT%H::%M::%S.%f')
-    pass
+    con = snowflake_connection()
+    qry = "select to_varchar(max(created_at),'yyyy-mm-dd hh:mm:ss') from transformation.dbt_zendesk.zd_ticket_audit;"
+    max_date, _ = con.cursor().execute(qry).fetchone()
+    con.close()
+
+    return datetime.strptime(max_date, '%Y-%m-%d %H:%M:%S.%f')
 
 
 def generate_audits():
     global ENDPINT_URL
 
-    stop_date = get_last_audit_date()
+    # stop_date = get_last_audit_date()
     audit_date = datetime.now()
 
     loops = int(Variable.get("zendesk_test_loops", "3"))
@@ -195,4 +201,9 @@ stage = SnowflakeOperator(
     sql=Variable.get("zendesk_ticket_copy")
 )
 
-fetch >> stage
+dbt = DbtTaskGenerator(
+    dag=dag,
+    tag='zendesk_api'
+)
+
+dbt.map_tasks(upstream=[fetch >> stage])

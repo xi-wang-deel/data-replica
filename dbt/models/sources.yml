@@ -5,6 +5,9 @@ sources:
     database: raw
     tables:
       - name: forex_rates
+      - name: zd_ticket_audit
+      - name: zd_ticket_audit_metadata
+      - name: zd_ticket_audit_event_history
 
   - name: heap
     database: heap_raw
