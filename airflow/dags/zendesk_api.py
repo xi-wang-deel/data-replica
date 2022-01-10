@@ -39,19 +39,19 @@ def main():
     s3_file_paths = [s3_stage(STAGING_DIR, os.path.basename(file)) for file in csv_files]
 
     # Load into Snowflake
-    copy_sql = 'use schema zendesk_api;'
+    copy_sql = 'use schema api;'
     for file in csv_files:
         file_name = os.path.basename(file)
+        table_name = file_name.replace('.csv', '')
         headers = get_csv_headers(file)
 
         copy_sql += f"""
-            truncate table raw.zendesk_api.{file_name};
+            truncate table raw.api.{table_name};
 
-            copy into raw.zendesk_api.{file_name}({headers})
+            copy into raw.api.{table_name}({headers})
             from @s3_stage/{file_name}
-            file_format = (format_name = csv_format);
+            file_format = (format_name = csv_format skip_header = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"');
         """
-
     Variable.set("zendesk_ticket_copy", copy_sql)
 
     return
@@ -74,9 +74,11 @@ def generate_audits():
 
     stop_date = get_last_audit_date()
     audit_date = datetime.now()
+
+    loops = int(Variable.get("zendesk_test_loops", "3"))
     cnt = 0
 
-    while ENDPINT_URL and cnt < 2: # and audit_date >= stop_date
+    while ENDPINT_URL and cnt < loops: # and audit_date >= stop_date
         cnt +=1
         print('Looking at page:', cnt)
          
@@ -122,7 +124,7 @@ def generate_audits():
             if not has_history:
                 continue
 
-            if 'metadata' in audit and 'system' in audit['metadata']: # or audit['metadata']['custom']:
+            if 'metadata' in audit and audit['metadata'].get('system'): # or audit['metadata']['custom']:
                 metadata = {**id_fields, **audit['metadata']['system']}
                 holder('metadata', metadata)
 
@@ -146,9 +148,7 @@ def record_holder():
 
 def write_csv(filename: str, data: dict) -> os.path:
 
-    file_name = f'{MAIN_TABLE_NAME}_{filename}.csv'
-    if file_name.endswith('_.csv'): file_name.replace('_.', '.')
-
+    file_name = f'{MAIN_TABLE_NAME}_{filename}.csv'.replace('_.', '.')
     file_path = os.path.join(STAGING_DIR, file_name)
 
     if not os.path.exists(STAGING_DIR):
@@ -158,7 +158,7 @@ def write_csv(filename: str, data: dict) -> os.path:
     else: method = 'w'
 
     with open(file_path, method) as f:
-        writer = csv.DictWriter(f, fieldnames=data['headers'])
+        writer = csv.DictWriter(f, fieldnames=data['headers'], quotechar='"', quoting=csv.QUOTE_MINIMAL)
         if method == 'w': writer.writeheader()
         writer.writerows(data['rows'])
 
@@ -194,3 +194,5 @@ stage = SnowflakeOperator(
     snowflake_conn_id='snowflake_load_conn', 
     sql=Variable.get("zendesk_ticket_copy")
 )
+
+fetch >> stage
