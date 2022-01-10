@@ -36,7 +36,7 @@ def main():
     for audit_tables in generate_audits():
         csv_files = set(write_csv(name, data) for name, data in audit_tables.items())
     
-    s3_file_paths = [s3.stage(STAGING_DIR, os.path.basename(file)) for file in csv_files]
+    [s3.stage(STAGING_DIR, os.path.basename(file)) for file in csv_files]
 
     # Load into Snowflake
     copy_sql = 'use schema api;'
@@ -70,9 +70,10 @@ def get_last_audit_date():
     # Query Snowflake to get the max audit date to use as a stopping point
     con = snowflake_connection()
     qry = f"select to_varchar(ifnull(max(created_at), '2010-01-01'),'yyyy-mm-dd hh:mm:ss') from transformation.dbt_zendesk.{MAIN_TABLE_NAME};"
-    max_date, _ = con.cursor().execute(qry).fetchone()
+    max_date = con.cursor().execute(qry).fetchone()[0]
     con.close()
 
+    logging.info(f'Using max audit date as: {max_date}')
     return datetime.strptime(max_date, '%Y-%m-%d %H:%M:%S.%f')
 
 
@@ -82,8 +83,9 @@ def generate_audits():
     stop_date = get_last_audit_date()
     audit_date = datetime.now()
 
+    loops = int(Variable.get("zendesk_test_loops", "3"))
     cnt = 0
-    while ENDPINT_URL and audit_date >= stop_date:
+    while ENDPINT_URL and cnt < loops: # and audit_date >= stop_date:
         cnt +=1
         logging.info(f'Looking at page: {cnt} from the Zendek API')
          
