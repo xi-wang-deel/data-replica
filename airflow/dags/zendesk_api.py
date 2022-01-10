@@ -74,7 +74,7 @@ def get_last_audit_date():
     con.close()
 
     logging.info(f'Using max audit date as: {max_date}')
-    return datetime.strptime(max_date, '%Y-%m-%d %H:%M:%S.%f')
+    return datetime.strptime(max_date, '%Y-%m-%d %H:%M:%S')
 
 
 def generate_audits():
