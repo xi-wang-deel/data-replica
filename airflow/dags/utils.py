@@ -22,7 +22,7 @@ snowflake_config = BaseHook.get_connection("snowflake_conn")
 extra = json.loads(snowflake_config.get_extra())
 
 
-def make_request(url: str, headers: dict=None) -> requests.models.Response:
+def make_request(url: str, headers: dict=None, **kwargs) -> requests.models.Response:
     """Helper function for HTTP requests"""
     session = requests.Session()
     retry = Retry(
@@ -37,11 +37,12 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
     session.mount('http://', adapter)
     session.mount('https://', adapter)
 
+    session.auth = kwargs.get('auth')
+
     try:
-        response = session.get(url, timeout=5)
+        response = session.get(url, timeout=60)
     except Exception as e:
-        log.error('Requests failed.. ', e.__class__.__name__)
-        raise
+        raise AirflowException(f'Requests failed.. {e}')
 
     return response
 
@@ -93,7 +94,7 @@ def snowflake_connection(user: str=None) -> snowflake.connector.connection.Snowf
     return snowflake.connector.connect(**config)
 
 
-def read_s3(folder_name: str, file_name: str):
+def read_s3(folder_name: str, file_name: str) -> str:
     """
     Get a file from s3
     """
@@ -105,6 +106,22 @@ def read_s3(folder_name: str, file_name: str):
         key=key_folder + '/' + file_name, 
         bucket_name=bucket_name
     ) 
+
+def s3_stage(file_path: str, file_name: str) -> str:
+    """
+    Write file into the s3 stging folder
+    """
+    log.info(f'Staging file {file_name} in S3')
+
+    s3 = S3Hook(aws_conn_id='s3_conn')
+    s3.load_file(
+        filename=file_path + file_name, 
+        key='staging/' + file_name, 
+        bucket_name=Variable.get('s3_bucket'), 
+        replace=True
+    )
+    return 'staging/' + file_name
+
 
 # Looker SDK
 os.environ['LOOKERSDK_BASE_URL'] = aws_secret('LOOKER_BASE_URL')

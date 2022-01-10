@@ -9,7 +9,10 @@ from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from slack_utils import slack_alert
-from utils import make_request
+from utils import (
+    make_request,
+    s3_stage
+)
 
 access_key = Variable.get('fixer_key')
 file_path = '/tmp/'
@@ -48,21 +51,10 @@ def write_csv(fx) -> int:
                 val
             ))
 
-    s3_write(file_path, file_name)
+    s3_stage(file_path, file_name)
 
     return len(fx['rates'])
 
-
-def s3_write(file_path, file_name):
-    bucket_name = Variable.get('s3_bucket')
-    s3 = S3Hook(aws_conn_id='s3_conn')
-    s3.load_file(
-            filename=file_path + file_name, 
-            key='staging/' + file_name, 
-            bucket_name=bucket_name, 
-            replace=True
-        )
-    return
 
 copy_sql = f"""
     use schema api;
