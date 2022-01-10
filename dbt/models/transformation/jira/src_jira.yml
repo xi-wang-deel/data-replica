@@ -4,6 +4,7 @@ sources:
   - name: jira
     database: raw
     tables:
+      - name: comment
       - name: issue
       - name: issue_type
       - name: priority

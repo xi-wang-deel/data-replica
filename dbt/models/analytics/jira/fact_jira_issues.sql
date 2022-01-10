@@ -53,6 +53,7 @@ select
     days_open,
     contractor_email,
     ops_service_help_desk_subgroup,
-    sla_starting_timer
+    sla_starting_timer,
+    first_response_time
 from {{ ref('jira_issues') }}
 

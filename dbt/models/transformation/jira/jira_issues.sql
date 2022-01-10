@@ -373,6 +373,30 @@ contractor_email2 as (
         and trim(ifh.value) not like '% %'
 ),
 
+sla_starting_timer as (
+    select
+        ji.id as issue_id,
+        coalesce(rs.last_reopening, ji.created) as sla_starting_timer
+    from
+        {{ source('jira','issue') }} as ji
+        left join reopened_status as rs
+            on ji.id = rs.issue_id
+),
+
+first_response_time as (
+    select
+        ji.issue_id,
+        ji.sla_starting_timer,
+        min(co.created) as first_response_time
+    from
+        sla_starting_timer as ji
+        left join {{ source('jira','comment') }} as co
+            on co.issue_id = ji.issue_id
+        where
+            ji.sla_starting_timer < co.created
+        group by 1,2
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -493,7 +517,8 @@ combine as (
             when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Customer Success %'
                 then 'Customer Success Service Desk'
         end as ops_service_help_desk_subgroup,
-        coalesce(rs.last_reopening, ilsp.created_at) as sla_starting_timer
+        frt.sla_starting_timer,
+        frt.first_response_time
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -536,6 +561,8 @@ combine as (
             on ce1.issue_id = ilsp.issue_id
         left join contractor_email2 ce2
             on ce2.issue_id = ilsp.issue_id
+        left join first_response_time as frt
+            on frt.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -587,6 +614,7 @@ select
     days_open,
     contractor_email,
     ops_service_help_desk_subgroup,
-    sla_starting_timer
+    sla_starting_timer,
+    first_response_time
 
 from combine
