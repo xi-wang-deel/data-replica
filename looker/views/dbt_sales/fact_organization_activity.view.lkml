@@ -331,6 +331,103 @@ view: fact_organization_activity {
     }
   }
 
+  ### MTD part for contracts
+  dimension: h_total_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."TOTAL_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_total_eor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."TOTAL_EOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_deel_eor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."DEEL_EOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_partner_eor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."PARTNER_EOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_affiliate_eor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."AFFILIATE_EOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_free_eor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."FREE_EOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_contractor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."CONTRACTOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_shield_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."SHIELD_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_new_total_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_TOTAL_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_new_total_eor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_TOTAL_EOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_new_deel_eor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_DEEL_EOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_new_partner_eor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_PARTNER_EOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_new_affiliate_eor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_AFFILIATE_EOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_new_free_eor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_FREE_EOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_new_contractor_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_CONTRACTOR_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
+  dimension: h_new_shield_contracts_active_mtd {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."NEW_SHIELD_CONTRACTS_ACTIVE_MTD" ;;
+  }
+
   ########INVOICES
 
   dimension: count_total_invoices_paid_at {
@@ -682,6 +779,119 @@ view: fact_organization_activity {
     type: sum
     group_label: "Contracts"
     sql: ${h_new_shield_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: total_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_total_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: total_eor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_total_eor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: deel_eor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_deel_eor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: partner_eor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_partner_eor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: affiliate_eor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_affiliate_eor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: free_eor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_free_eor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: contractor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_contractor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: shield_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_shield_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_total_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_total_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_total_eor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_total_eor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_deel_eor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_deel_eor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_partner_eor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_partner_eor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_affiliate_eor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_affiliate_eor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_free_eor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_free_eor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+
+  measure: new_contractor_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_contractor_contracts_active_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_shield_contracts_active_mtd {
+    type: sum
+    group_label: "Contracts"
+    sql: ${h_new_shield_contracts_active_mtd} ;;
     drill_fields: []
   }
 
