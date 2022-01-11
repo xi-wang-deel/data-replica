@@ -135,16 +135,19 @@ class S3_Interface(S3Hook):
         """
         return self.write(file_path, 'staging', replace)
 
-    def archive(self, file_path, s3_folder, replace=True):
+    def archive(self, file_path, s3_folder, file_type='csv', replace=True):
         """
         Write file into the s3 archive folder
         """
         file_name = os.path.basename(file_path)
         folder_date = datetime.datetime.utcnow().strftime('%Y%m%d')
         file_date = datetime.datetime.utcnow().strftime('%Y-%m-%d_%H-%M-%S')
-        archive_file_name =  os.path.join(os.path.dirname(file_path), file_name.replace('.csv', f'_{file_date}.csv'))
+        archive_file_name =  os.path.join(
+            os.path.dirname(file_path), 
+            file_name.replace(f'.{file_type}', f'_{file_date}.{file_type}')
+        )
 
-        return self.write(file_path, f'archive/{s3_folder}/{folder_date}', replace, archive_file_name)
+        return self.write(file_path, f'archives/{s3_folder}/{folder_date}', replace, archive_file_name)
 
 
 # Delete these two functions below and replace by class above
@@ -175,7 +178,6 @@ def s3_stage(file_path: str, file_name: str) -> str:
         replace=True
     )
     return 'staging/' + file_name
-
 
 # Looker SDK
 os.environ['LOOKERSDK_BASE_URL'] = aws_secret('LOOKER_BASE_URL')

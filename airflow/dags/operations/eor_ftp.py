@@ -10,8 +10,10 @@ from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.sensors.external_task import ExternalTaskSensor
 
 from slack_utils import slack_alert
-from utils import aws_secret
-
+from utils import (
+    S3_Interface,
+    aws_secret
+)
 
 providers = {
     'Unisure': {
@@ -26,6 +28,8 @@ providers = {
 
 def load_provider_ftp(**kwargs) -> str:
     """Wrapper function to store Looker csv and (S)FTP for provider."""
+    s3 = S3_Interface()
+
     provider = kwargs['provider']
     if provider not in providers:
         return f'Provider "{provider}" is not covered'
@@ -35,6 +39,7 @@ def load_provider_ftp(**kwargs) -> str:
     looker_id = providers[provider]['looker_id']
 
     create_looker_csv(looker_id, target_file)
+    # s3.archive(target_file, 'ftp_files') # TODO: replace this line for the one below and delete the load_to_s3 function
     load_to_s3(target_file, filename)
 
     # Need to add these to doppler

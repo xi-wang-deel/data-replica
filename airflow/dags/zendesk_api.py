@@ -16,16 +16,17 @@ from utils import (
     snowflake_connection
 )
 
-
 MAIN_TABLE_NAME = 'zd_ticket_audit'
 STAGING_DIR = '/tmp/zendesk_task_audits/'
 ENDPINT_URL = 'https://letsdeel.zendesk.com/api/v2/ticket_audits'
 ZENDES_USER = aws_secret('DATA_EMAIL')
 ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
+TABLE_COLUMNS = dict()
+
+con = snowflake_connection()
 
 
 def main():
-
     s3 = S3_Interface()
 
     # Clean staging folder
@@ -40,6 +41,7 @@ def main():
     copy_sql = 'use schema api;'
     for file_path in csv_files:
         s3.stage(file_path)
+        s3.archive(file_path, 'zendesk')
 
         file_name = os.path.basename(file_path)
         table_name = file_name.replace('.csv', '')
@@ -51,26 +53,27 @@ def main():
             copy into raw.api.{table_name}({headers})
             from @s3_stage/{file_name}
             file_format = (format_name = csv_format skip_header = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"');
-        """
-             
-        s3.archive(file_path, 'zendesk')
+        """  
 
     Variable.set("zendesk_ticket_copy", copy_sql)
+    con.close()
+
     return
 
 
 def get_csv_headers(file_path):
     with open(file_path, 'r') as f:
         headers = f.readline()
-    return headers
+
+    return '"' + headers.upper().replace(',', '","') + '"'
 
 
 def get_last_audit_date():
     # Query Snowflake to get the max audit date to use as a stopping point
-    con = snowflake_connection()
-    qry = f"select to_varchar(ifnull(max(created_at), '2010-01-01'),'yyyy-mm-dd hh:mm:ss') from transformation.dbt_zendesk.{MAIN_TABLE_NAME};"
+    target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
+    qry = f"""select to_varchar(ifnull(max(created_at), '2010-01-01'),'yyyy-mm-dd hh:mm:ss') 
+               from {target_db}.dbt_zendesk.{MAIN_TABLE_NAME};"""
     max_date = con.cursor().execute(qry).fetchone()[0]
-    con.close()
 
     logging.info(f'Using max audit date as: {max_date}')
     return datetime.strptime(max_date, '%Y-%m-%d %H:%M:%S')
@@ -82,14 +85,12 @@ def generate_audits():
     stop_date = get_last_audit_date()
     audit_date = datetime.now()
 
-    loops = int(Variable.get("zendesk_test_loops", "3"))
     cnt = 0
-    while ENDPINT_URL and cnt < loops: # and audit_date >= stop_date:
+    while ENDPINT_URL and audit_date >= stop_date:
         cnt +=1
         logging.info(f'Looking at page: {cnt} from the Zendek API')
          
         audits = make_request(ENDPINT_URL, auth=(ZENDES_USER, ZENDES_PSWD)).json()
-
         ENDPINT_URL = audits.get('before_url')
         after_url = audits.get('after_url')      
 
@@ -153,23 +154,44 @@ def record_holder():
 
 
 def write_csv(filename: str, data: dict) -> os.path:
+    global TABLE_COLUMNS
 
     file_name = f'{MAIN_TABLE_NAME}_{filename}.csv'.replace('_.', '.')
     file_path = os.path.join(STAGING_DIR, file_name)
 
+    if file_name not in TABLE_COLUMNS:
+        TABLE_COLUMNS[file_name] = get_table_headers(file_name[:4])
+
     if not os.path.exists(STAGING_DIR):
         os.mkdir(STAGING_DIR) 
+    
+    if os.path.exists(file_path):
+        file_content = csv.DictReader(open(file_path))
+    else:
+        file_content = []
 
-    if os.path.exists(file_path): method = 'a+'
-    else: method = 'w'
-
-    with open(file_path, method) as f:
-        writer = csv.DictWriter(f, fieldnames=data['headers'], quotechar='"', quoting=csv.QUOTE_MINIMAL)
-        if method == 'w': writer.writeheader()
+    # fieldnames=data['headers'] was originally used, but to ensure a historical load we are using TABLE_COLUMNS instead
+    with open(file_path, 'w') as f:
+        writer = csv.DictWriter(f, fieldnames=TABLE_COLUMNS[file_name], quotechar='"', quoting=csv.QUOTE_MINIMAL)
+        writer.writeheader()
+        writer.writerows(file_content)
         writer.writerows(data['rows'])
 
     return file_path
-    
+
+
+def get_table_headers(table_name: str) -> list:
+    qry = f"""
+        select column_name
+        from raw.information_schema.columns
+        where
+            table_name = upper('{table_name}')
+            and table_schema = upper('api')
+    """  
+    columns = con.cursor().execute(qry).fetchall()
+
+    return [c[0] for c in columns]
+
 
 default_args = {
     'owner':'Leo',
