@@ -11,7 +11,12 @@ with base as (
         p.email,
         p.name,
         split_part(p.name, ' ', 1) as first_name,
-        p.profile_type,
+        case
+            when p.profile_type = 'client'
+                then 'client'
+            when p.profile_type = 'contractor'
+                then 'contractor/employee'
+        end as profile_type,
         p.timezone,
         tp.all_roles,
         coun.name as country,
@@ -111,6 +116,7 @@ with base as (
         left join {{ ref('dim_country') }} coun
             on p.country = coun.alpha_2
     where p.company_data is not null
+    and not (p.email ilike '%qq.com%' and ever_paid_invoice = false)
 ),
 
 leads as (
@@ -122,7 +128,7 @@ leads as (
         'prospect' as profile_type,
         null as timezone,
         null as all_roles,
-        fil.lead_country_code as country,
+        coun.name as country,
         coun.deel_region,
         false as unsubscribed,
         null as current_kyc,
@@ -140,6 +146,7 @@ leads as (
         left join {{ active_snapshot('profile_snapshot') }} as ps
             on fil.lead_email = ps.email
     where ps.email is null
+        and fil.lead_email not ilike '%qq.com%'
 )
 
 select *
