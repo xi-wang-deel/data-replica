@@ -5,11 +5,9 @@
     target_schema = 'deel_public',
     unique_key = 'eor_id',
     strategy = 'check',
-    check_cols = ['_fivetran_synced'],
+    check_cols = ['_fivetran_synced', 'first_payroll_lock', 'first_payroll_end', 'payroll_cycle_type', 'is_invoice_breakdown_enabled', 'pay_day_type', 'pay_day'],
   )
 }}
-
---'first_payroll_lock', 'first_payroll_end', 'payroll_cycle_type', 'is_invoice_breakdown_enabled', 'pay_day_type', 'pay_day'],
 
 select 
     id as eor_id,
