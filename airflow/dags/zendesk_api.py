@@ -85,6 +85,8 @@ def generate_audits():
     stop_date = get_last_audit_date()
     audit_date = datetime.now()
 
+    print('Data types:', type(audit_date), type(stop_date))
+
     cnt = 0
     while ENDPINT_URL and audit_date >= stop_date:
         cnt +=1
