@@ -1,6 +1,7 @@
 import os
 import json
 import requests
+import datetime
 import logging
 import snowflake.connector
 from cryptography.hazmat.primitives import serialization
@@ -100,7 +101,7 @@ class S3_Interface(S3Hook):
     def __init__(self):
         super().__init__(aws_conn_id='s3_conn')
 
-    def read(self, folder_name, file_name):
+    def read(self, folder_name, file_name) -> str:
         """
         Get a file from s3
         """
@@ -111,34 +112,39 @@ class S3_Interface(S3Hook):
             bucket_name=self.bucket_name
         )
 
-    def stage(self, local_path, file_name, replace=True):
+    def write(self, file_path, key_folder, replace=True, s3_file_name=None) -> None:
+        """
+        Write file into a s3 folder
+        """
+        if not s3_file_name:
+            s3_file_name = os.path.basename(file_path)
+
+        log.info(f'Writing file "{s3_file_name}" to S3/{key_folder}')
+
+        self.load_file(
+            filename=file_path, 
+            key=key_folder + '/' + s3_file_name, 
+            bucket_name=self.bucket_name, 
+            replace=replace
+        )
+        return
+
+    def stage(self, file_path, replace=True):
         """
         Write file into the s3 stging folder
         """
-        log.info(f'Staging file {file_name} in S3')
+        return self.write(file_path, 'staging', replace)
 
-        self.load_file(
-            filename=local_path + file_name, 
-            key='staging/' + file_name, 
-            bucket_name=self.bucket_name, 
-            replace=replace
-        )
-        return
-
-    def archive(self, local_path, file_name, s3_folder, replace=True):
+    def archive(self, file_path, s3_folder, replace=True):
         """
         Write file into the s3 archive folder
         """
-        s3_folder = Variable.get(s3_folder, s3_folder)
-        log.info(f'Archiving file {file_name} in S3')
+        file_name = os.path.basename(file_path)
+        folder_date = datetime.datetime.utcnow().strftime('%Y%m%d')
+        file_date = datetime.datetime.utcnow().strftime('%Y-%m-%d_%H-%M-%S')
+        archive_file_name =  os.path.join(os.path.dirname(file_path), file_name.replace('.csv', f'_{file_date}.csv'))
 
-        self.load_file(
-            filename=local_path + file_name, 
-            key=f'archive/{s3_folder}/{file_name}', 
-            bucket_name=self.bucket_name, 
-            replace=replace
-        )
-        return
+        return self.write(file_path, f'archive/{s3_folder}/{folder_date}', replace, archive_file_name)
 
 
 # Delete these two functions below and replace by class above

@@ -35,28 +35,27 @@ def main():
 
     for audit_tables in generate_audits():
         csv_files = set(write_csv(name, data) for name, data in audit_tables.items())
-    
-    [s3.stage(STAGING_DIR, os.path.basename(file)) for file in csv_files]
 
     # Load into Snowflake
     copy_sql = 'use schema api;'
     for file_path in csv_files:
+        s3.stage(file_path)
+
         file_name = os.path.basename(file_path)
         table_name = file_name.replace('.csv', '')
         headers = get_csv_headers(file_path)
 
         copy_sql += f"""
-            truncate table raw.api.zd_{table_name};
+            truncate table raw.api.{table_name};
 
-            copy into raw.api.zd_{table_name}({headers})
+            copy into raw.api.{table_name}({headers})
             from @s3_stage/{file_name}
             file_format = (format_name = csv_format skip_header = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"');
         """
-
-        s3.archive(os.path.realpath(file_path), file_name, 'zendesk')
+             
+        s3.archive(file_path, 'zendesk')
 
     Variable.set("zendesk_ticket_copy", copy_sql)
-
     return
 
 
