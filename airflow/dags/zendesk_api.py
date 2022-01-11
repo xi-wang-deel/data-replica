@@ -100,7 +100,7 @@ def generate_audits():
         for audit in audits['audits']:
       
             has_history = False
-            audit_date = audit['created_at']    
+            audit_date = datetime.strptime(audit['created_at'], '%Y-%m-%dT%H:%M:%SZ')
             id_fields = {
                 'audit_id': audit['id'],
                 'ticket_id': audit['ticket_id'],
