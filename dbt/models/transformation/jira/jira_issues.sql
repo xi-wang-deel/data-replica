@@ -232,12 +232,12 @@ story_points as (
 
 reopened_status as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         max(jcl.field_updated_at) as last_reopening,
         count(*) as times_reopened
-    from {{ source('jira','issue') }} as ji
+    from issues as ji
         left join {{ ref('jira_changelogs') }} as jcl
-            on jcl.issue_id = ji.id
+            on jcl.issue_id = ji.issue_id
     where 
         jcl.field_name = 'Status' 
         and jcl.status_update ilike 'reopened'
@@ -375,12 +375,12 @@ contractor_email2 as (
 
 sla_starting_timer as (
     select
-        ji.id as issue_id,
-        coalesce(rs.last_reopening, ji.created) as sla_starting_timer
+        ji.issue_id,
+        coalesce(rs.last_reopening, ji.created_at) as sla_starting_timer
     from
-        {{ source('jira','issue') }} as ji
+        issues as ji
         left join reopened_status as rs
-            on ji.id = rs.issue_id
+            on ji.issue_id = rs.issue_id
 ),
 
 first_response_time as (
@@ -517,7 +517,7 @@ combine as (
             when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Customer Success %'
                 then 'Customer Success Service Desk'
         end as ops_service_help_desk_subgroup,
-        frt.sla_starting_timer,
+        sst.sla_starting_timer,
         frt.first_response_time
     from 
         issues as ilsp
@@ -561,6 +561,8 @@ combine as (
             on ce1.issue_id = ilsp.issue_id
         left join contractor_email2 ce2
             on ce2.issue_id = ilsp.issue_id
+        left join sla_starting_timer as sst
+            on sst.issue_id = ilsp.issue_id
         left join first_response_time as frt
             on frt.issue_id = ilsp.issue_id
         order by 1
