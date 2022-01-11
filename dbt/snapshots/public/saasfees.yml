@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: saasfees_snapshot
     description: SaasFees snapshot
 

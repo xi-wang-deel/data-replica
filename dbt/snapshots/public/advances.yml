@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
     - name: advances_snapshot
       description: Advances snapshot from the Deel app
               

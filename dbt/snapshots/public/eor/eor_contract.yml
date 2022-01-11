@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: eor_contract_snapshot
     description: "EOR contracts snapshot"
 

@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: accounting_bills_snapshot
     description: "Clean accounting.bills table on transformation DB"
 

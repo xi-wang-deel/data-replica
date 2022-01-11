@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: deel-premium
+    - name: deel_premium
       description: All information regarding deel_premium
       columns:
         - name: contract_id

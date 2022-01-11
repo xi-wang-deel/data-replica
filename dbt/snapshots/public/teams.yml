@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: teams_snapshot
     description: Teams snapshot
               

@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: employee_bank_info_snapshot
     description: ""
 

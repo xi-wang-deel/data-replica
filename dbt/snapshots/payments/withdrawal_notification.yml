@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: withdrawal_notification_snapshot
     description: ""
 

@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: eor_sow_snapshot
     description: EOR Statement Of Work Snapshot
 

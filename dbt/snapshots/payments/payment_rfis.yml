@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: payment_rfis_snapshot
     description: Snapshot of Payment RFIs from google sheet
 

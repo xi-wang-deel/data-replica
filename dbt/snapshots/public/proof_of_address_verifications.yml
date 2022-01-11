@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: proof_of_address_verifications_snapshot
     description:  ProofOfAddressVerifications snapshot
               

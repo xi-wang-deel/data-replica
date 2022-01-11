@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: eor_tax_snapshot
     description: EOR taxdata snapshot
 

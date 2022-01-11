@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: contract_files_snapshot
     description: ""
     tests:

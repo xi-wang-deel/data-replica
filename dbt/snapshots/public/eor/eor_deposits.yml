@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: eor_deposits_snapshot
     description: EOR deposits snapshot
 

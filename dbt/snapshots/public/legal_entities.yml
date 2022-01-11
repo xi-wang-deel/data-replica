@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: legal_entities_snapshot
     description: ""
 

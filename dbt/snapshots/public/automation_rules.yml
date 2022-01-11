@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
     - name: automation_rules_snapshot
       description: AutomationRules snapshot from the Deel app
               

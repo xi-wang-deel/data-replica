@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: edd1_screenings_snapshot
     description:  edd1screenings snapshot
 

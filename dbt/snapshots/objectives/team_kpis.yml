@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: team_kpis_snapshot
     description: Snapshot of KPIs from google sheet
 

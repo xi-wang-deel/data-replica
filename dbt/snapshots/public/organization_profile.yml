@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: organization_profile_snapshot
     description: ""
 

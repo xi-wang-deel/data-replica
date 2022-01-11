@@ -1,0 +1,13 @@
+version: 2
+
+snapshots:
+  - name: eor_time_offs_snapshot
+    description: EOR timeoffs snapshot
+
+            
+    columns:
+      - name: eor_time_off_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

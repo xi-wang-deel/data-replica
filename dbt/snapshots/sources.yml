@@ -32,6 +32,7 @@ sources:
       - name: invoice
       - name: invoicepaymentcycles
       - name: legalentities
+      - name: off_cycles
       - name: organizations
       - name: organizationprofiles
       - name: payment_cycle
@@ -47,6 +48,7 @@ sources:
       - name: seniority
       - name: teams
       - name: teamprofiles
+      - name: timeoffs
       - name: transaction
       - name: users
       - name: withdrawal

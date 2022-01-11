@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: accounting_vendors_snapshot
     description: "Clean accounting.vendors table on transformation DB"
 

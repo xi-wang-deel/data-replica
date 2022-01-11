@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: hr_integrations_snapshot
     description: "Clean hr.integrations table on transformation DB"
 

@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: accounting_integrations_snapshot
     description: "Clean accounting.integrations table on transformation DB"
 

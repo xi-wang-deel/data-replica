@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: repayments_snapshot
     description: Repayments snapshot
 

@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
     - name: invoices_payment_cycles_snapshot
       description: Invoices Payment Cycle snapshot
       tests:

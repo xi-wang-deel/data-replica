@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
     - name: transactions_snapshot
       description: Transactions snapshot
 

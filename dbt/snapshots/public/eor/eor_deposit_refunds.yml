@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
     - name: eor_deposit_refunds_snapshot
       description: EOR deposit refunds snapshot
 

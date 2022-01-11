@@ -1,6 +1,6 @@
 version: 2
 
-models:
+snapshots:
   - name: eor_deposit_accruals_snapshot
     description: EOR deposit accrial snapshot
 
