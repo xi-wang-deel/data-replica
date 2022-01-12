@@ -36,6 +36,24 @@ view: fact_jira_issues {
     description: "Considers latest Creation/Reopening Date to start timing SLA Calculation"
   }
 
+
+  dimension_group: first_response_time{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    #convert_tz: no
+    #datatype: date
+    sql: ${TABLE}."FIRST_RESPONSE_TIME" ;;
+    description: "First Response in Ticket used for FRT SLA Calculation"
+  }
+
   dimension_group: first_assigned {
     type: time
     timeframes: [
@@ -333,10 +351,20 @@ view: fact_jira_issues {
 
   dimension_group: time_since_sla_started {
     type: duration
+    hidden:yes
     intervals: [minute,hour,day]
     sql_start: ${sla_start_timer_day_raw} ;;
     sql_end: CURRENT_TIMESTAMP::TIMESTAMP;;
     description: "Time since ticket SLA timer started"
+  }
+
+  dimension_group: first_response_time_calculation {
+    type: duration
+    hidden: yes
+    intervals: [minute,hour,day]
+    sql_start: ${sla_start_timer_day_raw} ;;
+    sql_end: coalesce(${first_response_time_raw},CURRENT_TIMESTAMP::TIMESTAMP);;
+    description: "Time since ticket SLA timer started until FRT"
   }
 
   dimension_group: time_since_assigned {
@@ -375,21 +403,46 @@ view: fact_jira_issues {
 
   dimension: sla_calculation {
     type: string
+    label: "SLA Time to Resolution"
     sql: case
-          when ((${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.issue_category} = 'Mass Update' and ${fact_jira_issues.days_time_since_created} > 4) OR
-            (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 4) OR
-            (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 12) OR
-            (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 60) OR
-            (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.days_time_since_created} > 7) OR
-            (${fact_jira_issues.issue_project_key} = 'OSHD' AND ${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.hours_time_since_sla_started} > 4) OR
-            (${fact_jira_issues.issue_project_key} = 'OSHD' AND ${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.hours_time_since_sla_started} > 12) OR
-            (${fact_jira_issues.issue_project_key} = 'OSHD' AND ${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.days_time_since_sla_started} > 2) OR
-            (${fact_jira_issues.issue_project_key} = 'OSHD' AND ${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.days_time_since_sla_started} > 4)
-            )
-            then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.issue_category} = 'Mass Update' and ${fact_jira_issues.days_time_since_created} > 4)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 4)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 12)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 60)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.days_time_since_created} > 7)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.hours_time_since_sla_started} > 4)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.hours_time_since_sla_started} > 12)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.days_time_since_sla_started} > 2)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.days_time_since_sla_started} > 4)
+                then 'Outside SLA'
           else 'Inside SLA'
           end;;
-    description: "Calculate if ticket if inside/outside SLA"
+    description: "Calculate if ticket resolution is inside/outside SLA"
+  }
+
+  dimension: sla_frt {
+    type: string
+    label: "SLA First Response Time"
+    sql: case
+          when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.hours_first_response_time_calculation} > 1)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.hours_first_response_time_calculation} > 4)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.hours_first_response_time_calculation} > 12)
+                then 'Outside SLA'
+          when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.days_first_response_time_calculation} > 1)
+                then 'Outside SLA'
+          else 'Inside SLA'
+          end;;
+    description: "Calculate if ticket FRT is inside/outside SLA"
   }
 
   dimension: created_month_half {
