@@ -13,12 +13,11 @@ with contracts_with_last_info as (
 ),
 
 update_of_contractor_signed_date as (
-    select
+    select distinct
         contract_id,
-        first_value(updated_at) over(partition by contract_id order by updated_at ASC) as contractor_signed_at_updated_date
+        first_value(updated_at) over(partition by contract_id order by updated_at asc) as contractor_signed_at_updated_date
     from {{ ref('contract_snapshot') }}
-    where contractor_signed_at IS NOT NULL
-    limit 1
+    where contractor_signed_at is not null
 ),
 
 salary_missing_country as (
