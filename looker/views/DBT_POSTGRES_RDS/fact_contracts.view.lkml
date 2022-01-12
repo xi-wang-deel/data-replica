@@ -382,6 +382,23 @@ view: fact_contracts {
     sql: ${TABLE}."SALARY_HISTOGRAM_BUCKET" ;;
   }
 
+  dimension_group: contractor_signed_at_updated_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week
+    ]
+    sql: CAST(${TABLE}."CONTRACTOR_SIGNED_AT_UPDATED_DATE" AS TIMESTAMP_NTZ) ;;
+    description: "Date of the first contract update related to the fact that contract was signed by contractor."
+  }
+
   ################
   # SETS
   ################
