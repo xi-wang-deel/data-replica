@@ -31,7 +31,7 @@ select distinct
     parse_json(replace(original_message, 'None', 'null')) as original_message,
     is_history_context,
     mime_type,
-    tags,
+    to_array(tags) as tags,
     size,
     options,
     support_upload_token,
