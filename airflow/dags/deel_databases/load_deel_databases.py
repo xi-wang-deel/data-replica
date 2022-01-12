@@ -14,14 +14,14 @@ from slack_utils import(
 
 default_args = {
     'owner':'Piotr',
-    'depends_on_past': True,
+    'depends_on_past': False,
     'wait_for_downstream': False,
     'max_active_runs': 1,
     'start_date': datetime.datetime(2021, 8, 11),
     'on_failure_callback': slack_alert,
-    'retries': 1,
-    'retry_delay': datetime.timedelta(minutes=5),
-    'sla': datetime.timedelta(minutes=50),
+    'retries': 2,
+    'retry_delay': datetime.timedelta(minutes=1),
+    'sla': datetime.timedelta(minutes=30),
 }
 
 dag = DAG(
