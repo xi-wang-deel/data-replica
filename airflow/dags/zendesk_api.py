@@ -4,6 +4,7 @@ import logging
 from datetime import datetime
 from airflow import DAG
 from airflow.models import Variable
+from airflow import AirflowException
 from airflow.operators.python_operator import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
@@ -18,10 +19,10 @@ from utils import (
 
 MAIN_TABLE_NAME = 'zd_ticket_audit'
 STAGING_DIR = '/tmp/zendesk_task_audits/'
-ENDPINT_URL = 'https://letsdeel.zendesk.com/api/v2/ticket_audits'
+ENDPOINT_URL = 'https://letsdeel.zendesk.com/api/v2/ticket_audits'
 ZENDES_USER = aws_secret('DATA_EMAIL')
 ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
-TABLE_COLUMNS = dict()
+# TABLE_COLUMNS = dict()
 
 con = snowflake_connection()
 
@@ -34,15 +35,15 @@ def main():
         [os.remove(os.path.join(STAGING_DIR, filename))
             for filename in os.listdir(STAGING_DIR)]
 
-    for audit_tables in generate_audits():
-        csv_files = set(write_csv(name, data) for name, data in audit_tables.items())
+    audit_tables = get_audits()
+    csv_files = set(write_csv(name, data) for name, data in audit_tables.items())
 
-    # Load into Snowflake
+    # Save and load into Snowflake
     copy_sql = 'use schema api;'
     for file_path in csv_files:
-        s3.stage(file_path)
         s3.archive(file_path, 'zendesk')
-
+        s3.stage(file_path)
+        
         file_name = os.path.basename(file_path)
         table_name = file_name.replace('.csv', '')
         headers = get_csv_headers(file_path)
@@ -79,24 +80,22 @@ def get_last_audit_date():
     return datetime.strptime(max_date, '%Y-%m-%d %H:%M:%S')
 
 
-def generate_audits():
-    global ENDPINT_URL
+def get_audits():
+    global ENDPOINT_URL
 
     stop_date = get_last_audit_date()
     audit_date = datetime.now()
+    
+    holder = record_holder() 
+    cnt = 1
+    while ENDPOINT_URL and audit_date >= stop_date:   
 
-    print('Data types:', type(audit_date), type(stop_date))
+        audits = make_request(ENDPOINT_URL, auth=(ZENDES_USER, ZENDES_PSWD)).json()
+        ENDPOINT_URL = audits.get('before_url')
+        after_url = audits.get('after_url')    
 
-    cnt = 0
-    while ENDPINT_URL and audit_date >= stop_date:
-        cnt +=1
-        logging.info(f'Looking at page: {cnt} from the Zendek API')
-         
-        audits = make_request(ENDPINT_URL, auth=(ZENDES_USER, ZENDES_PSWD)).json()
-        ENDPINT_URL = audits.get('before_url')
-        after_url = audits.get('after_url')      
+        logging.info(f'Looking at page: {cnt} from the Zendek API. {ENDPOINT_URL}')  
 
-        holder = record_holder() 
         for audit in audits['audits']:
       
             has_history = False
@@ -109,9 +108,11 @@ def generate_audits():
             for event in audit['events']:
 
                 event_values = event.get('value')
-                if not event_values or 'history' not in event_values:
+                if not event_values or type(event_values) != dict or not event_values.get('history'):
                     continue
-                    
+                
+                if not has_history: has_history = True
+
                 extra = {
                     **id_fields,
                     'event_id': event['id'],
@@ -120,14 +121,7 @@ def generate_audits():
                     'chat_id': event_values.get('chat_id'),
                     'tags': str(event_values.get('tags')),
                 }
-
-
-                events_history = [{**extra, **e} for e in event_values['history']]
-                for event in events_history:
-                    holder('event_history', event)
-
-                    if not has_history: has_history = True
-
+                [holder('event_history', {**extra, **e}) for e in event_values['history']]
 
             # Create other files if the audit has "history"
             if not has_history:
@@ -141,7 +135,8 @@ def generate_audits():
             audit_vals = [audit['id'], audit['ticket_id'], audit['created_at'], audit['author_id'], audit['via']['channel']]
             audit_tables = holder('', dict(zip(audit_keys, audit_vals)))
 
-    yield audit_tables
+        cnt +=1
+    return audit_tables
 
 
 def record_holder():
@@ -156,43 +151,46 @@ def record_holder():
 
 
 def write_csv(filename: str, data: dict) -> os.path:
-    global TABLE_COLUMNS
+    # global TABLE_COLUMNS
 
     file_name = f'{MAIN_TABLE_NAME}_{filename}.csv'.replace('_.', '.')
     file_path = os.path.join(STAGING_DIR, file_name)
 
-    if file_name not in TABLE_COLUMNS:
-        TABLE_COLUMNS[file_name] = get_table_headers(file_name[:4])
+    # if file_name not in TABLE_COLUMNS:
+    #     TABLE_COLUMNS[file_name] = get_table_headers(file_name[:4])
 
     if not os.path.exists(STAGING_DIR):
         os.mkdir(STAGING_DIR) 
     
-    if os.path.exists(file_path):
-        file_content = csv.DictReader(open(file_path))
-    else:
-        file_content = []
+    # if os.path.exists(file_path):
+    #     file_content = csv.DictReader(open(file_path))
+    # else:
+    #     file_content = []
 
-    # fieldnames=data['headers'] was originally used, but to ensure a historical load we are using TABLE_COLUMNS instead
     with open(file_path, 'w') as f:
-        writer = csv.DictWriter(f, fieldnames=TABLE_COLUMNS[file_name], quotechar='"', quoting=csv.QUOTE_MINIMAL)
+        writer = csv.DictWriter(f, fieldnames=data['headers'], quotechar='"', quoting=csv.QUOTE_MINIMAL)
         writer.writeheader()
-        writer.writerows(file_content)
-        writer.writerows(data['rows'])
+        # writer.writerows(file_content)
+        try:
+            writer.writerows(data['rows'])
+        except Exception as e:
+            api_headers = data['headers']
+            raise AirflowException(f'Faild writing file "{file_name}".\nIncoming API header: {api_headers}\nError: {e}')
 
     return file_path
 
 
-def get_table_headers(table_name: str) -> list:
-    qry = f"""
-        select column_name
-        from raw.information_schema.columns
-        where
-            table_name = upper('{table_name}')
-            and table_schema = upper('api')
-    """  
-    columns = con.cursor().execute(qry).fetchall()
+# def get_table_headers(table_name: str) -> list:
+#     qry = f"""
+#         select lower(column_name)
+#         from raw.information_schema.columns
+#         where
+#             table_name = upper('{table_name}')
+#             and table_schema = upper('api')
+#     """  
+#     columns = con.cursor().execute(qry).fetchall()
 
-    return [c[0] for c in columns]
+#     return [c[0] for c in columns]
 
 
 default_args = {
