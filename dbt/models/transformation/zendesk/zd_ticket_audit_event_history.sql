@@ -1,15 +1,14 @@
-{{config(
+{{ config(
     materialized = "incremental",
     schema = "zendesk",
     tags = ["zendesk_api"],
     unique_key = "audit_history_key",
-)}}
+) }}
 
-select
+select distinct
     audit_id,
     ticket_id,
     event_id,
-    
     chat_id,
     message_id,
     chat_index,

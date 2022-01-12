@@ -22,7 +22,6 @@ STAGING_DIR = '/tmp/zendesk_task_audits/'
 ENDPOINT_URL = 'https://letsdeel.zendesk.com/api/v2/ticket_audits'
 ZENDES_USER = aws_secret('DATA_EMAIL')
 ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
-# TABLE_COLUMNS = dict()
 
 con = snowflake_connection()
 
@@ -58,7 +57,6 @@ def main():
 
     Variable.set("zendesk_ticket_copy", copy_sql)
     con.close()
-
     return
 
 
@@ -66,7 +64,7 @@ def get_csv_headers(file_path):
     with open(file_path, 'r') as f:
         headers = f.readline()
 
-    return '"' + headers.upper().replace(',', '","') + '"'
+    return '"' + headers.rstrip('\n').upper().replace(',', '","') + '"'
 
 
 def get_last_audit_date():
@@ -94,7 +92,7 @@ def get_audits():
         ENDPOINT_URL = audits.get('before_url')
         after_url = audits.get('after_url')    
 
-        logging.info(f'Looking at page: {cnt} from the Zendek API. {ENDPOINT_URL}')  
+        logging.info(f'Looking at page {cnt} from the Zendek API. {ENDPOINT_URL}')  
 
         for audit in audits['audits']:
       
@@ -142,35 +140,25 @@ def get_audits():
 def record_holder():
     records = dict()
 
-    def add_record_holder(key_name:str, data: dict) -> dict:
+    def add_record(key_name:str, data: dict) -> dict:
         records.setdefault(key_name, {'headers': set(), 'rows': []})['headers'].update(data.keys())
         records[key_name]['rows'].append(data)
 
         return records
-    return add_record_holder
+    return add_record
 
 
 def write_csv(filename: str, data: dict) -> os.path:
-    # global TABLE_COLUMNS
 
     file_name = f'{MAIN_TABLE_NAME}_{filename}.csv'.replace('_.', '.')
     file_path = os.path.join(STAGING_DIR, file_name)
 
-    # if file_name not in TABLE_COLUMNS:
-    #     TABLE_COLUMNS[file_name] = get_table_headers(file_name[:4])
-
     if not os.path.exists(STAGING_DIR):
         os.mkdir(STAGING_DIR) 
-    
-    # if os.path.exists(file_path):
-    #     file_content = csv.DictReader(open(file_path))
-    # else:
-    #     file_content = []
 
     with open(file_path, 'w') as f:
         writer = csv.DictWriter(f, fieldnames=data['headers'], quotechar='"', quoting=csv.QUOTE_MINIMAL)
         writer.writeheader()
-        # writer.writerows(file_content)
         try:
             writer.writerows(data['rows'])
         except Exception as e:
@@ -178,19 +166,6 @@ def write_csv(filename: str, data: dict) -> os.path:
             raise AirflowException(f'Faild writing file "{file_name}".\nIncoming API header: {api_headers}\nError: {e}')
 
     return file_path
-
-
-# def get_table_headers(table_name: str) -> list:
-#     qry = f"""
-#         select lower(column_name)
-#         from raw.information_schema.columns
-#         where
-#             table_name = upper('{table_name}')
-#             and table_schema = upper('api')
-#     """  
-#     columns = con.cursor().execute(qry).fetchall()
-
-#     return [c[0] for c in columns]
 
 
 default_args = {

@@ -119,11 +119,12 @@ class S3_Interface(S3Hook):
         if not s3_file_name:
             s3_file_name = os.path.basename(file_path)
 
-        log.info(f'Writing file "{s3_file_name}" to S3/{key_folder}')
+        key = key_folder + '/' + s3_file_name
+        log.info(f'Writing file "{s3_file_name}" to S3/{key}')
 
         self.load_file(
             filename=file_path, 
-            key=key_folder + '/' + s3_file_name, 
+            key=key, 
             bucket_name=self.bucket_name, 
             replace=replace
         )
@@ -139,13 +140,10 @@ class S3_Interface(S3Hook):
         """
         Write file into the s3 archive folder
         """
-        file_name = os.path.basename(file_path)
         folder_date = datetime.datetime.utcnow().strftime('%Y%m%d')
         file_date = datetime.datetime.utcnow().strftime('%Y-%m-%d_%H-%M-%S')
-        archive_file_name =  os.path.join(
-            os.path.dirname(file_path), 
-            file_name.replace(f'.{file_type}', f'_{file_date}.{file_type}')
-        )
+        archive_file_name = os.path.basename(file_path) \
+                .replace(f'.{file_type}', f'_{file_date}.{file_type}')
 
         return self.write(file_path, f'archives/{s3_folder}/{folder_date}', replace, archive_file_name)
 
