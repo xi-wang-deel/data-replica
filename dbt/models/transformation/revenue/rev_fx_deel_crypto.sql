@@ -11,7 +11,7 @@ select
     tr.profile_id,
     tr.invoice_id,
     tr.team_id,
-    w.paid_at, 
+    coalesce(w.paid_at, tr.created_at) as paid_at,
     tr.currency,
     abs(tr.amount) as amount,
     coalesce(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,

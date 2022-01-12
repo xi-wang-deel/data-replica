@@ -5,7 +5,7 @@
 ) }}
 
 -- 30
-with fee_types as(
+with fee_types as (
     select distinct
         start_date,
         end_date,
@@ -14,7 +14,7 @@ with fee_types as(
     from {{ ref('lkp_transferwise_currency_fees') }}
 ),
 
-fees as(
+fees as (
     select
         tr.transaction_id,
         tr.created_at,
@@ -29,7 +29,7 @@ fees as(
         cf.bank_transfer_type,
         cf.transfer_type,
         abs(tr.amount) as amount,
-        ifNull(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate
+        ifnull(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join fee_types cf
@@ -51,7 +51,7 @@ select
     f.profile_id,
     f.team_id,
     f.invoice_id,
-    f.paid_at,
+    coalesce(f.paid_at, f.created_at) as paid_at,
     f.currency,
     f.revenue,
     cf.fee::numeric(38,8) as fee,
@@ -64,7 +64,7 @@ select
             when f.transfer_type like 'transferwise20201001%' and f.revenue is not null then f.revenue
             when f.currency = 'USD' and f.payload['currency'] = 'USD' and f.payload['type'] = 'swift_code' then (4.6 / f.fx_rate)
             when f.payment_method = 'bank_transfer' and cf.transaction_currency is not null 
-                then (cf.flat_fee::numeric(38,8) + ifNull(abs(f.amount) * cf.fee::numeric(38,8), 0)) / f.fx_rate
+                then (cf.flat_fee::numeric(38,8) + ifnull(abs(f.amount) * cf.fee::numeric(38,8), 0)) / f.fx_rate
             else 0
           end,
     2) as amount_usd,

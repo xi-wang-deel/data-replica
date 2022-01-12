@@ -29,7 +29,7 @@ with base as (
             on r.organization_id = a.organization_id
             and r.revenue_date = a.date
     where
-        (r.revenue_stream_id = 16 and r.organization_id in (3536, 18019, 24217) ) = false
+        (r.revenue_stream_id = 16 and ifnull(r.organization_id,0) in (3536, 18019, 24217) ) = false
 ),
 
 first_revenue_date_per_contract as (

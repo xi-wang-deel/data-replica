@@ -6,12 +6,12 @@
 
 -- 31
 with versions as (
-    select * from (
+    select a.* from (
     values
-        ('transferwise',         '2019-01-01', '2020-06-01'),
+        ('transferwise', '2019-01-01', '2020-06-01'),
         ('transferwise20200601', '2020-06-01', '2020-10-01'),
         ('transferwise20201001', '2020-10-01', '2021-04-28')
-    )a (version_name, start_date, end_date)
+    ) a (version_name, start_date, end_date)
 ),
 
 wise as (
@@ -30,8 +30,8 @@ wise as (
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join versions v
-            on tr.created_at >= start_date
-            and tr.created_at < end_date
+            on tr.created_at >= v.start_date
+            and tr.created_at < v.end_date
         left join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w
             on w.transaction_id = tr.transaction_id
     where 
@@ -48,7 +48,7 @@ select
     profile_id,
     invoice_id,
     team_id,
-    paid_at, 
+    coalesce(paid_at, created_at) as paid_at,
     currency,
     revenue,
     payload,
@@ -59,14 +59,14 @@ select
             when version_name like 'transferwise2020%' then
                 case
                     when currency = 'USD' and (payload['currency'] = 'GBP' or payload['currency'] = 'EUR')
-                        then ifNull(amount * 0.0065, 0) + 1.5 + floor(ifNull(amount, 0)/ 500) * 1.5
-                    else floor(ifNull(amount, 0)/ 500) * 1.5 + 1.5
+                        then ifnull(amount * 0.0065, 0) + 1.5 + floor(ifnull(amount, 0) / 500) * 1.5
+                    else floor(ifnull(amount, 0) / 500) * 1.5 + 1.5
                 end
             when version_name = 'transferwise' then
                 case 
                     when currency = 'USD' and (payload['currency'] = 'GBP' or payload['currency'] = 'EUR')
-                        then ifNull(amount * 0.0065, 0) + floor(ifNull(amount, 0)/ 500) * 1 + 1
-                    else floor(ifNull(amount, 0)/ 500) * 1 + 1
+                        then ifnull(amount * 0.0065, 0) + floor(ifnull(amount, 0) / 500) * 1 + 1
+                    else floor(ifnull(amount, 0) / 500) * 1 + 1
                 end
         end,
     2) as amount_usd
