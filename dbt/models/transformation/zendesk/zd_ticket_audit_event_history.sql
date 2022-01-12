@@ -31,13 +31,13 @@ select distinct
     parse_json(replace(original_message, 'None', 'null')) as original_message,
     is_history_context,
     mime_type,
-    to_array(tags) as tags,
+    strtok_to_array(regexp_replace(replace(tags, '''', ''), '\\[|\\]', ''), ',') as tags,
     size,
     options,
     support_upload_token,
     message_source,
     url,
     filename,
-    {{ dbt_utils.surrogate_key(['audit_id', 'ticket_id', 'timestamp']) }} as audit_history_key
+    {{ dbt_utils.surrogate_key(['audit_id', 'ticket_id', 'event_id', 'chat_index', 'timestamp', 'type', 'message']) }} as audit_history_key
 from  
     {{ source('api', 'zd_ticket_audit_event_history') }}
