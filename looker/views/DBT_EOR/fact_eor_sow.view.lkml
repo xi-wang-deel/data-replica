@@ -326,6 +326,25 @@ view: fact_eor_sow {
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+###########################
+#    CUSTOM DIMENSIONS    #
+###########################
+
+  dimension: amended_start_date {
+    type: string
+    sql: case when ${amended_items}::text ilike '%startdate%' then ${start_date} end;;
+  }
+
+  dimension: amended_salary {
+    type: number
+    sql: case when ${amended_items}::text ilike '%salary%' then ${salary} end ;;
+  }
+
+  dimension: amended_item_flag {
+    type: yesno
+    sql: ${amended_items}::text ilike '%startdate%' or ${amended_items}::text ilike '%salary%' ;;
+  }
+
 ##################
 #    MEASURES    #
 ##################

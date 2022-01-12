@@ -886,6 +886,41 @@ view: fact_eor_contracts {
     sql: ${TABLE}."IS_TERMINATION_IN_PROGRESS" ;;
   }
 
+  dimension: first_payroll_lock {
+    type: number
+    sql: ${TABLE}."FIRST_PAYROLL_LOCK" ;;
+  }
+
+  dimension: second_payroll_lock {
+    type: number
+    sql: ${TABLE}."SECOND_PAYROLL_LOCK" ;;
+  }
+
+  dimension: first_payroll_end {
+    type: number
+    sql: ${TABLE}."FIRST_PAYROLL_END" ;;
+  }
+
+  dimension: payroll_cycle_type {
+    type: string
+    sql: ${TABLE}."PAYROLL_CYCLE_TYPE" ;;
+  }
+
+  dimension: is_invoice_breakdown_enabled {
+    type: string
+    sql: ${TABLE}."IS_INVOICE_BREAKDOWN_ENABLED" ;;
+  }
+
+  dimension: pay_day_type {
+    type: string
+    sql: ${TABLE}."PAY_DAY_TYPE" ;;
+  }
+
+  dimension: pay_day {
+    type: number
+    sql: ${TABLE}."PAY_DAY" ;;
+  }
+
   dimension_group: client_signed_at {
     type: time
     timeframes: [
@@ -1004,6 +1039,35 @@ view: fact_eor_contracts {
       time,
     ]
     sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, COALESCE(${TABLE}."LATE_START_DATE", ${TABLE}."START_DATE"))) ;;
+  }
+
+  dimension_group: time_off_start_timezone {
+    type: time
+    timeframes: [
+      date,
+      time,
+      raw,
+    ]
+    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, ${eor_time_offs.start_raw})) ;;
+  }
+
+  dimension_group: time_off_end_timezone {
+    type: time
+    timeframes: [
+      date,
+      time,
+      raw,
+    ]
+    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, ${eor_time_offs.end_raw})) ;;
+  }
+
+  dimension_group: time_off_start_end_timezone {
+    type: time
+    timeframes: [
+      date,
+      time,
+    ]
+    sql: coalesce(${time_off_start_timezone_raw}, ${time_off_end_timezone_raw}) ;;
   }
 
 # Fields for insurer values

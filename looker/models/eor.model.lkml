@@ -100,6 +100,18 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.eor_contract_id} = ${eor_contract_history.eor_contract_id} ;;
     relationship: one_to_many
   }
+  join: contract_hourly_report {
+    from: fact_hourly_report
+    type: left_outer
+    sql_on: ${fact_eor_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
+    relationship: one_to_many
+  }
+  join: contract_invoice {
+    from: fact_invoices
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contract_hourly_report.invoice_id} = ${contract_invoice.invoice_id} ;;
+  }
   join: fact_invoice_components {
     type: left_outer
     sql_on: ${fact_eor_contracts.contract_id} = ${fact_invoice_components.contract_id} ;;
@@ -155,6 +167,30 @@ explore: fact_eor_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_eor_health_providers.health_provider_id} = ${dim_health_provider.health_provider_id} ;;
+  }
+  join: eor_off_cycles {
+    from: fact_eor_off_cycles
+    type: inner
+    relationship: one_to_many
+    sql_on: ${fact_eor_contracts.contract_id} = ${eor_off_cycles.contract_id} ;;
+  }
+  join: eor_off_cycle_invoices {
+    from: fact_invoices
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_off_cycles.invoice_id} = ${eor_off_cycle_invoices.invoice_id} ;;
+  }
+  join: eor_off_cycle_hourly_report {
+    from: fact_hourly_report
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_off_cycle_invoices.invoice_id} = ${eor_off_cycle_hourly_report.invoice_id} ;;
+  }
+  join: eor_time_offs {
+    from: fact_eor_time_offs
+    type: inner
+    relationship: one_to_many
+    sql_on: ${fact_eor_contracts.eor_contract_id} = ${eor_time_offs.eor_contract_id} ;;
   }
   join: dim_employee_bank_info {
     type: left_outer
