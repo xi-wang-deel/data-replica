@@ -2,9 +2,6 @@
     tags = ["revenue"]
 )}}
 
-select 1 as val
-where 1 = 0
-/*
 with analytics_l as (
     select
         revenue_stream_id,
@@ -206,4 +203,3 @@ from transformation_l_final tl
 join analytics_l al
     on al.revenue_stream_id = tl.revenue_stream_id
 where round(tl.tl_revenue - al.al_revenue_in_usd,2) != 0
- */
