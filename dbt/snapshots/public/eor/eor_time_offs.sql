@@ -11,19 +11,30 @@
 
 select 
     id as eor_time_off_id,
-    contractid as contract_id,
+    eor_contract_id,
+    start_date,
+    end_date,
     status,
-    "FROM" as time_off_start,
-    "TO" as time_off_end,
+    type,
+    description,
+    days_used_start_year,
+    days_used_end_year,
     reason,
-    ispaid as is_paid,
-    createdat as created_at,
-    updatedat as updated_at,
-    deletedat as deleted_at,
+    denial_reason,
+    is_start_date_half_day,
+    is_end_date_half_day,
+    requested_at,
+    requester,
+    reviewed_at,
+    reviewer,
+    days_used,
+    created_at,
+    updated_at,
+    deleted_at,
     _fivetran_deleted,
     _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('deel_public', 'timeoffs') }}
+    {{ source('deel_public', 'eor_time_offs') }}
 
 {% endsnapshot %}

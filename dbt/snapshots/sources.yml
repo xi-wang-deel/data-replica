@@ -21,6 +21,7 @@ sources:
       - name: eor_health_providers
       - name: eor_contract_deposit_refund_reports
       - name: eor_contract_deposit_refunds
+      - name: eor_time_offs
       - name: employee_onboarding_steps
       - name: employeebankinfo
       - name: equities
@@ -48,7 +49,6 @@ sources:
       - name: seniority
       - name: teams
       - name: teamprofiles
-      - name: timeoffs
       - name: transaction
       - name: users
       - name: withdrawal

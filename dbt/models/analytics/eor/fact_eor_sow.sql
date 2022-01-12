@@ -40,7 +40,7 @@ select
     management_fee_usd,
     amended_items,
     salary,
-    iff(initial = true,true,false) as is_initial,
+    initial as is_initial,
     status,
     employee_qualification,
     eor_client_signature,
