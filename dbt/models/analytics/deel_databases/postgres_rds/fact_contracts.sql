@@ -12,6 +12,15 @@ with contracts_with_last_info as (
     from {{ active_snapshot('contract_snapshot') }}
 ),
 
+update_of_contractor_signed_date as (
+    select
+        contract_id,
+        first_value(updated_at) over(partition by contract_id order by updated_at ASC) as contractor_signed_at_updated_date
+    from {{ ref('contract_snapshot') }}
+    where contractor_signed_at IS NOT NULL
+    limit 1
+),
+
 salary_missing_country as (
     select distinct
         jobtitle,
@@ -114,7 +123,6 @@ select distinct
     cs.data,
     cs.created_at,
     cs.updated_at,
-
     case
         when first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) is null then 'no_payment'
         when date_trunc('month',first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at)) = date_trunc('month',current_date) then 'new'
@@ -148,6 +156,7 @@ select distinct
         when datediff('day',cs.created_at,current_date()) > 30 then ' 30 days +'
         else to_char(cs.created_at,'yyyy-mm-dd')
     end as created_date_category,
+    uocsd.contractor_signed_at_updated_date,
 
     -- Salary Insights
     case 
@@ -192,6 +201,8 @@ from
         on cs.contract_id = pcs.contract_id
     left join {{ active_snapshot('seniority_snapshot') }} as ss
         on cs.seniority_id = ss.seniority_id
+    left join update_of_contractor_signed_date uocsd
+        on uocsd.contract_id = cs.contract_id
     -- Salary insight joins
     left join {{ ref('salary_model_new_20211129') }} as smn
         on lower(smn.jobtitle) = lower(cs.job_title_name)
