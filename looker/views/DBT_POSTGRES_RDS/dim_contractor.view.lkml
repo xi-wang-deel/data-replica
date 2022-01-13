@@ -59,11 +59,24 @@ view: dim_contractor {
   dimension: birth_date {
     type: string
     sql: case
-          when try_to_numeric(split_part(${TABLE}."BIRTH_DATE", '/', 2)) > 12
-            then concat(split_part(${TABLE}."BIRTH_DATE", '/', 3), '-', split_part(${TABLE}."BIRTH_DATE", '/', 1), '-', split_part(${TABLE}."BIRTH_DATE", '/', 2))
+          when try_to_date(${TABLE}."BIRTH_DATE", 'DD/MM/YY') is not null then to_char(try_to_date(${TABLE}."BIRTH_DATE", 'DD/MM/YY'), 'yyyy-mm-dd')
+          when try_to_date(${TABLE}."BIRTH_DATE", 'MM/DD/YY') is not null then to_char(try_to_date(${TABLE}."BIRTH_DATE", 'MM/DD/YY'), 'yyyy-mm-dd')
+          when try_to_date(${TABLE}."BIRTH_DATE", 'YY/MM/DD') is not null then to_char(try_to_date(${TABLE}."BIRTH_DATE", 'YY/MM/DD'), 'yyyy-mm-dd')
+          when try_to_date(${TABLE}."BIRTH_DATE", 'YY/DD/MM') is not null then to_char(try_to_date(${TABLE}."BIRTH_DATE", 'YY/DD/MM'), 'yyyy-mm-dd')
+          when try_to_date(${TABLE}."BIRTH_DATE", 'DD/MM/YYYY') is not null then to_char(try_to_date(${TABLE}."BIRTH_DATE", 'DD/MM/YYYY'), 'yyyy-mm-dd')
+          when try_to_date(${TABLE}."BIRTH_DATE", 'MM/DD/YYYY') is not null then to_char(try_to_date(${TABLE}."BIRTH_DATE", 'MM/DD/YYYY'), 'yyyy-mm-dd')
+          when try_to_date(${TABLE}."BIRTH_DATE", 'YYYY/MM/DD') is not null then to_char(try_to_date(${TABLE}."BIRTH_DATE", 'YYYY/MM/DD'), 'yyyy-mm-dd')
+          when try_to_date(${TABLE}."BIRTH_DATE", 'YYYY/DD/MM') is not null then to_char(try_to_date(${TABLE}."BIRTH_DATE", 'YYYY/DD/MM'), 'yyyy-mm-dd')
+          when try_to_date(replace(${TABLE}."BIRTH_DATE", ','), 'Mon DD YY') is not null then to_char(try_to_date(replace(${TABLE}."BIRTH_DATE", ','), 'Mon DD YY'), 'yyyy-mm-dd')
+          when try_to_date(replace(${TABLE}."BIRTH_DATE", ','), 'Mon DD YYYY') is not null then to_char(try_to_date(replace(${TABLE}."BIRTH_DATE", ','), 'Mon DD YYYY'), 'yyyy-mm-dd')
+          when try_to_date(replace(${TABLE}."BIRTH_DATE", ','), 'DD Mon YY') is not null then to_char(try_to_date(replace(${TABLE}."BIRTH_DATE", ','), 'DD Mon YY'), 'yyyy-mm-dd')
+          when try_to_date(replace(${TABLE}."BIRTH_DATE", ','), 'DD Mon YYYY') is not null then to_char(try_to_date(replace(${TABLE}."BIRTH_DATE", ','), 'DD Mon YYYY'), 'yyyy-mm-dd')
+          when try_to_date(replace(replace(${TABLE}."BIRTH_DATE", ','), 'Sept', 'September'), 'Mon DD YY') is not null then to_char(try_to_date(replace(replace(${TABLE}."BIRTH_DATE", ','), 'Sept', 'September'), 'Mon DD YY'), 'yyyy-mm-dd')
+          when try_to_date(replace(replace(${TABLE}."BIRTH_DATE", ','), 'Sept', 'September'), 'Mon DD YYYY') is not null then to_char(try_to_date(replace(replace(${TABLE}."BIRTH_DATE", ','), 'Sept', 'September'), 'Mon DD YYYY'), 'yyyy-mm-dd')
+          when try_to_date(replace(replace(${TABLE}."BIRTH_DATE", ','), 'Sept', 'September'), 'Mon-DD-YY') is not null then to_char(try_to_date(replace(replace(${TABLE}."BIRTH_DATE", ','), 'Sept', 'September'), 'Mon-DD-YY'), 'yyyy-mm-dd')
+          when try_to_date(replace(replace(${TABLE}."BIRTH_DATE", ','), 'Sept', 'September'), 'Mon-DD-YYYY') is not null then to_char(try_to_date(replace(replace(${TABLE}."BIRTH_DATE", ','), 'Sept', 'September'), 'Mon-DD-YYYY'), 'yyyy-mm-dd')
           else ${TABLE}."BIRTH_DATE"
         end;;
-    html: {{ rendered_value | date: "%Y-%m-%d" }} ;;
   }
 
   dimension: residential_country {
