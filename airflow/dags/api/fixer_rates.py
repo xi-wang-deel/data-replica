@@ -10,8 +10,8 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from slack_utils import slack_alert
 from utils import (
-    make_request,
-    s3_stage
+    S3_Interface,
+    make_request
 )
 
 access_key = Variable.get('fixer_key')
@@ -36,6 +36,8 @@ def get_latest_rates() -> str:
 
 def write_csv(fx) -> int:
     """Write JSON into CSV"""
+    s3 = S3_Interface()
+
     base_cur = fx['base']
     fx_timestamp =  fx['timestamp']
     fx_timestamp = datetime.utcfromtimestamp(fx_timestamp).strftime('%Y-%m-%d %H:%M:%S')
@@ -51,7 +53,7 @@ def write_csv(fx) -> int:
                 val
             ))
 
-    s3_stage(file_path, file_name)
+    s3.stage(file_path + file_name)
 
     return len(fx['rates'])
 

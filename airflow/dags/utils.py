@@ -20,7 +20,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname
 log = logging.getLogger(__name__)
 
 snowflake_config = BaseHook.get_connection("snowflake_conn")
-extra = json.loads(snowflake_config.get_extra())
+snowflake_extra = json.loads(snowflake_config.get_extra())
 
 
 def make_request(url: str, headers: dict=None, **kwargs) -> requests.models.Response:
@@ -55,7 +55,7 @@ def aws_secret(secret_id: str) -> str:
 
     secret_name = 'data/prod/doppler'
     hook = AwsBaseHook(client_type='secretsmanager')
-    client = hook.get_client_type('secretsmanager', region_name=extra['region'])
+    client = hook.get_client_type('secretsmanager', region_name=snowflake_extra['region'])
     secret_response = client.get_secret_value(SecretId=secret_name)
     
     if 'SecretString' not in secret_response:
@@ -67,32 +67,53 @@ def aws_secret(secret_id: str) -> str:
 
 def snowflake_connection(user: str=None) -> snowflake.connector.connection.SnowflakeConnection:
     """Returns a Snowflake connector"""
-    config = {
-        'user': snowflake_config.login,
-        'password': snowflake_config.password,
-        'account': extra['account'] + '.' + extra['region'],
-    }
+    if Variable.get('is_prod', 'false') != 'true':
+        key_path = snowflake_extra['private_key']
+        passphrase = snowflake_extra['passphrase']
+        pk = get_private_key(key_path, passphrase)
 
-    if user == 'dbt' and Variable.get('is_prod') == 'true':
-        with open(aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH'), "rb") as key:
-            p_key= serialization.load_pem_private_key(
-                key.read(),
-                password=aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE').encode(),
-                backend=default_backend()
-            )
+        config = {
+            'user': snowflake_config.login,
+            'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
+            'private_key': pk,
+        }
 
-        pkb = p_key.private_bytes(
-            encoding=serialization.Encoding.DER,
-            format=serialization.PrivateFormat.PKCS8,
-            encryption_algorithm=serialization.NoEncryption())
-       
+    elif user == 'dbt':
+        pk_path = aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH')
+        passphrase = aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE')
+        pk = get_private_key(pk_path, passphrase)
+    
         config = {
             'user': aws_secret('SNOWFLAKE_DBT_USER'),
             'account': aws_secret('SNOWFLAKE_ACCOUNT'),
-            'private_key': pkb,
+            'private_key': pk,
+        }
+
+    else:
+        config = {
+            'user': snowflake_config.login,
+            'password': snowflake_config.password,
+            'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
         }
 
     return snowflake.connector.connect(**config)
+
+
+def get_private_key(key_path:str, passphrase:str) -> bytes:
+    """Get the Snowflake Private Key"""
+    with open(key_path, "rb") as key:
+        p_key= serialization.load_pem_private_key(
+            key.read(),
+            password=passphrase.encode(),
+            backend=default_backend()
+        )
+
+    pk = p_key.private_bytes(
+        encoding=serialization.Encoding.DER,
+        format=serialization.PrivateFormat.PKCS8,
+        encryption_algorithm=serialization.NoEncryption()
+    )
+    return pk
 
 
 class S3_Interface(S3Hook):
@@ -147,35 +168,6 @@ class S3_Interface(S3Hook):
 
         return self.write(file_path, f'archives/{s3_folder}/{folder_date}', replace, archive_file_name)
 
-
-# Delete these two functions below and replace by class above
-def read_s3(folder_name: str, file_name: str) -> str:
-    """
-    Get a file from s3
-    """
-    bucket_name = Variable.get('s3_bucket')
-    key_folder = Variable.get(folder_name)
-    s3 = S3Hook(aws_conn_id='s3_conn')
-
-    return s3.read_key(
-        key=key_folder + '/' + file_name, 
-        bucket_name=bucket_name
-    ) 
-
-def s3_stage(file_path: str, file_name: str) -> str:
-    """
-    Write file into the s3 stging folder
-    """
-    log.info(f'Staging file {file_name} in S3')
-
-    s3 = S3Hook(aws_conn_id='s3_conn')
-    s3.load_file(
-        filename=file_path + file_name, 
-        key='staging/' + file_name, 
-        bucket_name=Variable.get('s3_bucket'), 
-        replace=True
-    )
-    return 'staging/' + file_name
 
 # Looker SDK
 os.environ['LOOKERSDK_BASE_URL'] = aws_secret('LOOKER_BASE_URL')

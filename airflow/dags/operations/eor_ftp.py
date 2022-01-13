@@ -2,12 +2,8 @@ import datetime
 import ftplib
 import paramiko
 import looker_sdk
-
 from airflow import DAG
-from airflow.models import Variable
 from airflow.operators.python import PythonOperator
-from airflow.providers.amazon.aws.hooks.s3 import S3Hook
-from airflow.sensors.external_task import ExternalTaskSensor
 
 from slack_utils import slack_alert
 from utils import (
@@ -39,8 +35,7 @@ def load_provider_ftp(**kwargs) -> str:
     looker_id = providers[provider]['looker_id']
 
     create_looker_csv(looker_id, target_file)
-    # s3.archive(target_file, 'ftp_files') # TODO: replace this line for the one below and delete the load_to_s3 function
-    load_to_s3(target_file, filename)
+    s3.archive(target_file, 'ftp_files')
 
     # Need to add these to doppler
     host = aws_secret(f'{provider}_host'.upper())
@@ -62,25 +57,6 @@ def create_looker_csv(look_id:str, target_file:str) -> None:
     look = sdk.run_look(look_id=look_id, limit=-1, apply_formatting=True, apply_vis=True, result_format = "csv")
     with open(target_file, 'w') as file:
         file.write(look)
-    return
-
-
-def load_to_s3(target_file:str, filename:str) -> None:
-    """Save file to S3."""
-    bucket_name = Variable.get('s3_bucket')
-    key_folder = Variable.get('s3_ftp_folder')
-    s3 = S3Hook(aws_conn_id='s3_conn')
-
-    date_folder = datetime.datetime.utcnow().strftime('%Y%m%d')
-    filename = filename.replace('.csv', '_') + datetime.datetime.utcnow().strftime('%Y-%m-%d_%H-%M-%S') + '.csv'
-
-    s3.load_file(
-        filename=target_file, 
-        key=f'{key_folder}/{date_folder}/{filename}',
-        bucket_name=bucket_name, 
-        replace=True
-    )
-
     return
 
 

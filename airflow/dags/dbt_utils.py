@@ -1,12 +1,15 @@
 import json
 import pickle
-from typing import Optional
+from collections import namedtuple
+from typing import Optional, List, Tuple, Union
+from airflow import DAG
 from airflow.models import Variable
 from airflow.models.dag import DagContext
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
 from airflow.models.taskmixin import TaskMixin
 from airflow.models.baseoperator import BaseOperator
+
 
 DBT_HOME = Variable.get('dbt_home')
 DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
@@ -30,8 +33,8 @@ class DbtTaskGenerator(TaskMixin):
     :param dag: a parent Airflow DAG where the dbt taks belong.
     :type dag: Airflow DAG.
     
-    :param tag: a dbt tag.
-    :type tag: string.
+    :param tag: one or more dbt tags.
+    :type tag: string or list[str].
 
     :param execution_timeout: time for the execution to timeout.
     :type execution_timeout: time_delta.
@@ -47,13 +50,13 @@ class DbtTaskGenerator(TaskMixin):
 
     def __init__(
         self, 
-        dag: Optional["DAG"] = None, 
-        tag: str = '',
+        dag: Optional[DAG] = None, 
+        tag: Optional[Union[str, list]] = None,
         **kwargs
     ):
         super().__init__()
         self.dag = dag or DagContext.get_current_dag()
-        self.tag = tag
+        self.tag = tag if type(tag) == list else tag.split()
         self.kwargs = kwargs
 
         self.data = get_manifest()
@@ -62,44 +65,45 @@ class DbtTaskGenerator(TaskMixin):
         self.dbt_tasks = self._prep_tasks()
         
     
-    def __call__(self):
-        return self.map_tasks
+    def __call__(self, upstream: Union[BaseOperator, dict]=None, downstream: BaseOperator=None) -> None:
+        return self.map_tasks(upstream, downstream)
 
 
-    def map_tasks(self, upstream: BaseOperator=None, downstream: BaseOperator=None) -> None:
+    def map_tasks(self, upstream: Union[BaseOperator, dict]=None, downstream: BaseOperator=None) -> None:
         """Creates all of the DAG's mappings"""
         if downstream: dependencies = set()
-        if upstream: self.nodes = set(self.nodes)
+        node_names = set(n.name for n in self.nodes)
 
         for node in self.nodes:
             # Set dependency to run tests
-            obj_type = node.split('.')[0]
+            obj_type = node.name.split('.')[0]
             
-            if node.split('.')[-1] in self.test_models:
-                test = node.replace(obj_type, 'test')
-                self.dbt_tasks[node] >> self.dbt_tasks[test]
+            if node.name.split('.')[-1] in self.test_models:
+                test = node.name.replace(obj_type, 'test')
+                self.dbt_tasks[node.name] >> self.dbt_tasks[test]
             
             # Set all model -> model dependencies
-            upstream_nodes = self.data['nodes'][node]['depends_on']['nodes']
+            upstream_nodes = self.data['nodes'][node.name]['depends_on']['nodes']
 
             for upstream_node in upstream_nodes:
-                if upstream_node.split('.')[0] in self.wanted_objects and upstream_node in self.nodes:
+                if upstream_node.split('.')[0] in self.wanted_objects and upstream_node in node_names:
                     
                     upstream_type = upstream_node.split('.')[0]
                     upstream_test = upstream_node.replace(upstream_type, 'test')
-                    (self.dbt_tasks[upstream_test] if upstream_node.split('.')[-1] in self.test_models else self.dbt_tasks[upstream_node]) >> self.dbt_tasks[node]
+                    (self.dbt_tasks[upstream_test] if upstream_node.split('.')[-1] in self.test_models else self.dbt_tasks[upstream_node]) >> self.dbt_tasks[node.name]
 
                     if downstream: dependencies.add(upstream_node)
 
             # Set upstream nodes
-            if upstream and not [up for up in upstream_nodes if up in self.nodes]:
-                upstream >> self.dbt_tasks[node]
+            if upstream and not [up for up in upstream_nodes if up in node_names]:
+                if type(upstream) != dict: upstream >> self.dbt_tasks[node.name]
+                else: upstream.get(node.tag) >> self.dbt_tasks[node.name]
 
         # Set downstream nodes
         if downstream:
             for node in self.nodes:
-                if node not in dependencies:
-                    self.dbt_tasks[node] >> downstream
+                if node.name not in dependencies:
+                    self.dbt_tasks[node.name] >> downstream
 
         return
 
@@ -122,36 +126,45 @@ class DbtTaskGenerator(TaskMixin):
         """Returns a dict containing the dbt operators"""
         dbt_tasks = {}
         with TaskGroup(
-            group_id='dbt_' + (self.tag +'_' if self.tag else '') + 'group', 
+            group_id='dbt_' + ('-'.join(self.tag) +'_' if self.tag else '') + 'group', 
             dag=self.dag, 
             ui_color=self.parent_ui_color
         ) as self.parent_group:
             
             for node in self.nodes:
 
-                obj_type = node.split('.')[0] # wanted_objects
+                obj_type = node.name.split('.')[0] # wanted_objects
                 self.child_group = None
 
-                if node.split('.')[-1] in self.test_models:
+                if node.name.split('.')[-1] in self.test_models:
                     self.child_group = TaskGroup(
-                        group_id=node.split('.')[-1], 
+                        group_id=node.name.split('.')[-1], 
                         dag=self.dag, 
                         ui_color=self.child_ui_color
                     )
-                    test = node.replace(obj_type, 'test')
-                    dbt_tasks[test] = self._make_dbt_task(node, obj_type, 'test -m')
+                    test = node.name.replace(obj_type, 'test')
+                    dbt_tasks[test] = self._make_dbt_task(node.name, obj_type, 'test -m')
                 
                 cmd = self.dbt_commands.get(obj_type)       
-                dbt_tasks[node] = self._make_dbt_task(node, obj_type, cmd)
+                dbt_tasks[node.name] = self._make_dbt_task(node.name, obj_type, cmd)
 
         return dbt_tasks
 
 
-    def _filter_nodes(self) -> list:
-        """Filter wanted dbt objects"""
-        return [node for node in self.data['nodes'].keys() 
-                if node.split(".")[0] in self.wanted_objects
-                    and (not self.tag or self.tag in self.data['nodes'][node]['tags'])]
+    def _filter_nodes(self) -> List[Tuple[str, str]]:
+        """Filter wanted dbt objects based on the tags"""
+        nodes = namedtuple('nodes', 'name tag')
+        wanted_nodes = []
+
+        for node in self.data['nodes'].keys():
+            if node.split(".")[0] in self.wanted_objects:
+                if not self.tag:
+                    wanted_nodes.append(nodes(node, ''))
+                else:
+                    [wanted_nodes.append(nodes(node, tag)) for tag in self.tag 
+                        if tag in self.data['nodes'][node]['tags']] 
+
+        return wanted_nodes
 
 
     def _get_test_models(self) -> set:
