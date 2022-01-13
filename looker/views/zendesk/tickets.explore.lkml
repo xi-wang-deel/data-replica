@@ -1,4 +1,5 @@
 include: "../../views/zendesk/*.view.lkml"
+include: "../../views/DBT_POSTGRES_RDS/*.view.lkml"
 
 explore: tickets {
   persist_for: "3 hours"
@@ -153,6 +154,13 @@ explore: tickets {
   join: tickets_slas_policy_metrics_history {
     type: left_outer
     sql_on: ${tickets_slas_policy_metrics_history.sla_policy_id} = ${tickets_slas_policy.sla_policy_id} ;;
+    relationship: one_to_one
+  }
+
+  join: dim_organization {
+    view_label: "Organization Postgres DB Details"
+    type: left_outer
+    sql_on: ${dim_organization.id} = ${tickets.organization_id} ;;
     relationship: one_to_one
   }
 

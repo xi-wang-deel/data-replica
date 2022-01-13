@@ -13,4 +13,11 @@ explore: fact_jira_issues {
     sql_on: ${fact_jira_issues.id} = ${dim_jira_status_aggregations.id} ;;
     relationship: one_to_one
   }
+
+  join: jira_slas {
+    from: fact_jira_slas
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+    relationship: one_to_many
+  }
 }

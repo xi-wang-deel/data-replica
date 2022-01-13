@@ -43,6 +43,13 @@ explore: dim_jira_bugs {
     sql_on: ${dim_jira_bugs.id} = ${fact_jira_issues.id} ;;
     relationship: many_to_one
   }
+
+  join: jira_slas {
+    from: fact_jira_slas
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+    relationship: one_to_many
+  }
 }
 
 
@@ -52,5 +59,12 @@ explore: fact_jira_sprints_history {
     type: left_outer
     sql_on:  ${fact_jira_sprints_history.issue_id} = ${fact_jira_issues.id} ;;
     relationship: many_to_many
+  }
+
+  join: jira_slas {
+    from: fact_jira_slas
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+    relationship: one_to_many
   }
 }
