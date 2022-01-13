@@ -23,4 +23,5 @@ sources:
       - name: issue_multiselect_history
       - name: project_category
       - name: user_group
+      - name: sla
 
