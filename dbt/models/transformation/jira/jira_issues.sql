@@ -397,6 +397,19 @@ first_response_time as (
         group by 1,2
 ),
 
+team_owner as (
+    select
+        ifh.issue_id,
+        fo.name as team_owning_the_request
+    from {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10416')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -518,7 +531,8 @@ combine as (
                 then 'Customer Success Service Desk'
         end as ops_service_help_desk_subgroup,
         sst.sla_starting_timer,
-        frt.first_response_time
+        frt.first_response_time,
+        tow.team_owning_the_request
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -565,6 +579,8 @@ combine as (
             on sst.issue_id = ilsp.issue_id
         left join first_response_time as frt
             on frt.issue_id = ilsp.issue_id
+        left join team_owner as tow
+            on tow.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -617,6 +633,7 @@ select
     contractor_email,
     ops_service_help_desk_subgroup,
     sla_starting_timer,
-    first_response_time
+    first_response_time,
+    team_owning_the_request
 
 from combine

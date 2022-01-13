@@ -54,6 +54,7 @@ select
     contractor_email,
     ops_service_help_desk_subgroup,
     sla_starting_timer,
-    first_response_time
+    first_response_time,
+    team_owning_the_request
 from {{ ref('jira_issues') }}
 
