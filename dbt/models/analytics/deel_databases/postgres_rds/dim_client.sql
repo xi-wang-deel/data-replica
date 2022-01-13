@@ -117,6 +117,7 @@ select
         is_first_profile_with_domain = true, true, false) as is_self_signup,
     ps.name,
     ps.country as country_code,
+    ps.kyc,
     ci.last_paid_invoice,
     iff(date_trunc('month', ci.last_paid_invoice) < date_trunc('month', current_timestamp() - interval '2 months'), true, false) as is_churn
 from
