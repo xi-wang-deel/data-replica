@@ -54,10 +54,13 @@ view: dim_client {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: kyc {
+    type: string
+    sql: ${TABLE}."KYC" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [id, name,email]
   }
-
-
 }
