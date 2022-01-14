@@ -117,7 +117,14 @@ explore: fact_withdrawal {
   }
 }
 
-explore: fact_screenings {}
+explore: fact_screenings {
+  join: contractor {
+    from:  dim_contractor
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_screenings.entity_id} = ${contractor.id};;
+  }
+}
 
 explore: fact_poa_verifications {
   join: contractor {
