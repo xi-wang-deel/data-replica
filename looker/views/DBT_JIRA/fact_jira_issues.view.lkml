@@ -37,22 +37,22 @@ view: fact_jira_issues {
 # }
 
 
-# dimension_group: first_response_time{
-#   type: time
-#   timeframes: [
-#     raw,
-#     time,
-#     date,
-#     week,
-#     month,
-#     quarter,
-#     year
-#   ]
-#   #convert_tz: no
-#   #datatype: date
-#   sql: ${TABLE}."FIRST_RESPONSE_TIME" ;;
-#   description: "First Response in Ticket used for FRT SLA Calculation"
-# }
+ dimension_group: first_response_time{
+   type: time
+   timeframes: [
+     raw,
+     time,
+     date,
+     week,
+     month,
+     quarter,
+     year
+   ]
+   #convert_tz: no
+   #datatype: date
+   sql: ${TABLE}."FIRST_RESPONSE_TIME" ;;
+   description: "First Response in Ticket used for FRT SLA Calculation"
+ }
 
   dimension_group: first_assigned {
     type: time
