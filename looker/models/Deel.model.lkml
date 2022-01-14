@@ -133,3 +133,21 @@ explore: fact_poa_verifications {
     sql_on: ${fact_poa_verifications.profile_id} = ${card_user.contractor_id} ;;
   }
 }
+
+explore: fact_edd1_screenings {
+    join: client {
+    from:  dim_client
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_edd1_screenings.profile_id} = ${client.id} ;;
+  }
+}
+
+explore: fact_edd2_screenings {
+    join: client {
+    from:  dim_client
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_edd2_screenings.profile_id} = ${client.id} ;;
+  }
+}

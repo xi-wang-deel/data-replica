@@ -198,6 +198,12 @@ explore: fact_eor_contracts {
     sql_on: ${dim_employee_bank_info.employee_profile_id} = ${fact_eor_contracts.employee_profile_id}
       and ${dim_employee_bank_info.status} = 'approved' ;;
   }
+  join: employee_contract_statuses_history {
+    from: fact_contract_statuses_history
+    type: left_outer
+    sql_on: ${employee_contract.contract_id} = ${employee_contract_statuses_history.contract_id} ;;
+    relationship: one_to_many
+  }
 }
 
 explore: dim_equities {
