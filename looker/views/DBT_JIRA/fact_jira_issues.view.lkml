@@ -458,6 +458,48 @@ view: fact_jira_issues {
     description: "Specify if issue was created in 1st or 2nd half of the month."
   }
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_day_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_day_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_day_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_day_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_resolved {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${resolution_day_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${resolution_day_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${resolution_day_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${resolution_day_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_firt_assigned {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${first_assigned_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${first_assigned_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${first_assigned_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${first_assigned_quarter}
+    END ;;
+  }
 #######################
 #      MEASURES       #
 #######################
@@ -591,13 +633,115 @@ view: fact_jira_issues {
   }
 
 
+### TIME TO ASSIGN ###
 
   measure: avg_minutes_to_assign {
     type: average
     label: "Avg minutes to assign"
-    group_label: "Avg time to assign"
+    group_label: "Time to assign"
     value_format: "0.00"
     sql: datediff('minute', ${created_day_raw}, ${first_assigned_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_minutes_to_assign {
+    type: median
+    label: "Median minutes to assign"
+    group_label: "Time to assign"
+    value_format: "0.00"
+    sql: datediff('minute', ${created_day_raw}, ${first_assigned_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: avg_hours_to_assign {
+    type: average
+    label: "Avg hours to assign"
+    group_label: "Time to assign"
+    value_format: "0.00"
+    sql: datediff('hour', ${created_day_raw}, ${first_assigned_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_hours_to_assign {
+    type: median
+    label: "Median hours to assign"
+    group_label: "Time to assign"
+    value_format: "0.00"
+    sql: datediff('hour', ${created_day_raw}, ${first_assigned_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+### TIME FROM NEW TO RESOLUTION ###
+  measure: avg_minutes_to_resolve_from_new {
+    type: average
+    label: "Avg minutes to resolve"
+    group_label: "Time to from new to resolved"
+    value_format: "0.00"
+    sql: datediff('minute', ${created_day_raw}, ${resolution_day_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_minutes_to_resolve_from_new {
+    type: median
+    label: "Median minutes to resolve"
+    group_label: "Time to from new to resolved"
+    value_format: "0.00"
+    sql: datediff('minute', ${created_day_raw}, ${resolution_day_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: avg_hours_to_resolve_from_new {
+    type: average
+    label: "Avg hours to resolve"
+    group_label: "Time to from new to resolved"
+    value_format: "0.00"
+    sql: datediff('hour', ${created_day_raw}, ${resolution_day_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_hours_to_resolve_from_new {
+    type: median
+    label: "Median hours to resolve"
+    group_label: "Time to from new to resolved"
+    value_format: "0.00"
+    sql: datediff('hour', ${created_day_raw}, ${resolution_day_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+### TIME FROM ASSIGNED TO RESOLUTION ###
+  measure: avg_minutes_to_resolve_from_assigned {
+    type: average
+    label: "Avg minutes to resolve"
+    group_label: "Time to from assigned to resolved"
+    value_format: "0.00"
+    sql: datediff('minute', ${first_assigned_raw}, ${resolution_day_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_minutes_to_resolve_from_assigned {
+    type: median
+    label: "Median minutes to resolve"
+    group_label: "Time to from assigned to resolved"
+    value_format: "0.00"
+    sql: datediff('minute', ${first_assigned_raw}, ${resolution_day_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: avg_hours_to_resolve_from_assigned {
+    type: average
+    label: "Avg hours to resolve"
+    group_label: "Time to from assigned to resolved"
+    value_format: "0.00"
+    sql: datediff('hour', ${first_assigned_raw}, ${resolution_day_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_hours_to_resolve_from_assigned {
+    type: median
+    label: "Median hours to resolve"
+    group_label: "Time to from assigned to resolved"
+    value_format: "0.00"
+    sql: datediff('hour', ${first_assigned_raw}, ${resolution_day_raw}) ;;
     drill_fields: [issue_detail*]
   }
 
