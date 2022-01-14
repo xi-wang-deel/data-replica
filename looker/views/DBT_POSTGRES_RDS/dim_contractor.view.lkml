@@ -250,4 +250,11 @@ view: dim_contractor {
     type: count
     drill_fields: [id, name]
   }
+
+  measure: count_distinct {
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [id, name]
+  }
+
 }

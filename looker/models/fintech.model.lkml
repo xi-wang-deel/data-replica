@@ -60,6 +60,41 @@ explore: fact_cards {
     sql_on: ${addresses.country} = ${addresses_country.alpha_2} ;;
     relationship: many_to_one
   }
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on:${contractor.id} = ${fact_contracts.contractor_profile_id}
+      AND ${fact_contracts.is_latest_contract_for_contractor} = true;;
+  }
+
+  join: contractor_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
+  }
+
+  join: dim_team {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.team_id} = ${dim_team.team_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
+  }
+
+  join: organization_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
+  }
+
 }
 
 explore: fact_cards_balances {
