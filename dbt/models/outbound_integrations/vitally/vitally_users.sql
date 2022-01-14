@@ -5,7 +5,7 @@
     tags = ["vitally"]
 )}}
 
-with current_month_stats as (
+with active_contract_stats as (
     select
            ca.client_id,
            ca.count_total_contracts_active,
@@ -16,6 +16,18 @@ with current_month_stats as (
     from {{ ref('client_activity') }} ca
     where to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and ca.is_month_last_day_or_now = 1
+),
+
+other_contract_statuses as (
+    select
+        c.client_profile_id as client_id,
+        sum(iff(c.status = 'new', 1, 0)) as count_new_contracts,
+        sum(iff(c.status = 'waiting_for_client_sign', 1, 0)) as count_waiting_for_client_sign_contracts,
+        sum(iff(c.status = 'waiting_for_contractor_sign', 1, 0)) as count_waiting_for_contractor_sign_contracts,
+        sum(iff(c.status = 'waiting_for_employee_sign', 1, 0)) as count_waiting_for_employee_sign_contracts
+    from {{ ref('fact_contracts') }} c
+    group by 1
+
 ),
 
 reve_stats as (
@@ -44,7 +56,7 @@ select
        cl.last_sf_contact_id,
        'client' as user_type,
        cl.last_organization_id as vitally_accounts_id,
-       va.name as account_name,
+       org.name as account_name,
        cl.created_at,
        cl.email,
        cl.domain,
@@ -54,30 +66,38 @@ select
        cl.last_paid_invoice,
        iff(cl.is_churn = true, 'Churned', 'Not churned') as status,
 
-       -- METRICS
-      cms.count_total_contracts_active,
-      cms.count_eor_contracts_active,
-      cms.count_milestone_contracts_active,
-      cms.count_fixed_contracts_active,
-      cms.count_payg_contracts_active,
+       -- CONTRACT STATS - in progress
+       acs.count_total_contracts_active,
+       acs.count_eor_contracts_active,
+       acs.count_milestone_contracts_active,
+       acs.count_fixed_contracts_active,
+       acs.count_payg_contracts_active,
 
-      -- METRICS FROM REVENUE
-      rs.mrr,
-      rs.eor_mrr,
-      rs.contractor_mrr,
-      rs.shield_mrr,
-      rs.other_mrr,
+       -- CONTRACT STATS - other statuses
+       ocs.count_new_contracts,
+       ocs.count_waiting_for_client_sign_contracts,
+       ocs.count_waiting_for_contractor_sign_contracts,
+       ocs.count_waiting_for_employee_sign_contracts,
 
-      rs.total_revenue,
-      rs.total_eor_revenue,
-      rs.total_contractor_revenue,
-      rs.total_shield_revenue,
-      rs.total_other_revenue
+       -- METRICS FROM REVENUE
+       rs.mrr,
+       rs.eor_mrr,
+       rs.contractor_mrr,
+       rs.shield_mrr,
+       rs.other_mrr,
+
+       rs.total_revenue,
+       rs.total_eor_revenue,
+       rs.total_contractor_revenue,
+       rs.total_shield_revenue,
+       rs.total_other_revenue
 
 from {{ ref('dim_client') }} cl
-left join current_month_stats cms
-    on cms.client_id = cl.client_id
+left join {{ ref('dim_organization') }} org
+    on org.organization_id = cl.last_organization_id
+left join active_contract_stats acs
+    on acs.client_id = cl.client_id
+left join other_contract_statuses ocs
+    on ocs.client_id = cl.client_id
 left join reve_stats rs
     on rs.profile_id = cl.client_id
-left join {{ ref('vitally_accounts') }} va
-    on va.organization_id = cl.last_organization_id
