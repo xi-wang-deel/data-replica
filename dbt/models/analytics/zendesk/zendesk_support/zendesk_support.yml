@@ -22,3 +22,7 @@ sources:
       - name: sla_policy_history
       - name: sla_policy_metric_history
       - name: satisfaction_rating
+  - name: zendesk
+    database: transformation
+    tables:
+      - name: zd_ticket_audit_event_history
