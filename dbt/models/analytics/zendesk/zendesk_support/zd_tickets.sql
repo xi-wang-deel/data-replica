@@ -27,6 +27,8 @@ select
     tic.status,
     tic.subject,
     tic.submitter_id,
+    ur.name as submitter_name,
+    ur.role as submitter_role,
     tic.ticket_form_id,
     tic.type,
     tic.url,
@@ -45,3 +47,5 @@ select
          else to_char(tic.created_at,'yyyy-mm-dd')
     end as created_date_category
 from {{ source('zendesk_support', 'ticket') }} as tic
+    left join {{ source('zendesk_support', 'user') }} as ur
+            on tic.submitter_id = ur.id
