@@ -57,7 +57,7 @@ class DbtTaskGenerator(TaskMixin):
     ):
         super().__init__()
         self.dag = dag or DagContext.get_current_dag()
-        self.tag = tag if isinstance(tag, Iterable) else tag.split()
+        self.tag = tag if isinstance(tag, Iterable) and type(tag) != str else tag.split()
         self.kwargs = kwargs
 
         self.data = get_manifest()
