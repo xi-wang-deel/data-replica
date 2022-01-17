@@ -5,7 +5,7 @@
     tags = ["zendesk_support"]
 )}}
 
-select
+select distinct
     u.name,
     u.id,
     u.active,
@@ -42,6 +42,7 @@ select
         when p.is_employee in ('true') then 'employee'
         else p.profile_type
     end as profile_type,
+    org.organization_id as profile_organization_id,
     org.name as organization_name
 from {{ source('zendesk_support', 'user') }} as u
 left join {{ active_snapshot('profile_snapshot') }} as p

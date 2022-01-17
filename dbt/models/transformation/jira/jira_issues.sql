@@ -509,8 +509,8 @@ combine as (
                 then 'CS-DEV Payments'
         end as product_bug_type,
         case
-            when ilsp.project_name in ('CS-DEV')
-                and ilsp.issue_type in ('Bug')
+            when ilsp.project_name in ('CS-DEV', 'OSHD')
+                and ilsp.issue_type in ('Bug', 'TechOps - Product Bug Reporting & Technical Operations Request', 'Fintech Service Desk')
                 and com.has_code_changes = 1
             then 'CS Production Bug'
             --else null
