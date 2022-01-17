@@ -5,7 +5,7 @@
     tags = ["zendesk_support"]
 )}}
 
-select
+select distinct
     u.name,
     u.id,
     u.active,
