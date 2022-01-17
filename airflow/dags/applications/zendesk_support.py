@@ -20,6 +20,11 @@ from utils import (
     snowflake_connection
 )
 
+"""
+To rerun a given ticket pass the following config:
+{'ticket_id': ticket_number}
+"""
+
 default_args = {
     'owner': 'Javi',
     'depends_on_past': False,
@@ -31,22 +36,27 @@ default_args = {
 
 MAIN_TABLE_NAME = 'zd_ticket_audit'
 STAGING_DIR = '/tmp/zendesk_task_audits/'
-ENDPOINT_URL = 'https://letsdeel.zendesk.com/api/v2/ticket_audits'
 ZENDES_USER = aws_secret('DATA_EMAIL')
 ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
 
 con = snowflake_connection()
 
 
-def main():
+def main(ticket_id: str):
     s3 = S3_Interface()
+
+    # Rerun ticket ID
+    if ticket_id != 'None': 
+        assert ticket_id.isnumeric()
+    else: ticket_id = None
+
 
     # Clean staging folder
     if os.path.exists(STAGING_DIR):
         [os.remove(os.path.join(STAGING_DIR, filename))
             for filename in os.listdir(STAGING_DIR)]
 
-    audit_tables = get_audits()
+    audit_tables = get_audits(ticket_id)
     csv_files = set(write_csv(name, data) for name, data in audit_tables.items())
 
     # Save and load into Snowflake
@@ -67,7 +77,7 @@ def main():
             file_format = (format_name = csv_format skip_header = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"');
         """  
 
-    Variable.set("zendesk_ticket_copy", copy_sql)
+    Variable.set('zendesk_ticket_copy', copy_sql)
     con.close()
     return
 
@@ -76,7 +86,7 @@ def get_csv_headers(file_path):
     with open(file_path, 'r') as f:
         headers = f.readline()
 
-    return '"' + headers.rstrip('\n').upper().replace(',', '","') + '"'
+    return headers.rstrip('\n').upper()
 
 
 def get_last_audit_date():
@@ -90,21 +100,25 @@ def get_last_audit_date():
     return datetime.strptime(max_date, '%Y-%m-%d %H:%M:%S')
 
 
-def get_audits():
-    global ENDPOINT_URL
+def get_audits(rerun_id: str):
 
-    stop_date = get_last_audit_date()
+    if not rerun_id:
+        endpoint_url = 'https://letsdeel.zendesk.com/api/v2/ticket_audits'
+        stop_date = get_last_audit_date()
+    else:
+        endpoint_url = f'https://letsdeel.zendesk.com/api/v2/tickets/{rerun_id}/audits'
+        stop_date = datetime.now() # This will only work if there is no more than one page to process
+
     audit_date = datetime.now()
-    
     holder = record_holder() 
     cnt = 1
-    while ENDPOINT_URL and audit_date >= stop_date:   
+    while endpoint_url and audit_date >= stop_date:   
 
-        audits = make_request(ENDPOINT_URL, auth=(ZENDES_USER, ZENDES_PSWD)).json()
-        ENDPOINT_URL = audits.get('before_url')
+        audits = make_request(endpoint_url, auth=(ZENDES_USER, ZENDES_PSWD)).json()
+        endpoint_url = audits.get('before_url')
         after_url = audits.get('after_url')    
 
-        logging.info(f'Looking at page {cnt} from the Zendek API. {ENDPOINT_URL}')  
+        logging.info(f'Looking at page {cnt} from the Zendek API. {endpoint_url}')  
 
         for audit in audits['audits']:
       
@@ -210,6 +224,7 @@ fetch_api = PythonOperator(
     task_id='fetch_from_api',
     python_callable=main,
     task_group=api_group,
+    op_kwargs={'ticket_id': '{{ dag_run.conf.get("ticket_id") }}'},
     dag=dag
 )
 
