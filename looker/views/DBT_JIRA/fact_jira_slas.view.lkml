@@ -70,6 +70,7 @@ view: fact_jira_slas {
     sql: ${TABLE}."ELAPSED_TIME_BUSINESS_HS_OPEN" ;;
   }
 
+
   dimension: elapsed_time_calendar_hs_open {
     type: number
     sql: ${TABLE}."ELAPSED_TIME_CALENDAR_HS_OPEN" ;;

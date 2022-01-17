@@ -5,8 +5,8 @@ view: tickets_history_fact {
   derived_table: {
     sql: SELECT
           tfh.ticket_id
-          ,COALESCE(MIN(case when field_name = 'assignee_id' then updated else null end),tc.created, MAX(case when field_name = 'status' and value = 'solved' then updated else null end)) as first_response
-          --,COALESCE(min(tchat.chat_first_response), tc.created, MAX(case when field_name = 'status' and value = 'solved' then updated else null end)) as first_response
+          ,COALESCE(MIN(case when field_name = 'assignee_id' then updated else null end),tc.created, MAX(case when field_name = 'status' and value = 'solved' then updated else null end)) as chats_proxy_first_assigment
+          ,COALESCE(min(tchat.chat_first_response), tc.created, MAX(case when field_name = 'status' and value = 'solved' then updated else null end)) as first_response
           ,MAX(case when field_name = 'status' then updated else null end) AS last_updated_status
           ,MAX(case when field_name = 'assignee_id' then updated else null end) AS last_updated_by_assignee
           ,MAX(case when field_name = 'requester_id' then updated else null end) AS last_updated_by_requester
@@ -20,14 +20,37 @@ view: tickets_history_fact {
       LEFT JOIN (
           SELECT ticket_id, created, row_number() over (partition by ticket_id order by created asc) as comment_sequence
           FROM  dbt_zendesk_support.zd_tickets_comment
-          --WHERE public = 'TRUE'
+          WHERE public = 'TRUE'
       ) tc on tc.ticket_id = tfh.ticket_id and tc.comment_sequence = 2
-     -- LEFT JOIN
-       --   dbt_zendesk_support.zd_tickets_chats as tchat
-        --    on tchat.ticket_id = tfh.ticket_id
+      LEFT JOIN
+          dbt_zendesk_support.zd_tickets_chats as tchat
+            on tchat.ticket_id = tfh.ticket_id
 
       GROUP BY tfh.ticket_id, tc.created ;;
   }
+
+####### proxy temporary calculaiton for chats
+  dimension_group: chats_proxy_first_assigment {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.chats_proxy_first_assigment ;;
+  }
+
+
+
+#######
+
+
+
 
   dimension_group: first_response {
     type: time

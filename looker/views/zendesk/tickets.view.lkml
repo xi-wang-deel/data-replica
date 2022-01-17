@@ -241,6 +241,18 @@ view: tickets{
     description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
   }
 
+  dimension: submitter_name {
+    type: string
+    sql: ${TABLE}.submitter_name ;;
+    description: "The name of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+  }
+
+  dimension: is_submitter_agent {
+    type: yesno
+    sql: ${TABLE}.submitter_role = 'agent' ;;
+    description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+  }
+
   dimension: ticket_age_days_tier {
     description: "Tiered ticket age in days"
     type: tier
@@ -358,6 +370,23 @@ view: tickets{
   dimension: hours_to_solve {
     type: number
     sql: 1.00 * DATEDIFF(hour,${created_raw}, ${tickets_history_fact.solved_raw}) ;;
+  }
+
+  ### proxy calculation for chats 1st assigment (temporary)
+
+  dimension: days_to_chats_proxy_first_assigment {
+    type: number
+    sql: 1.00 * DATEDIFF(day,${created_date}, ${tickets_history_fact.chats_proxy_first_assigment_date}) ;;
+  }
+
+  dimension: minutes_to_chats_proxy_first_assigment {
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
+  }
+
+  dimension: hours_to_chats_proxy_first_assigment {
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
   }
 
   ##############################
@@ -501,6 +530,27 @@ view: tickets{
     }
     drill_fields: [response_detail*]
   }
+
+#####proxy temporary calculations for
+
+  measure: avg_minutes_to_chats_proxy_first_assigment {
+    type: average
+    sql: ${minutes_to_chats_proxy_first_assigment} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: avg_hours_to_chats_proxy_first_assigment {
+    type: average
+    sql: ${hours_to_chats_proxy_first_assigment} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+############
 
   measure: avg_minutes_to_first_response {
     type: average

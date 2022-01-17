@@ -1,5 +1,6 @@
 include: "../../views/zendesk/*.view.lkml"
 include: "../../views/DBT_POSTGRES_RDS/*.view.lkml"
+include: "users.view.lkml"
 
 explore: tickets {
   persist_for: "3 hours"
@@ -158,9 +159,9 @@ explore: tickets {
   }
 
   join: dim_organization {
-    view_label: "Organization Postgres DB Details"
+    view_label: "User Organization Postgres DB Details"
     type: left_outer
-    sql_on: ${dim_organization.id} = ${tickets.organization_id} ;;
+    sql_on: ${dim_organization.id} = ${assignee.organization_id} ;;
     relationship: one_to_one
   }
 
