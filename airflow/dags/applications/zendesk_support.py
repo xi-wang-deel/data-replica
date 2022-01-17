@@ -22,11 +22,12 @@ from utils import (
 
 """
 To rerun a given ticket pass the following config:
-{'ticket_id': ticket_number}
+{'ticket_id': ticket_number} or set var zendesk_api_rerun_ticket_id
+
+The config variable overrides the env variable.
 """
 
 default_args = {
-    'owner': 'Javi',
     'depends_on_past': False,
     'start_date': datetime(2021, 9, 21),
     'on_failure_callback': slack_alert,
@@ -101,11 +102,15 @@ def get_last_audit_date():
 
 
 def get_audits(rerun_id: str):
+    
+    if not rerun_id:
+        rerun_id = Variable.get('zendesk_api_rerun_ticket_id', None)
 
     if not rerun_id:
         endpoint_url = 'https://letsdeel.zendesk.com/api/v2/ticket_audits'
         stop_date = get_last_audit_date()
     else:
+        logging.info(f'Rerunning Ticket ID: {rerun_id}')
         endpoint_url = f'https://letsdeel.zendesk.com/api/v2/tickets/{rerun_id}/audits'
         stop_date = datetime.now() # This will only work if there is no more than one page to process
 
