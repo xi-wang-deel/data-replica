@@ -342,6 +342,12 @@ view: fact_jira_issues {
     sql: ${TABLE}."OPS_SERVICE_HELP_DESK_SUBGROUP" ;;
   }
 
+  dimension: number_of_assignees {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_ASSIGNEES"  ;;
+    description: "# of users that have been assigned to the issue"
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

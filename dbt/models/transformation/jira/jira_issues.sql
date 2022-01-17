@@ -205,6 +205,17 @@ team_handling as (
     group by 1
 ),
 
+assignees as (
+    select
+        jcl.issue_id,
+        count(distinct jcl.field_value_updated) as number_of_assignees
+    from transformation.dbt_jira.jira_changelogs jcl
+    where
+        jcl.field_name = 'Assignee'
+        and jcl.field_value_updated is not null
+    group by 1
+),
+
 escalated as (
     select
         jcl.issue_id,
@@ -532,7 +543,8 @@ combine as (
         end as ops_service_help_desk_subgroup,
         sst.sla_starting_timer,
         frt.first_response_time,
-        tow.team_owning_the_request
+        tow.team_owning_the_request,
+        coalesce(a.number_of_assignees,0) as number_of_assignees
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -581,6 +593,8 @@ combine as (
             on frt.issue_id = ilsp.issue_id
         left join team_owner as tow
             on tow.issue_id = ilsp.issue_id
+        left join assignees as a
+            on a.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -634,6 +648,7 @@ select
     ops_service_help_desk_subgroup,
     sla_starting_timer,
     first_response_time,
-    team_owning_the_request
+    team_owning_the_request,
+    number_of_assignees
 
 from combine
