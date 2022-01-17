@@ -1,50 +1,72 @@
 import datetime
 from airflow import DAG
 from datetime import timedelta
-from airflow.sensors.external_task import ExternalTaskSensor
+from fivetran_provider.operators.fivetran import FivetranOperator
+from fivetran_provider.sensors.fivetran import FivetranSensor
+from airflow.operators.dummy import DummyOperator
 
-from slack_utils import slack_alert
 from dbt_utils import DbtTaskGenerator
-
-
+from slack_utils import(
+    slack_alert,
+    slack_miss_sla
+)
 
 default_args = {
     'owner': 'Mat',
     'depends_on_past': False,
-    # 'email': ['mateusz@letsdeel.com'],
-    # 'email_on_failure': True,
     'on_failure_callback': slack_alert,
     'retries': 1,
     'retry_delay': timedelta(minutes=5),
-    'start_date': datetime.datetime(2021, 8, 10)
+    'start_date': datetime.datetime(2021, 8, 10),
+    'max_active_runs': 1,
+    'sla': datetime.timedelta(minutes=50),
 }
+
+fivetran_ids = {
+    'salesforce': 'fairer_aviation',
+    'google': 'grease_jealous',
+    'linkedin': 'sandworm_swab',
+    'facebook': 'accompaniment_reversible',
+    'bing': 'unsoiled_luckily',
+    'twitter': 'helper_humorous',
+}
+
+dbt_tags = list(fivetran_ids.keys()) + ['attribution_model']
 
 dag = DAG(
     dag_id='attribution_model',
     default_args=default_args,
-    schedule_interval="0 4-20/12 * * *",
-    tags=["marketing", "dbt"],
-    description='Complete attribution_model transformation pipeline',
+    schedule_interval='0 4-20/12 * * *',
+    tags=['sales', 'fivetran' 'dbt'],
+    description='Load and transform sales data',
+    sla_miss_callback=slack_miss_sla,
     catchup=False
 )
 
-wait_for_paid_platforms = ExternalTaskSensor(
+sales_transformations = DbtTaskGenerator(
     dag=dag,
-    task_id='wait_for_paid_platforms',
-    external_dag_id='paid_platforms',
-    timeout=60*50,
+    tag=dbt_tags
 )
 
-wait_for_salesforce = ExternalTaskSensor(
-    dag=dag,
-    task_id='wait_for_salesforce',
-    external_dag_id='salesforce',
-    timeout=60*50,
-)
+upstream = {
+    'attribution_model': DummyOperator(dag=dag, task_id='heap_dummy')
+}
 
-attribution_model = DbtTaskGenerator(
-    dag=dag,
-    tag='attribution_model'
-)
+for source, conn_id in fivetran_ids.items():
+    opt = FivetranOperator(
+        task_id=f'call_{source}',
+        fivetran_conn_id='fivetran_conn',
+        connector_id=conn_id,
+        dag=dag
+    ) 
+    snr = FivetranSensor(
+        task_id=f'{source}_sensor',
+        fivetran_conn_id='fivetran_conn',
+        connector_id=conn_id,
+        poke_interval=5,
+        dag=dag
+    )
+    opt >> snr
+    upstream.setdefault(source, []).append(snr)
 
-attribution_model.map_tasks(upstream=wait_for_salesforce >> wait_for_paid_platforms)
+sales_transformations.map_tasks(upstream=upstream)

@@ -1,6 +1,6 @@
 {{config({
     "schema": "salesforce",
-    "tags": ["attribution_model","salesforce"]
+    "tags": ["salesforce"]
   })
 }}
 

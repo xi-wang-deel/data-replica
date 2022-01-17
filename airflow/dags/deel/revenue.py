@@ -28,7 +28,7 @@ wait_raw_load = ExternalTaskSensor(
     dag=dag,
     task_id='wait_raw_load',
     external_dag_id='elt_deel_databases',
-    timeout=60*50,
+    timeout=60*60,
 )
 
 revenue_tasks = DbtTaskGenerator(

@@ -1,6 +1,7 @@
 import json
 import pickle
 from collections import namedtuple
+from collections.abc import Iterable
 from typing import Optional, List, Tuple, Union
 from airflow import DAG
 from airflow.models import Variable
@@ -51,12 +52,12 @@ class DbtTaskGenerator(TaskMixin):
     def __init__(
         self, 
         dag: Optional[DAG] = None, 
-        tag: Optional[Union[str, list]] = None,
+        tag: Optional[Union[str, Iterable]] = None,
         **kwargs
     ):
         super().__init__()
         self.dag = dag or DagContext.get_current_dag()
-        self.tag = tag if type(tag) == list else tag.split()
+        self.tag = tag if isinstance(tag, Iterable) else tag.split()
         self.kwargs = kwargs
 
         self.data = get_manifest()
@@ -70,7 +71,17 @@ class DbtTaskGenerator(TaskMixin):
 
 
     def map_tasks(self, upstream: Union[BaseOperator, dict]=None, downstream: BaseOperator=None) -> None:
-        """Creates all of the DAG's mappings"""
+        """
+        Creates all of the DAG's mappings
+
+        :param upstream: upstream tasks to the dbt models.
+        :type dag: Airflow Task or a dict(dbt_tag: task). 
+            This param also takes a list of upstream tasks for a given dbt tag -> dict(dbt_tag: [tasks]).
+
+        :param downstream: downstream task to the dbt models.
+        :type dag: Airflow Task.
+        """
+
         if downstream: dependencies = set()
         node_names = set(n.name for n in self.nodes)
 
@@ -96,8 +107,12 @@ class DbtTaskGenerator(TaskMixin):
 
             # Set upstream nodes
             if upstream and not [up for up in upstream_nodes if up in node_names]:
-                if type(upstream) != dict: upstream >> self.dbt_tasks[node.name]
-                else: upstream.get(node.tag) >> self.dbt_tasks[node.name]
+                if type(upstream) != dict:
+                    upstream >> self.dbt_tasks[node.name]
+                elif isinstance(upstream.get(node.tag), Iterable):
+                    [up >> self.dbt_tasks[node.name] for up in upstream.get(node.tag)]                      
+                else: 
+                    upstream.get(node.tag) >> self.dbt_tasks[node.name]
 
         # Set downstream nodes
         if downstream:

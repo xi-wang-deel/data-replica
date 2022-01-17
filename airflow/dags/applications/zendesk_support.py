@@ -165,7 +165,7 @@ def write_csv(filename: str, data: dict) -> os.path:
         os.mkdir(STAGING_DIR) 
 
     with open(file_path, 'w') as f:
-        writer = csv.DictWriter(f, fieldnames=data['headers'], quotechar='"', quoting=csv.QUOTE_MINIMAL)
+        writer = csv.DictWriter(f, fieldnames=data['headers'], quotechar='"', quoting=csv.QUOTE_NONNUMERIC)
         writer.writeheader()
         try:
             writer.writerows(data['rows'])

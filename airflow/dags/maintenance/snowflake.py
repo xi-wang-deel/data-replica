@@ -3,6 +3,7 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from dbt_utils import get_manifest
 from slack_utils import slack_alert
@@ -12,8 +13,13 @@ from utils import (
     aws_secret
 )
 
+DBS = Variable.get('snowflake_dev_dbs')
 con = snowflake_connection()
 dbt_con = snowflake_connection('dbt')
+default_args = {
+    'on_failure_callback': slack_alert,
+    'start_date': datetime.datetime(2021,9,22)
+}
 
 
 def dbt_models() -> set:
@@ -118,13 +124,6 @@ def drop_obsolete_pr_dbs() -> str:
     return 'Dropped dbs:\n' + '\n'.join(dropped)
 
 
-
-default_args = {
-    'owner': 'Leo',
-    'on_failure_callback': slack_alert,
-    'start_date': datetime.datetime(2021,9,22)
-}
-
 dag = DAG(
     dag_id='clean_snowflake',
     default_args=default_args,
@@ -145,3 +144,39 @@ drop_obsolete_databases = PythonOperator(
     dag=dag, 
     python_callable=drop_obsolete_pr_dbs
 )
+
+base_sql="""
+    create or replace database dev_{db} clone {db};
+    grant usage on database dev_{db} to developer;
+
+    grant ownership on all schemas in database dev_{db} to role developer revoke current grants;
+    grant ownership on future schemas in database dev_{db} to role developer revoke current grants;
+
+    grant ownership on all tables in database dev_{db} to role developer revoke current grants;
+    grant ownership on future tables in database dev_{db} to role developer revoke current grants;
+
+    grant ownership on all views in database dev_{db} to role developer revoke current grants;
+    grant ownership on future views in database dev_{db} to role developer revoke current grants;
+    
+    grant ownership on all functions in database dev_{db} to role developer revoke current grants;
+    grant ownership on future functions in database dev_{db} to role developer revoke current grants;
+
+
+    grant usage on database dev_{db} to role reporter;
+
+    grant usage on all schemas in database dev_{db} to role reporter;
+    grant select on all tables in database dev_{db} to role reporter;
+    grant select on all views in database dev_{db} to role reporter;
+
+    grant usage on future schemas in database dev_{db} to role reporter;
+    grant select on future tables in database dev_{db} to role reporter;
+    grant select on future views in database dev_{db} to role reporter;
+"""
+
+for db in DBS.split(','):
+    drop_obsolete_tables >> SnowflakeOperator(
+        task_id='refresh_dev_' + db, 
+        dag=dag, 
+        snowflake_conn_id='snowflake_conn', 
+        sql=base_sql.format(db=db)
+    )
