@@ -60,9 +60,25 @@ view: fact_jira_slas {
     sql: ${TABLE}."SLA_GOAL_DURATION_HS" ;;
   }
 
-  dimension: sla_remaining_time_hs {
+  dimension: sla_remaining_time_in_hs {
     type: number
-    sql: ${TABLE}."SLA_REMAINING_TIME_HS" ;;
+    sql:
+        case
+            when ${TABLE}."SLA_REMAINING_TIME_HS" > 0
+            then ${TABLE}."SLA_REMAINING_TIME_HS"
+            else 0
+        end ;;
+  }
+
+
+  dimension: sla_time_since_breached_in_hs {
+    type: number
+    sql:
+        case
+            when ${TABLE}."SLA_REMAINING_TIME_HS" < 0
+            then (${TABLE}."SLA_REMAINING_TIME_HS"*-1)
+            else 0
+        end ;;
   }
 
   dimension: elapsed_time_business_hs_open {
