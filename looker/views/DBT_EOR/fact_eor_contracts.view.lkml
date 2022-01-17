@@ -1070,6 +1070,33 @@ view: fact_eor_contracts {
     sql: coalesce(${time_off_start_timezone_raw}, ${time_off_end_timezone_raw}) ;;
   }
 
+  dimension_group: requested_termination_timezone {
+    type: time
+    timeframes: [
+      time,
+      date,
+    ]
+    sql: convert_timezone(${contract.timezone}, ${TABLE}."REQUESTED_TERMINATION_DATE") ;;
+  }
+
+  dimension_group: sow_effective_timezone {
+    type: time
+    timeframes: [
+      time,
+      date,
+    ]
+    sql: convert_timezone(${contract.timezone}, ${fact_eor_sow.effective_raw}) ;;
+  }
+
+  dimension_group: amended_start_timezone {
+    type: time
+    timeframes: [
+      time,
+      date,
+    ]
+    sql: case when ${fact_eor_sow.amended_items}::text ilike '%startdate%' then convert_timezone(${contract.timezone}, ${fact_eor_sow.start_raw}) end;;
+  }
+
 # Fields for insurer values
 
   dimension: payroll_file_number {
