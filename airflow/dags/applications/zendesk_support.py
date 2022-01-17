@@ -111,6 +111,7 @@ def get_audits(rerun_id: str):
         stop_date = get_last_audit_date()
     else:
         logging.info(f'Rerunning Ticket ID: {rerun_id}')
+        Variable.set('zendesk_api_rerun_ticket_id', '')
         endpoint_url = f'https://letsdeel.zendesk.com/api/v2/tickets/{rerun_id}/audits'
         stop_date = datetime.now() # This will only work if there is no more than one page to process
 
