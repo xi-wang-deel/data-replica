@@ -257,6 +257,13 @@ view: users {
    description: "The user's profile type in Admin Integration, matched by email"
  }
 
+  dimension: profile_organization_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.profile_organization_id ;;
+    description: "The ID of the user's organization in Postgres."
+  }
+
   dimension: user_organization_name {
     type: string
     sql: ${TABLE}.ORGANIZATION_NAME ;;

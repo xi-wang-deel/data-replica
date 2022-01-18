@@ -342,6 +342,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."OPS_SERVICE_HELP_DESK_SUBGROUP" ;;
   }
 
+  dimension: team_owning_the_request {
+    type: string
+    sql: ${TABLE}."TEAM_OWNING_THE_REQUEST" ;;
+  }
+
   dimension: number_of_assignees {
     type: number
     sql: ${TABLE}."NUMBER_OF_ASSIGNEES"  ;;
@@ -525,11 +530,14 @@ dimension_group: sla_start_timer{
 
   measure: count_cs_dev_tickets {
     type: count_distinct
-    sql: case when ${project_name} = 'CS-DEV' then ${id} end ;;
-    filters: {
-      field: fact_jira_issues.project_name
-      value: "CS-DEV"
-    }
+    sql: case
+            when ${project_name} = 'CS-DEV' then ${id}
+            when ${OPS_SD_SubCategory} = 'TechOps - Product Bug Reporting & Technical Operations Request' then ${id}
+        end ;;
+    #filters: {
+    #  field: fact_jira_issues.project_name
+    #  value: "CS-DEV"
+    #}
     drill_fields: [csdev_detail*]
   }
 
