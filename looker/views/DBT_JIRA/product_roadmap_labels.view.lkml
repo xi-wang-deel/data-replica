@@ -107,6 +107,8 @@ view: product_roadmap_labels {
   dimension: epic_link {
     type: string
     sql: ${TABLE}."EPIC_LINK";;
+    html: <a href="{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+    label: "View in Jira"
   }
 
   dimension: custom_team_name {
