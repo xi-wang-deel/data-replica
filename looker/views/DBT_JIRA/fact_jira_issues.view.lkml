@@ -757,6 +757,44 @@ dimension_group: sla_start_timer{
     drill_fields: [issue_detail_oshd*]
   }
 
+
+### TIME FROM NEW TO FIRST ASSIGNED ###
+  measure: avg_minutes_to_assign {
+    type: average
+    label: "Avg minutes to assign"
+    group_label: "Time to from new to first assigned"
+    value_format: "0.00"
+    sql: datediff('minute', ${created_day_raw}, ${first_assigned_time}) ;;
+    drill_fields: [issue_detail_oshd*]
+  }
+
+  measure: median_minutes_to_assign {
+    type: number
+    label: "Median minutes to assign"
+    group_label: "Time to from new to first assigned"
+    value_format: "0.00"
+    sql: median(datediff('minute', ${created_day_raw}, ${first_assigned_time})) ;;
+    drill_fields: [issue_detail_oshd*]
+  }
+
+  measure: avg_hours_to_assign {
+    type: average
+    label: "Avg hours to assign"
+    group_label: "Time to from new to first assigned"
+    value_format: "0.00"
+    sql: datediff('hour', ${created_day_raw}, ${first_assigned_time}) ;;
+    drill_fields: [issue_detail_oshd*]
+  }
+
+  measure: median_hours_to_assign {
+    type: number
+    label: "Median hours to assign"
+    group_label: "Time to from new to first assigned"
+    value_format: "0.00"
+    sql: median(datediff('hour', ${created_day_raw}, ${first_assigned_time})) ;;
+    drill_fields: [issue_detail_oshd*]
+  }
+
   measure: handled_by_service_ops {
     type: sum
     sql: case
