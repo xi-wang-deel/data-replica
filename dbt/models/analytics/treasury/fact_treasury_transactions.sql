@@ -17,7 +17,8 @@ select
     tft.provider,
     tft.financial_account_id,
     tft.account_no,
-    tft.direction
+    tft.direction,
+    tft.usd_amount
 from {{ active_snapshot('treasury_financial_transactions_snapshot') }} tft
     left join {{ active_snapshot('treasury_users_snapshot') }} tu
         on tu.user_id = tft.creator_id

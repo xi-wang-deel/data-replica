@@ -7,24 +7,35 @@ include: "../views/DBT_TREASURY/*.view.lkml"
    join: financial_institution {
      from:  dim_treasury_financial_institution
      relationship: many_to_one
+     type: left_outer
      sql_on:  ${financial_account.financial_institution_id} = ${financial_institution.financial_institution_id} ;;
    }
 
    join: legal_entity {
      from:  dim_treasury_deel_entity
      relationship: many_to_one
+     type: left_outer
      sql_on: ${financial_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
    }
 
-   join: balances {
+   join: all_balances {
      from:  fact_treasury_balances
      relationship: one_to_many
-     sql_on: ${financial_account.financial_account_id} = ${balances.financial_account_id} ;;
+     type: full_outer
+     sql_on: ${financial_account.financial_account_id} = ${all_balances.financial_account_id} ;;
+   }
+
+   join: last_balance_per_day {
+     from:  fact_last_treasury_balance_per_day
+     relationship: one_to_many
+     type: full_outer
+     sql_on: ${financial_account.financial_account_id} = ${last_balance_per_day.financial_account_id} ;;
    }
 
    join: transactions {
       from: fact_treasury_transactions
       relationship: one_to_many
+      type: full_outer
       sql_on: ${financial_account.financial_account_id} = ${transactions.financial_account_id} ;;
    }
 

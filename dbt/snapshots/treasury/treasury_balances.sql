@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_treasury',
     unique_key = 'balance_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy='check',
+    check_cols=['_fivetran_synced', 'usd_balance'],
   )
 }}
 
@@ -18,6 +18,7 @@ select
     provider,
     name,
     currency,
+    usdbalance as usd_balance,
 
     createdat as created_at,
     cast(null as timestamptz) as deleted_at,

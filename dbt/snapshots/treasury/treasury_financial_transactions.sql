@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_treasury',
     unique_key = 'financial_transaction_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy='check',
+    check_cols=['_fivetran_synced', 'usd_amount'],
   )
 }}
 
@@ -21,6 +21,7 @@ select
     financialaccountid as financial_account_id,
     account as account_no,
     direction,
+    usdamount as usd_amount,
 
     createdat as created_at,
     cast(null as timestamptz) as deleted_at,

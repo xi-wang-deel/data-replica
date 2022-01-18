@@ -44,6 +44,11 @@ view: fact_treasury_balances {
     sql: ${TABLE}."BALANCE" ;;
   }
 
+  measure: usd_balance {
+    type: sum
+    sql: ${TABLE}."USD_BALANCE" ;;
+  }
+
   dimension: provider {
     type: string
     sql: ${TABLE}."PROVIDER" ;;

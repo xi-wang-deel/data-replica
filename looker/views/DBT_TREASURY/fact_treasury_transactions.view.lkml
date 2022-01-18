@@ -28,6 +28,11 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."AMOUNT" ;;
   }
 
+  measure: usd_amount {
+    type: sum
+    sql: ${TABLE}."USD_AMOUNT" ;;
+  }
+
   dimension: currency {
     type: string
     sql: ${TABLE}."CURRENCY" ;;
