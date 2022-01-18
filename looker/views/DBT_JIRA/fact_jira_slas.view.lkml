@@ -81,6 +81,17 @@ view: fact_jira_slas {
         end ;;
   }
 
+
+# dimension: sla_time_since_breached_in_days {
+#   type: number
+#   sql:
+#       case
+#           when ${TABLE}."SLA_REMAINING_TIME_HS" < 0
+#           then (${TABLE}."SLA_REMAINING_TIME_HS"*-1/24)
+#           else 0
+#       end ;;
+# }
+
   dimension: elapsed_time_business_hs_open {
     type: number
     sql: ${TABLE}."ELAPSED_TIME_BUSINESS_HS_OPEN" ;;
