@@ -7,7 +7,7 @@
 
 with main_data as (
     select
-           date_trunc('month', fr.revenue_date) as mth,
+           date_trunc('month', fr.sales_revenue_date) as mth,
            fr.organization_id,
            sum(fr.revenue_in_usd) as revenue_in_usd
     from

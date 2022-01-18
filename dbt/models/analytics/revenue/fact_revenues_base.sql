@@ -42,6 +42,7 @@ with revenue_union as (
         profile_id::int as profile_id,
         team_id, 
         created_at::date as revenue_date,
+        created_at::date as sales_revenue_date,
         'advance_fee' as type,
         currency,
         amount_usd as revenue_in_usd
@@ -64,6 +65,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         created_at::date as revenue_date,
+        created_at::date as sales_revenue_date,
         type,
         currency,
         amount_usd
@@ -83,6 +85,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         created_at::date as revenue_date,
+        created_at::date as sales_revenue_date,
         'card_interchange' as type,
         currency, 
         amount_usd
@@ -102,6 +105,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         created_at::date as revenue_date,
+        created_at::date as sales_revenue_date,
         'dlocal' as type,
         currency,
         amount_usd
@@ -124,6 +128,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         created_at::date as revenue_date,
+        created_at::date as sales_revenue_date,
         revenue_stream_type as type,
         currency, 
         amount_usd
@@ -143,6 +148,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         created_at::date as revenue_date,
+        created_at::date as sales_revenue_date,
         'early_pay_out' as type,
         currency,
         amount_usd
@@ -162,6 +168,7 @@ with revenue_union as (
         profile_id, 
         team_id,
         created_at::date as revenue_date,
+        created_at::date as sales_revenue_date,
         'eor' as type,
         currency, 
         amount_usd                  -- TODO: #710 There are many records with no rate so the amount_usd comes in as null
@@ -181,6 +188,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         created_at::date as revenue_date,
+        created_at::date as sales_revenue_date,
         hr_type as type,
         currency, 
         amount_usd
@@ -200,6 +208,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         created_at::date as revenue_date,
+        created_at::date as sales_revenue_date,
         'fx_advance_fee' as type,
         currency, 
         amount_usd
@@ -222,6 +231,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         created_at::date as revenue_date,
+        created_at::date as sales_revenue_date,
         revenue_type as type,
         currency, 
         amount_usd
@@ -241,6 +251,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
         'fx_deel_crypto' as type,
         currency, 
         amount_usd
@@ -260,6 +271,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
         'fx_pay_in_spread' as type,
         currency,
         amount_usd
@@ -285,6 +297,7 @@ with revenue_union as (
         profile_id,
         team_id, 
         paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
         payment_type as type, 
         currency,
         amount_usd
@@ -307,6 +320,7 @@ with revenue_union as (
         profile_id,
         team_id,
         paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
         provider_type as type,
         currency, 
         amount_usd
@@ -326,6 +340,7 @@ with revenue_union as (
         profile_id,
         team_id,
         paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
         'payment_fees' as type,
         currency,
         amount_usd
@@ -349,6 +364,7 @@ with revenue_union as (
         profile_id, 
         team_id,
         paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
         payment_method as type,
         currency,
         amount_usd
@@ -368,6 +384,7 @@ with revenue_union as (
         profile_id,
         team_id,
         paid_at::date as revenue_date,
+        sales_revenue_date::date as sales_revenue_date,
         saas_type,
         currency,
         amount_usd
@@ -387,6 +404,7 @@ with revenue_union as (
         profile_id, 
         team_id, 
         paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
         'service_fees' as type,
         currency,
         amount_usd
@@ -406,6 +424,7 @@ with revenue_union as (
         profile_id,
         team_id, 
         paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
         'transferwise_fee' as type,
         currency,
         amount_usd
@@ -425,6 +444,7 @@ with revenue_union as (
         profile_id,
         team_id,
         paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
         'transferwise' as type,
         currency,
         amount_usd
@@ -438,6 +458,7 @@ with revenue_union as (
 
 select
     ru.revenue_date,
+    ru.sales_revenue_date,
     ru.revenue_stream_id,
     ru.ref_id,
     ru.invoice_id,
@@ -469,3 +490,4 @@ from
         on te.team_id = ifnull(ru.team_id, t.team_id)
     left join {{ date_snapshot('profile_snapshot', 'profile_id') }} p
         on p.profile_id = ru.profile_id
+where ifnull(ru.profile_id,0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815

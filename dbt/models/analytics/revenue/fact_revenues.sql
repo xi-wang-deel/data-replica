@@ -8,6 +8,7 @@
 with base as (
     select
         r.revenue_date,
+        r.sales_revenue_date,
         r.revenue_stream_id,
         r.ref_id,
         r.invoice_id,
@@ -35,7 +36,7 @@ with base as (
 first_revenue_date_per_contract as (
     select
         contract_id,
-        min(revenue_date) as first_revenue_date_per_contract
+        min(sales_revenue_date) as first_revenue_date_per_contract
     from base
     group by 1
 ),
@@ -44,7 +45,7 @@ last_profile_activity as (
     select distinct
         profile_id,
         revenue_stream_id,
-        to_char(revenue_date, 'YYYY-MM') as revenue_date
+        to_char(sales_revenue_date, 'YYYY-MM') as sales_revenue_date
     from base
     where
         revenue_date < to_char(current_timestamp(), 'YYYY-MM-01')
@@ -54,7 +55,7 @@ last_profile_activity as (
 fake_accounts_definition as ( -- fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
     select
         base.profile_id,
-        count(distinct to_char(base.revenue_date, 'YYYY-MM')) as unique_revenue_months,
+        count(distinct to_char(base.sales_revenue_date, 'YYYY-MM')) as unique_revenue_months,
         sum(base.revenue_in_usd) as revenue_in_usd
     from base
         left join {{ ref('dim_client') }} cl
@@ -68,7 +69,7 @@ fake_accounts_definition as ( -- fake: revenue generated only in one month, lowe
     group by 1
     having
         sum(base.revenue_in_usd) < 10
-        and count(distinct to_char(base.revenue_date, 'YYYY-MM')) = 1
+        and count(distinct to_char(base.sales_revenue_date, 'YYYY-MM')) = 1
 ),
 
 active_org_input as ( -- should be taken from fact_organization_activity but had a cycle
@@ -98,6 +99,7 @@ first_paid_invoice_per_org as ( -- THIS HAS TO BE REDESIGNED, WE HAVE TO USE DIM
 
 select
     b.revenue_date,
+    b.sales_revenue_date,
     b.ref_id,
     b.invoice_id,
     b.contract_id,
@@ -111,13 +113,13 @@ select
     b.organization_id,
     b.account_id,
     b.account_owner_id,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company, -- default Deel standard
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_company_1mth,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM'), true, false) as is_new_company_2mths,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '4 months', 'YYYY-MM'), true, false) as is_new_company_4mths,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '6 months', 'YYYY-MM'), true, false) as is_new_company_6mths,
-    iff(to_char(b.revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '12 months', 'YYYY-MM'), true, false) as is_new_company_12mths,
-    iff(to_char(b.revenue_date, 'YYYY-MM') = to_char(frdpc.first_revenue_date_per_contract, 'YYYY-MM'), true, false) as is_new_contract,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company, -- default Deel standard
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_company_1mth,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM'), true, false) as is_new_company_2mths,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '4 months', 'YYYY-MM'), true, false) as is_new_company_4mths,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '6 months', 'YYYY-MM'), true, false) as is_new_company_6mths,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '12 months', 'YYYY-MM'), true, false) as is_new_company_12mths,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') = to_char(frdpc.first_revenue_date_per_contract, 'YYYY-MM'), true, false) as is_new_contract,
     iff(aoi.activity_month is not null, true, false) as is_org_active_in_revenue_month,
     case
         when is_new_company = true then 'New activity'
@@ -136,7 +138,7 @@ from
     left join last_profile_activity pa
         on pa.profile_id = b.profile_id
         and pa.revenue_stream_id = b.revenue_stream_id
-        and pa.revenue_date = to_char(b.revenue_date - interval '1 month', 'YYYY-MM')
+        and pa.sales_revenue_date = to_char(b.sales_revenue_date - interval '1 month', 'YYYY-MM')
     left join fake_accounts_definition fad
         on fad.profile_id = b.profile_id
     left join first_paid_invoice_per_org fpipo
@@ -145,4 +147,4 @@ from
         on frdpc.contract_id = b.contract_id
     left join active_org_input aoi
         on aoi.organization_id = b.organization_id
-        and to_char(b.revenue_date, 'YYYY-MM') = to_char(aoi.activity_month, 'YYYY-MM')
+        and to_char(b.sales_revenue_date, 'YYYY-MM') = to_char(aoi.activity_month, 'YYYY-MM')

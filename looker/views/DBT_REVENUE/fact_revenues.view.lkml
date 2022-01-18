@@ -123,6 +123,20 @@ view: revenues {
     sql: ${TABLE}."REVENUE_DATE" ;;
   }
 
+  dimension_group: sales_revenue {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."SALES_REVENUE_DATE" ;;
+  }
+
   dimension_group: rev_day_of_month {
     type: time
     view_label: "_PoP"

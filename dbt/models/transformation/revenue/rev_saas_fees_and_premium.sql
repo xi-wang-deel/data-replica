@@ -9,13 +9,16 @@ with fees as (
     select
         inv.transaction_id,
         inv.invoice_id,
+        inv.root_invoice_id,
         inv.contract_id,
+        inv.description,
         null as real_contract_oid,
         null as real_contract_id,
         inv.profile_id,
         inv.team_id,
         'v1' as version,
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
+        inv.issued_at,
         inv.currency,
         abs(inv.amount) as amount,
         iff(inv.contract_id = -221, 'deel_premium', 'saas_fee') as saas_type,
@@ -37,13 +40,16 @@ with fees as (
     select
         tr.transaction_id,
         inv.invoice_id,
+        inv.root_invoice_id,
         inv.contract_id,
+        inv.description,
         cs.contract_oid as real_contract_oid,
         cs.contract_id as real_contract_id,
         inv.profile_id,
         tr.team_id,
         'v2' as version,
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
+        inv.issued_at,
         tr.currency,
         round(abs(tr.amount) /
             iff(count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id) = 0,
@@ -75,7 +81,9 @@ with fees as (
     select
         tr.transaction_id,
         inv.invoice_id,
+        inv.root_invoice_id,
         inv.contract_id,
+        inv.description,
         case
             when inv.contract_id = -208 then trim(split_part(inv.description, 'for contract ', 2))
             when inv.contract_id = -221 then trim(replace(split_part(inv.description, 'for contract ', 2), ' plus remainder of the notice period', ''))
@@ -85,6 +93,7 @@ with fees as (
         tr.team_id,
         'v2' as version,
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
+        inv.issued_at,
         tr.currency,
         abs(tr.amount) as amount,
         iff(inv.contract_id = -221, 'deel_premium', 'saas_fee') as saas_type,
@@ -112,21 +121,26 @@ with fees as (
 )
 
 select
-    transaction_id,
-    invoice_id,
-    contract_id,
-    real_contract_oid,
-    real_contract_id,
-    profile_id,
-    team_id,
-    version,
-    paid_at,
-    currency,
-    amount,
-    saas_type,
-    fx_rate,
-    fx_risks,
-    fx_risk,
-    is_deel_shield,
-    round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd
+    fees.transaction_id,
+    fees.invoice_id,
+    fees.root_invoice_id,
+    fees.contract_id,
+    fees.description,
+    fees.real_contract_oid,
+    fees.real_contract_id,
+    fees.profile_id,
+    fees.team_id,
+    fees.version,
+    fees.paid_at,
+    coalesce(fc.issued_at, fees.issued_at) as sales_revenue_date, -- coalesce(fc.first_due_date, fc.last_due_date, fees.issued_at) this dates were giving wrong results
+    fees.currency,
+    fees.amount,
+    fees.saas_type,
+    fees.fx_rate,
+    fees.fx_risks,
+    fees.fx_risk,
+    fees.is_deel_shield,
+    round(fees.amount / fees.fx_rate * (1 + coalesce(fees.fx_risks, fees.fx_risk, 0)),2) as amount_usd
 from fees
+    left join {{ ref('fact_invoices') }} fc
+        on fc.invoice_id = fees.root_invoice_id
