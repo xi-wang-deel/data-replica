@@ -1,11 +1,11 @@
 view: customer_success_manager {
   derived_table: {
     sql:
-      SELECT
+      select
         user_id,
         user_name
-      FROM analytics.dbt_sales.dim_salesforce_user
-      WHERE department = 'Success';;
+      from analytics.dbt_sales.dim_salesforce_user
+      where team ilike '%success%' or department ilike '%success%';;
   }
   dimension: user_id {
     type: string
