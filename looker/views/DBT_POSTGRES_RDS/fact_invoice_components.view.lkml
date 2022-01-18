@@ -18,6 +18,12 @@ view: fact_invoice_components {
     sql: ${TABLE}."AMOUNT" ;;
   }
 
+  dimension: amount_usd {
+    type: number
+    value_format: "$0.00"
+    sql: ${TABLE}."AMOUNT_USD" ;;
+  }
+
   dimension: approval_required_reason {
     type: string
     sql: ${TABLE}."APPROVAL_REQUIRED_REASON" ;;
@@ -432,5 +438,16 @@ view: fact_invoice_components {
   measure: active_contracts {
     type: count_distinct
     sql:  ${contract_id} ;;
+  }
+
+  measure: sum_amount {
+    type: sum
+    sql:  ${amount} ;;
+  }
+
+  measure: sum_amount_usd {
+    type: sum
+    value_format: "$0.00"
+    sql:  ${amount_usd} ;;
   }
 }

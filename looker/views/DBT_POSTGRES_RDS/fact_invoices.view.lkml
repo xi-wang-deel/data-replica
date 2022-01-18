@@ -391,8 +391,23 @@ view: fact_invoices {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  ################
+  ### MEASURES ###
+  ################
+
   measure: count {
     type: count
     drill_fields: [filename]
+  }
+
+  measure: sum_amount {
+    type: sum
+    sql:  ${amount} ;;
+  }
+
+  measure: sum_amount_usd {
+    type: sum
+    value_format: "$0.00"
+    sql:  ${amount_usd} ;;
   }
 }

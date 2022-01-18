@@ -18,6 +18,12 @@ view: fact_invoice_real {
     sql: ${TABLE}."AMOUNT" ;;
   }
 
+  dimension: amount_usd {
+    type: number
+    value_format: "$0.00"
+    sql: ${TABLE}."AMOUNT_USD" ;;
+  }
+
   dimension: approval_required_reason {
     type: string
     sql: ${TABLE}."APPROVAL_REQUIRED_REASON" ;;
@@ -483,5 +489,16 @@ view: fact_invoice_real {
           else 0
         end;;
     drill_fields: [invoice_id, type]
+  }
+
+  measure: sum_amount {
+    type: sum
+    sql:  ${amount} ;;
+  }
+
+  measure: sum_amount_usd {
+    type: sum
+    value_format: "$0.00"
+    sql:  ${amount_usd} ;;
   }
 }
