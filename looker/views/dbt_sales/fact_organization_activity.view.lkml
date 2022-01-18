@@ -513,7 +513,7 @@ view: fact_organization_activity {
 
   measure: total_revenue {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals"
     precision: 2
     value_format: "$###,###"
     sql: ${h_total_revenue} ;;
@@ -522,7 +522,7 @@ view: fact_organization_activity {
 
   measure: ARR {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals"
     precision: 2
     value_format: "$###,###"
     sql: ${h_total_revenue}*12 ;;
@@ -531,7 +531,7 @@ view: fact_organization_activity {
 
   measure: total_revenue_MTD {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals MTD"
     precision: 2
     value_format: "$###,###"
     sql: ${h_total_revenue_mtd} ;;
@@ -540,7 +540,7 @@ view: fact_organization_activity {
 
   measure: fintech_revenue {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals"
     precision: 2
     value_format: "$###,###"
     sql: ${h_fintech_revenue} ;;
@@ -549,7 +549,7 @@ view: fact_organization_activity {
 
   measure: fintech_revenue_MTD {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals MTD"
     precision: 2
     value_format: "$###,###"
     sql: ${h_fintech_revenue_mtd} ;;
@@ -558,7 +558,7 @@ view: fact_organization_activity {
 
   measure: eor_revenue {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals"
     precision: 2
     value_format: "$###,###"
     sql: ${h_eor_revenue} ;;
@@ -567,7 +567,7 @@ view: fact_organization_activity {
 
   measure: eor_revenue_MTD {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals MTD"
     precision: 2
     value_format: "$###,###"
     sql: ${h_eor_revenue_mtd} ;;
@@ -576,7 +576,7 @@ view: fact_organization_activity {
 
   measure: contractor_revenue {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals"
     precision: 2
     value_format: "$###,###"
     sql: ${h_contractor_revenue} ;;
@@ -585,7 +585,7 @@ view: fact_organization_activity {
 
   measure: contractor_revenue_MTD {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals MTD"
     precision: 2
     value_format: "$###,###"
     sql: ${h_contractor_revenue_mtd} ;;
@@ -594,7 +594,7 @@ view: fact_organization_activity {
 
   measure: shield_revenue {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals"
     precision: 2
     value_format: "$###,###"
     sql: ${h_shield_revenue} ;;
@@ -603,7 +603,7 @@ view: fact_organization_activity {
 
   measure: shield_revenue_MTD {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals MTD"
     precision: 2
     value_format: "$###,###"
     sql: ${h_shield_revenue_mtd} ;;
@@ -612,7 +612,7 @@ view: fact_organization_activity {
 
   measure: equipment_revenue {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals"
     precision: 2
     value_format: "$###,###"
     sql: ${h_equipment_revenue} ;;
@@ -621,7 +621,7 @@ view: fact_organization_activity {
 
   measure: equipment_revenue_MTD {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals MTD"
     precision: 2
     value_format: "$###,###"
     sql: ${h_equipment_revenue_mtd} ;;
@@ -630,7 +630,7 @@ view: fact_organization_activity {
 
   measure: dpa_revenue {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals"
     precision: 2
     value_format: "$###,###"
     sql: ${h_dpa_revenue} ;;
@@ -639,7 +639,7 @@ view: fact_organization_activity {
 
   measure: dpa_revenue_MTD {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals MTD"
     precision: 2
     value_format: "$###,###"
     sql: ${h_dpa_revenue_mtd} ;;
@@ -648,7 +648,7 @@ view: fact_organization_activity {
 
   measure: other_revenue {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals"
     precision: 2
     value_format: "$###,###"
     sql: ${h_other_revenue} ;;
@@ -657,7 +657,7 @@ view: fact_organization_activity {
 
   measure: other_revenue_MTD {
     type: sum
-    group_label: "Revenue"
+    group_label: "Revenue - Totals MTD"
     precision: 2
     value_format: "$###,###"
     sql: ${h_other_revenue_mtd} ;;
@@ -669,7 +669,7 @@ view: fact_organization_activity {
 
   measure: total_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals"
     sql: ${h_total_contracts_active} ;;
     drill_fields: []
   }
@@ -677,56 +677,56 @@ view: fact_organization_activity {
   measure: eor_contracts_active {
     label: "Total Eor Contracts Active"
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals"
     sql: ${h_eor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: deel_eor_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals"
     sql: ${h_deel_eor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: partner_eor_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals"
     sql: ${h_partner_eor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: affiliate_eor_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals"
     sql: ${h_affiliate_eor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: free_eor_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals"
     sql: ${h_free_eor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: contractor_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals"
     sql: ${h_contractor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: shield_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals"
     sql: ${h_shield_contracts_active} ;;
     drill_fields: []
   }
 
   measure: new_total_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New"
     sql: ${h_new_total_contracts_active} ;;
     drill_fields: []
   }
@@ -734,35 +734,35 @@ view: fact_organization_activity {
   measure: new_eor_contracts_active {
     label: "New Total Eor Contracts Active"
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New"
     sql: ${h_new_eor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: new_deel_eor_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New"
     sql: ${h_new_deel_eor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: new_partner_eor_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New"
     sql: ${h_new_partner_eor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: new_affiliate_eor_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New"
     sql: ${h_new_affiliate_eor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: new_free_eor_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New"
     sql: ${h_new_free_eor_contracts_active} ;;
     drill_fields: []
   }
@@ -770,112 +770,112 @@ view: fact_organization_activity {
 
   measure: new_contractor_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New"
     sql: ${h_new_contractor_contracts_active} ;;
     drill_fields: []
   }
 
   measure: new_shield_contracts_active {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New"
     sql: ${h_new_shield_contracts_active} ;;
     drill_fields: []
   }
 
   measure: total_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals MTD"
     sql: ${h_total_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: total_eor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals MTD"
     sql: ${h_total_eor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: deel_eor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals MTD"
     sql: ${h_deel_eor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: partner_eor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals MTD"
     sql: ${h_partner_eor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: affiliate_eor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals MTD"
     sql: ${h_affiliate_eor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: free_eor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals MTD"
     sql: ${h_free_eor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: contractor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals MTD"
     sql: ${h_contractor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: shield_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - Totals MTD"
     sql: ${h_shield_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: new_total_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New MTD"
     sql: ${h_new_total_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: new_total_eor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New MTD"
     sql: ${h_new_total_eor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: new_deel_eor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New MTD"
     sql: ${h_new_deel_eor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: new_partner_eor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New MTD"
     sql: ${h_new_partner_eor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: new_affiliate_eor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New MTD"
     sql: ${h_new_affiliate_eor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: new_free_eor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New MTD"
     sql: ${h_new_free_eor_contracts_active_mtd} ;;
     drill_fields: []
   }
@@ -883,24 +883,24 @@ view: fact_organization_activity {
 
   measure: new_contractor_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New MTD"
     sql: ${h_new_contractor_contracts_active_mtd} ;;
     drill_fields: []
   }
 
   measure: new_shield_contracts_active_mtd {
     type: sum
-    group_label: "Contracts"
+    group_label: "Contracts - New MTD"
     sql: ${h_new_shield_contracts_active_mtd} ;;
     drill_fields: []
   }
 
 ###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
 ########CLIENTS
-
+##TOTAL
   measure: total_clients_active {
     type: sum
-    group_label: "Clients"
+    group_label: "Clients - Totals"
     sql:
       CASE WHEN
                   ${h_total_contracts_active} > 0
@@ -913,7 +913,7 @@ view: fact_organization_activity {
 
   measure:eor_clients_active {
     type: sum
-    group_label: "Clients"
+    group_label: "Clients - Totals"
     sql:
       CASE WHEN
                   ${h_eor_contracts_active} > 0
@@ -923,7 +923,7 @@ view: fact_organization_activity {
 
   measure: contractor_clients_active {
     type: sum
-    group_label: "Clients"
+    group_label: "Clients - Totals"
     sql:
       CASE WHEN
                   ${h_contractor_contracts_active} > 0
@@ -933,10 +933,147 @@ view: fact_organization_activity {
 
   measure: shield_clients_active {
     type: sum
-    group_label: "Clients"
+    group_label: "Clients - Totals"
     sql:
       CASE WHEN
                   ${h_shield_contracts_active} >0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+  ##NEW
+  measure: new_total_clients_active {
+    type: sum
+    group_label: "Clients - New"
+    sql:
+      CASE WHEN
+                  (${h_total_contracts_active} > 0
+                  OR ${h_eor_contracts_active} > 0
+                  OR ${h_contractor_contracts_active} > 0
+                  OR ${h_shield_contracts_active} >0)
+                  AND ${new_or_existing_company} = 'New_Company'
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure:new_eor_clients_active {
+    type: sum
+    group_label: "Clients - New"
+    sql:
+      CASE WHEN
+                  ${h_eor_contracts_active} > 0
+                  AND ${new_or_existing_company} = 'New_Company'
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure: new_contractor_clients_active {
+    type: sum
+    group_label: "Clients - New"
+    sql:
+      CASE WHEN
+                  ${h_contractor_contracts_active} > 0
+                  AND ${new_or_existing_company} = 'New_Company'
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure: new_shield_clients_active {
+    type: sum
+    group_label: "Clients - New"
+    sql:
+      CASE WHEN
+                  ${h_shield_contracts_active} >0
+                  AND ${new_or_existing_company} = 'New_Company'
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+## TOTAL MTD
+  measure: total_clients_active_mtd {
+    type: sum
+    group_label: "Clients - Totals MTD"
+    sql:
+      CASE WHEN
+                  ${h_total_contracts_active_mtd} > 0
+                  OR ${h_total_eor_contracts_active_mtd} > 0
+                  OR ${h_contractor_contracts_active_mtd} > 0
+                  OR ${h_shield_contracts_active_mtd} >0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure:eor_clients_active_mtd {
+    type: sum
+    group_label: "Clients - Totals MTD"
+    sql:
+      CASE WHEN
+                  ${h_total_eor_contracts_active_mtd} > 0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure: contractor_clients_active_mtd {
+    type: sum
+    group_label: "Clients - Totals MTD"
+    sql:
+      CASE WHEN
+                  ${h_contractor_contracts_active_mtd} > 0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure: shield_clients_active_mtd {
+    type: sum
+    group_label: "Clients - Totals MTD"
+    sql:
+      CASE WHEN
+                  ${h_shield_contracts_active_mtd} >0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+  ##NEW MTD
+  measure: new_total_clients_active_mtd {
+    type: sum
+    group_label: "Clients - New MTD"
+    sql:
+      CASE WHEN
+                  (${h_total_contracts_active_mtd} > 0
+                  OR ${h_total_eor_contracts_active_mtd} > 0
+                  OR ${h_contractor_contracts_active_mtd} > 0
+                  OR ${h_shield_contracts_active_mtd} >0)
+                  AND ${new_or_existing_company} = 'New_Company'
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure:new_eor_clients_active_mtd {
+    type: sum
+    group_label: "Clients - New MTD"
+    sql:
+      CASE WHEN
+                  ${h_total_eor_contracts_active_mtd} > 0
+                  AND ${new_or_existing_company} = 'New_Company'
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure: new_contractor_clients_active_mtd {
+    type: sum
+    group_label: "Clients - New MTD"
+    sql:
+      CASE WHEN
+                  ${h_contractor_contracts_active_mtd} > 0
+                  AND ${new_or_existing_company} = 'New_Company'
+          THEN 1 ELSE 0 END ;;
+    drill_fields: []
+  }
+
+  measure: new_shield_clients_active_mtd {
+    type: sum
+    group_label: "Clients - New MTD"
+    sql:
+      CASE WHEN
+                  ${h_shield_contracts_active_mtd} >0
+                  AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
     drill_fields: []
   }
