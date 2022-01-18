@@ -30,6 +30,7 @@ view: revenues {
 
   dimension: revenue_stream_id {
     type: number
+    hidden: yes
     sql: ${TABLE}."REVENUE_STREAM_ID" ;;
   }
 
@@ -109,7 +110,8 @@ view: revenues {
     sql: ${TABLE}."COMPANY_DESCRIPTION" ;;
   }
 
-  dimension_group: revenue {
+  dimension_group: finance_revenue {
+    group_label: "Revenue date"
     type: time
     timeframes: [
       raw,
@@ -124,6 +126,7 @@ view: revenues {
   }
 
   dimension_group: sales_revenue {
+    group_label: "Revenue date"
     type: time
     timeframes: [
       raw,
@@ -170,7 +173,7 @@ view: revenues {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: CASE WHEN
-      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${revenue_raw})
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${finance_revenue_raw})
       THEN ${revenue_usd} ELSE NULL END ;;
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
       organization.company_name, organization.company_size,
