@@ -1,0 +1,313 @@
+view: dim_employee_additional_info {
+  sql_table_name: "DBT_EOR"."DIM_EMPLOYEE_ADDITIONAL_INFO"
+    ;;
+  drill_fields: [detail*]
+
+  dimension: contract_id {
+    primary_key: yes
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
+  dimension: additional_name {
+    type: string
+    sql: ${TABLE}."ADDITIONAL_NAME" ;;
+  }
+
+  dimension: age {
+    type: string
+    sql: ${TABLE}."AGE" ;;
+  }
+
+  dimension: capital_forming_benefits_exists {
+    type: string
+    sql: ${TABLE}."CAPITAL_FORMING_BENEFITS_EXISTS" ;;
+  }
+
+  dimension: child_tax_allowances {
+    type: string
+    sql: ${TABLE}."CHILD_TAX_ALLOWANCES" ;;
+  }
+
+  dimension: citizen_card_number {
+    type: string
+    sql: ${TABLE}."CITIZEN_CARD_NUMBER" ;;
+  }
+
+  dimension: citizen_card_validation_date {
+    type: string
+    sql: ${TABLE}."CITIZEN_CARD_VALIDATION_DATE" ;;
+  }
+
+  dimension: id {
+    type: string
+    sql: ${TABLE}."ID" ;;
+  }
+
+  dimension: curp {
+    type: string
+    sql: ${TABLE}."CURP" ;;
+  }
+
+  dimension: deductions {
+    type: string
+    sql: ${TABLE}."DEDUCTIONS" ;;
+  }
+
+  dimension: denomination {
+    type: string
+    sql: ${TABLE}."DENOMINATION" ;;
+  }
+
+  dimension: dob {
+    type: string
+    sql: ${TABLE}."DOB" ;;
+  }
+
+  dimension: emergency_contact_email {
+    type: string
+    sql: ${TABLE}."EMERGENCY_CONTACT_EMAIL" ;;
+  }
+
+  dimension: emergency_contact_mobile {
+    type: string
+    sql: ${TABLE}."EMERGENCY_CONTACT_MOBILE" ;;
+  }
+
+  dimension: emergency_contact_name {
+    type: string
+    sql: ${TABLE}."EMERGENCY_CONTACT_NAME" ;;
+  }
+
+  dimension: emergency_contact_relationship {
+    type: string
+    sql: ${TABLE}."EMERGENCY_CONTACT_RELATIONSHIP" ;;
+  }
+
+  dimension: employee_tier {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_TIER" ;;
+  }
+
+  dimension: father_name {
+    type: string
+    sql: ${TABLE}."FATHER_NAME" ;;
+  }
+
+  dimension: first_name {
+    type: string
+    sql: ${TABLE}."FIRST_NAME" ;;
+  }
+
+  dimension: gender {
+    type: string
+    sql: ${TABLE}."GENDER" ;;
+  }
+
+  dimension: id_issue_date {
+    type: string
+    sql: ${TABLE}."ID_ISSUE_DATE" ;;
+  }
+
+  dimension: id_issue_place {
+    type: string
+    sql: ${TABLE}."ID_ISSUE_PLACE" ;;
+  }
+
+  dimension: id_number {
+    type: string
+    sql: ${TABLE}."ID_NUMBER" ;;
+  }
+
+  dimension: id_type {
+    type: string
+    sql: ${TABLE}."ID_TYPE" ;;
+  }
+
+  dimension: id_validate_date {
+    type: string
+    sql: ${TABLE}."ID_VALIDATE_DATE" ;;
+  }
+
+  dimension: insurance_number {
+    type: string
+    sql: ${TABLE}."INSURANCE_NUMBER" ;;
+  }
+
+  dimension: last_name {
+    type: string
+    sql: ${TABLE}."LAST_NAME" ;;
+  }
+
+  dimension: level_of_education {
+    type: string
+    sql: ${TABLE}."LEVEL_OF_EDUCATION" ;;
+  }
+
+  dimension: level_of_training {
+    type: string
+    sql: ${TABLE}."LEVEL_OF_TRAINING" ;;
+  }
+
+  dimension: marital_status {
+    type: string
+    sql: ${TABLE}."MARITAL_STATUS" ;;
+  }
+
+  dimension: middle_name {
+    type: string
+    sql: ${TABLE}."MIDDLE_NAME" ;;
+  }
+
+  dimension: mother_name {
+    type: string
+    sql: ${TABLE}."MOTHER_NAME" ;;
+  }
+
+  dimension: national_insurance_number {
+    type: string
+    sql: ${TABLE}."NATIONAL_INSURANCE_NUMBER" ;;
+  }
+
+  dimension: nif {
+    type: string
+    sql: ${TABLE}."NIF" ;;
+  }
+
+  dimension: number_of_children_exemptions {
+    type: string
+    sql: ${TABLE}."NUMBER_OF_CHILDREN_EXEMPTIONS" ;;
+  }
+
+  dimension: occupation {
+    type: string
+    sql: ${TABLE}."OCCUPATION" ;;
+  }
+
+  dimension: passport_issue_date {
+    type: string
+    sql: ${TABLE}."PASSPORT_ISSUE_DATE" ;;
+  }
+
+  dimension: passport_issue_place {
+    type: string
+    sql: ${TABLE}."PASSPORT_ISSUE_PLACE" ;;
+  }
+
+  dimension: passport_number {
+    type: string
+    sql: ${TABLE}."PASSPORT_NUMBER" ;;
+  }
+
+  dimension: passport_validate_date {
+    type: string
+    sql: ${TABLE}."PASSPORT_VALIDATE_DATE" ;;
+  }
+
+  dimension: phone_number {
+    type: string
+    sql: ${TABLE}."PHONE_NUMBER" ;;
+  }
+
+  dimension: place_of_birth {
+    type: string
+    sql: ${TABLE}."PLACE_OF_BIRTH" ;;
+  }
+
+  dimension: relationship_tiers {
+    type: string
+    sql: ${TABLE}."RELATIONSHIP_TIERS" ;;
+  }
+
+  dimension: rfc {
+    type: string
+    sql: ${TABLE}."RFC" ;;
+  }
+
+  dimension: signature_date {
+    type: string
+    sql: ${TABLE}."SIGNATURE_DATE" ;;
+  }
+
+  dimension: signature_text {
+    type: string
+    sql: ${TABLE}."SIGNATURE_TEXT" ;;
+  }
+
+  dimension: social_insurance {
+    type: string
+    sql: ${TABLE}."SOCIAL_INSURANCE" ;;
+  }
+
+  dimension: social_security {
+    type: string
+    sql: ${TABLE}."SOCIAL_SECURITY" ;;
+  }
+
+  dimension: ssin {
+    type: string
+    sql: ${TABLE}."SSIN" ;;
+  }
+
+  dimension: state_insurer {
+    type: string
+    sql: ${TABLE}."STATE_INSURER" ;;
+  }
+
+  dimension: tax_class {
+    type: string
+    sql: ${TABLE}."TAX_CLASS" ;;
+  }
+
+  dimension: tax_id {
+    type: string
+    sql: ${TABLE}."TAX_ID" ;;
+  }
+
+  dimension: tax_payer_number {
+    type: string
+    sql: ${TABLE}."TAX_PAYER_NUMBER" ;;
+  }
+
+  dimension: vwl_amount {
+    type: string
+    sql: ${TABLE}."VWL_AMOUNT" ;;
+  }
+
+  dimension: vwl_bic {
+    type: string
+    sql: ${TABLE}."VWL_BIC" ;;
+  }
+
+  dimension: vwl_contractnumber {
+    type: string
+    sql: ${TABLE}."VWL_CONTRACTNUMBER" ;;
+  }
+
+  dimension: vwl_iban {
+    type: string
+    sql: ${TABLE}."VWL_IBAN" ;;
+  }
+
+  dimension: vwl_recipient {
+    type: string
+    sql: ${TABLE}."VWL_RECIPIENT" ;;
+  }
+
+  dimension: vwl_since {
+    type: string
+    sql: ${TABLE}."VWL_SINCE" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [detail*]
+  }
+
+  # ----- Sets of fields for drilling ------
+  set: detail {
+    fields: [
+      contract_id
+    ]
+  }
+}
