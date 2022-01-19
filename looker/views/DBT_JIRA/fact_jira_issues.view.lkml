@@ -353,6 +353,12 @@ dimension_group: sla_start_timer{
     description: "# of users that have been assigned to the issue"
   }
 
+  dimension: number_of_comments {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_COMMENTS"  ;;
+    description: "# of comments on jira issue"
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
@@ -856,6 +862,14 @@ dimension_group: sla_start_timer{
     drill_fields: [issue_detail*]
   }
 
+  measure: avg_number_of_comments {
+    type: average
+    precision: 2
+    value_format: "0.00"
+    sql: ${number_of_comments} ;;
+    drill_fields: [issue_detail*]
+  }
+
   set: csdev_detail {
     fields: [jira_issue_link, created_day_date, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
 
@@ -869,6 +883,6 @@ dimension_group: sla_start_timer{
 
 
   set: issue_detail {
-    fields: [jira_issue_link, OPS_SD_SubCategory, issue_type, status_name, status_category, priority, issue_category, team_handling, assignee, project_name, issue_summary, sla_calculation, created_day_time, first_assigned_time, sla_start_timer_time, resolution_day_time, avg_hours_to_response_from_new, avg_hours_to_resolve_from_first_response, avg_hours_to_resolve_from_new]
+    fields: [jira_issue_link, OPS_SD_SubCategory, issue_type, status_name, status_category, priority, issue_category, team_handling, assignee, project_name, issue_summary, sla_calculation, created_day_time, first_assigned_time, sla_start_timer_time, resolution_day_time, avg_hours_to_response_from_new, avg_hours_to_resolve_from_first_response, avg_hours_to_resolve_from_new, avg_number_of_comments]
   }
 }
