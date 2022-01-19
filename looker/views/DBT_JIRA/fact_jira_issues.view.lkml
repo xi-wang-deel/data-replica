@@ -611,7 +611,7 @@ dimension_group: sla_start_timer{
       field: sla_calculation
       value: "Outside SLA"
     }
-    drill_fields: [issue_detail_sla*]
+    drill_fields: [issue_detail*]
   }
 
   measure: count_and_percentage_hovering {
@@ -653,7 +653,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from new to resolved"
     value_format: "0.00"
     sql: datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw}) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: median_minutes_to_resolve_from_new {
@@ -662,7 +662,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from new to resolved"
     value_format: "0.00"
     sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: avg_hours_to_resolve_from_new {
@@ -671,7 +671,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from new to resolved"
     value_format: "0.00"
     sql: datediff('hour', ${sla_start_timer_raw}, ${resolution_day_raw}) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: median_hours_to_resolve_from_new {
@@ -680,7 +680,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from new to resolved"
     value_format: "0.00"
     sql: median(datediff('hour', ${sla_start_timer_raw}, ${resolution_day_raw})) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
 ### TIME FROM NEW TO FIRST RESPONSE ###
@@ -690,7 +690,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to first response"
     value_format: "0.00"
     sql: datediff('minute', ${sla_start_timer_raw}, ${first_response_time_raw}) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: median_minutes_to_response_from_new {
@@ -699,7 +699,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to first response"
     value_format: "0.00"
     sql: median(datediff('minute', ${sla_start_timer_raw}, ${first_response_time_raw})) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: avg_hours_to_response_from_new {
@@ -708,7 +708,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to first response"
     value_format: "0.00"
     sql: datediff('hour', ${sla_start_timer_raw}, ${first_response_time_raw}) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: median_hours_to_response_from_new {
@@ -717,7 +717,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to first response"
     value_format: "0.00"
     sql: median(datediff('hour', ${sla_start_timer_raw}, ${first_response_time_raw})) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
 ### TIME FROM FIRST RESPONSE TO RESOLUTION ###
@@ -727,7 +727,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from first response to resolved"
     value_format: "0.00"
     sql: datediff('minute', ${first_response_time_raw}, ${resolution_day_raw}) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: median_minutes_to_resolve_from_first_response {
@@ -736,7 +736,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from first response to resolved"
     value_format: "0.00"
     sql: median(datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: avg_hours_to_resolve_from_first_response {
@@ -745,7 +745,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from first response to resolved"
     value_format: "0.00"
     sql: datediff('hour', ${first_response_time_raw}, ${resolution_day_raw}) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: median_hours_to_resolve_from_first_response {
@@ -754,7 +754,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from first response to resolved"
     value_format: "0.00"
     sql: median(datediff('hour', ${first_response_time_raw}, ${resolution_day_raw})) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
 
@@ -765,7 +765,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from new to first assigned"
     value_format: "0.00"
     sql: datediff('minute', ${created_day_raw}, ${first_assigned_time}) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: median_minutes_to_assign {
@@ -774,7 +774,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from new to first assigned"
     value_format: "0.00"
     sql: median(datediff('minute', ${created_day_raw}, ${first_assigned_time})) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: avg_hours_to_assign {
@@ -783,7 +783,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from new to first assigned"
     value_format: "0.00"
     sql: datediff('hour', ${created_day_raw}, ${first_assigned_time}) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: median_hours_to_assign {
@@ -792,7 +792,7 @@ dimension_group: sla_start_timer{
     group_label: "Time to from new to first assigned"
     value_format: "0.00"
     sql: median(datediff('hour', ${created_day_raw}, ${first_assigned_time})) ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   measure: handled_by_service_ops {
@@ -853,7 +853,7 @@ dimension_group: sla_start_timer{
     precision: 2
     value_format: "0.00"
     sql: ${number_of_assignees} ;;
-    drill_fields: [issue_detail_oshd*]
+    drill_fields: [issue_detail*]
   }
 
   set: csdev_detail {
@@ -869,15 +869,6 @@ dimension_group: sla_start_timer{
 
 
   set: issue_detail {
-    fields: [jira_issue_link, created_day_date, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
+    fields: [jira_issue_link, OPS_SD_SubCategory, issue_type, status_name, status_category, priority, issue_category, team_handling, assignee, project_name, issue_summary, sla_calculation, created_day_time, first_assigned_time, sla_start_timer_time, resolution_day_time, avg_hours_to_response_from_new, avg_hours_to_resolve_from_first_response, avg_hours_to_resolve_from_new]
   }
-
-  set: issue_detail_sla {
-    fields: [jira_issue_link, created_day_date, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary, sla_calculation ]
-  }
-
-  set: issue_detail_oshd {
-    fields: [jira_issue_link, OPS_SD_SubCategory, issue_type, status_name, status_category, created_day_time, first_assigned_time, resolution_day_time, priority, issue_category, team_handling, assignee, project_name, issue_summary, sla_calculation, number_of_assignees, avg_minutes_to_response_from_new, avg_hours_to_resolve_from_first_response, avg_hours_to_resolve_from_new]
-  }
-
 }
