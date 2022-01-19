@@ -12,7 +12,46 @@ with unioned as (
 
 select
     day,
-    country,
+    case
+        when country = 'Bolivia, Plurinational State of'
+            then 'Bolivia'
+        when country = 'Korea, Republic of'
+            then 'Korea'
+        when country = 'Bonaire, Curaçao, Saba, Sint Eustatius, Sint Maarten' or country = 'Bonaire, Sint Eustatius and Saba'
+            then 'Bonaire, Sint Eustatius, and Saba'
+        when country = 'Brunei Darussalam'
+            then 'Brunei'
+        when country = 'Congo (DRC)' or country = 'Congo, The Democratic Republic of the'
+            then 'DR Congo'
+        when country = 'Congo'
+            then 'Congo Republic'
+        when country = 'Hong Kong SAR'
+            then 'Hong Kong'
+        when country = 'Macao SAR'
+            then 'Macao'
+        when country = 'Moldova, Republic of'
+            then 'Moldova'
+        when country = 'Palestine, State of'
+            then 'Palestine'
+        when country = 'Russian Federation'
+            then 'Russia'
+        when country = 'Sao Tome and Principe'
+            then 'São Tomé and Príncipe'
+        when country = 'Saint Kitts and Nevis' or country = 'St. Kitts and Nevis'
+            then 'St Kitts and Nevis'
+        when country = 'Taiwan, Province of China'
+            then 'Taiwan'
+        when country = 'Tanzania, United Republic of'
+            then 'Tanzania'
+        when country = 'Venezuela, Bolivarian Republic of'
+            then 'Venezuela'
+        when country = 'Viet Nam'
+            then 'Vietnam'
+        when country = 'Bonaire, Curaçao, Saba, Sint Eustatius, Sint Maarten' or country = 'Sint Maarten (Dutch part)'
+            then 'Sint Maarten'
+        when country = 'The Bahamas'
+            then 'Bahamas'
+    end as country,
     campaign_id::int as campaign_id,
     campaign_name,
     channel,

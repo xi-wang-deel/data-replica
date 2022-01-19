@@ -25,7 +25,6 @@ def main():
         return
 
     log.info('Linting files:\n{}'.format('\n'.join(files)))
-
     file_str = ' '.join(files).replace('dbt/','')
     fluff_cmd = f"""
     #!/usr/bin/env bash
