@@ -398,7 +398,8 @@ first_response_time as (
     select
         ji.issue_id,
         ji.sla_starting_timer,
-        min(co.created) as first_response_time
+        min(co.created) as first_response_time,
+        count(co.id) as number_of_comments
     from
         sla_starting_timer as ji
         left join {{ source('jira','comment') }} as co
@@ -544,7 +545,8 @@ combine as (
         sst.sla_starting_timer,
         frt.first_response_time,
         tow.team_owning_the_request,
-        coalesce(a.number_of_assignees,0) as number_of_assignees
+        coalesce(a.number_of_assignees,0) as number_of_assignees,
+        frt.number_of_comments
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -649,6 +651,7 @@ select
     sla_starting_timer,
     first_response_time,
     team_owning_the_request,
-    number_of_assignees
+    number_of_assignees,
+    number_of_comments
 
 from combine
