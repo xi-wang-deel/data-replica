@@ -546,7 +546,7 @@ combine as (
         frt.first_response_time,
         tow.team_owning_the_request,
         coalesce(a.number_of_assignees,0) as number_of_assignees,
-        frt.number_of_comments
+        coalesce(frt.number_of_comments,0) as number_of_comments
     from 
         issues as ilsp
         left join bug_discovery as bd

@@ -56,6 +56,6 @@ select
     sla_starting_timer,
     first_response_time,
     team_owning_the_request,
-    number_of_assignees
+    number_of_assignees,
+    number_of_comments
 from {{ ref('jira_issues') }}
-
