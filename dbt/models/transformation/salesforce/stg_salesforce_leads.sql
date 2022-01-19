@@ -14,6 +14,9 @@ select
     l.title as job_title,
     coalesce(ifcc.map_to, 'Unknown') as lead_country_code, --l.COUNTRY as country, -- TO DISCUSS
     l.no_of_contractors_c as no_of_contractors, -- TO DISCUSS // AFAIK Kevin to clean
+    l.company as company_name,
+    l.website as company_website,
+    l.phone as lead_phone_number,
     l.status as status, -- TO DISCUSS // looks cleaned
     l.unqualified_sub_reason_c as unqualified_reason, -- TO DISCUSS // looks cleaned
     l.lead_source as lead_source, -- TO DISCUSS
