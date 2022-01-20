@@ -29,7 +29,7 @@ def main():
     fluff_cmd = f"""
     #!/usr/bin/env bash
     set -e
-    cd dbt; sqlfluff lint --exclude-rules PRS {file_str}
+    cd dbt; sqlfluff lint {file_str}
     """
 
     set_db_env_variables()
