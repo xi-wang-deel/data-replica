@@ -359,7 +359,14 @@ view: tickets{
 
   dimension: minutes_to_first_response {
     type: number
+    #value_format: "0.00"
     sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.first_response_raw}) ;;
+  }
+
+  dimension: minutes_seconds_to_first_response {
+    type: number
+    value_format: "mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw}, ${tickets_history_fact.first_response_raw})/ 86400.0 ;;
   }
 
   dimension: hours_to_first_response {
@@ -372,9 +379,21 @@ view: tickets{
     sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.initially_assigned_raw}) ;;
   }
 
+  dimension: minutes_seconds_to_first_assigment {
+    type: number
+    value_format: "mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw}, ${tickets_history_fact.initially_assigned_raw})/ 86400.0 ;;
+  }
+
   dimension: minutes_between_first_assigment_and_first_response {
     type: number
     sql: 1.00 * TIMESTAMPDIFF(minute,${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.first_response_raw}) ;;
+  }
+
+  dimension: minutes_seconds_between_first_assigment_and_first_response {
+    type: number
+    value_format: "mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.first_response_raw})/ 86400.0 ;;
   }
 
   dimension: hours_to_solve {
@@ -679,10 +698,10 @@ view: tickets{
       subject,
       assignee.name,
       groups.name,
-      avg_minutes_to_first_response,
+      minutes_seconds_to_first_assigment,
+      minutes_seconds_between_first_assigment_and_first_response,
+      minutes_seconds_to_first_response,
       avg_minutes_to_solve,
-      minutes_to_first_assigment,
-      minutes_between_first_assigment_and_first_response,
       tickets_history_fact.first_response,
       tickets_history_fact.last_updated_status,
       tickets_history_fact.last_updated_by_assignee,
