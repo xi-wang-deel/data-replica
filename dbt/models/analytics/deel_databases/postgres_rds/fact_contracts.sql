@@ -59,6 +59,7 @@ select distinct
     cs.team_id,
     cs.eor_team_id,
     ts.organization_id,
+    saoh.owner_id,
 
     cs.template_id,
     cs.job_title_id,
@@ -230,3 +231,6 @@ from
     left join conversion fxsmn
         on fxsmn.to_currency = smn.currency
         and fxsmn.created_at_fx = '2021-11-29'
+    left join {{ ref('sf_account_owner_history') }} as saoh
+        on ts.organization_id = saoh.organization_id
+        and date_trunc('day',cs.effective_date) = date_trunc('day',saoh.date)
