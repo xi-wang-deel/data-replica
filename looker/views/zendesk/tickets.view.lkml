@@ -396,6 +396,12 @@ view: tickets{
     sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.first_response_raw})/ 86400.0 ;;
   }
 
+  dimension: hours_minutes_seconds_to_solve {
+    type: number
+    value_format: "hh:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw}, ${tickets_history_fact.solved_raw})/ 86400.0 ;;
+  }
+
   dimension: hours_to_solve {
     type: number
     sql: 1.00 * DATEDIFF(hour,${created_raw}, ${tickets_history_fact.solved_raw}) ;;
@@ -701,7 +707,7 @@ view: tickets{
       minutes_seconds_to_first_assigment,
       minutes_seconds_between_first_assigment_and_first_response,
       minutes_seconds_to_first_response,
-      avg_minutes_to_solve,
+      hours_minutes_seconds_to_solve,
       tickets_history_fact.first_response,
       tickets_history_fact.last_updated_status,
       tickets_history_fact.last_updated_by_assignee,
