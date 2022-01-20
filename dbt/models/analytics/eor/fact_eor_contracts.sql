@@ -104,6 +104,7 @@ select
     ec.start_date, 
     ec.effective_date,
     ec.late_start_date,
+    coalesce(ec.late_start_date,ec.start_date) as actual_start_date,
     ec.end_date,
     ec.exclusivity_end,
     ec.employment_country, 

@@ -761,6 +761,20 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."START_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: actual_start {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ACTUAL_START_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: total_acrrual_deposit_paid {
     type: number
     sql: ${TABLE}."TOTAL_ACRRUAL_DEPOSIT_PAID" ;;

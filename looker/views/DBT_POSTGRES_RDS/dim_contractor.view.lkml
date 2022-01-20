@@ -239,7 +239,7 @@ view: dim_contractor {
   dimension: phone_number_no_code {
     type: string
     group_label: "EOR Insurer fields"
-    sql: right(phone_number, 10) ;;
+    sql: right(${phone_number}, 10) ;;
   }
 
   ######################
