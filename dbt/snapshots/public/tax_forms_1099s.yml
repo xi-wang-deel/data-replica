@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+    - name: tax_form_1099s_snapshot
+      description: Tax Forms snapshot
+
+      columns:
+        - name: tax_form_1099s_id
+          description: Natural ID
+          tests:
+          - unique:
+              where: "dbt_valid_to is null"

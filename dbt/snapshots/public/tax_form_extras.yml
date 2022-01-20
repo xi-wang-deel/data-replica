@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+    - name: tax_form_extras_snapshot
+      description: Tax Forms Extras snapshot
+
+      columns:
+        - name: tax_form_extras_id
+          description: Surrogate key ID
+          tests:
+          - unique:
+              where: "dbt_valid_to is null"

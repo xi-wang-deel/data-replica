@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'contract_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = ['_fivetran_synced', 'client_legal_entity_id'],
   )
 }}
 
@@ -62,6 +62,7 @@ select
     contractor_signature,
     is_main_income,
     country_specific_check_items_done,
+    client_legal_entity_id,
 
     data,
     created_at,

@@ -47,6 +47,9 @@ sources:
       - name: salesforceaccounts
       - name: screenings
       - name: seniority
+      - name: taxforms
+      - name: taxformextras
+      - name: taxform1099s
       - name: teams
       - name: teamprofiles
       - name: transaction
