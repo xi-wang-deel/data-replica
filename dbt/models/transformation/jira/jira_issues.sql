@@ -47,7 +47,8 @@ with issues as (
             else to_char(created_at,'yyyy-mm-dd')
         end as created_date_category
 
-    from {{ source('jira','issue') }} as ji
+    from -- noqa: PRS
+        {{ source('jira','issue') }} as ji
         left join {{ source('jira','resolution') }} as re
             on re.id = ji.resolution
         left join {{ source('jira','project') }} as pr
@@ -110,7 +111,8 @@ epic as (
         ep.name as epic_name,
         ep.key as epic_key,
         try_cast(ifh.value as integer ) as epic_value
-    from {{ source('jira','issue') }} as ji
+    from -- noqa: PRS
+        {{ source('jira','issue') }} as ji
         left join {{ source('jira','epic') }} as ep
             on ep.key = ji.key
         left join {{ source('jira','issue_field_history') }} as ifh
@@ -144,7 +146,8 @@ epic_parent as (
         ji.summary as summary,
         ji2.summary as epic_parent_id_summary
 
-    from {{ source('jira','issue') }} as ji
+    from -- noqa: PRS
+        {{ source('jira','issue') }} as ji
         left join {{ source('jira','issue') }} as ji2
             on ji2.id = ji.parent_id
                 and ji.parent_id is not null
@@ -233,7 +236,8 @@ story_points as (
     select
         ji.id as issue_id,
         round(coalesce(ifh.value,1),2) as story_points
-    from {{ source('jira','issue') }} as ji
+    from -- noqa: PRS
+        {{ source('jira','issue') }} as ji
         left join {{ source('jira','issue_field_history') }} as ifh
             on ji.id = ifh.issue_id
     where 
@@ -259,7 +263,8 @@ category_of_the_issue as (
     select
         ji.id as issue_id,
         fo.name as issue_category
-    from {{ source('jira','issue') }} as ji
+    from -- noqa: PRS
+        {{ source('jira','issue') }} as ji
         left join {{ source('jira','issue_field_history') }} as ifh
             on ji.id = ifh.issue_id
         left join {{ source('jira','field_option') }} as fo
@@ -349,9 +354,9 @@ legal_request_type as (
     from
         {{ source('jira','issue_field_history') }} as ifh
         left join {{ source('jira','field_option') }} as fo
-        on fo.id = ifh.value
+        on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10203')
+        lower(ifh.field_id) in ('customfield_10203', 'customfield_10412')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
 ),
