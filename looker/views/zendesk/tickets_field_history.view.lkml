@@ -41,8 +41,26 @@ view: tickets_field_history {
 
   dimension: user_id {
     type: number
-    # hidden: yes
+     hidden: yes
     sql: ${TABLE}.user_id ;;
+  }
+
+  dimension: user_name {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.user_name ;;
+  }
+
+  dimension: user_role {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.user_role ;;
+  }
+
+  dimension: user_is_agent {
+    type: yesno
+    # hidden: yes
+    sql: ${TABLE}.user_role = 'agent' ;;
   }
 
   dimension: value {
@@ -59,6 +77,13 @@ view: tickets_field_history {
     label: "Count Distinct Tickets"
     type: count_distinct
     sql: ${ticket_id} ;;
+    drill_fields: [tickets.ticket_detail*]
+  }
+
+  measure: count_distinct_agents {
+    label: "Count Distinct Agents"
+    type: count_distinct
+    sql: case when ${user_is_agent} = 'Yes' then ${user_id} end ;;
     drill_fields: [tickets.ticket_detail*]
   }
 
