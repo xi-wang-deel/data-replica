@@ -37,6 +37,12 @@ view: fact_contracts {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: owner_id {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."OWNER_ID" ;;
+  }
+
   dimension: template_id {
     type: number
     sql: ${TABLE}."TEMPLATE_ID" ;;

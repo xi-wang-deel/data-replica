@@ -4,6 +4,7 @@ include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../views/DBT/*.view.lkml"
 include: "../views/DBT_AGGREGATION/*.view.lkml"
 include: "../views/DBT_EOR/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
 
 explore: fact_contracts {
   join: organization {
@@ -11,6 +12,13 @@ explore: fact_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_contracts.organization_id} ;;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.owner_id} = ${account_owner.user_id} ;;
   }
 
   join: client {
