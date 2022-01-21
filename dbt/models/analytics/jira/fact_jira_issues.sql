@@ -69,7 +69,7 @@ select
     ji.label_tag,
     ji.status_name,
     case
-        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to is not null then 'Escalated from ' || ct2.escalated_to
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to is not null then 'Escalated from ' || ct2.parent_service_help_desk_subgroup
         else ji.issue_type
     end as issue_type,
     ji.created_date_category,
