@@ -522,13 +522,7 @@ combine as (
             --else null
         end as production_bug,
         cnr.value as client_name_requester,
-        case
-            when lrt.name = 'GDPR, Privacy and Compliance' then 'Legal - GDPR, Privacy and Compliance'
-            when lrt.name = 'Other' then 'Legal - Other Requests'
-            when lrt.name ilike '%agreements%' or lrt.name = 'Recruitment Agency Contracts' then 'Legal - Agreements'
-            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Legal%'
-                then ilsp.issue_type
-        end as legal_request_type,
+        lrt.name as legal_request_type,
         lar.assigned_region_legal,
         case
             when ilsp.resolved_at is null
