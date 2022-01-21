@@ -120,10 +120,11 @@ steps:
     - |
       export PYTHONPATH=/drone/src/orchestration
       pip3 install -r orchestration/adhoc_sql/requirements.txt
-      python3 orchestration/adhoc_sql/run_sql.py
+      python3 orchestration/adhoc_sql/run_sql.py sql
   environment:  
     &common
-    PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
+    PRIVATE_KEY_PATH:
+      from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
     GITHUB_AUTH_TOKEN:
       from_secret: GITHUB_AUTH_TOKEN
     SNOWFLAKE_DRONE_USER:
@@ -235,6 +236,7 @@ steps:
       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
+    PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
 
 
 ### Pull request
@@ -269,7 +271,26 @@ steps:
       chmod 777 "$PRIVATE_KEY_PATH"
       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
       pip3 install -r orchestration/adhoc_sql/requirements.txt
-      python3 orchestration/adhoc_sql/run_sql.py
+      python3 orchestration/adhoc_sql/run_sql.py sql
+  environment:
+    <<: *ci-common
+    PRIVATE_KEY_PATH: dbt/rsa_key.p8
+
+- name: data quality tests
+  image: python:3.7.10-slim
+  depends_on: 
+    - setup QA dbs
+  when:
+    event:
+      - pull_request
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      touch "$PRIVATE_KEY_PATH"
+      chmod 777 "$PRIVATE_KEY_PATH"
+      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
+      pip3 install -r orchestration/adhoc_sql/requirements.txt
+      python3 orchestration/adhoc_sql/run_sql.py sql_tests
   environment:
     <<: *ci-common
     PRIVATE_KEY_PATH: dbt/rsa_key.p8

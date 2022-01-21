@@ -1,4 +1,5 @@
 import os
+import sys
 import boto3
 import logging
 
@@ -15,47 +16,56 @@ from secrets import (
     PROD_DBS
 )
 
-def main():
+def main(folder_name: str):
+
+    if not folder_name:
+        folder_name = 'sql'
+
     files = get_pr_files(['dbt'])
     if not files:
         logging.info('No dbt files to run!')
         return
 
+    logging.info(f'Checking files in folder dbt/{folder_name}')
+
     sql_files = [file['filename'] for file in files['dbt']
                     if file['status'] != 'removed' 
-                        and file['filename'].split('/')[1] == 'sql'
+                        and file['filename'].split('/')[1] == folder_name
                         and file['filename'][-4:] == '.sql']
 
     if not sql_files:
-        logging.info('No SQL files to run!')
+        logging.info('No SQL files!')
         return
 
+    if folder_name == 'sql_tests':
+        new_files = sql_files
+    else:
+        s3 = boto3.resource(
+            service_name='s3',
+            region_name=AWS_REGION,
+            aws_access_key_id=AWS_ACCESS_KEY_ID,
+            aws_secret_access_key=AWS_SECRET_ACCESS_KEY
+        )
 
-    s3 = boto3.resource(
-        service_name='s3',
-        region_name=AWS_REGION,
-        aws_access_key_id=AWS_ACCESS_KEY_ID,
-        aws_secret_access_key=AWS_SECRET_ACCESS_KEY
-    )
-    new_files, old_names = [], []
-    
-    for file_path in sql_files:
-        filename = os.path.basename(file_path)
+        new_files, old_names = [], []
+        
+        for file_path in sql_files:
+            filename = os.path.basename(file_path)
 
-        try:
-            meta = s3.Bucket(AWS_BUCKET).Object(f'{AWS_BUCKET_KEY_PATH}/{filename}').get()
-            old_names.append(filename)
-            logging.warning(f'The filename {filename} was alreasdy used!')
-        except:
-            new_files.append(file_path)
-            logging.info(f'Found new file {filename}')
+            try:
+                meta = s3.Bucket(AWS_BUCKET).Object(f'{AWS_BUCKET_KEY_PATH}/{filename}').get()
+                old_names.append(filename)
+                logging.warning(f'The filename {filename} was alreasdy used!')
+            except:
+                new_files.append(file_path)
+                logging.info(f'Found new file {filename}')
 
-    if old_names:
-        [logging.error(f'Filename {f} was aleady used' for f in old_names)]
-        raise ValueError('One or more file names were already used. Please check')
+        if old_names:
+            [logging.error(f'Filename {f} was aleady used' for f in old_names)]
+            raise ValueError('One or more file names were already used. Please check')
 
-    if not new_files:
-        return
+        if not new_files:
+            return
 
     logging.info('Found {} sql files to run'.format(len(new_files)))
     try:
@@ -90,12 +100,21 @@ def run_sql(conn, file_path):
 
             sql = sql.lower().replace(db.lower(), f'PR{PR_NUMBER}_{db}')
 
+    records = 0
     for qry in sql.split(';'):
-        cur.execute(qry)
+        if not qry: continue
+        records += len(cur.execute(qry).fetchall())
 
-    logging.info(f'Finished executing the following:\n{sql}')
+    filename = os.path.basename(file_path)
+    logging.info(f'File {filename} returned {records} records')
+
     return
 
 
 if __name__ == '__main__':
-    main()
+    
+    folder_name = None
+    if len(sys.argv) > 1:
+        folder_name = sys.argv[1]
+
+    main(folder_name)
