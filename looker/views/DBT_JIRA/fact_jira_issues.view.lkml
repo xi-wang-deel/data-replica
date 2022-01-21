@@ -515,7 +515,7 @@ dimension_group: sla_start_timer{
     sql:
     CASE
     WHEN {% parameter timeframe_picker %} = 'Date' THEN ${sla_start_timer_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${sla_start_timer_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${sla_start_timer_week}
     WHEN {% parameter timeframe_picker %} = 'Month' THEN ${sla_start_timer_month}
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${sla_start_timer_quarter}
     END ;;
