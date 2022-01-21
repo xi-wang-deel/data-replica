@@ -123,8 +123,7 @@ steps:
       python3 orchestration/adhoc_sql/run_sql.py sql
   environment:  
     &common
-    PRIVATE_KEY_PATH:
-      from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
+    PRIVATE_KEY_PATH: /drone/src/airflow/dags/dbt/rsa_dbt_enc_key.p8
     GITHUB_AUTH_TOKEN:
       from_secret: GITHUB_AUTH_TOKEN
     SNOWFLAKE_DRONE_USER:
