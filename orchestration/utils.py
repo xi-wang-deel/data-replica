@@ -107,7 +107,11 @@ def exe_cmd(file_name: str, cmd: str, output: bool=True):
         stderr=subprocess.PIPE,
     )
 
-    cmd_run.wait()
+    try:
+        cmd_run.wait(timeout=60*45)
+    except subprocess.TimeoutExpired as e:
+        raise f'The tests are taking too long. Terminating the execution!\n{e}'
+
     stdout, stderr = cmd_run.communicate()
 
     if output:
