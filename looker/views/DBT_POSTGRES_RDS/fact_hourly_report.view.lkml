@@ -62,6 +62,7 @@ view: fact_hourly_report {
   }
 
   dimension: hourly_report_id {
+    primary_key: yes
     type: number
     sql: ${TABLE}."HOURLY_REPORT_ID" ;;
   }
