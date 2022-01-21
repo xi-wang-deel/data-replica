@@ -30,6 +30,7 @@ def load_provider_ftp(**kwargs) -> str:
     if provider not in providers:
         return f'Provider "{provider}" is not covered'
 
+    filename_no_date = provider + '_deel_members'  + '.csv'
     filename = provider + '_deel_members_' + datetime.datetime.utcnow().strftime('%Y%m%d')  + '.csv'
     target_file = '/tmp/' + filename
     looker_id = providers[provider]['looker_id']
@@ -46,7 +47,8 @@ def load_provider_ftp(**kwargs) -> str:
         ftp_file(target_file, filename[len(provider)+1:], host, username, password)
     
     elif providers[provider]['type'] == 'SFTP':
-         sftp_file(target_file, filename[len(provider)+1:], host, username, password)
+        # Sterling doesn't want the date
+         sftp_file(target_file, filename_no_date[len(provider)+1:], host, username, password)
 
     return f'Loaded file to {provider}'
 
