@@ -30,7 +30,9 @@
     {%- set max_date = modules.datetime.date.today() -%}
 {% endif %}
 
-{{ log("Using max date: " ~ max_date, True) }}
+{%- if execute -%}
+    {{ log("Using max date: " ~ max_date, True) }}
+{% endif %}
 
 
 with revenue_union as (

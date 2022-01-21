@@ -7,7 +7,7 @@ SNOWFLAKE_ACCOUNT = os.environ['SNOWFLAKE_ACCOUNT']
 SNOWFLAKE_DRONE_USER = os.environ['SNOWFLAKE_DRONE_USER']
 SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH = os.environ['PRIVATE_KEY_PATH']
 SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE = os.environ['SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE']
-PROD_DBS = ['transformation', 'analytics', 'outbound_integrations']
+PROD_DBS = os.getenv('SNOWFLAKE_DBS', 'transformation,analytics,outbound_integrations').split(',')
 
 # GitHub
 GITHUB_AUTH_TOKEN = os.getenv('GITHUB_AUTH_TOKEN')
@@ -31,3 +31,10 @@ os.environ['LOOKER_BASE_URL'] = os.getenv('LOOKERSDK_BASE_URL', 'missing')
 
 # dbt
 DBT_PROFILES_DIR = os.getenv('DBT_PROFILES_DIR')
+
+# S3
+AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY')
+AWS_REGION = os.getenv('AWS_REGION')
+AWS_BUCKET = os.getenv('AWS_BUCKET')
+AWS_BUCKET_KEY_PATH = os.getenv('AWS_BUCKET_KEY_PATH')

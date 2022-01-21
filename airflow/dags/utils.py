@@ -9,7 +9,6 @@ from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
 from airflow.models import Variable
-from airflow import AirflowException
 from airflow.hooks.base import BaseHook
 
 from aws_utils import aws_secret
@@ -41,7 +40,7 @@ def make_request(url: str, headers: dict=None, **kwargs) -> requests.models.Resp
     try:
         response = session.get(url, timeout=60)
     except Exception as e:
-        raise AirflowException(f'Requests failed.. {e}')
+        raise f'Requests failed.. {e}'
 
     return response
 

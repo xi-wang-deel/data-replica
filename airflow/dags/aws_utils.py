@@ -4,7 +4,6 @@ import datetime
 import logging
 
 from airflow.models import Variable
-from airflow import AirflowException
 from airflow.hooks.base import BaseHook
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
@@ -28,7 +27,7 @@ def aws_secret(secret_id: str) -> str:
     secret_response = client.get_secret_value(SecretId=secret_name)
     
     if 'SecretString' not in secret_response:
-        raise AirflowException(f'Oops.. SecretString not found!\nResponse: {secret_response}')
+        raise Exception(f'Oops.. SecretString not found!\nResponse: {secret_response}')
 
     secrets = json.loads(secret_response['SecretString'])
     return secrets[secret_id]

@@ -2,7 +2,6 @@ import csv
 from datetime import datetime
 
 from airflow import DAG
-from airflow import AirflowException
 from airflow.models import Variable
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.operators.python import PythonOperator
@@ -25,7 +24,7 @@ def get_latest_rates() -> str:
 
     if not fx['success'] is True:
         error = fx['error']
-        raise AirflowException(f'Failed request to {endpoint}\n{error}')
+        raise Exception(f'Failed request to {endpoint}\n{error}')
 
     n_rates = write_csv(fx)
 

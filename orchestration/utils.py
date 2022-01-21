@@ -5,7 +5,12 @@ import subprocess
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
-from secrets import PR_NUMBER, GITHUB_AUTH_TOKEN
+from secrets import (
+    PR_NUMBER,
+    COMMIT_SHA,
+    GIT_BUILD_EVENT,
+    GITHUB_AUTH_TOKEN
+)
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s: %(message)s')
 log = logging.getLogger(__name__)
@@ -25,13 +30,32 @@ class BColors:
 
 def get_pr_files(wanted_folder: list=None) -> dict:  
     """Get the files from the pull request by folders"""
-    pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls/{PR_NUMBER}/files?per_page=100'
-    headers = {
-        'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
-        'Accept': 'application/vnd.github.v3+json',
-    }
+    global PR_NUMBER
+
+    if PR_NUMBER:
+        pr_endpoint = f'https://api.github.com/repos/letsdeel/data/pulls/{PR_NUMBER}/files?per_page=100'
+        headers = {
+            'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
+            'Accept': 'application/vnd.github.v3+json',
+        }
+    elif GIT_BUILD_EVENT == 'push':
+        pr_endpoint = f'https://api.github.com/repos/letsdeel/data/commits/{COMMIT_SHA}/pulls'
+        headers = {
+            'Authorization': 'token ' + GITHUB_AUTH_TOKEN,
+            'Accept': 'application/vnd.github.groot-preview+json'
+        }
+    
+        res = make_request(pr_endpoint, headers=headers).json()
+        PR_NUMBER = [pr['number'] for pr in res][0]
+
+        return get_pr_files(wanted_folder)
+
+    else:
+        raise Exception('No PR number found')
+    
     res = make_request(pr_endpoint, headers=headers)
     file_response = res.json()
+
     while 'next' in res.links.keys():
         res = make_request(res.links['next']['url'], headers=headers)
         file_response.extend(res.json())

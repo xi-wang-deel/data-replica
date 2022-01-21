@@ -4,7 +4,6 @@ import logging
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.models import Variable
-from airflow import AirflowException
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.python_operator import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
@@ -193,7 +192,7 @@ def write_csv(filename: str, data: dict) -> os.path:
             writer.writerows(data['rows'])
         except Exception as e:
             api_headers = data['headers']
-            raise AirflowException(f'Failed writing file "{file_name}".\nIncoming API header: {api_headers}\nError: {e}')
+            raise (f'Failed writing file "{file_name}".\nIncoming API header: {api_headers}\nError: {e}')
 
     return file_path
 

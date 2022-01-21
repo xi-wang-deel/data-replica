@@ -109,10 +109,46 @@ steps:
       export DBT_PROFILES_DIR=/drone/src/airflow/dags/dbt
       python3 orchestration/dbt_cd/pickle_tests.py
 
+- name: run adhoc sql
+  image: python:3.7.10-slim
+  depends_on: 
+    - set key path
+  when:
+    event:
+      - push
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      pip3 install -r orchestration/adhoc_sql/requirements.txt
+      python3 orchestration/adhoc_sql/run_sql.py
+  environment:  
+    &common
+    PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
+    GITHUB_AUTH_TOKEN:
+      from_secret: GITHUB_AUTH_TOKEN
+    SNOWFLAKE_DRONE_USER:
+      from_secret: SNOWFLAKE_DBT_USER
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE:
+      from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
+      from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY
+    SNOWFLAKE_ACCOUNT:
+      from_secret: SNOWFLAKE_ACCOUNT
+    SNOWFLAKE_DBS: 
+      from_secret: SNOWFLAKE_DBS
+    AWS_ACCESS_KEY_ID:
+      from_secret: aws_access_key_id
+    AWS_SECRET_ACCESS_KEY:
+      from_secret: aws_secret_access_key
+    AWS_REGION: eu-west-1
+    AWS_BUCKET: deel-data
+    AWS_BUCKET_KEY_PATH: archives/adhoc_sql
+
 - name: sync dags
   image: plugins/s3-sync:latest
   depends_on: 
     - pickle test set
+    - run adhoc sql
   when:
     event:
       - push
@@ -189,7 +225,8 @@ steps:
       pip3 install -r orchestration/dbt_cd/clean_dbt_test/requirements.txt
       python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
   environment:
-    &snowflake-common
+    &ci-common
+    <<: *common
     SNOWFLAKE_ACCOUNT:
       from_secret: SNOWFLAKE_ACCOUNT
     SNOWFLAKE_DRONE_USER:
@@ -198,14 +235,49 @@ steps:
       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
-    GITHUB_AUTH_TOKEN:
-      from_secret: GITHUB_AUTH_TOKEN
-    PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
 
 
 ### Pull request
+- name: setup QA dbs
+  image: python:3.7.10-slim
+  when:
+    event:
+      - pull_request
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      touch "$PRIVATE_KEY_PATH"
+      chmod 777 "$PRIVATE_KEY_PATH"
+      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
+      pip3 install -r orchestration/qa_dbs/requirements.txt
+      python3 orchestration/qa_dbs/init_qa_dbs.py
+  environment:
+    <<: *ci-common
+    PRIVATE_KEY_PATH: dbt/rsa_key.p8
+
+- name: adhoc sql
+  image: python:3.7.10-slim
+  depends_on: 
+    - setup QA dbs
+  when:
+    event:
+      - pull_request
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      touch "$PRIVATE_KEY_PATH"
+      chmod 777 "$PRIVATE_KEY_PATH"
+      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
+      pip3 install -r orchestration/adhoc_sql/requirements.txt
+      python3 orchestration/adhoc_sql/run_sql.py
+  environment:
+    <<: *ci-common
+    PRIVATE_KEY_PATH: dbt/rsa_key.p8
+
 - name: dbt test
   image: python:3.7.10-slim
+  depends_on: 
+    - adhoc sql
   when:
     event:
       - pull_request
@@ -219,7 +291,7 @@ steps:
       pip3 install -r orchestration/dbt_test/requirements.txt
       python3 orchestration/dbt_test/model_test.py
   environment:
-    <<: *snowflake-common
+    <<: *ci-common
     PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
 - name: sql lint
@@ -239,7 +311,7 @@ steps:
       pip3 install -r orchestration/sql_lint/requirements.txt
       python3 orchestration/sql_lint/SQLFluff.py
   environment:
-    <<: *snowflake-common
+    <<: *ci-common
     PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
 - name: looker test
@@ -255,7 +327,7 @@ steps:
       pip3 install -r orchestration/looker_test/requirements.txt
       python3 orchestration/looker_test/lookml_test.py      
   environment:
-    <<: *snowflake-common
+    <<: *ci-common
     LOOKERSDK_BASE_URL:
       from_secret: LOOKER_BASE_URL
     LOOKERSDK_VERIFY_SSL:
@@ -372,3 +444,9 @@ name: DRONE_LOOKER_CLIENT_SECRET_2
 get:
   path: data/prod/doppler
   name: DRONE_LOOKER_CLIENT_SECRET_2
+---
+kind: secret
+name: SNOWFLAKE_DBS
+get:
+  path: data/prod/doppler
+  name: SNOWFLAKE_DBS

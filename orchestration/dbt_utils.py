@@ -1,8 +1,10 @@
 import os
 import yaml
 
+from snowflake_utils import snowflake_connection
 from secrets import (
     PROD_DBS,
+    PR_NUMBER,
     SNOWFLAKE_ACCOUNT,
     SNOWFLAKE_DRONE_USER,
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,

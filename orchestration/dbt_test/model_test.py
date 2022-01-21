@@ -8,7 +8,8 @@ from secrets import PR_NUMBER, PROD_DBS
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s: %(message)s')
 log = logging.getLogger(__name__)
-con = snowflake_connection()
+
+DB_PREFIX = f'PR{PR_NUMBER}_'
 
 
 def main():
@@ -18,11 +19,8 @@ def main():
         exit()
 
     dbt_models, dbt_snapshots, dbt_deleted, seed = new_files
-    
-    db_prefix = clone_db_for_pull_request()
-    looker_permission(db_prefix)
-    drop_deleted_models(dbt_deleted, db_prefix)
-    prep_env(db_prefix)
+    drop_deleted_models(dbt_deleted)
+    prep_env()
 
     log.info('Getting models and snapshots to test')
     snapshots_str = snapshot_str(dbt_snapshots)
@@ -47,8 +45,8 @@ def main():
         dbt_cmd += f'dbt --use-colors test -m {models_str};\n'
 
     log.info('Testing dbt changes')
+    exe_cmd('dbt_test', dbt_cmd)   
 
-    exe_cmd('dbt_test', dbt_cmd)    
     return
 
 
@@ -81,11 +79,12 @@ def pr_dbt_files():
     return (dbt_models, dbt_snapshots, dbt_deleted, seed_file)
 
 
-def prep_env(db_prefix: str) -> None:
+def prep_env() -> None:
     """Prep dbt env"""
     log.info('Prepping environment')
-    update_dbt_profile('/drone/src/dbt/profiles.yml', db_prefix)
-    set_db_env_variables(db_prefix)
+
+    update_dbt_profile('/drone/src/dbt/profiles.yml', DB_PREFIX)
+    set_db_env_variables(DB_PREFIX)
 
     env_cmd = """
     #!/usr/bin/env bash
@@ -93,6 +92,7 @@ def prep_env(db_prefix: str) -> None:
     cd dbt; dbt deps; dbt compile;
     """
     exe_cmd('env.sh', env_cmd)
+
     return
 
 
@@ -127,11 +127,12 @@ def model_str(models: list) -> str:
     return ' '.join(dbt_models)
 
 
-def drop_deleted_models(dbt_deleted, db_prefix):
+def drop_deleted_models(dbt_deleted):
     """Drop removed dbt models"""
     if not dbt_deleted:
         return
 
+    
     log.info(f'Dropping the following objects:\n{dbt_deleted}')
 
     names = ', '.join(dbt_deleted)
@@ -148,67 +149,19 @@ def drop_deleted_models(dbt_deleted, db_prefix):
         where upper(table_name) in ({names})
     """
 
+    con = snowflake_connection()
     cur = con.cursor()
+
     drop_qrys = list()
     for db in PROD_DBS:
         cur.execute(sql.format(
-            db=db_prefix + db, 
-            names=names))
+            db=DB_PREFIX + db, 
+            names=names)
+        )
         drop_qrys += cur.fetchall()
     
     [cur.execute(d[0]) for d in drop_qrys]
-
-    return
-
-
-def clone_db_for_pull_request() -> str:
-    """
-    Clone the production databases to use for the PR
-    """
-    prefix = f'PR{PR_NUMBER}_'
-    base_qry = """
-    create or replace database {prefix}{db} clone {db};
-    
-    grant ownership on database {prefix}{db} to role cloner;
-    grant ownership on all tables in database {prefix}{db} to role cloner revoke current grants;
-    grant ownership on all views in database {prefix}{db} to role cloner revoke current grants;
-    grant ownership on all schemas in database {prefix}{db} to role cloner revoke current grants;
-    grant ownership on all functions in database {prefix}{db} to role cloner revoke current grants;
-    """
-
-    for db in PROD_DBS:
-        for query in base_qry.split(';'):
-            con.cursor().execute(
-                query.format(
-                    prefix=prefix,
-                    db=db,
-                )
-            )
-
-    return prefix
-
-def looker_permission(prefix):
-    """
-    Grant permissions to the looker user role
-    """
-    base_qry = """
-    grant usage on database {prefix}analytics to reporter;
-
-    grant usage on all schemas in database {prefix}analytics to role reporter;
-    grant select on all tables in database {prefix}analytics to role reporter;
-    grant select on all views in database {prefix}analytics to role reporter;
-
-    grant usage on future schemas in database {prefix}analytics to role reporter;
-    grant select on future tables in database {prefix}analytics to role reporter;
-    grant select on future views in database {prefix}analytics to role reporter;
-    """
-
-    for query in base_qry.split(';'):
-        con.cursor().execute(
-            query.format(
-                prefix=prefix,
-            )
-        )
+    con.close()
 
     return
 

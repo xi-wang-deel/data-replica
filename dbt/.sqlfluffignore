@@ -2,3 +2,4 @@ target/
 packages/
 macros/
 sql_tests/
+sql/
