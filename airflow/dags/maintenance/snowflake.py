@@ -5,12 +5,13 @@ from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
+from sql_test import SQLTestOperator
 from dbt_utils import get_manifest
 from slack_utils import slack_alert
+from aws_utils import aws_secret
 from utils import (
     make_request, 
-    snowflake_connection, 
-    aws_secret
+    snowflake_connection
 )
 
 DBS = Variable.get('snowflake_dev_dbs')
@@ -21,6 +22,14 @@ default_args = {
     'start_date': datetime.datetime(2021,9,22)
 }
 
+dag = DAG(
+    dag_id='snowflake',
+    default_args=default_args,
+    schedule_interval='@daily',
+    tags= ['maintenance', 'snowflake', 'db'],
+    description='Drop old Snowflake objects',
+    catchup=False,
+)
 
 def dbt_models() -> set:
     """Returns a set of the current dbt models in prod"""
@@ -123,16 +132,6 @@ def drop_obsolete_pr_dbs() -> str:
 
     return 'Dropped dbs:\n' + '\n'.join(dropped)
 
-
-dag = DAG(
-    dag_id='clean_snowflake',
-    default_args=default_args,
-    schedule_interval='@daily',
-    tags= ['maintenance', 'snowflake', 'db'],
-    description='Drop old Snowflake objects',
-    catchup=False,
-)
-
 drop_obsolete_tables = PythonOperator(
     task_id='drop_obsolete_objects', 
     dag=dag, 
@@ -180,3 +179,5 @@ for db in DBS.split(','):
         snowflake_conn_id='snowflake_conn', 
         sql=base_sql.format(db=db)
     )
+
+SQLTestOperator(dag=dag, task_id='data_quality_tests')

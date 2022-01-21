@@ -6,8 +6,8 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 
 from slack_utils import slack_alert
-from utils import (
-    S3_Interface,
+from aws_utils import (
+    S3Interface,
     aws_secret
 )
 
@@ -24,7 +24,7 @@ providers = {
 
 def load_provider_ftp(**kwargs) -> str:
     """Wrapper function to store Looker csv and (S)FTP for provider."""
-    s3 = S3_Interface()
+    s3 = S3Interface()
 
     provider = kwargs['provider']
     if provider not in providers:

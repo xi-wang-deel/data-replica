@@ -3,6 +3,7 @@ import pickle
 from collections import namedtuple
 from collections.abc import Iterable
 from typing import Optional, List, Tuple, Union
+
 from airflow import DAG
 from airflow.models import Variable
 from airflow.models.dag import DagContext

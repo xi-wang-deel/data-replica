@@ -14,10 +14,12 @@ from fivetran_provider.sensors.fivetran import FivetranSensor
 from slack_utils import slack_alert
 from dbt_utils import DbtTaskGenerator
 from utils import (
-    S3_Interface,
-    aws_secret,
     make_request,
     snowflake_connection
+)
+from aws_utils import (
+    S3Interface,
+    aws_secret,
 )
 
 """
@@ -44,7 +46,7 @@ con = snowflake_connection()
 
 
 def main(ticket_id: str):
-    s3 = S3_Interface()
+    s3 = S3Interface()
 
     # Rerun ticket ID
     if ticket_id != 'None': 
