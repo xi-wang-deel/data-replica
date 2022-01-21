@@ -233,4 +233,4 @@ from
         and fxsmn.created_at_fx = '2021-11-29'
     left join {{ ref('sf_account_owner_history') }} as saoh
         on ts.organization_id = saoh.organization_id
-        and date_trunc('day',cs.effective_date) = date_trunc('day',saoh.date)
+        and (case when cs.effective_date > current_date - interval '1 day' then current_date - interval '1 day' else date_trunc('day',cs.effective_date) end) = date_trunc('day',saoh.date)
