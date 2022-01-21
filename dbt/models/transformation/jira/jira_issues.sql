@@ -212,7 +212,7 @@ assignees as (
     select
         jcl.issue_id,
         count(distinct jcl.field_value_updated) as number_of_assignees
-    from transformation.dbt_jira.jira_changelogs jcl
+    from {{ ref('jira_changelogs') }} jcl
     where
         jcl.field_name = 'Assignee'
         and jcl.field_value_updated is not null

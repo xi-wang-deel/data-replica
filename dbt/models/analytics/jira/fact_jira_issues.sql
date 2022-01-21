@@ -5,57 +5,126 @@
     tags = ["jira"]
 )}}
 
+with oshd_child_tickets as (
+    select distinct
+        ji.issue_id,
+        ji.issue_key,
+        ji.issue_type,
+        ji.created_at,
+        ji.epic_issue_id,
+        parent.ops_service_help_desk_subgroup as parent_service_help_desk_subgroup,
+        coalesce(ji.resolved_at, current_timestamp) as resolved_date_or_now,
+        jcl.field_name,
+        first_value(jcl.field_option_name) over(partition by jcl.issue_id order by jcl.field_updated_at desc) as escalated_to
+    from
+        {{ ref('jira_issues') }} ji
+        left join {{ ref('jira_issues') }} parent on parent.issue_id = ji.epic_issue_id
+        left join {{ ref('jira_changelogs') }} as jcl on ji.issue_id = jcl.issue_id and jcl.field_name = 'Escalated to' and jcl.field_option_name is not null
+    where
+        ji.epic_issue_id is not null
+        and ji.project_key = 'OSHD'
+),
+
+oshd_child_tickets_2 as (
+    select
+        *,
+        lag(resolved_date_or_now) over (partition by epic_issue_id order by created_at asc) as previous_escalation_resolved_at
+    from oshd_child_tickets
+    order by created_at asc
+),
+
+escalated_info as (
+    select
+        epic_issue_id,
+        count(distinct issue_id) as number_of_escalated_tickets,
+        sum(case
+                when created_at >= previous_escalation_resolved_at or previous_escalation_resolved_at is null
+                    then datediff(min, created_at, resolved_date_or_now)
+                when created_at < previous_escalation_resolved_at and resolved_date_or_now < previous_escalation_resolved_at
+                    then 0
+                when created_at < previous_escalation_resolved_at and resolved_date_or_now >= previous_escalation_resolved_at
+                    then datediff(min, previous_escalation_resolved_at, resolved_date_or_now)
+            end) as duration_min_of_escalated_tickets
+    from oshd_child_tickets_2
+    group by 1
+)
+
 select
-    issue_id,
-    created_at,
-    issue_key,
-    issue_summary,
-    issue_description,
-    resolution,
-    resolved_at,
-    due_date,
-    project_key,
-    project_name,
-    project_category,
-    assignee_name,
-    lead_name,
-    user_group_dev,
-    priority,
-    status_category,
-    label_tag,
-    status_name,
-    issue_type,
-    created_date_category,
-    bug_discovered_on,
-    epic_name,
-    epic_issue_id,
-    epic_key,
-    top_epic_name,
-    top_epic_issue_id,
-    top_epic_key,
-    has_code_changes,
-    issue_category,
-    team_handling,
-    story_points,
-    was_escalated,
-    times_reopened,
-    ticket_start_date,
-    target_kpi,
-    ticket_size,
-    impact_field,
-    first_assigned_at,
-    hours_to_resolution,
-    product_bug_type,
-    production_bug,
-    client_name_requester,
-    legal_request_type,
-    assigned_region_legal,
-    days_open,
-    contractor_email,
-    ops_service_help_desk_subgroup,
-    sla_starting_timer,
-    first_response_time,
-    team_owning_the_request,
-    number_of_assignees,
-    number_of_comments
-from {{ ref('jira_issues') }}
+    ji.issue_id,
+    ji.created_at,
+    ji.issue_key,
+    ji.issue_summary,
+    ji.issue_description,
+    ji.resolution,
+    ji.resolved_at,
+    ji.due_date,
+    ji.project_key,
+    ji.project_name,
+    ji.project_category,
+    ji.assignee_name,
+    ji.lead_name,
+    ji.user_group_dev,
+    ji.priority,
+    ji.status_category,
+    ji.label_tag,
+    ji.status_name,
+    case
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to is not null then 'Escalated from ' || ct2.escalated_to
+        else ji.issue_type
+    end as issue_type,
+    ji.created_date_category,
+    ji.bug_discovered_on,
+    ji.epic_name,
+    ji.epic_issue_id,
+    ji.epic_key,
+    ji.top_epic_name,
+    ji.top_epic_issue_id,
+    ji.top_epic_key,
+    ji.has_code_changes,
+    ji.issue_category,
+    ji.team_handling,
+    ji.story_points,
+    ji.was_escalated,
+    ji.times_reopened,
+    ji.ticket_start_date,
+    ji.target_kpi,
+    ji.ticket_size,
+    ji.impact_field,
+    ji.first_assigned_at,
+    ji.hours_to_resolution,
+    ji.product_bug_type,
+    ji.production_bug,
+    ji.client_name_requester,
+    ji.legal_request_type,
+    ji.assigned_region_legal,
+    ji.days_open,
+    ji.contractor_email,
+    ji.sla_starting_timer,
+    ji.first_response_time,
+    ji.team_owning_the_request,
+    ji.number_of_assignees,
+    ji.number_of_comments,
+    case
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Employee Experience' then 'Employee Experience Service Desk'
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Engineering' then 'TechOps - Product Bug Reporting & Technical Operations Request'
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Core Operations' then 'Core Operations Service Desk'
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Legal' then 'Legal Service Desk'
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Customer Success' then 'Customer Success Service Desk'
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Fintech Operations' then 'Fintech Service Desk'
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Expansion Operations' then 'Expansion Operations Service Desk'
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Immigration and Mobility' then 'Immigration and Mobility Service Desk'
+        else ji.ops_service_help_desk_subgroup
+    end as ops_service_help_desk_subgroup,
+    case
+        when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to is not null then 'escalated'
+        when ji.project_key = 'OSHD' and ji.issue_type <> 'Subtask' then 'main'
+    end as oshd_main_or_escalated,
+    case
+        when ji.project_key = 'OSHD' and ji.issue_type <> 'Subtask' then ei.number_of_escalated_tickets
+    end as oshd_number_of_escalated_tickets,
+    case
+        when ji.project_key = 'OSHD' and ji.issue_type <> 'Subtask' then ei.duration_min_of_escalated_tickets
+    end as oshd_duration_min_of_escalated_tickets
+from {{ ref('jira_issues') }} ji
+left join escalated_info ei on ei.epic_issue_id = ji.issue_id
+left join oshd_child_tickets_2 ct2 on ct2.issue_id = ji.issue_id
