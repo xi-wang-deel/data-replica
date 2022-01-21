@@ -254,7 +254,7 @@ view: fact_eor_contracts {
 
   dimension: employment_state {
     type: string
-    sql: coalesce(${TABLE}."EMPLOYMENT_STATE", ${dim_contractor.residential_province_name} ;;
+    sql: coalesce(${TABLE}."EMPLOYMENT_STATE", ${dim_contractor.residential_province}) ;;
   }
 
   dimension: employment_type {
@@ -1003,17 +1003,17 @@ view: fact_eor_contracts {
   dimension: employment_state_name {
     type: string
     sql: case
-          when ${TABLE}."EMPLOYMENT_STATE" = 'ON' then 'Ontario'
-          when ${TABLE}."EMPLOYMENT_STATE" = 'QC' then 'Quebec'
-          when ${TABLE}."EMPLOYMENT_STATE" = 'NS' then 'Nova Scotia'
-          when ${TABLE}."EMPLOYMENT_STATE" = 'NB' then 'New Brunswick'
-          when ${TABLE}."EMPLOYMENT_STATE" = 'MB' then 'Manitoba'
-          when ${TABLE}."EMPLOYMENT_STATE" = 'BC' then 'British Columbia'
-          when ${TABLE}."EMPLOYMENT_STATE" = 'PE' then 'Prince Edward Island'
-          when ${TABLE}."EMPLOYMENT_STATE" = 'SK' then 'Saskatchewan'
-          when ${TABLE}."EMPLOYMENT_STATE" = 'AB' then 'Alberta'
-          when ${TABLE}."EMPLOYMENT_STATE" = 'NL' then 'Newfoundland and Labrador'
-          else ${TABLE}."EMPLOYMENT_STATE"
+          when ${employment_state} = 'ON' then 'Ontario'
+          when ${employment_state} = 'QC' then 'Quebec'
+          when ${employment_state} = 'NS' then 'Nova Scotia'
+          when ${employment_state} = 'NB' then 'New Brunswick'
+          when ${employment_state} = 'MB' then 'Manitoba'
+          when ${employment_state} = 'BC' then 'British Columbia'
+          when ${employment_state} = 'PE' then 'Prince Edward Island'
+          when ${employment_state} = 'SK' then 'Saskatchewan'
+          when ${employment_state} = 'AB' then 'Alberta'
+          when ${employment_state} = 'NL' then 'Newfoundland and Labrador'
+          else ${employment_state}
         end
           ;;
   }
