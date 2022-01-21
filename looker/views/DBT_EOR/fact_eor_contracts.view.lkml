@@ -254,7 +254,7 @@ view: fact_eor_contracts {
 
   dimension: employment_state {
     type: string
-    sql: ${TABLE}."EMPLOYMENT_STATE" ;;
+    sql: coalesce(${TABLE}."EMPLOYMENT_STATE", ${dim_contractor.residential_province_name} ;;
   }
 
   dimension: employment_type {
