@@ -347,6 +347,15 @@ ticket_size as (
         and ifh.value is not null
 ),
 
+legal_request_summary as (
+    select
+        ji.issue_id,
+        left(ji.issue_summary,(charindex(' - ', issue_summary))-1) as legal_summary_type
+    from
+        issues as ji
+    where ji.project_key in ('LSD', 'DL')
+),
+
 legal_request_type as (
     select
         ifh.issue_id,
@@ -522,7 +531,7 @@ combine as (
             --else null
         end as production_bug,
         cnr.value as client_name_requester,
-        lrt.name as legal_request_type,
+        coalesce(lrt.name,lrs.legal_summary_type) as legal_request_type,
         lar.assigned_region_legal,
         case
             when ilsp.resolved_at is null
@@ -586,6 +595,8 @@ combine as (
             on ilsp.issue_id = kpi.issue_id
         left join ticket_size as tsz
             on ilsp.issue_id = tsz.issue_id
+        left join legal_request_summary lrs
+            on lrs.issue_id = ilsp.issue_id
         left join legal_request_type lrt
             on lrt.issue_id = ilsp.issue_id
         left join ticket_legal_region lar
@@ -648,7 +659,11 @@ select
     product_bug_type,
     production_bug,
     client_name_requester,
-    legal_request_type,
+    case
+        when legal_request_type in ('Employment Agreements', 'Employment Agreements redlines') then 'Employment Agreements'
+        when legal_request_type in ('Master Service Agreements (MSA)', 'MSA Redlines') then 'Master Service Agreements (MSA)'
+        when legal_request_type in ('Contractor Agreements', 'Commercial Agreements', 'GDPR, Privacy and Compliance', 'Immigration and Mobility', 'Recruitment Agency Contracts', 'Other') then legal_request_type
+    end as legal_request_type,
     assigned_region_legal,
     days_open,
     contractor_email,
