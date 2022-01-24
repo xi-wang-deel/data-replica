@@ -95,7 +95,7 @@ def main():
     log.info(BColors.BOLD + '\nValidating the following model/explors:\n' +
         BColors.ENDC + '\n'.join(obj_str.split()) + '\n')
 
-    cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --remote-reset --runtime-threshold 5'
+    cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --remote-reset'
     error_code = False
     stdout, stderr = ('', '')
 

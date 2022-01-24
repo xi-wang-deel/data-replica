@@ -1,3 +1,4 @@
+import re
 import logging
 
 from dbt_utils import set_db_env_variables
@@ -8,6 +9,8 @@ from utils import (
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s: %(message)s')
 log = logging.getLogger(__name__)
+
+NO_QA_KEYWORDS = ['from', 'order by']
 
 
 def main():
@@ -24,7 +27,7 @@ def main():
         log.info('No .sql files to lint')
         return
 
-    log.info('Linting files:\n{}'.format('\n'.join(files)))
+    add_noqa(files)
     file_str = ' '.join(files).replace('dbt/','')
     fluff_cmd = f"""
     #!/usr/bin/env bash
@@ -32,10 +35,23 @@ def main():
     cd dbt; sqlfluff lint {file_str}
     """
 
+    log.info('Linting files:\n{}'.format('\n'.join(files)))
     set_db_env_variables()
     exe_cmd('fluff.sh', fluff_cmd)
     return
 
+def add_noqa(files: list):
+    for file in files:
+        with open(file, 'r') as f:
+            content = f.read()
+
+        for keyword in NO_QA_KEYWORDS:
+            content = re.sub(fr'\b{keyword}\b', f'{keyword} -- noqa: PRS\n', content)
+
+        with open(file, 'w') as f:
+            f.write(content)
+
+    return
 
 if __name__ == '__main__':
     main()
