@@ -118,19 +118,30 @@ explore: fact_eor_contracts {
     relationship: many_to_one
     sql_on: ${contract_hourly_report.invoice_id} = ${contract_invoice.invoice_id} ;;
   }
-  join: fact_invoice_components {
+  join: fact_invoice {
+    from: fact_invoices
     type: left_outer
-    sql_on: ${fact_eor_contracts.contract_id} = ${fact_invoice_components.contract_id} ;;
+    relationship: one_to_many
+    sql_on: ${fact_eor_contracts.contract_id} = ${fact_invoice.contract_id} ;;
+  }
+  join: fact_invoices_payment_cycles {
+    type: left_outer
+    sql_on: ${fact_invoice.invoice_id} = ${fact_invoices_payment_cycles.invoice_id} ;;
     relationship: one_to_many
   }
   join: fact_payment_cycle {
     type: left_outer
-    sql_on: ${fact_eor_contracts.contract_id} = ${fact_payment_cycle.contract_id} ;;
+    sql_on: ${fact_invoices_payment_cycles.payment_cycle_id} = ${fact_payment_cycle.payment_cycle_id} ;;
     relationship: one_to_many
   }
+  join: fact_invoice_components {
+    type: left_outer
+    sql_on: ${fact_eor_contracts.contract_id} = ${fact_invoice_components.contract_id};;
+    relationship: one_to_many
+    }
   join: fact_hourly_report {
     type: left_outer
-    sql_on: ${fact_payment_cycle.payment_cycle_id} = ${fact_hourly_report.payment_cycle_id} ;;
+    sql_on: ${fact_invoice.invoice_id} = ${fact_hourly_report.invoice_id} ;;
     relationship: one_to_many
   }
   join: locked_payrolls {
