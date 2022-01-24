@@ -149,6 +149,17 @@ view: fact_opportunities {
     sql: ${TABLE}."OPP_LEAD_SOURCE" ;;
   }
 
+  dimension: opp_source_cleaned {
+    group_label: "Opportunities"
+    type: string
+    sql: case
+      when (${opp_lead_source} ilike '%inbound%' or ${opp_lead_source} ilike '%referral%') then 'inbound'
+      when ${opp_lead_source} ilike '%outbound%' then 'outbound'
+      else 'empty'
+      end
+    ;;
+  }
+
   dimension: first_demo_date {
     group_label: "Global"
     type: date
