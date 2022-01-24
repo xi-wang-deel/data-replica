@@ -26,6 +26,7 @@ select
     payload['bankName']::text as bank_name,
     payload['bic']::text as bic,
     payload['bsbCode']::text as bsb_code,
+    payload,
     created_at,
     updated_at
 

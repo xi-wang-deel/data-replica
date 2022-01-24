@@ -117,6 +117,11 @@ view: dim_employee_bank_info {
     sql: ${TABLE}."UK_SORT_CODE" ;;
   }
 
+   dimension: payload {
+    type: string
+    sql: ${TABLE}."PAYLOAD" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
