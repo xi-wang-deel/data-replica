@@ -100,14 +100,9 @@ def run_sql(conn, file_path):
 
             sql = sql.lower().replace(db.lower(), f'PR{PR_NUMBER}_{db}')
 
-    records = 0
-    for qry in sql.split(';'):
-        if not qry: continue
-        records += len(cur.execute(qry).fetchall())
+    [cur.execute(qry) for qry in sql.strip().split(';') if qry]
 
-    filename = os.path.basename(file_path)
-    logging.info(f'File {filename} returned {records} records')
-
+    logging.info('Finish executing {}'.format(os.path.basename(file_path)))
     return
 
 
