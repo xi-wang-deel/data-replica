@@ -95,30 +95,32 @@ def main():
     log.info(BColors.BOLD + '\nValidating the following model/explors:\n' +
         BColors.ENDC + '\n'.join(obj_str.split()) + '\n')
 
-    cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --remote-reset'
+    cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --remote-reset --runtime-threshold 5'
     error_code = False
     stdout, stderr = ('', '')
 
-    for test in spectacles_tests:
-        cmd = f'spectacles {test} {cmd_common} --explores {obj_str};'
-        returncode, stdout_, stderr_ = exe_cmd('spectacles.sh', cmd, False)
+    try:
+        for test in spectacles_tests:
+            cmd = f'spectacles {test} {cmd_common} --explores {obj_str};'
+            returncode, stdout_, stderr_ = exe_cmd('spectacles.sh', cmd, False)
 
-        if test == 'sql' and returncode != 0:
-            stderr += BColors.BOLD + colored('\n\nThere might be more SQL errors!\n', 'yellow')
-            stderr += colored('Run this command to get the SQL errors locally:\n', 'yellow')
-            stderr += f'spectacles sql {cmd_common} --mode hybrid'
-            stderr += ' --explores' + BColors.ENDC + ' [model/explore]\n'
-            error_code = True
+            if test == 'sql' and returncode != 0:
+                stderr += BColors.BOLD + colored('\n\nThere might be more SQL errors!\n', 'yellow')
+                stderr += colored('Run this command to get the SQL errors locally:\n', 'yellow')
+                stderr += f'spectacles sql {cmd_common} --mode hybrid'
+                stderr += ' --explores' + BColors.ENDC + ' [model/explore]\n'
+                error_code = True
 
-        if test == 'content' and returncode != 0:
-            stderr += BColors.BOLD + colored('\nWARNING - Content validation faild!\n', 'yellow') 
-            stderr += 'Please check the errors below!\n' + BColors.ENDC
+            if test == 'content' and returncode != 0:
+                stderr += BColors.BOLD + colored('\nWARNING - Content validation faild!\n', 'yellow') 
+                stderr += 'Please check the errors below!\n' + BColors.ENDC
 
-        stderr += '\n' + stderr_
-        stdout += '\n' + stdout_
-
-    open_looker_user(user_id)
-    log.info(colored('\nPassed lookml validation!\n','green'))
+            stderr += '\n' + stderr_
+            stdout += '\n' + stdout_
+    except Exception as e:
+        raise SystemExit(colored(f'\nFailed lookml validation!\n{e}','red'))
+    finally:
+        open_looker_user(user_id)
 
     if error_code:
         sys.exit(BColors.BOLD + '\n***** Oops.. something failed: *****\n' +
@@ -198,7 +200,7 @@ def set_drone_user(dbt_models: list) -> int:
 
             assert user_val.name == db_att
             if not user_val.value == 'open':
-                log.info(colored(f'User {user_name} is already connected to {user_val.value}', 'green'))
+                log.info(colored(f'User {user_name} is already connected to {user_val.value}', 'yellow'))
                 continue
 
             user_att_val = sdk.set_user_attribute_user_value(

@@ -50,7 +50,7 @@ explore: fact_eor_contracts {
     type: left_outer
     sql_on: ${fact_eor_contracts.contract_id} = ${contract.contract_id} ;;
     relationship: many_to_one
-    }
+  }
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
