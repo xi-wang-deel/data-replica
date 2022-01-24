@@ -230,9 +230,18 @@ view: fact_opportunities {
     sql: ${TABLE}."IS_CLOSED" ;;
   }
 
-  dimension: close_date {
+  dimension_group: close_date {
     group_label: "Opportunities"
-    type: date
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}."CLOSE_DATE" ;;
   }
 
