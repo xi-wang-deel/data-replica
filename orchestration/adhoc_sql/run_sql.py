@@ -6,6 +6,7 @@ import logging
 from utils import get_pr_files
 from snowflake_utils import snowflake_connection
 from secrets import (
+    SCRIPT_PATH,
     AWS_ACCESS_KEY_ID,
     AWS_SECRET_ACCESS_KEY,
     AWS_REGION,
@@ -71,11 +72,13 @@ def main(folder_name: str):
     try:
         conn = snowflake_connection()
         for file_path in new_files:
-            run_sql(conn, file_path)
+
+            full_file_path = os.path.join(os.path.dirname(SCRIPT_PATH), file_path)
+            run_sql(conn, full_file_path)
         
             if GIT_BUILD_EVENT == 'push':
                 filename = os.path.basename(file_path)
-                s3.Bucket(AWS_BUCKET).upload_file(Filename=filename, Key=f'{AWS_BUCKET_KEY_PATH}/{filename}')
+                s3.Bucket(AWS_BUCKET).upload_file(Filename=full_file_path, Key=f'{AWS_BUCKET_KEY_PATH}/{filename}')
 
                 logging.info(f'Saved file {filename} in s3')
 
