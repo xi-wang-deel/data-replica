@@ -598,6 +598,18 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: avg_minutes_between_assigment_and_first_response {
+    type: average
+    sql: ${minutes_between_first_assigment_and_first_response} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+
   measure: avg_hours_to_first_response {
     type: average
     sql: ${hours_to_first_response} ;;
