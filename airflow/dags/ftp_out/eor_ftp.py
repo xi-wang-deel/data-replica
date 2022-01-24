@@ -1,3 +1,4 @@
+import os
 import datetime
 import ftplib
 import paramiko
@@ -81,6 +82,12 @@ def sftp_file(target_file:str, filename:str, host:str, username:str, password:st
     sftp.close()
     transport.close()
     return 
+
+# Looker SDK
+os.environ['LOOKERSDK_BASE_URL'] = aws_secret('LOOKER_BASE_URL')
+os.environ['LOOKERSDK_CLIENT_ID'] = aws_secret('AIRFLOW_LOOKER_CLIENT_ID')
+os.environ['LOOKERSDK_CLIENT_SECRET'] = aws_secret('AIRFLOW_LOOKER_CLIENT_SECRET')
+os.environ['LOOKERSDK_VERIFY_SSL'] = aws_secret('LOOKER_VERIFY_SSL')
 
 
 default_args = {

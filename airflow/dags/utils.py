@@ -94,10 +94,3 @@ def get_private_key(key_path:str, passphrase:str) -> bytes:
         encryption_algorithm=serialization.NoEncryption()
     )
     return pk
-
-
-# Looker SDK
-os.environ['LOOKERSDK_BASE_URL'] = aws_secret('LOOKER_BASE_URL')
-os.environ['LOOKERSDK_CLIENT_ID'] = aws_secret('AIRFLOW_LOOKER_CLIENT_ID')
-os.environ['LOOKERSDK_CLIENT_SECRET'] = aws_secret('AIRFLOW_LOOKER_CLIENT_SECRET')
-os.environ['LOOKERSDK_VERIFY_SSL'] = aws_secret('LOOKER_VERIFY_SSL')
