@@ -30,7 +30,7 @@ owners_sequence as (
         owners o
     where
         is_first_owner = true
-        and exists (select 1 as v from {{ ref('stg_salesforce_users') }} u where u.user_id = o.old_owner_id and u.department not ilike '%success%')
+        and exists (select 1 as v from {{ ref('stg_salesforce_users') }} u where u.user_id = o.old_owner_id and ifnull(u.department, '') not ilike '%success%')
 
     union all
     select
@@ -42,7 +42,7 @@ owners_sequence as (
     from 
         owners o
     where
-        exists (select 1 as v from {{ ref('stg_salesforce_users') }} u where u.user_id = o.owner_id and u.department not ilike '%success%')
+        exists (select 1 as v from {{ ref('stg_salesforce_users') }} u where u.user_id = o.owner_id and ifnull(u.department, '') not ilike '%success%')
     qualify row_number() over (partition by o.valid_from::date, o.account_id order by o.valid_from desc) = 1
 ),
 
@@ -60,7 +60,7 @@ opportunity as (
     where
         o.account_id is not null
         and o.stage_name = 'Closed Won'
-        and exists (select 1 as v from {{ ref('stg_salesforce_users') }} u where u.user_id = o.owner_id and u.department not ilike '%success%')
+        and exists (select 1 as v from {{ ref('stg_salesforce_users') }} u where u.user_id = o.owner_id and ifnull(u.department, '') not ilike '%success%')
     group by 
         1, 2
 ),
@@ -130,7 +130,7 @@ union all
 select
     d.date,
     a.sf_account_id,
-    iff(u.department not ilike '%success%', a.sf_owner_user_id, '0054P00000AidzZQAR') as sf_owner_user_id, -- Set Shuo as the owner if missing a non-csm owner
+    iff(ifnull(u.department, '') not ilike '%success%', a.sf_owner_user_id, '0054P00000AidzZQAR') as sf_owner_user_id, -- Set Shuo as the owner if missing a non-csm owner
     ao.organization_id,
     a.source
 from 
