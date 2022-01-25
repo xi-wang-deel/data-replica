@@ -1,4 +1,5 @@
 include: "tickets_field_history.view.lkml"
+include: "users.view.lkml"
 
 view: tickets_field_history {
   sql_table_name: dbt_zendesk_support.zd_tickets_field_history ;;
@@ -84,6 +85,10 @@ view: tickets_field_history {
     label: "Count Distinct Agents"
     type: count_distinct
     sql: case when ${user_is_agent} = 'Yes' then ${user_id} end ;;
+    filters: {
+      field: user_is_agent
+      value: "yes"
+    }
     drill_fields: [tickets.ticket_detail*]
   }
 
