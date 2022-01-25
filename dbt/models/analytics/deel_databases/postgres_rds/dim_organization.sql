@@ -5,7 +5,7 @@
     tags = ["postgres_rds_dimensions", "transform"]
 )}}
 
-with first_date_for_organization_profiles_input as (
+with first_date_for_organization_profiles_input as ( -- noqa: PRS
     select
         pt.organization_id,
         min(pp.created_at) as first_profile_date
@@ -114,7 +114,8 @@ from (
 qualify row_number() over (partition by organization_id order by cnt desc) = 1
 ),
 
-fake_org_definition as ( --noqa: PRS fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
+--fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
+fake_org_definition as (
     select
         re.organization_id,
         count(distinct to_char(re.revenue_date, 'YYYY-MM')) as unique_revenue_months,
@@ -185,7 +186,7 @@ from {{ active_snapshot('organizations_snapshot') }} po
         on ssu_ao.user_id = ssa.owner_id
     left join {{ ref('active_salesforce_users') }} ssu_csm
         on ssu_csm.user_id = ssa.csm_id
-    left join {{ ref('fact_opportunities') }} sso
+    left join {{ ref('salesforce_model') }} sso
         on sso.account_id = ssa.account_id
     left join {{ ref('fact_inbound_leads') }} fil
         on fil.opportunity_id = sso.opportunity_id

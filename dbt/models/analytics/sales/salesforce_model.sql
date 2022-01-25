@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "sales",
-    tags = ["revenue"]
+    tags = ["salesforce"]
 )}}
 
 select
@@ -33,6 +33,8 @@ select
     -- SHARED SECTION
     l.lead_source as lead_source,
     o.lead_source as opp_lead_source,
+    a.source as account_source,
+    coalesce(l.lead_source,o.lead_source,a.source) as shared_source,
     least(ifnull(l.first_demo_date,'2999-01-01'),ifnull(o.first_demo_date,'2999-01-01')) as first_demo_date,
     lower(coalesce(l.partner_ref_code,o.partner_ref_code)) as partner_ref_code,
     iff((o.opportunity_id is not null and (l.is_converted = true or o.is_sales_qualified = true)),true,false) as is_converted_or_sales_qualified,
@@ -77,7 +79,6 @@ select
     a.cs_customer_tier,
     a.experience_owner,
     a.account_type,
-    a.source,
     a.company_size_segment,
     a.company_segment,
     a.billing_country_code,

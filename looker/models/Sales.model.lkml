@@ -34,19 +34,19 @@ explore: fact_organization_activity {
   }
 }
 
-explore: fact_opportunities {
+explore: salesforce_model {
   join: opportunity_owner {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_opportunities.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
+    sql_on: ${salesforce_model.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
   }
 
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.account_id} = ${fact_opportunities.account_id} ;;
+    sql_on: ${organization.account_id} = ${salesforce_model.account_id} ;;
   }
 
   join: organization_country {
@@ -60,7 +60,7 @@ explore: fact_opportunities {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_opportunities.lead_owner_id} = ${lead_owner.user_id} ;;
+    sql_on: ${salesforce_model.lead_owner_id} = ${lead_owner.user_id} ;;
   }
 
 }

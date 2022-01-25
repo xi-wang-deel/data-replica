@@ -1,5 +1,5 @@
-view: fact_opportunities {
-  sql_table_name: "DBT_SALES"."FACT_OPPORTUNITIES"
+view: salesforce_model {
+  sql_table_name: "DBT_SALES"."salesforce_model"
     ;;
 
   dimension: primary_key {
@@ -164,6 +164,12 @@ view: fact_opportunities {
     group_label: "Global"
     type: date
     sql: ${TABLE}."FIRST_DEMO_DATE" ;;
+  }
+
+  dimension: shared_source {
+    group_label: "Global"
+    type: string
+    sql: ${TABLE}."SHARED_SOURCE" ;;
   }
 
   dimension: is_converted_or_sales_qualified {
@@ -421,7 +427,7 @@ view: fact_opportunities {
   dimension: source {
     group_label: "Accounts"
     type: string
-    sql: ${TABLE}."SOURCE" ;;
+    sql: ${TABLE}."ACCOUNT_SOURCE" ;;
   }
 
   dimension: company_size_segment {

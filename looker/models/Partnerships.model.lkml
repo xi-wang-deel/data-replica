@@ -6,21 +6,21 @@ include: "../views/DBT/*.view.lkml"
 include: "../views/dbt_partnerships/*.view.lkml"
 include: "../views/dbt_marketing/*.view.lkml"
 
-explore: fact_opportunities {
+explore: salesforce_model {
   sql_always_where: ${partner_ref_code} is not null ;;
   label: "Leads and Opportunities"
   join: partner_pricebook {
     from: partner_pricebook
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_opportunities.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+    sql_on: ${salesforce_model.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
   }
 
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.account_id} = ${fact_opportunities.account_id} ;;
+    sql_on: ${organization.account_id} = ${salesforce_model.account_id} ;;
   }
 
     join: fact_organization_activity {
