@@ -70,6 +70,18 @@ view: 1099_legal_entities {
     description: "Total US contractors tue LE should file for the presented Tax Year"
   }
 
+  dimension_group: le_overall_submission_at {
+    type: time
+    timeframes: [
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."OVERALL_SUBMISSION_AT" ;;
+    description: "LE Submission Completion Date"
+  }
+
   measure: count {
     type: count
   }
