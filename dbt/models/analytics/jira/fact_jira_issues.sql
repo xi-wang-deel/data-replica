@@ -117,14 +117,16 @@ select
     end as ops_service_help_desk_subgroup,
     case
         when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to is not null then 'escalated'
-        when ji.project_key = 'OSHD' and ji.issue_type <> 'Subtask' then 'main'
+        when ji.project_key = 'OSHD' and ji.issue_type != 'Subtask' then 'main'
     end as oshd_main_or_escalated,
     case
-        when ji.project_key = 'OSHD' and ji.issue_type <> 'Subtask' then ei.number_of_escalated_tickets
+        when ji.project_key = 'OSHD' and ji.issue_type != 'Subtask' then ei.number_of_escalated_tickets
     end as oshd_number_of_escalated_tickets,
     case
-        when ji.project_key = 'OSHD' and ji.issue_type <> 'Subtask' then ei.duration_min_of_escalated_tickets
-    end as oshd_duration_min_of_escalated_tickets
+        when ji.project_key = 'OSHD' and ji.issue_type != 'Subtask' then ei.duration_min_of_escalated_tickets
+    end as oshd_duration_min_of_escalated_tickets,
+    ji.last_comment_date,
+    ji.last_field_update_date
 from {{ ref('jira_issues') }} ji
 left join escalated_info ei on ei.epic_issue_id = ji.issue_id
 left join oshd_child_tickets_2 ct2 on ct2.issue_id = ji.issue_id

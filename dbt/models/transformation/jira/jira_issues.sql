@@ -47,8 +47,7 @@ with issues as (
             else to_char(created_at,'yyyy-mm-dd')
         end as created_date_category
 
-    from -- noqa: PRS
-        {{ source('jira','issue') }} as ji
+    from {{ source('jira','issue') }} as ji
         left join {{ source('jira','resolution') }} as re
             on re.id = ji.resolution
         left join {{ source('jira','project') }} as pr
@@ -111,8 +110,7 @@ epic as (
         ep.name as epic_name,
         ep.key as epic_key,
         try_cast(ifh.value as integer ) as epic_value
-    from -- noqa: PRS
-        {{ source('jira','issue') }} as ji
+    from {{ source('jira','issue') }} as ji
         left join {{ source('jira','epic') }} as ep
             on ep.key = ji.key
         left join {{ source('jira','issue_field_history') }} as ifh
@@ -229,7 +227,22 @@ escalated as (
         jcl.field_name = 'Status' 
         and jcl.status_update = 'Escalated' --and jcl.update_is_active = 'TRUE'
     group by 1,2
+),
 
+last_field_update as (
+    select
+        jcl.issue_id,
+        max(jcl.field_updated_at) as last_field_update_date
+    from {{ ref('jira_changelogs') }} as jcl
+    group by 1
+),
+
+last_comment as (
+    select
+        co.issue_id,
+        max(co.updated) as last_comment_date
+    from {{ source('jira','comment') }} as co
+    group by 1
 ),
 
 story_points as (
@@ -350,7 +363,7 @@ ticket_size as (
 legal_request_summary as (
     select
         ji.issue_id,
-        left(ji.issue_summary,(charindex(' - ', issue_summary))-1) as legal_summary_type
+        left(ji.issue_summary,(charindex(' - ', issue_summary)) - 1) as legal_summary_type
     from
         issues as ji
     where ji.project_key in ('LSD', 'DL')
@@ -375,7 +388,7 @@ contractor_email1 as (
         ifh.issue_id,
         trim(lower(ifh.value)) as contractor_email1
     from
-        {{ source('jira','issue_field_history') }} as ifh
+        {{ source('jira', 'issue_field_history') }} as ifh
     where
         lower(ifh.field_id) in ('customfield_10136')
         and ifh.is_active ilike '%true%'
@@ -560,7 +573,9 @@ combine as (
         frt.first_response_time,
         tow.team_owning_the_request,
         coalesce(a.number_of_assignees,0) as number_of_assignees,
-        coalesce(frt.number_of_comments,0) as number_of_comments
+        coalesce(frt.number_of_comments,0) as number_of_comments,
+        lc.last_comment_date,
+        lfu.last_field_update_date
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -613,6 +628,11 @@ combine as (
             on tow.issue_id = ilsp.issue_id
         left join assignees as a
             on a.issue_id = ilsp.issue_id
+        left join last_comment as lc
+            on lc.issue_id = ilsp.issue_id
+        left join last_field_update as lfu
+            on lfu.issue_id = ilsp.issue_id
+
         order by 1
 )
 
@@ -672,6 +692,8 @@ select
     first_response_time,
     team_owning_the_request,
     number_of_assignees,
-    number_of_comments
+    number_of_comments,
+    last_comment_date,
+    last_field_update_date
 
 from combine

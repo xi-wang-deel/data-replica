@@ -383,6 +383,29 @@ dimension_group: sla_start_timer{
     description: "How much time did it take to resolve escalated issues (in hours)?"
   }
 
+  dimension_group: last_comment_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    #convert_tz: no
+    #datatype: date
+    sql: ${TABLE}."LAST_COMMENT_DATE" ;;
+  }
+
+  dimension_group: last_field_update_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    #convert_tz: no
+    #datatype: date
+    sql: ${TABLE}."LAST_FIELD_UPDATE_DATE" ;;
+  }
 
 #######################
 #  CUSTOM DIMENSIONS  #
@@ -933,6 +956,26 @@ dimension_group: sla_start_timer{
     group_label: "Time since created"
     value_format: "0.0"
     sql: median((case when ${resolution_day_raw} is null then datediff('minute', ${sla_start_timer_raw}, CURRENT_TIMESTAMP::TIMESTAMP) end)/60)  ;;
+    drill_fields: [issue_detail*]
+  }
+
+  ### TIME FROM LAST UPDATE TO NOW OR RESOLVED ###
+
+  measure: avg_hours_since_last_update {
+    type: average
+    label: "Avg hours since last update"
+    group_label: "Time since last update"
+    value_format: "0.0"
+    sql: datediff('minute', greatest(${last_field_update_date_raw},${last_comment_date_raw}), coalesce(${resolution_day_raw},CURRENT_TIMESTAMP::TIMESTAMP))/60 ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_hours_since_last_update {
+    type: number
+    label: "Median hours since last update"
+    group_label: "Time since last update"
+    value_format: "0.0"
+    sql: median(datediff('minute', greatest(${last_field_update_date_raw},${last_comment_date_raw}), coalesce(${resolution_day_raw},CURRENT_TIMESTAMP::TIMESTAMP))/60) ;;
     drill_fields: [issue_detail*]
   }
 
