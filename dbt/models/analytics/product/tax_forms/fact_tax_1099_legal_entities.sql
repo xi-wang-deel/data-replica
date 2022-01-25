@@ -16,7 +16,8 @@ select
     le_overall_status,
     array_all_statuses,
     total_forms,
-    total_us_contractors
+    total_us_contractors,
+    overall_submission_at
 from
     {{ ref('legal_entities_details_tax_1099') }}
 

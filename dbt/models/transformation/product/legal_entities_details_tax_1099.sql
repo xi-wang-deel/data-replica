@@ -18,7 +18,8 @@ with le_status as (
         end as le_overall_status,
         array_agg(distinct s.tax_form_status) as array_all_statuses,
         count(*) as total_forms,
-        count(distinct s.contractor_profile_id) as total_us_contractors
+        count(distinct s.contractor_profile_id) as total_us_contractors,
+        max (s.t1099_submitted_at) overall_submission_at
     from
         {{ ref('legal_entities_tax_1099_forms') }} as s
     group by
@@ -37,7 +38,8 @@ select distinct
     l.le_overall_status,
     l.array_all_statuses,
     l.total_forms,
-    l.total_us_contractors
+    l.total_us_contractors,
+    l.overall_submission_at
 from
      le_status as l
 left join {{ ref('legal_entities_snapshot') }} as le
