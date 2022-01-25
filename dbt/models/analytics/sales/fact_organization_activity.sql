@@ -31,8 +31,8 @@ base_revenues as (
         r.organization_id,
         coalesce(a.owner_id::string,'no_owner_found') as account_owner_id,
         case
-            when r.is_new_company = true then 'New_Company'
-            when r.is_new_company = false then 'Existing_Company'
+            when r.is_new_company_1mth = true then 'New_Company'
+            when r.is_new_company_1mth = false then 'Existing_Company'
             else 'No_Rev_this_Period'
         end as new_or_existing_company,
         sum(r.revenue_in_usd) as total_revenue,
@@ -436,11 +436,11 @@ base_invoices_paid_at as (
                 else 0 
             end) as sum_contractor_invoices_paid_at_usd,
         sum(case 
-                when i.contract_id > 0 and i.root_invoice_id is not null and i.currency <> i.payment_currency then 1 
+                when i.contract_id > 0 and i.root_invoice_id is not null and i.currency != i.payment_currency then 1 
                 else 0 
             end) as count_contractor_fx_invoices_paid_at,
         sum(case 
-                when i.contract_id > 0 and i.root_invoice_id is not null and i.currency <> i.payment_currency then i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
+                when i.contract_id > 0 and i.root_invoice_id is not null and i.currency != i.payment_currency then i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
                 else 0 
             end) as sum_contractor_fx_invoices_paid_at_usd,
         sum(case 
@@ -452,11 +452,11 @@ base_invoices_paid_at as (
                 else 0 
             end) as sum_deel_invoices_paid_at_usd,
         sum(case 
-                when i.contract_id < 0 and i.root_invoice_id is not null and i.currency <> i.payment_currency then 1 
+                when i.contract_id < 0 and i.root_invoice_id is not null and i.currency != i.payment_currency then 1 
                 else 0 
             end) as count_deel_fx_invoices_paid_at,
         sum(case 
-                when i.contract_id < 0 and i.root_invoice_id is not null and i.currency <> i.payment_currency then i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
+                when i.contract_id < 0 and i.root_invoice_id is not null and i.currency != i.payment_currency then i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
                 else 0 
             end) as sum_deel_fx_invoices_paid_at_usd,
         sum(case 
@@ -468,11 +468,11 @@ base_invoices_paid_at as (
                 else 0 
             end) as sum_mass_pay_invoices_paid_at_usd,
         sum(case 
-                when i.root_invoice_id is null and i.currency <> i.payment_currency then 1 
+                when i.root_invoice_id is null and i.currency != i.payment_currency then 1 
                 else 0 
             end) as count_mass_pay_fx_invoices_paid_at,
         sum(case 
-                when i.root_invoice_id is null and i.currency <> i.payment_currency then i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
+                when i.root_invoice_id is null and i.currency != i.payment_currency then i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
                 else 0 
             end) as sum_mass_pay_fx_invoices_paid_at_usd
     from 
