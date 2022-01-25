@@ -48,8 +48,8 @@ steps:
       yq eval ".snowflake.outputs.transformation.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
-      mv dbt/ airflow/dags/dbt/
-      mv sql/ airflow/dags/sql/
+      cp dbt/ airflow/dags/dbt/
+      cp sql/ airflow/dags/sql/
   environment:
     &dbt-config
     SNOWFLAKE_ACCOUNT:
