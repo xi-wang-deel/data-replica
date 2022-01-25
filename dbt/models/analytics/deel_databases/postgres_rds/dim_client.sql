@@ -39,8 +39,8 @@ last_client_org as (
 opportunity_domains as (
     select distinct split_part(split_part(c.contact_email, '@', 2), '.', 1) as opp_domain
     from
-        {{ ref('stg_salesforce_opportunities') }} o
-        join {{ ref('stg_salesforce_contacts') }} c
+        {{ ref('active_salesforce_opportunities') }} o
+        join {{ ref('active_salesforce_contacts') }} c
             on o.account_id = c.account_id
 ),
 
@@ -57,7 +57,7 @@ clean_sf_contact_info as (
     select distinct
         ssc.contact_email,
         first_value(ssc.contact_id) over(partition by ssc.contact_email order by ssc.created_date desc) as last_sf_contact_id
-    from {{ ref('stg_salesforce_contacts') }} ssc
+    from {{ ref('active_salesforce_contacts') }} ssc
     where
         ssc.contact_email is not null
         and ssc.contact_id is not null

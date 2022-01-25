@@ -5,7 +5,7 @@
 ) }}
 
 
-with last_invoice_paid as (
+with last_invoice_paid as ( --noqa: PRS
     select
         te.organization_id,
         min(i.paid_at) as first_invoice_paid_at,
@@ -283,7 +283,7 @@ from
     {{ active_snapshot('organizations_snapshot') }} org
     left join {{ ref('dim_organization') }} dimorg
         on dimorg.organization_id = org.organization_id
-    left join {{ ref('stg_salesforce_accounts') }} sfacc 
+    left join {{ ref('active_salesforce_accounts') }} sfacc
         on sfacc.account_id = dimorg.account_id
     left join last_invoice_paid lip
         on lip.organization_id = org.organization_id

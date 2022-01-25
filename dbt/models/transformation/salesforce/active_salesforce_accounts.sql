@@ -4,8 +4,8 @@
   })
 }}
 
-select distinct
-    a.id as account_id,
+select
+    a.account_id,
     a.deel_company_id_c as deel_organization_id, -- TODO IT NEEDS TO BE DEDUPED HERE
     a.name as account_name,
     a.created_date as created_date,
@@ -53,10 +53,8 @@ select distinct
     a.industry as industry, -- TO DISCUSS
     a.specialties_c as specialities -- TO DISCUSS
 from
-    {{ source('salesforce', 'account') }} a
-    left join {{ ref('input_for_clean_countries') }} ifcc
+    {{ sf_active_snapshot('sf_accounts_snapshot') }} as a
+    left join {{ ref('input_for_clean_countries') }} as ifcc
         on lower(ifcc.map_from) = lower(a.billing_country)
-where
-    a.is_deleted = false
 order by 1
 

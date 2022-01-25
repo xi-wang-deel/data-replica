@@ -5,7 +5,7 @@
 }}
 
 select
-    o.id as opportunity_id,
+    o.opportunity_id,
     o.created_date as created_date,
     o.owner_id as owner_id,
     o.sdr_owner_user_c as sdr_owner,
@@ -38,9 +38,7 @@ select
     o.onboarding_start_date_c as onboarding_start_date,
     o.onboarding_completed_date_c as onboarding_completed_date,
     o.client_first_payment_date_c as client_first_payment_date
-from 
-  {{ source('salesforce','opportunity') }} o
-where o.is_deleted = false
+from {{ sf_active_snapshot('sf_opportunities_snapshot') }} o
 order by 1
 
 

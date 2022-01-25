@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: stg_salesforce_leads
+    - name: active_salesforce_leads
       description: "Salesforce Leads generated from all sources"
       columns:
         - name: lead_email
@@ -9,8 +9,13 @@ models:
           tests:
             - unique
             - not_null
+        - name: lead_id
+          description: Unique identifier of lead
+          tests:
+            - unique
+            - not_null
 
-    - name: stg_salesforce_opportunities
+    - name: active_salesforce_opportunities
       description: "Base table for Salesforce Opportunities Object"
       columns:
         - name: opportunity_id
@@ -19,7 +24,7 @@ models:
             - unique
             - not_null
 
-    - name: stg_salesforce_accounts
+    - name: active_salesforce_accounts
       description: "Base table for Salesforce Accounts Object"
       columns:
         - name: account_id
@@ -28,7 +33,7 @@ models:
             - unique
             - not_null
 
-    - name: stg_salesforce_contacts
+    - name: active_salesforce_contacts
       description: "Base table for Salesforce Contacts Object"
       columns:
         - name: contact_id
@@ -50,7 +55,7 @@ models:
           tests:
             - not_null
 
-    - name: stg_salesforce_users
+    - name: active_salesforce_users
       description: "Base table for Salesforce User Object"
       columns:
         - name: user_id

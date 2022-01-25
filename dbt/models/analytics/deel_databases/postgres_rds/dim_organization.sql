@@ -114,7 +114,7 @@ from (
 qualify row_number() over (partition by organization_id order by cnt desc) = 1
 ),
 
-fake_org_definition as ( -- fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
+fake_org_definition as ( --noqa: PRS fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
     select
         re.organization_id,
         count(distinct to_char(re.revenue_date, 'YYYY-MM')) as unique_revenue_months,
@@ -179,11 +179,11 @@ select distinct
 from {{ active_snapshot('organizations_snapshot') }} po
     left join {{ active_snapshot('salesforce_accounts_snapshot') }} psa
         on psa.organization_id = po.organization_id
-    left join {{ ref('stg_salesforce_accounts') }} ssa
+    left join {{ ref('active_salesforce_accounts') }} ssa
         on ssa.account_id = psa.sf_account_id
-    left join {{ ref('stg_salesforce_users') }} ssu_ao
+    left join {{ ref('active_salesforce_users') }} ssu_ao
         on ssu_ao.user_id = ssa.owner_id
-    left join {{ ref('stg_salesforce_users') }} ssu_csm
+    left join {{ ref('active_salesforce_users') }} ssu_csm
         on ssu_csm.user_id = ssa.csm_id
     left join {{ ref('fact_opportunities') }} sso
         on sso.account_id = ssa.account_id

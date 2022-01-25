@@ -5,7 +5,7 @@
     tags = ["attribution_model"]
 ) }}
 
-with stg_salesforce_leads as (
+with active_salesforce_leads as (
     select
         l.lead_id,
         l.lead_email,
@@ -30,11 +30,11 @@ with stg_salesforce_leads as (
         l.converted_date,
         l.opportunity_id,
         o.stage_name
---     FROM DEV_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS l
---     left join DEV_TRANSFORMATION.DBT_SALESFORCE.stg_salesforce_opportunities o
+--     FROM DEV_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_leads l
+--     left join DEV_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities o
 --         on l.opportunity_id = o.opportunity_id
-    from {{ ref('stg_salesforce_leads') }} as l
-        left join {{ ref('stg_salesforce_opportunities') }} as o
+    from {{ ref('active_salesforce_leads') }} as l
+        left join {{ ref('active_salesforce_opportunities') }} as o
             on l.opportunity_id = o.opportunity_id
 ),
 
@@ -119,7 +119,7 @@ select
     iff(sf.is_converted = true, 1, 0) as demo_converted,
     iff(sf.stage_name = 'Closed Won', 1, 0) as demo_closed
 from
-     stg_salesforce_leads as sf
+     active_salesforce_leads as sf
     left join channels_before_submission as h
         on sf.lead_email = h.work_email
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships')

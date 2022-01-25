@@ -30,7 +30,7 @@ owners_sequence as (
         owners o
     where
         is_first_owner = true
-        and exists (select 1 as v from {{ ref('stg_salesforce_users') }} u where u.user_id = o.old_owner_id and ifnull(u.department, '') not ilike '%success%')
+        and exists (select 1 as v from {{ ref('active_salesforce_users') }} u where u.user_id = o.old_owner_id and ifnull(u.department, '') not ilike '%success%')
 
     union all
     select
@@ -42,7 +42,7 @@ owners_sequence as (
     from 
         owners o
     where
-        exists (select 1 as v from {{ ref('stg_salesforce_users') }} u where u.user_id = o.owner_id and ifnull(u.department, '') not ilike '%success%')
+        exists (select 1 as v from {{ ref('active_salesforce_users') }} u where u.user_id = o.owner_id and ifnull(u.department, '') not ilike '%success%')
     qualify row_number() over (partition by o.valid_from::date, o.account_id order by o.valid_from desc) = 1
 ),
 
@@ -56,11 +56,11 @@ opportunity as (
         iff(is_first_owner = true, '2019-01-01'::date, first_close_date) as valid_from,
         'opportunity' as source
     from 
-        {{ ref('stg_salesforce_opportunities') }} o
+        {{ ref('active_salesforce_opportunities') }} o
     where
         o.account_id is not null
         and o.stage_name = 'Closed Won'
-        and exists (select 1 as v from {{ ref('stg_salesforce_users') }} u where u.user_id = o.owner_id and ifnull(u.department, '') not ilike '%success%')
+        and exists (select 1 as v from {{ ref('active_salesforce_users') }} u where u.user_id = o.owner_id and ifnull(u.department, '') not ilike '%success%')
     group by 
         1, 2
 ),

@@ -84,8 +84,8 @@ select
     a.industry as account_industry,
     a.specialities
 from
-    {{ ref('stg_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_OPPORTUNITIES as o
-    left join {{ ref('stg_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_ACCOUNTS as a
+    {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
+    left join {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
         on o.account_id = a.account_id
-    full outer join {{ ref('stg_salesforce_leads') }} as l --TRANSFORMATION.DBT_SALESFORCE.STG_SALESFORCE_LEADS as l
+    full outer join {{ ref('active_salesforce_leads') }} as l --TRANSFORMATION.DBT_SALESFORCE.active_salesforce_leads as l
         on l.opportunity_id = o.opportunity_id

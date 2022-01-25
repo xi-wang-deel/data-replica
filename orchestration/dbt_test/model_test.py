@@ -19,6 +19,7 @@ def main():
         exit()
 
     dbt_models, dbt_snapshots, dbt_deleted, seed = new_files
+
     drop_deleted_models(dbt_deleted)
     prep_env()
 
@@ -35,14 +36,12 @@ def main():
     if seed:
         dbt_cmd += 'dbt seed --full-refresh;\n'
 
-    if snapshots_str: 
+    if snapshots_str:
         dbt_cmd += f'dbt --use-colors snapshot -s {snapshots_str};\n'
-        dbt_cmd += f'dbt --use-colors run -s {snapshots_str};\n'
-        dbt_cmd += f'dbt --use-colors test -m {snapshots_str};\n'
 
-    if models_str:
-        dbt_cmd += f'dbt --use-colors run -m {models_str};\n'
-        dbt_cmd += f'dbt --use-colors test -m {models_str};\n'
+    if models_str or snapshots_str:
+        dbt_cmd += f'dbt --use-colors run -s {snapshots_str} {models_str};\n'
+        dbt_cmd += f'dbt --use-colors test -m {snapshots_str} {models_str};\n'
 
     log.info('Testing dbt changes')
     exe_cmd('dbt_test', dbt_cmd)   
@@ -99,7 +98,7 @@ def prep_env() -> None:
 def snapshot_str(snapshots: list) -> str:
     """Create a str containing the snapshots"""
     if not snapshots:
-        return
+        return ''
 
     snapshots = set(snapshots)
     manifest_path = '/drone/src/dbt/target/manifest.json'
@@ -120,7 +119,7 @@ def model_str(models: list) -> str:
     Write a file containig the dbt run and test conmmands
     """
     if not models:
-        return
+        return ''
 
     dbt_models = [model + '+' for model in models] # + to run downstream deps
 

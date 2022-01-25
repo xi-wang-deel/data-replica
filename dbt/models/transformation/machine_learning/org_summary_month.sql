@@ -229,7 +229,7 @@ accounting_integrations_with_organization as (
             on accv.team_id = te.team_id::varchar
         left join {{ active_snapshot('accounting_integrations_snapshot') }} acci
             on acci.accounting_integration_id = accv.accounting_integration_id
-            and acci.status <> 'failed'
+            and acci.status != 'failed'
 ),
 
 accounting_integration_metrics as (
@@ -258,7 +258,7 @@ hr_integrations_with_organization as (
             on hrem.team_id = te.team_id::varchar
         left join {{ active_snapshot('hr_integrations_snapshot') }} hri
             on hri.hr_integration_id = hrem.hr_integration_id
-            and hri.status <> 'failed'
+            and hri.status != 'failed'
 ),
 
 hr_integration_metrics as (
@@ -338,7 +338,7 @@ from
     {{ active_snapshot('organizations_snapshot') }} org
     left join {{ ref('dim_organization') }} dimorg
         on dimorg.organization_id = org.organization_id
-    left join {{ ref('stg_salesforce_accounts') }} sfacc 
+    left join {{ ref('active_salesforce_accounts') }} sfacc
         on sfacc.account_id = dimorg.account_id
     left join last_invoice_paid lip
         on lip.organization_id = org.organization_id

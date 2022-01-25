@@ -20,7 +20,7 @@ select
     u.sales_lead,
     u.user_timezone,
     u.is_active
-from {{ref('stg_salesforce_users')}} as u
+from {{ ref('active_salesforce_users') }} as u
 
 
 
