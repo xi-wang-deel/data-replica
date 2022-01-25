@@ -1,5 +1,5 @@
 view: salesforce_model {
-  sql_table_name: "DBT_SALES"."salesforce_model"
+  sql_table_name: "DBT_SALES"."SALESFORCE_MODEL"
     ;;
 
   dimension: primary_key {
