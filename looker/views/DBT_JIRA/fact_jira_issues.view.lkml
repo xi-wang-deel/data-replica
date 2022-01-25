@@ -677,40 +677,77 @@ dimension_group: sla_start_timer{
     drill_fields: [issue_detail*]
   }
 
-### TIME FROM NEW TO RESOLUTION ###
-  measure: avg_minutes_to_resolve_from_new {
+### TIME FROM NEW TO RESOLUTION (excluding escalated tickets) - TEAM PERFORMANCE MEASURE ###
+  measure: avg_minutes_to_resolve_from_new_excl_escalations {
     type: average
-    label: "Avg minutes to resolve"
-    group_label: "Time to from new to resolved"
+    label: "Avg minutes to resolve (escalations excluded)"
+    group_label: "Time from new to resolved (escalations excluded)"
     value_format: "0.0"
     sql: datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0) ;;
     drill_fields: [issue_detail*]
   }
 
-  measure: median_minutes_to_resolve_from_new {
+  measure: median_minutes_to_resolve_from_new_excl_escalations {
     type: number
-    label: "Median minutes to resolve"
-    group_label: "Time to from new to resolved"
+    label: "Median minutes to resolve (escalations excluded)"
+    group_label: "Time from new to resolved (escalations excluded)"
     value_format: "0.0"
     sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0)) ;;
     drill_fields: [issue_detail*]
   }
 
-  measure: avg_hours_to_resolve_from_new {
+  measure: avg_hours_to_resolve_from_new_excl_escalations {
     type: average
     label: "Avg hours to resolve"
-    group_label: "Time to from new to resolved"
+    group_label: "Time from new to resolved (escalations excluded)"
     value_format: "0.0"
     sql: datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60 ;;
     drill_fields: [issue_detail*]
   }
 
-  measure: median_hours_to_resolve_from_new {
+  measure: median_hours_to_resolve_from_new_excl_escalations {
     type: number
     label: "Median hours to resolve"
-    group_label: "Time to from new to resolved"
+    group_label: "Time from new to resolved (escalations excluded)"
     value_format: "0.0"
     sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60) ;;
+    drill_fields: [issue_detail*]
+  }
+
+### TIME FROM NEW TO RESOLUTION (including escalated tickets) - GENERAL MEASURE ###
+  measure: avg_minutes_to_resolve_from_new_incl_escalations {
+    type: average
+    label: "Avg minutes to resolve"
+    group_label: "Time from new to resolved (escalations included)"
+    value_format: "0.0"
+    sql: datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw});;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_minutes_to_resolve_from_new_incl_escalations {
+    type: number
+    label: "Median minutes to resolve"
+    group_label: "Time from new to resolved (escalations included)"
+    value_format: "0.0"
+    sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: avg_hours_to_resolve_from_new_incl_escalations {
+    type: average
+    label: "Avg hours to resolve"
+    group_label: "Time from new to resolved (escalations included)"
+    value_format: "0.0"
+    sql: datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})/60 ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_hours_to_resolve_from_new_incl_escalations {
+    type: number
+    label: "Median hours to resolve"
+    group_label: "Time from new to resolved (escalations included)"
+    value_format: "0.0"
+    sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})/60) ;;
     drill_fields: [issue_detail*]
   }
 
@@ -751,49 +788,85 @@ dimension_group: sla_start_timer{
     drill_fields: [issue_detail*]
   }
 
-### TIME FROM FIRST RESPONSE TO RESOLUTION ###
-  measure: avg_minutes_to_resolve_from_first_response {
+### TIME FROM FIRST RESPONSE TO RESOLUTION (excluding escalated tickets) - TEAM PERFORMANCE MEASURE ###
+  measure: avg_minutes_to_resolve_from_first_response_excl_escalations {
     type: average
     label: "Avg minutes to resolve"
-    group_label: "Time to from first response to resolved"
+    group_label: "Time from first response to resolved (escalations excluded)"
     value_format: "0.0"
     sql: datediff('minute', ${first_response_time_raw}, ${resolution_day_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0) ;;
     drill_fields: [issue_detail*]
   }
 
-  measure: median_minutes_to_resolve_from_first_response {
+  measure: median_minutes_to_resolve_from_first_response_excl_escalations {
     type: number
     label: "Median minutes to resolve"
-    group_label: "Time to from first response to resolved"
+    group_label: "Time from first response to resolved (escalations excluded)"
     value_format: "0.0"
     sql: median(datediff('minute', ${first_response_time_raw}, ${resolution_day_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0)) ;;
     drill_fields: [issue_detail*]
   }
 
-  measure: avg_hours_to_resolve_from_first_response {
+  measure: avg_hours_to_resolve_from_first_response_excl_escalations {
     type: average
     label: "Avg hours to resolve"
-    group_label: "Time to from first response to resolved"
-    value_format: "0.00"
-    sql: datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60  ;;
+    group_label: "Time from first response to resolved (escalations excluded)"
+    value_format: "0.0"
+    sql: datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60 ;;
     drill_fields: [issue_detail*]
   }
 
-  measure: median_hours_to_resolve_from_first_response {
+  measure: median_hours_to_resolve_from_first_response_excl_escalations {
     type: number
     label: "Median hours to resolve"
-    group_label: "Time to from first response to resolved"
+    group_label: "Time from first response to resolved (escalations excluded)"
     value_format: "0.0"
-    sql: median(datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60)  ;;
+    sql: median(datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60) ;;
     drill_fields: [issue_detail*]
   }
 
+### TIME FROM FIRST RESPONSE TO RESOLUTION (including escalated tickets) - GENERAL MEASURE ###
+  measure: avg_minutes_to_resolve_from_first_response_incl_escalations {
+    type: average
+    label: "Avg minutes to resolve"
+    group_label: "Time from first response to resolved (escalations included)"
+    value_format: "0.0"
+    sql: datediff('minute', ${first_response_time_raw}, ${resolution_day_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_minutes_to_resolve_from_first_response_incl_escalations {
+    type: number
+    label: "Median minutes to resolve"
+    group_label: "Time from first response to resolved (escalations included)"
+    value_format: "0.0"
+    sql: median(datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: avg_hours_to_resolve_from_first_response_incl_escalations {
+    type: average
+    label: "Avg hours to resolve"
+    group_label: "Time from first response to resolved (escalations included)"
+    value_format: "0.0"
+    sql: datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})/60 ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_hours_to_resolve_from_first_response_incl_escalations {
+    type: number
+    label: "Median hours to resolve"
+    group_label: "Time from first response to resolved (escalations included)"
+    value_format: "0.0"
+    sql: median(datediff('minute', ${first_response_time_raw}, ${resolution_day_raw})/60)  ;;
+    drill_fields: [issue_detail*]
+  }
 
 ### TIME FROM NEW TO FIRST ASSIGNED ###
   measure: avg_minutes_to_assign {
     type: average
     label: "Avg minutes to assign"
-    group_label: "Time to from new to first assigned"
+    group_label: "Time from new to first assigned"
     value_format: "0.0"
     sql: datediff('minute', ${created_day_raw}, ${first_assigned_time}) ;;
     drill_fields: [issue_detail*]
@@ -802,7 +875,7 @@ dimension_group: sla_start_timer{
   measure: median_minutes_to_assign {
     type: number
     label: "Median minutes to assign"
-    group_label: "Time to from new to first assigned"
+    group_label: "Time from new to first assigned"
     value_format: "0.0"
     sql: median(datediff('minute', ${created_day_raw}, ${first_assigned_time})) ;;
     drill_fields: [issue_detail*]
@@ -811,7 +884,7 @@ dimension_group: sla_start_timer{
   measure: avg_hours_to_assign {
     type: average
     label: "Avg hours to assign"
-    group_label: "Time to from new to first assigned"
+    group_label: "Time from new to first assigned"
     value_format: "0.0"
     sql: datediff('minute', ${created_day_raw}, ${first_assigned_time})/60 ;;
     drill_fields: [issue_detail*]
@@ -820,9 +893,46 @@ dimension_group: sla_start_timer{
   measure: median_hours_to_assign {
     type: number
     label: "Median hours to assign"
-    group_label: "Time to from new to first assigned"
+    group_label: "Time from new to first assigned"
     value_format: "0.0"
     sql: median(datediff('minute', ${created_day_raw}, ${first_assigned_time})/60) ;;
+    drill_fields: [issue_detail*]
+  }
+
+### TIME FROM NEW TO NOW (FOR UNRESOLVED TICKETS) ###
+  measure: avg_minutes_from_created_to_now {
+    type: average
+    label: "Avg minutes since created"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: case when ${resolution_day_raw} is null then datediff('minute', ${sla_start_timer_raw}, CURRENT_TIMESTAMP::TIMESTAMP) end ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_minutes_from_created_to_now {
+    type: number
+    label: "Median minutes since created"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: median(case when ${resolution_day_raw} is null then datediff('minute', ${sla_start_timer_raw}, CURRENT_TIMESTAMP::TIMESTAMP) end) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: avg_hours_from_created_to_now {
+    type: average
+    label: "Avg hours since created"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: (case when ${resolution_day_raw} is null then datediff('minute', ${sla_start_timer_raw}, CURRENT_TIMESTAMP::TIMESTAMP) end)/60 ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_hours_from_created_to_now {
+    type: number
+    label: "Median hours since created"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: median((case when ${resolution_day_raw} is null then datediff('minute', ${sla_start_timer_raw}, CURRENT_TIMESTAMP::TIMESTAMP) end)/60)  ;;
     drill_fields: [issue_detail*]
   }
 
@@ -916,6 +1026,6 @@ dimension_group: sla_start_timer{
 
 
   set: issue_detail {
-    fields: [jira_issue_link, OPS_SD_SubCategory, issue_type, status_name, status_category, priority, issue_category, team_handling, assignee, project_name, issue_summary, sla_calculation, created_day_time, first_assigned_time, sla_start_timer_time, resolution_day_time, avg_hours_to_response_from_new, avg_hours_to_resolve_from_first_response, avg_hours_to_resolve_from_new, avg_number_of_comments, oshd_number_of_escalated_tickets, oshd_duration_hours_of_escalated_tickets]
+    fields: [jira_issue_link, OPS_SD_SubCategory, issue_type, status_name, status_category, priority, issue_category, team_handling, assignee, project_name, issue_summary, sla_calculation, created_day_time, first_assigned_time, sla_start_timer_time, resolution_day_time, avg_hours_to_response_from_new, avg_hours_to_resolve_from_first_response_excl_escalations, avg_hours_to_resolve_from_new_excl_escalations, oshd_number_of_escalated_tickets, oshd_duration_hours_of_escalated_tickets, avg_number_of_comments]
   }
 }
