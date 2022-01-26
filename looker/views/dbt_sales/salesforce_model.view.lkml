@@ -160,9 +160,18 @@ view: salesforce_model {
     ;;
   }
 
-  dimension: first_demo_date {
+  dimension_group: first_demo_date {
     group_label: "Global"
-    type: date
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}."FIRST_DEMO_DATE" ;;
   }
 
