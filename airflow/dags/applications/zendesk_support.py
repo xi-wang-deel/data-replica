@@ -26,7 +26,7 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='zendesk_refresh_temp',
+    dag_id='zendesk_refresh',
     schedule_interval=None,
     tags=['zendesk', 'fivetran', 'api', 'dbt'],
     default_args=default_args,
