@@ -165,11 +165,11 @@ explore: tickets {
     relationship: one_to_one
   }
 
-# join: tickets_chats_comments {
-#   view_label: "Chats  Agents Comments"
-#   type: left_outer
-#   sql_on: ${tickets_chats_comments.id} = ${tickets.id} ;;
-#   relationship: one_to_many
-# }
+join: tickets_chats {
+  view_label: "Chats"
+  type: left_outer
+  sql_on: ${tickets_chats.ticket_id} = ${tickets.id} ;;
+  relationship: one_to_many
+}
 
 }
