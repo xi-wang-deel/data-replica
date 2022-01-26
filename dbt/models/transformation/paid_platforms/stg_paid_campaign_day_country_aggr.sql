@@ -51,6 +51,7 @@ select
             then 'Sint Maarten'
         when country = 'The Bahamas'
             then 'Bahamas'
+        else country
     end as country,
     campaign_id::int as campaign_id,
     campaign_name,
