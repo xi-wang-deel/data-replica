@@ -593,11 +593,11 @@ view: salesforce_model {
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
-  measure: closed_won_rate {
-    group_label: "Opportunities"
+  measure: outbound_closed_won_rate {
+    group_label: "Ratios"
     type: number
     value_format_name: percent_2
-    sql: ${closed_won}/nullif(${Created},0) ;;
+    sql: ${closed_won}/nullif(${Converted},0) ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
@@ -687,31 +687,31 @@ view: salesforce_model {
   }
 
   measure: ratio_form_to_demo_booked {
-    group_label: "Leads"
+    group_label: "Ratios"
     type: number
     value_format_name: percent_2
     sql: ${demos_booked}/NULLIF(${demo_forms_submitted},0) ;;
   }
 
-  measure: ratio_demo_booked_to_sqo {
-    group_label: "Leads"
+  measure: ratio_demo_booked_to_demo_converted {
+    group_label: "Ratios"
     type: number
     value_format_name: percent_2
     sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
   }
 
-  measure: ratio_SQO_to_closed {
-    group_label: "Leads"
+  measure: inbound_closed_won_rate {
+    group_label: "Ratios"
     type: number
     value_format_name: percent_2
-    sql: ${demos_closed}/NULLIF(${demos_converted},0) ;;
+    sql: ${closed_won}/NULLIF(${demos_converted},0) ;;
   }
 
   measure: ratio_demo_booked_to_closed {
-    group_label: "Leads"
+    group_label: "Ratios"
     type: number
     value_format_name: percent_2
-    sql: ${demos_closed}/NULLIF(${demos_booked},0) ;;
+    sql: ${closed_won}/NULLIF(${demos_booked},0) ;;
   }
 
 }
