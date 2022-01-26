@@ -245,7 +245,7 @@ stage_api = SnowflakeOperator(
 
 zendesk_tasks = DbtTaskGenerator(
     dag=dag,
-    tag=['zendesk_support', 'zendesk_api']
+    tag=['zendesk_support', 'zendesk_api_audits']
 )
 
 stage_zendesk >> zendesk_sensor
@@ -253,6 +253,6 @@ fetch_api >> stage_api
 zendesk_tasks.map_tasks(
     upstream={
         'zendesk_support': zendesk_sensor, 
-        'zendesk_api': stage_api
+        'zendesk_api_audits': stage_api
     }
 )

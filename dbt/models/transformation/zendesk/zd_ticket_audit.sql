@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "incremental",
     schema = "zendesk",
-    tags = ["zendesk_api"],
+    tags = ["zendesk_api_audits"],
     unique_key = "audit_key",
-)}}
+) }}
 
 
 select

@@ -1,4 +1,5 @@
 import os
+import csv
 import json
 import requests
 import logging
@@ -94,3 +95,31 @@ def get_private_key(key_path:str, passphrase:str) -> bytes:
         encryption_algorithm=serialization.NoEncryption()
     )
     return pk
+
+
+def write_dict_csv(filename: str, data: dict) -> str:
+    """
+    Writes data from a dic into a csv file and saves it into the /tmp dir
+    
+    :filename: Name of the file -> my_file.csv
+    :data: dict containing the list of unique headers and a list of dicts containing data ->
+        {
+            'headers': ['a', 'b', 'c'],
+            'rows': [
+                {'a': 'some val', 'b': 'another val'}, .., {'b': 'some b val', 'c': 'some c val'}
+            ]
+        }
+    """
+
+    file_path = os.path.join('/tmp', filename)
+
+    with open(file_path, 'w') as f:
+        writer = csv.DictWriter(f, fieldnames=data['headers'], quotechar='"', quoting=csv.QUOTE_NONNUMERIC)
+        writer.writeheader()
+        try:
+            writer.writerows(data['rows'])
+        except Exception as e:
+            api_headers = data['headers']
+            raise OSError(f'Failed writing file "{filename}".\nIncoming API header: {api_headers}\nError: {e}')
+
+    return file_path

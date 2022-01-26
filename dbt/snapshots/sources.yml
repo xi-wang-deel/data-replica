@@ -110,4 +110,9 @@ sources:
     tables:
       - name: team_kpis
       - name: payment_rfis
+
+  - name: api
+    database: raw
+    tables:
+      - name: zd_jira_links
   
