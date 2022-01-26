@@ -567,7 +567,7 @@ view: salesforce_model {
     group_label: "Opportunities"
     type: number
     value_format_name: percent_2
-    sql: ${closed_won}/nullif(${closed},0) ;;
+    sql: ${closed_won}/nullif(${Created},0) ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
