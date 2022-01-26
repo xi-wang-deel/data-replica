@@ -80,7 +80,7 @@ zd_jira_links = ZendeskApiOperator(
 stage_links = SnowflakeOperator(
     task_id='stage_api', 
     snowflake_conn_id='snowflake_load_conn', 
-    sql=Variable.get('zd_jira_links'),
+    sql=Variable.get('zd_copy_jira_links'),
     task_group=zd_audit_group,
     dag=dag
 )
