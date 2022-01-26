@@ -5,13 +5,57 @@
     tags = ["zendesk_support"]
 )}}
 
+with chat_first_response as (
+    select
+        ticket_id,
+        min(timestamp) as chat_first_response
+    from
+        {{ ref('zd_ticket_audit_event_history') }}
+    where actor_type = 'agent'
+        and message is not null
+    group by 1
+),
+
+ events_base as (
+    select
+        ticket_id,
+        event_id,
+        timestamp,
+        actor_name,
+        actor_type,
+        type
+    from
+        {{ ref('zd_ticket_audit_event_history') }}
+    where type in ('ChatJoin', 'ChatLeave')
+    order by timestamp asc
+),
+
+events_calculations as (
+    select
+        ticket_id,
+        event_id as conversation_id,
+        timestamp as event_created_at,
+        actor_name,
+        actor_type,
+        type,
+        lag(event_created_at) over (partition by event_id order by event_created_at) as conversation_start,
+        lag(actor_name) over (partition by event_id order by event_created_at) as assigned_agent
+    from events_base
+)
+
 select
-    ticket_id,
-    min(timestamp) as chat_first_response
+    c.ticket_id,
+    c.conversation_id,
+    c.conversation_start,
+    c.event_created_at as conversation_end,
+    c.assigned_agent,
+    datediff(seconds, c.conversation_start, c.event_created_at) as conversation_lenght,
+    cfr.chat_first_response
 from
-    {{ ref('zd_ticket_audit_event_history') }}
-where actor_type = 'agent'
-and message is not null
-group by 1
+    events_calculations as c
+left join chat_first_response as cfr
+    on cfr.ticket_id = c.ticket_id
+where c.type = 'ChatLeave'
+order by 1 desc, 3 asc
 
 
