@@ -27,7 +27,7 @@ select
     i.contractor_profile_id,
     i.profile_id as client_profile_id,
     
-    i.root_invoice_id as real_invoice_id,
+    coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) as real_invoice_id,
     i.transaction_id,
     i.contractor_tx_id,
     i.team_id,
