@@ -61,7 +61,7 @@ view: fact_eor_revenues {
   }
 
   measure: count_eor_contracts {
-    type:  count
+    type:  count_distinct
   }
 
   measure: avg_eor_revenue {
