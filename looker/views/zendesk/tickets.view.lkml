@@ -587,6 +587,18 @@ view: tickets{
   }
 ############
 
+
+  measure: avg_minutes_to_first_assigment {
+    type: average
+    sql: ${minutes_to_first_assigment} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
   measure: avg_minutes_to_first_response {
     type: average
     sql: ${minutes_to_first_response} ;;
