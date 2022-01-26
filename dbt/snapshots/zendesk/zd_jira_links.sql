@@ -13,9 +13,9 @@
 
 select 
     id as link_id,
+    ticket_id,
     issue_id,
     issue_key,
-    ticket_id,
     created_at,
     updated_at,
     url

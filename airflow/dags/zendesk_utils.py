@@ -26,7 +26,7 @@ class ZendeskApiOperator(BaseOperator):
     ZENDES_USER = aws_secret('DATA_EMAIL')
     ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
     AUDIT_TABLE_NAME = 'zd_ticket_audit'
-    JIRA_TABLE_NAME = 'zd_ticket_jira'
+    JIRA_TABLE_NAME = 'zd_jira_links'
 
     def __init__(self, dataset: str, **kwargs):
         super().__init__(**kwargs)
