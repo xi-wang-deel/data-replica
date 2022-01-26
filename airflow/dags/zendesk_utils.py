@@ -1,13 +1,9 @@
 import os
-import csv
 import logging
 from datetime import datetime
-from typing import List, Tuple, Iterable
-
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 
-from slack_utils import send_slack_file
 from aws_utils import (
     S3Interface,
     aws_secret
@@ -77,7 +73,7 @@ class ZendeskApiOperator(BaseOperator):
 
         if not rerun_id:
             endpoint_url = self.base_url + '/ticket_audits'
-            stop_date = self.get_last_audit_date()
+            stop_date = self._get_last_audit_date()
         else:
             logging.info(f'Rerunning Ticket ID: {rerun_id}')
             Variable.set('zendesk_api_rerun_ticket_id', '')
