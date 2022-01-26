@@ -15,3 +15,4 @@ select
     created_at
 
 from {{ source('zendesk_support', 'satisfaction_rating') }}
+where score != 'offered'
