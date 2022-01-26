@@ -429,6 +429,13 @@ view: fact_invoice_real {
     sql: datediff(day, ${created_date}, CURRENT_DATE()) ;;
   }
 
+  dimension: time_to_process {
+    type: number
+    label: "In hours"
+    group_label: "Time to process"
+    sql: datediff(hour, ${paid_date}, ${money_received_date}) ;;
+  }
+
   dimension: payment_method_is_manual_or_direct_debit {
     type: string
     sql:  case when ${payment_method} in ('stripe_card','transferwise','bank_transfer','mercury_wire') then 'manual'
@@ -498,7 +505,19 @@ view: fact_invoice_real {
 
   measure: sum_amount_usd {
     type: sum
-    value_format: "$0.00"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql:  ${amount_usd} ;;
+  }
+
+  measure: average_amount_usd{
+    type: average
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql:  ${amount_usd} ;;
+  }
+
+  measure: average_time_to_process{
+    type: average
+    value_format: "0.00"
+    sql: ${time_to_process};;
   }
 }
