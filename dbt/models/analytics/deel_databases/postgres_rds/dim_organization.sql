@@ -176,7 +176,7 @@ select distinct
     first_value(fil.channel_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_channel,
     first_value(fil.campaign_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_campaign,
     first_value(fil.ad_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_ad,
-    first_value(sso.partner_ref_code) ignore nulls over(partition by po.organization_id order by sso.opportunity_created_date asc) as partner_ref_code
+    first_value(sso.shared_partner_ref_code) ignore nulls over(partition by po.organization_id order by sso.opportunity_created_date asc) as partner_ref_code
 from {{ active_snapshot('organizations_snapshot') }} po
     left join {{ active_snapshot('salesforce_accounts_snapshot') }} psa
         on psa.organization_id = po.organization_id

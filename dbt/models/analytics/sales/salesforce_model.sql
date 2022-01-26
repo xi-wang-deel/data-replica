@@ -69,8 +69,14 @@ select
             then 'outbound'
         else 'other'
     end as shared_source_group,
-    least(ifnull(l.first_demo_date,'2999-01-01'),ifnull(o.first_demo_date,'2999-01-01')) as first_demo_date,
-    lower(coalesce(l.partner_ref_code,o.partner_ref_code,a.partner_ref_code)) as partner_ref_code,
+    case
+        when least(ifnull(l.first_demo_date,'2999-01-01'),ifnull(o.first_demo_date,'2999-01-01')) = '2999-01-01'
+            then null
+        else least(ifnull(l.first_demo_date,'2999-01-01'),ifnull(o.first_demo_date,'2999-01-01'))
+    end as shared_first_demo_date,
+    lower(coalesce(l.partner_ref_code,o.partner_ref_code,a.partner_ref_code)) as shared_partner_ref_code,
+    coalesce(o.owner_id,l.lead_owner,a.owner_id) as shared_owner_id,
+    coalesce(o.created_date,shared_first_demo_date,l.lead_created_date) as opp_created_or_demo_date,
     iff((o.opportunity_id is not null and (l.is_converted = true or o.is_sales_qualified = true)),true,false) as is_converted_or_sales_qualified,
 
     -- OPPORTUNITIES SECTION

@@ -42,6 +42,13 @@ explore: salesforce_model {
     sql_on: ${salesforce_model.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
   }
 
+  join: shared_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_model.shared_owner_id} = ${shared_owner.user_id} ;;
+  }
+
   join: organization {
     from: dim_organization
     type: left_outer

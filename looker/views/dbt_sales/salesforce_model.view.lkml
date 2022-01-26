@@ -160,7 +160,7 @@ view: salesforce_model {
     ;;
   }
 
-  dimension_group: first_demo_date {
+  dimension_group: shared_first_demo_date {
     group_label: "Global"
     type: time
     timeframes: [
@@ -172,7 +172,7 @@ view: salesforce_model {
       quarter,
       year
     ]
-    sql: ${TABLE}."FIRST_DEMO_DATE" ;;
+    sql: ${TABLE}."SHARED_FIRST_DEMO_DATE" ;;
   }
 
   dimension: shared_source {
@@ -196,7 +196,19 @@ view: salesforce_model {
   dimension: partner_ref_code {
     group_label: "Global"
     type: string
-    sql: ${TABLE}."PARTNER_REF_CODE" ;;
+    sql: ${TABLE}."SHARED_PARTNER_REF_CODE" ;;
+  }
+
+  dimension: shared_owner_id {
+    group_label: "Global"
+    type: string
+    sql: ${TABLE}."SHARED_OWNER_ID" ;;
+  }
+
+  dimension: opp_created_or_demo_date {
+    group_label: "Global"
+    type: string
+    sql: ${TABLE}."OPP_CREATED_OR_DEMO_DATE" ;;
   }
 
   dimension: opportunity_id {
