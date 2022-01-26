@@ -104,7 +104,7 @@ daily_opportunity as (
             on o.account_id = ac.sf_account_id
         join {{ ref('dim_date') }} d
             on d.date >= o.valid_from
-            and d.date < ifnull(o.valid_to, current_date)
+            and d.date < ifnull(o.valid_to, dateadd(d, 1, current_date))
 )   
 
 
@@ -120,7 +120,7 @@ from
         on o.account_id = ac.sf_account_id
     join {{ ref('dim_date') }} d
         on d.date >= o.valid_from
-        and d.date < ifnull(o.valid_to, current_date)
+        and d.date < ifnull(o.valid_to, dateadd(d, 1, current_date))
     full outer join daily_opportunity op
         on o.account_id = op.account_id
         and d.date = op.date
