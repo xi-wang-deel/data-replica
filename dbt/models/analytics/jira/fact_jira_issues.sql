@@ -126,7 +126,8 @@ select
         when ji.project_key = 'OSHD' and ji.issue_type != 'Subtask' then ei.duration_min_of_escalated_tickets
     end as oshd_duration_min_of_escalated_tickets,
     ji.last_comment_date,
-    ji.last_field_update_date
+    ji.last_field_update_date,
+    ji.oshd_request_type
 from {{ ref('jira_issues') }} ji
 left join escalated_info ei on ei.epic_issue_id = ji.issue_id
 left join oshd_child_tickets_2 ct2 on ct2.issue_id = ji.issue_id

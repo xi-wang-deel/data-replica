@@ -407,6 +407,12 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."LAST_FIELD_UPDATE_DATE" ;;
   }
 
+  dimension: oshd_request_type {
+    type: string
+    sql: ${TABLE}."OSHD_REQUEST_TYPE" ;;
+    description: "Indicates the type of request from OSHD customfield"
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

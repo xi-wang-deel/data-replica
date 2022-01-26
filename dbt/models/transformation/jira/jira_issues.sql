@@ -383,6 +383,23 @@ legal_request_type as (
         and ifh.value is not null
 ),
 
+oshd_request_type as (
+select
+        ifh.issue_id,
+        fo.name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+        on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10203', 'customfield_10412', 'customfield_10446', 'customfield_10445',
+                                'customfield_10426', 'customfield_10454', 'customfield_10453', 'customfield_10449',
+                                'customfield_10443', 'customfield_10444', 'customfield_10458', 'customfield_10463',
+                                'customfield_10461')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 contractor_email1 as (
     select distinct
         ifh.issue_id,
@@ -575,7 +592,8 @@ combine as (
         coalesce(a.number_of_assignees,0) as number_of_assignees,
         coalesce(frt.number_of_comments,0) as number_of_comments,
         lc.last_comment_date,
-        lfu.last_field_update_date
+        lfu.last_field_update_date,
+        ort.name as oshd_request_type
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -632,6 +650,8 @@ combine as (
             on lc.issue_id = ilsp.issue_id
         left join last_field_update as lfu
             on lfu.issue_id = ilsp.issue_id
+        left join oshd_request_type as ort
+            on ort.issue_id = ilsp.issue_id
 
         order by 1
 )
@@ -694,6 +714,7 @@ select
     number_of_assignees,
     number_of_comments,
     last_comment_date,
-    last_field_update_date
+    last_field_update_date,
+    oshd_request_type
 
 from combine
