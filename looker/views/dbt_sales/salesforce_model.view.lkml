@@ -205,9 +205,18 @@ view: salesforce_model {
     sql: ${TABLE}."SHARED_OWNER_ID" ;;
   }
 
-  dimension: opp_created_or_demo_date {
+  dimension_group: opp_created_or_demo_date {
     group_label: "Global"
-    type: string
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}."OPP_CREATED_OR_DEMO_DATE" ;;
   }
 
