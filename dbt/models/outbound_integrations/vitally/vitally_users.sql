@@ -30,14 +30,36 @@ other_contract_statuses as (
 
 ),
 
+mrr_for_active_contracts as (
+    select
+        fc.client_profile_id,
+        case
+            when fc.contract_type_group in ('eor') then 'eor'
+            when is_deel_shield = true then 'shield'
+            when fc.contract_type_group in ('milestone', 'fixed', 'payg') then 'contractor'
+            else 'other'
+        end as pricing_group,
+        sum(pricing_amount_usd) as pricing_amount_usd
+    from {{ ref('fact_contracts') }} fc
+    where fc.is_active_now = true
+    group by 1,2
+),
+
+mrr_stats_per_client as (
+    select
+        mrr.client_profile_id,
+        sum(mrr.pricing_amount_usd) as mrr,
+        sum(iff(mrr.pricing_group = 'eor', mrr.pricing_amount_usd, 0)) as eor_mrr,
+        sum(iff(mrr.pricing_group = 'contractor', mrr.pricing_amount_usd, 0)) as contractor_mrr,
+        sum(iff(mrr.pricing_group = 'shield', mrr.pricing_amount_usd, 0)) as shield_mrr,
+        sum(iff(mrr.pricing_group = 'other', mrr.pricing_amount_usd, 0)) as other_mrr
+    from mrr_for_active_contracts mrr
+    group by 1
+),
+
 reve_stats as (
     select
         fr.profile_id,
-        round(sum(iff(to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM'), fr.revenue_in_usd, 0)), 2) as mrr,
-        round(sum(iff(rs.revenue_category = 'EOR' and to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM'), fr.revenue_in_usd, 0)), 2) as eor_mrr,
-        round(sum(iff(rs.revenue_category = 'Contractor fees' and to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM'), fr.revenue_in_usd, 0)), 2) as contractor_mrr,
-        round(sum(iff(rs.revenue_category = 'Deel shield' and to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM'), fr.revenue_in_usd, 0)), 2) as shield_mrr,
-        round(sum(iff(rs.revenue_category not in ('EOR', 'Contractor fees', 'Deel shield') and to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM'), fr.revenue_in_usd, 0)), 2) as other_mrr,
 
         round(sum(fr.revenue_in_usd), 2) as total_revenue,
         round(sum(iff(rs.revenue_category = 'EOR', fr.revenue_in_usd, 0)), 2) as total_eor_revenue,
@@ -80,11 +102,11 @@ select
        ocs.count_waiting_for_employee_sign_contracts,
 
        -- METRICS FROM REVENUE
-       rs.mrr,
-       rs.eor_mrr,
-       rs.contractor_mrr,
-       rs.shield_mrr,
-       rs.other_mrr,
+       mrr.mrr,
+       mrr.eor_mrr,
+       mrr.contractor_mrr,
+       mrr.shield_mrr,
+       mrr.other_mrr,
 
        rs.total_revenue,
        rs.total_eor_revenue,
@@ -101,3 +123,5 @@ left join other_contract_statuses ocs
     on ocs.client_id = cl.client_id
 left join reve_stats rs
     on rs.profile_id = cl.client_id
+left join mrr_stats_per_client mrr
+    on mrr.client_profile_id = cl.client_id

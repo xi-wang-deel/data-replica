@@ -49,6 +49,15 @@ conversion as (
         avg(fxt.rate) as rate
     from {{ ref('forex') }} fxt
     group by 1, 2, 3
+),
+
+saas_pricing_input as (
+    select distinct
+        sfs.team_id,
+        sfs.contract_id,
+        sfs.amount
+    from {{ active_snapshot('saasfees_snapshot') }} sfs
+    where type = 'per_contract'
 )
 
 select distinct
@@ -57,6 +66,7 @@ select distinct
     cs.contractor_profile_id,
     cs.creator_profile_id,
     cs.team_id,
+    ts.is_deel_shield,
     cs.eor_team_id,
     ts.organization_id,
     saoh.owner_id,
@@ -77,9 +87,14 @@ select distinct
         when cs.contract_type in ('payg_milestones') then 'milestone'
         when cs.contract_type in ('ongoing_time_based') then 'fixed'
         when cs.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
-        when cs.contract_type in ('eor') then 'eor'
+        when cs.contract_type in ('eor', 'employee') then 'eor'
         else 'other'
     end as contract_type_group,
+    case
+        when spi_cs.amount is not null then spi_cs.amount
+        when cs.contract_type in ('eor', 'employee') then bec.management_fee_usd
+        else spi_ts.amount
+    end as pricing_amount_usd,
     cs.is_latest_contract_for_contractor,
     cs.completed_at,
     cs.completion_date,
@@ -120,6 +135,10 @@ select distinct
     cs.is_main_income,
     cs.country_specific_check_items_done,
 
+    iff(cs.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')
+        and cs.completed_at is null
+        and cs.client_signed_at is not null
+        and cs.contractor_signed_at is not null, true, false) as is_active_now,
     cs.data,
     cs.created_at,
     cs.updated_at,
@@ -191,8 +210,10 @@ select distinct
 
 from 
     contracts_with_last_info as cs
-    left join {{ active_snapshot('teams_snapshot') }} as ts
+    left join {{ ref('dim_team') }} as ts
         on cs.team_id = ts.team_id
+    left join {{ ref('base_eor_contracts') }} as bec
+        on bec.contract_id = cs.contract_id
     left join {{ active_snapshot('invoices_snapshot') }} as ivs
         on cs.contract_id = ivs.contract_id
         and ivs.status = 'paid'
@@ -203,6 +224,10 @@ from
         on cs.seniority_id = ss.seniority_id
     left join update_of_contractor_signed_date uocsd
         on uocsd.contract_id = cs.contract_id
+    left join saas_pricing_input as spi_cs
+        on spi_cs.contract_id = cs.contract_id
+    left join saas_pricing_input as spi_ts
+        on spi_ts.team_id = ts.team_id
     -- Salary insight joins
     left join {{ ref('salary_model_new_20211129') }} as smn
         on lower(smn.jobtitle) = lower(cs.job_title_name)

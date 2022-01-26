@@ -169,6 +169,7 @@ select distinct
     ssa.industry as industry,
     ssa.owner_id,
     ssu_ao.user_name as account_owner,
+    ssu_ao.user_email as account_owner_email,
     ssa.csm_id,
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,

@@ -5,7 +5,7 @@
     tags = ["vitally"]
 )}}
 
-with contract_stats as (
+with clients_stats as (
     select
         vu.vitally_accounts_id,
         -- in progress contracts
@@ -18,7 +18,13 @@ with contract_stats as (
         sum(count_new_contracts) as count_new_contracts,
         sum(count_waiting_for_client_sign_contracts) as count_waiting_for_client_sign_contracts,
         sum(count_waiting_for_contractor_sign_contracts) as count_waiting_for_contractor_sign_contracts,
-        sum(count_waiting_for_employee_sign_contracts) as count_waiting_for_employee_sign_contracts
+        sum(count_waiting_for_employee_sign_contracts) as count_waiting_for_employee_sign_contracts,
+        -- mrr
+        sum(mrr) as mrr,
+        sum(eor_mrr) as eor_mrr,
+        sum(contractor_mrr) as contractor_mrr,
+        sum(shield_mrr) as shield_mrr,
+        sum(other_mrr) as other_mrr
     from {{ ref('vitally_users') }} vu
     group by 1
 ),
@@ -51,6 +57,7 @@ select
        po.company_segment,
        po.owner_id as sf_account_owner_id,
        po.account_owner as sf_account_owner,
+       po.account_owner_email as sf_account_owner_email,
        po.csm_id as sf_csm_id,
        po.csm as sf_csm,
        po.csm_email as sf_csm_email,
@@ -66,6 +73,13 @@ select
        cs.count_waiting_for_contractor_sign_contracts,
        cs.count_waiting_for_employee_sign_contracts,
 
+       -- MRR
+       cs.mrr,
+       cs.eor_mrr,
+       cs.contractor_mrr,
+       cs.shield_mrr,
+       cs.other_mrr,
+
        -- METRICS FROM REVENUE
        rs.total_revenue,
        rs.total_eor_revenue,
@@ -74,7 +88,7 @@ select
        rs.total_other_revenue
 
 from {{ ref('dim_organization') }} po
-left join contract_stats cs
+left join clients_stats cs
     on cs.vitally_accounts_id = po.organization_id
 left join reve_stats rs
     on rs.organization_id = po.organization_id

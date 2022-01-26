@@ -11,13 +11,13 @@ with active_client_contracts as (
         c.client_profile_id,
         count(*) as count_total_contracts_active,
         count(distinct c.contractor_profile_id) as count_unique_contracts_active,
-        sum(case when contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active,
-        sum(case when contract_type = 'payg_milestones' then 1 else 0 end) as count_milestone_contracts_active,
-        sum(case when contract_type = 'ongoing_time_based' then 1 else 0 end) as count_fixed_contracts_active,
-        sum(case when contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active
+        sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active,
+        sum(case when c.contract_type = 'payg_milestones' then 1 else 0 end) as count_milestone_contracts_active,
+        sum(case when c.contract_type = 'ongoing_time_based' then 1 else 0 end) as count_fixed_contracts_active,
+        sum(case when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active
     from 
         {{ ref('dim_date') }} d
-        left join {{active_snapshot('contract_snapshot') }} c
+        left join {{ active_snapshot('contract_snapshot') }} c
             on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
             and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
             and c.contract_id > 0
@@ -27,12 +27,11 @@ with active_client_contracts as (
                 or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
-        left join {{active_snapshot('profile_snapshot') }} p
+        left join {{ active_snapshot('profile_snapshot') }} p
             on c.client_profile_id = p.profile_id
+            and p.profile_type = 'client'
     where 
         d.date <= current_date()
-        and p.profile_type = 'client'
-        and c.contract_id > 0
     group by 1,2
     order by 1,2
 ),
@@ -51,11 +50,11 @@ client_invoices_paid_at as (
                 else 0 
             end) as sum_contractor_invoices_paid_at_usd,
         sum(case 
-                when contract_id > 0 and root_invoice_id is not null and currency <> payment_currency then 1 
+                when contract_id > 0 and root_invoice_id is not null and currency != payment_currency then 1
                 else 0 
             end) as count_contractor_fx_invoices_paid_at,
         sum(case 
-                when contract_id > 0 and root_invoice_id is not null and currency <> payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+                when contract_id > 0 and root_invoice_id is not null and currency != payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
                 else 0 
             end) as sum_contractor_fx_invoices_paid_at_usd,
         sum(case 
@@ -67,11 +66,11 @@ client_invoices_paid_at as (
                 else 0 
             end) as sum_deel_invoices_paid_at_usd,
         sum(case 
-                when contract_id < 0 and root_invoice_id is not null and currency <> payment_currency then 1 
+                when contract_id < 0 and root_invoice_id is not null and currency != payment_currency then 1
                 else 0 
             end) as count_deel_fx_invoices_paid_at,
         sum(case 
-                when contract_id < 0 and root_invoice_id is not null and currency <> payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+                when contract_id < 0 and root_invoice_id is not null and currency != payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
                 else 0 
             end) as sum_deel_fx_invoices_paid_at_usd,
         sum(case 
@@ -83,14 +82,14 @@ client_invoices_paid_at as (
                 else 0 
             end) as sum_mass_pay_invoices_paid_at_usd,
         sum(case 
-                when root_invoice_id is null and currency <> payment_currency then 1 
+                when root_invoice_id is null and currency != payment_currency then 1
                 else 0 
             end) as count_mass_pay_fx_invoices_paid_at,
         sum(case 
-                when root_invoice_id is null and currency <> payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+                when root_invoice_id is null and currency != payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
                 else 0 
             end) as sum_mass_pay_fx_invoices_paid_at_usd
-    from {{active_snapshot('invoices_snapshot') }}
+    from {{ active_snapshot('invoices_snapshot') }}
     where 
         status = 'paid'
         and paid_at is not null
@@ -108,34 +107,34 @@ select
         else 0
     end as is_month_last_day_or_now,
     -- Contracts
-    case when count_total_contracts_active <= 1 then '1'
-         when count_total_contracts_active <= 5 then '2-5'
-         when count_total_contracts_active <= 10 then '6-10'
-         when count_total_contracts_active <= 50 then '11-50'
-         when count_total_contracts_active <= 100 then '51-100'
-         when count_total_contracts_active <= 200 then '101-200'
-         when count_total_contracts_active <= 500 then '201-500'
+    case when acc.count_total_contracts_active <= 1 then '1'
+         when acc.count_total_contracts_active <= 5 then '2-5'
+         when acc.count_total_contracts_active <= 10 then '6-10'
+         when acc.count_total_contracts_active <= 50 then '11-50'
+         when acc.count_total_contracts_active <= 100 then '51-100'
+         when acc.count_total_contracts_active <= 200 then '101-200'
+         when acc.count_total_contracts_active <= 500 then '201-500'
          else '500+' end as client_buckets,
-    coalesce(count_total_contracts_active, 0) as count_total_contracts_active,
-    coalesce(count_unique_contracts_active, 0) as count_unique_contracts_active,
-    coalesce(count_eor_contracts_active, 0) as count_eor_contracts_active,
-    coalesce(count_milestone_contracts_active, 0) as count_milestone_contracts_active,
-    coalesce(count_fixed_contracts_active, 0) as count_fixed_contracts_active,
-    coalesce(count_payg_contracts_active, 0) as count_payg_contracts_active,
+    coalesce(acc.count_total_contracts_active, 0) as count_total_contracts_active,
+    coalesce(acc.count_unique_contracts_active, 0) as count_unique_contracts_active,
+    coalesce(acc.count_eor_contracts_active, 0) as count_eor_contracts_active,
+    coalesce(acc.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
+    coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
+    coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
     -- Invoices
-    coalesce(count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
-    coalesce(count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
-    coalesce(sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
-    coalesce(count_contractor_fx_invoices_paid_at, 0) as count_contractor_fx_invoices_paid_at,
-    coalesce(sum_contractor_fx_invoices_paid_at_usd, 0) as sum_contractor_fx_invoices_paid_at_usd,
-    coalesce(count_deel_invoices_paid_at, 0) as count_deel_invoices_paid_at,
-    coalesce(sum_deel_invoices_paid_at_usd, 0) as sum_deel_invoices_paid_at_usd,
-    coalesce(count_deel_fx_invoices_paid_at, 0) as count_deel_fx_invoices_paid_at,
-    coalesce(sum_deel_fx_invoices_paid_at_usd, 0) as sum_deel_fx_invoices_paid_at_usd,
-    coalesce(count_mass_pay_invoices_paid_at, 0) as count_mass_pay_invoices_paid_at,
-    coalesce(sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
-    coalesce(count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
-    coalesce(sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd
+    coalesce(cip.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
+    coalesce(cip.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
+    coalesce(cip.sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
+    coalesce(cip.count_contractor_fx_invoices_paid_at, 0) as count_contractor_fx_invoices_paid_at,
+    coalesce(cip.sum_contractor_fx_invoices_paid_at_usd, 0) as sum_contractor_fx_invoices_paid_at_usd,
+    coalesce(cip.count_deel_invoices_paid_at, 0) as count_deel_invoices_paid_at,
+    coalesce(cip.sum_deel_invoices_paid_at_usd, 0) as sum_deel_invoices_paid_at_usd,
+    coalesce(cip.count_deel_fx_invoices_paid_at, 0) as count_deel_fx_invoices_paid_at,
+    coalesce(cip.sum_deel_fx_invoices_paid_at_usd, 0) as sum_deel_fx_invoices_paid_at_usd,
+    coalesce(cip.count_mass_pay_invoices_paid_at, 0) as count_mass_pay_invoices_paid_at,
+    coalesce(cip.sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
+    coalesce(cip.count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
+    coalesce(cip.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd
 from 
     active_client_contracts acc
     full outer join client_invoices_paid_at cip
