@@ -16,6 +16,7 @@ select
     a.ex_owner_c as experience_owner,
     a.type as account_type, -- TO DISCUSS
     a.account_source as source, -- TO DISCUSS // 56% null
+    a.partner_lead_source_c as partner_ref_code,
     a.company_size_c,
     case
         when a.company_size_c = '0-1' then '1. Lower SMB: 1-50'

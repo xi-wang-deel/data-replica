@@ -35,8 +35,42 @@ select
     o.lead_source as opp_lead_source,
     a.source as account_source,
     coalesce(l.lead_source,o.lead_source,a.source) as shared_source,
+    case
+        when shared_source is null
+            then 'empty'
+        when (shared_source ilike any('%inbound%','%referral%') or
+             shared_source in
+                ('Inbound-Deel website',
+                'Inbound-Partnerships',
+                'Inbound-Self Signup',
+                'Referral-Employee',
+                'Inbound-Intercom',
+                'Referral-Client',
+                'Inbound-LinkedIn',
+                'Referral-YC',
+                'Inbound-Google',
+                'Inbound-Webinar',
+                'Referral - Alliances',
+                'Intercom',
+                'Inbound-Twitter',
+                'LinkedIn/SN'))
+            then 'inbound'
+        when (shared_source ilike '%outbound%' or
+             shared_source in
+                ('Outbound-Amplemarket',
+                'Outbound-SDR',
+                'Outbound SDR',
+                'Outbound-AE',
+                'Outbound-Chilipiper Demo Booking',
+                'Outbound-Apollo',
+                'Apollo',
+                'Calendly - Direct Booking',
+                'Outbound-Alliance'))
+            then 'outbound'
+        else 'other'
+    end as shared_source_group,
     least(ifnull(l.first_demo_date,'2999-01-01'),ifnull(o.first_demo_date,'2999-01-01')) as first_demo_date,
-    lower(coalesce(l.partner_ref_code,o.partner_ref_code)) as partner_ref_code,
+    lower(coalesce(l.partner_ref_code,o.partner_ref_code,a.partner_ref_code)) as partner_ref_code,
     iff((o.opportunity_id is not null and (l.is_converted = true or o.is_sales_qualified = true)),true,false) as is_converted_or_sales_qualified,
 
     -- OPPORTUNITIES SECTION

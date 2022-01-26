@@ -172,6 +172,12 @@ view: salesforce_model {
     sql: ${TABLE}."SHARED_SOURCE" ;;
   }
 
+  dimension: shared_source_group {
+    group_label: "Global"
+    type: string
+    sql: ${TABLE}."SHARED_SOURCE_GROUP" ;;
+  }
+
   dimension: is_converted_or_sales_qualified {
     group_label: "Global"
     type: yesno
