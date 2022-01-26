@@ -165,7 +165,7 @@ class ZendeskApiOperator(BaseOperator):
         target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
         qry = f"""
             select 
-                to_varchar(ifnull(max(created_at), '2010-01-01'),'yyyy-mm-dd hh:mm:ss') 
+                to_varchar(ifnull(dateadd(d, -1, max(created_at::date)), '2010-01-01'),'yyyy-mm-dd hh:mm:ss') 
             from {target_db}.dbt_zendesk.{self.AUDIT_TABLE_NAME};
         """
         max_date = self.con.cursor().execute(qry).fetchone()[0]
