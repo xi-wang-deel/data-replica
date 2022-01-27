@@ -9,15 +9,25 @@ view: tickets_chats {
 
     dimension: ticket_id {
       type: number
-      hidden: yes
+      #hidden: yes
       primary_key: yes
       sql: ${TABLE}.ticket_id ;;
+      link: {
+        label: "Zendesk Ticket Lookup"
+        url: "/dashboards/zendesk::ticket_lookup?Ticket={{ value }}"
+        icon_url: "http://www.looker.com/favicon.ico"
+      }
     }
 
-  dimension: id_direct_link {
+  dimension: ticket_id_link {
     type: number
-    sql: ${ticket_id} ;;
+    sql: ${TABLE}.ticket_id;;
     html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
   }
 
   dimension: conversation_id {
@@ -112,7 +122,7 @@ view: tickets_chats {
 
   measure: count_conversations {
     type: count
-    drill_fields: [detail*]
+    drill_fields: [conversations_detail*]
   }
 
   measure: count_distinct_agents {
@@ -135,11 +145,16 @@ view: tickets_chats {
   }
 
   set: detail {
-    fields: [tickets.ticket_link, tickets.created_date, tickets.status, requester.name, tickets.subject, agent]
+    fields: [tickets.ticket_link, tickets.created_date, tickets.status, requester.name, tickets.subject]
   }
 
   set: agent_detail {
     fields: [ agent]
   }
+
+  set: conversations_detail {
+    fields: [ agent, count_conversations]
+  }
+
 
   }

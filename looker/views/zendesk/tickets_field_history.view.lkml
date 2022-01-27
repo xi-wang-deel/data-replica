@@ -69,6 +69,47 @@ view: tickets_field_history {
     sql: ${TABLE}.value ;;
   }
 
+  dimension: ticket_status {
+    type: string
+    sql: ${TABLE}.new_status ;;
+  }
+
+  dimension_group: previous_status_update{
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.previous_status_update ;;
+  }
+
+
+  dimension: time_handling_in_seconds_minutes {
+    type: number
+    hidden: yes
+    value_format: "mm:ss"
+    sql: ${TABLE}.time_handling / 86400.0 ;;
+  }
+
+  dimension: time_handling_in_minutes{
+    type: number
+    value_format: "0.00"
+    sql: 1.00 * TIMESTAMPDIFF(minute,${previous_status_update_raw}, ${updated_raw}) ;;
+  }
+
+
+
+  ########### MEASURES #################
+
   measure: count {
     type: count
     drill_fields: [field_name, users.id, users.custom_lead_or_contact_first_name, users.name, tickets.id]
@@ -98,4 +139,12 @@ view: tickets_field_history {
     sql: MAX(${updated_raw}) ;;
     convert_tz: no
   }
+
+  measure: avg_handle_time {
+    type: average
+    sql: ${time_handling_in_minutes} ;;
+    value_format_name: decimal_2
+  }
+
+
 }

@@ -172,4 +172,11 @@ join: tickets_chats {
   relationship: one_to_many
 }
 
+  join: zd_jira_links {
+    view_label: "Linked Jira Tickets"
+    type: left_outer
+    sql_on: ${zd_jira_links.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_many
+  }
+
 }
