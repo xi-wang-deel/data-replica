@@ -96,19 +96,21 @@ view: tickets_chats {
 
   dimension: conversation_length_in_minutes{
     type: number
-    #value_format: "0.00"
+    value_format: "0.00"
     sql: 1.00 * TIMESTAMPDIFF(minute,${conversation_created_at_raw}, ${conversation_ended_at_raw}) ;;
   }
 
+
   dimension: conversation_length_in_minutes_seconds {
     type: number
+    hidden: yes
     value_format: "mm:ss"
     sql: 1.00 * TIMESTAMPDIFF(seconds,${conversation_created_at_raw}, ${conversation_ended_at_raw})/ 86400.0 ;;
   }
 
  ######## MEASURES ########
 
-  measure: count {
+  measure: count_conversations {
     type: count
     drill_fields: [detail*]
   }
@@ -116,7 +118,7 @@ view: tickets_chats {
   measure: count_distinct_agents {
     type: count_distinct
     sql: ${agent};;
-    drill_fields: [detail*]
+    drill_fields: [agent_detail*]
   }
 
   measure: count_distinct_chats {
@@ -125,21 +127,19 @@ view: tickets_chats {
     drill_fields: [detail*]
   }
 
-  measure: count_distinct_conversations {
-    type: count_distinct
-    sql: ${ticket_id};;
-    drill_fields: [detail*]
-  }
-
   measure: avg_handle_time {
     type: average
-    sql: ${conversation_length_in_minutes}) ;;
+    sql: ${conversation_length_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [detail*]
   }
 
   set: detail {
     fields: [tickets.ticket_link, tickets.created_date, tickets.status, requester.name, tickets.subject, agent]
+  }
+
+  set: agent_detail {
+    fields: [ agent]
   }
 
   }
