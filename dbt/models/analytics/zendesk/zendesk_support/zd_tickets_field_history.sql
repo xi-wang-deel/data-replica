@@ -5,6 +5,46 @@
     tags = ["zendesk_support"]
 )}}
 
+with reopening_status as (
+    select
+        ticket_id,
+        field_name,
+        updated,
+        user_id,
+        value,
+        lag(value) over (partition by ticket_id order by updated asc) as previous_status,
+        lag(user_id) over (partition by ticket_id order by updated asc) as previous_user,
+        lag(updated) over (partition by ticket_id order by updated asc) as previous_status_update
+    from
+         {{ source('zendesk_support', 'ticket_field_history') }}
+    where field_name = 'status'
+),
+
+calculations as (
+    select
+       ticket_id,
+       field_name,
+       updated,
+       user_id,
+       value,
+       previous_status,
+       previous_user,
+       previous_status_update,
+       case
+           when value = 'open' and previous_status in ('hold', 'solved', 'pending')
+               and previous_user != user_id
+               then 'Reopened'
+           when previous_user = user_id
+                then null
+           else value
+           end as new_status,
+       case
+           when value in ('hold', 'solved', 'pending') and previous_status = 'open'
+               then datediff(seconds, previous_status_update, updated)
+           end as time_handling
+    from reopening_status
+)
+
 select
     t.ticket_id,
     t.field_name,
@@ -12,7 +52,18 @@ select
     t.value,
     t.user_id,
     ur.name as user_name,
-    ur.role as user_role
-from {{ source('zendesk_support', 'ticket_field_history') }} t
+    ur.role as user_role,
+    ca.new_status,
+    ca.time_handling,
+    case
+        when ca.time_handling is not null
+        then ca.previous_status_update
+    end as previous_status_update
+from {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join {{ source('zendesk_support', 'user') }} as ur
             on t.user_id = ur.id
+    left join calculations as ca
+            on ca.ticket_id = t.ticket_id
+            and ca.field_name = t.field_name
+            and ca.updated = t.updated
+
