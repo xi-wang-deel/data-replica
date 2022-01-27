@@ -413,6 +413,17 @@ dimension_group: sla_start_timer{
     description: "Indicates the type of request from OSHD customfield"
   }
 
+  dimension: oshd_gap_type {
+    type: string
+    sql: ${TABLE}."OSHD_GAP_TYPE" ;;
+    description: "Indicates the type of gap - product, ops, knowledge or none that keeps agent from resolving the ticket."
+  }
+
+  dimension: oshd_is_bug {
+    type: string
+    sql: ${TABLE}."OSHD_IS_BUG" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

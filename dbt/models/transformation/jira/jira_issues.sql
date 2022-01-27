@@ -384,7 +384,7 @@ legal_request_type as (
 ),
 
 oshd_request_type as (
-select
+    select
         ifh.issue_id,
         fo.name
     from
@@ -398,6 +398,36 @@ select
                                 'customfield_10461')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
+),
+
+oshd_gap_type as (
+    select
+        ifh.issue_id,
+        fo.name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+        on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10411')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+        and fo.name not in ('Common', 'Gap', 'Complex', 'Incorrectly Requested') --Exclude previous categories that were replaced
+),
+
+oshd_is_bug as (
+    select
+        ifh.issue_id,
+        true as is_bug
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+        on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10437')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+        and fo.name = 'Bug'
 ),
 
 contractor_email1 as (
@@ -593,7 +623,9 @@ combine as (
         coalesce(frt.number_of_comments,0) as number_of_comments,
         lc.last_comment_date,
         lfu.last_field_update_date,
-        ort.name as oshd_request_type
+        ort.name as oshd_request_type,
+        ogt.name as oshd_gap_type,
+        coalesce(oib.is_bug, false) as oshd_is_bug
     from 
         issues as ilsp
         left join bug_discovery as bd
@@ -652,6 +684,10 @@ combine as (
             on lfu.issue_id = ilsp.issue_id
         left join oshd_request_type as ort
             on ort.issue_id = ilsp.issue_id
+        left join oshd_gap_type as ogt
+            on ogt.issue_id = ilsp.issue_id
+        left join oshd_is_bug as oib
+            on oib.issue_id = ilsp.issue_id
 
         order by 1
 )
@@ -715,6 +751,8 @@ select
     number_of_comments,
     last_comment_date,
     last_field_update_date,
-    oshd_request_type
+    oshd_request_type,
+    oshd_gap_type,
+    oshd_is_bug
 
 from combine

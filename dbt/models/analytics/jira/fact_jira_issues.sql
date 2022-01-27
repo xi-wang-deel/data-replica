@@ -127,7 +127,9 @@ select
     end as oshd_duration_min_of_escalated_tickets,
     ji.last_comment_date,
     ji.last_field_update_date,
-    ji.oshd_request_type
+    ji.oshd_request_type,
+    ji.oshd_gap_type,
+    ji.oshd_is_bug
 from {{ ref('jira_issues') }} ji
 left join escalated_info ei on ei.epic_issue_id = ji.issue_id
 left join oshd_child_tickets_2 ct2 on ct2.issue_id = ji.issue_id
