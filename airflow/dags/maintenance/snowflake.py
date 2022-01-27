@@ -180,4 +180,8 @@ for db in DBS.split(','):
         sql=base_sql.format(db=db)
     )
 
-SQLTestOperator(dag=dag, task_id='data_quality_tests')
+SQLTestOperator(
+    dag=dag, 
+    task_id='data_quality_tests',
+    test_folders='daily'
+)
