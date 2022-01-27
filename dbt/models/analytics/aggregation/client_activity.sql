@@ -8,7 +8,7 @@
 with active_client_contracts as (
     select 
         d.date,
-        c.client_profile_id,
+        c.client_profile_id as client_id,
         count(*) as count_total_contracts_active,
         count(distinct c.contractor_profile_id) as count_unique_contracts_active,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active,
@@ -27,11 +27,30 @@ with active_client_contracts as (
                 or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
-        left join {{ active_snapshot('profile_snapshot') }} p
-            on c.client_profile_id = p.profile_id
-            and p.profile_type = 'client'
     where 
         d.date <= current_date()
+    group by 1,2
+    order by 1,2
+),
+
+active_client_contracts_effective as (
+    select 
+        d.date,
+        c.client_profile_id as client_id,
+        sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_effective
+    from 
+        {{ ref('dim_date') }} d
+        left join {{ active_snapshot('contract_snapshot') }} c
+            on c.effective_date <= d.date  -- effective from
+            and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
+            and c.contract_id > 0
+            and (
+                (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
+                    and c.completed_at is null)  
+                or (c.status in ('completed', 'cancelled', 'user_cancelled')
+                    and c.completed_at >= d.date)
+                )
+    -- no date filter, want everything in future also
     group by 1,2
     order by 1,2
 ),
@@ -99,8 +118,8 @@ client_invoices_paid_at as (
 
 select
     -- Groupings, should only duplicate columns here
-    coalesce(acc.date, cip.date) as day,
-    coalesce(acc.client_profile_id, cip.client_id) as client_id,
+    coalesce(acc.date, acce.date, cip.date) as day,
+    coalesce(acc.client_id, acce.client_id, cip.client_id) as client_id,
     case
         when day = last_day(day) then 1
         when day = current_date() then 1
@@ -121,6 +140,8 @@ select
     coalesce(acc.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
     coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
     coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
+    -- Contracts effective
+    coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
     -- Invoices
     coalesce(cip.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
     coalesce(cip.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
@@ -137,7 +158,10 @@ select
     coalesce(cip.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd
 from 
     active_client_contracts acc
+    full outer join active_client_contracts_effective acce
+        on acc.date = acce.date
+        and acc.client_id = acce.client_id
     full outer join client_invoices_paid_at cip
         on acc.date = cip.date
-        and acc.client_profile_id = cip.client_id
+        and acc.client_id = cip.client_id
 order by 1 desc, 2
