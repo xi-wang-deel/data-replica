@@ -38,8 +38,8 @@ events_calculations as (
         actor_name,
         actor_type,
         type,
-        lag(event_created_at) over (partition by event_id order by event_created_at) as conversation_start,
-        lag(actor_name) over (partition by event_id order by event_created_at) as assigned_agent
+        lag(event_created_at) over (partition by event_id order by event_created_at asc) as conversation_start,
+        lag(actor_name) over (partition by event_id order by event_created_at asc) as assigned_agent
     from events_base
 )
 
@@ -55,7 +55,7 @@ from
     events_calculations as c
 left join chat_first_response as cfr
     on cfr.ticket_id = c.ticket_id
-where c.type = 'ChatLeave'
+where c.type = 'ChatLeave' and c.assigned_agent != c.actor_name
 order by 1 desc, 3 asc
 
 
