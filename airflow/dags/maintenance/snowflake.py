@@ -34,7 +34,7 @@ dag = DAG(
 def dbt_models() -> set:
     """Returns a set of the current dbt models in prod"""
     data = get_manifest()
-    wanted = set(['model', 'seed'])
+    wanted = set(['model', 'seed', 'snapshot'])
     return set([node.split('.')[-1].lower() for node in data['nodes'].keys() if node.split(".")[0] in wanted])
 
 
