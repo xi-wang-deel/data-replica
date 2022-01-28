@@ -40,16 +40,22 @@ def main():
     exe_cmd('fluff.sh', fluff_cmd)
     return
 
-def add_noqa(files: list):
+def add_noqa(files: list) -> str:
+    out_sql = ''
+
     for file in files:
         with open(file, 'r') as f:
             content = f.read()
 
-        for keyword in NO_QA_KEYWORDS:
-            content = re.sub(fr'\b{keyword}\b', f'{keyword} -- noqa: PRS\n', content)
+        for line in content.split('\n'):
+            line = line.split('--')[0] + '\n'
+            for keyword in NO_QA_KEYWORDS:
+                line = re.sub(fr'\b{keyword}\b', f'{keyword} -- noqa: PRS\n', line)
+
+            out_sql += line
 
         with open(file, 'w') as f:
-            f.write(content)
+            f.write(out_sql)
 
     return
 
