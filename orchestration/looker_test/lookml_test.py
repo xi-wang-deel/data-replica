@@ -101,7 +101,11 @@ def main():
 
     try:
         for test in spectacles_tests:
+
             cmd = f'spectacles {test} {cmd_common} --explores {obj_str};'
+            if test == 'sql':
+                cmd = cmd.replace(';', ' --concurrency 50;')
+
             returncode, stdout_, stderr_ = exe_cmd('spectacles.sh', cmd, False)
 
             if test == 'sql' and returncode != 0:
