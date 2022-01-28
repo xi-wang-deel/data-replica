@@ -49,6 +49,29 @@ has_uptodate_bank_info as (
     where status = 'approved'
 ),
 
+health_plan_changes as (
+    select
+        eor_contract_id,
+        dbt_valid_from,
+        dbt_valid_to,
+        health_plan_id,
+        lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) as previous_health_plan_id
+    from
+        {{ ref('eor_contract_snapshot') }}
+    qualify lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) != health_plan_id
+        or (lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) is null
+            and health_plan_id is not null)
+),
+
+last_health_plan_update as (
+    select
+        eor_contract_id,
+        min(dbt_valid_from) as health_plan_enrolled_at,
+        max(dbt_valid_from) as health_plan_updated_at
+    from health_plan_changes
+    group by 1
+),
+
 _temp_contract_requirements as (
     select
         ec.eor_contract_id,
@@ -234,7 +257,9 @@ select
     ec.ending_documents_confirmed_at,
     ec.ending_final_payment_confirmed_at,
     date_trunc(seconds,ec.ending_additional_info['requestedAt']::timestamp) as termination_requested_at,
-    date_trunc(seconds,ec.ending_additional_info['requestedTerminationDate']::timestamp) as requested_termination_date
+    date_trunc(seconds,ec.ending_additional_info['requestedTerminationDate']::timestamp) as requested_termination_date,
+    lhpu.health_plan_updated_at,
+    lhpu.health_plan_enrolled_at
 from 
     {{ active_snapshot('eor_contract_snapshot') }} ec
     left join {{ active_snapshot('eor_sow_snapshot') }} es
@@ -259,3 +284,5 @@ from
         on hubi.employee_profile_id = ec.employee_profile_id
     left join contract_requirements_summary crs
         on crs.eor_contract_id = ec.eor_contract_id
+    left join last_health_plan_update lhpu
+        on lhpu.eor_contract_id = ec.eor_contract_id

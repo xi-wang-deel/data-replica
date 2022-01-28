@@ -225,7 +225,9 @@ select
     case
         when datediff('day',ec.created_at,current_date()) > 30 then ' 30 days +'
         else to_char(ec.created_at,'yyyy-mm-dd')
-    end as created_date_category
+    end as created_date_category,
+    ec.health_plan_updated_at,
+    ec.health_plan_enrolled_at
 from 
     {{ ref('base_eor_contracts') }} ec
     left join {{ active_snapshot('contract_snapshot') }} c
