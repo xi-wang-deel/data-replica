@@ -27,5 +27,8 @@ capitalisation_policy = lower
 [sqlfluff:rules:L013]
 allow_scalar = False
 
+[sqlfluff:rules:L030]
+capitalisation_policy = lower
+
 [sqlfluff:rules:L042]
 forbid_subquery_in = both

@@ -58,7 +58,7 @@ view: dim_organization {
 
   dimension: legal_entity_country_code {
     type: string
-    sql: ${TABLE}."LEGAL_ENTITY_COUTRY_CODE" ;;
+    sql: ${TABLE}."LEGAL_ENTITY_COUNTRY_CODE" ;;
   }
 
   dimension: source {

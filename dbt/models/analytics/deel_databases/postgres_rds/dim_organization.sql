@@ -162,7 +162,7 @@ select distinct
     po.type,
     ssa.account_name,
     ssa.billing_country_code,
-    coalesce(ocfle.country_code,'Unknown') as legal_entity_coutry_code,
+    coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
     ssa.source,
     ssa.company_size_segment,
     ssa.company_segment,
@@ -174,6 +174,8 @@ select distinct
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
+
+    -- TODO: Remove window functions
     first_value(fil.channel_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_channel,
     first_value(fil.campaign_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_campaign,
     first_value(fil.ad_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_ad,
