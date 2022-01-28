@@ -392,10 +392,11 @@ oshd_request_type as (
         left join {{ source('jira','field_option') }} as fo
         on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10203', 'customfield_10412', 'customfield_10446', 'customfield_10445',
-                                'customfield_10426', 'customfield_10454', 'customfield_10453', 'customfield_10449',
-                                'customfield_10443', 'customfield_10444', 'customfield_10458', 'customfield_10463',
-                                'customfield_10461')
+        lower(ifh.field_id) in ('customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
+                                'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443',
+                                'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441',
+                                'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442',
+                                'customfield_10453', 'customfield_10454')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
 ),
