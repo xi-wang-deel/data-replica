@@ -17,19 +17,21 @@ from secrets import (
     PROD_DBS
 )
 
-def main(folder_name: str):
-
-    if not folder_name:
-        folder_name = 'sql'
+def main(folder_names: str):
 
     files = get_pr_files(['dbt'])
     if not files:
         logging.info('No dbt files to run!')
         return
 
+    return [check_folder(files['dbt'], f) for f in folder_names]
+    
+
+def check_folder(dbt_files, folder_name):
+
     logging.info(f'Checking files in folder dbt/{folder_name}')
 
-    sql_files = [file['filename'] for file in files['dbt']
+    sql_files = [file['filename'] for file in dbt_files
                     if file['status'] != 'removed' 
                         and file['filename'].split('/')[1] == folder_name
                         and file['filename'][-4:] == '.sql']
@@ -110,9 +112,8 @@ def run_sql(conn, file_path):
 
 
 if __name__ == '__main__':
-    
-    folder_name = None
     if len(sys.argv) > 1:
-        folder_name = sys.argv[1]
-
-    main(folder_name)
+        folder_names = sys.argv[1].split('-')
+        main(folder_names)
+    else:
+        logging.warning('Please pass a folder name')
