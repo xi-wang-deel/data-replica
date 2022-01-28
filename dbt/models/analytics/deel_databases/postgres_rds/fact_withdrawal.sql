@@ -17,7 +17,7 @@ select
     w.payment_method,
     w.payload,
     w.payload['address']['country']::varchar as country,
-    w.payload['currency']::varchar as currency,
+    ifnull(w.payload['currency'], w.payload['withdrawalCurrency'])::varchar as currency,
     w.rates,
     w.withdrawal_method,
     w.settlement_amount,
@@ -38,7 +38,8 @@ select
     iff((w.used_psp = 'coinbase' or w.payment_method = 'coinbase'), coalesce(w.payload['currency'], w.payload['withdrawalCurrency'])::string, t.currency) as transaction_currency_with_crypto,
     (t.amount * -1) as transaction_amount,
     round(abs(t.amount / (coalesce(w.rates['rates'][t.currency],1)::numeric(38,8))),2) as withdrawal_amount_usd
-from {{ active_snapshot('withdrawal_snapshot') }} as w
-left join {{ active_snapshot('transactions_snapshot') }} as t
-    on t.transaction_id = w.transaction_id
+from 
+    {{ active_snapshot('withdrawal_snapshot') }} as w
+    left join {{ active_snapshot('transactions_snapshot') }} as t
+        on t.transaction_id = w.transaction_id
 
