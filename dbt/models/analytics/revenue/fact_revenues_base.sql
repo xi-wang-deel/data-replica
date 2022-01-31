@@ -169,8 +169,8 @@ with revenue_union as (
         9 as revenue_stream_id, 
         profile_id, 
         team_id,
-        created_at::date as revenue_date,
-        created_at::date as sales_revenue_date,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
         'eor' as type,
         currency, 
         amount_usd                  -- TODO: #710 There are many records with no rate so the amount_usd comes in as null
@@ -188,17 +188,37 @@ with revenue_union as (
         contract_id,
         10 as revenue_stream_id, 
         profile_id, 
-        team_id, 
-        created_at::date as revenue_date,
-        created_at::date as sales_revenue_date,
-        hr_type as type,
-        currency, 
-        amount_usd
+        team_id,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'pension' as type,
+        invoice_currency as currency,
+        pension_fee_usd
     from {{ ref('rev_eor_revenue_grid') }}
     where 
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
+    {% endif %}
+
+    union all
+    select
+        transaction_id,
+        invoice_id,
+        contract_id,
+        10 as revenue_stream_id,
+        profile_id,
+        team_id,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'health_fee' as type,
+        invoice_currency as currency,
+        health_fee_usd
+    from {{ ref('rev_eor_revenue_grid') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
     
     union all
@@ -300,7 +320,7 @@ with revenue_union as (
         team_id, 
         paid_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
-        payment_type as type, 
+        payment_type as type,
         currency,
         amount_usd
     from {{ ref('rev_fx_pay_out') }}

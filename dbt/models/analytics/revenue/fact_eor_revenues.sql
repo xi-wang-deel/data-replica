@@ -1,5 +1,5 @@
 {{ config(
-    materialized = "view",
+    materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "revenue",
     tags = ["revenue"],
@@ -9,7 +9,7 @@
 select
     r.invoice_id,
     r.contract_id,
-    r.created_at,
+    r.invoice_issued_at,
     r.eor_country,
     r.eor_type,
     r.management_fee_usd,

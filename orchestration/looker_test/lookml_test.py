@@ -104,7 +104,7 @@ def main():
 
             cmd = f'spectacles {test} {cmd_common} --explores {obj_str};'
             if test == 'sql':
-                cmd = cmd.replace(';', ' --concurrency 50;')
+                cmd = cmd.replace(';', ' --runtime-threshold 5 --concurrency 30;')
 
             returncode, stdout_, stderr_ = exe_cmd('spectacles.sh', cmd, False)
 

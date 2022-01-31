@@ -6,7 +6,6 @@
 
 -- ToDo: Break up into multiple tables again
 -- ToDo: Multiple healthcare providers per EOR
-
 with pivoted_onboarding_steps as (
     select
         eor_contract_id,
@@ -72,7 +71,7 @@ last_health_plan_update as (
     group by 1
 ),
 
-_temp_contract_requirements as (
+temp_contract_requirements as (
     select
         ec.eor_contract_id,
         ec.contract_id,
@@ -108,7 +107,7 @@ contract_requirements_summary as (
         count(distinct case when (is_optional <> 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_uploaded_files,
         count(distinct requirement_id) - count(distinct case when filename is not null then requirement_id end) as total_missing_files,
         count(distinct case when(is_optional <> 'true' or is_optional is null) then requirement_id end) - count(distinct case when (is_optional <> 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_missing_files
-    from _temp_contract_requirements
+    from temp_contract_requirements
     group by 1,2
 )
 
@@ -177,6 +176,8 @@ select
         when eor.is_deel = 'true' then 'deel'
         else 'partner'
     end as eor_type,
+    con.email as eor_email,
+    con.name as eor_name,
     case
         when eor.is_affiliate = true then 1
         when eor.is_deel = true then 1
@@ -202,6 +203,9 @@ select
         else 0
     end as eor_management_commission,
     eor.management_commission as original_eor_management_commission,
+    cli.email as client_email,
+    cli.name as client_name,
+    cli.country as client_country,
     eor.payment_due_day as eor_payment_due_day,
     eor.is_affiliate as eor_is_affiliate,
     eor.is_deel as eor_is_deel,
@@ -268,6 +272,10 @@ from
     left join {{ active_snapshot('contract_snapshot') }} c
         on c.contract_id = ec.contract_id 
         and c.contract_type = 'eor'
+    left join {{ active_snapshot('profile_snapshot') }} con
+        on con.profile_id = c.contractor_profile_id
+    left join {{ active_snapshot('profile_snapshot') }} cli
+        on cli.profile_id = c.client_profile_id
     left join {{ active_snapshot('eor_snapshot') }} eor
         on eor.eor_id = ec.eor_id
     left join {{ active_snapshot('health_providers_snapshot') }} hp

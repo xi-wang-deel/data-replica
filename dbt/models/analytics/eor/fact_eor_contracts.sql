@@ -33,8 +33,8 @@ active_payroll as (
     select distinct eor_contract_id
     from {{ active_snapshot('eor_payrolls_snapshot') }}
     where 
-        date_trunc('day', "start") <= date_trunc('day',current_date())
-        and date_trunc('day', end) >= date_trunc('day',current_date())
+        date_trunc('day', "start") <= date_trunc('day', current_date())
+        and date_trunc('day', end) >= date_trunc('day', current_date())
 ),
 
 active_payslips as (
@@ -55,8 +55,8 @@ active_payslips as (
         ) as total_active_payslips_approved
     from {{ active_snapshot('eor_payslips_snapshot') }}
     where 
-        date_trunc('day',"from") <= date_trunc('day',current_date())
-        and date_trunc('day',"to") >= date_trunc('day',current_date())
+        date_trunc('day', "from") <= date_trunc('day', current_date())
+        and date_trunc('day', "to") >= date_trunc('day', current_date())
     group by 1
 ),
 
@@ -112,8 +112,9 @@ select
     ec.sow_status,
     ec.scope,
     ec.job_title,
-    cli.email as client_email,
-    cli.country as client_country,
+    ec.client_email,
+    ec.client_name,
+    ec.client_country,
     ec.employee_legal_name,
     ec.employee_email,
     ec.employee_address,
@@ -141,8 +142,8 @@ select
     ec.organization_type,
     ec.holidays_type,
     ec.probation_period_type,
-    con.email as eor_email,
-    con.name as eor_name,
+    ec.eor_email,
+    ec.eor_name,
     ec.eor_country,
     case
         when deorc.country is not null then 1
@@ -232,10 +233,6 @@ from
     {{ ref('base_eor_contracts') }} ec
     left join {{ active_snapshot('contract_snapshot') }} c
         on c.contract_id = ec.contract_id
-    left join {{ active_snapshot('profile_snapshot') }} cli 
-        on cli.profile_id = c.client_profile_id
-    left join {{ active_snapshot('profile_snapshot') }} con
-        on con.profile_id = c.contractor_profile_id
     left join deel_eor_countries deorc
         on deorc.country = ec.employment_country
     left join eor_contract_accruing_deposits ecad

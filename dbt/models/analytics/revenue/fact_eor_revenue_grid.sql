@@ -1,0 +1,32 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "revenue",
+    tags = ["revenue"],
+) }}
+
+
+select
+    r.transaction_id,
+    r.invoice_id,
+    r.contract_id,
+    r.contract_oid,
+    r.invoice_created_at,
+    r.invoice_issued_at,
+    r.invoice_paid_at,
+    r.client_name,
+    r.client_email,
+    r.client_country,
+    r.job_title,
+    r.employee_legal_name,
+    r.employee_email,
+    r.employment_type,
+    r.employment_country,
+    r.invoice_currency,
+    r.contract_currency,
+    r.fx_rate,
+    r.health_benefit_usd,
+    r.health_fee_usd,
+    r.pension_fee_usd
+from
+    {{ ref('rev_eor_revenue_grid') }} r

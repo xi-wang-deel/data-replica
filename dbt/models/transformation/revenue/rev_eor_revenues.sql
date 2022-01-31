@@ -5,23 +5,40 @@
 ) }}
 
 -- 9
-with eor_invoices as (
+with conversion as (
+    select
+        fxt.conversion_date::date as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
+),
+
+eor_invoices as (
   select 
     inv.invoice_id,
     inv.contract_id,
     inv.status, 
     inv.transaction_id, 
-    coalesce(pi.issued_at, inv.issued_at, inv.created_at) as created_at,
+    coalesce(pi.issued_at, inv.issued_at, inv.created_at) as invoice_issued_at,
+    object_construct('invoiceId', inv.invoice_id, 'status', inv.status, 'reactivatedInvoiceId', inv.reactivated_invoice_id) as payload,
     inv.currency as contract_currency,
     inv.profile_id,
     inv.team_id,
     inv.type as invoice_type,
     eor_c.eor_country,
-    iff(eor_c.exclusivity_end > ifnull(pi.issued_at, inv.issued_at), 'free', eor_c.eor_type) as eor_type,
-    iff(eor_c.exclusivity_end > ifnull(pi.issued_at, inv.issued_at), 0, eor_c.eor_management_commission) as eor_management_commission, -- TODO should be due date from invoice cycle, not issue date
+    eor_c.exclusivity_end,
+    iff(eor_c.exclusivity_end > coalesce(pi.issued_at, inv.issued_at, inv.created_at), 'free', eor_c.eor_type) as eor_type,
+    eor_c.eor_email,
+    eor_c.eor_name,
+    eor_c.eor_management_commission,
     eor_c.original_eor_management_commission,
-    inv.currency_rates as rates,
-    pi.invoice_id as reactivated_invoice_id,
+    inv.currency_rates,
+    coalesce(inv.currency_rates['rates'][inv.currency], 1)::numeric(38,8) as fx_rate,
+    inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
+    inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
+    fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
     sum(iff(hr.type = 'management_fee', hr.total, 0)) as management_fee,
     sum(ifnull(hr.deel_commission, 0)) as adjustments
   from 
@@ -40,42 +57,7 @@ with eor_invoices as (
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type != 'EOR_DEPOSIT'
     group by 
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
-),
-
- eor as (
-    select 
-        transaction_id,
-        invoice_id,
-        invoice_type,
-        contract_id,
-        contract_currency, 
-        created_at,
-        profile_id,
-        team_id,
-        rates,
-        object_construct('invoiceId', invoice_id, 'status', status, 'reactivatedInvoiceId', reactivated_invoice_id) as payload,
-        eor_country,
-        eor_type,
-        management_fee,
-        eor_management_commission,
-        original_eor_management_commission,
-        adjustments,
-        management_fee * eor_management_commission + adjustments as contract_amount,
-        coalesce(rates['rates'][contract_currency], 1)::numeric(38,8) as fx_rate,
-        rates['risks'][contract_currency]::numeric(38, 8) as fx_risks,
-        rates['risk']::numeric(38, 8) as fx_risk
-    from eor_invoices
-),
-
-conversion as (
-    select 
-        fxt.conversion_date::date as created_at_fx, 
-        fxt.from_currency, 
-        fxt.to_currency, 
-        avg(fxt.rate) as rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21
 ),
 
 eor_conversion as (
@@ -85,28 +67,50 @@ eor_conversion as (
         e.invoice_type,
         e.contract_id,
         e.contract_currency, 
-        e.created_at::date as created_at,
+        e.invoice_issued_at::date as invoice_issued_at,
         e.profile_id,
         e.team_id,
-        e.rates,
         e.eor_country,
         e.eor_type,
-        e.management_fee,
-        iff(e.rates is null, null, e.management_fee / e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as management_fee_usd,
-        e.eor_management_commission,
-        e.original_eor_management_commission,
-        e.adjustments,
-        iff(e.rates is null, null, e.adjustments / e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as adjustments_usd,
+        e.eor_email,
+        e.eor_name,
+        e.fx_rate_from_invoice,
         fxt.created_at_fx,
-        fxt.to_currency, 
+        fxt.to_currency,
         fxt.rate,
-        e.contract_amount,
-        iff(e.rates is null, null, e.contract_amount / e.fx_rate * (1 + coalesce(e.fx_risks, e.fx_risk, 0))) as amount_usd
+        e.management_fee,
+        round(iff(e.currency_rates is null,
+            e.management_fee / fxt.rate,
+            e.management_fee / e.fx_rate_from_invoice),2) as management_fee_usd,
+        coalesce(e.adjustments, 0) as adjustments,
+        coalesce(round(iff(e.currency_rates is null,
+            e.adjustments / fxt.rate,
+            e.adjustments / e.fx_rate_from_invoice),2), 0) as adjustments_usd,
+        e.original_eor_management_commission,
+        case
+            when eor_type = 'free' then 0
+            -- GO GLOBAL commission logic
+            when split_part(eor_email, '@', 2) = 'goglobalgeo.com' then
+                case
+                    when e.contract_currency = 'USD' and e.management_fee < 750 then 0.05
+                    when e.contract_currency = 'USD' and e.management_fee >= 750 and invoice_issued_at < '2021-02-01' then 0.10
+                    when e.contract_currency = 'USD' and e.management_fee >= 750 and invoice_issued_at >= '2021-02-01' then 0.18
+
+                    when e.contract_currency = 'EUR' and e.management_fee < 600 then 0.05
+                    when e.contract_currency = 'EUR' and e.management_fee >= 600 and invoice_issued_at < '2021-02-01' then 0.10
+                    when e.contract_currency = 'EUR' and e.management_fee >= 600 and invoice_issued_at >= '2021-02-01' then 0.18
+
+                    when management_fee_usd < 750 then 0.05
+                    when management_fee_usd >= 750 and invoice_issued_at < '2021-02-01' then 0.10
+                    when management_fee_usd >= 750 and invoice_issued_at >= '2021-02-01' then 0.18
+                end
+            else e.eor_management_commission
+        end as eor_management_commission
     from 
-        eor e
+        eor_invoices e
         left join conversion fxt
             on e.contract_currency = fxt.to_currency 
-            and fxt.created_at_fx = e.created_at::date
+            and fxt.created_at_fx = e.invoice_issued_at::date
 )
 
 select 
@@ -114,20 +118,22 @@ select
     invoice_id,
     invoice_type,
     contract_id,
-    created_at,
+    invoice_issued_at,
     profile_id,
     team_id,
     contract_currency as currency, 
-    rates,
     eor_country,
     eor_type,
+    eor_email,
+    eor_name,
+    coalesce(fx_rate_from_invoice, rate) as fx_rate,
     management_fee,
-    round(iff(management_fee_usd is null, management_fee / rate, management_fee_usd), 2) as management_fee_usd,
+    management_fee_usd,
     eor_management_commission,
     original_eor_management_commission,
-    round(iff(adjustments_usd is null, adjustments / rate, adjustments_usd), 2) as adjustments_usd,
-    contract_amount as amount, 
-    rate,
-    round(iff(amount_usd is null, contract_amount / rate, amount_usd), 2) as amount_usd
+    adjustments,
+    adjustments_usd,
+    management_fee * eor_management_commission + adjustments as amount,
+    management_fee_usd * eor_management_commission + adjustments_usd as amount_usd
 from eor_conversion
 order by 2

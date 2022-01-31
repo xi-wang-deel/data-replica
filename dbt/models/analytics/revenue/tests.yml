@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: fact_revenues
-    description: Eevenue records
+    description: Revenue records
     columns:
       - name: revenue_key
         description: Revenue surrogate key
