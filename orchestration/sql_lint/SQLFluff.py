@@ -1,3 +1,4 @@
+import os
 import re
 import logging
 
@@ -48,13 +49,19 @@ def add_noqa(files: list) -> str:
             content = f.read()
 
         for line in content.split('\n'):
-            line = line.split('--')[0] + '\n'
+            if not line.strip():
+                continue
+
+            line = line.split('--')[0].strip()
             for keyword in NO_QA_KEYWORDS:
-                line = re.sub(fr'\b{keyword}\b', f'{keyword} -- noqa: PRS\n', line)
+                line = re.sub(fr'\b{keyword}\b', f'{keyword} -- noqa: PRS\n', line).strip()
 
-            out_sql += line
+            if line[-1] == ')': line += '\n'
+            line += + '\n'
+            out_sql += line.replace('\nwith', '\n with')
 
-        with open(file, 'w') as f:
+        log.info(f'Re-writing file {file}')
+        with open(os.open(file, os.O_CREAT | os.O_WRONLY, 0o777), 'w') as f:
             f.write(out_sql)
 
     return

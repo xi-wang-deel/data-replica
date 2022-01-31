@@ -27,6 +27,9 @@ capitalisation_policy = lower
 [sqlfluff:rules:L013]
 allow_scalar = False
 
+[sqlfluff:rules:L026]
+force_enable = False
+
 [sqlfluff:rules:L030]
 capitalisation_policy = lower
 

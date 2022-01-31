@@ -152,7 +152,7 @@ select
     coalesce(acc.date, acce.date, cip.date, aca.date) as day,
     coalesce(acc.contractor_id, acce.contractor_id, cip.contractor_id, aca.contractor_id) as contractor_id,
     case
-        when day = last_day(day) then 1
+        when day = last_day(day) and date_trunc('month', day) != date_trunc('month', current_date()) then 1
         when day = current_date() then 1
         else 0
     end as is_month_last_day_or_now,

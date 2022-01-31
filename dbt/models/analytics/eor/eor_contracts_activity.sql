@@ -21,7 +21,7 @@ active_eor_contracts as (
     select 
         d.date,
         case
-            when d.date = last_day(d.date) then 1
+            when d.date = last_day(d.date) and date_trunc('month', d.date) != date_trunc('month', current_date()) then 1
             when d.date = current_date() then 1
             else 0
         end as is_month_last_day_or_now,
@@ -67,4 +67,14 @@ active_eor_contracts as (
         and c.contract_id > 0
 )
 
-select * from active_eor_contracts
+select
+    date,
+    is_month_last_day_or_now,
+    contract_id,
+    client_country,
+    employment_country,
+    eor_name,
+    eor_type,
+    eor_active_type,
+    is_payroll_active
+from active_eor_contracts
