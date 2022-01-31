@@ -69,6 +69,14 @@ view: contractor_activity {
     hidden: yes
   }
 
+  dimension: count_eor_contracts_effective {
+    type: number
+    sql: ${TABLE}."COUNT_EOR_CONTRACTS_EFFECTIVE" ;;
+    description: "Active EOR contracts effective on a given day."
+    hidden: yes
+  }
+
+
   dimension: count_total_invoices_paid_at {
     type: number
     sql: ${TABLE}."COUNT_TOTAL_INVOICES_PAID_AT" ;;
@@ -232,6 +240,14 @@ view: contractor_activity {
     sql: ${count_payg_contracts_active} ;;
     drill_fields: [day_date, contractor_id]
     description: "Active payg contracts on a given day."
+  }
+
+  measure: effective_eor_contracts {
+    type: sum
+    precision: 2
+    sql: ${count_eor_contracts_effective} ;;
+    drill_fields: [day_date, contractor_id, client.name,organization.company_name]
+    description: "Active EOR contracts effective on a given day."
   }
 
   measure: total_invoices_paid_at {
