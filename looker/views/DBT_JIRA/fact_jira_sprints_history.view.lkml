@@ -34,7 +34,6 @@ view: fact_jira_sprints_history {
 
   dimension: issue_id {
     type: number
-  #primary_key: yes
     sql: ${TABLE}."ISSUE_ID" ;;
   }
 
@@ -44,7 +43,6 @@ view: fact_jira_sprints_history {
     hidden: yes
     sql: ${TABLE}."SPRINT_HISTORY_PK_ID" ;;
   }
-
 
   dimension: sprint_id {
     type: number
@@ -58,15 +56,9 @@ view: fact_jira_sprints_history {
     description: "Indicates Sprint Name"
   }
 
-  dimension: board_name {
-    type: string
-    sql: ${TABLE}."BOARD_NAME" ;;
-    description: "Indicates Board Name"
-  }
-
   dimension: is_issue_last_sprint {
     type: yesno
-    sql: ${TABLE}."IS_LAST_SPRINT" = 1   ;;
+    sql: ${TABLE}."IS_LAST_SPRINT" = true   ;;
     description: "Is true if issue was closed in this sprint"
   }
 
