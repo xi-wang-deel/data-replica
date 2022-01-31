@@ -4,62 +4,27 @@
     tags = ["jira"]
 )}}
 
-
-with
-sprint as (
+with sprint_field_history as (
     select
         ji.id as issue_id,
         spr.id as sprint_id,
         spr.start_date as sprint_start_date,
         spr.end_date as sprint_end_date,
         spr.name as sprint_name,
-        imh.value as sprint_value,
-        bo.name as board_name,
-        count(*) as count
+        try_to_number(split_part(replace(spr.name, 'Sprint '), ' ', 1)) sprint_number,
+        max(sprint_number) over(partition by ji.id) last_sprint_number,
+        iff(sprint_number = last_sprint_number, true, false) is_last_sprint,
+        last_sprint_number - sprint_number as diff_to_newest_sprint
     from
         {{ source('jira','issue') }} ji
-        left join {{ source('jira','issue_board') }} as ib
-            on ib.issue_id= ji.id
-        left join {{ source('jira','board') }} as bo
-            on bo.id= ib.board_id
-        left join {{ source('jira','sprint') }} as spr
-            on spr.board_id= bo.id
-        left join {{ source('jira','issue_multiselect_history') }} as imh
-            on imh.issue_id= ji.id
+        join {{ source('jira','issue_multiselect_history') }} as imh
+            on imh.issue_id = ji.id
+        join {{ source('jira','sprint') }} as spr
+            on spr.id = try_to_number(imh.value)
     where
-        lower(imh.field_id) in ('customfield_10020')
-        and sprint_value is not null
-    group by 1,2,3,4,5,6,7
-),
-
-sprint2 as (
-    select
-        s.issue_id,
-        s.sprint_id,
-        s.sprint_start_date,
-        s.sprint_end_date,
-        s.board_name,
-        case
-            when s.sprint_name is null then s.sprint_value
-            else substring(split_part(s.sprint_name, 'Sprint ', 2), 1, 3)
-        end as sprint_new_name,
-        count(*) as count
-    from sprint as s
-    where
-        sprint_new_name is not null
-        and sprint_new_name not in ('[In')
-    group by 1,2,3,4,5,6
-),
-
-last_sprint as (
-    select
-        s.*,
-        max(try_cast(s.sprint_new_name as integer)) over (partition by s.issue_id) as last_sprint,
-        case
-            when s.sprint_new_name = last_sprint then 1
-            else 0
-        end as is_last_sprint
-    from sprint2 as s
+        lower(imh.field_id) in ('customfield_10020')  -- represents the Sprint field in jira
+        and imh.is_active = true -- has to be still present when jira task opened
+        and spr.start_date is not null
 ),
 
 issue_last_status_in_sprint as (
@@ -68,12 +33,10 @@ issue_last_status_in_sprint as (
         ls.sprint_id,
         ls.sprint_start_date,
         ls.sprint_end_date,
-        ls.board_name,
-        case
-            when ls.sprint_new_name in (' ') then null
-            else try_cast(ls.sprint_new_name as integer)
-        end as sprint_new_name,
+        ls.sprint_name,
+        ls.sprint_number,
         ls.is_last_sprint,
+        ls.diff_to_newest_sprint,
         ji.created_at,
         ji.resolved_at,
         ji.issue_type,
@@ -81,54 +44,37 @@ issue_last_status_in_sprint as (
         ji.project_name,
         ji.issue_key,
         case
-            when ji.resolved_at <= ls.sprint_end_date
-            and ji.resolved_at >= ls.sprint_start_date
+            when ji.resolved_at between ls.sprint_start_date and ls.sprint_end_date
             then 'Closed'
         end as issue_sprint_status_closed,
         case
+            -- opened before sprint start and still open
             when (ji.created_at <= ls.sprint_start_date
                 and ji.resolved_at is null
                 and current_date() > ls.sprint_start_date)
                 then 'Open'
+            -- opened before sprint start and resolved in the next sprint
             when (ji.created_at <= ls.sprint_start_date
                 and ji.resolved_at >= ls.sprint_start_date
                 and ji.resolved_at >= ls.sprint_end_date)
                 then 'Open'
-            when (ji.created_at >= ls.sprint_start_date
-                and ji.created_at <= ls.sprint_end_date
+            -- opened in a sprint, but resolved in next sprint
+            when (ji.created_at between ls.sprint_start_date and ls.sprint_end_date
                 and ji.resolved_at >= ls.sprint_end_date )
                 then 'Open'
         end as issue_sprint_status_open,
         case
-        when (ji.created_at between ls.sprint_start_date
-            and ls.sprint_end_date)
-            then 'Created'
+            when ji.created_at between ls.sprint_start_date and ls.sprint_end_date
+                then 'Created'
         end as issue_sprint_status_created
     from
-        last_sprint as ls
+        sprint_field_history as ls
         left join {{ ref('jira_issues') }} as ji
             on ji.issue_id = ls.issue_id
-    where ls.sprint_new_name not in ('')
-),
-
-combine as (
-    select
-        ilsp.*,
-        max(case when ilsp.sprint_start_date is not null and ilsp.sprint_start_date < current_date then try_cast(ilsp.sprint_new_name as integer) end) over() as max_sprint,
-        (max_sprint - try_cast(ilsp.sprint_new_name as integer)) as diff_to_newest_sprint
-    from issue_last_status_in_sprint as ilsp
 )
 
 select
-        {{ dbt_utils.surrogate_key(['c.issue_id', 'c.sprint_id', 'c.sprint_new_name']) }} as sprint_history_pk_id,
-        *
-from combine c
-where c.sprint_start_date is not null
-    and (c.issue_sprint_status_open is not null
-    or c.issue_sprint_status_closed is not null
-    or c.issue_sprint_status_created is not null)
-order by 1 desc, 2 desc
-
-
-
-
+    {{ dbt_utils.surrogate_key(['c.issue_id', 'c.sprint_number']) }} as sprint_history_pk_id,
+    c.*
+from issue_last_status_in_sprint c
+order by issue_id asc, sprint_number desc
