@@ -180,6 +180,7 @@ view: fact_invoices {
   }
 
   dimension: invoice_id {
+    primary_key: yes
     type: number
     sql: ${TABLE}."INVOICE_ID" ;;
   }
@@ -397,7 +398,7 @@ view: fact_invoices {
 
   measure: count {
     type: count
-    drill_fields: [filename]
+    drill_fields: [invoice_id,issued_date,first_due_date,paid_date,type,status,amount_usd]
   }
 
   measure: sum_amount {
