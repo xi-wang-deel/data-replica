@@ -158,3 +158,73 @@ explore: fact_edd2_screenings {
     sql_on: ${fact_edd2_screenings.profile_id} = ${client.id} ;;
   }
 }
+
+explore: fact_invoice_real {
+  join: fact_invoice_components {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_components.real_invoice_id} = ${fact_invoice_real.invoice_id} ;;
+  }
+
+  join: dim_team {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_components.team_id} = ${dim_team.team_id} ;;
+  }
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_components.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
+  }
+
+  join: client {
+    from:  dim_client
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_real.client_profile_id} = ${client.id} ;;
+  }
+
+  join: child_client {
+    from:  dim_client
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_components.client_profile_id} = ${child_client.id} ;;
+  }
+
+  join: child_contractor {
+    from: dim_contractor
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_components.contractor_profile_id} = ${child_contractor.id} ;;
+  }
+
+  join: automation_rules {
+    from: dim_automation_rule
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_real.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
+  }
+
+}
