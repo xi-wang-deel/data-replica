@@ -20,7 +20,10 @@ view: tickets_history_fact {
       LEFT JOIN (
           SELECT ticket_id, created, row_number() over (partition by ticket_id order by created asc) as comment_sequence
           FROM  dbt_zendesk_support.zd_tickets_comment
+          LEFT JOIN dbt_zendesk_support.zd_users
+            on zd_tickets_comment.user_id = zd_users.id
           WHERE public = 'TRUE'
+               AND zd_users.role = 'agent'
       ) tc on tc.ticket_id = tfh.ticket_id and tc.comment_sequence = 1
       LEFT JOIN
           dbt_zendesk_support.zd_tickets_chats as tchat

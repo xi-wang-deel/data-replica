@@ -365,7 +365,7 @@ view: tickets{
 
   dimension: minutes_seconds_to_first_response {
     type: number
-    value_format: "mm:ss"
+    value_format: "hh:mm:ss"
     sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw}, ${tickets_history_fact.first_response_raw})/ 86400.0 ;;
   }
 
@@ -381,18 +381,21 @@ view: tickets{
 
   dimension: minutes_seconds_to_first_assigment {
     type: number
-    value_format: "mm:ss"
-    sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw}, ${tickets_history_fact.initially_assigned_raw})/ 86400.0 ;;
+    value_format: "hh:mm:ss"
+    sql: (1.00 * TIMESTAMPDIFF(seconds,${created_time}, ${tickets_history_fact.initially_assigned_time}) )/ 86400.0;;
   }
 
   dimension: minutes_between_first_assigment_and_first_response {
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute,${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.first_response_raw}) ;;
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.first_response_raw}) >= 0)
+          then (1.00 * TIMESTAMPDIFF(minute,${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.first_response_raw}))
+          else 0
+          end;;
   }
 
   dimension: minutes_seconds_between_first_assigment_and_first_response {
     type: number
-    value_format: "mm:ss"
+    value_format: "hh:mm:ss"
     sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.first_response_raw})/ 86400.0 ;;
   }
 
