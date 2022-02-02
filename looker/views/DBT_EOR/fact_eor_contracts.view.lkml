@@ -32,11 +32,6 @@ view: fact_eor_contracts {
     description: "Has reached 'additional_details' step."
   }
 
-  dimension: amount_refunded {
-    type: number
-    sql: ${TABLE}."AMOUNT_REFUNDED" ;;
-  }
-
   dimension: step_bank_details {
     type: string
     sql: ${TABLE}."STEP_BANK_DETAILS" ;;
@@ -559,18 +554,6 @@ view: fact_eor_contracts {
     sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
   }
 
-  dimension: months_accrued {
-    type: number
-    sql: ${TABLE}."MONTHS_ACCRUED" ;;
-    description: "Months accrued as deposit."
-  }
-
-  dimension: months_refunded {
-    type: number
-    sql: ${TABLE}."MONTHS_REFUNDED" ;;
-    description: "Months refuneded for a deposit refund."
-  }
-
   # dimension: organisation_type {
   #   type: string
   #   sql: ${TABLE}."ORGANISATION_TYPE" ;;
@@ -621,38 +604,15 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."QUOTE_RESPONDED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: refund_created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."REFUND_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  dimension: refund_client_method_id {
+    type: number
+    sql: ${TABLE}."REFUND_CLIENT_METHOD_ID" ;;
   }
 
   # dimension: refund_hourly_report_id {
   #   type: number
   #   sql: ${TABLE}."REFUND_HOURLY_REPORT_ID" ;;
   # }
-
-  dimension_group: refunded {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."REFUNDED_AT" AS TIMESTAMP_NTZ) ;;
-  }
 
   dimension: salary {
     type: number

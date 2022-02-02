@@ -227,6 +227,18 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.employee_contract_id} = ${dim_employee_additional_info.contract_id} ;;
     relationship: one_to_one
   }
+  join: refund_client_method {
+    from:  dim_client_method
+    type:  left_outer
+    sql_on: ${fact_eor_contracts.refund_client_method_id} = ${refund_client_method.client_method_id} ;;
+    relationship: many_to_one
+  }
+  join: eor_deposit_refunds {
+    from: fact_eor_deposit_refunds
+    type: left_outer
+    sql_on: ${fact_eor_contracts.eor_contract_id} = ${eor_deposit_refunds.eor_contract_id};;
+    relationship: one_to_many
+  }
 }
 
 explore: dim_equities {
