@@ -48,6 +48,8 @@ explore: paid_performance_with_countries {}
 explore: inbound_leads_forecast_q421 {}
 
 explore: mailing_list {}
+
+explore: resource_downloads {}
 #   join: orders {
 #     relationship: many_to_one
 #     sql_on: ${orders.id} = ${order_items.order_id} ;;
