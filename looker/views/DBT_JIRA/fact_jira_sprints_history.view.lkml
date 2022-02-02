@@ -132,11 +132,14 @@ view: fact_jira_sprints_history {
 
   measure: total_story_points_csdev {
     type: sum
-    sql: ${fact_jira_issues.story_points} ;;
-    filters: {
-      field: fact_jira_issues.project_name
-      value: "CS-DEV"
-    }
+    sql:
+        case
+            when ${fact_jira_issues.issue_project_key} in ('CD') then ${fact_jira_issues.story_points}
+            when (${fact_jira_issues.issue_project_key} in ('OSHD') and  ${fact_jira_issues.OPS_SD_SubCategory} in ('TechOps - Product Bug Reporting & Technical Operations Request')) then ${fact_jira_issues.story_points}
+            else 0
+        end;;
+       ##field: fact_jira_issues.project_name
+      #value: "CS-DEV"
     drill_fields: [sprint_detail*]
   }
 
