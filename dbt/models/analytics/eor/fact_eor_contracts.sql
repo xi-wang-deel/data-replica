@@ -93,6 +93,7 @@ select
     ec.eor_profile_id,
     ec.eor_team_id,
     ec.eor_taxdata_id,
+    ec.refund_client_method_id,
     -- ec.refund_hourly_report_id,
     ec.updated_at,
     ec.created_at, 

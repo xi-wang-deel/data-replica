@@ -18,7 +18,7 @@ select
     employeeid as employee_profile_id,
     EORId as eor_id,
     healthplanid as health_plan_id,
-    refundmethodid as refund_method_id,
+    refundmethodid as refund_client_method_id,
     resignationlettertemplateid as resignation_letter_template_id,
     
     quoterequestedat as quote_requested_at,

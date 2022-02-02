@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+    - name: client_methods_snapshot
+      description: Client methods snapshot from the Deel app
+              
+      columns:
+        - name: client_method_id
+          description: Natural ID
+          tests:
+            - unique:
+                where: "dbt_valid_to is null"

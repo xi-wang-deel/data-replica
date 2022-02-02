@@ -6,6 +6,7 @@ sources:
     tables:
       - name: advances
       - name: automationrules
+      - name: client_methods
       - name: contract
       - name: contractfiles
       - name: contractorfiles
