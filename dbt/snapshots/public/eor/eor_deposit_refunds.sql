@@ -10,22 +10,21 @@
 }}
 
 select 
-    d.id as deposit_refund_id,
-    d.eor_contract_id,
-    d.deposit_id,
-    d.deposit_accrual_id,
-    null as hourly_report_id, -- TODO: drop when removed from PG
-    d.refunded_at,
-    d.months_accrued,
-    d.months_refunded,
-    d.amount_refunded,
-    d.created_at,
-    d.updated_at,
-    d.deleted_at,
-    d._fivetran_deleted,
-    d._fivetran_synced,
+    id as deposit_refund_id,
+    eor_contract_id,
+    refund_statement_id as refund_invoice_id,
+    client_method_id,
+    amount,
+    total,
+    refunded_off_platform as is_refunded_off_platform,
+    confirmed_at,
+    created_at,
+    updated_at,
+    deleted_at,
+    _fivetran_deleted,
+    _fivetran_synced,
     current_timestamp() as dbt_snapshot_at
 from 
-    {{ source('deel_public', 'eor_contract_deposit_refunds') }} d
+    {{ source('deel_public', 'eor_deposit_refunds') }}
 
 {% endsnapshot %}

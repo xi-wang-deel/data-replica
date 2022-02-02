@@ -122,7 +122,7 @@ select
     eor.team_id as eor_team_id,
     eor.eor_taxdata_id,
     ec.refund_client_method_id,
-    greatest(ec.updated_at, es.updated_at, hp.updated_at, ed.updated_at, eda.updated_at, edr.updated_at) as updated_at,
+    greatest(ec.updated_at, es.updated_at, hp.updated_at, ed.updated_at, eda.updated_at) as updated_at,
     ec.created_at as created_at, 
     ec.updated_at as eor_contract_updated_at,
     ec.quote_requested_at,
@@ -241,11 +241,6 @@ select
     eda.total_months as accrual_total_months,
     eda.months_left as accrual_months_left,
     eda.status as accrual_status,
-    edr.created_at as refund_created_at,
-    edr.refunded_at,
-    edr.months_accrued,
-    edr.months_refunded,
-    edr.amount_refunded,
     pos.step_additional_details,
     pos.step_bank_details,
     pos.step_compliance_docs,
@@ -285,8 +280,6 @@ from
         on ed.eor_contract_id = ec.eor_contract_id
     left join {{ active_snapshot('eor_deposit_accruals_snapshot') }} eda
         on eda.eor_contract_id = ec.eor_contract_id
-    left join {{ active_snapshot('eor_deposit_refunds_snapshot') }} edr
-         on edr.eor_contract_id = ec.eor_contract_id
     left join pivoted_onboarding_steps pos
         on pos.eor_contract_id = ec.eor_contract_id
     left join has_uptodate_bank_info as hubi
