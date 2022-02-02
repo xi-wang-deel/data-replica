@@ -130,5 +130,29 @@ models:
           tests:
             - not_null
 
+    - name: channels_before_download
+      description: "First touch and last touch intel on the users who submitted resources form"
+      columns:
+        - name: email
+          description: email of a user who submitted resources form
+          tests:
+            - not_null
+        - name: gated_asset_path
+          description: URL of the page where the demo form was filled
+          tests:
+            - not_null
+        - name: time_of_submission
+          description: timestamp when the form was submitted
+          tests:
+            - not_null
+        - name: channel_first_touch
+          description: First touch of the user who submitted resources form
+          tests:
+            - not_null
+        - name: channel_last_touch
+          description: Last touch of the user who submitted resources form
+          tests:
+            - not_null
+
 
 

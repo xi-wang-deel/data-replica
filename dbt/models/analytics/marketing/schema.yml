@@ -85,3 +85,27 @@ models:
             - not_null
         - name: campaign
         - name: ad
+
+    - name: resource_downloads_attribution
+      description: "All unique resource downloads (unique for pair resource:email) with the first touch and last touch channels from Heap"
+      columns:
+        - name: conversion_id
+          description: Hubspot ID unique for each form submission
+          tests:
+            - not_null
+        - name: contact_id
+          description: Hubspot ID for client in CRM
+          tests:
+            - not_null
+        - name: page_url
+          description: Page on which download was initiated
+          tests:
+            - not_null
+        - name: gated_asset
+          description: Title of asset which was downloaded
+          tests:
+            - not_null
+        - name: channel
+          description: Channel of origin for user who downlaoded the gated asset
+          tests:
+            - not_null

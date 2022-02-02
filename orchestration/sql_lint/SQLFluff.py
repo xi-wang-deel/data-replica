@@ -56,8 +56,8 @@ def add_noqa(files: list) -> str:
             for keyword in NO_QA_KEYWORDS:
                 line = re.sub(fr'\b{keyword}\b', f'{keyword} -- noqa: PRS\n', line).strip()
 
-            if line[-1] == ')': line += '\n'
-            line += + '\n'
+            if len(line.strip()) > 0 and line[-1] == ')': line += '\n'
+            line += '\n'
             out_sql += line.replace('\nwith', '\n with')
 
         log.info(f'Re-writing file {file}')

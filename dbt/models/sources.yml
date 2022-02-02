@@ -57,6 +57,7 @@ sources:
       - name: web_app_app_click_milestone_contractor_agree_sign
       - name: demo_form_submission_main
       - name: demo_form_submission_partners
+      - name: resources_form_submission
     freshness:
       warn_after: {count: 24, period: hour}
 
@@ -72,5 +73,13 @@ sources:
     database: raw
     tables:
       - name: events
+    freshness:
+      warn_after: { count: 24, period: hour }
+
+  - name: hubspot
+    database: raw
+    tables:
+      - name: contact_form_submission
+      - name: contact
     freshness:
       warn_after: { count: 24, period: hour }

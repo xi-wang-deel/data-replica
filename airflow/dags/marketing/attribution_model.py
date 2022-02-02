@@ -29,6 +29,7 @@ fivetran_ids = {
     'facebook': 'accompaniment_reversible',
     'bing': 'unsoiled_luckily',
     'twitter': 'helper_humorous',
+    'hubspot': 'wildcard_worshipping'
 }
 
 dbt_tags = list(fivetran_ids.keys()) + ['attribution_model']
@@ -37,7 +38,7 @@ dag = DAG(
     dag_id='attribution_model',
     default_args=default_args,
     schedule_interval='0 4-20/12 * * *',
-    tags=['sales', 'fivetran' 'dbt'],
+    tags=['sales', 'fivetran', 'dbt'],
     description='Load and transform sales data',
     sla_miss_callback=slack_miss_sla,
     catchup=False
