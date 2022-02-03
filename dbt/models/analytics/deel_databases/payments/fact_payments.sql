@@ -49,7 +49,12 @@ select
         when p.result['error'] is not null then 1
         else 0
     end as is_error,
-    coalesce(p.result['rejection_reason_message']::varchar, p.result['error']::varchar, p.result['exceptions'][0]['addlInf']::varchar, p.result['baiType']['description']::varchar, p.result['status_reason']::varchar) as error_message,
+    coalesce(p.result['rejection_reason_message']::varchar, 
+            p.result['error']::varchar, 
+            p.result['exceptions'][0]['addlInf']::varchar, 
+            p.result['baiType']['description']::varchar,
+            p.result['status_reason']::varchar,
+            p.result['items'][0]['errors']['message']::varchar) as error_message,
     p.created_at,
     p.updated_at,
     p.deleted_at -- If using active_snapshot(), these are always null
