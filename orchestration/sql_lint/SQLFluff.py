@@ -28,7 +28,7 @@ def main():
         log.info('No .sql files to lint')
         return
 
-    add_noqa(files)
+    # add_noqa(files)
     file_str = ' '.join(files).replace('dbt/','')
     fluff_cmd = f"""
     #!/usr/bin/env bash

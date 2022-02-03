@@ -86,7 +86,16 @@ def main():
     if model_explores:
         obj_str += ' '.join([v[1] for v in model_explores])
 
-    if not obj_str and not view_names:
+    no_eor_objs = ' '.join([obj for obj in obj_str.split() if 'eor' not in obj.lower()]).strip()
+
+    if obj_str and not no_eor_objs:
+        open_looker_user(user_id)
+        log.info(colored('\nThere were only EOR changes, but these will not be tested!', 'yellow'))
+        return
+
+    obj_str = no_eor_objs
+
+    if not obj_str.strip() and not view_names:
         open_looker_user(user_id)
         log.info(colored('\nNo changes to test. The dbt model found is not used in Looker', 'green'))
         return
@@ -144,7 +153,7 @@ def sync_looker():
     sdk.update_git_branch(project_id, body={'name':SOURCE_BRANCH})
 
     active_branch = sdk.git_branch(project_id)
-    log.info('Using branch:' + active_branch.name)
+    log.info(colored('Using branch: ' + active_branch.name, 'green'))
 
     # make sure that looker's brach matches github's
     sdk.reset_project_to_remote(project_id)

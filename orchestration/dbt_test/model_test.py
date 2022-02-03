@@ -1,7 +1,7 @@
 import json
 import logging
 
-from snowflake_utils import snowflake_connection
+from snowflake_utils import snowflake_connection, clone_db_for_pull_request
 from dbt_utils import update_dbt_profile, set_db_env_variables
 from utils import get_pr_files, exe_cmd
 from secrets import PR_NUMBER, PROD_DBS
@@ -18,7 +18,10 @@ def main():
         log.info('No dbt models or snapshots to test. Exiting..')
         exit()
 
-    dbt_models, dbt_snapshots, dbt_deleted, seed = new_files
+    dbt_models, dbt_snapshots, dbt_deleted, seed, adhoc = new_files
+
+    if not adhoc:
+        clone_db_for_pull_request()
 
     drop_deleted_models(dbt_deleted)
     prep_env()
@@ -49,10 +52,10 @@ def main():
     return
 
 
-def pr_dbt_files():  
+def pr_dbt_files() -> tuple:  
     """Get the dbt files from the pull request"""
     wanted = ['models', 'snapshots']
-    seed_file = False
+    seed_file, adhoc = False, False
     dbt_models, dbt_snapshots, dbt_deleted = [], [], []
 
     files = get_pr_files(['dbt'])
@@ -75,7 +78,10 @@ def pr_dbt_files():
             if file_parts[1] == 'data' and seed_file is False:
                 seed_file = True
 
-    return (dbt_models, dbt_snapshots, dbt_deleted, seed_file)
+            if file_parts[1] == 'sql' and adhoc is False:
+                adhoc = True
+
+    return (dbt_models, dbt_snapshots, dbt_deleted, seed_file, adhoc)
 
 
 def prep_env() -> None:

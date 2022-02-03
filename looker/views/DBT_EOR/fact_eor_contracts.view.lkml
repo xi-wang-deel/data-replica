@@ -984,6 +984,7 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."HEALTH_PLAN_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+
 ########################
 # CUSTOM DIMENSIONS
 ########################

@@ -4,7 +4,10 @@ import boto3
 import logging
 
 from utils import get_pr_files
-from snowflake_utils import snowflake_connection
+from snowflake_utils import (
+    snowflake_connection,
+    clone_db_for_pull_request
+)
 from secrets import (
     SCRIPT_PATH,
     AWS_ACCESS_KEY_ID,
@@ -24,70 +27,59 @@ def main(folder_names: str):
         logging.info('No dbt files to run!')
         return
 
-    return [check_folder(files['dbt'], f) for f in folder_names]
-    
-
-def check_folder(dbt_files, folder_name):
-
-    logging.info(f'Checking files in folder dbt/{folder_name}')
-
-    sql_files = [file['filename'] for file in dbt_files
-                    if file['status'] != 'removed' 
-                        and file['filename'].split('/')[1] == folder_name
-                        and file['filename'][-4:] == '.sql']
+    sql_files = [file['filename'] for file in files['dbt']
+                if file['status'] != 'removed' 
+                    and file['filename'].split('/')[1] in folder_names
+                    and file['filename'][-4:] == '.sql']
 
     if not sql_files:
-        logging.info('No SQL files!')
+        logging.info('No SQL files to run!')
         return
 
-    if folder_name == 'sql_tests':
-        new_files = sql_files
-    else:
-        s3 = boto3.resource(
-            service_name='s3',
-            region_name=AWS_REGION,
-            aws_access_key_id=AWS_ACCESS_KEY_ID,
-            aws_secret_access_key=AWS_SECRET_ACCESS_KEY
-        )
+    clone_db_for_pull_request()
 
-        new_files, old_names = [], []
+    s3 = boto3.resource(
+        service_name='s3',
+        region_name=AWS_REGION,
+        aws_access_key_id=AWS_ACCESS_KEY_ID,
+        aws_secret_access_key=AWS_SECRET_ACCESS_KEY
+    )
+
+    return [process_file(f, s3) for f in sql_files]
+    
+
+def process_file(file_path: str, s3):
+
+    logging.info(f'Processing file {file_path}')
+
+    folder_name = file_path.split('/')[1]
+
+    if folder_name == 'sql':
         
-        for file_path in sql_files:
-            filename = os.path.basename(file_path)
+        filename = os.path.basename(file_path)
+        try:
+            meta = s3.Bucket(AWS_BUCKET).Object(f'{AWS_BUCKET_KEY_PATH}/{filename}').get()
+            raise ValueError(f'One or more file names were already used. Please check {filename}')
+        except:
+            logging.info(f'Found new file {filename}')
 
-            try:
-                meta = s3.Bucket(AWS_BUCKET).Object(f'{AWS_BUCKET_KEY_PATH}/{filename}').get()
-                old_names.append(filename)
-                logging.warning(f'The filename {filename} was alreasdy used!')
-            except:
-                new_files.append(file_path)
-                logging.info(f'Found new file {filename}')
 
-        if old_names:
-            [logging.error(f'Filename {f} was aleady used' for f in old_names)]
-            raise ValueError('One or more file names were already used. Please check')
-
-        if not new_files:
-            return
-
-    logging.info('Found {} sql files to run'.format(len(new_files)))
     try:
         conn = snowflake_connection()
-        for file_path in new_files:
 
-            full_file_path = os.path.join(os.path.dirname(SCRIPT_PATH), file_path)
-            run_sql(conn, full_file_path)
-        
-            if GIT_BUILD_EVENT == 'push':
-                filename = os.path.basename(file_path)
-                s3.Bucket(AWS_BUCKET).upload_file(Filename=full_file_path, Key=f'{AWS_BUCKET_KEY_PATH}/{filename}')
+        full_file_path = os.path.join(os.path.dirname(SCRIPT_PATH), file_path)
+        run_sql(conn, full_file_path)
+    
+        if GIT_BUILD_EVENT == 'push' and folder_name == 'sql':
+            filename = os.path.basename(file_path)
+            s3.Bucket(AWS_BUCKET).upload_file(Filename=full_file_path, Key=f'{AWS_BUCKET_KEY_PATH}/{filename}')
 
-                logging.info(f'Saved file {filename} in s3')
+            logging.info(f'Saved file {filename} in s3')
 
     except Exception as e:
         raise e
     finally:
-        conn.close()
+        if conn is not None: conn.close()
 
     return
 
