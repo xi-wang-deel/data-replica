@@ -26,6 +26,7 @@ active_contractors as (
 active_contracts as (
     select
         date_trunc('month', day) as month,
+        sum(count_total_contracts_active) as total_active_contracts,
         sum(count_total_contracts_active) - sum(count_eor_contracts_active) as total_active_noneor_contracts,
         sum(count_eor_contracts_active) as total_active_eor_contracts,
         sum(count_exclusive_eor_contracts_active) as total_exclusive_eor_contracts_active,
@@ -84,6 +85,7 @@ select
     coalesce(org.active_organizations, 0) as active_organizations,
     coalesce(con.active_contractors, 0) as active_contractors,
     -- Contracts
+    coalesce(c.total_active_contracts, 0) as total_active_contracts,
     coalesce(c.total_active_noneor_contracts, 0) as total_active_noneor_contracts,
     coalesce(c.total_active_eor_contracts, 0) as total_active_eor_contracts,
     coalesce(c.total_exclusive_eor_contracts_active, 0) as total_exclusive_eor_contracts_active,
