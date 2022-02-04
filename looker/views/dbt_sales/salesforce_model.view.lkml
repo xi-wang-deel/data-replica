@@ -505,91 +505,104 @@ view: salesforce_model {
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
-  measure: Created {
+  measure: opp_created {
     group_label: "Opportunities"
     type: sum
     sql:
-    CASE WHEN
-    ${opportunity_id} is not null
-    then 1 else 0 end ;;
+      case when ${opportunity_id} is not null
+            then 1 else 0 end ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
-  measure: Converted {
+  measure: opp_demo_booked {
     group_label: "Opportunities"
     type: sum
     sql:
-    CASE WHEN
-    ${is_converted_or_sales_qualified} = true
-    then 1 else 0 end ;;
+      case when ${opportunity_id} is not null
+            and ${shared_first_demo_date_date} is not null
+            then 1 else 0 end ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
-
-  measure: closed {
+  measure: opp_converted {
     group_label: "Opportunities"
     type: sum
     sql:
-    CASE WHEN
-    ${is_closed} = true
-    then 1 else 0 end ;;
-    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
-  }
-
-  measure: closed_won {
-    group_label: "Opportunities"
-    type: sum
-    sql:
-    CASE WHEN
-    ${is_closed} = true
-    and ${is_won} = true
-    then 1 else 0 end ;;
-    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
-  }
-
-  measure: Created_MTD {
-    group_label: "Opportunities"
-    type: sum
-    sql:
-    CASE WHEN
-    ${opportunity_id} is not null
-    and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
-    then 1 else 0 end ;;
-    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
-  }
-
-  measure: Converted_MTD {
-    group_label: "Opportunities"
-    type: sum
-    sql:
-    CASE WHEN
-    ${is_converted_or_sales_qualified} = true
-    and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
-    then 1 else 0 end ;;
+      case when ${is_converted_or_sales_qualified} = true
+            then 1 else 0 end ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
 
-  measure: closed_MTD {
+  measure: opp_closed {
     group_label: "Opportunities"
     type: sum
     sql:
-    CASE WHEN
-    ${is_closed} = true
-    and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
-    then 1 else 0 end ;;
+      case when ${is_closed} = true
+            then 1 else 0 end ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
-  measure: closed_won_MTD {
+  measure: opp_closed_won {
     group_label: "Opportunities"
     type: sum
     sql:
-    CASE WHEN
-    ${is_closed} = true
-    and ${is_won} = true
-    and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
-    then 1 else 0 end ;;
+      case when ${is_closed} = true
+            and ${is_won} = true
+            then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: opp_created_MTD {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+      case when ${opportunity_id} is not null
+              and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
+              then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: opp_demo_booked_MTD {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+      case when ${opportunity_id} is not null
+            and ${shared_first_demo_date_date} is not null
+            and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
+            then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: opp_converted_MTD {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+      case when ${is_converted_or_sales_qualified} = true
+            and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
+            then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+
+  measure: opp_closed_MTD {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+      case when ${is_closed} = true
+            and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
+            then 1 else 0 end ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: opp_closed_won_MTD {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+      case when ${is_closed} = true
+            and ${is_won} = true
+            and date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${opportunity_created_raw})
+            then 1 else 0 end ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
@@ -597,92 +610,87 @@ view: salesforce_model {
     group_label: "Ratios"
     type: number
     value_format_name: percent_2
-    sql: ${closed_won}/nullif(${Converted},0) ;;
+    sql: ${opp_closed_won}/nullif(${opp_converted},0) ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
 
-  measure: demos_booked  {
+  measure: lead_demos_booked  {
     group_label: "Leads"
     type: sum
     sql: ${h_demo_booked} ;;
     drill_fields: []
   }
 
-  measure: demos_closed  {
+  measure: lead_demos_closed  {
     group_label: "Leads"
     type: sum
     sql: ${h_demo_closed} ;;
     drill_fields: []
   }
 
-  measure: demos_completed  {
+  measure: lead_demos_completed  {
     group_label: "Leads"
     type: sum
     sql: ${h_demo_completed} ;;
     drill_fields: []
   }
 
-  measure: demos_converted  {
+  measure: lead_demos_converted  {
     group_label: "Leads"
     type: sum
     sql: ${h_demo_converted} ;;
     drill_fields: []
   }
 
-  measure: demo_forms_submitted  {
+  measure: lead_demo_forms_submitted  {
     group_label: "Leads"
     type: sum
     sql: ${h_demo_form_submitted} ;;
     drill_fields: []
   }
 
-  measure: demos_booked_MTD  {
+  measure: lead_demos_booked_MTD  {
     group_label: "Leads"
     type: sum
     sql:
-    CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
-    THEN ${h_demo_booked} ELSE NULL END ;;
+      case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+            then ${h_demo_booked} end ;;
     drill_fields: []
   }
 
-  measure: demos_closed_MTD  {
+  measure: lead_demos_closed_MTD  {
     group_label: "Leads"
     type: sum
     sql:
-    CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
-    THEN ${h_demo_closed} ELSE NULL END ;;
+      case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+            then ${h_demo_closed} end ;;
     drill_fields: []
   }
 
-  measure: demos_completed_MTD  {
+  measure: lead_demos_completed_MTD  {
     group_label: "Leads"
     type: sum
     sql:
-    CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
-    THEN ${h_demo_completed} ELSE NULL END ;;
+      case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+            then ${h_demo_completed} end ;;
     drill_fields: []
   }
 
-  measure: demos_converted_MTD  {
+  measure: lead_demos_converted_MTD  {
     group_label: "Leads"
     type: sum
     sql:
-    CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
-    THEN ${h_demo_converted} ELSE NULL END ;;
+      case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+            then ${h_demo_converted} end ;;
     drill_fields: []
   }
 
-  measure: demo_forms_submitted_MTD  {
+  measure: lead_demo_forms_submitted_MTD  {
     group_label: "Leads"
     type: sum
     sql:
-    CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
-    THEN ${h_demo_form_submitted} ELSE NULL END ;;
+      case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+            then ${h_demo_form_submitted} end ;;
     drill_fields: []
   }
 
@@ -690,28 +698,28 @@ view: salesforce_model {
     group_label: "Ratios"
     type: number
     value_format_name: percent_2
-    sql: ${demos_booked}/NULLIF(${demo_forms_submitted},0) ;;
+    sql: ${lead_demos_booked}/NULLIF(${lead_demo_forms_submitted},0) ;;
   }
 
   measure: ratio_demo_booked_to_demo_converted {
     group_label: "Ratios"
     type: number
     value_format_name: percent_2
-    sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
+    sql: ${lead_demos_converted}/NULLIF(${lead_demos_booked},0) ;;
   }
 
   measure: inbound_closed_won_rate {
     group_label: "Ratios"
     type: number
     value_format_name: percent_2
-    sql: ${closed_won}/NULLIF(${demos_converted},0) ;;
+    sql: ${opp_closed_won}/NULLIF(${lead_demos_converted},0) ;;
   }
 
   measure: ratio_demo_booked_to_closed {
     group_label: "Ratios"
     type: number
     value_format_name: percent_2
-    sql: ${closed_won}/NULLIF(${demos_booked},0) ;;
+    sql: ${opp_closed_won}/NULLIF(${lead_demos_booked},0) ;;
   }
 
 }
