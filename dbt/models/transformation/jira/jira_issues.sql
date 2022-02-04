@@ -86,8 +86,8 @@ bug_discovery as (
         {{ source('jira','issue_field_history') }} as ifh
         left join {{ source('jira','field_option') }} as fo
                 on fo.id = ifh.value
-    where 
-        lower(ifh.field_id) in ('customfield_10079') 
+    where
+        lower(ifh.field_id) in ('customfield_10079')
         and ifh.is_active ilike '%true%'
 ),
 
@@ -187,8 +187,8 @@ commits_pr as (
             else 0
         end as has_code_changes
     from {{ source('jira','issue_field_history') }} as ifh
-    where 
-        ifh.field_id ilike '%customfield_10000%' 
+    where
+        ifh.field_id ilike '%customfield_10000%'
         and ifh.value is not null
         and ifh.value not ilike '{}'
         and ifh.is_active = 'True'
@@ -199,9 +199,9 @@ team_handling as (
         jcl.issue_id,
         max(case when jcl.field_name = 'Team Handling' then jcl.field_option_name end) as team_handling
     from {{ ref('jira_changelogs') }} as jcl
-    where 
-        jcl.field_name = 'Team Handling' 
-        and jcl.field_option_name is not null 
+    where
+        jcl.field_name = 'Team Handling'
+        and jcl.field_option_name is not null
         and jcl.update_is_active = 'TRUE'
     group by 1
 ),
@@ -223,8 +223,8 @@ escalated as (
         jcl.status_update,
         count(*) as count
     from {{ ref('jira_changelogs') }} as jcl
-    where 
-        jcl.field_name = 'Status' 
+    where
+        jcl.field_name = 'Status'
         and jcl.status_update = 'Escalated' --and jcl.update_is_active = 'TRUE'
     group by 1,2
 ),
@@ -253,8 +253,8 @@ story_points as (
         {{ source('jira','issue') }} as ji
         left join {{ source('jira','issue_field_history') }} as ifh
             on ji.id = ifh.issue_id
-    where 
-        lower(ifh.field_id) in ('customfield_10026') 
+    where
+        lower(ifh.field_id) in ('customfield_10026')
         and ifh.is_active ilike '%true%'
 ),
 
@@ -266,8 +266,8 @@ reopened_status as (
     from issues as ji
         left join {{ ref('jira_changelogs') }} as jcl
             on jcl.issue_id = ji.issue_id
-    where 
-        jcl.field_name = 'Status' 
+    where
+        jcl.field_name = 'Status'
         and jcl.status_update ilike 'reopened'
     group by 1
 ),
@@ -282,8 +282,8 @@ category_of_the_issue as (
             on ji.id = ifh.issue_id
         left join {{ source('jira','field_option') }} as fo
             on fo.id = ifh.value
-    where 
-        lower(ifh.field_id) in ('customfield_10080') 
+    where
+        lower(ifh.field_id) in ('customfield_10080')
         and ifh.is_active ilike '%true%'
 ),
 
@@ -292,7 +292,7 @@ time_to_assign as (
         issue_id,
         min(time) as first_assigned_at
     from {{ source('jira','issue_field_history') }}
-    where 
+    where
         field_id = 'assignee'
         and value is not null
     group by 1
@@ -627,7 +627,7 @@ combine as (
         ort.name as oshd_request_type,
         ogt.name as oshd_gap_type,
         coalesce(oib.is_bug, false) as oshd_is_bug
-    from 
+    from
         issues as ilsp
         left join bug_discovery as bd
             on ilsp.issue_id = bd.issue_id
@@ -740,6 +740,7 @@ select
         when legal_request_type in ('Employment Agreements', 'Employment Agreements redlines') then 'Employment Agreements'
         when legal_request_type in ('Master Service Agreements (MSA)', 'MSA Redlines') then 'Master Service Agreements (MSA)'
         when legal_request_type in ('Contractor Agreements', 'Commercial Agreements', 'GDPR, Privacy and Compliance', 'Immigration and Mobility', 'Recruitment Agency Contracts', 'Other') then legal_request_type
+        else issue_type
     end as legal_request_type,
     assigned_region_legal,
     days_open,
