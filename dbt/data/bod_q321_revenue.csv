@@ -8,6 +8,9 @@ month,bod_category,revenue
 2021-07-01,payments,345412
 2021-08-01,payments,430203
 2021-09-01,payments,480328
+2021-10-01,payments,526414
+2021-11-01,payments,619063
+2021-12-01,payments,750907
 2021-01-01,fx,66027
 2021-02-01,fx,77817
 2021-03-01,fx,111527
@@ -17,6 +20,9 @@ month,bod_category,revenue
 2021-07-01,fx,357479
 2021-08-01,fx,554051
 2021-09-01,fx,706227
+2021-10-01,fx,840754
+2021-11-01,fx,1014552
+2021-12-01,fx,1281979
 2021-01-01,saas_contractor,184446
 2021-02-01,saas_contractor,216191
 2021-03-01,saas_contractor,288732
@@ -26,6 +32,9 @@ month,bod_category,revenue
 2021-07-01,saas_contractor,639533
 2021-08-01,saas_contractor,765391
 2021-09-01,saas_contractor,855095
+2021-10-01,saas_contractor,921641
+2021-11-01,saas_contractor,1114647
+2021-12-01,saas_contractor,1186842
 2021-01-01,saas_eor,43550
 2021-02-01,saas_eor,51008
 2021-03-01,saas_eor,88572
@@ -35,6 +44,9 @@ month,bod_category,revenue
 2021-07-01,saas_eor,331394
 2021-08-01,saas_eor,540455
 2021-09-01,saas_eor,671837
+2021-10-01,saas_eor,1018375
+2021-11-01,saas_eor,1199273
+2021-12-01,saas_eor,1445806
 2021-01-01,card,3857
 2021-02-01,card,5764
 2021-03-01,card,7422
@@ -44,6 +56,9 @@ month,bod_category,revenue
 2021-07-01,card,15377
 2021-08-01,card,19273
 2021-09-01,card,23722
+2021-10-01,card,9950
+2021-11-01,card,8669
+2021-12-01,card,7178
 2021-01-01,advance,8370
 2021-02-01,advance,9337
 2021-03-01,advance,12525
@@ -53,5 +68,15 @@ month,bod_category,revenue
 2021-07-01,advance,24496
 2021-08-01,advance,30439
 2021-09-01,advance,33199
+2021-10-01,advance,42109
+2021-11-01,advance,52258
+2021-12-01,advance,60631
 2021-08-01,zeitgold,71244
 2021-09-01,zeitgold,84048
+2021-10-01,zeitgold,95458
+2021-11-01,zeitgold,88423
+2021-12-01,zeitgold,86426
+2021-10-01,premium,519
+2021-11-01,premium,3612
+2021-12-01,premium,10220
+2021-12-01,roots,56225
