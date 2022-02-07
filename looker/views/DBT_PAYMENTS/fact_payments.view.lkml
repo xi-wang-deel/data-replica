@@ -143,4 +143,10 @@ view: fact_payments {
         end;;
     drill_fields: [client_ref, currency, amount]
   }
+
+  measure: failed_payments_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_failed_payments}* 1.0 /NULLIF(${count},0) ;;
+  }
 }

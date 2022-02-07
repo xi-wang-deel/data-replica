@@ -188,6 +188,15 @@ view: fact_withdrawal {
     drill_fields: [withdrawal_id, withdrawal_method]
   }
 
+  measure: count_failed {
+    type: sum
+    sql: case
+            when ${status} = 'failed' then 1
+            else 0
+          end;;
+    drill_fields: [withdrawal_id, withdrawal_method]
+  }
+
   measure: count_automated {
     type: sum
     sql: case
@@ -205,9 +214,28 @@ view: fact_withdrawal {
     drill_fields: [withdrawal_id, withdrawal_method,withdrawal_amount_usd]
   }
 
+  measure: sum_failed_withdrawal_amount_usd {
+    hidden:  yes
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${withdrawal_amount_usd};;
+    filters: {
+      field: status
+      value: "failed"
+    }
+  }
+
+
   measure: active_contractors {
     type: count_distinct
     sql:  ${withdrawer_profile_id} ;;
+  }
+
+  measure: bad_debt_rate {
+    type: number
+    value_format: "0.0%"
+    sql:  ${sum_failed_withdrawal_amount_usd}* 1.0 /NULLIF(${sum_withdrawal_amount_usd},0) ;;
   }
 
 }

@@ -227,6 +227,16 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.employee_contract_id} = ${dim_employee_additional_info.contract_id} ;;
     relationship: one_to_one
   }
+
+  join: fact_saas_fees {
+    view_label: "Saas Fees"
+    from: fact_saas_fees
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_components.team_id} = ${fact_saas_fees.team_id}
+      and ${fact_invoice_components.created_date} >= ${fact_saas_fees.trial_end_date};;
+  }
+
   join: refund_client_method {
     from:  dim_client_method
     type:  left_outer
@@ -239,6 +249,7 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.eor_contract_id} = ${eor_deposit_refunds.eor_contract_id};;
     relationship: one_to_many
   }
+
 }
 
 explore: dim_equities {

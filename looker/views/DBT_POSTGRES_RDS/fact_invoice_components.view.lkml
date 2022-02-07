@@ -370,6 +370,16 @@ view: fact_invoice_components {
     sql: ${TABLE}."INVOICE_UPDATED_AFTER_25TH" ;;
   }
 
+  dimension: fx_rate {
+    type: number
+    sql: ${TABLE}."FX_RATE" ;;
+  }
+
+  dimension: fixerio_rate {
+    type: number
+    sql: ${TABLE}."FIXERIO_RATE" ;;
+  }
+
   dimension: created_date_category {
     type: string
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;

@@ -155,6 +155,22 @@ view: revenues {
     sql: ${TABLE}."REVENUE_IN_USD" ;;
   }
 
+  dimension: revenue_local_currency {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."REVENUE_IN_LOCAL_CURRENCY" ;;
+  }
+
+  dimension: local_currency {
+    type: string
+    sql: ${TABLE}."CURRENCY" ;;
+  }
+
+  dimension: fx_rate {
+    type: number
+    sql: ${TABLE}."FX_RATE" ;;
+  }
+
   measure: revenue_in_usd {
     type: sum
     precision: 2
@@ -163,6 +179,16 @@ view: revenues {
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
       organization.company_name, organization.company_size,
       revenue_in_usd]
+  }
+
+  measure: revenue_in_local_currency {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${revenue_local_currency} ;;
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
+      organization.company_name, organization.company_size,
+      revenue_in_local_currency]
   }
 
   measure: revenue_mtd_in_usd {

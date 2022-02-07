@@ -734,14 +734,7 @@ view: tickets{
       minutes_seconds_to_first_assigment,
       minutes_seconds_between_first_assigment_and_first_response,
       minutes_seconds_to_first_response,
-      hours_minutes_seconds_to_solve,
-      tickets_history_fact.first_response,
-      tickets_history_fact.last_updated_status,
-      tickets_history_fact.last_updated_by_assignee,
-      tickets_history_fact.last_updated_by_requester,
-      tickets_history_fact.solved,
-      tickets_history_fact.updated,
-      tickets_history_fact.initially_assigned
+      hours_minutes_seconds_to_solve
     ]
   }
 
