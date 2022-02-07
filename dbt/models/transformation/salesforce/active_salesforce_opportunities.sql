@@ -10,6 +10,7 @@ select
     o.owner_id as owner_id,
     o.sdr_owner_user_c as sdr_owner,
     o.account_id as account_id,
+    o.contact_id,
     o.name as opportunity_name,
     o.stage_name as stage_name, -- TO DISCUSS // ETL CHANGE
     o.lead_source as lead_source,
