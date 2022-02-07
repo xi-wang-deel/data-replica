@@ -45,6 +45,7 @@ channels_before_submission as (
 )
 
 select
+    sf.lead_id,
     sf.lead_email,
     sf.lead_name,
     sf.industry,
