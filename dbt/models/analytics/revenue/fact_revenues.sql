@@ -20,7 +20,10 @@ with base as (
         a.owner_id as account_owner_id,
         r.revenue_stream_type,
         r.profile_created_date,
-        r.revenue_in_usd,
+        round(r.revenue_in_local_currency, 2) as revenue_in_local_currency,
+        r.currency,
+        round(r.fx_rate, 2) as fx_rate,
+        round(r.revenue_in_usd, 2) as revenue_in_usd,
         r.revenue_key
     from
         {{ ref('fact_revenues_base') }} r
@@ -30,7 +33,7 @@ with base as (
             on r.organization_id = a.organization_id
             and r.revenue_date = a.date
     where
-        (r.revenue_stream_id = 16 and ifnull(r.organization_id,0) in (3536, 18019, 24217) ) = false
+        (r.revenue_stream_id = 16 and ifnull(r.organization_id, 0) in (3536, 18019, 24217)) = false
 ),
 
 first_revenue_date_per_contract as (
@@ -131,6 +134,9 @@ select
         when false and pa.profile_id is not null then 'Existing company - returning revenue'
         when false and pa.profile_id is null then 'Existing company - upsell'
     end as company_description,
+    b.revenue_in_local_currency,
+    b.currency,
+    b.fx_rate,
     round(b.revenue_in_usd, 8) as revenue_in_usd,
     b.revenue_key
 from

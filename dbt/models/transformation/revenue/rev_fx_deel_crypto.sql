@@ -11,11 +11,11 @@ select
     tr.profile_id,
     tr.invoice_id,
     tr.team_id,
-    coalesce(w.paid_at, tr.created_at) as paid_at,
+    ifnull(w.paid_at, tr.created_at) as paid_at,
     tr.currency,
-    abs(tr.amount) as amount,
-    coalesce(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,
-    round(round(abs(tr.amount) / coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8), 1) * 0.02, 2) as amount_usd
+    abs(tr.amount)::float * 0.02 as rev_amount,
+    ifnull(w.rates['rates'][tr.currency], 1)::numeric(38, 8) as fx_rate,
+    round(rev_amount / fx_rate, 2) as amount_usd
 from 
     {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
     join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 

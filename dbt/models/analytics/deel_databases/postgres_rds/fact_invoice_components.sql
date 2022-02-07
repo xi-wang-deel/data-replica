@@ -18,6 +18,16 @@ with invoice_component_due_dates as (
             on pc.payment_cycle_id = ipc.payment_cycle_id
     where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
     group by 1
+),
+
+conversion as (
+    select
+        fxt.conversion_date::date as fx_date,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
 )
 
 select 
@@ -43,6 +53,11 @@ select
     i.type,
     i.status,
     i.amount,
+    case
+        when i.currency_rates is null
+        then null
+        else coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
+    end as fx_rate,
     case
         when i.currency_rates is null
         then null
@@ -88,6 +103,8 @@ select
     i.created_at,
     i.updated_at,
 
+    cs.rate as fixerio_rate, -- for Finance
+
     -- invoice can have multiple payment cycles
     -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
     icdd.first_due_date,
@@ -107,5 +124,8 @@ from
     {{ active_snapshot('invoices_snapshot') }} i
     left join invoice_component_due_dates icdd
         on icdd.invoice_id = i.invoice_id
+    left join conversion as cs
+        on i.issued_at::date = cs.fx_date
+        and i.currency = cs.to_currency
 where
     coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null

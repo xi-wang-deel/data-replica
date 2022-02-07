@@ -4,7 +4,16 @@
     tags = ["revenue"]
 ) }}
 
-with payoneer as (
+
+-- Only one record has a missing rate
+with missing_rate as (
+    select 
+        'EUR' as to_currency,
+        0.902795 as rate,
+        '2019-12-02'::date as conversion_date
+),
+
+payoneer as (
     select 
         tr.transaction_id,
         tr.invoice_id,
@@ -16,13 +25,17 @@ with payoneer as (
         tr.currency,
         w.payment_method,
         abs(tr.amount) as amount,
-        coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
+        iff(w.rates['rates'][tr.currency] is null and tr.currency = 'USD', 1, w.rates['rates'][tr.currency])::numeric(38, 8) as fxrate,
         w.rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
-        w.rates['risk']::numeric(38,8) as fx_risk
+        w.rates['risk']::numeric(38,8) as fx_risk,
+        ifnull(fxrate, r.rate) * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
             on w.transaction_id = tr.transaction_id
+        left join missing_rate r
+            on tr.currency = r.to_currency
+            and w.paid_at::date = r.conversion_date
     where 
         tr.created_at between '1970-01-01' and '2021-04-16T15:19:00Z'
         and tr.transaction_type = 'pay_out'
@@ -43,18 +56,16 @@ select
     revenue,
     currency,
     replace(payment_method, 'bank_transfer', 'payoneer_bank_transfer') as payment_method,
-    amount,
     fx_rate,
     fx_risks,
     fx_risk,
-    round(iff(revenue is not null, revenue,
+    iff(revenue is not null, revenue,
         case payment_method
-            when 'payoneer' then 
-                greatest(amount / fx_rate * ( 1 + coalesce(fx_risks, fx_risk, 0)) * 0.01, 12)
-            when 'bank_transfer' then
-                amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) * 0.022 + 3
-            when 'pay_pal' then
-                amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) * 0.025
+            when 'payoneer' then
+                iff(amount / fx_rate * 0.01 > 12, amount * 0.01, 12 * fx_rate)
+            when 'bank_transfer' then amount * 0.022 + 3
+            when 'pay_pal' then amount * 0.025
         end
-    ), 2) as amount_usd
+    ) as rev_amount,
+    rev_amount / fx_rate as amount_usd
 from payoneer

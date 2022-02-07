@@ -13,11 +13,15 @@ with base as (
         t.created_at,
         t.card_user_id as profile_id, 
         t.transaction_currency as currency,
-        abs(t.account_amount)::float as amount,
+        -- abs(t.account_amount)::float as amount,
+        case 
+            when t.type in ('deposit', 'withdrawal') then (abs(t.transaction_amount)::float / 0.994) * 0.006
+            when t.type = 'pos_tx' then abs(t.transaction_amount)::float * 0.01
+        end as amount,
 
         case 
-            when t.type in ('deposit', 'withdrawal') then round((abs(t.account_amount)::float / 0.994) * 0.006, 2)
-            when t.type = 'pos_tx' then round(abs(t.account_amount)::float * 0.01, 2)
+            when t.type in ('deposit', 'withdrawal') then (abs(t.account_amount)::float / 0.994) * 0.006
+            when t.type = 'pos_tx' then abs(t.account_amount)::float * 0.01
         end as amount_usd,
         case
             when t.type in ('deposit', 'withdrawal') then 'deel_card'
@@ -43,7 +47,7 @@ select
     b.profile_id,
     m.team_id,
     b.currency,
-    b.amount,
+    b.amount / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount,
     b.amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
     b.revenue_type
 from 

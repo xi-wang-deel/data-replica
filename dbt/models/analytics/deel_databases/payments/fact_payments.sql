@@ -55,6 +55,7 @@ select
             p.result['baiType']['description']::varchar,
             p.result['status_reason']::varchar,
             p.result['items'][0]['errors']['message']::varchar) as error_message,
+    p.data['address']['country'] as country,
     p.created_at,
     p.updated_at,
     p.deleted_at -- If using active_snapshot(), these are always null

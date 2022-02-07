@@ -46,8 +46,10 @@ with revenue_union as (
         created_at::date as revenue_date,
         created_at::date as sales_revenue_date,
         'advance_fee' as type,
-        currency,
-        amount_usd as revenue_in_usd
+        currency, -- This should always be USD
+        amount_usd as revenue_in_usd,
+        amount_usd as amount_in_local_currency,
+        1 as fx_rate
     from {{ ref('rev_advance_fee') }}
     where 
         revenue_date <= '{{ max_date }}' 
@@ -69,8 +71,10 @@ with revenue_union as (
         created_at::date as revenue_date,
         created_at::date as sales_revenue_date,
         type,
-        currency,
-        amount_usd
+        currency, -- This should always be USD
+        amount_usd,
+        amount_usd as amount_in_local_currency,
+        1 as fx_rate
     from {{ ref('rev_deel_cards_fee') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -89,8 +93,10 @@ with revenue_union as (
         created_at::date as revenue_date,
         created_at::date as sales_revenue_date,
         'card_interchange' as type,
-        currency, 
-        amount_usd
+        currency,
+        amount_usd,
+        amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_deel_cards_interchange') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -110,7 +116,9 @@ with revenue_union as (
         created_at::date as sales_revenue_date,
         'dlocal' as type,
         currency,
-        amount_usd
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_dlocal') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -133,7 +141,9 @@ with revenue_union as (
         created_at::date as sales_revenue_date,
         revenue_stream_type as type,
         currency, 
-        amount_usd
+        amount_usd,
+        amount_usd as amount_in_local_currency,
+        1 as fx_rate
     from {{ ref('rev_contractual_rev') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -153,7 +163,9 @@ with revenue_union as (
         created_at::date as sales_revenue_date,
         'early_pay_out' as type,
         currency,
-        amount_usd
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_early_pay_out') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -172,8 +184,10 @@ with revenue_union as (
         invoice_issued_at::date as revenue_date,
         invoice_issued_at::date as sales_revenue_date,
         'eor' as type,
-        currency, 
-        amount_usd                  -- TODO: #710 There are many records with no rate so the amount_usd comes in as null
+        contract_currency, 
+        amount_usd,
+        amount as amount_in_local_currency,
+        fx_rate as fx_rate
     from {{ ref('rev_eor_revenues') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -193,7 +207,9 @@ with revenue_union as (
         invoice_issued_at::date as sales_revenue_date,
         'pension' as type,
         invoice_currency as currency,
-        pension_fee_usd
+        pension_fee_usd,
+        pension_fee_usd / fx_rate as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_eor_revenue_grid') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -213,7 +229,9 @@ with revenue_union as (
         invoice_issued_at::date as sales_revenue_date,
         'health_fee' as type,
         invoice_currency as currency,
-        health_fee_usd
+        health_fee_usd,
+        health_fee_usd / fx_rate as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_eor_revenue_grid') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -233,7 +251,9 @@ with revenue_union as (
         created_at::date as sales_revenue_date,
         'fx_advance_fee' as type,
         currency, 
-        amount_usd
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_fx_advance_fee') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -243,7 +263,7 @@ with revenue_union as (
 
     union all
     select 
-        transaction_id, 
+        transaction_id,
         null as invoice_id,
         null as contract_id,
         case revenue_type 
@@ -256,7 +276,9 @@ with revenue_union as (
         created_at::date as sales_revenue_date,
         revenue_type as type,
         currency, 
-        amount_usd
+        amount_usd,
+        amount_usd as amount_in_local_currency,
+        amount / ifnull(nullif(amount_usd, 0), 1) as fx_rate
     from {{ ref('rev_fx_deel_card') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -276,7 +298,9 @@ with revenue_union as (
         paid_at::date as sales_revenue_date,
         'fx_deel_crypto' as type,
         currency, 
-        amount_usd
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_fx_deel_crypto') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -296,7 +320,9 @@ with revenue_union as (
         paid_at::date as sales_revenue_date,
         'fx_pay_in_spread' as type,
         currency,
-        amount_usd
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_fx_pay_in_spread') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -322,7 +348,9 @@ with revenue_union as (
         paid_at::date as sales_revenue_date,
         payment_type as type,
         currency,
-        amount_usd
+        amount_usd,
+        amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_fx_pay_out') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -345,7 +373,9 @@ with revenue_union as (
         paid_at::date as sales_revenue_date,
         provider_type as type,
         currency, 
-        amount_usd
+        amount_usd,
+        amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_pay_in_provider') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -365,7 +395,9 @@ with revenue_union as (
         paid_at::date as sales_revenue_date,
         'payment_fees' as type,
         currency,
-        amount_usd
+        amount_usd,
+        amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_payment_fees') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -389,7 +421,9 @@ with revenue_union as (
         paid_at::date as sales_revenue_date,
         payment_method as type,
         currency,
-        amount_usd
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_third_party_transactions') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -409,7 +443,9 @@ with revenue_union as (
         sales_revenue_date::date as sales_revenue_date,
         saas_type,
         currency,
-        amount_usd
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_saas_fees_and_premium') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -429,7 +465,9 @@ with revenue_union as (
         paid_at::date as sales_revenue_date,
         'service_fees' as type,
         currency,
-        amount_usd
+        amount_usd,
+        deel_fee as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_service_fees') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -449,7 +487,9 @@ with revenue_union as (
         paid_at::date as sales_revenue_date,
         'transferwise_fee' as type,
         currency,
-        amount_usd
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
     from {{ ref('rev_transferwise_fee') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -468,8 +508,10 @@ with revenue_union as (
         paid_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
         'transferwise' as type,
-        currency,
-        amount_usd
+        'USD' as currency, -- The currency conversions are hard coded 
+        amount_usd,
+        amount_usd as amount_in_local_currency,
+        1 as fx_rate
     from {{ ref('rev_transferwise_revenue') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -501,6 +543,9 @@ select
     ru.type as revenue_stream_type,
     p.created_at as profile_created_date,
     ru.revenue_in_usd / ifnull(t.team_count, 1) as revenue_in_usd,
+    ru.amount_in_local_currency / ifnull(t.team_count, 1) as revenue_in_local_currency,
+    ru.currency,
+    ru.fx_rate,
     {{ dbt_utils.surrogate_key(['ru.ref_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_stream_id', 'ifnull(ru.team_id, t.team_id)', 'ru.type']) }} as revenue_key
 from
     revenue_union ru
@@ -512,4 +557,4 @@ from
         on te.team_id = ifnull(ru.team_id, t.team_id)
     left join {{ date_snapshot('profile_snapshot', 'profile_id') }} p
         on p.profile_id = ru.profile_id
-where ifnull(ru.profile_id,0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815
+where ifnull(ru.profile_id, 0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815

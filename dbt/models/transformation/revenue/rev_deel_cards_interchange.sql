@@ -76,6 +76,7 @@ base as (
         t.original_transaction_amount,
         t.original_transaction_currency,
         t.transaction_amount,
+        fx.rate as fx_rate,
         iff(t.refunded_card_transaction_ids is not null and t.transaction_currency != 'USD' and t.transaction_amount > 0,
             t.transaction_amount / fx.rate, t.transaction_amount) as transaction_amount_usd,
         t.transaction_currency,
@@ -108,7 +109,8 @@ select
     b.created_at,
     b.transaction_amount_usd as total_transaction_amount_usd,
     b.original_transaction_amount as total_transaction_amount, 
-    b.original_transaction_currency as currency,
+    b.transaction_currency as currency,
+    b.fx_rate,
     
     b.refunded_amount_usd,
     b.refunded_amount,
@@ -116,7 +118,10 @@ select
 
     b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050) as total_interchange_usd,
     (b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
-         / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd, 
+         / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
+
+    (b.transaction_amount * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
+         / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount,  -- local currency amount
 
     b.original_transaction_amount / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as original_transaction_amount_by_teams,
     b.transaction_amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as transaction_amount_usd_by_teams

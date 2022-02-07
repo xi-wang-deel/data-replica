@@ -46,12 +46,9 @@ select
     fx_risk,
     version,
     case version 
-        when 'v1' then amount
+        when 'v1' then amount * coalesce(fx_risks, fx_risk, 0)
         when 'v2' then exchange_fee
-    end as amount,
-    case version 
-        when 'v1' then round(amount / fx_rate * (coalesce(fx_risks, fx_risk, 0)), 2) 
-        when 'v2' then round(exchange_fee / fx_rate, 2)
-    end as amount_usd
+    end as rev_amount,
+    rev_amount / fx_rate as amount_usd
 from spread
 where version is not null

@@ -5,7 +5,7 @@
 ) }}
 
 
-with payout as(
+with payout as (
     select 
         tr.transaction_id,
         tr.invoice_id,
@@ -15,12 +15,12 @@ with payout as(
         abs(tr.amount) as amount, 
         tr.currency, 
         tr.profile_id,
-        coalesce(w.rates['rates'][tr.currency],1)::numeric(38,8) as fx_wrate,
-        p.fees['fxSpread']::numeric(38,8) as fx_spread,
-        p.fees['exchangeFixed']::numeric(38,8) exchange_fixed,
-        p.fees['exchangeVariable']::numeric(38,8) exchange_variable,
-        p.fees['providerFixed']::numeric(38,8) provider_fixed,
-        p.fees['providerVariable']::numeric(38,8) provider_variable
+        coalesce(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,
+        p.fees['fxSpread']::numeric(38, 8) as fx_spread,
+        p.fees['exchangeFixed']::numeric(38, 8) as exchange_fixed,
+        p.fees['exchangeVariable']::numeric(38, 8) as exchange_variable,
+        p.fees['providerFixed']::numeric(38, 8) as provider_fixed,
+        p.fees['providerVariable']::numeric(38, 8) as provider_variable
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
@@ -51,10 +51,11 @@ with payout as(
         '{{ type }}' as payment_type,
         created_at, 
         paid_at, 
-        amount, 
         currency, 
         profile_id,
-        round({{ type }} / fx_wrate, 2) as amount_usd
+        {{ type }} as amount,
+        fx_rate,
+        {{ type }} / fx_rate as amount_usd
     from payout
     where
         {{ type }} is not null

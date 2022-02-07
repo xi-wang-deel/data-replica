@@ -67,6 +67,7 @@ sources:
       - name: creditcard
       - name: method
       - name: payment
+      - name: transaction
       - name: withdrawalnotification
 
   - name: deel_cards

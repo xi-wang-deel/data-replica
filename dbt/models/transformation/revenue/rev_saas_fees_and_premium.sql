@@ -20,11 +20,12 @@ with fees as (
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
         inv.issued_at,
         inv.currency,
-        abs(inv.amount) as amount,
+        abs(inv.amount) as rev_amount,
         iff(inv.contract_id = -221, 'deel_premium', 'saas_fee') as saas_type,
-        ifnull(inv.currency_rates['rates'][inv.currency], 1)::numeric(38,8) as fx_rate,
+        ifnull(inv.currency_rates['rates'][inv.currency], 1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate,
         te.is_deel_shield
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
@@ -56,9 +57,10 @@ with fees as (
                 1,
                 count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),2) as amount_per_contract,
         'saas_fee' as saas_type,
-        coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
+        coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate,
         te.is_deel_shield
     from
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
@@ -95,11 +97,12 @@ with fees as (
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
         inv.issued_at,
         tr.currency,
-        abs(tr.amount) as amount,
+        abs(tr.amount) as rev_amount,
         iff(inv.contract_id = -221, 'deel_premium', 'saas_fee') as saas_type,
-        coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
+        coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate,
         te.is_deel_shield
     from
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
@@ -134,13 +137,14 @@ select
     fees.paid_at,
     coalesce(fc.issued_at, fees.issued_at) as sales_revenue_date, -- coalesce(fc.first_due_date, fc.last_due_date, fees.issued_at) this dates were giving wrong results
     fees.currency,
-    fees.amount,
     fees.saas_type,
     fees.fx_rate,
     fees.fx_risks,
     fees.fx_risk,
     fees.is_deel_shield,
-    round(fees.amount / fees.fx_rate * (1 + coalesce(fees.fx_risks, fees.fx_risk, 0)),2) as amount_usd
-from fees
+    fees.rev_amount,
+    fees.rev_amount / fees.fx_rate as amount_usd
+from 
+    fees
     left join {{ ref('fact_invoices') }} fc
         on fc.invoice_id = fees.root_invoice_id

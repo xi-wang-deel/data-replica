@@ -14,8 +14,8 @@ select
     inv.paid_at, 
     inv.payment_currency as currency,
     abs(inv.fee) as amount,
-    ifNull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as fx_rate,
-    round(abs(inv.fee) / ifNull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8), 2) as amount_usd
+    ifnull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as fx_rate,
+    abs(inv.fee) / fx_rate as amount_usd
 from 
     {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
     join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 

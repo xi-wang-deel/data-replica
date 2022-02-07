@@ -54,20 +54,20 @@ select
     payload,
     version_name as version,
     amount,
-    round(case
-            when version_name like 'transferwise20201001' and revenue is not null then 0
-            when version_name like 'transferwise2020%' then
-                case
-                    when currency = 'USD' and (payload['currency'] = 'GBP' or payload['currency'] = 'EUR')
-                        then ifnull(amount * 0.0065, 0) + 1.5 + floor(ifnull(amount, 0) / 500) * 1.5
-                    else floor(ifnull(amount, 0) / 500) * 1.5 + 1.5
-                end
-            when version_name = 'transferwise' then
-                case 
-                    when currency = 'USD' and (payload['currency'] = 'GBP' or payload['currency'] = 'EUR')
-                        then ifnull(amount * 0.0065, 0) + floor(ifnull(amount, 0) / 500) * 1 + 1
-                    else floor(ifnull(amount, 0) / 500) * 1 + 1
-                end
-        end,
-    2) as amount_usd
+    payload['currency'] as withdrawal_currency,
+    case
+        when version_name like 'transferwise20201001' and revenue is not null then 0
+        when version_name like 'transferwise2020%' then
+            case
+                when currency = 'USD' and (payload['currency'] = 'GBP' or payload['currency'] = 'EUR')
+                    then ifnull(amount * 0.0065, 0) + 1.5 + floor(ifnull(amount, 0) / 500) * 1.5
+                else floor(ifnull(amount, 0) / 500) * 1.5 + 1.5
+            end
+        when version_name = 'transferwise' then
+            case 
+                when currency = 'USD' and (payload['currency'] = 'GBP' or payload['currency'] = 'EUR')
+                    then ifnull(amount * 0.0065, 0) + floor(ifnull(amount, 0) / 500) * 1 + 1
+                else floor(ifnull(amount, 0) / 500) * 1 + 1
+            end
+    end as amount_usd
 from wise

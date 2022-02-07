@@ -13,9 +13,9 @@ select
     tr.team_id,
     tr.created_at,
     tr.currency,
-    abs(tr.amount)::float as amount,
-    coalesce(r.currency_rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
-    round((abs(tr.amount)::float / coalesce(r.currency_rates['rates'][tr.currency],1)::numeric(38,8)) * 0.006,2) as amount_usd
+    abs(tr.amount)::float * 0.006 as rev_amount,
+    ifnull(r.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as fx_rate,
+    rev_amount / fx_rate as amount_usd
 from 
     {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
     join {{ date_snapshot('repayments_snapshot', 'repayment_id') }} r 

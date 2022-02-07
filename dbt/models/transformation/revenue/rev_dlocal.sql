@@ -5,7 +5,7 @@
 ) }}
 
 -- TODO: #653 Do we want to use the forex table?
-with conversions as (
+with conversions as ( -- noqa: disable=L039
     select t.* from (values
         ('USD', 'ARS',      0.0175, 3,  '2019-01-01', '2020-10-14', 'dlocal1'),
         ('USD', 'BRL',      0.021,  3,  '2019-01-01', '2020-10-14', 'dlocal1'),
@@ -43,6 +43,7 @@ with conversions as (
         ('MXN', 'MXN',      0.007,  3,  '2021-02-01', '2021-04-16', 'dlocal20210201')
     ) as t(source_currency, target_currency, fee, flat_fee, start_date, stop_date, version)
 ),
+-- noqa: enable=all
 
 versions as (
     select distinct
@@ -51,6 +52,7 @@ versions as (
         version
     from conversions
 ),
+
 
 base as (
     select 
@@ -65,9 +67,10 @@ base as (
         c.fee::numeric(38,8) as fee, 
         c.flat_fee::numeric(38,8) as flat_fee,
         abs(tr.amount) as amount,
-        ifnull(w.rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,
+        iff(w.rates['rates'][tr.currency] is null and tr.currency in ('USD', 'USDC'), 1, w.rates['rates'][tr.currency])::numeric(38,8) as rate,
         w.rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         w.rates['risk']::numeric(38,8) as fx_risk,
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate,
         v.version
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
@@ -99,8 +102,7 @@ select
     fx_rate, 
     fx_risks,
     fx_risk,
-    round(iff(revenue is not null, revenue,
-            amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) * ifnull(fee,0.021) + ifnull(flat_fee,3)
-    ), 2) as amount_usd,
+    iff(revenue is not null, revenue, amount * ifnull(fee, 0.021) + ifnull(flat_fee, 3)) as rev_amount, -- Note: Should the 3 in "ifnull(flat_fee, 3)" be a smaller number?
+    rev_amount / fx_rate as amount_usd,
     version
 from base

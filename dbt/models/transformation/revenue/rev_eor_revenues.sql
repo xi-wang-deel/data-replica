@@ -35,15 +35,15 @@ eor_invoices as (
     eor_c.eor_management_commission,
     eor_c.original_eor_management_commission,
     inv.currency_rates,
-    coalesce(inv.currency_rates['rates'][inv.currency], 1)::numeric(38,8) as fx_rate,
+    iff(inv.currency_rates['rates'][inv.currency] is null and inv.currency like 'USD%', 1, inv.currency_rates['rates'][inv.currency]::numeric(38,8)) as rate,
     inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
     inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-    fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
+    rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
     sum(iff(hr.type = 'management_fee', hr.total, 0)) as management_fee,
     sum(ifnull(hr.deel_commission, 0)) as adjustments
   from 
     {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
-    join {{ active_snapshot('contract_snapshot') }} c
+    join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
         on inv.contract_id = c.contract_id 
         and c.contract_type = 'eor'
     join {{ ref('base_eor_contracts') }} eor_c
@@ -74,23 +74,16 @@ eor_conversion as (
         e.eor_type,
         e.eor_email,
         e.eor_name,
-        e.fx_rate_from_invoice,
-        fxt.created_at_fx,
-        fxt.to_currency,
-        fxt.rate,
         e.management_fee,
-        round(iff(e.currency_rates is null,
-            e.management_fee / fxt.rate,
-            e.management_fee / e.fx_rate_from_invoice),2) as management_fee_usd,
         coalesce(e.adjustments, 0) as adjustments,
-        coalesce(round(iff(e.currency_rates is null,
-            e.adjustments / fxt.rate,
-            e.adjustments / e.fx_rate_from_invoice),2), 0) as adjustments_usd,
+        ifnull(e.fx_rate_from_invoice, fxt.rate) as fx_rate,
+        e.management_fee / fx_rate as management_fee_usd,
+        e.adjustments / fx_rate as adjustments_usd,
         e.original_eor_management_commission,
         case
-            when eor_type = 'free' then 0
+            when e.eor_type = 'free' then 0
             -- GO GLOBAL commission logic
-            when split_part(eor_email, '@', 2) = 'goglobalgeo.com' then
+            when split_part(e.eor_email, '@', 2) = 'goglobalgeo.com' then
                 case
                     when e.contract_currency = 'USD' and e.management_fee < 750 then 0.05
                     when e.contract_currency = 'USD' and e.management_fee >= 750 and invoice_issued_at < '2021-02-01' then 0.10
@@ -121,12 +114,12 @@ select
     invoice_issued_at,
     profile_id,
     team_id,
-    contract_currency as currency, 
+    contract_currency, 
     eor_country,
     eor_type,
     eor_email,
     eor_name,
-    coalesce(fx_rate_from_invoice, rate) as fx_rate,
+    fx_rate,
     management_fee,
     management_fee_usd,
     eor_management_commission,

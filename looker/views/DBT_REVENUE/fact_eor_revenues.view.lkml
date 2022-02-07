@@ -25,7 +25,7 @@ view: fact_eor_revenues {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."CREATED_AT" ;;
+    sql: ${TABLE}."INVOICE_ISSUED_AT" ;;
   }
 
   dimension: eor_type {

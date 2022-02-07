@@ -60,14 +60,20 @@ select
     cf.transaction_currency,
     f.amount,
     f.fx_rate,
-    round(case
-            when f.transfer_type like 'transferwise20201001%' and f.revenue is not null then f.revenue
-            when f.currency = 'USD' and f.payload['currency'] = 'USD' and f.payload['type'] = 'swift_code' then (4.6 / f.fx_rate)
-            when f.payment_method = 'bank_transfer' and cf.transaction_currency is not null 
-                then (cf.flat_fee::numeric(38,8) + ifnull(abs(f.amount) * cf.fee::numeric(38,8), 0)) / f.fx_rate
-            else 0
-          end,
-    2) as amount_usd,
+    case
+        when f.transfer_type like 'transferwise20201001%' and f.revenue is not null then f.revenue
+        when f.currency = 'USD' and f.payload['currency'] = 'USD' and f.payload['type'] = 'swift_code' then 4.6
+        when f.payment_method = 'bank_transfer' and cf.transaction_currency is not null 
+            then (cf.flat_fee::numeric(38,8) + ifnull(abs(f.amount) * cf.fee::numeric(38,8), 0))
+        else 0
+    end as rev_amount,
+    case
+        when f.transfer_type like 'transferwise20201001%' and f.revenue is not null then f.revenue
+        when f.currency = 'USD' and f.payload['currency'] = 'USD' and f.payload['type'] = 'swift_code' then (4.6 / f.fx_rate)
+        when f.payment_method = 'bank_transfer' and cf.transaction_currency is not null 
+            then (cf.flat_fee::numeric(38,8) + ifnull(abs(f.amount) * cf.fee::numeric(38,8), 0)) / f.fx_rate
+        else 0
+    end as amount_usd,
     iff(f.payment_method = 'bank_transfer', f.bank_transfer_type, f.transfer_type) as version
 from 
     fees f

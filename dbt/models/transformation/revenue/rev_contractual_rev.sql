@@ -13,7 +13,7 @@ select
     tr.team_id, 
     inv.invoice_id, 
     inv.paid_at, 
-    inv.payment_currency as currency,
+    inv.currency,
     abs(inv.amount)::integer as amount_usd,
     case inv.contract_id 
         when -215 then 'dpa_agreement'

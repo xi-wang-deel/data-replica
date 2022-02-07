@@ -14,8 +14,8 @@ select
     inv.paid_at,
     tr.currency,
     inv.deel_fee,
-    coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
-    round(inv.deel_fee / ifNull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8), 2) as amount_usd,
+    coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,
+    inv.deel_fee / fx_rate as amount_usd,
     'v1' as version,
     te.is_deel_shield
 from 

@@ -14,10 +14,11 @@ with base as (
         inv.invoice_id, 
         inv.paid_at, 
         tr.currency,
-        abs(tr.amount)::numeric(38,8) as amount,
-        coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as fx_rate,
+        abs(tr.amount)::numeric(38,8) as rev_amount,
+        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38,8) as fx_risk
+        inv.currency_rates['risk']::numeric(38,8) as fx_risk,
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
@@ -35,11 +36,11 @@ select
     invoice_id, 
     paid_at, 
     currency,
-    amount,
     fx_rate,
     fx_risks,
     fx_risk,
-    round(amount / fx_rate * (1 + coalesce(fx_risks, fx_risk, 0)),2) as amount_usd
+    rev_amount,
+    rev_amount / fx_rate as amount_usd
 from base
 
 

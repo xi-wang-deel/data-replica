@@ -2,7 +2,7 @@
 templater = dbt
 dialect = snowflake
 verbose = 1
-exclude_rules = L001,L003,L007,L008,L009,L011,L016,L028,L029,L031,L034,L050,L051,L054,L060
+exclude_rules = L001,L003,L007,L008,L009,L011,L016,L026,L028,L029,L031,L034,L050,L051,L054,L060
 
 [sqlfluff:templater:dbt]
 project_dir = .

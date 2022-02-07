@@ -6,7 +6,7 @@
 
 -- 10
 with invoice_data as (
-    select distinct
+    select
         inv.invoice_id,
         inv.contract_id,
         inv.status,
@@ -18,10 +18,10 @@ with invoice_data as (
         inv.team_id,
         inv.currency as invoice_currency,
         inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
-        inv.currency_rates['rates'][inv.currency]::numeric(38,8) as fx_rate,
-        sum(iff(hr.type = 'health_benefit', hr.total / inv.currency_rates['rates'][inv.currency]::numeric(38,8), 0)) as health_benefit_usd,
-        sum(iff(hr.type = 'pension', hr.total / inv.currency_rates['rates'][inv.currency]::numeric(38,8), 0)) as pension_fee_usd,
-        sum(iff(hr.type not in ('health_benefit','pension'), hr.total / inv.currency_rates['rates'][inv.currency]::numeric(38,8), 0)) as health_fee_usd
+        iff(inv.currency_rates['rates'][inv.currency] is null and inv.currency in ('USD', 'USDC'), 1, inv.currency_rates['rates'][inv.currency])::numeric(38,8) as fx_rate,
+        sum(iff(hr.type = 'health_benefit', hr.total / fx_rate, 0)) as health_benefit_usd,
+        sum(iff(hr.type = 'pension', hr.total / fx_rate, 0)) as pension_fee_usd,
+        sum(iff(hr.type not in ('health_benefit', 'pension'), hr.total / fx_rate, 0)) as health_fee_usd
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
         join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr

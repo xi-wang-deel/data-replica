@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_treasury',
     unique_key = 'financial_transaction_id',
-    strategy='check',
-    check_cols=['_fivetran_synced', 'usd_amount'],
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -24,10 +24,8 @@ select
     usdamount as usd_amount,
 
     createdat as created_at,
-    cast(null as timestamptz) as deleted_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    _fivetran_synced
 from 
     {{ source('deel_treasury', 'financialtransactions') }}
 

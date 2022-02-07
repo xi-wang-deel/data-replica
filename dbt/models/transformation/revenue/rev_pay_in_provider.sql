@@ -4,8 +4,8 @@
     tags = ["revenue"]
 ) }}
 
-
-with providers as(
+-- noqa: disable=L014
+with providers as (
     select 
         tr.transaction_id, 
         inv.invoice_id,
@@ -43,13 +43,13 @@ with providers as(
         profile_id, 
         team_id,
         paid_at,
-        currency,
-        amount,
-        fx_rate,
-        providerFixed,
-        providerVariable,
+        providerFixed as provider_fixed,
+        providerVariable as provider_variable,
         replace('{{ type }}', 'provider', '') as provider_type,
-        round({{ type }} / fx_rate ,2) as amount_usd
+        {{ type }} as amount,
+        currency,
+        fx_rate,
+        {{ type }} / fx_rate as amount_usd
     from providers
     where
         {{ type }} is not null
