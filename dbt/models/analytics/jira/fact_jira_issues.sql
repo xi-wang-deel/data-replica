@@ -100,6 +100,7 @@ select
     ji.days_open,
     ji.contractor_email,
     ji.sla_starting_timer,
+    ji.sla_starting_timer_category,
     ji.first_response_time,
     ji.team_owning_the_request,
     ji.number_of_assignees,

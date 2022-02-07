@@ -462,7 +462,11 @@ contractor_email2 as (
 sla_starting_timer as (
     select
         ji.issue_id,
-        coalesce(rs.last_reopening, ji.created_at) as sla_starting_timer
+        coalesce(rs.last_reopening, ji.created_at) as sla_starting_timer,
+        case
+            when datediff('day',coalesce(rs.last_reopening, ji.created_at),current_date()) > 30 then ' 30 days +'
+            else to_char(coalesce(rs.last_reopening, ji.created_at),'yyyy-mm-dd')
+        end as sla_starting_timer_category
     from
         issues as ji
         left join reopened_status as rs
@@ -618,6 +622,7 @@ combine as (
                 then 'Customer Success Service Desk'
         end as ops_service_help_desk_subgroup,
         sst.sla_starting_timer,
+        sst.sla_starting_timer_category,
         frt.first_response_time,
         tow.team_owning_the_request,
         coalesce(a.number_of_assignees,0) as number_of_assignees,
@@ -747,6 +752,7 @@ select
     contractor_email,
     ops_service_help_desk_subgroup,
     sla_starting_timer,
+    sla_starting_timer_category,
     first_response_time,
     team_owning_the_request,
     number_of_assignees,

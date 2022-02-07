@@ -332,6 +332,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+  dimension: sla_start_timer_category {
+    type: string
+    sql: ${TABLE}."SLA_STARTING_TIMER_CATEGORY" ;;
+  }
+
     dimension: contractor_email {
     type: string
     sql: ${TABLE}."CONTRACTOR_EMAIL" ;;
