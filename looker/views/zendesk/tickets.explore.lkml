@@ -1,5 +1,6 @@
 include: "../../views/zendesk/*.view.lkml"
 include: "../../views/DBT_POSTGRES_RDS/*.view.lkml"
+include: "../../views/DBT_JIRA/*.view.lkml"
 include: "users.view.lkml"
 
 explore: tickets {
@@ -172,20 +173,51 @@ join: tickets_chats {
   relationship: one_to_many
 }
 
-  join: zd_jira_links {
-    view_label: "Linked Jira Tickets"
-    type: left_outer
-    sql_on: ${zd_jira_links.ticket_id} = ${tickets.id} ;;
-    relationship: one_to_many
-  }
-
   join: tickets_escalations_to_emp_exp {
     from: tickets_escalations
     view_label: "Escalations to EX team"
     type: left_outer
     sql_on: ${tickets_escalations_to_emp_exp.ticket_id} = ${tickets.id} and
-            ${tickets_escalations_to_emp_exp.escalation_type} = 'escalate_to_emp_exp' ;;
+      ${tickets_escalations_to_emp_exp.escalation_type} = 'escalate_to_emp_exp' ;;
     relationship: one_to_one
   }
 
+  join: zd_jira_links {
+    #view_label: "ΙLinked Jira Tickets"
+    type: left_outer
+    sql_on: ${zd_jira_links.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_jira_issues {
+    view_label: "Ι Jira Issues"
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${zd_jira_links.jira_issue_id} ;;
+    relationship: many_to_one
+  }
+
+  join: dim_jira_boards {
+    from: dim_jira_boards
+    view_label: "Ι Jira Boards"
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${dim_jira_boards.issue_id} ;;
+    relationship: one_to_many
+  }
+
+  join: jira_slas {
+    from: fact_jira_slas
+    view_label: "Ι Jira SLAs"
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_jira_sprints_history {
+    from: fact_jira_sprints_history
+    view_label: "Ι Jira Sprints History"
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${fact_jira_sprints_history.issue_id} ;;
+    relationship: one_to_many
+
+}
 }

@@ -2,7 +2,8 @@ connection: "snowflake_analytics"
 
 include: "../views/DBT_JIRA/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/DBT/*.view.lkml"
-
+include: "../views/zendesk/*.view.lkml"
+include: "../views/zendesk/tickets.explore.lkml"
                                               # include all views in the views/ folder in this project
 
 
@@ -30,6 +31,218 @@ explore: fact_jira_issues {
     type: left_outer
     sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
     relationship: one_to_many
+    }
+
+  join: zd_jira_links {
+    view_label: "Ι Linked ZD Tickets"
+    type: left_outer
+    sql_on: ${zd_jira_links.jira_issue_id} = ${fact_jira_issues.id} ;;
+    relationship: one_to_many
+  }
+
+  join: tickets {
+    view_label: "Ι Linked ZD Tickets"
+    type: left_outer
+    sql_on: ${zd_jira_links.ticket_id} = ${tickets.id} ;;
+    relationship: many_to_one
+  }
+    join: tickets_comment {
+      view_label: "Ι ZD Tickets Comments"
+      type: left_outer
+      sql_on: ${tickets.id} = ${tickets_comment.ticket_id} ;;
+      relationship: one_to_many
+    }
+
+    join: tickets_field_history {
+      view_label: "Ι ZD Tickets Field History"
+      type: left_outer
+      sql_on: ${tickets.id} = ${tickets_field_history.ticket_id} ;;
+      relationship: one_to_many
+    }
+
+    join: tickets_tag {
+      view_label: "Ι ZD Tickets Tag"
+      type: left_outer
+      sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
+      relationship: many_to_many
+    }
+
+    join: tickets_tag_history {
+      view_label: "Ι ZD Tickets Tag History"
+      type: left_outer
+      sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
+      relationship: many_to_many
+    }
+
+    join: tickets_close_dates {
+      view_label: "Ι ZD Tickets Close Dates"
+      type: left_outer
+      sql_on: ${tickets.id} = ${tickets_close_dates.ticket_id} ;;
+      relationship: one_to_one
+    }
+
+    join: assignee {
+      view_label: "Ι ZD Assignee"
+      from: users
+      relationship: many_to_one
+      sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
+    }
+
+    join: tickets_first_ever_assignee {
+      view_label: "Ι ZD First Assignee"
+      type: left_outer
+      relationship: one_to_one
+      sql_on:  ${tickets_first_ever_assignee.ticket_id} = ${tickets.id};;
+    }
+
+    join: tickets_assignee_fact {
+      view_label: "Ι ZD Assignee Fact"
+      type: left_outer
+      sql_on: ${tickets.assignee_id} = ${tickets_assignee_fact.assignee_id} ;;
+      relationship: many_to_one
+    }
+
+    join: requester {
+      view_label: "Ι ZD Requester"
+      from: users
+      relationship: many_to_one
+      sql_on: ${tickets.requester_id} = ${requester.id} ;;
+    }
+
+    join: requester_facts {
+      view_label: "Ι ZD Requester Facts"
+      sql_on:  ${requester.id} = ${requester_facts.id} ;;
+      relationship: one_to_one
+    }
+
+    join: requester_previous_tickets {
+      view_label: "Ι ZD Requester Previous Tickets"
+      from: tickets
+      type: left_outer
+      sql_on: ${tickets.requester_id} = ${requester_previous_tickets.requester_id} AND
+          ${tickets.id} != ${requester_previous_tickets.id} AND
+          ${tickets.created_date} < ${requester_previous_tickets.created_date};;
+      relationship: one_to_many
+    }
+
+    join: tickets_commenter {
+      view_label: "Ι ZD Tickets Commenter"
+      from: users
+      relationship: many_to_one
+      sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
+    }
+
+    join: ticket_comment_response_times {
+      view_label: "Ι ZD Tickets Comment Response Times"
+      relationship: one_to_many
+      sql_on: ${tickets_commenter.id} = ${ticket_comment_response_times.responding_agent_id} ;;
+    }
+
+    join: tickets_history_fact {
+      view_label: "Ι ZD Tickets History Fact"
+      relationship: one_to_one
+      sql_on: ${tickets_history_fact.ticket_id} = ${tickets.id} ;;
+    }
+
+
+    join: tickets_first_time_solved {
+      view_label: "Ι ZD Tickets First Time Resolved"
+      relationship: one_to_one
+      sql_on: ${tickets_first_time_solved.ticket_id} = ${tickets.id} ;;
+    }
+
+
+    join: organizations {
+      view_label: "Ι ZD Organizations"
+      type: left_outer
+      sql_on: ${tickets.organization_id} = ${organizations.id} ;;
+      relationship: many_to_one
+    }
+
+    join: organizations_member {
+      view_label: "Ι ZD Organizations Member"
+      type: left_outer
+      sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
+      relationship: one_to_many
+    }
+
+    join: forum_topics {
+      view_label: "Ι ZD Forum Topics"
+      type: left_outer
+      sql_on: ${tickets.forum_topic_id} = ${forum_topics.id} ;;
+      relationship: many_to_one
+    }
+
+    join: brands {
+      view_label: "Ι ZD Brands"
+      type: left_outer
+      sql_on: ${tickets.brand_id} = ${brands.id} ;;
+      relationship: many_to_one
+    }
+
+    join: groups {
+      view_label: "Ι ZD Groups"
+      type: left_outer
+      sql_on: ${tickets.group_id} = ${groups.id} ;;
+      relationship: many_to_one
+    }
+
+    join: tickets_rating {
+      view_label: "Ι ZD Tickets Rating"
+      type: left_outer
+      sql_on: ${tickets_rating.ticket_id} = ${tickets.id} ;;
+      relationship: one_to_one
+    }
+
+    join: tickets_number_comments {
+      view_label: "Ι ZD Tickets Number Comments"
+      type: left_outer
+      sql_on: ${tickets_number_comments.ticket_id} = ${tickets.id} ;;
+      relationship: one_to_one
+    }
+
+    join: tickets_reopened {
+      view_label: "Ι ZD Tickets Reopened"
+      type: left_outer
+      sql_on: ${tickets_reopened.ticket_id} = ${tickets.id} ;;
+      relationship: one_to_one
+    }
+
+    join: tickets_slas_policy {
+      view_label: "Ι ZD Tickets SLA Policy"
+      type: left_outer
+      sql_on: ${tickets_slas_policy.ticket_id} = ${tickets.id} ;;
+      relationship: one_to_one
+    }
+
+    join: tickets_slas_policy_metrics_history {
+      view_label: "Ι ZD Tickets SLA Policy Metrics History"
+      type: left_outer
+      sql_on: ${tickets_slas_policy_metrics_history.sla_policy_id} = ${tickets_slas_policy.sla_policy_id} ;;
+      relationship: one_to_one
+    }
+
+    join: dim_organization {
+      view_label: "Ι ZD Requester Organization Postgres DB Details"
+      type: left_outer
+      sql_on: ${requester.profile_organization_id} = ${dim_organization.id} ;;
+      relationship: one_to_one
+    }
+
+    join: tickets_chats {
+      view_label: "Ι ZD Chats"
+      type: left_outer
+      sql_on: ${tickets_chats.ticket_id} = ${tickets.id} ;;
+      relationship: one_to_many
+    }
+
+    join: tickets_escalations_to_emp_exp {
+      from: tickets_escalations
+      view_label: "Ι ZD Escalations to EX team"
+      type: left_outer
+      sql_on: ${tickets_escalations_to_emp_exp.ticket_id} = ${tickets.id} and
+        ${tickets_escalations_to_emp_exp.escalation_type} = 'escalate_to_emp_exp' ;;
+      relationship: one_to_one
     }
 
 
