@@ -77,4 +77,10 @@ view: tickets_comment {
     drill_fields: [id, users.id, users.custom_lead_or_contact_first_name, users.name, tickets.id]
   }
 
+  measure: days_since_last_comment {
+    type: number
+    sql: datediff(hour, max(${created_time}), current_timestamp())/24;;
+    value_format: "0.0"
+  }
+
 }
