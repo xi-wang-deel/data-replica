@@ -1,15 +1,6 @@
 version: 2
 
 models:
-  - name: dim_client
-    description: "Client dimension"
-    columns:
-      - name: client_id
-        description: Technical ID
-        tests:
-          - unique
-          - not_null
-
   - name: dim_organization
     description: "Organization dimension"
     columns:
@@ -27,3 +18,17 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: dim_client
+    columns:
+      - name: client_id
+        description: Technical ID
+        tests:
+          - unique
+
+  - name: dim_contractor
+    columns:
+      - name: contractor_id
+        description: Technical ID
+        tests:
+          - unique

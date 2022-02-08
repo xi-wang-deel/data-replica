@@ -13,11 +13,12 @@ with contracts_with_last_info as (
 ),
 
 update_of_contractor_signed_date as (
-    select distinct
+    select
         contract_id,
-        first_value(updated_at) over(partition by contract_id order by updated_at asc) as contractor_signed_at_updated_date
+        min(updated_at) as contractor_signed_at_updated_date
     from {{ ref('contract_snapshot') }}
     where contractor_signed_at is not null
+    group by 1
 ),
 
 salary_missing_country as (
@@ -59,6 +60,8 @@ saas_pricing_input as (
     from {{ active_snapshot('saasfees_snapshot') }} sfs
     where type = 'per_contract'
 )
+
+-- TODO: Remove window finctions so there is no need to use distinct
 
 select distinct
     cs.contract_id,
@@ -258,4 +261,4 @@ from
         and fxsmn.created_at_fx = '2021-11-29'
     left join {{ ref('sf_account_owner_history') }} as saoh
         on ts.organization_id = saoh.organization_id
-        and (case when cs.effective_date > current_date - interval '1 day' then current_date - interval '1 day' else date_trunc('day',cs.effective_date) end) = date_trunc('day',saoh.date)
+        and cs.effective_date::date = saoh.date
