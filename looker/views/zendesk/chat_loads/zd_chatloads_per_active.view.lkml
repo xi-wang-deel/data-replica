@@ -79,8 +79,8 @@ view: zd_chatloads_per_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${counts}/NULLIF(${total_contracts}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts' THEN ${counts}/NULLIF(${total_contractor_contracts}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${counts}/NULLIF(${total_eor_contracts}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'Home' THEN THEN ${counts}/NULLIF(${clients} + ${contractors}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'Other' THEN THEN ${counts}/NULLIF(${clients} + ${contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Home' THEN ${counts}/NULLIF(${clients} + ${contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Other' THEN ${counts}/NULLIF(${clients} + ${contractors}, 0)
         END ;;
     drill_fields: [team_name,custom_root_cause_support, tag_name, counts, month_month]
   }
