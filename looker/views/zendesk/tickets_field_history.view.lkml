@@ -11,8 +11,12 @@ view: tickets_field_history {
 
   dimension: root_cause {
     type: string
-    sql: CASE WHEN ${TABLE}.field_name in ('360026775198') THEN ${TABLE}.value
-    END;;
+    sql: ${TABLE}.root_cause ;;
+  }
+
+  dimension: root_cause_team {
+    type: string
+    sql: ${TABLE}.root_cause_team ;;
   }
 
   dimension: ticket_id {

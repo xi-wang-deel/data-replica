@@ -52,6 +52,11 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."TOTAL_CONTRACTS" ;;
   }
 
+  dimension: total_contractor_contracts {
+    type: number
+    sql: ${TABLE}."TOTAL_CONTRACTOR_CONTRACTS" ;;
+  }
+
   dimension: total_eor_contracts {
     type: number
     hidden:  yes
@@ -69,7 +74,14 @@ view: zd_chatloads_per_active {
   measure: calc_chatload_per_user {
     type: sum
     value_format: "0.0%"
-    sql: ${counts}/NULLIF(${clients} + ${contractors}, 0) ;;
+    sql: CASE
+         WHEN ${TABLE}."TEAM_NAME" = 'Payments' THEN ${counts}/NULLIF(${clients} + ${contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${counts}/NULLIF(${total_contracts}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Contracts' THEN ${counts}/NULLIF(${total_contractor_contracts}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${counts}/NULLIF(${total_eor_contracts}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Home' THEN THEN ${counts}/NULLIF(${clients} + ${contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Other' THEN THEN ${counts}/NULLIF(${clients} + ${contractors}, 0)
+        END ;;
     drill_fields: [team_name,custom_root_cause_support, tag_name, counts, month_month]
   }
 

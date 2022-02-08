@@ -59,6 +59,7 @@ select
     b.custom_root_cause_support,
     b.counts,
     a.total as total_contracts,
+    a.total - a.total_eor as total_contractor_contracts,
     a.total_eor as total_eor_contracts,
     c.counts as clients,
     d.counts as contractors

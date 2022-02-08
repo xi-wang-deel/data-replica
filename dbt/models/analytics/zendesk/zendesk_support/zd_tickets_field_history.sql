@@ -50,15 +50,22 @@ select
     t.field_name,
     t.updated,
     t.value,
+    iff(t.field_name = '360026775198', t.value, null) as root_cause,
+    case
+        when root_cause ilike 'payments%' then 'Payments'
+        when root_cause ilike 'integrations%' then 'Integrations'
+        when root_cause ilike 'contractor_contracts%' then 'Contracts'
+        when root_cause ilike 'eor%' then 'EOR'
+        when root_cause ilike 'product%' then 'Home'
+        when root_cause ilike 'account%' then 'Home'
+        else 'other'
+    end as root_cause_team,
     t.user_id,
     ur.name as user_name,
     ur.role as user_role,
     ca.new_status,
     ca.time_handling,
-    case
-        when ca.time_handling is not null
-        then ca.previous_status_update
-    end as previous_status_update
+    iff(ca.time_handling is not null, ca.previous_status_update, null) as previous_status_update
 from {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join {{ source('zendesk_support', 'user') }} as ur
             on t.user_id = ur.id
