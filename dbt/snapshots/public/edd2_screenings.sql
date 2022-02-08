@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'screening_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -29,8 +29,7 @@ select
     incorporationdocumentfileid as incorporation_document_file_id,
     governmentidfileid as governmentid_file_id,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    _fivetran_synced
 from
     {{ source('deel_public', 'edd2screenings') }}
 

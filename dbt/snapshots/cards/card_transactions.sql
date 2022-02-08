@@ -5,14 +5,14 @@
     target_schema = 'deel_card',
     unique_key = 'card_transaction_id',
     strategy = 'check',
-    check_cols = ['_fivetran_synced', 'card_user_id', 'contractor_id', 'combined_description', 'irs_description', 'is_irs_reportable'],
+    check_cols = 'all',
   )
 }}
 
 select 
     ct.id as card_transaction_id,
     ct.cardid as card_id,
-    ifNull(ct.UserId, cc.card_user_id) as card_user_id,
+    ifnull(ct.userid, cc.card_user_id) as card_user_id,
     cu.contractor_id,
 
     ct.transactioncurrency as transaction_currency,
@@ -25,12 +25,12 @@ select
     ct.accountamount as account_amount,
     ct.accountcurrency as account_currency,
     case
-        when ct.posConditionCode = '' then null
-        when ct.posConditionCode = '59' then 'digital'
+        when ct.posconditioncode = '' then null
+        when ct.posconditioncode = '59' then 'digital'
         else 'in_person'
     end as transaction_type,
     ct.posconditioncode as pos_condition_code,
-    nullIf(ct.mcc, '')::int as mcc,
+    nullif(ct.mcc, '')::int as mcc,
     cmc.combined_description,
     cmc.irs_description,
     iff(cmc.irs_reportable = 'Yes', true, false) as is_irs_reportable,
@@ -47,20 +47,19 @@ select
     ct.acquiringinstitutioncode as acquiring_institution_code,
     ct.acquirercountrycode as acquirer_country_code,
 
-    "TIMESTAMP" as transaction_at,
+    ct.timestamp as transaction_at,
     ct.createdat as created_at,
     ct.updatedat as updated_at,
     ct.deletedat as deleted_at,
     ct._fivetran_deleted,
-    ct._fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    ct._fivetran_synced
 from 
     {{ source('deel_cards', 'transactions') }} ct
     left join {{ active_snapshot('cards_snapshot') }} cc
-        on cc.card_id = ct.CardId
+        on cc.card_id = ct.cardid
     join {{ active_snapshot('card_user_snapshot') }} cu
-        on cu.card_user_id = ifNull(ct.UserId, cc.card_user_id)
+        on cu.card_user_id = ifnull(ct.userid, cc.card_user_id)
     left join {{ ref('card_mcc_codes') }} cmc
-        on cmc.mcc = nullIf(ct.mcc, '')::int
+        on cmc.mcc = nullif(ct.mcc, '')::int
 
 {% endsnapshot %}

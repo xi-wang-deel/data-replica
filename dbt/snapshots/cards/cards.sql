@@ -4,8 +4,8 @@
     tags = ['card_snapshot', 'snapshot'],
     target_schema = 'deel_card',
     unique_key = 'card_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -18,20 +18,19 @@ select
     name,
     pin,
     active as is_active,
-    nullIf(last4, '----')::int as last_4,
+    nullif(last4, '----')::int as last_4,
     type,
     blocked as is_blocked,
     expiration as expiration_date,
     terminationdate as termination_date,
     createdat as created_at,
-    updatedat updated_at,
+    updatedat as updated_at,
     deletedat as deleted_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_cards', 'cards') }} c
 where 
-    exists (select 1 from {{ ref('card_user_snapshot') }} cu where cu.card_user_id = c.UserId) -- prod
+    exists (select 1 as v from {{ ref('card_user_snapshot') }} cu where cu.card_user_id = c.userid) -- prod
 
 {% endsnapshot %}

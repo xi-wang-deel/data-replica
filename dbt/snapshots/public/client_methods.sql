@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'client_method_id',
-    strategy = 'timestamp',
-    updated_at = '_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -21,8 +21,7 @@ select
     deleted_at,
     
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    _fivetran_synced
 from 
     {{ source('deel_public', 'client_methods') }}
 

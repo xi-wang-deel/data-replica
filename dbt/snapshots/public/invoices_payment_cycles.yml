@@ -8,4 +8,4 @@ snapshots:
             combination_of_columns:
               - invoice_id
               - payment_cycle_id
-              - dbt_snapshot_at
+              - dbt_valid_from

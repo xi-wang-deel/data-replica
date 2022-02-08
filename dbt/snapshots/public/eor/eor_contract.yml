@@ -131,7 +131,7 @@ snapshots:
       - name: _fivetran_synced
         description: ""
 
-      - name: dbt_snapshot_at
+      - name: dbt_valid_from
         description: ""
 
       - name: dbt_scd_id

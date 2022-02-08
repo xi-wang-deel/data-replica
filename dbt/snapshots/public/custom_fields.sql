@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'custom_field_id',
-    strategy = 'timestamp',
-    updated_at = '_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -14,13 +14,12 @@ select
     teamid as team_id,
     name as name,
     type as type,
-    "VALUES" as "values",
+    "VALUES" as filed_values,
     createdat as created_at,
     updatedat as updated_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at -- do not use for the dbt test!!
+    _fivetran_synced
 from
-     {{source('deel_public', 'customfields')}}
+     {{ source('deel_public', 'customfields') }}
 
 {% endsnapshot %}

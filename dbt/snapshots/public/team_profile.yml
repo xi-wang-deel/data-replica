@@ -8,7 +8,7 @@ snapshots:
           combination_of_columns:
             - profile_id
             - team_id
-            - dbt_snapshot_at
+            - dbt_valid_from
 
     columns:
       - name: profile_id

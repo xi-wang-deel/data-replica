@@ -4,24 +4,23 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'poa_verification_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
 select
     id as poa_verification_id,
-    profileId as profile_id,
+    profileid as profile_id,
     status,
-    rejectionReason as rejection_reason,
-    personalInfo as personal_info,
-    billingAddress as billing_address,
-    createdAt as created_at,
-    updatedAt as updated_at,
+    rejectionreason as rejection_reason,
+    personalinfo as personal_info,
+    billingaddress as billing_address,
+    createdat as created_at,
+    updatedat as updated_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_public', 'proofofaddressverifications') }}
 
 {% endsnapshot %}

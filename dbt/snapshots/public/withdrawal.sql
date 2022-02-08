@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'withdrawal_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -34,9 +34,8 @@ select
     created_at,
     updated_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_public', 'withdrawal') }}
 
 {% endsnapshot %}

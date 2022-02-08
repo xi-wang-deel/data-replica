@@ -4,8 +4,8 @@
     tags = ['card_snapshot', 'snapshot'],
     target_schema = 'deel_card',
     unique_key = 'address_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced'
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -22,8 +22,7 @@ select
     updatedat as updated_at,
     deletedat as deleted_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    _fivetran_synced
 from
     {{ source('deel_cards', 'addresses') }}
 

@@ -4,22 +4,21 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = "contract_id || ' - ' || contract_requirement_id",
-    strategy = 'timestamp',
-    updated_at = '_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
 select 
-    ContractId as contract_id,
-    ContractRequirementId as contract_requirement_id,
-    OwnerId as owner_profile_id,
+    contractid as contract_id,
+    contractrequirementid as contract_requirement_id,
+    ownerid as owner_profile_id,
     filename,
-    createdAt as created_at,
-    updatedAt as updated_at,
+    createdat as created_at,
+    updatedat as updated_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_public', 'contractfiles') }}
 
 {% endsnapshot %}

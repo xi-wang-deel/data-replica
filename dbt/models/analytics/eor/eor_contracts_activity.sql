@@ -10,7 +10,8 @@ with active_payrolls as (
         d.date,
         p.eor_contract_id
     from {{ ref('eor_payrolls_snapshot') }} as p
-    join {{ ref('dim_date') }} as d on d.date <= p.end and d.date >= p."start"
+    join {{ ref('dim_date') }} as d 
+        on d.date between p.start_at and p.ends_at
     where
         p.status in ('completed', 'active')
         and p.deleted_at is null

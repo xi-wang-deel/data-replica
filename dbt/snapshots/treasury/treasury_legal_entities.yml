@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: treasury_legal_entities_snapshot
+    description: ""
+
+    columns:
+      - name: treasury_legal_entity_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

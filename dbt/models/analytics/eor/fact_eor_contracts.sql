@@ -26,37 +26,25 @@ eor_contract_accruing_deposits as (
             and hr.type = 'deposit'
         join {{ active_snapshot('invoices_snapshot') }} i
             on i.invoice_id = hr.invoice_id
-    group by 1,2,3
+    group by 1, 2, 3
 ),
 
 active_payroll as (
     select distinct eor_contract_id
     from {{ active_snapshot('eor_payrolls_snapshot') }}
     where 
-        date_trunc('day', "start") <= date_trunc('day', current_date())
-        and date_trunc('day', end) >= date_trunc('day', current_date())
+        current_date() between start_at::date and ends_at::date
 ),
 
 active_payslips as (
     select
         eor_contract_id,
         count(*) as total_active_payslips,
-        sum(
-            case 
-                when status = 'pending_approval' then 1
-                else 0
-            end
-        ) as total_active_payslips_pending_approval,
-        sum(
-            case 
-                when status = 'approved' then 1
-                else 0
-            end
-        ) as total_active_payslips_approved
+        sum(iff(status = 'pending_approval', 1, 0)) as total_active_payslips_pending_approval,
+        sum(iff(status = 'approved', 1, 0)) as total_active_payslips_approved
     from {{ active_snapshot('eor_payslips_snapshot') }}
     where 
-        date_trunc('day', "from") <= date_trunc('day', current_date())
-        and date_trunc('day', "to") >= date_trunc('day', current_date())
+        current_date() between from_date::date and to_date::date
     group by 1
 ),
 

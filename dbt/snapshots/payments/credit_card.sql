@@ -5,8 +5,8 @@
     tags = ['payment_snapshot', 'snapshot'],
     target_schema = 'deel_payment',
     unique_key = 'card_transaction_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -32,9 +32,8 @@ select
     data,
     date as created_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_payments', 'creditcard') }}
 
 {% endsnapshot %}

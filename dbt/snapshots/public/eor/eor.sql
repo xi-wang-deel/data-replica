@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = 'eor_id',
     strategy = 'check',
-    check_cols = ['_fivetran_synced', 'first_payroll_lock', 'first_payroll_end', 'payroll_cycle_type', 'is_invoice_breakdown_enabled', 'pay_day_type', 'pay_day'],
+    check_cols = 'all',
   )
 }}
 
@@ -34,8 +34,7 @@ select
     paydaytype as pay_day_type,
     payday as pay_day,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    _fivetran_synced
 from
     {{ source('deel_public', 'eors') }}
 

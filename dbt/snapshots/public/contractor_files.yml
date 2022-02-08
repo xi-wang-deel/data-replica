@@ -8,4 +8,4 @@ snapshots:
           combination_of_columns:
             - profile_id
             - requirement_id
-            - dbt_snapshot_at
+            - dbt_valid_from

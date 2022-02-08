@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: treasury_financial_transactions_snapshot
+    description: ""
+
+    columns:
+      - name: financial_transaction_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

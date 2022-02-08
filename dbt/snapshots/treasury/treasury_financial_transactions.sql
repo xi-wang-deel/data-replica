@@ -26,7 +26,7 @@ select
     createdat as created_at,
     _fivetran_deleted,
     _fivetran_synced
-from 
+from
     {{ source('deel_treasury', 'financialtransactions') }}
 
 {% endsnapshot %}

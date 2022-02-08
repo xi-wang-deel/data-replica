@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = 'health_plan_id',
     strategy = 'check',
-    check_cols = ['_fivetran_synced', 'health_plan_group']
+    check_cols = 'all'
   )
 }}
 
@@ -20,8 +20,7 @@ select
     hp.updated_at,
     hp.deleted_at,
     hp._fivetran_deleted,
-    hp._fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    hp._fivetran_synced
 from 
     {{ source('deel_public', 'health_plans') }} hp
     left join {{ source('deel_public', 'health_plan_groups') }} hpg

@@ -4,8 +4,8 @@
     tags = ['payment_snapshot', 'snapshot'],
     target_schema = 'deel_payment',
     unique_key = ' withdrawal_notification_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -24,8 +24,7 @@ select
     updated_at,
     deleted_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    _fivetran_synced
 from
     {{ source('deel_payments', 'withdrawalnotification') }}
 

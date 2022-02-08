@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = 'contract_id',
     strategy = 'check',
-    check_cols = ['_fivetran_synced', 'client_legal_entity_id'],
+    check_cols = 'all',
   )
 }}
 
@@ -69,9 +69,8 @@ select
     updated_at,
     deleted_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_public', 'contract') }}
 
 {% endsnapshot %}

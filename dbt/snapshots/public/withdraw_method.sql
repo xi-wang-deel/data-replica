@@ -4,15 +4,15 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'withdraw_method_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
 select
     id as withdraw_method_id,
     payment_method,
-    user_id profile_id,
+    user_id as profile_id,
     integration_id,
     payload,
     is_default,
@@ -21,9 +21,8 @@ select
     created_at,
     deleted_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_public', 'withdraw_method') }}
 
 {% endsnapshot %}

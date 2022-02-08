@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'profile_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -32,7 +32,7 @@ select
     timezone,
     currency,
     country,
-    nullIf(citizen, '') as citizen_contry,
+    nullif(citizen, '') as citizen_contry,
     lower(kyc) as kyc,
     flags,
     
@@ -54,9 +54,8 @@ select
     created_at,
     updated_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_public', 'profile') }}
 
 {% endsnapshot %}

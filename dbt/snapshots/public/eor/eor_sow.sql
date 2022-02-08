@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'eor_sow_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -26,7 +26,7 @@ select
     employeeemail as employee_email,
     employeeaddress as employee_address,
     employeenationality as employee_nationality,
-    lower(replace(employmentType, '-', ' ')) as employment_type,
+    lower(replace(employmenttype, '-', ' ')) as employment_type,
     effectivedate as effective_date,
     employercost as employer_cost,
     managementfee as management_fee,
@@ -44,7 +44,7 @@ select
     senttoemployeeat as sent_to_employee_at,
     initial,
     lower(status) as status,
-    lower(employeeQualification) as employee_qualification,
+    lower(employeequalification) as employee_qualification,
     eorclientsignature as eor_client_signature,
     eoremployeesignature as eor_employee_signature,
     employeesignature as employee_signature,
@@ -55,9 +55,8 @@ select
     updatedat as updated_at,
     deletedat as deleted_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_public', 'eorsow') }}
 
 {% endsnapshot %}

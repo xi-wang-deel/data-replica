@@ -4,24 +4,23 @@
     tags = ['accounting_snapshot', 'snapshot'],
     target_schema = 'deel_accounting',
     unique_key = 'accounting_bill_id',
-    strategy='timestamp',
-    updated_at='_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
 select
     id as accounting_bill_id,
-    IntegrationId as accounting_integration_id,
+    integrationid as accounting_integration_id,
     lower(status) as status,
-    invoiceRef as invoice_reference,
-    VendorId as vendor_id,
+    invoiceref as invoice_reference,
+    vendorid as vendor_id,
     data,
     createdat as created_at,
     updatedat as updated_at,
     deletedat as deleted_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    _fivetran_synced
 from
     {{ source('deel_accounting', 'bills') }}
 

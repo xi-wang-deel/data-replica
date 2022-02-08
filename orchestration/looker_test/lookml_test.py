@@ -106,7 +106,7 @@ def main():
 
     cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --remote-reset'
     error_code = False
-    stdout, stderr = ('', '')
+    out_cmd = ''
 
     try:
         for test in spectacles_tests:
@@ -115,31 +115,29 @@ def main():
             if test == 'sql':
                 cmd = cmd.replace(';', ' --runtime-threshold 5 --concurrency 30;')
 
-            returncode, stdout_, stderr_ = exe_cmd('spectacles.sh', cmd, False)
+            returncode, out_ = exe_cmd('spectacles.sh', cmd, False)
 
             if test == 'sql' and returncode != 0:
-                stderr += BColors.BOLD + colored('\n\nThere might be more SQL errors!\n', 'yellow')
-                stderr += colored('Run this command to get the SQL errors locally:\n', 'yellow')
-                stderr += f'spectacles sql {cmd_common} --mode hybrid'
-                stderr += ' --explores' + BColors.ENDC + ' [model/explore]\n'
+                out_cmd += BColors.BOLD + colored('\n\nThere might be more SQL errors!\n', 'yellow')
+                out_cmd += colored('Run this command to get the SQL errors locally:\n', 'yellow')
+                out_cmd += f'spectacles sql {cmd_common} --mode hybrid'
+                out_cmd += ' --explores' + BColors.ENDC + ' [model/explore]\n'
                 error_code = True
 
             if test == 'content' and returncode != 0:
-                stderr += BColors.BOLD + colored('\nWARNING - Content validation faild!\n', 'yellow') 
-                stderr += 'Please check the errors below!\n' + BColors.ENDC
+                out_cmd += BColors.BOLD + colored('\nWARNING - Content validation faild!\n', 'yellow') 
+                out_cmd += 'Please check the errors below!\n' + BColors.ENDC
 
-            stderr += '\n' + stderr_
-            stdout += '\n' + stdout_
+            out_cmd += '\n' + out_
     except Exception as e:
-        raise SystemExit(colored(f'\nFailed lookml validation!\n{e}','red'))
+        raise SystemExit(colored(f'\nFailed lookml validation!\n{e}', 'red'))
     finally:
         open_looker_user(user_id)
 
     if error_code:
-        sys.exit(BColors.BOLD + '\n***** Oops.. something failed: *****\n' +
-            BColors.ENDC + 'ERROR:\n{}\nOUTPUT:\n{}'.format(stderr, stdout))
+        sys.exit(BColors.BOLD + '\n***** Oops.. something failed: *****\n' + BColors.ENDC + out_cmd)
     else:
-        log.info(f'\n{stdout}\n{stderr}')
+        log.info(f'\n{out_cmd}')
     
     return
 

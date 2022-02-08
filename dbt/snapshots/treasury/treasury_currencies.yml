@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: treasury_currencies_snapshot
+    description: ""
+
+    columns:
+      - name: currency_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

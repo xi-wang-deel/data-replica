@@ -4,8 +4,8 @@
     tags = ['hr_snapshot', 'snapshot'],
     target_schema = 'deel_hr',
     unique_key = 'hr_integration_id',
-    strategy = 'timestamp',
-    updated_at = '_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -23,9 +23,8 @@ select
     updatedat as updated_at,
     deletedat as deleted_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_hr', 'integrations') }}
 
 {% endsnapshot %}

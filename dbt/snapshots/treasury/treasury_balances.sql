@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_treasury',
     unique_key = 'balance_id',
-    strategy='check',
-    check_cols=['_fivetran_synced', 'usd_balance'],
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -23,9 +23,8 @@ select
     createdat as created_at,
     cast(null as timestamptz) as deleted_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_treasury', 'balances') }}
 
 {% endsnapshot %}

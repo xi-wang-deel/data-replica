@@ -8,7 +8,7 @@ snapshots:
           combination_of_columns:
             - payroll_id
             - hourly_report_id
-            - dbt_snapshot_at
+            - dbt_valid_from
 
     columns:
       - name: profile_id
@@ -21,9 +21,6 @@ snapshots:
         description: ""
 
       - name: _fivetran_synced
-        description: ""
-
-      - name: dbt_snapshot_at
         description: ""
 
       - name: dbt_scd_id

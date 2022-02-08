@@ -39,12 +39,9 @@ def main():
     if seed:
         dbt_cmd += 'dbt seed --full-refresh;\n'
 
-    if snapshots_str:
-        dbt_cmd += f'dbt --use-colors snapshot -s {snapshots_str};\n'
-
     if models_str or snapshots_str:
-        dbt_cmd += f'dbt --use-colors run -s {snapshots_str} {models_str};\n'
-        dbt_cmd += f'dbt --use-colors test -m {snapshots_str} {models_str};\n'
+        dbt_cmd += f'dbt build -s {snapshots_str} {models_str};\n'
+
 
     log.info('Testing dbt changes')
     exe_cmd('dbt_test', dbt_cmd)   

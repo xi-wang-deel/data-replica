@@ -5,24 +5,23 @@
     target_schema = 'deel_payment',
     unique_key = 'rfi_id',
     strategy = 'check',
-    check_cols = ['type', '_fivetran_synced'],
+    check_cols = 'all',
   )
 }}
     
 select
     _row as rfi_id,
-    nullIf(psp, '-') as psp,
-    nullIf(type, '-') as type,
-    nullIf(link, '-') as link,
-    nullIf(deel_invoice_id, '-') as deel_invoice_id,
-    nullIf(deel_withdrawal_id, '-') as deel_withdrawal_id,
-    nullIf(deel_responed, '-') as deel_responed,
-    nullIf(psp_last_status, '-') as psp_last_status,
-    nullIf(rfi_created_at, '-') as rfi_created_at,
-    nullIf(rfi_subject, '-') as rfi_subject,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    nullif(psp, '-') as psp,
+    nullif(type, '-') as type,
+    nullif(link, '-') as link,
+    nullif(deel_invoice_id, '-') as deel_invoice_id,
+    nullif(deel_withdrawal_id, '-') as deel_withdrawal_id,
+    nullif(deel_responed, '-') as deel_responed,
+    nullif(psp_last_status, '-') as psp_last_status,
+    nullif(rfi_created_at, '-') as rfi_created_at,
+    nullif(rfi_subject, '-') as rfi_subject,
+    _fivetran_synced
+from
     {{ source('google_sheets', 'payment_rfis') }}
 
 {% endsnapshot %}

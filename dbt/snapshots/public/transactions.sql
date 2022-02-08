@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = 'transaction_id',
     strategy = 'check',
-    check_cols = ['_fivetran_synced', 'invoice_id', 'team_id'],
+    check_cols = 'all',
   )
 }}
 
@@ -32,8 +32,7 @@ select
     t.updated_at,
     t.deleted_at,
     t._fivetran_deleted,
-    t._fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    t._fivetran_synced
 from 
     {{ source('deel_public', 'transaction') }} t
     left join {{ source('deel_public', 'invoice') }} i

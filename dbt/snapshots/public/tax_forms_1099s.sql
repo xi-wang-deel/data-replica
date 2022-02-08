@@ -5,23 +5,22 @@
     target_schema = 'deel_public',
     unique_key = 'tax_form_1099s_id',
     strategy = 'check',
-    check_cols = ['_fivetran_synced'],
+    check_cols = 'all',
   )
 }}
 
 select
     t.id as tax_form_1099s_id,
-    t.TaxFormId as tax_form_id,
-    t.formId as form_id,
-    t.taxYear as tax_year,
+    t.taxformid as tax_form_id,
+    t.formid as form_id,
+    t.taxyear as tax_year,
     t.status as tax_form_status,
     t.data,
-    t.createdAt as created_at,
-    t.submittedAt as submitted_at,
-    t.deletedAt as deleted_at,
+    t.createdat as created_at,
+    t.submittedat as submitted_at,
+    t.deletedat as deleted_at,
     t._fivetran_deleted,
-    t._fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
+    t._fivetran_synced
 from 
     {{ source('deel_public', 'taxform1099s') }} t
 

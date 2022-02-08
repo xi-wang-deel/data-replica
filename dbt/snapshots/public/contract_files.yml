@@ -8,7 +8,7 @@ snapshots:
             combination_of_columns:
               - contract_id
               - contract_requirement_id
-              - dbt_snapshot_at
+              - dbt_valid_from
 
     columns:
       - name: contract_id

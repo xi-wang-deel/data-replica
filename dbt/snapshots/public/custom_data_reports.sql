@@ -4,8 +4,8 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'custom_data_reports_id',
-    strategy = 'timestamp',
-    updated_at = '_fivetran_synced',
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
 
@@ -19,9 +19,8 @@ select
     updatedat as updated_at,
     deletedat as deleted_at,
     _fivetran_synced,
-    _fivetran_deleted,
-    current_timestamp() as dbt_snapshot_at -- do not use for dbt test!!
+    _fivetran_deleted
 from
-     {{source('deel_public', 'customdatareports')}}
+     {{ source('deel_public', 'customdatareports') }}
 
 {% endsnapshot %}

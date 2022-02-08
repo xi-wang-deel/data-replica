@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = 'team_id',
     strategy = 'check',
-    check_cols = ['_fivetran_synced','mass_approve_locked_at'],
+    check_cols = 'all',
   )
 }}
 
@@ -29,9 +29,8 @@ select
     createdat as created_at,
     updatedat as updated_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_public', 'teams') }}
 
 {% endsnapshot %}

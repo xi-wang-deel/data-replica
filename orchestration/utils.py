@@ -2,6 +2,7 @@ import sys
 import logging
 import requests
 import subprocess
+import select
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
@@ -107,18 +108,42 @@ def exe_cmd(file_name: str, cmd: str, output: bool=True):
         stderr=subprocess.PIPE,
     )
 
+    output_file = 'cmd_output.txt'
+
+    with open(output_file, 'wb') as f:
+        dataend = False
+        while cmd_run.returncode is None or not dataend:
+            cmd_run.poll()
+            dataend = False
+
+            ready = select.select([cmd_run.stdout, cmd_run.stderr], [], [], 1.0)
+
+            if cmd_run.stderr in ready[0]:
+                data = cmd_run.stderr.read(1024)
+                if len(data) > 0:
+                    f.write(data)
+
+            if cmd_run.stdout in ready[0]:
+                data = cmd_run.stdout.read(1024)
+                if len(data) == 0: # Read of zero bytes means EOF
+                    dataend = True
+                else:
+                    f.write(data)
+
     try:
         cmd_run.wait(timeout=60*40)
     except subprocess.TimeoutExpired as e:
         raise TimeoutError(f'The tests are taking too long. Terminating the execution!\n{e}')
 
-    stdout, stderr = cmd_run.communicate()
+    with open(output_file, 'rb') as f:
+        cmd_output = f.read().decode('utf-8')
+
+    # stdout, stderr = cmd_run.communicate
 
     if output:
         if cmd_run.returncode != 0:
-            sys.exit('***** Oops.. something failed: *****\nERROR:\n{}\nOUTPUT:\n{}'.format(
-                stderr.decode("utf-8"), stdout.decode("utf-8")))
+            sys.exit(f'***** Oops.. something failed: *****\n{cmd_output}')
         else:
-            log.info(stdout.decode("utf-8"))
+            log.info(cmd_output)
 
-    return cmd_run.returncode, stdout.decode("utf-8"), stderr.decode("utf-8")
+    return cmd_run.returncode, cmd_output

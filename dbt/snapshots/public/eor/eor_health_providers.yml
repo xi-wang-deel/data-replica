@@ -9,4 +9,4 @@ snapshots:
             - eor_id
             - health_provider_id
             - _fivetran_deleted
-            - dbt_snapshot_at
+            - dbt_valid_from

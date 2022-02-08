@@ -4,19 +4,17 @@
     tags = ['deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'eor_contract_id',
-    strategy='check',
-    check_cols=['_fivetran_synced', 'health_allowance', 'refund_client_method_id']
+    strategy = 'check',
+    check_cols = 'all',
   )
 }}
-
-  -- TODO: Change back to timestamp
 
 select 
     id as eor_contract_id,
     contractid as contract_id, -- contractor?
     employeecontractid as employee_contract_id,
     employeeid as employee_profile_id,
-    EORId as eor_id,
+    eorid as eor_id,
     healthplanid as health_plan_id,
     refundmethodid as refund_client_method_id,
     resignationlettertemplateid as resignation_letter_template_id,
@@ -53,9 +51,8 @@ select
     createdat as created_at, 
     updatedat as updated_at,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_public', 'eorcontracts') }}
 
 {% endsnapshot %}

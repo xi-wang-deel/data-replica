@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = "profile_id || ' - ' || team_id",
     strategy = 'check',
-    check_cols = ['_fivetran_synced', 'has_item_approver'],
+    check_cols = 'all',
   )
 }}
 
@@ -16,9 +16,8 @@ select
     approver,
     itemapprover as has_item_approver,
     _fivetran_deleted,
-    _fivetran_synced,
-    current_timestamp() as dbt_snapshot_at
-from 
+    _fivetran_synced
+from
     {{ source('deel_public', 'teamprofiles') }}
 
 {% endsnapshot %}
