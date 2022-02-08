@@ -128,39 +128,67 @@ client_invoices_paid_at as (
         and paid_at is not null
     group by 1,2
     order by 1,2
+),
+
+first_full_outer as (
+    select
+        -- Groupings, should only duplicate columns here
+        coalesce(acc.date, acce.date) as day,
+        coalesce(acc.client_id, acce.client_id) as client_id,
+        case
+            when day = last_day(day) and date_trunc('month', day) != date_trunc('month', current_date()) then 1
+            when day = current_date() then 1
+            else 0
+        end as is_month_last_day_or_now,
+        -- Contracts
+        case when acc.count_total_contracts_active <= 1 then '1'
+             when acc.count_total_contracts_active <= 5 then '2-5'
+             when acc.count_total_contracts_active <= 10 then '6-10'
+             when acc.count_total_contracts_active <= 50 then '11-50'
+             when acc.count_total_contracts_active <= 100 then '51-100'
+             when acc.count_total_contracts_active <= 200 then '101-200'
+             when acc.count_total_contracts_active <= 500 then '201-500'
+             else '500+' end as client_buckets,
+        coalesce(acc.count_total_contracts_active, 0) as count_total_contracts_active,
+        coalesce(acc.count_unique_contracts_active, 0) as count_unique_contracts_active,
+        coalesce(acc.count_eor_contracts_active, 0) as count_eor_contracts_active,
+        coalesce(acc.count_exclusive_eor_contracts_active, 0) as count_exclusive_eor_contracts_active,
+        coalesce(acc.count_nonexclusive_eor_contracts_active, 0) as count_nonexclusive_eor_contracts_active,
+        coalesce(acc.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
+        coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
+        coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
+        -- Contracts effective
+        coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
+        coalesce(acce.count_exclusive_eor_contracts_effective, 0) as count_exclusive_eor_contracts_effective,
+        coalesce(acce.count_nonexclusive_eor_contracts_effective, 0) as count_nonexclusive_eor_contracts_effective
+    from
+        active_client_contracts acc
+        full outer join active_client_contracts_effective acce
+            on acc.date = acce.date
+            and acc.client_id = acce.client_id
+    order by 1 desc, 2
 )
 
 select
     -- Groupings, should only duplicate columns here
-    coalesce(acc.date, acce.date, cip.date) as day,
-    coalesce(acc.client_id, acce.client_id, cip.client_id) as client_id,
-    case
-        when day = last_day(day) and date_trunc('month', day) != date_trunc('month', current_date()) then 1
-        when day = current_date() then 1
-        else 0
-    end as is_month_last_day_or_now,
+    coalesce(ffo.day, cip.date) as day,
+    coalesce(ffo.client_id, cip.client_id) as client_id,
+    ffo.is_month_last_day_or_now,
     -- Contracts
-    case when acc.count_total_contracts_active <= 1 then '1'
-         when acc.count_total_contracts_active <= 5 then '2-5'
-         when acc.count_total_contracts_active <= 10 then '6-10'
-         when acc.count_total_contracts_active <= 50 then '11-50'
-         when acc.count_total_contracts_active <= 100 then '51-100'
-         when acc.count_total_contracts_active <= 200 then '101-200'
-         when acc.count_total_contracts_active <= 500 then '201-500'
-         else '500+' end as client_buckets,
-    coalesce(acc.count_total_contracts_active, 0) as count_total_contracts_active,
-    coalesce(acc.count_unique_contracts_active, 0) as count_unique_contracts_active,
-    coalesce(acc.count_eor_contracts_active, 0) as count_eor_contracts_active,
-    coalesce(acc.count_exclusive_eor_contracts_active, 0) as count_exclusive_eor_contracts_active,
-    coalesce(acc.count_nonexclusive_eor_contracts_active, 0) as count_nonexclusive_eor_contracts_active,
-    coalesce(acc.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
-    coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
-    coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
+    ffo.client_buckets,
+    ffo.count_total_contracts_active,
+    ffo.count_unique_contracts_active,
+    ffo.count_eor_contracts_active,
+    ffo.count_exclusive_eor_contracts_active,
+    ffo.count_nonexclusive_eor_contracts_active,
+    ffo.count_milestone_contracts_active,
+    ffo.count_fixed_contracts_active,
+    ffo.count_payg_contracts_active,
     -- Contracts effective
-    coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
-    coalesce(acce.count_exclusive_eor_contracts_effective, 0) as count_exclusive_eor_contracts_effective,
-    coalesce(acce.count_nonexclusive_eor_contracts_effective, 0) as count_nonexclusive_eor_contracts_effective,
-    -- Invoices
+    ffo.count_eor_contracts_effective,
+    ffo.count_exclusive_eor_contracts_effective,
+    ffo.count_nonexclusive_eor_contracts_effective,
+        -- Invoices
     coalesce(cip.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
     coalesce(cip.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
     coalesce(cip.sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
@@ -174,12 +202,7 @@ select
     coalesce(cip.sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
     coalesce(cip.count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
     coalesce(cip.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd
-from 
-    active_client_contracts acc
-    full outer join active_client_contracts_effective acce
-        on acc.date = acce.date
-        and acc.client_id = acce.client_id
+from first_full_outer ffo
     full outer join client_invoices_paid_at cip
-        on acc.date = cip.date
-        and acc.client_id = cip.client_id
-order by 1 desc, 2
+        on ffo.day = cip.date
+        and ffo.client_id = cip.client_id

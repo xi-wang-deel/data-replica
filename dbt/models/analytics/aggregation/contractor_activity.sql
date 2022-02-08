@@ -35,6 +35,7 @@ with active_contractor_contracts as (
             on c.contract_id = ec.contract_id
     where 
         d.date <= current_date()
+        and c.contractor_profile_id is not null
     group by 1,2
     order by 1,2
 ),
@@ -64,6 +65,7 @@ active_contractor_contracts_effective as (
             on c.contract_id = ec.contract_id
     where 
         d.date <= current_date() + interval '3 month'
+        and c.contractor_profile_id is not null
     group by 1,2
     order by 1,2
 ),
@@ -125,6 +127,7 @@ contractor_invoices_paid_at as (
     where 
         status = 'paid'
         and paid_at is not null
+        and contractor_profile_id is not null
     group by 1,2
     order by 1,2
 ),
@@ -153,66 +156,121 @@ active_contractor_advances as (
             )
     where 
         d.date <= current_date()
+        and a.contractor_id is not null
     group by 1,2
     order by 1,2
-)
+),
 
 -- active_cards 
 -- No expiry date for physical cards in the data right now, so no end date to work from
+first_full_outer as (
+    select
+        -- Groupings, should only duplicate columns here
+        coalesce(acc.date, acce.date) as day,
+        coalesce(acc.contractor_id, acce.contractor_id) as contractor_id,
+
+        -- Contracts
+        coalesce(acc.count_total_contracts_active, 0) as count_total_contracts_active,
+        coalesce(acc.count_unique_contracts_active, 0) as count_unique_contracts_active,
+        coalesce(acc.count_eor_contracts_active, 0) as count_eor_contracts_active,
+        coalesce(acc.count_exclusive_eor_contracts_active, 0) as count_exclusive_eor_contracts_active,
+        coalesce(acc.count_nonexclusive_eor_contracts_active, 0) as count_nonexclusive_eor_contracts_active,
+        coalesce(acc.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
+        coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
+        coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
+        -- Contracts effective
+        coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
+        coalesce(acce.count_exclusive_eor_contracts_effective, 0) as count_exclusive_eor_contracts_effective,
+        coalesce(acce.count_nonexclusive_eor_contracts_effective, 0) as count_nonexclusive_eor_contracts_effective
+    from
+        active_contractor_contracts acc
+        full outer join active_contractor_contracts_effective acce
+            on acc.date = acce.date
+            and acc.contractor_id = acce.contractor_id
+    order by 1 desc, 2
+),
+
+second_full_outer as (
+    select
+        -- Groupings, should only duplicate columns here
+        coalesce(ffo.day, cip.date) as day,
+        coalesce(ffo.contractor_id, cip.contractor_id) as contractor_id,
+        -- Contracts
+        ffo.count_total_contracts_active,
+        ffo.count_unique_contracts_active,
+        ffo.count_eor_contracts_active,
+        ffo.count_exclusive_eor_contracts_active,
+        ffo.count_nonexclusive_eor_contracts_active,
+        ffo.count_milestone_contracts_active,
+        ffo.count_fixed_contracts_active,
+        ffo.count_payg_contracts_active,
+        -- Contracts effective
+        ffo.count_eor_contracts_effective,
+        ffo.count_exclusive_eor_contracts_effective,
+        ffo.count_nonexclusive_eor_contracts_effective,
+        -- Invoices
+        coalesce(cip.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
+        coalesce(cip.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
+        coalesce(cip.sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
+        coalesce(cip.count_contractor_fx_invoices_paid_at, 0) as count_contractor_fx_invoices_paid_at,
+        coalesce(cip.sum_contractor_fx_invoices_paid_at_usd, 0) as sum_contractor_fx_invoices_paid_at_usd,
+        coalesce(cip.count_deel_invoices_paid_at, 0) as count_deel_invoices_paid_at,
+        coalesce(cip.sum_deel_invoices_paid_at_usd, 0) as sum_deel_invoices_paid_at_usd,
+        coalesce(cip.count_deel_fx_invoices_paid_at, 0) as count_deel_fx_invoices_paid_at,
+        coalesce(cip.sum_deel_fx_invoices_paid_at_usd, 0) as sum_deel_fx_invoices_paid_at_usd,
+        coalesce(cip.count_mass_pay_invoices_paid_at, 0) as count_mass_pay_invoices_paid_at,
+        coalesce(cip.sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
+        coalesce(cip.count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
+        coalesce(cip.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd
+    from first_full_outer ffo
+        full outer join contractor_invoices_paid_at cip
+            on ffo.day = cip.date
+            and ffo.contractor_id = cip.contractor_id
+)
 
 select
     -- Groupings, should only duplicate columns here
-    coalesce(acc.date, acce.date, cip.date, aca.date) as day,
-    coalesce(acc.contractor_id, acce.contractor_id, cip.contractor_id, aca.contractor_id) as contractor_id,
+    coalesce(sfo.day, aca.date) as day,
+    coalesce(sfo.contractor_id, aca.contractor_id) as contractor_id,
     case
         when day = last_day(day) and date_trunc('month', day) != date_trunc('month', current_date()) then 1
         when day = current_date() then 1
         else 0
     end as is_month_last_day_or_now,
     -- Contracts
-    coalesce(acc.count_total_contracts_active, 0) as count_total_contracts_active,
-    coalesce(acc.count_unique_contracts_active, 0) as count_unique_contracts_active,
-    coalesce(acc.count_eor_contracts_active, 0) as count_eor_contracts_active,
-    coalesce(acc.count_exclusive_eor_contracts_active, 0) as count_exclusive_eor_contracts_active,
-    coalesce(acc.count_nonexclusive_eor_contracts_active, 0) as count_nonexclusive_eor_contracts_active,
-    coalesce(acc.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
-    coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
-    coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
+    sfo.count_total_contracts_active,
+    sfo.count_unique_contracts_active,
+    sfo.count_eor_contracts_active,
+    sfo.count_exclusive_eor_contracts_active,
+    sfo.count_nonexclusive_eor_contracts_active,
+    sfo.count_milestone_contracts_active,
+    sfo.count_fixed_contracts_active,
+    sfo.count_payg_contracts_active,
     -- Contracts effective
-    coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
-    coalesce(acce.count_exclusive_eor_contracts_effective, 0) as count_exclusive_eor_contracts_effective,
-    coalesce(acce.count_nonexclusive_eor_contracts_effective, 0) as count_nonexclusive_eor_contracts_effective,
+    sfo.count_eor_contracts_effective,
+    sfo.count_exclusive_eor_contracts_effective,
+    sfo.count_nonexclusive_eor_contracts_effective,
     -- Invoices
-    coalesce(cip.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
-    coalesce(cip.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
-    coalesce(cip.sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
-    coalesce(cip.count_contractor_fx_invoices_paid_at, 0) as count_contractor_fx_invoices_paid_at,
-    coalesce(cip.sum_contractor_fx_invoices_paid_at_usd, 0) as sum_contractor_fx_invoices_paid_at_usd,
-    coalesce(cip.count_deel_invoices_paid_at, 0) as count_deel_invoices_paid_at,
-    coalesce(cip.sum_deel_invoices_paid_at_usd, 0) as sum_deel_invoices_paid_at_usd,
-    coalesce(cip.count_deel_fx_invoices_paid_at, 0) as count_deel_fx_invoices_paid_at,
-    coalesce(cip.sum_deel_fx_invoices_paid_at_usd, 0) as sum_deel_fx_invoices_paid_at_usd,
-    coalesce(cip.count_mass_pay_invoices_paid_at, 0) as count_mass_pay_invoices_paid_at,
-    coalesce(cip.sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
-    coalesce(cip.count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
-    coalesce(cip.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd,
+    sfo.count_total_invoices_paid_at,
+    sfo.count_contractor_invoices_paid_at,
+    sfo.sum_contractor_invoices_paid_at_usd,
+    sfo.count_contractor_fx_invoices_paid_at,
+    sfo.sum_contractor_fx_invoices_paid_at_usd,
+    sfo.count_deel_invoices_paid_at,
+    sfo.sum_deel_invoices_paid_at_usd,
+    sfo.count_deel_fx_invoices_paid_at,
+    sfo.sum_deel_fx_invoices_paid_at_usd,
+    sfo.count_mass_pay_invoices_paid_at,
+    sfo.sum_mass_pay_invoices_paid_at_usd,
+    sfo.count_mass_pay_fx_invoices_paid_at,
+    sfo.sum_mass_pay_fx_invoices_paid_at_usd,
     -- Advances
     coalesce(aca.count_total_advances_active, 0) as count_total_advances_active,
     coalesce(aca.sum_total_advance_amount_active_usd, 0) as sum_total_advance_amount_active_usd,
     coalesce(aca.sum_total_advance_revenue_active_usd, 0) as sum_total_advance_revenue_active_usd,
     coalesce(aca.sum_total_advance_purchased_active_usd, 0) as sum_total_advance_purchased_active_usd,
     coalesce(aca.sum_total_advance_outstanding_usd, 0) as sum_total_advance_outstanding_usd
-
-from 
-    active_contractor_contracts acc
-    full outer join active_contractor_contracts_effective acce
-        on acc.date = acce.date
-        and acc.contractor_id = acce.contractor_id
-    full outer join contractor_invoices_paid_at cip
-        on acc.date = cip.date
-        and acc.contractor_id = cip.contractor_id
+from second_full_outer sfo
     full outer join active_contractor_advances aca
-        on acc.date = aca.date
-        and acc.contractor_id = aca.contractor_id
-
-order by 1 desc, 2
+        on sfo.day = aca.date
+        and sfo.contractor_id = aca.contractor_id
