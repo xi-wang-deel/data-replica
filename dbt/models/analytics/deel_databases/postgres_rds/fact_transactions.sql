@@ -29,7 +29,7 @@ select
 from
      {{ active_snapshot('transactions_snapshot') }} as t
     left join {{ active_snapshot('invoices_snapshot') }} as i
-        on i.transaction_id = t.transaction_id
+        on i.invoice_id = t.invoice_id
     left join {{ active_snapshot('withdrawal_snapshot') }} as wi
         on wi.transaction_id = t.transaction_id
     left join {{ active_snapshot('withdraw_method_snapshot') }} as wm -- noqa: PRS
