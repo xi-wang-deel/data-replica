@@ -1,5 +1,4 @@
 import json
-import pickle
 from collections import namedtuple
 from collections.abc import Iterable
 from typing import Optional, List, Tuple, Union
@@ -43,12 +42,8 @@ class DbtTaskGenerator(TaskMixin):
     """
 
     parent_ui_color = '#DBE0E6'
-    child_ui_color = '#D7EAFF'
     wanted_objects = set(['model', 'snapshot'])
-    dbt_commands = {
-        'model': 'run -m',
-        'snapshot': 'snapshot -s',
-    }
+    dbt_command = 'build -s'
 
     def __init__(
         self, 
@@ -63,7 +58,6 @@ class DbtTaskGenerator(TaskMixin):
 
         self.data = get_manifest()
         self.nodes = self._filter_nodes()
-        self.test_models = self._get_test_models()
         self.dbt_tasks = self._prep_tasks()
         
     
@@ -87,23 +81,13 @@ class DbtTaskGenerator(TaskMixin):
         node_names = set(n.name for n in self.nodes)
 
         for node in self.nodes:
-            # Set dependency to run tests
-            obj_type = node.name.split('.')[0]
-            
-            if node.name.split('.')[-1] in self.test_models:
-                test = node.name.replace(obj_type, 'test')
-                self.dbt_tasks[node.name] >> self.dbt_tasks[test]
-            
             # Set all model -> model dependencies
             upstream_nodes = self.data['nodes'][node.name]['depends_on']['nodes']
 
             for upstream_node in upstream_nodes:
                 if upstream_node.split('.')[0] in self.wanted_objects and upstream_node in node_names:
+                    self.dbt_tasks[upstream_node] >> self.dbt_tasks[node.name]
                     
-                    upstream_type = upstream_node.split('.')[0]
-                    upstream_test = upstream_node.replace(upstream_type, 'test')
-                    (self.dbt_tasks[upstream_test] if upstream_node.split('.')[-1] in self.test_models else self.dbt_tasks[upstream_node]) >> self.dbt_tasks[node.name]
-
                     if downstream: dependencies.add(upstream_node)
 
             # Set upstream nodes
@@ -124,47 +108,26 @@ class DbtTaskGenerator(TaskMixin):
         return
 
 
-    def _make_dbt_task(self, node: str, obj_type: str, dbt_cmd: str) -> BashOperator:
-        """Returns an Airflow operator either run and test an individual object"""
+    def _make_dbt_task(self, node: str, dbt_cmd: str) -> BashOperator:
+        """Returns an Airflow operator build an individual object"""
         obj_name = node.split('.')[-1]
-        if 'test' in dbt_cmd: node = node.replace(obj_type, 'test')
 
         return BashOperator(
             task_id=node.replace('.snowflake',''),
-            task_group=self.child_group,
             bash_command=f'dbt --use-experimental-parser --no-write-json {dbt_cmd} {obj_name} {DBT_CONFIG}',
             dag=self.dag,
-            execution_timeout=self.kwargs.get('execution_timeout'),
+            **self.kwargs,
         )
-
 
     def _prep_tasks(self) -> dict:
         """Returns a dict containing the dbt operators"""
-        dbt_tasks = {}
         with TaskGroup(
             group_id='dbt_' + ('-'.join(self.tag) +'_' if self.tag else '') + 'group', 
             dag=self.dag, 
             ui_color=self.parent_ui_color
         ) as self.parent_group:
-            
-            for node in self.nodes:
-
-                obj_type = node.name.split('.')[0] # wanted_objects
-                self.child_group = None
-
-                if node.name.split('.')[-1] in self.test_models:
-                    self.child_group = TaskGroup(
-                        group_id=node.name.split('.')[-1], 
-                        dag=self.dag, 
-                        ui_color=self.child_ui_color
-                    )
-                    test = node.name.replace(obj_type, 'test')
-                    dbt_tasks[test] = self._make_dbt_task(node.name, obj_type, 'test -m')
-                
-                cmd = self.dbt_commands.get(obj_type)       
-                dbt_tasks[node.name] = self._make_dbt_task(node.name, obj_type, cmd)
-
-        return dbt_tasks
+            return {node.name: self._make_dbt_task(node.name, self.dbt_command) 
+                    for node in self.nodes}
 
 
     def _filter_nodes(self) -> List[Tuple[str, str]]:
@@ -181,12 +144,3 @@ class DbtTaskGenerator(TaskMixin):
                         if tag in self.data['nodes'][node]['tags']] 
 
         return wanted_nodes
-
-
-    def _get_test_models(self) -> set:
-        """Get models with tests from pickle file"""
-        file_name = DBT_HOME + '/models_to_test.pickle'
-        with open(file_name, "rb") as f:
-            models = pickle.load(f)
-
-        return models

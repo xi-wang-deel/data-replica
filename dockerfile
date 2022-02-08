@@ -21,10 +21,6 @@ COPY ./orchestration /home/airflow/orchestration
 RUN pip3 install apache-airflow-providers-amazon==1.4.0
 # RUN pip3 install apache-airflow-providers-slack[http]==3.0.0
 
-# ENTRYPOINT sh ./entrypoint.sh
-ENV DBT_PROFILES_DIR /home/airflow/dbt
-RUN python3 /home/airflow/orchestration/dbt_cd/pickle_tests.py
-
 # Update and install git
 # This is here so that sys_checks runs successfully
 # Remove to increase build speed

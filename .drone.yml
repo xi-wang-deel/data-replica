@@ -96,19 +96,6 @@ steps:
       from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH
     DBT_TARGET: /tmp/dbt_target
 
-- name: pickle test set
-  image: python:3.7.10-slim
-  depends_on:
-    - set key path
-  when:
-    event:
-      - push
-  commands:
-    - |
-      export PYTHONPATH=/drone/src/orchestration
-      export DBT_PROFILES_DIR=/drone/src/airflow/dags/dbt
-      python3 orchestration/dbt_cd/pickle_tests.py
-
 - name: run adhoc sql
   image: python:3.7.10-slim
   depends_on: 
@@ -147,7 +134,6 @@ steps:
 - name: sync dags
   image: plugins/s3-sync:latest
   depends_on: 
-    - pickle test set
     - run adhoc sql
   when:
     event:
