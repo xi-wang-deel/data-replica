@@ -10,7 +10,8 @@ explore: salesforce_model {
   sql_always_where: ${partner_ref_code} is not null ;;
   label: "Leads and Opportunities"
   join: partner_pricebook {
-    from: partner_pricebook
+    #from: partner_pricebook
+    from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one
     sql_on: ${salesforce_model.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
