@@ -7,17 +7,34 @@
 
 with reopening_status as (
     select
-        ticket_id,
-        field_name,
-        updated,
-        user_id,
-        value,
-        lag(value) over (partition by ticket_id order by updated asc) as previous_status,
-        lag(user_id) over (partition by ticket_id order by updated asc) as previous_user,
-        lag(updated) over (partition by ticket_id order by updated asc) as previous_status_update
+        t.ticket_id,
+        t.field_name,
+        t.updated,
+        t.user_id,
+        t.value,
+        ur.name as user_name,
+        ur.role as user_role,
+        lag(t.value) over (partition by t.ticket_id order by t.updated asc) as previous_status,
+        lag(t.user_id) over (partition by t.ticket_id order by t.updated asc) as previous_user,
+        lag(ur.name) over (partition by t.ticket_id order by t.updated asc) as previous_user_name,
+        lag(t.updated) over (partition by t.ticket_id order by t.updated asc) as previous_status_update,
+        case
+           when t.value = 'open' and previous_status in ('hold', 'solved', 'pending')
+               and previous_user != t.user_id
+               then 'reopened'
+           when previous_user = t.user_id
+                then null
+           else t.value
+           end as new_status,
+       case
+           when t.value in ('hold', 'solved', 'pending') and previous_status = 'open'
+               then datediff(seconds, previous_status_update, t.updated)
+           end as time_handling
     from
-         {{ source('zendesk_support', 'ticket_field_history') }}
-    where field_name = 'status'
+         {{ source('zendesk_support', 'ticket_field_history') }} as t
+    left join {{ source('zendesk_support', 'user') }} as ur
+            on t.user_id = ur.id
+    where t.field_name = 'status'
 ),
 
 calculations as (
@@ -27,21 +44,15 @@ calculations as (
        updated,
        user_id,
        value,
+       user_name,
+       user_role,
+       new_status,
+       time_handling,
        previous_status,
        previous_user,
+       previous_user_name,
        previous_status_update,
-       case
-           when value = 'open' and previous_status in ('hold', 'solved', 'pending')
-               and previous_user != user_id
-               then 'Reopened'
-           when previous_user = user_id
-                then null
-           else value
-           end as new_status,
-       case
-           when value in ('hold', 'solved', 'pending') and previous_status = 'open'
-               then datediff(seconds, previous_status_update, updated)
-           end as time_handling
+       lag(new_status) over (partition by ticket_id order by updated asc) as previous_new_status
     from reopening_status
 )
 
@@ -63,7 +74,9 @@ select
     t.user_id,
     ur.name as user_name,
     ur.role as user_role,
-    ca.new_status,
+    case
+        when ca.previous_new_status in ('open', 'reopened') then ca.previous_new_status
+    end as new_status,
     ca.time_handling,
     iff(ca.time_handling is not null, ca.previous_status_update, null) as previous_status_update
 from {{ source('zendesk_support', 'ticket_field_history') }} as t
