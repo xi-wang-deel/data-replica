@@ -6,22 +6,21 @@
 ) }}
 
 select
-    rfi_id,
-    psp,
-    type,
-    link,
-    deel_invoice_id,
-    deel_withdrawal_id,
-    deel_responed,
-    psp_last_status,
-    rfi_created_at,
-    rfi_subject
+    _row as rfi_id,
+    nullif(psp, '-') as psp,
+    nullif(type, '-') as type,
+    nullif(link, '-') as link,
+    nullif(deel_invoice_id, '-') as deel_invoice_id,
+    nullif(deel_withdrawal_id, '-') as deel_withdrawal_id,
+    nullif(deel_responed, '-') as deel_responed,
+    nullif(psp_last_status, '-') as psp_last_status,
+    nullif(rfi_created_at, '-') as rfi_created_at,
+    nullif(rfi_subject, '-') as rfi_subject
 from
-    {{ ref('payment_rfis_snapshot') }}
+    {{ source('google_sheets', 'payment_rfis') }}
 where
-    dbt_valid_to is null
     -- clean non valid dates
-    and rfi_created_at not ilike '%Mon%'
+    rfi_created_at not ilike '%Mon%'
     and rfi_created_at not ilike '%Tue%'
     and rfi_created_at not ilike '%Wed%'
     and rfi_created_at not ilike '%Thu%'
