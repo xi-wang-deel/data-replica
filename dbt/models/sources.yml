@@ -61,6 +61,37 @@ sources:
     freshness:
       warn_after: {count: 24, period: hour}
 
+  - name: hubspot
+    database: raw
+    tables:
+      - name: contact_form_submission
+      - name: contact
+    freshness:
+      warn_after: { count: 24, period: hour }
+
+  - name: jira
+    database: raw
+    tables:
+      - name: comment
+      - name: issue
+      - name: issue_type
+      - name: priority
+      - name: project
+      - name: resolution
+      - name: status
+      - name: status_category
+      - name: user
+      - name: field
+      - name: issue_field_history
+      - name: epic
+      - name: board
+      - name: sprint
+      - name: issue_board
+      - name: field_option
+      - name: issue_multiselect_history
+      - name: project_category
+      - name: user_group
+      - name: sla
 
   - name: sendgrid
     database: raw
@@ -76,10 +107,8 @@ sources:
     freshness:
       warn_after: { count: 24, period: hour }
 
-  - name: hubspot
+  - name: stripe
     database: raw
-    tables:
-      - name: contact_form_submission
-      - name: contact
-    freshness:
-      warn_after: { count: 24, period: hour }
+    tables: 
+      - name: charge
+      - name: dispute
