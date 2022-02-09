@@ -11,7 +11,7 @@ select
     charge_id,
     amount,
     balance_transaction,
-    currency,
+    upper(currency) as currency,
     evidence_access_activity_log,
     evidence_billing_address,
     evidence_cancellation_policy,

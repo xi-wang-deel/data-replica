@@ -12,7 +12,7 @@ from dbt_utils import DbtTaskGenerator
 default_args = {
     'owner':'Anthony',
     'depends_on_past': False,
-    'start_date': datetime(2022, 2, 9),
+    'start_date': datetime.datetime(2022, 2, 9),
     'on_failure_callback': slack_alert,
     'retries': 1,
     'retry_delay': timedelta(minutes=1),

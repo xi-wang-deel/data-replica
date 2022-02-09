@@ -32,7 +32,7 @@ select
     application_fee_amount,
     calculated_statement_descriptor,
     captured,
-    currency,
+    upper(currency) as currency,
     description,
     destination,
     failure_code,
