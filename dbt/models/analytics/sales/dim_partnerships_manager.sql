@@ -15,3 +15,4 @@ from
 where asa.account_type = 'Partner'
     and asa.partner_ref_code is not null
     and asu.team = 'Partnerships'
+qualify row_number() over (partition by asa.partner_ref_code order by asa.created_date desc) = 1
