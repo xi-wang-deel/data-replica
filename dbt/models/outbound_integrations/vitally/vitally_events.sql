@@ -44,18 +44,48 @@ with all_events as (
         eor.termination_requested_at as timestamp,
         fc.organization_id as account_id,
         null as user_id,
-        object_construct('Requested termination date', eor.requested_termination_date) as meta_data
+        object_construct(
+            'Requested termination date', eor.requested_termination_date,
+            'Date requested', eor.termination_requested_at,
+            'Desired end date', eor.end_date,
+            'Ending type', eor.ending_type,
+            'Country', eor.employment_country,
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email
+        ) as meta_data
     from {{ ref('fact_eor_contracts') }} eor
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = eor.contract_id
     where eor.termination_requested_at is not null
+
+    union all
+
+    select
+        'EOR Quote Request' as event,
+        eor.quote_requested_at as timestamp,
+        fc.organization_id as account_id,
+        null as user_id,
+        object_construct(
+            'EOR quote request', eor.quote_requested_at,
+            'Client name', eor.client_name,
+            'Job title', eor.job_title,
+            'Client country', eor.client_country,
+            'Employee nationality', eor.employee_nationality,
+            'Start date', eor.start_date
+        ) as meta_data
+    from 
+        {{ ref('fact_eor_contracts') }} eor
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+    where 
+        eor.quote_requested_at is not null
 )
 
 select
-       {{ dbt_utils.surrogate_key(['md.event', 'md.timestamp', 'md.account_id', 'md.user_id', 'md.meta_data']) }} as message_id,
-       md.event,
-       md.timestamp,
-       md.account_id,
-       md.user_id,
-       md.meta_data
+    {{ dbt_utils.surrogate_key(['md.event', 'md.timestamp', 'md.account_id', 'md.user_id', 'md.meta_data']) }} as message_id,
+    md.event,
+    md.timestamp,
+    md.account_id,
+    md.user_id,
+    md.meta_data
 from all_events md

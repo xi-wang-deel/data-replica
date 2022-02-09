@@ -5,6 +5,9 @@
     tags = ["postgres_rds_dimensions", "transform"]
 )}}
 
+{%- set private_domains = "('gmail', 'letsdeel', 'yahoo', 'aol', 'googlemail', 'protonmail',
+            'outlook', 'hotmail', 'mail', 'heymail', 'qq')" -%}
+
 with contractor_advances as (
     select
         profile_id as contractor_id,
@@ -37,6 +40,7 @@ select distinct
     con.created_at,
     con.email,
     split_part(split_part(con.email, '@', 2), '.', 1) as domain,
+    iff(domain in {{ private_domains }}, 'private_domain', 'professional_domain') as domain_type,
     con.name,
     con.country,
     case
