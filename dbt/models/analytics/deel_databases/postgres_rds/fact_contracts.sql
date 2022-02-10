@@ -79,7 +79,7 @@ select distinct
     cs.seniority_id,
 
     cs.contract_oid,
-    'https://admin.deel.network/contracts_new/' || cs.contract_oid as admin_dash_link,
+    'https://admin.deel.network/contracts/' || cs.contract_oid as admin_dash_link,
     cs.name,
     cs.state,
     cs.job_title_name,
