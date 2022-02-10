@@ -112,3 +112,4 @@ sources:
     tables: 
       - name: charge
       - name: dispute
+      - name: payment_method

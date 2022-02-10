@@ -7,16 +7,18 @@
 
 select
     id as stripe_charge_id,
+    balance_transaction_id as stripe_balance_transaction_id,
+    bank_account_id as stripe_bank_account_id,
+    card_id as stripe_card_id,
+    customer_id as stripe_customer_id,
+    invoice_id as stripe_invoice_id,
+    payment_intent_id as stripe_payment_intent_id,
+    payment_method_id as stripe_payment_method_id,
+    source_id as stripe_source_id,
+    transfer_id as stripe_transfer_id,
+
     connected_account_id,
-    card_id,
-    bank_account_id,
-    source_id,
-    balance_transaction_id,
-    customer_id,
-    invoice_id,
-    payment_intent_id,
-    payment_method_id,
-    transfer_id,
+
     amount,
     amount_refunded,
     application,
@@ -31,7 +33,6 @@ select
     billing_detail_phone,
     application_fee_amount,
     calculated_statement_descriptor,
-    captured,
     upper(currency) as currency,
     description,
     destination,
@@ -39,7 +40,6 @@ select
     failure_message,
     fraud_details_user_report,
     fraud_details_stripe_report,
-    livemode,
     on_behalf_of,
     outcome_network_status,
     outcome_reason,
@@ -47,11 +47,9 @@ select
     outcome_risk_score,
     outcome_seller_message,
     outcome_type,
-    paid,
     receipt_email,
     receipt_number,
     receipt_url,
-    refunded,
     shipping_address_city,
     shipping_address_country,
     shipping_address_line_1,
@@ -68,6 +66,11 @@ select
     transfer_data_destination,
     transfer_group,
     metadata,
+
+    captured as is_captured,
+    livemode as is_livemode,
+    paid as is_paid,
+    refunded as is_refunded,
     
     created as created_at
 from {{ source('stripe', 'charge') }}

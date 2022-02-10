@@ -7,8 +7,9 @@
 
 select
     id as stripe_dispute_id,
+    charge_id as stripe_charge_id,
+
     connected_account_id,
-    charge_id,
     amount,
     balance_transaction,
     upper(currency) as currency,
@@ -43,11 +44,12 @@ select
     evidence_details_has_evidence,
     evidence_details_past_due,
     evidence_details_submission_count,
-    is_charge_refundable,
-    livemode,
     reason,
     status,
     metadata,
+
+    is_charge_refundable,
+    livemode as is_livemode,
 
     created as created_at
 from {{ source('stripe', 'dispute') }}
