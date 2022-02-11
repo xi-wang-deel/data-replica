@@ -163,3 +163,4 @@ looker/queries/
 
 # Config
 *.ini
+logs/
