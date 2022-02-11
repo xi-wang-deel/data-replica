@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "zendesk_support",
     tags = ["zendesk_support"]
-)}}
+) }}
 
 with reopening_status as (
     select
@@ -75,7 +75,7 @@ select
     ur.name as user_name,
     ur.role as user_role,
     case
-        when ca.previous_new_status in ('open', 'reopened') then ca.previous_new_status
+        when ca.new_status in ('open', 'reopened') then ca.new_status
     end as new_status,
     ca.time_handling,
     iff(ca.time_handling is not null, ca.previous_status_update, null) as previous_status_update
