@@ -5,7 +5,17 @@
 ) }}
 
 -- 16
-with spread as (
+with conversion as (
+    select
+        fxt.conversion_date::date as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as conv_rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
+),
+
+spread as (
   select 
       tr.transaction_id, 
       inv.invoice_id,
@@ -16,7 +26,8 @@ with spread as (
       inv.payment_currency as currency,
       inv.exchange_fee,
       abs(tr.amount) as amount,
-      coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,
+      coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
+      iff(tr.currency not like 'USD%' and tr_rate = 1, c.conv_rate, tr_rate) as fx_rate,
       inv.currency_rates['risks'][inv.payment_currency]::numeric(38, 8) as fx_risks,
       inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
       case 
@@ -27,6 +38,9 @@ with spread as (
       {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
       join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
           on inv.transaction_id = tr.transaction_id
+        left join conversion c
+            on tr.currency = c.to_currency
+            and inv.paid_at::date = c.created_at_fx
   where 
       inv.status = 'paid'
       and inv.root_invoice_id is null

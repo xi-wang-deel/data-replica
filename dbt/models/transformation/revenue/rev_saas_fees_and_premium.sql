@@ -5,7 +5,17 @@
 ) }}
 
 -- 28+34
-with fees as (
+with conversion as (
+    select
+        fxt.conversion_date::date as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as conv_rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
+),
+
+fees as (
     select
         inv.transaction_id,
         inv.invoice_id,
@@ -25,7 +35,7 @@ with fees as (
         ifnull(inv.currency_rates['rates'][inv.currency], 1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate,
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
         te.is_deel_shield
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
@@ -60,7 +70,7 @@ with fees as (
         coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate,
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
         te.is_deel_shield
     from
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
@@ -102,7 +112,7 @@ with fees as (
         coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate,
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
         te.is_deel_shield
     from
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
@@ -138,13 +148,17 @@ select
     coalesce(fc.issued_at, fees.issued_at) as sales_revenue_date, -- coalesce(fc.first_due_date, fc.last_due_date, fees.issued_at) this dates were giving wrong results
     fees.currency,
     fees.saas_type,
-    fees.fx_rate,
+    fees._fx_rate,
+    iff(fees.currency not like 'USD%' and fees.rate = 1, c.conv_rate, fees._fx_rate) as fx_rate,
     fees.fx_risks,
     fees.fx_risk,
     fees.is_deel_shield,
     fees.rev_amount,
-    fees.rev_amount / fees.fx_rate as amount_usd
+    fees.rev_amount / fx_rate as amount_usd
 from 
     fees
     left join {{ ref('fact_invoices') }} fc
         on fc.invoice_id = fees.root_invoice_id
+    left join conversion c
+        on fees.currency = c.to_currency
+        and fees.paid_at::date = c.created_at_fx

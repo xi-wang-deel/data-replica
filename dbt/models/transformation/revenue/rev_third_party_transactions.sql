@@ -6,11 +6,14 @@
 
 
 -- Only one record has a missing rate
-with missing_rate as (
-    select 
-        'EUR' as to_currency,
-        0.902795 as rate,
-        '2019-12-02'::date as conversion_date
+with conversion as (
+    select
+        fxt.conversion_date::date as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as conv_rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
 ),
 
 payoneer as (
@@ -25,17 +28,18 @@ payoneer as (
         tr.currency,
         w.payment_method,
         abs(tr.amount) as amount,
-        iff(w.rates['rates'][tr.currency] is null and tr.currency = 'USD', 1, w.rates['rates'][tr.currency])::numeric(38, 8) as fxrate,
+        coalesce(w.rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
+        iff(tr.currency not like 'USD%' and tr_rate = 1, c.conv_rate, tr_rate) as rate,
         w.rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         w.rates['risk']::numeric(38,8) as fx_risk,
-        ifnull(fxrate, r.rate) * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
             on w.transaction_id = tr.transaction_id
-        left join missing_rate r
-            on tr.currency = r.to_currency
-            and w.paid_at::date = r.conversion_date
+        left join conversion c
+            on tr.currency = c.to_currency
+            and w.paid_at::date = c.created_at_fx
     where 
         tr.created_at between '1970-01-01' and '2021-04-16T15:19:00Z'
         and tr.transaction_type = 'pay_out'

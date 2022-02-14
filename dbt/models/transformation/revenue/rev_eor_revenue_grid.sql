@@ -5,7 +5,17 @@
 ) }}
 
 -- 10
-with invoice_data as (
+with conversion as (
+    select
+        fxt.conversion_date::date as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as conv_rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
+),
+
+invoice_data as (
     select
         inv.invoice_id,
         inv.contract_id,
@@ -17,8 +27,9 @@ with invoice_data as (
         inv.profile_id,
         inv.team_id,
         inv.currency as invoice_currency,
-        iff(inv.currency_rates['rates'][inv.currency] is null and inv.currency in ('USD', 'USDC'), 1, inv.currency_rates['rates'][inv.currency])::numeric(38,8) as fx_rate,
-        inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
+        ifnull(inv.currency_rates['rates'][inv.currency], 1)::numeric(38, 8) as inv_rate,
+        iff(inv.currency not like 'USD%' and inv_rate = 1, c.conv_rate, inv_rate) as fx_rate,
+        inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         sum(iff(hr.type = 'health_benefit', hr.total / fx_rate, 0)) as health_benefit_usd,
         sum(iff(hr.type = 'pension', hr.total / fx_rate, 0)) as pension_fee_usd,
         sum(iff(hr.type not in ('health_benefit', 'pension'), hr.total / fx_rate, 0)) as health_fee_usd
@@ -26,11 +37,14 @@ with invoice_data as (
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
         join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
             on hr.invoice_id = inv.invoice_id
+        left join conversion c
+            on inv.currency = c.to_currency
+            and inv.paid_at::date = c.created_at_fx
     where
         inv.status = 'paid' and
         (hr.type in ('health_benefit', 'pension', 'health_insurance_fee') or
         (hr.type = 'other' and hr.description = 'Insruance Fee'))
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13
 )
 
 select

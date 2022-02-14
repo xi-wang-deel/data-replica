@@ -5,7 +5,17 @@
 ) }}
 
 -- 8 
-with base as (
+with conversion as (
+    select
+        fxt.conversion_date::date as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as conv_rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
+),
+
+base as (
     select 
         tr.transaction_id, 
         tr.created_at, 
@@ -15,7 +25,8 @@ with base as (
         inv.paid_at, 
         tr.currency,
         abs(tr.amount)::numeric(38,8) as rev_amount,
-        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as rate,
+        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
+        iff(tr.currency not like 'USD%' and tr_rate = 1, c.conv_rate, tr_rate) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
@@ -23,6 +34,9 @@ with base as (
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
             on inv.invoice_id = tr.invoice_id
+        left join conversion c
+            on tr.currency = c.to_currency
+            and inv.paid_at::date = c.created_at_fx
     where 
         tr.contract_id = -204
         and tr.transaction_type = 'pay_out'

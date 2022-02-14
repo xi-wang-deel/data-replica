@@ -5,6 +5,16 @@
 ) }}
 
 -- 29
+with conversion as (
+    select
+        fxt.conversion_date::date as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as conv_rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
+)
+
 select 
     tr.transaction_id,
     tr.created_at,
@@ -14,7 +24,8 @@ select
     inv.paid_at,
     tr.currency,
     inv.deel_fee,
-    coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as fx_rate,
+    coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as inv_rate,
+    iff(tr.currency not like 'USD%' and inv_rate = 1, c.conv_rate, inv_rate) as fx_rate,
     inv.deel_fee / fx_rate as amount_usd,
     'v1' as version,
     te.is_deel_shield
@@ -24,6 +35,9 @@ from
         on tr.transaction_id = inv.transaction_id   -- TODO: #617 Should it be invoice_id?
     left join {{ date_snapshot('teams_snapshot', 'team_id') }} te 
         on tr.team_id = te.team_id
+    left join conversion c
+        on tr.currency = c.to_currency
+        and inv.paid_at::date = c.created_at_fx
 where 
     inv.status = 'paid'
     and tr.transaction_type = 'pay_in'
