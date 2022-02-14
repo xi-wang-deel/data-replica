@@ -429,6 +429,30 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."OSHD_IS_BUG" ;;
   }
 
+  dimension: incorrectly_requested_where_should_have_been_created_instead {
+    label: "Incorrectly Requested - Which Team should have received it instead"
+    type: string
+    sql: ${TABLE}."INCORRECTLY_REQUESTED" ;;
+    description: "When ticket is declined, indicates to which team should have been requested instead"
+  }
+
+  dimension: is_incorrectly_requested {
+    label: "Incorrectly Requested (Yes/No)"
+    type: yesno
+    sql: ${corresponding_type_of_this_request} in ('Incorrectly Requested')   ;;
+    description: "When ticket is declined, and should have been requested to another team is True"
+  }
+
+  dimension: corresponding_type_of_this_request {
+    type: string
+    sql: ${TABLE}."CORRESPONDING_TYPE_OF_THIS_REQUEST" ;;
+  }
+
+  dimension: decline_reason {
+    type: string
+    sql: ${TABLE}."DECLINE_REASON" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
