@@ -66,7 +66,7 @@ x-airflow-common:
     SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: DEV_OUTBOUND_INTEGRATIONS
   volumes:
     - ./airflow/dags:/opt/airflow/dags
-    # - ./logs:/opt/airflow/logs
+    - ./logs:/opt/airflow/logs
     # - ./plugins:/opt/airflow/plugins
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:

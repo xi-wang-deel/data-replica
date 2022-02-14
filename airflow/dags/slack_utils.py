@@ -37,7 +37,7 @@ def slack_alert(context: Dict[str, Any]):
         task=context.get('task_instance').task_id.split('.')[-1],
         dag=context.get('task_instance').dag_id,
         ti=context.get('task_instance'),
-        exec_date='{0:%Y-%m-%d %H:%M:%S}'.format(context.get('execution_date')),
+        exec_date='{0:%Y-%m-%d %H:%M:%S}'.format(context.get('data_interval_start')),
         log_url=f'<{context.get("task_instance").log_url}|*Task logs*>',
     )
 
