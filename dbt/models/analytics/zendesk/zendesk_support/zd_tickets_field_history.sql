@@ -19,7 +19,7 @@ with reopening_status as (
         lag(ur.name) over (partition by t.ticket_id order by t.updated asc) as previous_user_name,
         lag(t.updated) over (partition by t.ticket_id order by t.updated asc) as previous_status_update,
         case
-           when t.value = 'open' and previous_status in ('solved')
+           when t.value = 'open' and previous_status in ('hold', 'solved', 'pending')
                and previous_user != t.user_id
                then 'reopened'
            when previous_user = t.user_id

@@ -1,9 +1,9 @@
 view: tickets_reopened{
   view_label: "Tickets Reopened"
   derived_table: {
-    sql: select ticket_id, count(*) as reopened
+    sql: select ticket_id, (count(*)-1) as reopened
       from "ANALYTICS"."DBT_ZENDESK_SUPPORT"."ZD_TICKETS_FIELD_HISTORY"
-      where new_status IN  ('reopened')
+      where value IN  ('open')
       group by 1
       having reopened > 0
       order by 2 desc
