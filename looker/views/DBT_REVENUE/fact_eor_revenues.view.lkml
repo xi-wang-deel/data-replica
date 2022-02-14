@@ -76,14 +76,14 @@ view: fact_eor_revenues {
 
   measure: management_fee {
     type: sum
-    sql: ${TABLE}."management_fee" ;;
+    sql: ${TABLE}."MANAGEMENT_FEE" ;;
     value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
     group_label: "Management fee"
   }
 
   measure: management_fee_usd {
     type: sum
-    sql: ${TABLE}."management_fee_usd" ;;
+    sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Management fee"
   }
