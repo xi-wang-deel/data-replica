@@ -383,6 +383,48 @@ legal_request_type as (
         and ifh.value is not null
 ),
 
+incorrectly_requested as (
+    select
+        ifh.issue_id,
+        fo.name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+        on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10413')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+corresponding_type_of_this_request as (
+    select
+        ifh.issue_id,
+        fo.name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+        on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10411')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+decline_reason as (
+    select
+        ifh.issue_id,
+        fo.name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+        on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10403','customfield_10405')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 oshd_request_type as (
     select
         ifh.issue_id,
@@ -597,6 +639,9 @@ combine as (
         end as production_bug,
         cnr.value as client_name_requester,
         coalesce(lrt.name,lrs.legal_summary_type) as legal_request_type,
+        inre.name as incorrectly_requested,
+        ct.name as corresponding_type_of_this_request,
+        dr.name as decline_reason,
         lar.assigned_region_legal,
         case
             when ilsp.resolved_at is null
@@ -670,6 +715,12 @@ combine as (
             on lrs.issue_id = ilsp.issue_id
         left join legal_request_type lrt
             on lrt.issue_id = ilsp.issue_id
+        left join incorrectly_requested as inre
+            on inre.issue_id = ilsp.issue_id
+        left join corresponding_type_of_this_request as ct
+            on ct.issue_id = ilsp.issue_id
+        left join decline_reason as dr
+            on dr.issue_id = ilsp.issue_id
         left join ticket_legal_region lar
             on lar.issue_id = ilsp.issue_id
         left join contractor_email1 ce1
@@ -747,6 +798,9 @@ select
         when legal_request_type in ('Contractor Agreements', 'Commercial Agreements', 'GDPR, Privacy and Compliance', 'Immigration and Mobility', 'Recruitment Agency Contracts', 'Other') then legal_request_type
         else issue_type
     end as legal_request_type,
+    incorrectly_requested,
+    corresponding_type_of_this_request,
+    decline_reason,
     assigned_region_legal,
     days_open,
     contractor_email,
