@@ -184,7 +184,7 @@ with revenue_union as (
         invoice_issued_at::date as revenue_date,
         invoice_issued_at::date as sales_revenue_date,
         'eor' as type,
-        contract_currency, 
+        contract_currency,
         amount_usd,
         amount as amount_in_local_currency,
         fx_rate as fx_rate
@@ -263,7 +263,7 @@ with revenue_union as (
 
     union all
     select 
-        transaction_id,
+        transaction_id, 
         null as invoice_id,
         null as contract_id,
         case revenue_type 
@@ -490,6 +490,7 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate
+
     from {{ ref('rev_transferwise_fee') }}
     where 
         revenue_date <= '{{ max_date }}'
@@ -508,7 +509,7 @@ with revenue_union as (
         paid_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
         'transferwise' as type,
-        'USD' as currency, -- The currency conversions are hard coded 
+        'USD' as currency, -- The currency conversions are hard coded
         amount_usd,
         amount_usd as amount_in_local_currency,
         1 as fx_rate

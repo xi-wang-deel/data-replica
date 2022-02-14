@@ -8,12 +8,7 @@ view: fact_eor_revenues {
     sql: ${TABLE}."INVOICE_ID" ;;
   }
 
-  dimension: contract_id {
-    type: number
-    sql: ${TABLE}."CONTRACT_ID" ;;
-  }
-
-  dimension_group: created {
+  dimension_group: invoice_issued {
     type: time
     timeframes: [
       raw,
@@ -28,9 +23,19 @@ view: fact_eor_revenues {
     sql: ${TABLE}."INVOICE_ISSUED_AT" ;;
   }
 
-  dimension: eor_type {
+  dimension: invoice_currency {
     type: string
-    sql: ${TABLE}."EOR_TYPE" ;;
+    sql: ${TABLE}."INVOICE_CURRENCY" ;;
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
+  dimension: contract_currency {
+    type: string
+    sql: ${TABLE}."CONTRACT_CURRENCY" ;;
   }
 
   dimension: eor_country {
@@ -38,60 +43,82 @@ view: fact_eor_revenues {
     sql: ${TABLE}."EOR_COUNTRY" ;;
   }
 
-  dimension: eor_management_commission {
-    type: number
-    sql: ${TABLE}."EOR_MANAGEMENT_COMMISSION" ;;
+  dimension: eor_type {
+    type: string
+    sql: ${TABLE}."EOR_TYPE" ;;
   }
 
-  measure: sum_management_fee_usd {
-    type: sum
-    sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
+  dimension: employee_legal_name {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_LEGAL_NAME" ;;
   }
 
-  measure: sum_adjustments_usd {
-    type: sum
-    sql: ${TABLE}."ADJUSTMENTS_USD" ;;
+  dimension: employee_email {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_EMAIL" ;;
   }
 
-  measure: sum_eor_revenue {
+  dimension: eor_email {
+    type: string
+    sql: ${TABLE}."EOR_EMAIL" ;;
+  }
+
+  dimension: eor_name {
+    type: string
+    sql: ${TABLE}."EOR_NAME" ;;
+  }
+
+  measure: invoice_amount {
     type: sum
-    sql: ${TABLE}."AMOUNT_USD" ;;
+    sql: ${TABLE}."INVOICE_AMOUNT" ;;
+    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+  }
+
+  measure: management_fee {
+    type: sum
+    sql: ${TABLE}."management_fee" ;;
+    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+    group_label: "Management fee"
+  }
+
+  measure: management_fee_usd {
+    type: sum
+    sql: ${TABLE}."management_fee_usd" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    drill_fields: [eor_country, eor_type, sum_eor_revenue, sum_management_fee_usd, eor_management_commission, sum_adjustments_usd]
+    group_label: "Management fee"
   }
 
-  measure: count_eor_contracts {
-    type:  count_distinct
-    sql: ${contract_id} ;;
-  }
-
-  measure: avg_eor_revenue {
-    type:  number
-    value_format_name:  usd_0
-    sql: ${sum_eor_revenue} / ${count_eor_contracts} ;;
-    group_label: "AVG metrics"
-  }
-
-  measure: avg_management_fee {
-    type:  average
-    value_format_name:  usd_0
-    sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
-    group_label: "AVG metrics"
-  }
-
-  measure: avg_management_commission {
-    type:  average
-    value_format_name: percent_0
+  dimension: eor_management_commission {
+    type: string
     sql: ${TABLE}."EOR_MANAGEMENT_COMMISSION" ;;
-    group_label: "AVG metrics"
   }
 
-  measure: avg_adjustment {
-    type:  average
-    value_format: ".00$"
+  measure: adjustments {
+    type: sum
+    sql: ${TABLE}."ADJUSTMENTS" ;;
+    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+    group_label: "Adjustments"
+  }
+
+  measure: adjustments_usd {
+    type: sum
     sql: ${TABLE}."ADJUSTMENTS_USD" ;;
-    group_label: "AVG metrics"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    group_label: "Adjustments"
   }
 
+  measure: revenue_amount {
+    type: sum
+    sql: ${TABLE}."REVENUE_AMOUNT" ;;
+    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+    group_label: "Revenue"
+  }
+
+  measure: revenue_amount_usd {
+    type: sum
+    sql: ${TABLE}."REVENUE_AMOUNT_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    group_label: "Revenue"
+  }
 
 }

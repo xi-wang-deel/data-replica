@@ -27,6 +27,8 @@ select
     r.fx_rate,
     r.health_benefit_usd,
     r.health_fee_usd,
-    r.pension_fee_usd
+    r.pension_fee_usd,
+    r.health_fee_usd + r.pension_fee_usd as total_eor_grid_revenue
+
 from
     {{ ref('rev_eor_revenue_grid') }} r

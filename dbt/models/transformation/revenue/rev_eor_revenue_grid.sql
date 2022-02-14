@@ -17,8 +17,8 @@ with invoice_data as (
         inv.profile_id,
         inv.team_id,
         inv.currency as invoice_currency,
-        inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         iff(inv.currency_rates['rates'][inv.currency] is null and inv.currency in ('USD', 'USDC'), 1, inv.currency_rates['rates'][inv.currency])::numeric(38,8) as fx_rate,
+        inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         sum(iff(hr.type = 'health_benefit', hr.total / fx_rate, 0)) as health_benefit_usd,
         sum(iff(hr.type = 'pension', hr.total / fx_rate, 0)) as pension_fee_usd,
         sum(iff(hr.type not in ('health_benefit', 'pension'), hr.total / fx_rate, 0)) as health_fee_usd

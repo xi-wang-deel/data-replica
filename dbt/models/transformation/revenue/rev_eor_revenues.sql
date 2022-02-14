@@ -19,17 +19,20 @@ eor_invoices as (
   select 
     inv.invoice_id,
     inv.contract_id,
-    inv.status, 
+    inv.status,
+    inv.amount as invoice_amount,
+    inv.currency as invoice_currency,
     inv.transaction_id, 
     coalesce(pi.issued_at, inv.issued_at, inv.created_at) as invoice_issued_at,
     object_construct('invoiceId', inv.invoice_id, 'status', inv.status, 'reactivatedInvoiceId', inv.reactivated_invoice_id) as payload,
     inv.currency as contract_currency,
     inv.profile_id,
     inv.team_id,
-    inv.type as invoice_type,
     eor_c.eor_country,
     eor_c.exclusivity_end,
     iff(eor_c.exclusivity_end > coalesce(pi.issued_at, inv.issued_at, inv.created_at), 'free', eor_c.eor_type) as eor_type,
+    eor_c.employee_legal_name,
+    eor_c.employee_email,
     eor_c.eor_email,
     eor_c.eor_name,
     eor_c.eor_management_commission,
@@ -57,14 +60,15 @@ eor_invoices as (
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type != 'EOR_DEPOSIT'
     group by 
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
 ),
 
 eor_conversion as (
     select 
         e.transaction_id, 
         e.invoice_id,
-        e.invoice_type,
+        e.invoice_amount,
+        e.invoice_currency,
         e.contract_id,
         e.contract_currency, 
         e.invoice_issued_at::date as invoice_issued_at,
@@ -72,13 +76,15 @@ eor_conversion as (
         e.team_id,
         e.eor_country,
         e.eor_type,
+        e.employee_legal_name,
+        e.employee_email,
         e.eor_email,
         e.eor_name,
+        coalesce(e.fx_rate_from_invoice, fxt.rate) as fx_rate,
         e.management_fee,
+        round(e.management_fee / fx_rate, 2) as management_fee_usd,
         coalesce(e.adjustments, 0) as adjustments,
-        ifnull(e.fx_rate_from_invoice, fxt.rate) as fx_rate,
-        e.management_fee / fx_rate as management_fee_usd,
-        e.adjustments / fx_rate as adjustments_usd,
+        coalesce(e.adjustments / fx_rate, 0) as adjustments_usd,
         e.original_eor_management_commission,
         case
             when e.eor_type = 'free' then 0
@@ -109,14 +115,17 @@ eor_conversion as (
 select 
     transaction_id, 
     invoice_id,
-    invoice_type,
+    invoice_amount,
+    invoice_currency,
     contract_id,
     invoice_issued_at,
     profile_id,
     team_id,
-    contract_currency, 
+    contract_currency,
     eor_country,
     eor_type,
+    employee_legal_name,
+    employee_email,
     eor_email,
     eor_name,
     fx_rate,
