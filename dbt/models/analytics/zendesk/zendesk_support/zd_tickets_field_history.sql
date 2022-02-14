@@ -26,6 +26,7 @@ with reopening_status as (
                 then null
            else t.value
            end as new_status,
+       iff(t.value = 'open' and previous_status in ('solved'), true, false) as was_reopened,
        case
            when t.value in ('hold', 'solved', 'pending') and previous_status = 'open'
                then datediff(seconds, previous_status_update, t.updated)
@@ -52,7 +53,8 @@ calculations as (
        previous_user,
        previous_user_name,
        previous_status_update,
-       lag(new_status) over (partition by ticket_id order by updated asc) as previous_new_status
+       lag(new_status) over (partition by ticket_id order by updated asc) as previous_new_status,
+       was_reopened
     from reopening_status
 )
 
@@ -77,6 +79,7 @@ select
     case
         when ca.previous_new_status in ('open', 'reopened') then ca.previous_new_status
     end as new_status,
+    ca.was_reopened,
     ca.time_handling,
     iff(ca.time_handling is not null, ca.previous_status_update, null) as previous_status_update
 from {{ source('zendesk_support', 'ticket_field_history') }} as t
