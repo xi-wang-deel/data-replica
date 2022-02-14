@@ -73,7 +73,7 @@ view: tickets_field_history {
     sql: ${TABLE}.value ;;
   }
 
-  dimension: ticket_status {
+  dimension: cx_ticket_status {
     type: string
     sql: ${TABLE}.new_status ;;
   }
