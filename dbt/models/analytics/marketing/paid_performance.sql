@@ -22,6 +22,18 @@ all_platform_data as (
     where day >= '2021-06-01'
 ),
 
+all_platform_data_channels as (
+    select * 
+    from all_platform_data 
+    where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'capterra', 'quora_paid_ads')
+),
+
+all_platform_data_google as (
+    select * 
+    from all_platform_data 
+    where channel in ('google_paid_ads')
+),
+
 final as (
     select
         coalesce(a.day,b.day,final_heap_model.period)::date as day,
@@ -113,13 +125,22 @@ final as (
         coalesce(final_heap_model.attribution_closed_won,0) as closed
     from
         final_heap_model
-        full outer join (select * from all_platform_data where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'capterra', 'quora_paid_ads')) a
+        full outer join all_platform_data_channels a
             on a.day::date = final_heap_model.period::date
             and a.campaign_name = final_heap_model.campaign
-        full outer join (select * from all_platform_data where channel in ('google_paid_ads')) b
+        full outer join all_platform_data_google b
             on b.day::date = final_heap_model.period::date
             and b.campaign_id::text = final_heap_model.campaign::text
     order by 1 desc,2,4 desc
+),
+
+first_day_of_campaign as (
+    select
+        channel,
+        campaign,
+        min(day) as first_day
+    from final
+    group by 1,2
 ),
 
 last_day_with_spend as (
@@ -152,20 +173,23 @@ select
             then 'Running'
         else 'No Spend'
     end as campaign_status,
+    datediff('day', fdoc.first_day, f.day) as day_of_campaign,
     f.clicks,
     f.impressions,
     f.conversions,
     f.spend,
+    sum(f.spend) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_spend,
     f.uniques,
     f.demos_booked,
+    sum(f.demos_booked) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_demos_booked,
     f.demos_complited,
     f.sqos,
-    f.closed
+    f.closed,
+    sum(f.closed) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_closed
 from
     final f
     left join last_day_with_spend ldws
         on f.campaign = ldws.campaign
-
-
-
-
+    left join first_day_of_campaign fdoc
+        on f.channel = fdoc.channel
+        and f.campaign = fdoc.campaign
