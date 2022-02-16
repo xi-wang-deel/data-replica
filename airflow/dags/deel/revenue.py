@@ -10,15 +10,13 @@ default_args = {
     'owner':'Piotr',
     'depends_on_past': False,
     'start_date': datetime.datetime(2021, 8, 11),
-    "email": ["piotr@letsdeel.com"],
-    "email_on_failure": False,
     'on_failure_callback': slack_alert,
 }
 
 dag = DAG(
-    dag_id="revenue",
-    schedule_interval="@hourly",
-    tags=["analytics", "deel_platform"],
+    dag_id='revenue',
+    schedule_interval='@hourly',
+    tags=['analytics', 'deel_platform'],
     default_args=default_args,
     description='Generate, test and store different revenue streams',
     catchup=False,

@@ -1,7 +1,6 @@
 import datetime
 from airflow import DAG
 from airflow.utils.task_group import TaskGroup
-from airflow.operators.dummy_operator import DummyOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
@@ -21,7 +20,7 @@ default_args = {
     'on_failure_callback': slack_alert,
     'retries': 2,
     'retry_delay': datetime.timedelta(minutes=1),
-    'sla': datetime.timedelta(minutes=30),
+    'sla': datetime.timedelta(minutes=45),
 }
 
 dag = DAG(
@@ -50,7 +49,8 @@ deel_sensor = FivetranSensor(
     connector_id='palm_continually',
     poke_interval=5,
     task_group=deel_dbs_group,
-    dag=dag
+    dag=dag,
+    timeout=60*60,
 )
 
 deel_snapshots = DbtTaskGenerator(
