@@ -1,14 +1,15 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "zendesk_support",
     tags = ["zendesk_support"]
-)}}
+) }}
 
 with chat_first_response as (
     select
         ticket_id,
-        min(timestamp) as chat_first_response
+        min(timestamp) as chat_first_response,
+        count(message) as agent_messages_count
     from
         {{ ref('zd_ticket_audit_event_history') }}
     where actor_type = 'agent'
@@ -50,7 +51,8 @@ select
     c.event_created_at as conversation_end,
     c.assigned_agent,
     datediff(seconds, c.conversation_start, c.event_created_at) as conversation_lenght,
-    cfr.chat_first_response
+    cfr.chat_first_response,
+    cfr.agent_messages_count
 from
     events_calculations as c
 left join chat_first_response as cfr
