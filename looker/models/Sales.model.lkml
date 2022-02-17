@@ -71,3 +71,5 @@ explore: salesforce_model {
   }
 
 }
+
+explore: onboarding_report {}
