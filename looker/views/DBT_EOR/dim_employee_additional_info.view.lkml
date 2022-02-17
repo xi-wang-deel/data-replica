@@ -269,6 +269,11 @@ view: dim_employee_additional_info {
     sql: ${TABLE}."TAX_PAYER_NUMBER" ;;
   }
 
+  dimension: cpf_number {
+    type: string
+    sql: ${TABLE}."CPF_NUMBER" ;;
+  }
+
   dimension: vwl_amount {
     type: string
     sql: ${TABLE}."VWL_AMOUNT" ;;

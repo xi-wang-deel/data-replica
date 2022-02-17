@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
     tags = ["postgres_rds_dimensions", "transform"]
-)}}
+) }}
 
 {%- set private_domains = "('gmail', 'letsdeel', 'yahoo', 'aol', 'googlemail', 'protonmail',
             'outlook', 'hotmail', 'mail', 'heymail', 'qq')" -%}
@@ -55,6 +55,7 @@ select distinct
     con.company_data['personal']['city']::varchar as city,
     con.company_data['personal']['street']::varchar as street,
     con.company_data['personal']['zip']::varchar as zip,
+    con.company_data['legalCompanyName']::varchar as legal_company_name,
     case
         when cu.contractor_id is not null then 1
         else 0

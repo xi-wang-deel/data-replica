@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "eor",
     tags = ["eor"]
-)}}
+) }}
 
 select
     c.contract_id,
@@ -64,7 +64,8 @@ select
     c.data['additionalInfo']['childTaxAllowances'] as child_tax_allowances,
     c.data['additionalInfo']['citizenCardNumber'] as citizen_card_number,
     c.data['additionalInfo']['citizenCardValidationDate'] as citizen_card_validation_date,
-    c.data['additionalInfo']['taxpayerNumber'] as tax_payer_number
+    c.data['additionalInfo']['taxpayerNumber'] as tax_payer_number,
+    c.data['additionalInfo']['CPF'] as cpf_number
 
 from
     {{ active_snapshot('contract_snapshot') }} as c

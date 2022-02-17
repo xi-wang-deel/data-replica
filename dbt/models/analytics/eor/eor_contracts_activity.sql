@@ -1,10 +1,9 @@
---
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "eor",
     tags = ["eor"]
-)}}
+) }}
 with active_payrolls as (
     select distinct
         d.date,
@@ -30,6 +29,7 @@ active_eor_contracts as (
         cli.country as client_country,
         ec.employment_country,
         con.name as eor_name,
+        eor.company_data['legalCompanyName']::varchar as eor_legal_name,
         case
             when ec.eor_is_affiliate = 'true' then 'affiliate'
             when ec.eor_is_deel = 'true' then 'deel'
@@ -59,6 +59,8 @@ active_eor_contracts as (
             on ec.contract_id = c.contract_id
         left join {{ active_snapshot('profile_snapshot') }} con
             on c.contractor_profile_id = con.profile_id
+        left join {{ active_snapshot('profile_snapshot') }} eor
+            on ec.eor_profile_id = eor.profile_id
         left join active_payrolls p
             on p.eor_contract_id = ec.eor_contract_id
             and p.date = d.date

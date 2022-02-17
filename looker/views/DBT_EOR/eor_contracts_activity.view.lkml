@@ -41,6 +41,11 @@ view: eor_contracts_activity {
          end ;;
   }
 
+  dimension: eor_legal_name {
+    type: string
+    sql: ${TABLE}."EOR_LEGAL_NAME" ;;
+  }
+
   dimension: eor_type {
     type: string
     sql: ${TABLE}."EOR_TYPE" ;;

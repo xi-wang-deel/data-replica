@@ -168,6 +168,11 @@ view: dim_contractor {
     sql: ${TABLE}."STREET" ;;
   }
 
+  dimension: legal_company_name {
+    type: string
+    sql: ${TABLE}."LEGAL_COMPANY_NAME" ;;
+  }
+
   dimension: zip {
     type: string
     sql: case
