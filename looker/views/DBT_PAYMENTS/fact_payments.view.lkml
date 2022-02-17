@@ -149,4 +149,18 @@ view: fact_payments {
     value_format: "0.0%"
     sql: ${count_failed_payments}* 1.0 /NULLIF(${count},0) ;;
   }
+
+  measure: sum_amount {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${amount};;
+  }
+
+  measure: sum_settlement_amount {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${settlement_amount};;
+  }
 }
