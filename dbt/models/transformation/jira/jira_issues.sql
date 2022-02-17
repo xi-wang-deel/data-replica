@@ -1,8 +1,8 @@
-{{config(
+{{ config(
     materialized = "table",
     schema = "jira",
     tags = ["jira"]
-)}}
+) }}
 
 with issues as (
     select
@@ -47,7 +47,8 @@ with issues as (
             else to_char(created_at,'yyyy-mm-dd')
         end as created_date_category
 
-    from {{ source('jira','issue') }} as ji
+    from -- noqa: PRS
+        {{ source('jira','issue') }} as ji
         left join {{ source('jira','resolution') }} as re
             on re.id = ji.resolution
         left join {{ source('jira','project') }} as pr
@@ -110,7 +111,8 @@ epic as (
         ep.name as epic_name,
         ep.key as epic_key,
         try_cast(ifh.value as integer ) as epic_value
-    from {{ source('jira','issue') }} as ji
+    from -- noqa: PRS
+        {{ source('jira','issue') }} as ji
         left join {{ source('jira','epic') }} as ep
             on ep.key = ji.key
         left join {{ source('jira','issue_field_history') }} as ifh
@@ -287,6 +289,20 @@ category_of_the_issue as (
         and ifh.is_active ilike '%true%'
 ),
 
+oshd_team_handling as (
+    select
+        ifh.issue_id,
+        fo.name as oshd_team_handling
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    join {{ source('jira','field_option') }} as fo
+        on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10485')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 time_to_assign as (
     select
         issue_id,
@@ -420,7 +436,7 @@ decline_reason as (
         left join {{ source('jira','field_option') }} as fo
         on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10403','customfield_10405')
+        lower(ifh.field_id) in ('customfield_10403', 'customfield_10405')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
 ),
@@ -599,6 +615,7 @@ combine as (
             then 'DEV'
             else th.team_handling
         end as team_handling,
+        osth.oshd_team_handling,
         sp.story_points,
         es.status_update as was_escalated,
         rs.times_reopened,
@@ -691,6 +708,8 @@ combine as (
             on ilsp.issue_id = com.issue_id
         left join team_handling as th
             on ilsp.issue_id = th.issue_id
+        left join oshd_team_handling as osth
+            on ilsp.issue_id = osth.issue_id
         left join escalated as es
             on ilsp.issue_id = es.issue_id
         left join story_points as sp
@@ -779,6 +798,7 @@ select
     top_epic_key,
     has_code_changes,
     issue_category,
+    oshd_team_handling,
     team_handling,
     story_points,
     was_escalated,

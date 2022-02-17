@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "jira",
     tags = ["jira"]
-)}}
+) }}
 
 with oshd_child_tickets as (
     select distinct
@@ -83,6 +83,7 @@ select
     ji.has_code_changes,
     ji.issue_category,
     ji.team_handling,
+    ji.oshd_team_handling,
     ji.story_points,
     ji.was_escalated,
     ji.times_reopened,
