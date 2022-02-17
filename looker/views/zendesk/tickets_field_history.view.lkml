@@ -22,8 +22,19 @@ view: tickets_field_history {
   dimension: ticket_id {
     type: number
     primary_key: yes
-    # hidden: yes
+     hidden: yes
     sql: ${TABLE}.ticket_id ;;
+  }
+
+  dimension: ticket_id_link {
+    type: number
+    sql: ${TABLE}.ticket_id;;
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
   }
 
   dimension_group: updated {
@@ -51,13 +62,13 @@ view: tickets_field_history {
   }
 
   dimension: user_name {
-    type: number
+    type: string
     # hidden: yes
     sql: ${TABLE}.user_name ;;
   }
 
   dimension: user_role {
-    type: number
+    type: string
     # hidden: yes
     sql: ${TABLE}.user_role ;;
   }
@@ -116,7 +127,7 @@ view: tickets_field_history {
 
   measure: count {
     type: count
-    drill_fields: [field_name, users.id, users.custom_lead_or_contact_first_name, users.name, tickets.id]
+    drill_fields: [tickets.ticket_link, field_name, user_name, cx_ticket_status, updated_raw]
   }
 
   measure: count_distinct_tickets {
@@ -148,6 +159,7 @@ view: tickets_field_history {
     type: average
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
+    drill_fields: [tickets.ticket_link, user_name, cx_ticket_status, avg_handle_time]
   }
 
 

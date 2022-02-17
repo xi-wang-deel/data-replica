@@ -100,6 +100,10 @@ view: tickets_chats {
     sql: ${TABLE}.conversation_lenght ;;
   }
 
+  dimension: agent_messages_count{
+    type: number
+    sql: ${TABLE}.agent_messages_count ;;
+  }
 
 
  ######## CUSTOM DIMENSIONS ########
@@ -144,6 +148,26 @@ view: tickets_chats {
     drill_fields: [detail*]
   }
 
+  measure: avg_agent_replies_to_close {
+    type: average
+    sql: ${agent_messages_count} ;;
+    value_format_name: decimal_2
+    drill_fields: [conversations_detail*]
+  }
+
+  measure: count_time_handling_higher_30_min {
+    hidden: yes
+    type: count_distinct
+    sql: case when ${conversation_length_in_minutes} > 30 then ${ticket_id} end ;;
+  }
+
+  measure: percentage_handle_time_higher_30_minutes {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_time_handling_higher_30_min}* 1.0 /NULLIF(${count_conversations},0) ;;
+    drill_fields: [tickets.ticket_link, conversation_created_at_date, count_time_handling_higher_30_min, agent, tickets.subject]
+  }
+
   set: detail {
     fields: [tickets.ticket_link, tickets.created_date, tickets.status, requester.name, tickets.subject]
   }
@@ -153,7 +177,7 @@ view: tickets_chats {
   }
 
   set: conversations_detail {
-    fields: [ agent, count_conversations]
+    fields: [ agent, tickets.ticket_link, count_conversations, avg_agent_replies_to_close]
   }
 
 

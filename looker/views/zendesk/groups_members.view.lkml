@@ -39,7 +39,6 @@ view: groups_members {
       groups.name,
       groups.id,
       users.id,
-      users.custom_lead_or_contact_first_name,
       users.name
     ]
   }

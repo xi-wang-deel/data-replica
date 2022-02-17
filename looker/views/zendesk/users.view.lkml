@@ -11,6 +11,10 @@ view: users {
     type: string
   }
 
+
+
+############ DIMENSIONS ###############
+
   dimension: name_vs_everyone {
     type: string
     sql:  CASE WHEN ${name} = {% parameter name_select %} THEN ${name}
@@ -269,6 +273,15 @@ view: users {
     sql: ${TABLE}.ORGANIZATION_NAME ;;
     description: "The user's organization name in Admin Integration, matched by email"
   }
+
+  dimension: support_team {
+    type: string
+    sql: ${TABLE}.SUPPORT_TEAM_LEAD ;;
+    description: "Agents Support Inner Team"
+  }
+
+
+  ############ MEASURES ###############
 
 
   measure: count {
