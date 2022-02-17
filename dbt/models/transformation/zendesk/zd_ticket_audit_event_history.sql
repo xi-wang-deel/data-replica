@@ -3,6 +3,7 @@
     schema = "zendesk",
     tags = ["zendesk_api_audits"],
     unique_key = "audit_history_key",
+    on_schema_change = "append_new_columns"
 ) }}
 
 select distinct
@@ -37,6 +38,7 @@ select distinct
     nullif(message_source, '') as message_source,
     nullif(url, '') as url,
     nullif(filename, '') as filename,
+    current_timestamp() as updated_at,
     {{ dbt_utils.surrogate_key(['audit_id', 'ticket_id', 'event_id', 'chat_index', 'timestamp', 'type', 'message']) }} as audit_history_key
 from  
     {{ source('api', 'zd_ticket_audit_event_history') }}
