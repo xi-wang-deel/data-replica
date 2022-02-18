@@ -77,7 +77,7 @@ def pr_dbt_files() -> tuple:
 
             if file_parts[1] == 'sql' and adhoc is False:
                 adhoc = True
-
+        
     return (dbt_models, dbt_snapshots, dbt_deleted, seed_file, adhoc)
 
 

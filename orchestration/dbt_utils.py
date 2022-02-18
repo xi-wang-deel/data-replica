@@ -1,10 +1,9 @@
 import os
 import yaml
+import logging
 
-from snowflake_utils import snowflake_connection
 from secrets import (
     PROD_DBS,
-    PR_NUMBER,
     SNOWFLAKE_ACCOUNT,
     SNOWFLAKE_DRONE_USER,
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,
@@ -13,8 +12,11 @@ from secrets import (
 
 
 def update_dbt_profile(file_path: str, db_prefix: str='') -> str:
-    stream = open(file_path, 'r')
-    profiles = yaml.safe_load(stream)
+    with open(file_path, 'r') as f:
+        profiles = yaml.safe_load(f)
+
+    if profiles['snowflake']['outputs']['transformation']['account'] != 'SNOWFLAKE_ACCOUNT':
+        return
 
     profiles['snowflake']['outputs']['transformation']['account'] = SNOWFLAKE_ACCOUNT
     profiles['snowflake']['outputs']['transformation']['user'] = SNOWFLAKE_DRONE_USER
@@ -26,8 +28,9 @@ def update_dbt_profile(file_path: str, db_prefix: str='') -> str:
     profiles['snowflake']['outputs']['transformation']['query_tag'] = 'dbt_CI'
     profiles['snowflake']['outputs']['analitics']['database'] = db_prefix + 'analitics'
 
-    with open(file_path, 'w') as yaml_file:
-        yaml_file.write(yaml.dump(profiles, default_flow_style=False))
+    with open(file_path, 'w') as f:
+        f.write(yaml.dump(profiles, default_flow_style=False))
+        
     return 
 
 

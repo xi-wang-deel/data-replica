@@ -2,7 +2,7 @@ import os
 import requests
 import logging
 from datetime import timedelta
-from typing import Any, Dict, List, Tuple, Optional
+from typing import Any, Dict, List, Tuple, Optional, Union
 
 from airflow import DAG
 from airflow.models import DagRun, Variable
@@ -13,19 +13,24 @@ from airflow.providers.slack.operators.slack_webhook import SlackWebhookOperator
 
 from aws_utils import aws_secret
 
+DEFAULT_CONN = 'slack_conn'
+
 
 def send_slack(
-    packages: dict,
+    packages: Union[List[dict], str],
     context: Optional[Dict[str, Any]] = None
     ):
 
-    for package in packages:
+    if type(packages) == str:
+        packages = [{'message': packages, 'connection': DEFAULT_CONN}]
+
+    for i, package in enumerate(packages):
         slack_alert = SlackWebhookOperator(
-            task_id='slack_message_' + package,
+            task_id=f'slack_message_{i}',
             dag=context.get('dag'),
-            http_conn_id=packages[package]['connection'],
-            webhook_token=BaseHook.get_connection(packages[package]['connection']).password,
-            message=packages[package]['message'],
+            http_conn_id=package['connection'],
+            webhook_token=BaseHook.get_connection(package['connection']).password,
+            message=package['message'],
             username='airflow'
         )
         slack_alert.execute(context=context)
@@ -44,12 +49,12 @@ def slack_alert(context: Dict[str, Any]):
     if any({'message', 'channel', 'threshold'}.difference(scalate_config)):
         missing_config = True
 
-    package = {}
+    packages = []
     if scalate and not missing_config:
-        package['escalate'] = {
+        packages.append({
             'message': scalate_config.get('message'),
             'connection': scalate_config.get('channel')
-        }
+        })
 
     slack_msg = """
         :poop: The *{dag}* dag failed!
@@ -64,19 +69,19 @@ def slack_alert(context: Dict[str, Any]):
         log_url=f'<{context.get("task_instance").log_url}|*Task logs*>',
     )
     if not scalate_config:
-        slack_msg == '\n_Ps. This dag is not configured for escalation._'
+        slack_msg += '\n_Ps. This dag is not configured for escalation._'
 
     if scalate and missing_config:
-        slack_msg += f'\n\n:alert: *Add an Airflow variable for {dag_id} to escalate!*'
+        slack_msg += f'\n\n:alert: *Fix the escalation Airflow variable for {dag_id}!*'
         slack_msg += f'\nThe variable must be _{dag_id}_escalate_' + ' = `{"threshold": hours, "message": "str", "channel": "str"}`'
-        slack_msg += '\nPs. The Airflow Slack app needs permission to write to a channel. Also, the channel must be an Airflow connection!'
+        slack_msg += '\nPs. The Airflow Slack app needs permission to write to a channel. Also, the channel var must be an Airflow connection!'
 
-    package['alert'] = {
+    packages.append({
         'message': slack_msg,
-        'connection': 'slack_conn'
-    }
+        'connection': DEFAULT_CONN
+    })
 
-    return send_slack(package, context)
+    return send_slack(packages, context)
 
 
 def needs_escalation(dag_id: str, threshold: int) -> bool:
