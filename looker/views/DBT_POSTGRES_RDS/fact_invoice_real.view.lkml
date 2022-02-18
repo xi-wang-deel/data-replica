@@ -433,7 +433,7 @@ view: fact_invoice_real {
     type: number
     label: "In hours"
     group_label: "Time to process"
-    sql: datediff(hour, ${paid_date}, ${money_received_date}) ;;
+    sql: datediff(minute, ${paid_time}, ${money_received_time}) / 60 ;;
   }
 
   dimension: payment_method_is_manual_or_direct_debit {
@@ -442,6 +442,13 @@ view: fact_invoice_real {
           else 'direct_debit'
     end   ;;
     description: "Indicates if payment was manual or direct debit"
+  }
+
+  dimension: days_paid_before_due {
+    type: number
+    label: "In hours"
+    group_label: "Time to process"
+    sql: datediff(day, ${paid_time}, ${first_due_date_time}) ;;
   }
 
   ########################
@@ -498,6 +505,15 @@ view: fact_invoice_real {
     drill_fields: [invoice_id, type]
   }
 
+  measure: count_not_late_paid {
+    type: sum
+    sql: case
+          when ${days_paid_before_due} > 0 then 1
+          else 0
+        end;;
+    drill_fields: [invoice_id, type]
+  }
+
   measure: sum_amount {
     type: sum
     sql:  ${amount} ;;
@@ -520,4 +536,31 @@ view: fact_invoice_real {
     value_format: "0.00"
     sql: ${time_to_process};;
   }
+
+  measure: hours_to_process_p10 {
+    group_label: "Time to process [hours]"
+    label: "p10"
+    type: percentile
+    percentile: 10
+    value_format: "0.00"
+    sql: ${time_to_process};;
+  }
+
+  measure: hours_to_process_p50 {
+    group_label: "Time to process [hours]"
+    label: "p50 (median)"
+    type: median
+    value_format: "0.00"
+    sql: ${time_to_process};;
+  }
+
+  measure: hours_to_process_p90 {
+    group_label: "Time to process [hours]"
+    label: "p90"
+    type: percentile
+    percentile: 90
+    value_format: "0.00"
+    sql: ${time_to_process};;
+  }
+
 }
