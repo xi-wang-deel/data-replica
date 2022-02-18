@@ -33,7 +33,7 @@ steps:
       - "*.ipynb"
 
 - name: dbt config
-  image: mikefarah/yq:4.19.1:4.19.1
+  image: mikefarah/yq:4.18.1:4.19.1
   when:
     event:
       - push
@@ -79,7 +79,7 @@ steps:
     SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
     
 - name: set key path
-  image: mikefarah/yq:4.19.1
+  image: mikefarah/yq:4.18.1
   depends_on: 
     - build dbt
   when:
