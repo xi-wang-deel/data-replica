@@ -1,8 +1,8 @@
-{{config({
+{{ config({
     "schema": "hubspot",
     "tags": ["hubspot", "att_model"]
   })
-}}
+ }}
 
 with oldest_download_per_piece_and_user as (
     select
@@ -13,8 +13,11 @@ with oldest_download_per_piece_and_user as (
         cfs.form_id,
         cfs.portal_id,
         split_part(split_part(cfs.page_url,'www.letsdeel.com',2),'?',1) as page_url,
-        initcap(replace(split_part(split_part(cfs.page_url, '?', 1), '/', 5), '-', ' ')) as gated_asset,
-        iff(split_part(split_part(cfs.page_url, '?', 1), '/', 4) = 'deel-resources', 'en',
+        iff(split_part(split_part(cfs.page_url, '?', 1), '/', 4) = 'state-of-global-hiring-2021',
+            initcap(replace(split_part(split_part(cfs.page_url, '?', 1), '/', 4), '-', ' ')),
+            initcap(replace(split_part(split_part(cfs.page_url, '?', 1), '/', 5), '-', ' ')) ) as gated_asset,
+        iff(split_part(split_part(cfs.page_url, '?', 1), '/', 4) in ('deel-resources', 'state-of-global-hiring-2021'),
+            'en',
             split_part(split_part(cfs.page_url, '?', 1), '/', 4)) as language_variant
     from
         {{ source('hubspot','contact_form_submission') }} as cfs
