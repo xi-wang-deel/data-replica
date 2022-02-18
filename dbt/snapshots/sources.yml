@@ -100,10 +100,12 @@ sources:
       - name: balances
       - name: currencies
       - name: deellegalentities
+      - name: externalfinancialaccounts
       - name: financialaccounts
       - name: financialinstitutions
       - name: financialtransactions
       - name: financialtransactiontags
+      - name: reconciliations
       - name: tags
       - name: users
       

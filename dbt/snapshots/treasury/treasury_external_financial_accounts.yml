@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: treasury_external_financial_accounts_snapshot
+    description: ""
+
+    columns:
+      - name: external_financial_account_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
