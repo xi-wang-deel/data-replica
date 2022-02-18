@@ -446,8 +446,6 @@ view: fact_invoice_real {
 
   dimension: days_paid_before_due {
     type: number
-    label: "In hours"
-    group_label: "Time to process"
     sql: datediff(day, ${paid_time}, ${first_due_date_time}) ;;
   }
 
@@ -508,7 +506,7 @@ view: fact_invoice_real {
   measure: count_not_late_paid {
     type: sum
     sql: case
-          when ${days_paid_before_due} > 0 then 1
+          when ${days_paid_before_due} >= 0 then 1
           else 0
         end;;
     drill_fields: [invoice_id, type]

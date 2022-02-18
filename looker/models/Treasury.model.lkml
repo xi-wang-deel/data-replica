@@ -40,3 +40,13 @@ include: "../views/DBT_TREASURY/*.view.lkml"
    }
 
  }
+
+explore: reconciliations {
+  from: fact_treasury_reconciliations
+  join: treasury_external_financial_account {
+    from: dim_treasury_external_financial_account
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${treasury_external_financial_account.external_financial_account_id} = ${reconciliations.external_financial_account_id} ;;
+  }
+}
