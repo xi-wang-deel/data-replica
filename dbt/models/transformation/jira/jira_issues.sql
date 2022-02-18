@@ -798,7 +798,11 @@ select
     top_epic_key,
     has_code_changes,
     issue_category,
-    oshd_team_handling,
+    case
+        when oshd_team_handling in ('Technical Operations') then 'Technical Operations Team'
+        when oshd_team_handling in ('FinTech Operations') then 'FinTech Operations Team'
+        else oshd_team_handling
+    end as oshd_team_handling,
     team_handling,
     story_points,
     was_escalated,
