@@ -1,8 +1,12 @@
 import os
 import requests
+import logging
+from datetime import timedelta
 from typing import Any, Dict, List, Tuple, Optional
 
 from airflow import DAG
+from airflow.models import DagRun, Variable
+from airflow.utils.state import DagRunState
 from airflow.hooks.base_hook import BaseHook
 from airflow.models.taskinstance import TaskInstance
 from airflow.providers.slack.operators.slack_webhook import SlackWebhookOperator
@@ -10,24 +14,43 @@ from airflow.providers.slack.operators.slack_webhook import SlackWebhookOperator
 from aws_utils import aws_secret
 
 
-def send_slack(message: str, context: Optional[Dict[str, Any]] = None):
-    
-    slack_webhook_token = BaseHook.get_connection('slack_conn').password
+def send_slack(
+    packages: dict,
+    context: Optional[Dict[str, Any]] = None
+    ):
 
-    slack_alert = SlackWebhookOperator(
-        task_id='slack_message',
-        dag=context.get('dag'),
-        http_conn_id='slack_conn',
-        webhook_token=slack_webhook_token,
-        message=message,
-        username='airflow'
-    )
+    for package in packages:
+        slack_alert = SlackWebhookOperator(
+            task_id='slack_message_' + package,
+            dag=context.get('dag'),
+            http_conn_id=packages[package]['connection'],
+            webhook_token=BaseHook.get_connection(packages[package]['connection']).password,
+            message=packages[package]['message'],
+            username='airflow'
+        )
+        slack_alert.execute(context=context)
 
-    return slack_alert.execute(context=context)
+    return 
 
 
 def slack_alert(context: Dict[str, Any]):
-    
+
+    dag_id = context.get('task_instance').dag_id
+    scalate_config = Variable.get(f'{dag_id}_escalate', {}, deserialize_json=True)
+    scalate = needs_escalation(dag_id, scalate_config.get('threshold'))
+
+    # Bypass escalation if incomplete config
+    missing_config = False
+    if any({'message', 'channel', 'threshold'}.difference(scalate_config)):
+        missing_config = True
+
+    package = {}
+    if scalate and not missing_config:
+        package['escalate'] = {
+            'message': scalate_config.get('message'),
+            'connection': scalate_config.get('channel')
+        }
+
     slack_msg = """
         :poop: The *{dag}* dag failed!
         *Task*: {task}   
@@ -35,14 +58,61 @@ def slack_alert(context: Dict[str, Any]):
         :scroll: {log_url} 
     """.format(
         task=context.get('task_instance').task_id.split('.')[-1],
-        dag=context.get('task_instance').dag_id,
+        dag=dag_id,
         ti=context.get('task_instance'),
         exec_date='{0:%Y-%m-%d %H:%M:%S}'.format(context.get('data_interval_start')),
         log_url=f'<{context.get("task_instance").log_url}|*Task logs*>',
     )
+    if not scalate_config:
+        slack_msg == '\n_Ps. This dag is not configured for escalation._'
 
-    send_slack(slack_msg, context)
-    return
+    if scalate and missing_config:
+        slack_msg += f'\n\n:alert: *Add an Airflow variable for {dag_id} to escalate!*'
+        slack_msg += f'\nThe variable must be _{dag_id}_escalate_' + ' = `{"threshold": hours, "message": "str", "channel": "str"}`'
+        slack_msg += '\nPs. The Airflow Slack app needs permission to write to a channel. Also, the channel must be an Airflow connection!'
+
+    package['alert'] = {
+        'message': slack_msg,
+        'connection': 'slack_conn'
+    }
+
+    return send_slack(package, context)
+
+
+def needs_escalation(dag_id: str, threshold: int) -> bool:
+    """Determine if escalate"""
+    if threshold is None:
+        return False
+
+    failed_runs = DagRun.find(dag_id=dag_id, state=DagRunState.FAILED)
+    success_runs = DagRun.find(dag_id=dag_id, state=DagRunState.SUCCESS)
+
+    if not failed_runs or not success_runs:
+        return False
+        
+    failed_runs.sort(key=lambda x: x.execution_date, reverse=True)
+    success_runs.sort(key=lambda x: x.execution_date, reverse=True)
+
+    last_fail = failed_runs[0].execution_date
+    last_success = success_runs[0].execution_date
+
+    # Check for number of runs. The issue here is avoiding spaming the channel
+    # if last_success < failed_runs.get(threshold -1).execution_date): return True
+
+    # Check time range
+    high_threshold = last_fail - timedelta(hours=threshold - 0.20)
+    low_threshold = last_fail - timedelta(hours=threshold + 0.20)
+
+    logging.info(f"""Checking if the error should be escalated.
+        Low Threshold: {low_threshold}
+        High Threshold: {high_threshold}
+        Last Successful Run: {last_success}
+        """)
+    
+    if low_threshold <= last_success <= high_threshold:
+        return True
+
+    return False
 
 
 def slack_miss_sla(

@@ -1,10 +1,14 @@
 import datetime
 from airflow import DAG
 from airflow.utils.task_group import TaskGroup
+from airflow.operators.bash import BashOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
-from dbt_utils import DbtTaskGenerator
+from dbt_utils import(
+    DbtTaskGenerator,
+    DBT_CONFIG
+)
 from slack_utils import(
     slack_alert,
     slack_miss_sla
@@ -12,7 +16,6 @@ from slack_utils import(
 
 
 default_args = {
-    'owner':'Piotr',
     'depends_on_past': False,
     'wait_for_downstream': False,
     'max_active_runs': 1,
@@ -58,5 +61,11 @@ deel_snapshots = DbtTaskGenerator(
     tag='snapshot'
 )
 
-stage_deel >> deel_sensor
-deel_snapshots.map_tasks(upstream=deel_sensor) 
+load_check = BashOperator(
+    dag=dag,
+    task_id='fivetran_load_check',
+    bash_command=f'dbt --use-experimental-parser --no-write-json test -m fivetran_public {DBT_CONFIG}'
+)
+
+stage_deel >> deel_sensor >> load_check
+deel_snapshots.map_tasks(upstream=load_check) 
