@@ -174,8 +174,8 @@ dimension_group: sla_start_timer{
 
   dimension: team_handling {
     type: string
-    sql: ${TABLE}."TEAM_HANDLING" ;;
-    description: "Parent Team Category Name"
+    sql: coalesce(${TABLE}."OSHD_TEAM_HANDLING",${TABLE}."TEAM_HANDLING") ;;
+    description: "Team Handling the Request"
   }
 
   dimension: status_name {

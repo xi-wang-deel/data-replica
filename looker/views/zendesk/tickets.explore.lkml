@@ -221,3 +221,7 @@ join: tickets_chats {
 
 }
 }
+
+explore:  agents_aggregations {
+  label: " Agents Activity"
+  }

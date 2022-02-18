@@ -247,6 +247,7 @@ explore: fact_jira_issues {
 
 
 
+
 }
 
 explore: dim_jira_bugs {

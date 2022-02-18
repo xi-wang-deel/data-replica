@@ -20,29 +20,40 @@ view: tickets_tag_history {
     sql: ${TABLE}.ticket_id ;;
   }
 
-  # dimension_group: updated {
-  #   type: time
-  #   datatype: timestamp
-  #   timeframes: [
-  #     raw,
-  #     time,
-  #     date,
-  #     week,
-  #     month,
-  #     quarter,
-  #     year
-  #   ]
-  #   sql: ${TABLE}.created_at ;;
-  # }
+   dimension_group: updated {
+     type: time
+     datatype: timestamp
+     timeframes: [
+       raw,
+       time,
+       date,
+       week,
+       month,
+       quarter,
+       year
+     ]
+     sql: ${TABLE}.updated ;;
+   }
 
   dimension: user_id {
     type: number
-    # hidden: yes
+     hidden: yes
     sql: ${TABLE}.user_id ;;
+  }
+
+  dimension: tagger_name {
+    type: string
+    # hidden: yes
+    sql: ${TABLE}.tagger_name ;;
   }
 
   measure: count {
     type: count
-    drill_fields: [users.id, users.custom_lead_or_contact_first_name, users.name, tickets.id]
+    drill_fields: [tag_detail*]
   }
+
+  set: tag_detail {
+    fields: [tickets.ticket_link, tickets.created_date, tag, tagger_name, updated_raw]
+  }
+
 }

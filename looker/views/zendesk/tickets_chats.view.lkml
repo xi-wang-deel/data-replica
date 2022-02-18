@@ -122,6 +122,12 @@ view: tickets_chats {
     sql: 1.00 * TIMESTAMPDIFF(seconds,${conversation_created_at_raw}, ${conversation_ended_at_raw})/ 86400.0 ;;
   }
 
+  dimension: is_conversation_length_higher_than_15_minutes{
+    hidden:  yes
+    type: number
+    sql: case when ${conversation_length_in_minutes} > 15 then 1 end;;
+  }
+
  ######## MEASURES ########
 
   measure: count_conversations {
@@ -155,17 +161,23 @@ view: tickets_chats {
     drill_fields: [conversations_detail*]
   }
 
-  measure: count_time_handling_higher_30_min {
-    hidden: yes
+  measure: count_time_handling_higher_15_min {
     type: count_distinct
-    sql: case when ${conversation_length_in_minutes} > 30 then ${ticket_id} end ;;
+    hidden:  yes
+    sql: case when ${is_conversation_length_higher_than_15_minutes} = 1 then ${conversation_id} end ;;
+    filters: {
+      field: is_conversation_length_higher_than_15_minutes
+      value: "1"
+    }
+    drill_fields: [handle_time_detail*]
+
   }
 
-  measure: percentage_handle_time_higher_30_minutes {
+  measure: percentage_handle_time_higher_15_minutes {
     type: number
     value_format: "0.0%"
-    sql: ${count_time_handling_higher_30_min}* 1.0 /NULLIF(${count_conversations},0) ;;
-    drill_fields: [tickets.ticket_link, conversation_created_at_date, count_time_handling_higher_30_min, agent, tickets.subject]
+    sql: ${count_time_handling_higher_15_min}* 1.0 /NULLIF(${count_conversations},0) ;;
+    drill_fields: [handle_time_detail*]
   }
 
   set: detail {
@@ -178,6 +190,10 @@ view: tickets_chats {
 
   set: conversations_detail {
     fields: [ agent, tickets.ticket_link, count_conversations, avg_agent_replies_to_close]
+  }
+
+  set: handle_time_detail {
+    fields: [ tickets.ticket_link, conversation_created_at_date, conversation_id, agent, tickets.subject]
   }
 
 
