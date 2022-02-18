@@ -141,7 +141,10 @@ cython_debug/
 .DS_Store
 
 # Data files
-scripts/salary_data/enhancement/datasets/*
+scripts/salary_data/enhancement/datasets/glassdoor/*
+scripts/salary_data/enhancement/datasets/job_months/*
+scripts/salary_data/enhancement/datasets/job_survey/*
+scripts/salary_data/enhancement/datasets/linkedin_survey/*
 scripts/salary_data/migrations/*.csv
 scripts/salary_data/salary_model/*.csv
 data/MNIST/raw/*
