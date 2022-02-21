@@ -5,9 +5,25 @@
     tags = ["zendesk_support"]
 ) }}
 
-with l1_root_causes_load as (
+with clean_list as (
     select
-        cast(date_trunc('month', tic.updated_at) as date) as month,
+           tic.id,
+           tic.custom_root_cause_support,
+           tic.group_id,
+           tic.created_at,
+           sum(case when ta.tag ilike ('%spam%') then 1 else 0 end) as is_spam,
+           sum(case when ta.tag ilike ('%duplicate%') then 1 else 0 end) as is_dup
+    from {{ ref('zd_tickets') }} as tic
+        left join {{ ref('zd_tickets_tag') }} as ta
+            on tic.id = ta.ticket_id
+    group by 1,2,3,4
+    having is_spam < 1
+        and is_dup < 1
+),
+
+l1_root_causes_load as (
+    select
+        cast(date_trunc('month', tic.created_at) as date) as month,
         --tic.custom_root_cause_support,
         case
             when (lower(tic.custom_root_cause_support) ilike 'integration%') then 'Integrations'
@@ -19,8 +35,8 @@ with l1_root_causes_load as (
         end as root_cause_team,
         count(*) as counts
     from 
-        {{ ref('zd_tickets') }} as tic
-    where group_id in ('360007931978', '360007960678') --filter CX l1 and L2
+        clean_list as tic
+    where group_id in ('360007931978', '360007960678') --filter CX l1 and L2 -- filtering out dups & spam tickets
     group by 1,2
 ),
 
