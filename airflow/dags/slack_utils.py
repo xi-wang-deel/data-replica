@@ -43,11 +43,7 @@ def slack_alert(context: Dict[str, Any]):
     dag_id = context.get('task_instance').dag_id
     scalate_config = Variable.get(f'{dag_id}_escalate', {}, deserialize_json=True)
     scalate = needs_escalation(dag_id, scalate_config.get('threshold'))
-
-    # Bypass escalation if incomplete config
-    missing_config = False
-    if any({'message', 'channel', 'threshold'}.difference(scalate_config)):
-        missing_config = True
+    missing_config = True if any({'message', 'channel', 'threshold'}.difference(scalate_config)) else False
 
     packages = []
     if scalate and not missing_config:
@@ -57,7 +53,7 @@ def slack_alert(context: Dict[str, Any]):
         })
 
     slack_msg = """
-        :poop: The *{dag}* dag failed!
+        :poop: The *{dag}* dag failed! {emoji}
         *Task*: {task}   
         *Execution Time*: {exec_date}  
         :scroll: {log_url} 
@@ -67,11 +63,10 @@ def slack_alert(context: Dict[str, Any]):
         ti=context.get('task_instance'),
         exec_date='{0:%Y-%m-%d %H:%M:%S}'.format(context.get('data_interval_start')),
         log_url=f'<{context.get("task_instance").log_url}|*Task logs*>',
+        emoji=':up-arrow:' if scalate_config else ''
     )
-    if not scalate_config:
-        slack_msg += '\n_Ps. This dag is not configured for escalation._'
 
-    if scalate and missing_config:
+    if scalate_config and missing_config:
         slack_msg += f'\n\n:alert: *Fix the escalation Airflow variable for {dag_id}!*'
         slack_msg += f'\nThe variable must be _{dag_id}_escalate_' + ' = `{"threshold": hours, "message": "str", "channel": "str"}`'
         slack_msg += '\nPs. The Airflow Slack app needs permission to write to a channel. Also, the channel var must be an Airflow connection!'
@@ -109,6 +104,7 @@ def needs_escalation(dag_id: str, threshold: int) -> bool:
     low_threshold = last_fail - timedelta(hours=threshold + 0.20)
 
     logging.info(f"""Checking if the error should be escalated.
+        Threshold Hours: {threshold}
         Low Threshold: {low_threshold}
         High Threshold: {high_threshold}
         Last Successful Run: {last_success}

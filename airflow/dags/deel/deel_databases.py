@@ -64,7 +64,7 @@ deel_snapshots = DbtTaskGenerator(
 load_check = BashOperator(
     dag=dag,
     task_id='fivetran_load_check',
-    bash_command=f'dbt --use-experimental-parser --no-write-json test -m fivetran_public {DBT_CONFIG}'
+    bash_command=f'dbt --use-experimental-parser --no-write-json test -m fivetran_load {DBT_CONFIG}'
 )
 
 stage_deel >> deel_sensor >> load_check
