@@ -63,10 +63,10 @@ load_check = BashOperator(
     bash_command=f'dbt --use-experimental-parser --no-write-json test -m fivetran_load {DBT_CONFIG}'
 )
 
-load_build = BashOperator(
+dbt_build = BashOperator(
     dag=dag,
-    task_id='fivetran_load_build',
+    task_id='dbt_build',
     bash_command=f'dbt --use-experimental-parser --no-write-json build -s {dbt_models} {DBT_CONFIG}'
 )
 
-stage_deel >> deel_sensor >> load_build >> load_check
+stage_deel >> deel_sensor >> load_check >> dbt_build
