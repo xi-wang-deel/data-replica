@@ -19,14 +19,21 @@ select
     tr.transaction_id,
     tr.created_at,
     tr.profile_id,
+    cs.contract_id,
     ifnull(tr.team_id, inv.team_id) as team_id,
     inv.invoice_id,
     inv.paid_at,
     tr.currency,
-    inv.deel_fee,
     coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as inv_rate,
     iff(tr.currency not like 'USD%' and inv_rate = 1, c.conv_rate, inv_rate) as fx_rate,
-    inv.deel_fee / fx_rate as amount_usd,
+    round(abs(inv.deel_fee) /
+            iff(count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id) = 0,
+                1,
+                count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),2) as deel_fee,
+    round(abs(inv.deel_fee / fx_rate) /
+            iff(count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id) = 0,
+                1,
+                count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),2) as amount_usd,
     'v1' as version,
     te.is_deel_shield
 from 
@@ -38,6 +45,9 @@ from
     left join conversion c
         on tr.currency = c.to_currency
         and inv.paid_at::date = c.created_at_fx
+    left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
+    on cs.team_id = te.team_id
+    and ifnull(inv.issued_at, inv.created_at) between cs.effective_date and ifnull(cs.completed_at, '2999-12-12')
 where 
     inv.status = 'paid'
     and tr.transaction_type = 'pay_in'

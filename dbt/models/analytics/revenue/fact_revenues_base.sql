@@ -457,7 +457,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
-        null as contract_id,
+        contract_id,
         iff(is_deel_shield = true, 5, 29) as revenue_stream_id,
         profile_id, 
         team_id, 
