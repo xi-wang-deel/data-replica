@@ -15,6 +15,7 @@ sources:
       - name: customfields
       - name: deposits
       - name: depositaccruals
+      - name: draft_contracts
       - name: eorcontracts
       - name: eors
       - name: eorsow

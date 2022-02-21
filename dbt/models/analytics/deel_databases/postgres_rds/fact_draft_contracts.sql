@@ -1,0 +1,24 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "postgres_rds",
+    tags = ["postgres_rds_dimensions", "transform"]
+) }}
+
+select
+    draft_contract_id,
+    contract_id,
+    organization_id,
+    case
+        when integration_type = 'BAMBOOHRGP' then 'Bamboo'
+        when integration_type = 'GREENHOUSE' then 'GreenHouse'
+        when integration_type = 'ASHBYHQ' then 'Ashby'
+        when integration_type = 'HIBOB' then 'Hibob'
+    end as integration_type,
+    draft_name,
+    data,
+    created_at,
+    updated_at,
+    deleted_at
+from
+    {{ active_snapshot('draft_contracts_snapshot') }}
