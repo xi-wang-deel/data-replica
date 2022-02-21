@@ -16,6 +16,7 @@ view: tickets_tag_history {
 
   dimension: ticket_id {
     type: number
+    primary_key: yes
     # hidden: yes
     sql: ${TABLE}.ticket_id ;;
   }
@@ -48,6 +49,7 @@ view: tickets_tag_history {
   }
 
   measure: count {
+    label: "Count Tags"
     type: count
     drill_fields: [tag_detail*]
   }
