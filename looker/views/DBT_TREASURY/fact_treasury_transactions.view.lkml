@@ -9,6 +9,31 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."FINANCIAL_TRANSACTION_ID" ;;
   }
 
+  dimension: account_no {
+    type: string
+    sql: ${TABLE}."ACCOUNT_NO" ;;
+  }
+
+  dimension: amount {
+    type: number
+    sql: ${TABLE}."AMOUNT" ;;
+  }
+
+  dimension: attachments {
+    type: string
+    sql: ${TABLE}."ATTACHMENTS" ;;
+  }
+
+  dimension: counter_party_amount {
+    type: number
+    sql: ${TABLE}."COUNTER_PARTY_AMOUNT" ;;
+  }
+
+  dimension: counter_party_currency {
+    type: string
+    sql: ${TABLE}."COUNTER_PARTY_CURRENCY" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
@@ -23,19 +48,9 @@ view: fact_treasury_transactions {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  measure: amount {
-    type: sum
-    sql: ${TABLE}."AMOUNT" ;;
-  }
-
-  measure: usd_amount {
-    type: sum
-    sql: ${TABLE}."USD_AMOUNT" ;;
-  }
-
-  dimension: currency {
+  dimension: creator_email {
     type: string
-    sql: ${TABLE}."CURRENCY" ;;
+    sql: ${TABLE}."CREATOR_EMAIL" ;;
   }
 
   dimension: creator_type {
@@ -43,9 +58,9 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."CREATOR_TYPE" ;;
   }
 
-  dimension: creator_email {
+  dimension: currency {
     type: string
-    sql: ${TABLE}."CREATOR_EMAIL" ;;
+    sql: ${TABLE}."CURRENCY" ;;
   }
 
   dimension: description {
@@ -53,14 +68,24 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."DESCRIPTION" ;;
   }
 
-  dimension: provider_ref {
+  dimension: direction {
     type: string
-    sql: ${TABLE}."PROVIDER_REF" ;;
+    sql: ${TABLE}."DIRECTION" ;;
   }
 
-  dimension: provider {
+  dimension: explanation {
     type: string
-    sql: ${TABLE}."PROVIDER" ;;
+    sql: ${TABLE}."EXPLANATION" ;;
+  }
+
+  dimension: external_financial_account_id {
+    type: number
+    sql: ${TABLE}."EXTERNAL_FINANCIAL_ACCOUNT_ID" ;;
+  }
+
+  dimension: fee {
+    type: number
+    sql: ${TABLE}."FEE" ;;
   }
 
   dimension: financial_account_id {
@@ -68,14 +93,24 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
   }
 
-  dimension: account_no {
+  dimension: provider {
     type: string
-    sql: ${TABLE}."ACCOUNT_NO" ;;
+    sql: ${TABLE}."PROVIDER" ;;
   }
 
-  dimension: direction {
+  dimension: provider_ref {
     type: string
-    sql: ${TABLE}."DIRECTION" ;;
+    sql: ${TABLE}."PROVIDER_REF" ;;
+  }
+
+  dimension: reconciliation_id {
+    type: number
+    sql: ${TABLE}."RECONCILIATION_ID" ;;
+  }
+
+  dimension: usd_amount {
+    type: number
+    sql: ${TABLE}."USD_AMOUNT" ;;
   }
 
   measure: count {

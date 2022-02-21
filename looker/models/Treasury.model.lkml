@@ -39,14 +39,17 @@ include: "../views/DBT_TREASURY/*.view.lkml"
       sql_on: ${financial_account.financial_account_id} = ${transactions.financial_account_id} ;;
    }
 
- }
+  join: reconciliations {
+    from: fact_treasury_reconciliations
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
+  }
 
-explore: reconciliations {
-  from: fact_treasury_reconciliations
-  join: treasury_external_financial_account {
+  join: external_financial_account {
     from: dim_treasury_external_financial_account
     type: left_outer
     relationship: many_to_one
-    sql_on:  ${treasury_external_financial_account.external_financial_account_id} = ${reconciliations.external_financial_account_id} ;;
+    sql_on: ${external_financial_account.external_financial_account_id} = ${external_financial_account.external_financial_account_id} ;;
   }
 }

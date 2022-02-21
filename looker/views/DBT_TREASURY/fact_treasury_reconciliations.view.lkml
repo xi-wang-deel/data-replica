@@ -44,6 +44,7 @@ view: fact_treasury_reconciliations {
   dimension: reconciliation_id {
     type: number
     sql: ${TABLE}."RECONCILIATION_ID" ;;
+    primary_key: yes
   }
 
   dimension: type {
