@@ -1,37 +1,37 @@
-import datetime
-from airflow import DAG
-from airflow.sensors.external_task import ExternalTaskSensor
+# import datetime
+# from airflow import DAG
+# from airflow.sensors.external_task import ExternalTaskSensor
 
-from dbt_utils import DbtTaskGenerator
-from slack_utils import slack_alert
+# from dbt_utils import DbtTaskGenerator
+# from slack_utils import slack_alert
 
 
-default_args = {
-    'owner':'Piotr',
-    'depends_on_past': False,
-    'start_date': datetime.datetime(2021, 8, 11),
-    'on_failure_callback': slack_alert,
-}
+# default_args = {
+#     'owner':'Piotr',
+#     'depends_on_past': False,
+#     'start_date': datetime.datetime(2021, 8, 11),
+#     'on_failure_callback': slack_alert,
+# }
 
-dag = DAG(
-    dag_id='revenue',
-    schedule_interval='@hourly',
-    tags=['analytics', 'deel_platform'],
-    default_args=default_args,
-    description='Generate, test and store different revenue streams',
-    catchup=False,
-)
+# dag = DAG(
+#     dag_id='revenue',
+#     schedule_interval='@hourly',
+#     tags=['analytics', 'deel_platform'],
+#     default_args=default_args,
+#     description='Generate, test and store different revenue streams',
+#     catchup=False,
+# )
 
-wait_raw_load = ExternalTaskSensor(
-    dag=dag,
-    task_id='wait_raw_load',
-    external_dag_id='elt_deel_databases',
-    timeout=60*60,
-)
+# wait_raw_load = ExternalTaskSensor(
+#     dag=dag,
+#     task_id='wait_raw_load',
+#     external_dag_id='elt_deel_databases',
+#     timeout=60*60,
+# )
 
-revenue_tasks = DbtTaskGenerator(
-    dag=dag,
-    tag='revenue'
-)
+# revenue_tasks = DbtTaskGenerator(
+#     dag=dag,
+#     tag='revenue'
+# )
 
-revenue_tasks.map_tasks(upstream=wait_raw_load)
+# revenue_tasks.map_tasks(upstream=wait_raw_load)
