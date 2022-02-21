@@ -16,10 +16,22 @@ with fivetran_tables as (
 
 select
     max_date::date as sync_day,
-    date_part(hour, max_date) as sync_hour
+    date_part(hour, max_date) as sync_hour,
+    current_timestamp
 from 
     fivetran_tables
 where
-    sync_day != current_date
+    sync_day = current_date
     and sync_hour != date_part(hour, current_timestamp)
+    and max_date = (select max(max_date) from fivetran_tables)
+
+union all
+select
+    max_date::date as sync_day,
+    date_part(hour, max_date) as sync_hour,
+    current_timestamp
+from
+    fivetran_tables
+where
+    sync_day != current_date
     and max_date = (select max(max_date) from fivetran_tables)
