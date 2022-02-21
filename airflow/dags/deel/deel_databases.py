@@ -13,7 +13,7 @@ from slack_utils import (
 )
 
 dbt_models = Variable.get('dbt_hourly_tags').split(',')
-dbt_models = 'tag: '.join(dbt_models)
+dbt_models = ' tag:'.join(dbt_models)
 dbt_models = 'tag:' + dbt_models + ' tag:snapshot tag:revenue'
 
 default_args = {
