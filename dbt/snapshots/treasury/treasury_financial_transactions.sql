@@ -11,6 +11,9 @@
 
 select 
     id as financial_transaction_id,
+    financialaccountid as financial_account_id,
+    externalfinancialaccountid as external_financial_account_id,
+    reconciliationid as reconciliation_id,
     amount,
     currency,
     creatortype as creator_type,
@@ -18,10 +21,15 @@ select
     description,
     providerref as provider_ref,
     provider,
-    financialaccountid as financial_account_id,
+    
     account as account_no,
     direction,
     usdamount as usd_amount,
+    attachments,
+    explanation,
+    counterpartycurrency as counter_party_currency,
+    counterpartyamount as counter_party_amount,
+    fee,
 
     createdat as created_at,
     _fivetran_deleted,

@@ -3,10 +3,13 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "treasury",
     tags = ["postgres_rds_dimensions", "transform"]
-)}}
+) }}
 
 select 
     tft.financial_transaction_id,
+    tft.financial_account_id,
+    tft.external_financial_account_id,
+    tft.reconciliation_id,
     tft.created_at,
     tft.amount,
     tft.currency,
@@ -15,10 +18,16 @@ select
     tft.description,
     tft.provider_ref,
     tft.provider,
-    tft.financial_account_id,
+    
     tft.account_no,
     tft.direction,
-    tft.usd_amount
+    tft.usd_amount,
+    tft.attachments,
+    tft.explanation,
+    tft.counter_party_currency,
+    tft.counter_party_amount,
+    tft.fee
+
 from {{ active_snapshot('treasury_financial_transactions_snapshot') }} tft
     left join {{ active_snapshot('treasury_users_snapshot') }} tu
         on tu.user_id = tft.creator_id
