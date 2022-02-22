@@ -15,8 +15,8 @@ select
     organization_id,
     origin['code'] as integration_type,
     data['name'] as draft_name,
+    data['type'] as contract_type,
     data,
-
     created_at,
     updated_at,
     deleted_at,

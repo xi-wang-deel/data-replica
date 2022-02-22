@@ -16,6 +16,7 @@ select
         when integration_type = 'HIBOB' then 'Hibob'
     end as integration_type,
     draft_name,
+    contract_type,
     data,
     created_at,
     updated_at,
