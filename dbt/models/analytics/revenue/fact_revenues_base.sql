@@ -39,6 +39,7 @@ with revenue_union as (
     select
         transaction_id as ref_id,
         invoice_id,
+        null as invoice_oid,
         null as contract_id,
         1 as revenue_stream_id,
         profile_id::int as profile_id,
@@ -61,6 +62,7 @@ with revenue_union as (
     select 
         transaction_id, 
         null as invoice_id,
+        null as invoice_oid,
         null as contract_id,
         case type
             when 'Deel Inc. - New Card Fee' then 4
@@ -86,6 +88,7 @@ with revenue_union as (
     select 
         transaction_id,
         null as invoice_id,
+        null as invoice_oid,
         null as contract_id,
         3 as revenue_stream_id,
         profile_id, 
@@ -108,6 +111,7 @@ with revenue_union as (
     select 
         transaction_id,
         invoice_id,
+        invoice_oid,
         null as contract_id,
         6 as revenue_stream_id, 
         profile_id, 
@@ -130,6 +134,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        invoice_oid,
         null as contract_id,
         case revenue_stream_type
             when 'dpa_agreement' then 7
@@ -155,6 +160,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        invoice_oid,
         null as contract_id,
         8 as revenue_stream_id, 
         profile_id, 
@@ -177,6 +183,7 @@ with revenue_union as (
     select 
         transaction_id,
         invoice_id,
+        invoice_oid,
         contract_id,
         9 as revenue_stream_id, 
         profile_id, 
@@ -199,6 +206,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        invoice_oid,
         contract_id,
         10 as revenue_stream_id, 
         profile_id, 
@@ -221,6 +229,7 @@ with revenue_union as (
     select
         transaction_id,
         invoice_id,
+        invoice_oid,
         contract_id,
         10 as revenue_stream_id,
         profile_id,
@@ -243,6 +252,7 @@ with revenue_union as (
     select 
         transaction_id,
         invoice_id,
+        invoice_oid,
         null as contract_id,
         12 as revenue_stream_id, 
         profile_id, 
@@ -265,6 +275,7 @@ with revenue_union as (
     select 
         transaction_id, 
         null as invoice_id,
+        null as invoice_oid,
         null as contract_id,
         case revenue_type 
             when 'deel_card' then 13
@@ -290,6 +301,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        invoice_oid,
         null as contract_id,
         15 as revenue_stream_id, 
         profile_id, 
@@ -312,6 +324,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        invoice_oid,
         null as contract_id,
         16 as revenue_stream_id, 
         profile_id, 
@@ -334,6 +347,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        invoice_oid,
         null as contract_id,
         case payment_type
             when 'fx_spread' then 17 
@@ -362,6 +376,7 @@ with revenue_union as (
     select 
         transaction_id,
         invoice_id,
+        invoice_oid,
         null as contract_id,
         case provider_type 
             when 'Fixed' then 18 
@@ -387,6 +402,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        invoice_oid,
         null as contract_id,
         20 as revenue_stream_id, 
         profile_id,
@@ -409,6 +425,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        invoice_oid,
         null as contract_id,
         case payment_method
             when 'payoneer' then 21
@@ -435,6 +452,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        invoice_oid,
         real_contract_id as contract_id,
         iff(is_deel_shield = true, 5, iff(saas_type = 'deel_premium', 34, 28)) as revenue_stream_id,
         profile_id,
@@ -457,6 +475,7 @@ with revenue_union as (
     select 
         transaction_id, 
         invoice_id,
+        invoice_oid,
         contract_id,
         iff(is_deel_shield = true, 5, 29) as revenue_stream_id,
         profile_id, 
@@ -479,6 +498,7 @@ with revenue_union as (
     select 
         transaction_id,
         invoice_id,
+        invoice_oid,
         null as contract_id,
         30 as revenue_stream_id,
         profile_id,
@@ -502,6 +522,7 @@ with revenue_union as (
     select 
         transaction_id,
         invoice_id,
+        invoice_oid,
         null as contract_id,
         31 as revenue_stream_id,
         profile_id,
@@ -527,6 +548,7 @@ select
     ru.revenue_stream_id,
     ru.ref_id,
     ru.invoice_id,
+    ru.invoice_oid,
     ru.contract_id,
     ifnull(ru.team_id, t.team_id) as team_id,
     ru.profile_id::int as profile_id,

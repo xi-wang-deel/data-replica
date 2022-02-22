@@ -19,6 +19,7 @@ fees as (
     select
         inv.transaction_id,
         inv.invoice_id,
+        inv.invoice_oid,
         inv.root_invoice_id,
         inv.contract_id,
         inv.description,
@@ -51,6 +52,7 @@ fees as (
     select
         tr.transaction_id,
         inv.invoice_id,
+        inv.invoice_oid,
         inv.root_invoice_id,
         inv.contract_id,
         inv.description,
@@ -93,6 +95,7 @@ fees as (
     select
         tr.transaction_id,
         inv.invoice_id,
+        inv.invoice_oid,
         inv.root_invoice_id,
         inv.contract_id,
         inv.description,
@@ -136,6 +139,7 @@ fees as (
 select
     fees.transaction_id,
     fees.invoice_id,
+    fees.invoice_oid,
     fees.root_invoice_id,
     fees.contract_id,
     fees.description,

@@ -22,6 +22,7 @@ select
     cs.contract_id,
     ifnull(tr.team_id, inv.team_id) as team_id,
     inv.invoice_id,
+    inv.invoice_oid,
     inv.paid_at,
     tr.currency,
     coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as inv_rate,

@@ -19,6 +19,7 @@ providers as (
     select 
         tr.transaction_id, 
         inv.invoice_id,
+        inv.invoice_oid,
         tr.created_at, 
         tr.profile_id, 
         tr.team_id,
@@ -53,6 +54,7 @@ providers as (
     select
         transaction_id, 
         invoice_id,
+        invoice_oid,
         created_at, 
         profile_id, 
         team_id,

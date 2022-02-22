@@ -20,6 +20,7 @@ payoneer as (
     select 
         tr.transaction_id,
         tr.invoice_id,
+        tr.invoice_oid,
         tr.created_at,
         tr.profile_id,
         tr.team_id,
@@ -53,6 +54,7 @@ payoneer as (
 select 
     transaction_id,
     invoice_id,
+    invoice_oid,
     created_at,
     profile_id,
     team_id,

@@ -18,6 +18,7 @@ with conversion as (
 eor_invoices as (
   select 
     inv.invoice_id,
+    inv.invoice_oid,
     inv.contract_id,
     inv.status,
     inv.amount as invoice_amount,
@@ -67,6 +68,7 @@ eor_conversion as (
     select 
         e.transaction_id, 
         e.invoice_id,
+        e.invoice_oid,
         e.invoice_amount,
         e.invoice_currency,
         e.contract_id,
@@ -115,6 +117,7 @@ eor_conversion as (
 select 
     transaction_id, 
     invoice_id,
+    invoice_oid,
     invoice_amount,
     invoice_currency,
     contract_id,

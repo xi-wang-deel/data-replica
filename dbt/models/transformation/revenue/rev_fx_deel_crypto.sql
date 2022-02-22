@@ -20,6 +20,7 @@ select
     tr.created_at, 
     tr.profile_id,
     tr.invoice_id,
+    tr.invoice_oid,
     tr.team_id,
     ifnull(w.paid_at, tr.created_at) as paid_at,
     tr.currency,

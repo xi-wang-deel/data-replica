@@ -14,6 +14,7 @@ select
     t.user_id as profile_id,
     t.contract_id,
     i.id as invoice_id,
+    i.invoice_id as invoice_oid,
     coalesce(i.team_id, c.team_id, c2.team_id) as team_id,
 
     t.advance_id,

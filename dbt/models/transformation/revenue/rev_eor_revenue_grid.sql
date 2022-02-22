@@ -18,6 +18,7 @@ with conversion as (
 invoice_data as (
     select
         inv.invoice_id,
+        inv.invoice_oid,
         inv.contract_id,
         inv.status,
         inv.transaction_id,
@@ -44,11 +45,12 @@ invoice_data as (
         inv.status = 'paid' and
         (hr.type in ('health_benefit', 'pension', 'health_insurance_fee') or
         (hr.type = 'other' and hr.description = 'Insruance Fee'))
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 )
 
 select
     inv.invoice_id,
+    inv.invoice_oid,
     inv.contract_id,
     inv.status as invoice_status,
     inv.transaction_id,

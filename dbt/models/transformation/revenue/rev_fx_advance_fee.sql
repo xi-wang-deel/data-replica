@@ -19,7 +19,8 @@ with conversion as (
 
 select 
     tr.transaction_id, 
-    tr.invoice_id, 
+    tr.invoice_id,
+    tr.invoice_oid,
     tr.profile_id,
     tr.team_id,
     tr.created_at,

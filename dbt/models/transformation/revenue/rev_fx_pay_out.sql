@@ -19,6 +19,7 @@ payout as (
     select 
         tr.transaction_id,
         tr.invoice_id,
+        tr.invoice_oid,
         tr.team_id,
         tr.created_at,
         w.paid_at, 
@@ -61,6 +62,7 @@ payout as (
     select
         transaction_id,
         invoice_id,
+        invoice_oid,
         team_id,
         '{{ type }}' as payment_type,
         created_at, 
