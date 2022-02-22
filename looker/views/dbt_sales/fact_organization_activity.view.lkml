@@ -16,6 +16,16 @@ view: fact_organization_activity {
     sql: ${TABLE}."CONTRACTOR_CONTRACTS_ACTIVE" ;;
   }
 
+  dimension: ever_had_eor_contracts_active {
+    type: yesno
+    sql: ${TABLE}."EVER_HAD_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: ever_had_contractor_contracts_active {
+    type: yesno
+    sql: ${TABLE}."EVER_HAD_CONTRACTOR_CONTRACTS_ACTIVE" ;;
+  }
+
   dimension: new_or_existing_company {
     type: string
     sql: ${TABLE}."NEW_OR_EXISTING_COMPANY" ;;

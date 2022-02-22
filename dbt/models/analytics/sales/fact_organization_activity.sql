@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "sales",
     tags = ["revenue"]
-)}}
+) }}
 
 with one_owner_per_month_base as (
     select
@@ -567,6 +567,8 @@ select
     coalesce(ffo.date, bipa.date) as date,
     coalesce(ffo.organization_id, bipa.organization_id) as organization_id,
     coalesce(ffo.account_owner_id, bipa.account_owner_id) as account_owner_id,
+    iff(sum(ffo.total_eor_contracts_active) over (partition by coalesce(ffo.organization_id, bipa.organization_id)) > 0, true, false) as ever_had_eor_contracts_active,
+    iff(sum(ffo.contractor_contracts_active) over (partition by coalesce(ffo.organization_id, bipa.organization_id)) > 0, true, false) as ever_had_contractor_contracts_active,
     -- Contracts
     ffo.new_or_existing_company,
     ffo.total_invoices_paid,
