@@ -177,6 +177,7 @@ view: fact_contracts {
   dimension: timezone {
     type: string
     sql: CASE
+          WHEN ${TABLE}."TIMEZONE" = 'Africa/Casablanca' THEN 'Etc/GMT-1'
           WHEN ${TABLE}."TIMEZONE" = 'Europe/Saratov' THEN 'Etc/GMT-4'
           WHEN ${TABLE}."TIMEZONE" = 'Asia/Atyrau' THEN 'Etc/GMT-5'
           WHEN ${TABLE}."TIMEZONE" = 'Asia/Qostanay' THEN 'Etc/GMT-6'
@@ -476,23 +477,6 @@ view: fact_contracts {
       time,
     ]
     sql: convert_timezone(${timezone}, ${TABLE}."CLIENT_SIGNED_AT") ;;
-  }
-  dimension: insurer_contract_status {
-    type: string
-    sql: case
-      when ${status} in ('in_progress', 'processing_payment') then 'Active'
-      when ${status} in ('completed', 'cancelled', 'user_cancelled') then 'Terminated'
-      else 'Inactive'
-      end;;
-  }
-
-  dimension: is_insurer_list {
-    type: yesno
-    sql:  (${status} in ('in_progress', 'processing_payment'))
-          or (${status} in ('completed', 'cancelled', 'user_cancelled')
-            and ${completed_at_date} >= current_date() - interval '2 week'
-            and ${completed_at_date} <= current_date())
-      ;;
   }
 
   dimension: status_order {

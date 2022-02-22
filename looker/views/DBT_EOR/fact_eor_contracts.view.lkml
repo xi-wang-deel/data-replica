@@ -1017,6 +1017,8 @@ view: fact_eor_contracts {
     sql: ${total_active_payslips} > 0;;
   }
 
+
+
   dimension: hours_from_sent_to_sign_by_client {
     type:  string
     sql:  case
@@ -1079,7 +1081,7 @@ view: fact_eor_contracts {
       time,
       date,
     ]
-    sql: convert_timezone(${contract.timezone}, ${TABLE}."REQUESTED_TERMINATION_DATE") ;;
+    sql: convert_timezone(${contract.timezone}, ${requested_termination_date_raw}) ;;
   }
 
   dimension_group: sow_effective_timezone {
@@ -1098,6 +1100,19 @@ view: fact_eor_contracts {
       date,
     ]
     sql: case when ${fact_eor_sow.amended_items}::text ilike '%startdate%' then convert_timezone(${contract.timezone}, ${fact_eor_sow.start_raw}) end;;
+  }
+
+  dimension_group: eor_end_date {
+    type: time
+    timeframes: [
+      time,
+      date,
+    ]
+    sql: case
+          when ${end_raw} is null then ${contract.completed_at_raw}
+          when ${contract.completed_at_raw} is null then ${end_raw}
+          else least(${end_raw}, ${contract.completed_at_raw})
+        end;;
   }
 
 # Fields for insurer values
@@ -1147,7 +1162,7 @@ view: fact_eor_contracts {
   dimension: hire_date {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: ${contract.effective_date_date} ;;
+    sql: coalesce(${actual_start_date}, ${contract.effective_date_date}) ;;
   }
 
   dimension: benefit_class {
@@ -1159,25 +1174,25 @@ view: fact_eor_contracts {
   dimension: benefit_effective_date {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: ${contract.effective_date_date} ;;
+   sql: coalesce(${actual_start_date}, ${contract.effective_date_date}) ;;
   }
 
   dimension: benefit_end_date {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: ${contract.completed_at_date} ;;
+    sql: ${eor_end_date_date} ;;
   }
 
   dimension: salary_effective_date {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: ${contract.effective_date_date} ;;
+    sql: coalesce(${actual_start_date}, ${contract.effective_date_date}) ;;
   }
 
   dimension: salary_end_date {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: ${contract.completed_at_date} ;;
+    sql: ${eor_end_date_date} ;;
   }
 
   dimension: inactive_date {
@@ -1214,6 +1229,26 @@ view: fact_eor_contracts {
     type:  string
     group_label: "EOR Insurer fields"
     sql: null ;;
+  }
+
+  dimension: insurer_contract_status {
+    type: string
+    group_label: "EOR Insurer fields"
+    sql: case
+      when ${contract.status} in ('in_progress', 'processing_payment') then 'Active'
+      when ${contract.status} in ('completed', 'cancelled', 'user_cancelled') then 'Terminated'
+      else 'Inactive'
+      end;;
+  }
+
+  dimension: is_insurer_list {
+    type: yesno
+    group_label: "EOR Insurer fields"
+    sql:  (${contract.status} in ('in_progress', 'processing_payment'))
+          or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
+            and ${eor_end_date_date} >= current_date() - interval '2 week'
+            and ${eor_end_date_date} <= current_date())
+      ;;
   }
 
 # Payroll filter fields
