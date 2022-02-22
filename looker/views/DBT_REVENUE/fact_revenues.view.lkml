@@ -23,6 +23,11 @@ view: revenues {
     sql: ${TABLE}."INVOICE_ID" ;;
   }
 
+  dimension: invoice_oid {
+    type: string
+    sql: ${TABLE}."INVOICE_OID" ;;
+  }
+
   dimension: contract_id {
     type: number
     sql: ${TABLE}."CONTRACT_ID" ;;

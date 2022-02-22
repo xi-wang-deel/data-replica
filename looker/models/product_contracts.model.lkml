@@ -55,5 +55,12 @@ explore: fact_contracts {
     sql_on: ${client_activity.client_id} = ${client.id} ;;
   }
 
+  join: fact_draft_contracts{
+    view_label: "Integrations Draft Contracts"
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${fact_contracts.contract_id} = ${fact_draft_contracts.contract_id} ;;
+  }
+
 
 }

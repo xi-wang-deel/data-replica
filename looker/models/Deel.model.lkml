@@ -244,7 +244,6 @@ explore: fact_invoice_real {
     relationship: many_to_one
     sql_on: ${fact_invoice_real.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
   }
-
 }
 
 explore: fact_transactions {}

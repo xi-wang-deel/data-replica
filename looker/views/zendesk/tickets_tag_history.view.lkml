@@ -21,6 +21,15 @@ view: tickets_tag_history {
     sql: ${TABLE}.ticket_id ;;
   }
 
+
+  dimension: id_direct_link {
+    label: " Ticket Link"
+    type: number
+    sql: ${ticket_id} ;;
+    hidden: no
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
+  }
+
    dimension_group: updated {
      type: time
      datatype: timestamp
@@ -51,11 +60,11 @@ view: tickets_tag_history {
   measure: count {
     label: "Count Tags"
     type: count
-    drill_fields: [tag_detail*]
+    drill_fields: [detail*]
   }
 
-  set: tag_detail {
-    fields: [tickets.ticket_link, tickets.created_date, tag, tagger_name, updated_raw]
+  set: detail {
+    fields: [id_direct_link, tag, tagger_name]
   }
 
 }
