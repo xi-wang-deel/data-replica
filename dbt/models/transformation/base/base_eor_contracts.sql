@@ -102,11 +102,11 @@ contract_requirements_summary as (
         eor_contract_id,
         contract_id,
         count(distinct requirement_id) as total_requirements,
-        count(distinct case when (is_optional <> 'true' or is_optional is null) then requirement_id end) as total_non_optional_requirements,
+        count(distinct case when (is_optional != 'true' or is_optional is null) then requirement_id end) as total_non_optional_requirements,
         count(distinct case when filename is not null then requirement_id end) as total_uploaded_files,
-        count(distinct case when (is_optional <> 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_uploaded_files,
+        count(distinct case when (is_optional != 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_uploaded_files,
         count(distinct requirement_id) - count(distinct case when filename is not null then requirement_id end) as total_missing_files,
-        count(distinct case when(is_optional <> 'true' or is_optional is null) then requirement_id end) - count(distinct case when (is_optional <> 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_missing_files
+        count(distinct case when(is_optional != 'true' or is_optional is null) then requirement_id end) - count(distinct case when (is_optional != 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_missing_files
     from temp_contract_requirements
     group by 1,2
 )
@@ -125,7 +125,7 @@ select
     greatest(ec.updated_at, es.updated_at, hp.updated_at, ed.updated_at, eda.updated_at) as updated_at,
     ec.created_at as created_at, 
     ec.updated_at as eor_contract_updated_at,
-    ec.quote_requested_at,
+    ifnull(ec.quote_requested_at, ec.created_at) as quote_requested_at,
     ec.quote_responded_at,
     case
         when ec.data['terminationInProgress']::boolean = true then 1
