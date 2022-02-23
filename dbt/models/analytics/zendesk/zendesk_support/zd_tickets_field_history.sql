@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "zendesk_support",
     tags = ["zendesk_support"]
-)}}
+) }}
 
 with reopening_status as (
     select
@@ -56,6 +56,15 @@ calculations as (
        lag(new_status) over (partition by ticket_id order by updated asc) as previous_new_status,
        was_reopened
     from reopening_status
+),
+
+support_people as (
+    select distinct u.id as support_user_id
+    from
+         {{ source('zendesk_support', 'user') }} as u
+    left join {{ source('zendesk_support', 'group_member') }} as grm
+        on grm.user_id = u.id
+    where grm.group_id in ('360007931978')
 )
 
 select
@@ -77,7 +86,13 @@ select
     ur.name as user_name,
     ur.role as user_role,
     case
-        when ca.previous_new_status in ('open', 'reopened') then ca.previous_new_status
+        when (sp.support_user_id is not null
+            and t.user_id not in ('387334646758', '384010408438'))
+            then 'Yes'
+    end as is_support_l1_group,
+    case
+        when ca.previous_new_status in ('open') then 'new'
+        when ca.previous_new_status in ('reopened') then ca.previous_new_status
     end as new_status,
     ca.was_reopened,
     ca.time_handling,
@@ -89,4 +104,6 @@ from {{ source('zendesk_support', 'ticket_field_history') }} as t
             on ca.ticket_id = t.ticket_id
             and ca.field_name = t.field_name
             and ca.updated = t.updated
+    left join support_people as sp
+            on sp.support_user_id = ur.id
 
