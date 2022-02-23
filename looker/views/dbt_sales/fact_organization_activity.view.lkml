@@ -918,7 +918,7 @@ view: fact_organization_activity {
                   OR ${h_contractor_contracts_active} > 0
                   OR ${h_shield_contracts_active} >0
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure:eor_clients_active {
@@ -928,7 +928,7 @@ view: fact_organization_activity {
       CASE WHEN
                   ${h_eor_contracts_active} > 0
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure: contractor_clients_active {
@@ -938,7 +938,7 @@ view: fact_organization_activity {
       CASE WHEN
                   ${h_contractor_contracts_active} > 0
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure: shield_clients_active {
@@ -948,7 +948,7 @@ view: fact_organization_activity {
       CASE WHEN
                   ${h_shield_contracts_active} >0
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
   ##NEW
   measure: new_total_clients_active {
@@ -962,7 +962,7 @@ view: fact_organization_activity {
                   OR ${h_shield_contracts_active} >0)
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure:new_eor_clients_active {
@@ -973,7 +973,7 @@ view: fact_organization_activity {
                   ${h_eor_contracts_active} > 0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure: new_contractor_clients_active {
@@ -984,7 +984,7 @@ view: fact_organization_activity {
                   ${h_contractor_contracts_active} > 0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure: new_shield_clients_active {
@@ -995,7 +995,7 @@ view: fact_organization_activity {
                   ${h_shield_contracts_active} >0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 ## TOTAL MTD
   measure: total_clients_active_mtd {
@@ -1008,7 +1008,7 @@ view: fact_organization_activity {
                   OR ${h_contractor_contracts_active_mtd} > 0
                   OR ${h_shield_contracts_active_mtd} >0
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure:eor_clients_active_mtd {
@@ -1018,7 +1018,7 @@ view: fact_organization_activity {
       CASE WHEN
                   ${h_total_eor_contracts_active_mtd} > 0
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure: contractor_clients_active_mtd {
@@ -1028,7 +1028,7 @@ view: fact_organization_activity {
       CASE WHEN
                   ${h_contractor_contracts_active_mtd} > 0
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure: shield_clients_active_mtd {
@@ -1038,7 +1038,7 @@ view: fact_organization_activity {
       CASE WHEN
                   ${h_shield_contracts_active_mtd} >0
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
   ##NEW MTD
   measure: new_total_clients_active_mtd {
@@ -1052,7 +1052,7 @@ view: fact_organization_activity {
                   OR ${h_shield_contracts_active_mtd} >0)
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure:new_eor_clients_active_mtd {
@@ -1063,7 +1063,7 @@ view: fact_organization_activity {
                   ${h_total_eor_contracts_active_mtd} > 0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure: new_contractor_clients_active_mtd {
@@ -1074,7 +1074,7 @@ view: fact_organization_activity {
                   ${h_contractor_contracts_active_mtd} > 0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
   measure: new_shield_clients_active_mtd {
@@ -1085,7 +1085,7 @@ view: fact_organization_activity {
                   ${h_shield_contracts_active_mtd} >0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
-    drill_fields: []
+    drill_fields: [invoices_detail*]
   }
 
 
