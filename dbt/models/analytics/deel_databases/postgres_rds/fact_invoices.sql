@@ -1,11 +1,20 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
     tags = ["transform"]
-)}}
+) }}
 
-with invoice_root_ids as (
+with conversion as (
+    select
+        fxt.conversion_date::date as conversion_date,
+        fxt.to_currency,
+        avg(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2
+),
+
+invoice_root_ids as (
     -- child invoices
     select
         coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) as root_invoice_id,
@@ -73,11 +82,8 @@ select
     i.type,
     i.status,
     i.amount,
-    case
-        when i.currency_rates is null
-        then null
-        else i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
-    end as amount_usd,
+    iff(i.currency = 'USD', 1, ifnull(i.currency_rates['rates'][i.currency], c.rate))::numeric(38, 8) as conversion_rate,
+    i.amount / conversion_rate as amount_usd,
     i.payment_amount,
     i.actual_amount_paid,
     i.currency,
@@ -134,3 +140,6 @@ from
         on irdd.root_invoice_id = i.invoice_id
     left join invoice_component_due_dates icdd
         on icdd.invoice_id = i.invoice_id
+    left join conversion as c
+        on i.currency = c.to_currency
+        and i.paid_at::date = c.conversion_date

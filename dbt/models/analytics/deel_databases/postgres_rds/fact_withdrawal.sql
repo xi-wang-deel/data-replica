@@ -1,10 +1,18 @@
---
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
     tags = ["transform"]
-)}}
+) }}
+
+with conversion as (
+    select
+        fxt.conversion_date::date as conversion_date,
+        fxt.to_currency,
+        avg(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2
+)
 
 select
     w.withdrawal_id,
@@ -16,8 +24,12 @@ select
     w.reference,
     w.payment_method,
     w.payload,
+    w.payload['address']['city']::string as city,
+    w.payload['address']['state']::string as state,
+    w.payload['address']['postCode']::string as post_code,
     w.payload['address']['country']::varchar as country,
     ifnull(w.payload['currency'], w.payload['withdrawalCurrency'])::varchar as currency,
+    iff(t.currency = 'USD', 1, ifnull(w.rates['rates'][t.currency], c.rate))::numeric(38, 8) as conversion_rate,
     w.rates,
     w.withdrawal_method,
     w.settlement_amount,
@@ -37,9 +49,12 @@ select
     t.currency as transaction_currency,
     iff((w.used_psp = 'coinbase' or w.payment_method = 'coinbase'), coalesce(w.payload['currency'], w.payload['withdrawalCurrency'])::string, t.currency) as transaction_currency_with_crypto,
     (t.amount * -1) as transaction_amount,
-    round(abs(t.amount / (coalesce(w.rates['rates'][t.currency],1)::numeric(38,8))),2) as withdrawal_amount_usd
+    round(abs(t.amount / conversion_rate), 2) as withdrawal_amount_usd
 from 
     {{ active_snapshot('withdrawal_snapshot') }} as w
     left join {{ active_snapshot('transactions_snapshot') }} as t
         on t.transaction_id = w.transaction_id
+    left join conversion as c
+        on t.currency = c.to_currency
+        and t.created_at::date = c.conversion_date
 
