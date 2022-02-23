@@ -155,6 +155,11 @@ view: tickets_field_history {
     convert_tz: no
   }
 
+  dimension: is_support_l1 {
+    type: yesno
+    sql: ${TABLE}.is_support_l1_group = 'Yes' ;;
+  }
+
   measure: avg_handle_time {
     type: average
     sql: ${time_handling_in_minutes} ;;
@@ -162,5 +167,5 @@ view: tickets_field_history {
     drill_fields: [tickets.ticket_link, user_name, cx_ticket_status, avg_handle_time]
   }
 
-
+###
 }
