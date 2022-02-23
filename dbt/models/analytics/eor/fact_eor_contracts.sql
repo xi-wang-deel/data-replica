@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "eor",
     tags = ["eor"]
-)}}
+) }}
 
 with deel_eor_countries as (
     select distinct country
@@ -121,6 +121,8 @@ select
     ec.signing_bonus,
     ec.deposit_months, 
     ec.health_allowance,
+    ec.health_setting_cover_all,
+    ec.health_setting_cover_dependents,
     ec.has_work_visa, 
     ec.quote,
     ec.management_fee_usd,

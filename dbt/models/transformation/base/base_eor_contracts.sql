@@ -161,6 +161,8 @@ select
     ec.signing_bonus,
     ec.deposit_months, 
     ec.health_allowance,
+    ec.health_settings['healthCoverAll']::boolean as health_setting_cover_all,
+    ec.health_settings['healthCoverDependents']::boolean as health_setting_cover_dependents,
     ec.has_work_visa, 
     ec.quote,
     es.management_fee_usd,

@@ -31,6 +31,7 @@ select
     signingbonus as signing_bonus,
     depositmonths as deposit_months, 
     healthallowance as health_allowance,
+    healthsettings as health_settings,
     workvisa as has_work_visa, 
     quote,
     quotestartdate as quote_start_date,
