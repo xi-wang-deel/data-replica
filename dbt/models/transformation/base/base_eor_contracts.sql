@@ -162,7 +162,7 @@ select
     eor.eor_taxdata_id,
     ec.refund_client_method_id,
     {{ dbt_greatest(['ec.updated_at', 'es.updated_at', 'hp.updated_at', 'ed.updated_at', 'eda.updated_at']) }} as updated_at,
-    {{ dbt_greatest(['lesc.eor_sow_updated_at', 'lcc.contract_updated_at']) }} as start_end_date_updated_at,
+    {{ dbt_greatest(['lesc.eor_sow_updated_at', 'lcc.contract_updated_at', 'es.created_at', 'es.eor_client_signed_at', 'es.eor_employee_signed_at', 'es.client_signed_at', 'es.employee_signed_at']) }} as start_end_date_updated_at,
     ec.created_at as created_at, 
     ec.updated_at as eor_contract_updated_at,
     ifnull(ec.quote_requested_at, ec.created_at) as quote_requested_at,
