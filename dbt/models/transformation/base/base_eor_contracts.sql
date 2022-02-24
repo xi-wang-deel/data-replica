@@ -71,6 +71,45 @@ last_health_plan_update as (
     group by 1
 ),
 
+eor_sow_changes as (
+    select
+        eor_contract_id,
+        dbt_valid_from,
+        dbt_valid_to
+    from
+        {{ ref('eor_sow_snapshot') }}
+    qualify lag(start_date) over (partition by eor_contract_id order by dbt_valid_from) != start_date
+        or lag(end_date) over (partition by eor_contract_id order by dbt_valid_from) != end_date
+        or lag(late_start_date) over (partition by eor_contract_id order by dbt_valid_from) != late_start_date
+),
+
+last_eor_sow_changes as (
+    select
+        eor_contract_id,
+        max(dbt_valid_from) as eor_sow_updated_at
+    from eor_sow_changes
+    group by 1
+),
+
+contract_changes as (
+    select
+        contract_id,
+        dbt_valid_from,
+        dbt_valid_to
+    from
+        {{ ref('contract_snapshot') }}
+    qualify lag(effective_date) over (partition by contract_id order by dbt_valid_from) != effective_date
+        or lag(completed_at) over (partition by contract_id order by dbt_valid_from) != completed_at
+),
+
+last_contract_changes as (
+    select
+        contract_id,
+        max(dbt_valid_from) as contract_updated_at
+    from contract_changes
+    group by 1
+),
+
 temp_contract_requirements as (
     select
         ec.eor_contract_id,
@@ -122,7 +161,8 @@ select
     eor.team_id as eor_team_id,
     eor.eor_taxdata_id,
     ec.refund_client_method_id,
-    greatest(ec.updated_at, es.updated_at, hp.updated_at, ed.updated_at, eda.updated_at) as updated_at,
+    {{ dbt_greatest(['ec.updated_at', 'es.updated_at', 'hp.updated_at', 'ed.updated_at', 'eda.updated_at']) }} as updated_at,
+    {{ dbt_greatest(['lesc.eor_sow_updated_at', 'lcc.contract_updated_at']) }} as start_end_date_updated_at,
     ec.created_at as created_at, 
     ec.updated_at as eor_contract_updated_at,
     ifnull(ec.quote_requested_at, ec.created_at) as quote_requested_at,
@@ -290,3 +330,7 @@ from
         on crs.eor_contract_id = ec.eor_contract_id
     left join last_health_plan_update lhpu
         on lhpu.eor_contract_id = ec.eor_contract_id
+    left join last_eor_sow_changes lesc
+        on lesc.eor_contract_id = ec.eor_contract_id
+    left join last_contract_changes lcc
+        on lcc.contract_id = ec.contract_id

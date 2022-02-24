@@ -84,6 +84,7 @@ select
     ec.refund_client_method_id,
     -- ec.refund_hourly_report_id,
     ec.updated_at,
+    ec.start_end_date_updated_at,
     ec.created_at, 
     ec.quote_requested_at,
     ec.quote_responded_at,
