@@ -1,0 +1,73 @@
+Tag_name,Tag_category
+Client_Contracts_Managing,Contracts
+Client_Contracts_Invoice/Receipts,Contracts
+Client_Contracts_Setup,Contracts
+Client_Contracts_Shield,Contracts
+Client_Contracts_Other,Contracts
+Client_Contracts_Background Checks,Contracts
+Client_Contracts_Terminations,Contracts
+Bug_Contracts,Contracts
+Client_Contracts_Premium,Contracts
+EOR_Client,EOR
+EOR_Employee_Onboarding,EOR
+EOR_Partner,EOR
+EOR_Employee,EOR
+EOR_Terminations,EOR
+EOR_Benefits,EOR
+EOR_Visa,EOR
+EOR_Payments/Invoicing,EOR
+EOR_Other,EOR
+EOR_Legal,EOR
+EOR,EOR
+EOR_Feedback/Request,EOR
+EOR_1x,EOR
+Bug_EOR,EOR
+Unisure,EOR
+Net Salary Calculation Request,EOR
+Integrations_NetSuite,Integrations
+Integrations_Quickbooks (QBO),Integrations
+Integrations_Xero,Integrations
+Integrations_BambooHR,Integrations
+Integrations_Other,Integrations
+Bug_Integrations,Integrations
+Client_Onboarding,Onboarding
+Account_Client_Setup,Onboarding
+Account_Contractor_Setup,Onboarding
+Account_Other,Onboarding
+Background Check,Onboarding
+Payments_Client_Payments,Payments
+Payments_Contractor_Withdrawals,Payments
+Bug_Payments,Payments
+Payments_Other,Payments
+Payments_Feedback/Request,Payments
+Bug_Other,Other
+Request,Other
+Client_Feedback/Request,Other
+Account_Feedback/Request,Other
+Feature Request,Other
+Legal,Other
+Holiday Pay,Other
+SLA Breach,Other
+SLA Warning,Other
+CSM Handoff,Other
+Client_Expansion/Upsell,Other
+Support,Other
+Tiago OOO - Resolved,Other
+Free EOR Promo,Other
+Client_Churn,Other
+Hakuna,Other
+Scibids,Other
+Snapt,Other
+LoyalZoo,Other
+Bragi,Other
+GravitySketch,Other
+InfinitySwap,Other
+Tutuka,Other
+VueStorefront,Other
+BeReal,Other
+Tiago OOO - In Progress,Other
+Xorlab,Other
+Aurora Energy,Other
+Unliminited Tech Solutions,Other
+Hakuna GmbH,Other
+MetaPhysic,Other
