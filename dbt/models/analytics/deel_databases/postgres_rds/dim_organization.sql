@@ -143,7 +143,41 @@ first_and_last_paid_invoice_per_org as (
     from {{ active_snapshot('invoices_snapshot') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
-    where ins.paid_at is not null
+    where ins.paid_at is not null -- Q: should we also have and ins.status = 'paid' ?
+    group by 1
+),
+
+churn as (
+    select last_organization_id as organization_id
+    from {{ ref('dim_client') }}
+    group by 1
+    having count(*) = count_if(is_churn = true)
+),
+
+active_contracts as (
+    select
+        organization_id,
+        count_if(contract_type = 'eor') as eor_contracts_count,
+        count_if(contract_type not in ('eor', 'employee')) as noneor_contracts_count
+    from
+        {{ ref('fact_contracts') }}
+    where 
+        status in ('in_progress', 'processing_payment')
+    group by 1
+),
+
+mrr as (
+    select
+        fc.organization_id,
+        sum(fc.pricing_amount_usd) as current_mrr,
+        sum(iff(to_char(f.first_payment_date, 'yyyy-mm') = to_char(fc.effective_date, 'yyyy-mm'), fc.pricing_amount_usd, null)) as start_mrr
+    from
+        {{ ref('fact_contracts') }} fc
+        left join first_and_last_paid_invoice_per_org f
+            on f.organization_id = fc.organization_id
+    where 
+        fc.organization_id is not null
+        -- and exists (select 1 from {{ ref('dim_client') }} cl where cl.client_id = fc.client_profile_id) -- Q: The code in the task filters for cliends, do we need this?
     group by 1
 )
 --------
@@ -174,6 +208,11 @@ select distinct
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
+    ch.organization_id is not null as is_churn,
+    ac.eor_contracts_count,
+    ac.noneor_contracts_count,
+    mrr.start_mrr,
+    mrr.current_mrr,
 
     -- TODO: Remove window functions
     first_value(fil.channel_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_channel,
@@ -202,3 +241,9 @@ from {{ active_snapshot('organizations_snapshot') }} po
         on fod.organization_id = po.organization_id
     left join first_and_last_paid_invoice_per_org falpipo
         on falpipo.organization_id = po.organization_id
+    left join churn ch
+        on po.organization_id = ch.organization_id
+    left join active_contracts ac
+        on po.organization_id = ac.organization_id
+    left join mrr
+        on po.organization_id = mrr.organization_id
