@@ -78,6 +78,8 @@ eor_sow_changes as (
         dbt_valid_to
     from
         {{ ref('eor_sow_snapshot') }}
+    where 
+        status = 'active'
     qualify lag(start_date) over (partition by eor_contract_id order by dbt_valid_from) != start_date
         or lag(end_date) over (partition by eor_contract_id order by dbt_valid_from) != end_date
         or lag(late_start_date) over (partition by eor_contract_id order by dbt_valid_from) != late_start_date

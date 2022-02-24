@@ -470,7 +470,6 @@ view: fact_eor_contracts {
     sql: ${TABLE}."HEALTH_ALLOWANCE" ;;
   }
 
-
   dimension: health_benefit {
     type: number
     sql: ${TABLE}."HEALTH_BENEFIT" ;;
@@ -479,6 +478,16 @@ view: fact_eor_contracts {
   dimension: health_plan_id {
     type: number
     sql: ${TABLE}."HEALTH_PLAN_ID" ;;
+  }
+
+  dimension: health_setting_cover_all {
+    type: yesno
+    sql: ${TABLE}."HEALTH_SETTING_COVER_ALL" ;;
+  }
+
+  dimension: health_setting_cover_dependents {
+    type: yesno
+    sql: ${TABLE}."HEALTH_SETTING_COVER_DEPENDENTS" ;;
   }
 
   dimension: last_health_provider {
@@ -734,6 +743,21 @@ view: fact_eor_contracts {
     ]
     sql: CAST(${TABLE}."ACTUAL_START_DATE" AS TIMESTAMP_NTZ) ;;
   }
+
+  dimension_group: start_end_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."START_END_DATE_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
 
   dimension: total_acrrual_deposit_paid {
     type: number
