@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
     tags = ["transform"]
-)}}
+) }}
 
 with invoice_component_due_dates as (
     select
@@ -18,6 +18,46 @@ with invoice_component_due_dates as (
             on pc.payment_cycle_id = ipc.payment_cycle_id
     where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
     group by 1
+),
+
+hourly_report_pivoted as (
+    select
+        invoice_id,
+        sum("'accrued_holiday'") as accrued_holiday,
+        sum("'additional_fee'") as additional_fee,
+        sum("'allowance'") as allowance,
+        sum("'bonus'") as bonus,
+        sum("'commission'") as commission,
+        sum("'deduction'") as deduction,
+        sum("'deposit'") as deposit,
+        sum("'employer_cost'") as employer_cost,
+        sum("'expense'") as expense,
+        sum("'health_allowance'") as health_allowance,
+        sum("'health_benefit'") as health_benefit,
+        sum("'health_insurance_fee'") as health_insurance_fee,
+        sum("'management_fee'") as management_fee,
+        sum("'offcycle'") as offcycle,
+        sum("'other'") as other,
+        sum("'overtime'") as overtime,
+        sum("'pension'") as pension,
+        sum("'pro_rata'") as pro_rata,
+        sum("'refund'") as refund,
+        sum("'severance'") as severance,
+        sum("'signing_bonus'") as signing_bonus,
+        sum("'signing_bonus_employer_cost'") as signing_bonus_employer_cost,
+        sum("'task'") as task,
+        sum("'vat'") as vat,
+        sum("'witholding_tax'") as witholding_tax,
+        sum("'work'") as work_salary
+
+    from {{ ref('fact_hourly_report') }}
+         pivot ( sum(total) for type
+         in ('accrued_holiday', 'additional_fee', 'allowance', 'bonus', 'commission', 'deduction', 'deposit', 'deposit_refund', 'employer_cost',
+             'expense', 'health_allowance', 'health_benefit', 'health_insurance_fee', 'management_fee', 'offcycle', 'other', 'overtime', 'pension',
+             'pro_rata', 'refund', 'severance', 'signing_bonus', 'signing_bonus_employer_cost', 'task', 'time_off', 'vat', 'witholding_tax', 'work'))
+         as p
+    group by 1
+    order by invoice_id
 )
 
 select 
@@ -107,10 +147,44 @@ select
     case
         when datediff('day', i.created_at,current_date()) > 30 then ' 30 days +'
         else to_char(i.created_at, 'yyyy-mm-dd')
-    end as created_date_category --Column for back-office cleanliness dashboard
+    end as created_date_category, --Column for back-office cleanliness dashboard
+
+    --hourly_report_pivoted fields for finance csv tables
+    hrp.accrued_holiday,
+    hrp.additional_fee,
+    hrp.allowance,
+    hrp.bonus,
+    hrp.commission,
+    hrp.deduction,
+    hrp.deposit,
+    hrp.employer_cost,
+    hrp.expense,
+    hrp.health_allowance,
+    hrp.health_benefit,
+    hrp.health_insurance_fee,
+    hrp.management_fee,
+    hrp.offcycle,
+    hrp.other,
+    hrp.overtime,
+    hrp.pension,
+    hrp.pro_rata,
+    hrp.refund,
+    hrp.severance,
+    hrp.signing_bonus,
+    hrp.signing_bonus_employer_cost,
+    hrp.task,
+    hrp.vat,
+    hrp.witholding_tax,
+    hrp.work_salary,
+
+    --custom_hourly-report fields
+    (hrp.management_fee / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)) as management_fee_usd
+
 from 
     {{ active_snapshot('invoices_snapshot') }} i
     left join invoice_component_due_dates icdd
         on icdd.invoice_id = i.invoice_id
+    left join hourly_report_pivoted as hrp
+        on hrp.invoice_id = i.invoice_id
 where
     coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
