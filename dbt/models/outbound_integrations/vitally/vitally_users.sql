@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = "vitally",
     tags = ["vitally"]
-)}}
+) }}
 
 with active_contract_stats as (
     select
@@ -160,20 +160,24 @@ users as (
 
     union all
     select
-        contractor_id as profile_id,
+        c.contractor_profile_id as profile_id,
         null as last_sf_contact_id,
         'contractor' as user_type,
-        last_organization_id,
-        created_at,
-        email,
-        domain,
-        domain_type,
-        name,
-        country,
+        c.organization_id,
+        cl.created_at,
+        cl.email,
+        cl.domain,
+        cl.domain_type,
+        cl.name,
+        cl.country,
         null as last_paid_invoice,
         null as is_churn
     from
-        {{ ref('dim_contractor') }}
+        {{ ref('fact_contracts') }} c
+        join {{ ref('dim_contractor') }} cl
+            on c.contractor_profile_id = cl.contractor_id
+    where
+        c.is_active_now = true
 )
 
 select
