@@ -409,6 +409,171 @@ view: fact_invoice_components {
   }
 
   ########################
+  #Hourly Report Pivoted Dimensions
+  ########################
+  dimension: accrued_holiday {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."ACCRUED_HOLIDAY" ;;
+  }
+
+  dimension: additional_fee {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."ADDITIONAL_FEE" ;;
+  }
+
+  dimension: allowance {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."ALLOWANCE" ;;
+  }
+
+  dimension: bonus {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."BONUS" ;;
+  }
+
+  dimension: commission {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."COMMISSION" ;;
+  }
+
+  dimension: deduction {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."DEDUCTION" ;;
+  }
+
+  dimension: deposit {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."DEPOSIT" ;;
+  }
+
+  dimension: employer_cost {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."EMPLOYER_COST" ;;
+  }
+
+  dimension: expense {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."EXPENSE" ;;
+  }
+
+  dimension: health_allowance {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."HEALTH_ALLOWANCE" ;;
+  }
+
+  dimension: health_benefit {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."HEALTH_BENEFIT" ;;
+  }
+
+  dimension: health_insurance_fee {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."HEALTH_INSURANCE_FEE" ;;
+  }
+
+  dimension: management_fee {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."MANAGEMENT_FEE" ;;
+  }
+
+  dimension: management_fee_usd {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
+  }
+
+  dimension: offcycle {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."OFFCYCLE" ;;
+  }
+
+  dimension: other {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."OTHER" ;;
+  }
+
+  dimension: overtime {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."OVERTIME" ;;
+  }
+
+  dimension: pension {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."PENSION" ;;
+  }
+
+  dimension: pro_rata {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."PRO_RATA" ;;
+  }
+
+  dimension: refund {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."REFUND" ;;
+  }
+
+  dimension: severance {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."SEVERANCE" ;;
+  }
+
+  dimension: signing_bonus {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."SIGNING_BONUS" ;;
+  }
+
+  dimension: signing_bonus_employer_cost {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."SIGNING_BONUS_EMPLOYER_COST" ;;
+  }
+
+  dimension: task {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."TASK" ;;
+  }
+
+  dimension: vat {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."VAT" ;;
+  }
+
+  dimension: witholding_tax {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."WITHOLDING_TAX" ;;
+  }
+
+  dimension: work_salary {
+    type: number
+    group_label: "Hourly Report Type"
+    sql: ${TABLE}."WORK_SALARY" ;;
+  }
+
+  ########################
   # CUSTOM DIMENSIONS
   ########################
 
