@@ -27,7 +27,7 @@ select
     c.data['additionalInfo']['idIssuePlace'] as id_issue_place,
     c.data['additionalInfo']['idValidateDate'] as id_validate_date,
     c.data['additionalInfo']['idIssueDate'] as id_issue_date,
-    c.data['additionalInfo']['socialSecurity'] as social_security,
+    coalesce(c.data['additionalInfo']['socialSecurityNumber'], c.data['additionalInfo']['socialSecurity']) as social_security,
     c.data['additionalInfo']['taxId'] as tax_id,
     c.data['additionalInfo']['socialInsurance'] as social_insurance,
     c.data['additionalInfo']['occupation'] as occupation,
