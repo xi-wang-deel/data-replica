@@ -6,7 +6,8 @@ from airflow.models.baseoperator import BaseOperator
 
 from aws_utils import (
     S3Interface,
-    aws_secret
+    aws_secret,
+    prep_copy_file
 )
 from utils import (
     snowflake_connection,
@@ -16,11 +17,10 @@ from utils import (
 
 
 class ZendeskApiOperator(BaseOperator):
-    con = snowflake_connection()
-    s3 = S3Interface()
+    _con = snowflake_connection()
 
-    ZENDES_USER = aws_secret('DATA_EMAIL')
-    ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
+    _ZENDES_USER = aws_secret('DATA_EMAIL')
+    _ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
     AUDIT_TABLE_NAME = 'zd_ticket_audit'
     JIRA_TABLE_NAME = 'zd_jira_links'
 
@@ -45,25 +45,11 @@ class ZendeskApiOperator(BaseOperator):
             raise ValueError(f'The dataset provided "{self.dataset}" is invalid')
 
         # Save and load into Snowflake
-        copy_sql = 'use schema api;'
-        for file_path in csv_files:
-            self.s3.archive(file_path, 'zendesk')
-            self.s3.stage(file_path)
-            
-            filename = os.path.basename(file_path)
-            table_name = filename.replace('.csv', '')
-            headers = self._get_csv_headers(file_path)
-
-            copy_sql += f"""
-                truncate table raw.api.{table_name};
-
-                copy into raw.api.{table_name}({headers})
-                from @s3_stage/{filename}
-                file_format = (format_name = csv_format skip_header = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"');
-            """  
-
+        s3 = S3Interface()
+        copy_sql = prep_copy_file(s3, csv_files, 'zendesk')
         Variable.set('zd_copy_' + self.dataset, copy_sql)
-        self.con.close()
+        
+        self._con.close()
         return
 
 
@@ -85,7 +71,7 @@ class ZendeskApiOperator(BaseOperator):
         cnt = 1
         while endpoint_url and audit_date >= stop_date:   
 
-            audits = make_request(endpoint_url, auth=(self.ZENDES_USER, self.ZENDES_PSWD)).json()
+            audits = make_request(endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)).json()
             endpoint_url = audits.get('before_url')
             after_url = audits.get('after_url')    
 
@@ -129,6 +115,7 @@ class ZendeskApiOperator(BaseOperator):
             cnt +=1
         return audit_tables
 
+
     def _record_holder(self):
         records = dict()
 
@@ -138,6 +125,7 @@ class ZendeskApiOperator(BaseOperator):
 
             return records
         return add_record
+
 
     def _get_jira_links(self) -> dict:
         if Variable.get('zendesk_jira_full_load', None):
@@ -149,7 +137,7 @@ class ZendeskApiOperator(BaseOperator):
 
         data = []
         while endpoint_url:
-            links = make_request(endpoint_url, auth=(self.ZENDES_USER, self.ZENDES_PSWD)).json()
+            links = make_request(endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)).json()
             endpoint_url = links['meta'].get('after_cursor')
             data += links.get('links')
 
@@ -160,6 +148,7 @@ class ZendeskApiOperator(BaseOperator):
             }
         return
 
+
     def _get_last_audit_date(self) -> datetime:
         # Query Snowflake to get the max audit date to use as a stopping point
         target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
@@ -168,10 +157,11 @@ class ZendeskApiOperator(BaseOperator):
                 to_varchar(ifnull(dateadd(h, -3, max(created_at)), '2010-01-01'),'yyyy-mm-dd hh:mm:ss') 
             from {target_db}.dbt_zendesk.{self.AUDIT_TABLE_NAME};
         """
-        max_date = self.con.cursor().execute(qry).fetchone()[0]
+        max_date = self._con.cursor().execute(qry).fetchone()[0]
 
         logging.info(f'Using max audit date as: {max_date}')
         return datetime.strptime(max_date, '%Y-%m-%d %H:%M:%S')
+
 
     def _get_last_ticket_id(self) -> str:
         """Get the ID of the oldest open ticket"""
@@ -186,11 +176,5 @@ class ZendeskApiOperator(BaseOperator):
             order by created_at
             limit 1
         """
-        id = self.con.cursor().execute(qry).fetchone()[0]
+        id = self._con.cursor().execute(qry).fetchone()[0]
         return id
-        
-    def _get_csv_headers(self, file_path: str) -> str:
-        with open(file_path, 'r') as f:
-            headers = f.readline()
-
-        return headers.rstrip('\n').upper()

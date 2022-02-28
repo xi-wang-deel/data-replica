@@ -9,7 +9,7 @@ from fivetran_provider.sensors.fivetran import FivetranSensor
 from slack_utils import slack_alert
 from zendesk_utils import ZendeskApiOperator
 from dbt_utils import DbtTaskGenerator
-
+from playvox import PlayvoxOperator
 
 """
 To rerun a given ticket set var zendesk_api_rerun_ticket_id.
@@ -22,21 +22,22 @@ default_args = {
     'start_date': datetime(2021, 9, 21),
     'on_failure_callback': slack_alert,
     'retries': 1,
-    'retry_delay': timedelta(minutes=1.5),
+    'retry_delay': timedelta(minutes=1),
 }
 
 dag = DAG(
-    dag_id='zendesk_refresh',
+    dag_id='customer_service',
     schedule_interval='*/10 * * * *',
-    tags=['zendesk', 'fivetran', 'api', 'dbt'],
+    tags=['zendesk', 'playvox', 'fivetran', 'api', 'dbt'],
     default_args=default_args,
-    description='Generate, test and store zendesk support tickets',
+    description='Fetch zendesk and playvox data and create data models',
     catchup=False,
 )
 
 fivetran_group = TaskGroup(group_id='fivetran', dag=dag)
 zd_audit_group = TaskGroup(group_id='zd_audits', dag=dag)
 zd_link_group = TaskGroup(group_id='zd_links', dag=dag)
+playvox_group = TaskGroup(group_id='playvox_evaluations', dag=dag)
 
 stage_zendesk = FivetranOperator(
     task_id='stage_zendesk',
@@ -85,18 +86,34 @@ stage_links = SnowflakeOperator(
     dag=dag
 )
 
-zendesk_tasks = DbtTaskGenerator(
+playvox_evaluations = PlayvoxOperator(
+    task_id='fetch_playvox_evaluations',
+    task_group=playvox_group,
     dag=dag,
-    tag=['zendesk_support', 'zendesk_api_audits', 'zendesk_api_links']
+)
+
+stage_playvox_evaluations= SnowflakeOperator(
+    task_id='stage_playvox_group', 
+    snowflake_conn_id='snowflake_load_conn', 
+    sql=Variable.get('playvox_copy_evaluations'),
+    task_group=playvox_group,
+    dag=dag
+)
+
+upstream = {
+    'zendesk_support': zendesk_sensor, 
+    'zendesk_api_audits': stage_audits,
+    'zendesk_api_links': stage_links,
+    'playxov_api_evaluations': stage_playvox_evaluations,
+}
+
+dbt_tasks = DbtTaskGenerator(
+    dag=dag,
+    tag=upstream.keys()
 )
 
 stage_zendesk >> zendesk_sensor
 zd_audits >> stage_audits
 zd_jira_links >> stage_links
-zendesk_tasks.map_tasks(
-    upstream={
-        'zendesk_support': zendesk_sensor, 
-        'zendesk_api_audits': stage_audits,
-        'zendesk_api_links': stage_links,
-    }
-)
+playvox_evaluations >> stage_playvox_evaluations
+dbt_tasks.map_tasks(upstream=upstream)

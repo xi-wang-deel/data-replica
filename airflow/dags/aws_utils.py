@@ -18,7 +18,7 @@ snowflake_extra = json.loads(snowflake_config.get_extra())
 
 def aws_secret(secret_id: str) -> str:
     """Returns a secrent string from AWS"""
-    if Variable.get('is_prod') != 'true':
+    if Variable.get('is_prod', 'false') != 'true':
         return Variable.get(secret_id, default_var='missing')
 
     secret_name = 'data/prod/doppler'
@@ -84,3 +84,32 @@ class S3Interface(S3Hook):
                 .replace(f'.{file_type}', f'_{file_date}.{file_type}')
 
         return self.write(file_path, f'archives/{s3_folder}/{folder_date}', replace, archive_file_name)
+
+
+def prep_copy_file(s3: S3Interface, files: list, archive_folder: str):
+    
+    copy_sql = 'use schema api;'
+
+    for file_path in files:
+        s3.archive(file_path, archive_folder)
+        s3.stage(file_path)
+        
+        filename = os.path.basename(file_path)
+        table_name = filename.replace('.csv', '')
+        headers = get_csv_headers(file_path)
+
+        copy_sql += f"""
+            truncate table raw.api.{table_name};
+
+            copy into raw.api.{table_name}({headers})
+            from @s3_stage/{filename}
+            file_format = (format_name = csv_format skip_header = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"');
+        """  
+    return copy_sql
+
+
+def get_csv_headers(file_path: str) -> str:
+    with open(file_path, 'r') as f:
+        headers = f.readline()
+
+    return headers.rstrip('\n').upper()

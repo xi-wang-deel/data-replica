@@ -1,0 +1,45 @@
+{{ config(
+    materialized = "incremental",
+    schema = "playvox",
+    tags = ["playxov_api_evaluations"],
+    unique_key = "evaluation_id",
+    on_schema_change = "append_new_columns"
+) }}
+
+select
+    _id as evaluation_id,
+    nullif(reference, '')::int as zendesk_ticket_id,
+    nullif(workload_id, '') as workload_id,
+    nullif(monitor_id, '') as monitor_id,
+    strtok_to_array(regexp_replace(replace(nullif(calibration_id, ''), '''', ''), '\\[|\\]', ''), ',') as calibration_id,
+    strtok_to_array(regexp_replace(replace(nullif(collaborator_ids, ''), '''', ''), '\\[|\\]', ''), ',') as collaborator_ids,
+    nullif(subscriber_ids, '') as subscriber_ids,
+    nullif(agent_id, '') as agent_id,
+    nullif(team_leader_id, '') as team_leader_id,
+    nullif(site_id, '') as site_id,
+    nullif(team_id, '') as team_id,
+    nullif(scorecard_id, '') as scorecard_id,
+    nullif(interaction_id, '') as interaction_id,
+    nullif(date_created, '')::timestamp_tz as date_created,
+    nullif(evaluation_time, '')::int as evaluation_time,
+    nullif(score_avg, '')::float as score_avg,
+    nullif(event_subtype, '') as event_subtype,
+    iff(migrated = 'true', true, false) as migrated,
+    nullif(sequence, '')::int as sequence,
+    nullif(status, '') as status,
+    nullif(schedule_date, '') as schedule_date,
+    strtok_to_array(regexp_replace(replace(nullif(rules_applied, ''), '''', ''), '\\[|\\]', ''), ',') as rules_applied,
+    iff(passed = 'true', true, false) as passed,
+    nullif(feedback, '') as feedback,
+    strtok_to_array(regexp_replace(replace(nullif(attachments, ''), '''', ''), '\\[|\\]', ''), ',') as attachments,
+    nullif(event_type, '') as event_type,
+    strtok_to_array(regexp_replace(replace(nullif(sections, ''), '''', ''), '\\[|\\]', ''), ',') as sections,
+    strtok_to_array(regexp_replace(replace(nullif(comments, ''), '''', ''), '\\[|\\]', ''), ',') as comments,
+    nullif(total_errors, '') as total_errors,
+    nullif(score, '')::float as score,
+    nullif(agent_agree, '')::timestamp_tz as agent_agree,
+    nullif(created_at, '')::timestamp_tz as created_at,
+    nullif(updated_at, '')::timestamp_tz as updated_at,
+    current_timestamp as db_updated_at
+from  
+    {{ source('api', 'playvox_evaluations') }}
