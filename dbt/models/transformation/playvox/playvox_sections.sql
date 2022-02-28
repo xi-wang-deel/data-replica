@@ -2,7 +2,7 @@
     materialized = "incremental",
     schema = "playvox",
     tags = ["playxov_api_evaluations"],
-    unique_key = "section_id || '-' || evaluation_id",
+    unique_key = "section_key",
     on_schema_change = "append_new_columns"
 ) }}
 
@@ -13,6 +13,7 @@ select
     iff(passed = 'true', true, false) as passed,
     nullif(comment, '') as comment,
     score::float as score,
-    current_timestamp as db_updated_at
+    current_timestamp as db_updated_at,
+    {{ dbt_utils.surrogate_key(['evaluation_id', 'section_id']) }} as section_key
 from
     {{ source('api', 'playvox_sections') }}
