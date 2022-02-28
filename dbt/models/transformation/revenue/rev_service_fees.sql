@@ -48,6 +48,7 @@ from
         and inv.paid_at::date = c.created_at_fx
     left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
     on cs.team_id = te.team_id
+    and cs.contract_type not in ('eor', 'employee')
     and ifnull(inv.issued_at, inv.created_at) between cs.effective_date and ifnull(cs.completed_at, '2999-12-12')
 where 
     inv.status = 'paid'

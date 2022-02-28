@@ -82,6 +82,7 @@ fees as (
             on inv.team_id = te.team_id
         left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
             on cs.team_id = te.team_id
+            and cs.contract_type not in ('eor', 'employee')
             and ifnull(inv.issued_at, inv.created_at) between cs.effective_date and ifnull(cs.completed_at, '2999-12-12')
     where
         inv.created_at >= '2020-08-01'
