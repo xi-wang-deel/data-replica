@@ -596,6 +596,11 @@ view: fact_invoice_components {
     sql: date_part(day,${updated_raw}) >= 25 ;;
   }
 
+  dimension: days_paid_before_due {
+    type: number
+    sql: datediff(day, ${paid_time}, ${first_due_date_time}) ;;
+  }
+
   ########################
   # MEASURES
   ########################
@@ -620,4 +625,14 @@ view: fact_invoice_components {
     value_format: "$0.00"
     sql:  ${amount_usd} ;;
   }
+
+  measure: count_not_late_paid {
+    type: sum
+    sql: case
+          when ${days_paid_before_due} >= 0 then 1
+          else 0
+        end;;
+    drill_fields: [invoice_id, type]
+  }
+
 }
