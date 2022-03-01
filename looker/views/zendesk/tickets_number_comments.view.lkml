@@ -1,7 +1,9 @@
 view: tickets_number_comments {
   view_label: "Tickets Number of Comments"
   derived_table: {
-    sql: select ticket_id, count(created) as number_of_comments
+    sql: select ticket_id,
+                count(created) as number_of_comments,
+                count(case when public = true and body ilike any('%employee%','%experience%') then 1 end) as number_of_ex_comments
       from "ANALYTICS"."DBT_ZENDESK_SUPPORT"."ZD_TICKETS_COMMENT"
       group by 1
       order by 2 asc
@@ -21,6 +23,11 @@ view: tickets_number_comments {
   dimension: number_of_comments {
     type: number
     sql: ${TABLE}."NUMBER_OF_COMMENTS" ;;
+  }
+
+  dimension: number_of_ex_comments {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_EX_COMMENTS" ;;
   }
 
   set: detail {

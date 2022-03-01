@@ -459,7 +459,117 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
-  #####################
+##############################################################
+#          DIMENSIONS FOR EMPLOYEE EXPERIENCE DASHBOARD.     #
+##############################################################
+
+  dimension_group: ex_created_or_escalated {
+    group_label: "EX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: coalesce(${tickets_escalations_to_emp_exp.escalated_at_raw}, ${created_raw}) ;;
+  }
+
+  dimension_group: ex_first_response {
+    group_label: "EX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: coalesce(${tickets_escalations_to_emp_exp.first_ex_comment_created_raw}, ${tickets_history_fact.first_response_raw}) ;;
+  }
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_created {
+    group_label: "EX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_created_or_escalated_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_created_or_escalated_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_created_or_escalated_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_created_or_escalated_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_updated {
+    group_label: "EX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    END ;;
+  }
+
+  dimension: ex_minutes_to_first_response {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${ex_first_response_raw}) ;;
+  }
+
+  dimension: ex_hours_to_first_response {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${ex_first_response_raw})/60 ;;
+  }
+
+  dimension: ex_minutes_to_solve {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${tickets_history_fact.solved_raw}) ;;
+  }
+
+  dimension: ex_hours_to_solve {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${tickets_history_fact.solved_raw})/60 ;;
+  }
+
+  dimension: ex_is_one_touch_solved {
+    group_label: "EX dimensions"
+    type: yesno
+    sql: case when coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets_number_comments.number_of_ex_comments}, 0) = 1 and ${is_solved} = true then true else false end;;
+  }
+
+##############################################################
+#                            MEASURES                        #
+##############################################################
 
   measure: count {
     label: "Count Tickets"
@@ -696,6 +806,95 @@ view: tickets{
   }
 
 
+##############################################################
+#          MEASURES FOR EMPLOYEE EXPERIENCE DASHBOARD        #
+##############################################################
+
+  measure: ex_avg_minutes_to_first_response {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_minutes_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: ex_median_minutes_to_first_response {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_minutes_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: ex_avg_hours_to_first_response {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_hours_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: ex_median_hours_to_first_response {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_hours_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: ex_avg_minutes_to_solve {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_minutes_to_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: ex_median_minutes_to_solve {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_minutes_to_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: ex_avg_hours_to_solve {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_hours_to_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: ex_median_hours_to_solve {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_hours_to_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: ex_count_distinct_one_touch_solved {
+    group_label: "EX measures"
+    label: "Count Distinct one touch solved"
+    type: count_distinct
+    filters: {
+      field: ex_is_one_touch_solved
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: ex_pct_one_touch_solved {
+    group_label: "EX measures"
+    label: "% one touch solved"
+    type: number
+    sql: 1.00 * ${ex_count_distinct_one_touch_solved}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  #######################
 
 
   # ----- Sets of fields for drilling ------

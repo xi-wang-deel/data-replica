@@ -177,8 +177,7 @@ join: tickets_chats {
     from: tickets_escalations
     view_label: "Escalations to EX team"
     type: left_outer
-    sql_on: ${tickets_escalations_to_emp_exp.ticket_id} = ${tickets.id} and
-      ${tickets_escalations_to_emp_exp.escalation_type} = 'escalate_to_emp_exp' ;;
+    sql_on: ${tickets_escalations_to_emp_exp.ticket_id} = ${tickets.id};;
     relationship: one_to_one
   }
 

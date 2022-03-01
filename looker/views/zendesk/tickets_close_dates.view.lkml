@@ -50,6 +50,34 @@ view: tickets_close_dates {
           CONCAT(CAST(MOD(MOD(${hours_to_resolution},7*24),24) AS STRING), ' Hours '));;
   }
 
+
+########################
+## DYNAMIC TIMEFRAMES ##
+########################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_closed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${close_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${close_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${close_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${close_quarter}
+    END ;;
+  }
+########################
+
+
   measure: median_time_to_resolution {
     type: median
     description: "In Hours"
