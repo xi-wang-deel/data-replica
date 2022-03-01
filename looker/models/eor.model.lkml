@@ -139,6 +139,11 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.contract_id} = ${fact_invoice_components.contract_id};;
     relationship: one_to_many
     }
+  join: dim_team {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_components.team_id} = ${dim_team.team_id} ;;
+  }
   join: fact_hourly_report {
     type: left_outer
     sql_on: ${fact_invoice.invoice_id} = ${fact_hourly_report.invoice_id} ;;

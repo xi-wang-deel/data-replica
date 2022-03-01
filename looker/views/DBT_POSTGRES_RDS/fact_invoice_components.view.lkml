@@ -601,6 +601,23 @@ view: fact_invoice_components {
     sql: datediff(day, ${paid_time}, ${first_due_date_time}) ;;
   }
 
+  dimension: days_paid_after_issue_and_review_cutoff {
+    type:  number
+    sql: case
+          when datediff(day, ${issued_time}, ${paid_time}) - ${dim_team.invoicereviewdays} < -30 then -30
+          when datediff(day, ${issued_time}, ${paid_time}) - ${dim_team.invoicereviewdays} > 30 then 30
+          else datediff(day, ${issued_time}, ${paid_time}) - ${dim_team.invoicereviewdays}
+        end ;;
+  }
+
+  dimension: days_paid_before_due_cutoff {
+    type: number
+    sql: case
+          when datediff(day, ${paid_time}, ${first_due_date_time}) < -30 then -30
+          else datediff(day, ${paid_time}, ${first_due_date_time})
+        end ;;
+  }
+
   ########################
   # MEASURES
   ########################
