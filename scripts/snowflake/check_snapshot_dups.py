@@ -77,6 +77,32 @@ tbls_keys = {
     'WORK_STATEMENTS_SNAPSHOT': 'WORK_STATEMENT_ID',
     'TEAM_KPIS_SNAPSHOT': 'KPI_ID',
     'PAYMENT_RFIS_SNAPSHOT': 'RFI_ID',
+    'CARD_ADDRESSES_SNAPSHOT': 'ADDRESS_ID',
+    'CARD_RFIS_SNAPSHOT': 'CARD_RFI_ID',
+    'PAYMENT_TRANSACTIONS_SNAPSHOT': 'PAYMENT_TRANSACTION_ID',
+    'WITHDRAWAL_NOTIFICATION_SNAPSHOT': 'WITHDRAWAL_NOTIFICATION_ID',
+    'CLIENT_METHODS_SNAPSHOT': 'CLIENT_METHOD_ID',
+    'DRAFT_CONTRACTS_SNAPSHOT': 'DRAFT_CONTRACT_ID',
+    'EDD1_SCREENINGS_SNAPSHOT': 'SCREENING_ID',
+    'EDD2_SCREENINGS_SNAPSHOT': 'SCREENING_ID',
+    'EOR_HEALTH_PROVIDERS_SNAPSHOT': 'EOR_ID, HEALTH_PROVIDER_ID',
+    'EOR_OFF_CYCLES_SNAPSHOT': 'EOR_OFF_CYCLE_ID',
+    'EOR_TIME_OFFS_SNAPSHOT': 'EOR_TIME_OFF_ID',
+    'SAASFEES_SNAPSHOT': 'SAASFEES_ID',
+    'TAX_FORMS_SNAPSHOT': 'TAX_FORM_ID',
+    'TAX_FORM_1099S_SNAPSHOT': 'TAX_FORM_1099S_ID',
+    'TAX_FORM_EXTRAS_SNAPSHOT': 'TAX_FORM_EXTRAS_ID',
+    'TREASURY_BALANCES_SNAPSHOT': 'BALANCE_ID',
+    'TREASURY_CURRENCIES_SNAPSHOT': 'CURRENCY_ID',
+    'TREASURY_EXTERNAL_FINANCIAL_ACCOUNTS_SNAPSHOT': 'EXTERNAL_FINANCIAL_ACCOUNT_ID',
+    'TREASURY_FINANCIAL_ACCOUNTS_SNAPSHOT': 'FINANCIAL_ACCOUNT_ID',
+    'TREASURY_FINANCIAL_INSTITUTIONS_SNAPSHOT': 'FINANCIAL_INSTITUTION_ID',
+    'TREASURY_FINANCIAL_TRANSACTIONS_SNAPSHOT': 'FINANCIAL_TRANSACTION_ID',
+    'TREASURY_FINANCIAL_TRANSACTION_TAGS_SNAPSHOT': 'FINANCIAL_TRANSACTION_TAG_ID',
+    'TREASURY_LEGAL_ENTITIES_SNAPSHOT': 'TREASURY_LEGAL_ENTITY_ID',
+    'TREASURY_RECONCILIATIONS_SNAPSHOT': 'RECONCILIATION_ID',
+    'TREASURY_TAGS_SNAPSHOT': 'TAG_ID',
+    'TREASURY_USERS_SNAPSHOT': 'USER_ID',
 }
 
 
@@ -138,14 +164,53 @@ def get_dups():
             ).fetchall()
 
             if resuls:
-                has_dups.append(colored(f'\n*********** Dups found in {schema}.{table} ***********\n', 'red'))
-
-    if has_dups:
-        print('\n'.join(has_dups))
+                sql = create_sql(schema, table, pk)
+                has_dups.append(sql)
 
     if missing_pk:
         print('\n'.join(missing_pk))
 
+    if has_dups:
+        print(colored(f'\n*********** Dups found. Execute the following ***********\n', 'red'))
+        print('\n'.join(has_dups))
+
+
+def create_sql(schema, table, pks):
+    join_pks = ' and '.join([f'i.{k} = t.{k}' for k in pks.split(',')])
+    pk_nums = ', '.join([str(i) for i in range(1, len(pks.split(',')) +1)])
+
+    return f"""
+    begin transaction;
+
+        create or replace temp table dup_ids as
+        select {pks}
+        from {schema}.{table}
+        where dbt_valid_to is null
+        group by {pk_nums}
+        having count(*) > 1;
+
+        create or replace temp table distinct_records as
+        select *
+        from {schema}.{table} t
+        where
+            t.dbt_valid_to is null
+            and exists (select 1 from dup_ids i where {join_pks})
+        qualify row_number() over (partition by {pks} order by t.dbt_valid_from) = 1
+        order by {pk_nums};
+
+        delete from {schema}.{table} t
+        where
+            t.dbt_valid_to is null
+            and exists (select 1 from dup_ids i where {join_pks});
+
+        insert into {schema}.{table}
+        select * from distinct_records;
+
+        drop table if exists dup_ids;
+        drop table if exists distinct_records;
+
+    commit;
+    """
 
 if __name__ == '__main__':
     get_dups()
