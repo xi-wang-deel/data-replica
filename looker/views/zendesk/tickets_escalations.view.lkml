@@ -20,15 +20,14 @@ view: tickets_escalations {
                 first_value(comm.body) over(partition by comm.ticket_id order by created) as first_ex_comment_body,
                 first_value(u.signature) over(partition by comm.ticket_id order by created) as first_ex_comment_signature,
                 first_value(u.email) over(partition by comm.ticket_id order by created) as first_ex_comment_email,
-                count(1) over(partition by comm.ticket_id) as count_comments_from_ex
+                count(comm.id) over(partition by comm.ticket_id) as count_comments_from_ex
 
             from escalated e
-            left join dbt_zendesk_support.zd_tickets_comment comm on e.ticket_id = comm.ticket_id
+            left join dbt_zendesk_support.zd_tickets_comment comm on e.ticket_id = comm.ticket_id and comm.created >= e.escalated_at and comm.public = true
             left join dbt_zendesk_support.zd_users u on u.id = comm.user_id
-            left join dbt_zendesk_support.zd_groups g on g.id = u.organization_id
-            where comm.created >= e.escalated_at
-            and comm.public = true
-            and signature ilike any('%employee%','%experience%')
+            left join dbt_zendesk_support.zd_groups_members grm on u.id = grm.user_id
+            left join dbt_zendesk_support.zd_groups g on g.id = grm.group_id
+            where (g.name in ('Employee Experience L1', 'Employee Experience L2') or comm.id is null)
              ;;
   }
 
@@ -66,17 +65,12 @@ view: tickets_escalations {
   }
 
   dimension: first_ex_comment_body {
-    type: number
+    type: string
     sql: ${TABLE}."FIRST_EX_COMMENT_BODY" ;;
   }
 
-  dimension: first_ex_comment_signature {
-    type: number
-    sql: ${TABLE}."FIRST_EX_COMMENT_SIGNATURE" ;;
-  }
-
   dimension: first_ex_comment_email {
-    type: number
+    type: string
     sql: ${TABLE}."FIRST_EX_COMMENT_EMAIL" ;;
   }
 
