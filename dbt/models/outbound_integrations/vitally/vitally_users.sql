@@ -178,6 +178,7 @@ users as (
             on c.contractor_profile_id = cl.contractor_id
     where
         c.is_active_now = true
+        and not exists (select 1 as v from {{ ref('fact_eor_contracts') }} e where e.eor_profile_id = c.contractor_profile_id)
 )
 
 select
