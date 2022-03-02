@@ -37,6 +37,7 @@ select
     strtok_to_array(regexp_replace(replace(nullif(comments, ''), '''', ''), '\\[|\\]', ''), ',') as comments,
     nullif(total_errors, '') as total_errors,
     nullif(score, '')::float as score,
+    nullif(type, '') as type,
     nullif(agent_agree, '')::timestamp_tz as agent_agree,
     nullif(created_at, '')::timestamp_tz as created_at,
     nullif(updated_at, '')::timestamp_tz as updated_at,
