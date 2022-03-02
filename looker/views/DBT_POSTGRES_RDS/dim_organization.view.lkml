@@ -10,6 +10,11 @@ view: dim_organization {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
   dimension: first_payment_date {
     type: date
     sql: ${TABLE}."FIRST_PAYMENT_DATE" ;;
