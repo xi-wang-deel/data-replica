@@ -602,19 +602,21 @@ view: fact_invoice_components {
   }
 
   dimension: days_paid_after_issue_and_review_cutoff {
-    type:  number
+    type:  string
     sql: case
-          when datediff(day, ${issued_time}, ${paid_time}) - ${dim_team.invoicereviewdays} < -30 then -30
-          when datediff(day, ${issued_time}, ${paid_time}) - ${dim_team.invoicereviewdays} > 30 then 30
-          else datediff(day, ${issued_time}, ${paid_time}) - ${dim_team.invoicereviewdays}
+          when datediff(day, ${issued_time}, ${paid_time}) < 0 then '1) before issue date'
+          when datediff(day, ${issued_time}, ${paid_time}) < ${dim_team.invoicereviewdays} then '2) early (during review period)'
+          when datediff(day, ${issued_time}, ${paid_time}) = ${dim_team.invoicereviewdays} then '3) on-time'
+          else '4) late (review period ended)'
         end ;;
   }
 
   dimension: days_paid_before_due_cutoff {
-    type: number
+    type: string
     sql: case
-          when datediff(day, ${paid_time}, ${first_due_date_time}) < -30 then -30
-          else datediff(day, ${paid_time}, ${first_due_date_time})
+          when datediff(day, ${paid_time}, ${first_due_date_time}) > 0 then '1) early'
+          when datediff(day, ${paid_time}, ${first_due_date_time}) = 0 then '2) on-time'
+          else '3) late'
         end ;;
   }
 
