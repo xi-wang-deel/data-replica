@@ -18,6 +18,7 @@ view: tickets_history_fact {
           ,MAX(case when field_name = 'assignee_id' then updated else null end) AS last_updated_by_assignee
           ,MAX(case when field_name = 'requester_id' then updated else null end) AS last_updated_by_requester
           ,MAX(case when field_name = 'status' and value = 'solved' then updated else null end) AS solved
+          ,MAX(case when field_name = 'status' and value = 'closed' then updated else null end) AS closed
           ,MAX(updated) AS updated
           ,MIN(case when field_name = 'assignee_id' then updated else null end) AS initially_assigned
           ,SUM(case when field_name = 'assignee_id' then 1 else 0 end) as number_of_assignee_changes
@@ -159,6 +160,21 @@ view: tickets_history_fact {
       year
     ]
     sql:${TABLE}.solved ;;
+  }
+
+  dimension_group: closed {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql:${TABLE}.closed ;;
   }
 
   dimension_group: initially_assigned {

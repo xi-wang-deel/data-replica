@@ -87,6 +87,11 @@ view: tickets{
     sql: ${TABLE}.custom_root_cause_support ;;
   }
 
+  dimension: custom_root_cause_employee_experience {
+    type: string
+    sql: ${TABLE}.custom_root_cause_employee_experience_ ;;
+  }
+
   dimension: custom_ticket_type {
     type: string
     sql: ${TABLE}.custom_ticket_type ;;
@@ -459,6 +464,8 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+
+
 ##############################################################
 #          DIMENSIONS FOR EMPLOYEE EXPERIENCE DASHBOARD.     #
 ##############################################################
@@ -482,6 +489,27 @@ view: tickets{
     ]
     sql: coalesce(${tickets_escalations_to_emp_exp.escalated_at_raw}, ${created_raw}) ;;
     description: "Date of ticket being created directly for EX team or escalated to EX team."
+  }
+
+  dimension_group: ex_resolution {
+    group_label: "EX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: coalesce(${tickets_history_fact.solved_raw},${tickets_history_fact.closed_raw}) ;;
+    description: "Date of ticket being solved or closed without solving."
   }
 
   dimension_group: ex_first_response {
@@ -541,6 +569,19 @@ view: tickets{
     description: "Dynamic timeframe allowing date agregation in filters - updated date."
   }
 
+  dimension: dynamic_timeframe_resolved {
+    group_label: "EX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_resolution_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_resolution_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_resolution_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_resolution_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - resolution date."
+  }
+
   dimension: ex_minutes_to_first_response {
     group_label: "EX dimensions"
     type: number
@@ -558,14 +599,14 @@ view: tickets{
   dimension: ex_minutes_to_solve {
     group_label: "EX dimensions"
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${tickets_history_fact.solved_raw}) ;;
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) ;;
     description: "Time in minutes from first response from EX to ticket being solved."
   }
 
   dimension: ex_hours_to_solve {
     group_label: "EX dimensions"
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${tickets_history_fact.solved_raw})/60 ;;
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw})/60 ;;
     description: "Time in hours from first response from EX to ticket being solved."
   }
 
@@ -913,8 +954,8 @@ view: tickets{
 
   measure: ex_median_hours_to_solve {
     group_label: "EX measures"
-    type: median
-    sql: ${ex_hours_to_solve} ;;
+    type: number
+    sql: median(${ex_hours_to_solve}) ;;
     value_format_name: decimal_2
     drill_fields: [response_detail*]
     description: "Median Time in hours from first response from EX to ticket being solved."
