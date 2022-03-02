@@ -1,8 +1,8 @@
-import logging
 import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
+from airflow.exceptions import AirflowException
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
@@ -43,8 +43,7 @@ def build_dbt_models():
     # Check for dups and delete them
     delete_query = check_snapshot_duplicates()
     if delete_query is None:
-        logging.error(output)
-        raise
+        raise AirflowException(output)
 
     con = snowflake_connection('dbt')
     con.cursor().execute(delete_query)
@@ -91,7 +90,7 @@ load_check = BashOperator(
 
 dbt_build = PythonOperator(
     dag=dag,
-    taks_id='dbt_build',
+    task_id='dbt_build',
     python_callable=build_dbt_models
 )
 
