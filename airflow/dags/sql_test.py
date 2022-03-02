@@ -8,7 +8,7 @@ from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 
 from slack_utils import send_slack_file
-from utils import snowflake_connection
+from snowflake_utils import snowflake_connection
 
 
 class SQLTestOperator(BaseOperator):

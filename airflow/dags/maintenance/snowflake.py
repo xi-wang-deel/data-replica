@@ -9,10 +9,8 @@ from sql_test import SQLTestOperator
 from dbt_utils import get_manifest
 from slack_utils import slack_alert
 from aws_utils import aws_secret
-from utils import (
-    make_request, 
-    snowflake_connection
-)
+from snowflake_utils import snowflake_connection
+from utils import make_request
 
 DBS = Variable.get('snowflake_dev_dbs')
 con = snowflake_connection()

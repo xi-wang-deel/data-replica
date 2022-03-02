@@ -1,0 +1,170 @@
+import os
+import json
+import logging
+import snowflake.connector
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.backends import default_backend
+
+from airflow.models import Variable
+from airflow.hooks.base import BaseHook
+
+from aws_utils import aws_secret
+
+snowflake_config = BaseHook.get_connection("snowflake_conn")
+snowflake_extra = json.loads(snowflake_config.get_extra())
+
+
+def snowflake_connection(user: str=None) -> snowflake.connector.connection.SnowflakeConnection:
+    """Returns a Snowflake connector"""
+    if Variable.get('is_prod', 'false') != 'true':
+        key_path = snowflake_extra['private_key']
+        passphrase = snowflake_extra['passphrase']
+        pk = get_private_key(key_path, passphrase)
+
+        config = {
+            'user': snowflake_config.login,
+            'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
+            'private_key': pk,
+        }
+
+    elif user == 'dbt':
+        pk_path = aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH')
+        passphrase = aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE')
+        pk = get_private_key(pk_path, passphrase)
+    
+        config = {
+            'user': aws_secret('SNOWFLAKE_DBT_USER'),
+            'account': aws_secret('SNOWFLAKE_ACCOUNT'),
+            'private_key': pk,
+        }
+
+    else:
+        config = {
+            'user': snowflake_config.login,
+            'password': snowflake_config.password,
+            'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
+        }
+
+    return snowflake.connector.connect(**config)
+
+
+def get_private_key(key_path:str, passphrase:str) -> bytes:
+    """Get the Snowflake Private Key"""
+    with open(key_path, 'rb') as key:
+        p_key= serialization.load_pem_private_key(
+            key.read(),
+            password=passphrase.encode(),
+            backend=default_backend()
+        )
+
+    pk = p_key.private_bytes(
+        encoding=serialization.Encoding.DER,
+        format=serialization.PrivateFormat.PKCS8,
+        encryption_algorithm=serialization.NoEncryption()
+    )
+    return pk
+
+
+def get_snapshot_tables():
+    con = snowflake_connection()
+    qry = """
+    select table_schema, table_name
+    from information_schema.tables
+    where table_schema like 'DEEL_%' and table_name like '%_SNAPSHOT'
+    """
+    tbls = {}
+    results = con.cursor().execute(qry).fetchall()
+    con.close()
+
+    for r in results:
+        if r[0] not in tbls: tbls[r[0]] = []
+        tbls[r[0]].append(r[1])
+    
+    return tbls
+
+    
+def check_snapshot_duplicates():
+    schema_tbls = get_snapshot_tables()
+    con = snowflake_connection()
+    dup_query = """
+        select 1
+        from {schema}.{table}
+        where dbt_valid_to is null
+        group by {pk}
+        having count(*) > 1
+        limit 1;
+    """
+
+    tbl_keys = Variable.get('dbt_snapshot_key', deserialize_json=True)
+    missing_pk, delete_dups = [], []
+
+    for schema, tables in schema_tbls.items():
+        for table in tables:
+            logging.info(f'Checking table {schema}.{table}')
+
+            if table not in tbl_keys:
+                missing_pk.append(f'\n*********** Missing PK: {schema}.{table} ***********\n')
+                continue
+
+            pk = tbl_keys[table]
+
+            resuls = con.cursor().execute(
+                dup_query.format(
+                    schema=schema,
+                    table=table,
+                    pk=pk
+                )
+            ).fetchall()
+
+            if resuls:
+                sql = delete_sql(schema, table, pk)
+                delete_dups.append(sql)
+
+    con.close()
+
+    if missing_pk:
+        logging.info(' '.join(missing_pk))
+
+    if delete_dups:
+        target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
+        return f'use database {target_db};\n' + '\n'.join(delete_dups)
+
+    return
+
+
+def delete_sql(schema, table, pks):
+    join_pks = ' and '.join([f'i.{k} = t.{k}' for k in pks.split(',')])
+    pk_nums = ', '.join([str(i) for i in range(1, len(pks.split(',')) +1)])
+
+    return f"""
+    begin transaction;
+
+        create or replace temp table dup_ids as
+        select {pks}
+        from {schema}.{table}
+        where dbt_valid_to is null
+        group by {pk_nums}
+        having count(*) > 1;
+
+        create or replace temp table distinct_records as
+        select *
+        from {schema}.{table} t
+        where
+            t.dbt_valid_to is null
+            and exists (select 1 from dup_ids i where {join_pks})
+        qualify row_number() over (partition by {pks} order by t.dbt_valid_from) = 1
+        order by {pk_nums};
+
+        delete from {schema}.{table} t
+        where
+            t.dbt_valid_to is null
+            and exists (select 1 from dup_ids i where {join_pks});
+
+        insert into {schema}.{table}
+        select * from distinct_records;
+
+        drop table if exists dup_ids;
+        drop table if exists distinct_records;
+
+    commit;
+    """

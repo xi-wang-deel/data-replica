@@ -4,7 +4,7 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-from utils import snowflake_connection
+from snowflake_utils import snowflake_connection
 from slack_utils import (
     slack_alert, 
     send_slack

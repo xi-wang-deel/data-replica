@@ -111,6 +111,7 @@ def needs_escalation(dag_id: str, threshold: int) -> bool:
         """)
     
     if low_threshold <= last_success <= high_threshold:
+        logging.info('******* Sending escalation message *******')
         return True
 
     return False

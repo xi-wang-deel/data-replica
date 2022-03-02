@@ -2,19 +2,23 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
+from airflow.exceptions import AirflowException
 from airflow.operators.bash import BashOperator
+from airflow.operators.python import PythonOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
+from utils import exe_cmd
 from dbt_utils import DBT_CONFIG
+from snowflake_utils import (
+    check_snapshot_duplicates,
+    snowflake_connection
+)
 from slack_utils import (
     slack_alert,
     slack_miss_sla
 )
 
-dbt_models = Variable.get('dbt_hourly_tags').split(',')
-dbt_models = ' tag:'.join(dbt_models)
-dbt_models = 'tag:' + dbt_models + ' tag:snapshot tag:revenue'
 
 default_args = {
     'depends_on_past': False,
@@ -27,8 +31,30 @@ default_args = {
     'sla': datetime.timedelta(minutes=45),
 }
 
+def build_dbt_models():
+    dbt_models = Variable.get('dbt_hourly_tags').split(',')
+    dbt_models = 'tag:' + ' tag:'.join(dbt_models)
+    command=f'dbt --use-experimental-parser --no-write-json build -s {dbt_models} {DBT_CONFIG}'
+
+    returncode, output = exe_cmd(command)
+    if returncode == 0:
+        return
+
+    # Check for dups and delete them
+    delete_query = check_snapshot_duplicates()
+
+    if delete_query is None:
+        raise AirflowException(output)
+
+    con = snowflake_connection('dbt')
+    con.cursor().execute(delete_query)
+    con.close()
+
+    return build_dbt_models()
+
+
 dag = DAG(
-    dag_id='deel_databases',
+    dag_id='deel_database',
     schedule_interval='@hourly',
     tags=['raw', 'fivetran', 'deel_platform'],
     default_args=default_args,
@@ -39,8 +65,8 @@ dag = DAG(
 
 deel_dbs_group = TaskGroup(group_id='deel_dbs', dag=dag)
 
-stage_deel = FivetranOperator(
-    task_id='stage_deel',
+deel_trigger = FivetranOperator(
+    task_id='deel_trigger',
     fivetran_conn_id='fivetran_conn',
     connector_id='palm_continually',
     task_group=deel_dbs_group,
@@ -63,10 +89,10 @@ load_check = BashOperator(
     bash_command=f'dbt --use-experimental-parser --no-write-json test -m fivetran_load {DBT_CONFIG}'
 )
 
-dbt_build = BashOperator(
+dbt_build = PythonOperator(
     dag=dag,
-    task_id='dbt_build',
-    bash_command=f'dbt --use-experimental-parser --no-write-json build -s {dbt_models} {DBT_CONFIG}'
+    taks_id='dbt_build',
+    python_callable=build_dbt_models
 )
 
-stage_deel >> deel_sensor >> load_check >> dbt_build
+deel_trigger >> deel_sensor >> load_check >> dbt_build

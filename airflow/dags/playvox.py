@@ -3,13 +3,13 @@ import logging
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 
+from snowflake_utils import snowflake_connection
 from aws_utils import (
     S3Interface,
     aws_secret,
     prep_copy_file
 )
 from utils import (
-    snowflake_connection,
     make_request,
     write_dict_csv
 )

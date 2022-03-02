@@ -1,24 +1,16 @@
 import os
 import csv
-import json
+from typing import Tuple
 import requests
 import logging
-import snowflake.connector
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.backends import default_backend
+import select
+import subprocess
+import random
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
-from airflow.models import Variable
-from airflow.hooks.base import BaseHook
-
-from aws_utils import aws_secret
-
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s: %(message)s')
 log = logging.getLogger(__name__)
-
-snowflake_config = BaseHook.get_connection("snowflake_conn")
-snowflake_extra = json.loads(snowflake_config.get_extra())
 
 
 def make_request(url: str, headers: dict=None, **kwargs) -> requests.models.Response:
@@ -44,57 +36,6 @@ def make_request(url: str, headers: dict=None, **kwargs) -> requests.models.Resp
         raise f'Requests failed.. {e}'
 
     return response
-
-
-def snowflake_connection(user: str=None) -> snowflake.connector.connection.SnowflakeConnection:
-    """Returns a Snowflake connector"""
-    if Variable.get('is_prod', 'false') != 'true':
-        key_path = snowflake_extra['private_key']
-        passphrase = snowflake_extra['passphrase']
-        pk = get_private_key(key_path, passphrase)
-
-        config = {
-            'user': snowflake_config.login,
-            'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
-            'private_key': pk,
-        }
-
-    elif user == 'dbt':
-        pk_path = aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH')
-        passphrase = aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE')
-        pk = get_private_key(pk_path, passphrase)
-    
-        config = {
-            'user': aws_secret('SNOWFLAKE_DBT_USER'),
-            'account': aws_secret('SNOWFLAKE_ACCOUNT'),
-            'private_key': pk,
-        }
-
-    else:
-        config = {
-            'user': snowflake_config.login,
-            'password': snowflake_config.password,
-            'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
-        }
-
-    return snowflake.connector.connect(**config)
-
-
-def get_private_key(key_path:str, passphrase:str) -> bytes:
-    """Get the Snowflake Private Key"""
-    with open(key_path, 'rb') as key:
-        p_key= serialization.load_pem_private_key(
-            key.read(),
-            password=passphrase.encode(),
-            backend=default_backend()
-        )
-
-    pk = p_key.private_bytes(
-        encoding=serialization.Encoding.DER,
-        format=serialization.PrivateFormat.PKCS8,
-        encryption_algorithm=serialization.NoEncryption()
-    )
-    return pk
 
 
 def write_dict_csv(filename: str, data: dict) -> str:
@@ -123,3 +64,52 @@ def write_dict_csv(filename: str, data: dict) -> str:
             raise OSError(f'Failed writing file "{filename}".\nIncoming API header: {api_headers}\nError: {e}')
 
     return file_path
+
+
+def exe_cmd(cmd: str, file_name: str=None) -> Tuple[int, str]:
+    """Create a .sh file and run it"""
+
+    if file_name is None:
+        random_number = random.randrange(100)
+        file_name = f'/tmp/cmd_command_{random_number}.sh'
+
+    with open(file_name, 'w+') as f: f.write(cmd)
+
+    cmd_run = subprocess.Popen(
+        ['sh', file_name], 
+        stdout=subprocess.PIPE, 
+        stderr=subprocess.PIPE,
+    )
+
+    output_file = '/tmp/cmd_output.txt'
+
+    with open(output_file, 'wb') as f:
+        dataend = False
+        while cmd_run.returncode is None or not dataend:
+            cmd_run.poll()
+            dataend = False
+
+            ready = select.select([cmd_run.stdout, cmd_run.stderr], [], [], 1.0)
+
+            if cmd_run.stderr in ready[0]:
+                data = cmd_run.stderr.read(1024)
+                if len(data) > 0:
+                    f.write(data)
+
+            if cmd_run.stdout in ready[0]:
+                data = cmd_run.stdout.read(1024)
+                if len(data) == 0: # Read of zero bytes means EOF
+                    dataend = True
+                else:
+                    f.write(data)
+
+    try:
+        cmd_run.wait(timeout=60*40)
+    except subprocess.TimeoutExpired as e:
+        raise TimeoutError(f'The command is taking too long. Terminating the execution!\n{e}')
+
+    with open(output_file, 'rb') as f:
+        cmd_output = f.read().decode('utf-8')
+
+
+    return cmd_run.returncode, cmd_output
