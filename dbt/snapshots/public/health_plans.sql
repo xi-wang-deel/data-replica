@@ -10,20 +10,18 @@
 }}
 
 select 
-    hp.id as health_plan_id,
-    hp.name,
-    hp.price,
-    hp.currency,
-    hp.index,
-    hpg.name as health_plan_group,
-    hp.created_at,
-    hp.updated_at,
-    hp.deleted_at,
-    hp._fivetran_deleted,
-    hp._fivetran_synced
+    id as health_plan_id,
+    health_plan_group_id,
+    name,
+    price,
+    currency,
+    index,
+    created_at,
+    updated_at,
+    deleted_at,
+    _fivetran_deleted,
+    _fivetran_synced
 from 
-    {{ source('deel_public', 'health_plans') }} hp
-    left join {{ source('deel_public', 'health_plan_groups') }} hpg
-        on hpg.id = hp.health_plan_group_id
+    {{ source('deel_public', 'health_plans') }}
 
 {% endsnapshot %}

@@ -490,30 +490,6 @@ view: fact_eor_contracts {
     sql: ${TABLE}."HEALTH_SETTING_COVER_DEPENDENTS" ;;
   }
 
-  dimension: last_health_provider {
-    type: string
-    sql: ${TABLE}."LAST_HEALTH_PROVIDER" ;;
-  }
-
-  dimension_group: last_health_provider_created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."LAST_HEALTH_PROVIDER_CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension: last_health_provider_url {
-    type: string
-    sql: ${TABLE}."LAST_HEALTH_PROVIDER_URL" ;;
-  }
-
   dimension: holidays_type {
     type: string
     sql: ${TABLE}."HOLIDAYS_TYPE" ;;

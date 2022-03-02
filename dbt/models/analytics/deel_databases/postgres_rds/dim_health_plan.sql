@@ -1,15 +1,17 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
     tags = ["postgres_rds_dimensions", "transform"]
-)}}
+) }}
 
 select 
     health_plan_id,
+    health_plan_group_id,
     name,
     price,
     currency,
     index,
-    health_plan_group
+    created_at,
+    updated_at
 from {{ active_snapshot('health_plans_snapshot') }}

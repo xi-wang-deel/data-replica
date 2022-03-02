@@ -163,7 +163,7 @@ select
     eor.team_id as eor_team_id,
     eor.eor_taxdata_id,
     ec.refund_client_method_id,
-    {{ dbt_greatest(['ec.updated_at', 'es.updated_at', 'hp.updated_at', 'ed.updated_at', 'eda.updated_at']) }} as updated_at,
+    {{ dbt_greatest(['ec.updated_at', 'es.updated_at', 'ed.updated_at', 'eda.updated_at']) }} as updated_at,
     {{ dbt_greatest(['lesc.eor_sow_updated_at', 'lcc.contract_updated_at', 'es.created_at', 'es.eor_client_signed_at', 'es.eor_employee_signed_at', 'es.client_signed_at', 'es.employee_signed_at']) }} as start_end_date_updated_at,
     ec.created_at as created_at, 
     ec.updated_at as eor_contract_updated_at,
@@ -266,9 +266,6 @@ select
     eor.is_invoice_breakdown_enabled,
     eor.pay_day_type,
     eor.pay_day,
-    hp.created_at as last_health_provider_created_at,
-    hp.name as last_health_provider,
-    hp.home_page_url as last_health_provider_url,
     crs.total_requirements,
     crs.total_non_optional_requirements,
     crs.total_uploaded_files,
@@ -318,8 +315,6 @@ from
         on cli.profile_id = c.client_profile_id
     left join {{ active_snapshot('eor_snapshot') }} eor
         on eor.eor_id = ec.eor_id
-    left join {{ active_snapshot('health_providers_snapshot') }} hp
-        on hp.health_provider_id = eor.last_health_provider_id
     left join grouped_deposits ed
         on ed.eor_contract_id = ec.eor_contract_id
     left join {{ active_snapshot('eor_deposit_accruals_snapshot') }} eda

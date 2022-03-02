@@ -1,0 +1,10 @@
+version: 2
+
+snapshots:
+  - name: health_plan_groups_snapshot
+
+    columns:
+      - name: health_plan_group_id
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
