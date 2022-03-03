@@ -470,7 +470,61 @@ with revenue_union as (
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
-    
+
+    -- ONLY TEMPORARY IN MARCH 22 DR-2376
+    union all
+    select
+        reve.transaction_id,
+        -1 as invoice_id,
+        reve.invoice_oid,
+        reve.real_contract_id as contract_id,
+        iff(reve.is_deel_shield = true, 5, iff(reve.saas_type = 'deel_premium', 34, 35)) as revenue_stream_id,
+        reve.profile_id,
+        reve.team_id,
+        '2022-03-02 21:00:00'::date as revenue_date,
+        '2022-03-02 21:00:00'::date as sales_revenue_date,
+        reve.saas_type,
+        reve.currency,
+        reve.amount_usd,
+        reve.rev_amount as amount_in_local_currency,
+        reve.fx_rate
+    from {{ ref('rev_saas_fees_and_premium') }} reve
+    join {{ ref('unpaid_contracts_20220303') }} unpaid on unpaid.id = reve.real_contract_id
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+    and reve.real_contract_id not in (
+        select distinct real_contract_id
+        from {{ ref('rev_saas_fees_and_premium') }}
+        where to_char(paid_at, 'YYYY-MM') = '2022-03'
+        )
+    qualify row_number() over(partition by reve.real_contract_id order by reve.paid_at desc) = 1
+
+    union all -- ONLY TEMPORARY IN MARCH 22 DR-2376
+    select
+        -1 as transaction_id,
+        -1 as invoice_id,
+        '-1' as invoice_oid,
+        unpaid.id as contract_id,
+        35 as revenue_stream_id,
+        fc.contractor_profile_id as profile_id,
+        fc.team_id,
+        '2022-03-02 21:00:00'::date as revenue_date,
+        '2022-03-02 21:00:00'::date as sales_revenue_date,
+        'saas_fee' as saas_type,
+        fc.currency,
+        coalesce(fc.pricing_amount_usd, 49) as amount_usd,
+        -1 as amount_in_local_currency, -- not in use for this case
+        -1 as fx_rate -- not in use for this case
+    from {{ ref('unpaid_contracts_20220303') }} unpaid
+    join {{ ref('fact_contracts') }} fc on fc.contract_id = unpaid.id
+    where unpaid.id not in (
+        select distinct real_contract_id
+        from {{ ref('rev_saas_fees_and_premium') }}
+        )
+
     union all
     select 
         transaction_id, 
