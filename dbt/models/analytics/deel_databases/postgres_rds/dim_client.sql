@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
     tags = ["postgres_rds_dimensions", "transform"]
-)}}
+) }}
 
 with deduping_team_profile as (
     select
@@ -117,6 +117,8 @@ select
         is_first_profile_with_domain = true, true, false) as is_self_signup,
     ps.name,
     ps.country as country_code,
+    coalesce(ps.company_data['province'], ps.company_data['state'], ps.company_data['entityType']['province'], ps.company_data['entityType']['state'], ps.company_data['registration']['province'], ps.company_data['invoice']['province'], 'Unknown') as province,
+    coalesce(ps.company_data['city'], ps.company_data['city'], ps.company_data['entityType']['city'], ps.company_data['registration']['city'], ps.company_data['invoice']['city'], 'Unknown') as city,
     ps.kyc,
     ci.last_paid_invoice,
     iff(date_trunc('month', ci.last_paid_invoice) < date_trunc('month', current_timestamp() - interval '2 months'), true, false) as is_churn

@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
     tags = ["transform"]
-)}}
+) }}
 
 with invoice_root_ids as (
     -- child invoices
@@ -35,6 +35,34 @@ invoice_component_due_dates as (
         left join {{ active_snapshot('payment_cycle_snapshot') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
     group by 1
+),
+
+invoice_component_deel_fees_aggregated as (
+    select
+        ir.invoice_id,
+        sum(case when ic.contract_id in ('-208', '-207') then ic.amount else 0 end) as total_saas_fee_local_currency,
+        sum(case when ic.contract_id = -211 then ic.amount else 0 end) as total_custom_domain_fee_local_currency,
+        sum(case when ic.contract_id = -214 then ic.amount else 0 end) as total_equipment_fee_local_currency,
+        sum(case when ic.contract_id = -215 then ic.amount else 0 end) as total_dpa_fee_local_currency,
+        sum(case when ic.contract_id = -217 then ic.amount else 0 end) as total_outstanding_balance_local_currency,
+        sum(case when ic.contract_id = -221 then ic.amount else 0 end) as total_deel_premium_fee_local_currency,
+        sum(case when ic.contract_id < 0 then ic.amount else 0 end) as total_deel_fees_local_currency,
+        sum(case when ic.contract_id > 0 then ic.amount else 0 end) as total_contractor_services_local_currency,
+        sum(case when ic.contract_id in ('-208', '-207') then ic.amount_usd else 0 end) as total_saas_fee_usd,
+        sum(case when ic.contract_id = -211 then ic.amount_usd else 0 end) as total_custom_domain_fee_usd,
+        sum(case when ic.contract_id = -214 then ic.amount_usd else 0 end) as total_equipment_fee_usd,
+        sum(case when ic.contract_id = -215 then ic.amount_usd else 0 end) as total_dpa_fee_usd,
+        sum(case when ic.contract_id = -217 then ic.amount_usd else 0 end) as total_outstanding_balance_usd,
+        sum(case when ic.contract_id = -221 then ic.amount_usd else 0 end) as total_deel_premium_fee_usd,
+        sum(case when ic.contract_id < 0 then ic.amount_usd else 0 end) as total_deel_fees_usd,
+        sum(case when ic.contract_id > 0 then ic.amount_usd else 0 end) as total_contractor_services_usd
+
+from
+    {{ active_snapshot('invoices_snapshot') }} as ir --- adding fact_invoices_real only
+left join
+    {{ ref('fact_invoice_components') }} as ic
+    on ir.invoice_id = ic.real_invoice_id
+group by 1
 )
 
 select 
@@ -112,10 +140,31 @@ select
     case
         when datediff('day', i.created_at, current_date()) > 30 then ' 30 days +'
         else to_char(i.created_at, 'yyyy-mm-dd')
-    end as created_date_category --Column for back-office cleanliness dashboard
+    end as created_date_category, --Column for back-office cleanliness dashboard,
+
+    -- Deel Internal Fees aggregated by Type coming from Invoice Components
+    dfa.total_saas_fee_local_currency,
+    dfa.total_custom_domain_fee_local_currency,
+    dfa.total_equipment_fee_local_currency,
+    dfa.total_dpa_fee_local_currency,
+    dfa.total_outstanding_balance_local_currency,
+    dfa.total_deel_premium_fee_local_currency,
+    dfa.total_contractor_services_local_currency,
+    dfa.total_deel_fees_local_currency,
+    dfa.total_saas_fee_usd,
+    dfa.total_custom_domain_fee_usd,
+    dfa.total_equipment_fee_usd,
+    dfa.total_dpa_fee_usd,
+    dfa.total_outstanding_balance_usd,
+    dfa.total_deel_premium_fee_usd,
+    dfa.total_deel_fees_usd,
+    round(dfa.total_contractor_services_usd, 2) as total_contractor_services_usd
+
 from 
     {{ active_snapshot('invoices_snapshot') }} i
     left join invoice_component_due_dates icdd
         on icdd.root_invoice_id = i.invoice_id
+    left join invoice_component_deel_fees_aggregated as dfa
+        on dfa.invoice_id = i.invoice_id
 where
     coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is null

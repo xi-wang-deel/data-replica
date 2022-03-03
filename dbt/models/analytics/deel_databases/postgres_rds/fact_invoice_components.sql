@@ -10,7 +10,7 @@ with invoice_component_due_dates as (
         i.invoice_id,
         min(pc.due_at) as first_due_date,
         max(pc.due_at) as last_due_date
-    from 
+    from
         {{ active_snapshot('invoices_snapshot') }} i
         left join {{ active_snapshot('invoices_payment_cycles_snapshot') }} ipc
             on ipc.invoice_id = i.invoice_id
@@ -58,22 +58,47 @@ hourly_report_pivoted as (
          as p
     group by 1
     order by invoice_id
+),
+
+deel_fees_related_contract_id as (
+    select distinct
+        ic.invoice_id,
+        case
+            when ic.contract_id in ('-208', '-207') then substring(ic.description, position('for contract', ic.description) + 13, position('for contract', ic.description) + 21)
+        end as saas_fees_contract_oid,
+        case
+            when ic.contract_id in ('-214') then substring(ic.description, position('for contract', ic.description) + 13, position('for contract', ic.description) + 21)
+        end as equipment_fees_contract_oid,
+        case
+            when ic.contract_id in ('-215') then substring(ic.description, position('for contract', ic.description) + 13, position('for contract', ic.description) + 21)
+        end as dpa_fees_contract_oid,
+        case
+            when ic.contract_id in ('-221') then substring(ic.description, position('for contract', ic.description) + 13, position('for contract', ic.description) + 21)
+        end as premium_fees_contract_oid,
+        case
+            when ic.contract_id in ('-217') then substring(ic.description, position('from Payment', ic.description) + 14, position('from Payment', ic.description) + 21)
+        end as outstanding_balance_payment_id,
+        coalesce(saas_fees_contract_oid, equipment_fees_contract_oid, dpa_fees_contract_oid, premium_fees_contract_oid, cs.contract_oid ) as transformed_contract_oid
+    from {{ active_snapshot('invoices_snapshot') }} as ic
+    left join {{ active_snapshot('contract_snapshot') }} as cs
+        on cs.contract_id = ic.contract_id
+    where ic.contract_id in ('-208', '-214', '-215', '-217', '-221')
 )
 
-select 
+select
     i.invoice_id,
     'https://admin.deel.network/invoices/single/' || i.invoice_id as admin_dash_link,
     i.contract_id,
     i.contractor_profile_id,
     i.profile_id as client_profile_id,
-    
+
     coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) as real_invoice_id,
     i.transaction_id,
     i.contractor_tx_id,
     i.team_id,
     i.eor_team_id,
     i.payment_method_id,
-    
+
     i.reactivated_invoice_id,
     i.payments_transaction_id,
     i.automation_rule_id,
@@ -104,7 +129,7 @@ select
     i.payment_method,
     i.external_transaction_id,
     i.approval_required_reason,
-    
+
     i.issued_at,
     i.paid_at,
     i.released_by_date,
@@ -112,21 +137,21 @@ select
     i.money_received_at,
     i.period_end,
     i.period_start,
-    
+
     i.is_auto,
     i.is_early_paid,
     i.is_paid_to_contractor,
     i.adjustment,
     i.filename,
     i.ref,
-    
+
     i.charge_back,
     i.terminate_contract_after_payment,
     i.preserve,
     i.description,
     i.cancellation_reason,
     i.cancelled_at,
-    
+
     i.currency_rates,
     i.payment_fees,
     i.exchange_fees,
@@ -178,13 +203,25 @@ select
     hrp.work_salary,
 
     --custom_hourly-report fields
-    (hrp.management_fee / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)) as management_fee_usd
+    round((hrp.management_fee / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)),2) as management_fee_usd,
 
-from 
+    --custom_contract_oid fields from Deel Fees -- ic.contract_id in ('-208', '-214', '-215', '-217', '-221')
+    rci.transformed_contract_oid,
+    rci.outstanding_balance_payment_id,
+    coalesce(cs.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
+    coalesce(cs.client_profile_id, i.profile_id) as transformed_client_profile_id
+
+
+from
     {{ active_snapshot('invoices_snapshot') }} i
     left join invoice_component_due_dates icdd
         on icdd.invoice_id = i.invoice_id
     left join hourly_report_pivoted as hrp
         on hrp.invoice_id = i.invoice_id
+    left join deel_fees_related_contract_id as rci
+        on rci.invoice_id = i.invoice_id
+    left join {{ ref('fact_contracts') }} as cs
+        on cs.contract_oid = rci.transformed_contract_oid
 where
     coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
+
