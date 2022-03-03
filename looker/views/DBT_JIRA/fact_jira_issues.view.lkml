@@ -453,6 +453,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."DECLINE_REASON" ;;
   }
 
+  dimension: last_status_updated_by_user {
+    type: string
+    sql: ${TABLE}."LAST_STATUS_UPDATED_BY_USER" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

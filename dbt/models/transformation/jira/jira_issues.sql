@@ -239,6 +239,15 @@ last_field_update as (
     group by 1
 ),
 
+last_status_update as (
+    select distinct
+        jcl.issue_id,
+        first_value(jcl.field_updated_at) over(partition by jcl.issue_id order by jcl.field_updated_at desc) as last_status_update_date,
+        first_value(jcl.user_name) over(partition by jcl.issue_id order by jcl.field_updated_at desc) as last_status_updated_by_user
+    from {{ ref('jira_changelogs') }} as jcl
+    where jcl.field_name = 'Status'
+),
+
 last_comment as (
     select
         co.issue_id,
@@ -693,7 +702,8 @@ combine as (
         lfu.last_field_update_date,
         ort.name as oshd_request_type,
         ogt.name as oshd_gap_type,
-        coalesce(oib.is_bug, false) as oshd_is_bug
+        coalesce(oib.is_bug, false) as oshd_is_bug,
+        lsu.last_status_updated_by_user
     from
         issues as ilsp
         left join bug_discovery as bd
@@ -764,6 +774,8 @@ combine as (
             on ogt.issue_id = ilsp.issue_id
         left join oshd_is_bug as oib
             on oib.issue_id = ilsp.issue_id
+        left join last_status_update as lsu
+            on lsu.issue_id = ilsp.issue_id
 
         order by 1
 )
@@ -839,6 +851,7 @@ select
     last_field_update_date,
     oshd_request_type,
     oshd_gap_type,
-    oshd_is_bug
+    oshd_is_bug,
+    last_status_updated_by_user
 
 from combine

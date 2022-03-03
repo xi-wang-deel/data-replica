@@ -1,8 +1,8 @@
-{{config(
+{{ config(
     materialized = "table",
     schema = "jira",
     tags = ["jira"]
-)}}
+) }}
 
 select distinct
     ji.id as issue_id,
@@ -12,8 +12,9 @@ select distinct
     ifh.time as field_updated_at,
     ifh.is_active as update_is_active,
     ifh.value as field_value_updated,
-    fo.name as field_option_name
-from
+    fo.name as field_option_name,
+    u.name as user_name
+from -- noqa: PRS
     {{ source('jira','issue') }} as ji
     left join {{ source('jira','issue_field_history') }} as ifh
         on ji.id = ifh.issue_id
@@ -24,11 +25,13 @@ from
     left join {{ source('jira','field') }} as fi
         on fi.id = ifh.field_id
     left join {{ source('jira','issue_board') }} as ib
-        on ib.issue_id= ji.id
+        on ib.issue_id = ji.id
     left join {{ source('jira','board') }} as bo
-        on bo.id= ib.board_id
+        on bo.id = ib.board_id
     left join {{ source('jira','sprint') }} as spr
         on spr.board_id= bo.id
     left join {{ source('jira','epic') }} as epi
-        on epi.key= ji.key
+        on epi.key = ji.key
+    left join {{ source('jira','user') }} as u
+        on u.id = ifh.author_id
 
