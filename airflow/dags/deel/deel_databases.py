@@ -38,7 +38,7 @@ def build_dbt_models():
 
     returncode, output = exe_cmd(command)
     if returncode == 0:
-        return
+        return output
 
     # Check for dups and delete them
     delete_query = check_snapshot_duplicates()
