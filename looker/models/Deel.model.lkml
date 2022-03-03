@@ -133,6 +133,13 @@ explore: fact_withdrawal {
     relationship: many_to_one
     sql_on: ${withdrawal_notifications.payment_id} = ${fact_payments.payment_id};;
   }
+
+  join: contractor {
+    from: dim_contractor
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_withdrawal.withdrawer_profile_id} = ${contractor.id} ;;
+  }
 }
 
 explore: fact_screenings {
