@@ -40,6 +40,18 @@ view: dim_client {
     sql: ${TABLE}."COUNTRY_CODE" ;;
   }
 
+  dimension: province_or_state {
+    type: string
+    map_layer_name: us_states
+    sql: ${TABLE}."PROVINCE" ;;
+  }
+
+  dimension: city {
+    type: string
+    sql: ${TABLE}."CITY" ;;
+  }
+
+
   dimension_group: created {
     type: time
     timeframes: [

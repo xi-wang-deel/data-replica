@@ -56,14 +56,14 @@ explore: fact_invoice_components {
     from:  dim_client
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.client_profile_id} = ${child_client.id} ;;
+    sql_on: ${fact_invoice_components.transformed_client_profile_id} = ${child_client.id} ;;
   }
 
   join: child_contractor {
     from: dim_contractor
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.contractor_profile_id} = ${child_contractor.id} ;;
+    sql_on: ${fact_invoice_components.transformed_contractor_profile_id} = ${child_contractor.id} ;;
   }
 
   join: automation_rules {

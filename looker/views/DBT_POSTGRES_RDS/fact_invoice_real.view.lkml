@@ -449,6 +449,102 @@ view: fact_invoice_real {
     sql: datediff(day, ${paid_time}, ${first_due_date_time}) ;;
   }
 
+  dimension: total_saas_fee_local_currency {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_SAAS_FEE_LOCAL_CURRENCY" ;;
+  }
+
+  dimension: total_custom_domain_fee_local_currency {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_CUSTOM_DOMAIN_FEE_LOCAL_CURRENCY" ;;
+  }
+
+  dimension: total_equipment_fee_local_currency {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_EQUIPMENT_FEE_LOCAL_CURRENCY" ;;
+  }
+
+  dimension: total_dpa_fee_local_currency {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_DPA_FEE_LOCAL_CURRENCY" ;;
+  }
+
+  dimension: total_outstanding_balance_local_currency {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_OUTSTANDING_BALANCE_LOCAL_CURRENCY" ;;
+  }
+
+  dimension: total_deel_premium_fee_local_currency {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_DEEL_PREMIUM_FEE_LOCAL_CURRENCY" ;;
+  }
+
+  dimension: total_deel_fees_local_currency {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_DEEL_FEES_LOCAL_CURRENCY" ;;
+  }
+
+  dimension: total_contractor_services_local_currency {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_CONTRACTOR_SERVICES_LOCAL_CURRENCY" ;;
+  }
+
+  dimension: total_saas_fee_usd {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_SAAS_FEE_USD" ;;
+  }
+
+  dimension: total_custom_domain_fee_usd {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_CUSTOM_DOMAIN_FEE_USD" ;;
+  }
+
+  dimension: total_equipment_fee_usd {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_EQUIPMENT_FEE_USD" ;;
+  }
+
+  dimension: total_dpa_fee_usd {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_DPA_FEE_USD" ;;
+  }
+
+  dimension: total_outstanding_balance_usd {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_OUTSTANDING_BALANCE_USD" ;;
+  }
+
+  dimension: total_deel_premium_fee_usd {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_DEEL_PREMIUM_FEE_USD" ;;
+  }
+
+  dimension: total_deel_fees_usd {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_DEEL_FEES_USD" ;;
+  }
+
+  dimension: total_contractor_services_usd {
+    type: number
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_CONTRACTOR_SERVICES_USD" ;;
+  }
+
   ########################
   # MEASURES
   ########################
