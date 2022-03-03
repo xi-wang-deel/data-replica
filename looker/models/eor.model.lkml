@@ -95,6 +95,18 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.health_plan_id} = ${health_plan.health_plan_id} ;;
     relationship: many_to_one
   }
+  join: health_plan_group {
+    from:  dim_health_plan_groups
+    type: left_outer
+    sql_on: ${health_plan.health_plan_group_id} = ${health_plan_group.health_plan_group_id} ;;
+    relationship: many_to_one
+  }
+  join: health_provider {
+    from: dim_health_provider
+    type: left_outer
+    sql_on: ${health_provider.health_provider_id} = ${health_plan_group.health_provider_id} ;;
+    relationship: many_to_one
+  }
   join: country {
     from: dim_country
     type: left_outer
@@ -185,10 +197,11 @@ explore: fact_eor_contracts {
     relationship: many_to_many
     sql_on: ${fact_eor_health_providers.eor_id} = ${fact_eor_contracts.eor_id} ;;
   }
-  join: dim_health_provider {
+  join: eor_health_providers {
+    from: dim_health_provider
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_eor_health_providers.health_provider_id} = ${dim_health_provider.health_provider_id} ;;
+    sql_on: ${fact_eor_health_providers.health_provider_id} = ${eor_health_providers.health_provider_id} ;;
   }
   join: eor_off_cycles {
     from: fact_eor_off_cycles
@@ -255,6 +268,23 @@ explore: fact_eor_contracts {
     relationship: one_to_many
   }
 
+}
+
+explore: health_plans {
+  from: dim_health_plan
+
+  join: health_plan_group {
+    from:  dim_health_plan_groups
+    type: left_outer
+    sql_on: ${health_plans.health_plan_group_id} = ${health_plan_group.health_plan_group_id} ;;
+    relationship: many_to_one
+  }
+  join: health_provider {
+    from: dim_health_provider
+    type: left_outer
+    sql_on: ${health_provider.health_provider_id} = ${health_plan_group.health_provider_id} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: dim_equities {

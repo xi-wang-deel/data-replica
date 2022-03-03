@@ -16,6 +16,7 @@ select
     price,
     currency,
     index,
+    is_enabled,
     created_at,
     updated_at,
     deleted_at,

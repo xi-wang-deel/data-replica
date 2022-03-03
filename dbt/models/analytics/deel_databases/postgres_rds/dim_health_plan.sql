@@ -12,6 +12,7 @@ select
     price,
     currency,
     index,
+    is_enabled,
     created_at,
     updated_at
 from {{ active_snapshot('health_plans_snapshot') }}
