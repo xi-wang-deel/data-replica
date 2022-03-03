@@ -1,6 +1,7 @@
 connection: "snowflake_analytics"
 
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_revops/*.view.lkml"
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../views/DBT/*.view.lkml"
 
@@ -73,3 +74,7 @@ explore: salesforce_model {
 }
 
 explore: onboarding_report {}
+explore: base_sales_reporting {}
+explore: fact_quotas_attainment {}
+explore: dim_crediting_multipliers {}
+explore: dim_sales_quotas {}

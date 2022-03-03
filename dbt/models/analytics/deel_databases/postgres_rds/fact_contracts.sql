@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
     tags = ["postgres_rds_dimensions", "transform"]
-)}}
+) }}
 
 with contracts_with_last_info as (
     select
@@ -261,4 +261,4 @@ from
         and fxsmn.created_at_fx = '2021-11-29'
     left join {{ ref('sf_account_owner_history') }} as saoh
         on ts.organization_id = saoh.organization_id
-        and cs.effective_date::date = saoh.date
+        and iff(cs.contract_type = 'eor',bec.first_deposit_paid_at::date, cs.effective_date::date) = saoh.date

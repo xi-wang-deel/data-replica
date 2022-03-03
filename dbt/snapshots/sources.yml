@@ -115,6 +115,9 @@ sources:
     tables:
       - name: team_kpis
       - name: payment_rfis
+      - name: credit_period_multipliers
+      - name: sales_quotas_table
+      - name: dim_sales_quotas
 
   - name: api
     database: raw
