@@ -1,4 +1,5 @@
 import os
+import uuid
 import requests
 import logging
 from datetime import timedelta
@@ -23,10 +24,10 @@ def send_slack(
 
     if type(packages) == str:
         packages = [{'message': packages, 'connection': DEFAULT_CONN}]
-
-    for i, package in enumerate(packages):
+    
+    for package in packages:
         slack_alert = SlackWebhookOperator(
-            task_id=f'slack_message_{i}',
+            task_id='slack_message_{}'.format(uuid.uuid4()),
             dag=context.get('dag'),
             http_conn_id=package['connection'],
             webhook_token=BaseHook.get_connection(package['connection']).password,
