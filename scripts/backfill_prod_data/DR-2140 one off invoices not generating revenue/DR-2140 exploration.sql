@@ -1,0 +1,25 @@
+-- What's the impact of missing management fee on one off invoices?
+select inv.id as INVOICE_ID, inv.DESCRIPTION invoice_description, inv.STATUS invoice_status, inv.AMOUNT invoice_amount, inv.CURRENCY invoice_currency, inv.SOURCE_OF_REVENUE,
+       hrs.id hrs_id, hrs.DESCRIPTION invoice_item_description, hrs.TYPE invoice_item_type, hrs.TITLE invoice_item_title, hrs.DEEL_COMMISSION, hrs.BONUS, hrs.amount, hrs.TOTAL, hrs.REVENUE, hrs.STATUS
+from raw.DEEL_PUBLIC.INVOICE inv
+join raw.DEEL_PUBLIC.HOURLY_REPORT hrs on try_to_number(hrs.INVOICE_ID) = try_to_number(inv.id)
+where inv.id = 2221063 or
+      (invoice_item_description ilike '%management fee%' and invoice_item_description not ilike '%WFH%' and invoice_item_type = 'other')
+order by invoice_description desc nulls last;
+
+select *
+from raw.DEEL_PUBLIC.HOURLY_REPORT
+where INVOICE_ID in (1300799, 1895568, 1300800);
+--where INVOICE_ID in (2221062,2221063,2221072,2221084,2221085,2221089,2221100,2221101,2221104,2221112,2221110,2221113,2221115,2221123,2221075,2221097,2221111,2221079,1845264,2498514,2335469,2221066,2221086,2221099,2221058,2221077,1795690,2221090,2221092,2221093,2221095,2221102,2221105,2221117);
+
+select *
+from DEV_TRANSFORMATION.DBT_REVENUE.REV_EOR_REVENUES rev
+--join ANALYTICS.DBT_POSTGRES_RDS.FACT_INVOICE_COMPONENTS fi on fi.INVOICE_ID = rev.INVOICE_ID
+where rev.INVOICE_ID in (2498514, 1795690);
+--where INVOICE_ID in (2221062,2221063,2221072,2221084,2221085,2221089,2221100,2221101,2221104,2221112,2221110,2221113,2221115,2221123,2221075,2221097,2221111,2221079,1845264,2498514,2335469,2221066,2221086,2221099,2221058,2221077,1795690,2221090,2221092,2221093,2221095,2221102,2221105,2221117);
+
+
+select round(sum(AMOUNT_USD))
+from DEV_TRANSFORMATION.DBT_REVENUE.REV_EOR_REVENUES;
+-- 10 358 006
+-- 10 358 981

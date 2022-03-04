@@ -28,6 +28,7 @@ select
     bonus as bonus_amount,
     amount,    
     total,
+    revenue,
     
     filename,
     deel_commission,
