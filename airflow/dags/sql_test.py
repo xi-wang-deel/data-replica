@@ -35,24 +35,23 @@ class SQLTestOperator(BaseOperator):
 
 
     def execute(self, context) -> None:
-        conn = snowflake_connection()
         files = self._get_sql_files()
 
         if not files: 
             logging.info('There are no files to test')
-            conn.close()
             return
         
+        conn = snowflake_connection()
         try:
             for file in files:
                 filename, extension = os.path.splitext(os.path.basename(file))
-                with open(filename, 'r', encoding='utf-8') as f:
+                with open(file, 'r', encoding='utf-8') as f:
                     sql = f.read()
 
                 header, rows = self._run_sql(sql, conn)
                 if not rows: continue
 
-                msg = f':broken_heart: *Data integrity test {send_slack(msg)} faild*\n'
+                msg = f':broken_heart: *Data integrity test {filename} faild*\n'
                 msg += 'The test returned {} record'.format(len(rows)) + ('s\n' if len(rows) > 1 else '\n')
                 msg += f'```{sql}```'
                 send_slack(msg)
