@@ -165,9 +165,34 @@ view: fact_withdrawal {
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+  ############
+  #---SETS---#
+  ############
+
+  set: detail {
+    fields: [
+      withdrawal_id,
+      currency,
+      withdrawal_amount_usd,
+      status,
+      payment_method
+    ]
+  }
+
+  ################
+  #---MEASURES---#
+  ################
+
   measure: count {
     type: count
-    drill_fields: [withdrawal_id, withdrawal_method]
+    drill_fields: [detail*]
+  }
+
+  measure: percent_crypto {
+    type: number
+    value_format: "0.00%"
+    sql: sum(case when ${payment_method} = 'coinbase' then 1 else 0 end) / ${count};;
+    drill_fields: [detail*]
   }
 
   measure: count_paid {
@@ -176,7 +201,7 @@ view: fact_withdrawal {
           when ${status} = 'paid'  then 1
           else 0
         end;;
-    drill_fields: [withdrawal_id, withdrawal_method]
+    drill_fields: [detail*]
   }
 
   measure: count_cancelled {
@@ -185,7 +210,7 @@ view: fact_withdrawal {
             when ${status} = 'cancelled' then 1
             else 0
           end;;
-    drill_fields: [withdrawal_id, withdrawal_method]
+    drill_fields: [detail*]
   }
 
   measure: count_failed {
@@ -194,7 +219,7 @@ view: fact_withdrawal {
             when ${status} = 'failed' then 1
             else 0
           end;;
-    drill_fields: [withdrawal_id, withdrawal_method]
+    drill_fields: [detail*]
   }
 
   measure: count_automated {
@@ -203,7 +228,7 @@ view: fact_withdrawal {
           when ${automation_rule_id} > 0 or ${automation_rule_id} = -202 then 1
           else 0
         end;;
-    drill_fields: [withdrawal_id, withdrawal_method]
+    drill_fields: [detail*]
   }
 
   measure: sum_withdrawal_amount_usd {
@@ -211,7 +236,7 @@ view: fact_withdrawal {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${withdrawal_amount_usd};;
-    drill_fields: [withdrawal_id, withdrawal_method,withdrawal_amount_usd]
+    drill_fields: [detail*]
   }
 
   measure: sum_failed_withdrawal_amount_usd {
@@ -224,18 +249,20 @@ view: fact_withdrawal {
       field: status
       value: "failed"
     }
+    drill_fields: [detail*]
   }
-
 
   measure: active_contractors {
     type: count_distinct
     sql:  ${withdrawer_profile_id} ;;
+    drill_fields: [detail*]
   }
 
   measure: bad_debt_rate {
     type: number
     value_format: "0.0%"
     sql:  ${sum_failed_withdrawal_amount_usd}* 1.0 /NULLIF(${sum_withdrawal_amount_usd},0) ;;
+    drill_fields: [detail*]
   }
 
 }
