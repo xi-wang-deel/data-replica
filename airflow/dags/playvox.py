@@ -50,23 +50,22 @@ class PlayvoxOperator(BaseOperator):
         return
 
 
-    def _hold_endpoint(self, endpoint: str):
+    def _hold_endpoint(self, endpoint_name: str):
 
         user = aws_secret('PLAYVOX_USER')
         key = aws_secret('PLAYVOX_KEY')
 
-        last_update_date = self._get_last_updated_date(endpoint)
+        last_update_date = self._get_last_updated_date(endpoint_name)
         next_page = 1
 
         while next_page:
             
-            logging.info(f'Fetching data from {endpoint} page {next_page}')
-
-            endpoint = f'{self.base_url}{endpoint}?page={next_page}' + '&query={"updated_at":{"$gt":"' + str(last_update_date) + '"}}'
+            endpoint = f'{self.base_url}{endpoint_name}?page={next_page}' + '&query={"updated_at":{"$gt":"' + str(last_update_date) + '"}}'
+            logging.info(f'Fetching data from {endpoint}')
+    
             resuts = make_request(endpoint, auth=(user, key)).json()
-
             if resuts['success'] == False:
-                raise Exception('The API request failed. {}'.format(resuts['error']))
+                raise Exception('The API request to {} failed. {}'.format(endpoint, resuts['error']))
 
             next_page = resuts.get('next_page')
 
@@ -76,7 +75,7 @@ class PlayvoxOperator(BaseOperator):
                 self._hold_sections(result['_id'], sections)
                 if sections: del result['sections']
 
-                self._holder(f'playvox_{endpoint}', result)
+                self._holder(f'playvox_{endpoint_name}', result)
         return
 
 
