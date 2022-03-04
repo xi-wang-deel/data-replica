@@ -128,6 +128,14 @@ select
     fr.company_description,
     fr.revenue_in_usd,
     dcpm.multiplier,
+    case
+        when fc.contract_type = 'eor'
+            and rs.revenue_stream = 'eorRevenues'
+            and fec.exclusivity_end > fr.sales_revenue_date
+            and row_number() over (partition by fc.contract_id, date_trunc('month',fr.sales_revenue_date),rs.revenue_stream order by fr.sales_revenue_date) = 1
+            then 250
+        else fr.revenue_in_usd
+    end as rev_free_eor_adjusted,
     round(case
         when fc.contract_type = 'eor'
             and rs.revenue_stream = 'eorRevenues'
