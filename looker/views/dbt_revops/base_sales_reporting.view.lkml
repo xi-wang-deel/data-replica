@@ -7,6 +7,12 @@ view: base_sales_reporting {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: rev_free_eor_adjusted {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."REV_FREE_EOR_ADJUSTED" ;;
+  }
+
   dimension: account_name {
     type: string
     sql: ${TABLE}."ACCOUNT_NAME" ;;
@@ -226,6 +232,11 @@ view: base_sales_reporting {
     sql: ${TABLE}."IS_NEW_COMPANY" ;;
   }
 
+  dimension: is_new_company_1mth {
+    type: yesno
+    sql: ${TABLE}."IS_NEW_COMPANY_1MTH" ;;
+  }
+
   dimension: is_new_contract {
     type: yesno
     sql: ${TABLE}."IS_NEW_CONTRACT" ;;
@@ -371,8 +382,9 @@ view: base_sales_reporting {
   }
 
 ##>>>>>>>>>>>>>>MEASURES<<<<<<<<<<<<<<<<<<
-
+  ##REVENUES
   measure: crediting_revenue_in_usd {
+    group_label: "Revenues"
     type: sum
     precision: 2
     value_format: "$###,###"
@@ -380,14 +392,394 @@ view: base_sales_reporting {
   }
 
   measure: revenue_in_usd {
+    group_label: "Revenues"
     type: sum
     precision: 2
     value_format: "$###,###"
     sql: ${TABLE}."REVENUE_IN_USD" ;;
   }
-
-  measure: count {
-    type: count
-    drill_fields: [account_name, contract_owner_name, name]
+  ##CONTRACTS total
+  measure: total_active_contracts {
+    group_label: "Contracts Active"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          then ${contract_id} end;;
   }
+
+  measure: partner_eor_active_contracts {
+    group_label: "Contracts Active"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'partner_eor'
+          then ${contract_id} end;;
+  }
+
+  measure: affiliate_eor_active_contracts {
+    group_label: "Contracts Active"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'affiliate_eor'
+          then ${contract_id} end;;
+  }
+
+  measure: deel_eor_active_contracts {
+    group_label: "Contracts Active"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'deel_eor'
+          then ${contract_id} end;;
+  }
+
+  measure: free_eor_active_contracts {
+    group_label: "Contracts Active"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'free_eor'
+          then ${contract_id} end;;
+  }
+
+  measure: contractor_active_contracts {
+    group_label: "Contracts Active"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'contractor'
+          then ${contract_id} end;;
+  }
+
+  measure: shield_active_contracts {
+    group_label: "Contracts Active"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'shield'
+          then ${contract_id} end;;
+  }
+
+##CONTRACTS MTD
+  measure: total_active_contracts_mtd {
+    group_label: "Contracts Active - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+        and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: partner_eor_active_contracts_mtd {
+    group_label: "Contracts Active - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'partner_eor'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: affiliate_eor_active_contracts_mtd {
+    group_label: "Contracts Active - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'affiliate_eor'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: deel_eor_active_contracts_mtd {
+    group_label: "Contracts Active - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'deel_eor'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: free_eor_active_contracts_mtd {
+    group_label: "Contracts Active - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'free_eor'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: contractor_active_contracts_mtd {
+    group_label: "Contracts Active - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'contractor'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: shield_active_contracts_mtd {
+    group_label: "Contracts Active - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'shield'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+##CONTRACTS NEW total
+  measure: new_total_active_contracts {
+    group_label: "Contracts Active - New"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+        and ${TABLE}."IS_NEW_CONTRACT" = True
+          then ${contract_id} end;;
+  }
+
+  measure: new_partner_eor_active_contracts {
+    group_label: "Contracts Active - New"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'partner_eor'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          then ${contract_id} end;;
+  }
+
+  measure: new_affiliate_eor_active_contracts {
+    group_label: "Contracts Active - New"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'affiliate_eor'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          then ${contract_id} end;;
+  }
+
+  measure: new_deel_eor_active_contracts {
+    group_label: "Contracts Active - New"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'deel_eor'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          then ${contract_id} end;;
+  }
+
+  measure: new_free_eor_active_contracts {
+    group_label: "Contracts Active - New"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'free_eor'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          then ${contract_id} end;;
+  }
+
+  measure: new_contractor_active_contracts {
+    group_label: "Contracts Active - New"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'contractor'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          then ${contract_id} end;;
+  }
+
+  measure: new_shield_active_contracts {
+    group_label: "Contracts Active - New"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'shield'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          then ${contract_id} end;;
+  }
+
+##CONTRACTS NEW MTD
+  measure: new_total_active_contracts_mtd {
+    group_label: "Contracts Active - New MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+        and ${TABLE}."IS_NEW_CONTRACT" = True
+        and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: new_partner_eor_active_contracts_mtd {
+    group_label: "Contracts Active - New MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'partner_eor'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: new_affiliate_eor_active_contracts_mtd {
+    group_label: "Contracts Active - New MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'affiliate_eor'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: new_deel_eor_active_contracts_mtd {
+    group_label: "Contracts Active - New MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'deel_eor'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: new_free_eor_active_contracts_mtd {
+    group_label: "Contracts Active - New MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'free_eor'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: new_contractor_active_contracts_mtd {
+    group_label: "Contracts Active - New MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'contractor'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: new_shield_active_contracts_mtd {
+    group_label: "Contracts Active - New MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          and ${contract_category} = 'shield'
+          and ${TABLE}."IS_NEW_CONTRACT" = True
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  ## CLIENTS total
+  measure: total_active_organizations {
+    group_label: "Organizations Active"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+          then ${organization_id} end;;
+  }
+
+## CLIENTS MTD
+  measure: total_active_organizations_mtd {
+    group_label: "Organizations Active - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+        and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${organization_id} end;;
+  }
+
+## CLIENTS NEW
+  measure: new_total_active_organizations {
+    group_label: "Organizations Active - New"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+        and ${TABLE}."IS_NEW_COMPANY_1MTH" = True
+          then ${organization_id} end;;
+  }
+
+## CLIENTS MTD
+  measure: new_total_active_organizations_mtd {
+    group_label: "Organizations Active - New MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."REV_FREE_EOR_ADJUSTED" > 0
+        and ${TABLE}."IS_NEW_COMPANY_1MTH" = True
+        and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${organization_id} end;;
+  }
+
 }
