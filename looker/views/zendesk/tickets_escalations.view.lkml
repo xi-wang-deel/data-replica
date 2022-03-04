@@ -1,35 +1,8 @@
 #include: "tickets_escalations.view.lkml"
 
 view: tickets_escalations {
-  view_label: "Tickets Escalation"
-  derived_table: {
-    sql: with escalated as (
-            select
-                tic.id as ticket_id,
-                min(tg.updated) as escalated_at
-            from dbt_zendesk_support.zd_tickets as tic
-            left join dbt_zendesk_support.zd_tickets_tag_history tg on tg.ticket_id = tic.id
-            where tg.tag in ('escalate_to_emp_exp')
-            group by 1
-            )
-
-            select distinct
-                e.ticket_id,
-                e.escalated_at,
-                first_value(comm.created) over(partition by comm.ticket_id order by created) as first_ex_comment_created,
-                first_value(comm.body) over(partition by comm.ticket_id order by created) as first_ex_comment_body,
-                first_value(u.signature) over(partition by comm.ticket_id order by created) as first_ex_comment_signature,
-                first_value(u.email) over(partition by comm.ticket_id order by created) as first_ex_comment_email,
-                count(comm.id) over(partition by comm.ticket_id) as count_comments_from_ex
-
-            from escalated e
-            left join dbt_zendesk_support.zd_tickets_comment comm on e.ticket_id = comm.ticket_id and comm.created >= e.escalated_at and comm.public = true
-            left join dbt_zendesk_support.zd_users u on u.id = comm.user_id
-            left join dbt_zendesk_support.zd_groups_members grm on u.id = grm.user_id
-            left join dbt_zendesk_support.zd_groups g on g.id = grm.group_id
-            where (g.name in ('Employee Experience L1', 'Employee Experience L2') or comm.id is null)
-             ;;
-  }
+  sql_table_name: "DBT_ZENDESK_SUPPORT"."ZD_TICKETS_ESCALATIONS"
+  ;;
 
   dimension_group: escalated_at {
     type: time
@@ -79,8 +52,4 @@ view: tickets_escalations {
     sql: ${TABLE}."COUNT_COMMENTS_FROM_EX" ;;
   }
 
-  measure: count {
-    type: count
-    drill_fields: []
-  }
 }
