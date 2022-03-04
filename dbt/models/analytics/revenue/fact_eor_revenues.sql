@@ -12,6 +12,7 @@ select
     r.invoice_amount,
     r.invoice_currency,
     r.contract_id,
+    r.invoice_status,
     r.contract_currency,
     r.eor_country,
     r.eor_type,

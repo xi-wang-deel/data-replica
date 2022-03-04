@@ -13,6 +13,8 @@ select
     tr.team_id,
     a.approved_at as paid_at, 
     tr.currency,
+    abs(a.advance_amount) as advance_amount,
+    a.discount_rate,
     abs(a.discount_amount) as amount_usd
 from 
     {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
