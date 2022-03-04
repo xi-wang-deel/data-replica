@@ -113,6 +113,13 @@ view: fact_quotas_attainment {
     sql: ${TABLE}."CREDITING_REVENUE" ;;
   }
 
+  measure: crediting_revenue_mtd {
+    type: sum
+    precision: 2
+    value_format: "$###,###"
+    sql: ${TABLE}."CREDITING_REVENUE_MTD" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [name]
