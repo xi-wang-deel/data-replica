@@ -68,6 +68,13 @@ view: fact_eor_revenues {
     sql: ${TABLE}."EOR_NAME" ;;
   }
 
+  dimension: invoice_status {
+    type: string
+    sql: ${TABLE}."INVOICE_STATUS" ;;
+  }
+
+  ######### MEASURES ################
+
   measure: invoice_amount {
     type: sum
     sql: ${TABLE}."INVOICE_AMOUNT" ;;
