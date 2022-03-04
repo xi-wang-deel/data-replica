@@ -464,6 +464,87 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+  ##############################################################
+  #          DIMENSIONS FOR CX      #
+  ##############################################################
+
+  dimension: is_jira_active {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.custom_jira_active_ ;;
+  }
+
+  dimension: custom_issue_type {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_issue_type ;;
+  }
+
+  dimension: manual_kyc_root_cause {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_manual_kyc_root_cause ;;
+  }
+
+  dimension: country {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_country ;;
+  }
+
+  dimension: new_kyc_request_root_cause {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_new_kyc_request_root_cause ;;
+  }
+
+  dimension: sunshine_user_id {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_sunshine_user_id ;;
+  }
+
+  dimension: sunshine_conversation_id {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_sunshine_conversation_id ;;
+  }
+
+  dimension: agent_csat_score {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_agent_csat_score ;;
+  }
+
+  dimension: deel_cs_csat_score {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_deel_cs_csat_score ;;
+  }
+
+  dimension: csat_reason {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_csat_reason ;;
+  }
+
+  dimension: agent_empathy_score {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_agent_empathy_score ;;
+  }
+
+  dimension: agent_resolution {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_agent_resolution ;;
+  }
+
+  dimension: other_feedback {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_other_feedback ;;
+  }
 
 
 ##############################################################
