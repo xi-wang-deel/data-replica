@@ -167,3 +167,4 @@ looker/queries/
 # Config
 *.ini
 logs/
+*.p8

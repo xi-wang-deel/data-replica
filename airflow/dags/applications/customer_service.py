@@ -86,14 +86,14 @@ stage_links = SnowflakeOperator(
     dag=dag
 )
 
-playvox_evaluations = PlayvoxOperator(
-    task_id='fetch_playvox_evaluations',
+call_playvox = PlayvoxOperator(
+    task_id='fetch_playvox_data',
     task_group=playvox_group,
     dag=dag,
 )
 
-stage_playvox_evaluations= SnowflakeOperator(
-    task_id='stage_playvox_group', 
+stage_playvox= SnowflakeOperator(
+    task_id='stage_playvox_data', 
     snowflake_conn_id='snowflake_load_conn', 
     sql=Variable.get('playvox_copy_evaluations'),
     task_group=playvox_group,
@@ -104,7 +104,7 @@ upstream = {
     'zendesk_support': zendesk_sensor, 
     'zendesk_api_audits': stage_audits,
     'zendesk_api_links': stage_links,
-    'playxov_api_evaluations': stage_playvox_evaluations,
+    'playxov_api': stage_playvox,
 }
 
 dbt_tasks = DbtTaskGenerator(
@@ -115,5 +115,5 @@ dbt_tasks = DbtTaskGenerator(
 stage_zendesk >> zendesk_sensor
 zd_audits >> stage_audits
 zd_jira_links >> stage_links
-playvox_evaluations >> stage_playvox_evaluations
+call_playvox >> stage_playvox
 dbt_tasks.map_tasks(upstream=upstream)

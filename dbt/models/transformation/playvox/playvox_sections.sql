@@ -1,12 +1,12 @@
 {{ config(
     materialized = "incremental",
     schema = "playvox",
-    tags = ["playxov_api_evaluations"],
+    tags = ["playxov_api"],
     unique_key = "section_key",
     on_schema_change = "append_new_columns"
 ) }}
 
-select
+select distinct
     _id as section_id,
     evaluation_id,
     nullif(type_fail, '') as type_fail,

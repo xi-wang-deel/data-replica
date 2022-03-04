@@ -64,8 +64,10 @@ x-airflow-common:
     SNOWFLAKE_ANALYTICS_DB: DEV_ANALYTICS
     SNOWFLAKE_TRANSFORMATION_DB: DEV_TRANSFORMATION
     SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: DEV_OUTBOUND_INTEGRATIONS
+    SNOWFLAKE_RAW_DB: DEV_RAW
   volumes:
     - ./airflow/dags:/opt/airflow/dags
+    - ./dbt:/opt/airflow/dags/dbt
     - ./logs:/opt/airflow/logs
     # - ./plugins:/opt/airflow/plugins
   user: "${AIRFLOW_UID:-50000}:0"

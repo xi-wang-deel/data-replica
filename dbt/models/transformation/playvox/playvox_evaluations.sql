@@ -1,12 +1,12 @@
 {{ config(
     materialized = "incremental",
     schema = "playvox",
-    tags = ["playxov_api_evaluations"],
+    tags = ["playxov_api"],
     unique_key = "evaluation_id",
     on_schema_change = "append_new_columns"
 ) }}
 
-select
+select distinct
     _id as evaluation_id,
     nullif(reference, '')::int as zendesk_ticket_id,
     nullif(workload_id, '') as workload_id,

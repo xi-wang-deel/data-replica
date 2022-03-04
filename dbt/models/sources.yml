@@ -12,6 +12,7 @@ sources:
       - name: playvox_custom_fields
       - name: playvox_answers
       - name: playvox_evaluations
+      - name: playvox_users
 
   - name: heap
     database: heap_raw

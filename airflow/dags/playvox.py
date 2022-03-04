@@ -2,6 +2,7 @@ import os
 import logging
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
+from snowflake.connector.errors import ProgrammingError
 
 from snowflake_utils import snowflake_connection
 from aws_utils import (
@@ -26,7 +27,10 @@ class PlayvoxOperator(BaseOperator):
 
     def execute(self, context):
 
-        self._hold_evalutions()
+        endpoints = ['evaluations', 'users']
+        [self._hold_endpoint(endpoint)
+            for endpoint in endpoints]
+
         if not self.tables:
             logging.info('There is no new data to process')
             return
@@ -46,35 +50,33 @@ class PlayvoxOperator(BaseOperator):
         return
 
 
-    def _hold_evalutions(self):
+    def _hold_endpoint(self, endpoint: str):
 
         user = aws_secret('PLAYVOX_USER')
         key = aws_secret('PLAYVOX_KEY')
 
-        last_update_date = self._get_last_updated()
+        last_update_date = self._get_last_updated_date(endpoint)
         next_page = 1
 
         while next_page:
             
-            logging.info(f'Fetching data from page {next_page}')
+            logging.info(f'Fetching data from {endpoint} page {next_page}')
 
-            endpoint = f'{self.base_url}evaluations?page={next_page}' + '&query={"updated_at":{"$gt":"' + str(last_update_date) + '"}}'
-            evaluations = make_request(endpoint, auth=(user, key)).json()
+            endpoint = f'{self.base_url}{endpoint}?page={next_page}' + '&query={"updated_at":{"$gt":"' + str(last_update_date) + '"}}'
+            resuts = make_request(endpoint, auth=(user, key)).json()
 
-            if evaluations['success'] == False:
-                raise NotImplementedError
+            if resuts['success'] == False:
+                raise Exception('The API request failed. {}'.format(resuts['error']))
 
-            next_page = evaluations.get('next_page')
+            next_page = resuts.get('next_page')
 
-            for evaluation in evaluations['result']:
+            for result in resuts['result']:
 
-                sections = evaluation.get('sections')
-                self._hold_sections(evaluation['_id'], sections)
+                sections = result.get('sections')
+                self._hold_sections(result['_id'], sections)
+                if sections: del result['sections']
 
-                if sections:
-                    del evaluation['sections']
-
-                self._holder('playvox_evaluations', evaluation)
+                self._holder(f'playvox_{endpoint}', result)
         return
 
 
@@ -97,16 +99,24 @@ class PlayvoxOperator(BaseOperator):
         return 
 
 
-    def _get_last_updated(self) -> str:
+    def _get_last_updated_date(self, table_name: str) -> str:
         target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
         qry = f"""
             select 
                 to_varchar(ifnull(max(updated_at), '2010-01-01'), 'yyyy-mm-ddThh:mm:ssZ') 
-            from {target_db}.dbt_playvox.playvox_evaluations;
+            from {target_db}.dbt_playvox.playvox_{table_name};
         """
         con = snowflake_connection()
-        max_date = con.cursor().execute(qry).fetchone()[0]
-        con.close()
+        try:
+            max_date = con.cursor().execute(qry).fetchone()[0]
+        except ProgrammingError as e:
+            if e.errno == 2003:
+                logging.error(e)
+                max_date = '2010-01-01T00:01:00Z'
+            else:
+                raise e
+        finally:
+            con.close()
 
-        logging.info(f'Using max updated date as: {max_date}')
+        logging.info(f'Using max updated date {max_date} from playvox_{table_name}')
         return max_date
