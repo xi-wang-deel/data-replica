@@ -512,6 +512,27 @@ view: tickets{
     description: "Date of ticket being solved or closed without solving."
   }
 
+  dimension_group: ex_first_resolution {
+    group_label: "EX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: coalesce(${tickets_history_fact.first_solved_by_ex_raw},${tickets_history_fact.first_closed_by_ex_raw}) ;;
+    description: "Date of ticket being solved or closed for the first time by EX team."
+  }
+
   dimension_group: ex_first_response {
     group_label: "EX dimensions"
     type: time
@@ -608,6 +629,13 @@ view: tickets{
     type: number
     sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw})/60 ;;
     description: "Time in hours from first response from EX to ticket being solved."
+  }
+
+  dimension: ex_hours_to_first_solve {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_first_resolution_raw})/60 ;;
+    description: "Time in hours from first response from EX to ticket being solved for the first time."
   }
 
   dimension: ex_is_one_touch_solved {
@@ -950,6 +978,24 @@ view: tickets{
     value_format_name: decimal_2
     drill_fields: [response_detail*]
     description: "AVG Time in hours from first response from EX to ticket being solved."
+  }
+
+  measure: ex_avg_hours_to_first_solve {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_hours_to_first_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in hours from first response from EX to ticket being solved for the first time."
+  }
+
+  measure: ex_median_hours_to_first_solve {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_hours_to_first_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median Time in hours from first response from EX to ticket being solved for the first time."
   }
 
   measure: ex_median_hours_to_solve {
