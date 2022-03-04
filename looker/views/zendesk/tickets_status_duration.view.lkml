@@ -3,61 +3,73 @@ view: tickets_status_duration {
     ;;
 
   dimension: closed_status_duration_hours {
+    group_label: "General dimensions"
     type: number
     sql: ${TABLE}."CLOSED_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: ex_closed_status_duration_hours {
+    group_label: "Employee experience dimensions"
     type: number
     sql: ${TABLE}."EX_CLOSED_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: ex_hold_status_duration_hours {
+    group_label: "Employee experience dimensions"
     type: number
     sql: ${TABLE}."EX_HOLD_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: ex_new_status_duration_hours {
+    group_label: "Employee experience dimensions"
     type: number
     sql: ${TABLE}."EX_NEW_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: ex_open_status_duration_hours {
+    group_label: "Employee experience dimensions"
     type: number
     sql: ${TABLE}."EX_OPEN_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: ex_pending_status_duration_hours {
+    group_label: "Employee experience dimensions"
     type: number
     sql: ${TABLE}."EX_PENDING_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: ex_solved_status_duration_hours {
+    group_label: "Employee experience dimensions"
     type: number
     sql: ${TABLE}."EX_SOLVED_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: hold_status_duration_hours {
+    group_label: "General dimensions"
     type: number
     sql: ${TABLE}."HOLD_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: new_status_duration_hours {
+    group_label: "General dimensions"
     type: number
     sql: ${TABLE}."NEW_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: open_status_duration_hours {
+    group_label: "General dimensions"
     type: number
     sql: ${TABLE}."OPEN_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: pending_status_duration_hours {
+    group_label: "General dimensions"
     type: number
     sql: ${TABLE}."PENDING_STATUS_DURATION_HOURS" ;;
   }
 
   dimension: solved_status_duration_hours {
+    group_label: "General dimensions"
     type: number
     sql: ${TABLE}."SOLVED_STATUS_DURATION_HOURS" ;;
   }
@@ -71,5 +83,79 @@ view: tickets_status_duration {
   measure: count {
     type: count
     drill_fields: []
+  }
+
+  ### MEASURES ###
+
+  measure: avg_closed_status_duration_hours {
+    group_label: "General measures"
+    type: average
+    sql: ${closed_status_duration_hours} ;;
+  }
+
+  measure: avg_ex_closed_status_duration_hours {
+    group_label: "Employee experience measures"
+    type: average
+    sql: ${ex_closed_status_duration_hours} ;;
+  }
+
+  measure: avg_ex_hold_status_duration_hours {
+    group_label: "Employee experience measures"
+    type: average
+    sql: ${ex_hold_status_duration_hours} ;;
+  }
+
+  measure: avg_ex_new_status_duration_hours {
+    group_label: "Employee experience measures"
+    type: average
+    sql: ${ex_new_status_duration_hours} ;;
+  }
+
+  measure: avg_ex_open_status_duration_hours {
+    group_label: "Employee experience measures"
+    type: average
+    sql: ${ex_open_status_duration_hours} ;;
+  }
+
+  measure: avg_ex_pending_status_duration_hours {
+    group_label: "Employee experience measures"
+    type: average
+    sql: ${ex_pending_status_duration_hours} ;;
+  }
+
+  measure: avg_ex_solved_status_duration_hours {
+    group_label: "Employee experience measures"
+    type: average
+    sql: ${ex_solved_status_duration_hours} ;;
+  }
+
+  measure: avg_hold_status_duration_hours {
+    group_label: "General measures"
+    type: average
+    sql: ${hold_status_duration_hours} ;;
+  }
+
+  measure: avg_new_status_duration_hours {
+    group_label: "General measures"
+    type: average
+    sql: ${new_status_duration_hours} ;;
+  }
+
+  measure: avg_open_status_duration_hours {
+    group_label: "General measures"
+    type: average
+    sql: ${open_status_duration_hours} ;;
+  }
+
+  measure: avg_pending_status_duration_hours {
+    group_label: "General measures"
+    type: average
+    sql: ${pending_status_duration_hours} ;;
+  }
+
+  measure: avg_solved_status_duration_hours {
+    group_label: "General measures"
+    type: average
+    sql: ${solved_status_duration_hours} ;;
   }
 }
