@@ -631,7 +631,10 @@ view: tickets{
       day_of_month,
       month_name
     ]
-    sql: coalesce(${tickets_escalations_to_emp_exp.first_ex_comment_created_raw}, ${tickets_history_fact.first_response_raw}) ;;
+    sql: case
+            when ${tickets_escalations_to_emp_exp.escalated_at_raw} is not null then ${tickets_escalations_to_emp_exp.first_ex_comment_created_raw}
+            else ${tickets_history_fact.first_response_raw}
+          end ;;
     description: "Date of first response from EX specialist."
   }
 
@@ -701,21 +704,21 @@ view: tickets{
   dimension: ex_minutes_to_solve {
     group_label: "EX dimensions"
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) ;;
+    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) end) ;;
     description: "Time in minutes from first response from EX to ticket being solved."
   }
 
   dimension: ex_hours_to_solve {
     group_label: "EX dimensions"
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw})/60 ;;
+    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) end) / 60 ;;
     description: "Time in hours from first response from EX to ticket being solved."
   }
 
   dimension: ex_hours_to_first_solve {
     group_label: "EX dimensions"
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_first_resolution_raw})/60 ;;
+    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_first_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_first_resolution_raw}) end) / 60  ;;
     description: "Time in hours from first response from EX to ticket being solved for the first time."
   }
 

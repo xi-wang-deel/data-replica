@@ -8,8 +8,8 @@ view: tickets_history_fact {
           ,COALESCE(MIN(case when field_name = 'assignee_id' then updated else null end),tc.created, MAX(case when field_name = 'status' and value = 'solved' then updated else null end)) as chats_proxy_first_assigment
           ,case
               when
-                  (min(tchat.chat_first_response)> tc.created or min(tchat.chat_first_response) is NULL)
-                  then COALESCE( tc.created, MAX(case when field_name = 'status' and value = 'solved' then updated else null end))
+                  (min(tchat.chat_first_response) > tc.created or min(tchat.chat_first_response) is NULL)
+                  then COALESCE(tc.created, MAX(case when field_name = 'status' and value = 'solved' then updated else null end))
               when
                   (min(tchat.chat_first_response) < tc.created or tc.created is NULL)
                   then COALESCE( min(tchat.chat_first_response), MAX(case when field_name = 'status' and value = 'solved' then updated else null end))
@@ -18,11 +18,11 @@ view: tickets_history_fact {
           ,MAX(case when field_name = 'assignee_id' then updated else null end) AS last_updated_by_assignee
           ,MAX(case when field_name = 'requester_id' then updated else null end) AS last_updated_by_requester
           ,MAX(case when field_name = 'status' and value = 'solved' then updated else null end) AS solved
-          ,MIN(case when field_name = 'status' and value = 'solved' then updated else null end) AS first_solved
-          ,MIN(case when field_name = 'status' and value = 'solved' and (tfh.updated >= te.escalated_at or te.escalated_at is null) then updated else null end) AS first_solved_by_ex
+          ,MIN(case when field_name = 'status' and value = 'solved' and updated > tc.created then updated else null end) AS first_solved
+          ,MIN(case when field_name = 'status' and value = 'solved' and (tfh.updated > te.escalated_at or te.escalated_at is null) then updated else null end) AS first_solved_by_ex
           ,MAX(case when field_name = 'status' and value = 'closed' then updated else null end) AS closed
-          ,MIN(case when field_name = 'status' and value = 'solved' then updated else null end) AS first_closed
-          ,MIN(case when field_name = 'status' and value = 'closed' and (tfh.updated >= te.escalated_at or te.escalated_at is null) then updated else null end) AS first_closed_by_ex
+          ,MIN(case when field_name = 'status' and value = 'solved' and updated > tc.created then updated else null end) AS first_closed
+          ,MIN(case when field_name = 'status' and value = 'closed' and (tfh.updated > te.escalated_at or te.escalated_at is null) then updated else null end) AS first_closed_by_ex
           ,MAX(updated) AS updated
           ,MIN(case when field_name = 'assignee_id' then updated else null end) AS initially_assigned
           ,SUM(case when field_name = 'assignee_id' then 1 else 0 end) as number_of_assignee_changes
@@ -35,7 +35,7 @@ view: tickets_history_fact {
           LEFT JOIN dbt_zendesk_support.zd_users
             on zd_tickets_comment.user_id = zd_users.id
           WHERE public = 'TRUE'
-               AND zd_users.role = 'agent'
+               AND (zd_users.role = 'agent' or zd_users.role is null)
       ) tc on tc.ticket_id = tfh.ticket_id and tc.comment_sequence = 1
       LEFT JOIN
           dbt_zendesk_support.zd_tickets_chats as tchat
