@@ -7,7 +7,7 @@ from typing import List, Tuple, Iterable
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 
-from slack_utils import send_slack_file
+from slack_utils import send_slack_file, send_slack
 from snowflake_utils import snowflake_connection
 
 
@@ -40,33 +40,36 @@ class SQLTestOperator(BaseOperator):
 
         if not files: 
             logging.info('There are no files to test')
-            self._conn.close()
+            conn.close()
             return
         
         try:
             for file in files:
                 filename, extension = os.path.splitext(os.path.basename(file))
+                with open(filename, 'r', encoding='utf-8') as f:
+                    sql = f.read()
 
-                header, rows = self._run_sql(file, conn)
+                header, rows = self._run_sql(sql, conn)
                 if not rows: continue
 
-                file_path = self._write_csv(filename, header, rows)
+                msg = f':broken_heart: *Data integrity test {send_slack(msg)} faild*\n'
+                msg += 'The test returned {} record'.format(len(rows)) + ('s\n' if len(rows) > 1 else '\n')
+                msg += f'```{sql}```'
+                send_slack(msg)
+
+                # file_path = self._write_csv(filename, header, rows)
         except Exception as e:
             raise e
         finally:
             conn.close()
 
-        default_msg = f'Here are the data quaility tests for {self.file_date}'
-        send_slack_file(file_path, comment=Variable.get('data_quality_slack_msg', default_msg))
-
+        # default_msg = f'Here are the data quaility tests for {self.file_date}'
+        # send_slack_file(file_path, comment=Variable.get('data_quality_slack_msg', default_msg))
         return
 
 
-    def _run_sql(self, file_path: str, conn) -> Tuple[list, list]:
+    def _run_sql(self, sql: str, conn) -> Tuple[list, list]:
         cur = conn.cursor()
-        with open(file_path, 'r', encoding='utf-8') as f:
-            sql = f.read()
-
         cur.execute(sql)        
         header = [col[0] for col in cur.description]
         rows = cur.fetchall()

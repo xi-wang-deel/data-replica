@@ -12,11 +12,10 @@ select
     status,
     paid_at,
     datediff(day, paid_at::date, current_date) as days_since_paid
-from transformation.deel_public.invoices_snapshot
+from raw.deel_public.invoice
 where
-    status in  ('processing', 'pending')
+    status in ('processing', 'pending')
     and paid_at is not null
-    and dbt_valid_to is null
     and deleted_at is null
     and _fivetran_deleted = false
     and datediff(day, paid_at::date, current_date) > 10

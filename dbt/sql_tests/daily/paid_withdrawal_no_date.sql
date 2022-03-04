@@ -6,17 +6,15 @@ deel_cards do not have a paid_at date.
 ****************************************************************/
 
 select
+    id,
     created_at,
     updated_at,
-    withdrawal_id,
-    transaction_id,
     payment_method,
     settlement_amount,
     settlement_currency
-from transformation.deel_public.withdrawal_snapshot
+from raw.deel_public.withdrawal
 where
     status = 'paid'
     and paid_at is null
     and payment_method != 'deel_card'
-    and dbt_valid_to is null
     and _fivetran_deleted = false
