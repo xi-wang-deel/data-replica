@@ -71,6 +71,28 @@ last_health_plan_update as (
     group by 1
 ),
 
+eor_contract_changes as (
+    select
+        eor_contract_id,
+        dbt_valid_from,
+        dbt_valid_to
+    from
+        {{ ref('eor_contract_snapshot') }}
+    qualify lag(employment_country) over (partition by eor_contract_id order by dbt_valid_from) != employment_country
+        or lag(employment_state) over (partition by eor_contract_id order by dbt_valid_from) != employment_state
+        or lag(health_allowance) over (partition by eor_contract_id order by dbt_valid_from) != health_allowance
+        or lag(health_settings['healthCoverAll']::boolean) over (partition by eor_contract_id order by dbt_valid_from) != health_settings['healthCoverAll']::boolean
+        or lag(health_settings['healthCoverDependents']::boolean) over (partition by eor_contract_id order by dbt_valid_from) != health_settings['healthCoverDependents']::boolean
+),
+
+last_eor_contract_changes as (
+    select
+        eor_contract_id,
+        max(dbt_valid_from) as eor_contract_updated_at
+    from eor_contract_changes
+    group by 1
+),
+
 eor_sow_changes as (
     select
         eor_contract_id,
@@ -83,6 +105,8 @@ eor_sow_changes as (
     qualify lag(start_date) over (partition by eor_contract_id order by dbt_valid_from) != start_date
         or lag(end_date) over (partition by eor_contract_id order by dbt_valid_from) != end_date
         or lag(late_start_date) over (partition by eor_contract_id order by dbt_valid_from) != late_start_date
+        or lag(employee_legal_name) over (partition by eor_contract_id order by dbt_valid_from) != employee_legal_name
+        or lag(employee_email) over (partition by eor_contract_id order by dbt_valid_from) != employee_email
 ),
 
 last_eor_sow_changes as (
@@ -102,6 +126,7 @@ contract_changes as (
         {{ ref('contract_snapshot') }}
     qualify lag(effective_date) over (partition by contract_id order by dbt_valid_from) != effective_date
         or lag(completed_at) over (partition by contract_id order by dbt_valid_from) != completed_at
+        or lag(currency) over (partition by contract_id order by dbt_valid_from) != currency
 ),
 
 last_contract_changes as (
@@ -109,6 +134,40 @@ last_contract_changes as (
         contract_id,
         max(dbt_valid_from) as contract_updated_at
     from contract_changes
+    group by 1
+),
+
+contractor_changes as (
+    select
+        profile_id,
+        dbt_valid_from,
+        dbt_valid_to
+    from
+        {{ ref('profile_snapshot') }}
+    where profile_type = 'contractor'
+    qualify lag(company_data['personal']['firstName']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['firstName']::varchar
+        or lag(company_data['personal']['lastName']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['lastName']::varchar
+        or lag(company_data['personal']['birthDate']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['birthDate']::varchar
+        or lag(company_data['personal']['country']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['country']::varchar
+        or lag(company_data['personal']['city']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['city']::varchar
+        or lag(company_data['personal']['street']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['street']::varchar
+        or lag(company_data['personal']['zip']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['zip']::varchar
+        or lag(coalesce(company_data['personal']['province']::varchar, 
+            company_data['province']::varchar,
+            company_data['state']::varchar,
+            company_data['personal']['state']::varchar,
+            'Unknown')) over (partition by profile_id order by dbt_valid_from) != coalesce(company_data['personal']['province']::varchar, 
+                company_data['province']::varchar, 
+                company_data['state']::varchar, 
+                company_data['personal']['state']::varchar, 
+                'Unknown')
+),
+
+last_contractor_changes as (
+    select
+        profile_id,
+        max(dbt_valid_from) as contractor_updated_at
+    from contractor_changes
     group by 1
 ),
 
@@ -164,7 +223,7 @@ select
     eor.eor_taxdata_id,
     ec.refund_client_method_id,
     {{ dbt_greatest(['ec.updated_at', 'es.updated_at', 'ed.updated_at', 'eda.updated_at']) }} as updated_at,
-    {{ dbt_greatest(['lesc.eor_sow_updated_at', 'lcc.contract_updated_at', 'es.created_at', 'es.eor_client_signed_at', 'es.eor_employee_signed_at', 'es.client_signed_at', 'es.employee_signed_at']) }} as start_end_date_updated_at,
+    {{ dbt_greatest(['lecc.eor_contract_updated_at', 'lesc.eor_sow_updated_at', 'lcc.contract_updated_at', 'lconc.contractor_updated_at', 'es.created_at', 'es.eor_client_signed_at', 'es.eor_employee_signed_at', 'es.client_signed_at', 'es.employee_signed_at']) }} as start_end_date_updated_at,
     ec.created_at as created_at, 
     ec.updated_at as eor_contract_updated_at,
     ifnull(ec.quote_requested_at, ec.created_at) as quote_requested_at,
@@ -327,7 +386,11 @@ from
         on crs.eor_contract_id = ec.eor_contract_id
     left join last_health_plan_update lhpu
         on lhpu.eor_contract_id = ec.eor_contract_id
+    left join last_eor_contract_changes lecc
+        on lecc.eor_contract_id = ec.eor_contract_id
     left join last_eor_sow_changes lesc
         on lesc.eor_contract_id = ec.eor_contract_id
     left join last_contract_changes lcc
         on lcc.contract_id = ec.contract_id
+    left join last_contractor_changes lconc
+        on lconc.profile_id = ec.employee_profile_id
