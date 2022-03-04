@@ -266,7 +266,7 @@ select
     ec.health_settings['healthCoverDependents']::boolean as health_setting_cover_dependents,
     ec.has_work_visa, 
     ec.quote,
-    es.management_fee_usd,
+    coalesce(es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, null)) as management_fee_usd,
     eor.quote_currency as quote_currency,
     es.management_fee,
     es.health_benefit,

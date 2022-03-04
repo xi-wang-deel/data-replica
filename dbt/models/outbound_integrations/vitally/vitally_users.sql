@@ -74,16 +74,18 @@ mrr_for_active_contracts as (
 
     union all
     select
-        fc.contractor_profile_id,
+        coalesce(eor_c.employee_profile_id, fc.contractor_profile_id) as profile_id,
         case
             when fc.contract_type_group in ('eor') then 'eor'
-            when is_deel_shield = true then 'shield'
+            when fc.is_deel_shield = true then 'shield'
             when fc.contract_type_group in ('milestone', 'fixed', 'payg') then 'contractor'
             else 'other'
         end as pricing_group,
         'contractor' as user_type,
-        sum(pricing_amount_usd) as pricing_amount_usd
+        sum(fc.pricing_amount_usd) as pricing_amount_usd
     from {{ ref('fact_contracts') }} fc
+    left join {{ ref('fact_eor_contracts') }} eor_c
+        on eor_c.contract_id = fc.contract_id
     where fc.is_active_now = true
     group by 1, 2
 ),
@@ -120,8 +122,8 @@ outstanding_invoices as (
     select
         client_profile_id as profile_id,
         'client' as user_type,
-        count(*) as count_pending_invoices,
-        sum(amount_usd) as total_invoice_amount_usd
+        count(*) as count_outstanding_invoices,
+        sum(amount_usd) as total_invoice_amount_usd_outstanding_invoices
     from {{ ref('fact_invoices') }}
     where
         status in ('pending', 'open', 'preprocessing', 'processing')
@@ -132,8 +134,8 @@ outstanding_invoices as (
     select
         contractor_profile_id,
         'contractor' as user_type,
-        count(*) as count_pending_invoices,
-        sum(amount_usd) as total_invoice_amount_usd
+        count(*) as count_outstanding_invoices,
+        sum(amount_usd) as total_invoice_amount_usd_outstanding_invoices
     from {{ ref('fact_invoices') }}
     where
         status in ('pending', 'open', 'preprocessing', 'processing')
@@ -159,7 +161,7 @@ users as (
         {{ ref('dim_client') }}
 
     union all
-    select
+    select distinct
         c.contractor_profile_id as profile_id,
         null as last_sf_contact_id,
         'contractor' as user_type,
@@ -179,6 +181,29 @@ users as (
     where
         c.is_active_now = true
         and not exists (select 1 as v from {{ ref('fact_eor_contracts') }} e where e.eor_profile_id = c.contractor_profile_id)
+
+    union all
+    select distinct
+        eor.employee_profile_id as profile_id,
+        null as last_sf_contact_id,
+        'eor' as user_type,
+        client.organization_id,
+        cl.created_at,
+        cl.email,
+        cl.domain,
+        cl.domain_type,
+        cl.name,
+        cl.country,
+        null as last_paid_invoice,
+        null as is_churn
+    from
+        {{ ref('fact_eor_contracts') }} eor
+        join {{ ref('fact_contracts') }} client
+            on client.contract_id = eor.contract_id
+        join {{ ref('dim_contractor') }} cl
+            on eor.employee_profile_id = cl.contractor_id
+    where
+        client.is_active_now = true
 )
 
 select
@@ -223,8 +248,8 @@ select
     rs.total_other_revenue,
 
     -- INVOICES
-    i.count_pending_invoices,
-    i.total_invoice_amount_usd
+    i.count_outstanding_invoices,
+    i.total_invoice_amount_usd_outstanding_invoices
 
 from 
     users u

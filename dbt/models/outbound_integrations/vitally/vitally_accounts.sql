@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = "vitally",
     tags = ["vitally"]
-)}}
+) }}
 
 with clients_stats as (
     select
@@ -26,6 +26,7 @@ with clients_stats as (
         sum(shield_mrr) as shield_mrr,
         sum(other_mrr) as other_mrr
     from {{ ref('vitally_users') }} vu
+    where user_type = 'client'
     group by 1
 ),
 
