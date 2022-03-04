@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "zendesk_support",
     tags = ["zendesk_support"]
-)}}
+) }}
 
 select
     tic.id,
@@ -39,6 +39,20 @@ select
     tic.custom_root_cause_employee_experience_,
     tic.custom_root_cause_support,
     tic.custom_role,
+    tic.custom_jira_active_,
+    tic.custom_issue_type,
+    tic.custom_manual_kyc_root_cause,
+    tic.custom_country,
+    tic.custom_new_kyc_request_root_cause,
+    tic.custom_sunshine_user_id,
+    tic.custom_sunshine_conversation_id,
+    tic.custom_agent_csat_score,
+    tic.custom_deel_cs_csat_score,
+    tic.custom_csat_reason,
+    tic.custom_agent_empathy_score,
+    tic.custom_agent_resolution,
+    tic.custom_other_feedback,
+    --tic.custom_deel_advance_root_causes, --needs to be added by ops
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
     'test' as custom_ticket_type,

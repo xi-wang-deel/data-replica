@@ -65,14 +65,25 @@ support_people as (
     left join {{ source('zendesk_support', 'group_member') }} as grm
         on grm.user_id = u.id
     where grm.group_id in ('360007931978')
+),
+
+is_update_active as (
+    select
+        t.ticket_id,
+        t.field_name,
+        max(t.updated) as last_field_update
+    from {{ source('zendesk_support', 'ticket_field_history') }} as t
+    group by 1,2
 )
 
 select
     t.ticket_id,
-    t.field_name,
+    coalesce(tcf.title, t.field_name)::string as field_name,
     t.updated,
-    t.value,
+    coalesce(tfo.name, t.value)::string as value,
     iff(t.field_name = '360026775198', t.value, null) as root_cause,
+    case
+        when iua.last_field_update is not null then 'Yes' else 'No' end as is_update_active,
     case
         when root_cause ilike 'payments%' then 'Payments'
         when root_cause ilike 'integrations%' then 'Integrations'
@@ -106,4 +117,12 @@ from {{ source('zendesk_support', 'ticket_field_history') }} as t
             and ca.updated = t.updated
     left join support_people as sp
             on sp.support_user_id = ur.id
+    left join {{ source('zendesk_support', 'ticket_custom_field') }} as tcf
+            on t.field_name::string = tcf.id::string
+    left join {{ source('zendesk_support', 'ticket_field_option') }} as tfo
+            on t.value::string = tfo.value::string
+    left join is_update_active as iua
+            on t.ticket_id = iua.ticket_id
+            and t.field_name = iua.field_name
+            and t.updated = iua.last_field_update
 
