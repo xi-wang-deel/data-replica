@@ -71,13 +71,6 @@ select
         when fc.contract_type in ('payg_milestones', 'milestones', 'ongoing_time_based', 'time_based', 'pay_as_you_go_time_based', 'payg_tasks')
             then 'contractor'
     end as contract_category,
-    case
-        when date_trunc('month',first_value(fr.sales_revenue_date) over (partition by fc.contract_id order by fr.sales_revenue_date)) = date_trunc('month',fr.sales_revenue_date)
-            then 'New_Contract'
-        when date_trunc('month',first_value(fr.sales_revenue_date) over (partition by fc.contract_id order by fr.sales_revenue_date)) != date_trunc('month',fr.sales_revenue_date)
-            then 'Existing Contract'
-        else 'No Revenue'
-    end as new_or_existing_contract,
     fc.pricing_amount_usd,
     fc.effective_date,
     fc.client_signed_at,
@@ -127,8 +120,8 @@ select
     fr.invoice_id,
     fr.profile_id,
     coalesce(fr.organization_id,fc.organization_id) as organization_id,
-    --fr.account_owner_id as revenue_date_owner_id, -- revenue date owner
     fr.is_new_company,
+    fr.is_new_company_1mth,
     fr.is_new_contract,
     fr.is_org_active_in_revenue_month,
     fr.revenue_activity_type,
