@@ -14,7 +14,7 @@ snowflake_config = BaseHook.get_connection("snowflake_conn")
 snowflake_extra = json.loads(snowflake_config.get_extra())
 
 
-def snowflake_connection(user: str=None) -> snowflake.connector.connection.SnowflakeConnection:
+def snowflake_connection(user: str=None, database: str=None) -> snowflake.connector.connection.SnowflakeConnection:
     """Returns a Snowflake connector"""
     if Variable.get('is_prod', 'false') != 'true':
         key_path = snowflake_extra['private_key']
@@ -36,6 +36,7 @@ def snowflake_connection(user: str=None) -> snowflake.connector.connection.Snowf
             'user': aws_secret('SNOWFLAKE_DBT_USER'),
             'account': aws_secret('SNOWFLAKE_ACCOUNT'),
             'private_key': pk,
+            'database': database,
         }
 
     else:
@@ -43,6 +44,7 @@ def snowflake_connection(user: str=None) -> snowflake.connector.connection.Snowf
             'user': snowflake_config.login,
             'password': snowflake_config.password,
             'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
+            'database': database,
         }
 
     return snowflake.connector.connect(**config)
@@ -66,16 +68,19 @@ def get_private_key(key_path:str, passphrase:str) -> bytes:
 
 
 def get_snapshot_tables():
+    target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
     con = snowflake_connection()
-    qry = """
+    qry = f"""
     select table_schema, table_name
-    from information_schema.tables
+    from {target_db}.information_schema.tables
     where table_schema like 'DEEL_%' and table_name like '%_SNAPSHOT'
     """
-    tbls = {}
-    results = con.cursor().execute(qry).fetchall()
-    con.close()
+    try:
+        results = con.cursor().execute(qry).fetchall()
+    finally:
+        con.close()
 
+    tbls = {}
     for r in results:
         if r[0] not in tbls: tbls[r[0]] = []
         tbls[r[0]].append(r[1])
@@ -84,11 +89,14 @@ def get_snapshot_tables():
 
     
 def check_snapshot_duplicates():
+    logging.info('Checking for snapshot duplicates')
+
+    target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
     schema_tbls = get_snapshot_tables()
     con = snowflake_connection()
     dup_query = """
         select 1
-        from {schema}.{table}
+        from {db}.{schema}.{table}
         where dbt_valid_to is null
         group by {pk}
         having count(*) > 1
@@ -98,41 +106,43 @@ def check_snapshot_duplicates():
     tbl_keys = Variable.get('dbt_snapshot_key', deserialize_json=True)
     missing_pk, delete_dups = [], []
 
-    for schema, tables in schema_tbls.items():
-        for table in tables:
-            logging.info(f'Checking table {schema}.{table}')
+    try:
+        for schema, tables in schema_tbls.items():
+            for table in tables:
+                logging.info(f'Checking table {schema}.{table}')
 
-            if table not in tbl_keys:
-                missing_pk.append(f'\n*********** Missing PK: {schema}.{table} ***********\n')
-                continue
+                if table not in tbl_keys:
+                    missing_pk.append(f'\n*********** Missing PK: {schema}.{table} ***********\n')
+                    continue
 
-            pk = tbl_keys[table]
+                pk = tbl_keys[table]
 
-            resuls = con.cursor().execute(
-                dup_query.format(
-                    schema=schema,
-                    table=table,
-                    pk=pk
-                )
-            ).fetchall()
+                resuls = con.cursor().execute(
+                    dup_query.format(
+                        db=target_db,
+                        schema=schema,
+                        table=table,
+                        pk=pk
+                    )
+                ).fetchall()
 
-            if resuls:
-                sql = delete_sql(schema, table, pk)
-                delete_dups.append(sql)
-
-    con.close()
+                if resuls:
+                    sql = delete_sql(schema, table, pk)
+                    delete_dups.append(sql)
+    finally:
+        con.close()
 
     if missing_pk:
         logging.info(' '.join(missing_pk))
 
     if delete_dups:
-        target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
-        return f'use database {target_db};\n' + '\n'.join(delete_dups)
+        return '\n'.join(delete_dups)
 
     return
 
 
 def delete_sql(schema, table, pks):
+    target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
     join_pks = ' and '.join([f'i.{k} = t.{k}' for k in pks.split(',')])
     pk_nums = ', '.join([str(i) for i in range(1, len(pks.split(',')) +1)])
 
@@ -141,26 +151,26 @@ def delete_sql(schema, table, pks):
 
         create or replace temp table dup_ids as
         select {pks}
-        from {schema}.{table}
+        from {target_db}.{schema}.{table}
         where dbt_valid_to is null
         group by {pk_nums}
         having count(*) > 1;
 
         create or replace temp table distinct_records as
         select *
-        from {schema}.{table} t
+        from {target_db}.{schema}.{table} t
         where
             t.dbt_valid_to is null
             and exists (select 1 from dup_ids i where {join_pks})
         qualify row_number() over (partition by {pks} order by t.dbt_valid_from) = 1
         order by {pk_nums};
 
-        delete from {schema}.{table} t
+        delete from {target_db}.{schema}.{table} t
         where
             t.dbt_valid_to is null
             and exists (select 1 from dup_ids i where {join_pks});
 
-        insert into {schema}.{table}
+        insert into {target_db}.{schema}.{table}
         select * from distinct_records;
 
         drop table if exists dup_ids;
