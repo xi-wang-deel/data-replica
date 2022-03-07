@@ -239,10 +239,10 @@ explore: fact_eor_contracts {
     sql_on: ${employee_contract.contract_id} = ${employee_contract_statuses_history.contract_id} ;;
     relationship: one_to_many
   }
-  join: dim_employee_additional_info {
-    from: dim_employee_additional_info
+  join: employee_contract_additional_info {
+    from: dim_employee_contract_additional_info
     type: left_outer
-    sql_on: ${fact_eor_contracts.employee_contract_id} = ${dim_employee_additional_info.contract_id} ;;
+    sql_on: ${fact_eor_contracts.employee_contract_id} = ${employee_contract_additional_info.employee_contract_id} ;;
     relationship: one_to_one
   }
 

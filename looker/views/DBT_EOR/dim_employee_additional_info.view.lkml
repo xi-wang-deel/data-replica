@@ -1,12 +1,12 @@
-view: dim_employee_additional_info {
-  sql_table_name: "DBT_EOR"."DIM_EMPLOYEE_ADDITIONAL_INFO"
+view: dim_employee_contract_additional_info {
+  sql_table_name: "DBT_EOR"."DIM_EMPLOYEE_CONTRACT_ADDITIONAL_INFO"
     ;;
   drill_fields: [detail*]
 
-  dimension: contract_id {
+  dimension: employee_contract_id {
     primary_key: yes
     type: number
-    sql: ${TABLE}."CONTRACT_ID" ;;
+    sql: ${TABLE}."EMPLOYEE_CONTRACT_ID" ;;
   }
 
   dimension: additional_name {
@@ -157,6 +157,11 @@ view: dim_employee_additional_info {
   dimension: middle_name {
     type: string
     sql: ${TABLE}."MIDDLE_NAME" ;;
+  }
+
+  dimension: mother_last_name {
+    type: string
+    sql: ${TABLE}."MOTHER_LAST_NAME" ;;
   }
 
   dimension: mother_name {
@@ -312,7 +317,7 @@ view: dim_employee_additional_info {
   # ----- Sets of fields for drilling ------
   set: detail {
     fields: [
-      contract_id
+      employee_contract_id
     ]
   }
 }
