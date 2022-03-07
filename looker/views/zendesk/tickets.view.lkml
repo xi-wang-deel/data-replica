@@ -743,6 +743,13 @@ view: tickets{
     description: "EX ticket is solved within SLA (48h)."
   }
 
+  dimension: ex_is_first_solved_inside_sla {
+    group_label: "EX dimensions"
+    type: yesno
+    sql: case when ${ex_hours_to_first_solve} <= 48 then true else false end;;
+    description: "EX ticket is solved for the first time within SLA (48h)."
+  }
+
   dimension: ex_hours_from_created_or_escalated_to_now {
     group_label: "EX dimensions"
     type: number
@@ -1192,6 +1199,7 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+
   # measures - solved inside/outside SLA
   measure: ex_count_solved_inside_sla {
     group_label: "EX measures"
@@ -1232,6 +1240,49 @@ view: tickets{
     label: "% solved outside SLA"
     type: number
     sql: 1.00 * ${ex_count_solved_outside_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+# measures - first solved inside/outside SLA
+  measure: ex_count_first_solved_inside_sla {
+    group_label: "EX measures"
+    label: "Count Distinct first solved inside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_first_solved_inside_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets first solved inside SLA (48h)."
+  }
+
+  measure: ex_count_first_solved_outside_sla {
+    group_label: "EX measures"
+    label: "Count Distinct first solved outside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_first_solved_inside_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets first solved outside SLA (48h)."
+  }
+
+  measure: ex_pct_first_solved_inside_sla {
+    group_label: "EX measures"
+    label: "% first solved inside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_first_solved_inside_sla}/nullif(${ex_count_first_solved_inside_sla}+${ex_count_first_solved_outside_sla},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: ex_pct_first_solved_outside_sla {
+    group_label: "EX measures"
+    label: "% first solved outside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_first_solved_outside_sla}/nullif(${ex_count_first_solved_inside_sla}+${ex_count_first_solved_outside_sla},0) ;;
     drill_fields: [ticket_detail*]
   }
 
