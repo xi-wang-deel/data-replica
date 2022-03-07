@@ -13,7 +13,7 @@ select
     id as seniority_id,
     level as seniority_level,
     name as seniority_name,
-    enabled,
+    enabled as is_enabled,
     _fivetran_deleted,
     _fivetran_synced
 from
