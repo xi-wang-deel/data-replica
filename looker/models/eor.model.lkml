@@ -268,6 +268,20 @@ explore: fact_eor_contracts {
     relationship: one_to_many
   }
 
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${contract.organization_id} ;;
+  }
+
+  join: client {
+    from:  dim_client
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${client.id} = ${contract.client_profile_id} ;;
+  }
+
 }
 
 explore: health_plans {
