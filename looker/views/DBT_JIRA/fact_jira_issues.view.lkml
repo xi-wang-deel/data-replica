@@ -8,6 +8,8 @@ view: fact_jira_issues {
     timeframes: [
       raw,
       time,
+      hour,
+      hour_of_day,
       date,
       week,
       month,
@@ -24,6 +26,8 @@ dimension_group: sla_start_timer{
   timeframes: [
     raw,
     time,
+    hour,
+    hour_of_day,
     date,
     week,
     month,
