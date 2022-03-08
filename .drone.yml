@@ -48,6 +48,7 @@ steps:
       yq eval ".snowflake.outputs.transformation.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
+      yq eval ".vars.raw_db = \"$RAW_DB\"" -i dbt/dbt_project.yml
       cp -a dbt/. airflow/dags/dbt/
       cp -a sql/. airflow/dags/sql/
   environment:
@@ -61,6 +62,7 @@ steps:
     SNOWFLAKE_DBT_USER_PRIVATE_KEY:
       from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY
     SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: /drone/src/airflow/dags/dbt/rsa_dbt_enc_key.p8
+    RAW_DB: RAW
 
 - name: build dbt
   image: fishtownanalytics/dbt:1.0.0

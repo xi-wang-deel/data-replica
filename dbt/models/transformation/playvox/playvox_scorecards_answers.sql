@@ -1,0 +1,21 @@
+{{ config(
+    materialized = "incremental",
+    schema = "playvox",
+    tags = ["playvox_api"],
+    unique_key = "answer_id",
+    on_schema_change = "append_new_columns"
+) }}
+
+select distinct
+    nullif(_id, '') as answer_id,
+    nullif(question_id, '') as question_id,
+    nullif(section_id, '') as section_id,
+    nullif(format, '') as format,
+    nullif(type, '') as type,
+    nullif(value, '')::decimal(5, 2) as value,
+    parse_json(replace(nullif(feedback, ''), 'None', 'null')) as feedback,
+    nullif(group_fail, '')::boolean as is_group_fail,
+    nullif(label, '') as label,
+    current_timestamp as db_updated_at
+from
+    {{ source('api', 'playvox_scorecards_sections_questions_answers') }}

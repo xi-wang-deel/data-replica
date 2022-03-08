@@ -29,11 +29,7 @@ def make_request(url: str, headers: dict=None, **kwargs) -> requests.models.Resp
     session.mount('https://', adapter)
 
     session.auth = kwargs.get('auth')
-
-    try:
-        response = session.get(url, timeout=60)
-    except Exception as e:
-        raise f'Requests failed.. {e}'
+    response = session.get(url, timeout=60)
 
     return response
 
@@ -110,6 +106,5 @@ def exe_cmd(cmd: str, file_name: str=None) -> Tuple[int, str]:
 
     with open(output_file, 'rb') as f:
         cmd_output = f.read().decode('utf-8')
-
 
     return cmd_run.returncode, cmd_output

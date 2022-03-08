@@ -1,0 +1,22 @@
+{{ config(
+    materialized = "incremental",
+    schema = "playvox",
+    tags = ["playvox_api"],
+    unique_key = "question_id",
+    on_schema_change = "append_new_columns"
+) }}
+
+select distinct
+    nullif(_id, '') as question_id,
+    nullif(section_id, '') as section_id,
+    nullif(scorecard_id, '') as scorecard_id,
+    nullif(group_id, '') as group_id,
+    nullif(description, '') as description,
+    nullif(type, '') as type,
+    nullif(max_score, '')::decimal(5, 2) as max_score,
+    nullif(tip, '') as tip,
+    nullif(step, '')::decimal(5, 2) as step,
+    nullif(component, '') as component,
+    current_timestamp as db_updated_at
+from
+    {{ source('api', 'playvox_scorecards_sections_questions') }}

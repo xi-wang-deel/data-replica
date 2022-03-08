@@ -37,7 +37,7 @@ dag = DAG(
 fivetran_group = TaskGroup(group_id='fivetran', dag=dag)
 zd_audit_group = TaskGroup(group_id='zd_audits', dag=dag)
 zd_link_group = TaskGroup(group_id='zd_links', dag=dag)
-playvox_group = TaskGroup(group_id='playvox_evaluations', dag=dag)
+playvox_group = TaskGroup(group_id='playvox', dag=dag)
 
 stage_zendesk = FivetranOperator(
     task_id='stage_zendesk',
@@ -104,7 +104,7 @@ upstream = {
     'zendesk_support': zendesk_sensor, 
     'zendesk_api_audits': stage_audits,
     'zendesk_api_links': stage_links,
-    'playxov_api': stage_playvox,
+    'playvox_api': stage_playvox,
 }
 
 dbt_tasks = DbtTaskGenerator(

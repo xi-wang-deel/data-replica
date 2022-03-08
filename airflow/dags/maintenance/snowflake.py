@@ -170,12 +170,17 @@ base_sql="""
     grant select on future views in database dev_{db} to role reporter;
 """
 
+dev_stage = """
+    create stage dev_raw.api.dev_s3_stage clone raw.api.s3_stage;
+    alter stage dev_raw.api.dev_s3_stage set url = 's3://deel-data-dev/staging';
+"""
+
 for db in DBS.split(','):
     drop_obsolete_tables >> SnowflakeOperator(
         task_id='refresh_dev_' + db, 
         dag=dag, 
         snowflake_conn_id='snowflake_conn', 
-        sql=base_sql.format(db=db)
+        sql=base_sql.format(db=db) + (dev_stage if db.upper() == 'RAW' else '')
     )
 
 SQLTestOperator(

@@ -2,16 +2,21 @@ version: 2
 
 sources:
   - name: api
-    database: raw
+    database: "{{ var('raw_db') }}"
     tables:
       - name: forex_rates
       - name: zd_ticket_audit
       - name: zd_ticket_audit_metadata
       - name: zd_ticket_audit_event_history
-      - name: playvox_sections
-      - name: playvox_custom_fields
-      - name: playvox_answers
       - name: playvox_evaluations
+      - name: playvox_evaluations_sections
+      - name: playvox_evaluations_sections_answers
+      - name: playvox_evaluations_sections_custom_fields
+      - name: playvox_scorecards
+      - name: playvox_scorecards_sections
+      - name: playvox_scorecards_sections_custom_fields
+      - name: playvox_scorecards_sections_questions
+      - name: playvox_scorecards_sections_questions_answers
       - name: playvox_users
 
   - name: heap

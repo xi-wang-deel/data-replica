@@ -1,17 +1,24 @@
 {{ config(
     materialized = "incremental",
     schema = "playvox",
-    tags = ["playxov_api"],
+    tags = ["playvox_api"],
     unique_key = "custom_field_key",
     on_schema_change = "append_new_columns"
 ) }}
 
 select distinct
-    _id as custom_field_id,
-    evaluation_id,
-    section_id,
-    nullif(value, '') as value,
+    ifnull(nullif(e._id, ''), nullif(s._id, '')) as custom_field_id,
+    e.evaluation_id,
+    ifnull(e.section_id, s.section_id) as section_id,
+    nullif(s.scorecard_id, '') as scorecard_id,
+    nullif(e.value, '') as value,
+    nullif(s.type, '') as type,
+    nullif(s.options, '') as options,
+    nullif(s.required::boolean, '') as is_required,
+    nullif(s.label, '') as label,
     current_timestamp as db_updated_at,
-    {{ dbt_utils.surrogate_key(['custom_field_id', 'evaluation_id', 'section_id']) }} as custom_field_key
+    {{ dbt_utils.surrogate_key(['custom_field_id', 'evaluation_id']) }} as custom_field_key
 from
-    {{ source('api', 'playvox_custom_fields') }}
+    {{ source('api', 'playvox_evaluations_sections_custom_fields') }} e
+    full outer join {{ source('api', 'playvox_scorecards_sections_custom_fields') }} s
+        on nullif(e._id, '') = nullif(s._id, '')

@@ -98,12 +98,13 @@ def prep_copy_file(s3: S3Interface, files: list, archive_folder: str):
         table_name = filename.replace('.csv', '')
         headers = get_csv_headers(file_path)
         raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW') # Remove the default after rebooking airflow
+        s3_stage = 's3_stage' if Variable.get('is_prod', 'false') == 'true' else 'dev_s3_stage'
 
         copy_sql += f"""
             truncate table {raw_db}.api.{table_name};
 
             copy into {raw_db}.api.{table_name}({headers})
-            from @s3_stage/{filename}
+            from @{s3_stage}/{filename}
             file_format = (format_name = csv_format skip_header = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"');
         """  
     return copy_sql

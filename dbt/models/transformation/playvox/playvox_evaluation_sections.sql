@@ -1,7 +1,7 @@
 {{ config(
     materialized = "incremental",
     schema = "playvox",
-    tags = ["playxov_api"],
+    tags = ["playvox_api"],
     unique_key = "section_key",
     on_schema_change = "append_new_columns"
 ) }}
@@ -16,4 +16,4 @@ select distinct
     current_timestamp as db_updated_at,
     {{ dbt_utils.surrogate_key(['evaluation_id', 'section_id']) }} as section_key
 from
-    {{ source('api', 'playvox_sections') }}
+    {{ source('api', 'playvox_evaluations_sections') }}

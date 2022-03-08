@@ -1,5 +1,6 @@
 import os
 import logging
+from typing import List
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 from snowflake.connector.errors import ProgrammingError
@@ -27,7 +28,7 @@ class PlayvoxOperator(BaseOperator):
 
     def execute(self, context):
 
-        endpoints = ['evaluations', 'users']
+        endpoints = ['evaluations', 'users', 'scorecards']
         [self._hold_endpoint(endpoint)
             for endpoint in endpoints]
 
@@ -39,7 +40,7 @@ class PlayvoxOperator(BaseOperator):
         csv_files = [write_dict_csv(f'{name}.csv', data) for name, data in self.tables.items()]
         copy_sql = prep_copy_file(s3, csv_files, 'playvox')
         
-        Variable.set('playvox_copy_evaluations', copy_sql)
+        Variable.set('playvox_copy_api', copy_sql)
         return
 
 
@@ -72,30 +73,45 @@ class PlayvoxOperator(BaseOperator):
             for result in resuts['result']:
 
                 sections = result.get('sections')
-                self._hold_sections(result['_id'], sections)
+                self._hold_sections(result['_id'], sections, endpoint_name, 'sections')
                 if sections: del result['sections']
 
                 self._holder(f'playvox_{endpoint_name}', result)
         return
 
 
-    def _hold_sections(self, evaluation_id: str, sections: dict):
+    def _hold_sections(self, parent_id: str, sections: List[dict], endpoint_name: str, child_name: str, filename: str=None):
         
         if not sections:
             return
 
+        if filename is None:
+            filename = f'playvox_{endpoint_name}_{child_name}'
+        else:
+            filename += f'_{child_name}'
+
+        parent_id_name = (endpoint_name[:-1] if endpoint_name[-1] == 's' else endpoint_name) + '_id'
+        child_id_name = (child_name[:-1] if child_name[-1] == 's' else child_name) + '_id'
+
         for section in sections:
-            extra_ids = {'evaluation_id': evaluation_id, 'section_id': section['_id']}
+            extra_ids = {parent_id_name: parent_id, child_id_name: section.get('_id', 'null')}
 
-            for filed in ('answers', 'custom_fields'):
-                if filed in section:
-                    if len(section.get(filed)) > 0:
-                        [self._holder(f'playvox_{filed}', {**extra_ids, **s}) for s in section[filed]]
+            for field in ('answers', 'custom_fields', 'questions'):
+                if field in section:
+                    if len(section.get(field)) > 0:
 
-                    del section[filed]
+                        for s in section[field]:
+                            self._hold_sections(
+                                parent_id=section.get('_id', 'null'),
+                                sections=[{**extra_ids, **s}],
+                                endpoint_name=child_name,
+                                child_name=field,
+                                filename=filename,
+                            )
+                    del section[field]
 
-            self._holder('playvox_sections', {**{'evaluation_id': evaluation_id}, **section})
-        return 
+        
+        return self._holder(filename, {**{parent_id_name: parent_id}, **section})
 
 
     def _get_last_updated_date(self, table_name: str) -> str:
