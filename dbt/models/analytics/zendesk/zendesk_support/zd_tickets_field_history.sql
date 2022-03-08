@@ -82,6 +82,7 @@ select
     t.updated,
     coalesce(tfo.name, t.value)::string as value,
     iff(t.field_name = '360026775198', t.value, null) as root_cause,
+    iff(t.field_name = '1900004961013', t.value, null) as deel_advance_root_cause,
     case
         when iua.last_field_update is not null then 'Yes' else 'No' end as is_update_active,
     case

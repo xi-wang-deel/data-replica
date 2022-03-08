@@ -5,6 +5,15 @@
     tags = ["zendesk_support"]
 ) }}
 
+with deel_advance_root_cause as (
+    select
+        t.ticket_id,
+        iff(t.field_name = '1900004961013', t.value, null) as deel_advance_root_cause
+    from
+        {{ ref('zd_tickets_field_history') }} as t
+    where t.field_name = '1900004961013'
+)
+
 select
     tic.id,
     tic.allow_channelback,
@@ -46,12 +55,37 @@ select
     tic.custom_new_kyc_request_root_cause,
     tic.custom_sunshine_user_id,
     tic.custom_sunshine_conversation_id,
-    tic.custom_agent_csat_score,
-    tic.custom_deel_cs_csat_score,
     tic.custom_csat_reason,
-    tic.custom_agent_empathy_score,
     tic.custom_agent_resolution,
     tic.custom_other_feedback,
+    tic.custom_agent_csat_followup,
+    tic.custom_agent_owning_csat,
+    dar.deel_advance_root_cause,
+    case
+        when tic.custom_agent_csat_score = 'agent_csat_1' then 1
+        when tic.custom_agent_csat_score = 'agent_csat_2' then 2
+        when tic.custom_agent_csat_score = 'agent_csat_3' then 3
+        when tic.custom_agent_csat_score = 'agent_csat_4' then 4
+        when tic.custom_agent_csat_score = 'agent_csat_5' then 5
+        else tic.custom_agent_csat_score
+    end as custom_agent_csat_score,
+    case
+        when tic.custom_deel_cs_csat_score = 'deel_csat_1' then 1
+        when tic.custom_deel_cs_csat_score = 'deel_csat_2' then 2
+        when tic.custom_deel_cs_csat_score = 'deel_csat_3' then 3
+        when tic.custom_deel_cs_csat_score = 'deel_csat_4' then 4
+        when tic.custom_deel_cs_csat_score = 'deel_csat_5' then 5
+        else tic.custom_deel_cs_csat_score
+    end as custom_deel_cs_csat_score,
+    case
+        when tic.custom_agent_empathy_score = 'agent_empathy_score_1' then 1
+        when tic.custom_agent_empathy_score = 'agent_empathy_score_2' then 2
+        when tic.custom_agent_empathy_score = 'agent_empathy_score_3' then 3
+        when tic.custom_agent_empathy_score = 'agent_empathy_score_4' then 4
+        when tic.custom_agent_empathy_score = 'agent_empathy_score_5' then 5
+        else tic.custom_agent_empathy_score
+    end as custom_agent_empathy_score,
+
     --tic.custom_deel_advance_root_causes, --needs to be added by ops
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
@@ -63,3 +97,5 @@ select
 from {{ source('zendesk_support', 'ticket') }} as tic
     left join {{ source('zendesk_support', 'user') }} as ur
             on tic.submitter_id = ur.id
+    left join deel_advance_root_cause as dar
+            on dar.ticket_id = tic.id
