@@ -49,4 +49,3 @@ from
     left join revenue_monthly rm
         on sq.user_id = rm.contract_owner_id
         and sq.month::date = rm.sales_revenue_month
-where sq.user_id != 'Not Found'
