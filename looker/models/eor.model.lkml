@@ -161,12 +161,11 @@ explore: fact_eor_contracts {
     sql_on: ${fact_invoice.invoice_id} = ${fact_hourly_report.invoice_id} ;;
     relationship: one_to_many
   }
-  join: locked_payrolls {
+  join: payrolls {
     from: fact_eor_payrolls
     type: left_outer
-    sql_on: ${fact_eor_contracts.eor_contract_id} = ${locked_payrolls.eor_contract_id}
-      and ${locked_payrolls.status} = 'locked' ;;
-    relationship: one_to_one
+    sql_on: ${fact_eor_contracts.eor_contract_id} = ${payrolls.eor_contract_id} ;;
+    relationship: many_to_one
   }
   join: fact_eor_sow {
     from: fact_eor_sow

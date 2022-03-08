@@ -247,6 +247,14 @@ view: dim_contractor {
     sql: right(${phone_number}, 10) ;;
   }
 
+  # dd-mm-yyyy for MX providers
+
+  dimension: birth_date_dd_mm_yyyy {
+    group_label: "dd-mm-yyyy"
+    type: string
+    sql: concat(split_part(${birth_date}, '-', 3), '-', split_part(${birth_date}, '-', 2), '-', split_part(${birth_date}, '-', 1));;
+  }
+
   ######################
   # MEASURES
   ######################
