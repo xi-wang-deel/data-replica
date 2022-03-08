@@ -1,4 +1,5 @@
 import os
+import time
 import logging
 from typing import List
 from airflow.models import Variable
@@ -77,6 +78,8 @@ class PlayvoxOperator(BaseOperator):
                 if sections: del result['sections']
 
                 self._holder(f'playvox_{endpoint_name}', result)
+
+            time.sleep(1)
         return
 
 
