@@ -95,7 +95,7 @@ call_playvox = PlayvoxOperator(
 stage_playvox= SnowflakeOperator(
     task_id='stage_playvox_data', 
     snowflake_conn_id='snowflake_load_conn', 
-    sql=Variable.get('playvox_copy_evaluations'),
+    sql=Variable.get('playvox_copy_api'),
     task_group=playvox_group,
     dag=dag
 )

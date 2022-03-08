@@ -81,7 +81,8 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
     retry = Retry(
         total=3,
         status_forcelist=[429, 500, 502, 503, 504],
-        method_whitelist=["HEAD", "GET", "OPTIONS"]
+        method_whitelist=["HEAD", "GET", "OPTIONS"],
+        backoff_factor=1
     )
     adapter = HTTPAdapter(max_retries=retry)
 
@@ -89,12 +90,7 @@ def make_request(url: str, headers: dict=None) -> requests.models.Response:
     session.mount('http://', adapter)
     session.mount('https://', adapter)
 
-    try:
-        response = session.get(url, timeout=5)
-    except Exception as e:
-        log.error('Requests failed.. ', e.__class__.__name__)
-        raise
-
+    response = session.get(url, timeout=5)
     return response
 
 

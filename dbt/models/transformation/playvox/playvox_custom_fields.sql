@@ -14,7 +14,7 @@ select distinct
     nullif(e.value, '') as value,
     nullif(s.type, '') as type,
     nullif(s.options, '') as options,
-    nullif(s.required::boolean, '') as is_required,
+    nullif(s.required, '')::boolean as is_required,
     nullif(s.label, '') as label,
     current_timestamp as db_updated_at,
     {{ dbt_utils.surrogate_key(['custom_field_id', 'evaluation_id']) }} as custom_field_key
