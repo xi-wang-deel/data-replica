@@ -48,7 +48,7 @@ def build_dbt_models(**context):
     if delete_query is None:
         raise AirflowException(output)
 
-    msg = ':red_circle: Found duplicated snapshots.\n'
+    msg = ':large_blue_circle: Found duplicated snapshots.\n'
     msg += 'These are being deleetd and dbt will get built on the next run.'
     send_slack(msg, context)
     

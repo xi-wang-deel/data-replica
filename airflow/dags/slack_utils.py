@@ -64,7 +64,7 @@ def slack_alert(context: Dict[str, Any]):
         ti=context.get('task_instance'),
         exec_date='{0:%Y-%m-%d %H:%M:%S}'.format(context.get('data_interval_start')),
         log_url=f'<{context.get("task_instance").log_url}|*Task logs*>',
-        emoji=':up-arrow:' if scalate_config else ''
+        emoji=':arrow_up_small:' if scalate_config else ''
     )
 
     if scalate_config and missing_config:
