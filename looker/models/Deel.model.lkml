@@ -4,6 +4,7 @@ include: "../views/DBT_OKRS/*.view.lkml"                # include all views in t
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../views/DBT_PAYMENTS/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/DBT_FINTECH/*.view.lkml"
 include: "../views/DBT_TREASURY/*.view.lkml"
 
 explore: fact_invoice_components {
@@ -164,6 +165,24 @@ explore: fact_poa_verifications {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_poa_verifications.profile_id} = ${card_user.contractor_id} ;;
+  }
+  join: contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${contracts.contractor_profile_id} = ${contractor.id} ;;
+  }
+  join: transactions {
+    from: fact_transactions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${transactions.profile_id} = ${contractor.id} ;;
+  }
+  join: card_transactions {
+    from: fact_cards
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${card_transactions.contractor_id} = ${contractor.id};;
   }
 }
 

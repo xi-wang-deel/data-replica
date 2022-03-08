@@ -29,6 +29,7 @@ view: fact_poa_verifications {
   dimension: poa_verification_id {
     type: number
     sql: ${TABLE}."POA_VERIFICATION_ID" ;;
+    primary_key: yes
   }
 
   dimension: profile_id {
@@ -65,9 +66,23 @@ view: fact_poa_verifications {
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+  ############
+  #---SETS---#
+  ############
+
+  set: detail {
+    fields: [
+      poa_verification_id,
+      created_date,
+      profile_id,
+      personal_info,
+      status
+    ]
+  }
+
   measure: count {
     type: count
-    drill_fields: [poa_verification_id, profile_id, status]
+    drill_fields: [detail*]
   }
 
   measure: median_time_to_decision_hours {
@@ -75,7 +90,7 @@ view: fact_poa_verifications {
     label: "In hours"
     group_label: "Median time to decision"
     sql: datediff(hour, ${created_raw}, ${updated_raw}) ;;
-    drill_fields: [poa_verification_id, profile_id, status]
+    drill_fields: [detail*]
   }
 
   measure: average_time_to_decision_hours {
@@ -84,18 +99,18 @@ view: fact_poa_verifications {
     value_format: "0.00"
     group_label: "Average time to decision"
     sql: datediff(hour, ${created_raw}, ${updated_raw}) ;;
-    drill_fields: [poa_verification_id, profile_id, status]
+    drill_fields: [detail*]
   }
 
   measure: count_distinct {
     type: count_distinct
-    drill_fields: [poa_verification_id, profile_id, status]
+    drill_fields: [detail*]
   }
 
   measure: max_updated_date {
     type: date
     sql: MAX(${updated_raw}) ;;
-    drill_fields: [poa_verification_id, profile_id, status]
+    drill_fields: [detail*]
     convert_tz: no
   }
 }

@@ -167,6 +167,13 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.eor_contract_id} = ${payrolls.eor_contract_id} ;;
     relationship: many_to_one
   }
+  join: payroll_hourly_report  {
+    from: fact_eor_payroll_hourly_report
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id}
+      and ${payroll_hourly_report.hourly_report_id} = ${contract_hourly_report.hourly_report_id} ;;
+  }
   join: fact_eor_sow {
     from: fact_eor_sow
     type: left_outer
