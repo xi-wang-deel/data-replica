@@ -25,7 +25,7 @@ def update_dbt_profile(file_path: str, db_prefix: str='') -> str:
     profiles['snowflake']['outputs']['transformation']['role'] = 'cloner'
     profiles['snowflake']['outputs']['transformation']['database'] = db_prefix + 'transformation'
     profiles['snowflake']['outputs']['transformation']['warehouse'] = 'DEV'
-    profiles['snowflake']['outputs']['transformation']['query_tag'] = 'dbt_CI'
+    profiles['snowflake']['outputs']['transformation']['query_tag'] = db_prefix + 'dbt_CI'
     profiles['snowflake']['outputs']['analitics']['database'] = db_prefix + 'analitics'
 
     with open(file_path, 'w') as f:
