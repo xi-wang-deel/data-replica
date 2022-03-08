@@ -1283,7 +1283,7 @@ view: fact_eor_contracts {
     group_label: "Payroll report filters"
     sql: case
           when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR', 'BY', 'UA')
-            then to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw})))
+            then to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})))
           else null
         end;;
   }
@@ -1296,7 +1296,46 @@ view: fact_eor_contracts {
     ]
     label: "Created/approved date"
     group_label: "Payroll report filters"
-    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${fact_hourly_report.reviewed_raw}, ${fact_hourly_report.created_raw})));;
+    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})));;
+  }
+
+  dimension: created_approved_in_payroll {
+    type: yesno
+    group_label: "Payroll report filters"
+    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw}))) <= to_timestamp_ntz(${payrolls.lock_raw})
+    and to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw}))) > to_timestamp_ntz(${payrolls.lock_raw} - interval '1 month');;
+  }
+
+  dimension: bimonthly_before_10th {
+    type: yesno
+    group_label: "Payroll report filters"
+    sql: case
+      when day(current_timestamp()) < 10 and ${payroll_cycle_type} != 'BIMONTHLY' then 'false'
+      else 'true'
+      end;;
+  }
+
+  # If monthly then lock between 14th and 18th of month
+  # If not monthly (bimonthly) and after 14th, then lock between 14th and 18th of month
+  # If not monthly (bimonthly). and 14th or earlier then lock between 1st and 4th of month
+  dimension: payroll_lock_date_filter{
+    type: yesno
+    group_label: "Payroll report filters"
+    sql: case
+      when ${payroll_cycle_type} = 'MONTHLY'
+        and ${payrolls.lock_time} between date_trunc('month', current_timestamp()) + interval '13 day'
+          and date_trunc('month', current_timestamp()) + interval '17 day' then 'true'
+      when ${payroll_cycle_type} != 'MONTHLY'
+        and day(current_timestamp()) > 14
+        and ${payrolls.lock_time} between date_trunc('month', current_timestamp()) + interval '13 day'
+          and date_trunc('month', current_timestamp()) + interval '17 day' then 'true'
+      when ${payroll_cycle_type} != 'MONTHLY'
+        and day(current_timestamp()) <= 14
+        and ${payrolls.lock_time} between date_trunc('month', current_timestamp())
+          and date_trunc('month', current_timestamp()) + interval '3 day' then 'true'
+      else 'false'
+      end
+      ;;
   }
 
 # Measures
