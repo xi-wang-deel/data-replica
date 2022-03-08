@@ -67,7 +67,6 @@ select
         when tic.custom_agent_csat_score = 'agent_csat_3' then 3
         when tic.custom_agent_csat_score = 'agent_csat_4' then 4
         when tic.custom_agent_csat_score = 'agent_csat_5' then 5
-        else tic.custom_agent_csat_score
     end as custom_agent_csat_score,
     case
         when tic.custom_deel_cs_csat_score = 'deel_csat_1' then 1
@@ -75,7 +74,6 @@ select
         when tic.custom_deel_cs_csat_score = 'deel_csat_3' then 3
         when tic.custom_deel_cs_csat_score = 'deel_csat_4' then 4
         when tic.custom_deel_cs_csat_score = 'deel_csat_5' then 5
-        else tic.custom_deel_cs_csat_score
     end as custom_deel_cs_csat_score,
     case
         when tic.custom_agent_empathy_score = 'agent_empathy_score_1' then 1
@@ -83,10 +81,8 @@ select
         when tic.custom_agent_empathy_score = 'agent_empathy_score_3' then 3
         when tic.custom_agent_empathy_score = 'agent_empathy_score_4' then 4
         when tic.custom_agent_empathy_score = 'agent_empathy_score_5' then 5
-        else tic.custom_agent_empathy_score
     end as custom_agent_empathy_score,
 
-    --tic.custom_deel_advance_root_causes, --needs to be added by ops
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
     'test' as custom_ticket_type,
