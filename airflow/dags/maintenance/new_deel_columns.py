@@ -10,6 +10,7 @@ from slack_utils import (
     send_slack
 )
 
+NEW_COL_CONN = 'slack_data_team_schema_changes_conn'
 
 insert_sql = """
     insert into raw.public.deel_columns(
@@ -60,7 +61,7 @@ def get_new_cols(**context):
 
     slack_msg += '\n_Check raw.public.deel_columns for the full list_'
 
-    return send_slack(slack_msg, context)
+    return send_slack([{'message': slack_msg, 'connection': NEW_COL_CONN}], context)
 
 
 default_args = {
