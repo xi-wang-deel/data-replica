@@ -546,6 +546,24 @@ view: tickets{
     sql: ${TABLE}.custom_other_feedback ;;
   }
 
+  dimension: agent_csat_followup {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_agent_csat_followup ;;
+  }
+
+  dimension: agent_owning_csat {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_agent_owning_csat ;;
+  }
+
+  dimension: deel_advance_root_cause {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.deel_advance_root_cause ;;
+  }
+
 
 ##############################################################
 #          DIMENSIONS FOR EMPLOYEE EXPERIENCE DASHBOARD.     #

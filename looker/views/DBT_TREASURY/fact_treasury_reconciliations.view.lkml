@@ -52,6 +52,16 @@ view: fact_treasury_reconciliations {
     sql: ${TABLE}."TYPE" ;;
   }
 
+# dimension: deel_platform_id {
+#   type: number
+#   sql: ${TABLE}."DEEL_PLATFORM_ID" ;;
+# }
+
+# dimension: deel_platform_type {
+#   type: string
+#   sql: ${TABLE}."DEEL_PLATFORM_TYPE" ;;
+# }
+
   ##############
   #---DETAIL---#
   ##############
