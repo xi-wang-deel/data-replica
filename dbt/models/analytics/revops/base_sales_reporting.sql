@@ -67,7 +67,14 @@ select
             then 'deel_eor'
        else fc.contract_type
     end as contract_type,
-    iff(fc.contract_type in ('payg_milestones', 'milestones', 'ongoing_time_based', 'time_based', 'pay_as_you_go_time_based', 'payg_tasks'),'contractor','eor') as contract_category,
+    case
+        when fc.contract_type = 'eor'
+            then 'eor'
+        when dt.name like '%Deel Shield%' or dt.is_deel_shield = true
+            then 'shield'
+        when fc.contract_type in ('payg_milestones', 'milestones', 'ongoing_time_based', 'time_based', 'pay_as_you_go_time_based', 'payg_tasks')
+            then 'contractor'
+    end as contract_category,
     fc.pricing_amount_usd,
     fc.effective_date,
     fc.client_signed_at,
@@ -114,7 +121,7 @@ select
 
     fr.revenue_date,
     fr.sales_revenue_date,
-    iff(fc.contract_type ilike '%eor%',fec.first_deposit_paid_at,coalesce(fi.issued_at, fr.sales_revenue_date)) as crediting_date,
+    iff(fc.contract_type ilike '%eor%' and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null),fec.first_deposit_paid_at,coalesce(fi.issued_at, fr.sales_revenue_date)) as crediting_date,
     fr.invoice_id,
     fr.profile_id,
     coalesce(fr.organization_id,fc.organization_id) as organization_id,
@@ -130,30 +137,34 @@ select
     case
         when fc.contract_type = 'eor'
             and fec.exclusivity_end is not null
+            and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null)
                 then fec.management_fee_usd * 0.5
         when fc.contract_type = 'eor'
             and fec.exclusivity_end is null
+            and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null)
                 then fec.management_fee_usd
-        when fc.contract_type != 'eor'
+        when (fc.contract_type != 'eor' or fr.revenue_stream_id = 10)
             then fr.revenue_in_usd
     end as rev_eor_adjusted,
     round(case
         when fc.contract_type = 'eor'
             and fec.exclusivity_end is not null
+            and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null)
             and dense_rank() over (partition by fc.contract_id, rs.revenue_stream order by crediting_date, fr.invoice_id) = 1
                 then fec.management_fee_usd * 0.5
         when fc.contract_type = 'eor'
             and fec.exclusivity_end is null
+            and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null)
             and dense_rank() over (partition by fc.contract_id, rs.revenue_stream order by crediting_date, fr.invoice_id) = 1
                 then fec.management_fee_usd
-        when fc.contract_type != 'eor'
+        when (fc.contract_type != 'eor' or fr.revenue_stream_id = 10)
             and dense_rank() over (partition by fc.contract_id, rs.revenue_stream order by crediting_date, fr.invoice_id) = 1
             then fr.revenue_in_usd
     end,2) * dcpm.multiplier as crediting_revenue_in_usd,
     fr.revenue_key,
 
-    rs.revenue_stream,
-    rs.revenue_category
+    iff(rs.revenue_stream is null and crediting_revenue_in_usd is not null, 'eorRevenues', rs.revenue_stream) as revenue_stream,
+    iff(rs.revenue_category is null and crediting_revenue_in_usd is not null, 'EOR', rs.revenue_category) as revenue_category
     from {{ ref('fact_contracts') }} as fc
     left join {{ ref('dim_team') }} as dt
         on fc.team_id = dt.team_id
@@ -167,7 +178,7 @@ select
             on fc.contract_id = fr.contract_id
             and fr.contract_id is not null
             and fr.organization_id is not null
-            and fr.revenue_stream_id not in (10)
+            and not (fr.revenue_stream_id = 10 and fr.revenue_in_usd = 0)
     left join {{ ref('fact_invoices') }} as fi
             on fr.invoice_id = fi.invoice_id
     left join {{ ref('dim_revenue_stream') }} as rs
