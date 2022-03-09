@@ -1021,6 +1021,34 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+##############################################################
+#                         CX MEASURES                        #
+##############################################################
+
+  measure: count_csat_responses {
+    type: sum
+    group_label: "CX measures"
+    sql: case
+            when ${agent_csat_score} is not null then 1
+            else 0
+         end ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: avg_agent_csat_score {
+    type: average
+    group_label: "CX measures"
+    sql: ${agent_csat_score} ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: avg_deel_csat_score {
+    type: average
+    group_label: "CX measures"
+    sql: ${deel_cs_csat_score} ;;
+    drill_fields: [ticket_detail*]
+  }
+
 
 ##############################################################
 #          MEASURES FOR EMPLOYEE EXPERIENCE DASHBOARD        #
