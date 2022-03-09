@@ -42,6 +42,7 @@ class PlayvoxOperator(BaseOperator):
         copy_sql = prep_copy_file(s3, csv_files, 'playvox')
         
         Variable.set('playvox_copy_api', copy_sql)
+        Variable.set('playvox_reload_tables', '')
         return
 
 
@@ -121,6 +122,12 @@ class PlayvoxOperator(BaseOperator):
 
 
     def _get_last_updated_date(self, table_name: str) -> str:
+        rerun_tables = Variable.get('playvox_reload_tables', None)
+
+        if rerun_tables and table_name in rerun_tables:
+            logging.info(f'Reloading data for {table_name}')
+            return '2010-01-01T00:01:00Z'
+
         target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
         qry = f"""
             select 
