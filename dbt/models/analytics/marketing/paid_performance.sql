@@ -119,6 +119,7 @@ final as (
         coalesce(a.conversions,b.conversions,0) as conversions,
         coalesce(a.amount_usd,b.amount_usd,0) as spend,
         coalesce(final_heap_model.attribution_uniques,0) as uniques,
+        coalesce(final_heap_model.attribution_leads,0) as leads,
         coalesce(final_heap_model.attribution_demo_booked,0) as demos_booked,
         coalesce(final_heap_model.attribution_demo_completed,0) as demos_complited,
         coalesce(final_heap_model.attribution_sqo,0) as sqos,
@@ -180,12 +181,13 @@ select
     f.spend,
     sum(f.spend) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_spend,
     f.uniques,
+    f.leads,
     f.demos_booked,
     sum(f.demos_booked) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_demos_booked,
     f.demos_complited,
     f.sqos,
-    f.closed,
-    sum(f.closed) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_closed
+    sum(f.sqos) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_sqos,
+    f.closed
 from
     final f
     left join last_day_with_spend ldws

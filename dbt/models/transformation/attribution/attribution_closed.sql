@@ -1,46 +1,26 @@
-{{config({
+{{ config({
     "schema": "attribution",
     "tags": ["attribution_model"]
-  })
-}}
+}) }}
 
-WITH stg_salesforce_heap AS(
-    SELECT *
-    --FROM TRANSFORMATION.DBT_ATTRIBUTION.STG_SALESFORCE_HEAP
-    FROM {{ref('fact_inbound_leads')}}
-),
-
-all_together AS (
-    SELECT *
-    FROM stg_salesforce_heap
-    WHERE stage_name = 'Closed Won'
-),
-
-unioned AS(
-    SELECT
-        lead_email,
-        lead_created_date,
-        COUNTRY_FIRST_TOUCH,
-        CHANNEL_FIRST_TOUCH,
-        CAMPAIGN_FIRST_TOUCH,
-        AD_FIRST_TOUCH
-    FROM all_together
-    UNION ALL
-    SELECT
-        lead_email,
-        lead_created_date,
-        COUNTRY_LAST_TOUCH,
-        CHANNEL_LAST_TOUCH,
-        CAMPAIGN_LAST_TOUCH,
-        AD_LAST_TOUCH
-    FROM all_together)
-
-    SELECT
-        lead_email,
-        lead_created_date as period,
-        COUNTRY_FIRST_TOUCH AS country,
-        CHANNEL_FIRST_TOUCH as channel,
-        CAMPAIGN_FIRST_TOUCH as campaign,
-        AD_FIRST_TOUCH as ad,
-        0.5 as weight
-    FROM unioned
+select 
+    lead_email, 
+    lead_created_date as period, 
+    country_first_touch as country,
+    channel_first_touch as channel,
+    campaign_first_touch as campaign,
+    ad_first_touch as ad,
+    0.5 as weight 
+from {{ ref('fact_inbound_leads') }}
+where stage_name = 'Closed Won'
+union all 
+select 
+    lead_email, 
+    lead_created_date as period,
+    country_last_touch as country,
+    channel_last_touch as channel,
+    campaign_last_touch as campaign,
+    ad_last_touch as ad,
+    0.5 as weight
+from {{ ref('fact_inbound_leads') }}
+where stage_name = 'Closed Won'

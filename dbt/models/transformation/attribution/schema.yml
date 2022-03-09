@@ -80,7 +80,7 @@ models:
           description: Categories of all occurences
           tests:
             - accepted_values:
-                values: ['attribution_uniques','attribution_demo_booked','attribution_demo_completed','attribution_sqo','attribution_closed_won']
+                values: ['attribution_uniques','attribution_leads','attribution_demo_booked','attribution_demo_completed','attribution_sqo','attribution_closed_won']
 
     - name: attribution_whole_funnel_pivot
       description: "attribution for each step of the GTM funnel pivoted"

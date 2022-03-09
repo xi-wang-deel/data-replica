@@ -1,8 +1,7 @@
-{{config({
+{{ config({
     "schema": "heap",
     "tags": ["attribution_model"]
-  })
-}}
+}) }}
 
 -- USE DATABASE TRANSFORMATION;
 -- USE SCHEMA DBT_HEAP;
@@ -15,77 +14,79 @@
 -- })
 -- ';
 
-with users_who_submitted_demo_from as(
+with users_who_submitted_demo_from as (
     select *
     from {{ ref('users_who_submitted_demo_form') }}
 ),
 
-base_sessions as(
+base_sessions as (
     select *
     from {{ ref('base_sessions') }}
 ),
 
-joined as(
+joined as (
   select
-    user_id,
-    work_email,
-    time_of_submission,
-    HEAP_SESSION_TIME,
-    country,
-    CHANNEL,
-    UTM_CAMPAIGN,
-    UTM_CONTENT,
-    utm_term
-    --row_number() over (partition by WORK_EMAIL order by HEAP_SESSION_TIME ASC)
---     array_agg(channel)WITHIN GROUP (order by heap_session_time::timestamp asc) channel_array,
---     array_agg(utm_campaign)WITHIN GROUP (order by heap_session_time::timestamp asc) campaign_array,
---     array_agg(utm_content)WITHIN GROUP (order by heap_session_time::timestamp asc) ad_array
-    from users_who_submitted_demo_from
-    join base_sessions
-        on base_sessions.heap_user_id = users_who_submitted_demo_from.user_id
-        and users_who_submitted_demo_from.time_of_submission >= base_sessions.heap_session_time
-    ),
+    usdf.user_id,
+    usdf.work_email,
+    usdf.time_of_submission,
+    bs.heap_session_time,
+    bs.country,
+    bs.channel,
+    bs.utm_campaign,
+    bs.utm_content,
+    bs.utm_term
+    -- row_number() over (partition by work_email order by heap_session_time asc)
+    -- array_agg(channel)within group (order by heap_session_time::timestamp asc) channel_array,
+    -- array_agg(utm_campaign)within group (order by heap_session_time::timestamp asc) campaign_array,
+    -- array_agg(utm_content)within group (order by heap_session_time::timestamp asc) ad_array
+    from users_who_submitted_demo_from usdf
+    join base_sessions bs
+        on bs.heap_user_id = usdf.user_id
+        and usdf.time_of_submission >= bs.heap_session_time
+),
 
-channel_array as(
+channel_array as (
     select
         work_email,
-        array_agg(channel)within group (order by heap_session_time::timestamp asc) channel_array
-    FROM joined
-    group by 1),
+        array_agg(channel) within group (order by heap_session_time::timestamp asc) as channel_array
+    from joined
+    group by 1
+),
 
-other_check AS(
+other_check as (
     select
         work_email,
-        --CHANNEL_ARRAY,
+        --channel_array,
         case
-            when array_size(ARRAY_REMOVE_JS(channel_array,'other'::variant)) > 0
+            when array_size(array_remove_js(channel_array, 'other'::variant)) > 0
                 then 'not_only_other'
                 else 'only_other'
         end as other_check
-    from channel_array),
+    from channel_array
+),
 
-other_cleaned as(
+other_cleaned as (
     select
-        work_email,
-        time_of_submission,
-        heap_session_time,
-        country,
-        channel,
-        utm_campaign,
-        utm_content,
-        utm_term,
-        row_number() over (partition by WORK_EMAIL order by HEAP_SESSION_TIME asc) order_of_sessions
-    from (
-    select *,
-           case when other_check = 'not_only_other' and channel = 'other'
-               then 'to_be_removed'
+        jo.work_email,
+        jo.time_of_submission,
+        jo.heap_session_time,
+        jo.country,
+        jo.channel,
+        jo.utm_campaign,
+        jo.utm_content,
+        jo.utm_term,
+        case 
+            when oc.other_check = 'not_only_other' and jo.channel = 'other' then 'to_be_removed'
             else 'to_stay'
-            end as other_removal
-    from joined
-    join other_check using (work_email))
-    where other_removal = 'to_stay'),
+        end as other_removal,
+        row_number() over (partition by jo.work_email order by jo.heap_session_time asc) as order_of_sessions
+    from joined jo
+    join other_check oc
+        on jo.work_email = oc.work_email
+    where other_removal = 'to_stay'
+),
 
-attribution_added as(
+attribution_added as (
     select
         *,
         first_value(country respect nulls) over (partition by work_email order by heap_session_time asc) as country_first_touch,
@@ -98,9 +99,10 @@ attribution_added as(
         last_value(utm_content respect nulls) over (partition by work_email order by heap_session_time asc) as ad_last_touch,
         first_value(utm_term respect nulls) over (partition by work_email order by heap_session_time asc) as keyword_first_touch,
         last_value(utm_term respect nulls) over (partition by work_email order by heap_session_time asc) as keyword_last_touch
-    from other_cleaned),
+    from other_cleaned
+),
 
-backfill as(
+backfill as (
     select
         lower(lb.work_email) as work_email,
         lb.date::timestamp as time_of_submission,

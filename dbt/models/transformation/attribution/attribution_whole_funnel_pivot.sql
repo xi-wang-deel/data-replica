@@ -1,9 +1,8 @@
-{{config({
+{{ config({
     "schema": "attribution",
     "tags": ["attribution_model"],
     "materialized": "table",
-  })
-}}
+}) }}
 
 select
     period,
@@ -39,13 +38,12 @@ select
         when campaign = 'WW_CAPT_payroll-pricing_click' then 'WW_CAPT_payroll'
         else campaign
     end as campaign,
-    SUM(case when category = 'attribution_uniques' then occurences else 0 end) as attribution_uniques,
-    SUM(case when category = 'attribution_demo_booked' then occurences else 0 end) as attribution_demo_booked,
-    SUM(case when category = 'attribution_demo_completed' then occurences else 0 end) as attribution_demo_completed,
-    SUM(case when category = 'attribution_sqo' then occurences else 0 end) as attribution_sqo,
-    SUM(case when category = 'attribution_closed_won' then occurences else 0 end) as attribution_closed_won
+    sum(case when category = 'attribution_uniques' then occurences else 0 end) as attribution_uniques,
+    sum(case when category = 'attribution_leads' then occurences else 0 end) as attribution_leads,
+    sum(case when category = 'attribution_demo_booked' then occurences else 0 end) as attribution_demo_booked,
+    sum(case when category = 'attribution_demo_completed' then occurences else 0 end) as attribution_demo_completed,
+    sum(case when category = 'attribution_sqo' then occurences else 0 end) as attribution_sqo,
+    sum(case when category = 'attribution_closed_won' then occurences else 0 end) as attribution_closed_won
 from {{ ref('attribution_whole_funnel') }}
 group by 1,2,3
 order by 1 desc, 2,3
-
-

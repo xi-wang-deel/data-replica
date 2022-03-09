@@ -7,150 +7,261 @@
 
 with fact_inbound_leads as (
     select
-        fil.lead_email,
-        fil.lead_name,
-        fil.industry,
-        fil.job_title,
-        fil.lead_country_code,
-        fil.no_of_contractors,
-        fil.status,
-        fil.unqualified_reason,
-        fil.lead_source,
-        fil.lead_source_details,
-        fil.lead_owner,
-        fil.partner_ref_code,
-        fil.lead_created_date,
-        fil.first_demo_date,
-        fil.no_show_date,
-        fil.is_converted,
-        fil.converted_date,
-        fil.stage_name,
-        fil.opportunity_id,
-        fil.is_heap_joined,
-        fil.country_first_touch,
-        fil.country_last_touch,
-        fil.channel_first_touch,
-        fil.channel_last_touch,
-        fil.campaign_first_touch,
-        fil.campaign_last_touch,
-        fil.ad_first_touch,
-        fil.ad_last_touch,
-        fil.keyword_first_touch,
-        fil.keyword_last_touch,
+        lead_id,
+        lead_email,
+        lead_name,
+        industry,
+        job_title,
+        lead_country_code,
+        no_of_contractors,
+        status,
+        unqualified_reason,
+        lead_source,
+        lead_source_details,
+        lead_owner,
+        partner_ref_code,
+        lead_created_date,
+        first_demo_date,
+        no_show_date,
+        is_converted,
+        converted_date,
+        stage_name,
+        opportunity_id,
+        is_heap_joined,
+        country_first_touch,
+        country_last_touch,
+        channel_first_touch,
+        channel_last_touch,
+        campaign_first_touch,
+        campaign_last_touch,
+        ad_first_touch,
+        ad_last_touch,
+        keyword_first_touch,
+        keyword_last_touch,
         case when
-                coalesce(fil.country_first_touch,'empty') = coalesce(fil.country_last_touch,'empty')
-                and coalesce(fil.channel_first_touch,'empty') = coalesce(fil.channel_last_touch,'empty')
-                and coalesce(fil.campaign_first_touch,'empty') = coalesce(fil.campaign_last_touch,'empty')
-                and coalesce(fil.ad_first_touch,'empty') = coalesce(fil.ad_last_touch,'empty')
-                and coalesce(fil.keyword_first_touch,'empty') = coalesce(fil.keyword_last_touch,'empty')
+                coalesce(country_first_touch,'empty') = coalesce(country_last_touch,'empty')
+                and coalesce(channel_first_touch,'empty') = coalesce(channel_last_touch,'empty')
+                and coalesce(campaign_first_touch,'empty') = coalesce(campaign_last_touch,'empty')
+                and coalesce(ad_first_touch,'empty') = coalesce(ad_last_touch,'empty')
+                and coalesce(keyword_first_touch,'empty') = coalesce(keyword_last_touch,'empty')
             then 0
             else 1
         end as to_split,
-        fil.demo_form_submitted,
-        fil.demo_booked,
-        fil.demo_completed,
-        fil.demo_converted,
-        fil.demo_closed
+        demo_form_submitted,
+        demo_booked,
+        demo_completed,
+        demo_converted,
+        demo_closed
     --from DEV_ANALYTICS.DBT_MARKETING.FACT_INBOUND_LEADS fil
-    from {{ ref('fact_inbound_leads') }} as fil
-)
+    from {{ ref('fact_inbound_leads') }}
+),
 --select to_split, count(*),round(count(*) * 100.0 / sum(count(*)) over(),2) || '%' as pct from fact_inbound_leads group by 1;
 
-select
-    fact_inbound_leads.lead_email,
-    fact_inbound_leads.lead_name,
-    fact_inbound_leads.industry,
-    fact_inbound_leads.job_title,
-    fact_inbound_leads.lead_country_code,
-    fact_inbound_leads.no_of_contractors,
-    fact_inbound_leads.status,
-    fact_inbound_leads.unqualified_reason,
-    fact_inbound_leads.lead_source,
-    fact_inbound_leads.lead_source_details,
-    fact_inbound_leads.lead_owner,
-    fact_inbound_leads.partner_ref_code,
-    fact_inbound_leads.lead_created_date,
-    fact_inbound_leads.first_demo_date,
-    fact_inbound_leads.no_show_date,
-    fact_inbound_leads.is_converted,
-    fact_inbound_leads.converted_date,
-    fact_inbound_leads.stage_name,
-    fact_inbound_leads.opportunity_id,
-    fact_inbound_leads.is_heap_joined,
-    fact_inbound_leads.channel_first_touch as channel,
-    fact_inbound_leads.campaign_first_touch as campaign,
-    fact_inbound_leads.ad_first_touch as ad,
-    fact_inbound_leads.keyword_first_touch as keyword,
-    fact_inbound_leads.demo_form_submitted as demo_form_submitted,
-    fact_inbound_leads.demo_booked as demo_booked,
-    fact_inbound_leads.demo_completed as demo_completed,
-    fact_inbound_leads.demo_converted as demo_converted,
-    fact_inbound_leads.demo_closed as demo_closed
-from fact_inbound_leads
-where fact_inbound_leads.to_split = 0
-union all
-select
-    lead_email,
-    lead_name,
-    industry,
-    job_title,
-    lead_country_code,
-    no_of_contractors,
-    status,
-    unqualified_reason,
-    lead_source,
-    lead_source_details,
-    lead_owner,
-    partner_ref_code,
-    lead_created_date,
-    first_demo_date,
-    no_show_date,
-    is_converted,
-    converted_date,
-    stage_name,
-    opportunity_id,
-    is_heap_joined,
-    channel_first_touch as channel,
-    campaign_first_touch as campaign,
-    ad_first_touch as ad,
-    keyword_first_touch as keyword,
-    demo_form_submitted * 0.5 as demo_form_submitted,
-    demo_booked * 0.5 as demo_booked,
-    demo_completed * 0.5 as demo_completed,
-    demo_converted * 0.5 as demo_converted,
-    demo_closed * 0.5 as demo_closed
-from fact_inbound_leads
-where to_split = 1
-union all
-select
-    lead_email,
-    lead_name,
-    industry,
-    job_title,
-    lead_country_code,
-    no_of_contractors,
-    status,
-    unqualified_reason,
-    lead_source,
-    lead_source_details,
-    lead_owner,
-    partner_ref_code,
-    lead_created_date,
-    first_demo_date,
-    no_show_date,
-    is_converted,
-    converted_date,
-    stage_name,
-    opportunity_id,
-    is_heap_joined,
-    channel_last_touch,
-    campaign_last_touch,
-    ad_last_touch,
-    keyword_last_touch,
-    demo_form_submitted * 0.5 as demo_form_submitted,
-    demo_booked * 0.5 as demo_booked,
-    demo_completed * 0.5 as demo_completed,
-    demo_converted * 0.5 as demo_converted,
-    demo_closed * 0.5 as demo_closed
-from fact_inbound_leads
-where to_split = 1
+combined as (
+    select
+        lead_id,
+        lead_email,
+        lead_name,
+        industry,
+        job_title,
+        lead_country_code,
+        no_of_contractors,
+        status,
+        unqualified_reason,
+        lead_source,
+        lead_source_details,
+        lead_owner,
+        partner_ref_code,
+        lead_created_date,
+        first_demo_date,
+        no_show_date,
+        is_converted,
+        converted_date,
+        stage_name,
+        opportunity_id,
+        is_heap_joined,
+        channel_first_touch as channel,
+        campaign_first_touch as campaign,
+        ad_first_touch as ad,
+        keyword_first_touch as keyword,
+        demo_form_submitted as demo_form_submitted,
+        demo_booked,
+        demo_completed,
+        demo_converted,
+        demo_closed
+    from fact_inbound_leads
+    where to_split = 0
+    union all
+    select
+        lead_id,
+        lead_email,
+        lead_name,
+        industry,
+        job_title,
+        lead_country_code,
+        no_of_contractors,
+        status,
+        unqualified_reason,
+        lead_source,
+        lead_source_details,
+        lead_owner,
+        partner_ref_code,
+        lead_created_date,
+        first_demo_date,
+        no_show_date,
+        is_converted,
+        converted_date,
+        stage_name,
+        opportunity_id,
+        is_heap_joined,
+        channel_first_touch as channel,
+        campaign_first_touch as campaign,
+        ad_first_touch as ad,
+        keyword_first_touch as keyword,
+        demo_form_submitted * 0.5 as demo_form_submitted,
+        demo_booked * 0.5 as demo_booked,
+        demo_completed * 0.5 as demo_completed,
+        demo_converted * 0.5 as demo_converted,
+        demo_closed * 0.5 as demo_closed
+    from fact_inbound_leads
+    where to_split = 1
+    union all
+    select
+        lead_id,
+        lead_email,
+        lead_name,
+        industry,
+        job_title,
+        lead_country_code,
+        no_of_contractors,
+        status,
+        unqualified_reason,
+        lead_source,
+        lead_source_details,
+        lead_owner,
+        partner_ref_code,
+        lead_created_date,
+        first_demo_date,
+        no_show_date,
+        is_converted,
+        converted_date,
+        stage_name,
+        opportunity_id,
+        is_heap_joined,
+        channel_last_touch as channel,
+        campaign_last_touch as campaign,
+        ad_last_touch as ad,
+        keyword_last_touch as keyword,
+        demo_form_submitted * 0.5 as demo_form_submitted,
+        demo_booked * 0.5 as demo_booked,
+        demo_completed * 0.5 as demo_completed,
+        demo_converted * 0.5 as demo_converted,
+        demo_closed * 0.5 as demo_closed
+    from fact_inbound_leads
+    where to_split = 1
+),
+
+google_ids as (
+    select
+        campaign_id::varchar as campaign_id, 
+        max(campaign_name) as campaign_name
+    from {{ ref('stg_google_campaign_day_aggr') }}
+    group by 1
+)
+
+select 
+    com.lead_id,
+    com.lead_email,
+    com.lead_name,
+    com.industry,
+    com.job_title,
+    com.lead_country_code,
+    com.no_of_contractors,
+    com.status,
+    com.unqualified_reason,
+    com.lead_source,
+    com.lead_source_details,
+    com.lead_owner,
+    com.partner_ref_code,
+    com.lead_created_date,
+    com.first_demo_date,
+    com.no_show_date,
+    com.is_converted,
+    com.converted_date,
+    com.stage_name,
+    com.opportunity_id,
+    coalesce(smo.account_id, sml.account_id) as account_id,
+    com.is_heap_joined,
+    com.channel,
+    coalesce(gi.campaign_name, com.campaign) as campaign,
+    case
+        when coalesce(gi.campaign_name, com.campaign) = 'no_name_provided' then 'not_matched'
+        when (coalesce(gi.campaign_name, com.campaign) ilike '%nam%'
+                or coalesce(gi.campaign_name, com.campaign) like '%na%' 
+                or coalesce(gi.campaign_name, com.campaign) like 'us%' 
+                or coalesce(gi.campaign_name, com.campaign) = 'rs_prosp_fb_lal1') 
+            and coalesce(gi.campaign_name, com.campaign) not ilike '%name%' 
+            then 'nam'
+        when (coalesce(gi.campaign_name, com.campaign) ilike '%apac%' 
+                or coalesce(gi.campaign_name, com.campaign) ilike 'sg%') 
+            then 'apac'
+        when (coalesce(gi.campaign_name, com.campaign) ilike '%emea%' 
+                or coalesce(gi.campaign_name, com.campaign) like '%eu%' 
+                or coalesce(gi.campaign_name, com.campaign) like 'uk%' 
+                or coalesce(gi.campaign_name, com.campaign) ilike '%baltic%') 
+            then 'emea'
+        when (coalesce(gi.campaign_name, com.campaign) ilike '%africa%' 
+                or coalesce(gi.campaign_name, com.campaign) like '%sa%') 
+            then 'africa'
+        when (coalesce(gi.campaign_name, com.campaign) ilike '%latam%' 
+                or coalesce(gi.campaign_name, com.campaign) ilike '%brazil%' 
+                or coalesce(gi.campaign_name, com.campaign) ilike '%mexico%') 
+            then 'latam'
+        when coalesce(gi.campaign_name, com.campaign) ilike '%ww%' then 'worldwide'
+        when coalesce(gi.campaign_name, com.campaign) ilike '%row%' then 'rest of world'
+        when coalesce(gi.campaign_name, com.campaign) in (
+                'rs+_fb_rtg_top5onsite',
+                'fb_oohtest_lal_june2021+-+version+b',
+                'fb_oohtest_lal_june2021 - version a',
+                'rs _fb_rtg_top5onsite',
+                'full video_awareness',
+                'fb_oohtest_lal_june2021+-+version+c',
+                'rfh-conference_li_2021',
+                'rfh-conference_fb_2021',
+                'kb - website visitors l60 - demo page  - static',
+                'full+video_awareness',
+                'ooh+test',
+                'tier2_prospecting_conversions',
+                'kb - discovery -remarketing',
+                'kb_retargeting_conversations_ads',
+                'rs_fb_rtg_request',
+                'rs_fb_rtg_engagedpost',
+                'website conversions - jan 19, 2021',
+                'li_oohcreative-test_june2021',
+                'fb_oohtest_lal_june2021 - version b',
+                'fb_oohtest_lal_june2021 - version d',
+                'fb_oohtest_lal_june2021+-+version+d',
+                'website conversions - jan 19th - non list',
+                'kb+-+website+visitors+l60+-+demo+page++-+static',
+                'brand awareness - may 21, 2021',
+                'fb_oohtest_lal_june2021',
+                'fb_oohtest_lal_june2021 - version c',
+                'ooh+test+ad+set')
+            then 'worldwide'
+        else 'not_matched'
+    end as campaign_region,
+    com.ad,
+    com.keyword,
+    com.demo_form_submitted,
+    com.demo_booked,
+    com.demo_completed,
+    com.demo_converted,
+    com.demo_closed
+from
+    combined com
+    left join {{ ref('salesforce_model') }} sml
+        on com.lead_id = sml.lead_id
+    left join {{ ref('salesforce_model') }} smo
+        on com.opportunity_id = smo.opportunity_id
+    left join google_ids gi
+        on com.campaign = gi.campaign_id
