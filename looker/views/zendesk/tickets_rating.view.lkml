@@ -55,7 +55,12 @@ view: tickets_rating {
   }
 
   measure: count {
-    type: count
+    type: sum
+    sql: case
+          when ${score} is not null then 1
+          else 0
+        end;;
+
     drill_fields: [response_detail*]
   }
 
