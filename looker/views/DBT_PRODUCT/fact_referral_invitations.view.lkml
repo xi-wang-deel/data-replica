@@ -1,0 +1,261 @@
+view: fact_referral_invitations {
+  sql_table_name: "DBT_PRODUCT"."FACT_REFERRAL_INVITATIONS"
+    ;;
+
+  dimension_group: claim {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CLAIM_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: demo {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DEMO_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: eligible_popup_dismissed {
+    type: yesno
+    sql: ${TABLE}."ELIGIBLE_POPUP_DISMISSED" ;;
+  }
+
+  dimension: existing_invitee_id {
+    type: number
+    sql: ${TABLE}."EXISTING_INVITEE_ID" ;;
+  }
+
+  dimension_group: expire {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."EXPIRE_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: gift_country {
+    type: string
+    sql: ${TABLE}."GIFT_COUNTRY" ;;
+  }
+
+  dimension_group: gift_issue {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GIFT_ISSUE_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: gift_order_number {
+    type: string
+    sql: ${TABLE}."GIFT_ORDER_NUMBER" ;;
+  }
+
+  dimension_group: invalid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."INVALID_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: invitee_email {
+    type: string
+    sql: ${TABLE}."INVITEE_EMAIL" ;;
+  }
+
+  dimension: invitee_first_name {
+    type: string
+    sql: ${TABLE}."INVITEE_FIRST_NAME" ;;
+  }
+
+  dimension: invitee_last_name {
+    type: string
+    sql: ${TABLE}."INVITEE_LAST_NAME" ;;
+  }
+
+  dimension: invitee_profile_id {
+    type: number
+    sql: ${TABLE}."INVITEE_PROFILE_ID" ;;
+  }
+
+  dimension: inviter_profile_id {
+    type: number
+    sql: ${TABLE}."INVITER_PROFILE_ID" ;;
+  }
+
+  dimension: inviter_type {
+    type: string
+    sql: ${TABLE}."INVITER_TYPE" ;;
+  }
+
+  dimension_group: notified {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."NOTIFIED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: qualify {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."QUALIFY_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: referrals_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}."REFERRALS_ID" ;;
+  }
+
+  dimension: reward_amount {
+    type: number
+    sql: ${TABLE}."REWARD_AMOUNT" ;;
+  }
+
+  dimension_group: signup {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."SIGNUP_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: source {
+    type: string
+    sql: ${TABLE}."SOURCE" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: status_description {
+    type: string
+    sql: ${TABLE}."STATUS_DESCRIPTION" ;;
+  }
+
+  dimension: suspicious_existing_invitee {
+    type: yesno
+    sql: ${TABLE}."SUSPICIOUS_EXISTING_INVITEE" ;;
+  }
+
+  dimension: suspicious_many_eligible {
+    type: yesno
+    sql: ${TABLE}."SUSPICIOUS_MANY_ELIGIBLE" ;;
+  }
+
+  dimension: suspicious_too_fast {
+    type: yesno
+    sql: ${TABLE}."SUSPICIOUS_TOO_FAST" ;;
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  measure: invitees {
+    type: count
+    drill_fields: [invitee_last_name, invitee_first_name]
+  }
+
+  measure: unique_inviters {
+    type: count_distinct
+    precision: 2
+    sql: ${TABLE}."INVITER_PROFILE_ID" ;;
+  }
+
+}

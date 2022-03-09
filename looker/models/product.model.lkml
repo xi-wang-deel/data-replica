@@ -140,3 +140,5 @@ explore: salary_insights {
     sql_on: ${country.alpha_2} = ${salary_insights.country};;
   }
 }
+
+explore: fact_referral_invitations {}
