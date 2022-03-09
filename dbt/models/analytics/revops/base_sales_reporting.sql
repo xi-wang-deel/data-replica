@@ -167,7 +167,7 @@ select
             on fc.contract_id = fr.contract_id
             and fr.contract_id is not null
             and fr.organization_id is not null
-            and fr.revenue_stream_id not in (29,10)
+            and fr.revenue_stream_id not in (10)
     left join {{ ref('fact_invoices') }} as fi
             on fr.invoice_id = fi.invoice_id
     left join {{ ref('dim_revenue_stream') }} as rs

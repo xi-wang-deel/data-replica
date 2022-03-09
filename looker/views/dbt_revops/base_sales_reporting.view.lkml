@@ -433,7 +433,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           then ${contract_id} end;;
   }
 
@@ -443,7 +443,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'partner_eor'
           then ${contract_id} end;;
   }
@@ -454,7 +454,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'affiliate_eor'
           then ${contract_id} end;;
   }
@@ -465,7 +465,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'deel_eor'
           then ${contract_id} end;;
   }
@@ -476,7 +476,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'free_eor'
           then ${contract_id} end;;
   }
@@ -487,7 +487,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'contractor'
           then ${contract_id} end;;
   }
@@ -498,7 +498,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'shield'
           then ${contract_id} end;;
   }
@@ -510,7 +510,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
         and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${contract_id} end;;
   }
@@ -521,7 +521,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'partner_eor'
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${contract_id} end;;
@@ -533,7 +533,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'affiliate_eor'
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${contract_id} end;;
@@ -545,7 +545,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'deel_eor'
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${contract_id} end;;
@@ -557,7 +557,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'free_eor'
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${contract_id} end;;
@@ -569,7 +569,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'contractor'
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${contract_id} end;;
@@ -581,7 +581,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'shield'
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${contract_id} end;;
@@ -594,7 +594,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
         and ${TABLE}."IS_NEW_CONTRACT" = True
           then ${contract_id} end;;
   }
@@ -605,7 +605,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'partner_eor'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           then ${contract_id} end;;
@@ -617,7 +617,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'affiliate_eor'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           then ${contract_id} end;;
@@ -629,7 +629,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'deel_eor'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           then ${contract_id} end;;
@@ -641,7 +641,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'free_eor'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           then ${contract_id} end;;
@@ -653,7 +653,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'contractor'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           then ${contract_id} end;;
@@ -665,7 +665,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'shield'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           then ${contract_id} end;;
@@ -678,7 +678,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
         and ${TABLE}."IS_NEW_CONTRACT" = True
         and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${contract_id} end;;
@@ -690,7 +690,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'partner_eor'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
@@ -703,7 +703,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'affiliate_eor'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
@@ -716,7 +716,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'deel_eor'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
@@ -729,7 +729,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'free_eor'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
@@ -742,7 +742,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'contractor'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
@@ -755,7 +755,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           and ${contract_category} = 'shield'
           and ${TABLE}."IS_NEW_CONTRACT" = True
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
@@ -769,7 +769,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
           then ${organization_id} end;;
   }
 
@@ -780,7 +780,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
         and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${organization_id} end;;
   }
@@ -792,7 +792,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
         and ${TABLE}."IS_NEW_COMPANY_1MTH" = True
           then ${organization_id} end;;
   }
@@ -804,7 +804,7 @@ view: base_sales_reporting {
     precision: 2
     sql:
       case
-        when ${TABLE}."rev_eor_adjusted" > 0
+        when ${TABLE}."REV_EOR_ADJUSTED" > 0
         and ${TABLE}."IS_NEW_COMPANY_1MTH" = True
         and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${organization_id} end;;
