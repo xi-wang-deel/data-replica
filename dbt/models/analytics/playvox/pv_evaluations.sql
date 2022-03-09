@@ -18,7 +18,8 @@ select
     pe.agent_id,
     u1.full_name as agent,
     pe.team_leader_id,
-    u2.full_name as team_leader,
+    u2.name as team_leader,
+    u2.description as team_name,
     pe.monitor_id,
     u3.full_name as evaluator,
     pe.workload_id,
@@ -26,20 +27,29 @@ select
     pe.evaluation_id,
     pe.evaluation_time,
     pe.score as points,
-----missing max score
     pe.score_avg as qa_score,
-----missing goal
-----missing achieved  no es pe.passed as achieved,
-    pe.date_created,
-    pe.agent_agree as signed, --yes/no
+    sc.target as scorecard_goal,
+    case
+        when (sc.target - pe.score_avg ) > 0 then 'NO'
+        else 'YES'
+    end as is_goal_achieved,
+    pe.date_created as evaluation_date,
+    pe.agent_agree as signed_date,
+    case
+        when pe.agent_agree is not null then 'YES'
+        else 'NO'
+    end as is_evaluation_signed,
     pe.feedback,
-    pe.total_errors
+    pe.total_errors,
+    sc.name as scorecard_name
 
 from
     {{ ref('playvox_evaluations') }} as pe
     left join users as u1
         on u1.user_id = pe.agent_id
-    left join users as u2
-        on u2.user_id = pe.team_leader_id
+    left join {{ ref('playvox_teams') }} as u2
+        on u2.team_id = pe.team_id
     left join users as u3
         on u3.user_id = pe.monitor_id
+    left join {{ ref('playvox_scorecards') }} as sc
+        on sc.scorecard_id = pe.scorecard_id
