@@ -7,17 +7,17 @@
 
 with revenue_monthly as (
     select
-        date_trunc('month', sales_revenue_date) as sales_revenue_month,
+        date_trunc('month', crediting_date) as crediting_month,
         contract_owner_id,
         round(sum(crediting_revenue_in_usd),2) as crediting_revenue,
         round(sum(case
-                    when date_part('day', current_date) >= date_part('day', sales_revenue_date)
+                    when date_part('day', current_date) >= date_part('day', crediting_date)
                         then crediting_revenue_in_usd
                     end),2) as crediting_revenue_mtd
     from
         {{ ref('base_sales_reporting') }}
     where
-        sales_revenue_date is not null
+        crediting_date is not null
         and contract_owner_id is not null
     group by 1, 2
     order by 1 desc
@@ -48,4 +48,4 @@ from
     {{ ref('dim_sales_quotas') }} as sq
     left join revenue_monthly rm
         on sq.user_id = rm.contract_owner_id
-        and sq.month::date = rm.sales_revenue_month
+        and sq.month::date = rm.crediting_month
