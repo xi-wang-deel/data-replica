@@ -18,7 +18,6 @@ select
     tft.description,
     tft.provider_ref,
     tft.provider,
-    
     tft.account_no,
     tft.direction,
     tft.usd_amount,

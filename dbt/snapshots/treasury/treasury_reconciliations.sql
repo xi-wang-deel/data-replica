@@ -8,7 +8,7 @@
     check_cols = 'all',
 ) }}
 
-select 
+select
     id as reconciliation_id,
     externalfinancialaccountid as external_financial_account_id,
     receiverid as receiver_id,
@@ -16,6 +16,8 @@ select
     type,
     attachments,
     isreconciled as is_reconciled,
+    deelplatformid as deel_platform_id, --
+    deelplatformtype as deel_platform_type,
 
     createdat as created_at,
     deletedat as deleted_at,

@@ -13,6 +13,8 @@ select
     type,
     attachments,
     is_reconciled,
+    deel_platform_id,
+    deel_platform_type,
 
     created_at
 from {{ active_snapshot('treasury_reconciliations_snapshot') }}

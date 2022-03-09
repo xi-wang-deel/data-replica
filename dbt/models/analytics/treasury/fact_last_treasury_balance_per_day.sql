@@ -3,18 +3,25 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "treasury",
     tags = ["postgres_rds_dimensions", "transform"]
-)}}
+) }}
 
 with main_data as (
     select
+        d.date,
         tb.financial_account_id,
-        to_char(tb.created_at, 'YYYY-MM-DD') as created_day,
         max(tb.balance_id) as last_balance_id
-    from {{ active_snapshot('treasury_balances_snapshot') }} tb
+    from
+        {{ ref('dim_date') }} as d
+    left join
+        {{ active_snapshot('treasury_balances_snapshot') }} as tb
+        on d.date >= date_trunc('day', tb.created_at)
+    where tb.dbt_valid_to is null
+        and d.date between '2020-11-12' and current_date()
     group by 1,2
 )
 
 select
+    md.date,
     tb.balance_id,
     tb.created_at,
     tu.email as creator_email,
@@ -25,8 +32,12 @@ select
     tb.name,
     tb.currency,
     tb.usd_balance
-from {{ active_snapshot('treasury_balances_snapshot') }} tb
-    left join {{ active_snapshot('treasury_users_snapshot') }} tu
-        on tu.user_id = tb.creator_user_id
-    join main_data md
+
+from
+    main_data as md
+    left join
+        {{ active_snapshot('treasury_balances_snapshot') }} as tb
         on md.last_balance_id = tb.balance_id
+    left join
+        {{ active_snapshot('treasury_users_snapshot') }} as tu
+        on tu.user_id = tb.creator_user_id
