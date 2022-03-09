@@ -15,12 +15,15 @@ explore: inbound_leads {
     relationship: many_to_one
     sql_on: ${inbound_leads.country} = ${lead_country.alpha_2} ;;
   }
+
   join: partner_pricebook {
-    from: partner_pricebook
+    #from: partner_pricebook
+    from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one
     sql_on: ${inbound_leads.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
   }
+
   join: lead_owner {
     from: dim_salesforce_user
     type: left_outer
