@@ -17,7 +17,6 @@ from utils import (
     write_dict_csv
 )
 
-
 class PlayvoxOperator(BaseOperator):
 
     def __init__(self, **kwargs):
@@ -118,7 +117,8 @@ class PlayvoxOperator(BaseOperator):
                         )
                 del section[field]
   
-        return self._holder(filename, {**{parent_id_name: parent_id}, **section})
+            self._holder(filename, {**{parent_id_name: parent_id}, **section})
+        return 
 
 
     def _get_last_updated_date(self, table_name: str) -> str:
