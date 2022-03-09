@@ -8,6 +8,7 @@ sources:
       - name: zd_ticket_audit
       - name: zd_ticket_audit_metadata
       - name: zd_ticket_audit_event_history
+      - name: playvox_users
       - name: playvox_evaluations
       - name: playvox_evaluations_sections
       - name: playvox_evaluations_sections_answers
@@ -17,7 +18,10 @@ sources:
       - name: playvox_scorecards_sections_custom_fields
       - name: playvox_scorecards_sections_questions
       - name: playvox_scorecards_sections_questions_answers
-      - name: playvox_users
+      - name: playvox_workload
+      - name: playvox_workload_skipped
+      - name: playvox_workload_interactions
+      
 
   - name: heap
     database: heap_raw

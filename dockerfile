@@ -5,15 +5,11 @@ RUN python3 -m pip install --upgrade pip
 COPY ./airflow/requirements.txt ./requirements.txt
 RUN pip3 install -r requirements.txt
 
-RUN mkdir /home/airflow/dags
-
-# Create and copy the dbt folder
-RUN mkdir /home/airflow/dags/dbt
-COPY ./dbt /home/airflow/dags/dbt
+RUN mkdir /opt/airflow/dbt
 
 # Create and copy the sql folder
-RUN mkdir /home/airflow/dags/sql
-COPY ./sql /home/airflow/dags/sql
+RUN mkdir /opt/airflow/sql
+COPY ./sql /opt/airflow/sql
 
 # Add other python packages included in MWAA
 RUN pip3 install apache-airflow-providers-amazon==2.4.0
@@ -22,5 +18,6 @@ RUN pip3 install apache-airflow-providers-amazon==2.4.0
 # This is here so that sys_checks runs successfully
 # Remove to increase build speed
 USER root
-RUN chmod 777 /home/airflow/dags/dbt
+RUN chmod 777 /opt/airflow/dbt
+# RUN chmod 777 /opt/airflow/sql
 RUN apt-get update && apt-get install -y git

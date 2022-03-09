@@ -226,6 +226,18 @@ steps:
     PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
 
 ### Pull request
+- name: dbt qa config
+  image: mikefarah/yq:4.18.1
+  when:
+    event:
+      - pull_request
+  user: 0
+  commands:
+    - |
+      yq eval ".vars.raw_db = \"$RAW_DB\"" -i dbt/dbt_project.yml
+  environment:
+    RAW_DB: RAW
+
 - name: run sql
   image: python:3.7.10-slim
   when:
@@ -247,6 +259,7 @@ steps:
   image: python:3.7.10-slim
   depends_on: 
     - run sql
+    - dbt qa config
   when:
     event:
       - pull_request

@@ -29,7 +29,7 @@ class PlayvoxOperator(BaseOperator):
 
     def execute(self, context):
 
-        endpoints = ['evaluations', 'users', 'scorecards']
+        endpoints = ['evaluations', 'users', 'scorecards', 'workload/assignments']
         [self._hold_endpoint(endpoint)
             for endpoint in endpoints]
 
@@ -48,7 +48,6 @@ class PlayvoxOperator(BaseOperator):
     def _holder(self, key_name:str, data: dict):
         self.tables.setdefault(key_name, {'headers': set(), 'rows': []})['headers'].update(data.keys())
         self.tables[key_name]['rows'].append(data)
-        
         return
 
 
@@ -56,8 +55,9 @@ class PlayvoxOperator(BaseOperator):
 
         user = aws_secret('PLAYVOX_USER')
         key = aws_secret('PLAYVOX_KEY')
-
-        last_update_date = self._get_last_updated_date(endpoint_name)
+    
+        endpoint_short = endpoint_name.split('/')[0]
+        last_update_date = self._get_last_updated_date(endpoint_short)
         next_page = 1
 
         while next_page:
@@ -70,16 +70,21 @@ class PlayvoxOperator(BaseOperator):
                 raise Exception('The API request to {} failed. {}'.format(endpoint, resuts['error']))
 
             next_page = resuts.get('next_page')
+            resuts = resuts.get('result')
 
-            for result in resuts['result']:
+            for result in resuts:
 
-                sections = result.get('sections')
-                self._hold_sections(result['_id'], sections, endpoint_name, 'sections')
-                if sections: del result['sections']
+                if endpoint_name == 'workload/assignments' and 'users' in result:
+                    resuts.extend(self._pre_process_workload(result))
+                    continue
 
-                self._holder(f'playvox_{endpoint_name}', result)
+                if 'sections' in result:
+                    sections = result.pop('sections')
+                    self._hold_sections(result['_id'], sections, endpoint_short, 'sections')
 
-            time.sleep(1)
+                self._holder(f'playvox_{endpoint_short}', result)
+
+            time.sleep(.5)
         return
 
 
@@ -88,10 +93,8 @@ class PlayvoxOperator(BaseOperator):
         if not sections:
             return
 
-        if filename is None:
-            filename = f'playvox_{endpoint_name}_{child_name}'
-        else:
-            filename += f'_{child_name}'
+        if filename is None: filename = f'playvox_{endpoint_name}_{child_name}'
+        else: filename += f'_{child_name}'
 
         parent_id_name = (endpoint_name[:-1] if endpoint_name[-1] == 's' else endpoint_name) + '_id'
         child_id_name = (child_name[:-1] if child_name[-1] == 's' else child_name) + '_id'
@@ -99,21 +102,21 @@ class PlayvoxOperator(BaseOperator):
         for section in sections:
             extra_ids = {parent_id_name: parent_id, child_id_name: section.get('_id', 'null')}
 
-            for field in ('answers', 'custom_fields', 'questions'):
-                if field in section:
-                    if len(section.get(field)) > 0:
+            for field in ['answers', 'custom_fields', 'questions']:
+                if field not in section:
+                    continue
 
-                        for s in section[field]:
-                            self._hold_sections(
-                                parent_id=section.get('_id', 'null'),
-                                sections=[{**extra_ids, **s}],
-                                endpoint_name=child_name,
-                                child_name=field,
-                                filename=filename,
-                            )
-                    del section[field]
-
-        
+                if len(section.get(field)) > 0:
+                    for s in section[field]:
+                        self._hold_sections(
+                            parent_id=section.get('_id', 'null'),
+                            sections=[{**extra_ids, **s}],
+                            endpoint_name=child_name,
+                            child_name=field,
+                            filename=filename,
+                        )
+                del section[field]
+  
         return self._holder(filename, {**{parent_id_name: parent_id}, **section})
 
 
@@ -138,3 +141,35 @@ class PlayvoxOperator(BaseOperator):
 
         logging.info(f'Using max updated date {max_date} from playvox_{table_name}')
         return max_date
+
+    
+    def _pre_process_workload(self, workload: dict) -> List[dict]:
+        if 'users' not in workload:
+            return [workload]
+
+        workload_id = workload.get('_id')
+        users = workload.pop('users')
+
+        for user in users:
+            user['user_id'] = user.pop('_id')
+            custom_data = user.pop('custom_data')
+            ids = {'workload_id': workload_id, 'parent_user_id': user['user_id']}
+
+            for key in custom_data:
+                if not custom_data[key]:
+                    continue
+
+                if type(custom_data[key]) == list:
+                    if type(custom_data[key][0]) == dict:
+                        [self._holder(f'playvox_workload_{key}', {**ids, **v}) for v in custom_data[key]]
+
+                    elif type(custom_data[key][0]) == str:
+                        workload[key] = custom_data[key]
+
+                elif type(custom_data[key]) == dict:
+                    self._holder(f'playvox_workload_{key}', {**ids, **custom_data[key]})
+            
+                else:
+                    logging.warning(f'Workload custom data is of unknown data type\n{custom_data}')
+
+        return [{**workload, **user} for user in users]

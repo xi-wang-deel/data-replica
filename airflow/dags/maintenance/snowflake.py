@@ -12,9 +12,8 @@ from aws_utils import aws_secret
 from snowflake_utils import snowflake_connection
 from utils import make_request
 
+
 DBS = Variable.get('snowflake_dev_dbs')
-con = snowflake_connection()
-dbt_con = snowflake_connection('dbt')
 default_args = {
     'on_failure_callback': slack_alert,
     'start_date': datetime.datetime(2021,9,22)
@@ -36,7 +35,7 @@ def dbt_models() -> set:
     return set([node.split('.')[-1].lower() for node in data['nodes'].keys() if node.split(".")[0] in wanted])
 
 
-def snowflake_objs() -> list:
+def snowflake_objs(cur) -> list:
     """Returns a list of the current Snowflake objects in prod"""
     sql = """
         select 
@@ -47,7 +46,6 @@ def snowflake_objs() -> list:
             table_owner = 'TRANSFORMER'
             and table_schema like 'DBT%'
     """
-    cur = con.cursor()
     all_objs = list()
     for db in Variable.get('snowflake_dev_dbs').split(','):
         cur.execute(sql.format(db=db))
@@ -57,7 +55,7 @@ def snowflake_objs() -> list:
     return all_objs
 
 
-def pr_dbs():
+def db_generator(cur):
     """Yields the current pull-request-dbs"""
     sql = """
         select
@@ -68,7 +66,6 @@ def pr_dbs():
             database_owner = 'CLONER'
             and database_name like 'PR%'
     """
-    cur = con.cursor()
     cur.execute(sql)
     pr_dbs = cur.fetchall()
     for db in pr_dbs:
@@ -92,24 +89,29 @@ def open_pr_numbers() -> set:
 
 def drop_obsolete_models() -> str:
     """Returns a sql command to drop obsolete objects"""
-    models = dbt_models()
-    objs = snowflake_objs()
+    con = snowflake_connection('dbt')
+    cur = con.cursor()
 
-    old_models = [obj for obj in objs if obj[0].lower() not in models]
-    if not old_models:
-        return 'No obsolete objects!'
-    
-    cur = dbt_con.cursor()
-    msg = 'Dropped:\n'
-    for model in old_models:
-        msg += f'{model[1]} {model[2]}.{model[3]}.{model[0]}\n'
+    try:
+        models = dbt_models()
+        objs = snowflake_objs(cur)
 
-        cur.execute('drop {obj} {db}.{schema}.{tbl};'.format(
-            tbl = model[0],
-            obj = model[1].replace('BASE',''),
-            db  = model[2],
-            schema = model[3],
-        ))
+        old_models = [obj for obj in objs if obj[0].lower() not in models]
+        if not old_models:
+            return 'No obsolete objects!'
+       
+        msg = 'Dropped:\n'
+        for model in old_models:
+            msg += f'{model[1]} {model[2]}.{model[3]}.{model[0]}\n'
+
+            cur.execute('drop {obj} {db}.{schema}.{tbl};'.format(
+                tbl = model[0],
+                obj = model[1].replace('BASE',''),
+                db  = model[2],
+                schema = model[3],
+            ))
+    finally:
+       con.close() 
 
     return msg
 
@@ -117,18 +119,23 @@ def drop_obsolete_models() -> str:
 def drop_obsolete_pr_dbs() -> str:
     """Drop PR-dbs if they do not have an open PR"""
     open_prs = open_pr_numbers()
+    con = snowflake_connection()
     cur = con.cursor()
-
     dropped = list()
-    for db in pr_dbs():
-        if not re.match(r'PR[0-9]+_', db): continue
-            
-        db_pr = db.split('_')[0]
-        if int(db_pr.replace('PR','')) not in open_prs:
-            cur.execute(f'drop database {db};')
-            dropped.append(db)
 
+    try:
+        for db in db_generator(cur):
+            if not re.match(r'PR[0-9]+_', db): continue
+                
+            db_pr = db.split('_')[0]
+            if int(db_pr.replace('PR','')) not in open_prs:
+                cur.execute(f'drop database {db};')
+                dropped.append(db)
+    finally:
+        con.close()
+        
     return 'Dropped dbs:\n' + '\n'.join(dropped)
+
 
 drop_obsolete_tables = PythonOperator(
     task_id='drop_obsolete_objects', 
@@ -142,8 +149,9 @@ drop_obsolete_databases = PythonOperator(
     python_callable=drop_obsolete_pr_dbs
 )
 
-base_sql="""
-    create or replace database dev_{db} clone {db};
+dev_sql = "create or replace database dev_{db} clone {db};"
+
+grant_sql = """
     grant usage on database dev_{db} to developer;
 
     grant ownership on all schemas in database dev_{db} to role developer revoke current grants;
@@ -158,7 +166,6 @@ base_sql="""
     grant ownership on all functions in database dev_{db} to role developer revoke current grants;
     grant ownership on future functions in database dev_{db} to role developer revoke current grants;
 
-
     grant usage on database dev_{db} to role reporter;
 
     grant usage on all schemas in database dev_{db} to role reporter;
@@ -171,16 +178,21 @@ base_sql="""
 """
 
 dev_stage = """
-    create stage dev_raw.api.dev_s3_stage clone raw.api.s3_stage;
-    alter stage dev_raw.api.dev_s3_stage set url = 's3://deel-data-dev/staging';
+    create database if not exists dev_{db};
+    create or replace schema dev_{db}.api clone {db}.api;
+    create stage if not exists dev_{db}.api.dev_s3_stage clone {db}.api.s3_stage;
+    alter stage dev_{db}.api.dev_s3_stage set url = 's3://deel-data-dev/staging';
 """
 
 for db in DBS.split(','):
+    if db.lower() != 'raw': sql = dev_sql + grant_sql
+    else: sql = dev_stage + grant_sql
+
     drop_obsolete_tables >> SnowflakeOperator(
         task_id='refresh_dev_' + db, 
         dag=dag, 
         snowflake_conn_id='snowflake_conn', 
-        sql=base_sql.format(db=db) + (dev_stage if db.upper() == 'RAW' else '')
+        sql=sql.format(db=db)
     )
 
 SQLTestOperator(
