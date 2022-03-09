@@ -62,6 +62,7 @@ sources:
       - name: workstatements
       - name: edd1screenings
       - name: edd2screenings
+      - name: referral_invitations
 
   - name: deel_payments
     database: raw
