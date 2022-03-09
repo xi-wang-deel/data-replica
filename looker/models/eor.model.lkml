@@ -305,6 +305,70 @@ explore: health_plans {
     sql_on: ${health_provider.health_provider_id} = ${health_plan_group.health_provider_id} ;;
     relationship: many_to_one
   }
+  join: eor_contracts {
+    from: fact_eor_contracts
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_contracts.health_plan_id} = ${health_plans.health_plan_id} ;;
+  }
+  join: contract {
+    from: fact_contracts
+    type: left_outer
+    sql_on: ${eor_contracts.contract_id} = ${contract.contract_id} ;;
+    relationship: many_to_one
+  }
+  join: contract_hourly_report {
+    from: fact_hourly_report
+    type: left_outer
+    sql_on: ${eor_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
+    relationship: one_to_many
+  }
+  join: employee_contract {
+    from: fact_contracts
+    type: left_outer
+    sql_on: ${eor_contracts.employee_contract_id} = ${employee_contract.contract_id} ;;
+    relationship: many_to_one
+  }
+  join: dim_contractor {
+    type: left_outer
+    sql_on: ${eor_contracts.employee_profile_id} = ${dim_contractor.id} ;;
+    relationship: many_to_one
+  }
+  join: health_plan {
+    from: dim_health_plan
+    type: left_outer
+    sql_on: ${eor_contracts.health_plan_id} = ${health_plan.health_plan_id} ;;
+    relationship: many_to_one
+  }
+  join: eor_time_offs {
+    from: fact_eor_time_offs
+    type: inner
+    relationship: one_to_many
+    sql_on: ${eor_contracts.eor_contract_id} = ${eor_time_offs.eor_contract_id} ;;
+  }
+  join: fact_eor_sow {
+    from: fact_eor_sow
+    type: left_outer
+    sql_on: ${eor_contracts.eor_contract_id} = ${fact_eor_sow.eor_contract_id} ;;
+    relationship: one_to_many
+  }
+  join: payrolls {
+    from: fact_eor_payrolls
+    type: left_outer
+    sql_on: ${eor_contracts.eor_contract_id} = ${payrolls.eor_contract_id} ;;
+    relationship: many_to_one
+  }
+  join: dim_organization {
+    type: left_outer
+    sql_on: ${contract.organization_id} = ${dim_organization.id} ;;
+    relationship: many_to_one
+  }
+  join: country {
+    from: dim_country
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${country.alpha_2} = ${eor_contracts.employment_country} ;;
+  }
 }
 
 explore: dim_equities {
