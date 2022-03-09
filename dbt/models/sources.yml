@@ -9,6 +9,7 @@ sources:
       - name: zd_ticket_audit_metadata
       - name: zd_ticket_audit_event_history
       - name: playvox_users
+      - name: playvox_teams
       - name: playvox_evaluations
       - name: playvox_evaluations_sections
       - name: playvox_evaluations_sections_answers

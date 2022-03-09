@@ -29,7 +29,7 @@ class PlayvoxOperator(BaseOperator):
 
     def execute(self, context):
 
-        endpoints = ['evaluations', 'users', 'scorecards', 'workload/assignments']
+        endpoints = ['evaluations', 'users', 'scorecards', 'workload/assignments', 'teams']
         [self._hold_endpoint(endpoint)
             for endpoint in endpoints]
 
