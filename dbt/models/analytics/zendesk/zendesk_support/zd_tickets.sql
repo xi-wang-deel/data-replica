@@ -60,6 +60,7 @@ select
     tic.custom_other_feedback,
     tic.custom_agent_csat_followup,
     tic.custom_agent_owning_csat,
+    tic.custom_employee_country,
     dar.deel_advance_root_cause,
     case
         when tic.custom_agent_csat_score = 'agent_csat_1' then 1

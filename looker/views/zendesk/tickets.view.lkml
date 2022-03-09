@@ -97,6 +97,11 @@ view: tickets{
     sql: ${TABLE}.custom_ticket_type ;;
   }
 
+  dimension: custom_employee_country {
+    type: string
+    sql: ${TABLE}.custom_employee_country ;;
+  }
+
   dimension: days_since_updated {
     type: number
     sql: 1.00 * DATEDIFF(DAY, CURRENT_DATE(), ${last_updated_date})  ;;
