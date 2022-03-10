@@ -39,3 +39,4 @@ from
     {{ active_snapshot('referral_invitations_snapshot') }} as ris
     left join {{ active_snapshot('profile_snapshot') }} as ps
         on ris.inviter_profile_id = ps.profile_id
+where ris.invitee_email not ilike '%letsdeel%'
