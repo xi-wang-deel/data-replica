@@ -120,6 +120,7 @@ sources:
       - name: credit_period_multipliers
       - name: sales_quotas_table
       - name: dim_sales_quotas
+      - name: revenues_manual_input
 
   - name: api
     database: raw

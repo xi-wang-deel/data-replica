@@ -594,6 +594,29 @@ with revenue_union as (
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
+
+    union all
+    select
+        null as transaction_id,
+        invoice_id,
+        invoice_oid,
+        null as contract_id,
+        revenue_stream_id,
+        null as profile_id,
+        team_id,
+        revenue_date,
+        sales_revenue_date,
+        type,
+        currency,
+        amount_usd,
+        amount_in_local_currency,
+        1 as fx_rate
+    from {{ source('google_sheets', 'revenues_manual_input') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
 )
 
 select

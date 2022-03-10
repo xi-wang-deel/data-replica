@@ -389,3 +389,25 @@ select
  1 as migrated,
  '2000-01-01' as valid_from,
  '2999-12-31' as valid_to
+union all
+select
+ 36 as revenue_stream_id,
+ 'deelGlobalPayroll' as revenue_stream,
+ 'Global payroll' as revenue_category,
+ 'Global payroll' as bod_revenue_category,
+ 'Company' as revenue_type,
+ 1 as active,
+ 1 as migrated,
+ '2021-10-01' as valid_from,
+ '2999-12-31' as valid_to
+union all
+select
+ 37 as revenue_stream_id,
+ 'roots' as revenue_stream,
+ 'Roots' as revenue_category,
+ 'Roots' as bod_revenue_category,
+ 'Company' as revenue_type,
+ 1 as active,
+ 1 as migrated,
+ '2021-10-01' as valid_from,
+ '2999-12-31' as valid_to
