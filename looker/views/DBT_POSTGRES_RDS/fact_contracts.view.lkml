@@ -460,6 +460,14 @@ view: fact_contracts {
     }
   }
 
+  dimension: admin_payslip_link {
+    type: string
+    sql: concat(${TABLE}."ADMIN_DASH_LINK", '/payslips');;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
+  }
 
   dimension_group: contractor_signed_timezone {
     type: time
