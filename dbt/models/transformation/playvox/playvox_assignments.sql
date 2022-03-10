@@ -1,7 +1,7 @@
 {{ config(
     materialized = "incremental",
     schema = "playvox",
-    tags = ["playvox_api"],
+    tags = ["playvox"],
     unique_key = "workload_key",
     on_schema_change = "append_new_columns"
 ) }}
@@ -31,4 +31,4 @@ select distinct
     current_timestamp as db_updated_at,
     {{ dbt_utils.surrogate_key(['workload_assignment_id', 'user_id']) }} as workload_key
 from
-    {{ source('api', 'playvox_workload') }}
+    {{ source('api', 'playvox_assignments') }}

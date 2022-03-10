@@ -1,7 +1,7 @@
 {{ config(
     materialized = "incremental",
     schema = "playvox",
-    tags = ["playvox_api"],
+    tags = ["playvox"],
     unique_key = "custom_field_key",
     on_schema_change = "append_new_columns"
 ) }}

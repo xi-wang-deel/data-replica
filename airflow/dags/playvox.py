@@ -28,7 +28,7 @@ class PlayvoxOperator(BaseOperator):
 
     def execute(self, context):
 
-        endpoints = ['evaluations', 'users', 'scorecards', 'workload/assignments', 'teams']
+        endpoints = ['evaluations', 'users', 'scorecards', 'workloads', 'workload/assignments', 'teams']
         [self._hold_endpoint(endpoint)
             for endpoint in endpoints]
 
@@ -56,8 +56,8 @@ class PlayvoxOperator(BaseOperator):
         user = aws_secret('PLAYVOX_USER')
         key = aws_secret('PLAYVOX_KEY')
     
-        endpoint_short = endpoint_name.split('/')[0]
-        last_update_date = self._get_last_updated_date(endpoint_short)
+        table_name = endpoint_name.split('/')[-1]
+        last_update_date = self._get_last_updated_date(table_name)
         next_page = 1
 
         while next_page:
@@ -75,14 +75,14 @@ class PlayvoxOperator(BaseOperator):
             for result in resuts:
 
                 if endpoint_name == 'workload/assignments' and 'users' in result:
-                    resuts.extend(self._pre_process_workload(result))
+                    resuts.extend(self._pre_process_workload(result, table_name))
                     continue
 
                 if 'sections' in result:
                     sections = result.pop('sections')
-                    self._hold_sections(result['_id'], sections, endpoint_short, 'sections')
+                    self._hold_sections(result['_id'], sections, table_name, 'sections')
 
-                self._holder(f'playvox_{endpoint_short}', result)
+                self._holder(f'playvox_{table_name}', result)
 
             time.sleep(.5)
         return
@@ -150,17 +150,17 @@ class PlayvoxOperator(BaseOperator):
         return max_date
 
     
-    def _pre_process_workload(self, workload: dict) -> List[dict]:
+    def _pre_process_workload(self, workload: dict, table_name: str) -> List[dict]:
         if 'users' not in workload:
             return [workload]
 
-        workload_id = workload.get('_id')
+        assignment_id = workload.get('_id')
         users = workload.pop('users')
 
         for user in users:
             user['user_id'] = user.pop('_id')
             custom_data = user.pop('custom_data')
-            ids = {'workload_id': workload_id, 'parent_user_id': user['user_id']}
+            ids = {'assignment_id': assignment_id, 'parent_user_id': user['user_id']}
 
             for key in custom_data:
                 if not custom_data[key]:
@@ -168,13 +168,13 @@ class PlayvoxOperator(BaseOperator):
 
                 if type(custom_data[key]) == list:
                     if type(custom_data[key][0]) == dict:
-                        [self._holder(f'playvox_workload_{key}', {**ids, **v}) for v in custom_data[key]]
+                        [self._holder(f'playvox_{table_name}_{key}', {**ids, **v}) for v in custom_data[key]]
 
                     elif type(custom_data[key][0]) == str:
                         workload[key] = custom_data[key]
 
                 elif type(custom_data[key]) == dict:
-                    self._holder(f'playvox_workload_{key}', {**ids, **custom_data[key]})
+                    self._holder(f'playvox_{table_name}_{key}', {**ids, **custom_data[key]})
             
                 else:
                     logging.warning(f'Workload custom data is of unknown data type\n{custom_data}')

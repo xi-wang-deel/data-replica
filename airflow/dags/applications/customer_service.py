@@ -104,7 +104,7 @@ upstream = {
     'zendesk_support': zendesk_sensor, 
     'zendesk_api_audits': stage_audits,
     'zendesk_api_links': stage_links,
-    'playvox_api': stage_playvox,
+    'playvox': stage_playvox,
 }
 
 dbt_tasks = DbtTaskGenerator(

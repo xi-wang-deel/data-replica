@@ -1,11 +1,12 @@
 {{ config(
     materialized = "incremental",
     schema = "playvox",
-    tags = ["playvox_api"],
+    tags = ["playvox"],
     unique_key = "team_id",
     on_schema_change = "append_new_columns"
 ) }}
 
+-- noqa: disable=L059
 select
     nullif(_id, '') as team_id,
     parse_json(replace(nullif(team_leader_id, ''), 'None', 'null')) as team_leader_id,

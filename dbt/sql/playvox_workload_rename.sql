@@ -1,0 +1,3 @@
+alter table transformation.dbt_playvox.playvox_workload rename to transformation.dbt_playvox.playvox_assignments;
+alter table transformation.dbt_playvox.playvox_workload_interactions rename to transformation.dbt_playvox.playvox_assignments_interactions;
+alter table transformation.dbt_playvox.playvox_workload_skipped rename to transformation.dbt_playvox.playvox_assignments_skipped;
