@@ -23,7 +23,7 @@ select
     pe.monitor_id,
     u3.full_name as evaluator,
     pe.workload_id,
-    --falta el workload name
+    pw.name as workload_name,
     pe.evaluation_id,
     pe.evaluation_time,
     pe.score as points,
@@ -53,3 +53,7 @@ from
         on u3.user_id = pe.monitor_id
     left join {{ ref('playvox_scorecards') }} as sc
         on sc.scorecard_id = pe.scorecard_id
+    left join {{ ref('playvox_assignments') }} as pa
+        on pe.workload_id = pa.workload_assignment_id
+    left join {{ ref('playvox_workloads') }} as pw
+        on pa.workload_id = pw.workload_id

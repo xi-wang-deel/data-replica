@@ -5,6 +5,18 @@
     tags = ["playvox"]
 ) }}
 
+with feedback_aggregated_by_question as (
+    select
+        ef.evaluation_id,
+        ef.answer_id,
+        array_agg(distinct sf.value) as question_feedback
+    from
+        {{ ref('playvox_evaluation_feedback') }} as ef
+    left join {{ ref('playvox_scorecards_feedback') }} as sf
+        on ef.value = sf.option_id
+    group by 1,2
+)
+
 select
     pe.zendesk_ticket_id,
     pe.evaluation_id,
@@ -12,13 +24,14 @@ select
     es.name as section_name,
     es.max_score as section_max_score,
     ea.question_id,
+    ea.answer_id,
     eq.description as question_name,
     eq.max_score as question_max_score,
     eq.tip as question_remediation_tip,
     ea.value as question_score,
-    ea.feedback as question_feedback,
     ea.comment as question_comment,
-    sa.label as question_label
+    sa.label as question_label,
+    sc.question_feedback
 from
     {{ ref('playvox_evaluations') }} as pe
 left join {{ ref('playvox_evaluations_answers') }} as ea
@@ -32,3 +45,6 @@ left join {{ ref('playvox_scorecards_answers') }} as sa
     on eq.section_id = sa.section_id
     and eq.question_id = sa.question_id
     and ea.answer_id = sa.answer_id
+left join feedback_aggregated_by_question as sc
+    on pe.evaluation_id = sc.evaluation_id
+    and ea.answer_id = sc.answer_id
