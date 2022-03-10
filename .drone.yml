@@ -225,7 +225,7 @@ steps:
       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
     PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
 
-### Pull request
+## Pull request
 - name: dbt qa config
   image: mikefarah/yq:4.18.1
   when:

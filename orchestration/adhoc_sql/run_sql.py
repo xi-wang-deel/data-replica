@@ -20,6 +20,7 @@ from secrets import (
     PROD_DBS
 )
 
+
 def main(folder_names: str):
 
     files = get_pr_files(['dbt'])
@@ -36,7 +37,8 @@ def main(folder_names: str):
         logging.info('No SQL files to run!')
         return
 
-    clone_db_for_pull_request()
+    if GIT_BUILD_EVENT == 'pull_request':
+        clone_db_for_pull_request()
 
     s3 = boto3.resource(
         service_name='s3',
@@ -53,10 +55,9 @@ def process_file(file_path: str, s3):
     logging.info(f'Processing file {file_path}')
 
     folder_name = file_path.split('/')[1]
+    filename = os.path.basename(file_path)
 
-    if folder_name == 'sql':
-        
-        filename = os.path.basename(file_path)
+    if folder_name == 'sql' and GIT_BUILD_EVENT == 'pull_request':
         try:
             meta = s3.Bucket(AWS_BUCKET).Object(f'{AWS_BUCKET_KEY_PATH}/{filename}').get()
             raise ValueError(f'One or more file names were already used. Please check {filename}')
@@ -70,14 +71,9 @@ def process_file(file_path: str, s3):
         full_file_path = os.path.join(os.path.dirname(SCRIPT_PATH), file_path)
         run_sql(conn, full_file_path)
     
-        if GIT_BUILD_EVENT == 'push' and folder_name == 'sql':
-            filename = os.path.basename(file_path)
+        if folder_name == 'sql' and GIT_BUILD_EVENT == 'push':
             s3.Bucket(AWS_BUCKET).upload_file(Filename=full_file_path, Key=f'{AWS_BUCKET_KEY_PATH}/{filename}')
-
             logging.info(f'Saved file {filename} in s3')
-
-    except Exception as e:
-        raise e
     finally:
         if conn is not None: conn.close()
 
@@ -108,4 +104,4 @@ if __name__ == '__main__':
         folder_names = sys.argv[1].split('-')
         main(folder_names)
     else:
-        logging.warning('Please pass a folder name')
+        raise ValueError('Please pass a folder name as a python arg')
