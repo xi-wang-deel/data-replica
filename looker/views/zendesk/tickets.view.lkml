@@ -787,6 +787,13 @@ view: tickets{
     description: "Time in hours from ticket last update to now."
   }
 
+    dimension: ex_hours_from_last_comment_to_now {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${tickets_escalations_to_emp_exp.last_comment_created_raw}, current_timestamp())/60 ;;
+    description: "Time in hours from last comment to now."
+  }
+
 
 ##############################################################
 #                            MEASURES                        #
@@ -1174,6 +1181,15 @@ view: tickets{
     value_format_name: decimal_2
     drill_fields: [response_detail*]
     description: "AVG Time in hours from last update to now."
+  }
+
+  measure: ex_avg_hours_from_last_comment_to_now {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_hours_from_last_comment_to_now} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in hours from last comment to now."
   }
 
   measure: ex_median_hours_from_last_update_to_now {

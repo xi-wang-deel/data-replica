@@ -32,6 +32,20 @@ view: tickets_escalations {
     sql: CAST(${TABLE}."FIRST_EX_COMMENT_CREATED" AS TIMESTAMP_NTZ) ;;
   }
 
+    dimension_group: last_comment_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_COMMENT_CREATED" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: ticket_id {
     type: number
     sql: ${TABLE}."TICKET_ID" ;;
