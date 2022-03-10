@@ -192,4 +192,4 @@ select
         and crediting_date::date - cws.crediting_window_start_at::date between dcpm.window_days_from and dcpm.window_days_to
         and (crediting_date >= dcpm.valid_from and crediting_date < dcpm.valid_to)
 where fc.contract_type not in ('commission', 'employee', 'shield_msa', 'unknown', 'global_payroll')
-    and fec.eor_type not in ('affiliate', 'partner')
+    and (fec.eor_type not in ('affiliate', 'partner') or fec.eor_type is null)
