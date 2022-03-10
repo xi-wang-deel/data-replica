@@ -64,14 +64,74 @@ view: eor_contracts_activity {
     description: "Waiting for deposit, start date in the future or live employee."
   }
 
-    dimension: is_payroll_active {
+  dimension: is_payroll_active {
     type: yesno
     sql: ${TABLE}."IS_PAYROLL_ACTIVE" ;;
+  }
+
+  dimension: admin_dash_link {
+    type: string
+    sql: ${TABLE}."ADMIN_DASH_LINK" ;;
+    link: {
+      label: "Admin Dash Link"
+      url: "{{ value }}"
+    }
+    description: "Admin dash link."
+  }
+
+  dimension: contract_status {
+    type: string
+    sql: ${TABLE}."CONTRACT_STATUS" ;;
+    description: "Current contract status."
+  }
+
+  dimension: completed_date {
+    type: date_raw
+    sql: ${TABLE}."COMPLETED_DATE" ;;
+  }
+
+  dimension: start_date {
+    type: date_raw
+    sql: ${TABLE}."START_DATE" ;;
+  }
+
+  dimension: client_email {
+    type: string
+    sql: ${TABLE}."CLIENT_EMAIL" ;;
+  }
+
+  dimension: client_name {
+    type: string
+    sql: ${TABLE}."CLIENT_NAME" ;;
+  }
+
+  dimension: company_name {
+    type: string
+    sql: ${TABLE}."COMPANY_NAME" ;;
+  }
+
+  dimension: is_activated_or_deactivated {
+    type: string
+    sql: ${TABLE}."IS_ACTIVATED_OR_DEACTIVATED" ;;
   }
 
   measure: count {
     type: count
     drill_fields: [eor_name, eor_type]
+  }
+
+  measure: count_activated {
+    type: sum
+    sql: case when ${is_activated_or_deactivated} = 'activated_contract' then 1 else 0 end ;;
+    filters: [is_activated_or_deactivated: "activated_contract"]
+    drill_fields: [admin_dash_link, contract_id, start_date, client_name, client_email, company_name, eor_name, contract_status]
+  }
+
+  measure: count_deactivated {
+    type: sum
+    sql: case when ${is_activated_or_deactivated} = 'deactivated_contract' then -1 else 0 end ;;
+    filters: [is_activated_or_deactivated: "deactivated_contract"]
+    drill_fields: [admin_dash_link, contract_id, start_date, client_name, client_email, company_name, eor_name, contract_status]
   }
 
 }
