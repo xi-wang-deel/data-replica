@@ -1,0 +1,232 @@
+view: evaluations {
+  sql_table_name: "DBT_PLAYVOX"."PV_EVALUATIONS"
+  ;;
+
+  dimension: zendesk_ticket_id {
+    hidden: yes
+    type: number
+    group_label: "Evaluations"
+    sql: ${TABLE}."ZENDESK_TICKET_ID" ;;
+  }
+
+  dimension: ZD_ticket_link {
+    type: number
+    group_label: "Evaluations"
+    sql: ${zendesk_ticket_id} ;;
+    hidden: no
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
+  }
+
+  dimension: evaluation_id {
+    type: string
+    hidden: no
+    primary_key: yes
+    group_label: "Evaluations"
+    sql: ${TABLE}."EVALUATION_ID" ;;
+  }
+
+  dimension: agent_id {
+    hidden:  yes
+    type: number
+    group_label: "Evaluations"
+    sql: ${TABLE}."AGENT_ID" ;;
+  }
+
+  dimension: agent_name {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."AGENT" ;;
+  }
+
+  dimension: team_leader_id {
+    hidden:  yes
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."TEAM_LEADER_ID" ;;
+  }
+
+  dimension: team_leader_name {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."TEAM_LEADER" ;;
+  }
+
+  dimension: team_name {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."TEAM_NAME" ;;
+  }
+
+  dimension: evaluator_name {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."EVALUATOR" ;;
+  }
+
+  dimension: monitor_id {
+    hidden:  yes
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."MONITOR_ID" ;;
+  }
+
+  dimension: workload_name {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."WORKLOAD_NAME" ;;
+  }
+
+  dimension: evaluation_time {
+    type: number
+    value_format: "hh:mm:ss"
+    group_label: "Evaluations"
+    sql: ${TABLE}."EVALUATION_TIME" / 86400.0 ;;
+  }
+
+  dimension_group: evaluated_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}."EVALUATION_DATE" ;;
+  }
+
+  dimension: signed_at_date {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."SIGNED_DATE" ;;
+  }
+
+  dimension: is_evaluation_signed {
+    type: yesno
+    group_label: "Evaluations"
+    sql: ${TABLE}."IS_EVALUATION_SIGNED" = 'YES';;
+  }
+
+  dimension: points {
+    type: number
+    group_label: "Evaluations"
+    sql: ${TABLE}."POINTS" ;;
+  }
+
+  dimension: QA_score {
+    type: number
+    value_format: "0.00"
+    group_label: "Evaluations"
+    sql: ${TABLE}."QA_SCORE" ;;
+  }
+
+  dimension: goal {
+    type: number
+    group_label: "Evaluations"
+    sql: ${TABLE}."SCORECARD_GOAL" ;;
+  }
+
+  dimension: is_goal_achieved {
+    type: yesno
+    group_label: "Evaluations"
+    sql: ${TABLE}."IS_GOAL_ACHIEVED" = 'YES';;
+  }
+
+  dimension: is_evaluation_achieved {
+    type: yesno
+    group_label: "Evaluations"
+    sql: ${TABLE}."IS_EVALUATION_SIGNED" = 'YES' ;;
+  }
+
+  dimension: evaluation_general_feedback {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."FEEDBACK" ;;
+  }
+
+  dimension: total_errors {
+    type: number
+    group_label: "Evaluations"
+    sql: ${TABLE}."TOTAL_ERRORS" ;;
+  }
+
+  dimension: scorecard_name {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."SCORECARD_NAME" ;;
+  }
+
+
+
+  ######### CUSTOM DIMENSIONS ################
+
+  ######### MEASURES ################
+
+    measure: count {
+      type: count
+      group_label: "Evaluations"
+      drill_fields: [detail*]
+    }
+
+
+    measure: count_distinct_ZD_tickets {
+      type: count_distinct
+      group_label: "Evaluations"
+      sql: ${zendesk_ticket_id} ;;
+      drill_fields: [detail*]
+    }
+
+
+    measure: avg_score_per_evaluation {
+      type: average
+      precision: 2
+      value_format: "0.0"
+      group_label: "Evaluations"
+      sql: ${QA_score};;
+      drill_fields: [detail*]
+    }
+
+    measure: number_of_failed_evaluations {
+      type: count
+      group_label: "Evaluations"
+      filters: {
+        field: is_goal_achieved
+        value: "NO"
+      }
+      drill_fields: [detail*]
+    }
+
+    measure: number_of_achieved_evaluations {
+      type: count
+      group_label: "Evaluations"
+      filters: {
+        field: is_goal_achieved
+        value: "YES"
+      }
+      drill_fields: [detail*]
+    }
+
+  measure: failure_rate {
+    type: number
+    value_format: "0.0%"
+    group_label: "Evaluations"
+    sql: ${number_of_failed_evaluations}* 1.0 /NULLIF(${count},0) ;;
+
+  }
+
+
+
+  ######### SETS ################
+
+    set: detail {
+      fields: [ZD_ticket_link, agent_name, workload_name, team_leader_name, team_name, points, QA_score, is_goal_achieved, evaluator_name, evaluated_at_date, ]
+
+    }
+  }

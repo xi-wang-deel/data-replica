@@ -9,6 +9,12 @@ view: fact_last_treasury_balance_per_day {
     sql: ${TABLE}."BALANCE_ID" ;;
   }
 
+  dimension: date {
+    type: string
+    hidden: yes
+    sql: ${TABLE}."DATE" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [

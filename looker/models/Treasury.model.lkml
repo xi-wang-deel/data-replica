@@ -52,4 +52,14 @@ include: "../views/DBT_TREASURY/*.view.lkml"
     relationship: many_to_one
     sql_on: ${external_financial_account.external_financial_account_id} = ${external_financial_account.external_financial_account_id} ;;
   }
+
+  join: fx_rates {
+    from: fact_forex
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${last_balance_per_day.created_date} = ${fx_rates.conversion_date_date} ;;
+  }
+
+
+
 }

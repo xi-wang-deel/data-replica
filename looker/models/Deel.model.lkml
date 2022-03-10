@@ -273,23 +273,23 @@ explore: fact_invoice_real {
   }
 }
 
- explore: fact_transactions {}
-#
-#   join: treasury_reconciliations {
-#     from: fact_treasury_reconciliations
-#     type: left_outer
-#     relationship: many_to_one
-#     sql_on:  ${fact_transactions.invoice_id} = ${treasury_reconciliations.deel_platform_id}  ;;
-#   }
-#
-#   join: treasury_transactions {
-#     from: fact_treasury_transactions
-#     relationship: one_to_many
-#     type: left_outer
-#     sql_on: ${treasury_transactions.reconciliation_id} = ${treasury_reconciliations.reconciliation_id};;
-#   }
-#
-# }
+ explore: fact_transactions {
+
+   join: treasury_reconciliations {
+     from: fact_treasury_reconciliations
+     type: left_outer
+     relationship: many_to_one
+     sql_on:  ${fact_transactions.invoice_id} = ${treasury_reconciliations.deel_platform_id}  ;;
+   }
+
+   join: treasury_transactions {
+     from: fact_treasury_transactions
+     relationship: one_to_many
+     type: left_outer
+     sql_on: ${treasury_transactions.reconciliation_id} = ${treasury_reconciliations.reconciliation_id};;
+   }
+
+ }
 
 explore: fact_payment_transactions {
   label: "Direct Transactions"

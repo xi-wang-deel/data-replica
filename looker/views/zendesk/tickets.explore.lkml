@@ -1,6 +1,7 @@
 include: "../../views/zendesk/*.view.lkml"
 include: "../../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../../views/DBT_JIRA/*.view.lkml"
+include: "../../views/zendesk/playvox/*.view.lkml"
 include: "users.view.lkml"
 
 explore: tickets {
@@ -219,14 +220,40 @@ join: tickets_chats {
     relationship: one_to_many
   }
 
-  join: fact_jira_sprints_history {
-    from: fact_jira_sprints_history
-    view_label: "Ι Jira Sprints History"
+  join: evaluations {
+    from: evaluations
+    view_label: "Playvox"
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${fact_jira_sprints_history.issue_id} ;;
-    relationship: one_to_many
+    sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+  }
 
-}
+  join: sections {
+    from: sections
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id} ;;
+    relationship: one_to_many
+  }
+
+  join: questions {
+    from: questions
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
+            and ${questions.section_id} = ${sections.section_id} ;;
+    relationship: one_to_many
+  }
+
+  join: feedbacks {
+    from: feedbacks
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${feedbacks.evaluation_id} = ${questions.evaluation_id}
+      and ${feedbacks.answer_id} = ${questions.answer_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 explore:  agents_aggregations {
