@@ -12,7 +12,8 @@ select
     pvq.section_name,
     pvq.section_max_score,
     sum(pvq.question_score) as section_overall_score,
-    round(nullif(sum(pvq.question_score),0.001) / pvq.section_max_score, 2) as section_performance_percentage
+    round(nullif(sum(pvq.question_score),0.001) / pvq.section_max_score, 2) as section_performance_percentage,
+    array_to_string(array_agg(pvq.question_feedback), ', ') as section_feedback
 from
     {{ ref('pv_questions') }} as pvq
 group by 1,2,3,4,5

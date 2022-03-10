@@ -31,7 +31,7 @@ select
     ea.value as question_score,
     ea.comment as question_comment,
     sa.label as question_label,
-    sc.question_feedback
+    array_to_string(sc.question_feedback, ', ') as question_feedback
 from
     {{ ref('playvox_evaluations') }} as pe
 left join {{ ref('playvox_evaluations_answers') }} as ea
