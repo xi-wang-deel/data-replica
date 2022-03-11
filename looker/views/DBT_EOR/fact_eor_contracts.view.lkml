@@ -480,6 +480,11 @@ view: fact_eor_contracts {
     sql: ${TABLE}."HEALTH_PLAN_ID" ;;
   }
 
+  dimension: health_insurance_plan_status {
+    type: string
+    sql: ${TABLE}."HEALTH_INSURANCE_PLAN_STATUS" ;;
+  }
+
   dimension: health_insurance_amount_paid {
     type: number
     sql: ${TABLE}."HEALTH_INSURANCE_AMOUNT_PAID" ;;
@@ -507,6 +512,11 @@ view: fact_eor_contracts {
   dimension: employee_selected_health_plan_id {
     type: number
     sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID" ;;
+  }
+
+  dimension: health_insurance_registration_number {
+    type: string
+    sql: ${TABLE}."HEALTH_INSURANCE_REGISTRATION_NUMBER" ;;
   }
 
   dimension: health_setting_cover_all {
