@@ -55,5 +55,6 @@ from
         on sc.scorecard_id = pe.scorecard_id
     left join {{ ref('playvox_assignments') }} as pa
         on pe.workload_id = pa.workload_assignment_id
+        and pe.agent_id = pa.user_id
     left join {{ ref('playvox_workloads') }} as pw
         on pa.workload_id = pw.workload_id

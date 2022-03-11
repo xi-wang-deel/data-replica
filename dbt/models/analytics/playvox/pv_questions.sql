@@ -18,6 +18,7 @@ with feedback_aggregated_by_question as (
 )
 
 select
+    {{ dbt_utils.surrogate_key(['pe.evaluation_id', 'ea.question_id']) }} as question_key,
     pe.zendesk_ticket_id,
     pe.evaluation_id,
     es.section_id,

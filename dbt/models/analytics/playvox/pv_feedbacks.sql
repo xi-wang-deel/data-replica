@@ -6,6 +6,8 @@
 ) }}
 
 select
+    {{ dbt_utils.surrogate_key(['ef.evaluation_id', 'ef.answer_id' , 'ef.feedback_id', 'sf.value']) }} as feedback_key,
+    ef.feedback_id,
     ef.evaluation_id,
     ef.answer_id,
     sf.value
