@@ -480,6 +480,35 @@ view: fact_eor_contracts {
     sql: ${TABLE}."HEALTH_PLAN_ID" ;;
   }
 
+  dimension: health_insurance_amount_paid {
+    type: number
+    sql: ${TABLE}."HEALTH_INSURANCE_AMOUNT_PAID" ;;
+  }
+
+  dimension: number_of_dependents_on_plan {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_DEPENDENTS_ON_PLAN" ;;
+  }
+
+  dimension_group: health_insurance_update {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."HEALTH_INSURANCE_UPDATE_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: employee_selected_health_plan_id {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID" ;;
+  }
+
   dimension: health_setting_cover_all {
     type: yesno
     sql: ${TABLE}."HEALTH_SETTING_COVER_ALL" ;;
@@ -488,6 +517,21 @@ view: fact_eor_contracts {
   dimension: health_setting_cover_dependents {
     type: yesno
     sql: ${TABLE}."HEALTH_SETTING_COVER_DEPENDENTS" ;;
+  }
+
+  dimension: health_insurance_offer_status {
+    type: string
+    sql: ${TABLE}."HEALTH_INSURANCE_OFFER_STATUS" ;;
+  }
+
+  dimension: health_allowance_realized {
+    type: number
+    sql: ${TABLE}."HEALTH_ALLOWANCE_REALIZED" ;;
+  }
+
+  dimension: health_insurance_amount_realized {
+    type: number
+    sql: ${TABLE}."HEALTH_INSURANCE_AMOUNT_REALIZED" ;;
   }
 
   dimension: holidays_type {

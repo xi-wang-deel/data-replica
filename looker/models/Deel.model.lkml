@@ -166,6 +166,12 @@ explore: fact_poa_verifications {
     relationship: many_to_one
     sql_on: ${fact_poa_verifications.profile_id} = ${card_user.contractor_id} ;;
   }
+  join: poa_documents {
+    from: fact_poa_documents
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${poa_documents.profile_id} = ${fact_poa_verifications.profile_id} ;;
+  }
   join: contracts {
     from: fact_contracts
     type: left_outer
