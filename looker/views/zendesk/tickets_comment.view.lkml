@@ -83,4 +83,10 @@ view: tickets_comment {
     value_format: "0.0"
   }
 
+  measure: hours_since_last_comment {
+    type: number
+    sql: datediff(minute, max(${created_time}), current_timestamp())/60 ;;
+    value_format: "0.0"
+  }
+
 }
