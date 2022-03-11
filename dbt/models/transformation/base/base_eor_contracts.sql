@@ -267,6 +267,8 @@ select
     ec.number_of_dependents_on_plan,
     ec.health_insurance_update_at,
     ec.employee_selected_health_plan_id,
+    ec.health_insurance_registration_number,
+    ec.health_settings,
     ec.health_settings['healthCoverAll']::boolean as health_setting_cover_all,
     ec.health_settings['healthCoverDependents']::boolean as health_setting_cover_dependents,
     ec.health_insurance_offer_status,

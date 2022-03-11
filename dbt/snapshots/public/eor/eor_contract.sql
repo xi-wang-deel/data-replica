@@ -36,6 +36,7 @@ select
     numberofdependentsonplan as number_of_dependents_on_plan,
     healthinsuranceupdateat as health_insurance_update_at,
     employeeselectedhealthplanid as employee_selected_health_plan_id,
+    healthinsuranceregistrationnumber as health_insurance_registration_number,
     healthsettings as health_settings,
     healthinsuranceofferstatus as health_insurance_offer_status,
     healthallowancerealized as health_allowance_realized,
