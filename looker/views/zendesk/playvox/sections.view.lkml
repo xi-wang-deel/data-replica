@@ -20,9 +20,16 @@ view: sections {
   dimension: evaluation_id {
     type: number
     hidden: yes
-    primary_key: yes
     group_label: "Sections"
     sql: ${TABLE}."EVALUATION_ID" ;;
+  }
+
+  dimension: section_key {
+    type: string
+    hidden: yes
+    primary_key: yes
+    group_label: "Sections"
+    sql: ${TABLE}."SECTION_KEY" ;;
   }
 
   dimension: section_id {
@@ -68,17 +75,17 @@ view: sections {
 
   ######### MEASURES ################
 
-  measure: count {
-    type: count
-    group_label: "Sections"
-    drill_fields: [detail*]
-  }
+  #measure: count {
+  #  type: count
+    #group_label: "Sections"
+  #  drill_fields: [detail*]
+  #}
 
   measure: avg_score_per_section {
     type: average
     precision: 2
     value_format: "0.0"
-    group_label: "Sections"
+    #group_label: "Sections"
     sql: ${section_overall_score};;
     drill_fields: [detail*]
   }
@@ -87,7 +94,7 @@ view: sections {
     type: average
     precision: 2
     value_format: "0.0"
-    group_label: "Sections"
+    #group_label: "Sections"
     sql: ${section_performance};;
     drill_fields: [detail*]
   }

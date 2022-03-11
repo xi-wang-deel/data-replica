@@ -5,10 +5,17 @@ sql_table_name: "DBT_PLAYVOX"."PV_FEEDBACKS"  ;;
 dimension: evaluation_id {
   type: string
   hidden: yes
-  primary_key: yes
   group_label: "Feedbacks"
   sql: ${TABLE}."EVALUATION_ID" ;;
 }
+
+  dimension: feedback_key {
+    type: string
+    hidden: yes
+    primary_key: yes
+    group_label: "Feedbacks"
+    sql: ${TABLE}."FEEDBACK_KEY" ;;
+  }
 
 dimension: answer_id {
   hidden:  yes
@@ -28,10 +35,10 @@ dimension: feedback {
 
 ######### MEASURES ################
 
-measure: count {
-  type: count
-  group_label: "Feedbacks"
-  drill_fields: []
-}
+ #  measure: count {
+ #    type: count
+ #    group_label: "Feedbacks"
+ #    drill_fields: []
+ #  }
 
  }

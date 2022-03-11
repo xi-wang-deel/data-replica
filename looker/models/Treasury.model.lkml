@@ -60,6 +60,13 @@ include: "../views/DBT_TREASURY/*.view.lkml"
     sql_on: ${last_balance_per_day.created_date} = ${fx_rates.conversion_date_date} ;;
   }
 
+  join: fx_rates_comparison {
+    from: fact_forex
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fx_rates.to_currency} = ${fx_rates_comparison.to_currency} ;;
+  }
+
 
 
 }

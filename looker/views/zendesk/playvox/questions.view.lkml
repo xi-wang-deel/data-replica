@@ -19,9 +19,16 @@ view: questions {
   dimension: evaluation_id {
     type: string
     hidden: yes
-    primary_key: yes
     group_label: "Questions"
     sql: ${TABLE}."EVALUATION_ID" ;;
+  }
+
+  dimension: question_key {
+    type: string
+    hidden: yes
+    primary_key: yes
+    group_label: "Questions"
+    sql: ${TABLE}."QUESTION_KEY" ;;
   }
 
   dimension: section_id {
@@ -103,7 +110,7 @@ view: questions {
     type: average
     precision: 2
     value_format: "0.0"
-    group_label: "Questions"
+    #group_label: "Questions"
     sql: ${question_score};;
     drill_fields: [detail*]
   }

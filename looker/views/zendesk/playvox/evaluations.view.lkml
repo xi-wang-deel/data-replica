@@ -178,7 +178,7 @@ view: evaluations {
 
     measure: count_distinct_ZD_tickets {
       type: count_distinct
-      group_label: "Evaluations"
+      #group_label: "Evaluations"
       sql: ${zendesk_ticket_id} ;;
       drill_fields: [detail*]
     }
@@ -188,14 +188,14 @@ view: evaluations {
       type: average
       precision: 2
       value_format: "0.0"
-      group_label: "Evaluations"
+      #group_label: "Evaluations"
       sql: ${QA_score};;
       drill_fields: [detail*]
     }
 
     measure: number_of_failed_evaluations {
       type: count
-      group_label: "Evaluations"
+      #group_label: "Evaluations"
       filters: {
         field: is_goal_achieved
         value: "NO"
@@ -205,7 +205,7 @@ view: evaluations {
 
     measure: number_of_achieved_evaluations {
       type: count
-      group_label: "Evaluations"
+      #group_label: "Evaluations"
       filters: {
         field: is_goal_achieved
         value: "YES"
@@ -216,9 +216,17 @@ view: evaluations {
   measure: failure_rate {
     type: number
     value_format: "0.0%"
-    group_label: "Evaluations"
+    #group_label: "Evaluations"
     sql: ${number_of_failed_evaluations}* 1.0 /NULLIF(${count},0) ;;
 
+  }
+
+  measure: avg_amount_of_errors {
+    type: average
+    precision: 2
+    #group_label: "Evaluations"
+    sql: ${total_errors};;
+    drill_fields: [detail*]
   }
 
 
