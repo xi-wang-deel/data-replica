@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: proof_of_address_documents_snapshot
+    description:  ProofOfAddressDocuments snapshot
+              
+    columns:
+      - name: poa_document_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
