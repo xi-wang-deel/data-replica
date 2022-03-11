@@ -13,6 +13,7 @@ select
     original_file_name,
     translation_key,
     translation_content_type,
+    status,
     type,
     key,
     content_type,

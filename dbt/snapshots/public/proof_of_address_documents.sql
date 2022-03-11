@@ -16,6 +16,7 @@ select
     originalfilename as original_file_name,
     translationkey as translation_key,
     translationcontenttype as translation_content_type,
+    status,
     type,
     key,
     contenttype	as content_type,
