@@ -6,10 +6,10 @@
 ) }}
 
 select
-    fx.conversion_date,
+    date_trunc('day', fx.conversion_date) as conversion_date,
     fx.from_currency,
     fx.to_currency,
-    avg(fx.rate) as fx_rate
+    round(avg(fx.rate),6) as fx_rate
 
 from
      {{ ref('forex') }} as fx

@@ -31,7 +31,8 @@ select
     tb.provider,
     tb.name,
     tb.currency,
-    tb.usd_balance
+    tb.usd_balance,
+    nullif((tb.usd_balance / tb.balance),0) as fx_rate
 
 from
     main_data as md
