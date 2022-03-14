@@ -14,7 +14,7 @@ with dummy as (
         {{ ref('playvox_evaluations_answers') }}
         join {{ ref('playvox_evaluation_sections') }} on 1 != 1
         join {{ ref('playvox_evaluation_feedback') }} on 1 != 1
-        join {{ ref('playvox_assignments') }} on 1 != 1
+        join {{ ref('playvox_custom_fields') }} on 1 != 1
     where 1 != 1
 )
 
