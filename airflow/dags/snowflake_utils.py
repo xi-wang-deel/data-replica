@@ -136,7 +136,7 @@ def check_snapshot_duplicates():
         logging.info(' '.join(missing_pk))
 
     if delete_dups:
-        return f'use schema {target_db}.public' + '\n'.join(delete_dups)
+        return f'use schema {target_db}.public;' + '\n'.join(delete_dups)
 
     return
 
