@@ -32,7 +32,10 @@ select
     tb.name,
     tb.currency,
     tb.usd_balance,
-    nullif((tb.usd_balance / tb.balance),0) as fx_rate
+    case
+        when tb.balance = 0 then null
+        else nullif((tb.usd_balance / tb.balance),0)
+    end as fx_rate
 
 from
     main_data as md
