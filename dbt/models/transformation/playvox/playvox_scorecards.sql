@@ -6,6 +6,19 @@
     on_schema_change = "append_new_columns"
 ) }}
 
+-- Force dbt to run dims first
+-- noqa: disable=L045
+with dummy as (
+    select 1 as v
+    from 
+        {{ ref('playvox_scorecards_sections') }}
+        join {{ ref('playvox_scorecards_questions') }} on 1 != 1
+        join {{ ref('playvox_scorecards_feedback') }} on 1 != 1
+        join {{ ref('playvox_scorecards_answers') }} on 1 != 1
+        join {{ ref('playvox_assignments') }} on 1 != 1
+    where 1 != 1
+)
+
 select distinct
     nullif(_id, '') as scorecard_id,
     nullif(site_id, '') as site_id,

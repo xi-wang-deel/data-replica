@@ -6,6 +6,16 @@
     on_schema_change = "append_new_columns"
 ) }}
 
+-- Force dbt to run dims first
+-- noqa: disable=L045
+with dummy as (
+    select 1 as v
+    from 
+        {{ ref('playvox_assignment_skipped') }}
+        join {{ ref('playvox_assignment_interactions') }} on 1 != 1
+    where 1 != 1
+)
+
 select distinct
     nullif(_id, '') as workload_assignment_id,
     nullif(user_id, '') as user_id,

@@ -6,6 +6,18 @@
     on_schema_change = "append_new_columns"
 ) }}
 
+-- Force dbt to run dims first
+-- noqa: disable=L045
+with dummy as (
+    select 1 as v
+    from 
+        {{ ref('playvox_evaluations_answers') }}
+        join {{ ref('playvox_evaluation_sections') }} on 1 != 1
+        join {{ ref('playvox_evaluation_feedback') }} on 1 != 1
+        join {{ ref('playvox_assignments') }} on 1 != 1
+    where 1 != 1
+)
+
 select distinct
     _id as evaluation_id,
     nullif(reference, '')::int as zendesk_ticket_id,
