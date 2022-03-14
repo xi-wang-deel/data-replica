@@ -294,8 +294,11 @@ explore: fact_invoice_real {
      type: left_outer
      sql_on: ${treasury_transactions.reconciliation_id} = ${treasury_reconciliations.reconciliation_id};;
    }
-
  }
+
+explore: fact_late_payments_last_3_months {}
+
+
 
 explore: fact_payment_transactions {
   label: "Direct Transactions"
