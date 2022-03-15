@@ -9,13 +9,7 @@ view: fact_last_treasury_balance_per_day {
     sql: ${TABLE}."BALANCE_ID" ;;
   }
 
-  dimension: date {
-    type: string
-    hidden: yes
-    sql: ${TABLE}."DATE" ;;
-  }
-
-  dimension_group: created {
+  dimension_group: last_balance_created_at {
     type: time
     timeframes: [
       raw,
@@ -26,7 +20,22 @@ view: fact_last_treasury_balance_per_day {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: created {
+    label: "Balance Date"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: creator_email {
@@ -41,17 +50,16 @@ view: fact_last_treasury_balance_per_day {
 
   dimension: financial_account_id {
     type: number
-    hidden: yes
     sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
   }
 
-  measure: balance {
-    type: sum
+  dimension: balances {
+    type: number
     sql: ${TABLE}."BALANCE" ;;
   }
 
-  measure: usd_balance {
-    type: sum
+  dimension: usd_balances {
+    type: number
     sql: ${TABLE}."USD_BALANCE" ;;
   }
 
@@ -70,8 +78,48 @@ view: fact_last_treasury_balance_per_day {
     sql: ${TABLE}."CURRENCY" ;;
   }
 
+  dimension: fx_rate {
+    type: string
+    sql: ${TABLE}."FX_RATE" ;;
+  }
+
+  ########## MEASURES ##################
+
+  measure: balance {
+    type: sum
+    sql: ${TABLE}."BALANCE" ;;
+  }
+
+  measure: usd_balance {
+    type: sum
+    sql: ${TABLE}."USD_BALANCE" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [creator_type, creator_email, balance]
   }
+
+  ########## CUSTOM MEASURES ##################
+
+  measure: sum_investment_accounts {
+    type: number
+    sql: case
+         when  ${financial_account.account_use} in ('Savings')
+               then sum(${usd_balances})
+         else 0
+         end;;
+  }
+
+  measure: sum_client_money {
+    type: number
+    sql: case
+         when  ${financial_account.account_use} in ('PSP')
+               then sum(${usd_balances})
+         else 0
+         end;;
+  }
+
+
+
 }

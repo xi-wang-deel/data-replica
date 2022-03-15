@@ -91,6 +91,22 @@ explore: fact_invoice_components {
     sql_on: ${fact_transactions.transaction_id} = ${fact_invoice_components.transaction_id} ;;
   }
 
+  join: reconciliations {
+    from: fact_treasury_reconciliations
+    view_label: "Treasury Reconciliations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${fact_transactions.invoice_id} = ${reconciliations.deel_platform_id}  ;;
+  }
+
+  join: transactions {
+    from: fact_treasury_transactions
+    view_label: "Treasury Transactions"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
+  }
+
 
 
 }
@@ -281,18 +297,20 @@ explore: fact_invoice_real {
 
  explore: fact_transactions {
 
-   join: treasury_reconciliations {
+   join: reconciliations {
      from: fact_treasury_reconciliations
+    view_label: "Treasury Reconciliations"
      type: left_outer
      relationship: many_to_one
-     sql_on:  ${fact_transactions.invoice_id} = ${treasury_reconciliations.deel_platform_id}  ;;
+     sql_on:  ${fact_transactions.invoice_id} = ${reconciliations.deel_platform_id}  ;;
    }
 
-   join: treasury_transactions {
+   join: transactions {
      from: fact_treasury_transactions
+    view_label: "Treasury Transactions"
      relationship: one_to_many
      type: left_outer
-     sql_on: ${treasury_transactions.reconciliation_id} = ${treasury_reconciliations.reconciliation_id};;
+     sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
    }
  }
 

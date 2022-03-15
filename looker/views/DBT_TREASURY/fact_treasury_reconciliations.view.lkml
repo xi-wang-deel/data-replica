@@ -62,6 +62,16 @@ view: fact_treasury_reconciliations {
    sql: ${TABLE}."DEEL_PLATFORM_TYPE" ;;
  }
 
+  dimension: attachment_counter_party_amount {
+    type: number
+    sql: ${TABLE}."ATTACHMENT_COUNTER_PARTY_AMOUNT" ;;
+  }
+
+  dimension: attachment_counter_party_currency {
+    type: string
+    sql: ${TABLE}."ATTACHMENT_COUNTER_PARTY_CURRENCY" ;;
+  }
+
   ##############
   #---DETAIL---#
   ##############
