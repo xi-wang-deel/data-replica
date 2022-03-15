@@ -121,7 +121,7 @@ select
 
     fr.revenue_date,
     fr.sales_revenue_date,
-    iff(fc.contract_type ilike '%eor%' and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null),fec.first_deposit_paid_at,coalesce(fi.issued_at, fr.sales_revenue_date)) as crediting_date,
+    iff(fc.contract_type ilike '%eor%' and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null), coalesce(fec.first_deposit_paid_at, fr.sales_revenue_date), coalesce(fi.issued_at, fr.sales_revenue_date)) as crediting_date,
     fr.invoice_id,
     fr.profile_id,
     coalesce(fr.organization_id,fc.organization_id) as organization_id,
