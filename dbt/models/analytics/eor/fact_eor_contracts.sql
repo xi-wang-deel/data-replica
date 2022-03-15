@@ -195,6 +195,7 @@ select
     ec.is_termination_in_progress,
     ec.ending_type,
     ec.ending_additional_info,
+    ec.ending_additional_info['reason'] as ending_info_reason,
     ec.ending_approval_status,
     ec.ending_approved_at,
     ec.end_date_confirmed_at,
