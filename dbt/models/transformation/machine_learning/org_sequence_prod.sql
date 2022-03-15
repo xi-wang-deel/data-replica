@@ -21,29 +21,16 @@ org_series as (
 last_invoice_paid as (
     select
         te.organization_id,
-        max(i.paid_at) as last_invoice_paid_at
+        min(i.paid_at) as first_invoice_paid_at,
+        max(i.paid_at) as last_invoice_paid_at,
+        max(last_day(i.paid_at) + interval '1 day') as window_last_invoice_paid_at
     from 
         {{ active_snapshot('invoices_snapshot') }} i
         left join {{ active_snapshot('teams_snapshot') }} te 
             on i.team_id = te.team_id
-    where i.status = 'paid'
-    group by 1
-),
-
-window_last_invoice_paid as (
-    select
-        te.organization_id,
-        max(i.paid_at) as window_last_invoice_paid_at
-    from 
-        {{ active_snapshot('invoices_snapshot') }} i
-        left join {{ active_snapshot('teams_snapshot') }} te 
-            on i.team_id = te.team_id
-        left join last_invoice_paid lip 
-            on te.organization_id = lip.organization_id
     where 
         i.status = 'paid'
-        and i.paid_at < least(date_trunc('month', current_date()), 
-                               coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+        and i.paid_at < date_trunc('month', current_date())
     group by 1
 ),
 
@@ -52,7 +39,7 @@ contract_series as (
         te.organization_id,
         date_trunc('month', c.created_at) as month,
         row_number() over (partition by te.organization_id order by month desc) as month_no,
-        sum(case when c.contract_type <> 'eor' then 1 else 0 end) as total_contracts_created,
+        sum(case when c.contract_type != 'eor' then 1 else 0 end) as total_contracts_created,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as total_eor_created
     from 
         {{ active_snapshot('contract_snapshot') }} c
@@ -60,8 +47,7 @@ contract_series as (
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where c.created_at < least(date_trunc('month', current_date()), 
-                               coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where c.created_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2
 ),
 
@@ -70,7 +56,7 @@ contract_completed_series as (
         te.organization_id,
         date_trunc('month', c.completed_at) as month,
         row_number() over (partition by te.organization_id order by month desc) as month_no,
-        sum(case when c.contract_type <> 'eor' then 1 else 0 end) as total_contracts_completed,
+        sum(case when c.contract_type != 'eor' then 1 else 0 end) as total_contracts_completed,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as total_eor_completed
     from 
         {{ active_snapshot('contract_snapshot') }} c
@@ -78,8 +64,7 @@ contract_completed_series as (
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where c.completed_at < least(date_trunc('month', current_date()), 
-                                 coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where c.completed_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2
 ),
 
@@ -98,8 +83,7 @@ transaction_series as (
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where t.created_at < least(date_trunc('month', current_date()), 
-                               coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where t.created_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2
 ),
 
@@ -142,8 +126,7 @@ invoice_series as (
             on te.organization_id = lip.organization_id
     where 
         i.status = 'paid'
-        and i.paid_at < least(date_trunc('month', current_date()), 
-                              coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+        and i.paid_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2
 ),
 
@@ -159,8 +142,7 @@ revenue_series as (
             on fr.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where fr.revenue_date < least(date_trunc('month', current_date()), 
-                                  coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where fr.revenue_date < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2   
 ),
 
@@ -184,8 +166,7 @@ chat_ticket_series as (
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where zst.created_at < least(date_trunc('month', current_date()), 
-                                 coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where zst.created_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2   
 ),
 
@@ -207,8 +188,7 @@ custom_report_series as (
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where cdr.created_at < least(date_trunc('month', current_date()), 
-                                coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where cdr.created_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2   
 ),
 
@@ -224,8 +204,7 @@ custom_field_series as (
             on cf.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where cf.created_at < least(date_trunc('month', current_date()), 
-                               coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where cf.created_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2   
 ),
 
@@ -248,8 +227,7 @@ stock_options_series as (
             on te.organization_id = lip.organization_id
     where 
         eq.status = 'granted'
-        and eq.granted_at < least(date_trunc('month', current_date()), 
-                                 coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+        and eq.granted_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2   
 ),
 
@@ -269,8 +247,7 @@ stock_options_series_created as (
             on te.organization_id = lip.organization_id
     where 
         eq.status = 'granted'
-        and eq.created_at < least(date_trunc('month', current_date()), 
-                                 coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+        and eq.created_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2
 ),
 
@@ -284,8 +261,7 @@ teams_created_series as (
         {{ active_snapshot('teams_snapshot') }} te
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where te.created_at < least(date_trunc('month', current_date()), 
-                                coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where te.created_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2
 ),
 
@@ -305,8 +281,7 @@ profiles_created_series as (
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where p.created_at < least(date_trunc('month', current_date()), 
-                               coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where p.created_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2
 ),
 
@@ -326,8 +301,7 @@ advances_series as (
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where adv.approved_at < least(date_trunc('month', current_date()), 
-                                 coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where adv.approved_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2
 ),
 
@@ -346,8 +320,7 @@ advances_created_series as (
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where adv.created_at < least(date_trunc('month', current_date()), 
-                                 coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where adv.created_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2
 ),
 
@@ -370,8 +343,7 @@ cards_series as (
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-    where ct.created_at < least(date_trunc('month', current_date()), 
-                                coalesce(last_day(lip.last_invoice_paid_at) + interval '1 day', current_date()))
+    where ct.created_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1,2
 )
 
@@ -384,8 +356,8 @@ select
     coalesce(ccs.total_eor_completed, 0) as total_eor_completed,
     coalesce(ts.total_payin_transactions, 0) as total_payin_transactions,
     coalesce(ts.total_payout_transactions, 0) as total_payout_transactions,
-    coalesce(total_invoices_paid, 0) as total_invoices_paid,
-    coalesce(total_invoice_amount_usd, 0) as total_invoice_amount_usd,
+    coalesce(invs.total_invoices_paid, 0) as total_invoices_paid,
+    coalesce(invs.total_invoice_amount_usd, 0) as total_invoice_amount_usd,
     coalesce(invs.total_real_contract_invoices_paid, 0) as total_real_contract_invoices_paid,
     coalesce(invs.total_deel_invoices_paid, 0) as total_deel_invoices_paid,
     coalesce(invs.total_real_contract_invoice_amount_usd, 0) as total_real_contract_invoice_amount_usd,
@@ -404,17 +376,15 @@ select
     coalesce(advcs.total_requested_advances, 0) as total_requested_advances,
     coalesce(advcs.total_requested_advance_amount_usd, 0) as total_requested_advance_amount_usd,
     coalesce(cards.total_card_events, 0) as total_card_events,
-    coalesce(total_cards, 0) as total_cards,
-    coalesce(total_card_users, 0) as total_card_users,
-    coalesce(total_card_transactions, 0) as total_card_transactions,
-    coalesce(total_card_transaction_amount_usd, 0) as total_card_transaction_amount_usd
+    coalesce(cards.total_cards, 0) as total_cards,
+    coalesce(cards.total_card_users, 0) as total_card_users,
+    coalesce(cards.total_card_transactions, 0) as total_card_transactions,
+    coalesce(cards.total_card_transaction_amount_usd, 0) as total_card_transaction_amount_usd
     
 from
     org_series org
     left join last_invoice_paid lip
         on lip.organization_id = org.organization_id
-    left join window_last_invoice_paid wlip
-        on wlip.organization_id = org.organization_id
     left join contract_series cs
         on cs.organization_id = org.organization_id
         and cs.month_no = org.month_no
@@ -463,4 +433,3 @@ from
 
 where 
     lip.last_invoice_paid_at is not null  -- has paid at least 1 invoice
-    and wlip.window_last_invoice_paid_at is not null  -- has paid at least 1 invoice in the churn prediction data timeframe 
