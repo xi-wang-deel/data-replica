@@ -36,6 +36,7 @@ active_eor_contracts as (
             else 'partner'
         end as eor_type,
         case
+            when ec.is_termination_in_progress = 1 then 'termination_in_progress'
             when ec.first_deposit_paid_at is null then 'awaiting_deposit'
             when ec.start_date > current_date() then 'start_date_in_future'
             else 'live_employee'
