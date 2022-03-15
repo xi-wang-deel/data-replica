@@ -12,6 +12,8 @@ select
     explanation,
     type,
     attachments,
+    get(get(attachments,0), 'counterPartyAmount')::float as attachment_counter_party_amount,
+    get(get(attachments,0), 'counterPartyCurrency')::string as attachment_counter_party_currency,
     is_reconciled,
     deel_platform_id,
     deel_platform_type,
