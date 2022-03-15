@@ -90,8 +90,18 @@ view: eor_contracts_activity {
     sql: ${TABLE}."COMPLETED_DATE" ;;
   }
 
-  dimension: start_date {
-    type: date_raw
+  dimension_group: start {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
     sql: ${TABLE}."START_DATE" ;;
   }
 
