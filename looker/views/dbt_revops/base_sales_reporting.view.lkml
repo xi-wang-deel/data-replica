@@ -761,6 +761,167 @@ view: base_sales_reporting {
           and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
           then ${contract_id} end;;
   }
+  ##CONTRACTS credited
+  measure: total_credited_contracts {
+    group_label: "Contracts Credited"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          then ${contract_id} end;;
+  }
+
+  measure: partner_eor_credited_contracts {
+    group_label: "Contracts Credited"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'partner_eor'
+          then ${contract_id} end;;
+  }
+
+  measure: affiliate_eor_credited_contracts {
+    group_label: "Contracts Credited"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'affiliate_eor'
+          then ${contract_id} end;;
+  }
+
+  measure: deel_eor_credited_contracts {
+    group_label: "Contracts Credited"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'deel_eor'
+          then ${contract_id} end;;
+  }
+
+  measure: free_eor_credited_contracts {
+    group_label: "Contracts Credited"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'free_eor'
+          then ${contract_id} end;;
+  }
+
+  measure: contractor_credited_contracts {
+    group_label: "Contracts Credited"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'contractor'
+          then ${contract_id} end;;
+  }
+
+  measure: shield_credited_contracts {
+    group_label: "Contracts Credited"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'shield'
+          then ${contract_id} end;;
+  }
+
+##CONTRACTS CREDITED MTD
+  measure: total_credited_contracts_mtd {
+    group_label: "Contracts Credited - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+        and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: partner_eor_credited_contracts_mtd {
+    group_label: "Contracts Credited - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'partner_eor'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: affiliate_eor_credited_contracts_mtd {
+    group_label: "Contracts Credited - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'affiliate_eor'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: deel_eor_credited_contracts_mtd {
+    group_label: "Contracts Credited - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'deel_eor'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: free_eor_credited_contracts_mtd {
+    group_label: "Contracts Credited - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'free_eor'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: contractor_credited_contracts_mtd {
+    group_label: "Contracts Credited - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'contractor'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+
+  measure: shield_credited_contracts_mtd {
+    group_label: "Contracts Credited - MTD"
+    type: count_distinct
+    precision: 2
+    sql:
+      case
+        when ${TABLE}."CREDITING_REVENUE_IN_USD" > 0
+          and ${contract_category} = 'shield'
+          and date_part('day', current_timestamp) >= date_part('day', ${sales_revenue_raw})
+          then ${contract_id} end;;
+  }
+  ###
 
   ## CLIENTS total
   measure: total_active_organizations {
