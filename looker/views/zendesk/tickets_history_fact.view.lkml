@@ -18,7 +18,7 @@ view: tickets_history_fact {
           ,MAX(case when field_name = 'assignee_id' then updated else null end) AS last_updated_by_assignee
           ,MAX(case when field_name = 'requester_id' then updated else null end) AS last_updated_by_requester
           ,MAX(case when field_name = 'status' and value = 'solved' then updated else null end) AS solved
-          ,MIN(case when field_name = 'status' and value = 'solved' and updated > tc.created then updated else null end) AS first_solved
+          ,MIN(case when field_name = 'status' and value = 'solved' then updated else null end) AS first_solved
           ,MIN(case when field_name = 'status' and value = 'solved' and (tfh.updated > te.escalated_at or te.escalated_at is null) then updated else null end) AS first_solved_by_ex
           ,MAX(case when field_name = 'status' and value = 'closed' then updated else null end) AS closed
           ,MIN(case when field_name = 'status' and value = 'solved' and updated > tc.created then updated else null end) AS first_closed
