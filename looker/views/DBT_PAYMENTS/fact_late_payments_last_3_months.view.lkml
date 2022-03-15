@@ -99,6 +99,12 @@ view: fact_late_payments_last_3_months {
     sql: ${TABLE}."TO_PAY_GMV_MONTH_2" ;;
   }
 
+  dimension: to_pay_late_gmv_month_0 {
+    label: "To pay late GMV - month 0"
+    type: number
+    sql: ${TABLE}."TO_PAY_LATE_GMV_MONTH_0" ;;
+  }
+
   dimension: to_pay_gmv_total {
     label: "To pay GMV - total"
     type: number
@@ -166,6 +172,13 @@ view: fact_late_payments_last_3_months {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     type: sum
     sql: ${to_pay_gmv_month_2} ;;
+  }
+
+  measure: sum_to_pay_late_gmv_month_0 {
+    label: "To pay late GMV - month 0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    type: sum
+    sql: ${to_pay_late_gmv_month_0} ;;
   }
 
   measure: sum_to_pay_gmv_total {

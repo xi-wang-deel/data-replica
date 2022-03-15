@@ -46,6 +46,7 @@ teams as (
     round(sum(case when inv.last_due_date between date_trunc(month, current_date() - interval '2 month') and date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_2,
     round(sum(case when inv.last_due_date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_1,
     round(sum(case when inv.last_due_date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_0,
+    round(sum(case when inv.last_due_date between date_trunc(month, current_date()) and current_date() - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_late_gmv_month_0,
     to_char(max(case when inv.last_due_date between date_trunc(month, current_date() - interval '2 month') and date_trunc(month, current_date() - interval '1 month') - interval '1 day' then inv.last_due_date end),'YYYY-MM-DD') as last_due_month_2,
     to_char(max(case when inv.last_due_date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' then inv.last_due_date end),'YYYY-MM-DD') as last_due_month_1,
     to_char(max(case when inv.last_due_date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' then inv.last_due_date end),'YYYY-MM-DD') as last_due_month_0
@@ -67,6 +68,7 @@ final_q as (
     ifnull(a.amount_usd_month_0, 0) as revenue_usd_month_0,
     ifnull(b.paid_gmv_usd_month_0, 0) as paid_gmv_usd_month_0,
     ifnull(b.to_pay_gmv_month_0, 0) as to_pay_gmv_month_0,
+    ifnull(b.to_pay_late_gmv_month_0, 0) as to_pay_late_gmv_month_0,
     b.last_due_month_0,
     b.paid_gmv_usd_month_0 / nullif((b.paid_gmv_usd_month_0 + b.to_pay_gmv_month_0),0) as pct_paid_0,
     ifnull(a.amount_usd_month_1, 0) as revenue_usd_month_1,
