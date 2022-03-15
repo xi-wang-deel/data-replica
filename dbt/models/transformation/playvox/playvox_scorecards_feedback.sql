@@ -8,6 +8,7 @@ with base as (
     select
         f.value['_id']::text as feedback_id,
         a.answer_id,
+        a.scorecard_id,
         f.value['label']::text as label,
         f.value['required']::boolean as required,
         f.value['type']::text as type,
@@ -23,6 +24,7 @@ select
     b.feedback_id,
     o.value['_id']::text as option_id,
     b.answer_id,
+    b.scorecard_id,
     b.label,
     b.required,
     b.type,

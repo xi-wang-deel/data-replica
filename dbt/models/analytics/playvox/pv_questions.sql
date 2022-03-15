@@ -41,10 +41,12 @@ left join {{ ref('playvox_scorecards_sections') }} as es
     on es.section_id = ea.section_id
 left join {{ ref('playvox_scorecards_questions') }} as eq
     on eq.section_id = es.section_id
+    and eq.scorecard_id = es.scorecard_id
     and eq.question_id = ea.question_id
 left join {{ ref('playvox_scorecards_answers') }} as sa
     on eq.section_id = sa.section_id
     and eq.question_id = sa.question_id
+    and eq.scorecard_id = sa.scorecard_id
     and ea.answer_id = sa.answer_id
 left join feedback_aggregated_by_question as sc
     on pe.evaluation_id = sc.evaluation_id

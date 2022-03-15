@@ -2,7 +2,7 @@
     materialized = "incremental",
     schema = "playvox",
     tags = ["playvox"],
-    unique_key = "section_id",
+    unique_key = "scorecard_section_key",
     on_schema_change = "append_new_columns"
 ) }}
 
@@ -13,6 +13,7 @@ select distinct
     nullif(max_score, '')::decimal(5, 2) as max_score,
     nullif(weight, '')::decimal(5,2) as weight,
     nullif(name, '') as name,
-    current_timestamp as db_updated_at
+    current_timestamp as db_updated_at,
+    {{ dbt_utils.surrogate_key(['section_id', 'scorecard_id']) }} as scorecard_section_key
 from
     {{ source('api', 'playvox_scorecards_sections') }}

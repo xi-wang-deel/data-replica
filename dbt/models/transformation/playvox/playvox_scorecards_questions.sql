@@ -2,7 +2,7 @@
     materialized = "incremental",
     schema = "playvox",
     tags = ["playvox"],
-    unique_key = "question_id",
+    unique_key = "scorecard_question_key",
     on_schema_change = "append_new_columns"
 ) }}
 
@@ -17,6 +17,7 @@ select distinct
     nullif(tip, '') as tip,
     nullif(step, '')::decimal(5, 2) as step,
     nullif(component, '') as component,
-    current_timestamp as db_updated_at
+    current_timestamp as db_updated_at,
+    {{ dbt_utils.surrogate_key(['scorecard_id', 'question_id']) }} as scorecard_question_key
 from
     {{ source('api', 'playvox_scorecards_sections_questions') }}

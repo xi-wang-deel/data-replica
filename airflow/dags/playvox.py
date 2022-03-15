@@ -80,7 +80,9 @@ class PlayvoxOperator(BaseOperator):
 
                 if 'sections' in result:
                     sections = result.pop('sections')
-                    self._hold_sections(result['_id'], sections, table_name, 'sections')
+                    parent_id_name = (table_name[:-1] if table_name[-1] == 's' else table_name) + '_id'
+                    extra_ids = {parent_id_name: result['_id']}
+                    self._hold_sections(extra_ids, sections, table_name, 'sections')
 
                 self._holder(f'playvox_{table_name}', result)
 
@@ -88,36 +90,35 @@ class PlayvoxOperator(BaseOperator):
         return
 
 
-    def _hold_sections(self, parent_id: str, sections: List[dict], endpoint_name: str, child_name: str, filename: str=None):
+    def _hold_sections(self, ids: dict, sections: List[dict], parent_name: str, child_name: str, filename: str=None):
         
         if not sections:
             return
 
-        if filename is None: filename = f'playvox_{endpoint_name}_{child_name}'
+        if filename is None: filename = f'playvox_{parent_name}_{child_name}'
         else: filename += f'_{child_name}'
 
-        parent_id_name = (endpoint_name[:-1] if endpoint_name[-1] == 's' else endpoint_name) + '_id'
         child_id_name = (child_name[:-1] if child_name[-1] == 's' else child_name) + '_id'
 
         for section in sections:
-            extra_ids = {parent_id_name: parent_id, child_id_name: section.get('_id', 'null')}
+            extra_ids = {**ids, **{child_id_name: section.get('_id', '')}}
 
-            for field in ['answers', 'custom_fields', 'questions']:
+            for field in ['answers', 'custom_fields', 'questions']:             
                 if field not in section:
                     continue
 
                 if len(section.get(field)) > 0:
                     for s in section[field]:
                         self._hold_sections(
-                            parent_id=section.get('_id', 'null'),
+                            ids=extra_ids,
                             sections=[{**extra_ids, **s}],
-                            endpoint_name=child_name,
+                            parent_name=child_name,
                             child_name=field,
                             filename=filename,
                         )
                 del section[field]
   
-            self._holder(filename, {**{parent_id_name: parent_id}, **section})
+            self._holder(filename, {**ids, **section})
         return 
 
 
