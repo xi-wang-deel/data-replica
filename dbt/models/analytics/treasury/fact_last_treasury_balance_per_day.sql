@@ -9,6 +9,8 @@ with main_data as (
     select
         d.date,
         tb.financial_account_id,
+        tb.name,
+        tb.provider,
         max(tb.balance_id) as last_balance_id
     from
         {{ ref('dim_date') }} as d
@@ -17,7 +19,7 @@ with main_data as (
         on d.date >= date_trunc('day', tb.created_at)
     where tb.dbt_valid_to is null
         and d.date between '2020-11-12' and current_date()
-    group by 1,2
+    group by 1,2,3,4
 )
 
 select
