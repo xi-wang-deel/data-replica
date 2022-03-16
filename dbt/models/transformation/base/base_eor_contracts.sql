@@ -254,7 +254,7 @@ select
     ec.employment_state,
     es.status as sow_status,
     es.scope,
-    es.job_title,
+    trim(es.job_title) as job_title,
     es.employee_legal_name,
     es.employee_email,
     es.employee_address,

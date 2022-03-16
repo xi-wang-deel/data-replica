@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "eor",
     tags = ["eor"]
-)}}
+) }}
 
 select
     eor_sow_id,
@@ -21,7 +21,7 @@ select
     eor_employee_signed_at,
     client_signed_at,
     employee_signed_at,
-    job_title,
+    trim(job_title) as job_title,
     employee_legal_name,
     employee_email,
     employee_address,
