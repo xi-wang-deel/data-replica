@@ -232,7 +232,8 @@ join: tickets_chats {
     from: sections
     view_label: "Playvox"
     type: left_outer
-    sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id} ;;
+    sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
+            and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
     relationship: one_to_many
   }
 
@@ -241,6 +242,7 @@ join: tickets_chats {
     view_label: "Playvox"
     type: left_outer
     sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
+            and ${questions.scorecard_id} = ${sections.scorecard_id}
             and ${questions.section_id} = ${sections.section_id} ;;
     relationship: one_to_many
   }

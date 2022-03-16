@@ -19,9 +19,10 @@ view: tickets_history_fact {
           ,MAX(case when field_name = 'requester_id' then updated else null end) AS last_updated_by_requester
           ,MAX(case when field_name = 'status' and value = 'solved' then updated else null end) AS solved
           ,MIN(case when field_name = 'status' and value = 'solved' then updated else null end) AS first_solved
+          ,MIN(case when field_name = 'status' and value in ('solved', 'closed') then updated else null end) AS first_solved_or_closed
           ,MIN(case when field_name = 'status' and value = 'solved' and (tfh.updated > te.escalated_at or te.escalated_at is null) then updated else null end) AS first_solved_by_ex
           ,MAX(case when field_name = 'status' and value = 'closed' then updated else null end) AS closed
-          ,MIN(case when field_name = 'status' and value = 'solved' and updated > tc.created then updated else null end) AS first_closed
+          ,MIN(case when field_name = 'status' and value = 'closed' and updated > tc.created then updated else null end) AS first_closed
           ,MIN(case when field_name = 'status' and value = 'closed' and (tfh.updated > te.escalated_at or te.escalated_at is null) then updated else null end) AS first_closed_by_ex
           ,MAX(updated) AS updated
           ,MIN(case when field_name = 'assignee_id' then updated else null end) AS initially_assigned
@@ -197,6 +198,21 @@ view: tickets_history_fact {
       year
     ]
     sql:${TABLE}.first_solved ;;
+  }
+
+  dimension_group: first_solved_or_closed {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql:${TABLE}.first_solved_or_closed ;;
   }
 
   dimension_group: first_solved_by_ex {

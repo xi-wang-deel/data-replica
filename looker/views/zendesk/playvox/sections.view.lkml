@@ -24,6 +24,13 @@ view: sections {
     sql: ${TABLE}."EVALUATION_ID" ;;
   }
 
+  dimension: scorecard_id {
+    type: string
+    hidden: yes
+    group_label: "Sections"
+    sql: ${TABLE}."SCORECARD_ID" ;;
+  }
+
   dimension: section_key {
     type: string
     hidden: yes

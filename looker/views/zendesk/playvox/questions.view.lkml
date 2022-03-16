@@ -23,6 +23,13 @@ view: questions {
     sql: ${TABLE}."EVALUATION_ID" ;;
   }
 
+  dimension: scorecard_id {
+    type: string
+    hidden: yes
+    group_label: "Questions"
+    sql: ${TABLE}."SCORECARD_ID" ;;
+  }
+
   dimension: question_key {
     type: string
     hidden: yes

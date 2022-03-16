@@ -25,6 +25,13 @@ view: evaluations {
     sql: ${TABLE}."EVALUATION_ID" ;;
   }
 
+  dimension: scorecard_id {
+    type: string
+    hidden: yes
+    group_label: "Evaluations"
+    sql: ${TABLE}."SCORECARD_ID" ;;
+  }
+
   dimension: agent_id {
     hidden:  yes
     type: number
@@ -85,6 +92,7 @@ view: evaluations {
 
   dimension_group: evaluated_at {
     type: time
+    label: "Evaluation Created At"
     datatype: timestamp
     timeframes: [
       raw,
@@ -100,6 +108,26 @@ view: evaluations {
       month_name
     ]
     sql: ${TABLE}."EVALUATION_DATE" ;;
+  }
+
+  dimension_group: evaluation_completed_at {
+    type: time
+    label: "Evaluation Completed At"
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}."EVALUATION_UPDATED_DATE" ;;
   }
 
   dimension: signed_at_date {

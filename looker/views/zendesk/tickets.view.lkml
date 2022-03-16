@@ -469,6 +469,63 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+
+
+  ##############################################################
+  #          DIMENSIONS FOR CX NORAH      #
+  ##############################################################
+  dimension: is_zd_norah_resolved {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${is_solved} = true and ${groups.name} = 'Norah' and ${zd_jira_links.ticket_id} is null then true else false end;;
+    description: "Tickets Resolved in ZD (not Escalated)."
+  }
+
+  dimension: is_jira_norah_resolved {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${is_solved} = true and ${groups.name} = 'Norah' and ${zd_jira_links.ticket_id} is not null then true else false end;;
+    description: "Tickets Resolved in ZD (not Escalated)."
+  }
+
+  measure: count_zd_norah_resolved {
+    group_label: "CX measures"
+    label: "Count Norah tickets resolved in ZD"
+    type: count_distinct
+    filters: {
+      field: is_zd_norah_resolved
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Norah tickets resolved in ZD"
+  }
+
+  measure: count_jira_norah_resolved {
+    group_label: "CX measures"
+    label: "Count Norah tickets resolved in JIRA"
+    type: count_distinct
+    filters: {
+      field: is_jira_norah_resolved
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Norah tickets resolved in JIRA"
+  }
+
+
+  measure: norah_zd_resolution_rate {
+    group_label: "CX measures"
+    label: "% Norah Tickets Resolved in ZD"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_zd_norah_resolved}/nullif(${count_zd_norah_resolved}+ ${count_jira_norah_resolved},0) * 100 ;;
+    drill_fields: [ticket_detail*]
+  }
+
   ##############################################################
   #          DIMENSIONS FOR CX      #
   ##############################################################
@@ -526,6 +583,8 @@ view: tickets{
     type: number
     sql: ${TABLE}.custom_deel_cs_csat_score ;;
   }
+
+
 
   dimension: csat_reason {
     group_label: "CX dimensions"
@@ -1037,7 +1096,7 @@ view: tickets{
 #                         CX MEASURES                        #
 ##############################################################
 
-  measure: count_csat_responses {
+  measure: count_agent_csat_responses {
     type: sum
     group_label: "CX measures"
     sql: case
@@ -1047,17 +1106,42 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
-  measure: avg_agent_csat_score {
-    type: average
+  measure: count_deel_cs_csat_responses {
+    type: sum
     group_label: "CX measures"
-    sql: ${agent_csat_score} ;;
+    sql: case
+            when ${deel_cs_csat_score} is not null then 1
+            else 0
+         end ;;
     drill_fields: [ticket_detail*]
   }
 
-  measure: avg_deel_csat_score {
-    type: average
+  measure: count_agent_csat_score_4_or_5 {
+    type: count_distinct
+    hidden: yes
+    sql: case when ${agent_csat_score} in ('4','5') then 1 else 0 end ;;
+  }
+
+  measure: count_deel_cs_csat_score_4_or_5 {
+    type: count_distinct
+    hidden: yes
+    sql: case when ${deel_cs_csat_score} in ('4','5') then 1 else 0 end ;;
+  }
+
+  measure: avg_agent_csat_score {
+    type: number
     group_label: "CX measures"
-    sql: ${deel_cs_csat_score} ;;
+    value_format: "0.00\%"
+    sql: ${count_agent_csat_score_4_or_5}/ nullif(${count_agent_csat_responses}, 0) * 100 ;;
+    drill_fields: [ticket_detail*]
+  }
+
+
+  measure: avg_deel_csat_score {
+    type: number
+    group_label: "CX measures"
+    value_format: "0.00\%"
+    sql: ${count_deel_cs_csat_score_4_or_5}/ nullif(${count_deel_cs_csat_responses}, 0) * 100 ;;
     drill_fields: [ticket_detail*]
   }
 
