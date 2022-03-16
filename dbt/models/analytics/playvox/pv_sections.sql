@@ -9,6 +9,7 @@ select
     {{ dbt_utils.surrogate_key(['evaluation_id', 'section_id']) }} as section_key,
     pvq.zendesk_ticket_id,
     pvq.evaluation_id,
+    pvq.scorecard_id,
     pvq.section_id,
     pvq.section_name,
     pvq.section_max_score,
@@ -17,6 +18,6 @@ select
     array_to_string(array_agg(pvq.question_feedback), ', ') as section_feedback
 from
     {{ ref('pv_questions') }} as pvq
-group by 1,2,3,4,5,6
+group by 1,2,3,4,5,6,7
 
 

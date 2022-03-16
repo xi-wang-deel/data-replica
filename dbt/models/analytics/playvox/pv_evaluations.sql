@@ -34,6 +34,7 @@ select
         else 'YES'
     end as is_goal_achieved,
     pe.date_created as evaluation_date,
+    pe.updated_at as evaluation_updated_date,
     pe.agent_agree as signed_date,
     case
         when pe.agent_agree is not null then 'YES'
@@ -41,6 +42,7 @@ select
     end as is_evaluation_signed,
     pe.feedback,
     pe.total_errors,
+    pe.scorecard_id,
     sc.name as scorecard_name
 
 from
@@ -58,3 +60,4 @@ from
         and pe.agent_id = pa.user_id
     left join {{ ref('playvox_workloads') }} as pw
         on pa.workload_id = pw.workload_id
+where pe.status = 'active'

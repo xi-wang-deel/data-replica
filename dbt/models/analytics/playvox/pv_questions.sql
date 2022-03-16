@@ -8,19 +8,22 @@
 with feedback_aggregated_by_question as (
     select
         ef.evaluation_id,
+        sf.scorecard_id,
         ef.answer_id,
         array_agg(distinct sf.value) as question_feedback
     from
         {{ ref('playvox_evaluation_feedback') }} as ef
     left join {{ ref('playvox_scorecards_feedback') }} as sf
         on ef.value = sf.option_id
-    group by 1,2
+        and ef.feedback_id = sf.feedback_id
+    group by 1,2,3
 )
 
 select
     {{ dbt_utils.surrogate_key(['pe.evaluation_id', 'ea.question_id']) }} as question_key,
     pe.zendesk_ticket_id,
     pe.evaluation_id,
+    es.scorecard_id,
     es.section_id,
     es.name as section_name,
     es.max_score as section_max_score,
@@ -51,3 +54,4 @@ left join {{ ref('playvox_scorecards_answers') }} as sa
 left join feedback_aggregated_by_question as sc
     on pe.evaluation_id = sc.evaluation_id
     and ea.answer_id = sc.answer_id
+    and sc.scorecard_id = sa.scorecard_id

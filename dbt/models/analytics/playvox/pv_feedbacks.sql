@@ -15,3 +15,4 @@ from
     {{ ref('playvox_evaluation_feedback') }} as ef
 left join {{ ref('playvox_scorecards_feedback') }} as sf
     on ef.value = sf.option_id
+    and ef.feedback_id = sf.feedback_id
