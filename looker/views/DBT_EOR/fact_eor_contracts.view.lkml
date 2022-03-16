@@ -291,6 +291,11 @@ view: fact_eor_contracts {
     sql: ${TABLE}."ENDING_ADDITIONAL_INFO" ;;
   }
 
+  dimension: ending_info_reason {
+    type: string
+    sql: ${TABLE}."ENDING_INFO_REASON" ;;
+  }
+
   dimension: ending_approval_status {
     type: string
     sql: ${TABLE}."ENDING_APPROVAL_STATUS" ;;
@@ -1504,6 +1509,22 @@ view: fact_eor_contracts {
          END;;
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
+
+  measure: min_salary {
+    type: min
+    sql: ${salary} ;;
+  }
+
+  measure: max_salary {
+    type: max
+    sql: ${salary} ;;
+  }
+
+  measure: median_salary {
+    type: median
+    sql: ${salary} ;;
+  }
+
 # EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO QUOTE RESPONDED [MINUTES]
   measure: quote_responded_time_p10 {
     type: percentile
