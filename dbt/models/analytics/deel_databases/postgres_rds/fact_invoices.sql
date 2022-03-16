@@ -142,4 +142,4 @@ from
         on icdd.invoice_id = i.invoice_id
     left join conversion as c
         on i.currency = c.to_currency
-        and i.paid_at::date = c.conversion_date
+        and coalesce(i.paid_at::date, current_date()) = c.conversion_date

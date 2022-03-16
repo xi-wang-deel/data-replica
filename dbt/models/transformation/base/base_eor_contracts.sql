@@ -209,6 +209,16 @@ contract_requirements_summary as (
         count(distinct case when(is_optional != 'true' or is_optional is null) then requirement_id end) - count(distinct case when (is_optional != 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_missing_files
     from temp_contract_requirements
     group by 1,2
+),
+
+conversion_for_pricing_amount as (
+    select
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    where fxt.conversion_date::date = current_date - interval '1 day'
+    group by 1, 2
 )
 
 select
@@ -276,7 +286,7 @@ select
     ec.health_insurance_amount_realized,
     ec.has_work_visa, 
     ec.quote,
-    coalesce(es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, null)) as management_fee_usd,
+    round(coalesce(es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.rate))) as management_fee_usd,
     eor.quote_currency as quote_currency,
     es.management_fee,
     es.health_benefit,
@@ -404,3 +414,5 @@ from
         on lcc.contract_id = ec.contract_id
     left join last_contractor_changes lconc
         on lconc.profile_id = ec.employee_profile_id
+    left join conversion_for_pricing_amount cfpa
+        on cfpa.to_currency = c.currency

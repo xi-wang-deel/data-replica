@@ -52,13 +52,20 @@ conversion as (
     group by 1, 2, 3
 ),
 
-saas_pricing_input as (
-    select distinct
-        sfs.team_id,
+saas_pricing_input_per_contract as (
+    select
         sfs.contract_id,
-        sfs.amount
+        sum(sfs.amount) as amount
     from {{ active_snapshot('saasfees_snapshot') }} sfs
-    where type = 'per_contract'
+    group by 1
+),
+
+saas_pricing_input_per_team as (
+    select
+        sfs.team_id,
+        sum(sfs.amount) as amount
+    from {{ active_snapshot('saasfees_snapshot') }} sfs
+    group by 1
 )
 
 -- TODO: Remove window finctions so there is no need to use distinct
@@ -93,11 +100,7 @@ select distinct
         when cs.contract_type in ('eor', 'employee') then 'eor'
         else 'other'
     end as contract_type_group,
-    case
-        when spi_cs.amount is not null then spi_cs.amount
-        when cs.contract_type in ('eor', 'employee') then bec.management_fee_usd
-        else spi_ts.amount
-    end as pricing_amount_usd,
+    iff(cs.contract_type in ('eor', 'employee'), bec.management_fee_usd, coalesce(spi_cs.amount, spi_ts.amount)) as pricing_amount_usd,
     cs.is_latest_contract_for_contractor,
     cs.completed_at,
     cs.completion_date,
@@ -227,10 +230,10 @@ from
         on cs.seniority_id = ss.seniority_id
     left join update_of_contractor_signed_date uocsd
         on uocsd.contract_id = cs.contract_id
-    left join saas_pricing_input as spi_cs
+    left join saas_pricing_input_per_contract as spi_cs
         on spi_cs.contract_id = cs.contract_id
-    left join saas_pricing_input as spi_ts
-        on spi_ts.team_id = ts.team_id
+    left join saas_pricing_input_per_team as spi_ts
+        on spi_ts.team_id = cs.team_id
     -- Salary insight joins
     left join {{ ref('salary_model_new_20211129') }} as smn
         on lower(smn.jobtitle) = lower(cs.job_title_name)
