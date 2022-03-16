@@ -11,6 +11,7 @@ select distinct
     nullif(entity_id, '') as entity_id,
     nullif(ent_id, '') as ent_id,
     nullif(site_id, '') as site_id,
+    nullif(connector_id, '') as connector_id,
     nullif(name, '') as name,
     nullif(status, '') as status,
     nullif(type, '') as type,
