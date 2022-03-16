@@ -209,7 +209,15 @@ select
     rci.transformed_contract_oid,
     rci.outstanding_balance_payment_id,
     coalesce(cs.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
-    coalesce(cs.client_profile_id, i.profile_id) as transformed_client_profile_id
+    coalesce(cs.client_profile_id, i.profile_id) as transformed_client_profile_id,
+
+    --custom fields for receivables report
+    case when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 <= 0 then 'current'
+         when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 0 and 30 then '0 - 30 days'
+         when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 30 and 60 then '31 - 60 days'
+         when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 60 and 90 then '61 - 90 days'
+         when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 > 90 then '90+ days'
+    end as current_overdue_category
 
 
 from

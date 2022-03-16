@@ -40,9 +40,11 @@ teams as (
     org.billing_country_code,
     org.first_payment_date,
     case when fc.contract_type = 'eor' then 'EOR' else 'SaaS' end as revenue_type,
+    round(sum(case when inv.last_due_date <= date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status = 'paid' then inv.amount_usd else 0 end)) as paid_gmv_usd_month_historically,
     round(sum(case when inv.last_due_date between date_trunc(month, current_date() - interval '2 month') and date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status = 'paid' then inv.amount_usd else 0 end)) as paid_gmv_usd_month_2,
     round(sum(case when inv.last_due_date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status = 'paid' then inv.amount_usd else 0 end)) as paid_gmv_usd_month_1,
     round(sum(case when inv.last_due_date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status = 'paid' then inv.amount_usd else 0 end)) as paid_gmv_usd_month_0,
+    round(sum(case when inv.last_due_date <= date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_historically,
     round(sum(case when inv.last_due_date between date_trunc(month, current_date() - interval '2 month') and date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_2,
     round(sum(case when inv.last_due_date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_1,
     round(sum(case when inv.last_due_date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_0,
@@ -55,6 +57,7 @@ teams as (
   left join {{ ref('fact_contracts') }} fc on fc.contract_id = inv.contract_id
   left join {{ ref('dim_team') }} te on te.team_id = inv.team_id
   left join {{ ref('dim_organization') }} org on org.organization_id = te.organization_id
+  where inv.type = 'PAYMENT'
   group by 1,2,3,4,5,6,7
 ),
 
@@ -80,6 +83,8 @@ final_q as (
     ifnull(b.paid_gmv_usd_month_2, 0) as paid_gmv_usd_month_2,
     ifnull(b.to_pay_gmv_month_2, 0) as to_pay_gmv_month_2,
     b.last_due_month_2,
+    ifnull(b.paid_gmv_usd_month_historically, 0) as paid_gmv_usd_month_historically,
+    ifnull(b.to_pay_gmv_month_historically, 0) as to_pay_gmv_month_historically,
     b.paid_gmv_usd_month_2 / nullif((b.paid_gmv_usd_month_2 + b.to_pay_gmv_month_2),0) as pct_paid_2,
     ifnull(b.to_pay_gmv_month_2 + b.to_pay_gmv_month_1 + b.to_pay_gmv_month_0, 0) as to_pay_gmv_total,
     (b.paid_gmv_usd_month_2 + b.paid_gmv_usd_month_1 + b.paid_gmv_usd_month_0) / nullif((b.paid_gmv_usd_month_2 + b.to_pay_gmv_month_2 + b.paid_gmv_usd_month_1 + b.to_pay_gmv_month_1 + b.paid_gmv_usd_month_0 + b.to_pay_gmv_month_0),0) as pct_paid_total

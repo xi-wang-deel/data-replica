@@ -593,6 +593,11 @@ view: fact_invoice_components {
     sql: ${TABLE}."TRANSFORMED_CLIENT_PROFILE_ID" ;;
   }
 
+  dimension: current_overdue_category {
+    type: string
+    sql: ${TABLE}."CURRENT_OVERDUE_CATEGORY" ;;
+  }
+
   ########################
   # CUSTOM DIMENSIONS
   ########################
