@@ -1,8 +1,8 @@
-{{config(
+{{ config(
     materialized = "table",
     schema = "product",
     tags = ["product"]
-)}}
+) }}
 
 with hr_int_distinct_id as (
     select distinct
@@ -37,4 +37,4 @@ from
     left join {{ active_snapshot('organizations_snapshot') }} as org
           on org.organization_id = op.organization_id
 where i.deleted_at is null
-and i.type in ('greenhouse', 'ashbyhq', 'hibob')
+and i.type not in ('bamboohr', 'bamboohrgp')    -- in ('greenhouse', 'ashbyhq', 'hibob', 'lever')
