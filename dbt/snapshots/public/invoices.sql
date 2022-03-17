@@ -69,6 +69,7 @@ select
     rates as currency_rates,
     payment_fees as payment_fees,
     exchange_fees as exchange_fees,
+    fx_fees_params,
     created_at,
     updated_at,
     deleted_at,

@@ -155,6 +155,7 @@ select
     i.currency_rates,
     i.payment_fees,
     i.exchange_fees,
+    i.fx_fees_params,
     i.created_at,
     i.updated_at,
 

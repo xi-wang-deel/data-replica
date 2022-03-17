@@ -12,6 +12,8 @@
 select 
     id as eor_time_off_id,
     eor_contract_id,
+    requester_id as requester_profile_id,
+    reviewer_id as reviewer_profile_id,
     start_date,
     end_date,
     status,
