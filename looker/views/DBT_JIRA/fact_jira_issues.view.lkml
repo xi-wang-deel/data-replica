@@ -110,6 +110,13 @@ dimension_group: sla_start_timer{
       label: "View in Jira"
   }
 
+  dimension: jira_epic_link {
+    type: string
+    sql: ${TABLE}."EPIC_KEY"  ;;
+      html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+      label: "View EPIC in Jira"
+  }
+
   dimension: issue_key {
     type: string
     sql: ${TABLE}."ISSUE_KEY"  ;;
@@ -709,6 +716,11 @@ dimension_group: sla_start_timer{
   measure: count {
     type: count
     drill_fields: [issue_detail*]
+  }
+
+  measure: total_story_points {
+    type: sum
+    sql: ${TABLE}."STORY_POINTS" ;;
   }
 
   measure: count_outside_sla {
