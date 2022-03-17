@@ -639,9 +639,9 @@ view: fact_invoice_components {
   dimension: days_paid_before_due_cutoff {
     type: string
     sql: case
-          when datediff(day, ${paid_time}, ${first_due_date_time}) > 0 then '1) early'
-          when datediff(day, ${paid_time}, ${first_due_date_time}) = 0 then '2) on-time'
-          else '3) late'
+          when datediff(day, ${paid_time}, ${first_due_date_time}) > 0 then '1) before due date'
+          when datediff(day, ${paid_time}, ${first_due_date_time}) = 0 then '2) on due date'
+          else '3) after due date'
         end ;;
   }
 
