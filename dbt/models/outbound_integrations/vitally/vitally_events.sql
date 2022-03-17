@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = "vitally",
     tags = ["vitally"]
-)}}
+) }}
 
 /*
 When defining a query below to sync in to Vitally, your query must follow these rules:
@@ -19,7 +19,7 @@ with all_events as (
         'New team created' as event,
         cl.created_at as timestamp,
         cl.organization_id as account_id,
-        null as user_id,
+        cl.owner_id as user_id,
         object_construct('Team name', cl.name,
                          'Fee %', cl.deel_fee_percent,
                          'Auto pay enabled?', cl.is_auto_pay_enabled,
@@ -31,11 +31,13 @@ with all_events as (
     select
         'New contract created' as event,
         fc.created_at as timestamp,
-        fc.organization_id as account_id,
+        coalesce(fc.organization_id, t.organization_id) as account_id,
         fc.client_profile_id as user_id,
         object_construct('Name', fc.name,
                          'Contract type', fc.contract_type) as meta_data
     from {{ ref('fact_contracts') }} fc
+    left join {{ ref('dim_team') }} t
+        on t.team_id = fc.team_id
 
     union all
 
@@ -43,7 +45,7 @@ with all_events as (
         'Contract termination requested' as event,
         eor.termination_requested_at as timestamp,
         fc.organization_id as account_id,
-        null as user_id,
+        eor.employee_profile_id as user_id,
         object_construct(
             'Requested termination date', eor.requested_termination_date,
             'Date requested', eor.termination_requested_at,
@@ -64,7 +66,7 @@ with all_events as (
         'EOR Quote Request' as event,
         eor.quote_requested_at as timestamp,
         fc.organization_id as account_id,
-        null as user_id,
+        eor.employee_profile_id as user_id,
         object_construct(
             'EOR quote request', eor.quote_requested_at,
             'Client name', eor.client_name,

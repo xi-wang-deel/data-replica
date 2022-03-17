@@ -123,7 +123,7 @@ outstanding_invoices as (
         client_profile_id as profile_id,
         'client' as user_type,
         count(*) as count_outstanding_invoices,
-        sum(amount_usd) as total_invoice_amount_usd_outstanding_invoices
+        round(sum(amount_usd),2) as total_invoice_amount_usd_outstanding_invoices
     from {{ ref('fact_invoices') }}
     where
         status in ('pending', 'open', 'preprocessing', 'processing')
@@ -135,7 +135,7 @@ outstanding_invoices as (
         contractor_profile_id,
         'contractor' as user_type,
         count(*) as count_outstanding_invoices,
-        sum(amount_usd) as total_invoice_amount_usd_outstanding_invoices
+        round(sum(amount_usd),2) as total_invoice_amount_usd_outstanding_invoices
     from {{ ref('fact_invoices') }}
     where
         status in ('pending', 'open', 'preprocessing', 'processing')
