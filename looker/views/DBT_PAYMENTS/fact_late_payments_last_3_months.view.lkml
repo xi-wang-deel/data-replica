@@ -17,22 +17,10 @@ view: fact_late_payments_last_3_months {
     sql: ${TABLE}."REVENUE_TYPE" ;;
   }
 
-  dimension: last_due_month_0 {
-    label: "Last due - month 0"
+  dimension: last_due_date {
+    label: "Last due date"
     type: string
-    sql: ${TABLE}."LAST_DUE_MONTH_0" ;;
-  }
-
-  dimension: last_due_month_1 {
-    label: "Last due - month -1"
-    type: string
-    sql: ${TABLE}."LAST_DUE_MONTH_1" ;;
-  }
-
-  dimension: last_due_month_2 {
-    label: "Last due month -2"
-    type: string
-    sql: ${TABLE}."LAST_DUE_MONTH_2" ;;
+    sql: ${TABLE}."LAST_DUE_DATE" ;;
   }
 
   dimension: name {
@@ -57,16 +45,10 @@ view: fact_late_payments_last_3_months {
     sql: ${TABLE}."PAID_GMV_USD_MONTH_1" ;;
   }
 
-  dimension: paid_gmv_usd_month_2 {
-    label: "Paid GMV USD - month -2"
+  dimension: paid_gmv_usd_month_historically {
+    label: "Paid GMV USD - historically"
     type: number
-    sql: ${TABLE}."PAID_GMV_USD_MONTH_2" ;;
-  }
-
-  dimension: revenue_usd_month_2 {
-    label: "Revenue USD - month -2"
-    type: number
-    sql: ${TABLE}."REVENUE_USD_MONTH_2" ;;
+    sql: ${TABLE}."PAID_GMV_USD_MONTH_HISTORICALLY" ;;
   }
 
   dimension: revenue_usd_month_0 {
@@ -81,6 +63,12 @@ view: fact_late_payments_last_3_months {
     sql: ${TABLE}."REVENUE_USD_MONTH_1" ;;
   }
 
+  dimension: revenue_usd_month_historically {
+    label: "Revenue USD - historically"
+    type: number
+    sql: ${TABLE}."REVENUE_USD_MONTH_HISTORICALLY" ;;
+  }
+
   dimension: to_pay_gmv_month_0 {
     label: "To pay GMV - month 0"
     type: number
@@ -93,10 +81,10 @@ view: fact_late_payments_last_3_months {
     sql: ${TABLE}."TO_PAY_GMV_MONTH_1" ;;
   }
 
-  dimension: to_pay_gmv_month_2 {
-    label: "To pay GMV - month -2"
+  dimension: to_pay_gmv_month_historically {
+    label: "To pay GMV - historically"
     type: number
-    sql: ${TABLE}."TO_PAY_GMV_MONTH_2" ;;
+    sql: ${TABLE}."TO_PAY_GMV_MONTH_HISTORICALLY" ;;
   }
 
   dimension: to_pay_late_gmv_month_0 {
@@ -109,6 +97,24 @@ view: fact_late_payments_last_3_months {
     label: "To pay GMV - total"
     type: number
     sql: ${TABLE}."TO_PAY_GMV_TOTAL" ;;
+  }
+
+  dimension: paid_eor_deposit_0 {
+    label: "Paid EOR deposit - month 0"
+    type: number
+    sql: ${TABLE}."PAID_EOR_DEPOSIT_0" ;;
+  }
+
+  dimension: paid_eor_deposit_1 {
+    label: "Paid EOR deposit - month 1"
+    type: number
+    sql: ${TABLE}."PAID_EOR_DEPOSIT_1" ;;
+  }
+
+  dimension: paid_eor_deposit_historically {
+    label: "Paid EOR deposit - historically"
+    type: number
+    sql: ${TABLE}."PAID_EOR_DEPOSIT_HISTORICALLY" ;;
   }
 
   measure: sum_paid_gmv_usd_month_0 {
@@ -125,18 +131,11 @@ view: fact_late_payments_last_3_months {
     sql: ${paid_gmv_usd_month_1} ;;
   }
 
-  measure: sum_paid_gmv_usd_month_2 {
-    label: "Paid GMV USD - month -2"
+  measure: sum_paid_gmv_usd_month_historically {
+    label: "Paid GMV USD - month historically"
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     type: sum
-    sql: ${paid_gmv_usd_month_2} ;;
-  }
-
-  measure: sum_revenue_usd_month_2 {
-    label: "Revenue USD - month -2"
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
-    type: sum
-    sql: ${revenue_usd_month_2} ;;
+    sql: ${paid_gmv_usd_month_historically} ;;
   }
 
   measure: sum_revenue_usd_month_0 {
@@ -153,6 +152,13 @@ view: fact_late_payments_last_3_months {
     sql: ${revenue_usd_month_1} ;;
   }
 
+  measure: sum_revenue_usd_month_historically {
+    label: "Revenue USD - historically"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    type: sum
+    sql: ${revenue_usd_month_historically} ;;
+  }
+
   measure: sum_to_pay_gmv_month_0 {
     label: "To pay GMV - month 0"
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -167,11 +173,11 @@ view: fact_late_payments_last_3_months {
     sql: ${to_pay_gmv_month_1} ;;
   }
 
-  measure: sum_to_pay_gmv_month_2 {
-    label: "To pay GMV - month -2"
+  measure: sum_to_pay_gmv_month_historically {
+    label: "To pay GMV - historically"
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     type: sum
-    sql: ${to_pay_gmv_month_2} ;;
+    sql: ${to_pay_gmv_month_historically} ;;
   }
 
   measure: sum_to_pay_late_gmv_month_0 {
@@ -179,6 +185,27 @@ view: fact_late_payments_last_3_months {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     type: sum
     sql: ${to_pay_late_gmv_month_0} ;;
+  }
+
+  measure: sum_paid_eor_deposit_0 {
+    label: "Paid EOR deposit - month 0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    type: sum
+    sql: ${paid_eor_deposit_0} ;;
+  }
+
+  measure: sum_paid_eor_deposit_1 {
+    label: "Paid EOR deposit - month 1"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    type: sum
+    sql: ${paid_eor_deposit_1} ;;
+  }
+
+  measure: sum_paid_eor_deposit_historically {
+    label: "Paid EOR deposit - historically"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    type: sum
+    sql: ${paid_eor_deposit_historically} ;;
   }
 
   measure: sum_to_pay_gmv_total {
@@ -194,5 +221,5 @@ view: fact_late_payments_last_3_months {
     type: number
     sql: sum(${paid_gmv_usd_month_0})/nullif((sum(${to_pay_gmv_month_0}) + sum(${paid_gmv_usd_month_0})),0) ;;
   }
-
 }
+
