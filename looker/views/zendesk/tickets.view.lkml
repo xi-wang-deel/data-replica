@@ -1118,13 +1118,13 @@ view: tickets{
 
   measure: count_agent_csat_score_4_or_5 {
     type: count_distinct
-    hidden: yes
+    group_label: "CX measures"
     sql: case when ${agent_csat_score} in ('4','5') then 1 else 0 end ;;
   }
 
   measure: count_deel_cs_csat_score_4_or_5 {
     type: count_distinct
-    hidden: yes
+    group_label: "CX measures"
     sql: case when ${deel_cs_csat_score} in ('4','5') then 1 else 0 end ;;
   }
 
