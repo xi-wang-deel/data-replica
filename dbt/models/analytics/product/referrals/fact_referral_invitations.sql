@@ -8,6 +8,7 @@
 select
     ris.referrals_id,
     ris.inviter_profile_id,
+    ps.email as inviter_email,
     ps.profile_type as inviter_type,
     ris.invitee_profile_id,
     ris.invitee_email,

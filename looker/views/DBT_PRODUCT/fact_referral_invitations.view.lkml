@@ -145,6 +145,11 @@ view: fact_referral_invitations {
     sql: ${TABLE}."INVITER_PROFILE_ID" ;;
   }
 
+  dimension: inviter_email {
+    type: string
+    sql: ${TABLE}."INVITER_EMAIL" ;;
+  }
+
   dimension: inviter_type {
     type: string
     sql: ${TABLE}."INVITER_TYPE" ;;
@@ -247,9 +252,24 @@ view: fact_referral_invitations {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  set: detail {
+    fields: [
+      inviter_email,
+      inviter_type,
+      invitee_email,
+      created_raw,
+      source,
+      status,
+      demo_raw,
+      suspicious_existing_invitee,
+      suspicious_many_eligible,
+      suspicious_too_fast
+    ]
+  }
+
   measure: invitees {
     type: count
-    drill_fields: [invitee_last_name, invitee_first_name]
+    drill_fields: [detail*]
   }
 
   measure: unique_inviters {
@@ -257,5 +277,8 @@ view: fact_referral_invitations {
     precision: 2
     sql: ${TABLE}."INVITER_PROFILE_ID" ;;
   }
+
+
+
 
 }
