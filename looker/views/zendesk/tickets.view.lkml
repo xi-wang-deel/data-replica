@@ -490,6 +490,12 @@ view: tickets{
     description: "Tickets Resolved in ZD (not Escalated)."
   }
 
+  dimension: is_norah_spam {
+    type: yesno
+    sql: ${TABLE}."IS_NORAH_SPAM"  = 'norahspm' ;;
+    description: "Flag for Tickets with norahspm tag"
+  }
+
   measure: count_zd_norah_resolved {
     group_label: "CX measures"
     label: "Count Norah tickets resolved in ZD"

@@ -9,10 +9,10 @@ view: tickets_history_fact {
           ,case
               when
                   (min(tchat.chat_first_response) > tc.created or min(tchat.chat_first_response) is NULL)
-                  then COALESCE(tc.created, MAX(case when field_name = 'status' and value = 'solved' then updated else null end))
+                  then COALESCE(tc.created, MAX(case when field_name = 'status' and value = 'solved' then updated else null end), MAX(case when field_name = 'status' and value = 'closed' then updated else null end))
               when
                   (min(tchat.chat_first_response) < tc.created or tc.created is NULL)
-                  then COALESCE( min(tchat.chat_first_response), MAX(case when field_name = 'status' and value = 'solved' then updated else null end))
+                  then COALESCE( min(tchat.chat_first_response), MAX(case when field_name = 'status' and value = 'solved' then updated else null end), MAX(case when field_name = 'status' and value = 'closed' then updated else null end))
           end as first_response
           ,MAX(case when field_name = 'status' then updated else null end) AS last_updated_status
           ,MAX(case when field_name = 'assignee_id' then updated else null end) AS last_updated_by_assignee
