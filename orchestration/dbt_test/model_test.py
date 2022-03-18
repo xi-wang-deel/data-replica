@@ -23,12 +23,13 @@ def main():
     if not adhoc:
         clone_db_for_pull_request()
 
-    drop_deleted_models(dbt_deleted)
-    prep_env()
-
     log.info('Getting models and snapshots to test')
     snapshots_str = snapshot_str(dbt_snapshots)
     models_str = model_str(dbt_models)
+
+    if not seed and not models_str and not snapshots_str:
+        log.info('Found no models to test. Exiting..')
+        return
 
     dbt_cmd = """
     #!/usr/bin/env bash
@@ -42,6 +43,9 @@ def main():
     if models_str or snapshots_str:
         dbt_cmd += f'dbt build -s {snapshots_str} {models_str};\n'
 
+
+    drop_deleted_models(dbt_deleted)
+    prep_env()
 
     log.info('Testing dbt changes')
     exe_cmd('dbt_test', dbt_cmd)   
@@ -75,7 +79,7 @@ def pr_dbt_files() -> tuple:
             if file_parts[1] == 'data' and seed_file is False:
                 seed_file = True
 
-            if file_parts[1] == 'sql' and adhoc is False:
+            if file_parts[1] in ('sql', 'sql_tests') and adhoc is False:
                 adhoc = True
         
     return (dbt_models, dbt_snapshots, dbt_deleted, seed_file, adhoc)
