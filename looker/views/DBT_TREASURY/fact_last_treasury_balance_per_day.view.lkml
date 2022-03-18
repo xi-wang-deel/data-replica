@@ -5,7 +5,6 @@ view: fact_last_treasury_balance_per_day {
   dimension: balance_id {
     type: number
     primary_key: yes
-    hidden: yes
     sql: ${TABLE}."BALANCE_ID" ;;
   }
 
@@ -60,7 +59,7 @@ view: fact_last_treasury_balance_per_day {
 
   dimension: usd_balances {
     type: number
-    sql: ${TABLE}."USD_BALANCE" ;;
+    sql: ${TABLE}."BALANCE_USD" ;;
   }
 
   dimension: provider {
@@ -92,7 +91,7 @@ view: fact_last_treasury_balance_per_day {
 
   measure: usd_balance {
     type: sum
-    sql: ${TABLE}."USD_BALANCE" ;;
+    sql: ${TABLE}."BALANCE_USD" ;;
   }
 
   measure: count {
