@@ -12,6 +12,16 @@ with deel_advance_root_cause as (
     from
         {{ ref('zd_tickets_field_history') }} as t
     where t.field_name = '1900004961013'
+        and t.is_update_active = 'Yes'
+),
+
+ norah_spam_tagged as (
+    select
+        tg.ticket_id,
+        tg.tag
+    from
+        {{ source('zendesk_support', 'ticket_tag') }} as tg
+    where tg.tag = 'norahspm'
 )
 
 select
@@ -83,6 +93,7 @@ select
         when tic.custom_agent_empathy_score = 'agent_empathy_score_4' then 4
         when tic.custom_agent_empathy_score = 'agent_empathy_score_5' then 5
     end as custom_agent_empathy_score,
+    tg.tag as is_norah_spam,
 
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
@@ -96,3 +107,6 @@ from {{ source('zendesk_support', 'ticket') }} as tic
             on tic.submitter_id = ur.id
     left join deel_advance_root_cause as dar
             on dar.ticket_id = tic.id
+    left join norah_spam_tagged as tg
+            on tic.id = tg.ticket_id
+
