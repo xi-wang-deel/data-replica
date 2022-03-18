@@ -41,6 +41,20 @@ explore: fact_contracts {
     sql_on: ${client.id} = ${fact_contracts.client_profile_id} ;;
   }
 
+  join: fact_edd1_screenings {
+    from: fact_edd1_screenings
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_edd1_screenings.profile_id} = ${fact_contracts.client_profile_id} ;;
+  }
+
+  join: fact_edd2_screenings {
+    from: fact_edd2_screenings
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_edd2_screenings.profile_id} = ${fact_contracts.client_profile_id} ;;
+  }
+
   join: contractor {
     from:  dim_contractor
     type: left_outer
