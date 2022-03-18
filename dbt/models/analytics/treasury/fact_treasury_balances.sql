@@ -3,13 +3,14 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "treasury",
     tags = ["postgres_rds_dimensions", "transform"]
-)}}
+) }}
 
 select 
     tb.balance_id,
     tb.created_at,
     tu.email as creator_email,
     tb.creator_type,
+    tb.financial_account_key,
     tb.financial_account_id,
     tb.balance,
     tb.provider,
