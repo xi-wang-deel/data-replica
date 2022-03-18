@@ -1987,6 +1987,22 @@ view: fact_eor_contracts {
     drill_fields: [employee_legal_name, eor_name, employment_country]
   }
 
+  measure: count_distinct_employee_email {
+    type: count_distinct
+    sql: ${employee_email};;
+    drill_fields: [
+      contract.contract_id,
+      contract.admin_dash_link,
+      contract.contractor_profile_id,
+      contract.status,
+      employee_legal_name,
+      employee_address,
+      dim_contractor.birth_date,
+      employee_email,
+      dim_organization.company_name
+    ]
+  }
+
 }
 
 view: derived_active_nondeel_country_count {
