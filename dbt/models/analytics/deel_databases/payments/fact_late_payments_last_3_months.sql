@@ -39,6 +39,7 @@ teams as (
    select
     org.organization_id,
     org.csm,
+    org.name,
     org.account_owner,
     org.legal_entity_country_code,
     org.billing_country_code,
@@ -57,22 +58,23 @@ teams as (
     round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date <= date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('paid','processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_historically,
     round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('paid','processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_1,
     round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('paid','processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_0
-  from {{ ref('fact_invoice_components') }} inv
-  join {{ ref('fact_invoice_real') }} fir on fir.invoice_id = inv.real_invoice_id
+
+from {{ ref('fact_invoice_components') }} inv
+  left join {{ ref('fact_invoice_real') }} fir on fir.invoice_id = inv.real_invoice_id
   left join {{ ref('fact_contracts') }} fc on fc.contract_id = inv.contract_id
   left join {{ ref('dim_team') }} te on te.team_id = inv.team_id
   left join {{ ref('dim_organization') }} org on org.organization_id = te.organization_id
   where inv.type in ('EOR_DEPOSIT', 'PAYMENT')
-  group by 1,2,3,4,5,6,7
+  group by 1,2,3,4,5,6,7,8
 ),
 
 final_q as (
     select
-    a.organization_id as org_id,
-    a.name as name,
-    a.csm as csm,
-    a.revenue_type,
-    a.account_owner as account_owner,
+    coalesce(a.organization_id, b.organization_id) as org_id,
+    coalesce(a.name, b.name) as name,
+    coalesce(a.csm, b.csm) as csm,
+    coalesce(a.revenue_type, b.revenue_type) as revenue_type,
+    coalesce(a.account_owner, b.account_owner) as account_owner,
     ifnull(a.amount_usd_month_0, 0) as revenue_usd_month_0,
     ifnull(b.paid_gmv_usd_month_0, 0) as paid_gmv_usd_month_0,
     ifnull(b.to_pay_gmv_month_0, 0) as to_pay_gmv_month_0,
@@ -89,7 +91,7 @@ final_q as (
     ifnull(b.paid_eor_deposit_historically, 0) as paid_eor_deposit_historically,
     ifnull(b.to_pay_gmv_month_historically + b.to_pay_gmv_month_1 + b.to_pay_gmv_month_0, 0) as to_pay_gmv_total
     from base2 a
-    left join teams b
+    full outer join teams b
     on a.organization_id = b.organization_id and a.revenue_type = b.revenue_type
 )
 
