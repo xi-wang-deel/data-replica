@@ -81,6 +81,296 @@ with all_events as (
             on fc.contract_id = eor.contract_id
     where 
         eor.quote_requested_at is not null
+
+    union all
+
+    select
+        'EOR Quote signed' as event,
+        coalesce(eor.quote_responded_at, fc.contractor_signed_at) as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Client name', eor.client_name,
+            'EOR quote requested', eor.quote_requested_at,
+            'Client country', eor.client_country,
+            'Employee nationality', eor.employee_nationality
+        ) as meta_data
+    from
+        {{ ref('fact_eor_contracts') }} eor
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+    where
+        coalesce(eor.quote_responded_at, fc.contractor_signed_at) is not null
+
+    union all
+
+    select
+        'Deposit paid' as event,
+        eor.first_deposit_paid_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Client name', eor.client_name,
+            'EOR quote requested', eor.quote_requested_at,
+            'Client country', eor.client_country,
+            'Deposit amount', eor.total_deposit_paid_usd
+        ) as meta_data
+    from
+        {{ ref('fact_eor_contracts') }} eor
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+    where
+        eor.first_deposit_paid_at is not null
+
+    union all
+
+    select
+        'Awaiting additional info from Employee' as event,
+        cs.updated_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email,
+            'Employee nationality', eor.employee_nationality,
+            'Employment country', eor.employment_country,
+            'Deposit amount', eor.total_deposit_paid_usd,
+            'Start date', eor.start_date
+            -- TODO: Employee Specialist Assigned or actioning
+        ) as meta_data
+    from
+        {{ ref('contract_snapshot') }} cs
+        join {{ ref('fact_eor_contracts') }} eor
+            on eor.contract_id = cs.contract_id
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+    where
+        cs.contract_type = 'employee'
+        and cs.status = 'new'
+        qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+
+    union all
+
+    select
+        'Awaiting Additional info review' as event,
+        cs.updated_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email,
+            'Employee nationality', eor.employee_nationality,
+            'Employment country', eor.employment_country,
+            'Deposit amount', eor.total_deposit_paid_usd,
+            'Start date', eor.start_date
+            -- TODO: Employee Specialist Assigned or actioning
+        ) as meta_data
+    from
+        {{ ref('contract_snapshot') }} cs
+        join {{ ref('fact_eor_contracts') }} eor
+            on eor.contract_id = cs.contract_id
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+    where
+        cs.contract_type = 'employee'
+        and cs.status = 'under_review'
+        qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+
+    union all
+
+    select
+        'Waiting for Deel to send EA to employee' as event,
+        cs.updated_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email,
+            'Employee nationality', eor.employee_nationality,
+            'Employment country', eor.employment_country,
+            'Deposit amount', eor.total_deposit_paid_usd,
+            'Start date', eor.start_date
+            -- TODO: Employee Specialist Assigned or actioning
+        ) as meta_data
+    from
+        {{ ref('contract_snapshot') }} cs
+        join {{ ref('fact_eor_contracts') }} eor
+            on eor.contract_id = cs.contract_id
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+    where
+        cs.contract_type = 'employee'
+        and cs.status = 'waiting_for_employee_contract'
+        qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+
+    union all
+
+    select
+        'EA Sent to Employee' as event,
+        cs.updated_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email,
+            'Employee nationality', eor.employee_nationality,
+            'Employment country', eor.employment_country,
+            'Deposit amount', eor.total_deposit_paid_usd,
+            'Start date', eor.start_date
+            -- TODO: Employee Specialist Assigned or actioning
+        ) as meta_data
+    from
+        {{ ref('contract_snapshot') }} cs
+        join {{ ref('fact_eor_contracts') }} eor
+            on eor.contract_id = cs.contract_id
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+    where
+        cs.contract_type = 'employee'
+        and cs.status = 'waiting_for_employee_sign'
+        qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+
+    union all
+
+    select
+        'Awaiting Employee to Sign EA' as event,
+        cs.updated_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email,
+            'Employee nationality', eor.employee_nationality,
+            'Employment country', eor.employment_country,
+            'Deposit amount', eor.total_deposit_paid_usd,
+            'Start date', eor.start_date
+            -- TODO: Employee Specialist Assigned or actioning
+        ) as meta_data
+    from
+        {{ ref('contract_snapshot') }} cs
+        join {{ ref('fact_eor_contracts') }} eor
+            on eor.contract_id = cs.contract_id
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+    where
+        cs.contract_type = 'employee'
+        and cs.status = 'waiting_for_employee_sign'
+        qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+
+    union all
+
+    select
+        'Employee signed' as event,
+        fc.contractor_signed_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email,
+            'Employment country', eor.employment_country,
+            'Days to start:', datediff('days', eor.start_date, fc.contractor_signed_at)
+            -- TODO: EX Specialist assigned
+        ) as meta_data
+    from
+        {{ ref('fact_eor_contracts') }} eor
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+    where
+        fc.contract_type = 'employee'
+        and fc.contractor_signed_at is not null
+
+    union all
+
+    select
+        'Amendment requested' as event,
+        eor_sow.created_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email,
+            'Employment country', eor.employment_country,
+            'Start date', eor.start_date,
+            'Is EA signed?', iff(fc.client_signed_at is null, 'No', 'Yes')
+        ) as meta_data
+    from
+        {{ ref('fact_eor_contracts') }} eor
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+        join {{ ref('fact_eor_sow') }} eor_sow
+            on eor_sow.eor_contract_id = eor.eor_contract_id
+    where
+        eor_sow.created_at is not null
+
+    union all
+
+    select
+        'Amendment waiting for signature' as event,
+        eor_sow.updated_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email,
+            'Employment country', eor.employment_country,
+            'Amendment requested date', eor.created_at,
+            'Is EA signed?', iff(fc.client_signed_at is null, 'No', 'Yes')
+        ) as meta_data
+    from
+        {{ ref('fact_eor_contracts') }} eor
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+        join {{ ref('fact_eor_sow') }} eor_sow
+            on eor_sow.eor_contract_id = eor.eor_contract_id
+    where
+        eor_sow.updated_at is not null
+        and eor_sow.status = 'waiting_for_eor_sign'
+
+    union all
+
+    select
+        'Amendment signed by client' as event,
+        eor_sow.client_signed_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email,
+            'Employment country', eor.employment_country,
+            'Amendment requested date', eor.created_at,
+            'Is EA signed?', iff(fc.client_signed_at is null, 'No', 'Yes')
+        ) as meta_data
+    from
+        {{ ref('fact_eor_contracts') }} eor
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+        join {{ ref('fact_eor_sow') }} eor_sow
+            on eor_sow.eor_contract_id = eor.eor_contract_id
+    where
+        eor_sow.client_signed_at is not null
+
+        union all
+
+    select
+        'Amendment signed by employee' as event,
+        eor_sow.employee_signed_at as timestamp,
+        fc.organization_id as account_id,
+        eor.employee_profile_id as user_id,
+        object_construct(
+            'Employee name', eor.employee_legal_name,
+            'Employee email', eor.employee_email,
+            'Employment country', eor.employment_country,
+            'Amendment requested date', eor.created_at,
+            'Is EA signed?', iff(fc.client_signed_at is null, 'No', 'Yes')
+        ) as meta_data
+    from
+        {{ ref('fact_eor_contracts') }} eor
+        join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = eor.contract_id
+        join {{ ref('fact_eor_sow') }} eor_sow
+            on eor_sow.eor_contract_id = eor.eor_contract_id
+    where
+        eor_sow.employee_signed_at is not null
 )
 
 select

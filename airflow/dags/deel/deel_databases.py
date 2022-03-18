@@ -59,7 +59,7 @@ def build_dbt_models(**context):
 dag = DAG(
     dag_id='deel_databases',
     schedule_interval='@hourly',
-    tags=['raw', 'fivetran', 'deel_platform'],
+    tags=['raw', 'fivetran', 'deel_platform', 'vitally'],
     default_args=default_args,
     description='Extract and load from deel databases',
     sla_miss_callback=slack_miss_sla,

@@ -29,8 +29,8 @@ grouped_deposits as (
         min(i.paid_at) as first_deposit_paid_at,
         max(ed.updated_at) as updated_at,
         count(*) as count_deposits,
-        sum(i.amount) as total_deposit_paid,
-        sum(i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)) as total_deposit_paid_usd
+        round(sum(i.amount),2) as total_deposit_paid,
+        round(sum(i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)),2) as total_deposit_paid_usd
     from 
         {{ active_snapshot('eor_deposits_snapshot') }} ed
         left join {{ active_snapshot('invoices_snapshot') }} i

@@ -15,7 +15,7 @@ default_args = {
 dag = DAG(
     dag_id='midnight',
     schedule_interval='0 3 * * *',
-    tags=['vitally', 'heap'],
+    tags=['heap'],
     default_args=default_args,
     description='Prepare data for integration with external tools',
     catchup=False,
@@ -23,5 +23,5 @@ dag = DAG(
 
 integration_tasks = DbtTaskGenerator(
     dag=dag,
-    tag=['vitally', 'heap']
+    tag=['heap']
 )
