@@ -507,20 +507,19 @@ with revenue_union as (
         -1 as transaction_id,
         -1 as invoice_id,
         '-1' as invoice_oid,
-        unpaid.id as contract_id,
+        id as contract_id,
         35 as revenue_stream_id,
-        fc.contractor_profile_id as profile_id,
-        fc.team_id,
+        profile_id,
+        team_id,
         '2022-03-02 21:00:00'::date as revenue_date,
         '2022-03-02 21:00:00'::date as sales_revenue_date,
         'saas_fee' as saas_type,
-        fc.currency,
-        coalesce(fc.pricing_amount_usd, 49) as amount_usd,
+        currency,
+        coalesce(pricing_amount_usd, 49) as amount_usd,
         -1 as amount_in_local_currency, -- not in use for this case
         -1 as fx_rate -- not in use for this case
-    from {{ ref('unpaid_contracts_20220303') }} unpaid
-    join {{ ref('fact_contracts') }} fc on fc.contract_id = unpaid.id
-    where unpaid.id not in (
+    from {{ ref('unpaid_contracts_20220303') }}
+    where id not in (
         select distinct real_contract_id
         from {{ ref('rev_saas_fees_and_premium') }}
         )
