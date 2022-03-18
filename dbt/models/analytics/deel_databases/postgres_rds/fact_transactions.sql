@@ -5,6 +5,17 @@
     tags = ["transform"]
 ) }}
 
+-- noqa: disable=PRS
+
+with conversion as (
+    select
+        fxt.conversion_date::date as conversion_date,
+        fxt.to_currency,
+        avg(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2
+)
+
 select
     t.transaction_id,
     t.profile_id,
@@ -22,8 +33,8 @@ select
     t.completed_at,
     abs(t.amount) as amount_local_currency,
     t.currency as transaction_currency,
-    (coalesce(i.currency_rates['rates'][t.currency]::numeric(38,8), wi.rates['rates'][t.currency], 1)::numeric(38,8)) as currency_fx_rate,
-    (abs(t.amount)) / (coalesce(i.currency_rates['rates'][t.currency]::numeric(38,8), wi.rates['rates'][t.currency], 1)::numeric(38,8)) as amount_usd,
+    iff(t.currency = 'USD', 1, coalesce(i.currency_rates['rates'][t.currency], wi.rates['rates'][t.currency], fx.rate)::numeric(38,8)) as currency_fx_rate,
+    abs(t.amount) / currency_fx_rate as amount_usd,
     coalesce(c.country, wi.payload['address']['country'], ts.country, org.legal_entity_country_code, pr.country, 'Unknown') as transaction_country,
     coalesce(i.payment_method, wi.used_psp, wm.payment_method) as used_psp
 from
@@ -32,13 +43,16 @@ from
         on i.invoice_id = t.invoice_id
     left join {{ active_snapshot('withdrawal_snapshot') }} as wi
         on wi.transaction_id = t.transaction_id
-    left join {{ active_snapshot('withdraw_method_snapshot') }} as wm -- noqa: PRS
-        on wm.withdraw_method_id = wi.transaction_id -- noqa: PRS
-    left join {{ active_snapshot('contract_snapshot') }} as c -- noqa: PRS
-        on c.contract_id = t.contract_id -- noqa: PRS
-    left join {{ ref('dim_team') }} as ts -- noqa: PRS
+    left join {{ active_snapshot('withdraw_method_snapshot') }} as wm
+        on wm.withdraw_method_id = wi.transaction_id
+    left join {{ active_snapshot('contract_snapshot') }} as c
+        on c.contract_id = t.contract_id
+    left join {{ ref('dim_team') }} as ts
         on ts.team_id = t.team_id
-    left join {{ ref('dim_organization') }} as org -- noqa: PRS
+    left join {{ ref('dim_organization') }} as org
         on org.organization_id = ts.organization_id
-    left join {{ active_snapshot('profile_snapshot') }} as pr -- noqa: PRS
+    left join {{ active_snapshot('profile_snapshot') }} as pr
         on pr.profile_id = t.profile_id
+    left join conversion fx
+        on t.currency =fx.to_currency
+        and t.created_at = fx.conversion_date 

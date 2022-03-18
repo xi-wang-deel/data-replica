@@ -5,59 +5,47 @@
     tags = ["transform"]
 ) }}
 
+{% set hourly_report_cols = [
+    'accrued_holiday', 'additional_fee', 'allowance', 'bonus', 'commission', 'deduction', 'deposit', 'deposit_refund', 'employer_cost',
+    'expense', 'health_allowance', 'health_benefit', 'health_insurance_fee', 'management_fee', 'offcycle', 'other', 'overtime', 'pension',
+    'pro_rata', 'refund', 'severance', 'signing_bonus', 'signing_bonus_employer_cost', 'task', 'time_off', 'vat', 'witholding_tax', 'work'
+] %}
+
 with invoice_component_due_dates as (
     select
         i.invoice_id,
         min(pc.due_at) as first_due_date,
         max(pc.due_at) as last_due_date
     from
-        {{ active_snapshot('invoices_snapshot') }} i
+        {{ ref('fact_invoices') }} i
         left join {{ active_snapshot('invoices_payment_cycles_snapshot') }} ipc
             on ipc.invoice_id = i.invoice_id
         left join {{ active_snapshot('payment_cycle_snapshot') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
-    where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
+    where i.real_invoice_id is not null
     group by 1
 ),
 
-hourly_report_pivoted as (
+hourly_pivot_cols as (
     select
         invoice_id,
-        sum("'accrued_holiday'") as accrued_holiday,
-        sum("'additional_fee'") as additional_fee,
-        sum("'allowance'") as allowance,
-        sum("'bonus'") as bonus,
-        sum("'commission'") as commission,
-        sum("'deduction'") as deduction,
-        sum("'deposit'") as deposit,
-        sum("'employer_cost'") as employer_cost,
-        sum("'expense'") as expense,
-        sum("'health_allowance'") as health_allowance,
-        sum("'health_benefit'") as health_benefit,
-        sum("'health_insurance_fee'") as health_insurance_fee,
-        sum("'management_fee'") as management_fee,
-        sum("'offcycle'") as offcycle,
-        sum("'other'") as other,
-        sum("'overtime'") as overtime,
-        sum("'pension'") as pension,
-        sum("'pro_rata'") as pro_rata,
-        sum("'refund'") as refund,
-        sum("'severance'") as severance,
-        sum("'signing_bonus'") as signing_bonus,
-        sum("'signing_bonus_employer_cost'") as signing_bonus_employer_cost,
-        sum("'task'") as task,
-        sum("'vat'") as vat,
-        sum("'witholding_tax'") as witholding_tax,
-        sum("'work'") as work_salary
+        type,
+        total
+    from 
+        {{ ref('fact_hourly_report') }}
+),
 
-    from {{ ref('fact_hourly_report') }}
-         pivot ( sum(total) for type
-         in ('accrued_holiday', 'additional_fee', 'allowance', 'bonus', 'commission', 'deduction', 'deposit', 'deposit_refund', 'employer_cost',
-             'expense', 'health_allowance', 'health_benefit', 'health_insurance_fee', 'management_fee', 'offcycle', 'other', 'overtime', 'pension',
-             'pro_rata', 'refund', 'severance', 'signing_bonus', 'signing_bonus_employer_cost', 'task', 'time_off', 'vat', 'witholding_tax', 'work'))
-         as p
-    group by 1
-    order by invoice_id
+hourly_report_pivoted as (
+    select 
+        invoice_id,
+        {% for col in hourly_report_cols -%}
+        {{ col }} {%- if col != hourly_report_cols[-1] -%}, {% endif %}
+        {% endfor %}
+    from 
+        hourly_pivot_cols
+        pivot (sum(total) for type in ( '{{ "','".join(hourly_report_cols) }}' ))
+        as p (invoice_id, {{ ", ".join(hourly_report_cols) }} )
+    order by 1
 ),
 
 deel_fees_related_contract_id as (
@@ -90,9 +78,9 @@ select
     'https://admin.deel.network/invoices/single/' || i.invoice_id as admin_dash_link,
     i.contract_id,
     i.contractor_profile_id,
-    i.profile_id as client_profile_id,
+    i.client_profile_id,
 
-    coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) as real_invoice_id,
+    i.real_invoice_id,
     i.transaction_id,
     i.contractor_tx_id,
     i.team_id,
@@ -108,16 +96,8 @@ select
     i.type,
     i.status,
     i.amount,
-    case
-        when i.currency_rates is null
-        then null
-        else coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
-    end as fx_rate,
-    case
-        when i.currency_rates is null
-        then null
-        else i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
-    end as amount_usd,
+    i.conversion_rate as fx_rate,
+    i.amount_usd,
     i.payment_amount,
     i.actual_amount_paid,
     i.currency,
@@ -176,41 +156,18 @@ select
     end as created_date_category, --Column for back-office cleanliness dashboard
 
     --hourly_report_pivoted fields for finance csv tables
-    hrp.accrued_holiday,
-    hrp.additional_fee,
-    hrp.allowance,
-    hrp.bonus,
-    hrp.commission,
-    hrp.deduction,
-    hrp.deposit,
-    hrp.employer_cost,
-    hrp.expense,
-    hrp.health_allowance,
-    hrp.health_benefit,
-    hrp.health_insurance_fee,
-    hrp.management_fee,
-    hrp.offcycle,
-    hrp.other,
-    hrp.overtime,
-    hrp.pension,
-    hrp.pro_rata,
-    hrp.refund,
-    hrp.severance,
-    hrp.signing_bonus,
-    hrp.signing_bonus_employer_cost,
-    hrp.task,
-    hrp.vat,
-    hrp.witholding_tax,
-    hrp.work_salary,
-
+    {% for col in hourly_report_cols -%}
+    hrp.{{ col }},
+    {% endfor %}
+    
     --custom_hourly-report fields
-    round((hrp.management_fee / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)),2) as management_fee_usd,
+    round(hrp.management_fee / i.conversion_rate, 2) as management_fee_usd,
 
     --custom_contract_oid fields from Deel Fees -- ic.contract_id in ('-208', '-214', '-215', '-217', '-221')
     rci.transformed_contract_oid,
     rci.outstanding_balance_payment_id,
     coalesce(cs.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
-    coalesce(cs.client_profile_id, i.profile_id) as transformed_client_profile_id,
+    coalesce(cs.client_profile_id, i.client_profile_id) as transformed_client_profile_id,
 
     --custom fields for receivables report
     case when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 <= 0 then 'current'
@@ -218,11 +175,16 @@ select
          when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 30 and 60 then '31 - 60 days'
          when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 60 and 90 then '61 - 90 days'
          when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 > 90 then '90+ days'
-    end as current_overdue_category
+    end as current_overdue_category,
 
-
+    t.amount as early_payout_fee,
+    t.amount / i.conversion_rate as early_payout_fee_usd
 from
-    {{ active_snapshot('invoices_snapshot') }} i
+    {{ ref('fact_invoices') }} i
+    left join {{ active_snapshot('transactions_snapshot') }} t
+        on t.invoice_id = i.invoice_id
+        and t.contract_id = -204 -- early payout
+        and t.transaction_type = 'pay_out' 
     left join invoice_component_due_dates icdd
         on icdd.invoice_id = i.invoice_id
     left join hourly_report_pivoted as hrp
@@ -232,5 +194,5 @@ from
     left join {{ ref('fact_contracts') }} as cs
         on cs.contract_oid = rci.transformed_contract_oid
 where
-    coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
+    i.real_invoice_id is not null
 

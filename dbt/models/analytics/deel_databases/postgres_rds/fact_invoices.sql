@@ -64,6 +64,8 @@ invoice_component_due_dates as (
 select 
     i.invoice_id,
     i.contract_id,
+    i.root_invoice_id,
+    ifnull(i.root_invoice_id, i.autopilot_root_invoice_id) as real_invoice_id,
     i.contractor_profile_id,
     i.profile_id as client_profile_id,
     
@@ -118,9 +120,9 @@ select
     i.cancellation_reason,
     i.cancelled_at,
     
-    i.currency_rates,
     i.payment_fees,
     i.exchange_fees,
+    i.currency_rates,
     i.fx_fees_params,
     i.created_at,
     i.updated_at,

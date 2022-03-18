@@ -570,7 +570,7 @@ view: fact_invoice_components {
   dimension: work_salary {
     type: number
     group_label: "Hourly Report Breakdown by Type"
-    sql: ${TABLE}."WORK_SALARY" ;;
+    sql: ${TABLE}."WORK" ;;
   }
 
   dimension: transformed_contract_oid {

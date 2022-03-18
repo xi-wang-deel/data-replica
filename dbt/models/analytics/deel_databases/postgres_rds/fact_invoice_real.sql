@@ -5,39 +5,7 @@
     tags = ["transform"]
 ) }}
 
-with invoice_root_ids as (
-    -- child invoices
-    select
-        coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) as root_invoice_id,
-        i.invoice_id
-    from {{ active_snapshot('invoices_snapshot') }} i
-    where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
-
-    union all
-
-    -- get parent id as root_invoice_id incase it has an associated payment_cycle
-    select
-        i.invoice_id as root_invoice_id,
-        i.invoice_id
-    from {{ active_snapshot('invoices_snapshot') }} i
-    where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is null    
-),
-
-invoice_component_due_dates as (
-    select
-        i.root_invoice_id,
-        min(pc.due_at) as first_due_date,
-        max(pc.due_at) as last_due_date
-    from
-        invoice_root_ids i
-        left join {{ active_snapshot('invoices_payment_cycles_snapshot') }} ipc
-            on ipc.invoice_id = i.invoice_id
-        left join {{ active_snapshot('payment_cycle_snapshot') }} pc
-            on pc.payment_cycle_id = ipc.payment_cycle_id
-    group by 1
-),
-
-invoice_component_deel_fees_aggregated as (
+with invoice_component_deel_fees_aggregated as (
     select
         ir.invoice_id,
         sum(case when ic.contract_id in ('-208', '-207') then ic.amount else 0 end) as total_saas_fee_local_currency,
@@ -56,20 +24,18 @@ invoice_component_deel_fees_aggregated as (
         sum(case when ic.contract_id = -221 then ic.amount_usd else 0 end) as total_deel_premium_fee_usd,
         sum(case when ic.contract_id < 0 then ic.amount_usd else 0 end) as total_deel_fees_usd,
         sum(case when ic.contract_id > 0 then ic.amount_usd else 0 end) as total_contractor_services_usd
-
-from
-    {{ active_snapshot('invoices_snapshot') }} as ir --- adding fact_invoices_real only
-left join
-    {{ ref('fact_invoice_components') }} as ic
-    on ir.invoice_id = ic.real_invoice_id
-group by 1
+    from 
+        {{ ref('fact_invoices') }} as ir --- adding fact_invoices_real only
+        left join {{ ref('fact_invoice_components') }} as ic
+            on ir.invoice_id = ic.real_invoice_id
+    group by 1
 )
 
 select 
     i.invoice_id,
     i.contract_id,
     i.contractor_profile_id,
-    i.profile_id as client_profile_id,
+    i.client_profile_id,
     
     i.transaction_id,
     i.contractor_tx_id,
@@ -86,11 +52,7 @@ select
     i.type,
     i.status,
     i.amount,
-    case
-        when i.currency_rates is null
-        then null
-        else i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)
-    end as amount_usd,
+    i.amount_usd,
     i.payment_amount,
     i.actual_amount_paid,
     i.currency,
@@ -134,8 +96,11 @@ select
 
     -- invoice can have multiple payment cycles
     -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
-    icdd.first_due_date,
-    icdd.last_due_date,
+    i.first_due_date,
+    i.last_due_date,
+
+    t.amount as early_payout_fee,
+    t.amount / i.conversion_rate as early_payout_fee_usd,
 
     -- custom fields
     case
@@ -160,12 +125,13 @@ select
     dfa.total_deel_premium_fee_usd,
     dfa.total_deel_fees_usd,
     round(dfa.total_contractor_services_usd, 2) as total_contractor_services_usd
-
 from 
-    {{ active_snapshot('invoices_snapshot') }} i
-    left join invoice_component_due_dates icdd
-        on icdd.root_invoice_id = i.invoice_id
+    {{ ref('fact_invoices') }} i
     left join invoice_component_deel_fees_aggregated as dfa
         on dfa.invoice_id = i.invoice_id
+    left join {{ active_snapshot('transactions_snapshot') }} t
+        on t.invoice_id = i.invoice_id
+        and t.contract_id = -204 -- early payout
+        and t.transaction_type = 'pay_out'
 where
-    coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is null
+    i.real_invoice_id is null
