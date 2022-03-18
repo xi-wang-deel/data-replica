@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["transform"]
-)}}
+   tags = ["transform"]
+) }}
 
 select
     screening_id,
@@ -28,3 +28,4 @@ from
     {{ ref('edd2_screenings_snapshot') }}
 where dbt_valid_to is null
     and _fivetran_deleted = false
+    and is_active = true
