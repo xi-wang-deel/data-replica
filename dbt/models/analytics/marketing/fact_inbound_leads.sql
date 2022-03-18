@@ -75,41 +75,55 @@ select
     --CHANNEL_FIRST_TOUCH,
     case
         when sf.partner_ref_code is not null then 'partnerships'
+        when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
+        when sf.lead_source = 'Inbound-Intercom' then 'intercom'
+        when sf.lead_source = 'Inbound-Webinar' then 'webinar'
+        when sf.lead_source = 'Inbound-Event' then 'event'
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
     end as channel_first_touch,
     --CHANNEL_LAST_TOUCH,
     case
         when sf.partner_ref_code is not null then 'partnerships'
+        when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
+        when sf.lead_source = 'Inbound-Intercom' then 'intercom'
+        when sf.lead_source = 'Inbound-Webinar' then 'webinar'
+        when sf.lead_source = 'Inbound-Event' then 'event'
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch
     end as channel_last_touch,
     --CAMPAIGN_FIRST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
+        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event') then null
         else h.campaign_first_touch
     end as campaign_first_touch,
     --CAMPAIGN_LAST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
+        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event') then null
         else h.campaign_last_touch
     end as campaign_last_touch,
     --AD_FIRST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
+        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event') then null
         else h.ad_first_touch
     end as ad_first_touch,
     --AD_LAST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
+        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event') then null
         else h.ad_last_touch
     end as ad_last_touch,
     case
         when sf.partner_ref_code is not null then null
+        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event') then null
         else h.keyword_first_touch
     end as keyword_first_touch,
     case
         when sf.partner_ref_code is not null then null
+        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event') then null
         else h.keyword_last_touch
     end as keyword_last_touch,
     1 as demo_form_submitted,
@@ -123,5 +137,5 @@ from
      active_salesforce_leads as sf
     left join channels_before_submission as h
         on sf.lead_email = h.work_email
-where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships')
+where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event')
 order by sf.lead_created_date desc

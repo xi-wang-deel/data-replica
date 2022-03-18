@@ -10,6 +10,7 @@ with main as (
         sum(demo_booked) * 1.0 / sum(demo_form_submitted) as diff
     --from analytics.dbt_marketing.fact_inbound_leads
     from {{ ref('fact_inbound_leads') }}
+    where lead_source = 'Inbound-Deel website'
     group by 1
     order by 1 desc
 )

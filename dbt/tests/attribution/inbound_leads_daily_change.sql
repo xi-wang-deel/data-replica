@@ -14,6 +14,7 @@ with aggregations as (
         FROM {{ref('fact_inbound_leads')}}
     where
         date_trunc('day', lead_created_date) < current_date
+        and lead_source = 'Inbound-Deel website'
         and date_trunc('day', lead_created_date) >= current_date - interval '5 days'
         and dayofweek(lead_created_date) != 6
         and dayofweek(lead_created_date) != 0
