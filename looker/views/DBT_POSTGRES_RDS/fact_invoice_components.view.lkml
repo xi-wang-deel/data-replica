@@ -179,6 +179,7 @@ view: fact_invoice_components {
 
   dimension: is_early_paid {
     type: yesno
+    group_label: "Early Payout"
     sql: ${TABLE}."IS_EARLY_PAID" ;;
   }
 
@@ -598,6 +599,20 @@ view: fact_invoice_components {
     sql: ${TABLE}."CURRENT_OVERDUE_CATEGORY" ;;
   }
 
+  dimension: early_payout_fee {
+    type: number
+    group_label: "Early Payout"
+    sql: abs(${TABLE}."EARLY_PAYOUT_FEE") ;;
+    description: " Early Payout Fee"
+  }
+
+  dimension: early_payout_fee_USD {
+    type: number
+    group_label: "Early Payout"
+    sql: abs(round(${TABLE}."EARLY_PAYOUT_FEE_USD",2)) ;;
+    description: " Early Payout Fee in USD"
+  }
+
   ########################
   # CUSTOM DIMENSIONS
   ########################
@@ -869,6 +884,20 @@ view: fact_invoice_components {
     group_label: "Hourly Report Breakdown - measures"
     sql: ${work_salary} ;;
     drill_fields: [invoice_id, type, work_salary]
+  }
+
+  measure: sum_early_payout_fee {
+    type: sum
+    group_label: "Early Payout - measures"
+    sql: ${early_payout_fee} ;;
+    drill_fields: [invoice_id, early_payout_fee, early_payout_fee_USD, amount, amount_usd ]
+  }
+
+  measure: sum_early_payout_fee_USD {
+    type: sum
+    group_label: "Early Payout - measures"
+    sql: ${early_payout_fee_USD} ;;
+    drill_fields: [invoice_id, early_payout_fee, early_payout_fee_USD, amount, amount_usd ]
   }
 
 }

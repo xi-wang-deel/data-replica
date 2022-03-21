@@ -190,6 +190,7 @@ view: fact_invoice_real {
 
   dimension: is_early_paid {
     type: yesno
+    group_label: "Early Payout"
     sql: ${TABLE}."IS_EARLY_PAID" ;;
   }
 
@@ -402,6 +403,20 @@ view: fact_invoice_real {
       year
     ]
     sql: ${TABLE}."LAST_DUE_DATE" ;;
+  }
+
+  dimension: early_payout_fee {
+    type: number
+    group_label: "Early Payout"
+    sql: abs(${TABLE}."EARLY_PAYOUT_FEE") ;;
+    description: " Early Payout Fee"
+  }
+
+  dimension: early_payout_fee_USD {
+    type: number
+    group_label: "Early Payout"
+    sql: abs(round(${TABLE}."EARLY_PAYOUT_FEE_USD",2)) ;;
+    description: " Early Payout Fee in USD"
   }
 
   ########################
@@ -655,6 +670,20 @@ view: fact_invoice_real {
     percentile: 90
     value_format: "0.00"
     sql: ${time_to_process};;
+  }
+
+  measure: sum_early_payout_fee {
+    type: sum
+    group_label: "Early Payout - measures"
+    sql: ${early_payout_fee} ;;
+    drill_fields: [invoice_id, early_payout_fee, early_payout_fee_USD, amount, amount_usd ]
+  }
+
+  measure: sum_early_payout_fee_USD {
+    type: sum
+    group_label: "Early Payout - measures"
+    sql: ${early_payout_fee_USD} ;;
+    drill_fields: [invoice_id, early_payout_fee, early_payout_fee_USD, amount, amount_usd ]
   }
 
 }

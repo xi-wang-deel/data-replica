@@ -86,11 +86,13 @@ view: fact_last_treasury_balance_per_day {
 
   measure: balance {
     type: sum
+    value_format:"#,##0.00"
     sql: ${TABLE}."BALANCE" ;;
   }
 
   measure: usd_balance {
     type: sum
+    value_format:"#,##0.00"
     sql: ${TABLE}."BALANCE_USD" ;;
   }
 
