@@ -62,6 +62,7 @@ select
     ji.project_name,
     ji.project_category,
     ji.assignee_name,
+    ji.reporter_name,
     ji.lead_name,
     ji.user_group_dev,
     ji.priority,

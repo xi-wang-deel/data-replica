@@ -26,6 +26,7 @@ with issues as (
             else proy.name
         end as project_category,
         u.name as assignee_name,
+        u3.name as reporter_name,
         u2.name as lead_name,
         gr.group_name as user_group_dev,
         coalesce(prio.name, 'No priority') as priority,
@@ -73,6 +74,8 @@ with issues as (
             on u.id = ji.assignee
         left join {{ source('jira','user') }} as u2
             on u2.id = pr.lead_id
+        left join {{ source('jira','user') }} as u3
+            on u3.id = ji.reporter
         left join {{ source('jira','user_group') }} as gr
             on gr.user_id = u.id
             and lower(gr.group_name) = 'dev'
@@ -583,6 +586,7 @@ combine as (
         ilsp.project_category,
         ilsp.assignee_name,
         ilsp.lead_name,
+        ilsp.reporter_name,
         ilsp.user_group_dev,
         ilsp.priority,
         ilsp.status_category,
@@ -793,6 +797,7 @@ select
     project_name,
     project_category,
     assignee_name,
+    reporter_name,
     lead_name,
     user_group_dev,
     priority,
