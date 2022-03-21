@@ -469,6 +469,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."LAST_STATUS_UPDATED_BY_USER" ;;
   }
 
+  dimension: reporter {
+    type: string
+    sql: ${TABLE}."REPORTER_NAME" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
@@ -630,6 +635,20 @@ dimension_group: sla_start_timer{
 #######################
 #      MEASURES       #
 #######################
+
+
+  measure: count_incorrectly_requested {
+    type: count_distinct
+    sql: case when ${is_incorrectly_requested} = 'Yes' then ${id} end ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: incorrectly_requested_percentage {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_incorrectly_requested}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [issue_detail*]
+  }
 
   measure: bug_percentage {
     type: number

@@ -5,7 +5,6 @@ view: dim_treasury_account {
   dimension: financial_account_id {
     type: number
     primary_key: yes
-    hidden: yes
     sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
   }
 
