@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "jira",
     tags = ["jira"]
-)}}
+) }}
 
 select
     issues.issue_id,
@@ -65,4 +65,8 @@ select
             on issues.epic_issue_id = epics.issue_id
     where
         epics.issue_type = 'Epic'
-        and (lower(epics.label_tag) like '%q4_2021%' or lower(epics.label_tag) like '%q1_2022%')
+        and (lower(epics.label_tag) like '%q4_2021%'
+            or lower(epics.label_tag) like '%q1_2022%'
+            or lower(epics.label_tag) like '%q2_2022%'
+            or lower(epics.label_tag) like '%q3_2022%'
+            or lower(epics.label_tag) like '%q4_2022%')
