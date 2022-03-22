@@ -72,6 +72,14 @@ final as (
                 then 'prospecting'
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website conversions - Jan 19, 2021'
                 then 'prospecting'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%download%'
+                then 'download'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%calculate%'
+                then 'calculate'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%traffic%'
+                then 'traffic'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%webinar%'
+                then 'webinar'
             else 'other'
             end as campaign_type,
             case
@@ -164,6 +172,8 @@ select
         then 'acquisition'
         when f.campaign_type in ('branding')
         then 'awareness'
+        when f.campaign_type in ('download', 'calculate', 'traffic', 'webinar')
+        then 'consideration'
         else 'other'
     end as campaign_group,
     f.campaign_region,
