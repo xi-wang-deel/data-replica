@@ -1170,7 +1170,7 @@ view: fact_eor_contracts {
     sql: case
           when ${end_raw} is null then ${contract.completed_at_raw}
           when ${contract.completed_at_raw} is null then ${end_raw}
-          else least(${end_raw}, ${contract.completed_at_raw})
+          else coalesce(${contract.completed_at_raw}, ${end_raw})
         end;;
   }
 
@@ -1288,6 +1288,18 @@ view: fact_eor_contracts {
     type:  string
     group_label: "EOR Insurer fields"
     sql: null ;;
+  }
+
+  dimension: fully_working {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: 'Yes' ;;
+  }
+
+  dimension: deel_se_configured_health {
+    type:  string
+    group_label: "EOR Insurer fields"
+    sql: case when ${health_provider.name} ilike 'Soderberg & Partners' then 'Yes' end ;;
   }
 
   dimension: insurer_contract_status {

@@ -1,7 +1,9 @@
 connection: "snowflake_analytics"
 
-include: "../views/DBT_FINTECH/*.view.lkml"
+include: "../views/DBT_ADMIN/*.view.lkml"
 include: "../views/DBT_AGGREGATION/*.view.lkml"
+include: "../views/DBT_FINTECH/*.view.lkml"
+include: "../views/DBT_PAYMENTS/*.view.lkml"
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../views/DBT/*.view.lkml"
 
@@ -113,4 +115,18 @@ explore: monthly_cards_costs {
     relationship: many_to_one
     sql_on: ${monthly_cards_costs.contractor_id} = ${contractor.id} ;;
   }
+}
+
+explore: payment_transactions {
+  from: fact_payment_transactions
+  join: admin_payments_transaction_info {
+    from: fact_admin_payment_transaction_info
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${payment_transactions.payment_transaction_id} = ${admin_payments_transaction_info.payments_transaction_id} ;;
+  }
+}
+
+explore: withdrawal_notifications {
+  from: fact_withdrawal_notification
 }

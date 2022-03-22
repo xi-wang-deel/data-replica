@@ -190,6 +190,11 @@ view: fact_invoices {
     sql: ${TABLE}."INVOICE_OID" ;;
   }
 
+  dimension: real_invoice_id {
+    type: number
+    sql: ${TABLE}."REAL_INVOICE_ID" ;;
+  }
+
   dimension: is_auto {
     type: yesno
     sql: ${TABLE}."IS_AUTO" ;;

@@ -599,7 +599,7 @@ view: fact_invoice_real {
   measure: count_autopay {
     type: sum
     sql: case
-          when ${autopay_rule_id} = 6 then 1
+          when ${autopay_rule_id} in (6, 7) then 1
           else 0
         end;;
     drill_fields: [invoice_id, type]

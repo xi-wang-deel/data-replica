@@ -165,7 +165,7 @@ explore: fact_eor_contracts {
     from: fact_eor_payrolls
     type: left_outer
     sql_on: ${fact_eor_contracts.eor_contract_id} = ${payrolls.eor_contract_id} ;;
-    relationship: many_to_one
+    relationship: one_to_many
   }
   join: payroll_hourly_report  {
     from: fact_eor_payroll_hourly_report
@@ -286,6 +286,14 @@ explore: fact_eor_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${client.id} = ${contract.client_profile_id} ;;
+  }
+
+  join: fact_payroll_hourly_report  {
+    from: fact_eor_payroll_hourly_report
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payrolls.payroll_id} = ${payroll_hourly_report.payroll_id}
+      and ${fact_hourly_report.hourly_report_id} = ${payroll_hourly_report.hourly_report_id}  ;;
   }
 
 }
