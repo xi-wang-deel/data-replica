@@ -167,5 +167,12 @@ view: tickets_field_history {
     drill_fields: [tickets.ticket_link, user_name, cx_ticket_status, avg_handle_time]
   }
 
+  measure: count_distinct_dates {
+    label: "Count Distinct Dates"
+    type: count_distinct
+    sql: ${updated_date} ;;
+    drill_fields: [tickets.ticket_link, user_name, cx_ticket_status]
+  }
+
 ###
 }

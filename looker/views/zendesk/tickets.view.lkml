@@ -1102,53 +1102,85 @@ view: tickets{
 #                         CX MEASURES                        #
 ##############################################################
 
+
   measure: count_agent_csat_responses {
-    type: sum
-    group_label: "CX measures"
-    sql: case
-            when ${agent_csat_score} is not null then 1
-            else 0
-         end ;;
-    drill_fields: [ticket_detail*]
-  }
-
-  measure: count_deel_cs_csat_responses {
-    type: sum
-    group_label: "CX measures"
-    sql: case
-            when ${deel_cs_csat_score} is not null then 1
-            else 0
-         end ;;
-    drill_fields: [ticket_detail*]
-  }
-
-  measure: count_agent_csat_score_4_or_5 {
     type: count_distinct
     group_label: "CX measures"
-    sql: case when ${agent_csat_score} in ('4','5') then 1 else 0 end ;;
+    sql: case
+            when ${agent_csat_score} is not null then ${id}
+            else 0
+         end ;;
+    drill_fields: [score_detail*]
   }
 
-  measure: count_deel_cs_csat_score_4_or_5 {
-    type: count_distinct
+  dimension: is_agent_csat_score_4_or_5 {
     group_label: "CX measures"
-    sql: case when ${deel_cs_csat_score} in ('4','5') then 1 else 0 end ;;
+    type: yesno
+    hidden: yes
+    sql: case when  ${agent_csat_score} in ('4','5')   then true else false end;;
+    drill_fields: [score_detail*]
+  }
+
+  measure: count_agent_csat_score_4_or_5  {
+    group_label: "CX measures"
+    label: "Count Distinct Csat 4 or 5"
+    type: count_distinct
+    filters: {
+      field: is_agent_csat_score_4_or_5
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [score_detail*]
   }
 
   measure: avg_agent_csat_score {
-    type: number
     group_label: "CX measures"
+    label: "Avg % Csat 4 or 5"
     value_format: "0.00\%"
-    sql: ${count_agent_csat_score_4_or_5}/ nullif(${count_agent_csat_responses}, 0) * 100 ;;
-    drill_fields: [ticket_detail*]
+    type: number
+    sql: 1.00 * ${count_agent_csat_score_4_or_5}/nullif(${count_agent_csat_responses},0) * 100 ;;
+    drill_fields: [score_detail*]
+
   }
 
+
+
+  measure: count_deel_cs_csat_responses {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case
+            when ${deel_cs_csat_score} is not null then ${id}
+            else 0
+         end ;;
+    drill_fields: [score_detail*]
+  }
+
+  dimension: is_deel_csat_score_4_or_5 {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when  ${deel_cs_csat_score} in ('4','5')   then true else false end;;
+    drill_fields: [score_detail*]
+  }
+
+  measure: count_deel_csat_score_4_or_5  {
+    group_label: "CX measures"
+    label: "Count Distinct Deel Csat 4 or 5"
+    type: count_distinct
+    filters: {
+      field: is_deel_csat_score_4_or_5
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [score_detail*]
+  }
 
   measure: avg_deel_csat_score {
     type: number
     group_label: "CX measures"
     value_format: "0.00\%"
-    sql: ${count_deel_cs_csat_score_4_or_5}/ nullif(${count_deel_cs_csat_responses}, 0) * 100 ;;
-    drill_fields: [ticket_detail*]
+    sql: ${count_deel_csat_score_4_or_5}/ nullif(${count_deel_cs_csat_responses}, 0) * 100 ;;
+    drill_fields: [score_detail*]
   }
 
 
@@ -1469,6 +1501,10 @@ view: tickets{
 
   set: ticket_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
+  }
+
+  set: score_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, agent_csat_score, deel_cs_csat_score ]
   }
 
   set: response_detail {
