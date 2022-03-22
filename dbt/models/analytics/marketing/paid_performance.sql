@@ -164,6 +164,8 @@ select
         then 'acquisition'
         when f.campaign_type in ('branding')
         then 'awareness'
+        when f.campaign_type in ('download', 'calculate', 'traffic', 'webinar')
+        then 'consideration'
         else 'other'
     end as campaign_group,
     f.campaign_region,
