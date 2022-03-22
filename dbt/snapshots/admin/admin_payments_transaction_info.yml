@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: admin_payments_transaction_info_snapshot
+    description: "Admin info for payments.transactions"
+
+    columns:
+      - name: payments_transaction_id
+        description: Technical id for the payment transaction
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

@@ -23,6 +23,9 @@ def main():
     if not adhoc:
         clone_db_for_pull_request()
 
+    drop_deleted_models(dbt_deleted)
+    prep_env()
+
     log.info('Getting models and snapshots to test')
     snapshots_str = snapshot_str(dbt_snapshots)
     models_str = model_str(dbt_models)
@@ -42,10 +45,6 @@ def main():
 
     if models_str or snapshots_str:
         dbt_cmd += f'dbt build -s {snapshots_str} {models_str};\n'
-
-
-    drop_deleted_models(dbt_deleted)
-    prep_env()
 
     log.info('Testing dbt changes')
     exe_cmd('dbt_test', dbt_cmd)   

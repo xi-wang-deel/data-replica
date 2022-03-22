@@ -64,6 +64,11 @@ sources:
       - name: edd1screenings
       - name: edd2screenings
       - name: referral_invitations
+  
+  - name: deel_admin
+    database: raw
+    tables:
+      - name: payments_transaction_info
 
   - name: deel_payments
     database: raw
