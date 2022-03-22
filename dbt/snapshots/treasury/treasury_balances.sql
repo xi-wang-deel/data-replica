@@ -13,7 +13,11 @@ select
     id as balance_id,
     creatorid as creator_user_id,
     creatortype as creator_type,
-    {{ dbt_utils.surrogate_key(['financialaccountid', 'provider' , 'name', 'currency']) }} as financial_account_key,
+    case
+        when financialaccountid is null
+        then {{ dbt_utils.surrogate_key(['provider', 'name','currency']) }}
+        else {{ dbt_utils.surrogate_key(['financialaccountid']) }}
+    end as financial_account_key,
     financialaccountid as financial_account_id,
     balance,
     provider,
