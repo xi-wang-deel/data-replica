@@ -107,6 +107,7 @@ eor_sow_changes as (
         or lag(late_start_date) over (partition by eor_contract_id order by dbt_valid_from) != late_start_date
         or lag(employee_legal_name) over (partition by eor_contract_id order by dbt_valid_from) != employee_legal_name
         or lag(employee_email) over (partition by eor_contract_id order by dbt_valid_from) != employee_email
+        or lag(salary) over (partition by eor_contract_id order by dbt_valid_from) != salary
 ),
 
 last_eor_sow_changes as (
