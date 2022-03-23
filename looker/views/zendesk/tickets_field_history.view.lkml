@@ -121,7 +121,11 @@ view: tickets_field_history {
     sql: 1.00 * TIMESTAMPDIFF(minute,${previous_status_update_raw}, ${updated_raw}) ;;
   }
 
-
+  dimension: support_team {
+    type: string
+    sql: ${TABLE}.SUPPORT_TEAM_LEAD ;;
+    description: "Agents CX Support Team"
+  }
 
   ########### MEASURES #################
 
@@ -171,7 +175,7 @@ view: tickets_field_history {
     label: "Count Distinct Dates"
     type: count_distinct
     sql: ${updated_date} ;;
-    drill_fields: [tickets.ticket_link, user_name, cx_ticket_status]
+    drill_fields: [tickets.ticket_link, user_name, cx_ticket_status, updated_date ]
   }
 
 ###

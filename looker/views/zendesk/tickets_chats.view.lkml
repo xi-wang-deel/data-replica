@@ -128,6 +128,12 @@ view: tickets_chats {
     sql: case when ${conversation_length_in_minutes} > 15 then 1 end;;
   }
 
+  dimension: support_team {
+    type: string
+    sql: ${TABLE}.SUPPORT_TEAM_LEAD ;;
+    description: "Agents CX Support Team"
+  }
+
  ######## MEASURES ########
 
   measure: count_conversations {

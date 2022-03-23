@@ -6,17 +6,18 @@
         tfh.ticket_id
         ,tfh.value
         ,u.name
+        ,u.support_team_lead
         ,(case when field_name = 'assignee_id' then updated else null end) AS initially_assigned
         FROM dbt_zendesk_support.zd_tickets_field_history as tfh
         LEFT JOIN dbt_zendesk_support.zd_users u on u.id = tfh.value
         where field_name = 'assignee_id'
         and value is not null
-        and u.profile_type not in  ('client')
+        and u.role in ('agent')
 
         )
-    select ticket_id, value , name, initially_assigned
+    select ticket_id, value , name, support_team_lead, initially_assigned
     from (select
-          ticket_id, value , name, initially_assigned, min(initially_assigned) over (partition by ticket_id) as min_assigned
+          ticket_id, value , name, support_team_lead, initially_assigned, min(initially_assigned) over (partition by ticket_id) as min_assigned
           from base ) a
     where initially_assigned = min_assigned
     and name is not null
@@ -42,5 +43,11 @@
       type: string
       sql: ${TABLE}.name ;;
       description: "The 1st ever assignee name"
+    }
+
+    dimension: support_team {
+      type: string
+      sql: ${TABLE}.support_team_lead ;;
+      description: "Agents CX Support Team"
     }
   }

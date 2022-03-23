@@ -277,7 +277,7 @@ view: users {
   dimension: support_team {
     type: string
     sql: ${TABLE}.SUPPORT_TEAM_LEAD ;;
-    description: "Agents Support Inner Team"
+    description: "Agents CX Support Team"
   }
 
 
