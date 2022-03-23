@@ -29,6 +29,7 @@ with issues as (
         u3.name as reporter_name,
         u2.name as lead_name,
         gr.group_name as user_group_dev,
+        iff(gr3.group_name = 'Employee Experience', true, false) as is_reporter_employee_experience,
         coalesce(prio.name, 'No priority') as priority,
         sc.name as status_category,
         multi.value as label_tag,
@@ -82,6 +83,9 @@ with issues as (
         left join {{ source('jira','user_group') }} as gr
             on gr.user_id = u.id
             and lower(gr.group_name) = 'dev'
+        left join {{ source('jira','user_group') }} as gr3
+            on gr3.user_id = u3.id
+            and gr3.group_name = 'Employee Experience'
     where ji._fivetran_deleted = false
 ),
 
@@ -710,7 +714,8 @@ combine as (
         ort.name as oshd_request_type,
         ogt.name as oshd_gap_type,
         coalesce(oib.is_bug, false) as oshd_is_bug,
-        lsu.last_status_updated_by_user
+        lsu.last_status_updated_by_user,
+        ilsp.is_reporter_employee_experience
     from
         issues as ilsp
         left join bug_discovery as bd
@@ -860,6 +865,7 @@ select
     oshd_request_type,
     oshd_gap_type,
     oshd_is_bug,
-    last_status_updated_by_user
+    last_status_updated_by_user,
+    is_reporter_employee_experience
 
 from combine

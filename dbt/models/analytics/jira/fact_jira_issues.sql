@@ -136,7 +136,8 @@ select
     ji.oshd_request_type,
     ji.oshd_gap_type,
     ji.oshd_is_bug,
-    ji.last_status_updated_by_user
+    ji.last_status_updated_by_user,
+    ji.is_reporter_employee_experience
 from {{ ref('jira_issues') }} ji
 left join escalated_info ei on ei.epic_issue_id = ji.issue_id
 left join oshd_child_tickets_2 ct2 on ct2.issue_id = ji.issue_id
