@@ -16,10 +16,17 @@ providers = {
     'Unisure': {
             'type':'FTP',
             'looker_id': 19,
+            'filename_date': True,
             },
     'Sterling': {
             'type':'SFTP',
             'looker_id': 31,
+            'filename_date': False
+            },
+    'Ben': {
+            'type':'SFTP',
+            'looker_id': 530,
+            'filename_date': True
             },
 }
 
@@ -44,12 +51,11 @@ def load_provider_ftp(**kwargs) -> str:
     username = aws_secret(f'{provider}_username'.upper())
     password = aws_secret(f'{provider}_password'.upper())
 
+    filename_to_load = filename if providers[provider]['filename_date'] else filename_no_date
     if providers[provider]['type'] == 'FTP':
-        ftp_file(target_file, filename[len(provider)+1:], host, username, password)
-    
+        ftp_file(target_file, filename_to_load[len(provider)+1:], host, username, password)
     elif providers[provider]['type'] == 'SFTP':
-        # Sterling doesn't want the date
-         sftp_file(target_file, filename_no_date[len(provider)+1:], host, username, password)
+        sftp_file(target_file, filename_to_load[len(provider)+1:], host, username, password)
 
     return f'Loaded file to {provider}'
 
@@ -120,4 +126,11 @@ eor_healthcare_sterling = PythonOperator(
     dag=dag,
     python_callable=load_provider_ftp,
     op_kwargs={'provider': 'Sterling'}
+)
+
+eor_healthcare_ben = PythonOperator(
+    task_id='sftp_ben', 
+    dag=dag,
+    python_callable=load_provider_ftp,
+    op_kwargs={'provider': 'Ben'}
 )
