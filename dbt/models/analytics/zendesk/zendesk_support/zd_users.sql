@@ -5,18 +5,6 @@
     tags = ["zendesk_support"]
 ) }}
 
-with base as (
-    select
-           u.id,
-           gr.name
-    from
-         {{ source('zendesk_support', 'user') }} as u
-    left join {{ source('zendesk_support', 'group_member') }} as grm
-            on grm.user_id = u.id
-    left join {{ ref('zd_groups') }} as gr
-            on gr.id = grm.group_id
-    where gr.name ilike '%Support Team%'
-)
 
 select distinct
     u.name,
@@ -51,17 +39,22 @@ select distinct
     u.updated_at,
     u.url,
     u.verified,
-    grm.name as support_team_lead,
+    concat(initcap(concat(split_part(u.custom_agent_support_team, '_', 1), ' Support Team'))) as support_team_lead,
     case
+        when u.role = 'agent' then null
         when p.is_employee in ('true') then 'employee'
         else p.profile_type
     end as profile_type,
-    org.organization_id as profile_organization_id,
-    org.name as organization_name
+    case
+        when u.role = 'agent' then null
+        else org.organization_id
+    end as profile_organization_id,
+    case
+        when u.role = 'agent' then null
+        else org.name
+    end as organization_name
 from
      {{ source('zendesk_support', 'user') }} as u
-left join base as grm
-        on grm.id = u.id
 left join {{ active_snapshot('profile_snapshot') }} as p
         on u.email = p.email
 left join {{ active_snapshot('teams_snapshot') }} as te

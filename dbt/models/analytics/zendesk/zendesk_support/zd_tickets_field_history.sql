@@ -74,7 +74,15 @@ is_update_active as (
         max(t.updated) as last_field_update
     from {{ source('zendesk_support', 'ticket_field_history') }} as t
     group by 1,2
-)
+),
+
+agent_lead as (
+    select
+        u.id,
+        u.support_team_lead
+        from {{ ref('zd_users') }} as u
+    where u.role = 'agent'
+    )
 
 select
     t.ticket_id,
@@ -97,6 +105,7 @@ select
     t.user_id,
     ur.name as user_name,
     ur.role as user_role,
+    al.support_team_lead,
     case
         when (sp.support_user_id is not null
             and t.user_id not in ('387334646758', '384010408438'))
@@ -110,7 +119,7 @@ select
     ca.time_handling,
     iff(ca.time_handling is not null, ca.previous_status_update, null) as previous_status_update
 from {{ source('zendesk_support', 'ticket_field_history') }} as t
-    left join {{ source('zendesk_support', 'user') }} as ur
+    left join {{ source('zendesk_support', 'user') }}  as ur
             on t.user_id = ur.id
     left join calculations as ca
             on ca.ticket_id = t.ticket_id
@@ -126,4 +135,6 @@ from {{ source('zendesk_support', 'ticket_field_history') }} as t
             on t.ticket_id = iua.ticket_id
             and t.field_name = iua.field_name
             and t.updated = iua.last_field_update
+    left join agent_lead as al
+        on al.id = t.user_id
 
