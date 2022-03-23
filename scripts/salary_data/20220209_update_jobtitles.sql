@@ -299,7 +299,6 @@ FROM (
 ('Consulting', true, true),
 ('Consulting Analyst', true, true),
 ('Consulting Systems Engineer', true, true),
-('Consultor Desarrollo De Software', true, true),
 ('Content Contributor', true, true),
 ('Content Creator', true, true),
 ('Content Development Manager', true, true),

@@ -54,12 +54,27 @@ final as (
                 or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%rtg%'
                 or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%remarket%'
                 then 'retargeting'
+            -- awareness
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%'
                 then 'branding'
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%awareness%'
                 then 'branding'
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Full Video'
                 then 'branding'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%events%'
+                then 'events'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%job-posting%'
+                then 'jobs'
+            -- performance
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%calculate%'
+                then 'calculate'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%download%'
+                then 'download'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%traffic%'
+                then 'traffic'
+            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%webinar%'
+                then 'webinar'
+            -- retargeting
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Website Visitors L60 - Demo Page  - Static'
                 then 'retargeting'
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static'
@@ -129,7 +144,7 @@ final as (
         coalesce(final_heap_model.attribution_uniques,0) as uniques,
         coalesce(final_heap_model.attribution_leads,0) as leads,
         coalesce(final_heap_model.attribution_demo_booked,0) as demos_booked,
-        coalesce(final_heap_model.attribution_demo_completed,0) as demos_complited,
+        coalesce(final_heap_model.attribution_demo_completed,0) as demos_completed,
         coalesce(final_heap_model.attribution_sqo,0) as sqos,
         coalesce(final_heap_model.attribution_closed_won,0) as closed
     from
@@ -160,6 +175,16 @@ last_day_with_spend as (
     where spend != 0
     group by
         campaign
+),
+
+last_day_with_conversion as (
+    select
+        channel,
+        campaign,
+        max(day) as last_conversion_day
+    from final
+    where demos_booked > 0
+    group by 1,2
 )
 
 select
@@ -168,12 +193,9 @@ select
     f.campaign,
     f.campaign_type,
     case
-        when f.campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand')
-        then 'acquisition'
-        when f.campaign_type in ('branding')
-        then 'awareness'
-        when f.campaign_type in ('download', 'calculate', 'traffic', 'webinar')
-        then 'consideration'
+        when f.campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand') then 'acquisition'
+        when f.campaign_type in ('branding', 'events', 'jobs') then 'awareness'
+        when f.campaign_type in ('download', 'calculate', 'traffic', 'webinar') then 'consideration'
         else 'other'
     end as campaign_group,
     f.campaign_region,
@@ -185,6 +207,7 @@ select
         else 'No Spend'
     end as campaign_status,
     datediff('day', fdoc.first_day, f.day) as day_of_campaign,
+    max(day_of_campaign) over (partition by f.channel, f.campaign) as latest_day_of_campaign,
     f.clicks,
     f.impressions,
     f.conversions,
@@ -194,10 +217,14 @@ select
     f.leads,
     f.demos_booked,
     sum(f.demos_booked) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_demos_booked,
-    f.demos_complited,
+    f.demos_completed,
     f.sqos,
     sum(f.sqos) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_sqos,
-    f.closed
+    f.closed,
+    cumulative_spend - sum(case when f.day <= coalesce(ldwc.last_conversion_day, fdoc.first_day) then f.spend else 0 end) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as spend_since_latest_conversion,
+    -- in some cases there is high spend because it's a main campaign but slight heap data lag
+    -- so also require some time frame of high spend
+    greatest(0, datediff('day', coalesce(ldwc.last_conversion_day, fdoc.first_day), f.day)) as days_since_latest_conversion  
 from
     final f
     left join last_day_with_spend ldws
@@ -205,3 +232,7 @@ from
     left join first_day_of_campaign fdoc
         on f.channel = fdoc.channel
         and f.campaign = fdoc.campaign
+    left join last_day_with_conversion ldwc
+        on f.channel = ldwc.channel
+        and f.campaign = ldwc.campaign
+order by 2,3,1
