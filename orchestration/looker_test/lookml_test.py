@@ -101,7 +101,7 @@ def main():
         return
         
 
-    log.info(BColors.BOLD + '\nValidating the following model/explors:\n' +
+    log.info(BColors.BOLD + '\nValidating the following model/explores:\n' +
         BColors.ENDC + '\n'.join(obj_str.split()) + '\n')
 
     cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --remote-reset'

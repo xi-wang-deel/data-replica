@@ -51,7 +51,7 @@ class SQLTestOperator(BaseOperator):
                 header, rows = self._run_sql(sql, conn)
                 if not rows: continue
 
-                msg = f':broken_heart: *Data integrity test _{filename}_ faild*\n'
+                msg = f':broken_heart: *Data integrity test _{filename}_ failed*\n'
                 msg += 'The test returned {} record'.format(len(rows)) + ('s\n' if len(rows) > 1 else '\n')
                 msg += f'```{sql}```'
                 send_slack(msg, context)
