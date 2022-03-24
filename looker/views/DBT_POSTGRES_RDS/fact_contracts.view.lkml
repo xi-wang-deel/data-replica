@@ -4,6 +4,7 @@ view: fact_contracts {
 
   dimension: contract_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
@@ -406,6 +407,7 @@ view: fact_contracts {
     description: "Date of the first contract update related to the fact that contract was signed by contractor."
   }
 
+
   ################
   # SETS
   ################
@@ -516,6 +518,22 @@ view: fact_contracts {
     description: "Groups to Indicates if payment was made on time or overdue"
   }
 
+  dimension: days_since_last_update {
+    type: number
+    label: "Days since last contract update"
+    value_format: "0.00"
+    sql: datediff('hour', ${updated_at_raw}, current_timestamp()) / 24 ;;
+  }
+
+  dimension: days_since_last_update_sla_status {
+    type: string
+    label: "SLA status based on days since last update"
+    sql: case
+          when ${days_since_last_update} < 1.0 then 'A) Within SLA'
+          when ${days_since_last_update} < 2.0 then 'B) SLA in risk'
+          when ${days_since_last_update} >= 2.0 then 'C) SLA missed'
+         end ;;
+  }
   ###############
   # MEASURES
   ###############
@@ -561,5 +579,12 @@ view: fact_contracts {
     drill_fields: [details*]
   }
 
+  measure: avg_days_since_last_update {
+    type: average
+    label: "Avg days since last contract update"
+    value_format: "0.00"
+    sql: ${days_since_last_update} ;;
+    drill_fields: [detail*]
+  }
 
 }
