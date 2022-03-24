@@ -17,16 +17,19 @@ providers = {
             'type':'FTP',
             'looker_id': 19,
             'filename_date': True,
+            'filepath': '/incoming',
             },
     'Sterling': {
             'type':'SFTP',
             'looker_id': 31,
-            'filename_date': False
+            'filename_date': False,
+            'filepath': '/incoming',
             },
     'Ben': {
             'type':'SFTP',
             'looker_id': 530,
-            'filename_date': True
+            'filename_date': True,
+            'filepath': '',
             },
 }
 
@@ -40,8 +43,10 @@ def load_provider_ftp(**kwargs) -> str:
 
     filename_no_date = provider + '_deel_members'  + '.csv'
     filename = provider + '_deel_members_' + datetime.datetime.utcnow().strftime('%Y%m%d')  + '.csv'
+    filename_to_load = filename if providers[provider]['filename_date'] else filename_no_date
     target_file = '/tmp/' + filename
     looker_id = providers[provider]['looker_id']
+    path = providers[provider]['filepath']
 
     create_looker_csv(looker_id, target_file)
     s3.archive(target_file, 'ftp_files')
@@ -51,11 +56,10 @@ def load_provider_ftp(**kwargs) -> str:
     username = aws_secret(f'{provider}_username'.upper())
     password = aws_secret(f'{provider}_password'.upper())
 
-    filename_to_load = filename if providers[provider]['filename_date'] else filename_no_date
     if providers[provider]['type'] == 'FTP':
-        ftp_file(target_file, filename_to_load[len(provider)+1:], host, username, password)
+        ftp_file(target_file, filename_to_load[len(provider)+1:], host, username, password, path)
     elif providers[provider]['type'] == 'SFTP':
-        sftp_file(target_file, filename_to_load[len(provider)+1:], host, username, password)
+        sftp_file(target_file, filename_to_load[len(provider)+1:], host, username, password, path)
 
     return f'Loaded file to {provider}'
 
@@ -69,21 +73,21 @@ def create_looker_csv(look_id:str, target_file:str) -> None:
     return
 
 
-def ftp_file(target_file:str, filename:str, host:str, username:str, password:str, path:str='incoming') -> None:
+def ftp_file(target_file:str, filename:str, host:str, username:str, password:str, path:str='/incoming') -> None:
     """Upload to folder in FTP."""
     with ftplib.FTP_TLS(host, username, password) as session, open(target_file, 'rb') as file:
-        session.storlines(f'STOR /{path}/{filename}', file)
+        session.storlines(f'STOR {path}/{filename}', file)
     return
 
 
-def sftp_file(target_file:str, filename:str, host:str, username:str, password:str, path:str='incoming') -> None:
+def sftp_file(target_file:str, filename:str, host:str, username:str, password:str, path:str='/incoming') -> None:
     """Upload to folder in SFTP."""
     # Connect
     transport = paramiko.Transport((host, 22))
     transport.connect(None, username, password)
     sftp = paramiko.SFTPClient.from_transport(transport)
     # Upload
-    sftp.put(target_file, f'/{path}/{filename}')
+    sftp.put(target_file, f'{path}/{filename}')
     # Close
     sftp.close()
     transport.close()
