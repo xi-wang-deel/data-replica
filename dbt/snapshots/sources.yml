@@ -69,6 +69,7 @@ sources:
     database: raw
     tables:
       - name: payments_transaction_info
+      - name: profilenotes
 
   - name: deel_payments
     database: raw

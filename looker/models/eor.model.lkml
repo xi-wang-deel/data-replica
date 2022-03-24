@@ -3,6 +3,7 @@ connection: "snowflake_analytics"
 include: "../views/DBT_EOR/*.view.lkml"
 include: "../views/DBT_AGGREGATION/*.view.lkml"
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
+include: "../views/DBT_ADMIN/*.view.lkml"
 include: "../views/DBT/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 
@@ -294,6 +295,13 @@ explore: fact_eor_contracts {
     relationship: many_to_one
     sql_on: ${payrolls.payroll_id} = ${payroll_hourly_report.payroll_id}
       and ${fact_hourly_report.hourly_report_id} = ${payroll_hourly_report.hourly_report_id}  ;;
+  }
+
+  join: profile_notes {
+    from: fact_profile_notes
+    type: left_outer
+    sql_on: ${fact_eor_contracts.employee_profile_id} = ${profile_notes.profile_id};;
+    relationship: one_to_many
   }
 
 }
