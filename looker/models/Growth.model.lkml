@@ -4,6 +4,8 @@ include: "../views/dbt_partnerships/*.view.lkml"
 include: "../views/dbt_marketing/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/DBT/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
+include: "../views/DBT_REVENUE/*.view.lkml"
 
 # # Select the views that should be a part of this model,
 # # and define the joins that connect them together.
@@ -47,6 +49,46 @@ explore: multi_channel_ovierview_dashboard {}
 explore: paid_performance {}
 
 explore: paid_performance_with_countries {}
+
+explore: paid_performance_summary {
+  from: paid_performance
+  sql_always_where: ${paid_performance_summary.day_of_campaign} = ${paid_performance_summary.latest_day_of_campaign} ;;
+  join: inbound_leads {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${paid_performance_summary.channel} = ${inbound_leads.channel}
+      and ${paid_performance_summary.campaign} = ${inbound_leads.campaign};;
+  }
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${inbound_leads.account_id} = ${organization.account_id} ;;
+  }
+  join: organization_clv {
+    from: org_with_clv
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${organization.organization_id} = ${organization_clv.organization_id} ;;
+  }
+  join: customer_lifetime_value {
+    from: dim_customer_lifetime_value
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.company_size} = ${customer_lifetime_value.company_size_segment} ;;
+  }
+  join: revenues {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${organization.organization_id} = ${revenues.organization_id} ;;
+  }
+  join: revenue_stream {
+    from: dim_revenue_stream
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+  }
+}
 
 explore: inbound_leads_forecast_q421 {}
 

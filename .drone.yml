@@ -43,8 +43,8 @@ steps:
       touch dbt/rsa_dbt_enc_key.p8
       chmod 777 dbt/rsa_dbt_enc_key.p8
       echo "$SNOWFLAKE_DBT_USER_PRIVATE_KEY" >> dbt/rsa_dbt_enc_key.p8
-      yq eval ".snowflake.outputs.transformation.threads = 3" -i dbt/profiles.yml 
-      yq eval ".snowflake.outputs.transformation.account = \"$SNOWFLAKE_ACCOUNT\"" -i dbt/profiles.yml 
+      yq eval ".snowflake.outputs.transformation.threads = 3" -i dbt/profiles.yml
+      yq eval ".snowflake.outputs.transformation.account = \"$SNOWFLAKE_ACCOUNT\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i dbt/profiles.yml
@@ -66,7 +66,7 @@ steps:
 
 - name: build dbt
   image: fishtownanalytics/dbt:1.0.0
-  depends_on: 
+  depends_on:
     - dbt config
   when:
     event:
@@ -79,16 +79,16 @@ steps:
     SNOWFLAKE_ANALYTICS_DB: ANALYTICS
     SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
     SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
-    
+
 - name: set key path
   image: mikefarah/yq:4.18.1
-  depends_on: 
+  depends_on:
     - build dbt
   when:
     event:
       - push
   user: 0
-  commands: 
+  commands:
     - |
       yq eval ".snowflake.outputs.transformation.private_key_path = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH\"" -i airflow/dags/dbt/profiles.yml
       yq eval ".target-path = \"$DBT_TARGET\"" -i airflow/dags/dbt/dbt_project.yml
@@ -100,7 +100,7 @@ steps:
 
 - name: run adhoc sql
   image: python:3.7.10-slim
-  depends_on: 
+  depends_on:
     - set key path
   when:
     event:
@@ -110,7 +110,7 @@ steps:
       export PYTHONPATH=/drone/src/orchestration
       pip3 install -r orchestration/adhoc_sql/requirements.txt
       python3 orchestration/adhoc_sql/run_sql.py sql
-  environment:  
+  environment:
     &common
     PRIVATE_KEY_PATH: /drone/src/airflow/dags/dbt/rsa_dbt_enc_key.p8
     GITHUB_AUTH_TOKEN:
@@ -123,7 +123,7 @@ steps:
       from_secret: SNOWFLAKE_DBT_USER_PRIVATE_KEY
     SNOWFLAKE_ACCOUNT:
       from_secret: SNOWFLAKE_ACCOUNT
-    SNOWFLAKE_DBS: 
+    SNOWFLAKE_DBS:
       from_secret: SNOWFLAKE_DBS
     AWS_ACCESS_KEY_ID:
       from_secret: aws_access_key_id
@@ -135,7 +135,7 @@ steps:
 
 - name: sync dags
   image: plugins/s3-sync:latest
-  depends_on: 
+  depends_on:
     - run adhoc sql
   when:
     event:
@@ -167,7 +167,7 @@ steps:
     target: airflow/requirements.txt
 
 - name: zip plugins
-  image: kramos/alpine-zip 
+  image: kramos/alpine-zip
   when:
     event:
       - push
@@ -182,7 +182,7 @@ steps:
 
 - name: sync plugins.zip
   image: plugins/s3-sync:1
-  depends_on: 
+  depends_on:
     - zip plugins
   when:
     event:
@@ -199,7 +199,7 @@ steps:
 
 - name: dbt clean
   image: python:3.7.10-slim
-  depends_on: 
+  depends_on:
     - dbt config
   when:
     event:
@@ -257,7 +257,7 @@ steps:
 
 - name: dbt test
   image: python:3.7.10-slim
-  depends_on: 
+  depends_on:
     - run sql
     - dbt qa config
   when:
@@ -278,7 +278,7 @@ steps:
 
 - name: sql lint
   image: python:3.8-slim
-  depends_on: 
+  depends_on:
     - dbt test
   when:
     event:
@@ -298,7 +298,7 @@ steps:
 
 - name: looker test
   image: python:3.7.10-slim
-  depends_on: 
+  depends_on:
     - dbt test
   when:
     event:
@@ -307,7 +307,7 @@ steps:
     - |
       export PYTHONPATH=/drone/src/orchestration
       pip3 install -r orchestration/looker_test/requirements.txt
-      python3 orchestration/looker_test/lookml_test.py      
+      python3 orchestration/looker_test/lookml_test.py
   environment:
     <<: *ci-common
     LOOKERSDK_BASE_URL:

@@ -149,3 +149,34 @@ view: dim_organization {
     drill_fields: [id, legal_company_name, company_name, csm]
   }
 }
+
+view: org_with_clv {
+  derived_table: {
+    sql:
+      select
+        org.organization_id,
+        avg_usd_12
+      from analytics.dbt_postgres_rds.dim_organization org
+      left join analytics.dbt_revenue.dim_customer_lifetime_value clv
+        on org.company_size_segment = clv.company_size_segment
+
+  ;;
+  }
+  dimension: organization_id {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}.organization_id ;;
+    hidden: yes
+  }
+  dimension: avg_usd_12 {
+    type: number
+    value_format: "$###,###.00"
+    sql: ${TABLE}.avg_usd_12 ;;
+    hidden: yes
+  }
+  measure: roi_1_year {
+    type: sum
+    value_format: "$###,###.00"
+    sql: ${avg_usd_12} ;;
+  }
+}

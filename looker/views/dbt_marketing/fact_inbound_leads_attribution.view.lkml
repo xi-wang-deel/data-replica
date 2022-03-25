@@ -8,6 +8,11 @@ view: inbound_leads {
     sql: ${TABLE}."KEYWORD" ;;
   }
 
+  dimension: account_id {
+    type: string
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
+
   dimension: ad {
     type: string
     sql: ${TABLE}."AD" ;;

@@ -2,248 +2,351 @@ view: paid_performance {
   sql_table_name: "DBT_MARKETING"."PAID_PERFORMANCE"
     ;;
 
-  dimension: campaign {
-    type: string
-    sql: ${TABLE}."CAMPAIGN" ;;
-  }
+    dimension: campaign {
+      type: string
+      sql: ${TABLE}."CAMPAIGN" ;;
+    }
 
-  dimension: campaign_type {
-    type: string
-    sql: ${TABLE}."CAMPAIGN_TYPE" ;;
-  }
+    dimension: campaign_type {
+      type: string
+      sql: ${TABLE}."CAMPAIGN_TYPE" ;;
+    }
 
-  dimension: campaign_status {
-    type: string
-    sql: ${TABLE}."CAMPAIGN_STATUS" ;;
-  }
+    dimension: campaign_status {
+      type: string
+      sql: ${TABLE}."CAMPAIGN_STATUS" ;;
+    }
 
-  dimension: campaign_group {
-    type: string
-    sql: ${TABLE}."CAMPAIGN_GROUP" ;;
-  }
+    dimension: campaign_group {
+      type: string
+      sql: ${TABLE}."CAMPAIGN_GROUP" ;;
+    }
 
-  dimension: campaign_group_bod {
-    type: string
-    sql: case
+    dimension: campaign_group_bod {
+      type: string
+      sql: case
           when ${campaign_group} in ('acquisition','other') then 'acquisition'
           when ${campaign_group} in ('awareness') then 'awareness'
           end
     ;;
-  }
+    }
 
-  dimension: campaign_region {
-    type: string
-    sql: ${TABLE}."CAMPAIGN_REGION" ;;
-  }
+    dimension: campaign_region {
+      type: string
+      sql: ${TABLE}."CAMPAIGN_REGION" ;;
+    }
 
-  dimension: channel {
-    type: string
-    sql: ${TABLE}."CHANNEL" ;;
-  }
+    dimension: channel {
+      type: string
+      sql: ${TABLE}."CHANNEL" ;;
+    }
 
-  dimension: d_clicks {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."CLICKS" ;;
-  }
+    dimension: d_clicks {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."CLICKS" ;;
+    }
 
-  dimension: d_closed {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."CLOSED" ;;
-  }
+    dimension: d_closed {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."CLOSED" ;;
+    }
 
-  dimension: d_conversions {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."CONVERSIONS" ;;
-  }
+    dimension: d_conversions {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."CONVERSIONS" ;;
+    }
 
-  dimension_group: day {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."DAY" ;;
-  }
+    dimension_group: day {
+      type: time
+      timeframes: [
+        raw,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      convert_tz: no
+      datatype: date
+      sql: ${TABLE}."DAY" ;;
+    }
 
-  dimension: d_demos_booked {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMOS_BOOKED" ;;
-  }
+    dimension: d_demos_booked {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."DEMOS_BOOKED" ;;
+    }
 
-  dimension: d_demos_completed {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMOS_COMPLETED" ;;
-  }
+    dimension: d_demos_completed {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."DEMOS_COMPLETED" ;;
+    }
 
-  dimension: d_impressions {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."IMPRESSIONS" ;;
-  }
+    dimension: d_impressions {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."IMPRESSIONS" ;;
+    }
 
-  dimension: d_spend {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."SPEND" ;;
-  }
+    dimension: d_spend {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."SPEND" ;;
+    }
 
-  dimension: d_sqos {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."SQOS" ;;
-  }
+    dimension: d_sqos {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."SQOS" ;;
+    }
 
-  dimension: d_uniques {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."UNIQUES" ;;
-  }
+    dimension: d_uniques {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."UNIQUES" ;;
+    }
 
-  measure: clicks {
-    type: sum
-    sql: ${d_clicks} ;;
-    drill_fields: []
-  }
+    dimension: day_of_campaign {
+      type: number
+      sql: ${TABLE}."DAY_OF_CAMPAIGN" ;;
+    }
 
-  measure: impressions {
-    type: sum
-    sql: ${d_impressions} ;;
-    drill_fields: []
-  }
+    dimension: latest_day_of_campaign {
+      type: number
+      sql: ${TABLE}."LATEST_DAY_OF_CAMPAIGN" ;;
+    }
 
-  measure: conversions {
-    type: sum
-    precision: 2
-    sql: ${d_conversions} ;;
-    drill_fields: []
-  }
+    dimension: d_leads {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."LEADS" ;;
+    }
 
-  measure: spend {
-    type: sum
-    precision: 2
-    value_format: "$###,###"
-    sql: ${d_spend} ;;
-    drill_fields: [channel,spend]
-  }
+    dimension: cumulative_spend {
+      group_label: "Cumulative metrics"
+      type: number
+      value_format: "$###,###.00"
+      sql: ${TABLE}."CUMULATIVE_SPEND" ;;
+    }
 
-  measure: spend_MTD {
-    type: sum
-    precision: 2
-    value_format: "$###,###"
-    sql:
+    dimension: cumulative_demos_booked {
+      group_label: "Cumulative metrics"
+      type: number
+      sql: ${TABLE}."CUMULATIVE_DEMOS_BOOKED" ;;
+    }
+
+    dimension: cumulative_cost_per_demo {
+      group_label: "Cumulative metrics"
+      type: number
+      value_format: "$###,###.00"
+      sql: ${cumulative_spend} / iff(${cumulative_demos_booked} = 0, null, ${cumulative_demos_booked}) ;;
+    }
+
+    dimension: cumulative_sqos {
+      group_label: "Cumulative metrics"
+      type: number
+      sql: ${TABLE}."CUMULATIVE_SQOS" ;;
+    }
+
+    dimension: cumulative_cost_per_sqo {
+      group_label: "Cumulative metrics"
+      type: number
+      value_format: "$###,###.00"
+      sql: ${cumulative_spend} / iff(${cumulative_sqos} = 0, null, ${cumulative_sqos}) ;;
+    }
+
+    dimension: spend_since_latest_conversion {
+      group_label: "Cumulative metrics"
+      type: number
+      value_format: "$###,###.00"
+      sql: ${TABLE}."SPEND_SINCE_LATEST_CONVERSION" ;;
+    }
+
+    dimension: days_since_latest_conversion {
+      group_label: "Cumulative metrics"
+      type: number
+      sql: ${TABLE}."DAYS_SINCE_LATEST_CONVERSION" ;;
+    }
+
+    ############
+    #---SETS---#
+    ############
+
+    set: detail {
+      fields: [
+        day_date,
+        channel,
+        campaign,
+        campaign_type,
+        campaign_group,
+        campaign_region,
+        campaign_status,
+        spend,
+        d_demos_booked,
+        spend_MTD,
+        demos_booked_MTD
+      ]
+    }
+
+    ################
+    #---MEASURES---#
+    ################
+
+    measure: clicks {
+      type: sum
+      sql: ${d_clicks} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: impressions {
+      type: sum
+      sql: ${d_impressions} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: conversions {
+      type: sum
+      precision: 2
+      sql: ${d_conversions} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: spend {
+      type: sum
+      precision: 2
+      value_format: "$###,###"
+      sql: ${d_spend} ;;
+      drill_fields: [channel,spend]
+    }
+
+    measure: spend_MTD {
+      type: sum
+      precision: 2
+      value_format: "$###,###"
+      sql:
       CASE WHEN
       date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
       THEN ${d_spend} ELSE NULL END ;;
-    drill_fields: [channel,spend_MTD]
-  }
+      drill_fields: [channel,spend_MTD]
+    }
 
-  measure: uniques {
-    type: sum
-    sql: ${d_uniques} ;;
-    drill_fields: []
-  }
+    measure: uniques {
+      type: sum
+      sql: ${d_uniques} ;;
+      drill_fields: [detail*]
+    }
 
-  measure: demos_booked {
-    type: sum
-    sql: ${d_demos_booked} ;;
-    drill_fields: [channel,demos_booked]
-  }
+    measure: leads {
+      type: sum
+      sql: ${d_leads} ;;
+      drill_fields: [detail*]
+    }
 
-  measure: demos_booked_MTD {
-    type: sum
-    sql:
-    CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
-    THEN ${d_demos_booked} ELSE NULL END ;;
-    drill_fields: [channel,demos_booked_MTD]
-  }
+    measure: demos_booked {
+      type: sum
+      sql: ${d_demos_booked} ;;
+      drill_fields: [detail*]
+    }
 
-  measure: demos_completed {
-    type: sum
-    sql: ${d_demos_completed} ;;
-    drill_fields: []
-  }
+    measure: demos_booked_MTD {
+      type: sum
+      sql:
+          CASE WHEN
+          date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
+          THEN ${d_demos_booked} ELSE NULL END ;;
+      drill_fields: [detail*]
+    }
 
-  measure: demos_converted {
-    type: sum
-    sql: ${d_sqos} ;;
-    drill_fields: []
-  }
+    measure: demos_completed {
+      type: sum
+      sql: ${d_demos_completed} ;;
+      drill_fields: [detail*]
+    }
 
-  measure: demos_closed {
-    type: sum
-    sql: ${d_closed} ;;
-    drill_fields: []
-  }
+    measure: demos_converted {
+      type: sum
+      sql: ${d_sqos} ;;
+      drill_fields: [detail*]
+    }
 
-  measure: CTR {
-    type:  number
-    value_format_name: percent_2
-    sql: ${clicks}/NULLIF(${impressions},0) ;;
-  }
+    measure: demos_closed {
+      type: sum
+      sql: ${d_closed} ;;
+      drill_fields: [detail*]
+    }
 
-  measure: CPC {
-    type:  number
-    value_format_name: usd
-    sql: ${spend}/NULLIF(${clicks},0) ;;
-  }
+    measure: CTR {
+      type:  number
+      value_format_name: percent_2
+      sql: ${clicks}/NULLIF(${impressions},0) ;;
+      drill_fields: [detail*]
+    }
 
-  measure: CPM {
-    type:  number
-    value_format_name: usd
-    sql: ${spend}/NULLIF((${impressions}/1000),0) ;;
-  }
+    measure: CPC {
+      type:  number
+      value_format_name: usd
+      sql: ${spend}/NULLIF(${clicks},0) ;;
+      drill_fields: [detail*]
+    }
 
-  measure: cost_per_unique {
-    type:  number
-    value_format: "$###,###.00"
-    sql: ${spend}/NULLIF(${uniques},0) ;;
-  }
+    measure: CPM {
+      type:  number
+      value_format_name: usd
+      sql: ${spend}/NULLIF((${impressions}/1000),0) ;;
+      drill_fields: [detail*]
+    }
 
-  measure: cost_per_demo_booked {
-    type:  number
-    value_format: "$###,###.00"
-    sql: ${spend}/NULLIF(${demos_booked},0) ;;
-  }
+    measure: cost_per_unique {
+      type:  number
+      value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${uniques},0) ;;
+      drill_fields: [detail*]
+    }
 
-  measure: cost_per_demo_completed {
-    type:  number
-    value_format: "$###,###.00"
-    sql: ${spend}/NULLIF(${demos_completed},0) ;;
-  }
+    measure: cost_per_demo_booked {
+      type:  number
+      value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${demos_booked},0) ;;
+      drill_fields: [detail*]
+    }
 
-  measure: cost_per_demo_converted {
-    type:  number
-    value_format: "$###,###.00"
-    sql: ${spend}/NULLIF(${demos_converted},0) ;;
-  }
+    measure: cost_per_demo_completed {
+      type:  number
+      value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${demos_completed},0) ;;
+      drill_fields: [detail*]
+    }
 
-  measure: cost_per_demo_closed {
-    type:  number
-    value_format: "$###,###.00"
-    sql: ${spend}/NULLIF(${demos_closed},0) ;;
-  }
+    measure: cost_per_demo_converted {
+      type:  number
+      value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${demos_converted},0) ;;
+      drill_fields: [detail*]
+    }
 
-  measure: ratio_conversion_to_demo_booked {
-    type:  number
-    value_format_name: percent_2
-    sql: ${demos_booked}/NULLIF(${conversions},0) ;;
-  }
+    measure: cost_per_demo_closed {
+      type:  number
+      value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${demos_closed},0) ;;
+      drill_fields: [detail*]
+    }
 
-  measure: ratio_demo_booked_to_sqo {
-    type:  number
-    value_format_name: percent_2
-    sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
+    measure: ratio_conversion_to_demo_booked {
+      type:  number
+      value_format_name: percent_2
+      sql: ${demos_booked}/NULLIF(${conversions},0) ;;
+      drill_fields: [detail*]
+    }
+
+    measure: ratio_demo_booked_to_sqo {
+      type:  number
+      value_format_name: percent_2
+      sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
+      drill_fields: [detail*]
+    }
+
   }
-}
