@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
     tags = ["postgres_rds_dimensions", "transform"]
-)}}
+) }}
 
 with first_date_for_organization_profiles_input as ( -- noqa: PRS
     select
