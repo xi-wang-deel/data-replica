@@ -72,7 +72,7 @@ drilldown_36_months as (
 )
 
 select
-    a.company_size_segment,
+    coalesce(a.company_size_segment, 'No SF Data') as company_size_segment,
     a.population,
     a.churn,
     a.avg_months,
