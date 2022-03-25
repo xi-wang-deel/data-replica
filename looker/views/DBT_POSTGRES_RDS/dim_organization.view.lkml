@@ -51,6 +51,11 @@ view: dim_organization {
     sql: ${TABLE}."DOMAIN" ;;
   }
 
+  dimension: website {
+    type: string
+    sql: ${TABLE}."WEBSITE" ;;
+  }
+
   dimension: company_type {
     type: string
     sql: ${TABLE}."TYPE" ;;
