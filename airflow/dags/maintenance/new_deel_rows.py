@@ -33,14 +33,14 @@ select_sql = """
     select 
         a.table_schema,
         a.table_name,
-        a.row_counts
+        a.row_count
     from
         row_counts a
         left join raw.public.deel_rows b
             on a.table_schema = b.table_schema
             and a.table_name = b.table_name
-            and a.row_counts = b.row_counts
-    where b.row_counts is null
+            and a.row_count = b.row_count
+    where b.row_count is null
 """
 
 def get_new_rows(**context):
