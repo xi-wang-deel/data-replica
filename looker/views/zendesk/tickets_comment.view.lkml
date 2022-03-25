@@ -10,13 +10,18 @@ view: tickets_comment {
     sql: ${TABLE}.id ;;
   }
 
+  # dimension: comment_author {
+  #  type: string
+  #  sql: CASE WHEN ${requester.id} = ${user_id} THEN 'Requester'
+  #            WHEN ${assignee.id} = ${user_id} THEN 'Assignee'
+  #            ELSE 'Other'
+  #            END
+  #  ;;
+  #}
+
   dimension: comment_author {
     type: string
-    sql: CASE WHEN ${requester.id} = ${user_id} THEN 'Requester'
-              WHEN ${assignee.id} = ${user_id} THEN 'Assignee'
-              ELSE 'Other'
-              END
-    ;;
+    sql: ${TABLE}.comment_author_role ;;
   }
 
   dimension: body {
@@ -70,6 +75,21 @@ view: tickets_comment {
   dimension: voice_comment {
     type: yesno
     sql: ${TABLE}.voice_comment ;;
+  }
+
+  dimension: is_deel_agent {
+    type: yesno
+    sql: ${TABLE}.is_deel_agent ;;
+  }
+
+  dimension: is_employee_experience {
+    type: yesno
+    sql: ${TABLE}.is_employee_experience ;;
+  }
+
+  dimension: is_customer_support {
+    type: yesno
+    sql: ${TABLE}.is_customer_support ;;
   }
 
   measure: count {
