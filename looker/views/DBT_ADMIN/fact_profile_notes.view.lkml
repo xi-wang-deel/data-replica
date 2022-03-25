@@ -82,4 +82,10 @@ view: fact_profile_notes {
     type: count
     drill_fields: [id, profile_id, reporter_id, created_time, modified_time, note_text]
   }
+
+  measure: count_ex_onhold {
+    type: count
+    filters: [ex_tag: "ex_onhold"]
+    drill_fields: [id, profile_id, reporter_id, created_time, modified_time, note_text]
+  }
 }
