@@ -6,6 +6,7 @@ include: "../views/DBT_PAYMENTS/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/DBT_FINTECH/*.view.lkml"
 include: "../views/DBT_TREASURY/*.view.lkml"
+include: "../views/DBT/*.view.lkml"
 
 explore: fact_invoice_components {
   join: fact_invoice_real {
@@ -209,20 +210,41 @@ explore: fact_poa_verifications {
 }
 
 explore: fact_edd1_screenings {
-    join: client {
+  join: client {
     from:  dim_client
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_edd1_screenings.profile_id} = ${client.id} ;;
   }
+
+  join: creator {
+    from:  dim_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_edd1_screenings.creator_id} = ${creator.user_id} ;;
+  }
+
+  join: client_country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
+  }
 }
 
 explore: fact_edd2_screenings {
-    join: client {
+  join: client {
     from:  dim_client
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_edd2_screenings.profile_id} = ${client.id} ;;
+  }
+
+  join: client_country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
   }
 }
 

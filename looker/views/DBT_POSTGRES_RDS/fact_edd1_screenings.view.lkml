@@ -70,8 +70,74 @@ view: fact_edd1_screenings {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - created date."
+  }
+
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [details*]
+  }
+
+  measure: count_approved {
+    type: count
+    filters: [status: "approved"]
+    drill_fields: [details*]
+  }
+
+  measure: count_awaiting_review {
+    type: count
+    filters: [status: "awaiting_review"]
+    drill_fields: [details*]
+  }
+
+  measure: count_failed {
+    type: count
+    filters: [status: "failed"]
+    drill_fields: [details*]
+  }
+
+  measure: pct_approved {
+    type: number
+    label: "% Approved"
+    sql: ${count_approved}/${count} ;;
+    drill_fields: [details*]
+  }
+
+  measure: pct_awaiting_review {
+    type: number
+    label: "% Awaiting Review"
+    sql: ${count_awaiting_review}/${count} ;;
+    drill_fields: [details*]
+  }
+
+  measure: pct_failed {
+    type: number
+    label: "% Failed"
+    sql: ${count_failed}/${count} ;;
+    drill_fields: [details*]
+  }
+
+  set: details {
+    fields: [screening_id, created_date, profile_id, status]
   }
 }
