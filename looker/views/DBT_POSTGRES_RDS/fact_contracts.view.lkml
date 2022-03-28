@@ -23,6 +23,11 @@ view: fact_contracts {
     sql: ${TABLE}."CREATOR_PROFILE_ID" ;;
   }
 
+  dimension: is_active_now {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIVE_NOW" ;;
+  }
+
   dimension: team_id {
     type: number
     sql: ${TABLE}."TEAM_ID" ;;
