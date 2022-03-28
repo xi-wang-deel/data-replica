@@ -109,4 +109,16 @@ view: tickets_comment {
     value_format: "0.0"
   }
 
+  measure: days_since_last_agent_comment {
+    type: number
+    sql: datediff(hour, max(case when ${comment_author} = 'Agent' then ${created_time} end), current_timestamp())/24;;
+    value_format: "0.0"
+  }
+
+  measure: days_since_last_requestor_comment {
+    type: number
+    sql: datediff(hour, max(case when ${comment_author} = 'Requester' then ${created_time} end), current_timestamp())/24;;
+    value_format: "0.0"
+  }
+
 }
