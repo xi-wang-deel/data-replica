@@ -54,7 +54,6 @@ final as (
                 or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%rtg%'
                 or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%remarket%'
                 then 'retargeting'
-            -- awareness
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%'
                 then 'branding'
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%awareness%'
@@ -65,7 +64,6 @@ final as (
                 then 'events'
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%job-posting%'
                 then 'jobs'
-            -- performance
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%calculate%'
                 then 'calculate'
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%download%'
@@ -74,7 +72,6 @@ final as (
                 then 'traffic'
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%webinar%'
                 then 'webinar'
-            -- retargeting
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Website Visitors L60 - Demo Page  - Static'
                 then 'retargeting'
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static'
@@ -87,14 +84,6 @@ final as (
                 then 'prospecting'
             when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website conversions - Jan 19, 2021'
                 then 'prospecting'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%download%'
-                then 'download'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%calculate%'
-                then 'calculate'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%traffic%'
-                then 'traffic'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%webinar%'
-                then 'webinar'
             else 'other'
             end as campaign_type,
             case

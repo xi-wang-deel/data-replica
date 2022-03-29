@@ -8,6 +8,8 @@ with unioned as (
     select * from {{ ref('stg_facebook_campaign_day_country_aggr') }}
     union all
     select * from {{ ref('stg_bing_campaign_day_country_aggr') }}
+    union all
+    select * from {{ ref('stg_google_campaign_day_country_aggr') }}
 )
 
 select

@@ -7,5 +7,11 @@ sources:
       - name: campaign_history
       - name: campaign_stats
 
+  - name: google_ads_new_api
+    database: raw
+    tables:
+      - name: user_location_campaign_view
+      - name: geo_target
+
     freshness:
       warn_after: {count: 24, period: hour}
