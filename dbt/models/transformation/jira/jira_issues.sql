@@ -869,3 +869,6 @@ select
     is_reporter_employee_experience
 
 from combine
+
+-- Fivetran is looking into this deleted key. DR-2625 for more info 
+where issue_key != 'GRO-215'
