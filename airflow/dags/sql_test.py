@@ -61,7 +61,7 @@ class SQLTestOperator(BaseOperator):
         if message_type.lower() not in ('sql', 'text', 'csv'):
             raise ValueError('"message_type" must be "sql", "text" "csv"')
 
-        if message_type.lower() == 'sql' and filename is None:
+        if message_type.lower() == 'csv' and filename is None:
             raise ValueError('"filename" must be set if message_type = "csv"')
 
         self.file_date = datetime.utcnow().strftime('%Y%m%d')
