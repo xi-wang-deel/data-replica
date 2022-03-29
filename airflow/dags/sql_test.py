@@ -2,7 +2,7 @@ import os
 import csv
 import logging
 from datetime import datetime
-from typing import List, Tuple, Iterable
+from typing import List, Tuple, Iterable, Union, Optional
 
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
@@ -14,24 +14,61 @@ from snowflake_utils import snowflake_connection
 class SQLTestOperator(BaseOperator):
 
     ui_color = '#C6E9E0'
-
-    OUTPUT_FILENAME = 'data_quality_checks'
     DBT_HOME = Variable.get('dbt_home')
     SQL_DIR = os.path.join(DBT_HOME, 'sql_tests')
 
-    def __init__(self, test_folders: Iterable=None, **kwargs) -> None:
+    def __init__(
+        self, 
+        test_folders: Union[str, List[str]],
+        message_type: str='sql',
+        msg_header: Optional[str]=None,
+        slack_conn: str='slack_conn',
+        filename: str=None,
+        **kwargs
+    ) -> None:
+        """
+        Send a slack message to a channel if a given sql query returns any records.
+
+        arg: test_folders -> Folder/s to test under "dbt/sql_tests"
+        type: str or List[str]
+
+        arg: msg_header -> Message header. This will be shown on top of the content
+        type: str
+
+        arg: message_type -> What type of message to send. There are three types ``sql`` | ``text`` | ``csv``:
+            ``sql``  -> Send the sql query
+            ``text`` -> Send the returning records from the query as text
+            ``csv``  -> Send the returning records from the query in a CSV file. It requires setting ``filename``
+        type: str
+
+        arg: filename -> Name of the CSV file. This is required if ``message_type = 'csv'``
+        type: str
+
+        slack_conn: Airflow connection name of the slack channel
+        type: str
+        """
         super().__init__(**kwargs)
 
-        if not test_folders or (type(test_folders) is str and test_folders.lower() == 'all'):
+        if type(test_folders) is str and test_folders.lower() == 'all':
             self.test_folders = 'all'
         elif type(test_folders) is str:
             self.test_folders = test_folders.split()
-        elif isinstance(test_folders, Iterable):
+        elif isinstance(test_folders, Iterable) and type(test_folders) is not str:
             self.test_folders = test_folders
         else:
             raise ValueError(f'The value passed is not valid: {test_folders}')
 
+        if message_type.lower() not in ('sql', 'text', 'csv'):
+            raise ValueError('"message_type" must be "sql", "text" "csv"')
+
+        if message_type.lower() == 'sql' and filename is None:
+            raise ValueError('"filename" must be set if message_type = "csv"')
+
         self.file_date = datetime.utcnow().strftime('%Y%m%d')
+        self.message_type = message_type.lower()
+        self.msg_header = msg_header
+        self.slack_conn = slack_conn
+        self.output_filename = str(filename) if str(filename).endswith('.csv') else f'{filename}.csv'
 
 
     def execute(self, context) -> None:
@@ -51,41 +88,71 @@ class SQLTestOperator(BaseOperator):
                 header, rows = self._run_sql(sql, conn)
                 if not rows: continue
 
-                msg = f':broken_heart: *Data integrity test _{filename}_ failed*\n'
-                msg += 'The test returned {} record'.format(len(rows)) + ('s\n' if len(rows) > 1 else '\n')
-                msg += f'```{sql}```'
-                send_slack(msg, context)
+                if self.message_type == 'sql': 
+                    self._sql_msg(
+                        filename.replace(extension, ''),
+                        rows,
+                        sql,
+                        context
+                    )
+                elif self.message_type == 'text': 
+                    self._data_msg(
+                        filename.replace(extension, ''),
+                        header,
+                        rows,
+                        context
+                    )
+                elif self.message_type == 'csv':
+                    file_path = self._write_csv(header, rows)
+                    msg = self.msg_header
+                    send_slack_file(file_path, comment=msg, connections=self.slack_conn)
 
-                # file_path = self._write_csv(filename, header, rows)
         except Exception as e:
             raise e
         finally:
             conn.close()
-
-        # default_msg = f'Here are the data quaility tests for {self.file_date}'
-        # send_slack_file(file_path, comment=Variable.get('data_quality_slack_msg', default_msg))
         return
 
 
-    def _run_sql(self, sql: str, conn) -> Tuple[list, list]:
+    def _sql_msg(self, filename:str, rows:dict, sql:str, context:dict):
+        msg = self.msg_header.format(filename=filename) or f':broken_heart: *Data integrity test _{filename}_ failed*'
+        msg += '\nThe test returned {} record'.format(len(rows)) + ('s\n' if len(rows) > 1 else '\n')
+        msg += f'```{sql}```'
+        return send_slack(msg, context, self.slack_conn)
+
+
+    def _data_msg(self, filename:str, header:list, rows:List[tuple], context:dict):
+        msg = (self.msg_header.format(filename=filename) or '') + '\n\n'
+        msg += '```'
+        msg += ', '.join(['ROW'] + header) + '\n'
+        
+        for i, row in enumerate(rows):
+            row = ', '.join(row)
+            msg += f'{i}, {row}' + '\n'
+        msg += '```'
+
+        return send_slack(msg, context, self.slack_conn)
+
+
+    def _run_sql(self, sql: str, conn) -> Tuple[list, List[list]]:
         cur = conn.cursor()
         cur.execute(sql)        
         header = [col[0] for col in cur.description]
-        rows = cur.fetchall()
 
+        rows = cur.fetchall()
+        rows = [[str(val) for val in row] 
+                          for row in rows]
         return header, rows
 
 
-    def _write_csv(self, filename: str, header: str, rows: List[tuple]) -> str:
+    def _write_csv(self, header: str, rows: List[tuple]) -> str:
         
-        file_path = os.path.join('/tmp', f'{self.OUTPUT_FILENAME}_{self.file_date}.csv')
+        file_path = os.path.join('/tmp', self.output_filename)
 
-        with open(file_path, 'a') as f:
-            writer = csv.writer(f)
-            writer.writerow([filename])
+        with open(file_path, 'w') as f:
+            writer = csv.writer(f, quoting=csv.QUOTE_MINIMAL)
             writer.writerow(header)
             writer.writerows(rows)
-            writer.writerow('\n')
 
         return file_path
 

@@ -65,7 +65,7 @@ def get_new_rows(**context):
 
     slack_msg += '\n_Check raw.public.deel_rows for the full list_'
 
-    return send_slack([{'message': slack_msg, 'connection': NEW_COL_CONN}], context)
+    return send_slack(slack_msg, context, NEW_COL_CONN)
 
 
 default_args = {

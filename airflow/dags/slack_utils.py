@@ -18,23 +18,20 @@ DEFAULT_CONN = 'slack_conn'
 
 
 def send_slack(
-    packages: Union[List[dict], str],
-    context: Optional[Dict[str, Any]] = None
+    message: str,
+    context: Dict[str, Any],
+    connection: str=DEFAULT_CONN,
     ):
 
-    if type(packages) == str:
-        packages = [{'message': packages, 'connection': DEFAULT_CONN}]
-    
-    for package in packages:
-        slack_alert = SlackWebhookOperator(
-            task_id='slack_message_{}'.format(uuid.uuid4()),
-            dag=context.get('dag'),
-            http_conn_id=package['connection'],
-            webhook_token=BaseHook.get_connection(package['connection']).password,
-            message=package['message'],
-            username='airflow'
-        )
-        slack_alert.execute(context=context)
+    slack_alert = SlackWebhookOperator(
+        task_id='slack_message_{}'.format(uuid.uuid4()),
+        dag=context.get('dag'),
+        http_conn_id=connection,
+        webhook_token=BaseHook.get_connection(connection).password,
+        message=message,
+        username='airflow'
+    )
+    slack_alert.execute(context=context)
 
     return 
 
@@ -46,12 +43,12 @@ def slack_alert(context: Dict[str, Any]):
     scalate = needs_escalation(dag_id, scalate_config.get('threshold'))
     missing_config = True if any({'message', 'channel', 'threshold'}.difference(scalate_config)) else False
 
-    packages = []
     if scalate and not missing_config:
-        packages.append({
-            'message': scalate_config.get('message'),
-            'connection': scalate_config.get('channel')
-        })
+        send_slack(
+            message=scalate_config.get('message'),
+            context=context,
+            connection=scalate_config.get('channel')
+        )
 
     slack_msg = """
         :poop: The *{dag}* dag failed! {emoji}
@@ -72,12 +69,11 @@ def slack_alert(context: Dict[str, Any]):
         slack_msg += f'\nThe variable must be _{dag_id}_escalate_' + ' = `{"threshold": hours, "message": "str", "channel": "str"}`'
         slack_msg += '\nPs. The Airflow Slack app needs permission to write to a channel. Also, the channel var must be an Airflow connection!'
 
-    packages.append({
-        'message': slack_msg,
-        'connection': DEFAULT_CONN
-    })
-
-    return send_slack(packages, context)
+    send_slack(
+        message=slack_msg,
+        context=context
+    )
+    return
 
 
 def needs_escalation(dag_id: str, threshold: int) -> bool:
@@ -142,7 +138,19 @@ def slack_miss_sla(
     return
 
 
-def send_slack_file(file_path: str, comment: str=None, channels: str='C02CWS21V5G') -> Any:
+def send_slack_file(file_path: str, comment: str=None, connections: str='slack_conn') -> Any:
+    """
+    Send a file to a slack channel
+
+    connections: It can be a list of channels as a string separated by spaces. 
+                 Make sure to add the wanted channel to the Airflow variable ``slack_channels``.
+    """
+    slack_channels: dict = Variable.get('slack_channels', {}, deserialize_json=True)
+    channels = ' '.join([v for k, v in slack_channels.items() if k in connections.split()])
+    
+    if not channels.strip():
+        raise ValueError(f'Failed to send file over Slack. The connection/s {connections} were not found in the Airflow variable "slack_channels"')
+
     token = aws_secret('SLACK_AIRFLOW_TOKEN')
     endpoint = 'https://slack.com/api/files.upload'
 
@@ -165,5 +173,6 @@ def send_slack_file(file_path: str, comment: str=None, channels: str='C02CWS21V5
         'content': content,
         'filetype': extension,
     }
+    logging.info(f'Sending "{extension}" file to slack channel id/s {channels}')
     
     return requests.post(endpoint, headers=header, data=data).json()

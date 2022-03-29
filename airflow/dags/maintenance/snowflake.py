@@ -200,3 +200,12 @@ SQLTestOperator(
     task_id='data_quality_tests',
     test_folders='daily'
 )
+
+SQLTestOperator(
+    dag=dag, 
+    task_id='growth_campaign_tests',
+    test_folders='growth',
+    message_type='text',
+    msg_header='Here are the campaigns which {filename}',
+    slack_conn='slack_growth_campaign_notifiations_conn'
+)
