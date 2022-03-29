@@ -207,5 +207,5 @@ SQLTestOperator(
     test_folders='growth',
     message_type='text',
     msg_header='Here are the campaigns which {filename}',
-    slack_conn='slack_growth_campaign_notifiations_conn'
+    slack_conn='slack_growth_campaign_notifications_conn'
 )

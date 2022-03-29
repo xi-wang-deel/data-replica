@@ -115,14 +115,14 @@ class SQLTestOperator(BaseOperator):
 
 
     def _sql_msg(self, filename:str, rows:dict, sql:str, context:dict):
-        msg = self.msg_header.format(filename=filename) or f':broken_heart: *Data integrity test _{filename}_ failed*'
+        msg = self.msg_header.format(filename=filename) if self.msg_header else f':broken_heart: *Data integrity test _{filename}_ failed*'
         msg += '\nThe test returned {} record'.format(len(rows)) + ('s\n' if len(rows) > 1 else '\n')
         msg += f'```{sql}```'
         return send_slack(msg, context, self.slack_conn)
 
 
     def _data_msg(self, filename:str, header:list, rows:List[tuple], context:dict):
-        msg = (self.msg_header.format(filename=filename) or '') + '\n\n'
+        msg = (self.msg_header.format(filename=filename) + '\n' if self.msg_header else '')
         msg += '```'
         msg += ', '.join(['ROW'] + header) + '\n'
         
