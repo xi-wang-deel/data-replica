@@ -1172,6 +1172,19 @@ view: fact_eor_contracts {
 
 # Fields for insurer values
 
+  dimension: residential_country {
+    type: string
+    group_label: "EOR Insurer fields"
+    map_layer_name: countries
+    sql: ${employment_country} ;;
+  }
+
+  dimension: residential_state_name {
+    type: string
+    group_label: "EOR Insurer fields"
+    sql: ${employment_state_name} ;;
+  }
+
   dimension: payroll_file_number {
     type:  string
     group_label: "EOR Insurer fields"

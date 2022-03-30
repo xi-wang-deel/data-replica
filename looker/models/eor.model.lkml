@@ -82,7 +82,7 @@ explore: fact_eor_contracts {
   join: resident_country {
     from: dim_country
     type: left_outer
-    sql_on: ${dim_contractor.residential_country} = ${resident_country.alpha_2} ;;
+    sql_on: ${fact_eor_contracts.residential_country} = ${resident_country.alpha_2} ;;
     relationship: many_to_one
   }
   join: derived_active_nondeel_country_count {
