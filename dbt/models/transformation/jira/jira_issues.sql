@@ -578,6 +578,19 @@ team_owner as (
         and ifh.value is not null
 ),
 
+employment_country as (
+    select
+        ifh.issue_id,
+        fo.name as employment_country
+    from {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10494')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -715,7 +728,8 @@ combine as (
         ogt.name as oshd_gap_type,
         coalesce(oib.is_bug, false) as oshd_is_bug,
         lsu.last_status_updated_by_user,
-        ilsp.is_reporter_employee_experience
+        ilsp.is_reporter_employee_experience,
+        ec.employment_country
     from
         issues as ilsp
         left join bug_discovery as bd
@@ -788,6 +802,8 @@ combine as (
             on oib.issue_id = ilsp.issue_id
         left join last_status_update as lsu
             on lsu.issue_id = ilsp.issue_id
+        left join employment_country as ec
+            on ec.issue_id = ilsp.issue_id
 
         order by 1
 )
@@ -866,7 +882,8 @@ select
     oshd_gap_type,
     oshd_is_bug,
     last_status_updated_by_user,
-    is_reporter_employee_experience
+    is_reporter_employee_experience,
+    employment_country
 
 from combine
 

@@ -479,6 +479,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."IS_REPORTER_EMPLOYEE_EXPERIENCE" ;;
   }
 
+  dimension: employment_country {
+    type: string
+    sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
