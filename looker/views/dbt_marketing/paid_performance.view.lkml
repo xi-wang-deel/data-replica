@@ -172,6 +172,12 @@ view: paid_performance {
       sql: ${TABLE}."DAYS_SINCE_LATEST_CONVERSION" ;;
     }
 
+  dimension: days_since_latest_spend {
+    group_label: "Cumulative metrics"
+    type: number
+    sql: ${TABLE}."DAYS_SINCE_LATEST_SPEND" ;;
+  }
+
     ############
     #---SETS---#
     ############

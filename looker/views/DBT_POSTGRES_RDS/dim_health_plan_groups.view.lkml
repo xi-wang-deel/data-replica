@@ -19,6 +19,7 @@ view: dim_health_plan_groups {
   dimension: health_plan_group_id {
     type: number
     sql: ${TABLE}."HEALTH_PLAN_GROUP_ID" ;;
+    primary_key: yes
   }
 
   dimension: health_provider_id {

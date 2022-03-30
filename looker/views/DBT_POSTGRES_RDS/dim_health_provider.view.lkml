@@ -44,6 +44,7 @@ view: dim_health_provider {
   dimension: health_provider_id {
     type: number
     sql: ${TABLE}."HEALTH_PROVIDER_ID" ;;
+    primary_key: yes
   }
 
   dimension: home_page_url {

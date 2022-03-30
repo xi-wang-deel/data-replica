@@ -29,6 +29,7 @@ view: dim_health_plan {
   dimension: health_plan_id {
     type: number
     sql: ${TABLE}."HEALTH_PLAN_ID" ;;
+    primary_key: yes
   }
 
   dimension: index {

@@ -218,6 +218,18 @@ explore: fact_eor_contracts {
     relationship: many_to_one
     sql_on: ${fact_eor_health_providers.health_provider_id} = ${eor_health_providers.health_provider_id} ;;
   }
+  join: eor_health_plan_groups {
+    from: dim_health_plan_groups
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_eor_health_providers.health_provider_id} = ${eor_health_plan_groups.health_provider_id} ;;
+  }
+  join: eor_health_plans {
+    from: dim_health_plan
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_health_plan_groups.health_plan_group_id} = ${eor_health_plans.health_plan_group_id} ;;
+  }
   join: eor_off_cycles {
     from: fact_eor_off_cycles
     type: inner

@@ -482,7 +482,7 @@ view: fact_eor_contracts {
 
   dimension: health_plan_id {
     type: number
-    sql: ${TABLE}."HEALTH_PLAN_ID" ;;
+    sql: coalesce(${TABLE}."HEALTH_PLAN_ID", ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID") ;;
   }
 
   dimension: health_insurance_plan_status {
@@ -1167,11 +1167,7 @@ view: fact_eor_contracts {
       time,
       date,
     ]
-    sql: case
-          when ${end_raw} is null then ${contract.completed_at_raw}
-          when ${contract.completed_at_raw} is null then ${end_raw}
-          else coalesce(${contract.completed_at_raw}, ${end_raw})
-        end;;
+    sql: coalesce(${contract.completed_at_raw}, ${end_raw}) ;;
   }
 
 # Fields for insurer values
