@@ -88,12 +88,13 @@ org_rev as (
 derived_pricing as (
     select
         c.contract_id,
-        case
-            when r.revenue_key is not null then r.revenue_in_usd
-            when o.organization_id is not null then o.avg_revenue_in_usd
-            when c.contract_type in ('eor', 'employee') then 500
-            else 49
-        end as derived_pricing_amount_usd
+        avg(case
+                when r.revenue_date is not null then r.revenue_in_usd
+                when o.organization_id is not null then o.avg_revenue_in_usd
+                when c.contract_type in ('eor', 'employee') then 500
+                else 49
+            end
+        ) as derived_pricing_amount_usd
     from
         contracts_with_last_info c
         left join {{ ref('fact_revenues') }} r
@@ -105,11 +106,31 @@ derived_pricing as (
         left join org_rev o
             on ts.organization_id = o.organization_id
             and iff(c.contract_type in ('eor', 'employee'), 9, 18) = o.revenue_stream_id
+    group by 1
+),
+
+inv_first_last as (
+    select
+        contract_id,
+        min(paid_at) as first_payment_at,
+        max(paid_at) as last_payment_at
+    from {{ active_snapshot('invoices_snapshot') }}
+    where 
+        status = 'paid'
+        and paid_at is not null
+    group by 1
+),
+
+payment_cycle_status as (
+    select
+        contract_id,
+        due_at as next_payment_due_at,
+        status as payment_cycle_status
+    from {{ active_snapshot('payment_cycle_snapshot') }}
+    qualify row_number() over (partition by contract_id order by created_at desc) = 1
 )
 
--- TODO: Remove window finctions so there is no need to use distinct
-
-select distinct
+select
     cs.contract_id,
     cs.client_profile_id,
     cs.contractor_profile_id,
@@ -190,9 +211,11 @@ select distinct
     cs.data,
     cs.created_at,
     cs.updated_at,
+    i.first_payment_at,
+    i.last_payment_at,
     case
-        when first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) is null then 'no_payment'
-        when date_trunc('month',first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at)) = date_trunc('month',current_date) then 'new'
+        when i.contract_id is null then 'no_payment'
+        when date_trunc('month', i.first_payment_at) = date_trunc('month', current_date) then 'new'
         else 'renewal'
     end as new_or_renewal_payment,
     case 
@@ -215,10 +238,8 @@ select distinct
         when datediff('day', current_timestamp(), cs.effective_date) between 6 and 10 then 'd) Starting in 10 days'
         when datediff('day', current_timestamp(), cs.effective_date) > 10 then 'e) Starting after 10 days'
     end as days_to_start_bucket,
-    first_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) as first_payment_at,
-    last_value(ivs.paid_at) over(partition by cs.contract_id order by ivs.paid_at) as last_payment_at,
-    last_value(pcs.due_at) over(partition by pcs.contract_id order by pcs.created_at) as next_payment_due_at,
-    last_value(pcs.status) over(partition by pcs.contract_id order by pcs.created_at) as payment_cycle_status,
+    pc.next_payment_due_at,
+    pc.payment_cycle_status,
     case
         when datediff('day',cs.created_at,current_date()) > 30 then ' 30 days +'
         else to_char(cs.created_at,'yyyy-mm-dd')
@@ -255,19 +276,16 @@ select distinct
         when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d9 / fxsmn.rate) then 10
         when (ws.rate / fxcs.rate) * month_scaling * 12 > (smn.d9 / fxsmn.rate) then 11
     end as salary_histogram_bucket
-
 from 
     contracts_with_last_info as cs
     left join {{ ref('dim_team') }} as ts
         on cs.team_id = ts.team_id
     left join {{ ref('base_eor_contracts') }} as bec
         on bec.contract_id = cs.contract_id
-    left join {{ active_snapshot('invoices_snapshot') }} as ivs
-        on cs.contract_id = ivs.contract_id
-        and ivs.status = 'paid'
-        and ivs.paid_at is not null
-    left join {{ active_snapshot('payment_cycle_snapshot') }} as pcs
-        on cs.contract_id = pcs.contract_id
+    left join inv_first_last as i
+        on cs.contract_id = i.contract_id
+    left join payment_cycle_status as pc
+        on cs.contract_id = pc.contract_id
     left join {{ active_snapshot('seniority_snapshot') }} as ss
         on cs.seniority_id = ss.seniority_id
     left join update_of_contractor_signed_date uocsd
