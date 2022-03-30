@@ -213,7 +213,9 @@ select
     cumulative_spend - sum(case when f.day <= coalesce(ldwc.last_conversion_day, fdoc.first_day) then f.spend else 0 end) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as spend_since_latest_conversion,
     -- in some cases there is high spend because it's a main campaign but slight heap data lag
     -- so also require some time frame of high spend
-    greatest(0, datediff('day', coalesce(ldwc.last_conversion_day, fdoc.first_day), f.day)) as days_since_latest_conversion  
+    greatest(0, datediff('day', coalesce(ldwc.last_conversion_day, fdoc.first_day), f.day)) as days_since_latest_conversion,
+    -- null if no spend, 0 if in the past, positive if after latest spend
+    greatest(0, datediff('day', ldws.last_paid_day, f.day)) as days_since_latest_payment
 from
     final f
     left join last_day_with_spend ldws
