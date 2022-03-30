@@ -12,7 +12,7 @@ select
     campaign_group,
     campaign_type,
     campaign_region,
-    spend_since_latest_conversion,
+    round(spend_since_latest_conversion, 2) as spend_since_latest_conversion,
     days_since_latest_conversion
 from analytics.dbt_marketing.paid_performance
 qualify lag(spend_since_latest_conversion) over (partition by channel, campaign order by day) < 3000
