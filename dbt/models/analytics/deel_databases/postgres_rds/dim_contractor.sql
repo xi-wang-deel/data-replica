@@ -20,7 +20,8 @@ with contractor_advances as (
 contractor_withdrawal_method as (
     select
         wms.profile_id,
-        first_value(wms.payment_method) over(partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_method
+        first_value(wms.payment_method) over(partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_method,
+        first_value(wms.payload['currency']) over(partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_currency
     from {{ active_snapshot('withdraw_method_snapshot') }} as wms
     where wms.is_default = true
 ),
@@ -68,6 +69,7 @@ select distinct
         else 'no advances'
     end as advance_user_type,
     cwm.preferred_withdrawal_method,
+    cwm.preferred_withdrawal_currency::varchar as preferred_withdrawal_currency,
     cf.total_contractor_uploaded_files
 from 
     {{ active_snapshot('profile_snapshot') }} as con
