@@ -131,6 +131,7 @@ final as (
         full outer join (select * from all_platform_data where channel in ('google_paid_ads')) b
             on b.day::date = final_heap_model.period::date
             and b.campaign_id::text = final_heap_model.campaign::text
+            and b.country = final_heap_model.country
     order by 1 desc, 2, 4 desc
 )
 
