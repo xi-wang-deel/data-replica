@@ -71,6 +71,22 @@ explore: revenues {
     sql_on: ${revenues.invoice_id} = ${eor_grid_revenue_details.invoice_id} ;;
     sql_where: ${revenue_stream.revenue_stream_id} = 10 ;;
   }
+
+  join: eor_contracts {
+    from: fact_eor_contracts
+    fields: [eor_contracts.health_plan_enrolled_at_month, eor_contracts.health_insurance_plan_status, eor_contracts.end_month]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_grid_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
+  }
+
+  join: contracts {
+    from: fact_contracts
+    fields: [contracts.status]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_grid_revenue_details.contract_id} = ${contracts.contract_id} ;;
+  }
 }
 
 explore: bod_revenues {}
