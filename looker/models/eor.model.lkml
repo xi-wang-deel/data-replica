@@ -137,6 +137,14 @@ explore: fact_eor_contracts {
     relationship: one_to_many
     sql_on: ${fact_eor_contracts.contract_id} = ${fact_invoice.contract_id} ;;
   }
+
+  join: temp_fact_invoice_real {
+    from: fact_invoice_real
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_invoice.real_invoice_id} = ${temp_fact_invoice_real.invoice_id} ;;
+  }
+
   join: fact_invoices_payment_cycles {
     type: left_outer
     sql_on: ${fact_invoice.invoice_id} = ${fact_invoices_payment_cycles.invoice_id} ;;

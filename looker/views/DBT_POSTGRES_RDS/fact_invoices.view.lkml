@@ -20,7 +20,18 @@ view: fact_invoices {
 
   dimension: amount_usd {
     type: number
+    value_format: "$0.00"
     sql: ${TABLE}."AMOUNT_USD" ;;
+  }
+
+  dimension: admin_dash_link {
+    type: string
+    sql: ${TABLE}."ADMIN_DASH_LINK" ;;
+  }
+
+  dimension: fx_rate {
+    type: number
+    sql: ${TABLE}."CONVERSION_RATE" ;;
   }
 
   dimension: approval_required_reason {
@@ -395,6 +406,211 @@ view: fact_invoices {
       year
     ]
     sql: ${TABLE}."UPDATED_AT" ;;
+  }
+
+
+  ########################
+  #Hourly Report Pivoted Dimensions
+  ########################
+  dimension: accrued_holiday {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."ACCRUED_HOLIDAY" ;;
+  }
+
+  dimension: additional_fee {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."ADDITIONAL_FEE" ;;
+  }
+
+  dimension: allowance {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."ALLOWANCE" ;;
+  }
+
+  dimension: bonus {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."BONUS" ;;
+  }
+
+  dimension: commission {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."COMMISSION" ;;
+  }
+
+  dimension: deduction {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."DEDUCTION" ;;
+  }
+
+  dimension: deposit {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."DEPOSIT" ;;
+  }
+
+  dimension: employer_cost {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."EMPLOYER_COST" ;;
+  }
+
+  dimension: expense {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."EXPENSE" ;;
+  }
+
+  dimension: health_allowance {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."HEALTH_ALLOWANCE" ;;
+  }
+
+  dimension: health_benefit {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."HEALTH_BENEFIT" ;;
+  }
+
+  dimension: health_insurance_fee {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."HEALTH_INSURANCE_FEE" ;;
+  }
+
+  dimension: management_fee {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."MANAGEMENT_FEE" ;;
+  }
+
+  dimension: management_fee_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
+  }
+
+  dimension: offcycle {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."OFFCYCLE" ;;
+  }
+
+  dimension: other {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."OTHER" ;;
+  }
+
+  dimension: overtime {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."OVERTIME" ;;
+  }
+
+  dimension: pension {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."PENSION" ;;
+  }
+
+  dimension: pro_rata {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."PRO_RATA" ;;
+  }
+
+  dimension: refund {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."REFUND" ;;
+  }
+
+  dimension: severance {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."SEVERANCE" ;;
+  }
+
+  dimension: signing_bonus {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."SIGNING_BONUS" ;;
+  }
+
+  dimension: signing_bonus_employer_cost {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."SIGNING_BONUS_EMPLOYER_COST" ;;
+  }
+
+  dimension: task {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."TASK" ;;
+  }
+
+  dimension: vat {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."VAT" ;;
+  }
+
+  dimension: witholding_tax {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."WITHOLDING_TAX" ;;
+  }
+
+  dimension: work_salary {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."WORK" ;;
+  }
+
+  dimension: transformed_contract_oid {
+    type: string
+    sql: ${TABLE}."TRANSFORMED_CONTRACT_OID" ;;
+  }
+
+  dimension: outstanding_balance_payment_id {
+    type: number
+    sql: ${TABLE}."OUTSTANDING_BALANCE_PAYMENT_ID" ;;
+  }
+
+  dimension: transformed_contractor_profile_id {
+    type: number
+    sql: ${TABLE}."TRANSFORMED_CONTRACTOR_PROFILE_ID" ;;
+  }
+
+  dimension: transformed_client_profile_id {
+    type: number
+    sql: ${TABLE}."TRANSFORMED_CLIENT_PROFILE_ID" ;;
+  }
+
+  dimension: current_overdue_category {
+    type: string
+    sql: ${TABLE}."CURRENT_OVERDUE_CATEGORY" ;;
+  }
+
+  dimension: early_payout_fee {
+    type: number
+    group_label: "Early Payout"
+    sql: abs(${TABLE}."EARLY_PAYOUT_FEE") ;;
+    description: " Early Payout Fee"
+  }
+
+  dimension: early_payout_fee_USD {
+    type: number
+    group_label: "Early Payout"
+    sql: abs(round(${TABLE}."EARLY_PAYOUT_FEE_USD",2)) ;;
+    description: " Early Payout Fee in USD"
   }
 
   ################

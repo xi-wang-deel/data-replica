@@ -10,7 +10,7 @@ include: "../views/DBT/*.view.lkml"
 
 explore: fact_invoice_components {
   join: fact_invoice_real {
-    type: left_outer
+    type: full_outer
     relationship: many_to_one
     sql_on: ${fact_invoice_components.real_invoice_id} = ${fact_invoice_real.invoice_id} ;;
   }
@@ -74,15 +74,6 @@ explore: fact_invoice_components {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_invoice_real.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
-  }
-
-  join: fact_saas_fees {
-    view_label: "Saas Fees"
-    from: fact_saas_fees
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_invoice_components.team_id} = ${fact_saas_fees.team_id}
-            and ${fact_invoice_components.created_date} >= ${fact_saas_fees.trial_end_date};;
   }
 
   join: fact_transactions {

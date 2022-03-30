@@ -237,6 +237,12 @@ view: dim_contractor {
     description: "Default withdrawal method selected by contractor in the platform"
   }
 
+  dimension: preferred_withdrawal_currency {
+    type: string
+    sql: ${TABLE}."PREFERRED_WITHDRAWAL_CURRENCY" ;;
+    description: "Default withdrawal currency selected by contractor in the platform"
+  }
+
   ######################
   # CUSTOM DIMENSIONS
   ######################
