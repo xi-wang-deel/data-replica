@@ -215,7 +215,7 @@ select
     -- so also require some time frame of high spend
     greatest(0, datediff('day', coalesce(ldwc.last_conversion_day, fdoc.first_day), f.day)) as days_since_latest_conversion,
     -- null if no spend, 0 if in the past, positive if after latest spend
-    greatest(0, datediff('day', ldws.last_paid_day, f.day)) as days_since_latest_payment
+    greatest(0, datediff('day', ldws.last_paid_day, f.day)) as days_since_latest_spend
 from
     final f
     left join last_day_with_spend ldws
