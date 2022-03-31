@@ -9,7 +9,7 @@
         ,u.support_team_lead
         ,(case when field_name = 'assignee_id' then updated else null end) AS initially_assigned
         FROM dbt_zendesk_support.zd_tickets_field_history as tfh
-        LEFT JOIN dbt_zendesk_support.zd_users u on u.id = tfh.value
+        LEFT JOIN dbt_zendesk_support.zd_users u on u.id = try_cast(tfh.value as integer)
         where field_name = 'assignee_id'
         and value is not null
         and u.role in ('agent')

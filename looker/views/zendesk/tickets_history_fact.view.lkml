@@ -14,6 +14,7 @@ view: tickets_history_fact {
                   (min(tchat.chat_first_response) < tc.created or tc.created is NULL)
                   then COALESCE( min(tchat.chat_first_response), MAX(case when field_name = 'status' and value = 'solved' then updated else null end), MAX(case when field_name = 'status' and value = 'closed' then updated else null end))
           end as first_response
+          ,MIN(case when field_name = 'status' and value in ('hold', 'closed', 'solved' ) and user_role = 'agent' then updated else null end) AS first_updated_status
           ,MAX(case when field_name = 'status' then updated else null end) AS last_updated_status
           ,MAX(case when field_name = 'assignee_id' then updated else null end) AS last_updated_by_assignee
           ,MAX(case when field_name = 'requester_id' then updated else null end) AS last_updated_by_requester
@@ -91,6 +92,21 @@ view: tickets_history_fact {
     sql: ${TABLE}.ticket_id ;;
     hidden: yes
     primary_key: yes
+  }
+
+  dimension_group: first_updated_status {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_updated_status ;;
   }
 
   dimension_group: last_updated_status {

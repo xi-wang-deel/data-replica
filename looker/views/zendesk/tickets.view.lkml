@@ -634,6 +634,47 @@ view: tickets{
     sql: ${TABLE}.deel_advance_root_cause ;;
   }
 
+  dimension_group: initially_assigned{
+    group_label: "CX dimensions"
+    #hidden:  yes
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time
+    ]
+    sql: ${tickets_history_fact.initially_assigned_raw} ;;
+    description: "Date of ticket agent being assigned by CX team."
+  }
+
+  dimension_group: first_status_update_by_agent{
+    group_label: "CX dimensions"
+    #hidden:  yes
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time
+    ]
+    sql: ${tickets_history_fact.first_updated_status_raw} ;;
+    description: "Date of ticket status being updated from open for the first time by CX team."
+  }
+
+  dimension: minutes_to_first_status_update {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${initially_assigned_raw}, ${first_status_update_by_agent_raw}) ;;
+    description: "Time in minutes from ticket being assigned for CX to first  status change."
+  }
+
+  measure: avg_minutes_to_first_status_update {
+    type: average
+    group_label: "CX measures"
+    sql:  ${minutes_to_first_status_update} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
 
 ##############################################################
 #          DIMENSIONS FOR EMPLOYEE EXPERIENCE DASHBOARD.     #
@@ -924,6 +965,14 @@ view: tickets{
       field: tickets.is_solved
       value: "Yes"
     }
+  }
+
+  measure: count_mtd_tickets {
+    type: count_distinct
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_raw})
+      THEN ${id} ELSE NULL END ;;
+    drill_fields: [ticket_detail*]
   }
 
   measure: prio_rank {
