@@ -88,6 +88,8 @@ class SQLTestOperator(BaseOperator):
                 header, rows = self._run_sql(sql, conn)
                 if not rows: continue
 
+                logging.info('Test {} returned {} records'.format(filename, len(rows)))
+
                 if self.message_type == 'sql': 
                     self._sql_msg(
                         filename.replace(extension, ''),
