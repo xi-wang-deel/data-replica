@@ -132,6 +132,15 @@ view: fact_edd2_screenings {
     description: "Dynamic timeframe allowing date agregation in filters - created date."
   }
 
+  dimension: admin_dash_link {
+    type: string
+    sql: 'https://admin.deel.network/users/'||${profile_id} ;;
+    link: {
+      label: "Admin Dash Link"
+      url: "https://admin.deel.network/users/{{ value }}"
+    }
+  }
+
   measure: count {
     type: count
     drill_fields: [details*]
@@ -177,6 +186,6 @@ view: fact_edd2_screenings {
   }
 
   set: details {
-    fields: [screening_id, created_date, profile_id, status]
+    fields: [screening_id, created_date, profile_id, admin_dash_link, status]
   }
 }

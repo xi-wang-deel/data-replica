@@ -108,9 +108,79 @@ view: fact_screenings {
     sql: ${TABLE}."SCREENING_DATE_CATEGORY" ;;
   }
 
+  dimension: admin_dash_link {
+    type: string
+    sql: 'https://admin.deel.network/users/'||${entity_id} ;;
+    link: {
+      label: "Admin Dash Link"
+      url: "https://admin.deel.network/users/{{ value }}"
+    }
+  }
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_screening {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${screening_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${screening_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${screening_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${screening_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - created date."
+  }
+
   measure: count {
     type: count
-    drill_fields: [screening_id, status, type]
+    drill_fields: [details*]
+  }
+
+  measure: count_verified {
+    type: count
+    filters: [status: "verified"]
+    drill_fields: [details*]
+  }
+
+  measure: count_trusted {
+    type: count
+    filters: [status: "trusted"]
+    drill_fields: [details*]
+  }
+
+  measure: count_suspected {
+    type: count
+    filters: [status: "suspected"]
+    drill_fields: [details*]
+  }
+
+  measure: pct_verified {
+    type: number
+    label: "% Verified"
+    sql: ${count_verified}/${count} ;;
+    drill_fields: [details*]
+  }
+
+  measure: pct_trusted {
+    type: number
+    label: "% Trusted"
+    sql: ${count_trusted}/${count} ;;
+    drill_fields: [details*]
+  }
+
+  measure: pct_suspected {
+    type: number
+    label: "% Suspected"
+    sql: ${count_suspected}/${count} ;;
+    drill_fields: [details*]
   }
 
   measure: median_time_to_screening_hours {
@@ -128,5 +198,9 @@ view: fact_screenings {
     group_label: "Average time to screening"
     sql: datediff(hour, ${created_raw}, ${updated_raw}) ;;
     drill_fields: [screening_id, status, type]
+  }
+
+  set: details {
+    fields: [screening_id, screening_date, entity_id, admin_dash_link, status]
   }
 }

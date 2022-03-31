@@ -159,6 +159,27 @@ explore: fact_screenings {
     relationship: many_to_one
     sql_on: ${fact_screenings.entity_id} = ${contractor.id};;
   }
+
+  join: client {
+    from:  dim_client
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_screenings.entity_id} = ${client.id} ;;
+  }
+
+  join: contractor_country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
+  }
+
+  join: client_country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
+  }
 }
 
 explore: fact_poa_verifications {
