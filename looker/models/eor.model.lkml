@@ -96,6 +96,12 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.health_plan_id} = ${health_plan.health_plan_id} ;;
     relationship: many_to_one
   }
+  join: employee_selected_health_plan {
+    from: dim_health_plan
+    type: left_outer
+    sql_on: ${fact_eor_contracts.employee_selected_health_plan_id} = ${employee_selected_health_plan.health_plan_id} ;;
+    relationship: many_to_one
+  }
   join: health_plan_group {
     from:  dim_health_plan_groups
     type: left_outer

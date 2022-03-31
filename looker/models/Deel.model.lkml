@@ -7,6 +7,7 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/DBT_FINTECH/*.view.lkml"
 include: "../views/DBT_TREASURY/*.view.lkml"
 include: "../views/DBT/*.view.lkml"
+include: "../views/zendesk/*.view.lkml"
 
 explore: fact_invoice_components {
   join: fact_invoice_real {
@@ -242,6 +243,33 @@ explore: fact_edd1_screenings {
     relationship: many_to_one
     sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
   }
+
+  join: users {
+    from: users
+    fields: [email]
+    type: left_outer
+    sql_on: ${users.email} = ${creator.email} ;;
+    sql_where:  ;;
+    relationship: many_to_one
+  }
+
+  join: groups_members {
+    from: groups_members
+    fields: []
+    type: left_outer
+    sql_on: ${groups_members.user_id} = ${users.id} ;;
+    sql_where: ${groups_members.group_id} = 1900001077433 or ${groups_members.group_id} is null ;;
+    relationship: many_to_one
+  }
+
+  join: groups {
+    from: groups
+    fields: [name]
+    type: left_outer
+    sql_on: ${groups.id} = ${groups_members.group_id} ;;
+    relationship: many_to_one
+  }
+
 }
 
 explore: fact_edd2_screenings {
