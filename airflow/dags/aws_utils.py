@@ -34,10 +34,10 @@ def aws_secret(secret_id: str) -> str:
 
 
 class S3Interface(S3Hook):
-    bucket_name = Variable.get('s3_bucket')
-
-    def __init__(self):
+    
+    def __init__(self, bucket_name: str='deel-data'):
         super().__init__(aws_conn_id='s3_conn')
+        self.bucket_name = bucket_name
 
     def read(self, folder_name, file_name) -> str:
         """

@@ -1,70 +1,58 @@
-import csv
+import os
+import json
 from datetime import datetime
 
 from airflow import DAG
-from airflow.models import Variable
 from airflow.operators.python import PythonOperator
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-from slack_utils import slack_alert
 from aws_utils import S3Interface
-from utils import make_request
-
-access_key = Variable.get('fixer_key')
-file_path = '/tmp/'
-file_name = 'fixer_load.csv'
+from slack_utils import slack_alert
+from snowflake_utils import snowflake_connection
 
 
-def get_latest_rates() -> str:
-    """Request latest USD rates from fixer."""
-    base_url = 'http://data.fixer.io/api/'
-    endpoint = f'{base_url}latest?access_key={access_key}&base=USD'
-    fx = make_request(endpoint).json()
 
-    if not fx['success'] is True:
-        error = fx['error']
-        raise Exception(f'Failed request to {endpoint}\n{error}')
+def main():
+    raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW')
+    s3 = S3Interface('api-prod.letsdeel.com')
+    fx = s3.read('forex', 'USD.json')
+    fx = json.loads(fx)
+    
+    last_date = get_last_date(raw_db)
+    if datetime.strptime(fx['timestamp'], '%Y-%m-%dT%H:%M:%S.%fZ') <= last_date:
+        return 'No new records to process'
+    
+    records = [(fx['timestamp'], fx['base'], to_cur, val)
+                for to_cur, val in fx['rates'].items() if val is not None]
 
-    n_rates = write_csv(fx)
-
-    return f'Wrote {n_rates} currency rates'
-
-
-def write_csv(fx) -> int:
-    """Write JSON into CSV"""
-    s3 = S3Interface()
-
-    base_cur = fx['base']
-    fx_timestamp =  fx['timestamp']
-    fx_timestamp = datetime.utcfromtimestamp(fx_timestamp).strftime('%Y-%m-%d %H:%M:%S')
-
-    with open(file_path + file_name, 'w') as f:
-        csv_writer = csv.writer(f)
-
-        for to_cur, val in fx['rates'].items():
-            csv_writer.writerow((
-                fx_timestamp, 
-                base_cur,
-                to_cur,
-                val
-            ))
-
-    s3.stage(file_path + file_name)
-
-    return len(fx['rates'])
+    return load_records(raw_db, records)            
 
 
-copy_sql = f"""
-    use schema api;
+def get_last_date(raw_db: str) -> datetime:
+    con = snowflake_connection()
+    qry = f'select max(conversion_date)::text from {raw_db}.api.forex_rates'
+    try: 
+        val = con.cursor().execute(qry).fetchone()
+    finally: 
+        con.close()
 
-    copy into raw.api.forex_rates(conversion_date, from_currency, to_currency, rate)
-    from @s3_stage/{file_name}
-    file_format = (format_name = csv_format)
-"""
+    return datetime.strptime(val[0], '%Y-%m-%d %H:%M:%S.%f Z')
+
+
+def load_records(raw_db: str, records: list):
+    con = snowflake_connection()
+    query = f"""
+        insert into {raw_db}.api.forex_rates (conversion_date, from_currency, to_currency, rate)
+        values (%s, %s, %s, %s)
+    """
+    try:
+        con.cursor().executemany(query, records)
+    finally:
+        con.close()
+        
+    return 'Loaded {} records into {}.api.forex_rates'.format(len(records), raw_db)
 
 
 default_args = {
-    'owner':'Leo',
     'depends_on_past': False,
     'start_date': datetime(2021, 10, 4),
     'on_failure_callback': slack_alert 
@@ -79,17 +67,8 @@ dag = DAG(
     catchup=False,
 )
 
-get_rates = PythonOperator(
+PythonOperator(
     task_id='get_rates', 
     dag=dag, 
-    python_callable=get_latest_rates
+    python_callable=main
 )
-
-load_rates = SnowflakeOperator(
-    task_id='load_rates', 
-    dag=dag, 
-    snowflake_conn_id='snowflake_load_conn', 
-    sql=copy_sql
-)
-
-get_rates >> load_rates
