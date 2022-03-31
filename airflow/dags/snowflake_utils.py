@@ -15,7 +15,10 @@ snowflake_extra = json.loads(snowflake_config.get_extra())
 
 
 def snowflake_connection(user: str=None, database: str=None) -> snowflake.connector.connection.SnowflakeConnection:
-    """Returns a Snowflake connector"""
+    """
+    Returns a Snowflake connector
+    There are two user types dbt and airflow. airflow is the default user and it belogns to the cloner role by default.
+    """
     if Variable.get('is_prod', 'false') != 'true':
         key_path = snowflake_extra['private_key']
         passphrase = snowflake_extra['passphrase']

@@ -6,7 +6,7 @@ from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
 from airflow.exceptions import AirflowException
 from airflow.operators.bash import BashOperator
-from airflow.operators.python import BranchPythonOperator
+from airflow.operators.python import BranchPythonOperator, PythonOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
@@ -14,6 +14,7 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from utils import exe_cmd
 from dbt_utils import DBT_CONFIG
 from snowflake_utils import check_snapshot_duplicates
+from deel.contract_data import insert_contract_data_changes
 from slack_utils import (
     slack_alert,
     slack_miss_sla,
@@ -27,7 +28,7 @@ default_args = {
     'max_active_runs': 1,
     'start_date': datetime.datetime(2021, 8, 11),
     'on_failure_callback': slack_alert,
-    'retries': 1,
+    'retries': 0,
     'retry_delay': datetime.timedelta(minutes=1),
     'sla': datetime.timedelta(minutes=45),
 }
@@ -41,7 +42,7 @@ def build_dbt_models(**context):
     if returncode == 0:
         Variable.set('delete_dups_query', '')
         logging.info(output)
-        return []
+        return 'contract_changes'
 
     # Check for dups and delete them
     delete_query = check_snapshot_duplicates()
@@ -53,6 +54,7 @@ def build_dbt_models(**context):
     send_slack(msg, context)
     
     Variable.set('delete_dups_query', delete_query)
+    logging.warning(output)
     return 'delete_dups'
 
 
@@ -108,8 +110,9 @@ delete_dups = SnowflakeOperator(
     schema='public',
 )
 
-deel_trigger >> \
-    deel_sensor >> \
-        load_check >> \
-            dbt_build >> delete_dups
+contract_changes = PythonOperator(dag=dag, task_id='contract_changes', python_callable=insert_contract_data_changes)
 
+deel_trigger >> \
+deel_sensor >> \
+load_check >> \
+dbt_build >> [contract_changes, delete_dups]
