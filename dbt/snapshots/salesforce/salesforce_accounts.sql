@@ -181,6 +181,17 @@ select
     crunchbase_city_c,
     crunchbase_country_c,
     crunchbase_street_c,
+    partner_account_c,
+    reseller_c,
+    partner_channel_c_c,
+    partner_type_c_c,
+    rh_2_test_currency_c,
+    main_poc_country_c,
+    prospect_hq_c,
+    alliance_manager_c,
+    referrer_first_name_c,
+    referrer_last_name_c,
+    zendesk_record_id_c
 
     _fivetran_synced,
     is_deleted,

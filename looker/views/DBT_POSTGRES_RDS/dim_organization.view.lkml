@@ -97,6 +97,17 @@ view: dim_organization {
     sql: ${TABLE}."OWNER_ID" ;;
   }
 
+  dimension: alliance_manager {
+    type: string
+    sql: ${TABLE}."ALLIANCE_MANAGER" ;;
+  }
+
+  dimension: alliance_account_name {
+    type: string
+    hidden:  yes
+    sql: ${TABLE}."ALLIANCE_ACCOUNT_NAME" ;;
+  }
+
   dimension: csm {
     type: string
     sql: ${TABLE}."CSM" ;;

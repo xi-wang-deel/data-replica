@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "sales",
     tags = ["salesforce"]
-)}}
+) }}
 
 select
     -- LEADS SECTION
@@ -38,7 +38,7 @@ select
     case
         when shared_source is null
             then 'empty'
-        when (shared_source ilike any('%inbound%','%referral%') or
+        when (shared_source ilike any('%inbound%', '%referral%') or
              shared_source in
                 ('Inbound-Deel website',
                 'Inbound-Partnerships',
@@ -115,6 +115,8 @@ select
     a.created_date as account_created_date,
     a.owner_id as account_owner_id,
     a.sdr_owner as account_sdr_owner,
+    ssu_all.user_name as alliance_manager,
+    ssa_all.account_name as alliance_account_name,
     a.csm_id,
     a.cs_customer_tier,
     a.experience_owner,
@@ -128,5 +130,9 @@ from
     {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
     left join {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
         on o.account_id = a.account_id
+    left join {{ ref('active_salesforce_users') }} ssu_all
+        on ssu_all.user_id = a.alliance_manager_id
+    left join {{ ref('active_salesforce_accounts') }} ssa_all
+        on a.alliance_source_account_id = ssa_all.account_id
     full outer join {{ ref('active_salesforce_leads') }} as l --TRANSFORMATION.DBT_SALESFORCE.active_salesforce_leads as l
         on l.opportunity_id = o.opportunity_id

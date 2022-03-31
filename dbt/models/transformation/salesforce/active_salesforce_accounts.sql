@@ -45,14 +45,16 @@ select
         when a.company_size_c in ('5001-10000', '5001-10,000', '10,001+', '1K+', '10000+', '31K+', '10001+') then 'MM'
         when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 0 and 50 then 'SMB'
         when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 51 and 200 then 'SMB'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 201 and 500 then 'SMB'
+        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 201 and 500 then 'MM'
         when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 501 and 2000 then 'MM'
         when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) > 2000 then 'ENT'
         else 'N/A'
     end as company_segment,
     coalesce(ifcc.map_to, 'Unknown') as billing_country_code,
     a.industry as industry, -- TO DISCUSS
-    a.specialties_c as specialities -- TO DISCUSS
+    a.specialties_c as specialities, -- TO DISCUSS
+    a.alliance_manager_c as alliance_manager_id,
+    a.alliance_account_source_c as alliance_source_account_id
 from
     {{ sf_active_snapshot('sf_accounts_snapshot') }} as a
     left join {{ ref('input_for_clean_countries') }} as ifcc

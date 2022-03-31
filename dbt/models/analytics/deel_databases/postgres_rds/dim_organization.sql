@@ -205,6 +205,8 @@ select distinct
     ssa.owner_id,
     ssu_ao.user_name as account_owner,
     ssu_ao.user_email as account_owner_email,
+    ssu_all.user_name as alliance_manager,
+    ssa_all.account_name as alliance_account_name,
     ssa.csm_id,
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
@@ -225,6 +227,10 @@ from {{ active_snapshot('organizations_snapshot') }} po
         on psa.organization_id = po.organization_id
     left join {{ ref('active_salesforce_accounts') }} ssa
         on ssa.account_id = psa.sf_account_id
+    left join {{ ref('active_salesforce_users') }} ssu_all
+        on ssu_all.user_id = ssa.alliance_manager_id
+    left join {{ ref('active_salesforce_accounts') }} ssa_all
+        on ssa.alliance_source_account_id = ssa_all.account_id
     left join {{ ref('active_salesforce_users') }} ssu_ao
         on ssu_ao.user_id = ssa.owner_id
     left join {{ ref('active_salesforce_users') }} ssu_csm

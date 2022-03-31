@@ -436,6 +436,18 @@ view: salesforce_model {
     sql: ${TABLE}."ACCOUNT_SDR_OWNER" ;;
   }
 
+  dimension: alliance_manager {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."ALLIANCE_MANAGER" ;;
+  }
+
+  dimension: alliance_account_name {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."ALLIANCE_ACCOUNT_NAME" ;;
+  }
+
   dimension: csm_id {
     group_label: "Accounts"
     type: string
