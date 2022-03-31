@@ -203,6 +203,30 @@ with revenue_union as (
     {% endif %}
 
     union all
+    select
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        38 as revenue_stream_id,
+        profile_id,
+        team_id,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_mobility' as type,
+        contract_currency,
+        mobility_revenue_usd,
+        mobility_revenue as amount_in_local_currency,
+        fx_rate as fx_rate
+    from {{ ref('rev_eor_revenues') }}
+    where
+        mobility_revenue_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
     select 
         transaction_id, 
         invoice_id,

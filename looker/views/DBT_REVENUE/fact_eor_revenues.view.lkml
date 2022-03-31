@@ -114,18 +114,32 @@ view: fact_eor_revenues {
     group_label: "Adjustments"
   }
 
+  measure: mobility_revenue {
+    type: sum
+    sql: ${TABLE}."MOBILITY_REVENUE" ;;
+    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+    group_label: "Revenue - Immigration and mobility"
+  }
+
+  measure: mobility_revenue_usd {
+    type: sum
+    sql: ${TABLE}."MOBILITY_REVENUE_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    group_label: "Revenue - Immigration and mobility"
+  }
+
   measure: revenue_amount {
     type: sum
     sql: ${TABLE}."REVENUE_AMOUNT" ;;
     value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
-    group_label: "Revenue"
+    group_label: "Revenue - core EOR"
   }
 
   measure: revenue_amount_usd {
     type: sum
     sql: ${TABLE}."REVENUE_AMOUNT_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    group_label: "Revenue"
+    group_label: "Revenue - core EOR"
   }
 
   measure: count_eor_contracts {

@@ -25,6 +25,8 @@ select
     r.eor_management_commission,
     r.adjustments,
     r.adjustments_usd,
+    r.mobility_revenue,
+    r.mobility_revenue_usd,
     r.amount as revenue_amount,
     r.amount_usd as revenue_amount_usd
 from

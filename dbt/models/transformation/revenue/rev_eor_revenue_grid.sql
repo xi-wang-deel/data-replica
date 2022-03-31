@@ -44,7 +44,7 @@ invoice_data as (
     where
         inv.status = 'paid' and
         (hr.type in ('health_benefit', 'pension', 'health_insurance_fee') or
-        (hr.type = 'other' and hr.description = 'Insruance Fee'))
+        (hr.type = 'other' and lower(hr.description) in ('insruance fee', 'health insurance fee')) )
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 )
 

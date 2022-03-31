@@ -44,37 +44,38 @@ eor_invoices as (
     inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
     rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
     sum(iff(hr.type = 'management_fee', hr.total, 0))
-       + sum(iff(hr.type in ('other', 'additional_fee') and hr.description in ('Extra Management Fee for local payment', 'Management Fee'), hr.revenue, 0)) as management_fee, -- DR-2140 off cycle revenues generating data in a dedicated revenue column
-    sum(ifnull(hr.deel_commission, 0)) as adjustments
-  from 
+       + sum(iff(hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.revenue, 0)) as management_fee, -- DR-2140 off cycle revenues generating data in a dedicated revenue column
+    sum(ifnull(hr.deel_commission, 0)) as adjustments,
+    sum(iff(lower(hr.description) in ('immigration processing fee', 'government and statutory legal fee'), hr.revenue, 0)) as mobility_revenue
+  from
     {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
     join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
-        on inv.contract_id = c.contract_id 
+        on inv.contract_id = c.contract_id
         and c.contract_type = 'eor'
     join {{ ref('base_eor_contracts') }} eor_c
         on eor_c.contract_id = c.contract_id
     left join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
         on hr.invoice_id = inv.invoice_id
-    left join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} pi 
+    left join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} pi
         on pi.reactivated_invoice_id = inv.invoice_id
         and pi.invoice_id != 2022772    -- TODO: #806 Remove this filter -> https://letsdeel.slack.com/archives/C67KH2S7J/p1642081082347700
-    where 
+    where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type != 'EOR_DEPOSIT'
-    group by 
+    group by
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
 ),
 
 eor_conversion as (
-    select 
-        e.transaction_id, 
+    select
+        e.transaction_id,
         e.invoice_id,
         e.invoice_oid,
         e.invoice_amount,
         e.invoice_currency,
         e.contract_id,
         e.status as invoice_status,
-        e.contract_currency, 
+        e.contract_currency,
         e.invoice_issued_at::date as invoice_issued_at,
         e.profile_id,
         e.team_id,
@@ -89,9 +90,12 @@ eor_conversion as (
         round(e.management_fee / fx_rate, 2) as management_fee_usd,
         coalesce(e.adjustments, 0) as adjustments,
         coalesce(e.adjustments / fx_rate, 0) as adjustments_usd,
+        coalesce(e.mobility_revenue, 0) as mobility_revenue,
+        coalesce(e.mobility_revenue / fx_rate, 0) as mobility_revenue_usd,
         e.original_eor_management_commission,
         case
             when e.eor_type = 'free' then 0
+            when e.eor_name = 'Yves Pierre Leroy' then 0.25 -- DR-2450
             -- GO GLOBAL commission logic
             when split_part(e.eor_email, '@', 2) = 'goglobalgeo.com' then
                 case
@@ -109,15 +113,15 @@ eor_conversion as (
                 end
             else e.eor_management_commission
         end as eor_management_commission
-    from 
+    from
         eor_invoices e
         left join conversion fxt
-            on e.contract_currency = fxt.to_currency 
+            on e.contract_currency = fxt.to_currency
             and fxt.created_at_fx = e.invoice_issued_at::date
 )
 
-select 
-    transaction_id, 
+select
+    transaction_id,
     invoice_id,
     invoice_oid,
     invoice_amount,
@@ -141,6 +145,8 @@ select
     original_eor_management_commission,
     adjustments,
     adjustments_usd,
+    mobility_revenue,
+    mobility_revenue_usd,
     management_fee * eor_management_commission + adjustments as amount,
     management_fee_usd * eor_management_commission + adjustments_usd as amount_usd
 from eor_conversion
