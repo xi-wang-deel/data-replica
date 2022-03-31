@@ -104,7 +104,6 @@ view: dim_organization {
 
   dimension: alliance_account_name {
     type: string
-    hidden:  yes
     sql: ${TABLE}."ALLIANCE_ACCOUNT_NAME" ;;
   }
 
