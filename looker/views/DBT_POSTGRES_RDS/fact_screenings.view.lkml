@@ -113,7 +113,7 @@ view: fact_screenings {
     sql: 'https://admin.deel.network/users/'||${entity_id} ;;
     link: {
       label: "Admin Dash Link"
-      url: "https://admin.deel.network/users/{{ value }}"
+      url: "{{ value }}"
     }
   }
 

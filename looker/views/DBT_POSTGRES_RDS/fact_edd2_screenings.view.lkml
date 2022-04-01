@@ -137,7 +137,7 @@ view: fact_edd2_screenings {
     sql: 'https://admin.deel.network/users/'||${profile_id} ;;
     link: {
       label: "Admin Dash Link"
-      url: "https://admin.deel.network/users/{{ value }}"
+      url: "{{ value }}"
     }
   }
 
