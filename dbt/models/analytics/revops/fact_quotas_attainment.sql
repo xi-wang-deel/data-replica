@@ -9,10 +9,10 @@ with revenue_monthly as (
     select
         date_trunc('month', crediting_date) as crediting_month,
         contract_owner_id,
-        round(sum(crediting_revenue_in_usd),2) as crediting_revenue,
+        round(sum(credited_revenue),2) as crediting_revenue,
         round(sum(case
                     when date_part('day', current_date) >= date_part('day', crediting_date)
-                        then crediting_revenue_in_usd
+                        then credited_revenue
                     end),2) as crediting_revenue_mtd
     from
         {{ ref('base_sales_reporting') }}

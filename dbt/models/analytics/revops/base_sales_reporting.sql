@@ -5,20 +5,142 @@
     tags = ["revenue"]
 ) }}
 
-with crediting_window_start as (
+/* --------------------------------------------------------------------- */
+/*  Query to get all contracts; join with eor table for eor data.        */
+/*                                                                       */
+/*                                                                       */
+/* --------------------------------------------------------------------- */
+
+with contracts as (
     select
+        fc.contract_id,
+        fc.team_id,
+        fc.eor_team_id,
         fc.organization_id,
-        min(iff(fc.contract_type = 'eor', fec.first_deposit_paid_at, fc.effective_date)) as crediting_window_start_at
+        fc.contract_oid,
+        dor.account_name,
+        dor.name company_name,
+        dor.legal_company_name_clean,
+        fc.admin_dash_link,
+        case
+            when fc.contract_type = 'eor'
+                then 'eor'
+            when dt.name like '%Deel Shield%'
+                or dt.is_deel_shield = true
+                then 'shield'
+            when fc.contract_type in
+                 ('payg_milestones', 'milestones', 'ongoing_time_based', 'time_based', 'pay_as_you_go_time_based', 'payg_tasks')
+                then 'contractor'
+            when fc.contract_type = 'other'
+                then 'other'
+            else 'other'
+        end as contract_category,
+        case
+            when fc.contract_type = 'eor'
+                and fec.eor_type = 'deel'
+                and fec.exclusivity_end is null
+                then 'deel_eor'
+            when fc.contract_type = 'eor'
+                and fec.eor_type = 'partner'
+                then 'partner_eor'
+            when fc.contract_type = 'eor'
+                and fec.eor_type = 'affiliate'
+                then 'affiliate_eor'
+            when fc.contract_type = 'eor'
+                and fec.exclusivity_end is not null
+                then 'free_eor'
+            else fc.contract_type
+        end as contract_type,
+        fc.is_deel_shield,
+        iff(contract_category = 'eor', fec.management_fee_usd, fc.pricing_amount_usd) as total_price_per_month,     --FOR IC (PRICING_AMOUNT_USD) CAN INCLUDE MORE THAN JUST MGMT FEES, I.E. EQUIPMENT FEE
+        dt.amount_flat,
+        dt.amount_free,
+        dt.amount_per_contract,
+        dt.amount_per_equipment,
+        fc.effective_date,
+        fec.exclusivity_end,
+        fec.first_deposit_paid_at,
+        iff(fec.exclusivity_end is not null, 'discount/fee', 'standard') as contract_disp,                        --used to identify contracts with discounts
+        fc.status,
+        dor.owner_id as current_org_owner_id,
+        dor.account_owner as current_org_owner_name,
+        fc.owner_id as contract_owner_id
     from
         {{ ref('fact_contracts') }} as fc
             left join {{ ref('fact_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
-    where fc.organization_id is not null
-        and fc.contract_type not in ('commission', 'employee', 'shield_msa', 'unknown', 'global_payroll')
+            left join {{ ref('dim_team') }} as dt
+            on fc.team_id = dt.team_id
+            left join {{ ref('dim_organization') }} as dor
+            on fc.organization_id = dor.organization_id
+    where
+            fc.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll') --contracts that will not be added into overall count
+),
+
+/* --------------------------------------------------------------------- */
+/*  Query to min date of each organization to get the starting point     */
+/*  for the crediting window.                                            */
+/*                                                                       */
+/* --------------------------------------------------------------------- */
+
+min_org_dt as (
+    select
+        fc.organization_id,
+        to_date(min(iff(fc.contract_type = 'eor', coalesce(fec.first_deposit_paid_at, fec.start_date), fc.effective_date))) as crediting_window_start_dt --identify the earliest date per organization
+    from
+        {{ ref('fact_contracts') }} as fc
+            left outer join {{ ref('fact_eor_contracts') }} as fec
+            on fc.contract_id = fec.contract_id
+    where
+        fc.organization_id is not null
+        and fc.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll')
     group by 1
 ),
 
-quotas_table as (
+/* --------------------------------------------------------------------- */
+/*  Query to get revenues for contracts and break out eorgrid reveneue   */
+/*  into a health_fee and pension_fee                                    */
+/*                                                                       */
+/* --------------------------------------------------------------------- */
+
+revenue as (
+    select
+        fr.revenue_date,
+        fr.sales_revenue_date,
+        fr.contract_id,
+        fr.organization_id,
+        fr.invoice_id,
+        fi.issued_at invoice_date,
+        fr.revenue_stream_id,
+        rs.revenue_category,
+        rs.revenue_stream,
+        fr.revenue_in_usd,
+        case
+            when fr.revenue_stream_id = 10 and fr.revenue_in_usd = round(erg.health_fee_usd, 2) then 'health_fee'
+            when fr.revenue_stream_id = 10 and fr.revenue_in_usd = round(erg.pension_fee_usd, 2) then 'pension_fee'
+            else 'na'
+        end as grid_breakdown,                                                                                                           --Break out grid revenue as health_fee is only one being credited
+        dense_rank() over (partition by fr.contract_id, rs.revenue_stream_id order by sales_revenue_date, fr.invoice_id) as payment_rank --rank payments to get the first payment for crediting purposes
+    from
+        {{ ref('fact_revenues') }} as fr
+            left outer join {{ ref('dim_revenue_stream') }} as rs
+            on fr.revenue_stream_id = rs.revenue_stream_id
+            left outer join {{ ref('fact_eor_revenue_grid') }} as erg
+            on fr.invoice_id = erg.invoice_id
+            left outer join {{ ref('fact_invoices') }} as fi
+            on fr.invoice_id = fi.invoice_id
+    where
+        fr.revenue_stream_id in (5, 10, 28, 34) --shield, eorGrid,saasRevenues, premium
+        and grid_breakdown != 'pension_fee' --remove pension fee as not included in crediting
+),
+
+/* --------------------------------------------------------------------- */
+/*  Query to get all AE's and their region/segment pairs.                */
+/*  this will determine the lenght of the crediting window.              */
+/*                                                                       */
+/* --------------------------------------------------------------------- */
+
+quota as (
     select distinct
         user_id,
         region,
@@ -26,169 +148,255 @@ quotas_table as (
         territory,
         segment,
         sales_leader,
-        quota_cntry_l_1,
-        quota_cntry_l_2,
-        quota_mgr_l_1,
-        quota_mgr_l_2,
-        quota_mgr_l_3,
+        quota_cntry_l_1 as quota_cntry_l1,
+        quota_cntry_l_2 as quota_cntry_l2,
+        quota_mgr_l_1 as quota_mgr_l1,
+        quota_mgr_l_2 as quota_mgr_l2,
+        quota_mgr_l_3 as quota_mgr_l3,
         manager,
         role,
         name,
         valid_from,
         valid_to
-    from {{ ref('dim_sales_quotas') }}
+    from
+        {{ ref('dim_sales_quotas') }}
     where
         user_id is not null
         and user_id != 'Not Found'
+),
+
+/* --------------------------------------------------------------------- */
+/*  Create base table with revenue information and crediting window.     */
+/*  Calcuate the credited revenue amount.                                */
+/*                                                                       */
+/* --------------------------------------------------------------------- */
+base_table_1 as (
+    select
+        tc.contract_id,
+        tc.team_id,
+        tc.eor_team_id,
+        tc.organization_id,
+        tc.contract_oid,
+        tc.account_name,
+        tc.company_name,
+        tc.legal_company_name_clean,
+        tc.admin_dash_link,
+        tc.contract_category,
+        tc.contract_type,
+        tc.is_deel_shield,
+        tc.total_price_per_month,
+        tc.amount_flat,
+        tc.amount_free,
+        tc.amount_per_contract,
+        tc.amount_per_equipment,
+        tc.effective_date,
+        tc.exclusivity_end,
+        tc.first_deposit_paid_at,
+        tc.contract_disp,
+        tc.status,
+        tc.current_org_owner_id,
+        tc.current_org_owner_name,
+        tc.contract_owner_id,
+        tq.name contract_owner_name,
+        tq.region,
+        tq.sub_region,
+        tq.territory,
+        tq.segment,
+        tr.revenue_date,
+        tr.sales_revenue_date,
+        tr.invoice_date,
+        tr.invoice_id,
+        tr.revenue_stream_id,
+        tr.revenue_category,
+        tr.revenue_stream,
+        tr.revenue_in_usd,
+        tr.grid_breakdown,
+        tr.payment_rank,
+        tmod.crediting_window_start_dt,
+        iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_At,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) AS crediting_date,
+        to_date(date_trunc(month, tr.sales_revenue_date)) as credit_report_date,
+        cmp.multiplier,
+        iff(payment_rank = 1, coalesce(tr.revenue_in_usd, 0) * coalesce(cmp.multiplier, 0), 0) as credited_revenue
+    from
+        contracts as tc
+            left join min_org_dt as tmod
+            on tc.organization_id = tmod.organization_id
+            left join revenue as tr
+            on tc.contract_id = tr.contract_id
+            left join quota as tq
+            on tc.contract_owner_id = tq.user_id
+                and (iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_At,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) >= tq.valid_from and iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_At,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) < tq.valid_to)
+            left join {{ ref('dim_crediting_multipliers') }} as cmp
+            on tq.region = cmp.region
+                and tq.segment = cmp.segment
+                and tr.sales_revenue_date::date - tmod.crediting_window_start_dt::date between cmp.window_days_from and cmp.window_days_to --identify which multiplier to use based on days between credit start and revenue date
+                and (tr.sales_revenue_date >= cmp.valid_from and tr.sales_revenue_date < cmp.valid_to) --identify which multiplier ranges are valid for the timeframe of when revenue is recognized
+),
+
+/* --------------------------------------------------------------------- */
+/*  Create table with only management fees for EORs.                     */
+/*  was created due to free eors and eors that start later than first    */
+/*  deposit paid at                                                      */
+/* --------------------------------------------------------------------- */
+
+base_table_2 as (
+    select distinct
+        tbt.contract_id,
+        tbt.team_id,
+        tbt.eor_team_id,
+        tbt.organization_id,
+        tbt.contract_oid,
+        tbt.account_name,
+        tbt.company_name,
+        tbt.legal_company_name_clean,
+        tbt.admin_dash_link,
+        tbt.contract_category,
+        tbt.contract_type,
+        tbt.is_deel_shield,
+        tbt.total_price_per_month,
+        tbt.amount_flat,
+        tbt.amount_free,
+        tbt.amount_per_contract,
+        tbt.amount_per_equipment,
+        tbt.effective_date,
+        tbt.exclusivity_end,
+        tbt.first_deposit_paid_at,
+        tbt.contract_disp,
+        tbt.status,
+        tbt.current_org_owner_id,
+        tbt.current_org_owner_name,
+        tbt.contract_owner_id,
+        tbt.contract_owner_name,
+        tbt.region,
+        tbt.sub_region,
+        tbt.territory,
+        tbt.segment,
+        null as revenue_date,
+        null as sales_revenue_date,
+        null as invoice_date,
+        null as invoice_id,
+        '9' as revenue_stream_id,
+        'EOR' as revenue_category,
+        'eorRevenues' as revenue_stream,
+        null as revenue_in_usd,
+        'na' as grid_breakdown,
+        '1' as payment_rank,
+        tbt.crediting_window_start_dt,
+        coalesce(tbt.first_deposit_paid_at, tbt.effective_date) as crediting_date,
+        to_date(date_trunc(month, coalesce(tbt.first_deposit_paid_at, tbt.effective_date))) as credit_report_date,
+        cmp.multiplier,
+        iff(tbt.contract_type = 'free_eor', coalesce(tbt.total_price_per_month, 0) * coalesce(cmp.multiplier, 0) * .5, coalesce(tbt.total_price_per_month, 0) * coalesce(cmp.multiplier, 0)) as credited_revenue
+    from
+        base_table_1 as tbt
+            left outer join {{ ref('dim_crediting_multipliers') }} as cmp
+            on tbt.region = cmp.region
+                and tbt.segment = cmp.segment
+                and coalesce(tbt.first_deposit_paid_at,tbt.effective_date)::date - tbt.crediting_window_start_dt::date between cmp.window_days_from and cmp.window_days_to
+                and (coalesce(tbt.first_deposit_paid_at,tbt.effective_date) >= cmp.valid_from and coalesce(tbt.first_deposit_paid_at,tbt.effective_date) < cmp.valid_to)
+    where
+        tbt.contract_category = 'eor'
+        and status not in ('rejected', 'cancelled', 'user_cancelled')
 )
 
+/* --------------------------------------------------------------------- */
+/*  Union both tables together to create Final Base Table with all       */
+/*  revenue, contract, and AE info                                       */
+/*  --should create this as a standalone table                           */
+/* --------------------------------------------------------------------- */
+
 select
-    fc.contract_id,
-    fc.team_id,
-    fc.is_deel_shield,
-    fc.eor_team_id,
-    case
-        when fc.contract_type = 'eor'
-            and fec.eor_type = 'deel'
-            and (date_trunc('month',fec.exclusivity_end) <= date_trunc('month',fr.sales_revenue_date)
-                or fec.exclusivity_end is null)
-            then 'deel_eor'
-        when fc.contract_type = 'eor'
-            and fec.eor_type = 'partner'
-            then 'partner_eor'
-        when fc.contract_type = 'eor'
-            and fec.eor_type = 'affiliate'
-            then 'affiliate_eor'
-        when fc.contract_type = 'eor'
-            and date_trunc('month',fec.exclusivity_end) > date_trunc('month',fr.sales_revenue_date)
-            then 'free_eor'
-        when fc.contract_type = 'eor'
-            and fec.eor_type = 'deel'
-            then 'deel_eor'
-       else fc.contract_type
-    end as contract_type,
-    case
-        when fc.contract_type = 'eor'
-            then 'eor'
-        when dt.name like '%Deel Shield%' or dt.is_deel_shield = true
-            then 'shield'
-        when fc.contract_type in ('payg_milestones', 'milestones', 'ongoing_time_based', 'time_based', 'pay_as_you_go_time_based', 'payg_tasks')
-            then 'contractor'
-    end as contract_category,
-    fc.pricing_amount_usd,
-    fc.effective_date,
-    fc.client_signed_at,
-    fc.contractor_signed_at,
-    fc.status,
-    fc.created_at as contract_created_at,
-    fc.first_payment_at,
+    bt1.contract_id,
+    bt1.team_id,
+    bt1.eor_team_id,
+    bt1.organization_id,
+    bt1.contract_oid,
+    bt1.account_name,
+    bt1.company_name,
+    bt1.legal_company_name_clean,
+    bt1.admin_dash_link,
+    bt1.contract_category,
+    bt1.contract_type,
+    bt1.is_deel_shield,
+    bt1.total_price_per_month,
+    bt1.amount_flat,
+    bt1.amount_free,
+    bt1.amount_per_contract,
+    bt1.amount_per_equipment,
+    bt1.effective_date,
+    bt1.exclusivity_end,
+    bt1.first_deposit_paid_at,
+    bt1.contract_disp,
+    bt1.status,
+    bt1.current_org_owner_id,
+    bt1.current_org_owner_name,
+    bt1.contract_owner_id,
+    bt1.contract_owner_name,
+    bt1.region,
+    bt1.sub_region,
+    bt1.territory,
+    bt1.segment,
+    bt1.revenue_date,
+    bt1.sales_revenue_date,
+    bt1.invoice_date,
+    bt1.invoice_id,
+    bt1.revenue_stream_id,
+    bt1.revenue_category,
+    bt1.revenue_stream,
+    bt1.revenue_in_usd,
+    bt1.grid_breakdown,
+    bt1.payment_rank,
+    bt1.crediting_window_start_dt,
+    bt1.crediting_date,
+    bt1.credit_report_date,
+    bt1.multiplier,
+    bt1.credited_revenue
+from base_table_1 as bt1
+union all
+select
+    bt2.contract_id,
+    bt2.team_id,
+    bt2.eor_team_id,
+    bt2.organization_id,
+    bt2.contract_oid,
+    bt2.account_name,
+    bt2.company_name,
+    bt2.legal_company_name_clean,
+    bt2.admin_dash_link,
+    bt2.contract_category,
+    bt2.contract_type,
+    bt2.is_deel_shield,
+    bt2.total_price_per_month,
+    bt2.amount_flat,
+    bt2.amount_free,
+    bt2.amount_per_contract,
+    bt2.amount_per_equipment,
+    bt2.effective_date,
+    bt2.exclusivity_end,
+    bt2.first_deposit_paid_at,
+    bt2.contract_disp,
+    bt2.status,
+    bt2.current_org_owner_id,
+    bt2.current_org_owner_name,
+    bt2.contract_owner_id,
+    bt2.contract_owner_name,
+    bt2.region,
+    bt2.sub_region,
+    bt2.territory,
+    bt2.segment,
+    bt2.revenue_date,
+    bt2.sales_revenue_date,
+    bt2.invoice_date,
+    bt2.invoice_id,
+    bt2.revenue_stream_id,
+    bt2.revenue_category,
+    bt2.revenue_stream,
+    bt2.revenue_in_usd,
+    bt2.grid_breakdown,
+    bt2.payment_rank,
+    bt2.crediting_window_start_dt,
+    bt2.crediting_date,
+    bt2.credit_report_date,
+    bt2.multiplier,
+    bt2.credited_revenue
+from base_table_2 as bt2
 
-    fec.first_deposit_paid_at,
-
-    dor.first_payment_date,
-    dor.is_fake_org,
-    dor.account_id,
-    dor.name,
-    dor.domain,
-    dor.account_name,
-    dor.billing_country_code,
-    dor.legal_entity_country_code,
-    dor.company_size_segment,
-    dor.company_segment,
-    dor.industry,
-    dor.owner_id as current_org_owner_id,
-    dor.account_owner,
-    dor.csm_id,
-    dor.csm,
-    dor.cs_customer_tier,
-
-    cws.crediting_window_start_at,
-
-    fc.owner_id as contract_owner_id,
-    dsu.name as contract_owner_name,
-    dsu.region,
-    dsu.sub_region,
-    dsu.territory,
-    dsu.segment,
-    dsu.sales_leader,
-    dsu.quota_cntry_l_1,
-    dsu.quota_cntry_l_2,
-    dsu.quota_mgr_l_1,
-    dsu.quota_mgr_l_2,
-    dsu.quota_mgr_l_3,
-    dsu.manager,
-    dsu.role,
-
-    fr.revenue_date,
-    fr.sales_revenue_date,
-    iff(fc.contract_type ilike '%eor%' and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null), coalesce(fec.first_deposit_paid_at, fr.sales_revenue_date), fr.sales_revenue_date) as crediting_date,
-    fr.invoice_id,
-    fr.profile_id,
-    coalesce(fr.organization_id,fc.organization_id) as organization_id,
-    fr.is_new_company,
-    fr.is_new_company_1mth,
-    fr.is_new_contract,
-    fr.is_org_active_in_revenue_month,
-    fr.revenue_activity_type,
-    fr.company_description,
-    fr.revenue_in_usd,
-    dcpm.multiplier,
-    dense_rank() over (partition by fc.contract_id, rs.revenue_stream order by crediting_date, fr.invoice_id) as payment_rank,
-    case
-        when fc.contract_type = 'eor'
-            and fec.exclusivity_end is not null
-            and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null)
-                then fec.management_fee_usd * 0.5
-        when fc.contract_type = 'eor'
-            and fec.exclusivity_end is null
-            and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null)
-                then fec.management_fee_usd
-        when (fc.contract_type != 'eor' or fr.revenue_stream_id = 10)
-            then fr.revenue_in_usd
-    end as rev_eor_adjusted,
-    round(case
-        when fc.contract_type = 'eor'
-            and fec.exclusivity_end is not null
-            and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null)
-            and dense_rank() over (partition by fc.contract_id, rs.revenue_stream order by crediting_date, fr.invoice_id) = 1
-                then fec.management_fee_usd * 0.5
-        when fc.contract_type = 'eor'
-            and fec.exclusivity_end is null
-            and (fr.revenue_stream_id != 10 or fr.revenue_stream_id is null)
-            and dense_rank() over (partition by fc.contract_id, rs.revenue_stream order by crediting_date, fr.invoice_id) = 1
-                then fec.management_fee_usd
-        when (fc.contract_type != 'eor' or fr.revenue_stream_id = 10)
-            and dense_rank() over (partition by fc.contract_id, rs.revenue_stream order by crediting_date, fr.invoice_id) = 1
-            then fr.revenue_in_usd
-    end,2) * dcpm.multiplier as crediting_revenue_in_usd,
-    fr.revenue_key,
-
-    iff(rs.revenue_stream is null and crediting_revenue_in_usd is not null, 'eorRevenues', rs.revenue_stream) as revenue_stream,
-    iff(rs.revenue_category is null and crediting_revenue_in_usd is not null, 'EOR', rs.revenue_category) as revenue_category
-    from {{ ref('fact_contracts') }} as fc
-    left join {{ ref('dim_team') }} as dt
-        on fc.team_id = dt.team_id
-    left join {{ ref('fact_eor_contracts') }} as fec
-        on fc.contract_id = fec.contract_id
-    left join {{ ref('dim_organization') }} as dor
-        on fc.organization_id = dor.organization_id
-    left join crediting_window_start cws
-        on fc.organization_id = cws.organization_id
-    left join {{ ref('fact_revenues') }} as fr
-            on fc.contract_id = fr.contract_id
-            and fr.contract_id is not null
-            and fr.organization_id is not null
-            and not (fr.revenue_stream_id = 10 and fr.revenue_in_usd = 0)
-    left join {{ ref('fact_invoices') }} as fi
-            on fr.invoice_id = fi.invoice_id
-    left join {{ ref('dim_revenue_stream') }} as rs
-        on fr.revenue_stream_id = rs.revenue_stream_id
-    left join quotas_table as dsu
-        on fc.owner_id = dsu.user_id
-        and (crediting_date >= dsu.valid_from and crediting_date < dsu.valid_to)
-    left join {{ source('google_sheets', 'credit_period_multipliers') }} as dcpm
-        on dsu.region = dcpm.region
-        and dsu.segment = dcpm.segment
-        and crediting_date::date - cws.crediting_window_start_at::date between dcpm.window_days_from and dcpm.window_days_to
-        and (crediting_date >= dcpm.valid_from and crediting_date < dcpm.valid_to)
-where fc.contract_type not in ('commission', 'employee', 'shield_msa', 'unknown', 'global_payroll')
