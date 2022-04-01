@@ -73,8 +73,17 @@ explore: salesforce_model {
 
 }
 
+explore: base_sales_reporting {
+  join: saas_fees_details {
+    from: fact_saas_fees
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${base_sales_reporting.team_id} = ${saas_fees_details.team_id} ;;
+  }
+}
+
+
 explore: onboarding_report {}
-explore: base_sales_reporting {}
 explore: fact_quotas_attainment {}
 explore: dim_crediting_multipliers {}
 explore: dim_sales_quotas {}

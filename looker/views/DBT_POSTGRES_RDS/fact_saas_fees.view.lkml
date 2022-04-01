@@ -106,6 +106,22 @@ view: fact_saas_fees {
     sql: ${TABLE}."AMOUNT" ;;
   }
 
+  dimension: pricing_type {
+    type: string
+    sql: ${TABLE}."PRICING_TYPE" ;;
+  }
+
+  dimension: saas_fee_pricing {
+    type: string
+    sql: ${TABLE}."SAAS_FEE_PRICING" ;;
+  }
+
+  dimension: deel_fee_percent {
+    type: string
+    value_format: "0.0%"
+    sql: ${TABLE}."DEEL_FEE_PERCENT" ;;
+  }
+
 
 ############    MEASURES        ##############
 
