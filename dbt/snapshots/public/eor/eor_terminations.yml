@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: eor_terminations_snapshot
+    description: New Terminations Flow
+
+    columns:
+      - name: termination_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
