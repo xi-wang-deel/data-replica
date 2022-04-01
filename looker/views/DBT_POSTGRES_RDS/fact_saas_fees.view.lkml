@@ -118,7 +118,7 @@ view: fact_saas_fees {
 
   dimension: deel_fee_percent {
     type: string
-    value_format: "0.0%"
+    value_format: "0.00\%"
     sql: ${TABLE}."DEEL_FEE_PERCENT" ;;
   }
 
