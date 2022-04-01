@@ -161,10 +161,15 @@ def sync_looker():
 def validate_project() -> bool:
     log.info('Validating lookml')
 
-    errors = sdk.validate_project(project_id).errors
-    if not errors:
-        log.info('No validation errors found!')
-        return True
+    try:
+        errors = sdk.validate_project(project_id).errors
+        if not errors:
+            log.info('No validation errors found!')
+            return True
+    except Exception as e:
+        time.sleep(30)
+        log.error(e)
+        return False
 
     err_meg = ' Found {} lookml validation errors '.format(len(errors))
     fills = '=' * ((80 - len(err_meg)) //2)
