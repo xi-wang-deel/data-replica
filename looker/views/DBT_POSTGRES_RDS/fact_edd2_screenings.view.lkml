@@ -185,6 +185,20 @@ view: fact_edd2_screenings {
     drill_fields: [details*]
   }
 
+  measure: avg_resolution_time {
+    type: average
+    label: "AVG resolution time"
+    sql: case when ${status} in ('approved','failed') then datediff(minute, ${created_time},${updated_time})/60 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: pct_finished {
+    type: number
+    label: "% Finished (approved + failed)"
+    sql: ${pct_approved} + ${pct_failed} ;;
+    drill_fields: [details*]
+  }
+
   set: details {
     fields: [screening_id, created_date, profile_id, admin_dash_link, status]
   }
