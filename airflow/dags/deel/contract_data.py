@@ -32,7 +32,7 @@ def compare_json(current: dict, old: dict, path: str=None) -> Tuple[dict, dict]:
         path = '.'.join([path, key]) if path else key
 
         if key not in old:
-            new.append(path)
+            if val is not None: new.append(path)
 
         elif val != old.get(key):
             if old.get(key) is None:
