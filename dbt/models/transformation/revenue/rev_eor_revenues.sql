@@ -95,7 +95,7 @@ eor_conversion as (
         e.original_eor_management_commission,
         case
             when e.eor_type = 'free' then 0
-            when e.eor_name = 'Yves Pierre Leroy' then 0.25 -- DR-2450
+            when e.eor_name in ('Yves Pierre Leroy', 'Yves Leroy') then 0.25 -- DR-2450
             -- GO GLOBAL commission logic
             when split_part(e.eor_email, '@', 2) = 'goglobalgeo.com' then
                 case

@@ -2,21 +2,6 @@ view: zd_chatloads_per_active {
   sql_table_name: "DBT_ZENDESK_SUPPORT"."ZD_CHATLOADS_PER_ACTIVE"
     ;;
 
-  dimension: clients {
-    type: number
-    sql: ${TABLE}."CLIENTS" ;;
-  }
-
-  dimension: contractors {
-    type: number
-    sql: ${TABLE}."CONTRACTORS" ;;
-  }
-
-  dimension: counts {
-    type: number
-    sql: ${TABLE}."COUNTS" ;;
-  }
-
   dimension_group: month {
     type: time
     timeframes: [
@@ -32,9 +17,9 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."MONTH" ;;
   }
 
-  dimension: tag_name {
+  dimension: tag {
     type: string
-    sql: ${TABLE}."TAG_NAME" ;;
+    sql: ${TABLE}."TAG" ;;
   }
 
   dimension: custom_root_cause_support {
@@ -42,76 +27,121 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" ;;
   }
 
+  dimension: custom_root_cause_support_top_10 {
+    type: string
+    sql: ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT_TOP_10" ;;
+  }
+
   dimension: team_name {
     type: string
     sql: ${TABLE}."TEAM_NAME" ;;
   }
 
-  dimension: total_contracts {
+  dimension: tag_count {
     type: number
-    sql: ${TABLE}."TOTAL_CONTRACTS" ;;
+    hidden: yes
+    sql: ${TABLE}."TAG_COUNT" ;;
   }
 
-  dimension: total_contractor_contracts {
-    type: number
-    sql: ${TABLE}."TOTAL_CONTRACTOR_CONTRACTS" ;;
-  }
-
-  dimension: total_eor_contracts {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."TOTAL_EOR_CONTRACTS" ;;
-  }
-
-  dimension: official_team_name {
-    type: string
-    sql: CASE WHEN ${TABLE}."TEAM_NAME" = 'Other'
-              AND ${custom_root_cause_support} like '%payments%'
-              THEN 'Payments' ELSE ${TABLE}."TEAM_NAME" END;;
-  }
-
-
-  measure: calc_chatload_per_user {
+  measure: overall_tag_counts {
     type: sum
-    value_format: "0.0%"
-    sql: CASE
-         WHEN ${TABLE}."TEAM_NAME" = 'Payments' THEN ${counts}/NULLIF(${clients} + ${contractors}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${counts}/NULLIF(${total_contracts}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'Contracts' THEN ${counts}/NULLIF(${total_contractor_contracts}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${counts}/NULLIF(${total_eor_contracts}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'Home' THEN ${counts}/NULLIF(${clients} + ${contractors}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'Other' THEN ${counts}/NULLIF(${clients} + ${contractors}, 0)
-        END ;;
-    drill_fields: [team_name,custom_root_cause_support, tag_name, counts, month_month]
+    sql: ${tag_count};;
   }
 
-
-  measure: calc_chatload_per_active_contract {
-    type: sum
-    value_format: "0.00%"
-    sql: ${counts}/NULLIF(${total_contracts}, 0) ;;
-    drill_fields: [team_name, custom_root_cause_support, tag_name, counts, month_month]
+  dimension: count_total_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_TOTAL_CONTRACTS_ACTIVE" ;;
   }
 
   measure: overall_contracts {
     type: average
-    sql: ${total_contracts};;
+    sql: ${count_total_contracts_active};;
+  }
+
+  dimension: count_eor_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
   }
 
   measure: overall_eor_contracts {
     type: average
-    sql: ${total_eor_contracts};;
+    sql: ${count_eor_contracts_active};;
   }
 
-  measure: overall_counts {
+  dimension: count_contractor_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_CONTRACTOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  dimension: count_active_clients {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_ACTIVE_CLIENTS" ;;
+  }
+
+  dimension: count_active_contractors {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_ACTIVE_CONTRACTORS" ;;
+  }
+
+  measure: chatload_pct_old {
     type: sum
-    sql: ${counts};;
+    value_format: "0.0%"
+    sql: CASE
+         WHEN ${TABLE}."TEAM_NAME" = 'Payments' THEN ${tag_count}/NULLIF(${count_active_clients} + ${count_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${tag_count}/NULLIF(${count_total_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Contracts' THEN ${tag_count}/NULLIF(${count_contractor_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${tag_count}/NULLIF(${count_eor_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Home' THEN ${tag_count}/NULLIF(${count_active_clients} + ${count_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Other' THEN ${tag_count}/NULLIF(${count_active_clients} + ${count_active_contractors}, 0)
+        END ;;
+    drill_fields: [month_month, team_name, custom_root_cause_support, tag, tag_count]
   }
 
-
-
-  measure: count {
-    type: count
-    drill_fields: [tag_name, team_name]
+  measure: chatload_pct {
+    type: sum
+    value_format: "0.0%"
+    sql: CASE
+         WHEN ${TABLE}."TEAM_NAME" = 'Payments' THEN ${tag_count}/NULLIF(${count_active_clients} + ${count_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${tag_count}/NULLIF(${count_total_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Contracts' THEN ${tag_count}/NULLIF(${count_active_clients} + ${count_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${tag_count}/NULLIF(${count_eor_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Home' THEN ${tag_count}/NULLIF(${count_active_clients} + ${count_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Other' THEN ${tag_count}/NULLIF(${count_active_clients} + ${count_active_contractors}, 0)
+        END ;;
+    drill_fields: [month_month, team_name, custom_root_cause_support, tag, tag_count]
   }
+
+  measure: chatload_per_all_active_contracts {
+    type: sum
+    value_format: "0.00%"
+    sql: ${tag_count}/NULLIF(${count_total_contracts_active}, 0) ;;
+    drill_fields: [month_month, team_name, custom_root_cause_support, tag, tag_count]
+  }
+
+  measure: chatload_per_eor_active_contracts {
+    type: sum
+    value_format: "0.00%"
+    sql: ${tag_count}/NULLIF(${count_eor_contracts_active}, 0) ;;
+    drill_fields: [month_month, team_name, custom_root_cause_support, tag, tag_count]
+  }
+
+  measure: chatload_per_contractor_active_contracts {
+    type: sum
+    value_format: "0.00%"
+    sql: ${tag_count}/NULLIF(${count_contractor_contracts_active}, 0) ;;
+    drill_fields: [month_month, team_name, custom_root_cause_support, tag, tag_count]
+  }
+
+  measure: chatload_per_all_active_users {
+    type: sum
+    value_format: "0.00%"
+    sql: ${tag_count}/NULLIF(${count_active_clients} + ${count_active_contractors}, 0) ;;
+    drill_fields: [month_month, team_name, custom_root_cause_support, tag, tag_count]
+  }
+
 }
