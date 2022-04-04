@@ -100,6 +100,13 @@ explore: fact_invoice_components {
     sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
   }
 
+  join: saas_fees_details {
+    from: fact_saas_fees
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_team.team_id} = ${saas_fees_details.team_id} ;;
+  }
+
 
 
 }

@@ -87,6 +87,14 @@ explore: revenues {
     relationship: many_to_one
     sql_on: ${eor_grid_revenue_details.contract_id} = ${contracts.contract_id} ;;
   }
+
+  join: saas_fees_details {
+    from: fact_saas_fees
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.team_id} = ${saas_fees_details.team_id} ;;
+  }
+
 }
 
 explore: bod_revenues {}
