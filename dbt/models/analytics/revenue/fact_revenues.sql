@@ -23,6 +23,7 @@ with base as (
         r.profile_created_date,
         round(r.revenue_in_local_currency, 2) as revenue_in_local_currency,
         r.currency,
+        i.amount_usd as invoice_amount_usd,
         round(r.fx_rate, 2) as fx_rate,
         round(r.revenue_in_usd, 2) as revenue_in_usd,
         r.revenue_key
@@ -33,6 +34,8 @@ with base as (
         left join {{ ref('sf_account_owner_history') }} a
             on r.organization_id = a.organization_id
             and r.revenue_date = a.date
+        left join {{ ref('fact_invoices') }} i
+            on r.invoice_id = i.invoice_id
     where
         (r.revenue_stream_id = 16 and ifnull(r.organization_id, 0) in (3536, 18019, 24217)) = false
 ),
@@ -136,6 +139,7 @@ select
         when false and pa.profile_id is not null then 'Existing company - returning revenue'
         when false and pa.profile_id is null then 'Existing company - upsell'
     end as company_description,
+    b.invoice_amount_usd,
     b.revenue_in_local_currency,
     b.currency,
     b.fx_rate,

@@ -18,7 +18,7 @@ from secrets import (
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s: %(message)s')
 log = logging.getLogger(__name__)
-sdk = looker_sdk.init31()
+sdk = looker_sdk.init40()
 
 project_id = 'deel'
 db_att = 'analytics_db'
