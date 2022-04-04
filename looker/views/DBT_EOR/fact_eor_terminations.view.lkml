@@ -13,7 +13,7 @@ view: fact_eor_terminations {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CLIENT_DESIRED_END_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CLIENT_DESIRED_END_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: created {
@@ -27,7 +27,7 @@ view: fact_eor_terminations {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: deleted {
@@ -41,7 +41,7 @@ view: fact_eor_terminations {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: end_date {
@@ -55,7 +55,7 @@ view: fact_eor_terminations {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."END_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."END_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: eor_contract_id {
@@ -140,7 +140,7 @@ view: fact_eor_terminations {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   measure: count {
