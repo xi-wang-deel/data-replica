@@ -34,6 +34,7 @@ sources:
       - name: hourly_report
       - name: invoice
       - name: invoicepaymentcycles
+      - name: invoice_payments_transactions
       - name: legalentities
       - name: off_cycles
       - name: organizations
