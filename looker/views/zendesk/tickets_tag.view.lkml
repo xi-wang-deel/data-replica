@@ -4,12 +4,6 @@ include: "tickets_tag.view.lkml"
 view: tickets_tag {
   sql_table_name: dbt_zendesk_support.zd_tickets_tag ;;
 
-  dimension: ticket_id {
-    type: number
-    # hidden: yes
-    sql: ${TABLE}.ticket_id ;;
-  }
-
   dimension: pk {
     hidden: yes
     primary_key: yes
@@ -24,6 +18,12 @@ view: tickets_tag {
   dimension: team_name {
     type: string
     sql: ${TABLE}.team_name ;;
+  }
+
+  dimension: ticket_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.ticket_id ;;
   }
 
   measure: count {
