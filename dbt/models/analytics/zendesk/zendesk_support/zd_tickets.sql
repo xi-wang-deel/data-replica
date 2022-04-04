@@ -15,13 +15,16 @@ with deel_advance_root_cause as (
         and t.is_update_active = 'Yes'
 ),
 
- norah_spam_tagged as (
+ norah_spam_tagged_or_csm as (
     select
         tg.ticket_id,
-        tg.tag
+        sum(case when tg.tag = 'norah' then 1 else 0 end) as tag_norah,
+        sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
+        sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
-    where tg.tag = 'norahspm'
+    where tg.tag in ('norahspm', 'csm_email', 'norah')
+    group by 1
 )
 
 select
@@ -93,7 +96,9 @@ select
         when tic.custom_agent_empathy_score = 'agent_empathy_score_4' then 4
         when tic.custom_agent_empathy_score = 'agent_empathy_score_5' then 5
     end as custom_agent_empathy_score,
-    tg.tag as is_norah_spam,
+    tg.tag_norah as is_norah,
+    tg.tag_norah_spam as is_norah_spam,
+    tg.tag_csm_email as is_csm_email,
 
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
@@ -107,6 +112,6 @@ from {{ source('zendesk_support', 'ticket') }} as tic
             on tic.submitter_id = ur.id
     left join deel_advance_root_cause as dar
             on dar.ticket_id = tic.id
-    left join norah_spam_tagged as tg
+    left join norah_spam_tagged_or_csm as tg
             on tic.id = tg.ticket_id
 
