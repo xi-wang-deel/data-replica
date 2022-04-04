@@ -1,10 +1,3 @@
-{{ config(
-    materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["transform"]
-) }}
-
 {% set hourly_report_cols = [
     'accrued_holiday', 'additional_fee', 'allowance', 'bonus', 'commission', 'deduction', 'deposit', 'deposit_refund', 'employer_cost',
     'expense', 'health_allowance', 'health_benefit', 'health_insurance_fee', 'management_fee', 'offcycle', 'other', 'overtime', 'pension',
@@ -186,6 +179,9 @@ select
     coalesce(irdd.first_due_date, icdd.first_due_date) as first_due_date,
     coalesce(irdd.last_due_date, icdd.last_due_date) as last_due_date,
 
+    t.amount as early_payout_fee,
+    t.amount / iff(i.currency = 'USD', 1, ifnull(i.currency_rates['rates'][i.currency], c.rate))::numeric(38, 8) as early_payout_fee_usd,
+
     -- custom fields
     case
         when datediff('day', i.created_at, current_date()) > 30 then ' 30 days +'
@@ -225,4 +221,8 @@ from
         on hrp.invoice_id = i.invoice_id
     left join deel_fees_related_contract_id as rci
         on rci.invoice_id = i.invoice_id
+    left join {{ active_snapshot('transactions_snapshot') }} t
+        on t.invoice_id = i.invoice_id
+        and t.contract_id = -204 -- early payout
+        and t.transaction_type = 'pay_out'
 
