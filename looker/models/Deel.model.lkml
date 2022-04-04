@@ -390,3 +390,95 @@ explore: fact_late_payments_last_3_months {}
 explore: fact_payment_transactions {
   label: "Direct Transactions"
 }
+
+
+##### Displaying all invoices ###### To be refactored later in a new invoices table in DBT
+
+explore: fact_invoices {
+  join: dim_team {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.team_id} = ${dim_team.team_id} ;;
+  }
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
+  }
+
+  join: client {
+    from:  dim_client
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.client_profile_id} = ${client.id} ;;
+  }
+
+  join: child_contractor {
+    from: dim_contractor
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.contractor_profile_id} = ${child_contractor.id} ;;
+  }
+
+  join: automation_rules {
+    from: dim_automation_rule
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
+  }
+
+  join: fact_transactions {
+    from: fact_transactions
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_transactions.transaction_id} = ${fact_invoices.transaction_id} ;;
+  }
+
+  join: reconciliations {
+    from: fact_treasury_reconciliations
+    view_label: "Treasury Reconciliations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${fact_transactions.invoice_id} = ${reconciliations.deel_platform_id}  ;;
+  }
+
+  join: transactions {
+    from: fact_treasury_transactions
+    view_label: "Treasury Transactions"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
+  }
+
+  join: saas_fees_details {
+    from: fact_saas_fees
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_team.team_id} = ${saas_fees_details.team_id} ;;
+  }
+
+
+
+}

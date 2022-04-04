@@ -584,16 +584,6 @@ view: fact_invoices {
     sql: ${TABLE}."OUTSTANDING_BALANCE_PAYMENT_ID" ;;
   }
 
-  dimension: transformed_contractor_profile_id {
-    type: number
-    sql: ${TABLE}."TRANSFORMED_CONTRACTOR_PROFILE_ID" ;;
-  }
-
-  dimension: transformed_client_profile_id {
-    type: number
-    sql: ${TABLE}."TRANSFORMED_CLIENT_PROFILE_ID" ;;
-  }
-
   dimension: current_overdue_category {
     type: string
     sql: ${TABLE}."CURRENT_OVERDUE_CATEGORY" ;;

@@ -176,6 +176,15 @@ view: revenues {
     sql: ${TABLE}."FX_RATE" ;;
   }
 
+  dimension: invoice_amount_usd {
+    type: number
+    value_format: "$0.00"
+    sql: ${TABLE}."INVOICE_AMOUNT_USD" ;;
+  }
+
+
+  ####### MEAUSRES  #######
+
   measure: revenue_in_usd {
     type: sum
     precision: 2
