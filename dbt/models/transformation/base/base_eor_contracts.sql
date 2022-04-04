@@ -246,9 +246,37 @@ select
     es.created_at as sow_created_at,
     es.sent_to_client_at,
     es.sent_to_employee_at,
-    coalesce(es.start_date, ec.start_date) as start_date,  -- ec.start_date subset of es.start_date
+    convert_timezone(
+        case c.timezone -- Move case to fact_contract and read from it
+            when 'Europe/Saratov' then 'Etc/GMT-4'
+            when 'Africa/Casablanca' then 'Etc/GMT-1'
+            when 'Europe/Saratov' then 'Etc/GMT-4'
+            when 'Asia/Atyrau' then 'Etc/GMT-5'
+            when 'Asia/Qostanay' then 'Etc/GMT-6'
+            when 'Asia/Yangon' then 'Asia/Rangoon'
+            when 'Asia/Famagusta' then 'Asia/Nicosia'
+            when 'America/Nuuk' then 'America/Godthab'
+            when 'America/Punta_Arenas' then 'America/Santiago'
+            else ifnull(c.timezone, 'UTC')
+        end,
+        ifnull(es.start_date, ec.start_date)
+    ) as start_date,  -- ec.start_date subset of es.start_date
     es.effective_date,
-    es.late_start_date,
+    convert_timezone(
+        case c.timezone -- Move case to fact_contract and read from it
+            when 'Europe/Saratov' then 'Etc/GMT-4'
+            when 'Africa/Casablanca' then 'Etc/GMT-1'
+            when 'Europe/Saratov' then 'Etc/GMT-4'
+            when 'Asia/Atyrau' then 'Etc/GMT-5'
+            when 'Asia/Qostanay' then 'Etc/GMT-6'
+            when 'Asia/Yangon' then 'Asia/Rangoon'
+            when 'Asia/Famagusta' then 'Asia/Nicosia'
+            when 'America/Nuuk' then 'America/Godthab'
+            when 'America/Punta_Arenas' then 'America/Santiago'
+            else ifnull(c.timezone, 'UTC')
+        end,
+        es.late_start_date
+    ) as late_start_date,
     es.end_date,
     ec.exclusivity_end,
     ec.employment_country, 

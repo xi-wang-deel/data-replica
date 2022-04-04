@@ -176,7 +176,18 @@ select
     
     cs.currency,
     cs.country,
-    cs.timezone,
+    case cs.timezone
+        when 'Europe/Saratov' then 'Etc/GMT-4'
+        when 'Africa/Casablanca' then 'Etc/GMT-1'
+        when 'Europe/Saratov' then 'Etc/GMT-4'
+        when 'Asia/Atyrau' then 'Etc/GMT-5'
+        when 'Asia/Qostanay' then 'Etc/GMT-6'
+        when 'Asia/Yangon' then 'Asia/Rangoon'
+        when 'Asia/Famagusta' then 'Asia/Nicosia'
+        when 'America/Nuuk' then 'America/Godthab'
+        when 'America/Punta_Arenas' then 'America/Santiago'
+        else cs.timezone
+    end as timezone,
     
     cs.termination_notice_date,
     cs.termination_notice_days,
