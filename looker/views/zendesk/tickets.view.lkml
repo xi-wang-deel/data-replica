@@ -516,11 +516,66 @@ view: tickets{
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
   ##############################################################
+
+  dimension: is_norah {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_NORAH" = 1 then true else false end;;
+    description: "Tickets Fwd to Norah Help Desk in ZD."
+  }
+
+  dimension: is_csm_email {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 then true else false end;;
+    description: "Tickets Fwd to Norah Help Desk in ZD."
+  }
+
+  dimension: is_csm_email_to_norah {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Norah', 'Employee Experience L1', 'Support L1') then true else false end;;
+    description: "Tickets Fwd to Norah Help Desk in ZD."
+  }
+
+  dimension: is_csm_email_to_norah_ex1 {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Employee Experience L1') then true else false end;;
+    description: "Tickets Fwd to Norah EX Help Desk in ZD."
+  }
+
+  dimension: is_slack_norah {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_SLACK_NORAH" = 1 then true else false end;;
+    description: "Tickets Fwd to Norah from Slak into ZD."
+  }
+
+  dimension: is_csm_owned{
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} not in ('Norah', 'Employee Experience L1', 'Support L1') then true else false end;;
+    description: "Tickets Fwd to Norah in ZD."
+  }
+
+  dimension: is_norah_spam {
+    type: yesno
+    sql: case when ${TABLE}."IS_NORAH_SPAM" = 1 then true else false end ;;
+    description: "Flag for Tickets with norahspm tag"
+  }
+
   dimension: is_zd_norah_resolved {
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${is_solved} = true and ${groups.name} = 'Norah' and ${zd_jira_links.ticket_id} is null then true else false end;;
+    sql: case when ${is_solved} = true and ${is_norah} = true and ${zd_jira_links.ticket_id} is null then true else false end;;
     description: "Tickets Resolved in ZD (not Escalated)."
   }
 
@@ -528,15 +583,135 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${is_solved} = true and ${groups.name} = 'Norah' and ${zd_jira_links.ticket_id} is not null then true else false end;;
-    description: "Tickets Resolved in ZD (not Escalated)."
+    sql: case when ${is_solved} = true and ${is_norah} = true and ${zd_jira_links.ticket_id} is not null then true else false end;;
+    description: "Tickets Resolved in Jirah (Escalated)."
   }
 
-  dimension: is_norah_spam {
+  dimension: is_norah_first_touch_solved {
+    group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}."IS_NORAH_SPAM"  = 'norahspm' ;;
-    description: "Flag for Tickets with norahspm tag"
+    sql: case when ${is_zd_norah_resolved} = true and ${tickets_history_fact.number_of_distinct_assignees} >= 2 then true else false end;;
+    description: "Ticket is solved after only one response from EX specialist."
   }
+
+  measure: count_distinct_norah_one_touch_solved {
+    group_label: "CX measures"
+    label: "Count Distinct  Norah one touch solved"
+    type: count_distinct
+    filters: {
+      field: is_norah_first_touch_solved
+      value: "Yes"
+      }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: norah_one_touch_solved {
+      group_label: "CX measures"
+      label: "% Norah one touch solved"
+      type: number
+      sql: 1.00 * ${count_distinct_norah_one_touch_solved}/nullif(${count_norah_tickets},0) ;;
+      drill_fields: [ticket_detail*]
+      description: "Percentage of Norah tickets solved after only one touch."
+  }
+
+  measure: count_norah_tickets {
+    group_label: "CX measures"
+    label: "Count Norah tickets"
+    type: count_distinct
+    filters: {
+      field: is_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: count_csm_emails {
+    group_label: "CX measures"
+    label: "Count CSM Emails"
+    type: count_distinct
+    filters: {
+      field: is_csm_email
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: count_csm_emails_to_norah {
+    group_label: "CX measures"
+    label: "Count CSM Emails Sent to Norah"
+    type: count_distinct
+    filters: {
+      field: is_csm_email_to_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: count_csm_emails_to_norah_ex {
+    group_label: "CX measures"
+    label: "Count CSM Norah Emails Sent to EX1 "
+    type: count_distinct
+    filters: {
+      field: is_csm_email_to_norah_ex1
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: count_slack_norah_tickets {
+    group_label: "CX measures"
+    label: "Count Slack Norah Tickets"
+    type: count_distinct
+    filters: {
+      field: is_slack_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Slack Tickets with Norah tag coming into ZD"
+  }
+
+  measure: count_csm_owned_tickets {
+    group_label: "CX measures"
+    label: "Count CSM Owned tickets"
+    type: count_distinct
+    filters: {
+      field: is_csm_owned
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: csm_emails_transitioned_to_ex_norah_rate {
+    group_label: "CX measures"
+    label: "% CSM Emails Transitioned to EX Norah"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_emails_to_norah_ex} /nullif(${count_csm_emails},0) * 100 ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: csm_emails_transitioned_to_norah_rate {
+    group_label: "CX measures"
+    label: "% CSM Emails Transitioned to Norah"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_emails_to_norah} /nullif(${count_csm_emails},0) * 100 ;;
+    drill_fields: [ticket_detail*]
+  }
+
 
   measure: count_zd_norah_resolved {
     group_label: "CX measures"
