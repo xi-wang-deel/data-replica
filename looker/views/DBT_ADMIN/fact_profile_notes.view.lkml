@@ -84,7 +84,8 @@ view: fact_profile_notes {
   }
 
   measure: count_ex_onhold {
-    type: count
+    type: count_distinct
+    sql: ${profile_id} ;;
     filters: [ex_tag: "ex_onhold"]
     drill_fields: [id, profile_id, reporter_id, created_time, modified_time, note_text]
   }
