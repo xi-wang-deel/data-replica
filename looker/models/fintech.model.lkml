@@ -125,6 +125,18 @@ explore: payment_transactions {
     relationship: one_to_one
     sql_on: ${payment_transactions.payment_transaction_id} = ${admin_payments_transaction_info.payments_transaction_id} ;;
   }
+  join: invoice_payments_transactions {
+    from: fact_invoice_payments_transactions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
+  }
+  join: invoices {
+    from: fact_invoices
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${invoice_payments_transactions.invoice_id} = ${invoices.invoice_id} ;;
+  }
 }
 
 explore: withdrawal_notifications {
