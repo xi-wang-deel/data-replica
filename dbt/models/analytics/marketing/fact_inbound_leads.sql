@@ -126,6 +126,16 @@ select
         when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
         else h.keyword_last_touch
     end as keyword_last_touch,
+    case
+        when sf.partner_ref_code is not null then null
+        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        else h.place_first_touch
+    end as place_first_touch,
+    case
+        when sf.partner_ref_code is not null then null
+        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        else h.place_last_touch
+    end as place_last_touch,
     1 as demo_form_submitted,
     iff(sf.is_converted = true or sf.first_demo_date is not null, 1, 0) as demo_booked,
     iff(sf.is_converted = true or (sf.first_demo_date is not null

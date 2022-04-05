@@ -34,7 +34,8 @@ joined as (
     bs.channel,
     bs.utm_campaign,
     bs.utm_content,
-    bs.utm_term
+    bs.utm_term,
+    bs.utm_place
     -- row_number() over (partition by work_email order by heap_session_time asc)
     -- array_agg(channel)within group (order by heap_session_time::timestamp asc) channel_array,
     -- array_agg(utm_campaign)within group (order by heap_session_time::timestamp asc) campaign_array,
@@ -75,6 +76,7 @@ other_cleaned as (
         jo.utm_campaign,
         jo.utm_content,
         jo.utm_term,
+        jo.utm_place,
         case 
             when oc.other_check = 'not_only_other' and jo.channel = 'other' then 'to_be_removed'
             else 'to_stay'
@@ -98,7 +100,9 @@ attribution_added as (
         first_value(utm_content respect nulls) over (partition by work_email order by heap_session_time asc) as ad_first_touch,
         last_value(utm_content respect nulls) over (partition by work_email order by heap_session_time asc) as ad_last_touch,
         first_value(utm_term respect nulls) over (partition by work_email order by heap_session_time asc) as keyword_first_touch,
-        last_value(utm_term respect nulls) over (partition by work_email order by heap_session_time asc) as keyword_last_touch
+        last_value(utm_term respect nulls) over (partition by work_email order by heap_session_time asc) as keyword_last_touch,
+        first_value(utm_place respect nulls) over (partition by work_email order by heap_session_time asc) as place_first_touch,
+        last_value(utm_place respect nulls) over (partition by work_email order by heap_session_time asc) as place_last_touch
     from other_cleaned
 ),
 
@@ -127,7 +131,9 @@ backfill as (
         null as ad_first_touch,
         null as ad_last_touch,
         lb.utm_term as keyword_first_touch,
-        lb.utm_term as keyword_last_touch
+        lb.utm_term as keyword_last_touch,
+        null as place_first_touch,
+        null as place_last_touch
     from {{ ref('leads_backfill') }} as lb
     where lb.utm_source not in ('sendgrid.com')
         and lower(work_email) not in (select distinct work_email from attribution_added)
@@ -146,7 +152,9 @@ select distinct
     ad_first_touch,
     ad_last_touch,
     keyword_first_touch,
-    keyword_last_touch
+    keyword_last_touch,
+    place_first_touch,
+    place_last_touch
 from attribution_added
 union
 select *

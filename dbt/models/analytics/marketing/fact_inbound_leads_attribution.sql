@@ -38,6 +38,8 @@ with fact_inbound_leads as (
         ad_last_touch,
         keyword_first_touch,
         keyword_last_touch,
+        place_first_touch,
+        place_last_touch,
         case when
                 coalesce(country_first_touch,'empty') = coalesce(country_last_touch,'empty')
                 and coalesce(channel_first_touch,'empty') = coalesce(channel_last_touch,'empty')
@@ -84,6 +86,7 @@ combined as (
         campaign_first_touch as campaign,
         ad_first_touch as ad,
         keyword_first_touch as keyword,
+        place_first_touch as place,
         demo_form_submitted as demo_form_submitted,
         demo_booked,
         demo_completed,
@@ -118,6 +121,7 @@ combined as (
         campaign_first_touch as campaign,
         ad_first_touch as ad,
         keyword_first_touch as keyword,
+        place_first_touch as place,
         demo_form_submitted * 0.5 as demo_form_submitted,
         demo_booked * 0.5 as demo_booked,
         demo_completed * 0.5 as demo_completed,
@@ -152,6 +156,7 @@ combined as (
         campaign_last_touch as campaign,
         ad_last_touch as ad,
         keyword_last_touch as keyword,
+        place_last_touch as place,
         demo_form_submitted * 0.5 as demo_form_submitted,
         demo_booked * 0.5 as demo_booked,
         demo_completed * 0.5 as demo_completed,
@@ -252,6 +257,7 @@ select
     end as campaign_region,
     com.ad,
     com.keyword,
+    com.place,
     com.demo_form_submitted,
     com.demo_booked,
     com.demo_completed,
