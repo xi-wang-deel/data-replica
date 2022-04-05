@@ -66,6 +66,7 @@ sources:
       - name: edd2screenings
       - name: referral_invitations
       - name: eor_terminations
+      - name: productreviews
   
   - name: deel_admin
     database: raw

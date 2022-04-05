@@ -142,3 +142,5 @@ explore: salary_insights {
 }
 
 explore: fact_referral_invitations {}
+
+explore: fact_csat_ratings {}
