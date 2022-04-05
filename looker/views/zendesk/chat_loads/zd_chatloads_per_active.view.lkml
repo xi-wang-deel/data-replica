@@ -66,6 +66,7 @@ view: zd_chatloads_per_active {
   measure: overall_ticket_counts {
     type: sum
     sql: ${ticket_counts};;
+    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_counts]
   }
 
   measure: overall_eor_contracts {
