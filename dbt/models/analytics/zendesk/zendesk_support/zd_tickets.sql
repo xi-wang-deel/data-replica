@@ -20,10 +20,11 @@ norah_spam_tagged_or_csm as (
         tg.ticket_id,
         sum(case when tg.tag = 'norah' then 1 else 0 end) as tag_norah,
         sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
-        sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email
+        sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
+        sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
-    where tg.tag in ('norahspm', 'csm_email', 'norah')
+    where tg.tag in ('norahspm', 'csm_email', 'norah', 'halp')
     group by 1
 ),
 
@@ -122,6 +123,7 @@ select
     tg.tag_norah as is_norah,
     tg.tag_norah_spam as is_norah_spam,
     tg.tag_csm_email as is_csm_email,
+    tg.tag_halp as is_slack_norah,
 
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
