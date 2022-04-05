@@ -484,6 +484,19 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
   }
 
+  dimension: standardised_employment_country {
+    type: string
+    sql: case
+            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'Cyprus - Affiliate' then 'Cyprus'
+            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'Czech Republic' then 'Czechia'
+            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'South Korea' then 'Korea, Republic of'
+            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'Taiwan' then 'Taiwan, Province of China'
+            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'United States of America' then 'United States'
+            when ${TABLE}."EMPLOYMENT_COUNTRY" = 'Vietnam' then 'Viet Nam'
+            else ${TABLE}."EMPLOYMENT_COUNTRY"
+        end;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

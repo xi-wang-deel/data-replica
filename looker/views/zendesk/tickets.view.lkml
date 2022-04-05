@@ -126,6 +126,24 @@ view: tickets{
     sql: ${TABLE}.custom_employee_country ;;
   }
 
+  dimension: standardised_custom_employee_country {
+    type: string
+    sql: case
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Aland Islands' then 'Åland Islands'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Bolivia' then 'Bolivia, Plurinational State of'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Cocos Islands' then 'Cocos (Keeling) Islands'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Czech Republic' then 'Czechia'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Laos' then 'Lao People''s Democratic Republic'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Moldova' then 'Moldova, Republic of'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Russia' then 'Russian Federation'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'South Korea' then 'Korea, Republic of'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Taiwan' then 'Taiwan, Province of China'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Tanzania' then 'Tanzania, United Republic of'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Venezuela' then 'Venezuela, Bolivarian Republic of'
+            else initcap(replace(${TABLE}.custom_employee_country,'_',' '))
+        end;;
+  }
+
   dimension: days_since_updated {
     type: number
     sql: 1.00 * DATEDIFF(DAY, CURRENT_DATE(), ${last_updated_date})  ;;
