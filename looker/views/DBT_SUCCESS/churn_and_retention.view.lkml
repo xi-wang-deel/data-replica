@@ -22,6 +22,25 @@ view: churn_and_retention {
     sql: ${TABLE}."ANALYSED_MONTH" ;;
   }
 
+  dimension_group: subscription_start {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."SUBSCRIPTION_START" ;;
+  }
+
+  dimension: month_since_start {
+    type: number
+    sql: ${TABLE}."MONTH_SINCE_START" ;;
+  }
+
   dimension: activity_type {
     type: string
     sql: ${TABLE}."ACTIVITY_TYPE" ;;
@@ -94,6 +113,13 @@ view: churn_and_retention {
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, downsell_orgs]
   }
 
+  measure: active_org {
+    type: sum
+    group_label: "Cohort Analysis"
+    sql: ${TABLE}."ACTIVE_ORG" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, active_org]
+  }
+
   measure: logo_retention {
     type:  number
     group_label: "1 month stats"
@@ -163,6 +189,15 @@ view: churn_and_retention {
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_mrr_v2]
   }
 
+  measure: current_revenue {
+    type: sum
+    group_label: "Cohort Analysis"
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."CURRENT_REVENUE" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, current_revenue]
+  }
+
   measure: churned_mrr {
     type: sum
     group_label: "1 month stats"
@@ -203,6 +238,34 @@ view: churn_and_retention {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}."DOWNSELL_MRR" ;;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, downsell_mrr]
+  }
+
+  measure: sub_mrr_start {
+    type: average
+    group_label: "Cohort Analysis"
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."SUB_MRR_START" ;;
+  }
+
+  measure: sub_orgs_start {
+    type: average
+    group_label: "Cohort Analysis"
+    sql: ${TABLE}."SUB_ORGS_START" ;;
+  }
+
+  measure: rev_retention_ch {
+    type:  number
+    group_label: "Cohort Analysis"
+    value_format_name: percent_2
+    sql: nullif(${current_revenue},0) / nullif((${sub_mrr_start}),0);;
+  }
+
+  measure: logo_retention_ch {
+    type:  number
+    group_label: "Cohort Analysis"
+    value_format_name: percent_2
+    sql: nullif(${retained_orgs_v2},0) / nullif(${sub_orgs_start},0);;
   }
 
   measure: mrr_retention {
