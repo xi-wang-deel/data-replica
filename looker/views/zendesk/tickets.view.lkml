@@ -92,6 +92,30 @@ view: tickets{
     sql: ${TABLE}.custom_root_cause_employee_experience_ ;;
   }
 
+  dimension: last_chat_load_root_cause {
+    type: string
+    sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
+  }
+
+  dimension: root_cause_team {
+    type: string
+    sql: ${TABLE}.ROOT_CAUSE_TEAM ;;
+  }
+
+  dimension_group: last_root_cuase {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_root_cause_date ;;
+  }
+
   dimension: custom_ticket_type {
     type: string
     sql: ${TABLE}.custom_ticket_type ;;

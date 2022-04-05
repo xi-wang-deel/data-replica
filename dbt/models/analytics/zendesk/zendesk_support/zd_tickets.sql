@@ -15,7 +15,7 @@ with deel_advance_root_cause as (
         and t.is_update_active = 'Yes'
 ),
 
- norah_spam_tagged_or_csm as (
+norah_spam_tagged_or_csm as (
     select
         tg.ticket_id,
         sum(case when tg.tag = 'norah' then 1 else 0 end) as tag_norah,
@@ -25,6 +25,29 @@ with deel_advance_root_cause as (
         {{ source('zendesk_support', 'ticket_tag') }} as tg
     where tg.tag in ('norahspm', 'csm_email', 'norah')
     group by 1
+),
+
+root_cause_input as (
+    select
+        tfh.ticket_id,
+        tfh.value as last_chat_load_root_cause,
+        case
+            when tfh.value ilike 'payments%' then 'Payments'
+            when tfh.value ilike 'integrations%' then 'Integrations'
+            when tfh.value ilike 'contract%' then 'Contracts'
+            when tfh.value ilike 'eor%' then 'EOR'
+            when tfh.value ilike 'product%' then 'Home'
+            when tfh.value ilike 'account%' then 'Home'
+            else 'other'
+        end as root_cause_team,
+        tfh.updated as last_root_cause_date
+    from
+        {{ source('zendesk_support', 'ticket_field_history') }} as tfh
+    where
+        tfh.field_name = '360026775198'
+        and tfh.value is not null
+        and tfh.value != ''
+        qualify row_number() over(partition by tfh.ticket_id order by tfh.updated desc) = 1
 )
 
 select
@@ -106,12 +129,16 @@ select
     case
         when datediff('day',tic.created_at,current_date()) > 30 then ' 30 days +'
          else to_char(tic.created_at,'yyyy-mm-dd')
-    end as created_date_category
+    end as created_date_category,
+    rci.last_chat_load_root_cause,
+    rci.root_cause_team,
+    rci.last_root_cause_date
 from {{ source('zendesk_support', 'ticket') }} as tic
     left join {{ source('zendesk_support', 'user') }} as ur
-            on tic.submitter_id = ur.id
+        on tic.submitter_id = ur.id
     left join deel_advance_root_cause as dar
-            on dar.ticket_id = tic.id
+        on dar.ticket_id = tic.id
     left join norah_spam_tagged_or_csm as tg
-            on tic.id = tg.ticket_id
-
+        on tic.id = tg.ticket_id
+    left join root_cause_input rci
+        on rci.ticket_id = tic.id

@@ -1,14 +1,15 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "zendesk_support",
     tags = ["zendesk_support"]
-)}}
+) }}
 
 select
     tag.tag,
     tag.ticket_id,
-    case
+    -- check if we use that?
+       case
         when
             lower(tic.custom_root_cause_support) like 'integration%'
             or lower(tag.tag) like '%integration%'
