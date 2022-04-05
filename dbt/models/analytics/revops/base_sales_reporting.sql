@@ -115,6 +115,8 @@ revenue as (
         rs.revenue_category,
         rs.revenue_stream,
         fr.revenue_in_usd,
+        fr.is_new_company,
+        fr.is_new_contract,
         case
             when fr.revenue_stream_id = 10 and fr.revenue_in_usd = round(erg.health_fee_usd, 2) then 'health_fee'
             when fr.revenue_stream_id = 10 and fr.revenue_in_usd = round(erg.pension_fee_usd, 2) then 'pension_fee'
@@ -130,7 +132,7 @@ revenue as (
             left outer join {{ ref('fact_invoices') }} as fi
             on fr.invoice_id = fi.invoice_id
     where
-        fr.revenue_stream_id in (5, 10, 28, 34) --shield, eorGrid,saasRevenues, premium
+        fr.revenue_stream_id in (5, 9, 10, 28, 34) --shield, eorGrid,saasRevenues, premium
         and grid_breakdown != 'pension_fee' --remove pension fee as not included in crediting
 ),
 
@@ -210,13 +212,16 @@ base_table_1 as (
         tr.revenue_category,
         tr.revenue_stream,
         tr.revenue_in_usd,
+        tr.revenue_in_usd as adjusted_rv_for_counts,
         tr.grid_breakdown,
         tr.payment_rank,
+        tr.is_new_company,
+        tr.is_new_contract,
         tmod.crediting_window_start_dt,
         iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_At,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) AS crediting_date,
         to_date(date_trunc(month, tr.sales_revenue_date)) as credit_report_date,
         cmp.multiplier,
-        iff(payment_rank = 1, coalesce(tr.revenue_in_usd, 0) * coalesce(cmp.multiplier, 0), 0) as credited_revenue
+        iff(revenue_stream_id = 9, 0, iff(payment_rank = 1, coalesce(tr.revenue_in_usd, 0) * coalesce(cmp.multiplier, 0), 0)) as credited_revenue
     from
         contracts as tc
             left join min_org_dt as tmod
@@ -279,8 +284,11 @@ base_table_2 as (
         'EOR' as revenue_category,
         'eorRevenues' as revenue_stream,
         null as revenue_in_usd,
+        tbt.total_price_per_month as adjusted_rv_for_counts,
         'na' as grid_breakdown,
         '1' as payment_rank,
+        tbt.is_new_company,
+        tbt.is_new_contract,
         tbt.crediting_window_start_dt,
         coalesce(tbt.first_deposit_paid_at, tbt.effective_date) as crediting_date,
         to_date(date_trunc(month, coalesce(tbt.first_deposit_paid_at, tbt.effective_date))) as credit_report_date,
@@ -343,8 +351,11 @@ select
     bt1.revenue_category,
     bt1.revenue_stream,
     bt1.revenue_in_usd,
+    bt1.adjusted_rv_for_counts,
     bt1.grid_breakdown,
     bt1.payment_rank,
+    bt1.is_new_company,
+    bt1.is_new_contract,
     bt1.crediting_window_start_dt,
     bt1.crediting_date,
     bt1.credit_report_date,
@@ -391,8 +402,11 @@ select
     bt2.revenue_category,
     bt2.revenue_stream,
     bt2.revenue_in_usd,
+    bt2.adjusted_rv_for_counts,
     bt2.grid_breakdown,
     bt2.payment_rank,
+    bt2.is_new_company,
+    bt2.is_new_contract,
     bt2.crediting_window_start_dt,
     bt2.crediting_date,
     bt2.credit_report_date,
