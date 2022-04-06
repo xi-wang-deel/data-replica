@@ -483,7 +483,7 @@ view: fact_eor_contracts {
   dimension: health_plan_id {
     type: number
     sql: ${TABLE}."HEALTH_PLAN_ID" ;;
-    description: "Populated by healthcare ingest, don't use for healthcare enrolments."
+    description: "Client selected health plan, use only this for healthcare enrolments."
   }
 
   dimension: health_insurance_plan_status {
