@@ -482,7 +482,7 @@ view: fact_eor_contracts {
 
   dimension: health_plan_id {
     type: number
-    sql: coalesce(${TABLE}."HEALTH_PLAN_ID", ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID") ;;
+    sql: coalesce(${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID", ${TABLE}."HEALTH_PLAN_ID") ;;
   }
 
   dimension: health_insurance_plan_status {
@@ -1167,7 +1167,11 @@ view: fact_eor_contracts {
       time,
       date,
     ]
-    sql: coalesce(${contract.completed_at_raw}, ${end_raw}) ;;
+    sql: case
+          when coalesce(${actual_start_date}, ${contract.effective_date_date}) < '2022-01-01' then coalesce(${fact_eor_terminations.end_date_raw}, ${contract.completed_at_raw}, ${end_raw})
+          else coalesce(${fact_eor_terminations.end_date_raw}, ${end_raw}, ${contract.completed_at_raw})
+          end
+        ;;
   }
 
 # Fields for insurer values
@@ -1308,7 +1312,12 @@ view: fact_eor_contracts {
   dimension: deel_se_configured_health {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: case when ${health_provider.name} ilike 'Soderberg & Partners' then 'Yes' end ;;
+    sql: case
+        when ${health_insurance_offer_status} = 'NOT_OFFERED' then null
+        when ${health_plan_id} is not null then 'Yes'
+        when ${health_provider.name} ilike 'Soderberg & Partners' then 'Yes'
+        else null
+        end ;;
   }
 
   dimension: insurer_contract_status {
@@ -1334,6 +1343,7 @@ view: fact_eor_contracts {
           and ${employee_contract.contractor_signed_raw} is not null
       ;;
   }
+
 
   # dd-mm-yyyy for MX providers
 

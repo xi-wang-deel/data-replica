@@ -417,6 +417,12 @@ explore: health_plans {
     relationship: one_to_many
     sql_on: ${country.alpha_2} = ${eor_contracts.employment_country} ;;
   }
+  join: fact_eor_terminations {
+    from: fact_eor_terminations
+    type: left_outer
+    sql_on: ${eor_contracts.eor_contract_id} = ${fact_eor_terminations.eor_contract_id} ;;
+    relationship: one_to_many
+  }
 }
 
 explore: dim_equities {
