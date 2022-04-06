@@ -11,20 +11,22 @@
 
 
 select
-    id as method_id,
-    client_ref as profile_id,
-    stage,
-    data,
-    status,
-    provider,
-    provider_ref,
-    mm.default as is_default,
-    created_at,
-    updated_at,
-    deleted_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    m.id as method_id,
+    m.client_ref as profile_id, -- This should be an int
+    m.stage,
+    m.data,
+    m.status,
+    m.provider,
+    m.provider_ref,
+    m.default as is_default,
+    m.created_at,
+    m.updated_at,
+    m.deleted_at,
+    m._fivetran_deleted,
+    m._fivetran_synced
 from
-    {{ source('deel_payments', 'method') }} mm
+    {{ source('deel_payments', 'method') }} m
+where
+    m.stage = 'PROD'
 
 {% endsnapshot %}

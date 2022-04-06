@@ -1,0 +1,9 @@
+version: 2
+
+snapshots:
+  - name: payment_methods_snapshot
+    columns:
+      - name: method_id
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

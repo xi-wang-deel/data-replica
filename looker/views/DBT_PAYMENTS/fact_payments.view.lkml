@@ -19,7 +19,7 @@ view: fact_payments {
 
   dimension: client_ref {
     type: string
-    sql: ${TABLE}."CLIENT_REF" ;;
+    sql: ${TABLE}."TRANSACTION_ID" ;;
   }
 
   dimension_group: created {

@@ -65,6 +65,7 @@ sources:
       - name: edd1screenings
       - name: edd2screenings
       - name: referral_invitations
+      - name: paymentmethods
       - name: eor_terminations
       - name: productreviews
   
