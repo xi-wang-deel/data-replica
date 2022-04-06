@@ -378,17 +378,6 @@ select
  1 as migrated,
  '2021-10-01' as valid_from,
  '2999-12-31' as valid_to
-union all -- ONLY TEMPORARY IN MARCH 22 DR-2376
-select
- 35 as revenue_stream_id,
- 'saasFeesExpected' as revenue_stream,
- 'Contractor fees' as revenue_category,
- 'SaaS Contractor' as bod_revenue_category,
- 'Company' as revenue_type,
- 1 as active,
- 1 as migrated,
- '2000-01-01' as valid_from,
- '2999-12-31' as valid_to
 union all
 select
  36 as revenue_stream_id,
