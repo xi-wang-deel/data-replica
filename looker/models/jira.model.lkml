@@ -244,6 +244,12 @@ explore: fact_jira_issues {
       relationship: one_to_one
     }
 
+  join: tickets_norah_history_fact{
+    relationship: one_to_one
+    view_label: "Ι ZD Tickets Norah History Fact"
+    sql_on: ${tickets_norah_history_fact.ticket_id} = ${tickets.id} ;;
+  }
+
 
 
 
