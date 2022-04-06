@@ -482,7 +482,8 @@ view: fact_eor_contracts {
 
   dimension: health_plan_id {
     type: number
-    sql: coalesce(${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID", ${TABLE}."HEALTH_PLAN_ID") ;;
+    sql: ${TABLE}."HEALTH_PLAN_ID" ;;
+    description: "Populated by healthcare ingest, don't use for healthcare enrolments."
   }
 
   dimension: health_insurance_plan_status {
@@ -517,6 +518,7 @@ view: fact_eor_contracts {
   dimension: employee_selected_health_plan_id {
     type: number
     sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID" ;;
+    description: "Populated by healthcare ingest, don't use for healthcare enrolments."
   }
 
   dimension: health_insurance_registration_number {
@@ -1076,8 +1078,6 @@ view: fact_eor_contracts {
     sql: ${total_active_payslips} > 0;;
   }
 
-
-
   dimension: hours_from_sent_to_sign_by_client {
     type:  string
     sql:  case
@@ -1312,12 +1312,7 @@ view: fact_eor_contracts {
   dimension: deel_se_configured_health {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: case
-        when ${health_insurance_offer_status} = 'NOT_OFFERED' then null
-        when ${health_plan_id} is not null then 'Yes'
-        when ${health_provider.name} ilike 'Soderberg & Partners' then 'Yes'
-        else null
-        end ;;
+    sql: case when ${health_provider.name} ilike 'Soderberg & Partners' then 'Yes' end ;;
   }
 
   dimension: insurer_contract_status {
@@ -1343,7 +1338,6 @@ view: fact_eor_contracts {
           and ${employee_contract.contractor_signed_raw} is not null
       ;;
   }
-
 
   # dd-mm-yyyy for MX providers
 
