@@ -74,6 +74,7 @@ churn_input as (
     group by 1
 )
 
+
 select
     ps.profile_id as client_id,
     coalesce(ps.last_organization_id, lco.last_organization_id) as last_organization_id,

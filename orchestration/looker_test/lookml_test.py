@@ -138,8 +138,8 @@ def main():
         sys.exit(BColors.BOLD + '\n***** Oops.. something failed: *****\n' + BColors.ENDC + out_cmd)
     else:
         log.info(f'\n{out_cmd}')
-    
-    return
+
+    exit() # Force drone to close the step
 
 
 def sync_looker():

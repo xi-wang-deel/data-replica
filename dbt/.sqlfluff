@@ -25,7 +25,7 @@ indent_unit = tab
 capitalisation_policy = lower
 
 [sqlfluff:rules:L013]
-allow_scalar = False
+allow_scalar = True
 
 [sqlfluff:rules:L014]
 extended_capitalisation_policy = lower

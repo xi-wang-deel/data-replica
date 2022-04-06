@@ -5,7 +5,6 @@
     unique_key = "audit_key",
 ) }}
 
-
 select
     audit_id,
     ticket_id,

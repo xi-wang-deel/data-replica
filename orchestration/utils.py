@@ -1,4 +1,3 @@
-import sys
 import logging
 import requests
 import subprocess
@@ -134,11 +133,10 @@ def exe_cmd(file_name: str, cmd: str, output: bool=True):
     with open(output_file, 'rb') as f:
         cmd_output = f.read().decode('utf-8')
 
-    # stdout, stderr = cmd_run.communicate
-
     if output:
         if cmd_run.returncode != 0:
-            sys.exit(f'***** Oops.. something failed: *****\n{cmd_output}')
+            log.error(f'***** Oops.. something failed: *****\n{cmd_output}')
+            raise Exception('Oops.. Something failed')
         else:
             log.info(cmd_output)
 
