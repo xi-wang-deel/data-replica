@@ -16,6 +16,9 @@ eor_contract_accruing_deposits as (
         ec.eor_contract_id,
         i.currency,  -- same as ec.currency below
         i.payment_currency,
+        min(i.created_at) as first_acrrual_deposit_created_at,
+        min(i.paid_at) as first_acrrual_deposit_paid_at,
+        count(*) as count_accrual_deposits,
         sum(hr.total) as total_acrrual_deposit_paid,
         sum(hr.total / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)) as total_acrrual_deposit_paid_usd
     from 
@@ -172,9 +175,9 @@ select
     ec.total_non_optional_uploaded_files,
     ec.total_missing_files,
     ec.total_non_optional_missing_files,
-    ec.first_deposit_created_at,
+    coalesce(ec.first_deposit_created_at, ecad.first_acrrual_deposit_created_at) as first_deposit_created_at,
     ec.first_deposit_due_at,
-    ec.first_deposit_paid_at,
+    coalesce(ec.first_deposit_paid_at, ecad.first_acrrual_deposit_paid_at) as first_deposit_paid_at,
     ec.count_deposits,
     ec.total_deposit_paid,
     ec.total_deposit_paid_usd,
