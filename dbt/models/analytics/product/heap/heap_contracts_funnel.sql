@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "incremental",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "product",
-    tags = ["heap"]
-)}}
+    tags = ["daily", "heap"]
+) }}
 
 
 select
@@ -38,7 +38,7 @@ from
         and init.session_time::date = benefits.session_time::date
 {% if is_incremental() %}
 where
-    init.session_time::date > (select max(session_date) from {{ this }})
+    init.session_time::date > (select max(session_date) as v from {{ this }})
     and init.session_time::date < current_date()
 {% endif %}
 group by 1
@@ -77,7 +77,7 @@ from
         and init.session_time::date = compliance.session_time::date
 {% if is_incremental() %}
 where
-    init.session_time::date > (select max(session_date) from {{ this }})
+    init.session_time::date > (select max(session_date) as v from {{ this }})
     and init.session_time::date < current_date()
 {% endif %}
 group by 1
@@ -113,7 +113,7 @@ from
         and init.session_time::date = compliance.session_time::date
 {% if is_incremental() %}
 where
-    init.session_time::date > (select max(session_date) from {{ this }})
+    init.session_time::date > (select max(session_date) as v from {{ this }})
     and init.session_time::date < current_date()
 {% endif %}
 group by 1
@@ -146,7 +146,7 @@ from
         and review.session_time::date = submit.session_time::date
 {% if is_incremental() %}
 where
-    review.session_time::date > (select max(session_date) from {{ this }})
+    review.session_time::date > (select max(session_date) as v from {{ this }})
     and review.session_time::date < current_date()
 {% endif %}
 group by 1
@@ -179,7 +179,7 @@ from
         and review.session_time::date = submit.session_time::date
 {% if is_incremental() %}
 where
-    review.session_time::date > (select max(session_date) from {{ this }})
+    review.session_time::date > (select max(session_date) as v from {{ this }})
     and review.session_time::date < current_date()
 {% endif %}
 group by 1
@@ -212,7 +212,7 @@ from
         and review.session_time::date = submit.session_time::date
 {% if is_incremental() %}
 where
-    review.session_time::date > (select max(session_date) from {{ this }})
+    review.session_time::date > (select max(session_date) as v from {{ this }})
     and review.session_time::date < current_date()
 {% endif %}
 group by 1
@@ -239,7 +239,7 @@ from
         and review.session_time::date = agree.session_time::date
 {% if is_incremental() %}
 where
-    review.session_time::date > (select max(session_date) from {{ this }})
+    review.session_time::date > (select max(session_date) as v from {{ this }})
     and review.session_time::date < current_date()
 {% endif %}
 group by 1
@@ -266,7 +266,7 @@ from
         and review.session_time::date = agree.session_time::date
 {% if is_incremental() %}
 where
-    review.session_time::date > (select max(session_date) from {{ this }})
+    review.session_time::date > (select max(session_date) as v from {{ this }})
     and review.session_time::date < current_date()
 {% endif %}
 group by 1
@@ -293,7 +293,7 @@ from
         and review.session_time::date = agree.session_time::date
 {% if is_incremental() %}
 where
-    review.session_time::date > (select max(session_date) from {{ this }})
+    review.session_time::date > (select max(session_date) as v from {{ this }})
     and review.session_time::date < current_date()
 {% endif %}
 group by 1
