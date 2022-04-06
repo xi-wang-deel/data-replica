@@ -47,6 +47,25 @@ escalated_info as (
             end) as duration_min_of_escalated_tickets
     from oshd_child_tickets_2
     group by 1
+),
+
+high_value_info as (
+    select
+        issue_id,
+        field_option_name as high_value
+    from {{ ref('jira_changelogs') }}
+    where field_name = 'High Value'
+    and field_option_name is not null
+    qualify row_number() over(partition by issue_id order by field_updated_at desc) = 1
+),
+
+combined_epic_assigned as (
+    select
+        epic_key,
+        listagg(distinct assignee_name, ', ') within group (order by assignee_name) as assignees
+    from {{ ref('jira_issues') }}
+    where issue_type != 'Epic'
+    group by 1
 )
 
 select
@@ -138,7 +157,16 @@ select
     ji.oshd_is_bug,
     ji.last_status_updated_by_user,
     ji.is_reporter_employee_experience,
-    ji.employment_country
+    ji.employment_country,
+    hvi.high_value,
+    cea.assignees
 from {{ ref('jira_issues') }} ji
-left join escalated_info ei on ei.epic_issue_id = ji.issue_id
-left join oshd_child_tickets_2 ct2 on ct2.issue_id = ji.issue_id
+    left join escalated_info ei
+        on ei.epic_issue_id = ji.issue_id
+    left join oshd_child_tickets_2 ct2
+        on ct2.issue_id = ji.issue_id
+    left join high_value_info hvi
+        on hvi.issue_id = ji.issue_id
+    left join combined_epic_assigned cea
+        on cea.epic_key = ji.issue_key
+        and ji.issue_type = 'Epic'
