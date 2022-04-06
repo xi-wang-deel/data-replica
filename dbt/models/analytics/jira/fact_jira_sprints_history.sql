@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "jira",
     tags = ["jira"]
-)}}
+) }}
 
 
 select distinct
@@ -13,11 +13,12 @@ select distinct
     jsp.sprint_start_date,
     jsp.sprint_end_date,
     jsp.sprint_name,
+    jsp.sprint_goal,
     jsp.is_last_sprint,
     jsp.issue_sprint_status_closed,
     jsp.issue_sprint_status_open,
     jsp.issue_sprint_status_created,
     jsp.diff_to_newest_sprint
-    from {{ ref('jira_sprints_history') }} as jsp
+from {{ ref('jira_sprints_history') }} as jsp
 
 
