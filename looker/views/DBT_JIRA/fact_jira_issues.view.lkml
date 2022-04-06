@@ -464,6 +464,16 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."DECLINE_REASON" ;;
   }
 
+  dimension: high_value {
+    type: string
+    sql: ${TABLE}."HIGH_VALUE" ;;
+  }
+
+  dimension: assignees {
+    type: string
+    sql: ${TABLE}."ASSIGNEES" ;;
+  }
+
   dimension: last_status_updated_by_user {
     type: string
     sql: ${TABLE}."LAST_STATUS_UPDATED_BY_USER" ;;
