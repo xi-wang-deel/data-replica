@@ -21,10 +21,16 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'norah' then 1 else 0 end) as tag_norah,
         sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
         sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
-        sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp
+        sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp,
+        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'escalate_to_sales', 'escalate_to_csm', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
+        sum(case when tg.tag = 'escalate_to_kyc' then 1 else 0 end) as tag_cx_escalated_to_fincrime,
+        sum(case when tg.tag = 'escalate_to_emp_exp' then 1 else 0 end) as tag_cx_escalated_to_ex,
+        sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
+        sum(case when tg.tag = 'escalate_to_csm' then 1 else 0 end) as tag_cx_escalated_to_csm,
+        sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
-    where tg.tag in ('norahspm', 'csm_email', 'norah', 'halp')
+    where tg.tag in ('norahspm', 'csm_email', 'norah', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalate_to_sales', 'escalate_to_csm', 'jira_escalated')
     group by 1
 ),
 
@@ -124,6 +130,12 @@ select
     tg.tag_norah_spam as is_norah_spam,
     tg.tag_csm_email as is_csm_email,
     tg.tag_halp as is_slack_norah,
+    tg.tag_cx_escalated as is_cx_escalated,
+    tg.tag_cx_escalated_to_fincrime as is_cx_escalated_to_fincrime,
+    tg.tag_cx_escalated_to_ex as is_cx_escalated_to_ex,
+    tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
+    tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
+    tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
 
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
