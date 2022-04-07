@@ -130,3 +130,8 @@ sources:
       - name: charge
       - name: dispute
       - name: payment_method
+
+  - name: public
+    database: raw
+    tables:
+      - name: contract_changes
