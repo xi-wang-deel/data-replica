@@ -1,7 +1,7 @@
 {% snapshot hr_integrations_snapshot %}
 
 {{ config(
-    tags = ['hr_snapshot', 'snapshot'],
+    tags = ['hourly', 'hr_snapshot', 'snapshot'],
     target_schema = 'deel_hr',
     unique_key = 'hr_integration_id',
     strategy = 'check',

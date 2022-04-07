@@ -2,7 +2,7 @@
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "revops",
-    tags = ["revenue"]
+    tags = ["hourly", "revenue"]
 ) }}
 
 select

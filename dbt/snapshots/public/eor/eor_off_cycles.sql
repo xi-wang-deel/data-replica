@@ -1,7 +1,7 @@
 {% snapshot eor_off_cycles_snapshot %} -- should this be eor?
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'eor_off_cycle_id',
     strategy = 'check',

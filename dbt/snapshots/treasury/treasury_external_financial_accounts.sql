@@ -1,7 +1,7 @@
 {% snapshot treasury_external_financial_accounts_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_treasury',
     unique_key = 'external_financial_account_id',
     strategy = 'check',

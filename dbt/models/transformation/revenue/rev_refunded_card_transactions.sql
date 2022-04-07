@@ -1,7 +1,7 @@
 {{ config(
     materialized = "incremental",
     schema = "revenue",
-    tags = ["revenue"],
+    tags = ["hourly", "revenue"],
     unique_key = "card_transaction_id",
     on_schema_change = "sync_all_columns",
 ) }}

@@ -1,7 +1,7 @@
 {% snapshot eor_contract_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'eor_contract_id',
     strategy = 'check',

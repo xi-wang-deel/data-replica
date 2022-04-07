@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "eor",
-    tags = ["eor"]
+    tags = ["hourly", "eor"]
 ) }}
 
 with deel_eor_countries as (

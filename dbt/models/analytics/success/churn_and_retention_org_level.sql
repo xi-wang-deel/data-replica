@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "success",
-    tags = ["revenue"]
+    tags = ["hourly", "revenue"]
 ) }}
 
 with main_data as (

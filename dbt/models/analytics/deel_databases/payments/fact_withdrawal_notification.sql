@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "payments",
-    tags = ["payments", "transform"]
-)}}
+    tags = ["payments", "hourly", "transform"]
+) }}
 
 select
     withdrawal_notification_id,

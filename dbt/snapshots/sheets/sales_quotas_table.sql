@@ -1,7 +1,7 @@
 {% snapshot sales_quotas_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'dbt_revenue',
     unique_key = 'row_id',
     strategy = 'check',

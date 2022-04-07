@@ -1,7 +1,7 @@
 {% snapshot payment_method_snapshot %}
 
 {{ config(
-    tags = ['payment_snapshot', 'snapshot'],
+    tags = ['hourly', 'payment_snapshot', 'snapshot'],
     target_schema = 'deel_payment',
     unique_key = 'method_id',
     strategy = 'check',

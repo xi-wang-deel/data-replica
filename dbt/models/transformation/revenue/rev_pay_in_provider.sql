@@ -1,7 +1,7 @@
 {{ config(
     materialized = "view",
     schema = "revenue",
-    tags = ["revenue"]
+    tags = ["hourly", "revenue"]
 ) }}
 
 -- noqa: disable=L014

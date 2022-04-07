@@ -1,7 +1,7 @@
 {% snapshot work_statements_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'work_statement_id',
     strategy = 'check',

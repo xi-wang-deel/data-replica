@@ -1,7 +1,7 @@
 {% snapshot accounting_vendors_snapshot %}
 
 {{ config(
-    tags = ['accounting_snapshot', 'snapshot'],
+    tags = ['hourly', 'accounting_snapshot', 'snapshot'],
     target_schema = 'deel_accounting',
     unique_key = 'vendor_id',
     strategy = 'check',

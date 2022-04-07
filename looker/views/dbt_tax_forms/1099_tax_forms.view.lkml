@@ -17,7 +17,7 @@ view: 1099_tax_forms {
 
   dimension: tax_year {
     type: string
-    sql: ${TABLE}.YEAR" ;;
+    sql: ${TABLE}."YEAR" ;;
     description: "Indicates Tax Year Presented"
   }
 
@@ -48,7 +48,7 @@ view: 1099_tax_forms {
   dimension: legal_entity_all_status {
     type: string
     hidden:  yes
-    sql: ${TABLE}."ARRAY_ALL_STATUS" ;;
+    sql: ${TABLE}."ARRAY_ALL_STATUSES" ;;
     description: "ARRAY with  all forms Statuses for the presented Tax Year"
   }
 
@@ -66,7 +66,7 @@ view: 1099_tax_forms {
 
   dimension: tax_form_1099_id {
     type: number
-    sql: ${TABLE}."TAX_FORM_1099_ID" ;;
+    sql: ${TABLE}."TAX_FORM_1099S_ID" ;;
     description: "1099 Tax Form ID"
   }
 

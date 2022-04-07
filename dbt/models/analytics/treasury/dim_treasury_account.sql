@@ -2,8 +2,8 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "treasury",
-    tags = ["postgres_rds_dimensions", "transform"]
-)}}
+    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+) }}
 
 select 
     tfa.financial_account_id,

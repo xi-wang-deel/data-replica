@@ -1,8 +1,8 @@
-{{config(
+{{ config(
     materialized = "table",
     schema = "product",
-    tags = ["product"]
-)}}
+    tags = ["hourly", "product"]
+) }}
 
 with accounting_int_distinct_id as(
     select distinct
@@ -44,7 +44,7 @@ select
     i.updated_at,
     i.deleted_at
 from
-    {{ active_snapshot('accounting_integrations_snapshot')}}  as i
+    {{ active_snapshot('accounting_integrations_snapshot') }}  as i
     left join accounting_int_distinct_id as v
           on v.accounting_integration_id = i.accounting_integration_id
     left join {{active_snapshot('profile_snapshot') }}  as p

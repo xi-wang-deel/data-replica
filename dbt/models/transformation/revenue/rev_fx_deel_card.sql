@@ -1,7 +1,7 @@
 {{ config(
     materialized = "view",
     schema = "revenue",
-    tags = ["revenue"]
+    tags = ["hourly", "revenue"]
 ) }}
 
 -- TODO move 0.01, 0.994, and 0.006 do a separate table with historical values, this will reduce the case complexity

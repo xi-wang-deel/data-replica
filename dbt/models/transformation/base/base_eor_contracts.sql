@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     schema = "base",
-    tags = ["eor"]
+    tags = ["hourly", "eor"]
 ) }}
 
 -- ToDo: Break up into multiple tables again

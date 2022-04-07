@@ -54,7 +54,7 @@ view: 1099_legal_entities {
   dimension: legal_entity_all_status {
     type: string
     hidden:  yes
-    sql: ${TABLE}."ARRAY_ALL_STATUS" ;;
+    sql: ${TABLE}."ARRAY_ALL_STATUSES" ;;
     description: "ARRAY with  all forms Statuses for the presented Tax Year"
   }
 

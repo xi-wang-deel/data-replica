@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "fintech",
-    tags = ["fintech"]
-)}}
+    tags = ["hourly", "fintech"]
+) }}
 
 with repayments as (
     select

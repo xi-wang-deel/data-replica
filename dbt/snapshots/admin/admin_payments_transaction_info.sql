@@ -1,7 +1,7 @@
 {% snapshot admin_payments_transaction_info_snapshot %}
 
 {{ config(
-    tags = ['admin_snapshot', 'snapshot'],
+    tags = ['hourly', 'admin_snapshot', 'snapshot'],
     target_schema = 'deel_admin',
     unique_key = 'payments_transaction_id',
     strategy = 'check',
