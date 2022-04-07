@@ -35,6 +35,18 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."MONTH" ;;
   }
 
+  dimension: ticket_link {
+    hidden: no
+    type: string
+    sql: ${TABLE}.ticket_id ;;
+    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
+  }
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}."LAST_CHAT_LOAD_ROOT_CAUSE" ;;
