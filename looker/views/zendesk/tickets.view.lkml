@@ -853,7 +853,7 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 100 - (1.00 * ${count_norah_escalated_tickets} /nullif(${count_norah_tickets},0) * 100) ;;
-    drill_fields: [ticket_detail*]
+    drill_fields: [ticket_escalated_detail*]
   }
 
 
@@ -2030,6 +2030,12 @@ view: tickets{
   set: ticket_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
   }
+
+  set: ticket_escalated_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, is_norah_escalated_by_cx  ]
+  }
+
+
 
   set: score_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, agent_csat_score, deel_cs_csat_score ]
