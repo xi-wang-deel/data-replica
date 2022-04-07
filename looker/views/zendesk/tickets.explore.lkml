@@ -183,7 +183,7 @@ join: tickets_chats {
     relationship: one_to_one
   }
 
-  join: tickets_escalations_to_cx {
+  join: tickets_escalations_by_cx {
     from: tickets_escalations
     view_label: "Escalations by CX team"
     type: left_outer

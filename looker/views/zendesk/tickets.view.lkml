@@ -382,6 +382,11 @@ view: tickets{
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+  dimension: first_group_ever {
+    type: string
+    sql: ${TABLE}.first_group_ever ;;
+  }
+
   #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {
@@ -680,7 +685,7 @@ view: tickets{
   dimension: norah_minutes_to_solve {
     group_label: "CX dimensions"
     type: number
-    sql: 1.00 * DATEDIFF(minutes,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw}) ;;
+    sql: 1.00 * DATEDIFF(minutes,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw}) ;;
   }
 
   dimension: norah_hours_minutes_seconds_to_solve {
@@ -697,7 +702,7 @@ view: tickets{
     type: average
     sql: ${norah_minutes_to_first_response} ;;
     value_format_name: decimal_2
-    drill_fields: []
+    drill_fields: [norah_response_detail*]
     description: "AVG Time in minutes from ticket sent to Norah until Agent 1st Response."
   }
 
@@ -706,16 +711,16 @@ view: tickets{
     type: average
     sql: ${norah_minutes_between_first_assigment_and_first_solve} ;;
     value_format_name: decimal_2
-    drill_fields: []
+    drill_fields: [norah_response_detail*]
     description: "AVG Time in minutes from Norah ticket assigned to agent until was solved or escalated."
   }
 
-  measure: norah_avg_hours_resolution_time {
+  measure: norah_avg_minutes_resolution_time {
     group_label: "CX measures"
     type: average
     sql: ${norah_minutes_to_solve} ;;
     value_format_name: decimal_2
-    drill_fields: []
+    drill_fields: [norah_response_detail*]
     description: "AVG Time in minutes from Norah ticket assigned to agent until was last solved."
   }
 
@@ -847,7 +852,7 @@ view: tickets{
     label: "% Norah First Resolution Rate (not Escalated)"
     type: number
     value_format: "0.00\%"
-    sql: 1.00 * ${count_norah_escalated_tickets} /nullif(${count_norah_tickets},0) * 100 ;;
+    sql: 100 - (1.00 * ${count_norah_escalated_tickets} /nullif(${count_norah_tickets},0) * 100) ;;
     drill_fields: [ticket_detail*]
   }
 
@@ -2044,6 +2049,24 @@ view: tickets{
       minutes_seconds_between_first_assigment_and_first_response,
       minutes_seconds_to_first_response,
       hours_minutes_seconds_to_solve
+    ]
+  }
+
+
+  set: norah_response_detail {
+    fields: [
+      ticket_link,
+      created_date,
+      status,
+      via_channel,
+      requester.name,
+      subject,
+      assignee.name,
+      groups.name,
+      norah_minutes_seconds_to_first_assigment,
+      norah_minutes_seconds_between_first_assigment_and_first_response,
+      norah_minutes_seconds_to_first_response,
+      norah_hours_minutes_seconds_to_solve
     ]
   }
 
