@@ -55,6 +55,15 @@ root_cause_input as (
         and tfh.value is not null
         and tfh.value != ''
         qualify row_number() over(partition by tfh.ticket_id order by tfh.updated desc) = 1
+),
+
+first_ever_group as (
+     select
+        t.ticket_id,
+        t.value as first_group_id
+    from {{ source('zendesk_support', 'ticket_field_history') }} as t
+    where t.field_name = 'group_id'
+    qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1
 )
 
 select
@@ -137,6 +146,8 @@ select
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
 
+    g.name as first_group_ever,
+
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
     'test' as custom_ticket_type,
@@ -154,5 +165,9 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on dar.ticket_id = tic.id
     left join norah_spam_tagged_or_csm as tg
         on tic.id = tg.ticket_id
-    left join root_cause_input rci
+    left join root_cause_input as rci
         on rci.ticket_id = tic.id
+    left join first_ever_group as feg
+        on feg.ticket_id = tic.id
+    left join raw.zendesk_support."GROUP" as g
+        on feg.first_group_id = g.id
