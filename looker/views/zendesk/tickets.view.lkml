@@ -910,16 +910,16 @@ view: tickets{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Norah','Support L1') then true else false end;;
-    description: "Return TRUE if both csm_email and norah were tagged, and the current group is Norah or Support L1"
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Norah','Support L1') then true else false end;;
+    description: "Return TRUE if both csm_email was tagged, and the current group is Norah or Support L1"
   }
 
   dimension: bool_csm_norah_to_ex1 {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Employee Experience L1') then true else false end;;
-    description: "Return TRUE if both csm_email and norah were tagged, and the current group is Employee Experience L1"
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Employee Experience L1') then true else false end;;
+    description: "Return TRUE if both csm_email was tagged, and the current group is Employee Experience L1"
   }
 
   dimension: bool_csm_esc_no_tag {
