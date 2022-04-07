@@ -98,7 +98,7 @@ class SQLTestOperator(BaseOperator):
                         context
                     )
                 elif self.message_type == 'text': 
-                    self._data_msg(
+                    self._text_msg(
                         filename.replace(extension, ''),
                         header,
                         rows,
@@ -123,23 +123,44 @@ class SQLTestOperator(BaseOperator):
         return send_slack(msg, context, self.slack_conn)
 
 
-    def _data_msg(self, filename:str, header:list, rows:List[tuple], context:dict):
-        msg = (self.msg_header.format(filename=filename) + '\n' if self.msg_header else '')
+    def _text_msg(self, filename:str, header:list, rows:List[tuple], context:dict):
+        date = datetime.utcnow().strftime('%Y%m%d')
+        timestamp = datetime.utcnow().strftime('%Y-%m-%d_%H-%M-%S')
+        msg = (self.msg_header.format(filename=filename, date=date, timestamp=timestamp) + '\n' if self.msg_header else '')
+
+        if len(header) <= 5:
+            return self._block_msg(msg, header, rows, context)
+        
         msg += '```'
-        msg += ', '.join(['ROW'] + header) + '\n'
+        msg += ', '.join(['Row'] + header) + '\n'
         
         for i, row in enumerate(rows):
             row = ', '.join(row)
-            msg += f'{i}, {row}' + '\n'
+            msg += f'{i+1}, {row}' + '\n'
         msg += '```'
 
         return send_slack(msg, context, self.slack_conn)
 
 
+    def _block_msg(self, msg:str, header:list, rows:List[tuple], context:dict):
+
+        blocks = [{'type': 'header', 'text': {'type': 'plain_text', 'emoji': True, 'text': msg}}]
+
+        for row in rows:
+            fields = []
+            for i, val in enumerate(row):
+                fields.append({"type": "mrkdwn", "text": f'*{header[i]}*'})
+                fields.append({"type": "plain_text", "text": val})
+
+            blocks.append({'type': 'section', 'fields': fields})
+
+        return send_slack(msg, context, self.slack_conn, {'blocks':blocks})
+
+
     def _run_sql(self, sql: str, conn) -> Tuple[list, List[list]]:
         cur = conn.cursor()
         cur.execute(sql)        
-        header = [col[0] for col in cur.description]
+        header = [str(col[0]).title() for col in cur.description]
 
         rows = cur.fetchall()
         rows = [[str(val) for val in row] 
