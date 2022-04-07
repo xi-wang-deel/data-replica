@@ -14,8 +14,8 @@ with deel_eor_countries as (
 eor_contract_accruing_deposits as (
     select
         ec.eor_contract_id,
-        i.currency,  -- same as ec.currency below
-        i.payment_currency,
+        --i.currency,  -- same as ec.currency below
+        --i.payment_currency,
         min(i.created_at) as first_acrrual_deposit_created_at,
         min(i.paid_at) as first_acrrual_deposit_paid_at,
         count(*) as count_accrual_deposits,
@@ -26,10 +26,10 @@ eor_contract_accruing_deposits as (
         join {{ active_snapshot('hourly_report_snapshot') }} hr
             on hr.contract_id = ec.contract_id
             and hr.status = 'paid'
-            and hr.type = 'deposit'
+            and (hr.type = 'deposit' or hr.description ilike '%Accrued Severance Deposit%')
         join {{ active_snapshot('invoices_snapshot') }} i
             on i.invoice_id = hr.invoice_id
-    group by 1, 2, 3
+    group by 1
 ),
 
 active_payroll as (
