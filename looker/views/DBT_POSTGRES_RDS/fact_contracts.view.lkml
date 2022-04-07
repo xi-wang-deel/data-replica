@@ -113,6 +113,17 @@ view: fact_contracts {
     sql: ${TABLE}."CONTRACT_TYPE_GROUP" ;;
   }
 
+  dimension: contract_label {
+    type: string
+    sql:
+      case
+        when ${TABLE}."CONTRACT_TYPE" in ('eor')
+          then 'eor'
+        when ${TABLE}."CONTRACT_TYPE" in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
+          then 'contractor'
+        else 'other' end;;
+  }
+
   dimension_group: completed_at {
     type: time
     sql: ${TABLE}."COMPLETED_AT" ;;
