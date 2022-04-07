@@ -29,10 +29,10 @@ past_3k_spend as (
 )
 
 select 
-    ps.campaign,
     ps.channel,
-    '$' || replace(to_varchar(ld.total_spend_last_30_days, '999,999,999,999.00'), ' ', '') as spend_last_30_days,
-    '$' || replace(to_varchar(ld.total_spend_last_30_days / nullif(ld.total_demos_last_30_days, 0), '999,999,999,999.00'), ' ', '') as cpl_last_30_days
+    ps.campaign,
+    '$' || replace(to_varchar(ld.total_spend_last_30_days, '999,999,999,999.00'), ' ', '') as "Spend last 30 days",
+    '$' || replace(to_varchar(ld.total_spend_last_30_days / nullif(ld.total_demos_last_30_days, 0), '999,999,999,999.00'), ' ', '') as "CPL last 30 days"
 from past_3k_spend ps
 left join last_30_days ld 
     on ps.channel = ld.channel
