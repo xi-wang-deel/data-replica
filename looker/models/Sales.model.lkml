@@ -5,6 +5,11 @@ include: "../views/dbt_revops/*.view.lkml"
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../views/DBT/*.view.lkml"
 
+access_grant: can_access_crediting_data {
+  user_attribute: can_access_crediting_data
+  allowed_values: ["yes"]
+}
+
 explore: fact_organization_activity {
   join: organization {
     from: dim_organization
@@ -74,6 +79,7 @@ explore: salesforce_model {
 }
 
 explore: base_sales_reporting {
+  required_access_grants: [can_access_crediting_data]
   join: saas_fees_details {
     from: fact_saas_fees
     type: left_outer
@@ -82,8 +88,16 @@ explore: base_sales_reporting {
   }
 }
 
-
 explore: onboarding_report {}
-explore: fact_quotas_attainment {}
-explore: dim_crediting_multipliers {}
-explore: dim_sales_quotas {}
+
+explore: fact_quotas_attainment {
+  required_access_grants: [can_access_crediting_data]
+}
+
+explore: dim_crediting_multipliers {
+  required_access_grants: [can_access_crediting_data]
+}
+
+explore: dim_sales_quotas {
+  required_access_grants: [can_access_crediting_data]
+}
