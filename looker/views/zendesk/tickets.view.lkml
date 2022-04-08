@@ -561,7 +561,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Employee Experience L1') then true else false end;;
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} = 'Employee Experience L1' then true else false end;;
     description: "Tickets Fwd to Norah EX Help Desk in ZD."
   }
 
@@ -902,32 +902,35 @@ view: tickets{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} not in ('Norah', 'Employee Experience L1', 'Support L1') then true else false end;;
-    description: "Return TRUE if both csm_email and the current group is NOT Norah, Employee Experience L1, or Support L1"
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_CX_ESCALATED" = 0 and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') then true else false end;;
   }
 
   dimension: bool_csm_to_norah {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Norah','Support L1') then true else false end;;
-    description: "Return TRUE if both csm_email was tagged, and the current group is Norah or Support L1"
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
   }
 
-  dimension: bool_csm_norah_to_ex1 {
+  dimension: bool_csm_to_ex {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Employee Experience L1') then true else false end;;
-    description: "Return TRUE if both csm_email was tagged, and the current group is Employee Experience L1"
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') then true else false end;;
   }
 
-  dimension: bool_csm_esc_no_tag {
+  dimension: bool_csm_to_other {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 0 and ${groups.name} in ('Norah', 'Employee Experience L1', 'Support L1') then true else false end;;
-    description: "Return TRUE if csm_email is tagged and norah is NOT, and the current group is any of the following: Norah, Emp Ex 1, or Support L1."
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_CX_ESCALATED" = 1 and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') then true else false end;;
+  }
+
+  dimension: bool_csm_to_norah_no_tag {
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 0 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
   }
 
   measure: count_csm_owned {
@@ -944,7 +947,7 @@ view: tickets{
 
   measure: count_csm_to_norah {
     group_label: "CS Ops measures"
-    label: "# CSM emails to Norah"
+    label: "# CSM to Norah"
     type: count_distinct
     filters: {
       field: bool_csm_to_norah
@@ -954,49 +957,69 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
-  measure: count_csm_norah_to_ex1 {
+  measure: count_csm_norah_to_ex {
     group_label: "CS Ops measures"
-    label: "# CSM emails to EX1"
+    label: "# CSM to EX"
     type: count_distinct
     filters: {
-      field: bool_csm_norah_to_ex1
+      field: bool_csm_to_ex
       value: "Yes"
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
   }
 
-  measure: count_csm_esc_no_tag {
+  measure: count_csm_to_other {
     group_label: "CS Ops measures"
-    label: "# CSM escalated no tag"
+    label: "# CSM to Other"
     type: count_distinct
     filters: {
-      field: bool_csm_esc_no_tag
+      field: bool_csm_to_other
       value: "Yes"
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
   }
 
-  measure: rate_csm_esc_no_tag {
+  measure: count_csm_to_norah_no_tag {
     group_label: "CS Ops measures"
-    label: "% CSM esc No Tag"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_esc_no_tag} /nullif(${count_csm_emails},0) * 100 ;;
+    label: "# CSM to Norah no tag"
+    type: count_distinct
+    filters: {
+      field: bool_csm_to_norah_no_tag
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
   }
 
-  measure: rate_csm_norah_to_ex1 {
+  measure: rate_csm_to_norah_no_tag {
     group_label: "CS Ops measures"
-    label: "% CSM esc EX1"
+    label: "% CSM to Norah no tag"
     type: number
     value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_norah_to_ex1} /nullif(${count_csm_emails},0) * 100 ;;
+    sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+  measure: rate_csm_to_other {
+    group_label: "CS Ops measures"
+    label: "% CSM to Other"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+  measure: rate_csm_norah_to_ex {
+    group_label: "CS Ops measures"
+    label: "% CSM to EX"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_emails},0) * 100 ;;
   }
 
   measure: rate_csm_to_norah {
     group_label: "CS Ops measures"
-    label: "% CSM esc Norah"
+    label: "% CSM to Norah"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_emails},0) * 100 ;;
