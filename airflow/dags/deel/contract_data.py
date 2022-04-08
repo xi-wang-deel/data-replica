@@ -3,6 +3,7 @@ import os
 import json
 from typing import List, Tuple
 from collections import namedtuple
+from dateutil.parser import parse
 
 from snowflake_utils import snowflake_connection
 
@@ -34,7 +35,7 @@ def compare_json(current: dict, old: dict, path: str=None) -> Tuple[dict, dict]:
         if key not in old:
             if val is not None: new.append(path)
 
-        elif val != old.get(key):
+        elif different(val, old.get(key)):
             if old.get(key) is None:
                 new.append(path)
             elif type(val) == dict:
@@ -43,6 +44,15 @@ def compare_json(current: dict, old: dict, path: str=None) -> Tuple[dict, dict]:
                 updated.append(path)
  
     return new, updated
+
+
+def different(a, b) -> bool:
+    # Check if the dates are the same but the formats might differ
+    # E.g: 2020-01-01T00:00:00Z and 2020-01-01T00:00:00.000Z
+    try:
+        return parse(a) != parse(b)
+    except:
+        return a != b
 
 
 def insert_rows(rows: List[tuple]) -> list:
