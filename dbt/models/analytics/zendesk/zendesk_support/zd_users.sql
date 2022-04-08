@@ -5,20 +5,19 @@
     tags = ["zendesk_support"]
 ) }}
 
+
 with base as (
     select
         u.id,
         listagg(distinct p.profile_type, ', ') within group (order by p.profile_type) as profile_type,
-        listagg(distinct org.organization_id, ', ') within group (order by org.organization_id) as profile_organization_id,
+        max(org.organization_id) as profile_organization_id,
         listagg(distinct org.name, ', ') within group (order by org.name) as organization_name
     from
         {{ source('zendesk_support', 'user') }} as u
     left join {{ active_snapshot('profile_snapshot') }} as p
         on u.email = p.email
-    left join {{ active_snapshot('teams_snapshot') }} as te
-        on te.team_id = p.last_team_id
     left join {{ active_snapshot('organizations_snapshot') }} as org
-        on org.organization_id = te.organization_id
+        on org.organization_id = p.last_organization_id
     where p.profile_type not in ('icp')
     group by 1
 )
