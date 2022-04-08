@@ -128,6 +128,14 @@ payment_cycle_status as (
         status as payment_cycle_status
     from {{ active_snapshot('payment_cycle_snapshot') }}
     qualify row_number() over (partition by contract_id order by created_at desc) = 1
+),
+
+last_status_change as (
+    select
+        s.contract_id,
+        max(status_updated_at) as last_status_updated_at
+    from {{ ref('fact_contract_statuses_history') }} s
+    group by 1
 )
 
 select
@@ -286,7 +294,8 @@ select
         when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d1 / fxsmn.rate) + (9 * ((smn.d9 / fxsmn.rate) - (smn.d1 / fxsmn.rate)) / 10) then 9
         when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d9 / fxsmn.rate) then 10
         when (ws.rate / fxcs.rate) * month_scaling * 12 > (smn.d9 / fxsmn.rate) then 11
-    end as salary_histogram_bucket
+    end as salary_histogram_bucket,
+    lsc.last_status_updated_at
 from 
     contracts_with_last_info as cs
     left join {{ ref('dim_team') }} as ts
@@ -338,3 +347,5 @@ from
         and iff(cs.contract_type = 'eor',coalesce(bec.first_deposit_paid_at::date, cs.effective_date::date), cs.effective_date::date) = saoh.date
     left join derived_pricing dp
         on cs.contract_id = dp.contract_id
+    left join last_status_change lsc
+        on lsc.contract_id = cs.contract_id

@@ -423,6 +423,21 @@ view: fact_contracts {
     description: "Date of the first contract update related to the fact that contract was signed by contractor."
   }
 
+  dimension_group: last_status_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_STATUS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Date of the last status update."
+  }
+
 
   ################
   # SETS
