@@ -34,8 +34,8 @@ view: tickets_norah_history_fact {
             on tc.user_id = zd_users.id
           LEFT JOIN base as b
             on b.ticket_id = tc.ticket_id
-          WHERE public = 'TRUE'
-               AND (zd_users.role = 'agent' or zd_users.role is null) AND tc.user_id != 384005931138
+          WHERE public = 'TRUE' and is_deel_agent = 'TRUE'  and (is_customer_support = 'TRUE' or is_employee_experience = 'TRUE')  --AND (zd_users.role = 'agent' or zd_users.role is null)
+                AND tc.user_id != 384005931138
                AND tc.created > b.first_sent_to_norah
       ) tc on tc.ticket_id = tfh.ticket_id and tc.comment_sequence = 1
       LEFT JOIN

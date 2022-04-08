@@ -685,7 +685,7 @@ view: tickets{
   dimension: norah_minutes_to_solve {
     group_label: "CX dimensions"
     type: number
-    sql: 1.00 * DATEDIFF(minutes,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw}) ;;
+    sql: 1.00 * DATEDIFF(minutes,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw}) ;;
   }
 
   dimension: norah_hours_minutes_seconds_to_solve {
