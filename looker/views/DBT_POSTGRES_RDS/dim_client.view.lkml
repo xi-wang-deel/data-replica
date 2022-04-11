@@ -34,6 +34,16 @@ view: dim_client {
     sql: ${TABLE}."NAME" ;;
   }
 
+  dimension: first_name {
+    type: string
+    sql: ${TABLE}."FIRST_NAME" ;;
+  }
+
+  dimension: last_name {
+    type: string
+    sql: ${TABLE}."LAST_NAME" ;;
+  }
+
   dimension: country_code {
     type: string
     map_layer_name: countries
