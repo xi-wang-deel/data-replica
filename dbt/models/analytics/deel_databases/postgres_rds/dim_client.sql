@@ -77,7 +77,12 @@ churn_input as (
 
 select
     ps.profile_id as client_id,
-    coalesce(ps.last_organization_id, lco.last_organization_id) as last_organization_id,
+    case
+        when ps.profile_id = 270222 then 9644 -- ciklum -- TODO to be removed after shield release + comp. strucutre review https://letsdeel.atlassian.net/browse/DR-1864
+        when ps.profile_id = 100996 then 3884 -- bitpanda
+        when ps.profile_id = 146894 then 33070 -- atelusinternational
+        else coalesce(ps.last_organization_id, lco.last_organization_id)
+    end as last_organization_id,
     csci.last_sf_contact_id,
     ps.created_at,
     ps.email,
