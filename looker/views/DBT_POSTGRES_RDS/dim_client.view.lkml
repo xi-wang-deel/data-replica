@@ -71,6 +71,20 @@ view: dim_client {
     sql: ${TABLE}."KYC" ;;
   }
 
+  dimension_group: last_paid_invoice {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_PAID_INVOICE" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: job_title {
     type: string
     sql: ${TABLE}."JOB_TITLE" ;;
