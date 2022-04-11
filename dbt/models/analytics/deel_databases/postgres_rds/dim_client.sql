@@ -122,7 +122,12 @@ select
     coalesce(ps.company_data['city'], ps.company_data['city'], ps.company_data['entityType']['city'], ps.company_data['registration']['city'], ps.company_data['invoice']['city'], 'Unknown') as city,
     ps.kyc,
     ci.last_paid_invoice,
-    iff(date_trunc('month', ci.last_paid_invoice) < date_trunc('month', current_timestamp() - interval '2 months'), true, false) as is_churn
+    iff(date_trunc('month', ci.last_paid_invoice) < date_trunc('month', current_timestamp() - interval '2 months'), true, false) as is_churn,
+    ps.job_title,
+    case
+        when ps.company_data['phone']::string ilike '%code%' then ps.company_data['phone']['code']::string || ps.company_data['phone']['number']::string
+        else ps.company_data['phone']::string
+    end as phone_number
 from
     {{ active_snapshot('profile_snapshot') }} ps
     left join deduping_team_profile dtp

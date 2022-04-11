@@ -71,6 +71,16 @@ view: dim_client {
     sql: ${TABLE}."KYC" ;;
   }
 
+  dimension: job_title {
+    type: string
+    sql: ${TABLE}."JOB_TITLE" ;;
+  }
+
+  dimension: phone_number {
+    type: string
+    sql: ${TABLE}."PHONE_NUMBER" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [id, name,email]
