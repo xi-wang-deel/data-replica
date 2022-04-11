@@ -1045,6 +1045,25 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."HEALTH_PLAN_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: last_onhold_note_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_ONHOLD_NOTE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: is_ex_onhold {
+    type: yesno
+    sql: ${TABLE}."IS_EX_ONHOLD" ;;
+  }
+
 
 ########################
 # CUSTOM DIMENSIONS
@@ -1173,6 +1192,7 @@ view: fact_eor_contracts {
           end
         ;;
   }
+
 
 # Fields for insurer values
 

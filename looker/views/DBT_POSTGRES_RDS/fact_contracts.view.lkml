@@ -438,6 +438,14 @@ view: fact_contracts {
     description: "Date of the last status update."
   }
 
+  dimension_group: time_since_last_status_updated {
+    type: duration
+    sql_start: ${last_status_updated_time} ;;
+    sql_end: current_timestamp() ;;
+    intervals: [minute, hour, day]
+    description: "Time since the last contract status update."
+  }
+
 
   ################
   # SETS
@@ -615,6 +623,14 @@ view: fact_contracts {
     label: "Avg days since last contract update"
     value_format: "0.00"
     sql: ${days_since_last_update} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_since_last_status_updated {
+    type: average
+    label: "Avg days since last status updated"
+    value_format: "0.00"
+    sql: ${hours_time_since_last_status_updated} / 24 ;;
     drill_fields: [detail*]
   }
 
