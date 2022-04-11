@@ -138,8 +138,14 @@ dimension_group: sla_start_timer{
   dimension: priority {
       type: string
       sql: ${TABLE}."PRIORITY" ;;
-      description: "Low, Medium or High"
-    }
+      description: "Urgent, high, medium, low or no priority"
+  }
+
+  dimension: priority_order {
+      type: string
+      sql: ${TABLE}."PRIORITY_ORDER" ;;
+      description: "1) Urgent, 2) High, 3) Medium, 4) Low, 5) No priority"
+  }
 
   dimension: project_category {
     type: string

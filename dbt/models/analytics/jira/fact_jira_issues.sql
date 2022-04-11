@@ -85,6 +85,7 @@ select
     ji.lead_name,
     ji.user_group_dev,
     ji.priority,
+    ji.priority_order,
     ji.status_category,
     ji.label_tag,
     ji.status_name,

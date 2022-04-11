@@ -31,6 +31,14 @@ with issues as (
         gr.group_name as user_group_dev,
         iff(gr3.group_name = 'Employee Experience', true, false) as is_reporter_employee_experience,
         coalesce(prio.name, 'No priority') as priority,
+        case
+            when prio.name = 'Urgent' then '1) Urgent'
+            when prio.name = 'High' then '2) High'
+            when prio.name = 'Medium' then '3) Medium'
+            when prio.name = 'Low' then '4) Low'
+            when prio.name = 'No priority' then '5) No priority'
+            else '5) No priority'
+        end as priority_order,
         sc.name as status_category,
         multi.value as label_tag,
         case
@@ -609,6 +617,7 @@ combine as (
         ilsp.reporter_name,
         ilsp.user_group_dev,
         ilsp.priority,
+        ilsp.priority_order,
         ilsp.status_category,
         ilsp.label_tag,
         ilsp.status_name,
@@ -825,6 +834,7 @@ select
     lead_name,
     user_group_dev,
     priority,
+    priority_order,
     status_category,
     label_tag,
     status_name,
