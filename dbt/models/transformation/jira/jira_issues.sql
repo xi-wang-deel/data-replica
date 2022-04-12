@@ -757,13 +757,14 @@ combine as (
         coalesce(frt.number_of_comments,0) as number_of_comments,
         lc.last_comment_date,
         lfu.last_field_update_date,
-        coalesce(ort.name, ort2.value) as oshd_request_type,
+        ort.name as oshd_request_type,
         ogt.name as oshd_gap_type,
         coalesce(oib.is_bug, false) as oshd_is_bug,
         lsu.last_status_updated_by_user,
         ilsp.is_reporter_employee_experience,
         ec.employment_country,
-        dupi.vitally_id as deel_user_profile_id
+        dupi.vitally_id as deel_user_profile_id,
+        ort2.value as request_type_v2
     from
         issues as ilsp
         left join bug_discovery as bd
@@ -923,7 +924,8 @@ select
     last_status_updated_by_user,
     is_reporter_employee_experience,
     employment_country,
-    deel_user_profile_id
+    deel_user_profile_id,
+    request_type_v2
 
 from combine
 
