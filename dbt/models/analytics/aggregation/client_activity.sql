@@ -190,7 +190,7 @@ select
     -- Contracts effective
     ffo.count_eor_contracts_effective,
     ffo.count_exclusive_eor_contracts_effective,
-    ffo.count_nonexclusive_eor_contracts_effective
+    ffo.count_nonexclusive_eor_contracts_effective,
         -- Invoices
     coalesce(cip.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
     coalesce(cip.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
