@@ -1411,7 +1411,7 @@ view: fact_eor_contracts {
     type: yesno
     group_label: "Payroll report filters"
     sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw}))) <= to_timestamp_ntz(${payrolls.lock_raw})
-    and to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw}))) > to_timestamp_ntz(${payrolls.lock_raw} - interval '1 month');;
+      and to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw}))) > to_timestamp_ntz(${payrolls.lock_raw} - interval '1 month');;
   }
 
   dimension: bimonthly_before_10th {
@@ -1445,6 +1445,26 @@ view: fact_eor_contracts {
       end
       ;;
   }
+
+  # Try to include paid reports from this cycle
+  dimension: hourly_report_status_in_payroll {
+    type: yesno
+    group_label: "Payroll report filters"
+    sql:  ${contract_hourly_report.status} in ('approved', 'pending')
+          or (${contract_hourly_report.status} = 'paid'
+            and convert_timezone(${contract.timezone}, COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
+            and convert_timezone(${contract.timezone}, COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '1 month')) ;;
+  }
+
+  # Deal with recurring reports
+  dimension: recurring_report_in_payroll {
+    type: yesno
+    group_label: "Payroll report filters"
+    sql:  ${contract_hourly_report.recurring_report_id} is null
+          or ${payroll_cycle_type} = 'MONTHLY'
+          or (${payrolls.lock_time} BETWEEN date_trunc('month', current_timestamp())  + INTERVAL '0 day' and date_trunc('month', current_timestamp()) + INTERVAL '3 day') ;;
+  }
+
 
 # Measures
 
