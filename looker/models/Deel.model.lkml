@@ -372,6 +372,20 @@ explore: fact_invoice_real {
     relationship: many_to_one
     sql_on: ${fact_invoice_real.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
   }
+
+  join: invoice_payments_transactions {
+    from: fact_invoice_payments_transactions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_invoice_real.invoice_id} = ${invoice_payments_transactions.invoice_id} ;;
+  }
+
+  join: payment_transactions {
+    from: fact_payment_transactions
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
+  }
 }
 
  explore: fact_transactions {

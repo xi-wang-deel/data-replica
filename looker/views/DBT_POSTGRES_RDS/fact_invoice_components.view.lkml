@@ -274,11 +274,6 @@ view: fact_invoice_components {
     sql: ${TABLE}."PAYMENT_METHOD_ID" ;;
   }
 
-  dimension: payments_transaction_id {
-    type: number
-    sql: ${TABLE}."PAYMENTS_TRANSACTION_ID" ;;
-  }
-
   dimension_group: period_end {
     type: time
     timeframes: [
