@@ -1626,6 +1626,20 @@ view: fact_eor_contracts {
   }
 
 # EOR EX DASHBOARD: TIME FROM QUOTE RESPONDED TO MSA SIGNED BY CLIENT [HOURS]
+  measure: time_to_onboard_employee_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "Time to onboard employee [hours]"
+    sql: datediff(hours, ${client_signed_at_time},${employee_contract.contractor_signed_time});;
+  }
+
+  measure: time_to_onboard_employee_average {
+    type: average
+    label: "AVG"
+    group_label: "Time to onboard employee [hours]"
+    sql: datediff(hours, ${client_signed_at_time},${employee_contract.contractor_signed_time});;
+  }
+
   measure: time_quote_responded_to_client_signs_msa_median {
     type: median
     label: "p50 (median)"
