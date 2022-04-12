@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "transform"]
+    tags = ["postgres_rds_dimensions", "hourly", "transform"]
 ) }}
 
 with deduping_team_profile as (
@@ -77,7 +77,12 @@ churn_input as (
 
 select
     ps.profile_id as client_id,
-    coalesce(ps.last_organization_id, lco.last_organization_id) as last_organization_id,
+    case
+        when ps.profile_id = 270222 then 9644 -- ciklum -- TODO to be removed after shield release + comp. strucutre review https://letsdeel.atlassian.net/browse/DR-1864
+        when ps.profile_id = 100996 then 3884 -- bitpanda
+        when ps.profile_id = 146894 then 33070 -- atelusinternational
+        else coalesce(ps.last_organization_id, lco.last_organization_id)
+    end as last_organization_id,
     csci.last_sf_contact_id,
     ps.created_at,
     ps.email,
@@ -117,12 +122,19 @@ select
         is_opportunity_with_that_domain = false and
         is_first_profile_with_domain = true, true, false) as is_self_signup,
     ps.name,
+    split_part(ps.name, ' ', 1) as first_name,
+    split_part(ps.name, ' ', -1) as last_name,
     ps.country as country_code,
     coalesce(ps.company_data['province'], ps.company_data['state'], ps.company_data['entityType']['province'], ps.company_data['entityType']['state'], ps.company_data['registration']['province'], ps.company_data['invoice']['province'], 'Unknown') as province,
     coalesce(ps.company_data['city'], ps.company_data['city'], ps.company_data['entityType']['city'], ps.company_data['registration']['city'], ps.company_data['invoice']['city'], 'Unknown') as city,
     ps.kyc,
     ci.last_paid_invoice,
-    iff(date_trunc('month', ci.last_paid_invoice) < date_trunc('month', current_timestamp() - interval '2 months'), true, false) as is_churn
+    iff(date_trunc('month', ci.last_paid_invoice) < date_trunc('month', current_timestamp() - interval '2 months'), true, false) as is_churn,
+    ps.job_title,
+    case
+        when ps.company_data['phone']::string ilike '%code%' then ps.company_data['phone']['code']::string || ps.company_data['phone']['number']::string
+        else ps.company_data['phone']::string
+    end as phone_number
 from
     {{ active_snapshot('profile_snapshot') }} ps
     left join deduping_team_profile dtp

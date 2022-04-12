@@ -80,6 +80,11 @@ view: fact_jira_sprints_history {
     description: "Is true if issue was closed in sprint"
   }
 
+  dimension: sprint_goal {
+    type: string
+    sql: ${TABLE}."SPRINT_GOAL"   ;;
+  }
+
 
 
 

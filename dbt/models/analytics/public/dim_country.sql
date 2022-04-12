@@ -1,8 +1,8 @@
-{{config(
-    materialized = "table",
+{{ config(
+    materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags=["seed"]
-)}}
+) }}
 
 select 
     alpha_2, 

@@ -34,7 +34,7 @@ view: dim_card_addresses {
   }
 
   dimension: zip_code {
-    type: zipcode
+    type: string
     sql: ${TABLE}."ZIP_CODE" ;;
   }
 

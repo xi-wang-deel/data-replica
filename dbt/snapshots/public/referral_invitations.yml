@@ -1,0 +1,11 @@
+version: 2
+
+snapshots:
+  - name: referral_invitations_snapshot
+
+    columns:
+      - name: referrals_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

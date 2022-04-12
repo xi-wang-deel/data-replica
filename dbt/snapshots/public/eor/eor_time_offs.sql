@@ -1,7 +1,7 @@
 {% snapshot eor_time_offs_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'eor_time_off_id',
     strategy = 'check',

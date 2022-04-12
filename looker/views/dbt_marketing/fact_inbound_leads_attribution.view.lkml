@@ -8,6 +8,21 @@ view: inbound_leads {
     sql: ${TABLE}."KEYWORD" ;;
   }
 
+  dimension: company_name {
+    type: string
+    sql: ${TABLE}."COMPANY_NAME" ;;
+  }
+
+  dimension: company_website {
+    type: string
+    sql: ${TABLE}."COMPANY_WEBSITE" ;;
+  }
+
+  dimension: phone_number {
+    type: string
+    sql: ${TABLE}."LEAD_PHONE_NUMBER" ;;
+  }
+
   dimension: place {
     type: string
     sql: ${TABLE}."PLACE" ;;
@@ -171,6 +186,16 @@ view: inbound_leads {
   dimension: name {
     type: string
     sql: ${TABLE}."LEAD_NAME" ;;
+  }
+
+  dimension: first_name {
+    type: string
+    sql: ${TABLE}."FIRST_NAME" ;;
+  }
+
+  dimension: last_name {
+    type: string
+    sql: ${TABLE}."LAST_NAME" ;;
   }
 
   dimension: industry {

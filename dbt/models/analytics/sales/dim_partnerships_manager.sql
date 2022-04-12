@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "sales",
     tags = ["salesforce"]
-)}}
+) }}
 
 select distinct
     asa.partner_ref_code,

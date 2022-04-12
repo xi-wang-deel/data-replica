@@ -1,13 +1,8 @@
-{{config(
-    tags = ["attribution_model"]
-)}}
-
 WITH stg_paid_campaign_day_aggr AS (
     SELECT DAY,
            CHANNEL,
            SUM(AMOUNT_USD) as spend
-    --FROM DEV_TRANSFORMATION.DBT_ATTRIBUTION.STG_PAID_CAMPAIGN_DAY_AGGR
-    FROM {{ref('stg_paid_campaign_day_aggr')}}
+    FROM TRANSFORMATION.DBT_ATTRIBUTION.STG_PAID_CAMPAIGN_DAY_AGGR
     WHERE
         DAY > current_date - interval '3 days'
     GROUP BY 1, 2

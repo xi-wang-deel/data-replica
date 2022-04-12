@@ -345,6 +345,26 @@ view: fact_eor_sow {
     sql: ${amended_items}::text ilike '%startdate%' or ${amended_items}::text ilike '%salary%' ;;
   }
 
+  dimension: days_since_last_sow_update {
+    type: number
+    sql: datediff(hour, ${updated_time}, current_timestamp()) / 24 ;;
+    description: "Days since the last SOW update."
+  }
+
+############
+#---SETS---#
+############
+
+  set: detail {
+    fields: [
+      eor_contract_id,
+      status,
+      days_since_last_sow_update,
+      updated_time,
+      fact_contracts.admin_dash_link
+    ]
+  }
+
 ##################
 #    MEASURES    #
 ##################
@@ -766,4 +786,13 @@ view: fact_eor_sow {
                    datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
   }
+
+  measure: avg_days_since_last_sow_update {
+    type: average
+    label: "Avg days since the last SOW update"
+    value_format: "0.00"
+    sql: ${days_since_last_sow_update} ;;
+    drill_fields: [detail*]
+  }
+
 }

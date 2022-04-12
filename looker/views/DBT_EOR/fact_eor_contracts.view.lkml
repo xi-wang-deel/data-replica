@@ -482,7 +482,8 @@ view: fact_eor_contracts {
 
   dimension: health_plan_id {
     type: number
-    sql: coalesce(${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID", ${TABLE}."HEALTH_PLAN_ID") ;;
+    sql: ${TABLE}."HEALTH_PLAN_ID" ;;
+    description: "Client selected health plan, use only this for healthcare enrolments."
   }
 
   dimension: health_insurance_plan_status {
@@ -517,6 +518,7 @@ view: fact_eor_contracts {
   dimension: employee_selected_health_plan_id {
     type: number
     sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID" ;;
+    description: "Populated by healthcare ingest, don't use for healthcare enrolments."
   }
 
   dimension: health_insurance_registration_number {
@@ -1043,6 +1045,25 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."HEALTH_PLAN_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: last_onhold_note_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_ONHOLD_NOTE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: is_ex_onhold {
+    type: yesno
+    sql: ${TABLE}."IS_EX_ONHOLD" ;;
+  }
+
 
 ########################
 # CUSTOM DIMENSIONS
@@ -1075,8 +1096,6 @@ view: fact_eor_contracts {
     type:  yesno
     sql: ${total_active_payslips} > 0;;
   }
-
-
 
   dimension: hours_from_sent_to_sign_by_client {
     type:  string
@@ -1173,6 +1192,7 @@ view: fact_eor_contracts {
           end
         ;;
   }
+
 
 # Fields for insurer values
 
@@ -1312,12 +1332,7 @@ view: fact_eor_contracts {
   dimension: deel_se_configured_health {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: case
-        when ${health_insurance_offer_status} = 'NOT_OFFERED' then null
-        when ${health_plan_id} is not null then 'Yes'
-        when ${health_provider.name} ilike 'Soderberg & Partners' then 'Yes'
-        else null
-        end ;;
+    sql: case when ${health_provider.name} ilike 'Soderberg & Partners' then 'Yes' end ;;
   }
 
   dimension: insurer_contract_status {
@@ -1343,7 +1358,6 @@ view: fact_eor_contracts {
           and ${employee_contract.contractor_signed_raw} is not null
       ;;
   }
-
 
   # dd-mm-yyyy for MX providers
 
@@ -1397,7 +1411,7 @@ view: fact_eor_contracts {
     type: yesno
     group_label: "Payroll report filters"
     sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw}))) <= to_timestamp_ntz(${payrolls.lock_raw})
-    and to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw}))) > to_timestamp_ntz(${payrolls.lock_raw} - interval '1 month');;
+      and to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw}))) > to_timestamp_ntz(${payrolls.lock_raw} - interval '1 month');;
   }
 
   dimension: bimonthly_before_10th {
@@ -1431,6 +1445,26 @@ view: fact_eor_contracts {
       end
       ;;
   }
+
+  # Try to include paid reports from this cycle
+  dimension: hourly_report_status_in_payroll {
+    type: yesno
+    group_label: "Payroll report filters"
+    sql:  ${contract_hourly_report.status} in ('approved', 'pending')
+          or (${contract_hourly_report.status} = 'paid'
+            and convert_timezone(${contract.timezone}, COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
+            and convert_timezone(${contract.timezone}, COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '1 month')) ;;
+  }
+
+  # Deal with recurring reports
+  dimension: recurring_report_in_payroll {
+    type: yesno
+    group_label: "Payroll report filters"
+    sql:  ${contract_hourly_report.recurring_report_id} is null
+          or ${payroll_cycle_type} = 'MONTHLY'
+          or (${payrolls.lock_time} BETWEEN date_trunc('month', current_timestamp())  + INTERVAL '0 day' and date_trunc('month', current_timestamp()) + INTERVAL '3 day') ;;
+  }
+
 
 # Measures
 

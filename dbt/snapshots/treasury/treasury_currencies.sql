@@ -1,7 +1,7 @@
 {% snapshot treasury_currencies_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_treasury',
     unique_key = 'currency_id',
     strategy = 'check',

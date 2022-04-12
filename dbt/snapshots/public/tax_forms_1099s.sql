@@ -1,7 +1,7 @@
 {% snapshot tax_form_1099s_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'tax_form_1099s_id',
     strategy = 'check',

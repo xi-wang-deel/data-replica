@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "transform"]
-)}}
+    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+) }}
 
 select
     legal_entity_id,
@@ -17,4 +17,4 @@ select
     province,
     city
 from
-    {{ active_snapshot('legal_entities_snapshot')}}
+    {{ active_snapshot('legal_entities_snapshot') }}

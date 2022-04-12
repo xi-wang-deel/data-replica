@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     schema = "product",
-    tags = ["product"]
+    tags = ["hourly", "product"]
 ) }}
 
 with hr_int_distinct_id as (

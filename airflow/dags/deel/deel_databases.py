@@ -34,9 +34,7 @@ default_args = {
 }
 
 def build_dbt_models(**context):
-    dbt_models = Variable.get('dbt_hourly_tags').split(',')
-    dbt_models = 'tag:' + ' tag:'.join(dbt_models)
-    command=f'dbt --use-experimental-parser --no-write-json build -s {dbt_models} {DBT_CONFIG}'
+    command=f'dbt --use-experimental-parser --no-write-json build -s tag:hourly {DBT_CONFIG}'
 
     returncode, output = exe_cmd(command)
     if returncode == 0:

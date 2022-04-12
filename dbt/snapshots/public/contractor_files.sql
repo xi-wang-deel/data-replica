@@ -1,7 +1,7 @@
 {% snapshot contractor_files_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = "profile_id || ' - ' || requirement_id",
     strategy = 'check',

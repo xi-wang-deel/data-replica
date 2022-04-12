@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     schema = "product",
-    tags = ["product"]
+    tags = ["hourly", "product"]
 ) }}
 
 
@@ -12,7 +12,7 @@ select
     c.team_id
 from
     {{ ref('dim_date') }} as a
-    left join {{ active_snapshot('contract_snapshot')}} c
+    left join {{ active_snapshot('contract_snapshot') }} c
         on {{ dbt_greatest(['c.client_signed_at', 'c.contractor_signed_at']) }} <= a.date  -- 'in_progress' from here onwards
         and (c.completed_at >= a.date or c.completed_at is null)  -- finished or still 'in_progress'
         and c.contract_id > 0

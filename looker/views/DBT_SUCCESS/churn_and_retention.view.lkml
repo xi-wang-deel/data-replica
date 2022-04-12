@@ -52,6 +52,20 @@ view: churn_and_retention {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: count_orgs_start {
+    type: number
+    group_label: "Cohort Analysis"
+
+    sql: ${TABLE}."SUB_ORGS_START" ;;
+  }
+
+  dimension: sum_rev_start {
+    type: number
+    group_label: "Cohort Analysis"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."SUB_MRR_START" ;;
+  }
+
   measure: orgs_at_the_beginning {
     type: sum
     group_label: "1 month stats"
@@ -257,14 +271,14 @@ view: churn_and_retention {
   measure: rev_retention_ch {
     type:  number
     group_label: "Cohort Analysis"
-    value_format_name: percent_2
+    value_format: "0%"
     sql: nullif(${current_revenue},0) / nullif((${sub_mrr_start}),0);;
   }
 
   measure: logo_retention_ch {
     type:  number
     group_label: "Cohort Analysis"
-    value_format_name: percent_2
+    value_format: "0%"
     sql: nullif(${retained_orgs_v2},0) / nullif(${sub_orgs_start},0);;
   }
 

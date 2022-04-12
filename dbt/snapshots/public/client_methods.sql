@@ -1,7 +1,7 @@
 {% snapshot client_methods_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'client_method_id',
     strategy = 'check',

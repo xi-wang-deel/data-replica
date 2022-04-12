@@ -1,7 +1,7 @@
 {% snapshot eor_payroll_hourly_report_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'payroll_id || hourly_report_id',
     strategy = 'check',

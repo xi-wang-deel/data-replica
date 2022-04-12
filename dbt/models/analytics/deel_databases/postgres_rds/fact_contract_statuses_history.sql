@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["transform"]
-)}}
+    tags = ["hourly", "transform"]
+) }}
 
 with deleted_ids as (
     select contract_id

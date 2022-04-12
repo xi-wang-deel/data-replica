@@ -253,6 +253,31 @@ view: dim_contractor {
     sql: right(${phone_number}, 10) ;;
   }
 
+  dimension: age {
+    type: number
+    hidden: yes
+    sql:
+      case
+        when try_to_date(${birth_date}) is not null
+        and date_trunc('year', ${birth_date}::date) >= '1900-01-01'
+        and date_trunc('year', ${birth_date}::date) <= date_trunc('year', current_date::date)
+          then date_part('year',current_date) - date_part('year', ${birth_date}::date)
+      end;;
+  }
+
+  dimension: age_brackets {
+    type: string
+    sql:
+      case
+        when ${age} between 16 and 24 then '16 - 24'
+        when ${age} between 25 and 34 then '25 - 34'
+        when ${age} between 35 and 44 then '35 - 44'
+        when ${age} between 45 and 54 then '45 - 54'
+        when ${age} between 55 and 64 then '55 - 64'
+        when ${age} between 65 and 80 then '65 - 80'
+      end;;
+  }
+
   # dd-mm-yyyy for MX providers
 
   dimension: birth_date_dd_mm_yyyy {

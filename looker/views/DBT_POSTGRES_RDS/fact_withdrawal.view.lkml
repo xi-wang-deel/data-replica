@@ -75,6 +75,16 @@ view: fact_withdrawal {
     sql: ${TABLE}."PAYMENT_METHOD" ;;
   }
 
+  dimension: payment_method_group {
+    type: string
+    sql:
+      case
+        when ${TABLE}."PAYMENT_METHOD" in ('coinbase')
+          then 'crypto'
+        else 'non-crypto'
+      end;;
+  }
+
   dimension: purpose {
     type: string
     sql: ${TABLE}."PURPOSE" ;;

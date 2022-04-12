@@ -209,7 +209,7 @@ view: tickets{
 
   dimension: is_responded_to {
     type: yesno
-    sql: ${minutes_to_first_response} is not null ;;
+    sql: coalesce(${norah_minutes_to_first_response},${minutes_to_first_response}) is not null ;;
   }
 
   dimension_group: last_updated {
@@ -382,6 +382,11 @@ view: tickets{
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+  dimension: first_group_ever {
+    type: string
+    sql: ${TABLE}.first_group_ever ;;
+  }
+
   #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {
@@ -401,46 +406,46 @@ view: tickets{
 
   dimension: days_to_solve {
     type: number
-    sql: 1.00 * DATEDIFF(day, ${created_date}, ${tickets_history_fact.solved_date}) ;;
+    sql: 1.00 * DATEDIFF(day, coalesce(${tickets_norah_history_fact.first_sent_to_norah_date},${created_date}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_date}, ${tickets_history_fact.solved_date})) ;;
   }
 
   dimension: days_to_first_response {
     type: number
-    sql: 1.00 * DATEDIFF(day,${created_date}, ${tickets_history_fact.first_response_date}) ;;
+    sql: 1.00 * DATEDIFF(day,coalesce(${tickets_norah_history_fact.first_sent_to_norah_date},${created_date}), coalesce(${tickets_norah_history_fact.first_response_date}, ${tickets_history_fact.first_response_date})) ;;
   }
 
   dimension: minutes_to_first_response {
     type: number
     #value_format: "0.00"
-    sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.first_response_raw}) ;;
+    sql: 1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) ;;
   }
 
   dimension: minutes_seconds_to_first_response {
     type: number
     value_format: "hh:mm:ss"
-    sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw}, ${tickets_history_fact.first_response_raw})/ 86400.0 ;;
+    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 ;;
   }
 
   dimension: hours_to_first_response {
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw}, ${tickets_history_fact.first_response_raw}) ;;
+    sql: 1.00 * TIMESTAMPDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) ;;
   }
 
   dimension: minutes_to_first_assigment {
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.initially_assigned_raw}) ;;
+    sql: 1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw})) ;;
   }
 
   dimension: minutes_seconds_to_first_assigment {
     type: number
     value_format: "hh:mm:ss"
-    sql: (1.00 * TIMESTAMPDIFF(seconds,${created_time}, ${tickets_history_fact.initially_assigned_time}) )/ 86400.0;;
+    sql: (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_time},${created_time}), coalesce(${tickets_norah_history_fact.initially_assigned_time},${tickets_history_fact.initially_assigned_time})) )/ 86400.0;;
   }
 
   dimension: minutes_between_first_assigment_and_first_response {
     type: number
-    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.first_response_raw}) >= 0)
-          then (1.00 * TIMESTAMPDIFF(minute,${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.first_response_raw}))
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) >= 0)
+          then (1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})))
           else 0
           end;;
   }
@@ -448,18 +453,18 @@ view: tickets{
   dimension: minutes_seconds_between_first_assigment_and_first_response {
     type: number
     value_format: "hh:mm:ss"
-    sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.first_response_raw})/ 86400.0 ;;
+    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 ;;
   }
 
   dimension: hours_minutes_seconds_to_solve {
     type: number
     value_format: "hh:mm:ss"
-    sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw}, ${tickets_history_fact.solved_raw})/ 86400.0 ;;
+    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw}))/ 86400.0 ;;
   }
 
   dimension: hours_to_solve {
     type: number
-    sql: 1.00 * DATEDIFF(hour,${created_raw}, ${tickets_history_fact.solved_raw}) ;;
+    sql: 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) ;;
   }
 
   ### proxy calculation for chats 1st assigment (temporary)
@@ -512,15 +517,28 @@ view: tickets{
   }
 
 
-
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
   ##############################################################
 
+  dimension: is_escalated_by_cx {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED" = 1 then true else false end;;
+    description: "Tickets Escalated by CX to any team."
+  }
+
+  dimension: is_norah_escalated_by_cx {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED" = 1 and ${TABLE}."IS_NORAH" = 1 then true else false end;;
+    description: "Norah Tickets Escalated by CX to any team."
+  }
+
+
   dimension: is_norah {
     group_label: "CX dimensions"
     type: yesno
-    hidden:  yes
     sql: case when ${TABLE}."IS_NORAH" = 1 then true else false end;;
     description: "Tickets Fwd to Norah Help Desk in ZD."
   }
@@ -528,7 +546,6 @@ view: tickets{
   dimension: is_csm_email {
     group_label: "CX dimensions"
     type: yesno
-    hidden:  yes
     sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 then true else false end;;
     description: "Tickets Fwd to Norah Help Desk in ZD."
   }
@@ -536,7 +553,6 @@ view: tickets{
   dimension: is_csm_email_to_norah {
     group_label: "CX dimensions"
     type: yesno
-    hidden:  yes
     sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Norah', 'Employee Experience L1', 'Support L1') then true else false end;;
     description: "Tickets Fwd to Norah Help Desk in ZD."
   }
@@ -545,15 +561,14 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Employee Experience L1') then true else false end;;
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} = 'Employee Experience L1' then true else false end;;
     description: "Tickets Fwd to Norah EX Help Desk in ZD."
   }
 
   dimension: is_slack_norah {
     group_label: "CX dimensions"
     type: yesno
-    hidden:  yes
-    sql: case when ${TABLE}."IS_SLACK_NORAH" = 1 then true else false end;;
+    sql: case when ${TABLE}."IS_SLACK_NORAH" = 1  then true else false end;;
     description: "Tickets Fwd to Norah from Slak into ZD."
   }
 
@@ -594,26 +609,132 @@ view: tickets{
     description: "Ticket is solved after only one response from EX specialist."
   }
 
-  measure: count_distinct_norah_one_touch_solved {
+
+  ####### NORAH TIME Calculations #######
+
+  dimension: norah_days_to_solve {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * DATEDIFF(day, ${tickets_norah_history_fact.first_sent_to_norah_date}, ${tickets_norah_history_fact.last_solved_date}) ;;
+  }
+
+  dimension: norah_days_to_first_response {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * DATEDIFF(day,${tickets_norah_history_fact.first_sent_to_norah_date}, ${tickets_norah_history_fact.first_response_date}) ;;
+  }
+
+  dimension: norah_minutes_to_first_response {
+    group_label: "CX dimensions"
+    type: number
+    #value_format: "0.00"
+    sql: 1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.first_response_raw}) ;;
+  }
+
+  dimension: norah_minutes_seconds_to_first_response {
+    group_label: "CX dimensions"
+    type: number
+    value_format: "hh:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.first_response_raw})/ 86400.0 ;;
+  }
+
+  dimension: norah_hours_to_first_response {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(hour,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.first_response_raw}) ;;
+  }
+
+  dimension: norah_minutes_to_first_assigment {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.initially_assigned_raw}) ;;
+  }
+
+  dimension: norah_minutes_seconds_to_first_assigment {
+    group_label: "CX dimensions"
+    type: number
+    value_format: "hh:mm:ss"
+    sql: (1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_time}, ${tickets_norah_history_fact.initially_assigned_time}) )/ 86400.0;;
+  }
+
+  dimension: norah_minutes_between_first_assigment_and_first_response {
+    group_label: "CX dimensions"
+    type: number
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_response_raw}) >= 0)
+          then (1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_response_raw}))
+          else 0
+          end;;
+  }
+
+  dimension: norah_minutes_seconds_between_first_assigment_and_first_response {
+    group_label: "CX dimensions"
+    type: number
+    value_format: "hh:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_response_raw})/ 86400.0 ;;
+  }
+
+  dimension: norah_minutes_between_first_assigment_and_first_solve {
+    group_label: "CX dimensions"
+    type: number
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_solved_by_cx_raw}) >= 0)
+          then (1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_solved_by_cx_raw}))
+          else 0
+          end;;
+  }
+
+  dimension: norah_minutes_to_solve {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * DATEDIFF(minutes,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw}) ;;
+  }
+
+  dimension: norah_hours_minutes_seconds_to_solve {
+    group_label: "CX dimensions"
+    type: number
+    value_format: "hh:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw})/ 86400.0 ;;
+  }
+
+####### NORAH MEASURES ##########
+
+  measure: norah_avg_minutes_to_first_response {
     group_label: "CX measures"
-    label: "Count Distinct  Norah one touch solved"
+    type: average
+    sql: ${norah_minutes_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [norah_response_detail*]
+    description: "AVG Time in minutes from ticket sent to Norah until Agent 1st Response."
+  }
+
+  measure: norah_avg_minutes_handling_time {
+    group_label: "CX measures"
+    type: average
+    sql: ${norah_minutes_between_first_assigment_and_first_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [norah_response_detail*]
+    description: "AVG Time in minutes from Norah ticket assigned to agent until was solved or escalated."
+  }
+
+  measure: norah_avg_minutes_resolution_time {
+    group_label: "CX measures"
+    type: average
+    sql: ${norah_minutes_to_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [norah_response_detail*]
+    description: "AVG Time in minutes from Norah ticket assigned to agent until was last solved."
+  }
+
+  measure: count_cx_escalated_tickets {
+    group_label: "CX measures"
+    label: "Count Norah tickets"
     type: count_distinct
     filters: {
-      field: is_norah_first_touch_solved
+      field: is_escalated_by_cx
       value: "Yes"
-      }
+    }
     sql: ${id};;
     drill_fields: [ticket_detail*]
     description: "Count  tickets with Norah tag in ZD"
-  }
-
-  measure: norah_one_touch_solved {
-      group_label: "CX measures"
-      label: "% Norah one touch solved"
-      type: number
-      sql: 1.00 * ${count_distinct_norah_one_touch_solved}/nullif(${count_norah_tickets},0) ;;
-      drill_fields: [ticket_detail*]
-      description: "Percentage of Norah tickets solved after only one touch."
   }
 
   measure: count_norah_tickets {
@@ -628,6 +749,20 @@ view: tickets{
     drill_fields: [ticket_detail*]
     description: "Count  tickets with Norah tag in ZD"
   }
+
+  measure: count_norah_escalated_tickets {
+    group_label: "CX measures"
+    label: "Count Norah tickets"
+    type: count_distinct
+    filters: {
+      field: is_norah_escalated_by_cx
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag Escalated by CX"
+  }
+
 
   measure: count_csm_emails {
     group_label: "CX measures"
@@ -712,6 +847,16 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+  measure: cx_norah_first_resolution_rate {
+    group_label: "CX measures"
+    label: "% Norah First Resolution Rate (not Escalated)"
+    type: number
+    value_format: "0.00\%"
+    sql: 100 - (1.00 * ${count_norah_escalated_tickets} /nullif(${count_norah_tickets},0) * 100) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+
 
   measure: count_zd_norah_resolved {
     group_label: "CX measures"
@@ -748,6 +893,146 @@ view: tickets{
     sql: 1.00 * ${count_zd_norah_resolved}/nullif(${count_zd_norah_resolved}+ ${count_jira_norah_resolved},0) * 100 ;;
     drill_fields: [ticket_detail*]
   }
+
+############################################################################################
+  #          Fields (both dimensions and measures) FOR CS OPS NORAH      #
+  ############################################################################################
+
+  dimension: bool_csm_owned{
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_CX_ESCALATED" = 0 and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') then true else false end;;
+  }
+
+  dimension: bool_csm_to_norah {
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
+  }
+
+  dimension: bool_csm_to_ex {
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') then true else false end;;
+  }
+
+  dimension: bool_csm_to_other {
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_CX_ESCALATED" = 1 and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') then true else false end;;
+  }
+
+  dimension: bool_csm_to_norah_no_tag {
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 0 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
+  }
+
+  measure: count_csm_owned {
+    group_label: "CS Ops measures"
+    label: "# CSM owned emails"
+    type: count_distinct
+    filters: {
+      field: bool_csm_owned
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_csm_to_norah {
+    group_label: "CS Ops measures"
+    label: "# CSM to Norah"
+    type: count_distinct
+    filters: {
+      field: bool_csm_to_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_csm_norah_to_ex {
+    group_label: "CS Ops measures"
+    label: "# CSM to EX"
+    type: count_distinct
+    filters: {
+      field: bool_csm_to_ex
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_csm_to_other {
+    group_label: "CS Ops measures"
+    label: "# CSM to Other"
+    type: count_distinct
+    filters: {
+      field: bool_csm_to_other
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_csm_to_norah_no_tag {
+    group_label: "CS Ops measures"
+    label: "# CSM to Norah no tag"
+    type: count_distinct
+    filters: {
+      field: bool_csm_to_norah_no_tag
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: rate_csm_to_norah_no_tag {
+    group_label: "CS Ops measures"
+    label: "% CSM to Norah no tag"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+  measure: rate_csm_to_other {
+    group_label: "CS Ops measures"
+    label: "% CSM to Other"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+  measure: rate_csm_norah_to_ex {
+    group_label: "CS Ops measures"
+    label: "% CSM to EX"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+  measure: rate_csm_to_norah {
+    group_label: "CS Ops measures"
+    label: "% CSM to Norah"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+  measure: rate_csm_owned {
+    group_label: "CS Ops measures"
+    label: "% CSM owned"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_owned} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
 
   ##############################################################
   #          DIMENSIONS FOR CX      #
@@ -891,6 +1176,7 @@ view: tickets{
     value_format_name: decimal_2
     drill_fields: [response_detail*]
   }
+
 
 
 ##############################################################
@@ -1769,6 +2055,12 @@ view: tickets{
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
   }
 
+  set: ticket_escalated_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, is_norah_escalated_by_cx  ]
+  }
+
+
+
   set: score_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, agent_csat_score, deel_cs_csat_score ]
   }
@@ -1787,6 +2079,24 @@ view: tickets{
       minutes_seconds_between_first_assigment_and_first_response,
       minutes_seconds_to_first_response,
       hours_minutes_seconds_to_solve
+    ]
+  }
+
+
+  set: norah_response_detail {
+    fields: [
+      ticket_link,
+      created_date,
+      status,
+      via_channel,
+      requester.name,
+      subject,
+      assignee.name,
+      groups.name,
+      norah_minutes_seconds_to_first_assigment,
+      norah_minutes_seconds_between_first_assigment_and_first_response,
+      norah_minutes_seconds_to_first_response,
+      norah_hours_minutes_seconds_to_solve
     ]
   }
 

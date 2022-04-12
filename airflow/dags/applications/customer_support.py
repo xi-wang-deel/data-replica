@@ -2,14 +2,15 @@ from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
+from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
-from slack_utils import slack_alert
 from zendesk_utils import ZendeskApiOperator
-from dbt_utils import DbtTaskGenerator
 from playvox import PlayvoxOperator
+from slack_utils import slack_alert
+from dbt_utils import DBT_CONFIG
 
 """
 To rerun a given ticket set var zendesk_api_rerun_ticket_id.
@@ -26,7 +27,7 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='customer_service',
+    dag_id='customer_support',
     schedule_interval='*/10 * * * *',
     tags=['zendesk', 'playvox', 'fivetran', 'api', 'dbt'],
     default_args=default_args,
@@ -100,20 +101,20 @@ stage_playvox= SnowflakeOperator(
     dag=dag
 )
 
-upstream = {
-    'zendesk_support': zendesk_sensor, 
-    'zendesk_api_audits': stage_audits,
-    'zendesk_api_links': stage_links,
-    'playvox': stage_playvox,
-}
+tags = ' tag:'.join([
+    'zendesk_support', 
+    'zendesk_api_audits',
+    'zendesk_api_links',
+    'playvox'
+])
 
-dbt_tasks = DbtTaskGenerator(
+dbt_build = BashOperator(
     dag=dag,
-    tag=upstream.keys()
+    task_id='dbt_build',
+    bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:{tags} {DBT_CONFIG}'
 )
 
-stage_zendesk >> zendesk_sensor
-zd_audits >> stage_audits
-zd_jira_links >> stage_links
-call_playvox >> stage_playvox
-dbt_tasks.map_tasks(upstream=upstream)
+stage_zendesk >> zendesk_sensor >> dbt_build
+zd_audits >> stage_audits >> dbt_build
+zd_jira_links >> stage_links >> dbt_build
+call_playvox >> stage_playvox >> dbt_build

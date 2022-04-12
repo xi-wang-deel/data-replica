@@ -6,7 +6,23 @@
 ) }}
 
 
-select distinct
+with base as (
+    select
+        u.id,
+        listagg(distinct p.profile_type, ', ') within group (order by p.profile_type) as profile_type,
+        max(org.organization_id) as profile_organization_id,
+        listagg(distinct org.name, ', ') within group (order by org.name) as organization_name
+    from
+        {{ source('zendesk_support', 'user') }} as u
+    left join {{ active_snapshot('profile_snapshot') }} as p
+        on u.email = p.email
+    left join {{ active_snapshot('organizations_snapshot') }} as org
+        on org.organization_id = p.last_organization_id
+    where p.profile_type not in ('icp')
+    group by 1
+)
+
+select
     u.name,
     u.id,
     u.active,
@@ -40,29 +56,13 @@ select distinct
     u.url,
     u.verified,
     concat(initcap(concat(split_part(u.custom_agent_support_team, '_', 1), ' Support Team'))) as support_team_lead,
-    case
-        when u.role = 'agent' then null
-        when p.is_employee in ('true') then 'employee'
-        else p.profile_type
-    end as profile_type,
-    case
-        when u.role = 'agent' then null
-        else org.organization_id
-    end as profile_organization_id,
-    case
-        when u.role = 'agent' then null
-        else org.name
-    end as organization_name
+    b.profile_type,
+    b.profile_organization_id,
+    b.organization_name
 from
-     {{ source('zendesk_support', 'user') }} as u
-left join {{ active_snapshot('profile_snapshot') }} as p
-        on u.email = p.email
-left join {{ active_snapshot('teams_snapshot') }} as te
-        on te.team_id = p.last_team_id
-left join {{ active_snapshot('organizations_snapshot') }} as org
-        on org.organization_id = te.organization_id
-where p.profile_type not in ('icp')
-
+    {{ source('zendesk_support', 'user') }} as u
+left join base as b
+    on u.id = b.id
 
 
 

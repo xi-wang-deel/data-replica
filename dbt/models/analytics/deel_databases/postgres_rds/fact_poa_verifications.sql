@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["transform"]
-)}}
+    tags = ["hourly", "transform"]
+) }}
 
 select
     poa_verification_id,

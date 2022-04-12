@@ -5,6 +5,7 @@ from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 from airflow.operators.dummy import DummyOperator
 
+from sql_test import SQLTestOperator
 from dbt_utils import DbtTaskGenerator
 from slack_utils import(
     slack_alert,
@@ -70,4 +71,13 @@ for source, conn_id in fivetran_ids.items():
     opt >> snr
     upstream.setdefault(source, []).append(snr)
 
-sales_transformations.map_tasks(upstream=upstream)
+attribution_tests = SQLTestOperator(
+    dag=dag, 
+    task_id='attribution_tests',
+    test_folders='attribution'
+)
+
+sales_transformations.map_tasks(
+    upstream=upstream,
+    downstream=attribution_tests
+)

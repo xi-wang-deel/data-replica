@@ -1,7 +1,7 @@
 {% snapshot card_transactions_snapshot %}
 
 {{ config(
-    tags = ['card_snapshot', 'snapshot'],
+    tags = ['hourly', 'card_snapshot', 'snapshot'],
     target_schema = 'deel_card',
     unique_key = 'card_transaction_id',
     strategy = 'check',

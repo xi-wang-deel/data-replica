@@ -1,7 +1,7 @@
 {% snapshot withdrawal_notification_snapshot %}
 
 {{ config(
-    tags = ['payment_snapshot', 'snapshot'],
+    tags = ['hourly', 'payment_snapshot', 'snapshot'],
     target_schema = 'deel_payment',
     unique_key = ' withdrawal_notification_id',
     strategy = 'check',

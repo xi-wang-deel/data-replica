@@ -1,7 +1,7 @@
 {% snapshot draft_contracts_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'draft_contract_id',
     strategy = 'check',

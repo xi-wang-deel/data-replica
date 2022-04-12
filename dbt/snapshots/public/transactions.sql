@@ -1,7 +1,7 @@
 {% snapshot transactions_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'transaction_id',
     strategy = 'check',

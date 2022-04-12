@@ -113,6 +113,17 @@ view: fact_contracts {
     sql: ${TABLE}."CONTRACT_TYPE_GROUP" ;;
   }
 
+  dimension: contract_label {
+    type: string
+    sql:
+      case
+        when ${TABLE}."CONTRACT_TYPE" in ('eor')
+          then 'eor'
+        when ${TABLE}."CONTRACT_TYPE" in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
+          then 'contractor'
+        else 'other' end;;
+  }
+
   dimension_group: completed_at {
     type: time
     sql: ${TABLE}."COMPLETED_AT" ;;
@@ -412,6 +423,29 @@ view: fact_contracts {
     description: "Date of the first contract update related to the fact that contract was signed by contractor."
   }
 
+  dimension_group: last_status_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_STATUS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Date of the last status update."
+  }
+
+  dimension_group: time_since_last_status_updated {
+    type: duration
+    sql_start: ${last_status_updated_time} ;;
+    sql_end: current_timestamp() ;;
+    intervals: [minute, hour, day]
+    description: "Time since the last contract status update."
+  }
+
 
   ################
   # SETS
@@ -589,6 +623,14 @@ view: fact_contracts {
     label: "Avg days since last contract update"
     value_format: "0.00"
     sql: ${days_since_last_update} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_since_last_status_updated {
+    type: average
+    label: "Avg days since last status updated"
+    value_format: "0.00"
+    sql: ${hours_time_since_last_status_updated} / 24 ;;
     drill_fields: [detail*]
   }
 

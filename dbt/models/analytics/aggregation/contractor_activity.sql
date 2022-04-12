@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "aggregation",
-    tags = ["aggregation", "transform"]
-)}}
+    tags = ["aggregation", "hourly", "transform"]
+) }}
 
 with active_contractor_contracts as (
     select 

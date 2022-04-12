@@ -138,8 +138,14 @@ dimension_group: sla_start_timer{
   dimension: priority {
       type: string
       sql: ${TABLE}."PRIORITY" ;;
-      description: "Low, Medium or High"
-    }
+      description: "Urgent, high, medium, low or no priority"
+  }
+
+  dimension: priority_order {
+      type: string
+      sql: ${TABLE}."PRIORITY_ORDER" ;;
+      description: "1) Urgent, 2) High, 3) Medium, 4) Low, 5) No priority"
+  }
 
   dimension: project_category {
     type: string
@@ -462,6 +468,16 @@ dimension_group: sla_start_timer{
   dimension: decline_reason {
     type: string
     sql: ${TABLE}."DECLINE_REASON" ;;
+  }
+
+  dimension: high_value {
+    type: string
+    sql: ${TABLE}."HIGH_VALUE" ;;
+  }
+
+  dimension: assignees {
+    type: string
+    sql: ${TABLE}."ASSIGNEES" ;;
   }
 
   dimension: last_status_updated_by_user {
@@ -1070,12 +1086,32 @@ dimension_group: sla_start_timer{
 
   ### TIME FROM LAST UPDATE TO NOW OR RESOLVED ###
 
+  dimension: hours_since_last_update {
+    type: number
+    label: "Hours since last update"
+    group_label: "Time since last update"
+    value_format: "0.0"
+    sql: datediff('minute', greatest(${last_field_update_date_raw},${last_comment_date_raw}), coalesce(${resolution_day_raw},CURRENT_TIMESTAMP::TIMESTAMP))/60 ;;
+    drill_fields: [issue_detail*]
+    description: "Hours since last issue update - last field update or comment."
+  }
+
+  dimension: days_since_last_update {
+    type: number
+    label: "Days since last update"
+    group_label: "Time since last update"
+    value_format: "0.0"
+    sql: datediff('hour', greatest(${last_field_update_date_raw},${last_comment_date_raw}), coalesce(${resolution_day_raw},CURRENT_TIMESTAMP::TIMESTAMP))/24 ;;
+    drill_fields: [issue_detail*]
+    description: "Days since last issue update - last field update or comment."
+  }
+
   measure: avg_hours_since_last_update {
     type: average
     label: "Avg hours since last update"
     group_label: "Time since last update"
     value_format: "0.0"
-    sql: datediff('minute', greatest(${last_field_update_date_raw},${last_comment_date_raw}), coalesce(${resolution_day_raw},CURRENT_TIMESTAMP::TIMESTAMP))/60 ;;
+    sql: ${hours_since_last_update} ;;
     drill_fields: [issue_detail*]
   }
 
@@ -1084,7 +1120,25 @@ dimension_group: sla_start_timer{
     label: "Median hours since last update"
     group_label: "Time since last update"
     value_format: "0.0"
-    sql: median(datediff('minute', greatest(${last_field_update_date_raw},${last_comment_date_raw}), coalesce(${resolution_day_raw},CURRENT_TIMESTAMP::TIMESTAMP))/60) ;;
+    sql: median(${hours_since_last_update}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: avg_days_since_last_update {
+    type: average
+    label: "Avg days since last update"
+    group_label: "Time since last update"
+    value_format: "0.0"
+    sql: ${days_since_last_update} ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_days_since_last_update {
+    type: number
+    label: "Median days since last update"
+    group_label: "Time since last update"
+    value_format: "0.0"
+    sql: median(${days_since_last_update}) ;;
     drill_fields: [issue_detail*]
   }
 

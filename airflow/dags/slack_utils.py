@@ -21,15 +21,18 @@ def send_slack(
     message: str,
     context: Dict[str, Any],
     connection: str=DEFAULT_CONN,
+    kwargs: dict=None
     ):
 
+    kwargs = {} if kwargs is None else kwargs
     slack_alert = SlackWebhookOperator(
         task_id='slack_message_{}'.format(uuid.uuid4()),
         dag=context.get('dag'),
         http_conn_id=connection,
         webhook_token=BaseHook.get_connection(connection).password,
         message=message,
-        username='airflow'
+        username='airflow',
+        **kwargs
     )
     slack_alert.execute(context=context)
 

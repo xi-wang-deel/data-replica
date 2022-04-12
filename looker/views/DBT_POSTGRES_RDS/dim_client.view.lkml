@@ -34,6 +34,16 @@ view: dim_client {
     sql: ${TABLE}."NAME" ;;
   }
 
+  dimension: first_name {
+    type: string
+    sql: ${TABLE}."FIRST_NAME" ;;
+  }
+
+  dimension: last_name {
+    type: string
+    sql: ${TABLE}."LAST_NAME" ;;
+  }
+
   dimension: country_code {
     type: string
     map_layer_name: countries
@@ -69,6 +79,30 @@ view: dim_client {
   dimension: kyc {
     type: string
     sql: ${TABLE}."KYC" ;;
+  }
+
+  dimension_group: last_paid_invoice {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_PAID_INVOICE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: job_title {
+    type: string
+    sql: ${TABLE}."JOB_TITLE" ;;
+  }
+
+  dimension: phone_number {
+    type: string
+    sql: ${TABLE}."PHONE_NUMBER" ;;
   }
 
   measure: count {

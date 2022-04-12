@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "eor",
-    tags = ["eor"]
+    tags = ["hourly", "eor"]
 ) }}
 
 with deel_eor_countries as (
@@ -14,8 +14,11 @@ with deel_eor_countries as (
 eor_contract_accruing_deposits as (
     select
         ec.eor_contract_id,
-        i.currency,  -- same as ec.currency below
-        i.payment_currency,
+        --i.currency,  -- same as ec.currency below
+        --i.payment_currency,
+        min(i.created_at) as first_acrrual_deposit_created_at,
+        min(i.paid_at) as first_acrrual_deposit_paid_at,
+        count(*) as count_accrual_deposits,
         sum(hr.total) as total_acrrual_deposit_paid,
         sum(hr.total / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)) as total_acrrual_deposit_paid_usd
     from 
@@ -23,10 +26,10 @@ eor_contract_accruing_deposits as (
         join {{ active_snapshot('hourly_report_snapshot') }} hr
             on hr.contract_id = ec.contract_id
             and hr.status = 'paid'
-            and hr.type = 'deposit'
+            and (hr.type = 'deposit' or hr.description ilike '%Accrued Severance Deposit%')
         join {{ active_snapshot('invoices_snapshot') }} i
             on i.invoice_id = hr.invoice_id
-    group by 1, 2, 3
+    group by 1
 ),
 
 active_payroll as (
@@ -69,13 +72,22 @@ invoices_updated as (
             on ec.contract_id = i.contract_id
     where date_trunc('month', i.updated_at) = date_trunc('month', current_date())
     group by 1
+),
+
+onhold_profile_notes as (
+    select
+        pn.profile_id,
+        max(coalesce(pn.modified_at, pn.created_at)) as last_onhold_note_created_at
+    from {{ ref('fact_profile_notes') }} pn
+    where pn.ex_tag = 'ex_onhold'
+    group by 1
 )
 
 select
-    ec.eor_contract_id, 
-    ec.contract_id, 
-    ec.employee_contract_id, 
-    ec.employee_profile_id, 
+    ec.eor_contract_id,
+    ec.contract_id,
+    ec.employee_contract_id,
+    ec.employee_profile_id,
     ec.health_plan_id,
     ec.eor_id,
     ec.eor_profile_id,
@@ -85,19 +97,19 @@ select
     -- ec.refund_hourly_report_id,
     ec.updated_at,
     ec.start_end_date_updated_at,
-    ec.created_at, 
+    ec.created_at,
     ec.quote_requested_at,
     ec.quote_responded_at,
     ec.sow_created_at,
     ec.sent_to_client_at,
     ec.sent_to_employee_at,
-    ec.start_date, 
+    ec.start_date,
     ec.effective_date,
     ec.late_start_date,
     coalesce(ec.late_start_date,ec.start_date) as actual_start_date,
     ec.end_date,
     ec.exclusivity_end,
-    ec.employment_country, 
+    ec.employment_country,
     ec.employment_state,
     ec.sow_status,
     ec.scope,
@@ -115,12 +127,12 @@ select
     ec.bank_info_updated_at,
     ec.bank_info_payload,
     ec.currency,
-    ec.first_month_employer_cost, 
-    ec.first_month_salary, 
+    ec.first_month_employer_cost,
+    ec.first_month_salary,
     ec.employer_cost,
     ec.salary,
     ec.signing_bonus,
-    ec.deposit_months, 
+    ec.deposit_months,
     ec.health_allowance,
     ec.health_insurance_plan_status,
     ec.health_insurance_amount_paid,
@@ -134,7 +146,7 @@ select
     ec.health_insurance_offer_status,
     ec.health_allowance_realized,
     ec.health_insurance_amount_realized,
-    ec.has_work_visa, 
+    ec.has_work_visa,
     ec.quote,
     ec.management_fee_usd,
     ec.quote_currency,
@@ -172,9 +184,9 @@ select
     ec.total_non_optional_uploaded_files,
     ec.total_missing_files,
     ec.total_non_optional_missing_files,
-    ec.first_deposit_created_at,
+    coalesce(ec.first_deposit_created_at, ecad.first_acrrual_deposit_created_at) as first_deposit_created_at,
     ec.first_deposit_due_at,
-    ec.first_deposit_paid_at,
+    coalesce(ec.first_deposit_paid_at, ecad.first_acrrual_deposit_paid_at) as first_deposit_paid_at,
     ec.count_deposits,
     ec.total_deposit_paid,
     ec.total_deposit_paid_usd,
@@ -211,7 +223,7 @@ select
         when date_part('day', invup.latest_invoice_updated_at) >= 25 then 1
         when date_part('day', invup.latest_invoice_updated_at) < 25 then 0
     end as invoice_updated_after_25th,
-    case 
+    case
         when aproll.eor_contract_id is not null then 1
         else 0
     end as is_active_payroll,
@@ -223,8 +235,10 @@ select
         else to_char(ec.created_at,'yyyy-mm-dd')
     end as created_date_category,
     ec.health_plan_updated_at,
-    ec.health_plan_enrolled_at
-from 
+    ec.health_plan_enrolled_at,
+    opn.last_onhold_note_created_at,
+    iff(opn.last_onhold_note_created_at is null, false, true) as is_ex_onhold
+from
     {{ ref('base_eor_contracts') }} ec
     left join {{ active_snapshot('contract_snapshot') }} c
         on c.contract_id = ec.contract_id
@@ -238,3 +252,6 @@ from
         on apslip.eor_contract_id = ec.eor_contract_id
     left join invoices_updated invup
         on invup.eor_contract_id = ec.eor_contract_id
+    left join onhold_profile_notes opn
+        on opn.profile_id = ec.employee_profile_id
+

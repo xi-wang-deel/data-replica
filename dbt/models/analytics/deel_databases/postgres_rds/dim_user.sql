@@ -1,9 +1,9 @@
-{{config(
+{{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "transform"]
-)}}
+    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+) }}
 
 select
     user_id,
@@ -17,4 +17,4 @@ select
     logged_out_at,
     resetted_at
 
-from {{active_snapshot('user_snapshot')}}
+from {{active_snapshot('user_snapshot') }}

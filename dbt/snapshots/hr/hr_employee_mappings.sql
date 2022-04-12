@@ -1,7 +1,7 @@
 {% snapshot hr_employee_mappings_snapshot %}
 
 {{ config(
-    tags = ['hr_snapshot', 'snapshot'],
+    tags = ['hourly', 'hr_snapshot', 'snapshot'],
     target_schema = 'deel_hr',
     unique_key = 'employee_mapping_id',
     strategy = 'check',

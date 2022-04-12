@@ -1,7 +1,7 @@
 {% snapshot eor_health_providers_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = "eor_id || ' - ' || health_provider_id",
     strategy = 'check',

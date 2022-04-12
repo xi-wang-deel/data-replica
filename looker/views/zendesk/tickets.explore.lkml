@@ -179,6 +179,16 @@ join: tickets_chats {
     view_label: "Escalations to EX team"
     type: left_outer
     sql_on: ${tickets_escalations_to_emp_exp.ticket_id} = ${tickets.id};;
+    sql_where: ${tickets_escalations_to_emp_exp.escalation_type} = 'Escalated to ex';;
+    relationship: one_to_one
+  }
+
+  join: tickets_escalations_by_cx {
+    from: tickets_escalations
+    view_label: "Escalations by CX team"
+    type: left_outer
+    sql_on: ${tickets_escalations_to_emp_exp.ticket_id} = ${tickets.id};;
+    sql_where: ${tickets_escalations_to_emp_exp.escalation_type} = 'Escalated by cx';;
     relationship: one_to_one
   }
 
@@ -254,6 +264,11 @@ join: tickets_chats {
     sql_on: ${feedbacks.evaluation_id} = ${questions.evaluation_id}
       and ${feedbacks.answer_id} = ${questions.answer_id} ;;
     relationship: one_to_many
+  }
+
+  join: tickets_norah_history_fact{
+    relationship: one_to_one
+    sql_on: ${tickets_norah_history_fact.ticket_id} = ${tickets.id} ;;
   }
 
 }

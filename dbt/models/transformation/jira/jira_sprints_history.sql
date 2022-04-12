@@ -1,24 +1,27 @@
-{{config(
+{{ config(
     materialized = "table",
     schema = "jira",
     tags = ["jira"]
-)}}
+) }}
 
 with sprint_field_history as (
     select
-        ji.id as issue_id,
+        jira.id as issue_id,
         spr.id as sprint_id,
         spr.start_date as sprint_start_date,
         spr.end_date as sprint_end_date,
-        try_to_number(split_part(replace(spr.name, 'Sprint '), ' ', 1)) sprint_name,
-        max(case when spr.start_date is not null and spr.start_date < current_date then sprint_name end) over() max_sprint,
-        iff(sprint_name = max_sprint, true, false) is_last_sprint,
+        coalesce(try_to_number(split_part(replace(spr.name, 'Sprint '), ' ', 1)),
+           try_to_number(split_part(replace(spr.name, 'Sprint '), ' ', 2)),
+           try_to_number(split_part(replace(spr.name, 'CON'), ' ', 1)),
+           try_to_number(split_part(replace(spr.name, 'CON '), ' ', 1))) as sprint_name,
+        spr.goal as sprint_goal,
+        max(case when spr.start_date is not null and spr.start_date < current_date then sprint_name end) over() as max_sprint,
+        iff(sprint_name = max_sprint, true, false) as is_last_sprint,
         max_sprint - sprint_name as diff_to_newest_sprint
-    from
-        {{ source('jira','issue') }} ji
-        join {{ source('jira','issue_multiselect_history') }} as imh
-            on imh.issue_id = ji.id
-        join {{ source('jira','sprint') }} as spr
+    from {{ source('jira','issue') }} jira
+        join {{ source('jira','issue_multiselect_history') }} imh
+            on imh.issue_id = jira.id
+        join {{ source('jira','sprint') }} spr
             on spr.id = try_to_number(imh.value)
     where
         lower(imh.field_id) in ('customfield_10020')  -- represents the Sprint field in jira
@@ -33,6 +36,7 @@ issue_last_status_in_sprint as (
         ls.sprint_start_date,
         ls.sprint_end_date,
         ls.sprint_name,
+        ls.sprint_goal,
         ls.max_sprint,
         ls.is_last_sprint,
         ls.diff_to_newest_sprint,

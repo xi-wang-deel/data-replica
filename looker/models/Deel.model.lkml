@@ -111,6 +111,16 @@ explore: fact_invoice_components {
 
 }
 
+explore: clients {
+  from: dim_client
+  join: client_methods {
+    from: dim_client_method
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${clients.id} = ${client_methods.profile_id} ;;
+  }
+}
+
 explore: dim_team {
   join: organization {
     from: dim_organization

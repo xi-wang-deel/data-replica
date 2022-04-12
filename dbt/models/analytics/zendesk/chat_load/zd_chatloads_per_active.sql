@@ -7,12 +7,12 @@
 
 with chat_loads as (
     select
+        tic.id as ticket_id,
         cast(date_trunc('month', tic.last_root_cause_date) as date) as month,
         tic.last_chat_load_root_cause,
         tic.root_cause_team as team_name,
-        count(*) as ticket_counts
+        1 as ticket_counts
     from {{ ref('zd_tickets') }} as tic
-    group by 1,2,3
 ),
 
 active_contracts as (
@@ -46,13 +46,13 @@ active_contractors as (
 
 select
     b.month,
+    b.ticket_id,
     b.team_name,
     b.last_chat_load_root_cause,
     b.ticket_counts,
     a.count_total_contracts_active,
     a.count_eor_contracts_active,
     a.count_total_contracts_active - a.count_eor_contracts_active as count_contractor_contracts_active,
-
     c.total_active_clients,
     d.total_active_contractors
 from

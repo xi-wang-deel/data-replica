@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["transform"]
+    tags = ["hourly", "transform"]
 ) }}
 
 -- noqa: disable=PRS

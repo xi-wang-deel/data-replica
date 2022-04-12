@@ -1,7 +1,7 @@
 {{ config(
     materialized = "view",
     schema = "revenue",
-    tags = ["revenue"]
+    tags = ["hourly", "revenue"]
 ) }}
 
 -- TODO: #653 Do we want to use the forex table?

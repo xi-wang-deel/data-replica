@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "revops",
-    tags = ["revenue"]
+    tags = ["hourly", "revenue"]
 ) }}
 
 /* --------------------------------------------------------------------- */
@@ -19,7 +19,7 @@ with contracts as (
         fc.organization_id,
         fc.contract_oid,
         dor.account_name,
-        dor.name company_name,
+        dor.name as company_name,
         dor.legal_company_name_clean,
         fc.admin_dash_link,
         case
@@ -110,7 +110,7 @@ revenue as (
         fr.contract_id,
         fr.organization_id,
         fr.invoice_id,
-        fi.issued_at invoice_date,
+        fi.issued_at as invoice_date,
         fr.revenue_stream_id,
         rs.revenue_category,
         rs.revenue_stream,
@@ -122,7 +122,7 @@ revenue as (
             when fr.revenue_stream_id = 10 and fr.revenue_in_usd = round(erg.pension_fee_usd, 2) then 'pension_fee'
             else 'na'
         end as grid_breakdown,                                                                                                           --Break out grid revenue as health_fee is only one being credited
-        dense_rank() over (partition by fr.contract_id, rs.revenue_stream_id order by sales_revenue_date, fr.invoice_id) as payment_rank --rank payments to get the first payment for crediting purposes
+        dense_rank() over (partition by fr.contract_id, rs.revenue_stream_id order by fr.sales_revenue_date, fr.invoice_id) as payment_rank --rank payments to get the first payment for crediting purposes
     from
         {{ ref('fact_revenues') }} as fr
             left outer join {{ ref('dim_revenue_stream') }} as rs
@@ -199,7 +199,7 @@ base_table_1 as (
         tc.current_org_owner_id,
         tc.current_org_owner_name,
         tc.contract_owner_id,
-        tq.name contract_owner_name,
+        tq.name as contract_owner_name,
         tq.region,
         tq.sub_region,
         tq.territory,
@@ -218,10 +218,10 @@ base_table_1 as (
         tr.is_new_company,
         tr.is_new_contract,
         tmod.crediting_window_start_dt,
-        iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_At,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) AS crediting_date,
+        iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_at,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) as crediting_date,
         to_date(date_trunc(month, tr.sales_revenue_date)) as credit_report_date,
         cmp.multiplier,
-        iff(revenue_stream_id = 9, 0, iff(payment_rank = 1, coalesce(tr.revenue_in_usd, 0) * coalesce(cmp.multiplier, 0), 0)) as credited_revenue
+        iff(tr.revenue_stream_id = 9, 0, iff(tr.payment_rank = 1, coalesce(tr.revenue_in_usd, 0) * coalesce(cmp.multiplier, 0), 0)) as credited_revenue
     from
         contracts as tc
             left join min_org_dt as tmod
@@ -230,7 +230,7 @@ base_table_1 as (
             on tc.contract_id = tr.contract_id
             left join quota as tq
             on tc.contract_owner_id = tq.user_id
-                and (iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_At,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) >= tq.valid_from and iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_At,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) < tq.valid_to)
+                and (iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_at,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) >= tq.valid_from and iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_at,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) < tq.valid_to)
             left join {{ ref('dim_crediting_multipliers') }} as cmp
             on tq.region = cmp.region
                 and tq.segment = cmp.segment
@@ -287,8 +287,8 @@ base_table_2 as (
         tbt.total_price_per_month as adjusted_rv_for_counts,
         'na' as grid_breakdown,
         '1' as payment_rank,
-        tbt.is_new_company,
-        tbt.is_new_contract,
+        null as is_new_company,
+        null as is_new_contract,
         tbt.crediting_window_start_dt,
         coalesce(tbt.first_deposit_paid_at, tbt.effective_date) as crediting_date,
         to_date(date_trunc(month, coalesce(tbt.first_deposit_paid_at, tbt.effective_date))) as credit_report_date,
@@ -303,7 +303,7 @@ base_table_2 as (
                 and (coalesce(tbt.first_deposit_paid_at,tbt.effective_date) >= cmp.valid_from and coalesce(tbt.first_deposit_paid_at,tbt.effective_date) < cmp.valid_to)
     where
         tbt.contract_category = 'eor'
-        and status not in ('rejected', 'cancelled', 'user_cancelled')
+        and tbt.status not in ('rejected', 'cancelled', 'user_cancelled')
 )
 
 /* --------------------------------------------------------------------- */

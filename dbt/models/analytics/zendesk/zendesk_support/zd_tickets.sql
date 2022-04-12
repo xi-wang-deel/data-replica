@@ -21,10 +21,16 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'norah' then 1 else 0 end) as tag_norah,
         sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
         sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
-        sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp
+        sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp,
+        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'escalate_to_sales', 'escalate_to_csm', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
+        sum(case when tg.tag = 'escalate_to_kyc' then 1 else 0 end) as tag_cx_escalated_to_fincrime,
+        sum(case when tg.tag = 'escalate_to_emp_exp' then 1 else 0 end) as tag_cx_escalated_to_ex,
+        sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
+        sum(case when tg.tag = 'escalate_to_csm' then 1 else 0 end) as tag_cx_escalated_to_csm,
+        sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
-    where tg.tag in ('norahspm', 'csm_email', 'norah', 'halp')
+    where tg.tag in ('norahspm', 'csm_email', 'norah', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalate_to_sales', 'escalate_to_csm', 'jira_escalated')
     group by 1
 ),
 
@@ -49,6 +55,15 @@ root_cause_input as (
         and tfh.value is not null
         and tfh.value != ''
         qualify row_number() over(partition by tfh.ticket_id order by tfh.updated desc) = 1
+),
+
+first_ever_group as (
+     select
+        t.ticket_id,
+        t.value as first_group_id
+    from {{ source('zendesk_support', 'ticket_field_history') }} as t
+    where t.field_name = 'group_id'
+    qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1
 )
 
 select
@@ -124,6 +139,14 @@ select
     tg.tag_norah_spam as is_norah_spam,
     tg.tag_csm_email as is_csm_email,
     tg.tag_halp as is_slack_norah,
+    tg.tag_cx_escalated as is_cx_escalated,
+    tg.tag_cx_escalated_to_fincrime as is_cx_escalated_to_fincrime,
+    tg.tag_cx_escalated_to_ex as is_cx_escalated_to_ex,
+    tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
+    tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
+    tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
+
+    g.name as first_group_ever,
 
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
@@ -142,5 +165,9 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on dar.ticket_id = tic.id
     left join norah_spam_tagged_or_csm as tg
         on tic.id = tg.ticket_id
-    left join root_cause_input rci
+    left join root_cause_input as rci
         on rci.ticket_id = tic.id
+    left join first_ever_group as feg
+        on feg.ticket_id = tic.id
+    left join raw.zendesk_support."GROUP" as g
+        on feg.first_group_id = g.id
