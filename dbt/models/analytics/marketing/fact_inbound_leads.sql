@@ -48,6 +48,8 @@ select
     sf.lead_id,
     sf.lead_email,
     sf.lead_name,
+    split_part(sf.lead_name, ' ', 1) as first_name,
+    split_part(sf.lead_name, ' ', -1) as last_name,
     sf.industry,
     sf.job_title,
     sf.lead_country_code,
