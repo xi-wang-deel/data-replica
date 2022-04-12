@@ -477,7 +477,7 @@ oshd_request_type as (
         left join {{ source('jira','field_option') }} as fo
         on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
+        lower(ifh.field_id) in ( 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443',
                                 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441',
                                 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442',
@@ -595,6 +595,30 @@ employment_country as (
             on fo.id = ifh.value
     where
         lower(ifh.field_id) in ('customfield_10494')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+deel_user_profile_id as (
+    select
+        ifh.issue_id,
+        split_part(split_part(ifh.value, 'users/',2),'/',1) as vitally_id
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10645')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+oshd_request_type2 as (
+    select
+        ifh.issue_id,
+        ifh.value
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ( 'customfield_10010')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
 ),
@@ -733,12 +757,13 @@ combine as (
         coalesce(frt.number_of_comments,0) as number_of_comments,
         lc.last_comment_date,
         lfu.last_field_update_date,
-        ort.name as oshd_request_type,
+        coalesce(ort.name, ort2.value) as oshd_request_type,
         ogt.name as oshd_gap_type,
         coalesce(oib.is_bug, false) as oshd_is_bug,
         lsu.last_status_updated_by_user,
         ilsp.is_reporter_employee_experience,
-        ec.employment_country
+        ec.employment_country,
+        dupi.vitally_id as deel_user_profile_id
     from
         issues as ilsp
         left join bug_discovery as bd
@@ -813,6 +838,10 @@ combine as (
             on lsu.issue_id = ilsp.issue_id
         left join employment_country as ec
             on ec.issue_id = ilsp.issue_id
+        left join deel_user_profile_id as dupi
+            on dupi.issue_id = ilsp.issue_id
+        left join oshd_request_type2 as ort2
+            on ort2.issue_id = ilsp.issue_id
 
         order by 1
 )
@@ -893,7 +922,8 @@ select
     oshd_is_bug,
     last_status_updated_by_user,
     is_reporter_employee_experience,
-    employment_country
+    employment_country,
+    deel_user_profile_id
 
 from combine
 
