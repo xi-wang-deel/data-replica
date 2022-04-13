@@ -1428,6 +1428,18 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+  measure: count_percent {
+    type: percent_of_total
+    sql: ${count} ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_and_percentage_hovering {
+    type: count
+    drill_fields: [ticket_detail*]
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+  }
+
   measure: count_distinct_tickets {
     label: "Count Distinct Tickets"
     type: count_distinct
