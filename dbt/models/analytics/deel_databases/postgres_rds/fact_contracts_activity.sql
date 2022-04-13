@@ -13,7 +13,7 @@ with active_eor_payrolls as (
     join {{ ref('dim_date') }} as d 
         on d.date between p.start_at and p.ends_at
     where
-        p.status in ('completed', 'active')
+        p.status in ('completed', 'locked', 'active')
         and p.deleted_at is null
         and p.eor_contract_id is not null
 ),
@@ -87,7 +87,6 @@ active_contracts as (
             and p.date = d.date
     where 
         d.date <= current_date()
-        and c.contract_type = 'eor'
         and c.contract_id > 0
 )
 
