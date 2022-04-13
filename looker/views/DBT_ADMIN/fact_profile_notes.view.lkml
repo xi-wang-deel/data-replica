@@ -78,6 +78,11 @@ view: fact_profile_notes {
     sql: ${TABLE}."REPORTER_ID" ;;
   }
 
+  dimension: ex_rank {
+    type: number
+    sql: ${TABLE}."EX_RANK" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [id, profile_id, reporter_id, created_time, modified_time, note_text]
