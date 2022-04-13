@@ -438,14 +438,6 @@ view: fact_contracts {
     description: "Date of the last status update."
   }
 
-  dimension_group: time_since_last_status_updated {
-    type: duration
-    sql_start: ${last_status_updated_time} ;;
-    sql_end: current_timestamp() ;;
-    intervals: [minute, hour, day]
-    description: "Time since the last contract status update."
-  }
-
 
   ################
   # SETS
@@ -564,13 +556,25 @@ view: fact_contracts {
     sql: datediff('hour', ${updated_at_raw}, current_timestamp()) / 24 ;;
   }
 
+  dimension: hours_since_last_status_updated {
+    type: number
+    sql: datediff(hours, ${last_status_updated_time}, current_timestamp()) ;;
+    description: "Time in hours since the last contract status update."
+  }
+
+  dimension: days_since_last_status_updated {
+    type: number
+    sql: datediff(hours, ${last_status_updated_time}, current_timestamp()) / 24 ;;
+    description: "Time in hours since the last contract status update."
+  }
+
   dimension: days_since_last_update_sla_status {
     type: string
     label: "SLA status based on days since last update"
     sql: case
-          when ${days_since_last_update} < 1.0 then 'A) Within SLA'
-          when ${days_since_last_update} < 2.0 then 'B) SLA in risk'
-          when ${days_since_last_update} >= 2.0 then 'C) SLA missed'
+          when ${days_since_last_status_updated} < 1.0 then 'A) Within SLA'
+          when ${days_since_last_status_updated} < 2.0 then 'B) SLA in risk'
+          when ${days_since_last_status_updated} >= 2.0 then 'C) SLA missed'
          end ;;
   }
   ###############
@@ -630,7 +634,7 @@ view: fact_contracts {
     type: average
     label: "Avg days since last status updated"
     value_format: "0.00"
-    sql: ${hours_time_since_last_status_updated} / 24 ;;
+    sql: ${days_since_last_status_updated} ;;
     drill_fields: [detail*]
   }
 
