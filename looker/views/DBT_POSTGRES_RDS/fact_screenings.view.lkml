@@ -55,6 +55,16 @@ view: fact_screenings {
     sql: ${TABLE}."RESPONSE" ;;
   }
 
+  dimension: first_name {
+    type: string
+    sql: ${TABLE}."FIRST_NAME" ;;
+  }
+
+  dimension: last_name {
+    type: string
+    sql: ${TABLE}."LAST_NAME" ;;
+  }
+
   dimension_group: screening {
     type: time
     timeframes: [
