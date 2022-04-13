@@ -42,7 +42,7 @@ eor_contracts_input as (
         sum(case when day < date_trunc('month', current_timestamp) then count_eor_contracts_active else 0 end) as count_eor_contracts_active_in_last_3_mths,
         sum(case when day > date_trunc('month', current_timestamp) then count_eor_contracts_active else 0 end) as count_eor_contracts_active_this_month
     from
-        {{ ref('client_activity') }} ca
+        {{ ref('fact_client_activity') }} ca
     where
         ca.is_month_last_day_or_now = 1
         and count_eor_contracts_active > 0

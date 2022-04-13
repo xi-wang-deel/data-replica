@@ -18,7 +18,7 @@ active_contractors as (
     select
         date_trunc('month', day) as month,
         count(distinct contractor_id) as active_contractors
-    from {{ ref('contractor_activity') }}
+    from {{ ref('fact_contractor_activity') }}
     where count_total_invoices_paid_at > 0
     group by 1
 ),
@@ -34,7 +34,7 @@ active_contracts as (
         sum(count_eor_contracts_effective) as total_eor_contracts_effective,
         sum(count_exclusive_eor_contracts_effective) as total_exclusive_eor_contracts_effective,
         sum(count_nonexclusive_eor_contracts_effective) as total_nonexclusive_eor_contracts_effective
-    from {{ ref('client_activity') }}
+    from {{ ref('fact_client_activity') }}
     where is_month_last_day_or_now = 1
     group by 1
 ),

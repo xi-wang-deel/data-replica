@@ -1,7 +1,6 @@
 connection: "snowflake_analytics"
 
 include: "../views/DBT_EOR/*.view.lkml"
-include: "../views/DBT_AGGREGATION/*.view.lkml"
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../views/DBT_ADMIN/*.view.lkml"
 include: "../views/DBT/*.view.lkml"
@@ -37,10 +36,10 @@ explore: client_activity {
   }
 }
 
-explore: eor_contracts_activity {
+explore: contracts_activity {
   join: derived_active_entity_count {
     type: left_outer
-    sql_on: ${eor_contracts_activity.eor_name} = ${derived_active_entity_count.eor_name} ;;
+    sql_on: ${contracts_activity.eor_name} = ${derived_active_entity_count.eor_name} ;;
     relationship: many_to_one
   }
 }

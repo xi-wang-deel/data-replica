@@ -1,7 +1,6 @@
 connection: "snowflake_analytics"
 
 include: "../views/DBT_ADMIN/*.view.lkml"
-include: "../views/DBT_AGGREGATION/*.view.lkml"
 include: "../views/DBT_FINTECH/*.view.lkml"
 include: "../views/DBT_PAYMENTS/*.view.lkml"
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"

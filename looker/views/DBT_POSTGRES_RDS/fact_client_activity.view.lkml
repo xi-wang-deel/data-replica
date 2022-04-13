@@ -1,5 +1,5 @@
-view: contractor_activity {
-  sql_table_name: "DBT_AGGREGATION"."CONTRACTOR_ACTIVITY"
+view: client_activity {
+  sql_table_name: "DBT_POSTGRES_RDS"."FACT_CLIENT_ACTIVITY"
     ;;
 
   dimension_group: day {
@@ -17,15 +17,21 @@ view: contractor_activity {
     sql: ${TABLE}."DAY" ;;
   }
 
-  dimension: contractor_id {
+  dimension: client_id {
     type: number
-    sql: ${TABLE}."CONTRACTOR_ID" ;;
+    sql: ${TABLE}."CLIENT_ID" ;;
   }
 
   dimension: is_month_last_day_or_now {
     type: number
     sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
     description: "Use this flag if using '_active' fields to prevent duplication over periods greater than a day."
+  }
+
+  dimension: client_buckets {
+    type: string
+    sql: ${TABLE}."CLIENT_BUCKETS" ;;
+    description: "Bucket based on number of contracts from 1, 2-5, 6-10, 11-50, 51-100, 101-200, 201-500, 500+"
   }
 
   dimension: count_total_contracts_active {
@@ -76,7 +82,6 @@ view: contractor_activity {
     hidden: yes
   }
 
-
   dimension: count_total_invoices_paid_at {
     type: number
     sql: ${TABLE}."COUNT_TOTAL_INVOICES_PAID_AT" ;;
@@ -85,7 +90,6 @@ view: contractor_activity {
   dimension: count_contractor_invoices_paid_at {
     type: number
     sql: ${TABLE}."COUNT_CONTRACTOR_INVOICES_PAID_AT" ;;
-    hidden: yes
   }
 
   dimension: sum_contractor_invoices_paid_at_usd {
@@ -154,51 +158,28 @@ view: contractor_activity {
     hidden: yes
   }
 
-  dimension: count_total_advances_active {
-    type: number
-    sql: ${TABLE}."COUNT_TOTAL_ADVANCES_ACTIVE" ;;
+  dimension: client_tier_buckets {
+    type: tier
+    tiers: [1,2,6,11,51,101,201,501]
+    style: integer
+    sql: ${count_total_contracts_active} ;;
   }
-
-  dimension: sum_total_advance_amount_active_usd {
-    type: number
-    sql: ${TABLE}."SUM_TOTAL_ADVANCE_AMOUNT_ACTIVE_USD" ;;
-    hidden: yes
-  }
-
-  dimension: sum_total_advance_revenue_active_usd {
-    type: number
-    sql: ${TABLE}."SUM_TOTAL_ADVANCE_REVENUE_ACTIVE_USD" ;;
-    hidden: yes
-  }
-
-  dimension: sum_total_advance_purchased_active_usd {
-    type: number
-    sql: ${TABLE}."SUM_TOTAL_ADVANCE_PURCHASED_ACTIVE_USD" ;;
-    hidden: yes
-  }
-
-  dimension: sum_total_advance_outstanding_usd {
-    type: number
-    sql: ${TABLE}."SUM_TOTAL_ADVANCE_OUTSTANDING_USD" ;;
-    hidden: yes
-  }
-
 
   measure: count {
     type: count
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: count_distinct {
     type: count_distinct
-    sql: ${contractor_id} ;;
-    drill_fields: [day_date, contractor_id]
+    sql: ${client_id} ;;
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
   }
 
   measure: count_distinct_dates {
     type: count_distinct
     sql: ${day_date} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
     description: "Divide 'active' measures by this if not using 'is_last_month_or_now'."
   }
 
@@ -206,31 +187,42 @@ view: contractor_activity {
     type: sum
     precision: 2
     sql: ${count_total_contracts_active} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
     description: "Active contracts on a given day."
   }
+
+  measure: avg_active_contracts {
+    type: average
+    precision: 2
+    value_format: "0.00"
+    sql: ${count_total_contracts_active} ;;
+    drill_fields: [day_date, client_id]
+  }
+
 
   measure: active_eor_contracts {
     type: sum
     precision: 2
     sql: ${count_eor_contracts_active} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
     description: "Active EOR contracts on a given day."
   }
+
 
   measure: active_milestone_contracts {
     type: sum
     precision: 2
     sql: ${count_milestone_contracts_active} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
     description: "Active milestone contracts on a given day."
   }
+
 
   measure: active_fixed_contracts {
     type: sum
     precision: 2
     sql: ${count_fixed_contracts_active} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
     description: "Active fixed contracts on a given day."
   }
 
@@ -238,7 +230,7 @@ view: contractor_activity {
     type: sum
     precision: 2
     sql: ${count_payg_contracts_active} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
     description: "Active payg contracts on a given day."
   }
 
@@ -246,22 +238,23 @@ view: contractor_activity {
     type: sum
     precision: 2
     sql: ${count_eor_contracts_effective} ;;
-    drill_fields: [day_date, contractor_id, client.name,organization.company_name]
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
     description: "Active EOR contracts effective on a given day."
   }
 
   measure: total_invoices_paid_at {
     type: sum
     precision: 2
+    value_format: "0.00"
     sql: ${count_total_invoices_paid_at} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
   }
 
   measure: contractor_invoices_paid_at {
     type: sum
     precision: 2
     sql: ${count_contractor_invoices_paid_at} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: contractor_invoices_paid_at_usd {
@@ -269,14 +262,14 @@ view: contractor_activity {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_contractor_invoices_paid_at_usd} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: contractor_fx_invoices_paid_at {
     type: sum
     precision: 2
     sql: ${count_contractor_fx_invoices_paid_at} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: fx_invoices_paid_at_usd {
@@ -284,14 +277,14 @@ view: contractor_activity {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_contractor_fx_invoices_paid_at_usd} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: deel_invoices_paid_at {
     type: sum
     precision: 2
     sql: ${count_deel_invoices_paid_at} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: deel_invoices_paid_at_usd {
@@ -299,14 +292,14 @@ view: contractor_activity {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_deel_invoices_paid_at_usd} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: deel_fx_invoices_paid_at {
     type: sum
     precision: 2
     sql: ${count_deel_fx_invoices_paid_at} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: deel_fx_invoices_paid_at_usd {
@@ -314,14 +307,14 @@ view: contractor_activity {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_deel_fx_invoices_paid_at_usd} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: mass_pay_invoices_paid_at {
     type: sum
     precision: 2
     sql: ${count_mass_pay_invoices_paid_at} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: mass_pay_invoices_paid_at_usd {
@@ -329,14 +322,25 @@ view: contractor_activity {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_mass_pay_invoices_paid_at_usd} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
+  }
+
+  measure: mtd_mass_pay_invoices_paid_at_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: case
+          when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw}) then ${sum_mass_pay_invoices_paid_at_usd}
+          else 0
+        end;;
+    drill_fields: [day_date, client_id]
   }
 
   measure: mass_pay_fx_invoices_paid_at {
     type: sum
     precision: 2
     sql: ${count_mass_pay_fx_invoices_paid_at} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
   measure: mass_pay_fx_invoices_paid_at_usd {
@@ -344,46 +348,7 @@ view: contractor_activity {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${sum_mass_pay_fx_invoices_paid_at_usd} ;;
-    drill_fields: [day_date, contractor_id]
-  }
-
-  measure: total_advances_active {
-    type: sum
-    precision: 2
-    sql: ${count_total_advances_active} ;;
-    drill_fields: [day_date, contractor_id]
-  }
-
-  measure: total_advance_amount_active_usd {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${sum_total_advance_amount_active_usd} ;;
-    drill_fields: [day_date, contractor_id]
-  }
-
-  measure: total_advance_revenue_active_usd {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${sum_total_advance_revenue_active_usd} ;;
-    drill_fields: [day_date, contractor_id]
-  }
-
-  measure: total_advance_purchased_active_usd {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${sum_total_advance_purchased_active_usd} ;;
-    drill_fields: [day_date, contractor_id]
-  }
-
-  measure: total_advance_outstanding_usd {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${sum_total_advance_outstanding_usd} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, client_id]
   }
 
 }

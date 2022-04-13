@@ -1,10 +1,11 @@
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "eor",
-    tags = ["hourly", "eor"]
+    schema = "postgres_rds",
+    tags = ["hourly", "transform"]
 ) }}
-with active_payrolls as (
+
+with active_eor_payrolls as (
     select distinct
         d.date,
         p.eor_contract_id
@@ -17,7 +18,7 @@ with active_payrolls as (
         and p.eor_contract_id is not null
 ),
 
-active_eor_contracts as (
+active_contracts as (
     select 
         d.date,
         case
@@ -26,9 +27,22 @@ active_eor_contracts as (
             else 0
         end as is_month_last_day_or_now,
         c.contract_id,
+        'https://admin.deel.network/contracts/' || c.contract_oid as admin_dash_link,
+        c.status as contract_status,
+        c.completed_at as completed_date,
+        coalesce(ec.late_start_date,ec.start_date) as start_date,
+        cli.email as client_email,
+        cli.name as client_name,
         cli.country as client_country,
+        con.email as contractor_email,
+        con.name as contractor_name,
+        con.country as contractor_country,
+        org.name as company_name,
+        lag(d.date) over(partition by c.contract_id order by d.date asc) as previous_date,
+        lag(d.date) over(partition by c.contract_id order by d.date desc) as next_date,
+        -- EOR Fields
         ec.employment_country,
-        con.name as eor_name,
+        eor.name as eor_name,
         eor.company_data['legalCompanyName']::varchar as eor_legal_name,
         case
             when ec.eor_is_affiliate = 'true' then 'affiliate'
@@ -41,16 +55,7 @@ active_eor_contracts as (
             when ec.start_date > current_date() then 'start_date_in_future'
             else 'live_employee'
         end as eor_active_type,
-        iff(p.eor_contract_id is null, false, true) as is_payroll_active,
-        'https://admin.deel.network/contracts/' || c.contract_oid as admin_dash_link,
-        c.status as contract_status,
-        c.completed_at as completed_date,
-        coalesce(ec.late_start_date,ec.start_date) as start_date,
-        cli.email as client_email,
-        cli.name as client_name,
-        org.name as company_name,
-        lag(d.date) over(partition by c.contract_id order by d.date asc) as previous_date,
-        lag(d.date) over(partition by c.contract_id order by d.date desc) as next_date
+        iff(p.eor_contract_id is null, false, true) as is_payroll_active
     from 
         {{ ref('dim_date') }} d
         left join {{ active_snapshot('contract_snapshot') }} c
@@ -69,13 +74,14 @@ active_eor_contracts as (
             on ts.organization_id = org.organization_id
         left join {{ active_snapshot('profile_snapshot') }} cli
             on c.client_profile_id = cli.profile_id
-        left join {{ ref('base_eor_contracts') }} ec
-            on ec.contract_id = c.contract_id
         left join {{ active_snapshot('profile_snapshot') }} con
             on c.contractor_profile_id = con.profile_id
+        -- EOR joins
+        left join {{ ref('base_eor_contracts') }} ec
+            on ec.contract_id = c.contract_id
         left join {{ active_snapshot('profile_snapshot') }} eor
             on ec.eor_profile_id = eor.profile_id
-        left join active_payrolls p
+        left join active_eor_payrolls p
             on p.eor_contract_id = ec.eor_contract_id
             and p.date = d.date
     where 
@@ -88,22 +94,27 @@ select
     ca.date,
     ca.is_month_last_day_or_now,
     ca.contract_id,
-    ca.client_country,
-    ca.employment_country,
-    ca.eor_name,
-    ca.eor_type,
-    ca.eor_active_type,
-    ca.is_payroll_active,
     ca.admin_dash_link,
     ca.contract_status,
     ca.completed_date,
     ca.start_date,
     ca.client_email,
     ca.client_name,
+    ca.client_country,
+    ca.contractor_email,
+    ca.contractor_name,
+    ca.contractor_country,
     ca.company_name,
+    ca.previous_date,
+    ca.next_date,
+    -- EOR Fields
+    ca.employment_country,
+    ca.eor_name,
+    ca.eor_legal_name,
+    ca.eor_type,
+    ca.eor_active_type,
+    ca.is_payroll_active,
     case when ca.previous_date is null or ca.previous_date < date - interval '1 day' then 'activated_contract'
          when ca.next_date is null and ca.date < current_date() then 'deactivated_contract'
     end as is_activated_or_deactivated
-
-from active_eor_contracts ca
-
+from active_contracts ca

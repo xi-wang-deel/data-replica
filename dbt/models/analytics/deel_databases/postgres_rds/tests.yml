@@ -32,3 +32,17 @@ models:
         description: Technical ID
         tests:
           - unique
+
+  - name: fact_client_activity
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - day
+            - client_id
+
+  - name: fact_contractor_activity
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - day
+            - contractor_id
