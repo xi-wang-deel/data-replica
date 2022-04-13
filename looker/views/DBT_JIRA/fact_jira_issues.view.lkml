@@ -139,12 +139,27 @@ dimension_group: sla_start_timer{
       type: string
       sql: ${TABLE}."PRIORITY" ;;
       description: "Urgent, high, medium, low or no priority"
+      group_label: "Priority dimensions"
   }
 
   dimension: priority_order {
       type: string
       sql: ${TABLE}."PRIORITY_ORDER" ;;
       description: "1) Urgent, 2) High, 3) Medium, 4) Low, 5) No priority"
+      group_label: "Priority dimensions"
+  }
+
+  measure: max_priority_order {
+    type: string
+    sql: min(${TABLE}."PRIORITY_ORDER");;
+    group_label: "Priority metrics"
+  }
+
+  measure: avg_priority_order {
+    type: average
+    value_format: "0.0"
+    sql: split_part(${TABLE}."PRIORITY_ORDER", ')', 1)::number;;
+    group_label: "Priority metrics"
   }
 
   dimension: project_category {
