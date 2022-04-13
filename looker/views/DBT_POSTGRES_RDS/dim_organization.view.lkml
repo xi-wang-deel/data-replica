@@ -26,6 +26,11 @@ view: dim_organization {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: account_type {
+    type: string
+    sql: ${TABLE}."ACCOUNT_TYPE" ;;
+  }
+
   dimension: company_name {
     type: string
     sql: ${TABLE}."NAME" ;;
