@@ -576,6 +576,16 @@ view: fact_contracts {
           when ${days_since_last_status_updated} < 2.0 then 'B) SLA in risk'
           when ${days_since_last_status_updated} >= 2.0 then 'C) SLA missed'
          end ;;
+    html: {% if value == 'A) Within SLA' %}
+    <div style="color: #58933f; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% elsif value == 'B) SLA in risk' %}
+    <div style="color: #e1ae14; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% elsif value == 'C) SLA missed' %}
+    <div style="color: #cc0000; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% else %}
+    <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% endif %}
+    ;;
   }
   ###############
   # MEASURES
