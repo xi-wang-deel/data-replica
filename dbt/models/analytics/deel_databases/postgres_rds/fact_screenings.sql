@@ -14,6 +14,8 @@ select
     type,
     parameters,
     response,
+    coalesce(response['personalInfo']['firstName'], response['verification']['person']['firstName'], response['team']['name']) as first_name,
+    coalesce(response['personalInfo']['lastName'], response['verification']['person']['lastName']) as last_name,
     is_manual_update,
     screening_at,
     expired_at,
