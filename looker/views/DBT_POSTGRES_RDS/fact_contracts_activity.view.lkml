@@ -85,6 +85,11 @@ view: contracts_activity {
     description: "Current contract status."
   }
 
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE" ;;
+  }
+
   dimension: completed_date {
     type: date_raw
     sql: ${TABLE}."COMPLETED_DATE" ;;

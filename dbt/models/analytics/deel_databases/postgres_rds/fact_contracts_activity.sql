@@ -28,6 +28,7 @@ active_contracts as (
         end as is_month_last_day_or_now,
         c.contract_id,
         'https://admin.deel.network/contracts/' || c.contract_oid as admin_dash_link,
+        c.contract_type,
         c.status as contract_status,
         c.completed_at as completed_date,
         coalesce(ec.late_start_date,ec.start_date) as start_date,
