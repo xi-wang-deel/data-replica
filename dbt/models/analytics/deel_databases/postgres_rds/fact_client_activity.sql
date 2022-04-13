@@ -18,7 +18,8 @@ with active_client_contracts as (
             then 1 else 0 end) as count_nonexclusive_eor_contracts_active,
         sum(case when c.contract_type = 'payg_milestones' then 1 else 0 end) as count_milestone_contracts_active,
         sum(case when c.contract_type = 'ongoing_time_based' then 1 else 0 end) as count_fixed_contracts_active,
-        sum(case when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active
+        sum(case when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active,
+        sum(case when c.contract_type = 'shield_msa' then 1 else 0 end) as count_shield_msas_active
     from 
         {{ ref('dim_date') }} d
         left join {{ active_snapshot('contract_snapshot') }} c
@@ -157,6 +158,7 @@ first_full_outer as (
         coalesce(acc.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
         coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
         coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
+        coalesce(acc.count_shield_msas_active, 0) as count_shield_msas_active,
         -- Contracts effective
         coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
         coalesce(acce.count_exclusive_eor_contracts_effective, 0) as count_exclusive_eor_contracts_effective,
@@ -184,6 +186,7 @@ select
     ffo.count_milestone_contracts_active,
     ffo.count_fixed_contracts_active,
     ffo.count_payg_contracts_active,
+    ffo.count_shield_msas_active,
     -- Contracts effective
     ffo.count_eor_contracts_effective,
     ffo.count_exclusive_eor_contracts_effective,

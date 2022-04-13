@@ -75,6 +75,13 @@ view: client_activity {
     hidden: yes
   }
 
+   dimension: count_shield_msas_active {
+    type: number
+    sql: ${TABLE}."COUNT_SHIELD_MSAS_ACTIVE" ;;
+    description: "Active Shield MSAs on a given day."
+    hidden: yes
+  }
+
   dimension: count_eor_contracts_effective {
     type: number
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_EFFECTIVE" ;;
@@ -232,6 +239,14 @@ view: client_activity {
     sql: ${count_payg_contracts_active} ;;
     drill_fields: [day_date, client_id, client.name,organization.company_name]
     description: "Active payg contracts on a given day."
+  }
+
+  measure: active_shield_msas {
+    type: sum
+    precision: 2
+    sql: ${count_shield_msas_active} ;;
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
+    description: "Active Shield MSAs on a given day."
   }
 
   measure: effective_eor_contracts {
