@@ -2,7 +2,6 @@ connection: "snowflake_analytics"
 
 include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../views/DBT/*.view.lkml"
-include: "../views/DBT_AGGREGATION/*.view.lkml"
 include: "../views/DBT_EOR/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 
@@ -50,7 +49,6 @@ explore: fact_contracts {
   }
 
   join: client_activity {
-    from: client_activity
     relationship: many_to_one
     sql_on: ${client_activity.client_id} = ${client.id} ;;
   }

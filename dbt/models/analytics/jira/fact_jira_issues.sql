@@ -160,7 +160,9 @@ select
     ji.is_reporter_employee_experience,
     ji.employment_country,
     hvi.high_value,
-    cea.assignees
+    cea.assignees,
+    ji.deel_user_profile_id,
+    ji.request_type_v2
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id

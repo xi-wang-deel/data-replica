@@ -57,9 +57,9 @@ health_plan_changes as (
         lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) as previous_health_plan_id
     from
         {{ ref('eor_contract_snapshot') }}
-    qualify lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) != health_plan_id
-        or (lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) is null
-            and health_plan_id is not null)
+    qualify 
+        row_number() over (partition by eor_contract_id order by dbt_valid_from) != 1
+        and ifnull(lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(health_plan_id, 0)
 ),
 
 last_health_plan_update as (
@@ -78,11 +78,14 @@ eor_contract_changes as (
         dbt_valid_to
     from
         {{ ref('eor_contract_snapshot') }}
-    qualify lag(employment_country) over (partition by eor_contract_id order by dbt_valid_from) != employment_country
-        or lag(employment_state) over (partition by eor_contract_id order by dbt_valid_from) != employment_state
-        or lag(health_allowance) over (partition by eor_contract_id order by dbt_valid_from) != health_allowance
-        or lag(health_settings['healthCoverAll']::boolean) over (partition by eor_contract_id order by dbt_valid_from) != health_settings['healthCoverAll']::boolean
-        or lag(health_settings['healthCoverDependents']::boolean) over (partition by eor_contract_id order by dbt_valid_from) != health_settings['healthCoverDependents']::boolean
+    qualify 
+        row_number() over (partition by eor_contract_id order by dbt_valid_from) != 1
+        and (ifnull(lag(employment_country) over (partition by eor_contract_id order by dbt_valid_from), '0') != ifnull(employment_country, '0')
+            or ifnull(lag(employment_state) over (partition by eor_contract_id order by dbt_valid_from), '0') != ifnull(employment_state, '0')
+            or ifnull(lag(health_allowance) over (partition by eor_contract_id order by dbt_valid_from), '0') != ifnull(health_allowance, '0')
+            or ifnull(lag(health_settings['healthCoverAll']::text) over (partition by eor_contract_id order by dbt_valid_from), '') != ifnull(health_settings['healthCoverAll']::text, '')
+            or ifnull(lag(health_settings['healthCoverDependents']::text) over (partition by eor_contract_id order by dbt_valid_from), '') != ifnull(health_settings['healthCoverDependents']::text, '')
+        )
 ),
 
 last_eor_contract_changes as (
@@ -102,12 +105,15 @@ eor_sow_changes as (
         {{ ref('eor_sow_snapshot') }}
     where 
         status = 'active'
-    qualify lag(start_date) over (partition by eor_contract_id order by dbt_valid_from) != start_date
-        or lag(end_date) over (partition by eor_contract_id order by dbt_valid_from) != end_date
-        or lag(late_start_date) over (partition by eor_contract_id order by dbt_valid_from) != late_start_date
-        or lag(employee_legal_name) over (partition by eor_contract_id order by dbt_valid_from) != employee_legal_name
-        or lag(employee_email) over (partition by eor_contract_id order by dbt_valid_from) != employee_email
-        or lag(salary) over (partition by eor_contract_id order by dbt_valid_from) != salary
+    qualify 
+        row_number() over (partition by eor_contract_id order by dbt_valid_from) != 1
+        and (ifnull(lag(start_date) over (partition by eor_contract_id order by dbt_valid_from), '2000-01-01') != ifnull(start_date, '2000-01-01')
+            or ifnull(lag(end_date) over (partition by eor_contract_id order by dbt_valid_from), '2000-01-01') != ifnull(end_date, '2000-01-01')
+            or ifnull(lag(late_start_date) over (partition by eor_contract_id order by dbt_valid_from), '2000-01-01') != ifnull(late_start_date, '2000-01-01')
+            or ifnull(lag(employee_legal_name) over (partition by eor_contract_id order by dbt_valid_from), '') != ifnull(employee_legal_name, '')
+            or ifnull(lag(employee_email) over (partition by eor_contract_id order by dbt_valid_from), '') != ifnull(employee_email, '')
+            or ifnull(lag(salary) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(salary, 0)
+        )
 ),
 
 last_eor_sow_changes as (
@@ -125,9 +131,12 @@ contract_changes as (
         dbt_valid_to
     from
         {{ ref('contract_snapshot') }}
-    qualify lag(effective_date) over (partition by contract_id order by dbt_valid_from) != effective_date
-        or lag(completed_at) over (partition by contract_id order by dbt_valid_from) != completed_at
-        or lag(currency) over (partition by contract_id order by dbt_valid_from) != currency
+    qualify 
+        row_number() over (partition by contract_id order by dbt_valid_from) != 1
+        and(ifnull(lag(effective_date) over (partition by contract_id order by dbt_valid_from), '2000-01-01') != ifnull(effective_date, '2000-01-01')
+            or ifnull(lag(completed_at) over (partition by contract_id order by dbt_valid_from), '2000-01-01') != ifnull(completed_at, '2000-01-01')
+            or ifnull(lag(currency) over (partition by contract_id order by dbt_valid_from), '') != ifnull(currency, '')
+        )
 ),
 
 last_contract_changes as (
@@ -146,22 +155,26 @@ contractor_changes as (
     from
         {{ ref('profile_snapshot') }}
     where profile_type = 'contractor'
-    qualify lag(company_data['personal']['firstName']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['firstName']::varchar
-        or lag(company_data['personal']['lastName']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['lastName']::varchar
-        or lag(company_data['personal']['birthDate']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['birthDate']::varchar
-        or lag(company_data['personal']['country']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['country']::varchar
-        or lag(company_data['personal']['city']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['city']::varchar
-        or lag(company_data['personal']['street']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['street']::varchar
-        or lag(company_data['personal']['zip']::varchar) over (partition by profile_id order by dbt_valid_from) != company_data['personal']['zip']::varchar
-        or lag(coalesce(company_data['personal']['province']::varchar, 
-            company_data['province']::varchar,
-            company_data['state']::varchar,
-            company_data['personal']['state']::varchar,
-            'Unknown')) over (partition by profile_id order by dbt_valid_from) != coalesce(company_data['personal']['province']::varchar, 
-                company_data['province']::varchar, 
-                company_data['state']::varchar, 
-                company_data['personal']['state']::varchar, 
-                'Unknown')
+    qualify 
+        row_number() over (partition by profile_id order by dbt_valid_from) != 1
+        and (ifnull(lag(company_data['personal']['firstName']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['firstName']::varchar, '')
+            or ifnull(lag(company_data['personal']['lastName']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['lastName']::varchar, '')
+            or ifnull(lag(company_data['personal']['birthDate']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['birthDate']::varchar, '')
+            or ifnull(lag(company_data['personal']['country']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['country']::varchar, '')
+            or ifnull(lag(company_data['personal']['city']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['city']::varchar, '')
+            or ifnull(lag(company_data['personal']['street']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['street']::varchar, '')
+            or ifnull(lag(company_data['personal']['zip']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['zip']::varchar, '')
+            or lag(coalesce(company_data['personal']['province']::varchar, 
+                company_data['province']::varchar,
+                company_data['state']::varchar,
+                company_data['personal']['state']::varchar,
+                '')) over (partition by profile_id order by dbt_valid_from) != 
+                coalesce(company_data['personal']['province']::varchar, 
+                    company_data['province']::varchar, 
+                    company_data['state']::varchar, 
+                    company_data['personal']['state']::varchar, 
+                    '')
+        )
 ),
 
 last_contractor_changes as (

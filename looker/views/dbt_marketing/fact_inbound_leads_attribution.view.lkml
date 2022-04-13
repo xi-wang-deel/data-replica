@@ -188,6 +188,16 @@ view: inbound_leads {
     sql: ${TABLE}."LEAD_NAME" ;;
   }
 
+  dimension: first_name {
+    type: string
+    sql: ${TABLE}."FIRST_NAME" ;;
+  }
+
+  dimension: last_name {
+    type: string
+    sql: ${TABLE}."LAST_NAME" ;;
+  }
+
   dimension: industry {
     type: string
     sql: ${TABLE}."INDUSTRY" ;;

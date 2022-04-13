@@ -1,5 +1,5 @@
-view: eor_contracts_activity {
-  sql_table_name: "DBT_EOR"."EOR_CONTRACTS_ACTIVITY"
+view: contracts_activity {
+  sql_table_name: "DBT_POSTGRES_RDS"."FACT_CONTRACTS_ACTIVITY"
     ;;
 
   dimension: client_country {
@@ -85,6 +85,11 @@ view: eor_contracts_activity {
     description: "Current contract status."
   }
 
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE" ;;
+  }
+
   dimension: completed_date {
     type: date_raw
     sql: ${TABLE}."COMPLETED_DATE" ;;
@@ -158,7 +163,7 @@ view: derived_active_entity_count {
           end as eor_name,
           count(*) as total_count,
           rank() over (order by count(*) desc) AS rnk
-        from "DBT_EOR"."EOR_CONTRACTS_ACTIVITY"
+        from "DBT_POSTGRES_RDS"."FACT_CONTRACTS_ACTIVITY"
         where
           is_month_last_day_or_now = 1
           and date_trunc(month, date) = date_trunc(month, current_date())

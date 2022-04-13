@@ -20,7 +20,7 @@ active_contracts as (
         date_trunc('month', day) as month,
         sum(count_total_contracts_active) as count_total_contracts_active,
         sum(count_eor_contracts_active) as count_eor_contracts_active
-    from {{ ref('client_activity') }}
+    from {{ ref('fact_client_activity') }}
     where is_month_last_day_or_now = 1
     group by 1
     order by 1 desc
@@ -30,7 +30,7 @@ active_clients as (
     select
         date_trunc('month',day) as month,
         count(distinct client_id) as total_active_clients
-    from {{ ref('client_activity') }}
+    from {{ ref('fact_client_activity') }}
     where count_total_invoices_paid_at > 0
     group by 1
 ),
@@ -39,7 +39,7 @@ active_contractors as (
     select
         date_trunc('month', day) as month,
         count(distinct contractor_id) as total_active_contractors
-    from {{ ref('contractor_activity') }}
+    from {{ ref('fact_contractor_activity') }}
     where count_total_invoices_paid_at > 0
     group by 1
 )

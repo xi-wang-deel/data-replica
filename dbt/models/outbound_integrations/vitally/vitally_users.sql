@@ -14,7 +14,7 @@ with active_contract_stats as (
         ca.count_milestone_contracts_active,
         ca.count_fixed_contracts_active,
         ca.count_payg_contracts_active
-    from {{ ref('client_activity') }} ca
+    from {{ ref('fact_client_activity') }} ca
     where 
         to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and ca.is_month_last_day_or_now = 1
@@ -28,7 +28,7 @@ with active_contract_stats as (
         ca.count_milestone_contracts_active,
         ca.count_fixed_contracts_active,
         ca.count_payg_contracts_active
-    from {{ ref('contractor_activity') }} ca
+    from {{ ref('fact_contractor_activity') }} ca
     where 
         to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and ca.is_month_last_day_or_now = 1

@@ -1,7 +1,3 @@
-{{config(
-    tags = ["attribution_model"]
-)}}
-
 with aggregations as (
     select
         date_trunc('day', lead_created_date) day,
@@ -10,8 +6,7 @@ with aggregations as (
         lag(sum(demo_booked), 1) over (order by date_trunc('day', lead_created_date)) inbound_demos_booked_yesterday,
                 sum(demo_booked) * 1.0 /
                 nullif(lag(sum(demo_booked), 1) over (order by date_trunc('day', lead_created_date)), 0) diff
-        --from dev_analytics.dbt_marketing.fact_inbound_leads
-        FROM {{ref('fact_inbound_leads')}}
+    from analytics.dbt_marketing.fact_inbound_leads
     where
         date_trunc('day', lead_created_date) < current_date
         and lead_source = 'Inbound-Deel website'
