@@ -77,12 +77,25 @@ root_cause_input as (
                                 'product_general__notifications__feedback/request',
                                 'product_general__notifications__remove_from_mailing_list',
                                 'product_general__perks__code_not_working') then 'Platform'
+            when tfh.value in ('account__general__other',
+                                'product_general__other__other',
+                                'product_general__general_info__job/career_options',
+                                'product_general__general_info__country_availibility',
+                                'product_general__general_info__service_fees_inquiry',
+                                'account__general__feedback/request',
+                                'product_general__insurance__general_information_or_questions',
+                                'product_general__reports__general_information',
+                                'product_general__reports__feedback/request',
+                                'product_general__reports__other',
+                                'product_general__insurance__other',
+                                'product_general__reports__issue_with_an_exisitng_report',
+                                'product_general__insurance__not_able_to_request_a_quote',
+                                'other__random/spam__random/spam',
+                                'other__duplicate_conversation__duplicate_conversation') then 'Other'
             when tfh.value ilike 'payments%' then 'Payments'
             when tfh.value ilike 'integrations%' then 'Integrations'
             when tfh.value ilike 'contract%' then 'Contracts'
             when tfh.value ilike 'eor%' then 'EOR'
-            when tfh.value ilike 'product%' then 'Home'
-            when tfh.value ilike 'account%' then 'Home'
             else 'other'
         end as root_cause_team,
         tfh.updated as last_root_cause_date
