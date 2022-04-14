@@ -39,12 +39,63 @@ root_cause_input as (
         tfh.ticket_id,
         tfh.value as last_chat_load_root_cause,
         case
+            when tfh.value in ('product_general__partnership_offerrings__partnership_offering',
+                                'product_general__demo_call__scheduling_a_demo_call_-_emea',
+                                'product_general__demo_call__scheduling_a_demo_call_-_nam_/_latam',
+                                'product_general__perks__other',
+                                'product_general__demo_call__scheduling_a_demo_call_-_apac',
+                                'product_general__referrals_functionality__general_information_or_question',
+                                'product_general__perks__general_question_on_an_active_perk',
+                                'product_general__referrals_functionality__feedback/request') then 'Growth'
+            when tfh.value in ('account__contractor_setup__account_verification',
+                                'product_general__general_info__general',
+                                'account__contractor_setup__general_information_or_questions',
+                                'account__log_in__2fa_reset',
+                                'account__contractor_setup__compliance_documents',
+                                'account__log_in__other',
+                                'account__client_setup__edd_verification',
+                                'account__log_in__password_reset_issues',
+                                'account__general__email_verification',
+                                'account__log_in__system_downtime') then 'Onboarding'
+            when tfh.value in ('account__general__email_change',
+                                'product_general__taxes__general_information',
+                                'account__general__delete_account',
+                                'product_general__taxes__1099_inquiry_/_submission',
+                                'product_general__taxes__other',
+                                'account__other__other',
+                                'account__contractor_setup__changing_personal_details',
+                                'account__client_setup__setting_up_teams',
+                                'account__contractor_setup__changing_account_type',
+                                'account__client_setup__setting_permissions_for_team_members',
+                                'account__client_setup__changing_personal/company_details',
+                                'product_general__notifications__other',
+                                'product_general__notifications__general_info/changes_to_notification_settings',
+                                'product_general__taxes__feedback/request',
+                                'account__general__possible_account_take_over',
+                                'product_general__taxes__form_type_change',
+                                'product_general__taxes__incorrect_amount_on_display',
+                                'product_general__notifications__feedback/request',
+                                'product_general__notifications__remove_from_mailing_list',
+                                'product_general__perks__code_not_working') then 'Platform'
+            when tfh.value in ('account__general__other',
+                                'product_general__other__other',
+                                'product_general__general_info__job/career_options',
+                                'product_general__general_info__country_availibility',
+                                'product_general__general_info__service_fees_inquiry',
+                                'account__general__feedback/request',
+                                'product_general__insurance__general_information_or_questions',
+                                'product_general__reports__general_information',
+                                'product_general__reports__feedback/request',
+                                'product_general__reports__other',
+                                'product_general__insurance__other',
+                                'product_general__reports__issue_with_an_exisitng_report',
+                                'product_general__insurance__not_able_to_request_a_quote',
+                                'other__random/spam__random/spam',
+                                'other__duplicate_conversation__duplicate_conversation') then 'Other'
             when tfh.value ilike 'payments%' then 'Payments'
             when tfh.value ilike 'integrations%' then 'Integrations'
             when tfh.value ilike 'contract%' then 'Contracts'
             when tfh.value ilike 'eor%' then 'EOR'
-            when tfh.value ilike 'product%' then 'Home'
-            when tfh.value ilike 'account%' then 'Home'
             else 'other'
         end as root_cause_team,
         tfh.updated as last_root_cause_date
