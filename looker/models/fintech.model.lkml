@@ -1,16 +1,10 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_fintech/*.view.lkml"
-include: "../views/dbt_payments/*.view.lkml"
-
-################
-#---EXPLORES---#
-################
+include: "../views/DBT_ADMIN/*.view.lkml"
+include: "../views/DBT_FINTECH/*.view.lkml"
+include: "../views/DBT_PAYMENTS/*.view.lkml"
+include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
+include: "../views/DBT/*.view.lkml"
 
 explore: fact_advances {
   join: contractor {

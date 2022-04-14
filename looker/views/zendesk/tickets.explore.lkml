@@ -1,7 +1,7 @@
-include: "../../views/dbt_zendesk/*.view.lkml"
+include: "../../views/zendesk/*.view.lkml"
 include: "../../views/DBT_POSTGRES_RDS/*.view.lkml"
 include: "../../views/DBT_JIRA/*.view.lkml"
-include: "../../views/dbt_zendesk/playvox/*.view.lkml"
+include: "../../views/zendesk/playvox/*.view.lkml"
 include: "users.view.lkml"
 
 explore: tickets {
@@ -273,3 +273,6 @@ join: tickets_chats {
 
 }
 
+explore:  agents_aggregations {
+  label: " Agents Activity"
+  }

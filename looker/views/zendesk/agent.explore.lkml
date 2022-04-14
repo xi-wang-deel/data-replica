@@ -1,4 +1,4 @@
-include: "../../views/dbt_zendesk/*.view.lkml"
+include: "../../views/zendesk/*.view.lkml"
 
 explore: agent {
   view_name: users
