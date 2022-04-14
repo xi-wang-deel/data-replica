@@ -43,7 +43,7 @@ def seed_csv(command_str):
         dbt_cmd = """
         #!/usr/bin/env bash
         set -e
-        cd dbt;
+        cd airflow/dags/dbt;
         """
         dbt_cmd += command_str
         log.info('Running DBT command ' + dbt_cmd)
