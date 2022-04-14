@@ -1,15 +1,13 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_jira/*.view.lkml"
-include: "../views/dbt_zendesk/*.view.lkml"
+include: "../views/DBT_JIRA/*.view.lkml"                # include all views in the views/ folder in this project
+include: "../views/DBT/*.view.lkml"
+include: "../views/zendesk/*.view.lkml"
+include: "../views/zendesk/tickets.explore.lkml"
+                                              # include all views in the views/ folder in this project
 
-################
-#---EXPLORES---#
-################
+
+
 
 explore: product_roadmap_labels {}
 
@@ -289,22 +287,3 @@ explore: fact_jira_sprints_history {
     relationship: one_to_many
   }
 }
-
-explore: legal_jiras {
-  label: "Legal Jira"
-  from: fact_jira_issues
-  join: dim_jira_status_aggregations {
-    from: dim_jira_status_aggregations
-    type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${dim_jira_status_aggregations.id} ;;
-    relationship: one_to_one
-  }
-
-  join: jira_slas {
-    from: fact_jira_slas
-    type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
-    relationship: one_to_many
-  }
-}
-

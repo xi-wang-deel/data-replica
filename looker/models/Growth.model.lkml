@@ -1,18 +1,15 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_marketing/*.view.lkml"     
-include: "../views/dbt_partnerships/*.view.lkml"                  
+include: "../views/dbt_partnerships/*.view.lkml"
+include: "../views/dbt_marketing/*.view.lkml"                # include all views in the views/ folder in this project
+include: "../views/DBT/*.view.lkml"                # include all views in the views/ folder in this project
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_revenue/*.view.lkml"
+include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
+include: "../views/DBT_REVENUE/*.view.lkml"
 
-################
-#---EXPLORES---#
-################
-
+# # Select the views that should be a part of this model,
+# # and define the joins that connect them together.
+#
 explore: inbound_leads {
   join: lead_country {
     type: left_outer

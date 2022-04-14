@@ -1,16 +1,40 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
+include: "../views/DBT_EOR/*.view.lkml"
+include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
+include: "../views/DBT_ADMIN/*.view.lkml"
+include: "../views/DBT/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 
-################
-#---EXPLORES---#
-################
+explore: contractor_activity {
+  join: contractor {
+    from: dim_contractor
+    relationship: many_to_one
+    sql_on: ${contractor_activity.contractor_id} = ${contractor.id} ;;
+  }
+}
+
+explore: client_activity {
+  join: client {
+    from: dim_client
+    relationship: many_to_one
+    sql_on: ${client_activity.client_id} = ${client.id} ;;
+  }
+
+  join: client_country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
+    relationship: many_to_one
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    sql_on: ${client.last_organization_id} = ${organization.id} ;;
+    relationship: many_to_one
+  }
+}
 
 explore: contracts_activity {
   join: derived_active_entity_count {
@@ -404,5 +428,57 @@ explore: health_plans {
     type: left_outer
     sql_on: ${eor_contracts.eor_contract_id} = ${fact_eor_terminations.eor_contract_id} ;;
     relationship: one_to_many
+  }
+}
+
+explore: dim_equities {
+  label: "Equities"
+  join: client {
+    from: dim_client
+    type: left_outer
+    sql_on: ${dim_equities.client_id} = ${client.id} ;;
+    relationship: many_to_one
+  }
+
+  join: contractor {
+    from: dim_contractor
+    relationship: many_to_one
+    sql_on: ${dim_equities.contractor_id} = ${contractor.id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
+  }
+
+
+  join: fact_organization_activity {
+    type: full_outer
+    sql_on: ${fact_organization_activity.organization_id} = ${dim_equities.organization_id}
+    and ${fact_organization_activity.activity_month} = ${dim_equities.created_month};;
+    relationship: one_to_one
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
+  }
+
+  join: client_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${client_country.alpha_2} ;;
   }
 }

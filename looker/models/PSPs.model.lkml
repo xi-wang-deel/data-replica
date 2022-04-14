@@ -1,14 +1,9 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_psps/*.view.lkml"
+include: "../views/DBT/*.view.lkml"
+include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
 
-################
-#---EXPLORES---#
-################
+include: "../views/DBT_PSPS/*.view.lkml"
 
 explore: fact_stripe_charges {
   label: "Stripe Charges"
