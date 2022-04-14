@@ -13,6 +13,16 @@ view: dim_partnerships_manager {
     sql: ${TABLE}."PARTNERSHIPS_MANAGER" ;;
   }
 
+  dimension: partner_channel {
+    type: string
+    sql: ${TABLE}."PARTNER_CHANNEL" ;;
+  }
+
+  dimension: partner_type {
+    type: string
+    sql: ${TABLE}."PARTNER_TYPE" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: []

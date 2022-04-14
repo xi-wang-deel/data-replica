@@ -5,7 +5,6 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_marketing/*.view.lkml"
-include: "../views/dbt_partnerships/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 
 ################
@@ -16,7 +15,6 @@ explore: salesforce_model {
   sql_always_where: ${partner_ref_code} is not null ;;
   label: "Leads and Opportunities"
   join: partner_pricebook {
-    #from: partner_pricebook
     from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one

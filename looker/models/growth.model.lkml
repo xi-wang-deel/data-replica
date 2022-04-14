@@ -4,8 +4,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
-include: "../views/dbt_marketing/*.view.lkml"     
-include: "../views/dbt_partnerships/*.view.lkml"                  
+include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 
@@ -22,7 +21,6 @@ explore: inbound_leads {
   }
 
   join: partner_pricebook {
-    #from: partner_pricebook
     from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one

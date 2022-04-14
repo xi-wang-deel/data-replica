@@ -7,6 +7,8 @@
 
 select distinct
     asa.partner_ref_code,
+    asa.partner_channel,
+    asa.partner_type,
     asu.user_name as partnerships_manager
 from
     {{ ref('active_salesforce_accounts') }} as asa

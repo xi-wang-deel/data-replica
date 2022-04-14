@@ -5,7 +5,6 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_partnerships/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 
@@ -28,7 +27,6 @@ explore: revenues {
   }
 
   join: partner_pricebook {
-    #from: partner_pricebook
     from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one

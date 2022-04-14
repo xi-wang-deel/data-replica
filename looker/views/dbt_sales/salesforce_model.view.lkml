@@ -418,6 +418,12 @@ view: salesforce_model {
     sql: ${TABLE}."ACCOUNT_NAME" ;;
   }
 
+  dimension: website {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."WEBSITE" ;;
+  }
+
   dimension_group: account_created_date {
     group_label: "Accounts"
     type: time
