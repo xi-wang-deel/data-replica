@@ -23,6 +23,11 @@ view: inbound_leads {
     sql: ${TABLE}."LEAD_PHONE_NUMBER" ;;
   }
 
+  dimension: phone_number_int {
+    type: number
+    sql: ${TABLE}."LEAD_PHONE_NUMBER_INT" ;;
+  }
+
   dimension: place {
     type: string
     sql: ${TABLE}."PLACE" ;;

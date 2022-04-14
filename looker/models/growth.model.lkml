@@ -1,0 +1,108 @@
+connection: "snowflake_analytics"
+
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_marketing/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_revenue/*.view.lkml"
+
+################
+#---EXPLORES---#
+################
+
+explore: inbound_leads {
+  join: lead_country {
+    type: left_outer
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${inbound_leads.country} = ${lead_country.alpha_2} ;;
+  }
+
+  join: partner_pricebook {
+    from: dim_partnerships_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${inbound_leads.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+  }
+
+  join: lead_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${inbound_leads.lead_owner} = ${lead_owner.user_id} ;;
+  }
+
+}
+
+explore: gtm_funnel_action_date {
+  join: dim_client_country {
+    type: left_outer
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${gtm_funnel_action_date.country} = ${dim_client_country.alpha_2} ;;
+  }
+}
+
+explore: multi_channel_ovierview_dashboard {}
+
+explore: paid_performance {}
+
+explore: paid_performance_with_countries {}
+
+explore: paid_performance_summary {
+  from: paid_performance
+  sql_always_where: ${paid_performance_summary.day_of_campaign} = ${paid_performance_summary.latest_day_of_campaign} ;;
+  join: inbound_leads {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${paid_performance_summary.channel} = ${inbound_leads.channel}
+      and ${paid_performance_summary.campaign} = ${inbound_leads.campaign};;
+  }
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${inbound_leads.account_id} = ${organization.account_id} ;;
+  }
+  join: organization_clv {
+    from: org_with_clv
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${organization.organization_id} = ${organization_clv.organization_id} ;;
+  }
+  join: customer_lifetime_value {
+    from: dim_customer_lifetime_value
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.company_size} = ${customer_lifetime_value.company_size_segment} ;;
+  }
+  join: revenues {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${organization.organization_id} = ${revenues.organization_id} ;;
+  }
+  join: revenue_stream {
+    from: dim_revenue_stream
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+  }
+}
+
+explore: inbound_leads_forecast_q421 {}
+
+explore: mailing_list {}
+
+explore: resource_downloads {}
+#   join: orders {
+#     relationship: many_to_one
+#     sql_on: ${orders.id} = ${order_items.order_id} ;;
+#   }
+#
+#   join: users {
+#     relationship: many_to_one
+#     sql_on: ${users.id} = ${orders.user_id} ;;
+#   }
+# }

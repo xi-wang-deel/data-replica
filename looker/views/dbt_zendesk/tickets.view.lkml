@@ -1,0 +1,2255 @@
+include: "tickets.view.lkml"
+
+view: tickets{
+  sql_table_name: dbt_zendesk_support.zd_tickets ;;
+
+  ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/tickets
+
+  parameter: name_select {
+    type: string
+  }
+
+  dimension: id {
+    primary_key: yes
+    type: number
+    sql: ${TABLE}.id ;;
+    link: {
+      label: "Zendesk Ticket Lookup"
+      url: "/dashboards/zendesk::ticket_lookup?Ticket={{ value }}"
+      icon_url: "http://www.looker.com/favicon.ico"
+    }
+  }
+
+  dimension: id_direct_link {
+    type: number
+    sql: ${id} ;;
+    hidden: no
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
+  }
+
+  dimension: dash_title {
+    hidden: yes
+    type: string
+    sql: 'foo' ;;
+    html: <font color="#000000" size="8"><center>Leaderboards</center></font> ;;
+  }
+
+  dimension: allow_channelback {
+    type: yesno
+    sql: ${TABLE}.allow_channelback ;;
+    description: "Is false if channelback is disabled, true otherwise. Only applicable for channels framework ticket"
+  }
+
+  dimension: assignee_id {
+    type: number
+    sql: ${TABLE}.assignee_id ;;
+    description: "The agent currently assigned to the ticket"
+  }
+
+  dimension: brand_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.brand_id ;;
+    description: "Enterprise only. The ID of the brand a ticket is associated with"
+  }
+
+  dimension_group: created {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.created_at ;;
+  }
+
+  dimension: custom_github_issue {
+    type: string
+    sql: ${TABLE}.custom_github_issue ;;
+  }
+
+  dimension: custom_relevant_integration {
+    type: string
+    sql: ${TABLE}.custom_relevant_integration ;;
+  }
+
+  dimension: custom_root_cause_support {
+    type: string
+    sql: ${TABLE}.custom_root_cause_support ;;
+  }
+
+  dimension: custom_root_cause_employee_experience {
+    type: string
+    sql: ${TABLE}.custom_root_cause_employee_experience_ ;;
+  }
+
+  dimension: last_chat_load_root_cause {
+    type: string
+    sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
+  }
+
+  dimension: root_cause_team {
+    type: string
+    sql: ${TABLE}.ROOT_CAUSE_TEAM ;;
+  }
+
+  dimension_group: last_root_cuase {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_root_cause_date ;;
+  }
+
+  dimension: custom_ticket_type {
+    type: string
+    sql: ${TABLE}.custom_ticket_type ;;
+  }
+
+  dimension: custom_employee_country {
+    type: string
+    sql: ${TABLE}.custom_employee_country ;;
+  }
+
+  dimension: standardised_custom_employee_country {
+    type: string
+    sql: case
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Aland Islands' then 'Åland Islands'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Bolivia' then 'Bolivia, Plurinational State of'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Cocos Islands' then 'Cocos (Keeling) Islands'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Czech Republic' then 'Czechia'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Laos' then 'Lao People''s Democratic Republic'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Moldova' then 'Moldova, Republic of'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Russia' then 'Russian Federation'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'South Korea' then 'Korea, Republic of'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Taiwan' then 'Taiwan, Province of China'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Tanzania' then 'Tanzania, United Republic of'
+            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Venezuela' then 'Venezuela, Bolivarian Republic of'
+            else initcap(replace(${TABLE}.custom_employee_country,'_',' '))
+        end;;
+  }
+
+  dimension: days_since_updated {
+    type: number
+    sql: 1.00 * DATEDIFF(DAY, CURRENT_DATE(), ${last_updated_date})  ;;
+    html: {% if value > 60 %}
+            <div style="color: white; background-color: darkred; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% else %}
+            <div style="color: black; background-color: yellow; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% endif %}
+      ;;
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}.description ;;
+    description: "The first comment on a ticket"
+  }
+
+  dimension_group: due {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.due_at ;;
+  }
+
+  dimension: external_id {
+    type: string
+    sql: ${TABLE}.external_id ;;
+    description: "An ID you can use to link Zendesk Support tickets to local records"
+  }
+
+  dimension: forum_topic_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.forum_topic_id ;;
+    description: "The topic a ticket originated from, if any"
+  }
+
+  dimension: group_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.group_id ;;
+    description: "The group a ticket is assigned to"
+  }
+
+  dimension: has_incidents {
+    type: yesno
+    sql: ${TABLE}.has_incidents ;;
+    description: "Is true if a ticket has been marked as a problem, false otherwise"
+  }
+
+  dimension: is_public {
+    type: yesno
+    sql: ${TABLE}.is_public ;;
+    description: "Is true if any comments are public, false otherwise"
+  }
+
+  dimension: is_responded_to {
+    type: yesno
+    sql: coalesce(${norah_minutes_to_first_response},${minutes_to_first_response}) is not null ;;
+  }
+
+  dimension_group: last_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+  }
+
+  dimension_group: open {
+    description: "Ticket Age"
+    type: duration
+    sql_end: CURRENT_TIMESTAMP ;;
+    sql_start: ${created_raw} ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.organization_id ;;
+    description: "The organization ID of the requester."
+  }
+
+  # dimension: priority is exposed in the config file and is formatted; priority_raw used in the priority_rank dimension
+  dimension: priority_raw {
+    type: string
+    sql: ${TABLE}.priority ;;
+    description: "The urgency with which the ticket should be addressed. Possible values: 'urgent', 'high', 'normal', 'low'"
+  }
+
+  dimension: priority_rank {
+    type: string
+    sql: case when ${priority_raw} = 'low' THEN 1
+              when ${priority_raw} = 'normal' THEN 2
+              when ${priority_raw} = 'high' THEN 3
+              when ${priority_raw} = 'urgent' THEN 4
+              else null end;;
+    description: "Priority scale from 1 (Low) to 4 (Urgent)"
+  }
+
+  dimension: problem_id {
+    type: number
+    sql: ${TABLE}.problem_id ;;
+    description: "For tickets of type 'incident', the ID of the problem the incident is linked to"
+  }
+
+  dimension: recipient {
+    type: string
+    sql: ${TABLE}.recipient ;;
+    description: "The original recipient e-mail address of the ticket"
+  }
+
+  dimension: requester_id {
+    type: number
+    sql: ${TABLE}.requester_id ;;
+    description: "The ID of the user who requested the ticket"
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+    description: "The state of the ticket. Possible values: 'new', 'open', pending, 'hold', 'solved', 'closed'"
+  }
+
+  dimension: subject {
+    type: string
+    sql: ${TABLE}.subject ;;
+    description: "The value of the subject field for this ticket"
+  }
+
+  dimension: submitter_id {
+    type: number
+    sql: ${TABLE}.submitter_id ;;
+    description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+  }
+
+  dimension: submitter_name {
+    type: string
+    sql: ${TABLE}.submitter_name ;;
+    description: "The name of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+  }
+
+  dimension: is_submitter_agent {
+    type: yesno
+    sql: ${TABLE}.submitter_role = 'agent' ;;
+    description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+  }
+
+  dimension: ticket_age_days_tier {
+    description: "Tiered ticket age in days"
+    type: tier
+    tiers: [0, 30, 60, 90]
+    style: integer
+    sql: ${days_open} ;;
+  }
+
+  dimension: ticket_form_id {
+    type: number
+    sql: ${TABLE}.ticket_form_id ;;
+    description: "Enterprise only. The ID of the ticket form to render for the ticket"
+  }
+
+  dimension: ticket_link {
+    hidden: no
+    type: string
+    sql: ${TABLE}.id ;;
+    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
+  }
+  dimension: type {
+    type: string
+    sql: ${TABLE}.type ;;
+    description: "The type of ticket. Possible values: 'problem', 'incident', 'question' or 'task'"
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      hour_of_day,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+  }
+
+  dimension: url {
+    type: string
+    sql: ${TABLE}.url ;;
+    description: "The API URL of this ticket"
+  }
+
+  dimension: via_channel {
+    type: string
+    sql: ${TABLE}.via_channel ;;
+  }
+
+  dimension: via_source_from_id {
+    type: number
+    sql: ${TABLE}.via_source_from_id ;;
+  }
+
+  dimension: via_source_from_title {
+    type: string
+    sql: ${TABLE}.via_source_from_title ;;
+  }
+
+  dimension: via_source_rel {
+    type: string
+    sql: ${TABLE}.via_source_rel ;;
+  }
+
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
+  dimension: first_group_ever {
+    type: string
+    sql: ${TABLE}.first_group_ever ;;
+  }
+
+  #### CUSTOM DIMENSIONS ####
+
+  dimension: status_description_ordered {
+    type: string
+    sql: case
+            when ${status} = 'new' then '1) New - (no action has been taken)'
+            when ${status} = 'open' then '2) Open - (assigned and in progress)'
+            when ${status} = 'pending' then '3) Pending - (waiting for customer)'
+            when ${status} = 'hold' then '4) On-hold - (waiting for deel/partner)'
+            when ${status} = 'solved' then '5) Solved - (done)'
+            when ${status} = 'closed' then '6) Closed - (closed after being solved)'
+          end;;
+    description: "Descriptive information about statuses with proper order."
+  }
+
+  dimension_group: last_agent_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_agent_comment_created_at ;;
+  }
+
+    dimension_group: last_requestor_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_requestor_comment_created_at ;;
+  }
+
+  dimension_group: last_employee_experience_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_employee_experience_comment_created_at ;;
+  }
+
+  dimension_group: last_payroll_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_payroll_comment_created_at ;;
+  }
+
+  dimension_group: last_customer_support_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_customer_support_comment_created_at ;;
+  }
+
+  dimension_group: last_ex_or_payroll_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: case
+            when ${last_employee_experience_comment_created_at_time} >= ${last_payroll_comment_created_at_time}
+            then ${last_employee_experience_comment_created_at_time}
+            else ${last_payroll_comment_created_at_time}
+        end ;;
+  }
+
+  #### TIME TO X fields ####
+
+  dimension: days_to_solve {
+    type: number
+    sql: 1.00 * DATEDIFF(day, coalesce(${tickets_norah_history_fact.first_sent_to_norah_date},${created_date}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_date}, ${tickets_history_fact.solved_date})) ;;
+  }
+
+  dimension: days_to_first_response {
+    type: number
+    sql: 1.00 * DATEDIFF(day,coalesce(${tickets_norah_history_fact.first_sent_to_norah_date},${created_date}), coalesce(${tickets_norah_history_fact.first_response_date}, ${tickets_history_fact.first_response_date})) ;;
+  }
+
+  dimension: minutes_to_first_response {
+    type: number
+    #value_format: "0.00"
+    sql: 1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) ;;
+  }
+
+  dimension: minutes_seconds_to_first_response {
+    type: number
+    value_format: "hh:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 ;;
+  }
+
+  dimension: hours_to_first_response {
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) ;;
+  }
+
+  dimension: minutes_to_first_assigment {
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw})) ;;
+  }
+
+  dimension: minutes_seconds_to_first_assigment {
+    type: number
+    value_format: "hh:mm:ss"
+    sql: (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_time},${created_time}), coalesce(${tickets_norah_history_fact.initially_assigned_time},${tickets_history_fact.initially_assigned_time})) )/ 86400.0;;
+  }
+
+  dimension: minutes_between_first_assigment_and_first_response {
+    type: number
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) >= 0)
+          then (1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})))
+          else 0
+          end;;
+  }
+
+  dimension: minutes_seconds_between_first_assigment_and_first_response {
+    type: number
+    value_format: "hh:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 ;;
+  }
+
+  dimension: hours_minutes_seconds_to_solve {
+    type: number
+    value_format: "hh:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw}))/ 86400.0 ;;
+  }
+
+  dimension: hours_to_solve {
+    type: number
+    sql: 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) ;;
+  }
+
+  ### proxy calculation for chats 1st assigment (temporary)
+
+  dimension: days_to_chats_proxy_first_assigment {
+    type: number
+    sql: 1.00 * DATEDIFF(day,${created_date}, ${tickets_history_fact.chats_proxy_first_assigment_date}) ;;
+  }
+
+  dimension: minutes_to_chats_proxy_first_assigment {
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
+  }
+
+  dimension: hours_to_chats_proxy_first_assigment {
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
+  }
+
+  ##############################
+
+  dimension: is_hold {
+    type: yesno
+    sql: ${status} = 'hold'   ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  dimension: is_pending {
+    type: yesno
+    sql: ${status} = 'pending' ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  dimension: is_new {
+    type: yesno
+    sql: ${status} = 'new' ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  dimension: is_open {
+    type: yesno
+    sql: ${status} = 'open' ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  dimension: is_deleted {
+    type: yesno
+    sql: ${status} = 'deleted' ;;
+    drill_fields: [ticket_detail*]
+  }
+
+
+  ##############################################################
+  #          DIMENSIONS FOR CX NORAH      #
+  ##############################################################
+
+  dimension: is_escalated_by_cx {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED" = 1 then true else false end;;
+    description: "Tickets Escalated by CX to any team."
+  }
+
+  dimension: is_norah_escalated_by_cx {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED" = 1 and ${TABLE}."IS_NORAH" = 1 then true else false end;;
+    description: "Norah Tickets Escalated by CX to any team."
+  }
+
+
+  dimension: is_norah {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_NORAH" = 1 then true else false end;;
+    description: "Tickets Fwd to Norah Help Desk in ZD."
+  }
+
+  dimension: is_csm_email {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 then true else false end;;
+    description: "Tickets Fwd to Norah Help Desk in ZD."
+  }
+
+  dimension: is_csm_email_to_norah {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Norah', 'Employee Experience L1', 'Support L1') then true else false end;;
+    description: "Tickets Fwd to Norah Help Desk in ZD."
+  }
+
+  dimension: is_csm_email_to_norah_ex1 {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} = 'Employee Experience L1' then true else false end;;
+    description: "Tickets Fwd to Norah EX Help Desk in ZD."
+  }
+
+  dimension: is_slack_norah {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_SLACK_NORAH" = 1  then true else false end;;
+    description: "Tickets Fwd to Norah from Slak into ZD."
+  }
+
+  dimension: is_csm_owned{
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} not in ('Norah', 'Employee Experience L1', 'Support L1') then true else false end;;
+    description: "Tickets Fwd to Norah in ZD."
+  }
+
+  dimension: is_norah_spam {
+    type: yesno
+    sql: case when ${TABLE}."IS_NORAH_SPAM" = 1 then true else false end ;;
+    description: "Flag for Tickets with norahspm tag"
+  }
+
+  dimension: is_zd_norah_resolved {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${is_solved} = true and ${is_norah} = true and ${zd_jira_links.ticket_id} is null then true else false end;;
+    description: "Tickets Resolved in ZD (not Escalated)."
+  }
+
+  dimension: is_jira_norah_resolved {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${is_solved} = true and ${is_norah} = true and ${zd_jira_links.ticket_id} is not null then true else false end;;
+    description: "Tickets Resolved in Jirah (Escalated)."
+  }
+
+  dimension: is_norah_first_touch_solved {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${is_zd_norah_resolved} = true and ${tickets_history_fact.number_of_distinct_assignees} >= 2 then true else false end;;
+    description: "Ticket is solved after only one response from EX specialist."
+  }
+
+
+  ####### NORAH TIME Calculations #######
+
+  dimension: norah_days_to_solve {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * DATEDIFF(day, ${tickets_norah_history_fact.first_sent_to_norah_date}, ${tickets_norah_history_fact.last_solved_date}) ;;
+  }
+
+  dimension: norah_days_to_first_response {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * DATEDIFF(day,${tickets_norah_history_fact.first_sent_to_norah_date}, ${tickets_norah_history_fact.first_response_date}) ;;
+  }
+
+  dimension: norah_minutes_to_first_response {
+    group_label: "CX dimensions"
+    type: number
+    #value_format: "0.00"
+    sql: 1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.first_response_raw}) ;;
+  }
+
+  dimension: norah_minutes_seconds_to_first_response {
+    group_label: "CX dimensions"
+    type: number
+    value_format: "hh:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.first_response_raw})/ 86400.0 ;;
+  }
+
+  dimension: norah_hours_to_first_response {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(hour,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.first_response_raw}) ;;
+  }
+
+  dimension: norah_minutes_to_first_assigment {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.initially_assigned_raw}) ;;
+  }
+
+  dimension: norah_minutes_seconds_to_first_assigment {
+    group_label: "CX dimensions"
+    type: number
+    value_format: "hh:mm:ss"
+    sql: (1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_time}, ${tickets_norah_history_fact.initially_assigned_time}) )/ 86400.0;;
+  }
+
+  dimension: norah_minutes_between_first_assigment_and_first_response {
+    group_label: "CX dimensions"
+    type: number
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_response_raw}) >= 0)
+          then (1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_response_raw}))
+          else 0
+          end;;
+  }
+
+  dimension: norah_minutes_seconds_between_first_assigment_and_first_response {
+    group_label: "CX dimensions"
+    type: number
+    value_format: "hh:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_response_raw})/ 86400.0 ;;
+  }
+
+  dimension: norah_minutes_between_first_assigment_and_first_solve {
+    group_label: "CX dimensions"
+    type: number
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_solved_by_cx_raw}) >= 0)
+          then (1.00 * TIMESTAMPDIFF(minute,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_solved_by_cx_raw}))
+          else 0
+          end;;
+  }
+
+  dimension: norah_minutes_to_solve {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * DATEDIFF(minutes,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw}) ;;
+  }
+
+  dimension: norah_hours_minutes_seconds_to_solve {
+    group_label: "CX dimensions"
+    type: number
+    value_format: "hh:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw})/ 86400.0 ;;
+  }
+
+####### NORAH MEASURES ##########
+
+  measure: norah_avg_minutes_to_first_response {
+    group_label: "CX measures"
+    type: average
+    sql: ${norah_minutes_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [norah_response_detail*]
+    description: "AVG Time in minutes from ticket sent to Norah until Agent 1st Response."
+  }
+
+  measure: norah_avg_minutes_handling_time {
+    group_label: "CX measures"
+    type: average
+    sql: ${norah_minutes_between_first_assigment_and_first_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [norah_response_detail*]
+    description: "AVG Time in minutes from Norah ticket assigned to agent until was solved or escalated."
+  }
+
+  measure: norah_avg_minutes_resolution_time {
+    group_label: "CX measures"
+    type: average
+    sql: ${norah_minutes_to_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [norah_response_detail*]
+    description: "AVG Time in minutes from Norah ticket assigned to agent until was last solved."
+  }
+
+  measure: count_cx_escalated_tickets {
+    group_label: "CX measures"
+    label: "Count Norah tickets"
+    type: count_distinct
+    filters: {
+      field: is_escalated_by_cx
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: count_norah_tickets {
+    group_label: "CX measures"
+    label: "Count Norah tickets"
+    type: count_distinct
+    filters: {
+      field: is_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: count_norah_escalated_tickets {
+    group_label: "CX measures"
+    label: "Count Norah tickets"
+    type: count_distinct
+    filters: {
+      field: is_norah_escalated_by_cx
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag Escalated by CX"
+  }
+
+
+  measure: count_csm_emails {
+    group_label: "CX measures"
+    label: "Count CSM Emails"
+    type: count_distinct
+    filters: {
+      field: is_csm_email
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: count_csm_emails_to_norah {
+    group_label: "CX measures"
+    label: "Count CSM Emails Sent to Norah"
+    type: count_distinct
+    filters: {
+      field: is_csm_email_to_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: count_csm_emails_to_norah_ex {
+    group_label: "CX measures"
+    label: "Count CSM Norah Emails Sent to EX1 "
+    type: count_distinct
+    filters: {
+      field: is_csm_email_to_norah_ex1
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: count_slack_norah_tickets {
+    group_label: "CX measures"
+    label: "Count Slack Norah Tickets"
+    type: count_distinct
+    filters: {
+      field: is_slack_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Slack Tickets with Norah tag coming into ZD"
+  }
+
+  measure: count_csm_owned_tickets {
+    group_label: "CX measures"
+    label: "Count CSM Owned tickets"
+    type: count_distinct
+    filters: {
+      field: is_csm_owned
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with Norah tag in ZD"
+  }
+
+  measure: csm_emails_transitioned_to_ex_norah_rate {
+    group_label: "CX measures"
+    label: "% CSM Emails Transitioned to EX Norah"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_emails_to_norah_ex} /nullif(${count_csm_emails},0) * 100 ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: csm_emails_transitioned_to_norah_rate {
+    group_label: "CX measures"
+    label: "% CSM Emails Transitioned to Norah"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_emails_to_norah} /nullif(${count_csm_emails},0) * 100 ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: cx_norah_first_resolution_rate {
+    group_label: "CX measures"
+    label: "% Norah First Resolution Rate (not Escalated)"
+    type: number
+    value_format: "0.00\%"
+    sql: 100 - (1.00 * ${count_norah_escalated_tickets} /nullif(${count_norah_tickets},0) * 100) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+
+
+  measure: count_zd_norah_resolved {
+    group_label: "CX measures"
+    label: "Count Norah tickets resolved in ZD"
+    type: count_distinct
+    filters: {
+      field: is_zd_norah_resolved
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Norah tickets resolved in ZD"
+  }
+
+  measure: count_jira_norah_resolved {
+    group_label: "CX measures"
+    label: "Count Norah tickets resolved in JIRA"
+    type: count_distinct
+    filters: {
+      field: is_jira_norah_resolved
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Norah tickets resolved in JIRA"
+  }
+
+
+  measure: norah_zd_resolution_rate {
+    group_label: "CX measures"
+    label: "% Norah Tickets Resolved in ZD"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_zd_norah_resolved}/nullif(${count_zd_norah_resolved}+ ${count_jira_norah_resolved},0) * 100 ;;
+    drill_fields: [ticket_detail*]
+  }
+
+############################################################################################
+  #          Fields (both dimensions and measures) FOR CS OPS NORAH      #
+  ############################################################################################
+
+  dimension: bool_csm_owned{
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_CX_ESCALATED" = 0 and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') then true else false end;;
+  }
+
+  dimension: bool_csm_to_norah {
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
+  }
+
+  dimension: bool_csm_to_ex {
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') then true else false end;;
+  }
+
+  dimension: bool_csm_to_other {
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_CX_ESCALATED" = 1 and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') then true else false end;;
+  }
+
+  dimension: bool_csm_to_norah_no_tag {
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 0 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
+  }
+
+  measure: count_csm_owned {
+    group_label: "CS Ops measures"
+    label: "# CSM owned emails"
+    type: count_distinct
+    filters: {
+      field: bool_csm_owned
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_csm_to_norah {
+    group_label: "CS Ops measures"
+    label: "# CSM to Norah"
+    type: count_distinct
+    filters: {
+      field: bool_csm_to_norah
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_csm_norah_to_ex {
+    group_label: "CS Ops measures"
+    label: "# CSM to EX"
+    type: count_distinct
+    filters: {
+      field: bool_csm_to_ex
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_csm_to_other {
+    group_label: "CS Ops measures"
+    label: "# CSM to Other"
+    type: count_distinct
+    filters: {
+      field: bool_csm_to_other
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_csm_to_norah_no_tag {
+    group_label: "CS Ops measures"
+    label: "# CSM to Norah no tag"
+    type: count_distinct
+    filters: {
+      field: bool_csm_to_norah_no_tag
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: rate_csm_to_norah_no_tag {
+    group_label: "CS Ops measures"
+    label: "% CSM to Norah no tag"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+  measure: rate_csm_to_other {
+    group_label: "CS Ops measures"
+    label: "% CSM to Other"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+  measure: rate_csm_norah_to_ex {
+    group_label: "CS Ops measures"
+    label: "% CSM to EX"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+  measure: rate_csm_to_norah {
+    group_label: "CS Ops measures"
+    label: "% CSM to Norah"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+  measure: rate_csm_owned {
+    group_label: "CS Ops measures"
+    label: "% CSM owned"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_owned} /nullif(${count_csm_emails},0) * 100 ;;
+  }
+
+
+  ##############################################################
+  #          DIMENSIONS FOR CX      #
+  ##############################################################
+
+  dimension: is_jira_active {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.custom_jira_active_ ;;
+  }
+
+  dimension: custom_issue_type {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_issue_type ;;
+  }
+
+  dimension: manual_kyc_root_cause {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_manual_kyc_root_cause ;;
+  }
+
+  dimension: country {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_country ;;
+  }
+
+  dimension: new_kyc_request_root_cause {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_new_kyc_request_root_cause ;;
+  }
+
+  dimension: sunshine_user_id {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_sunshine_user_id ;;
+  }
+
+  dimension: sunshine_conversation_id {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_sunshine_conversation_id ;;
+  }
+
+  dimension: agent_csat_score {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_agent_csat_score ;;
+  }
+
+  dimension: deel_cs_csat_score {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_deel_cs_csat_score ;;
+  }
+
+
+
+  dimension: csat_reason {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_csat_reason ;;
+  }
+
+  dimension: agent_empathy_score {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_agent_empathy_score ;;
+  }
+
+  dimension: agent_resolution {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_agent_resolution ;;
+  }
+
+  dimension: other_feedback {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_other_feedback ;;
+  }
+
+  dimension: agent_csat_followup {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_agent_csat_followup ;;
+  }
+
+  dimension: agent_owning_csat {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_agent_owning_csat ;;
+  }
+
+  dimension: deel_advance_root_cause {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.deel_advance_root_cause ;;
+  }
+
+  dimension_group: initially_assigned{
+    group_label: "CX dimensions"
+    #hidden:  yes
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time
+    ]
+    sql: ${tickets_history_fact.initially_assigned_raw} ;;
+    description: "Date of ticket agent being assigned by CX team."
+  }
+
+  dimension_group: first_status_update_by_agent{
+    group_label: "CX dimensions"
+    #hidden:  yes
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time
+    ]
+    sql: ${tickets_history_fact.first_updated_status_raw} ;;
+    description: "Date of ticket status being updated from open for the first time by CX team."
+  }
+
+  dimension: minutes_to_first_status_update {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${initially_assigned_raw}, ${first_status_update_by_agent_raw}) ;;
+    description: "Time in minutes from ticket being assigned for CX to first  status change."
+  }
+
+  measure: avg_minutes_to_first_status_update {
+    type: average
+    group_label: "CX measures"
+    sql:  ${minutes_to_first_status_update} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+
+
+##############################################################
+#          DIMENSIONS FOR EMPLOYEE EXPERIENCE DASHBOARD.     #
+##############################################################
+
+  dimension_group: ex_created_or_escalated {
+    group_label: "EX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: coalesce(${tickets_escalations_to_emp_exp.escalated_at_raw}, ${created_raw}) ;;
+    description: "Date of ticket being created directly for EX team or escalated to EX team."
+  }
+
+  dimension_group: ex_resolution {
+    group_label: "EX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: coalesce(${tickets_history_fact.solved_raw},${tickets_history_fact.closed_raw}) ;;
+    description: "Date of ticket being solved or closed without solving."
+  }
+
+  dimension_group: ex_first_resolution {
+    group_label: "EX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: coalesce(${tickets_history_fact.first_solved_by_ex_raw},${tickets_history_fact.first_closed_by_ex_raw}) ;;
+    description: "Date of ticket being solved or closed for the first time by EX team."
+  }
+
+  dimension_group: ex_first_response {
+    group_label: "EX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: case
+            when ${tickets_escalations_to_emp_exp.escalated_at_raw} is not null then ${tickets_escalations_to_emp_exp.first_ex_comment_created_raw}
+            else ${tickets_history_fact.first_response_raw}
+          end ;;
+    description: "Date of first response from EX specialist."
+  }
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_created {
+    group_label: "EX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_created_or_escalated_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_created_or_escalated_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_created_or_escalated_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_created_or_escalated_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - ex_created_or_escalated."
+  }
+
+  dimension: dynamic_timeframe_updated {
+    group_label: "EX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - updated date."
+  }
+
+  dimension: dynamic_timeframe_resolved {
+    group_label: "EX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_resolution_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_resolution_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_resolution_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_resolution_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - resolution date."
+  }
+
+  dimension: ex_minutes_to_first_response {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${ex_first_response_raw}) ;;
+    description: "Time in minutes from ticket being created for EX to first response from EX."
+  }
+
+  dimension: ex_hours_to_first_response {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${ex_first_response_raw})/60 ;;
+    description: "Time in hours from ticket being created for EX to first response from EX."
+  }
+
+  dimension: ex_minutes_to_solve {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) end) ;;
+    description: "Time in minutes from first response from EX to ticket being solved."
+  }
+
+  dimension: ex_hours_to_solve {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) end) / 60 ;;
+    description: "Time in hours from first response from EX to ticket being solved."
+  }
+
+  dimension: ex_hours_to_first_solve {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_first_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_first_resolution_raw}) end) / 60  ;;
+    description: "Time in hours from first response from EX to ticket being solved for the first time."
+  }
+
+  dimension: ex_is_one_touch_solved {
+    group_label: "EX dimensions"
+    type: yesno
+    sql: case when coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets_number_comments.number_of_ex_comments}, 0) = 1 and ${is_solved} = true then true else false end;;
+    description: "Ticket is solved after only one response from EX specialist."
+  }
+
+  dimension: ex_is_first_response_inside_sla {
+    group_label: "EX dimensions"
+    type: yesno
+    sql: case when ${ex_hours_to_first_response} <= 24 then true else false end;;
+    description: "EX first response took place within SLA (24h)."
+  }
+
+  dimension: ex_is_solved_inside_sla {
+    group_label: "EX dimensions"
+    type: yesno
+    sql: case when ${ex_hours_to_solve} <= 48 then true else false end;;
+    description: "EX ticket is solved within SLA (48h)."
+  }
+
+  dimension: ex_is_first_solved_inside_sla {
+    group_label: "EX dimensions"
+    type: yesno
+    sql: case when ${ex_hours_to_first_solve} <= 48 then true else false end;;
+    description: "EX ticket is solved for the first time within SLA (48h)."
+  }
+
+  dimension: ex_hours_from_created_or_escalated_to_now {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, current_timestamp())/60 ;;
+    description: "Time in hours from ticket being created for EX to now."
+  }
+
+  dimension: ex_hours_from_last_update_to_now {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${updated_raw}, current_timestamp())/60 ;;
+    description: "Time in hours from ticket last update to now."
+  }
+
+    dimension: ex_hours_from_last_comment_to_now {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${tickets_escalations_to_emp_exp.last_comment_created_raw}, current_timestamp())/60 ;;
+    description: "Time in hours from last comment to now."
+  }
+
+  dimension: ex_hours_from_last_comment_or_update_to_now {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/60 ;;
+    description: "Time in hours from last EX comment or update to now."
+  }
+
+  dimension: ex_days_from_last_comment_or_update_to_now {
+    group_label: "EX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(hour, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/24 ;;
+    description: "Time in days from last EX comment or update to now."
+  }
+
+
+##############################################################
+#                            MEASURES                        #
+##############################################################
+
+  measure: count {
+    label: "Count Tickets"
+    type: count
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_percent {
+    type: percent_of_total
+    sql: ${count} ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_and_percentage_hovering {
+    type: count
+    drill_fields: [ticket_detail*]
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+  }
+
+  measure: count_distinct_tickets {
+    label: "Count Distinct Tickets"
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_pending_tickets {
+    type: count
+    drill_fields: [ticket_detail*]
+    label: "Pending"
+    filters: {
+      field: is_pending
+      value: "Yes"
+    }
+  }
+
+  measure: count_new_tickets {
+    type: count
+    drill_fields: [ticket_detail*]
+    filters: {
+      field: is_new
+      value: "Yes"
+    }
+  }
+
+  measure: count_tickets_on_hold {
+    type: count
+    drill_fields: [ticket_detail*]
+    label: "Hold"
+    filters: {
+      field: is_new
+      value: "Yes"
+    }
+  }
+
+  measure: count_open_tickets {
+    type: count
+    drill_fields: [ticket_detail*]
+    label: "Open"
+    filters: {
+      field: is_open
+      value: "Yes"
+    }
+  }
+
+  measure: count_solved_tickets {
+    type: count
+    drill_fields: [ticket_detail*]
+    label: "Solved"
+    filters: {
+      field: tickets.is_solved
+      value: "Yes"
+    }
+  }
+
+  measure: count_mtd_tickets {
+    type: count_distinct
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_raw})
+      THEN ${id} ELSE NULL END ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: prio_rank {
+    type: max
+    sql: ${priority_rank} ;;
+  }
+
+  measure: avg_days_to_solve {
+    type: average
+    sql: ${days_to_solve} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: tickets.is_solved
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: avg_minutes_to_solve {
+    type: average
+    sql:  1.00 * TIMESTAMPDIFF(minute, ${created_raw}, ${tickets_history_fact.solved_raw}) ;;
+    value_format_name: decimal_2
+    filters: {
+      field: tickets.is_solved
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: avg_hours_to_solve {
+    type: average
+    sql:  1.00 * TIMESTAMPDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: my_avg_days_to_solve {
+    type: average
+    sql: CASE WHEN ${assignee.name} = {% parameter name_select %} THEN ${days_to_solve}
+      ELSE NULL END ;;
+    value_format_name: decimal_2
+    filters: {
+      field: is_solved
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+#####proxy temporary calculations for
+
+  measure: avg_minutes_to_chats_proxy_first_assigment {
+    type: average
+    sql: ${minutes_to_chats_proxy_first_assigment} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: avg_hours_to_chats_proxy_first_assigment {
+    type: average
+    sql: ${hours_to_chats_proxy_first_assigment} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+############
+
+
+  measure: avg_minutes_to_first_assigment {
+    type: average
+    sql: ${minutes_to_first_assigment} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: avg_minutes_to_first_response {
+    type: average
+    sql: ${minutes_to_first_response} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: avg_minutes_between_assigment_and_first_response {
+    type: average
+    sql: ${minutes_between_first_assigment_and_first_response} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+
+  measure: avg_hours_to_first_response {
+    type: average
+    sql: ${hours_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_minutes_to_first_response {
+    type: median
+    sql: ${minutes_to_first_response} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+
+  measure: median_hours_to_first_response {
+    type: median
+    sql: ${hours_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_first_response_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "Time to FTR [minutes]"
+    sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: minutes_to_first_response_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "Time to FTR [minutes]"
+    sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: minutes_to_first_response_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "Time to FTR [minutes]"
+    sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: minutes_to_first_response_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "Time to FTR [minutes]"
+    sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: minutes_to_first_response_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "Time to FTR [minutes]"
+    sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+##############################################################
+#                         CX MEASURES                        #
+##############################################################
+
+
+  measure: count_agent_csat_responses {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case
+            when ${agent_csat_score} is not null then ${id}
+            else 0
+         end ;;
+    drill_fields: [score_detail*]
+  }
+
+  dimension: is_agent_csat_score_4_or_5 {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when  ${agent_csat_score} in ('4','5')   then true else false end;;
+    drill_fields: [score_detail*]
+  }
+
+  measure: count_agent_csat_score_4_or_5  {
+    group_label: "CX measures"
+    label: "Count Distinct Csat 4 or 5"
+    type: count_distinct
+    filters: {
+      field: is_agent_csat_score_4_or_5
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [score_detail*]
+  }
+
+  measure: avg_agent_csat_score {
+    group_label: "CX measures"
+    label: "Avg % Csat 4 or 5"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_agent_csat_score_4_or_5}/nullif(${count_agent_csat_responses},0) * 100 ;;
+    drill_fields: [score_detail*]
+
+  }
+
+
+
+  measure: count_deel_cs_csat_responses {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case
+            when ${deel_cs_csat_score} is not null then ${id}
+            else 0
+         end ;;
+    drill_fields: [score_detail*]
+  }
+
+  dimension: is_deel_csat_score_4_or_5 {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when  ${deel_cs_csat_score} in ('4','5')   then true else false end;;
+    drill_fields: [score_detail*]
+  }
+
+  measure: count_deel_csat_score_4_or_5  {
+    group_label: "CX measures"
+    label: "Count Distinct Deel Csat 4 or 5"
+    type: count_distinct
+    filters: {
+      field: is_deel_csat_score_4_or_5
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [score_detail*]
+  }
+
+  measure: avg_deel_csat_score {
+    type: number
+    group_label: "CX measures"
+    value_format: "0.00\%"
+    sql: ${count_deel_csat_score_4_or_5}/ nullif(${count_deel_cs_csat_responses}, 0) * 100 ;;
+    drill_fields: [score_detail*]
+  }
+
+
+##############################################################
+#          MEASURES FOR EMPLOYEE EXPERIENCE DASHBOARD        #
+##############################################################
+
+  measure: ex_avg_minutes_to_first_response {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_minutes_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in minutes from ticket being created for EX to first response from EX."
+  }
+
+  measure: ex_median_minutes_to_first_response {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_minutes_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median Time in minutes from ticket being created for EX to first response from EX."
+  }
+
+  measure: ex_avg_hours_to_first_response {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_hours_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in hours from ticket being created for EX to first response from EX."
+  }
+
+  measure: ex_median_hours_to_first_response {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_hours_to_first_response} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median Time in hours from ticket being created for EX to first response from EX."
+  }
+
+  measure: ex_avg_minutes_to_solve {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_minutes_to_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in minutes from first response from EX to ticket being solved."
+  }
+
+  measure: ex_median_minutes_to_solve {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_minutes_to_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median Time in minutes from first response from EX to ticket being solved."
+  }
+
+  measure: ex_avg_hours_to_solve {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_hours_to_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in hours from first response from EX to ticket being solved."
+  }
+
+  measure: ex_avg_hours_to_first_solve {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_hours_to_first_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in hours from first response from EX to ticket being solved for the first time."
+  }
+
+  measure: ex_median_hours_to_first_solve {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_hours_to_first_solve} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median Time in hours from first response from EX to ticket being solved for the first time."
+  }
+
+  measure: ex_median_hours_to_solve {
+    group_label: "EX measures"
+    type: number
+    sql: median(${ex_hours_to_solve}) ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median Time in hours from first response from EX to ticket being solved."
+  }
+
+  measure: ex_avg_hours_from_created_to_now {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_hours_from_created_or_escalated_to_now} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in hours from ticket being created for EX to now."
+  }
+
+  measure: ex_median_hours_from_created_to_now {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_hours_from_created_or_escalated_to_now} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median Time in hours from ticket being created for EX to now."
+  }
+
+  measure: ex_avg_hours_from_last_update_to_now {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_hours_from_last_update_to_now} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in hours from last update to now."
+  }
+
+  measure: ex_avg_hours_from_last_comment_to_now {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_hours_from_last_comment_to_now} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in hours from last comment to now."
+  }
+
+  measure: ex_avg_days_from_last_comment_or_update_to_now {
+    group_label: "EX measures"
+    type: average
+    sql: ${ex_days_from_last_comment_or_update_to_now} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "AVG Time in hours from last comment or update to now."
+  }
+
+  measure: ex_median_hours_from_last_update_to_now {
+    group_label: "EX measures"
+    type: median
+    sql: ${ex_hours_from_last_update_to_now} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median Time in hours from last update to now."
+  }
+
+  measure: ex_count_distinct_one_touch_solved {
+    group_label: "EX measures"
+    label: "Count Distinct one touch solved"
+    type: count_distinct
+    filters: {
+      field: ex_is_one_touch_solved
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved after only one response from EX specialist."
+  }
+
+  measure: ex_pct_one_touch_solved {
+    group_label: "EX measures"
+    label: "% one touch solved"
+    type: number
+    sql: 1.00 * ${ex_count_distinct_one_touch_solved}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets solved after only one response from EX specialist."
+  }
+
+  #measures first response inside/outside SLA
+  measure: ex_count_first_response_inside_sla {
+    group_label: "EX measures"
+    label: "Count Distinct first response inside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_first_response_inside_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with first EX response inside SLA (24h)."
+  }
+
+  measure: ex_count_first_response_outside_sla {
+    group_label: "EX measures"
+    label: "Count Distinct first response outside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_first_response_inside_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with first EX response outside SLA (24h)."
+  }
+
+  measure: ex_pct_first_response_inside_sla {
+    group_label: "EX measures"
+    label: "% first response inside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_first_response_inside_sla}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: ex_pct_first_response_outside_sla {
+    group_label: "EX measures"
+    label: "% first response outside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_first_response_outside_sla}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+
+  # measures - solved inside/outside SLA
+  measure: ex_count_solved_inside_sla {
+    group_label: "EX measures"
+    label: "Count Distinct solved inside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved inside SLA (48h)."
+  }
+
+  measure: ex_count_solved_outside_sla {
+    group_label: "EX measures"
+    label: "Count Distinct solved outside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved outside SLA (48h)."
+  }
+
+  measure: ex_pct_solved_inside_sla {
+    group_label: "EX measures"
+    label: "% solved inside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_inside_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: ex_pct_solved_outside_sla {
+    group_label: "EX measures"
+    label: "% solved outside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_outside_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+# measures - first solved inside/outside SLA
+  measure: ex_count_first_solved_inside_sla {
+    group_label: "EX measures"
+    label: "Count Distinct first solved inside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_first_solved_inside_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets first solved inside SLA (48h)."
+  }
+
+  measure: ex_count_first_solved_outside_sla {
+    group_label: "EX measures"
+    label: "Count Distinct first solved outside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_first_solved_inside_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets first solved outside SLA (48h)."
+  }
+
+  measure: ex_pct_first_solved_inside_sla {
+    group_label: "EX measures"
+    label: "% first solved inside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_first_solved_inside_sla}/nullif(${ex_count_first_solved_inside_sla}+${ex_count_first_solved_outside_sla},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: ex_pct_first_solved_outside_sla {
+    group_label: "EX measures"
+    label: "% first solved outside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_first_solved_outside_sla}/nullif(${ex_count_first_solved_inside_sla}+${ex_count_first_solved_outside_sla},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+
+
+  #######################
+
+
+  # ----- Sets of fields for drilling ------
+  set: detail {
+    fields: [
+      id,
+      forum_topics.name,
+      forum_topics.id,
+      brands.name,
+      brands.id,
+      groups.name,
+      groups.id,
+      organizations.name,
+      organizations.id,
+      tickets_comment.count,
+      tickets_field_history.count,
+      tickets_tag.count,
+      tickets_tag_history.count
+    ]
+  }
+
+  set: ticket_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
+  }
+
+  set: ticket_escalated_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, is_norah_escalated_by_cx  ]
+  }
+
+
+
+  set: score_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, agent_csat_score, deel_cs_csat_score ]
+  }
+
+  set: response_detail {
+    fields: [
+      ticket_link,
+      created_date,
+      status,
+      via_channel,
+      requester.name,
+      subject,
+      assignee.name,
+      groups.name,
+      minutes_seconds_to_first_assigment,
+      minutes_seconds_between_first_assigment_and_first_response,
+      minutes_seconds_to_first_response,
+      hours_minutes_seconds_to_solve
+    ]
+  }
+
+
+  set: norah_response_detail {
+    fields: [
+      ticket_link,
+      created_date,
+      status,
+      via_channel,
+      requester.name,
+      subject,
+      assignee.name,
+      groups.name,
+      norah_minutes_seconds_to_first_assigment,
+      norah_minutes_seconds_between_first_assigment_and_first_response,
+      norah_minutes_seconds_to_first_response,
+      norah_hours_minutes_seconds_to_solve
+    ]
+  }
+
+  # Customize: Configure your ticket priority settings
+  dimension: priority {
+    type: string
+    sql: case when LOWER(${priority_raw}) = 'low' then '2 - Low'
+          when LOWER(${priority_raw}) = 'normal' then '3 - Normal'
+          when LOWER(${priority_raw}) = 'high' then '4 - High'
+          when LOWER(${priority_raw}) = 'urgent' then '5 - Urgent'
+          when LOWER(${priority_raw}) is null then '1 - Not Assigned' end ;;
+    description: "The urgency with which the ticket should be addressed. Possible values: urgent, high, normal, low"
+    html: {% if value == '1 - Not Assigned' %}
+            <div style="color: black; background-color: grey; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% elsif value == '2 - Low' %}
+            <div style="color: black; background-color: lightgreen; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% elsif value == '3 - Normal' %}
+            <div style="color: black; background-color: yellow; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% elsif value == '4 - High' %}
+            <div style="color: white; background-color: darkred; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% elsif value == '5 - Urgent' %}
+            <div style="color: white; background-color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% else %}
+            <div style="color: black; background-color: blue; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% endif %}
+    ;;
+  }
+
+  # Customize: Define what makes a ticket solved
+  dimension: is_solved {
+    type: yesno
+    sql: ${status} = 'solved' OR ${status} = 'closed' ;;
+  }
+
+  # Customize: Define your subject category buckets
+  dimension: subject_category {
+    sql: CASE
+        WHEN ${subject} LIKE 'Chat%' THEN 'Chat'
+        WHEN ${subject} LIKE 'Offline message%' THEN 'Offline Message'
+        WHEN ${subject} LIKE 'Phone%' THEN 'Phone Call'
+        ELSE 'Other'
+        END
+         ;;
+  }
+
+  dimension: sample_trigger {
+    sql: random()
+         ;;
+  }
+
+}

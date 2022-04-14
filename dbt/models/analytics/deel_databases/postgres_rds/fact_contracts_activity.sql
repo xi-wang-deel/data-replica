@@ -95,6 +95,7 @@ select
     ca.is_month_last_day_or_now,
     ca.contract_id,
     ca.admin_dash_link,
+    ca.contract_type,
     ca.contract_status,
     ca.completed_date,
     ca.start_date,

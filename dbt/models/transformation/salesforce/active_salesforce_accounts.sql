@@ -1,13 +1,13 @@
-{{config({
+{{ config({
     "schema": "salesforce",
     "tags": ["salesforce"]
-  })
-}}
+  }) }}
 
 select
     a.account_id,
     a.deel_company_id_c as deel_organization_id, -- TODO IT NEEDS TO BE DEDUPED HERE
     a.name as account_name,
+    a.website,
     a.created_date as created_date,
     a.owner_id as owner_id,
     a.sdr_owner_user_c as sdr_owner,
@@ -17,6 +17,8 @@ select
     a.type as account_type, -- TO DISCUSS
     a.account_source as source, -- TO DISCUSS // 56% null
     a.partner_lead_source_c as partner_ref_code,
+    a.partner_channel_c_c as partner_channel,
+    a.partner_type_c_c as partner_type,
     a.company_size_c,
     case
         when a.company_size_c = '0-1' then '1. Lower SMB: 1-50'

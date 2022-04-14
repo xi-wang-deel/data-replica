@@ -1,0 +1,651 @@
+view: fact_contracts {
+  sql_table_name: "DBT_POSTGRES_RDS"."FACT_CONTRACTS"
+  ;;
+
+  dimension: contract_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
+  dimension: client_profile_id {
+    type: number
+    sql: ${TABLE}."CLIENT_PROFILE_ID" ;;
+  }
+
+  dimension: contractor_profile_id {
+    type: number
+    sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
+  }
+
+  dimension: creator_profile_id {
+    type: number
+    sql: ${TABLE}."CREATOR_PROFILE_ID" ;;
+  }
+
+  dimension: is_active_now {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIVE_NOW" ;;
+  }
+
+  dimension: team_id {
+    type: number
+    sql: ${TABLE}."TEAM_ID" ;;
+  }
+
+  dimension: eor_team_id {
+    type: number
+    sql: ${TABLE}."EOR_TEAM_ID" ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  dimension: owner_id {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."OWNER_ID" ;;
+  }
+
+  dimension: template_id {
+    type: number
+    sql: ${TABLE}."TEMPLATE_ID" ;;
+  }
+
+  dimension: job_title_id {
+    type: number
+    sql: ${TABLE}."JOB_TITLE_ID" ;;
+  }
+
+  dimension: seniority_id {
+    type: number
+    sql: ${TABLE}."SENIORITY_ID" ;;
+  }
+
+  dimension: contract_oid {
+    type: string
+    sql: ${TABLE}."CONTRACT_OID" ;;
+  }
+
+  dimension: admin_dash_link {
+    type: string
+    sql: ${TABLE}."ADMIN_DASH_LINK";;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
+  }
+
+  dimension: name {
+    type: string
+    sql: ${TABLE}."NAME" ;;
+  }
+
+  dimension: state {
+    type: string
+    sql: ${TABLE}."STATE" ;;
+  }
+
+  dimension: job_title_name {
+    type: string
+    sql: ${TABLE}."JOB_TITLE_NAME" ;;
+  }
+
+  dimension: seniority_level {
+    type: number
+    sql: ${TABLE}."SENIORITY_LEVEL" ;;
+  }
+
+  dimension: seniority_name {
+    type: string
+    sql: ${TABLE}."SENIORITY_NAME" ;;
+  }
+
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE" ;;
+  }
+
+  dimension: contract_type_group {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE_GROUP" ;;
+  }
+
+  dimension: contract_label {
+    type: string
+    sql:
+      case
+        when ${TABLE}."CONTRACT_TYPE" in ('eor')
+          then 'eor'
+        when ${TABLE}."CONTRACT_TYPE" in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
+          then 'contractor'
+        else 'other' end;;
+  }
+
+  dimension_group: completed_at {
+    type: time
+    sql: ${TABLE}."COMPLETED_AT" ;;
+  }
+
+  dimension_group: completion_date {
+    type: time
+    sql: ${TABLE}."COMPLETION_DATE" ;;
+  }
+
+  dimension_group: effective_date {
+    type: time
+    sql: ${TABLE}."EFFECTIVE_DATE" ;;
+  }
+
+  dimension_group: client_signed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week
+    ]
+    sql: CAST(${TABLE}."CLIENT_SIGNED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: contractor_signed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week
+    ]
+    sql: CAST(${TABLE}."CONTRACTOR_SIGNED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: first_sign {
+    type: string
+    sql: ${TABLE}."FIRST_SIGN" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}."CURRENCY" ;;
+  }
+
+  dimension: country {
+    type: string
+    sql: ${TABLE}."COUNTRY" ;;
+  }
+
+  dimension: timezone {
+    type: string
+    sql: CASE
+          WHEN ${TABLE}."TIMEZONE" = 'Africa/Casablanca' THEN 'Etc/GMT-1'
+          WHEN ${TABLE}."TIMEZONE" = 'Europe/Saratov' THEN 'Etc/GMT-4'
+          WHEN ${TABLE}."TIMEZONE" = 'Asia/Atyrau' THEN 'Etc/GMT-5'
+          WHEN ${TABLE}."TIMEZONE" = 'Asia/Qostanay' THEN 'Etc/GMT-6'
+          WHEN ${TABLE}."TIMEZONE" = 'Asia/Yangon' THEN 'Asia/Rangoon'
+          WHEN ${TABLE}."TIMEZONE" = 'Asia/Famagusta' THEN 'Asia/Nicosia'
+          WHEN ${TABLE}."TIMEZONE" = 'America/Nuuk' THEN 'America/Godthab'
+          WHEN ${TABLE}."TIMEZONE" = 'America/Punta_Arenas' THEN 'America/Santiago'
+          ELSE ${TABLE}."TIMEZONE" END
+          ;;
+  }
+
+  dimension_group: termination_notice_date {
+    type: time
+    sql: ${TABLE}."TERMINATION_NOTICE_DATE" ;;
+  }
+
+  dimension: termination_notice_days {
+    type: number
+    sql: ${TABLE}."TERMINATION_NOTICE_DAYS" ;;
+  }
+
+  dimension: withholding_tax_percentage {
+    type: number
+    sql: ${TABLE}."WITHHOLDING_TAX_PERCENTAGE" ;;
+  }
+
+  dimension: invited_client_email {
+    type: string
+    sql: ${TABLE}."INVITED_CLIENT_EMAIL" ;;
+  }
+
+  dimension: note {
+    type: string
+    sql: ${TABLE}."NOTE" ;;
+  }
+
+  dimension: who_reports {
+    type: string
+    sql: ${TABLE}."WHO_REPORTS" ;;
+  }
+
+  dimension: approves {
+    type: number
+    sql: ${TABLE}."APPROVES" ;;
+  }
+
+  dimension: invited_contractor_email {
+    type: string
+    sql: ${TABLE}."INVITED_CONTRACTOR_EMAIL" ;;
+  }
+
+  dimension: is_contractor_invited {
+    type: number
+    sql: ${TABLE}."IS_CONTRACTOR_INVITED" ;;
+  }
+
+  dimension: is_latest_contract_for_contractor {
+    type: number
+    sql: ${TABLE}."IS_LATEST_CONTRACT_FOR_CONTRACTOR" ;;
+  }
+
+  dimension: may_have_equity {
+    type: string
+    sql: ${TABLE}."MAY_HAVE_EQUITY" ;;
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}."DESCRIPTION" ;;
+  }
+
+  dimension: special_clause {
+    type: string
+    sql: ${TABLE}."SPECIAL_CLAUSE" ;;
+  }
+
+  dimension: client_signature {
+    type: string
+    sql: ${TABLE}."CLIENT_SIGNATURE" ;;
+  }
+
+  dimension: pdf {
+    type: string
+    sql: ${TABLE}."PDF" ;;
+  }
+
+  dimension: attachment {
+    type: string
+    sql: ${TABLE}."ATTACHMENT" ;;
+  }
+
+  dimension_group: additional_information_reviewed_at {
+    type: time
+    sql: ${TABLE}."ADDITIONAL_INFORMATION_REVIEWED_AT" ;;
+  }
+
+  dimension_group: signed_completion_date {
+    type: time
+    sql: ${TABLE}."SIGNED_COMPLETION_DATE" ;;
+  }
+
+  dimension: contractor_signature {
+    type: string
+    sql: ${TABLE}."CONTRACTOR_SIGNATURE" ;;
+  }
+
+  dimension: is_main_income {
+    type: string
+    sql: ${TABLE}."IS_MAIN_INCOME" ;;
+  }
+
+  dimension: country_specific_check_items_done {
+    type: string
+    sql: ${TABLE}."COUNTRY_SPECIFIC_CHECK_ITEMS_DONE" ;;
+  }
+
+  dimension: data {
+    type: string
+    sql: ${TABLE}."DATA" ;;
+  }
+
+  dimension_group: created_at {
+    type: time
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: updated_at {
+    type: time
+    sql: ${TABLE}."UPDATED_AT" ;;
+  }
+
+  dimension: new_or_renewal_payment {
+    type: string
+    sql: ${TABLE}."NEW_OR_RENEWAL_PAYMENT" ;;
+  }
+
+  dimension: termination_notice_days_group {
+    type: string
+    sql: ${TABLE}."TERMINATION_NOTICE_DAYS_GROUP" ;;
+  }
+
+  dimension: time_to_countersign {
+    type: number
+    sql: ${TABLE}."TIME_TO_COUNTERSIGN" ;;
+  }
+
+  dimension: days_to_start {
+    type: number
+    sql: ${TABLE}."DAYS_TO_START" ;;
+  }
+
+  dimension: days_to_start_bucket {
+    type: string
+    sql: ${TABLE}."DAYS_TO_START_BUCKET" ;;
+  }
+
+  dimension_group: first_payment {
+    type: time
+    sql: ${TABLE}."FIRST_PAYMENT_AT" ;;
+  }
+
+  dimension_group: last_payment {
+    type: time
+    sql: ${TABLE}."LAST_PAYMENT_AT" ;;
+  }
+
+  dimension_group: next_payment_due {
+    type: time
+    sql: ${TABLE}."NEXT_PAYMENT_DUE_AT" ;;
+  }
+
+  dimension: payment_cycle_status {
+    type: string
+    sql: ${TABLE}."PAYMENT_CYCLE_STATUS" ;;
+  }
+
+  dimension: is_salary_insight_match {
+    type: string
+    sql: ${TABLE}."IS_SALARY_INSIGHT_MATCH" ;;
+  }
+
+  dimension: confidence {
+    type: string
+    sql: ${TABLE}."CONFIDENCE" ;;
+  }
+
+  dimension: is_only_missing_country {
+    type: string
+    sql: ${TABLE}."IS_ONLY_MISSING_COUNTRY" ;;
+  }
+
+  dimension: is_only_missing_seniority {
+    type: string
+    sql: ${TABLE}."IS_ONLY_MISSING_SENIORITY" ;;
+  }
+
+  dimension: is_only_missing_jobtitle {
+    type: string
+    sql: ${TABLE}."IS_ONLY_MISSING_JOBTITLE" ;;
+  }
+
+  dimension: month_scaling {
+    type: number
+    sql: ${TABLE}."MONTH_SCALING" ;;
+  }
+
+  dimension: salary_histogram_bucket {
+    type: number
+    sql: ${TABLE}."SALARY_HISTOGRAM_BUCKET" ;;
+  }
+
+  dimension_group: contractor_signed_at_updated_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week
+    ]
+    sql: CAST(${TABLE}."CONTRACTOR_SIGNED_AT_UPDATED_DATE" AS TIMESTAMP_NTZ) ;;
+    description: "Date of the first contract update related to the fact that contract was signed by contractor."
+  }
+
+  dimension_group: last_status_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_STATUS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Date of the last status update."
+  }
+
+
+  ################
+  # SETS
+  ################
+
+  set: detail {
+    fields: [
+      contract_id,
+      admin_dash_link,
+      client_profile_id,
+      contractor_profile_id,
+      creator_profile_id,
+      time_to_countersign,
+      contract_type_group,
+      status,
+      created_at_time,
+      updated_at_time,
+      effective_date_time,
+      client_signed_time,
+      contractor_signed_time,
+      completed_at_time,
+    ]
+  }
+
+
+  set: details {
+    fields: [
+      contract_id,
+      client_profile_id,
+      client.name,
+      organization.company_name,
+      time_to_countersign,
+      contract_type_group,
+      status
+    ]
+  }
+
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
+  #####################
+  # CUSTOM DIMENSIONS
+  #####################
+
+  dimension: admin_web_link {
+    type: string
+    sql: concat(${TABLE}."ADMIN_DASH_LINK", '/details');;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
+  }
+
+  dimension: admin_payslip_link {
+    type: string
+    sql: concat(${TABLE}."ADMIN_DASH_LINK", '/payslips');;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
+  }
+
+  dimension_group: contractor_signed_timezone {
+    type: time
+    timeframes: [
+      date,
+      time,
+    ]
+    sql: convert_timezone(${timezone}, ${TABLE}."CONTRACTOR_SIGNED_AT") ;;
+  }
+
+  dimension_group: client_signed_timezone {
+    type: time
+    timeframes: [
+      date,
+      time,
+    ]
+    sql: convert_timezone(${timezone}, ${TABLE}."CLIENT_SIGNED_AT") ;;
+  }
+
+  dimension: status_order {
+    type: number
+    sql: CASE
+            WHEN ${status} = 'new' THEN 0
+            WHEN ${status} = 'under_review' THEN 1
+            WHEN ${status} = 'rejected' THEN 2
+            WHEN ${status} = 'waiting_for_employee_contract' THEN 3
+            WHEN ${status} = 'waiting_for_eor_sign' THEN 4
+            WHEN ${status} = 'waiting_for_employee_sign' THEN 6
+            WHEN ${status} = 'waiting_for_contractor_sign' THEN 7
+            WHEN ${status} = 'awaiting_deposit_payment' THEN 8
+            WHEN ${status} = 'waiting_for_client_payment' THEN 9
+            WHEN ${status} = 'processing_payment' THEN 10
+            WHEN ${status} = 'in_progress' THEN 11
+            WHEN ${status} = 'completed' THEN 12
+            WHEN ${status} = 'cancelled' THEN 13
+            WHEN ${status} = 'user_cancelled' THEN 14
+            ELSE 15
+          END;;
+  }
+
+  dimension: payment_cycle_status_is_overdue_or_on_time {
+    type: string
+    sql:  case when ${payment_cycle_status} in ('overdue') then 'Overdue'
+          else 'On_Time'
+    end   ;;
+    description: "Groups to Indicates if payment was made on time or overdue"
+  }
+
+  dimension: days_since_last_update {
+    type: number
+    label: "Days since last contract update"
+    value_format: "0.00"
+    sql: datediff('hour', ${updated_at_raw}, current_timestamp()) / 24 ;;
+  }
+
+  dimension: hours_since_last_status_updated {
+    type: number
+    sql: datediff(hours, ${last_status_updated_time}, current_timestamp()) ;;
+    description: "Time in hours since the last contract status update."
+  }
+
+  dimension: days_since_last_status_updated {
+    type: number
+    sql: datediff(hours, ${last_status_updated_time}, current_timestamp()) / 24 ;;
+    description: "Time in hours since the last contract status update."
+  }
+
+  dimension: days_since_last_update_sla_status {
+    type: string
+    label: "SLA status based on days since last update"
+    sql: case
+          when ${days_since_last_status_updated} < 1.0 then 'A) Within SLA'
+          when ${days_since_last_status_updated} < 2.0 then 'B) SLA in risk'
+          when ${days_since_last_status_updated} >= 2.0 then 'C) SLA missed'
+         end ;;
+    html: {% if value == 'A) Within SLA' %}
+    <div style="color: #58933f; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% elsif value == 'B) SLA in risk' %}
+    <div style="color: #e1ae14; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% elsif value == 'C) SLA missed' %}
+    <div style="color: #cc0000; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% else %}
+    <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% endif %}
+    ;;
+  }
+  ###############
+  # MEASURES
+  ###############
+
+  measure: count {
+    type: count
+    drill_fields: [detail*]
+  }
+
+  measure: count_salary_match {
+    type: sum
+    group_label: "Salary insight measures"
+    sql: case when ${is_salary_insight_match} = 'true' then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_missing_country {
+    type: sum
+    group_label: "Salary insight measures"
+    sql: case when ${is_only_missing_country} = 'true' then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_missing_seniority {
+    type: sum
+    group_label: "Salary insight measures"
+    sql: case when ${is_only_missing_seniority} = 'true' then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_missing_jobtitle {
+    type: sum
+    group_label: "Salary insight measures"
+    sql: case when ${is_only_missing_jobtitle} = 'true' then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: avg_time_countersign {
+    type:  average
+    precision: 2
+    value_format: "0.00"
+    sql: ${time_to_countersign} ;;
+    drill_fields: [details*]
+  }
+
+  measure: avg_days_since_last_update {
+    type: average
+    label: "Avg days since last contract update"
+    value_format: "0.00"
+    sql: ${days_since_last_update} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_since_last_status_updated {
+    type: average
+    label: "Avg days since last status updated"
+    value_format: "0.00"
+    sql: ${days_since_last_status_updated} ;;
+    drill_fields: [detail*]
+  }
+
+}

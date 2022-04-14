@@ -112,6 +112,7 @@ select
     a.account_id,
     a.deel_organization_id,
     a.account_name,
+    a.website,
     a.created_date as account_created_date,
     a.owner_id as account_owner_id,
     a.sdr_owner as account_sdr_owner,

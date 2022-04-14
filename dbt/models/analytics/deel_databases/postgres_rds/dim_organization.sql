@@ -189,6 +189,7 @@ select distinct
     falpipo.last_payment_date,
     iff(fod.organization_id is not null, true, false) as is_fake_org,
     ssa.account_id,
+    ssa.account_type,
     po.name,
     po.extracted_legal_company_name as legal_company_name,
     replace(replace(coalesce(po.extracted_legal_company_name, po.name), ',', ''), '.', '') as legal_company_name_clean,

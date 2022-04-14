@@ -17,6 +17,7 @@ with active_salesforce_leads as (
         l.company_name,
         l.company_website,
         l.lead_phone_number,
+        try_cast(regexp_replace(l.lead_phone_number, '[^[:digit:]]', '') as int) as lead_phone_number_int,
         l.status,
         l.unqualified_reason,
         l.lead_source,
@@ -30,9 +31,6 @@ with active_salesforce_leads as (
         l.converted_date,
         l.opportunity_id,
         o.stage_name
---     FROM DEV_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_leads l
---     left join DEV_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities o
---         on l.opportunity_id = o.opportunity_id
     from {{ ref('active_salesforce_leads') }} as l
         left join {{ ref('active_salesforce_opportunities') }} as o
             on l.opportunity_id = o.opportunity_id
@@ -40,7 +38,6 @@ with active_salesforce_leads as (
 
 channels_before_submission as (
     select *
-    --FROM DEV_TRANSFORMATION.DBT_HEAP.CHANNELS_BEFORE_SUBMISSION
     from {{ ref('channels_before_submission') }}
 )
 
@@ -57,6 +54,7 @@ select
     sf.company_name,
     sf.company_website,
     sf.lead_phone_number,
+    sf.lead_phone_number_int,
     sf.status,
     sf.unqualified_reason,
     sf.lead_source,
@@ -73,8 +71,6 @@ select
     iff(h.work_email is not null, 1, 0) as is_heap_joined,
     h.country_first_touch,
     h.country_last_touch,
-    --TIME_OF_SUBMISSION,
-    --CHANNEL_FIRST_TOUCH,
     case
         when sf.partner_ref_code is not null then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
@@ -84,7 +80,6 @@ select
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
     end as channel_first_touch,
-    --CHANNEL_LAST_TOUCH,
     case
         when sf.partner_ref_code is not null then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
@@ -94,25 +89,21 @@ select
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch
     end as channel_last_touch,
-    --CAMPAIGN_FIRST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
         else h.campaign_first_touch
     end as campaign_first_touch,
-    --CAMPAIGN_LAST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
         else h.campaign_last_touch
     end as campaign_last_touch,
-    --AD_FIRST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
         else h.ad_first_touch
     end as ad_first_touch,
-    --AD_LAST_TOUCH,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null

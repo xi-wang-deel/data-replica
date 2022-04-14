@@ -1,15 +1,19 @@
 connection: "snowflake_analytics"
 
-include: "../views/DBT_PRODUCT/*.view.lkml"
-include: "../views/DBT/*.view.lkml"
-include: "../views/DBT_INTEGRATIONS/*.view.lkml"
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_product/*.view.lkml"
+include: "../views/dbt_product/integrations/*.view.lkml"
+include: "../views/dbt_product/tax_forms/*.view.lkml"
+include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/DBT_INTEGRATIONS/*.view"
-include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
-include: "../views/DBT_SUCCESS/*.view.lkml"
-include: "../views/DBT_REVENUE/*.view.lkml"
+include: "../views/dbt_success/*.view.lkml"
 
-
+################
+#---EXPLORES---#
+################
 
 explore: deel_premium {
   join: dim_client {
@@ -144,3 +148,65 @@ explore: salary_insights {
 explore: fact_referral_invitations {}
 
 explore: fact_csat_ratings {}
+
+explore: 1099_legal_entities {
+  label: "Tax 1099"
+  join: 1099_tax_forms {
+    from: 1099_tax_forms
+    type: left_outer
+    sql_on: ${1099_tax_forms.legal_entity_id} = ${1099_legal_entities.legal_entity_id} ;;
+    relationship: one_to_many
+  }
+}
+
+explore: dim_equities {
+  label: "Equities"
+  join: client {
+    from: dim_client
+    type: left_outer
+    sql_on: ${dim_equities.client_id} = ${client.id} ;;
+    relationship: many_to_one
+  }
+
+  join: contractor {
+    from: dim_contractor
+    relationship: many_to_one
+    sql_on: ${dim_equities.contractor_id} = ${contractor.id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
+  }
+
+
+  join: fact_organization_activity {
+    type: full_outer
+    sql_on: ${fact_organization_activity.organization_id} = ${dim_equities.organization_id}
+    and ${fact_organization_activity.activity_month} = ${dim_equities.created_month};;
+    relationship: one_to_one
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
+  }
+
+  join: client_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${client_country.alpha_2} ;;
+  }
+}

@@ -3,6 +3,7 @@ import sys
 import time
 import logging
 import looker_sdk
+from looker_sdk.rtl import transport
 from termcolor import colored
 
 from utils import (
@@ -25,6 +26,8 @@ db_att = 'analytics_db'
 db_att_id = 14
 spectacles_tests = ['content', 'sql'] # 'assert'
 user_id = int()
+
+class TimeoutOption(transport.PTransportSettings): timeout = 600
 
 
 def main():
@@ -162,7 +165,7 @@ def validate_project() -> bool:
     log.info('Validating lookml')
 
     try:
-        errors = sdk.validate_project(project_id).errors
+        errors = sdk.validate_project(project_id, transport_options=TimeoutOption).errors
         if not errors:
             log.info('No validation errors found!')
             return True

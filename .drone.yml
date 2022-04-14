@@ -76,9 +76,30 @@ steps:
       dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
       dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
   environment:
+    &snowflake-env-vars
     SNOWFLAKE_ANALYTICS_DB: ANALYTICS
     SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
     SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
+
+- name: dbt seed
+  image: python:3.7.10-slim
+  depends_on:
+    - build dbt
+  when:
+    event:
+      - push
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      export DBT_PROFILES_DIR=/drone/src/dbt
+      pip3 install -r orchestration/dbt_seed/requirements.txt
+      python3 orchestration/dbt_seed/dbt_csv_seed.py
+  environment:
+    <<: *dbt-config
+    <<: *snowflake-env-vars
+    PRIVATE_KEY_PATH: /drone/src/airflow/dags/dbt/rsa_dbt_enc_key.p8
+    GITHUB_AUTH_TOKEN:
+      from_secret: GITHUB_AUTH_TOKEN
 
 - name: set key path
   image: mikefarah/yq:4.18.1

@@ -47,15 +47,15 @@ def get_pr_files(wanted_folder: list=None) -> dict:
     
         res = make_request(pr_endpoint, headers=headers).json()
         PR_NUMBER = [pr['number'] for pr in res][0]
-
+        
         return get_pr_files(wanted_folder)
 
     else:
         raise Exception('No PR number found')
+        
     
     res = make_request(pr_endpoint, headers=headers)
     file_response = res.json()
-
     while 'next' in res.links.keys():
         res = make_request(res.links['next']['url'], headers=headers)
         file_response.extend(res.json())

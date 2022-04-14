@@ -14,7 +14,8 @@ select
     k.value['text']::varchar as note_text,
     iff(check_json(k.value['text']::varchar) is null, parse_json(k.value['text']::varchar), null)['reason']::varchar as ex_reason,
     iff(check_json(k.value['text']::varchar) is null, parse_json(k.value['text']::varchar), null)['tag']::varchar as ex_tag,
-    try_cast(iff(check_json(k.value['text']::varchar) is null, parse_json(k.value['text']::varchar), null)['required_action_date']::text as date) as ex_required_action_date
+    try_cast(iff(check_json(k.value['text']::varchar) is null, parse_json(k.value['text']::varchar), null)['required_action_date']::text as date) as ex_required_action_date,
+    rank() over(partition by profile_id, ex_tag order by modified_at desc) as ex_rank
 from
     {{ source('deel_admin', 'profilenotes') }} p,
     lateral flatten(p."VALUES") k

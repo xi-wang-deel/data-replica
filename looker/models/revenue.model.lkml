@@ -1,11 +1,16 @@
 connection: "snowflake_analytics"
 
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_partnerships/*.view.lkml"
-include: "../views/DBT_POSTGRES_RDS/*.view.lkml"                # include all views in the views/ folder in this project
-include: "../views/DBT_REVENUE/*.view.lkml"                # include all views in the views/ folder in this project
-include: "../views/DBT/*.view.lkml"                # include all views in the views/ folder in this project
-include: "../views/DBT_EOR/*.view.lkml"                # include all views in the views/ folder in this project
+
+################
+#---EXPLORES---#
+################
 
 explore: revenues {
   join: revenue_stream {
@@ -22,7 +27,6 @@ explore: revenues {
   }
 
   join: partner_pricebook {
-    #from: partner_pricebook
     from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one

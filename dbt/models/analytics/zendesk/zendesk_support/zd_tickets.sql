@@ -115,6 +115,18 @@ first_ever_group as (
     from {{ source('zendesk_support', 'ticket_field_history') }} as t
     where t.field_name = 'group_id'
     qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1
+),
+
+last_comment as (
+    select
+        ticket_id,
+        max(case when comment_author_role = 'Agent' then created end) as last_agent_comment_created_at,
+        max(case when comment_author_role = 'Requestor' then created end) as last_requestor_comment_created_at,
+        max(case when is_employee_experience = true then created end) as last_employee_experience_comment_created_at,
+        max(case when is_payroll = true then created end) as last_payroll_comment_created_at,
+        max(case when is_customer_support = true then created end) as last_customer_support_comment_created_at
+    from {{ ref('zd_tickets_comment') }}
+    group by 1
 )
 
 select
@@ -208,7 +220,12 @@ select
     end as created_date_category,
     rci.last_chat_load_root_cause,
     rci.root_cause_team,
-    rci.last_root_cause_date
+    rci.last_root_cause_date,
+    lc.last_agent_comment_created_at,
+    lc.last_requestor_comment_created_at,
+    lc.last_employee_experience_comment_created_at,
+    lc.last_payroll_comment_created_at,
+    lc.last_customer_support_comment_created_at
 from {{ source('zendesk_support', 'ticket') }} as tic
     left join {{ source('zendesk_support', 'user') }} as ur
         on tic.submitter_id = ur.id
@@ -222,3 +239,5 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on feg.ticket_id = tic.id
     left join raw.zendesk_support."GROUP" as g
         on feg.first_group_id = g.id
+    left join last_comment lc
+        on lc.ticket_id = tic.id
