@@ -12,14 +12,6 @@ include: "../views/dbt_sales/*.view.lkml"
 #---EXPLORES---#
 ################
 
-explore: contracts_activity {
-  join: derived_active_entity_count {
-    type: left_outer
-    sql_on: ${contracts_activity.eor_name} = ${derived_active_entity_count.eor_name} ;;
-    relationship: many_to_one
-  }
-}
-
 explore: fact_eor_contracts {
   join: contract {
     from: fact_contracts
