@@ -1,14 +1,24 @@
 connection: "snowflake_analytics"
 
-include: "../views/dbt_sales/*.view.lkml"
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
 include: "../views/dbt_revops/*.view.lkml"
-include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
-include: "../views/DBT/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
+
+##############
+#---ACCESS---#
+##############
 
 access_grant: can_access_crediting_data {
   user_attribute: can_access_crediting_data
   allowed_values: ["yes"]
 }
+
+################
+#---EXPLORES---#
+################
 
 explore: fact_organization_activity {
   join: organization {

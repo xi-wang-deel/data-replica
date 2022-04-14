@@ -1,7 +1,13 @@
 connection: "snowflake_analytics"
 
-include: "../views/DBT_BUSINESS_CONTROL/*.view.lkml"
-include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
-include: "../views/DBT/*.view.lkml"
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_business_control/*.view.lkml"
+
+################
+#---EXPLORES---#
+################
 
 explore: month_metrics {}

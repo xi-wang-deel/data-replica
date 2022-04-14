@@ -1,8 +1,14 @@
 connection: "snowflake_analytics"
 
-include: "../views/DBT_TREASURY/*.view.lkml"
-include: "../views/DBT/*.view.lkml"
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_treasury/*.view.lkml"
 
+################
+#---EXPLORES---#
+################
 explore: financial_account {
   from: dim_treasury_account
   join: financial_institution {

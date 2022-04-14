@@ -1,10 +1,16 @@
 connection: "snowflake_analytics"
 
-include: "../views/DBT_OKRS/*.view.lkml"                # include all views in the views/ folder in this project
-include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
-include: "../views/DBT_PAYMENTS/*.view.lkml"
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_okrs/*.view.lkml"             
+include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/DBT/*.view.lkml"
+
+################
+#---EXPLORES---#
+################
 
 explore: fact_invoice_components {
   sql_always_where: ${status} = 'paid' and ${team_id} is not null ;;
