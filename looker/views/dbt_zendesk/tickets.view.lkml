@@ -465,11 +465,13 @@ view: tickets{
       date,
       time
     ]
+
     sql: case
-            when ${last_employee_experience_comment_created_at_time} >= ${last_payroll_comment_created_at_time}
-            then ${last_employee_experience_comment_created_at_time}
-            else ${last_payroll_comment_created_at_time}
-        end ;;
+            when greatest(coalesce(${TABLE}.last_employee_experience_comment_created_at, '1901-01-01'::timestamp_ntz), coalesce(${TABLE}.last_payroll_comment_created_at, '1901-01-01'::timestamp_ntz)) = '1901-01-01'
+            then null
+            else greatest(coalesce(${TABLE}.last_employee_experience_comment_created_at, '1901-01-01'::timestamp_ntz), coalesce(${TABLE}.last_payroll_comment_created_at, '1901-01-01'::timestamp_ntz))
+        end
+            ;;
   }
 
   #### TIME TO X fields ####
