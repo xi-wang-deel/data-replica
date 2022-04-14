@@ -351,7 +351,7 @@ def get_model_explores(views: list, dbt_models: list) -> list:
                 if sql_table_name in dbt_models:
                     model_exp.append(('dbt', f'{model}/{model_explore.name}'))
 
-            time.sleep(1)
+            time.sleep(1.5)
         time.sleep(1)
     
     return model_exp
