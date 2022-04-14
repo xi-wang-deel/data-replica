@@ -23,15 +23,22 @@ with active_client_contracts as (
     from 
         {{ ref('dim_date') }} d
         left join {{ active_snapshot('contract_snapshot') }} c
-            on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
-            and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
-            and c.contract_id > 0
-            and (
-                (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                    and c.completed_at is null)  
-                or (c.status in ('completed', 'cancelled', 'user_cancelled')
-                    and c.completed_at >= d.date)
-                )
+            on
+             case
+                when c.contract_type != 'shield_msa' then
+                    greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
+                    and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
+                else
+                    c.created_at <= d.date
+                    and (c.created_at is not null)
+             end
+                    and c.contract_id > 0
+                    and (
+                        (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
+                            and c.completed_at is null)
+                        or (c.status in ('completed', 'cancelled', 'user_cancelled')
+                            and c.completed_at >= d.date)
+                        )
         left join {{ active_snapshot('eor_contract_snapshot') }} ec 
             on c.contract_id = ec.contract_id
     where 
