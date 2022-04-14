@@ -402,6 +402,76 @@ view: tickets{
     description: "Descriptive information about statuses with proper order."
   }
 
+  dimension_group: last_agent_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_agent_comment_created_at ;;
+  }
+
+    dimension_group: last_requestor_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_requestor_comment_created_at ;;
+  }
+
+  dimension_group: last_employee_experience_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_employee_experience_comment_created_at ;;
+  }
+
+  dimension_group: last_payroll_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_payroll_comment_created_at ;;
+  }
+
+  dimension_group: last_customer_support_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_customer_support_comment_created_at ;;
+  }
+
+  dimension_group: last_ex_or_payroll_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: case
+            when ${last_employee_experience_comment_created_at_time} >= ${last_payroll_comment_created_at_time}
+            then ${last_employee_experience_comment_created_at_time}
+            else ${last_payroll_comment_created_at_time}
+        end ;;
+  }
+
   #### TIME TO X fields ####
 
   dimension: days_to_solve {
@@ -1406,15 +1476,15 @@ view: tickets{
   dimension: ex_hours_from_last_comment_or_update_to_now {
     group_label: "EX dimensions"
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, coalesce(${tickets_escalations_to_emp_exp.last_comment_created_raw}, ${updated_raw}), current_timestamp())/60 ;;
-    description: "Time in hours from last comment or update to now."
+    sql: 1.00 * TIMESTAMPDIFF(minute, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/60 ;;
+    description: "Time in hours from last EX comment or update to now."
   }
 
   dimension: ex_days_from_last_comment_or_update_to_now {
     group_label: "EX dimensions"
     type: number
-    sql: 1.00 * TIMESTAMPDIFF(hour, coalesce(${tickets_escalations_to_emp_exp.last_comment_created_raw}, ${updated_raw}), current_timestamp())/24 ;;
-    description: "Time in days from last comment or update to now."
+    sql: 1.00 * TIMESTAMPDIFF(hour, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/24 ;;
+    description: "Time in days from last EX comment or update to now."
   }
 
 

@@ -87,6 +87,11 @@ view: tickets_comment {
     sql: ${TABLE}.is_employee_experience ;;
   }
 
+  dimension: is_payroll {
+    type: yesno
+    sql: ${TABLE}.is_payroll ;;
+  }
+
   dimension: is_customer_support {
     type: yesno
     sql: ${TABLE}.is_customer_support ;;
@@ -110,6 +115,12 @@ view: tickets_comment {
   }
 
   measure: days_since_last_agent_comment {
+    type: number
+    sql: datediff(hour, max(case when ${comment_author} = 'Agent' then ${created_time} end), current_timestamp())/24;;
+    value_format: "0.0"
+  }
+
+  measure: days_since_last_ex_agent_comment {
     type: number
     sql: datediff(hour, max(case when ${comment_author} = 'Agent' then ${created_time} end), current_timestamp())/24;;
     value_format: "0.0"
