@@ -1,7 +1,7 @@
 {% snapshot invoice_payments_transactions_snapshot %}
 
 {{ config(
-    tags = ['deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = "invoice_id || ' - ' || payments_transaction_id",
     strategy = 'check',
