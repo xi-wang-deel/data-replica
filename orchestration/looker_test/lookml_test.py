@@ -3,6 +3,7 @@ import sys
 import time
 import logging
 import looker_sdk
+from looker_sdk import models
 from looker_sdk.rtl import transport
 from termcolor import colored
 
@@ -23,7 +24,7 @@ sdk = looker_sdk.init40()
 
 project_id = 'deel'
 db_att = 'analytics_db'
-db_att_id = 14
+DB_ATT_ID = 14
 spectacles_tests = ['content', 'sql'] # 'assert'
 user_id = int()
 
@@ -150,8 +151,8 @@ def sync_looker():
     log.info('Syncing Looker branch')
     
     # Connect to PR Branch in looker
-    sdk.update_session({'workspace_id':'dev'})
-    sdk.update_git_branch(project_id, body={'name':SOURCE_BRANCH})
+    sdk.update_session(models.WriteApiSession(workspace_id='dev'))
+    sdk.update_git_branch(project_id, models.WriteGitBranch(name=SOURCE_BRANCH))
 
     active_branch = sdk.git_branch(project_id)
     log.info(colored('Using branch: ' + active_branch.name, 'green'))
@@ -192,7 +193,7 @@ def validate_project() -> bool:
 def open_looker_user(user_id: int) -> None:
     """Set the db user attribute value to open"""
     user_att_val = sdk.set_user_attribute_user_value(
-        user_id, db_att_id, body={'value': 'open'})
+        user_id, DB_ATT_ID, body=models.WriteUserAttributeWithValue(value='open'))
     assert user_att_val.value == 'open'
     return
 
@@ -215,7 +216,7 @@ def set_drone_user(dbt_models: list) -> int:
                 continue
 
             user_val = sdk.user_attribute_user_values(
-                user_id, user_attribute_ids=db_att_id)[0]
+                user_id, user_attribute_ids=models.DelimSequence([DB_ATT_ID]))[0]
 
             assert user_val.name == db_att
             if not user_val.value == 'open':
@@ -223,7 +224,7 @@ def set_drone_user(dbt_models: list) -> int:
                 continue
 
             user_att_val = sdk.set_user_attribute_user_value(
-                user_id, db_att_id, body={'value': pr_db})
+                user_id, DB_ATT_ID, body=models.WriteUserAttributeWithValue(value=pr_db))
             
             if user_att_val.value == pr_db:
                 drone_user = user_name
