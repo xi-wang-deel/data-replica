@@ -98,6 +98,8 @@ steps:
     <<: *dbt-config
     <<: *snowflake-env-vars
     PRIVATE_KEY_PATH: /drone/src/airflow/dags/dbt/rsa_dbt_enc_key.p8
+    GITHUB_AUTH_TOKEN:
+      from_secret: GITHUB_AUTH_TOKEN
 
 - name: set key path
   image: mikefarah/yq:4.18.1
