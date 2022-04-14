@@ -220,6 +220,11 @@ view: dim_contractor {
     sql: ${TABLE}."PHONE_NUMBER" ;;
   }
 
+  dimension: phone_number_int {
+    type: number
+    sql: ${TABLE}."PHONE_NUMBER_INT" ;;
+  }
+
   dimension: total_advances {
     type: number
     sql: ${TABLE}."TOTAL_ADVANCES" ;;

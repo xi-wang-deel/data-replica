@@ -134,7 +134,11 @@ select
     case
         when ps.company_data['phone']::string ilike '%code%' then ps.company_data['phone']['code']::string || ps.company_data['phone']['number']::string
         else ps.company_data['phone']::string
-    end as phone_number
+    end as phone_number,
+    case
+        when ps.company_data['phone']::string ilike '%code%' then try_cast(concat(regexp_replace(ps.company_data['phone']['code'], '[^[:digit:]]', ''), regexp_replace(ps.company_data['phone']['number'], '[^[:digit:]]', '')) as int)
+        else try_cast(regexp_replace(ps.company_data['phone'], '[^[:digit:]]', '') as int)
+    end as phone_number_int
 from
     {{ active_snapshot('profile_snapshot') }} ps
     left join deduping_team_profile dtp

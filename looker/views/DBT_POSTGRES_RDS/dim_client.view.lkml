@@ -105,6 +105,11 @@ view: dim_client {
     sql: ${TABLE}."PHONE_NUMBER" ;;
   }
 
+  dimension: phone_number_int {
+    type: number
+    sql: ${TABLE}."PHONE_NUMBER_INT" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [id, name,email]
