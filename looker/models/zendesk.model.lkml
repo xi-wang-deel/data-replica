@@ -1,0 +1,25 @@
+connection: "snowflake_analytics"
+
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
+include: "../views/dbt_zendesk/*.view.lkml"
+
+################
+#---EXPLORES---#
+################
+
+explore: chatloads_30days {}
+explore: chatloads_home_team_percontract {}
+explore: chatloads_monthly {}
+explore: chatloads_payments_peruser {}
+explore: chatloads_per_active_contract {}
+explore: zd_chatloads_per_active {}
+explore: zd_cx_root_cause_aggregation {}
+
+include: "../views/zendesk/agent.explore"
+include: "../views/zendesk/agents_activity.explore"
+include: "../views/zendesk/ticket_comment_response_times.explore"
+include: "../views/zendesk/tickets.explore"
