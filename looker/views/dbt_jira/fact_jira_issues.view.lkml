@@ -596,23 +596,23 @@ dimension_group: sla_start_timer{
     type: string
     label: "SLA Time to Resolution"
     sql: case
-          when  (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.issue_category} = 'Mass Update' and ${fact_jira_issues.days_time_since_created} > 4)
+          when  (${issue_project_key} = 'CD' AND ${issue_category} = 'Mass Update' and ${days_time_since_created} > 4)
                 then 'Outside SLA'
-          when  (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 4)
+          when  (${issue_project_key} = 'CD' AND ${priority} = 'Urgent' AND ${issue_category} <> 'Mass Update' AND ${hours_time_since_created} > 4)
                 then 'Outside SLA'
-          when  (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 12)
+          when  (${issue_project_key} = 'CD' AND ${priority} = 'High' AND ${issue_category} <> 'Mass Update' AND ${hours_time_since_created} > 12)
                 then 'Outside SLA'
-          when  (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.hours_time_since_created} > 60)
+          when  (${issue_project_key} = 'CD' AND ${priority} = 'Medium' AND ${issue_category} <> 'Mass Update' AND ${hours_time_since_created} > 60)
                 then 'Outside SLA'
-          when  (${fact_jira_issues.issue_project_key} = 'CD' AND ${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.issue_category} <> 'Mass Update' AND ${fact_jira_issues.days_time_since_created} > 7)
+          when  (${issue_project_key} = 'CD' AND ${priority} = 'Low' AND ${issue_category} <> 'Mass Update' AND ${days_time_since_created} > 7)
                 then 'Outside SLA'
-           when  (${fact_jira_issues.issue_project_key} in ('OSHD') AND ${fact_jira_issues.priority} = 'Urgent' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+           when  (${issue_project_key} in ('OSHD') AND ${priority} = 'Urgent' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
-          when  (${fact_jira_issues.issue_project_key} in ('OSHD') AND ${fact_jira_issues.priority} = 'High' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD') AND ${priority} = 'High' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
-          when  (${fact_jira_issues.issue_project_key} in ('OSHD') AND ${fact_jira_issues.priority} = 'Medium' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD') AND ${priority} = 'Medium' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
-          when  (${fact_jira_issues.issue_project_key} in ('OSHD') AND ${fact_jira_issues.priority} = 'Low' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD') AND ${priority} = 'Low' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
           else 'Inside SLA'
           end;;
@@ -623,13 +623,13 @@ dimension_group: sla_start_timer{
 #   type: string
 #   label: "SLA First Response Time"
 #   sql: case
-#         when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'Urgent' AND ${fact_jira_issues.hours_first_response_time_calculation} > 1)
+#         when  (${issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${priority} = 'Urgent' AND ${hours_first_response_time_calculation} > 1)
 #               then 'Outside SLA'
-#         when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'High' AND ${fact_jira_issues.hours_first_response_time_calculation} > 4)
+#         when  (${issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${priority} = 'High' AND ${hours_first_response_time_calculation} > 4)
 #               then 'Outside SLA'
-#         when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'Medium' AND ${fact_jira_issues.hours_first_response_time_calculation} > 12)
+#         when  (${issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${priority} = 'Medium' AND ${hours_first_response_time_calculation} > 12)
 #               then 'Outside SLA'
-#         when  (${fact_jira_issues.issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${fact_jira_issues.priority} = 'Low' AND ${fact_jira_issues.days_first_response_time_calculation} > 1)
+#         when  (${issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${priority} = 'Low' AND ${days_first_response_time_calculation} > 1)
 #               then 'Outside SLA'
 #         else 'Inside SLA'
 #         end;;
@@ -639,7 +639,7 @@ dimension_group: sla_start_timer{
   dimension: created_month_half {
     type: string
     sql:  case
-           when extract(day from ${fact_jira_issues.created_day_raw}) between 1 and 15 then '1st half'
+           when extract(day from ${created_day_raw}) between 1 and 15 then '1st half'
            else '2nd half' end  ;;
     description: "Specify if issue was created in 1st or 2nd half of the month."
   }
@@ -724,7 +724,7 @@ dimension_group: sla_start_timer{
             when ${OPS_SD_SubCategory} = 'TechOps - Product Bug Reporting & Technical Operations Request' then ${id}
         end ;;
     #filters: {
-    #  field: fact_jira_issues.project_name
+    #  field: project_name
     #  value: "CS-DEV"
     #}
     drill_fields: [csdev_detail*]

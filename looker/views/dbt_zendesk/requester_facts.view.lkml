@@ -1,3 +1,5 @@
+include: "tickets.explore.lkml"
+
 view: requester_facts {
   derived_table: {
     explore_source: tickets {

@@ -45,13 +45,6 @@ view: 1099_tax_forms {
     description: "Indicates Overall Amount paid to Contractor by Client in USD"
   }
 
-  dimension: legal_entity_all_status {
-    type: string
-    hidden:  yes
-    sql: ${TABLE}."ARRAY_ALL_STATUSES" ;;
-    description: "ARRAY with  all forms Statuses for the presented Tax Year"
-  }
-
   dimension: tax_form_id {
     type: number
     sql: ${TABLE}."TAX_FORM_ID" ;;

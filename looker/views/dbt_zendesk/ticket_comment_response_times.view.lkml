@@ -1,3 +1,4 @@
+include: "tickets.explore.lkml"
 include: "ticket_comment_response_times.view.lkml"
 
 view: ticket_comment_response_times {

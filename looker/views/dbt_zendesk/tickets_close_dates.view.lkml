@@ -1,3 +1,5 @@
+include: "tickets.explore.lkml"
+
 # Calculates the "Closed Date" for each ticket (i.e. date diff between when status was last changed to "closed" and ticket created date)
 view: tickets_close_dates {
   derived_table: {

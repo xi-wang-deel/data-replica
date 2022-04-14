@@ -1,10 +1,16 @@
 connection: "snowflake_analytics"
 
-include: "../views/dbt_sales/*.view.lkml"
-include: "../views/DBT_POSTGRES_RDS/*.view.lkml"
-include: "../views/DBT/*.view.lkml"
-include: "../views/dbt_partnerships/*.view.lkml"
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
 include: "../views/dbt_marketing/*.view.lkml"
+include: "../views/dbt_partnerships/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
+
+################
+#---EXPLORES---#
+################
 
 explore: salesforce_model {
   sql_always_where: ${partner_ref_code} is not null ;;
@@ -24,11 +30,11 @@ explore: salesforce_model {
     sql_on: ${organization.account_id} = ${salesforce_model.account_id} ;;
   }
 
-    join: fact_organization_activity {
-      from: fact_organization_activity
-      type: left_outer
-      relationship: many_to_many
-      sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
-    }
+  join: fact_organization_activity {
+    from: fact_organization_activity
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
+  }
 
 }

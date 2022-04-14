@@ -1,7 +1,11 @@
-include: "../../views/zendesk/*.view.lkml"
-include: "../../views/DBT_POSTGRES_RDS/*.view.lkml"
-include: "../../views/DBT_JIRA/*.view.lkml"
-include: "../../views/zendesk/playvox/*.view.lkml"
+# Standard includes
+include: "../../views/dbt/*.view.lkml"
+include: "../../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../../views/dbt_aml/*.view.lkml"
+include: "../../views/dbt_jira/*.view.lkml"
+include: "../../views/dbt_zendesk/*.view.lkml"
+include: "../../views/dbt_zendesk/playvox/*.view.lkml"
 include: "users.view.lkml"
 
 explore: tickets {
@@ -272,7 +276,3 @@ join: tickets_chats {
   }
 
 }
-
-explore:  agents_aggregations {
-  label: " Agents Activity"
-  }

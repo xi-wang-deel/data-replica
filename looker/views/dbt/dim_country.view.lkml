@@ -8,6 +8,11 @@ view: dim_country {
     description: "Two digit country code."
   }
 
+  dimension: alpha_32 {
+    type: string
+    sql: ${TABLE}."ALPHA_3" ;;
+    description: "Three digit country code."
+  }
 
   dimension: alpha_3 {
     type: string
