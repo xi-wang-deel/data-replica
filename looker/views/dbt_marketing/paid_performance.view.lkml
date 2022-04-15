@@ -178,6 +178,29 @@ view: paid_performance {
     sql: ${TABLE}."DAYS_SINCE_LATEST_SPEND" ;;
   }
 
+  parameter: measure_selector {
+    type: string
+    allowed_value: { label: "Spend" value: "spend" }
+    allowed_value: { label: "Leads" value: "leads" }
+    allowed_value: { label: "Cost per Demo Booked" value: "cost_per_demo_booked" }
+    allowed_value: { label: "Cost per Demo Converted" value: "cost_per_demo_converted" }
+    allowed_value: { label: "Ratio Demo to SQO" value: "ratio_demo_booked_to_sqo" }
+  }
+
+  measure: metric {
+    label_from_parameter: measure_selector
+    type: number
+    sql:
+      CASE
+      WHEN {% parameter measure_selector %} = 'spend' THEN ${spend}
+      WHEN {% parameter measure_selector %} = 'leads' THEN ${leads}
+      WHEN {% parameter measure_selector %} = 'cost_per_demo_booked' THEN ${cost_per_demo_booked}
+      WHEN {% parameter measure_selector %} = 'cost_per_demo_converted' THEN ${cost_per_demo_converted}
+      WHEN {% parameter measure_selector %} = 'ratio_demo_booked_to_sqo' THEN ${ratio_demo_booked_to_sqo}
+      ELSE NULL
+    END ;;
+  }
+
     ############
     #---SETS---#
     ############
