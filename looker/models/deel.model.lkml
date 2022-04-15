@@ -6,7 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
-include: "../views/dbt_okrs/*.view.lkml"  
+include: "../views/dbt_okrs/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
@@ -52,6 +52,13 @@ explore: contracts_activity {
   join: derived_active_entity_count {
     type: left_outer
     sql_on: ${contracts_activity.eor_name} = ${derived_active_entity_count.eor_name} ;;
+    relationship: many_to_one
+  }
+
+  join: employment_country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${contracts_activity.employment_country} = ${employment_country.alpha_2} ;;
     relationship: many_to_one
   }
 }
