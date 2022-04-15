@@ -10,52 +10,52 @@ view: dim_jira_status_duration {
 
   dimension: total_hours_as_awaiting_feedback {
     type: number
-    sql: ${TABLE}."TOTAL_HOURS_AS_AWAITING_FEEDBACK" ;;
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_AWAITING_FEEDBACK",0) ;;
   }
 
   dimension: total_hours_as_backlog {
     type: number
-    sql: ${TABLE}."TOTAL_HOURS_AS_BACKLOG" ;;
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_BACKLOG",0) ;;
   }
 
   dimension: total_hours_as_in_progress {
     type: number
-    sql: ${TABLE}."TOTAL_HOURS_AS_IN_PROGRESS" ;;
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_IN_PROGRESS",0) ;;
   }
 
   dimension: total_hours_as_onhold {
     type: number
-    sql: ${TABLE}."TOTAL_HOURS_AS_ONHOLD" ;;
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_ONHOLD",0) ;;
   }
 
   dimension: total_hours_as_open {
     type: number
-    sql: ${TABLE}."TOTAL_HOURS_AS_OPEN" ;;
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_OPEN",0) ;;
   }
 
   dimension: total_hours_as_pending_external {
     type: number
-    sql: ${TABLE}."TOTAL_HOURS_AS_PENDING_EXTERNAL" ;;
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_EXTERNAL",0) ;;
   }
 
   dimension: total_hours_as_pending_internal {
     type: number
-    sql: ${TABLE}."TOTAL_HOURS_AS_PENDING_INTERNAL" ;;
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_INTERNAL",0) ;;
   }
 
   dimension: total_hours_as_reopened {
     type: number
-    sql: ${TABLE}."TOTAL_HOURS_AS_REOPENED" ;;
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_REOPENED",0) ;;
   }
 
   dimension: total_hours_processing_by_ex {
     type: number
-    sql:  ${TABLE}."TOTAL_HOURS_AS_BACKLOG" + ${TABLE}."TOTAL_HOURS_AS_IN_PROGRESS" + ${TABLE}."TOTAL_HOURS_AS_OPEN" + ${TABLE}."TOTAL_HOURS_AS_REOPENED";;
+    sql:  ${total_hours_as_backlog} + ${total_hours_as_in_progress} + ${total_hours_as_open} + ${total_hours_as_reopened} ;;
   }
 
   dimension: total_hours_processing_by_non_ex {
     type: number
-    sql: ${TABLE}."TOTAL_HOURS_AS_AWAITING_FEEDBACK" + ${TABLE}."TOTAL_HOURS_AS_ONHOLD" + ${TABLE}."TOTAL_HOURS_AS_PENDING_EXTERNAL" + ${TABLE}."TOTAL_HOURS_AS_PENDING_INTERNAL" ;;
+    sql: ${total_hours_as_awaiting_feedback} + ${total_hours_as_onhold} + ${total_hours_as_pending_external} + ${total_hours_as_pending_internal} ;;
   }
 
 
