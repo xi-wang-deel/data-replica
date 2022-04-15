@@ -35,6 +35,13 @@ explore: fact_jira_issues {
     relationship: one_to_many
     }
 
+  join: jira_status_duration {
+    from: dim_jira_status_duration
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_status_duration.issue_id} ;;
+    relationship: one_to_one
+  }
+
   join: zd_jira_links {
     view_label: "Ι Linked ZD Tickets"
     type: left_outer
@@ -307,4 +314,3 @@ explore: legal_jiras {
     relationship: one_to_many
   }
 }
-
