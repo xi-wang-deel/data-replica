@@ -974,7 +974,7 @@ view: tickets{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_CX_ESCALATED" = 0 and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') then true else false end;;
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) then true else false end;;
   }
 
   dimension: bool_csm_to_norah {
@@ -995,7 +995,7 @@ view: tickets{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_CX_ESCALATED" = 1 and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') then true else false end;;
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') then true else false end;;
   }
 
   dimension: bool_csm_to_norah_no_tag {
@@ -1003,6 +1003,30 @@ view: tickets{
     type: yesno
     hidden:  yes
     sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 0 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
+  }
+
+  dimension: is_csm_inbox{
+    group_label: "CS Ops dimensions"
+    label: "Is CSM Inbox"
+    type: yesno
+    hidden:  no
+    sql: case when ${TABLE}."FIRST_GROUP_EVER" like '%CSM Inbox%' then true else false end;;
+  }
+
+  dimension: is_obm_inbox{
+    group_label: "CS Ops dimensions"
+    label: "Is OBM Inbox"
+    type: yesno
+    hidden:  no
+    sql: case when ${TABLE}."FIRST_GROUP_EVER" like '%OBM Inbox%' then true else false end;;
+  }
+
+  dimension: filter_all_csm_obm{
+    group_label: "CS Ops dimensions"
+    label: "Filter Only CSM/OBM"
+    type: yesno
+    hidden:  no
+    sql: case when ${TABLE}."FIRST_GROUP_EVER" like any ('%OBM Inbox%','%CSM Inbox%') then true else false end;;
   }
 
   measure: count_csm_owned {
