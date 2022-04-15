@@ -36,6 +36,7 @@ issue_last_status_in_sprint as (
         ls.sprint_start_date,
         ls.sprint_end_date,
         ls.sprint_name,
+        iff(current_date() between ls.sprint_start_date and ls.sprint_end_date, 'Current sprint', ls.sprint_name::text) as sprint_name_or_current,
         ls.sprint_goal,
         ls.max_sprint,
         ls.is_last_sprint,
