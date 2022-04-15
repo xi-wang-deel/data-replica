@@ -1,0 +1,56 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "jira",
+    tags = ["jira"]
+) }}
+
+with base as (
+    select
+        cl.issue_id,
+        cl.created_at,
+        cl.field_name,
+        cl.status_update,
+        cl.field_updated_at,
+        cl.update_is_active,
+        ji.legal_request_type
+    from {{ ref('jira_changelogs') }} as cl
+        left join {{ ref('jira_issues') }} as ji
+            on ji.issue_id = cl.issue_id
+    where cl.field_name = 'Status'
+    and ji.legal_request_type is not null
+    order by cl.issue_id desc, cl.field_updated_at asc
+),
+
+date_diff_calculation as (
+    select
+        issue_id,
+        created_at,
+        field_name,
+        status_update as status,
+        field_updated_at as status_updated_at,
+        update_is_active,
+        lag(field_updated_at) over (partition by issue_id order by field_updated_at desc) as next_status_updated_at,
+        lag(status_update) over (partition by issue_id order by field_updated_at desc) as next_status,
+        datediff(minutes, status_updated_at, coalesce(next_status_updated_at,current_timestamp())) as date_diff_minutes
+    from base
+    order by issue_id desc, field_updated_at asc
+),
+
+status_duration as (
+    select
+        issue_id,
+        sum(case when status = 'Backlog' then date_diff_minutes end) / 60 as total_hours_as_backlog,
+        sum(case when status = 'In  Progress' then date_diff_minutes end) / 60 as total_hours_as_in_progress,
+        sum(case when status = 'Pending External' then date_diff_minutes end) / 60 as total_hours_as_pending_external,
+        sum(case when status = 'Awaiting Feedback' then date_diff_minutes end) / 60 as total_hours_as_awaiting_feedback,
+        sum(case when status = 'Pending Internal' then date_diff_minutes end) / 60 as total_hours_as_pending_internal,
+        sum(case when status = 'On-Hold' then date_diff_minutes end) / 60 as total_hours_as_onhold,
+        sum(case when status = 'Open' then date_diff_minutes end) / 60 as total_hours_as_open,
+        sum(case when status = 'Reopened' then date_diff_minutes end) / 60 as total_hours_as_reopened
+        -- MORE STATUSES TO ADD HERE
+    from date_diff_calculation
+    group by 1
+)
+
+select * from status_duration
