@@ -970,39 +970,53 @@ view: tickets{
   #          Fields (both dimensions and measures) FOR CS OPS NORAH      #
   ############################################################################################
 
+  dimension: bool_csm_internal{
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" in ('other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then true else false end;;
+  }
+
+  dimension: bool_csm_client{
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" not in ('other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null) then true else false end;;
+  }
+
   dimension: bool_csm_owned{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) then true else false end;;
+    sql: case when ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) then true else false end;;
   }
 
   dimension: bool_csm_to_norah {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
+    sql: case when ${bool_csm_client} = TRUE and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
   }
 
   dimension: bool_csm_to_ex {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') then true else false end;;
+    sql: case when ${bool_csm_client} = TRUE and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') then true else false end;;
   }
 
   dimension: bool_csm_to_other {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') then true else false end;;
+    sql: case when ${bool_csm_client} = TRUE and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') then true else false end;;
   }
 
   dimension: bool_csm_to_norah_no_tag {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 0 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
+    sql: case when ${bool_csm_client} = TRUE and ${TABLE}."IS_NORAH" = 0 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
   }
 
   dimension: is_csm_inbox{
@@ -1027,6 +1041,30 @@ view: tickets{
     type: yesno
     hidden:  no
     sql: case when ${TABLE}."FIRST_GROUP_EVER" like any ('%OBM Inbox%','%CSM Inbox%') then true else false end;;
+  }
+
+  measure: count_csm_internal {
+    group_label: "CS Ops measures"
+    label: "# CSM internal"
+    type: count_distinct
+    filters: {
+      field: bool_csm_internal
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_csm_client {
+    group_label: "CS Ops measures"
+    label: "# CSM client-facing"
+    type: count_distinct
+    filters: {
+      field: bool_csm_client
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
   }
 
   measure: count_csm_owned {
@@ -1094,7 +1132,7 @@ view: tickets{
     label: "% CSM to Norah no tag"
     type: number
     value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_emails},0) * 100 ;;
+    sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_client},0) * 100 ;;
   }
 
   measure: rate_csm_to_other {
@@ -1102,7 +1140,7 @@ view: tickets{
     label: "% CSM to Other"
     type: number
     value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_emails},0) * 100 ;;
+    sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_client},0) * 100 ;;
   }
 
   measure: rate_csm_norah_to_ex {
@@ -1110,7 +1148,7 @@ view: tickets{
     label: "% CSM to EX"
     type: number
     value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_emails},0) * 100 ;;
+    sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_client},0) * 100 ;;
   }
 
   measure: rate_csm_to_norah {
@@ -1118,7 +1156,7 @@ view: tickets{
     label: "% CSM to Norah"
     type: number
     value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_emails},0) * 100 ;;
+    sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_client},0) * 100 ;;
   }
 
   measure: rate_csm_owned {
@@ -1126,7 +1164,7 @@ view: tickets{
     label: "% CSM owned"
     type: number
     value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_owned} /nullif(${count_csm_emails},0) * 100 ;;
+    sql: 1.00 * ${count_csm_owned} /nullif(${count_csm_client},0) * 100 ;;
   }
 
 
