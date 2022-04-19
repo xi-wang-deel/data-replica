@@ -378,19 +378,20 @@ with all_events as (
         'Jira Ticket Submitted' as event,
         ji.created_at as timestamp,
         dc.last_organization_id as account_id,
-        dc.client_id as user_id,
+        dc.profile_id as user_id,
         object_construct(
             'Jira Link', 'https://letsdeel.atlassian.net/browse/' || ji.issue_key,
             'Client Name', dc.name,
             'Client Email', dc.email,
             'Request Type', ji.request_type_v2,
-            'Country', dc.country_code,
+            'Country', dc.country,
             'Assignee', ji.assignee_name
         ) as meta_data
     from
         {{ ref('fact_jira_issues') }} ji
-        inner join {{ ref('dim_client') }} dc
-            on ji.deel_user_profile_id = dc.client_id::text
+        inner join {{ ref('dim_profile') }} dc
+            on ji.deel_user_profile_id = dc.profile_id::text
+            and dc.profile_type = 'client'
 
     union all
 
@@ -398,7 +399,7 @@ with all_events as (
         'Jira Ticket Submitted' as event,
         ji.created_at as timestamp,
         dcn.last_organization_id as account_id,
-        dcn.contractor_id as user_id,
+        dcn.profile_id as user_id,
         object_construct(
             'Jira Link', 'https://letsdeel.atlassian.net/browse/' || ji.issue_key,
             'Contractor/Employee Name', dcn.name,
@@ -409,8 +410,9 @@ with all_events as (
         ) as meta_data
     from
         {{ ref('fact_jira_issues') }} ji
-        inner join {{ ref('dim_contractor') }} dcn
-            on ji.deel_user_profile_id = dcn.contractor_id::text
+        inner join {{ ref('dim_profile') }} dcn
+            on ji.deel_user_profile_id = dcn.profile_id::text
+            and dcn.profile_type = 'contractor'
 )
 
 select

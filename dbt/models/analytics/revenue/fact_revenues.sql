@@ -65,14 +65,11 @@ fake_accounts_definition as ( -- fake: revenue generated only in one month, lowe
         count(distinct to_char(base.sales_revenue_date, 'YYYY-MM')) as unique_revenue_months,
         sum(base.revenue_in_usd) as revenue_in_usd
     from base
-        left join {{ ref('dim_client') }} cl
-            on cl.client_id = base.profile_id
+        left join {{ ref('dim_profile') }} cl
+            on cl.profile_id = base.profile_id
             and cl.domain in ('gmail', 'hotmail', 'me', 'yahoo', 'qq', 'outlook', 'live')
-        left join {{ ref('dim_contractor') }} cn
-            on cn.contractor_id = base.profile_id
-            and cn.domain in ('gmail', 'hotmail', 'me', 'yahoo', 'qq', 'outlook', 'live')
     where
-        (cl.client_id is not null or cn.contractor_id is not null)
+        cl.profile_id is not null
     group by 1
     having
         sum(base.revenue_in_usd) < 10

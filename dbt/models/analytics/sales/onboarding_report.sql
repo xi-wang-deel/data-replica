@@ -21,10 +21,11 @@ with payment_methods as (
             on i.client_profile_id = p1.profile_id
         left join {{ ref('payment_method_snapshot') }} as p2
             on c.client_profile_id = p2.profile_id
-        left join {{ ref('dim_client') }} as cl
+        left join {{ ref('dim_profile') }} as cl
             on cl.last_organization_id = o.organization_id
+            and cl.profile_type = 'client'
         left join {{ ref('payment_method_snapshot') }} as p3
-            on cl.client_id = p3.profile_id
+            on cl.profile_id = p3.profile_id
     group by 1
 ),
 
@@ -50,8 +51,9 @@ org_onboarding_info as (
             on o.organization_id = c.organization_id
         left join payment_methods pm
             on pm.organization_id = c.organization_id
-        left join {{ ref('dim_client') }} as cl
-            on cl.client_id = c.client_profile_id
+        left join {{ ref('dim_profile') }} as cl
+            on cl.profile_id = c.client_profile_id
+            and cl.profile_type = 'client'
         left join {{ ref('fact_eor_contracts') }} as eor
             on eor.contract_id = c.contract_id
     where c.contract_type not in ('employee', 'commission')
