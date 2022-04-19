@@ -9,7 +9,13 @@ select
     tle.treasury_legal_entity_id,
     tle.created_at,
     tu.email as owner_email,
-    tle.country,
+    case
+        when tle.country = 'Macedonia' then 'North Macedonia'
+        when tle.country = 'South Korea' then 'Korea, Republic of'
+        when tle.country = 'Russia' then 'Russian Federation'
+        when tle.country = 'Vietnam' then 'Viet Nam'
+        else tle.country
+    end as country,
     tle.zip_code,
     tle.address,
     tle.city,
