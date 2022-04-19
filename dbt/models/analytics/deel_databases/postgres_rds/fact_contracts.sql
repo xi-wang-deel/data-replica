@@ -181,6 +181,7 @@ select
     cs.contractor_signed_at,
     cs.first_sign,
     cs.status,
+    scs.contract_id is not null as is_shielded,
     
     cs.currency,
     cs.country,
@@ -349,3 +350,5 @@ from
         on cs.contract_id = dp.contract_id
     left join last_status_change lsc
         on lsc.contract_id = cs.contract_id
+    left join {{ active_snapshot('shielded_contracts_snapshot') }} scs
+        on scs.contract_id = cs.contract_id
