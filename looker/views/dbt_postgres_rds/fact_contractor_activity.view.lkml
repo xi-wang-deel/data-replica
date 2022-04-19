@@ -69,6 +69,13 @@ view: contractor_activity {
     hidden: yes
   }
 
+  dimension: count_active_shielded_contracts {
+    type: number
+    sql: ${TABLE}."COUNT_ACTIVE_SHIELDED_CONTRACTS" ;;
+    description: "Active Shielded contracts on a given day."
+    hidden: yes
+  }
+
   dimension: count_eor_contracts_effective {
     type: number
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_EFFECTIVE" ;;
@@ -246,7 +253,7 @@ view: contractor_activity {
     type: sum
     precision: 2
     sql: ${count_active_shielded_contracts} ;;
-    drill_fields: [day_date, client_id, client.name,organization.company_name]
+    drill_fields: [day_date]
     description: "Active Shielded Contracts on a given day."
   }
 

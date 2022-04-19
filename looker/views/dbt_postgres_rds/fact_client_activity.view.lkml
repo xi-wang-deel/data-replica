@@ -82,6 +82,13 @@ view: client_activity {
     hidden: yes
   }
 
+  dimension: count_active_shielded_contracts {
+    type: number
+    sql: ${TABLE}."COUNT_ACTIVE_SHIELDED_CONTRACTS" ;;
+    description: "Active Shielded contracts on a given day."
+    hidden: yes
+  }
+
   dimension: count_eor_contracts_effective {
     type: number
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_EFFECTIVE" ;;
