@@ -249,6 +249,13 @@ view: fact_withdrawal {
     drill_fields: [detail*]
   }
 
+  measure: avg_withdrawal_amount_usd {
+    type: number
+    value_format: "$###,###.00"
+    sql: ${sum_withdrawal_amount_usd}/${active_contractors};;
+    drill_fields: [detail*]
+  }
+
   measure: sum_failed_withdrawal_amount_usd {
     hidden:  yes
     type: sum
