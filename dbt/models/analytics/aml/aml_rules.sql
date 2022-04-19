@@ -177,7 +177,7 @@ select
     t.profile_id,
     iff(c.rating = 'Extreme', 8, 6) as rule_id,
     p.created_at::timestampntz as created_at,
-    object_construct('payout_country', c.rating) as metadata
+    object_construct('payout_country', c.alpha_2, 'country_risk', c.rating) as metadata
 from
     {{ ref('fact_payments') }} p
     left join {{ ref('fact_transactions') }} t
@@ -198,7 +198,7 @@ select
     t.profile_id,
     iff(c.rating = 'Extreme', 9, 7) as rule_id,
     p.created_at::timestampntz as created_at,
-    object_construct('payout_currency', c.rating) as metadata
+    object_construct('payout_currency', c.currency, 'currency_risk', c.rating) as metadata
 from
     {{ ref('fact_payments') }} p
     left join {{ ref('fact_transactions') }} t
@@ -219,7 +219,7 @@ select
     ifnull(c.profile_id, ce.profile_id) as profile_id,
     10 as rule_id,
     t.created_at::timestampntz as created_at,
-    object_construct('payout_country', ct.rating) as metadata
+    object_construct('payout_country', ct.alpha_2, 'country_risk', ct.rating) as metadata
 from
     {{ active_snapshot('card_transactions_snapshot') }} t
     join {{ ref('dim_country') }} ct
@@ -283,7 +283,7 @@ select
     p.profile_id,
     13 as rule_id,
     p.updated_at::timestampntz as created_at,
-    object_construct('country', p.country) as metadata
+    object_construct('country', p.country, 'risk', ct.rating) as metadata
 from
     {{ active_snapshot('profile_snapshot') }} p
     join {{ ref('dim_country') }} ct
@@ -457,7 +457,7 @@ select
     c.client_profile_id as profile_id,
     22 as rule_id,
     c.created_at,
-    object_construct('country', ct.rating, 'contractor_profile_id', c.contractor_profile_id) as metadata
+    object_construct('country', ct.alpha_2, 'risk', ct.rating, 'contractor_profile_id', c.contractor_profile_id) as metadata
 from
     {{ ref('fact_contracts') }} c
     join {{ ref('dim_profile') }} dc
@@ -479,7 +479,7 @@ select
     c.client_profile_id as profile_id,
     23 as rule_id,
     p.created_at::timestampntz as created_at,
-    object_construct('payout_country', p.country) as metadata
+    object_construct('payout_country', p.country, 'country_risk', ct.rating) as metadata
 from
     {{ ref('fact_payments') }} p
     join {{ ref('dim_country') }} ct
