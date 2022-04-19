@@ -249,6 +249,14 @@ view: client_activity {
     description: "Active Shield MSAs on a given day."
   }
 
+  measure: active_shielded_contracts {
+    type: sum
+    precision: 2
+    sql: ${count_active_shielded_contracts} ;;
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
+    description: "Active Shielded Contracts on a given day."
+  }
+
   measure: effective_eor_contracts {
     type: sum
     precision: 2
