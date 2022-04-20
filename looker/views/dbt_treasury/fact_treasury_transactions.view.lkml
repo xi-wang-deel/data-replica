@@ -144,6 +144,18 @@ view: fact_treasury_transactions {
     drill_fields: [detail*]
   }
 
+  measure: sum_amount {
+    type: sum
+    value_format:"#,##0.00"
+    sql: ${TABLE}."AMOUNT" ;;
+  }
+
+  measure: sum_usd_amount {
+    type: sum
+    value_format:"#,##0.00"
+    sql: ${TABLE}."USD_AMOUNT" ;;
+  }
+
 
   ##############
   #---SET DETAIL---#

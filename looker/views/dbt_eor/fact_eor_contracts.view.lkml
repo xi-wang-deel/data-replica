@@ -1473,6 +1473,19 @@ view: fact_eor_contracts {
     drill_fields: [contract.admin_dash_link,employee_legal_name, eor_name, employment_country]
   }
 
+
+  measure: count_percent {
+    type: percent_of_total
+    hidden: yes
+    sql: ${count} ;;
+  }
+
+  measure: count_and_percentage_hovering {
+    type: count
+    drill_fields: [contract.admin_dash_link,employee_legal_name, eor_name, employment_country]
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+  }
+
   measure: count_deel {
     type: sum
     sql: CASE

@@ -63,7 +63,7 @@ explore: financial_account {
   join: le_country {
     from:  dim_country
     relationship: many_to_one
-    sql_on: ${legal_entity.country} = ${le_country.alpha_2} ;;
+    sql_on: ${legal_entity.country} = ${le_country.country} ;;
   }
 
   join: cash_position_comparison {
@@ -91,4 +91,31 @@ explore: financial_account {
 
 
 
+}
+
+################
+#---EXPLORES for Daily FX Exposure---#
+################
+explore: fact_fx_exposure {
+  label: "Daily FX Exposure"
+  from: fact_fx_exposure
+  join: fact_client_liabilities {
+    relationship: one_to_one
+    type: left_outer
+    sql_on:  ${fact_fx_exposure.currency} = ${fact_client_liabilities.currency} ;;
+  }
+
+  join: fact_contractor_liabilities {
+    from:  fact_contractor_liabilities
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${fact_client_liabilities.currency} = ${fact_contractor_liabilities.currency} ;;
+  }
+
+  join: fx_rates {
+    from: fact_forex
+    type: left_outer
+    relationship: many_to_one
+    sql_on:${fact_contractor_liabilities.currency} = ${fx_rates.to_currency} ;;
+  }
 }
