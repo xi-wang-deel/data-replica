@@ -235,7 +235,7 @@ view: dim_profile {
   dimension: province_or_state {
     type: string
     map_layer_name: us_states
-    sql: ${TABLE}."PROVINCE" ;;
+    sql: ${TABLE}."RESIDENTIAL_PROVINCE" ;;
     group_label: "Personal information"
   }
 

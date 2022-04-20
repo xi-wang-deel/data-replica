@@ -10,25 +10,9 @@ models:
           - unique
           - not_null
 
-  - name: fact_contracts
-    description: "Main contracts table"
+  - name: dim_profile
     columns:
-      - name: contract_id
-        description: Technical ID
-        tests:
-          - unique
-          - not_null
-
-  - name: dim_client
-    columns:
-      - name: client_id
-        description: Technical ID
-        tests:
-          - unique
-
-  - name: dim_contractor
-    columns:
-      - name: contractor_id
+      - name: profile_id
         description: Technical ID
         tests:
           - unique
@@ -46,3 +30,12 @@ models:
           combination_of_columns:
             - day
             - contractor_id
+
+  - name: fact_contracts
+    description: "Main contracts table"
+    columns:
+      - name: contract_id
+        description: Technical ID
+        tests:
+          - unique
+          - not_null

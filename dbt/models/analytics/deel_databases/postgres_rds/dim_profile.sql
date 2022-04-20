@@ -110,8 +110,9 @@ contractor_files_count as (
 select
     ps.profile_id,
     ps.profile_type,
+    ps.is_employee,
     ps.created_at,
-        ps.email,
+    ps.email,
     split_part(split_part(ps.email, '@', 2), '.', 1) as domain,
     iff(domain in {{ private_domains }}, 'private_domain', 'professional_domain') as domain_type,
     ps.name,
