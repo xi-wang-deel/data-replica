@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     schema = "base",
-    tags = ["snapshot"],
+    tags = ["hourly", "snapshot"],
     unique_key = "daily_key",
 ) }}
 
