@@ -93,5 +93,4 @@ view: agents_aggregations {
     type: median
     sql:  ${count_daily_engagement} ;;
   }
-
 }

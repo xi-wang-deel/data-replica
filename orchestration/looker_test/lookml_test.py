@@ -3,6 +3,7 @@ import sys
 import time
 import logging
 import looker_sdk
+from looker_sdk import models
 from termcolor import colored
 
 from utils import (
@@ -20,17 +21,17 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname
 log = logging.getLogger(__name__)
 sdk = looker_sdk.init40()
 
-project_id = 'deel'
-db_att = 'analytics_db'
-db_att_id = 14
-spectacles_tests = ['content', 'sql'] # 'assert'
-user_id = int()
+PROJECT_ID = 'deel'
+DB_ATT = 'analytics_db'
+DB_ATT_ID = '14'
+SPECTACLES_TESTS = ['lookml', 'content', 'sql'] # 'assert'
+USER_ID = str()
 
 
 def main():
-    global user_id
+    global USER_ID
 
-    pr_files = get_pr_files(['dbt', 'looker'])
+    pr_files: dict = get_pr_files(['dbt', 'looker'])
     model_names, views_paths, explore_paths = new_looker_files(pr_files.get('looker'))
     dbt_models = new_dbt_files(pr_files.get('dbt'))
 
@@ -38,14 +39,8 @@ def main():
         log.info(colored('\nNo changes to test', 'green'))
         return
 
-    user_id = set_drone_user(pr_files.get('dbt'))
+    USER_ID = set_drone_user(pr_files.get('dbt'))
     sync_looker()
-
-    valid = validate_project()
-    if not valid:
-        open_looker_user(user_id)
-        sys.exit(colored('Faild lookml validation', 'red'))
-
 
     explore_names = get_objs_from_files(explore_paths, 'explore')
     view_names = get_objs_from_files(views_paths, 'view')
@@ -54,7 +49,7 @@ def main():
         model_explores = get_model_explores(view_names, dbt_models)
     except Exception as e:
         time.sleep(30)
-        open_looker_user(user_id)
+        open_looker_user(USER_ID)
         log.error(e)
         sys.exit(colored('Oops.. There was an error with the API, please try again in a bit', 'red'))
 
@@ -69,7 +64,7 @@ def main():
     if view_names and (not model_explores or 
         (model_explores and not [v for v in model_explores if v[0] == 'view'])
     ):
-        open_looker_user(user_id)
+        open_looker_user(USER_ID)
         sys.exit(colored('\nNo models were found for these objects:\n', 'red') +
             'Check the model configuration\n' + BColors.BOLD +
             'looker views:\n' + BColors.ENDC + '\n'.join(view_names) + '\n'
@@ -89,31 +84,34 @@ def main():
     no_eor_objs = ' '.join([obj for obj in obj_str.split() if 'eor' not in obj.lower()]).strip()
 
     if obj_str and not no_eor_objs:
-        open_looker_user(user_id)
+        open_looker_user(USER_ID)
         log.info(colored('\nThere were only EOR changes, but these will not be tested!', 'yellow'))
-        return
+        exit()
 
     obj_str = no_eor_objs
 
     if not obj_str.strip() and not view_names:
-        open_looker_user(user_id)
+        open_looker_user(USER_ID)
         log.info(colored('\nNo changes to test. The dbt model found is not used in Looker', 'green'))
-        return
+        exit()
         
 
     log.info(BColors.BOLD + '\nValidating the following model/explores:\n' +
         BColors.ENDC + '\n'.join(obj_str.split()) + '\n')
 
-    cmd_common = f'--project {project_id} --branch {SOURCE_BRANCH} --remote-reset'
+    cmd_common = f'--project {PROJECT_ID} --branch {SOURCE_BRANCH} --remote-reset'
     error_code = False
     out_cmd = ''
 
     try:
-        for test in spectacles_tests:
+        for test in SPECTACLES_TESTS:
 
-            cmd = f'spectacles {test} {cmd_common} --explores {obj_str};'
+            cmd = f'spectacles {test} {cmd_common};'
             if test == 'sql':
                 cmd = cmd.replace(';', ' --runtime-threshold 5 --concurrency 30;')
+
+            if test != 'lookml':
+                cmd = cmd.replace(';', f' --explores {obj_str};')
 
             returncode, out_ = exe_cmd('spectacles.sh', cmd, False)
 
@@ -130,9 +128,9 @@ def main():
 
             out_cmd += '\n' + out_
     except Exception as e:
-        raise SystemExit(colored(f'\nFailed lookml validation!\n{e}', 'red'))
+        raise SystemExit(colored(f'\There was an error while validating lookml!\n{e}', 'red'))
     finally:
-        open_looker_user(user_id)
+        open_looker_user(USER_ID)
 
     if error_code:
         sys.exit(BColors.BOLD + '\n***** Oops.. something failed: *****\n' + BColors.ENDC + out_cmd)
@@ -147,54 +145,54 @@ def sync_looker():
     log.info('Syncing Looker branch')
     
     # Connect to PR Branch in looker
-    sdk.update_session({'workspace_id':'dev'})
-    sdk.update_git_branch(project_id, body={'name':SOURCE_BRANCH})
+    sdk.update_session(body=models.WriteApiSession(workspace_id='dev'))
+    sdk.update_git_branch(PROJECT_ID, body=models.WriteGitBranch(name=SOURCE_BRANCH))
 
-    active_branch = sdk.git_branch(project_id)
+    active_branch = sdk.git_branch(PROJECT_ID)
     log.info(colored('Using branch: ' + active_branch.name, 'green'))
 
     # make sure that looker's brach matches github's
-    sdk.reset_project_to_remote(project_id)
+    sdk.reset_project_to_remote(PROJECT_ID)
     return
     
 
-def validate_project() -> bool:
-    log.info('Validating lookml')
+# def validate_project() -> bool:
+#     log.info('Validating lookml')
 
-    try:
-        errors = sdk.validate_project(project_id).errors
-        if not errors:
-            log.info('No validation errors found!')
-            return True
-    except Exception as e:
-        time.sleep(30)
-        log.error(e)
-        return False
+#     try:
+#         errors = sdk.validate_project(PROJECT_ID).errors
+#         if not errors:
+#             log.info('No validation errors found!')
+#             return True
+#     except Exception as e:
+#         time.sleep(30)
+#         log.error(e)
+#         return False
 
-    err_meg = ' Found {} lookml validation errors '.format(len(errors))
-    fills = '=' * ((80 - len(err_meg)) //2)
-    log.error('\n\n' + fills + BColors.BOLD + \
-        colored(err_meg, 'red') + BColors.ENDC + fills + '\n\n')
+#     err_meg = ' Found {} lookml validation errors '.format(len(errors))
+#     fills = '=' * ((80 - len(err_meg)) //2)
+#     log.error('\n\n' + fills + BColors.BOLD + \
+#         colored(err_meg, 'red') + BColors.ENDC + fills + '\n\n')
 
-    for err in errors:
-        print(
-            colored(f'\n{BColors.BOLD}{err.message}{BColors.ENDC}\n', 'red') +
-            colored('File:', 'red') + err.file_path + '\n' +
-            colored('Line:', 'red') + str(err.line_number) + '\n'
-        )
+#     for err in errors:
+#         print(
+#             colored(f'\n{BColors.BOLD}{err.message}{BColors.ENDC}\n', 'red') +
+#             colored('File:', 'red') + err.file_path + '\n' +
+#             colored('Line:', 'red') + str(err.line_number) + '\n'
+#         )
 
-    return False
+#     return False
     
 
-def open_looker_user(user_id: int) -> None:
+def open_looker_user(USER_ID: str) -> None:
     """Set the db user attribute value to open"""
     user_att_val = sdk.set_user_attribute_user_value(
-        user_id, db_att_id, body={'value': 'open'})
+        USER_ID, DB_ATT_ID, body=models.WriteUserAttributeWithValue(value='open'))
     assert user_att_val.value == 'open'
     return
 
 
-def set_drone_user(dbt_models: list) -> int:
+def set_drone_user(dbt_models: list) -> str:
     """Get an available drone user and set env vars"""
     pr_db = 'ANALYTICS'
     if dbt_models:
@@ -205,22 +203,22 @@ def set_drone_user(dbt_models: list) -> int:
         drone_users = sdk.search_users_names(pattern='drone%')
         for user in drone_users:
             user_name = user.first_name
-            user_id = user.id
+            USER_ID = user.id
 
             if user_name not in LOOKER_USERS:
                 log.warning(colored(f'Picked up invalid user: {user_name}. Try rebasing', 'yellow'))
                 continue
 
             user_val = sdk.user_attribute_user_values(
-                user_id, user_attribute_ids=db_att_id)[0]
+                USER_ID, user_attribute_ids=models.DelimSequence([int(DB_ATT_ID)]))[0]
 
-            assert user_val.name == db_att
+            assert user_val.name == DB_ATT
             if not user_val.value == 'open':
                 log.info(colored(f'User {user_name} is already connected to {user_val.value}', 'yellow'))
                 continue
 
             user_att_val = sdk.set_user_attribute_user_value(
-                user_id, db_att_id, body={'value': pr_db})
+                USER_ID, DB_ATT_ID, body=models.WriteUserAttributeWithValue(value=pr_db))
             
             if user_att_val.value == pr_db:
                 drone_user = user_name
@@ -237,15 +235,11 @@ def set_drone_user(dbt_models: list) -> int:
 
     user_keys = LOOKER_USERS[drone_user]
 
-    # Looker API
-    # os.environ['LOOKERSDK_CLIENT_ID'] = user_keys['client_id']
-    # os.environ['LOOKERSDK_CLIENT_SECRET'] = user_keys['client_secret']
-
     # Spectacles
     os.environ['LOOKER_CLIENT_ID'] = user_keys['client_id']
     os.environ['LOOKER_CLIENT_SECRET'] = user_keys['client_secret']
 
-    return user_id
+    return USER_ID
 
 
 def new_looker_files(files: list) -> tuple:  
@@ -332,13 +326,13 @@ def get_model_explores(views: list, dbt_models: list) -> list:
                 explore_name=model_explore.name
             )
 
-            if views and [1 for s in explore.scopes if s in views]:
+            if views and any(1 for s in explore.scopes if s in views):
                 model_exp.append(('view', f'{model}/{model_explore.name}'))
 
-            if views and [1 for j in explore.joins if j['from'] in views]:
+            if views and any(1 for j in explore.joins if j['from'] in views):
                 model_exp.append(('view', f'{model}/{model_explore.name}'))
 
-            if dbt_models and [1 for s in explore.sets if s.name in dbt_models]:
+            if dbt_models and any(1 for s in explore.sets if s.name in dbt_models):
                 model_exp.append(('dbt', f'{model}/{model_explore.name}'))
 
             if dbt_models and explore.sql_table_name:
@@ -348,7 +342,7 @@ def get_model_explores(views: list, dbt_models: list) -> list:
                 if sql_table_name in dbt_models:
                     model_exp.append(('dbt', f'{model}/{model_explore.name}'))
 
-            time.sleep(1)
+            time.sleep(1.5)
         time.sleep(1)
     
     return model_exp
