@@ -587,6 +587,27 @@ view: fact_contracts {
     {% endif %}
     ;;
   }
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_contractor_signed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${contractor_signed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${contractor_signed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${contractor_signed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${contractor_signed_quarter}
+    END ;;
+  }
   ###############
   # MEASURES
   ###############
