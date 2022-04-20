@@ -20,23 +20,23 @@ include: "../views/dbt_zendesk/*.view.lkml"
 
 explore: contractor_activity {
   join: contractor {
-    from: dim_contractor
+    from: dim_profile
     relationship: many_to_one
-    sql_on: ${contractor_activity.contractor_id} = ${contractor.id} ;;
+    sql_on: ${contractor_activity.contractor_id} = ${contractor.profile_id} ;;
   }
 }
 
 explore: client_activity {
   join: client {
-    from: dim_client
+    from: dim_profile
     relationship: many_to_one
-    sql_on: ${client_activity.client_id} = ${client.id} ;;
+    sql_on: ${client_activity.client_id} = ${client.profile_id} ;;
   }
 
   join: client_country {
     from: dim_country
     type: left_outer
-    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
+    sql_on: ${client.country} = ${client_country.alpha_2} ;;
     relationship: many_to_one
   }
 
@@ -86,17 +86,17 @@ explore: fact_contracts {
   }
 
   join: client {
-    from:  dim_client
+    from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${client.id} = ${fact_contracts.client_profile_id} ;;
+    sql_on: ${client.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
 
   join: client_country {
     from:  dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
+    sql_on: ${client.country} = ${client_country.alpha_2} ;;
   }
 
   join: organization_country {
@@ -107,10 +107,10 @@ explore: fact_contracts {
   }
 
   join: contractor {
-    from:  dim_contractor
+    from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contractor.id} = ${fact_contracts.contractor_profile_id} ;;
+    sql_on: ${contractor.profile_id} = ${fact_contracts.contractor_profile_id} ;;
   }
 
   join: contractor_country {
@@ -123,7 +123,7 @@ explore: fact_contracts {
   join: client_activity {
     from: client_activity
     relationship: many_to_one
-    sql_on: ${client_activity.client_id} = ${client.id} ;;
+    sql_on: ${client_activity.client_id} = ${client.profile_id} ;;
   }
 
   join: fact_draft_contracts{
@@ -189,24 +189,24 @@ explore: fact_invoice_components {
   }
 
   join: client {
-    from:  dim_client
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_real.client_profile_id} = ${client.id} ;;
+    sql_on: ${fact_invoice_real.client_profile_id} = ${client.profile_id} ;;
   }
 
   join: child_client {
-    from:  dim_client
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.transformed_client_profile_id} = ${child_client.id} ;;
+    sql_on: ${fact_invoice_components.transformed_client_profile_id} = ${child_client.profile_id} ;;
   }
 
   join: child_contractor {
-    from: dim_contractor
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.transformed_contractor_profile_id} = ${child_contractor.id} ;;
+    sql_on: ${fact_invoice_components.transformed_contractor_profile_id} = ${child_contractor.profile_id} ;;
   }
 
   join: automation_rules {
@@ -247,16 +247,15 @@ explore: fact_invoice_components {
   }
 
 
-
 }
 
 explore: clients {
-  from: dim_client
+  from: dim_profile
   join: client_methods {
     from: dim_client_method
     type: left_outer
     relationship: one_to_many
-    sql_on: ${clients.id} = ${client_methods.profile_id} ;;
+    sql_on: ${clients.profile_id} = ${client_methods.profile_id} ;;
   }
 }
 
@@ -302,26 +301,26 @@ explore: fact_withdrawal {
   }
 
   join: contractor {
-    from: dim_contractor
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_withdrawal.withdrawer_profile_id} = ${contractor.id} ;;
+    sql_on: ${fact_withdrawal.withdrawer_profile_id} = ${contractor.profile_id} ;;
   }
 }
 
 explore: fact_screenings {
   join: contractor {
-    from:  dim_contractor
+    from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_screenings.entity_id} = ${contractor.id};;
+    sql_on: ${fact_screenings.entity_id} = ${contractor.profile_id};;
   }
 
   join: client {
-    from:  dim_client
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_screenings.entity_id} = ${client.id} ;;
+    sql_on: ${fact_screenings.entity_id} = ${client.profile_id} ;;
   }
 
   join: contractor_country {
@@ -335,16 +334,16 @@ explore: fact_screenings {
     from: dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
+    sql_on: ${client.country} = ${client_country.alpha_2} ;;
   }
 }
 
 explore: fact_poa_verifications {
   join: contractor {
-    from:  dim_contractor
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_poa_verifications.profile_id} = ${contractor.id} ;;
+    sql_on: ${fact_poa_verifications.profile_id} = ${contractor.profile_id} ;;
   }
   join: card_user {
     from:  dim_card_user
@@ -362,28 +361,28 @@ explore: fact_poa_verifications {
     from: fact_contracts
     type: left_outer
     relationship: one_to_many
-    sql_on: ${contracts.contractor_profile_id} = ${contractor.id} ;;
+    sql_on: ${contracts.contractor_profile_id} = ${contractor.profile_id} ;;
   }
   join: transactions {
     from: fact_transactions
     type: left_outer
     relationship: one_to_many
-    sql_on: ${transactions.profile_id} = ${contractor.id} ;;
+    sql_on: ${transactions.profile_id} = ${contractor.profile_id} ;;
   }
   join: card_transactions {
     from: fact_cards
     type: left_outer
     relationship: one_to_many
-    sql_on: ${card_transactions.contractor_id} = ${contractor.id};;
+    sql_on: ${card_transactions.contractor_id} = ${contractor.profile_id};;
   }
 }
 
 explore: fact_edd1_screenings {
   join: client {
-    from:  dim_client
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_edd1_screenings.profile_id} = ${client.id} ;;
+    sql_on: ${fact_edd1_screenings.profile_id} = ${client.profile_id} ;;
   }
 
   join: creator {
@@ -397,7 +396,7 @@ explore: fact_edd1_screenings {
     from: dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
+    sql_on: ${client.country} = ${client_country.alpha_2} ;;
   }
 
   join: users {
@@ -430,17 +429,17 @@ explore: fact_edd1_screenings {
 
 explore: fact_edd2_screenings {
   join: client {
-    from:  dim_client
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_edd2_screenings.profile_id} = ${client.id} ;;
+    sql_on: ${fact_edd2_screenings.profile_id} = ${client.profile_id} ;;
   }
 
   join: client_country {
     from: dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${client.country_code} = ${client_country.alpha_2} ;;
+    sql_on: ${client.country = ${client_country.alpha_2} ;;
   }
 }
 
@@ -485,24 +484,24 @@ explore: fact_invoice_real {
   }
 
   join: client {
-    from:  dim_client
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_real.client_profile_id} = ${client.id} ;;
+    sql_on: ${fact_invoice_real.client_profile_id} = ${client.profile_id} ;;
   }
 
   join: child_client {
-    from:  dim_client
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.client_profile_id} = ${child_client.id} ;;
+    sql_on: ${fact_invoice_components.client_profile_id} = ${child_client.profile_id} ;;
   }
 
   join: child_contractor {
-    from: dim_contractor
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.contractor_profile_id} = ${child_contractor.id} ;;
+    sql_on: ${fact_invoice_components.contractor_profile_id} = ${child_contractor.profile_id} ;;
   }
 
   join: automation_rules {
@@ -592,17 +591,17 @@ explore: fact_invoices {
   }
 
   join: client {
-    from:  dim_client
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoices.client_profile_id} = ${client.id} ;;
+    sql_on: ${fact_invoices.client_profile_id} = ${client.profile_id} ;;
   }
 
   join: child_contractor {
-    from: dim_contractor
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoices.contractor_profile_id} = ${child_contractor.id} ;;
+    sql_on: ${fact_invoices.contractor_profile_id} = ${child_contractor.profile_id} ;;
   }
 
   join: automation_rules {

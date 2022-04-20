@@ -178,7 +178,7 @@ view: fact_advances {
           when status not in ('new', 'pending', 'declined') then ${advance_amount}
           else 0
         end;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
   }
 
@@ -188,7 +188,7 @@ view: fact_advances {
           when status not in ('new', 'pending', 'declined') then ${purchased_amount}
           else 0
         end;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
   }
 
@@ -198,7 +198,7 @@ view: fact_advances {
           when status not in ('new', 'pending', 'declined') then ${advance_amount}
           else 0
         end;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
   }
 
@@ -208,7 +208,7 @@ view: fact_advances {
           when status not in ('new', 'pending', 'declined') then ${discount_amount}
           else 0
         end;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
   }
 
@@ -218,7 +218,7 @@ view: fact_advances {
           when ${status} = 'paid' then ${purchased_amount}
           else 0
         end;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
   }
 
@@ -228,7 +228,7 @@ view: fact_advances {
           when ${status} in ('active', 'overdue') then ${purchased_amount}
           else 0
         end;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
   }
 
@@ -238,7 +238,7 @@ view: fact_advances {
           when ${status} = 'lost' then ${advance_amount} - ${repayment_amount}
           else 0
         end;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
   }
 
@@ -248,7 +248,7 @@ view: fact_advances {
           when ${status} not in ('new', 'pending', 'declined') then ${purchased_amount} - ${repayment_amount}
           else 0
         end;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
   }
 

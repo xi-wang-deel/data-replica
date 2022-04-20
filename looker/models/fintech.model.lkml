@@ -14,9 +14,9 @@ include: "../views/dbt_payments/*.view.lkml"
 
 explore: fact_advances {
   join: contractor {
-    from: dim_contractor
+    from: dim_profile
     relationship: many_to_one
-    sql_on: ${fact_advances.contractor_id} = ${contractor.id} ;;
+    sql_on: ${fact_advances.contractor_id} = ${contractor.profile_id} ;;
   }
   join: contract {
     from: fact_contracts
@@ -24,18 +24,18 @@ explore: fact_advances {
     sql_on: ${fact_advances.contract_id} = ${contract.contract_id} ;;
   }
   join: client {
-    from: dim_client
+    from: dim_profile
     relationship: many_to_one
-    sql_on: ${contract.client_profile_id} = ${client.id} ;;
+    sql_on: ${contract.client_profile_id} = ${client.profile_id} ;;
   }
 }
 
 explore: fact_cards {
   join: contractor {
-    from: dim_contractor
+    from: dim_profile
     type:  full_outer
     relationship: many_to_one
-    sql_on: ${fact_cards.contractor_id} = ${contractor.id} ;;
+    sql_on: ${fact_cards.contractor_id} = ${contractor.profile_id} ;;
   }
   join: cards {
     from: dim_cards
@@ -71,7 +71,7 @@ explore: fact_cards {
   join: fact_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on:${contractor.id} = ${fact_contracts.contractor_profile_id}
+    sql_on:${contractor.profile_id} = ${fact_contracts.contractor_profile_id}
       AND ${fact_contracts.is_latest_contract_for_contractor} = true;;
   }
 
@@ -106,19 +106,19 @@ explore: fact_cards {
 
 explore: fact_cards_balances {
   join: contractor {
-    from: dim_contractor
+    from: dim_profile
     type:  full_outer
     relationship: many_to_one
-    sql_on: ${fact_cards_balances.contractor_id} = ${contractor.id} ;;
+    sql_on: ${fact_cards_balances.contractor_id} = ${contractor.profile_id} ;;
   }
 }
 
 explore: monthly_cards_costs {
   join: contractor {
-    from: dim_contractor
+    from: dim_profile
     type:  full_outer
     relationship: many_to_one
-    sql_on: ${monthly_cards_costs.contractor_id} = ${contractor.id} ;;
+    sql_on: ${monthly_cards_costs.contractor_id} = ${contractor.profile_id} ;;
   }
 }
 

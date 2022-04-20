@@ -37,13 +37,15 @@ explore: fact_eor_contracts {
     relationship: many_to_one
   }
   join: dim_contractor {
+    from: dim_profile
     type: left_outer
-    sql_on: ${fact_eor_contracts.employee_profile_id} = ${dim_contractor.id} ;;
+    sql_on: ${fact_eor_contracts.employee_profile_id} = ${dim_contractor.profile_id} ;;
     relationship: many_to_one
   }
   join: dim_contract_creator {
+    from: dim_profile
     type: left_outer
-    sql_on: ${contract.creator_profile_id} = ${dim_contract_creator.id} ;;
+    sql_on: ${contract.creator_profile_id} = ${dim_contract_creator.profile_id} ;;
     relationship: many_to_one
   }
   join: resident_country {
@@ -276,10 +278,10 @@ explore: fact_eor_contracts {
   }
 
   join: client {
-    from:  dim_client
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${client.id} = ${contract.client_profile_id} ;;
+    sql_on: ${client.profile_id} = ${contract.client_profile_id} ;;
   }
 
   join: fact_payroll_hourly_report  {
@@ -352,8 +354,9 @@ explore: health_plans {
     relationship: many_to_one
   }
   join: dim_contractor {
+    from: dim_profile
     type: left_outer
-    sql_on: ${eor_contracts.employee_profile_id} = ${dim_contractor.id} ;;
+    sql_on: ${eor_contracts.employee_profile_id} = ${dim_contractor.profile_id} ;;
     relationship: many_to_one
   }
   join: health_plan {

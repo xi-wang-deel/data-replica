@@ -4,7 +4,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
-include: "../views/dbt_okrs/*.view.lkml"             
+include: "../views/dbt_okrs/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 
@@ -56,17 +56,17 @@ explore: fact_invoice_components {
   }
 
   join: client {
-    from:  dim_client
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.client_profile_id} = ${client.id} ;;
+    sql_on: ${fact_invoice_components.client_profile_id} = ${client.profile_id} ;;
   }
 
   join: contractor {
-    from:  dim_contractor
+    from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.contractor_profile_id} = ${contractor.id} ;;
+    sql_on: ${fact_invoice_components.contractor_profile_id} = ${contractor.profile_id} ;;
   }
 
   join: contractor_country {
@@ -89,10 +89,10 @@ explore: fact_withdrawal {
   }
 
   join: contractor {
-    from:  dim_contractor
+    from: dim_profile
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_contracts.contractor_profile_id} = ${contractor.id} ;;
+    sql_on: ${fact_contracts.contractor_profile_id} = ${contractor.profile_id} ;;
   }
 
   join: contractor_country {

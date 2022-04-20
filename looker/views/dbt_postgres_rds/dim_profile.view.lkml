@@ -6,6 +6,7 @@ view: dim_profile {
     type: string
     sql: ${TABLE}."ADVANCE_USER_TYPE" ;;
     description: "One-time, repeat, or no advances."
+    group_label: "Contractor dimensions"
   }
 
   dimension: birth_date {
@@ -29,16 +30,19 @@ view: dim_profile {
           when try_to_date(replace(replace(${TABLE}."BIRTH_DATE", ','), 'Sept', 'September'), 'Mon-DD-YYYY') is not null then to_char(try_to_date(replace(replace(${TABLE}."BIRTH_DATE", ','), 'Sept', 'September'), 'Mon-DD-YYYY'), 'yyyy-mm-dd')
           else ${TABLE}."BIRTH_DATE"
         end;;
+    group_label: "Personal information"
   }
 
   dimension: card_user_id {
     type: number
     sql: ${TABLE}."CARD_USER_ID" ;;
+    group_label: "Contractor dimensions"
   }
 
   dimension: city {
     type: string
     sql: ${TABLE}."CITY" ;;
+    group_label: "Personal information"
   }
 
   dimension: country {
@@ -79,6 +83,13 @@ view: dim_profile {
   dimension: first_name {
     type: string
     sql: ${TABLE}."FIRST_NAME" ;;
+    group_label: "Personal information"
+  }
+
+  dimension: gender {
+    type: string
+    sql: null ;;
+    group_label: "Personal information"
   }
 
   dimension_group: got_deel_card {
@@ -93,31 +104,42 @@ view: dim_profile {
       year
     ]
     sql: CAST(${TABLE}."GOT_DEEL_CARD_AT" AS TIMESTAMP_NTZ) ;;
+    group_label: "Contractor dimensions"
   }
 
   dimension: is_churn {
     type: yesno
     sql: ${TABLE}."IS_CHURN" ;;
+    group_label: "Client dimensions"
   }
 
   dimension: is_deel_card_user {
     type: number
     sql: ${TABLE}."IS_DEEL_CARD_USER" ;;
+    group_label: "Contractor dimensions"
+  }
+
+  dimension: is_employee {
+    type: yesno
+    sql: ${TABLE}."IS_EMPLOYEE" ;;
   }
 
   dimension: is_first_profile_with_domain {
     type: yesno
     sql: ${TABLE}."IS_FIRST_PROFILE_WITH_DOMAIN" ;;
+    group_label: "Client dimensions"
   }
 
   dimension: is_opportunity_with_that_domain {
     type: yesno
     sql: ${TABLE}."IS_OPPORTUNITY_WITH_THAT_DOMAIN" ;;
+    group_label: "Client dimensions"
   }
 
   dimension: is_self_signup {
     type: yesno
     sql: ${TABLE}."IS_SELF_SIGNUP" ;;
+    group_label: "Client dimensions"
   }
 
   dimension: job_title {
@@ -133,11 +155,13 @@ view: dim_profile {
   dimension: last_name {
     type: string
     sql: ${TABLE}."LAST_NAME" ;;
+    group_label: "Personal information"
   }
 
   dimension: last_organization_id {
     type: number
     sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
+    group_label: "Client dimensions"
   }
 
   dimension_group: last_paid_invoice {
@@ -152,11 +176,13 @@ view: dim_profile {
       year
     ]
     sql: ${TABLE}."LAST_PAID_INVOICE" ;;
+    group_label: "Client dimensions"
   }
 
   dimension: last_sf_contact_id {
     type: string
     sql: ${TABLE}."LAST_SF_CONTACT_ID" ;;
+    group_label: "Client dimensions"
   }
 
   dimension: legal_company_name {
@@ -172,44 +198,57 @@ view: dim_profile {
   dimension: org_status {
     type: string
     sql: ${TABLE}."ORG_STATUS" ;;
+    group_label: "Client dimensions"
   }
 
   dimension: phone_number {
     type: string
     sql: ${TABLE}."PHONE_NUMBER" ;;
+    group_label: "Personal information"
   }
 
   dimension: preferred_withdrawal_currency {
     type: string
     sql: ${TABLE}."PREFERRED_WITHDRAWAL_CURRENCY" ;;
     description: "Default withdrawal currency selected by contractor in the platform"
+    group_label: "Contractor dimensions"
   }
 
   dimension: preferred_withdrawal_method {
     type: string
     sql: ${TABLE}."PREFERRED_WITHDRAWAL_METHOD" ;;
     description: "Default withdrawal method selected by contractor in the platform"
+    group_label: "Contractor dimensions"
   }
 
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;
+    primary_key: yes
   }
 
   dimension: profile_type {
     type: string
     sql: ${TABLE}."PROFILE_TYPE" ;;
-    primary_key: yes
+  }
+
+  dimension: province_or_state {
+    type: string
+    map_layer_name: us_states
+    sql: ${TABLE}."PROVINCE" ;;
+    group_label: "Personal information"
   }
 
   dimension: residential_country {
     type: string
     sql: ${TABLE}."RESIDENTIAL_COUNTRY" ;;
+    group_label: "Personal information"
   }
 
   dimension: residential_province {
     type: string
     sql: ${TABLE}."RESIDENTIAL_PROVINCE" ;;
+    group_label: "Personal information"
   }
 
   dimension: residential_province_name {
@@ -279,26 +318,31 @@ view: dim_profile {
       else ${TABLE}."RESIDENTIAL_PROVINCE"
       end
       ;;
+    group_label: "Personal information"
   }
 
   dimension: street {
     type: string
     sql: ${TABLE}."STREET" ;;
+    group_label: "Personal information"
   }
 
   dimension: team_status {
     type: string
     sql: ${TABLE}."TEAM_STATUS" ;;
+    group_label: "Client dimensions"
   }
 
   dimension: total_advances {
     type: number
     sql: ${TABLE}."TOTAL_ADVANCES" ;;
+    group_label: "Contractor dimensions"
   }
 
   dimension: total_contractor_uploaded_files {
     type: number
     sql: ${TABLE}."TOTAL_CONTRACTOR_UPLOADED_FILES" ;;
+    group_label: "Contractor dimensions"
   }
 
   dimension: zip {
@@ -308,6 +352,7 @@ view: dim_profile {
             insert(replace(replace(upper(${TABLE}."ZIP"), ' ', ''), 'AB,', ''), 4, 0, ' ')
           else ${TABLE}."ZIP"
         end ;;
+    group_label: "Personal information"
   }
 
   ######################
@@ -343,12 +388,13 @@ view: dim_profile {
         when ${age} between 55 and 64 then '55 - 64'
         when ${age} between 65 and 80 then '65 - 80'
       end;;
+    group_label: "Personal information"
   }
 
   # dd-mm-yyyy for MX providers
 
   dimension: birth_date_dd_mm_yyyy {
-    group_label: "dd-mm-yyyy"
+    group_label: "EOR Insurer fields"
     type: string
     sql: concat(split_part(${birth_date}, '-', 3), '-', split_part(${birth_date}, '-', 2), '-', split_part(${birth_date}, '-', 1));;
   }

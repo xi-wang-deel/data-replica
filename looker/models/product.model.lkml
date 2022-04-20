@@ -17,9 +17,9 @@ include: "../views/dbt_success/*.view.lkml"
 
 explore: deel_premium {
   join: dim_client {
-    from: dim_client
+    from: dim_profile
     relationship: many_to_one
-    sql_on: ${deel_premium.client_profile_id} = ${dim_client.id} ;;
+    sql_on: ${deel_premium.client_profile_id} = ${dim_client.profile_id} ;;
   }
 }
 
@@ -28,6 +28,8 @@ explore: dim_user {
 }
 
 explore: dim_client {
+  from: dim_profile
+  sql_always_where: ${dim_client.profile_type} = 'client' ;;
   label: "Product Clients"
 }
 
@@ -162,16 +164,16 @@ explore: 1099_legal_entities {
 explore: dim_equities {
   label: "Equities"
   join: client {
-    from: dim_client
+    from: dim_profile
     type: left_outer
-    sql_on: ${dim_equities.client_id} = ${client.id} ;;
+    sql_on: ${dim_equities.client_id} = ${client.profile_id} ;;
     relationship: many_to_one
   }
 
   join: contractor {
-    from: dim_contractor
+    from: dim_profile
     relationship: many_to_one
-    sql_on: ${dim_equities.contractor_id} = ${contractor.id} ;;
+    sql_on: ${dim_equities.contractor_id} = ${contractor.profile_id} ;;
   }
 
   join: organization {
