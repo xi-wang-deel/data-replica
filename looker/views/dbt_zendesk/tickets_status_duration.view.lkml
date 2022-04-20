@@ -85,6 +85,14 @@ view: tickets_status_duration {
     drill_fields: []
   }
 
+  ### CUSTOM DIMENSIONS ###
+
+  dimension: ex_actionable_duration_hours {
+    group_label: "Employee experience dimensions"
+    type: number
+    sql: ${TABLE}."OPEN_STATUS_DURATION_HOURS" + ${TABLE}."NEW_STATUS_DURATION_HOURS";;
+  }
+
   ### MEASURES ###
 
   measure: avg_closed_status_duration_hours {
@@ -127,6 +135,12 @@ view: tickets_status_duration {
     group_label: "Employee experience measures"
     type: average
     sql: ${ex_solved_status_duration_hours} ;;
+  }
+
+  measure: avg_ex_actionable_duration_hours {
+    group_label: "Employee experience measures"
+    type: average
+    sql: ${ex_actionable_duration_hours} ;;
   }
 
   measure: avg_hold_status_duration_hours {
