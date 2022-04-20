@@ -2102,10 +2102,7 @@ view: fact_eor_contracts {
   dimension: is_onboarding_solved {
     type: yesno
     label: "Is Onboarded"
-    sql:  case when ${employee_contract.status} in ('under_review', 'waiting_for_employee_contract')
-    and ${contract.status} in ('awaiting_deposit_payment', 'waiting_for_employee_sign', 'waiting_for_employee_contract', 'in_progress')
-    and ${is_termination_in_progress} = 0
-    then false else true  end;;
+    sql:  case when ${employee_contract.contractor_signed_raw}  is null then false else true end;;
   }
 
 
@@ -2140,10 +2137,8 @@ view: fact_eor_contracts {
   dimension: is_termination_solved {
     type: yesno
     label: "Is Terminated"
-    sql:  case when ${fact_eor_terminations.status} in ('AWAITING_TRIAGE', 'AWAITING_PROCESSING', 'PROCESSING')
-          and ${contract.status} in ('processing_payment', 'in_progress')
-          and ${fact_eor_terminations.termination_type}  in ('RESIGNATION', 'NORMAL')
-          then false else true  end;;
+    sql:  case when ${fact_eor_terminations.status} = 'COMPLETED'
+          then true else false  end;;
   }
 
 
