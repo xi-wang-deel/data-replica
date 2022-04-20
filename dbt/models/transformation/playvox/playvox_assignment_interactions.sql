@@ -12,6 +12,7 @@ select distinct
     nullif(parent_user_id, '') as user_id,
     nullif(user_id, '') as interaction_user_id,
     nullif(evaluation_id, '') as evaluation_id,
+    nullif(reassigned_from, '') as reassigned_from,
     nullif(completed, '')::boolean as completed,
     current_timestamp as db_updated_at,
     {{ dbt_utils.surrogate_key(['workload_assignment_id', 'interaction_id']) }} as interaction_key
