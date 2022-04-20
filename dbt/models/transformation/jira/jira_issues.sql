@@ -26,6 +26,7 @@ with issues as (
             else proy.name
         end as project_category,
         u.name as assignee_name,
+        u.email as assignee_email,
         u3.name as reporter_name,
         u2.name as lead_name,
         gr.group_name as user_group_dev,
@@ -637,6 +638,7 @@ combine as (
         ilsp.project_name,
         ilsp.project_category,
         ilsp.assignee_name,
+        ilsp.assignee_email,
         ilsp.lead_name,
         ilsp.reporter_name,
         ilsp.user_group_dev,
@@ -860,6 +862,7 @@ select
     project_name,
     project_category,
     assignee_name,
+    assignee_email,
     reporter_name,
     lead_name,
     user_group_dev,
@@ -929,5 +932,5 @@ select
 
 from combine
 
--- Fivetran is looking into this deleted key. DR-2625 for more info 
+-- Fivetran is looking into this deleted key. DR-2625 for more info
 where issue_key != 'GRO-215'

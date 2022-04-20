@@ -129,6 +129,11 @@ view: fact_eor_terminations {
     sql: ${TABLE}."TERMINATION_TYPE" ;;
   }
 
+  dimension: ex_assignee_email {
+    type: string
+    sql: ${TABLE}."EX_ASSIGNEE_EMAIL" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [

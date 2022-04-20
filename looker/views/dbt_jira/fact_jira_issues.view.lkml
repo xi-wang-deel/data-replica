@@ -234,6 +234,12 @@ dimension_group: sla_start_timer{
     description: "Person Assigned."
   }
 
+  dimension: assignee_email {
+    type: string
+    sql: ${TABLE}."ASSIGNEE_EMAIL" ;;
+    description: "Person Assigned."
+  }
+
   dimension: team_lead {
     type: string
     sql: ${TABLE}."LEAD_NAME" ;;

@@ -22,6 +22,13 @@ with steps as (
         max(case when label = 'DEPOSIT_REFUND' then confirmed_at end) as step_11_deposit_refund_confirmed_at
     from {{ source('deel_public', 'eor_termination_steps') }}
     group by 1
+),
+
+assignee as (
+    select
+        user_id,
+        email
+    from {{ ref('dim_user') }}
 )
 
 select
@@ -44,6 +51,7 @@ select
     t.created_at,
     t.updated_at,
     t.deleted_at,
+    a.email as ex_assignee_email,
     s.step_0_request_confirmed_at,
     s.step_1_ex_review_confirmed_at,
     s.step_2_csm_review_confirmed_at,
@@ -60,3 +68,4 @@ select
 from
     {{ active_snapshot('eor_terminations_snapshot') }} t
 left join steps s on s.eor_termination_id = t.termination_id
+left join assignee a on a.user_id = t.ex_assignee_id
