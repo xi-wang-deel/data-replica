@@ -2099,6 +2099,81 @@ view: fact_eor_contracts {
     ]
   }
 
+  dimension: is_onboarding_solved {
+    type: yesno
+    label: "Is Onboarded"
+    sql:  case when ${employee_contract.status} in ('under_review', 'waiting_for_employee_contract')
+    and ${contract.status} in ('awaiting_deposit_payment', 'waiting_for_employee_sign', 'waiting_for_employee_contract', 'in_progress')
+    and ${is_termination_in_progress} = 0
+    then false else true  end;;
+  }
+
+
+  measure: count_onboarded {
+    type: count_distinct
+    filters: {
+    field: is_onboarding_solved
+    value: "Yes"
+  }
+    sql: ${contract_id};;
+    drill_fields: [
+      contract.contract_id,
+      contract.admin_dash_link,
+      contract.contractor_profile_id,
+      contract.status,
+      employee_legal_name,
+      employee_address,
+      dim_contractor.birth_date,
+      employee_email,
+      dim_organization.company_name
+    ]
+  }
+
+  measure: onboarded_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_onboarded}* 1.0 /NULLIF(${count},0) ;;
+
+  }
+
+
+  dimension: is_termination_solved {
+    type: yesno
+    label: "Is Terminated"
+    sql:  case when ${fact_eor_terminations.status} in ('AWAITING_TRIAGE', 'AWAITING_PROCESSING', 'PROCESSING')
+          and ${contract.status} in ('processing_payment', 'in_progress')
+          and ${fact_eor_terminations.termination_type}  in ('RESIGNATION', 'NORMAL')
+          then false else true  end;;
+  }
+
+
+  measure: count_terminated {
+    type: count_distinct
+    filters: {
+      field: is_termination_solved
+      value: "Yes"
+    }
+    sql: ${contract_id};;
+    drill_fields: [
+      contract.contract_id,
+      contract.admin_dash_link,
+      contract.contractor_profile_id,
+      contract.status,
+      employee_legal_name,
+      employee_address,
+      dim_contractor.birth_date,
+      employee_email,
+      dim_organization.company_name
+    ]
+  }
+
+  measure: termination_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${count_terminated}* 1.0 /NULLIF(${count},0) ;;
+
+  }
+
 }
 
 view: derived_active_nondeel_country_count {

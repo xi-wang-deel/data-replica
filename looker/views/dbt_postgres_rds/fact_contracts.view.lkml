@@ -648,4 +648,5 @@ view: fact_contracts {
     drill_fields: [detail*]
   }
 
+
 }
