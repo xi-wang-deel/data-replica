@@ -18,10 +18,11 @@ with active_contractor_contracts as (
             then 1 else 0 end) as count_nonexclusive_eor_contracts_active,
         sum(case when c.contract_type = 'payg_milestones' then 1 else 0 end) as count_milestone_contracts_active,
         sum(case when c.contract_type = 'ongoing_time_based' then 1 else 0 end) as count_fixed_contracts_active,
-        sum(case when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active
+        sum(case when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active,
+        sum(case when c.is_shielded = true then 1 else 0 end) as count_active_shielded_contracts
     from 
         {{ ref('dim_date') }} d
-        left join {{ active_snapshot('contract_snapshot') }} c 
+        left join {{ ref('fact_contracts') }} c
             on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
             and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
             and c.contract_id > 0
@@ -178,6 +179,7 @@ first_full_outer as (
         coalesce(acc.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
         coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
         coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
+        coalesce(acc.count_active_shielded_contracts, 0) as count_active_shielded_contracts,
         -- Contracts effective
         coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
         coalesce(acce.count_exclusive_eor_contracts_effective, 0) as count_exclusive_eor_contracts_effective,
@@ -204,6 +206,7 @@ second_full_outer as (
         ffo.count_milestone_contracts_active,
         ffo.count_fixed_contracts_active,
         ffo.count_payg_contracts_active,
+        ffo.count_active_shielded_contracts,
         -- Contracts effective
         ffo.count_eor_contracts_effective,
         ffo.count_exclusive_eor_contracts_effective,
@@ -246,6 +249,7 @@ select
     sfo.count_milestone_contracts_active,
     sfo.count_fixed_contracts_active,
     sfo.count_payg_contracts_active,
+    sfo.count_active_shielded_contracts,
     -- Contracts effective
     sfo.count_eor_contracts_effective,
     sfo.count_exclusive_eor_contracts_effective,

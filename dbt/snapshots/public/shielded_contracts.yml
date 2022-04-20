@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: shielded_contracts_snapshot
+    description: Shielded contracts snapshot
+
+    columns:
+      - name: contract_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

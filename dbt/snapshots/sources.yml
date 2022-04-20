@@ -51,6 +51,7 @@ sources:
       - name: salaryinsights
       - name: salesforceaccounts
       - name: screenings
+      - name: shieldagreementdatumcontractconnections
       - name: seniority
       - name: taxforms
       - name: taxformextras
