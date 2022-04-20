@@ -126,7 +126,7 @@ ticket_legal_region as (
 epic as (
     select
         ji.id as issue_id,
-        ep.name as epic_name,
+        ep.summary as epic_name,
         ep.key as epic_key,
         try_cast(ifh.value as integer ) as epic_value
     from -- noqa: PRS
@@ -145,7 +145,7 @@ epic1 as (
         epic.issue_id,
         epic1.id as epic_issue_id,
         epic1.key as epic_key,
-        epic1.name as name,
+        epic1.summary as name,
         count(*) as count
     from {{ source('jira','epic') }} as epic1
         left join epic

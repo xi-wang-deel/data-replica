@@ -145,7 +145,7 @@ outstanding_invoices as (
 
 users as (
     select
-        client_id as profile_id,
+        profile_id,
         last_sf_contact_id,
         'client' as user_type,
         last_organization_id,
@@ -154,11 +154,12 @@ users as (
         domain,
         domain_type,
         name,
-        country_code,
+        country,
         last_paid_invoice,
         is_churn
     from
-        {{ ref('dim_client') }}
+        {{ ref('dim_profile') }}
+    where profile_type = 'client'
 
     union all
     select distinct
@@ -176,8 +177,9 @@ users as (
         null as is_churn
     from
         {{ ref('fact_contracts') }} c
-        join {{ ref('dim_contractor') }} cl
-            on c.contractor_profile_id = cl.contractor_id
+        join {{ ref('dim_profile') }} cl
+            on c.contractor_profile_id = cl.profile_id
+            and cl.profile_type = 'contractor'
     where
         c.is_active_now = true
         and not exists (select 1 as v from {{ ref('fact_eor_contracts') }} e where e.eor_profile_id = c.contractor_profile_id)
@@ -200,8 +202,9 @@ users as (
         {{ ref('fact_eor_contracts') }} eor
         join {{ ref('fact_contracts') }} client
             on client.contract_id = eor.contract_id
-        join {{ ref('dim_contractor') }} cl
-            on eor.employee_profile_id = cl.contractor_id
+        join {{ ref('dim_profile') }} cl
+            on eor.employee_profile_id = cl.profile_id
+            and cl.profile_type = 'contractor'
     where
         client.is_active_now = true
 )
@@ -217,7 +220,7 @@ select
     u.domain,
     u.domain_type,
     u.name,
-    u.country_code,
+    u.country as country_code,
     u.last_paid_invoice,
     iff(u.is_churn = true, 'Churned', 'Not churned') as status,
 

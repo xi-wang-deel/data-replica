@@ -13,6 +13,7 @@ select distinct
     jsp.sprint_start_date,
     jsp.sprint_end_date,
     jsp.sprint_name,
+    jsp.sprint_name_or_current,
     jsp.sprint_goal,
     jsp.is_last_sprint,
     jsp.issue_sprint_status_closed,

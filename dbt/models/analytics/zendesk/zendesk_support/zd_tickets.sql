@@ -120,11 +120,11 @@ first_ever_group as (
 last_comment as (
     select
         ticket_id,
-        max(case when comment_author_role = 'Agent' then created end) as last_agent_comment_created_at,
-        max(case when comment_author_role = 'Requestor' then created end) as last_requestor_comment_created_at,
-        max(case when is_employee_experience = true then created end) as last_employee_experience_comment_created_at,
-        max(case when is_payroll = true then created end) as last_payroll_comment_created_at,
-        max(case when is_customer_support = true then created end) as last_customer_support_comment_created_at
+        max(case when comment_author_role = 'Agent' and public = true then created end) as last_agent_comment_created_at,
+        max(case when comment_author_role = 'Requester' and public = true then created end) as last_requestor_comment_created_at,
+        max(case when is_employee_experience = true and public = true then created end) as last_employee_experience_comment_created_at,
+        max(case when is_payroll = true and public = true then created end) as last_payroll_comment_created_at,
+        max(case when is_customer_support = true and public = true then created end) as last_customer_support_comment_created_at
     from {{ ref('zd_tickets_comment') }}
     group by 1
 )

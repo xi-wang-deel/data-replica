@@ -47,8 +47,9 @@ from
     {{ active_snapshot('contract_snapshot') }} as c
     left join {{ active_snapshot('guarantees_snapshot') }} as g
         on g.contract_id = c.contract_id
-    left join {{ ref('dim_contractor') }} as co
-        on c.contractor_profile_id = co.contractor_id
+    left join {{ ref('dim_profile') }} as co
+        on c.contractor_profile_id = co.profile_id
+        and co.profile_type = 'contractor'
     left join {{ active_snapshot('teams_snapshot') }} as tm
         on c.team_id = tm.team_id
         and tm.dbt_valid_to is null

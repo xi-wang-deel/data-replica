@@ -304,8 +304,8 @@ main_dataset_approved as (
                 ((a.created_at >= csh.previous_status_updated_at and a.created_at < csh.status_updated_at) or
                 a.created_at > csh.last_status_updated_at)
             left join analytics.dbt_postgres_rds.fact_contracts c on c.contract_id = csh.contract_id
-            left join analytics.dbt_postgres_rds.dim_client on dim_client.client_id = c.client_profile_id
-            left join analytics.dbt_postgres_rds.dim_contractor on dim_contractor.contractor_id = c.contractor_profile_id
+            left join analytics.dbt_postgres_rds.dim_profile on dim_profile.profile_id = c.client_profile_id
+            left join analytics.dbt_postgres_rds.dim_profile on dim_profile.profile_id = c.contractor_profile_id
             left join history_invoices_per_client_over_time client_stats on client_stats.client_profile_id = c.client_profile_id and
                 (a.created_at >= client_stats.ddate and a.created_at < client_stats.next_ddate)
             left join history_invoices_per_contract_over_time contract_stats on contract_stats.contract_id = csh.contract_id and
@@ -366,8 +366,8 @@ main_dataset_declined as (
                 ((a.created_at >= csh.previous_status_updated_at and a.created_at < csh.status_updated_at) or
                 a.created_at > csh.last_status_updated_at)
             left join analytics.dbt_postgres_rds.fact_contracts c on c.contract_id = csh.contract_id
-            left join analytics.dbt_postgres_rds.dim_client on dim_client.client_id = c.client_profile_id
-            left join analytics.dbt_postgres_rds.dim_contractor on dim_contractor.contractor_id = c.contractor_profile_id
+            left join analytics.dbt_postgres_rds.dim_profile on dim_profile.profile_id = c.client_profile_id
+            left join analytics.dbt_postgres_rds.dim_profile on dim_profile.profile_id = c.contractor_profile_id
             left join history_invoices_per_client_over_time client_stats on client_stats.client_profile_id = c.client_profile_id and
                 (a.created_at >= client_stats.ddate and a.created_at < client_stats.next_ddate)
             left join history_invoices_per_contract_over_time contract_stats on contract_stats.contract_id = csh.contract_id and

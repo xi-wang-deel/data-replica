@@ -121,14 +121,11 @@ fake_org_definition as (
         count(distinct to_char(re.revenue_date, 'YYYY-MM')) as unique_revenue_months,
         sum(re.revenue_in_usd) as revenue_in_usd
     from {{ ref('fact_revenues') }} re
-        left join {{ ref('dim_client') }} cl
-            on cl.client_id = re.profile_id
-            and cl.domain in ('gmail', 'hotmail', 'me', 'yahoo', 'qq', 'outlook', 'live')
-        left join {{ ref('dim_contractor') }} cn
-            on cn.contractor_id = re.profile_id
+        left join {{ ref('dim_profile') }} cn
+            on cn.profile_id = re.profile_id
             and cn.domain in ('gmail', 'hotmail', 'me', 'yahoo', 'qq', 'outlook', 'live')
     where
-        (cl.client_id is not null or cn.contractor_id is not null)
+        cn.profile_id is not null
     group by 1
     having
         sum(re.revenue_in_usd) < 10
@@ -149,7 +146,8 @@ first_and_last_paid_invoice_per_org as (
 
 churn as (
     select last_organization_id as organization_id
-    from {{ ref('dim_client') }}
+    from {{ ref('dim_profile') }}
+    where profile_type = 'client'
     group by 1
     having count(*) = count_if(is_churn = true)
 ),
@@ -177,7 +175,7 @@ mrr as (
             on f.organization_id = fc.organization_id
     where 
         fc.organization_id is not null
-        -- and exists (select 1 from {{ ref('dim_client') }} cl where cl.client_id = fc.client_profile_id) -- Q: The code in the task filters for cliends, do we need this?
+        -- and exists (select 1 from {{ ref('dim_profile') }} cl where cl.profile_id = fc.client_profile_id and cl.profile_type = 'client') -- Q: The code in the task filters for cliends, do we need this?
     group by 1
 )
 --------

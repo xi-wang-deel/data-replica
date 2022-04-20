@@ -67,6 +67,7 @@ sources:
       - name: referral_invitations
       - name: paymentmethods
       - name: eor_terminations
+      - name: eor_termination_steps
       - name: productreviews
   
   - name: deel_admin

@@ -135,6 +135,12 @@ view: contracts_activity {
     drill_fields: [eor_name, eor_type]
   }
 
+  measure: distinct_count {
+    type: count_distinct
+    sql: ${TABLE}."CONTRACT_ID" ;;
+    drill_fields: [admin_dash_link, contract_id, start_date, client_name, client_email, company_name, eor_name, contract_status]
+  }
+
   measure: count_activated {
     type: sum
     sql: case when ${is_activated_or_deactivated} = 'activated_contract' then 1 else 0 end ;;

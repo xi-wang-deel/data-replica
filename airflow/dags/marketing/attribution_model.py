@@ -25,7 +25,7 @@ default_args = {
 
 fivetran_ids = {
     'salesforce': 'fairer_aviation',
-    'google': 'grease_jealous',
+    'google': 'subdivision_configuration',
     'linkedin': 'sandworm_swab',
     'facebook': 'accompaniment_reversible',
     'bing': 'unsoiled_luckily',

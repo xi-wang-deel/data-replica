@@ -177,7 +177,7 @@ select
     t.profile_id,
     iff(c.rating = 'Extreme', 8, 6) as rule_id,
     p.created_at::timestampntz as created_at,
-    object_construct('payout_country', c.rating) as metadata
+    object_construct('payout_country', c.alpha_2, 'country_risk', c.rating) as metadata
 from
     {{ ref('fact_payments') }} p
     left join {{ ref('fact_transactions') }} t
@@ -198,7 +198,7 @@ select
     t.profile_id,
     iff(c.rating = 'Extreme', 9, 7) as rule_id,
     p.created_at::timestampntz as created_at,
-    object_construct('payout_currency', c.rating) as metadata
+    object_construct('payout_currency', c.currency, 'currency_risk', c.rating) as metadata
 from
     {{ ref('fact_payments') }} p
     left join {{ ref('fact_transactions') }} t
@@ -216,10 +216,10 @@ qualify row_number() over (partition by t.profile_id, p.currency, c.rating order
 -- Any extreme risk country deel card transactions
 union all
 select
-    ifnull(c.contractor_id, ce.contractor_id) as profile_id,
+    ifnull(c.profile_id, ce.profile_id) as profile_id,
     10 as rule_id,
     t.created_at::timestampntz as created_at,
-    object_construct('payout_country', ct.rating) as metadata
+    object_construct('payout_country', ct.alpha_2, 'country_risk', ct.rating) as metadata
 from
     {{ active_snapshot('card_transactions_snapshot') }} t
     join {{ ref('dim_country') }} ct
@@ -227,13 +227,15 @@ from
         and ct.rating = 'Extreme'
     join {{ active_snapshot('card_user_snapshot') }} u
         on t.card_user_id = u.card_user_id
-    left join {{ ref('dim_contractor') }} c
-        on t.contractor_id = c.contractor_id
-    left join {{ ref('dim_contractor') }} ce
+    left join {{ ref('dim_profile') }} c
+        on t.contractor_id = c.profile_id
+        and c.profile_type = 'contractor'
+    left join {{ ref('dim_profile') }} ce
         on t.contractor_id is null
         and u.email = ce.email
+        and ce.profile_type = 'contractor'
 where 
-    profile_id is not null
+    ifnull(c.profile_id, ce.profile_id) is not null
     {% if is_incremental() %}
     and t.created_at > (select max(created_at) as v from {{ this }} where rule_id = 10)
     {% endif %}
@@ -262,8 +264,9 @@ select
     object_construct('country', cn.country, 'contractor_profile_id', c.contractor_profile_id) as metadata
 from
     {{ ref('fact_contracts') }} c
-    join {{ ref('dim_contractor') }} cn
-        on c.contractor_profile_id = cn.contractor_id
+    join {{ ref('dim_profile') }} cn
+        on c.contractor_profile_id = cn.profile_id
+        and cn.profile_type = 'contractor'
     join {{ ref('dim_country') }} ct
         on cn.country = ct.alpha_2
         and ct.rating = 'High'
@@ -272,7 +275,7 @@ where
     {% if is_incremental() %}
     and c.created_at > (select max(created_at) as v from {{ this }} where rule_id = 12)
     {% endif %}
-qualify row_number() over (partition by c.client_profile_id, cn.contractor_id order by c.created_at desc) = 1
+qualify row_number() over (partition by c.client_profile_id, cn.profile_id order by c.created_at desc) = 1
 
 -- Any extreme risk country profiles
 union all
@@ -280,7 +283,7 @@ select
     p.profile_id,
     13 as rule_id,
     p.updated_at::timestampntz as created_at,
-    object_construct('country', p.country) as metadata
+    object_construct('country', p.country, 'risk', ct.rating) as metadata
 from
     {{ active_snapshot('profile_snapshot') }} p
     join {{ ref('dim_country') }} ct
@@ -454,11 +457,12 @@ select
     c.client_profile_id as profile_id,
     22 as rule_id,
     c.created_at,
-    object_construct('country', ct.rating, 'contractor_profile_id', c.contractor_profile_id) as metadata
+    object_construct('country', ct.alpha_2, 'risk', ct.rating, 'contractor_profile_id', c.contractor_profile_id) as metadata
 from
     {{ ref('fact_contracts') }} c
-    join {{ ref('dim_contractor') }} dc
-        on c.contractor_profile_id = dc.contractor_id
+    join {{ ref('dim_profile') }} dc
+        on c.contractor_profile_id = dc.profile_id
+        and dc.profile_type = 'contractor'
     join {{ ref('dim_country') }} ct
         on dc.country = ct.alpha_2
         and ct.rating = 'High'
@@ -467,7 +471,7 @@ where
     {% if is_incremental() %}
     and c.created_at > (select max(created_at) as v from {{ this }} where rule_id = 22)
     {% endif %}
-qualify row_number() over (partition by c.client_profile_id, dc.contractor_id order by c.created_at desc) = 1
+qualify row_number() over (partition by c.client_profile_id, dc.profile_id order by c.created_at desc) = 1
 
 -- Client has contractor payout to a new high risk country
 union all
@@ -475,7 +479,7 @@ select
     c.client_profile_id as profile_id,
     23 as rule_id,
     p.created_at::timestampntz as created_at,
-    object_construct('payout_country', p.country) as metadata
+    object_construct('payout_country', p.country, 'country_risk', ct.rating) as metadata
 from
     {{ ref('fact_payments') }} p
     join {{ ref('dim_country') }} ct
@@ -483,10 +487,11 @@ from
         and ct.rating = 'High'
     join {{ ref('fact_transactions') }} t
         on p.transaction_id = t.transaction_id
-    join {{ ref('dim_contractor') }} dc
-        on t.profile_id = dc.contractor_id
+    join {{ ref('dim_profile') }} dc
+        on t.profile_id = dc.profile_id
+        and dc.profile_type = 'contractor'
     join {{ ref('fact_contracts') }} c
-        on dc.contractor_id = c.contractor_profile_id
+        on dc.profile_id = c.contractor_profile_id
 where
     c.client_profile_id is not null
     {% if is_incremental() %}

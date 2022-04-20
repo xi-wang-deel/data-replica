@@ -90,12 +90,18 @@ final as (
                 when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'no_name_provided' then 'not_matched'
                 when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%nam%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%NA%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'US%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'RS_Prosp_FB_LAL1') and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%name%' then 'NAM'
                 when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%apac%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike 'SG%') then 'APAC'
-                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%emea%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%EU%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'UK%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%baltic%') then 'EMEA'
+                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%emea%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%EU%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'UK%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%baltic%'
+                        or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
+                                    'Estonia_Branding_FB_SeriesD',
+                                    'Estonia_Branding_FB_PR',
+                                    'Estonia_Branding_FB_Arileht-Article',
+                                    '*KB - Search - Brand - UK_T1 - BMM',
+                                    '**KB - Search - Brand - UK_T1 - EM')) then 'EMEA'
                 when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%africa%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%SA%') then 'Africa'
                 when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%latam%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brazil%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%mexico%') then 'LATAM'
-                when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%ww%' then 'Worldwide'
                 when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%row%' then 'Rest of World'
-                when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
+                when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%ww%'
+                        or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
                                     'RS+_FB_RTG_Top5OnSite',
                                     'FB_OOHTest_LAL_June2021+-+Version+B',
                                     'FB_OOHTest_LAL_June2021 - Version A',
@@ -122,7 +128,11 @@ final as (
                                     'Brand awareness - May 21, 2021',
                                     'FB_OOHTest_LAL_June2021',
                                     'FB_OOHTest_LAL_June2021 - Version C',
-                                    'OOH+Test+Ad+Set')
+                                    'OOH+Test+Ad+Set',
+                                    'RS_FB_RTG_EngagedPost_A/BtestV2',
+                                    'RS_FB_RTG_EngagedPost_A/BtestV1',
+                                    'KB - Website Visitors L60 - Demo Page  - Static_A/BtestV2',
+                                    'KB - Website Visitors L60 - Demo Page  - Static_A/BtestV1')
                 then 'Worldwide'
                 else 'not_matched'
             end as campaign_region,

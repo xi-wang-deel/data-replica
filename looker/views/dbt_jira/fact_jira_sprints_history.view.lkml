@@ -56,6 +56,12 @@ view: fact_jira_sprints_history {
     description: "Indicates Sprint Name"
   }
 
+  dimension: sprint_name_or_current {
+    type: string
+    sql: ${TABLE}."SPRINT_NAME_OR_CURRENT" ;;
+    description: "Current sprint or indicates Sprint Name"
+  }
+
   dimension: is_issue_last_sprint {
     type: yesno
     sql: ${TABLE}."IS_LAST_SPRINT" = true   ;;

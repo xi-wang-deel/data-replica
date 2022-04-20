@@ -169,6 +169,6 @@ from {{ ref('jira_issues') }} ji
     left join oshd_child_tickets_2 ct2
         on ct2.issue_id = ji.issue_id
     left join high_value_info hvi
-        on hvi.issue_id = ji.issue_id
+        on hvi.issue_id = coalesce(ji.epic_issue_id, ji.issue_id)
     left join combined_epic_assigned cea
         on cea.epic_key = coalesce(ji.epic_key, ji.issue_key)

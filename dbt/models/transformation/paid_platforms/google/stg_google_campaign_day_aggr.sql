@@ -1,32 +1,29 @@
-{{config({
+{{ config({
     "schema": "attribution",
     "tags": ["google", "att_model"]
-  })
-}}
+  }) }}
 
-WITH campaign_history AS (
-    SELECT *
-    FROM (
-        SELECT
-            ID AS campaign_id,
-            NAME AS campaign_name,
-            row_number() OVER (PARTITION BY ID ORDER BY UPDATED_AT DESC) newest
-        FROM {{source('google_ads','campaign_history')}} ch) temp
-    WHERE newest = 1
+with campaign_history as (
+    select
+        id as campaign_id,
+        name as campaign_name
+    from
+        {{ source('google_ads_new_api','campaign_history') }}
+    qualify row_number() over (partition by id order by updated_at desc) = 1
 )
 
-SELECT
-    DATE_TRUNC('day',cs.DATE) as day,
-    cs.CAMPAIGN_ID as campaign_id,
-    COALESCE(ch.campaign_name, 'no_name_provided') AS campaign_name,
+select
+    date_trunc('day', cs.date) as day,
+    cs.id as campaign_id,
+    coalesce(ch.campaign_name, 'no_name_provided') as campaign_name,
     'google_paid_ads' as channel,
-    SUM(COALESCE(CLICKS,0)) AS clicks,
-    SUM(COALESCE(IMPRESSIONS,0)) AS impressions,
-    SUM(COALESCE(CONVERSIONS,0)) as conversions,
-    SUM(COALESCE(COST,0)) as amount_usd
-
-FROM {{source('google_ads','campaign_stats')}} cs
-LEFT JOIN campaign_history ch
-    ON cs.CAMPAIGN_ID = ch.campaign_id
-GROUP BY 1,2,3
-ORDER BY 1 DESC
+    sum(coalesce(cs.clicks, 0)) as clicks,
+    sum(coalesce(cs.impressions, 0)) as impressions,
+    sum(coalesce(cs.conversions, 0)) as conversions,
+    sum(coalesce(cs.cost_micros / 1000000,0)) as amount_usd
+from
+    {{ source('google_ads_new_api','campaign_stats') }} cs
+    left join campaign_history ch
+        on cs.id = ch.campaign_id
+group by 1, 2, 3
+order by 1 desc
