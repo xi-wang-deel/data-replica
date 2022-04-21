@@ -437,6 +437,30 @@ with all_events as (
                 on fc.contract_id = fec.contract_id
     where
         ft.status = 'COMPLETED'
+
+    union all
+
+    select
+        'Termination Cancelled' as event,
+        ft.updated_at as timestamp,
+        fc.organization_id as account_id,
+        fec.employee_profile_id as user_id,
+        object_construct(
+            'Date Requested', ft.created_at,
+            'Desired End Date', ft.client_desired_end_date,
+            'Ending Type', ft.termination_type,
+            'Country', fec.employment_country,
+            'Employee Name', fec.employee_legal_name,
+            'Employee Email', fec.employee_email
+            ) as meta_data
+    from
+        {{ ref('fact_eor_terminations') }} ft
+        left join {{ ref('fact_eor_contracts') }} fec
+            on fec.eor_contract_id = ft.eor_contract_id
+            join {{ ref('fact_contracts') }} fc
+                on fc.contract_id = fec.contract_id
+    where
+        ft.status = 'CANCELLED'
 )
 
 select
