@@ -34,74 +34,85 @@ all_platform_data_google as (
     where channel in ('google_paid_ads')
 ),
 
+resources_downloaded as (
+    select
+        DATE_TRUNC(day, submitted_at)::date as day,
+        channel,
+        campaign,
+        SUM(resource_downloaded) as resources_downloaded
+    --from analytics.dbt_marketing.resource_downloads_attribution
+    from {{ ref('resource_downloads_attribution') }}
+    group by 1,2,3
+),
+
 final as (
     select
-        coalesce(a.day,b.day,final_heap_model.period)::date as day,
-        coalesce(a.channel,b.channel,final_heap_model.channel) as channel,
-        coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign,'campaign_not_available') as campaign,
+        COALESCE(a.day,b.day,final_heap_model.period)::date as day,
+        COALESCE(a.channel,b.channel,final_heap_model.channel) as channel,
+        COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign,'campaign_not_available') as campaign,
         case
-            when coalesce(a.channel,b.channel,final_heap_model.channel) = 'google_paid_ads' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%non%'
+            when COALESCE(a.channel,b.channel,final_heap_model.channel) = 'google_paid_ads' and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%' and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%' and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%non%'
                 then 'search-brand'
-            when coalesce(a.channel,b.channel,final_heap_model.channel) = 'google_paid_ads' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%'
+            when COALESCE(a.channel,b.channel,final_heap_model.channel) = 'google_paid_ads' and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%'
                 then 'search-nonbrand'
-            when coalesce(a.channel,b.channel,final_heap_model.channel) = 'bing_paid_ads' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%non%'
+            when COALESCE(a.channel,b.channel,final_heap_model.channel) = 'bing_paid_ads' and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%' and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%' and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%non%'
                 then 'search-brand'
-            when coalesce(a.channel,b.channel,final_heap_model.channel) = 'bing_paid_ads' and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%'
+            when COALESCE(a.channel,b.channel,final_heap_model.channel) = 'bing_paid_ads' and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%search%'
                 then 'search-nonbrand'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%prosp%'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%prosp%'
                 then 'prospecting'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%retarget%'
-                or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%rtg%'
-                or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%remarket%'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%retarget%'
+                or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%rtg%'
+                or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%remarket%'
                 then 'retargeting'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brand%'
                 then 'branding'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%awareness%'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%awareness%'
                 then 'branding'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Full Video'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Full Video'
                 then 'branding'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%events%'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%events%'
                 then 'events'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%job-posting%'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%job-posting%'
                 then 'jobs'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%calculate%'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%calculate%'
                 then 'calculate'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%download%'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%download%'
                 then 'download'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%traffic%'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%traffic%'
                 then 'traffic'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%webinar%'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%webinar%'
                 then 'webinar'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Website Visitors L60 - Demo Page  - Static'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Website Visitors L60 - Demo Page  - Static'
                 then 'retargeting'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static'
                 then 'retargeting'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Job Titles - Conversation Ads - NA'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Job Titles - Conversation Ads - NA'
                 then 'prospecting'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Target List - Conversation Ads - NA'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Target List - Conversation Ads - NA'
                 then 'prospecting'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website Conversions - Jan 19th - Non list'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website Conversions - Jan 19th - Non list'
                 then 'prospecting'
-            when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website conversions - Jan 19, 2021'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website conversions - Jan 19, 2021'
                 then 'prospecting'
             else 'other'
             end as campaign_type,
             case
-                when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'no_name_provided' then 'not_matched'
-                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%nam%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%NA%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'US%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'RS_Prosp_FB_LAL1') and coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%name%' then 'NAM'
-                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%apac%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike 'SG%') then 'APAC'
-                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%emea%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%EU%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'UK%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%baltic%'
-                        or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
+                when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'no_name_provided' then 'not_matched'
+                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%nam%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%NA%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'US%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'RS_Prosp_FB_LAL1') and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%name%' then 'NAM'
+                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%apac%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike 'SG%') then 'APAC'
+                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%emea%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%EU%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'UK%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%baltic%'
+                        or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
                                     'Estonia_Branding_FB_SeriesD',
                                     'Estonia_Branding_FB_PR',
                                     'Estonia_Branding_FB_Arileht-Article',
                                     '*KB - Search - Brand - UK_T1 - BMM',
                                     '**KB - Search - Brand - UK_T1 - EM')) then 'EMEA'
-                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%africa%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%SA%') then 'Africa'
-                when (coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%latam%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brazil%' or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%mexico%') then 'LATAM'
-                when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%row%' then 'Rest of World'
-                when coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%ww%'
-                        or coalesce(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
+                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%africa%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%SA%') then 'Africa'
+                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%latam%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brazil%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%mexico%') then 'LATAM'
+                when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%row%' then 'Rest of World'
+                when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%ww%'
+                        or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
                                     'RS+_FB_RTG_Top5OnSite',
                                     'FB_OOHTest_LAL_June2021+-+Version+B',
                                     'FB_OOHTest_LAL_June2021 - Version A',
@@ -136,16 +147,17 @@ final as (
                 then 'Worldwide'
                 else 'not_matched'
             end as campaign_region,
-        coalesce(a.clicks,b.clicks,0) as clicks,
-        coalesce(a.impressions,b.impressions,0) as impressions,
-        coalesce(a.conversions,b.conversions,0) as conversions,
-        coalesce(a.amount_usd,b.amount_usd,0) as spend,
-        coalesce(final_heap_model.attribution_uniques,0) as uniques,
-        coalesce(final_heap_model.attribution_leads,0) as leads,
-        coalesce(final_heap_model.attribution_demo_booked,0) as demos_booked,
-        coalesce(final_heap_model.attribution_demo_completed,0) as demos_completed,
-        coalesce(final_heap_model.attribution_sqo,0) as sqos,
-        coalesce(final_heap_model.attribution_closed_won,0) as closed
+        COALESCE(a.clicks,b.clicks,0) as clicks,
+        COALESCE(a.impressions,b.impressions,0) as impressions,
+        COALESCE(a.conversions,b.conversions,0) as conversions,
+        COALESCE(a.amount_usd,b.amount_usd,0) as spend,
+        COALESCE(final_heap_model.attribution_uniques,0) as uniques,
+        COALESCE(final_heap_model.attribution_leads,0) as leads,
+        COALESCE(final_heap_model.attribution_demo_booked,0) as demos_booked,
+        COALESCE(final_heap_model.attribution_demo_completed,0) as demos_completed,
+        COALESCE(final_heap_model.attribution_sqo,0) as sqos,
+        COALESCE(final_heap_model.attribution_closed_won,0) as closed,
+        COALESCE(dg.resources_downloaded, dr.resources_downloaded, 0) as resources_downloaded
     from
         final_heap_model
         full outer join all_platform_data_channels a
@@ -154,6 +166,14 @@ final as (
         full outer join all_platform_data_google b
             on b.day::date = final_heap_model.period::date
             and b.campaign_id::text = final_heap_model.campaign::text
+        left join resources_downloaded dg
+            on dg.day = COALESCE(a.day,b.day,final_heap_model.period)::date
+            and dg.channel = COALESCE(a.channel,b.channel,final_heap_model.channel)
+            and dg.campaign::text = COALESCE(b.campaign_id::text,final_heap_model.campaign::text)
+        left join resources_downloaded dr
+        on dr.day = COALESCE(a.day,b.day,final_heap_model.period)::date
+        and dr.channel = COALESCE(a.channel,b.channel,final_heap_model.channel)
+        and dr.campaign = COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign,'campaign_not_available')
     order by 1 desc,2,4 desc
 ),
 
@@ -161,7 +181,7 @@ first_day_of_campaign as (
     select
         channel,
         campaign,
-        min(day) as first_day
+        MIN(day) as first_day
     from final
     group by 1,2
 ),
@@ -169,7 +189,7 @@ first_day_of_campaign as (
 last_day_with_spend as (
     select
         campaign,
-        max(day) as last_paid_day
+        MAX(day) as last_paid_day
     from final
     where spend != 0
     group by
@@ -180,7 +200,7 @@ last_day_with_conversion as (
     select
         channel,
         campaign,
-        max(day) as last_conversion_day
+        MAX(day) as last_conversion_day
     from final
     where demos_booked > 0
     group by 1,2
@@ -199,33 +219,34 @@ select
     end as campaign_group,
     f.campaign_region,
     case
-        when ldws.last_paid_day < current_date - 4
+        when ldws.last_paid_day < CURRENT_DATE - 4
             then 'Inactive'
-        when ldws.last_paid_day >= current_date - 4
+        when ldws.last_paid_day >= CURRENT_DATE - 4
             then 'Running'
         else 'No Spend'
     end as campaign_status,
-    datediff('day', fdoc.first_day, f.day) as day_of_campaign,
-    max(day_of_campaign) over (partition by f.channel, f.campaign) as latest_day_of_campaign,
+    DATEDIFF('day', fdoc.first_day, f.day) as day_of_campaign,
+    MAX(day_of_campaign) over (partition by f.channel, f.campaign) as latest_day_of_campaign,
     f.clicks,
     f.impressions,
     f.conversions,
     f.spend,
-    sum(f.spend) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_spend,
+    SUM(f.spend) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_spend,
     f.uniques,
     f.leads,
     f.demos_booked,
-    sum(f.demos_booked) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_demos_booked,
+    SUM(f.demos_booked) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_demos_booked,
     f.demos_completed,
     f.sqos,
-    sum(f.sqos) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_sqos,
+    SUM(f.sqos) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_sqos,
     f.closed,
-    cumulative_spend - sum(case when f.day <= coalesce(ldwc.last_conversion_day, fdoc.first_day) then f.spend else 0 end) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as spend_since_latest_conversion,
+    f.resources_downloaded,
+    cumulative_spend - SUM(case when f.day <= COALESCE(ldwc.last_conversion_day, fdoc.first_day) then f.spend else 0 end) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as spend_since_latest_conversion,
     -- in some cases there is high spend because it's a main campaign but slight heap data lag
     -- so also require some time frame of high spend
-    greatest(0, datediff('day', coalesce(ldwc.last_conversion_day, fdoc.first_day), f.day)) as days_since_latest_conversion,
+    GREATEST(0, DATEDIFF('day', COALESCE(ldwc.last_conversion_day, fdoc.first_day), f.day)) as days_since_latest_conversion,
     -- null if no spend, 0 if in the past, positive if after latest spend
-    greatest(0, datediff('day', ldws.last_paid_day, f.day)) as days_since_latest_spend
+    GREATEST(0, DATEDIFF('day', ldws.last_paid_day, f.day)) as days_since_latest_spend
 from
     final f
     left join last_day_with_spend ldws

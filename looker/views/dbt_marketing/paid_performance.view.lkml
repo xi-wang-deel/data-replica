@@ -110,6 +110,12 @@ view: paid_performance {
       sql: ${TABLE}."UNIQUES" ;;
     }
 
+    dimension: d_resources_downloaded {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."RESOURCES_DOWNLOADED" ;;
+    }
+
     dimension: day_of_campaign {
       type: number
       sql: ${TABLE}."DAY_OF_CAMPAIGN" ;;
@@ -377,6 +383,12 @@ view: paid_performance {
       type:  number
       value_format_name: percent_2
       sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
+      drill_fields: [detail*]
+    }
+
+    measure: resources_downloaded {
+      type: sum
+      sql: ${d_resources_downloaded} ;;
       drill_fields: [detail*]
     }
 
