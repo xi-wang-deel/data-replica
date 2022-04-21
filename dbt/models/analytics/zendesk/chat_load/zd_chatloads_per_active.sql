@@ -11,8 +11,10 @@ with chat_loads as (
         cast(date_trunc('month', tic.last_root_cause_date) as date) as month,
         tic.last_chat_load_root_cause,
         tic.root_cause_team as team_name,
+        zd_groups.name as group_name,
         1 as ticket_counts
     from {{ ref('zd_tickets') }} as tic
+    left join {{ ref('zd_groups') }} as zd_groups on tic.group_id = zd_groups.id
 ),
 
 active_contracts as (
@@ -48,6 +50,7 @@ select
     b.month,
     b.ticket_id,
     b.team_name,
+    b.group_name,
     b.last_chat_load_root_cause,
     b.ticket_counts,
     a.count_total_contracts_active,
