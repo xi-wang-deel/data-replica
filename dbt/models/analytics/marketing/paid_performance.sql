@@ -11,7 +11,7 @@ with final_heap_model as (
     from {{ ref('attribution_whole_funnel_pivot') }}
     where
         period >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'g2')--, 'quora_paid_ads', 'capterra')
+        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads')--, 'quora_paid_ads', 'capterra')
     order by 1 desc
 ),
 
