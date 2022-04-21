@@ -96,7 +96,7 @@ root_cause_input as (
             when tfh.value ilike 'integrations%' then 'Integrations'
             when tfh.value ilike 'contract%' then 'Contracts'
             when tfh.value ilike 'eor%' then 'EOR'
-            else 'other'
+            else 'Other'
         end as root_cause_team,
         tfh.updated as last_root_cause_date
     from
