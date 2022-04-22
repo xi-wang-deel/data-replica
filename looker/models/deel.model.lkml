@@ -439,7 +439,7 @@ explore: fact_edd2_screenings {
     from: dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${client.country = ${client_country.alpha_2} ;;
+    sql_on: ${client.country} = ${client_country.alpha_2} ;;
   }
 }
 
