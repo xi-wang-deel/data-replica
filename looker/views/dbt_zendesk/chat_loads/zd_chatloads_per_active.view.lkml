@@ -80,24 +80,6 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
   }
 
-  dimension: payments_oshd_tickets {
-    type: number
-    hidden: yes
-    sql: ${TABLE}."PAYMENTS_OSHD_TICKETS" ;;
-  }
-
-  dimension: eor_oshd_tickets {
-    type: number
-    hidden: yes
-    sql: ${TABLE}."EOR_OSHD_TICKETS" ;;
-  }
-
-  dimension: contracts_oshd_tickets {
-    type: number
-    hidden: yes
-    sql: ${TABLE}."CONTRACTS_OSHD_TICKETS" ;;
-  }
-
   measure: overall_ticket_counts {
     type: sum
     sql: ${ticket_counts};;
