@@ -66,7 +66,8 @@ select
     c.data['additionalInfo']['citizenCardNumber']::varchar as citizen_card_number,
     c.data['additionalInfo']['citizenCardValidationDate']::varchar as citizen_card_validation_date,
     c.data['additionalInfo']['taxpayerNumber']::varchar as tax_payer_number,
-    c.data['additionalInfo']['CPF']::varchar as cpf_number
+    c.data['additionalInfo']['CPF']::varchar as cpf_number,
+    c.data['additionalInfo']['obtainRulingSubject']::varchar as obtain_30pct_ruling_subject
 
 from
     {{ active_snapshot('contract_snapshot') }} as c

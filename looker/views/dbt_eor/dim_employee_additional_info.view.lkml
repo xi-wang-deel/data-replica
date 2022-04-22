@@ -309,6 +309,11 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."VWL_SINCE" ;;
   }
 
+  dimension: obtain_30pct_ruling_subject {
+    type: string
+    sql: ${TABLE}."OBTAIN_30PCT_RULING_SUBJECT" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [detail*]
