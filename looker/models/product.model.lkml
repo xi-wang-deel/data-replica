@@ -147,7 +147,20 @@ explore: salary_insights {
   }
 }
 
-explore: fact_referral_invitations {}
+explore: fact_referral_invitations {
+  join: revenues {
+    from: revenues
+    relationship: one_to_many
+    sql_on: ${fact_referral_invitations.invitee_profile_id} = ${revenues.profile_id} ;;
+  }
+
+  join: revenue_stream {
+    from: dim_revenue_stream
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+  }
+}
 
 explore: fact_csat_ratings {}
 
