@@ -267,8 +267,62 @@ view: fact_referral_invitations {
     ]
   }
 
-  measure: invitees {
+  measure: invited {
     type: count
+    drill_fields: [detail*]
+  }
+
+  measure: invalid {
+    type: sum
+    sql:
+      case
+        when ${status} = 'INVALID' then 1 end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: booked_demo {
+    type: sum
+    sql:
+      case
+        when ${TABLE}."DEMO_DATE" is not null
+        and ${status} != 'INVALID'
+          then 1
+      end ;;
+    drill_fields: [detail*]
+  }
+
+
+  measure: signed_up {
+    type: sum
+    sql:
+      case
+        when ${invitee_profile_id} is not null
+        and ${status} != 'INVALID'
+          then 1
+      end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: qualified {
+    type: sum
+    sql:
+      case
+        when ${qualify_date} is not null
+        and ${status} != 'INVALID'
+          then 1
+      end ;;
+    drill_fields: [detail*]
+  }
+
+
+  measure: gift_issued {
+    type: sum
+    sql:
+      case
+        when ${gift_issue_date} is not null
+        and ${status} != 'INVALID'
+          then 1
+      end ;;
     drill_fields: [detail*]
   }
 
@@ -278,7 +332,22 @@ view: fact_referral_invitations {
     sql: ${TABLE}."INVITER_PROFILE_ID" ;;
   }
 
+  measure: ratio_invited_demo {
+    type: number
+    value_format_name: percent_2
+    sql: ${booked_demo}/NULLIF(${invited},0) ;;
+  }
 
+  measure: ratio_invited_signedup {
+    type: number
+    value_format_name: percent_2
+    sql: ${signed_up}/NULLIF(${invited},0) ;;
+  }
 
+  measure: ratio_invited_qualified {
+    type: number
+    value_format_name: percent_2
+    sql: ${qualified}/NULLIF(${invited},0) ;;
+  }
 
 }
