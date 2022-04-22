@@ -19,10 +19,10 @@ with chat_loads as (
 
 oshd_tickets as (
     select
-        cast(date_trunc('month', oshd.CREATED_AT) as date) as month,
-        sum(case when (oshd.TEAM_HANDLING = 'Payments Team' or oshd.oshd_team_handling = 'Payments Engineering Team') then 1 else 0 end) as payments_oshd_tickets,
-        sum(case when (oshd.TEAM_HANDLING = 'EOR Team' or oshd.oshd_team_handling = 'EOR Engineering Team') then 1 else 0 end) as eor_oshd_tickets,
-        sum(case when (oshd.TEAM_HANDLING = 'Contract Team' or oshd.oshd_team_handling = 'Contracts Engineering Team') then 1 else 0 end) as contracts_oshd_tickets
+        cast(date_trunc('month', oshd.created_at) as date) as month,
+        sum(case when (oshd.team_handling = 'Payments Team' or oshd.oshd_team_handling = 'Payments Engineering Team') then 1 else 0 end) as payments_oshd_tickets,
+        sum(case when (oshd.team_handling = 'EOR Team' or oshd.oshd_team_handling = 'EOR Engineering Team') then 1 else 0 end) as eor_oshd_tickets,
+        sum(case when (oshd.team_handling = 'Contract Team' or oshd.oshd_team_handling = 'Contracts Engineering Team') then 1 else 0 end) as contracts_oshd_tickets
     from {{ ref('fact_jira_issues') }} oshd
     where oshd.project_key = 'OSHD'
     group by 1
