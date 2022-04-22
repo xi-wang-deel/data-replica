@@ -23,6 +23,7 @@ select
     blocked as is_blocked,
     expiration as expiration_date,
     terminationdate as termination_date,
+    deliveryaddressid as delivery_address_id,
     createdat as created_at,
     updatedat as updated_at,
     deletedat as deleted_at,

@@ -49,6 +49,12 @@ view: dim_cards {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: delivery_address_id {
+    type: string
+    sql: ${TABLE}."DELIVERY_ADDRESS_ID" ;;
+    description: "Address where the card should be delivered."
+  }
+
   measure: count {
     type: count
     drill_fields: [id]

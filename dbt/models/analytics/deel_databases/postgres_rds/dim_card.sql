@@ -6,11 +6,12 @@
 ) }}
 
 select 
-       card_id,
-       card_user_id,
-       created_at,
-       type,
-       external_card_id,
-       is_blocked,
-       is_active
+    card_id,
+    card_user_id,
+    created_at,
+    type,
+    external_card_id,
+    is_blocked,
+    is_active,
+    delivery_address_id
 from {{ active_snapshot('cards_snapshot') }}
