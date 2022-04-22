@@ -80,25 +80,43 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
   }
 
-  measure: overall_ticket_counts {
-    type: sum
-    sql: ${ticket_counts};;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+  dimension: payments_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."PAYMENTS_OSHD_TICKETS" ;;
   }
 
-  measure: payments_oshd_tickets {
+  dimension: eor_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."EOR_OSHD_TICKETS" ;;
+  }
+
+  dimension: contracts_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."CONTRACTS_OSHD_TICKETS" ;;
+  }
+
+  measure: overall_payments_oshd_tickets {
     type: average
     sql: ${payments_oshd_tickets};;
   }
 
-  measure: eor_oshd_tickets {
+  measure: overall_contracts_oshd_tickets {
+    type: average
+    sql: ${contracts_oshd_tickets};;
+  }
+
+  measure: overall_eor_oshd_tickets {
     type: average
     sql: ${eor_oshd_tickets};;
   }
 
-  measure: contracts_oshd_tickets {
-    type: average
-    sql: ${contracts_oshd_tickets};;
+  measure: overall_ticket_counts {
+    type: sum
+    sql: ${ticket_counts};;
+    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
   }
 
   measure: overall_eor_contracts {
