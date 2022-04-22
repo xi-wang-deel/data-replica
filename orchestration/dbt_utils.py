@@ -1,6 +1,5 @@
 import os
 import yaml
-import logging
 
 from secrets import (
     PROD_DBS,
@@ -24,7 +23,7 @@ def update_dbt_profile(file_path: str, db_prefix: str='') -> str:
     profiles['snowflake']['outputs']['transformation']['private_key_passphrase'] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
     profiles['snowflake']['outputs']['transformation']['role'] = 'cloner'
     profiles['snowflake']['outputs']['transformation']['database'] = db_prefix + 'transformation'
-    profiles['snowflake']['outputs']['transformation']['warehouse'] = 'DEV'
+    profiles['snowflake']['outputs']['transformation']['warehouse'] = 'CI_TESTING'
     profiles['snowflake']['outputs']['transformation']['query_tag'] = db_prefix + 'dbt_CI'
     profiles['snowflake']['outputs']['analitics']['database'] = db_prefix + 'analitics'
 

@@ -18,7 +18,7 @@ def main():
         log.info('No dbt models or snapshots to test. Exiting..')
         exit()
 
-    dbt_models, dbt_snapshots, dbt_deleted, seed, adhoc = new_files
+    dbt_models, dbt_snapshots, dbt_deleted, seed_files, adhoc = new_files
 
     if not adhoc:
         clone_db_for_pull_request()
@@ -30,7 +30,7 @@ def main():
     snapshots_str = snapshot_str(dbt_snapshots)
     models_str = model_str(dbt_models)
 
-    if not seed and not models_str and not snapshots_str:
+    if not seed_files and not models_str and not snapshots_str:
         log.info('Found no models to test. Exiting..')
         return
 
@@ -40,8 +40,9 @@ def main():
     cd dbt;
     """
     
-    if seed:
-        dbt_cmd += 'dbt seed --full-refresh;\n'
+    if seed_files:
+        seed_str = ' '.join(seed_files)
+        dbt_cmd += f'dbt seed --full-refresh -s {seed_str};\n'
 
     if models_str or snapshots_str:
         dbt_cmd += f'dbt build -s {snapshots_str} {models_str};\n'
@@ -55,7 +56,7 @@ def main():
 def pr_dbt_files() -> tuple:  
     """Get the dbt files from the pull request"""
     wanted = ['models', 'snapshots']
-    seed_file, adhoc = False, False
+    seed_file, adhoc = [], False
     dbt_models, dbt_snapshots, dbt_deleted = [], [], []
 
     files = get_pr_files(['dbt'])
@@ -75,13 +76,13 @@ def pr_dbt_files() -> tuple:
                 if file_parts[1] == 'snapshots':
                     dbt_snapshots.append(file_parts[-1])
 
-            if file_parts[1] == 'data' and seed_file is False:
-                seed_file = True
+            if file_parts[1] == 'data' and file_parts[-1][-4:] == '.csv':
+                seed_file.append(file_parts[-1][:-4])
 
             if file_parts[1] in ('sql', 'sql_tests') and adhoc is False:
                 adhoc = True
         
-    return (dbt_models, dbt_snapshots, dbt_deleted, seed_file, adhoc)
+    return dbt_models, dbt_snapshots, dbt_deleted, seed_file, adhoc
 
 
 def prep_env() -> None:

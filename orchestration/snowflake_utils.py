@@ -30,10 +30,10 @@ def snowflake_connection():
 
 
     return snowflake.connector.connect(
-                user=SNOWFLAKE_DRONE_USER,
-                account=SNOWFLAKE_ACCOUNT,
-                private_key=pkb
-            )
+        user=SNOWFLAKE_DRONE_USER,
+        account=SNOWFLAKE_ACCOUNT,
+        private_key=pkb
+    )
 
 def clone_db_for_pull_request() -> str:
     """
