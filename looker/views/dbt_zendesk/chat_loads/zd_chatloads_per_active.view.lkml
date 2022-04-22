@@ -80,6 +80,24 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
   }
 
+  dimension: payments_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."PAYMENTS_OSHD_TICKETS" ;;
+  }
+
+  dimension: eor_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."EOR_OSHD_TICKETS" ;;
+  }
+
+  dimension: contracts_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."CONTRACTS_OSHD_TICKETS" ;;
+  }
+
   measure: overall_ticket_counts {
     type: sum
     sql: ${ticket_counts};;
@@ -129,6 +147,17 @@ view: zd_chatloads_per_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Other' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Growth' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+        END ;;
+    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+  }
+
+  measure: oshd_pct {
+    type: number
+    value_format: "0.0%"
+    sql: CASE
+         WHEN ${TABLE}."TEAM_NAME" = 'Payments' THEN ${payments_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Contracts' THEN ${contracts_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${eor_oshd_tickets}/NULLIF(${count_eor_contracts_active}, 0)
         END ;;
     drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
   }
