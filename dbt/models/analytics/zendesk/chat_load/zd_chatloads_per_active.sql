@@ -17,6 +17,17 @@ with chat_loads as (
     left join {{ ref('zd_groups') }} as zd_groups on tic.group_id = zd_groups.id
 ),
 
+oshd_tickets as (
+    select
+        cast(date_trunc('month', oshd.created_at) as date) as month,
+        sum(case when (oshd.team_handling = 'Payments Team' or oshd.oshd_team_handling = 'Payments Engineering Team') then 1 else 0 end) as payments_oshd_tickets,
+        sum(case when (oshd.team_handling = 'EOR Team' or oshd.oshd_team_handling = 'EOR Engineering Team') then 1 else 0 end) as eor_oshd_tickets,
+        sum(case when (oshd.team_handling = 'Contract Team' or oshd.oshd_team_handling = 'Contracts Engineering Team') then 1 else 0 end) as contracts_oshd_tickets
+    from {{ ref('fact_jira_issues') }} oshd
+    where oshd.project_key = 'OSHD'
+    group by 1
+),
+
 active_contracts as (
     select
         date_trunc('month', day) as month,
@@ -57,7 +68,10 @@ select
     a.count_eor_contracts_active,
     a.count_total_contracts_active - a.count_eor_contracts_active as count_contractor_contracts_active,
     c.total_active_clients,
-    d.total_active_contractors
+    d.total_active_contractors,
+    e.payments_oshd_tickets,
+    e.eor_oshd_tickets,
+    e.contracts_oshd_tickets
 from
      active_contracts a
      left join chat_loads b
@@ -66,3 +80,5 @@ from
         on a.month = c.month
      left join active_contractors d
         on a.month = d.month
+     left join oshd_tickets e
+        on a.month = e.month
