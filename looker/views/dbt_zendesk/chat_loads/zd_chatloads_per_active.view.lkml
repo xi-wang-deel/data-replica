@@ -104,6 +104,21 @@ view: zd_chatloads_per_active {
     drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
   }
 
+  measure: payments_oshd_tickets {
+    type: average
+    sql: ${payments_oshd_tickets};;
+  }
+
+  measure: eor_oshd_tickets {
+    type: average
+    sql: ${eor_oshd_tickets};;
+  }
+
+  measure: contracts_oshd_tickets {
+    type: average
+    sql: ${contracts_oshd_tickets};;
+  }
+
   measure: overall_eor_contracts {
     type: average
     sql: ${count_eor_contracts_active};;
@@ -152,14 +167,14 @@ view: zd_chatloads_per_active {
   }
 
   measure: oshd_pct {
-    type: number
+    type: average
     value_format: "0.0%"
     sql: CASE
          WHEN ${TABLE}."TEAM_NAME" = 'Payments' THEN ${payments_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts' THEN ${contracts_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${eor_oshd_tickets}/NULLIF(${count_eor_contracts_active}, 0)
         END ;;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [month_month, payments_oshd_tickets, contracts_oshd_tickets, eor_oshd_tickets]
   }
 
   measure: chatload_per_all_active_contracts {
