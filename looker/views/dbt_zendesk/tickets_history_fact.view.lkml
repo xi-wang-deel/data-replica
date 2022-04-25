@@ -14,7 +14,7 @@ view: tickets_history_fact {
                   (min(tchat.chat_first_response) < tc.created or tc.created is NULL)
                   then COALESCE( min(tchat.chat_first_response), MAX(case when field_name = 'status' and value = 'solved' then updated else null end), MAX(case when field_name = 'status' and value = 'closed' then updated else null end))
           end as first_response
-          ,MIN(case when field_name = 'status' and value in ('hold', 'closed', 'solved' ) and user_role = 'agent' then updated else null end) AS first_updated_status
+          ,MIN(case when field_name = 'status' and value in ('hold', 'closed', 'solved' ) and (user_role = 'agent' or is_support_l1_group ='Yes') then updated else null end) AS first_updated_status
           ,MAX(case when field_name = 'status' then updated else null end) AS last_updated_status
           ,MAX(case when field_name = 'assignee_id' then updated else null end) AS last_updated_by_assignee
           ,MAX(case when field_name = 'requester_id' then updated else null end) AS last_updated_by_requester

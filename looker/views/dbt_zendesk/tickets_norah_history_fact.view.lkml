@@ -15,7 +15,7 @@ view: tickets_norah_history_fact {
           ,MIN(b.first_sent_to_norah) as first_sent_to_norah
           ,MIN(case when field_name = 'assignee_id' then updated else null end) AS initially_assigned
           ,COALESCE(tc.created, MAX(case when field_name = 'status' and value = 'solved' then updated else null end), MAX(case when field_name = 'status' and value = 'closed' then updated else null end)) AS first_response
-          ,MIN(case when field_name = 'status' and value in ( 'hold', 'closed', 'solved' ) and user_role = 'agent' then updated else null end) AS first_updated_status
+          ,MIN(case when field_name = 'status' and value in ( 'hold', 'closed', 'solved' ) and (user_role = 'agent' or is_support_l1_group ='Yes')  then updated else null end) AS first_updated_status
           ,MIN(case when field_name = 'status' and value = 'solved' then updated else null end) AS first_solved
           ,MAX(case when field_name = 'status' and value = 'solved' then updated else null end) AS last_solved
           ,MIN(case when field_name = 'status' and value = 'closed' and updated > tc.created then updated else null end) AS first_closed
