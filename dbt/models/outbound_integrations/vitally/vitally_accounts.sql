@@ -14,6 +14,7 @@ with clients_stats as (
         sum(count_milestone_contracts_active) as count_milestone_contracts_active,
         sum(count_fixed_contracts_active) as count_fixed_contracts_active,
         sum(count_payg_contracts_active) as count_payg_contracts_active,
+        sum(count_shielded_contracts_active) as count_shielded_contracts_active,
         -- other statuses
         sum(count_new_contracts) as count_new_contracts,
         sum(count_waiting_for_client_sign_contracts) as count_waiting_for_client_sign_contracts,
@@ -70,6 +71,7 @@ select
        cs.count_milestone_contracts_active,
        cs.count_fixed_contracts_active,
        cs.count_payg_contracts_active,
+       cs.count_shielded_contracts_active,
        cs.count_new_contracts,
        cs.count_waiting_for_client_sign_contracts,
        cs.count_waiting_for_contractor_sign_contracts,

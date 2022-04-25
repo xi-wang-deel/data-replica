@@ -13,7 +13,8 @@ with active_contract_stats as (
         ca.count_eor_contracts_active,
         ca.count_milestone_contracts_active,
         ca.count_fixed_contracts_active,
-        ca.count_payg_contracts_active
+        ca.count_payg_contracts_active,
+        ca.count_active_shielded_contracts as count_shielded_contracts_active
     from {{ ref('fact_client_activity') }} ca
     where 
         to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
@@ -27,7 +28,8 @@ with active_contract_stats as (
         ca.count_eor_contracts_active,
         ca.count_milestone_contracts_active,
         ca.count_fixed_contracts_active,
-        ca.count_payg_contracts_active
+        ca.count_payg_contracts_active,
+        ca.count_active_shielded_contracts as count_shielded_contracts_active
     from {{ ref('fact_contractor_activity') }} ca
     where 
         to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
@@ -230,7 +232,7 @@ select
     acs.count_milestone_contracts_active,
     acs.count_fixed_contracts_active,
     acs.count_payg_contracts_active,
-
+    acs.count_shielded_contracts_active,
     -- CONTRACT STATS - other statuses
     ocs.count_new_contracts,
     ocs.count_waiting_for_client_sign_contracts,
