@@ -18,6 +18,7 @@ select
     isreconciled as is_reconciled,
     deelplatformid as deel_platform_id, --
     deelplatformtype as deel_platform_type,
+    netsuitejournalentryid as netsuite_journal_entry_id,
 
     createdat as created_at,
     deletedat as deleted_at,
