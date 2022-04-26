@@ -204,57 +204,108 @@ last_day_with_conversion as (
     from final
     where demos_booked > 0
     group by 1,2
+),
+
+final_table as (
+    select
+        f.day,
+        f.channel,
+        f.campaign,
+        f.campaign_type,
+        case
+            when f.campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand') then 'acquisition'
+            when f.campaign_type in ('branding', 'events', 'jobs') then 'awareness'
+            when f.campaign_type in ('download', 'calculate', 'traffic', 'webinar') then 'consideration'
+            else 'other'
+        end as campaign_group,
+        f.campaign_region,
+        case
+            when ldws.last_paid_day < CURRENT_DATE - 4
+                then 'Inactive'
+            when ldws.last_paid_day >= CURRENT_DATE - 4
+                then 'Running'
+            else 'No Spend'
+        end as campaign_status,
+        DATEDIFF('day', fdoc.first_day, f.day) as day_of_campaign,
+        MAX(day_of_campaign) over (partition by f.channel, f.campaign) as latest_day_of_campaign,
+        f.clicks,
+        f.impressions,
+        f.conversions,
+        f.spend,
+        SUM(f.spend)
+            over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_spend,
+        f.uniques,
+        f.leads,
+        f.demos_booked,
+        SUM(f.demos_booked)
+            over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_demos_booked,
+        f.demos_completed,
+        f.sqos,
+        SUM(f.sqos)
+            over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_sqos,
+        f.closed,
+        f.resources_downloaded,
+        cumulative_spend -
+        SUM(case when f.day <= COALESCE(ldwc.last_conversion_day, fdoc.first_day) then f.spend else 0 end)
+            over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as spend_since_latest_conversion,
+        -- in some cases there is high spend because it's a main campaign but slight heap data lag
+        -- so also require some time frame of high spend
+        GREATEST(0, DATEDIFF('day', COALESCE(ldwc.last_conversion_day, fdoc.first_day),
+                             f.day)) as days_since_latest_conversion,
+        -- null if no spend, 0 if in the past, positive if after latest spend
+        GREATEST(0, DATEDIFF('day', ldws.last_paid_day, f.day)) as days_since_latest_spend
+    from
+        final f
+            left join last_day_with_spend ldws
+            on f.campaign = ldws.campaign
+            left join first_day_of_campaign fdoc
+            on f.channel = fdoc.channel
+                and f.campaign = fdoc.campaign
+            left join last_day_with_conversion ldwc
+            on f.channel = ldwc.channel
+                and f.campaign = ldwc.campaign
+),
+
+google_id_overwrite as (
+    select distinct
+        campaign_id,
+        campaign_name
+    from all_platform_data_google
+    where campaign_id in (select distinct campaign
+                        from final_table
+                        where channel = 'google_paid_ads'
+                            and campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
 )
 
 select
     f.day,
     f.channel,
-    f.campaign,
+    COALESCE(case when f.campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then o.campaign_name
+        else f.campaign end, 'campaign_not_available') as campaign,
     f.campaign_type,
-    case
-        when f.campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand') then 'acquisition'
-        when f.campaign_type in ('branding', 'events', 'jobs') then 'awareness'
-        when f.campaign_type in ('download', 'calculate', 'traffic', 'webinar') then 'consideration'
-        else 'other'
-    end as campaign_group,
+    f.campaign_group,
     f.campaign_region,
-    case
-        when ldws.last_paid_day < CURRENT_DATE - 4
-            then 'Inactive'
-        when ldws.last_paid_day >= CURRENT_DATE - 4
-            then 'Running'
-        else 'No Spend'
-    end as campaign_status,
-    DATEDIFF('day', fdoc.first_day, f.day) as day_of_campaign,
-    MAX(day_of_campaign) over (partition by f.channel, f.campaign) as latest_day_of_campaign,
+    f.campaign_status,
+    f.day_of_campaign,
+    f.latest_day_of_campaign,
     f.clicks,
     f.impressions,
     f.conversions,
     f.spend,
-    SUM(f.spend) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_spend,
+    f.cumulative_spend,
     f.uniques,
     f.leads,
     f.demos_booked,
-    SUM(f.demos_booked) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_demos_booked,
+    f.cumulative_demos_booked,
     f.demos_completed,
     f.sqos,
-    SUM(f.sqos) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_sqos,
+    f.cumulative_sqos,
     f.closed,
     f.resources_downloaded,
-    cumulative_spend - SUM(case when f.day <= COALESCE(ldwc.last_conversion_day, fdoc.first_day) then f.spend else 0 end) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as spend_since_latest_conversion,
-    -- in some cases there is high spend because it's a main campaign but slight heap data lag
-    -- so also require some time frame of high spend
-    GREATEST(0, DATEDIFF('day', COALESCE(ldwc.last_conversion_day, fdoc.first_day), f.day)) as days_since_latest_conversion,
-    -- null if no spend, 0 if in the past, positive if after latest spend
-    GREATEST(0, DATEDIFF('day', ldws.last_paid_day, f.day)) as days_since_latest_spend
-from
-    final f
-    left join last_day_with_spend ldws
-        on f.campaign = ldws.campaign
-    left join first_day_of_campaign fdoc
-        on f.channel = fdoc.channel
-        and f.campaign = fdoc.campaign
-    left join last_day_with_conversion ldwc
-        on f.channel = ldwc.channel
-        and f.campaign = ldwc.campaign
+    f.spend_since_latest_conversion,
+    f.days_since_latest_conversion,
+    f.days_since_latest_spend
+from final_table f
+full outer join google_id_overwrite o
+    on f.campaign = o.campaign_id::text
 order by 2,3,1
