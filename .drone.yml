@@ -74,7 +74,7 @@ steps:
   commands:
     - |
       dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-      dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+      dbt docs generate  --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
   environment:
     &snowflake-env-vars
     SNOWFLAKE_ANALYTICS_DB: ANALYTICS

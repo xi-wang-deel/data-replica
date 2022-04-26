@@ -50,15 +50,16 @@ class S3Interface(S3Hook):
             bucket_name=self.bucket_name
         )
 
-    def write(self, file_path, key_folder, replace=True, s3_file_name=None) -> None:
+    def write(self, file_path, key_folder=None, replace=True, s3_file_name=None) -> None:
         """
         Write file into a s3 folder
+        TODO: Remove key_folder so that only filename is used
         """
         if not s3_file_name:
             s3_file_name = os.path.basename(file_path)
 
-        key = key_folder + '/' + s3_file_name
-        log.info(f'Writing file "{s3_file_name}" to S3/{key}')
+        key = key_folder + '/' + s3_file_name if key_folder else s3_file_name
+        log.info(f'Writing file "{s3_file_name}" to S3:{self.bucket_name}/{key}')
 
         self.load_file(
             filename=file_path, 
