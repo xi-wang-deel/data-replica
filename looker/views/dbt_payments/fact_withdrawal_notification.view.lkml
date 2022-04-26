@@ -85,18 +85,98 @@ view: fact_withdrawal_notification {
     primary_key: yes
   }
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_completed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${completed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${completed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${completed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${completed_quarter}
+    END ;;
+  }
+
+  dimension: time_to_completed_hours {
+    type:  number
+    sql: datediff(minutes, ${created_time}, ${completed_time}) / 60 ;;
+  }
+
+
+############
+#---SETS---#
+############
+
+  set: detail {
+    fields: [
+      created_time,
+      completed_time,
+      payment_id,
+      provider,
+      notification_type,
+      time_to_completed_hours
+    ]
+  }
+
   #######################
   # MEASURES
   #######################
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [detail*]
+  }
+
+  measure: count_completed {
+    hidden: yes
+    type: sum
+    sql: case when ${ops_review_status} = 'COMPLETED' then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: pct_completed {
+    type: number
+    sql: ${count_completed} / nullif(${count}) ;;
+    drill_fields: [detail*]
   }
 
   measure: count_rfis {
     type: sum
     sql:  case when ${notification_type} = 'RFI' then 1 else 0 end ;;
-    drill_fields: []
+    drill_fields: [detail*]
   }
+
+  measure: count_completed_rfis {
+    hidden: yes
+    type: sum
+    sql:  case when ${notification_type} = 'RFI' and ${ops_review_status} = 'COMPLETED' then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_time_to_completed_hours {
+    type: average
+    sql:  ${time_to_completed_hours} ;;
+    drill_fields: [detail*]
+  }
+
 }
