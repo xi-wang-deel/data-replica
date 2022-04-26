@@ -57,16 +57,19 @@ with contracts as (
         dt.amount_free,
         dt.amount_per_contract,
         dt.amount_per_equipment,
+        fc.first_payment_at,
         fc.effective_date,
         fec.exclusivity_end,
         fec.first_deposit_paid_at,
+        fec.actual_start_date,
+        iff(fc.client_signed_at is not null and fc.contractor_signed_at is not null, iff(fc.client_signed_at > fc.contractor_signed_at,fc.client_signed_at,fc.contractor_signed_at),null) as max_date_signing,
         iff(fec.exclusivity_end is not null, 'discount/fee', 'standard') as contract_disp,                        --used to identify contracts with discounts
         fc.status,
         dor.owner_id as current_org_owner_id,
         dor.account_owner as current_org_owner_name,
         fc.owner_id as contract_owner_id
     from
-        {{ ref('fact_contracts') }} as fc
+       {{ ref('fact_contracts') }} as fc
             left join {{ ref('fact_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
             left join {{ ref('dim_team') }} as dt
@@ -75,6 +78,7 @@ with contracts as (
             on fc.organization_id = dor.organization_id
     where
             fc.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll') --contracts that will not be added into overall count
+
 ),
 
 /* --------------------------------------------------------------------- */
@@ -86,10 +90,19 @@ with contracts as (
 min_org_dt as (
     select
         fc.organization_id,
-        to_date(min(iff(fc.contract_type = 'eor', coalesce(fec.first_deposit_paid_at, fec.start_date), fc.effective_date))) as crediting_window_start_dt --identify the earliest date per organization
+        to_date(min(
+        case when fc.contract_type = 'eor' and fec.first_deposit_paid_at is not null and fc.first_payment_at is not null then
+                (case
+                    when fec.first_deposit_paid_at <= fc.first_payment_at then fec.first_deposit_paid_at
+                    else fc.first_payment_at
+                end)
+            when fc.contract_type = 'eor' and (fec.first_deposit_paid_at is not null or fc.first_payment_at is not null) then coalesce(fec.first_deposit_paid_at, fec.effective_date)
+            when fc.contract_type = 'eor' and fec.first_deposit_paid_at is null and fc.first_payment_at is null and fc.contractor_signed_at is not null and fc.client_signed_at is not null then fec.effective_date
+            when fc.contract_type != 'eor' then fc.first_payment_at
+          end )) as crediting_window_start_dt
     from
-        {{ ref('fact_contracts') }} as fc
-            left outer join {{ ref('fact_eor_contracts') }} as fec
+         {{ ref('fact_contracts') }} as fc
+            left join {{ ref('fact_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
     where
         fc.organization_id is not null
@@ -97,8 +110,9 @@ min_org_dt as (
     group by 1
 ),
 
+
 /* --------------------------------------------------------------------- */
-/*  Query to get revenues for contracts and break out eorgrid reveneue   */
+/*  Query to get revenues for contracts and break out eorgrid revenue   */
 /*  into a health_fee and pension_fee                                    */
 /*                                                                       */
 /* --------------------------------------------------------------------- */
@@ -122,7 +136,7 @@ revenue as (
             when fr.revenue_stream_id = 10 and fr.revenue_in_usd = round(erg.pension_fee_usd, 2) then 'pension_fee'
             else 'na'
         end as grid_breakdown,                                                                                                           --Break out grid revenue as health_fee is only one being credited
-        dense_rank() over (partition by fr.contract_id, rs.revenue_stream_id order by fr.sales_revenue_date, fr.invoice_id) as payment_rank --rank payments to get the first payment for crediting purposes
+        dense_rank() over (partition by fr.contract_id, rs.revenue_stream_id order by fr.revenue_date, fr.invoice_id) as payment_rank --rank payments to get the first payment for crediting purposes; changed sales_revenue_date to revenue_date
     from
         {{ ref('fact_revenues') }} as fr
             left outer join {{ ref('dim_revenue_stream') }} as rs
@@ -132,13 +146,13 @@ revenue as (
             left outer join {{ ref('fact_invoices') }} as fi
             on fr.invoice_id = fi.invoice_id
     where
-        fr.revenue_stream_id in (5, 9, 10, 28, 34) --shield, eorGrid,saasRevenues, premium
+        fr.revenue_stream_id in (5, 9, 10, 28, 29, 34) --shield, eorRevenue, eorGrid,saasRevenues,ServiceFee premium
         and grid_breakdown != 'pension_fee' --remove pension fee as not included in crediting
 ),
 
 /* --------------------------------------------------------------------- */
 /*  Query to get all AE's and their region/segment pairs.                */
-/*  this will determine the lenght of the crediting window.              */
+/*  This will determine the length of the crediting window.              */
 /*                                                                       */
 /* --------------------------------------------------------------------- */
 
@@ -161,15 +175,37 @@ quota as (
         valid_from,
         valid_to
     from
-        {{ ref('dim_sales_quotas') }}
+         {{ ref('dim_sales_quotas') }}
     where
         user_id is not null
         and user_id != 'Not Found'
+      --  and current_timestamp between valid_from and valid_to
+),
+
+/* --------------------------------------------------------------------- */
+/*  Create table to help identify max duration for each segment region   */
+/*  pair.                                                                */
+/*                                                                       */
+/* --------------------------------------------------------------------- */
+
+cdt_win_end as (
+    select
+        segment,
+        region,
+        valid_from,
+        valid_to,
+        max(window_days_to) as window_dur
+    from
+       {{ ref('dim_crediting_multipliers') }}
+    where
+        multiplier > 0
+    group by
+        1,2,3,4
 ),
 
 /* --------------------------------------------------------------------- */
 /*  Create base table with revenue information and crediting window.     */
-/*  Calcuate the credited revenue amount.                                */
+/*  Calculate the credited revenue amount.                                */
 /*                                                                       */
 /* --------------------------------------------------------------------- */
 base_table_1 as (
@@ -179,6 +215,7 @@ base_table_1 as (
         tc.eor_team_id,
         tc.organization_id,
         tc.contract_oid,
+        ro.can_skip_deposit,
         tc.account_name,
         tc.company_name,
         tc.legal_company_name_clean,
@@ -191,9 +228,12 @@ base_table_1 as (
         tc.amount_free,
         tc.amount_per_contract,
         tc.amount_per_equipment,
+        tc.first_payment_at, --paid_at
         tc.effective_date,
         tc.exclusivity_end,
         tc.first_deposit_paid_at,
+        tc.actual_start_date,
+        tc.max_date_signing,
         tc.contract_disp,
         tc.status,
         tc.current_org_owner_id,
@@ -218,24 +258,46 @@ base_table_1 as (
         tr.is_new_company,
         tr.is_new_contract,
         tmod.crediting_window_start_dt,
-        iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_at,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) as crediting_date,
-        to_date(date_trunc(month, tr.sales_revenue_date)) as credit_report_date,
+        dateadd(days,tcwe.window_dur,tmod.crediting_window_start_dt) as crediting_window_end_dt,
+        tr.revenue_date as crediting_date,
+        to_date(date_trunc(month, tr.revenue_date)) as credit_report_date, --changed from sales_revenue_date to revenue_date
         cmp.multiplier,
-        iff(tr.revenue_stream_id = 9, 0, iff(tr.payment_rank = 1, coalesce(tr.revenue_in_usd, 0) * coalesce(cmp.multiplier, 0), 0)) as credited_revenue
+        iff(tr.revenue_stream_id = 9, 0, iff(tr.payment_rank = 1, iff(tr.revenue_stream_id = '34', 50 * coalesce(cmp.multiplier, 0),coalesce(tr.revenue_in_usd, 0) * coalesce(cmp.multiplier, 0)), 0)) as credited_revenue
     from
         contracts as tc
+            left outer join {{ active_snapshot('organizations_snapshot') }} as ro
+            on tc.organization_id = ro.organization_id
             left join min_org_dt as tmod
             on tc.organization_id = tmod.organization_id
             left join revenue as tr
             on tc.contract_id = tr.contract_id
             left join quota as tq
-            on tc.contract_owner_id = tq.user_id
-                and (iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_at,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) >= tq.valid_from and iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_at,tr.sales_revenue_date),tc.effective_date), tr.sales_revenue_date) < tq.valid_to)
+            on tc.current_org_owner_id = tq.user_id
+                and (iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_at,tr.revenue_date),tc.actual_start_date), tr.revenue_date) >= tq.valid_from and iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_at,tr.revenue_date),tc.actual_start_date), tr.revenue_date) < tq.valid_to) --changed from sales_revenue_date to revenue_date
             left join {{ ref('dim_crediting_multipliers') }} as cmp
             on tq.region = cmp.region
                 and tq.segment = cmp.segment
-                and tr.sales_revenue_date::date - tmod.crediting_window_start_dt::date between cmp.window_days_from and cmp.window_days_to --identify which multiplier to use based on days between credit start and revenue date
-                and (tr.sales_revenue_date >= cmp.valid_from and tr.sales_revenue_date < cmp.valid_to) --identify which multiplier ranges are valid for the timeframe of when revenue is recognized
+                and tr.revenue_date::date - tmod.crediting_window_start_dt::date between cmp.window_days_from and cmp.window_days_to --identify which multiplier to use based on days between credit start and revenue date; changed from sales_revenue_date to revenue_date
+                and (tr.revenue_date >= cmp.valid_from and tr.revenue_date < cmp.valid_to) --identify which multiplier ranges are valid for the timeframe of when revenue is recognized ; changed from sales_revenue_date to revenue_date
+             left join cdt_win_end as tcwe
+            on tq.region = tcwe.region
+                and tq.segment = tcwe.segment
+                and (iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_at,tr.revenue_date),tc.actual_start_date), tr.revenue_date) >= tcwe.valid_from and iff(tc.contract_category ilike '%eor%' and (tr.revenue_stream_id != 10 or tr.revenue_stream_id is null),coalesce(coalesce(tc.first_deposit_paid_at,tr.revenue_date),tc.actual_start_date), tr.revenue_date) < tcwe.valid_to)
+
+),
+
+/* --------------------------------------------------------------------- */
+/*  Create table to identify if an EOR has any revneue.                  */
+/*                                                                       */
+/*                                                                       */
+/* --------------------------------------------------------------------- */
+contract_rev as (
+    select
+        contract_id,
+        sum(iff(revenue_stream_id = 9,revenue_in_usd, 0)) as eor_rev
+    from
+        base_table_1
+    group by 1
 ),
 
 /* --------------------------------------------------------------------- */
@@ -251,6 +313,7 @@ base_table_2 as (
         tbt.eor_team_id,
         tbt.organization_id,
         tbt.contract_oid,
+        tbt.can_skip_deposit,
         tbt.account_name,
         tbt.company_name,
         tbt.legal_company_name_clean,
@@ -263,9 +326,12 @@ base_table_2 as (
         tbt.amount_free,
         tbt.amount_per_contract,
         tbt.amount_per_equipment,
+        tbt.first_payment_at,
         tbt.effective_date,
         tbt.exclusivity_end,
         tbt.first_deposit_paid_at,
+        tbt.actual_start_date,
+        tbt.max_date_signing,
         tbt.contract_disp,
         tbt.status,
         tbt.current_org_owner_id,
@@ -290,20 +356,30 @@ base_table_2 as (
         null as is_new_company,
         null as is_new_contract,
         tbt.crediting_window_start_dt,
-        coalesce(tbt.first_deposit_paid_at, tbt.effective_date) as crediting_date,
-        to_date(date_trunc(month, coalesce(tbt.first_deposit_paid_at, tbt.effective_date))) as credit_report_date,
+        tbt.crediting_window_end_dt,
+        coalesce(tbt.first_deposit_paid_at, tbt.actual_start_date) as crediting_date,
+        to_date(date_trunc(month, coalesce(tbt.first_deposit_paid_at, tbt.actual_start_date))) as credit_report_date,
         cmp.multiplier,
-        iff(tbt.contract_type = 'free_eor', coalesce(tbt.total_price_per_month, 0) * coalesce(cmp.multiplier, 0) * .5, coalesce(tbt.total_price_per_month, 0) * coalesce(cmp.multiplier, 0)) as credited_revenue
+        case
+            when tbt.contract_type = 'free_eor' then coalesce(tbt.total_price_per_month, 0) * coalesce(cmp.multiplier, 0) * .5
+            when tbt.first_deposit_paid_at is not null and tbt.contract_type in ('partner_eor', 'affiliate_eor') then 250 * coalesce(cmp.multiplier, 0)
+            when tbt.first_deposit_paid_at is not null and tbt.contract_type != 'free_eor' then coalesce(tbt.total_price_per_month, 0) * coalesce(cmp.multiplier, 0)
+            when tbt.first_deposit_paid_at is null and tbt.can_skip_deposit = true then coalesce(tbt.total_price_per_month, 0) * coalesce(cmp.multiplier, 0)
+            when tbt.first_deposit_paid_at is null and tbt.can_skip_deposit = false and cr.eor_rev > 0 then coalesce(tbt.total_price_per_month, 0) * coalesce(cmp.multiplier, 0)
+            else 0
+        end as credited_revenue
     from
         base_table_1 as tbt
+            left outer join contract_rev as cr
+            on tbt.contract_id = cr.contract_id
             left outer join {{ ref('dim_crediting_multipliers') }} as cmp
             on tbt.region = cmp.region
                 and tbt.segment = cmp.segment
-                and coalesce(tbt.first_deposit_paid_at,tbt.effective_date)::date - tbt.crediting_window_start_dt::date between cmp.window_days_from and cmp.window_days_to
-                and (coalesce(tbt.first_deposit_paid_at,tbt.effective_date) >= cmp.valid_from and coalesce(tbt.first_deposit_paid_at,tbt.effective_date) < cmp.valid_to)
+                and coalesce(tbt.first_deposit_paid_at,tbt.actual_start_date)::date - tbt.crediting_window_start_dt::date between cmp.window_days_from and cmp.window_days_to
+                and (coalesce(tbt.first_deposit_paid_at,tbt.actual_start_date) >= cmp.valid_from and coalesce(tbt.first_deposit_paid_at,tbt.actual_start_date) < cmp.valid_to)
     where
         tbt.contract_category = 'eor'
-        and tbt.status not in ('rejected', 'cancelled', 'user_cancelled')
+        and (tbt.revenue_stream_id is null or tbt.revenue_stream_id = 9) -- fix for double entries for mid year promotions?
 )
 
 /* --------------------------------------------------------------------- */
@@ -318,6 +394,7 @@ select
     bt1.eor_team_id,
     bt1.organization_id,
     bt1.contract_oid,
+    bt1.can_skip_deposit,
     bt1.account_name,
     bt1.company_name,
     bt1.legal_company_name_clean,
@@ -330,9 +407,12 @@ select
     bt1.amount_free,
     bt1.amount_per_contract,
     bt1.amount_per_equipment,
+    bt1.first_payment_at,
     bt1.effective_date,
     bt1.exclusivity_end,
     bt1.first_deposit_paid_at,
+    bt1.actual_start_date,
+    bt1.max_date_signing,
     bt1.contract_disp,
     bt1.status,
     bt1.current_org_owner_id,
@@ -357,6 +437,7 @@ select
     bt1.is_new_company,
     bt1.is_new_contract,
     bt1.crediting_window_start_dt,
+    bt1.crediting_window_end_dt,
     bt1.crediting_date,
     bt1.credit_report_date,
     bt1.multiplier,
@@ -369,6 +450,7 @@ select
     bt2.eor_team_id,
     bt2.organization_id,
     bt2.contract_oid,
+    bt2.can_skip_deposit,
     bt2.account_name,
     bt2.company_name,
     bt2.legal_company_name_clean,
@@ -381,9 +463,12 @@ select
     bt2.amount_free,
     bt2.amount_per_contract,
     bt2.amount_per_equipment,
+    bt2.first_payment_at,
     bt2.effective_date,
     bt2.exclusivity_end,
     bt2.first_deposit_paid_at,
+    bt2.actual_start_date,
+    bt2.max_date_signing,
     bt2.contract_disp,
     bt2.status,
     bt2.current_org_owner_id,
@@ -408,9 +493,9 @@ select
     bt2.is_new_company,
     bt2.is_new_contract,
     bt2.crediting_window_start_dt,
+    bt2.crediting_window_end_dt,
     bt2.crediting_date,
     bt2.credit_report_date,
     bt2.multiplier,
     bt2.credited_revenue
 from base_table_2 as bt2
-
