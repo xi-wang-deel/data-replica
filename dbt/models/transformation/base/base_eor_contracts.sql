@@ -343,7 +343,7 @@ select
         else 'partner'
     end as eor_type,
     con.email as eor_email,
-    con.name as eor_name,
+    iff(con.name = 'Deel', con.name||' '||con.country, con.name) as eor_name,
     case
         when eor.is_affiliate = true then 1
         when eor.is_deel = true then 1

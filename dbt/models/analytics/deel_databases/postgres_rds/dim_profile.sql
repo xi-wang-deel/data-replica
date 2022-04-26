@@ -115,7 +115,7 @@ select
     ps.email,
     split_part(split_part(ps.email, '@', 2), '.', 1) as domain,
     iff(domain in {{ private_domains }}, 'private_domain', 'professional_domain') as domain_type,
-    ps.name,
+    iff(ps.name = 'Deel', ps.name||' '||ps.country, ps.name) as name,
     ps.country as country,
     ps.kyc,
     ps.job_title,
