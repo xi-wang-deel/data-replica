@@ -1332,7 +1332,7 @@ view: fact_eor_contracts {
   dimension: deel_se_configured_health {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: case when ${health_provider.name} ilike 'Soderberg & Partners' then 'Yes' end ;;
+    sql: case when ${health_provider.name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
   }
 
   dimension: insurer_contract_status {
