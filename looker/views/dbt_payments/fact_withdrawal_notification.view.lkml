@@ -110,16 +110,19 @@ view: fact_withdrawal_notification {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${completed_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${completed_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${completed_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${completed_quarter}
+    WHEN ${ops_review_status} = 'COMPLETED' and {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
+    WHEN ${ops_review_status} = 'COMPLETED' and {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
+    WHEN ${ops_review_status} = 'COMPLETED' and {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
+    WHEN ${ops_review_status} = 'COMPLETED' and {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
     END ;;
   }
 
   dimension: time_to_completed_hours {
     type:  number
-    sql: datediff(minutes, ${created_time}, ${completed_time}) / 60 ;;
+    sql: case
+            when ${ops_review_status} = 'COMPLETED' then datediff(minutes, ${created_time}, ${updated_time}) / 60
+            else null
+         end ;;
   }
 
 
