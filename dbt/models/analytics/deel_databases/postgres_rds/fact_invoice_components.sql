@@ -173,7 +173,7 @@ select
     --custom fields for receivables report
     case when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 <= 0 then '1) current'
          when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 0 and 10 then '2) overdue 0 - 10 days'
-         when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 10 and 20 then '3) overdue 11 - 30 days'
+         when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 10 and 20 then '3) overdue 11 - 20 days'
          when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 20 and 30 then '4) overdue 21 - 30 days'
          when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 30 and 60 then '5) overdue 31 - 60 days'
          when i.status in ('pending', 'open') and datediff(hour, icdd.first_due_date, current_date()) / 24 between 60 and 90 then '6) overdue 61 - 90 days'
