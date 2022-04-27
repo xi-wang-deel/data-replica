@@ -160,6 +160,16 @@ view: fact_invoice_real {
     type: string
     sql: ${TABLE}."FILENAME" ;;
   }
+  
+  dimension: fx_rate {
+    type: number
+    sql: ${TABLE}."FX_RATE" ;;
+  }
+
+  dimension: fx_rate_payment {
+    type: number
+    sql: ${TABLE}."FX_RATE_PAYMENT" ;;
+  }
 
   dimension: invoice_id {
     type: number

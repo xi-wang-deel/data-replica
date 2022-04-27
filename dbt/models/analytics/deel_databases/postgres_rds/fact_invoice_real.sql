@@ -65,6 +65,8 @@ select
     i.external_transaction_id,
     i.approval_required_reason,
     
+    i.conversion_rate as fx_rate,
+    i.payment_conversion_rate as fx_rate_payment,
     i.issued_at,
     i.paid_at,
     i.released_by_date,

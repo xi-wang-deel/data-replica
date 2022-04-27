@@ -97,6 +97,7 @@ select
     i.status,
     i.amount,
     i.conversion_rate as fx_rate,
+    i.payment_conversion_rate as fx_rate_payment,
     i.amount_usd,
     i.payment_amount,
     i.actual_amount_paid,

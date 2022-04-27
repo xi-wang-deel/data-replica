@@ -371,6 +371,11 @@ view: fact_invoice_components {
     sql: ${TABLE}."FX_RATE" ;;
   }
 
+  dimension: fx_rate_payment {
+    type: number
+    sql: ${TABLE}."FX_RATE_PAYMENT" ;;
+  }
+
   dimension: created_date_category {
     type: string
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;

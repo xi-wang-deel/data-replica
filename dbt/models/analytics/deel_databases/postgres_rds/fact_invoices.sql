@@ -139,6 +139,7 @@ select
     i.status,
     i.amount,
     iff(i.currency = 'USD', 1, ifnull(i.currency_rates['rates'][i.currency], c.rate))::numeric(38, 8) as conversion_rate,
+    iff(i.currency = 'USD', 1, ifnull(i.currency_rates['rates'][i.payment_currency], c2.rate))::numeric(38, 8) as payment_conversion_rate,
     i.amount / conversion_rate as amount_usd,
     i.payment_amount,
     i.actual_amount_paid,
@@ -201,7 +202,7 @@ select
     {% endfor %}
 
     --custom_hourly-report fields
-    round(hrp.management_fee / iff(i.currency = 'USD', 1, ifnull(i.currency_rates['rates'][i.currency], c.rate))::numeric(38, 8) , 2) as management_fee_usd,
+    round(hrp.management_fee / iff(i.currency = 'USD', 1, ifnull(i.currency_rates['rates'][i.currency], c.rate))::numeric(38, 8), 2) as management_fee_usd,
 
     --custom_contract_oid fields from Deel Fees -- ic.contract_id in ('-208', '-214', '-215', '-217', '-221')
     rci.transformed_contract_oid,
@@ -224,6 +225,9 @@ from
     left join conversion as c
         on i.currency = c.to_currency
         and coalesce(i.paid_at::date, current_date()) = c.conversion_date
+    left join conversion as c2
+        on i.payment_currency = c2.to_currency
+        and coalesce(i.paid_at::date, current_date()) = c2.conversion_date
     left join hourly_report_pivoted as hrp
         on hrp.invoice_id = i.invoice_id
     left join deel_fees_related_contract_id as rci
@@ -232,4 +236,3 @@ from
         on t.invoice_id = i.invoice_id
         and t.contract_id = -204 -- early payout
         and t.transaction_type = 'pay_out'
-
