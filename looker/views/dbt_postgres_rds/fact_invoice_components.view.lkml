@@ -574,6 +574,19 @@ view: fact_invoice_components {
     sql: ${TABLE}."WORK" ;;
   }
 
+  dimension: shield_service {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."SHIELD_SERVICE" ;;
+  }
+
+  dimension: milestone {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."MILESTONE" ;;
+  }
+
+
   dimension: transformed_contract_oid {
     type: string
     sql: ${TABLE}."TRANSFORMED_CONTRACT_OID" ;;
@@ -885,6 +898,21 @@ view: fact_invoice_components {
     sql: ${work_salary} ;;
     drill_fields: [invoice_id, type, work_salary]
   }
+
+  measure: sum_shield_service {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${shield_service} ;;
+    drill_fields: [invoice_id, type, shield_service]
+  }
+
+  measure: sum_milestone {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${milestone} ;;
+    drill_fields: [invoice_id, type, milestone]
+  }
+
 
   measure: sum_early_payout_fee {
     type: sum
