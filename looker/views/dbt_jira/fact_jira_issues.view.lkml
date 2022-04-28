@@ -534,6 +534,11 @@ dimension_group: sla_start_timer{
         end;;
   }
 
+  dimension: withdrawal_provider {
+    type: string
+    sql: ${TABLE}."WITHDRAWAL_PROVIDER" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

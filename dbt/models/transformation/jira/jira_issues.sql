@@ -624,6 +624,19 @@ oshd_request_type2 as (
         and ifh.value is not null
 ),
 
+withdrawal_provider as (
+    select
+        ifh.issue_id,
+        fo.name as withdrawal_provider
+    from {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10459')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -766,7 +779,13 @@ combine as (
         ilsp.is_reporter_employee_experience,
         ec.employment_country,
         dupi.vitally_id as deel_user_profile_id,
-        ort2.value as request_type_v2
+        ort2.value as request_type_v2,
+        case
+            when wp.withdrawal_provider ilike '%jpm%' then 'jpmorgan'
+            when wp.withdrawal_provider = 'Bank Transfer (SWIFT / Local Bank)' then 'bts'
+            else lower(wp.withdrawal_provider)
+        end as withdrawal_provider
+
     from
         issues as ilsp
         left join bug_discovery as bd
@@ -845,6 +864,8 @@ combine as (
             on dupi.issue_id = ilsp.issue_id
         left join oshd_request_type2 as ort2
             on ort2.issue_id = ilsp.issue_id
+        left join withdrawal_provider as wp
+            on wp.issue_id = ilsp.issue_id
 
         order by 1
 )
@@ -928,7 +949,8 @@ select
     is_reporter_employee_experience,
     employment_country,
     deel_user_profile_id,
-    request_type_v2
+    request_type_v2,
+    withdrawal_provider
 
 from combine
 
