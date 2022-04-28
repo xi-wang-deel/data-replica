@@ -167,7 +167,7 @@ view: fact_payments {
 
   measure: failed_payments_rate {
     type: number
-    value_format: "0.0%"
+    value_format: "0.00%"
     sql: ${count_failed_payments}* 1.0 /NULLIF(${count},0) ;;
   }
 
