@@ -199,6 +199,7 @@ select
     --hourly_report_pivoted fields for finance csv tables
     {% for col in hourly_report_cols -%}
     hrp.{{ col }},
+    {% if col == 'pro_rata' %} ( i.amount / (i.amount + abs(hrp.{{ col }}))) as pro_rata_percentage, {% endif %}
     {% endfor %}
 
     --custom_hourly-report fields
