@@ -7,8 +7,8 @@
 
 {% set hourly_report_cols = [
     'accrued_holiday', 'additional_fee', 'allowance', 'bonus', 'commission', 'deduction', 'deposit', 'deposit_refund', 'employer_cost',
-    'expense', 'health_allowance', 'health_benefit', 'health_insurance_fee', 'management_fee', 'offcycle', 'other', 'overtime', 'pension',
-    'pro_rata', 'refund', 'severance', 'signing_bonus', 'signing_bonus_employer_cost', 'task', 'time_off', 'vat', 'witholding_tax', 'work'
+    'expense', 'health_allowance', 'health_benefit', 'health_insurance_fee', 'management_fee', 'milestone', 'offcycle', 'other', 'overtime', 'pension',
+    'pro_rata', 'refund', 'severance', 'shield_service', 'signing_bonus', 'signing_bonus_employer_cost', 'task', 'time_off', 'vat', 'witholding_tax', 'work'
 ] %}
 
 with invoice_component_due_dates as (
