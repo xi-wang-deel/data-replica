@@ -482,7 +482,7 @@ oshd_request_type as (
                                 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443',
                                 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441',
                                 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442',
-                                'customfield_10453', 'customfield_10454')
+                                'customfield_10453', 'customfield_10454', 'customfield_10665')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
 ),
@@ -637,6 +637,19 @@ withdrawal_provider as (
         and ifh.value is not null
 ),
 
+eor_main_category as (
+    select
+        ifh.issue_id,
+        fo.name as eor_main_category
+    from {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10627')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -784,7 +797,8 @@ combine as (
             when wp.withdrawal_provider ilike '%jpm%' then 'jpmorgan'
             when wp.withdrawal_provider = 'Bank Transfer (SWIFT / Local Bank)' then 'bts'
             else lower(wp.withdrawal_provider)
-        end as withdrawal_provider
+        end as withdrawal_provider,
+        emc.eor_main_category
 
     from
         issues as ilsp
@@ -866,6 +880,8 @@ combine as (
             on ort2.issue_id = ilsp.issue_id
         left join withdrawal_provider as wp
             on wp.issue_id = ilsp.issue_id
+        left join eor_main_category as emc
+            on emc.issue_id = ilsp.issue_id
 
         order by 1
 )
@@ -950,7 +966,8 @@ select
     employment_country,
     deel_user_profile_id,
     request_type_v2,
-    withdrawal_provider
+    withdrawal_provider,
+    eor_main_category
 
 from combine
 

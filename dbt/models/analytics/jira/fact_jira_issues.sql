@@ -163,7 +163,8 @@ select
     cea.assignees,
     ji.deel_user_profile_id,
     ji.request_type_v2,
-    ji.withdrawal_provider
+    ji.withdrawal_provider,
+    ji.eor_main_category
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id

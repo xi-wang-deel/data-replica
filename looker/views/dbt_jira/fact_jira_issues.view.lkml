@@ -539,6 +539,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."WITHDRAWAL_PROVIDER" ;;
   }
 
+  dimension: eor_main_category {
+    type: string
+    sql: ${TABLE}."EOR_MAIN_CATEGORY" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
