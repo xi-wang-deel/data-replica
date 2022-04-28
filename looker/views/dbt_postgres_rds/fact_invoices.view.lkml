@@ -617,4 +617,196 @@ view: fact_invoices {
     value_format: "$0.00"
     sql:  ${amount_usd} ;;
   }
+
+####################################
+# Hourly Report Pivoted Measures #
+####################################
+  measure: sum_accrued_holiday {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${accrued_holiday} ;;
+    drill_fields: [invoice_id, type, accrued_holiday]
+  }
+
+  measure: sum_additional_fee {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${additional_fee} ;;
+    drill_fields: [invoice_id, type, additional_fee]
+  }
+
+  measure: sum_allowance {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${allowance} ;;
+    drill_fields: [invoice_id, type, allowance]
+  }
+
+  measure: sum_bonus {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${bonus} ;;
+    drill_fields: [invoice_id, type, bonus]
+  }
+
+  measure: sum_commission {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${commission} ;;
+    drill_fields: [invoice_id, type, commission]
+  }
+
+  measure: sum_deduction {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${deduction} ;;
+    drill_fields: [invoice_id, type, deduction]
+  }
+
+  measure: sum_deposit {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${deposit} ;;
+    drill_fields: [invoice_id, type, deposit]
+  }
+
+  measure: sum_employer_cost {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${employer_cost} ;;
+    drill_fields: [invoice_id, type, employer_cost]
+  }
+
+  measure: sum_expense {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${expense} ;;
+    drill_fields: [invoice_id, type, expense]
+  }
+
+  measure: sum_health_allowance {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${health_allowance} ;;
+    drill_fields: [invoice_id, type, health_allowance]
+  }
+
+  measure: sum_health_benefit {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${health_benefit} ;;
+    drill_fields: [invoice_id, type, health_benefit]
+  }
+
+  measure: sum_health_insurance_fee {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${health_insurance_fee} ;;
+    drill_fields: [invoice_id, type, health_insurance_fee]
+  }
+
+  measure: sum_management_fee {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${management_fee} ;;
+    drill_fields: [invoice_id, type, management_fee]
+  }
+
+  measure: sum_management_fee_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${management_fee_usd} ;;
+    drill_fields: [invoice_id, type, management_fee_usd]
+  }
+
+  measure: sum_offcycle {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${offcycle} ;;
+    drill_fields: [invoice_id, type, offcycle]
+  }
+
+  measure: sum_other {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${other} ;;
+    drill_fields: [invoice_id, type, other]
+  }
+
+  measure: sum_overtime {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${overtime} ;;
+    drill_fields: [invoice_id, type, overtime]
+  }
+
+  measure: sum_pension {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${pension} ;;
+    drill_fields: [invoice_id, type, pension]
+  }
+
+  measure: sum_pro_rata {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${pro_rata} ;;
+    drill_fields: [invoice_id, type, pro_rata]
+  }
+
+  measure: sum_refund {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${refund} ;;
+    drill_fields: [invoice_id, type, refund]
+  }
+
+  measure: sum_severance {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${severance} ;;
+    drill_fields: [invoice_id, type, severance]
+  }
+
+  measure: sum_signing_bonus {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${signing_bonus} ;;
+    drill_fields: [invoice_id, type, signing_bonus]
+  }
+
+  measure: sum_signing_bonus_employer_cost {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${signing_bonus_employer_cost} ;;
+    drill_fields: [invoice_id, type, signing_bonus_employer_cost]
+  }
+
+  measure: sum_task {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${task} ;;
+    drill_fields: [invoice_id, type, task]
+  }
+
+  measure: sum_vat {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${vat} ;;
+    drill_fields: [invoice_id, type, vat]
+  }
+
+  measure: sum_witholding_tax {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${witholding_tax} ;;
+    drill_fields: [invoice_id, type, witholding_tax]
+  }
+
+  measure: sum_work_salary {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${work_salary} ;;
+    drill_fields: [invoice_id, type, work_salary]
+  }
 }
