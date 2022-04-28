@@ -168,7 +168,7 @@ view: zd_chatloads_per_active {
 
   measure: oshd_pct {
     type: average
-    value_format: "0.0%"
+    value_format: "0.00%"
     sql: CASE
          WHEN ${TABLE}."TEAM_NAME" = 'Payments' THEN ${payments_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts' THEN ${contracts_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
