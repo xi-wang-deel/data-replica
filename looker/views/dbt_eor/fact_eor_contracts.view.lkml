@@ -1607,6 +1607,11 @@ view: fact_eor_contracts {
     sql: ${salary} ;;
   }
 
+  measure: avg_health_allowance {
+    type: average
+    sql: ${health_allowance} ;;
+  }
+
 # EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO QUOTE RESPONDED [MINUTES]
   measure: quote_responded_time_p10 {
     type: percentile
