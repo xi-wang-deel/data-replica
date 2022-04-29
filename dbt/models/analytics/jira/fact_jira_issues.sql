@@ -164,6 +164,7 @@ select
     ji.deel_user_profile_id,
     ji.request_type_v2,
     ji.withdrawal_provider,
+    ji.withdrawal_currency,
     ji.eor_main_category
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei

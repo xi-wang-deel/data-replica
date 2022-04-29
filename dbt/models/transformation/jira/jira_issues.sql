@@ -637,6 +637,19 @@ withdrawal_provider as (
         and ifh.value is not null
 ),
 
+withdrawal_currency as (
+    select
+        ifh.issue_id,
+        substring(fo.name,-3,3) as withdrawal_currency
+    from {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10685')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 eor_main_category as (
     select
         ifh.issue_id,
@@ -798,6 +811,7 @@ combine as (
             when wp.withdrawal_provider = 'Bank Transfer (SWIFT / Local Bank)' then 'bts'
             else lower(wp.withdrawal_provider)
         end as withdrawal_provider,
+        wc.withdrawal_currency,
         emc.eor_main_category
 
     from
@@ -882,7 +896,8 @@ combine as (
             on wp.issue_id = ilsp.issue_id
         left join eor_main_category as emc
             on emc.issue_id = ilsp.issue_id
-
+        left join withdrawal_currency as wc
+            on wc.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -967,7 +982,8 @@ select
     deel_user_profile_id,
     request_type_v2,
     withdrawal_provider,
-    eor_main_category
+    eor_main_category,
+    withdrawal_currency
 
 from combine
 
