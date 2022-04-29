@@ -544,6 +544,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."EOR_MAIN_CATEGORY" ;;
   }
 
+  dimension: withdrawal_currency {
+    type: string
+    sql: ${TABLE}."WITHDRAWAL_CURRENCY" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
