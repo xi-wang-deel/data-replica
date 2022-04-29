@@ -12,7 +12,6 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_zendesk/*.view.lkml"
-include: "../views/dbt_global_payroll/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -61,26 +60,6 @@ explore: contracts_activity {
     type: left_outer
     sql_on: ${contracts_activity.employment_country} = ${employment_country.alpha_2} ;;
     relationship: many_to_one
-  }
-}
-
-explore: global_payroll_activity {}
-
-explore: global_payroll {
-  from: fact_contracts
-  sql_always_where: ${fact_contracts.contract_type} = 'global_payroll' ;;
-  join: legal_entity {
-    from: dim_legal_entity
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${legal_entity.legal_entity_id} = ${fact_contracts.client_legal_entity_id} ;;
-  }
-
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${legal_entity.organization_id} ;;
   }
 }
 

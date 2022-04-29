@@ -81,6 +81,7 @@ select
     ji.project_name,
     ji.project_category,
     ji.assignee_name,
+    ji.assignee_email,
     ji.reporter_name,
     ji.lead_name,
     ji.user_group_dev,

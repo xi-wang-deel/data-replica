@@ -18,7 +18,7 @@ view: global_payroll_activity {
   }
 
   dimension: country {
-    type: STRING
+    type: string
     sql: ${TABLE}."COUNTRY" ;;
   }
 
