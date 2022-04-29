@@ -14,7 +14,7 @@ from dbt_utils import DBT_CONFIG
 
 
 default_args = {
-    'start_date': datetime(2022,5,28),
+    'start_date': datetime(2022,4,28),
     'on_failure_callback': slack_alert,
 }
 
