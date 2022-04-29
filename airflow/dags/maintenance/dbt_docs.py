@@ -8,7 +8,7 @@ from airflow.operators.python import PythonOperator
 
 from slack_utils import slack_alert
 from aws_utils import S3Interface
-from dbt_utils import DBT_CONFIG, DBT_HOME
+from dbt_utils import DBT_HOME
 
 
 def main() -> str:
@@ -33,8 +33,9 @@ def main() -> str:
             continue
         
         logging.info(f'Writing File to S3 ' + file_name)
-        s3.write(file_path=file_path, replace=True)
 
+        extra_args = {'ContentType':'text/html'} if file_name == 'index.html' else None
+        s3.write(file_path=file_path, replace=True, extra_args=extra_args)
     return '\nThere were {} files not found: \n{}'.format(
         len(not_found), '\n'.join(not_found)
     )

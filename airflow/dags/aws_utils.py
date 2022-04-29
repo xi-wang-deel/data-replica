@@ -2,6 +2,8 @@ import os
 import json
 import datetime
 import logging
+import gzip as gz
+import shutil
 
 from airflow.models import Variable
 from airflow.hooks.base import BaseHook
@@ -50,23 +52,39 @@ class S3Interface(S3Hook):
             bucket_name=self.bucket_name
         )
 
-    def write(self, file_path, key_folder=None, replace=True, s3_file_name=None) -> None:
+    def write(self, file_path, key_folder=None, replace=True, s3_file_name=None, extra_args= None,encrypt=False,
+                  gzip=False,acl_policy=None) -> None:
         """
         Write file into a s3 folder
         TODO: Remove key_folder so that only filename is used
         """
         if not s3_file_name:
             s3_file_name = os.path.basename(file_path)
+        
 
         key = key_folder + '/' + s3_file_name if key_folder else s3_file_name
+        filename = str(file_path)
         log.info(f'Writing file "{s3_file_name}" to S3:{self.bucket_name}/{key}')
+        
 
-        self.load_file(
-            filename=file_path, 
-            key=key, 
-            bucket_name=self.bucket_name, 
-            replace=replace
-        )
+        if not replace and self.check_for_key(key, self.bucket_name):
+            raise ValueError("The key {key} already exists.".format(key=key))
+
+        extra_args = extra_args if extra_args else {}
+        if encrypt:
+            extra_args['ServerSideEncryption'] = "AES256"
+        if gzip:
+            filename_gz = ''
+            with open(filename, 'rb') as f_in:
+                filename_gz = f_in.name + '.gz'
+                with gz.open(filename_gz, 'wb') as f_out:
+                    shutil.copyfileobj(f_in, f_out)
+                    filename = filename_gz
+        if acl_policy:
+            extra_args['ACL'] = acl_policy
+
+        client = self.get_conn()
+        client.upload_file(filename, self.bucket_name, key, ExtraArgs=extra_args)
         return
 
     def stage(self, file_path, replace=True):
@@ -116,3 +134,4 @@ def get_csv_headers(file_path: str) -> str:
         headers = f.readline()
 
     return headers.rstrip('\n').upper()
+
