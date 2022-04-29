@@ -42,6 +42,9 @@ select
     deel_fee_percent,
     is_eor,
     is_auto_withdraw_enabled,
+
+    current_onboarding_step,
+    current_onboarding_step_date,
     
     is_auto_pay_enabled,
     is_own_shareholder,
