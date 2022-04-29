@@ -312,6 +312,13 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.employee_contract_id} = ${changes_in_employee_contract_additional_info.contract_id} ;;
     relationship: one_to_many
   }
+
+  join: eor_contract_statuses_history {
+    from: fact_contract_statuses_history
+    type: left_outer
+    sql_on: ${fact_eor_contracts.contract_id} = ${eor_contract_statuses_history.contract_id} ;;
+    relationship: one_to_many
+  }
 }
 
 explore: health_plans {
