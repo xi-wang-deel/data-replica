@@ -25,9 +25,9 @@ with invoice_component_deel_fees_aggregated as (
         sum(case when ic.contract_id < 0 then ic.amount_usd else 0 end) as total_deel_fees_usd,
         sum(case when ic.contract_id > 0 then ic.amount_usd else 0 end) as total_contractor_services_usd
     from 
-        {{ ref('fact_invoices') }} as ir --- adding fact_invoices_real only
-        left join {{ ref('fact_invoice_components') }} as ic
-            on ir.invoice_id = ic.real_invoice_id
+        {{ ref('base_invoices') }} as ir --- adding fact_invoices_real only
+        left join {{ ref('base_invoices') }} as ic
+            on ir.invoice_id = ic.parent_invoice_id
     group by 1
 )
 
@@ -65,8 +65,8 @@ select
     i.external_transaction_id,
     i.approval_required_reason,
     
-    i.conversion_rate as fx_rate,
-    i.payment_conversion_rate as fx_rate_payment,
+    i.fx_rate,
+    i.fx_rate_payment,
     i.issued_at,
     i.paid_at,
     i.released_by_date,
@@ -102,7 +102,7 @@ select
     i.last_due_date,
 
     t.amount as early_payout_fee,
-    t.amount / i.conversion_rate as early_payout_fee_usd,
+    t.amount / i.fx_rate as early_payout_fee_usd,
 
     -- custom fields
     case
@@ -136,4 +136,4 @@ from
         and t.contract_id = -204 -- early payout
         and t.transaction_type = 'pay_out'
 where
-    i.real_invoice_id is null
+    i.parent_invoice_id is null

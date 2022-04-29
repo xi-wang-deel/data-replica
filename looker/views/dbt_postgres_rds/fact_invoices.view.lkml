@@ -31,7 +31,7 @@ view: fact_invoices {
 
   dimension: fx_rate {
     type: number
-    sql: ${TABLE}."CONVERSION_RATE" ;;
+    sql: ${TABLE}."FX_RATE" ;;
   }
 
   dimension: approval_required_reason {

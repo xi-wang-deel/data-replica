@@ -22,7 +22,7 @@ with invoice_component_due_dates as (
             on ipc.invoice_id = i.invoice_id
         left join {{ active_snapshot('payment_cycle_snapshot') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
-    where i.real_invoice_id is not null
+    where i.parent_invoice_id is not null
     group by 1
 ),
 
@@ -80,7 +80,7 @@ select
     i.contractor_profile_id,
     i.client_profile_id,
 
-    i.real_invoice_id,
+    i.parent_invoice_id as real_invoice_id,
     i.transaction_id,
     i.contractor_tx_id,
     i.team_id,
@@ -96,8 +96,8 @@ select
     i.type,
     i.status,
     i.amount,
-    i.conversion_rate as fx_rate,
-    i.payment_conversion_rate as fx_rate_payment,
+    i.fx_rate,
+    i.fx_rate_payment,
     i.amount_usd,
     i.payment_amount,
     i.actual_amount_paid,
@@ -162,7 +162,7 @@ select
     {% endfor %}
     
     --custom_hourly-report fields
-    round(hrp.management_fee / i.conversion_rate, 2) as management_fee_usd,
+    round(hrp.management_fee / i.fx_rate, 2) as management_fee_usd,
 
     --custom_contract_oid fields from Deel Fees -- ic.contract_id in ('-208', '-214', '-215', '-217', '-221')
     rci.transformed_contract_oid,
@@ -181,7 +181,7 @@ select
     end as current_overdue_category,
 
     t.amount as early_payout_fee,
-    t.amount / i.conversion_rate as early_payout_fee_usd
+    t.amount / i.fx_rate as early_payout_fee_usd
 from
     {{ ref('fact_invoices') }} i
     left join {{ active_snapshot('transactions_snapshot') }} t
@@ -197,5 +197,5 @@ from
     left join {{ ref('fact_contracts') }} as cs
         on cs.contract_oid = rci.transformed_contract_oid
 where
-    i.real_invoice_id is not null
+    i.parent_invoice_id is not null
 

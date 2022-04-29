@@ -39,3 +39,12 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: fact_invoices
+    description: "Main invoices table"
+    columns:
+      - name: invoice_id
+        description: Technical ID
+        tests:
+          - unique
+          - not_null
