@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: deel_public
-    database: raw
+    database: RAW
     tables:
       - name: advances
       - name: automationrules
@@ -72,13 +72,13 @@ sources:
       - name: productreviews
   
   - name: deel_admin
-    database: raw
+    database: RAW
     tables:
       - name: payments_transaction_info
       - name: profilenotes
 
   - name: deel_payments
-    database: raw
+    database: RAW
     tables:
       - name: creditcard
       - name: method
@@ -87,7 +87,7 @@ sources:
       - name: withdrawalnotification
 
   - name: deel_cards
-    database: raw
+    database: RAW
     tables:
       - name: users
       - name: transactions
@@ -98,20 +98,20 @@ sources:
       - name: requestforinformations
 
   - name: deel_accounting
-    database: raw
+    database: RAW
     tables:
       - name: bills
       - name: integrations
       - name: vendors
 
   - name: deel_hr
-    database: raw
+    database: RAW
     tables:
       - name: integrations
       - name: employeemappings
 
   - name: deel_treasury
-    database: raw
+    database: RAW
     tables:
       - name: balances
       - name: currencies
@@ -126,7 +126,7 @@ sources:
       - name: users
       
   - name: google_sheets
-    database: raw
+    database: RAW
     tables:
       - name: team_kpis
       - name: payment_rfis
@@ -136,7 +136,7 @@ sources:
       - name: revenues_manual_input
 
   - name: api
-    database: raw
+    database: RAW
     tables:
       - name: zd_jira_links
   

@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: facebook_ads
-    database: raw
+    database: RAW
     tables:
       - name: adset_insights
       - name: adset_insights_actions
