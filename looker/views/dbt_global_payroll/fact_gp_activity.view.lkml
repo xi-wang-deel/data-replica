@@ -1,4 +1,4 @@
-view: client_activity {
+view: global_payroll_activity {
   sql_table_name: "DBT_GLOBAL_PAYROLL"."FACT_GP_ACTIVITY"
     ;;
 

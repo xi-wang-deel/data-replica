@@ -64,6 +64,8 @@ explore: contracts_activity {
   }
 }
 
+explore: global_payroll_activity {}
+
 explore: global_payroll {
   from: fact_contracts
   sql_always_where: ${fact_contracts.contract_type} = 'global_payroll' ;;
