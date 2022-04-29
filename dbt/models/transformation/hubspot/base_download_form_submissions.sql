@@ -3,7 +3,13 @@
     "tags": ["hubspot", "att_model"]
   })
  }}
-
+/*
+DR-2192
+Growth team advertise gated assets on LI and people download content directly on LI. They are not redirected to our website.
+That is why, we cannot see them on heap but on hubspot. I wrote an overwrite rule to have their marketing campaign directly from Hubspot.
+This is not a perfect way but the only way to attribute them to advertised campaign.
+Overwrite rule also continue on "resource_downloads_attribution" query.
+ */
 with oldest_download_per_piece_and_user as (
     select
         cfs.conversion_id,
@@ -12,18 +18,25 @@ with oldest_download_per_piece_and_user as (
         cfs.title,
         cfs.form_id,
         cfs.portal_id,
-        split_part(split_part(cfs.page_url,'www.letsdeel.com',2),'?',1) as page_url,
-        iff(split_part(split_part(cfs.page_url, '?', 1), '/', 4) = 'state-of-global-hiring-2021',
-            initcap(replace(split_part(split_part(cfs.page_url, '?', 1), '/', 4), '-', ' ')),
-            initcap(replace(split_part(split_part(cfs.page_url, '?', 1), '/', 5), '-', ' ')) ) as gated_asset,
-        iff(split_part(split_part(cfs.page_url, '?', 1), '/', 4) in ('deel-resources', 'state-of-global-hiring-2021'),
-            'en',
-            split_part(split_part(cfs.page_url, '?', 1), '/', 4)) as language_variant
-    from
+        case when (cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%') then split_part(split_part(cfs.page_url, 'utm_campaign=', 2), '&', 1) end as linkedin_download_camp,
+        case when (cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%') then coalesce(c.property_utm_content, '/resources/international-hiring')
+            else split_part(split_part(cfs.page_url,'www.letsdeel.com',2),'?',1) end as page_url,
+        case when (cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%') then coalesce(initcap(replace(split_part(c.property_utm_content, '/resources/', 2), '-', ' ')), 'International Hiring')
+            else iff(split_part(split_part(cfs.page_url, '?', 1), '/', 4) = 'state-of-global-hiring-2021',
+                initcap(replace(split_part(split_part(cfs.page_url, '?', 1), '/', 4), '-', ' ')),
+                initcap(replace(split_part(split_part(cfs.page_url, '?', 1), '/', 5), '-', ' ')) ) end as gated_asset,
+        case when (cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%') then coalesce(split_part(c.property_utm_content, '/resources/', 1), 'en')
+            else iff(split_part(split_part(cfs.page_url, '?', 1), '/', 4) in ('deel-resources', 'state-of-global-hiring-2021'),
+                'en',
+                split_part(split_part(cfs.page_url, '?', 1), '/', 4)) end as language_variant
+    from --raw.hubspot.contact_form_submission cfs
         {{ source('hubspot','contact_form_submission') }} as cfs
+    left join --raw.hubspot.contact c
+        {{ source('hubspot','contact') }} as c
+        on cfs.contact_id = c.id
     where
-        title ilike '%download%'
-        and page_url ilike '%letsdeel%'
+        cfs.title ilike '%download%'
+        and (cfs.page_url ilike '%letsdeel%' or (cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%'))
         qualify row_number() over (partition by cfs.contact_id,gated_asset order by cfs.timestamp) = 1
 )
 
@@ -42,9 +55,10 @@ select
     op.portal_id,
     op.page_url,
     op.gated_asset,
-    op.language_variant
+    op.language_variant,
+    op.linkedin_download_camp
 from
     oldest_download_per_piece_and_user op
     left join {{ source('hubspot','contact') }} as c
         on op.contact_id = c.id
-    where not contact_email ilike any('%letsdeel.com%','asd@sad.com','asdas@asdsa.com')
+    where not contact_email ilike any('%letsdeel.com%', 'asd@sad.com', 'asdas@asdsa.com')
