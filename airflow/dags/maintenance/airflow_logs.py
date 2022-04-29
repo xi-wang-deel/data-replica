@@ -79,10 +79,16 @@ def airflow_logs():
 
         try:
             con.cursor().execute(f'truncate table {target_table}')
-            con.cursor().executemany(query, rows)
+        except Exception as e:
+            con.close()
+            raise e
+
+        try:
+            for i in range(0, len(rows), 16300):
+                con.cursor().executemany(query, rows[i:i + 16300])
         finally:
             con.close()
-            
+                
         return 'Loaded {} records into {}'.format(len(records), target_table)
 
 
