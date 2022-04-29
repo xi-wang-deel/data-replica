@@ -45,6 +45,6 @@ view: non_paid_camp_stats {
     measure: session {
       type: sum
       sql: ${d_session} ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
   }
