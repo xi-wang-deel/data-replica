@@ -18,6 +18,11 @@ view: fact_contracts {
     sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
   }
 
+  dimension: client_legal_entity_id {
+    type: number
+    sql: ${TABLE}."CLIENT_LEGAL_ENTITY_ID" ;;
+  }
+
   dimension: creator_profile_id {
     type: number
     sql: ${TABLE}."CREATOR_PROFILE_ID" ;;
