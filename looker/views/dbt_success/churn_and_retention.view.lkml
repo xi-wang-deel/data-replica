@@ -318,7 +318,7 @@ view: churn_and_retention {
     type:  number
     group_label: "1 month stats"
     value_format_name: percent_2
-    sql: (nullif(${mrr_at_the_beginning},0) + nullif(${upsell_mrr},0) + nullif(${downsell_mrr},0) + nullif(${churned_mrr},0) ) / nullif(${mrr_at_the_beginning},0);;
+    sql: nullif((${mrr_at_the_beginning} + ${upsell_mrr} + ${downsell_mrr} + ${churned_mrr}),0) / nullif(${mrr_at_the_beginning},0);;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, mrr_at_the_beginning, upsell_mrr, downsell_mrr, churned_mrr]
   }
 
@@ -326,7 +326,7 @@ view: churn_and_retention {
     type:  number
     group_label: "2 months stats (Deel standard)"
     value_format_name: percent_2
-    sql: (nullif(${mrr_at_the_beginning_v2},0) + nullif(${upsell_mrr},0) + nullif(${downsell_mrr},0) + nullif(${churned_mrr_v2},0) ) / nullif(${mrr_at_the_beginning_v2},0);;
+    sql: nullif((${mrr_at_the_beginning_v2} + ${upsell_mrr} + ${downsell_mrr} + ${churned_mrr_v2}),0) / nullif(${mrr_at_the_beginning_v2},0);;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, mrr_at_the_beginning_v2, upsell_mrr, downsell_mrr, churned_mrr_v2]
   }
 
