@@ -115,7 +115,7 @@ select
     ps.email,
     split_part(split_part(ps.email, '@', 2), '.', 1) as domain,
     iff(domain in {{ private_domains }}, 'private_domain', 'professional_domain') as domain_type,
-    iff(ps.name = 'Deel', ps.name||' '||ps.country, ps.name) as name,
+    iff(ps.name = 'Deel', ps.name || ' ' || ps.country, ps.name) as name,
     ps.country as country,
     ps.kyc,
     ps.job_title,
@@ -139,7 +139,11 @@ select
     end as phone_number,
     ps.company_data['legalCompanyName']::varchar as legal_company_name,
     -- Clients
-    iff(date_trunc('month', ci.last_paid_invoice) < date_trunc('month', current_timestamp() - interval '2 months'), true, false) as is_churn,
+    case
+        when ci.last_paid_invoice is null then null
+        when date_trunc('month', ci.last_paid_invoice) < date_trunc('month', current_timestamp() - interval '2 months') then true
+        else false
+    end as is_churn,
     ci.last_paid_invoice,
     csci.last_sf_contact_id,
     case

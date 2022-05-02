@@ -64,7 +64,10 @@ select
        po.csm as sf_csm,
        po.csm_email as sf_csm_email,
        -- CHURN
-       iff(po.is_churn = true, 'Churned', 'Not churned') as status,
+       case
+           when po.is_churn = true then 'Churned'
+           when po.is_churn = false then 'Not churned'
+       end as status,
        -- CONTRACT STATS
        cs.count_total_contracts_active,
        cs.count_eor_contracts_active,
