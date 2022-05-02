@@ -22,33 +22,35 @@ default_args = {
 def airflow_logs():
 
     @task
-    def get_max_date() -> Dict[str, str]:
-        table = os.getenv('SNOWFLAKE_TRANSFORMATION_DB') + '.dbt_internal_metrics.airflow_tasks'
+    def get_min_date() -> Dict[str, str]:
+        table = os.getenv('SNOWFLAKE_TRANSFORMATION_DB') + '.dbt_internal_metrics.airflow_logs'
 
         con = snowflake_connection()
         qry = f"""
-        select to_varchar(max(execution_date), 'yyyy-mm-ddThh:mm:ssZ')
+        select to_varchar(min(execution_date), 'yyyy-mm-ddThh:mm:ssZ')
         from {table}
+        where state not in ('success', 'removed', 'skipped', 'failed')
         """
         try:
-            max_date = con.cursor().execute(qry).fetchone()
-        except:
-            max_date = [None]
+            min_date = con.cursor().execute(qry).fetchone()
+        except Exception as e:
+            logging.error(e)
+            min_date = [None]
         finally:
             con.close()
 
-        max_date = max_date[0] if max_date[0] else '2022-01-01T00:00:00Z'
-        logging.info(f'Using max_date as {max_date}')
+        min_date = min_date[0] if min_date[0] else '2022-01-01T00:00:00Z'
+        logging.info(f'Using min_date as {min_date}')
 
-        return {'max_date': max_date}
+        return {'min_date': min_date}
 
     @task
     def get_logs(date: dict) -> str:
-        max_date = datetime.strptime(date.get('max_date'), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+        min_date = datetime.strptime(date.get('min_date'), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
         
         with create_session() as session:
             query = session.query(TaskInstance)
-            query = query.filter(TaskInstance.execution_date > max_date)
+            query = query.filter(TaskInstance.execution_date > min_date)
             results = query.all()
 
         logging.info('Processing {} records'.format(len(results)))
@@ -92,7 +94,7 @@ def airflow_logs():
         return 'Loaded {} records into {}'.format(len(records), target_table)
 
 
-    max_date = get_max_date()
+    max_date = get_min_date()
     logs = get_logs(max_date)
     load_snowflake(logs) >> \
     BashOperator(task_id='dbt_objs', bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:airflow {DBT_CONFIG}')
