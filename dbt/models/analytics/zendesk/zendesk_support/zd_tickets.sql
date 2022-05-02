@@ -117,6 +117,15 @@ first_ever_group as (
     qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1
 ),
 
+second_ever_group as (
+     select
+        t.ticket_id,
+        t.value as second_group_id
+    from {{ source('zendesk_support', 'ticket_field_history') }} as t
+    where t.field_name = 'group_id'
+    qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 2
+),
+
 last_comment as (
     select
         ticket_id,
@@ -209,7 +218,9 @@ select
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
 
+
     g.name as first_group_ever,
+    sg.name as second_group_ever,
 
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
@@ -239,5 +250,9 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on feg.ticket_id = tic.id
     left join raw.zendesk_support."GROUP" as g
         on feg.first_group_id = g.id
+    left join second_ever_group as seg
+        on seg.ticket_id = tic.id
+    left join raw.zendesk_support."GROUP" as sg
+        on seg.second_group_id = sg.id
     left join last_comment lc
         on lc.ticket_id = tic.id
