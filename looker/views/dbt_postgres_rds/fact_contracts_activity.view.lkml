@@ -33,6 +33,11 @@ view: contracts_activity {
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
   }
 
+  dimension: employment_state {
+    type: string
+    sql: ${TABLE}."EMPLOYMENT_STATE" ;;
+  }
+
   dimension: eor_name {
     type: string
     sql: case
@@ -108,6 +113,16 @@ view: contracts_activity {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."START_DATE" ;;
+  }
+
+  dimension: is_new_contract {
+    type: yesno
+    sql: ${TABLE}."IS_NEW_CONTRACT" ;;
+  }
+
+  dimension: client_last_organization_id {
+    type: number
+    sql: ${TABLE}."CLIENT_LAST_ORGANIZATION_ID" ;;
   }
 
   dimension: client_email {

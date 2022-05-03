@@ -61,6 +61,13 @@ explore: contracts_activity {
     sql_on: ${contracts_activity.employment_country} = ${employment_country.alpha_2} ;;
     relationship: many_to_one
   }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    sql_on: ${contracts_activity.client_last_organization_id} = ${organization.id} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: fact_contracts {
