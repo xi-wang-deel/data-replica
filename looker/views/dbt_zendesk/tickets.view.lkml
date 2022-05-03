@@ -392,6 +392,11 @@ view: tickets{
     sql: ${TABLE}.second_group_ever ;;
   }
 
+  dimension: form_name {
+    type: string
+    sql: ${TABLE}.form_name ;;
+  }
+
   #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {
@@ -1302,10 +1307,22 @@ view: tickets{
     sql: ${TABLE}.custom_agent_owning_csat ;;
   }
 
-  dimension: deel_advance_root_cause {
-    group_label: "CX dimensions"
+  dimension: deel_advance_decision {
+    group_label: "BO dimensions"
     type: string
-    sql: ${TABLE}.deel_advance_root_cause ;;
+    sql: ${TABLE}.deel_advance_decision ;;
+  }
+
+  dimension: poa_decision {
+    group_label: "BO dimensions"
+    type: string
+    sql: ${TABLE}.poa_decision ;;
+  }
+
+  dimension: eor_quote_decision {
+    group_label: "BO dimensions"
+    type: string
+    sql: ${TABLE}.eor_quote_decision ;;
   }
 
   dimension_group: initially_assigned{

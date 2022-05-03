@@ -11,6 +11,7 @@ sources:
       - name: ticket_comment
       - name: ticket_custom_field
       - name: ticket_field_option
+      - name: ticket_form_history
       - name: ticket
       - name: organization
       - name: organization_tag
