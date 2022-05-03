@@ -5,6 +5,10 @@
     tags = ["hourly", "transform"]
 ) }}
 
+/*
+WILL BE DEPRECATED - PLEASE USE FACT_INVOICES OR TRANSFORMATION.BASE.BASE_INVOICES
+*/
+
 {% set hourly_report_cols = [
     'accrued_holiday', 'additional_fee', 'allowance', 'bonus', 'commission', 'deduction', 'deposit', 'deposit_refund', 'employer_cost',
     'expense', 'health_allowance', 'health_benefit', 'health_insurance_fee', 'management_fee', 'milestone', 'offcycle', 'other', 'overtime', 'pension',

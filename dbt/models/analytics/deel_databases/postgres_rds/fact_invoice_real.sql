@@ -5,6 +5,10 @@
     tags = ["hourly", "transform"]
 ) }}
 
+/*
+WILL BE DEPRECATED - PLEASE USE FACT_INVOICES OR TRANSFORMATION.BASE.BASE_INVOICES
+*/
+
 with invoice_component_deel_fees_aggregated as (
     select
         ir.invoice_id,
