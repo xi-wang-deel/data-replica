@@ -1,6 +1,6 @@
 {{ config(
     materialized = "view",
-    schema = "revenue",
+    schema = "adhoc",
     tags = ["hourly", "revenue"]
 ) }}
 
