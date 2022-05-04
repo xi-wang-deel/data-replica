@@ -20,7 +20,7 @@ with active_client_contracts as (
         sum(case when c.contract_type = 'ongoing_time_based' then 1 else 0 end) as count_fixed_contracts_active,
         sum(case when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active,
         sum(case when c.contract_type = 'shield_msa' then 1 else 0 end) as count_shield_msas_active,
-        sum(case when c.is_shielded = true then 1 else 0 end) as count_active_shielded_contracts
+        sum(case when c.is_shielded = true or c.is_deel_shield = true then 1 else 0 end) as count_active_shielded_contracts
     from 
         {{ ref('dim_date') }} d
         left join {{ ref('fact_contracts') }} c
