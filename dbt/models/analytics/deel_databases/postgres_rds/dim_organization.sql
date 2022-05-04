@@ -177,7 +177,23 @@ mrr as (
         fc.organization_id is not null
         -- and exists (select 1 from {{ ref('dim_profile') }} cl where cl.profile_id = fc.client_profile_id and cl.profile_type = 'client') -- Q: The code in the task filters for cliends, do we need this?
     group by 1
+),
+
+expected_contracts_from_opptys as (
+    select
+        account_id,
+        sum(expected_contractors) as sum_expected_contractors,
+        sum(expected_shield) as sum_expected_shield,
+        sum(expected_ftes) as sum_expected_ftes
+    from {{ ref('active_salesforce_opportunities') }}
+    where
+        expected_contractors > 0
+        or expected_shield > 0
+        or expected_ftes > 0
+    group by 1
+    order by 1
 )
+
 --------
 
 select distinct
@@ -219,6 +235,9 @@ select distinct
     ac.noneor_contracts_count,
     mrr.start_mrr,
     mrr.current_mrr,
+    ecfo.sum_expected_contractors,
+    ecfo.sum_expected_shield,
+    ecfo.sum_expected_ftes,
 
     -- TODO: Remove window functions
     first_value(fil.channel_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_channel,
@@ -255,3 +274,5 @@ from {{ active_snapshot('organizations_snapshot') }} po
         on po.organization_id = ac.organization_id
     left join mrr
         on po.organization_id = mrr.organization_id
+    left join expected_contracts_from_opptys ecfo
+        on ecfo.account_id = ssa.account_id
