@@ -66,6 +66,11 @@ view: dim_organization {
     sql: ${TABLE}."TYPE" ;;
   }
 
+  dimension: has_early_invoice_processing {
+    type: yesno
+    sql: ${TABLE}."HAS_EARLY_INVOICE_PROCESSING" ;;
+  }
+
   dimension: billing_country_code {
     type: string
     sql: ${TABLE}."BILLING_COUNTRY_CODE" ;;

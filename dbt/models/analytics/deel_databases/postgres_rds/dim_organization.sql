@@ -210,6 +210,7 @@ select distinct
     po.extracted_domain as domain,
     psa.website,
     po.type,
+    po.has_early_invoice_processing,
     ssa.account_name,
     ssa.billing_country_code,
     coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
