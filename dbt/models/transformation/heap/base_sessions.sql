@@ -90,8 +90,8 @@ select
             or utm_source like '%linkedin%' or utm_source = 'li' or referrer like '%linkedin%'
             or utm_source like '%bing%') and (utm_medium is null or utm_medium = 'social') then 'organic_social'
         when (utm_source = 'deel_blog' and utm_medium = 'banner') then 'blog_banners'
-        when (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%' or utm_source like '%google%') and (landing_page like '%tutorials%' or landing_page like '%blog%' or landing_page ilike '%deel-resources%') then 'organic_content'
-        when (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%' or utm_source like '%google%') and (landing_page not like '%tutorials%' and landing_page not like '%blog%' or landing_page not ilike '%deel-resources%') then 'organic_core'
+        when (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%' or utm_source like '%google%') and (landing_page like '%tutorials%' or landing_page like '%blog%' or landing_page ilike '%resources%') then 'organic_content'
+        when (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%' or utm_source like '%google%') and (landing_page not like '%tutorials%' and landing_page not like '%blog%' or landing_page not ilike '%resources%') then 'organic_core'
         when (referrer is null and landing_page_query is null) or (referrer ilike '%letsdeel%' and referrer not ilike '%?%' and landing_page_query is null) then 'other'
         else 'long_tail'
     end as channel
