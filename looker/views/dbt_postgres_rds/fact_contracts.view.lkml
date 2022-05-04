@@ -443,21 +443,6 @@ view: fact_contracts {
     description: "Date of the last status update."
   }
 
-  dimension_group: last_profile_note_created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."LAST_PROFILE_NOTE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
-    description: "Date of the last profile note created or modified on the contractor's profile."
-  }
-
 
   ################
   # SETS
@@ -578,14 +563,12 @@ view: fact_contracts {
 
   dimension: hours_since_last_status_updated {
     type: number
-    group_label: "Time since last status update"
     sql: datediff(hours, ${last_status_updated_time}, current_timestamp()) ;;
     description: "Time in hours since the last contract status update."
   }
 
   dimension: days_since_last_status_updated {
     type: number
-    group_label: "Time since last status update"
     sql: datediff(hours, ${last_status_updated_time}, current_timestamp()) / 24 ;;
     description: "Time in hours since the last contract status update."
   }
@@ -630,25 +613,6 @@ view: fact_contracts {
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${contractor_signed_quarter}
     END ;;
   }
-
-  dimension_group: last_status_update_or_profile_note_created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: case
-            when ${last_status_updated_time} >= ${last_profile_note_created_time} or ${last_profile_note_created_time} is null then ${last_status_updated_time}
-            else ${last_profile_note_created_time}
-         end ;;
-    description: "Date of the last profile note created or modified  or last status update. Indicates when was the last action on a contract."
-  }
-
   ###############
   # MEASURES
   ###############
