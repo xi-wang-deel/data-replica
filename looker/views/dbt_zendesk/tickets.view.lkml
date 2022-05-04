@@ -1088,7 +1088,7 @@ view: tickets{
 
   measure: count_csm_internal {
     group_label: "CS Ops measures"
-    label: "# CSM internal"
+    label: "# OBM/CSM internal"
     type: count_distinct
     filters: {
       field: bool_csm_internal
@@ -1100,7 +1100,7 @@ view: tickets{
 
   measure: count_csm_client {
     group_label: "CS Ops measures"
-    label: "# CSM client-facing"
+    label: "# OBM/CSM client-facing"
     type: count_distinct
     filters: {
       field: bool_csm_client
@@ -1112,7 +1112,7 @@ view: tickets{
 
   measure: count_csm_owned {
     group_label: "CS Ops measures"
-    label: "# CSM owned emails"
+    label: "# OBM/CSM owned"
     type: count_distinct
     filters: {
       field: bool_csm_owned
@@ -1124,7 +1124,7 @@ view: tickets{
 
   measure: count_csm_partner {
     group_label: "CS Ops measures"
-    label: "# CSM partner emails"
+    label: "# OBM/CSM partner"
     type: count_distinct
     filters: {
       field: bool_csm_partner
@@ -1136,7 +1136,7 @@ view: tickets{
 
   measure: count_csm_to_norah {
     group_label: "CS Ops measures"
-    label: "# CSM to Norah"
+    label: "# OBM/CSM to Norah"
     type: count_distinct
     filters: {
       field: bool_csm_to_norah
@@ -1148,7 +1148,7 @@ view: tickets{
 
   measure: count_csm_norah_to_ex {
     group_label: "CS Ops measures"
-    label: "# CSM to EX"
+    label: "# OBM/CSM to EX"
     type: count_distinct
     filters: {
       field: bool_csm_to_ex
@@ -1160,7 +1160,7 @@ view: tickets{
 
   measure: count_csm_to_other {
     group_label: "CS Ops measures"
-    label: "# CSM to Other"
+    label: "# OBM/CSM to Other"
     type: count_distinct
     filters: {
       field: bool_csm_to_other
@@ -1172,7 +1172,7 @@ view: tickets{
 
   measure: count_csm_to_norah_no_tag {
     group_label: "CS Ops measures"
-    label: "# CSM to Norah no tag"
+    label: "# OBM/CSM to Norah no tag"
     type: count_distinct
     filters: {
       field: bool_csm_to_norah_no_tag
@@ -1184,7 +1184,7 @@ view: tickets{
 
   measure: rate_csm_to_norah_no_tag {
     group_label: "CS Ops measures"
-    label: "% CSM to Norah no tag"
+    label: "% OBM/CSM to Norah no tag"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_client},0) * 100 ;;
@@ -1192,7 +1192,7 @@ view: tickets{
 
   measure: rate_csm_to_other {
     group_label: "CS Ops measures"
-    label: "% CSM to Other"
+    label: "% OBM/CSM to Other"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_client},0) * 100 ;;
@@ -1200,7 +1200,7 @@ view: tickets{
 
   measure: rate_csm_norah_to_ex {
     group_label: "CS Ops measures"
-    label: "% CSM to EX"
+    label: "% OBM/CSM to EX"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_client},0) * 100 ;;
@@ -1208,7 +1208,7 @@ view: tickets{
 
   measure: rate_csm_to_norah {
     group_label: "CS Ops measures"
-    label: "% CSM to Norah"
+    label: "% OBM/CSM to Norah"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_client},0) * 100 ;;
@@ -1216,7 +1216,7 @@ view: tickets{
 
   measure: rate_csm_owned {
     group_label: "CS Ops measures"
-    label: "% CSM owned"
+    label: "% OBM/CSM owned"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_owned} /nullif(${count_csm_client},0) * 100 ;;
@@ -1224,7 +1224,7 @@ view: tickets{
 
   measure: rate_csm_partner {
     group_label: "CS Ops measures"
-    label: "% CSM partner"
+    label: "% OBM/CSM partner"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_partner} /nullif(${count_csm_client},0) * 100 ;;
