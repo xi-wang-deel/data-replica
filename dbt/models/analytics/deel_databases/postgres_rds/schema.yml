@@ -41,9 +41,10 @@ models:
           - not_null
 
   - name: fact_invoices
-    description: "Main invoices table, containts both child and parent invoices.
+    description: >
+      Main invoices table, containts both child and parent invoices.
       - [parent_invoice_id=false] Child invoices have root_invoice_id = parent_invoice_id
-      - [parent_invoice_id=true]Parent invoices have root_invoice_id = null"
+      - [parent_invoice_id=true]Parent invoices have root_invoice_id = null
     columns:
       - name: invoice_id
         description: Technical ID

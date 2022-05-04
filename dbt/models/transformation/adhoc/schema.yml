@@ -2,7 +2,8 @@ version: 2
 
 models:
   - name: rev_eor_split
-    description: "How to split eor revenues. We can split by:
+    description: >
+      How to split eor revenues. We can split by:
       - [invoices] contract.contract_type in ('eor', 'employee')
       - [invoices] contract.type in ('EOR_FIRST_PAYMENT', 'EOR_DEPOSIT', 'SIGNING_BONUS', 'EOR_TERMINATION_OFFCYCLE'), there may be other eor unique payments in the future
-      - [profiles] profile.is_employee = true"
+      - [profiles] profile.is_employee = true
