@@ -17,6 +17,17 @@ view: fact_admin_payment_transaction_info {
     sql: ${TABLE}."REVIEW_STATUS" ;;
   }
 
+  dimension: is_payment_notification_pending {
+    type:  yesno
+    sql: case
+            when ${review_status} = 'pending'
+              or (${payment_transactions.type} = 'INCOMING' AND ${admin_payments_transaction_info.review_status} is null)
+              then true
+            else false
+         end ;;
+    description: "Flag that tells us if for given peyment there is payment notification pending."
+  }
+
   ############
   #---SETS---#
   ############
