@@ -598,6 +598,25 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+  dimension: is_deel_advance_approved {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}.is_deel_advance_approved;;
+  }
+
+  dimension: is_poa_approved {
+    group_label: "BO dimensions"
+    type: yesno
+    sql:${TABLE}.is_poa_approved;;
+  }
+
+  dimension: is_eor_quote_approved {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}.is_eor_quote_approved;;
+  }
+
+
 
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
