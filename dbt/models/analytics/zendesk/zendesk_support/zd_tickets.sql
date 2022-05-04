@@ -198,8 +198,9 @@ select
     tic.custom_agent_owning_csat,
     tic.custom_employee_country,
     dar.deel_advance_decision,
-    dar.poa_decision,
-    dar.eor_quote_decision,
+    iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
+    iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
+    iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
     case
         when tic.custom_agent_csat_score = 'agent_csat_1' then 1
         when tic.custom_agent_csat_score = 'agent_csat_2' then 2
