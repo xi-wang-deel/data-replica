@@ -1064,6 +1064,21 @@ view: fact_eor_contracts {
     sql: ${TABLE}."IS_EX_ONHOLD" ;;
   }
 
+  dimension_group: last_profile_note_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_PROFILE_NOTE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Date of the last profile note created or modified on the employee's profile."
+  }
+
 
 ########################
 # CUSTOM DIMENSIONS
