@@ -136,7 +136,7 @@ final_lag as (
                 and prev_activity_type = 'Churn 1 mth'
                 then 'Returning 1 mth'
             when ia.activity_type = 'New'
-                and prev_activity_type = 'Churn 2 mth'
+                and prev_activity_type = 'Churn 2 mths'
                 then 'Returning 2 mths'
             else ia.activity_type
         end as activity_type_v2,
