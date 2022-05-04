@@ -7,6 +7,11 @@
 
 select
        bd.month,
-       bd.bod_category,
-       bd.revenue
+       case
+           when bd.bod_category in ('shield', 'premium') then 'saas_contractor'
+           when bd.bod_category = 'other' then 'saas_eor'
+           else bd.bod_category
+        end as bod_category,
+       sum(bd.revenue) as revenue
 from {{ ref('bod_q321_revenue') }} bd
+group by 1,2

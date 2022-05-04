@@ -53,9 +53,9 @@ view: fact_organization_activity {
   dimension_group: activity {
     type: time
     timeframes: [
-      month
-      # ,quarter,
-      # year
+      month,
+      quarter
+      #,year
     ]
     convert_tz: no
     datatype: date

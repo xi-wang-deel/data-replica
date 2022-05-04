@@ -63,6 +63,12 @@ view: contracts_activity {
     description: "Use this flag if using '_active' fields to prevent duplication over periods greater than a day."
   }
 
+  dimension: is_end_of_quarter_or_now {
+    type: number
+    sql: ${TABLE}."IS_END_OF_QUARTER_OR_NOW" ;;
+    description: "Use this flag if using '_active' fields to prevent duplication over periods greater than a day."
+  }
+
   dimension: eor_active_type {
     type: string
     sql: ${TABLE}."EOR_ACTIVE_TYPE" ;;

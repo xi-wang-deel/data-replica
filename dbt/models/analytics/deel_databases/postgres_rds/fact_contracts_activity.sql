@@ -26,6 +26,11 @@ active_contracts as (
             when d.date = current_date() then 1
             else 0
         end as is_month_last_day_or_now,
+        case
+            when d.date = last_day(d.date, 'quarter') and date_trunc('quarter', d.date) != date_trunc('quarter', current_date()) then 1
+            when d.date = current_date() then 1
+            else 0
+        end as is_end_of_quarter_or_now,
         c.contract_id,
         'https://admin.deel.network/contracts/' || c.contract_oid as admin_dash_link,
         c.contract_type,
@@ -95,6 +100,7 @@ active_contracts as (
 select
     ca.date,
     ca.is_month_last_day_or_now,
+    ca.is_end_of_quarter_or_now,
     ca.contract_id,
     ca.admin_dash_link,
     ca.contract_type,
