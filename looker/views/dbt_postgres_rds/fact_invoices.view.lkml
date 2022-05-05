@@ -773,6 +773,11 @@ view: fact_invoices {
     description: "Indicates if payment was manual or direct debit"
   }
 
+  dimension: is_direct_debit {
+    type: yesno
+    sql: ${payment_method} not in ('stripe_card','transferwise','bank_transfer','mercury_wire');;
+  }
+
   dimension: days_paid_before_due {
     type: number
     sql: datediff(day, ${paid_time}, ${first_due_time}) ;;
