@@ -320,6 +320,14 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.contract_id} = ${eor_contract_statuses_history.contract_id} ;;
     relationship: one_to_many
   }
+
+  join: eor_country_data {
+    from: dim_eor_country_data
+    type: left_outer
+    sql_on: ${fact_eor_contracts.employment_country} = ${eor_country_data.country_code} ;;
+    relationship: many_to_one
+  }
+
 }
 
 explore: health_plans {
