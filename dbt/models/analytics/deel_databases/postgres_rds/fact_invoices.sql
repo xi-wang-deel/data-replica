@@ -95,7 +95,6 @@ select
     i.admin_dash_link,
     i.contract_id,
     i.parent_invoice_id,
-    i.parent_invoice_id as real_invoice_id,
     i.is_parent_invoice,
     i.contractor_profile_id,
     i.client_profile_id,

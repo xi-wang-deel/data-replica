@@ -6,13 +6,14 @@
 
 with invoice_split as (
     select 
-        i.real_invoice_id,
+        i.parent_invoice_id,
         sum(case when c.contract_type in ('eor', 'employee') or i.type in ('EOR_FIRST_PAYMENT', 'EOR_DEPOSIT', 'SIGNING_BONUS', 'EOR_TERMINATION_OFFCYCLE') then 1 else 0 end) as eor,
         count(*) - eor as contractors
     from 
-        {{ ref('fact_invoice_components') }} i
+        {{ ref('fact_invoices') }} i
         left join {{ ref('fact_contracts') }} c 
             on i.contract_id = c.contract_id
+    where i.is_parent_invoice = false
     group by 1
 ),
 
@@ -25,7 +26,7 @@ payin_rev as (
     from 
         {{ ref('fact_revenues') }} a
         left join invoice_split b 
-            on a.invoice_id = b.real_invoice_id
+            on a.invoice_id = b.parent_invoice_id
     where a.revenue_stream_id in (16)
     group by 1
     order by 1 desc
@@ -56,12 +57,13 @@ total_payin_usd as (
         sum(case when c.contract_type not in ('eor', 'employee') then i.amount_usd else 0 end) as contractor_payin_usd,
         sum(i.amount_usd) as total_payin_usd
     from 
-        {{ ref('fact_invoice_components') }} i
+        {{ ref('fact_invoices') }} i
         left join {{ ref('fact_contracts') }} c
             on i.contract_id = c.contract_id
     where 
         i.status = 'paid'
         and i.issued_at is not null
+        and i.is_parent_invoice = false
     group by 1
     order by 1 desc
 )

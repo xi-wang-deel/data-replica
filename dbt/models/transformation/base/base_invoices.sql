@@ -69,7 +69,7 @@ select
     'https://admin.deel.network/invoices/single/' || i.invoice_id as admin_dash_link,
     i.contract_id,
     ifnull(i.root_invoice_id, i.autopilot_root_invoice_id) as parent_invoice_id,
-    iff(parent_invoice_id is null, true, false) as is_parent_invoice,
+    iff(ifnull(i.root_invoice_id, i.autopilot_root_invoice_id) is null, true, false) as is_parent_invoice,
     i.contractor_profile_id,
     i.profile_id as client_profile_id,
     i.transaction_id,
