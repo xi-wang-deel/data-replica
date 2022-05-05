@@ -136,6 +136,13 @@ last_status_change as (
         max(status_updated_at) as last_status_updated_at
     from {{ ref('fact_contract_statuses_history') }} s
     group by 1
+),
+
+start_date_buffer as (
+    select
+        country_code,
+        start_date_buffer
+    from {{ ref('dim_eor_country_data') }}
 )
 
 select
@@ -297,7 +304,8 @@ select
         when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d9 / fxsmn.rate) then 10
         when (ws.rate / fxcs.rate) * month_scaling * 12 > (smn.d9 / fxsmn.rate) then 11
     end as salary_histogram_bucket,
-    lsc.last_status_updated_at
+    lsc.last_status_updated_at,
+    sdb.start_date_buffer as eor_start_date_buffer
 from 
     contracts_with_last_info as cs
     left join {{ ref('dim_team') }} as ts
@@ -353,3 +361,6 @@ from
         on lsc.contract_id = cs.contract_id
     left join {{ active_snapshot('shielded_contracts_snapshot') }} scs
         on scs.contract_id = cs.contract_id
+    left join start_date_buffer sdb
+        on sdb.country_code = cs.country
+        and cs.contract_type in ('eor', 'employee')
