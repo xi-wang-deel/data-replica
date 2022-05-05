@@ -70,6 +70,7 @@ sources:
       - name: eor_terminations
       - name: eor_termination_steps
       - name: productreviews
+      - name: eor_country_data
   
   - name: deel_admin
     database: RAW
