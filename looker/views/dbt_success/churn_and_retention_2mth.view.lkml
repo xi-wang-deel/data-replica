@@ -78,7 +78,7 @@ view: churn_and_retention_2mth {
 
   measure: upsell_orgs_v2 {
     type: sum
-    sql: ${TABLE}."UPSELL_ORGS_v2" ;;
+    sql: ${TABLE}."UPSELL_ORGS_V2" ;;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, upsell_orgs_v2]
   }
 
