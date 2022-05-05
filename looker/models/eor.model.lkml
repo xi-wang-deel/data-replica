@@ -114,10 +114,10 @@ explore: fact_eor_contracts {
   }
 
   join: temp_fact_invoice_real {
-    from: fact_invoice_real
+    from: fact_invoices
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_invoice.real_invoice_id} = ${temp_fact_invoice_real.invoice_id} ;;
+    sql_on: ${fact_invoice.parent_invoice_id} = ${temp_fact_invoice_real.invoice_id} ;;
   }
 
   join: fact_invoices_payment_cycles {
@@ -131,6 +131,7 @@ explore: fact_eor_contracts {
     relationship: one_to_many
   }
   join: fact_invoice_components {
+    from: fact_invoices
     type: left_outer
     sql_on: ${fact_eor_contracts.contract_id} = ${fact_invoice_components.contract_id};;
     relationship: one_to_many
@@ -171,13 +172,13 @@ explore: fact_eor_contracts {
     relationship: one_to_many
   }
   join: fact_invoice_real {
-    from: fact_invoice_real
+    from: fact_invoices
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.real_invoice_id} = ${fact_invoice_real.invoice_id} ;;
+    sql_on: ${fact_invoice_components.parent_invoice_id} = ${fact_invoice_real.invoice_id} ;;
   }
   join: fact_invoice_root {
-    from: fact_invoice_real
+    from: fact_invoices
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_eor_contracts.contract_id} = ${fact_invoice_root.contract_id} ;;

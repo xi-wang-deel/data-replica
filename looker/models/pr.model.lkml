@@ -12,19 +12,20 @@ include: "../views/dbt_sales/*.view.lkml"
 #---EXPLORES---#
 ################
 
-explore: fact_invoice_components {
-  sql_always_where: ${status} = 'paid' and ${team_id} is not null ;;
+explore: child_invoices {
+  from: fact_invoices
+  sql_always_where: ${status} = 'paid' and ${team_id} is not null and ${is_parent_invoice} = false;;
   label: "Public Relations Orgs and Employees"
   join: dim_team {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${child_invoices.team_id} = ${dim_team.team_id} ;;
   }
 
   join: fact_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.contract_id} = ${fact_contracts.contract_id};;
+    sql_on: ${child_invoices.contract_id} = ${fact_contracts.contract_id};;
   }
 
   join: organization {
@@ -59,14 +60,14 @@ explore: fact_invoice_components {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.client_profile_id} = ${client.profile_id} ;;
+    sql_on: ${child_invoices.client_profile_id} = ${client.profile_id} ;;
   }
 
   join: contractor {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.contractor_profile_id} = ${contractor.profile_id} ;;
+    sql_on: ${child_invoices.contractor_profile_id} = ${contractor.profile_id} ;;
   }
 
   join: contractor_country {

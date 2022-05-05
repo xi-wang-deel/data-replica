@@ -1326,24 +1326,6 @@ view: tickets{
     sql: ${TABLE}.custom_agent_owning_csat ;;
   }
 
-  dimension: deel_advance_decision {
-    group_label: "BO dimensions"
-    type: string
-    sql: ${TABLE}.deel_advance_decision ;;
-  }
-
-  dimension: poa_decision {
-    group_label: "BO dimensions"
-    type: string
-    sql: ${TABLE}.poa_decision ;;
-  }
-
-  dimension: eor_quote_decision {
-    group_label: "BO dimensions"
-    type: string
-    sql: ${TABLE}.eor_quote_decision ;;
-  }
-
   dimension_group: initially_assigned{
     group_label: "CX dimensions"
     #hidden:  yes
