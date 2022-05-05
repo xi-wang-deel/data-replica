@@ -732,6 +732,18 @@ view: fact_invoices {
     sql: ${TABLE}."TOTAL_CONTRACTOR_SERVICES_USD" ;;
   }
 
+  dimension: is_pro_rata {
+    type: yesno
+    sql: iff(${TABLE}."PRO_RATA" is not null, true, false);;
+  }
+
+  dimension: pro_rata_percentage {
+    type: number
+    label: "Pro-Rata %"
+    value_format: "0.00%"
+    sql: ${TABLE}."PRO_RATA_PERCENTAGE" ;;
+  }
+
   #####################
   # CUSTOM DIMENSIONS #
   #####################
@@ -781,6 +793,11 @@ view: fact_invoices {
   dimension: days_paid_before_due {
     type: number
     sql: datediff(day, ${paid_time}, ${first_due_time}) ;;
+  }
+
+  dimension: days_money_received_after_issue {
+    type: number
+    sql: datediff(day, ${issued_time},  ${money_received_time}) ;;
   }
 
   dimension: is_updated_after_25th {
