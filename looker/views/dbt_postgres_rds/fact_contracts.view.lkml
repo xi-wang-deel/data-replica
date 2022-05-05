@@ -443,6 +443,11 @@ view: fact_contracts {
     description: "Date of the last status update."
   }
 
+  dimension: eor_start_date_buffer {
+    type: number
+    sql: ${TABLE}."EOR_START_DATE_BUFFER" ;;
+  }
+
 
   ################
   # SETS
