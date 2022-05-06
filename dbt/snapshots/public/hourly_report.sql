@@ -13,6 +13,8 @@ select
     id as hourly_report_id,
     contract_id,
     invoice_id,
+    shield_source_invoice_id,
+    shield_source_contract_id,
     reporter_id as reporter_profile_id,
     reviewer_profile_id,
     remover_profile_id,
@@ -29,6 +31,7 @@ select
     amount,    
     total,
     revenue,
+    currency,
     
     filename,
     deel_commission,
