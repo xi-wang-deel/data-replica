@@ -46,25 +46,26 @@ teams as (
     org.first_payment_date,
     case when fc.contract_type = 'eor' then 'EOR' else 'SaaS' end as revenue_type,
 -- PAYMENTS
-    round(sum(case when inv.type = 'PAYMENT' and inv.paid_at::date <= date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('paid','processing') then inv.amount_usd else 0 end)) as paid_gmv_usd_month_historically,
-    round(sum(case when inv.type = 'PAYMENT' and inv.paid_at::date  between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('paid','processing') then inv.amount_usd else 0 end)) as paid_gmv_usd_month_1,
-    round(sum(case when inv.type = 'PAYMENT' and inv.paid_at::date  between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('paid','processing') then inv.amount_usd else 0 end)) as paid_gmv_usd_month_0,
+    round(sum(case when inv.type = 'PAYMENT' and inv.paid_at::date <= date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_gmv_usd_month_historically,
+    round(sum(case when inv.type = 'PAYMENT' and inv.paid_at::date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_gmv_usd_month_1,
+    round(sum(case when inv.type = 'PAYMENT' and inv.paid_at::date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_gmv_usd_month_0,
     round(sum(case when inv.type = 'PAYMENT' and inv.first_due_date::date <= date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_historically,
     round(sum(case when inv.type = 'PAYMENT' and inv.first_due_date::date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_1,
     round(sum(case when inv.type = 'PAYMENT' and inv.first_due_date::date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_0,
     round(sum(case when inv.type = 'PAYMENT' and inv.first_due_date::date between date_trunc(month, current_date()) and current_date() - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_late_gmv_month_0,
     to_char(max(case when inv.type = 'PAYMENT' then inv.first_due_date::date end),'YYYY-MM-DD') as last_due_date,
 -- EOR DEPOSITS
-    round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date <= date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('paid','processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_historically,
-    round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('paid','processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_1,
-    round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('paid','processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_0
+    round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date <= date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_historically,
+    round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_1,
+    round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_0
 
-from {{ ref('fact_invoice_components') }} inv
-  left join {{ ref('fact_invoice_real') }} fir on fir.invoice_id = inv.real_invoice_id
+from {{ ref('fact_invoices') }} inv
+  left join {{ ref('fact_invoices') }} fir on fir.invoice_id = inv.parent_invoice_id
   left join {{ ref('fact_contracts') }} fc on fc.contract_id = inv.contract_id
   left join {{ ref('dim_team') }} te on te.team_id = inv.team_id
   left join {{ ref('dim_organization') }} org on org.organization_id = te.organization_id
-  where inv.type in ('EOR_DEPOSIT', 'PAYMENT')
+  where inv.parent_invoice_id is not null
+    and inv.type in ('EOR_DEPOSIT', 'PAYMENT')
   group by 1,2,3,4,5,6,7,8
 ),
 

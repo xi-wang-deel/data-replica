@@ -182,6 +182,18 @@ view: revenues {
     sql: ${TABLE}."INVOICE_AMOUNT_USD" ;;
   }
 
+  dimension: is_pro_rata {
+    type: yesno
+    sql: ${TABLE}."IS_PRO_RATA" = true ;;
+  }
+
+  dimension: pro_rata_percentage {
+    type: number
+    label: "Pro-Rata %"
+    value_format: "0.00%"
+    sql: ${TABLE}."PRO_RATA_PERCENTAGE" ;;
+  }
+
 
   ####### MEAUSRES  #######
 

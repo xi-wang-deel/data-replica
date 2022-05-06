@@ -209,25 +209,36 @@ view: paid_performance {
     END ;;
   }
 
-    ############
-    #---SETS---#
-    ############
+  #########################
+  #---CUSTOM DIMENSIONS---#
+  #########################
 
-    set: detail {
-      fields: [
-        day_date,
-        channel,
-        campaign,
-        campaign_type,
-        campaign_group,
-        campaign_region,
-        campaign_status,
-        spend,
-        d_demos_booked,
-        spend_MTD,
-        demos_booked_MTD
-      ]
-    }
+  dimension: day_channel_campaign {
+    type: string
+    hidden: yes
+    sql: concat(${channel}, '-', ${campaign}, '-', ${day_date});;
+    primary_key: yes
+  }
+
+  ############
+  #---SETS---#
+  ############
+
+  set: detail {
+    fields: [
+      day_date,
+      channel,
+      campaign,
+      campaign_type,
+      campaign_group,
+      campaign_region,
+      campaign_status,
+      spend,
+      d_demos_booked,
+      spend_MTD,
+      demos_booked_MTD
+    ]
+  }
 
     ################
     #---MEASURES---#
@@ -389,6 +400,27 @@ view: paid_performance {
     measure: resources_downloaded {
       type: sum
       sql: ${d_resources_downloaded} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: total_cumulative_spend {
+      value_format: "$###,###.00"
+      type: sum
+      sql: ${cumulative_spend} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: total_cumulative_demos {
+      value_format: "$###,###.00"
+      type: sum
+      sql: ${cumulative_demos_booked} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: total_cumulative_sqos {
+      value_format: "$###,###.00"
+      type: sum
+      sql: ${cumulative_sqos} ;;
       drill_fields: [detail*]
     }
 

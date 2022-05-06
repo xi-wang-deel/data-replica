@@ -18,6 +18,11 @@ view: fact_contracts {
     sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
   }
 
+  dimension: client_legal_entity_id {
+    type: number
+    sql: ${TABLE}."CLIENT_LEGAL_ENTITY_ID" ;;
+  }
+
   dimension: creator_profile_id {
     type: number
     sql: ${TABLE}."CREATOR_PROFILE_ID" ;;
@@ -438,6 +443,11 @@ view: fact_contracts {
     description: "Date of the last status update."
   }
 
+  dimension: eor_start_date_buffer {
+    type: number
+    sql: ${TABLE}."EOR_START_DATE_BUFFER" ;;
+  }
+
 
   ################
   # SETS
@@ -586,6 +596,33 @@ view: fact_contracts {
     <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
     {% endif %}
     ;;
+  }
+
+  dimension: days_since_last_update_sla_status_country_specific {
+    type: string
+    label: "SLA status based on days since last update"
+    sql: case
+          when coalesce(${eor_start_date_buffer},2) - ${days_since_last_status_updated} <= 0 then 'C) SLA missed'
+          when coalesce(${eor_start_date_buffer},2) - ${days_since_last_status_updated} <= 1 then 'B) SLA in risk'
+          when coalesce(${eor_start_date_buffer},2) - ${days_since_last_status_updated} >= 1 then 'A) Within SLA'
+         end ;;
+    html: {% if value == 'A) Within SLA' %}
+          <div style="color: #58933f; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% elsif value == 'B) SLA in risk' %}
+          <div style="color: #e1ae14; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% elsif value == 'C) SLA missed' %}
+          <div style="color: #cc0000; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% else %}
+          <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% endif %}
+          ;;
+    description: "SLA category based on eor country data - valid only for contracts awaiting EOR to send EA."
+  }
+
+  dimension: days_to_miss_country_specific_SLA {
+    type: number
+    sql: ${eor_start_date_buffer} - ${days_since_last_status_updated} ;;
+    description: "Days left to miss SLA for sending EA."
   }
 
   parameter: timeframe_picker {

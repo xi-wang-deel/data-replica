@@ -15,6 +15,8 @@ with chat_loads as (
         1 as ticket_counts
     from {{ ref('zd_tickets') }} as tic
     left join {{ ref('zd_groups') }} as zd_groups on tic.group_id = zd_groups.id
+    where tic.last_chat_load_root_cause not in ('other__internal_email', 'other__duplicate_conversation__duplicate_conversation',
+    'other__random/spam__random/spam')
 ),
 
 oshd_tickets as (

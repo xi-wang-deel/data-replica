@@ -83,6 +83,32 @@ view: fact_profile_notes {
     sql: ${TABLE}."EX_RANK" ;;
   }
 
+  dimension: days_to_ex_required_action {
+    type: number
+    sql: datediff(hours, current_timestamp(), ${ex_required_action_date}) / 24 ;;
+    description: "Time in days left to an action required by EX."
+  }
+
+  dimension: days_to_ex_required_action_sla_status {
+    type: string
+    label: "SLA status based on EX required action date."
+    sql: case
+          when ${days_to_ex_required_action} <= 0 then 'C) SLA missed'
+          when ${days_to_ex_required_action} < 3.0 then 'B) SLA in risk'
+          when ${days_to_ex_required_action} >= 3.0 then 'A) Within SLA'
+         end ;;
+    html: {% if value == 'A) Within SLA' %}
+          <div style="color: #58933f; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% elsif value == 'B) SLA in risk' %}
+          <div style="color: #e1ae14; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% elsif value == 'C) SLA missed' %}
+          <div style="color: #cc0000; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% else %}
+          <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+          {% endif %}
+          ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [id, profile_id, reporter_id, created_time, modified_time, note_text]

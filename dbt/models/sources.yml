@@ -26,7 +26,7 @@ sources:
       
 
   - name: heap
-    database: heap_raw
+    database: HEAP_RAW
     tables:
       - name: sessions
       - name: website_submit_book_a_demo
@@ -79,7 +79,7 @@ sources:
       warn_after: {count: 24, period: hour}
 
   - name: hubspot
-    database: raw
+    database: RAW
     tables:
       - name: contact_form_submission
       - name: contact
@@ -87,7 +87,7 @@ sources:
       warn_after: { count: 24, period: hour }
 
   - name: jira
-    database: raw
+    database: RAW
     tables:
       - name: comment
       - name: issue
@@ -111,27 +111,32 @@ sources:
       - name: sla
 
   - name: sendgrid
-    database: raw
+    database: RAW
     tables:
       - name: event
     freshness:
       warn_after: { count: 24, period: hour }
 
   - name: sendgrid_events_historical
-    database: raw
+    database: RAW
     tables:
       - name: events
     freshness:
       warn_after: { count: 24, period: hour }
 
   - name: stripe
-    database: raw
+    database: RAW
     tables: 
       - name: charge
       - name: dispute
       - name: payment_method
 
   - name: public
-    database: raw
+    database: RAW
     tables:
       - name: contract_changes
+
+  - name: airflow
+    database: "{{ var('raw_db') }}"
+    tables:
+      - name: tasks

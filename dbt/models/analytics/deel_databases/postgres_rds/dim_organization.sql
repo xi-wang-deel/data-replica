@@ -92,26 +92,33 @@ legal_entities_active_contracts as (
     order by 2 desc
 ),
 
-organization_country_from_legal_entity as (
- select
-    organization_id,
-    country_code
-from (
+organization_country_from_legal_entity_temp1 as (
+    select
+        le.organization_id,
+        le.country_code,
+        count(*) as cnt,
+        ifnull(sum(leac.active_contracts),0) as active_contracts
+    from {{ ref('dim_legal_entity') }} as le
+        left join legal_entities_active_contracts leac
+            on le.legal_entity_id = leac.legal_entity_id
+    where le.country_code is not null
+    group by 1, 2
+),
+
+organization_country_from_legal_entity_temp2 as (
     select *
     from
-        (
-        select
-            le.organization_id,
-            le.country_code,
-            count(*) as cnt,
-            ifnull(sum(leac.active_contracts),0) as active_contracts
-        from {{ ref('dim_legal_entity') }} as le
-            left join legal_entities_active_contracts leac
-                on le.legal_entity_id = leac.legal_entity_id
-        where le.country_code is not null
-        group by 1, 2)
-    qualify rank() over (partition by organization_id order by active_contracts desc) = 1)
-qualify row_number() over (partition by organization_id order by cnt desc) = 1
+        organization_country_from_legal_entity_temp1
+    qualify rank() over (partition by organization_id order by active_contracts desc) = 1
+),
+
+organization_country_from_legal_entity as (
+     select
+        organization_id,
+        country_code
+    from
+        organization_country_from_legal_entity_temp2
+    qualify row_number() over (partition by organization_id order by cnt desc) = 1
 ),
 
 --fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
@@ -140,16 +147,9 @@ first_and_last_paid_invoice_per_org as (
     from {{ active_snapshot('invoices_snapshot') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
-    where ins.paid_at is not null -- Q: should we also have and ins.status = 'paid' ?
+    where ins.paid_at is not null
+        and ins.status = 'paid'
     group by 1
-),
-
-churn as (
-    select last_organization_id as organization_id
-    from {{ ref('dim_profile') }}
-    where profile_type = 'client'
-    group by 1
-    having count(*) = count_if(is_churn = true)
 ),
 
 active_contracts as (
@@ -177,7 +177,23 @@ mrr as (
         fc.organization_id is not null
         -- and exists (select 1 from {{ ref('dim_profile') }} cl where cl.profile_id = fc.client_profile_id and cl.profile_type = 'client') -- Q: The code in the task filters for cliends, do we need this?
     group by 1
+),
+
+expected_contracts_from_opptys as (
+    select
+        account_id,
+        sum(expected_contractors) as sum_expected_contractors,
+        sum(expected_shield) as sum_expected_shield,
+        sum(expected_ftes) as sum_expected_ftes
+    from {{ ref('active_salesforce_opportunities') }}
+    where
+        expected_contractors > 0
+        or expected_shield > 0
+        or expected_ftes > 0
+    group by 1
+    order by 1
 )
+
 --------
 
 select distinct
@@ -194,6 +210,7 @@ select distinct
     po.extracted_domain as domain,
     psa.website,
     po.type,
+    po.has_early_invoice_processing,
     ssa.account_name,
     ssa.billing_country_code,
     coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
@@ -210,11 +227,18 @@ select distinct
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
-    ch.organization_id is not null as is_churn,
+    case
+        when falpipo.last_payment_date is null then null
+        when date_trunc('month', falpipo.last_payment_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
+        else false
+    end as is_churn,
     ac.eor_contracts_count,
     ac.noneor_contracts_count,
     mrr.start_mrr,
     mrr.current_mrr,
+    ecfo.sum_expected_contractors,
+    ecfo.sum_expected_shield,
+    ecfo.sum_expected_ftes,
 
     -- TODO: Remove window functions
     first_value(fil.channel_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_channel,
@@ -247,9 +271,9 @@ from {{ active_snapshot('organizations_snapshot') }} po
         on fod.organization_id = po.organization_id
     left join first_and_last_paid_invoice_per_org falpipo
         on falpipo.organization_id = po.organization_id
-    left join churn ch
-        on po.organization_id = ch.organization_id
     left join active_contracts ac
         on po.organization_id = ac.organization_id
     left join mrr
         on po.organization_id = mrr.organization_id
+    left join expected_contracts_from_opptys ecfo
+        on ecfo.account_id = ssa.account_id

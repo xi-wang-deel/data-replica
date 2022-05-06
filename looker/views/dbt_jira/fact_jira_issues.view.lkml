@@ -534,6 +534,21 @@ dimension_group: sla_start_timer{
         end;;
   }
 
+  dimension: withdrawal_provider {
+    type: string
+    sql: ${TABLE}."WITHDRAWAL_PROVIDER" ;;
+  }
+
+  dimension: eor_main_category {
+    type: string
+    sql: ${TABLE}."EOR_MAIN_CATEGORY" ;;
+  }
+
+  dimension: withdrawal_currency {
+    type: string
+    sql: ${TABLE}."WITHDRAWAL_CURRENCY" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

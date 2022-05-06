@@ -33,6 +33,11 @@ view: contracts_activity {
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
   }
 
+  dimension: employment_state {
+    type: string
+    sql: ${TABLE}."EMPLOYMENT_STATE" ;;
+  }
+
   dimension: eor_name {
     type: string
     sql: case
@@ -55,6 +60,12 @@ view: contracts_activity {
   dimension: is_month_last_day_or_now {
     type: number
     sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
+    description: "Use this flag if using '_active' fields to prevent duplication over periods greater than a day."
+  }
+
+  dimension: is_end_of_quarter_or_now {
+    type: number
+    sql: ${TABLE}."IS_END_OF_QUARTER_OR_NOW" ;;
     description: "Use this flag if using '_active' fields to prevent duplication over periods greater than a day."
   }
 
@@ -108,6 +119,16 @@ view: contracts_activity {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."START_DATE" ;;
+  }
+
+  dimension: is_new_contract {
+    type: yesno
+    sql: ${TABLE}."IS_NEW_CONTRACT" ;;
+  }
+
+  dimension: client_last_organization_id {
+    type: number
+    sql: ${TABLE}."CLIENT_LAST_ORGANIZATION_ID" ;;
   }
 
   dimension: client_email {

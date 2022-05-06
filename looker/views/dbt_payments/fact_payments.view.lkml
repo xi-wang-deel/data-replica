@@ -130,6 +130,27 @@ view: fact_payments {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    END ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [client_ref, currency, amount]
@@ -146,7 +167,7 @@ view: fact_payments {
 
   measure: failed_payments_rate {
     type: number
-    value_format: "0.0%"
+    value_format: "0.00%"
     sql: ${count_failed_payments}* 1.0 /NULLIF(${count},0) ;;
   }
 

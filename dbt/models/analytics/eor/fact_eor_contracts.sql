@@ -81,6 +81,14 @@ onhold_profile_notes as (
     from {{ ref('fact_profile_notes') }} pn
     where pn.ex_tag = 'ex_onhold'
     group by 1
+),
+
+last_profile_note as (
+    select
+        pn.profile_id,
+        max(coalesce(pn.modified_at, pn.created_at)) as last_profile_note_created_at
+    from {{ ref('fact_profile_notes') }} pn
+    group by 1
 )
 
 select
@@ -215,6 +223,7 @@ select
     ec.ending_final_payment_confirmed_at,
     ec.termination_requested_at,
     ec.requested_termination_date,
+    ec.salary_effective_at,
     case
         when date_part('day', invup.latest_invoice_updated_at) >= 15 then 1
         when date_part('day', invup.latest_invoice_updated_at) < 15 then 0
@@ -237,7 +246,8 @@ select
     ec.health_plan_updated_at,
     ec.health_plan_enrolled_at,
     opn.last_onhold_note_created_at,
-    iff(opn.last_onhold_note_created_at is null, false, true) as is_ex_onhold
+    iff(opn.last_onhold_note_created_at is null, false, true) as is_ex_onhold,
+    lpn.last_profile_note_created_at
 from
     {{ ref('base_eor_contracts') }} ec
     left join {{ active_snapshot('contract_snapshot') }} c
@@ -254,4 +264,5 @@ from
         on invup.eor_contract_id = ec.eor_contract_id
     left join onhold_profile_notes opn
         on opn.profile_id = ec.employee_profile_id
-
+    left join last_profile_note lpn
+        on lpn.profile_id = ec.employee_profile_id

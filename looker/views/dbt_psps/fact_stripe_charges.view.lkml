@@ -399,4 +399,11 @@ view: fact_stripe_charges {
     type: count
     drill_fields: [detail*]
   }
+
+  measure: sum_amount {
+    type: sum
+    sql: ${amount} ;;
+    drill_fields: [detail*]
+  }
+
 }

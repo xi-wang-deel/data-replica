@@ -72,6 +72,11 @@ view: fact_treasury_reconciliations {
     sql: ${TABLE}."ATTACHMENT_COUNTER_PARTY_CURRENCY" ;;
   }
 
+  dimension: netsuite_journal_entry_id {
+    type: number
+    sql: ${TABLE}."NETSUITE_JOURNAL_ENTRY_ID" ;;
+  }
+
   ##############
   #---DETAIL---#
   ##############

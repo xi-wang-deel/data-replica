@@ -110,7 +110,7 @@ view: fact_treasury_transactions {
 
   dimension: usd_amount {
     type: number
-    sql: ${TABLE}."USD_AMOUNT" ;;
+    sql: round(${TABLE}."USD_AMOUNT",2) ;;
   }
 
 

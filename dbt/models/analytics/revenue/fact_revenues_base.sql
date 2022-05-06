@@ -519,6 +519,29 @@ with revenue_union as (
     {% endif %}
 
     union all
+    select
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        shield_source_contract_id,
+        5 as revenue_stream_id, -- new shield model
+        profile_id,
+        team_id,
+        paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
+        'deel_shield' as type,
+        invoice_item_currency as currency,
+        management_fee_usd,
+        management_fee,
+        fx_rate
+    from {{ ref('rev_shield_new_model') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
     select 
         transaction_id,
         invoice_id,

@@ -23,8 +23,20 @@ eor_invoices as (
     inv.status,
     inv.amount as invoice_amount,
     inv.currency as invoice_currency,
-    inv.transaction_id, 
-    coalesce(pi.issued_at, inv.issued_at, inv.created_at) as invoice_issued_at,
+    inv.transaction_id,
+    case c.timezone
+        when 'Europe/Saratov' then 'Etc/GMT-4'
+        when 'Africa/Casablanca' then 'Etc/GMT-1'
+        when 'Europe/Saratov' then 'Etc/GMT-4'
+        when 'Asia/Atyrau' then 'Etc/GMT-5'
+        when 'Asia/Qostanay' then 'Etc/GMT-6'
+        when 'Asia/Yangon' then 'Asia/Rangoon'
+        when 'Asia/Famagusta' then 'Asia/Nicosia'
+        when 'America/Nuuk' then 'America/Godthab'
+        when 'America/Punta_Arenas' then 'America/Santiago'
+        else c.timezone
+    end as contract_timezone,
+    iff(contract_timezone is null, coalesce(pi.issued_at, inv.issued_at, inv.created_at), convert_timezone(contract_timezone, coalesce(pi.issued_at, inv.issued_at, inv.created_at))) as invoice_issued_at,
     object_construct('invoiceId', inv.invoice_id, 'status', inv.status, 'reactivatedInvoiceId', inv.reactivated_invoice_id) as payload,
     inv.currency as contract_currency,
     inv.profile_id,
@@ -61,7 +73,7 @@ eor_invoices as (
         and pi.invoice_id != 2022772    -- TODO: #806 Remove this filter -> https://letsdeel.slack.com/archives/C67KH2S7J/p1642081082347700
     where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
-        and inv.type != 'EOR_DEPOSIT'
+        and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
     group by
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
 ),

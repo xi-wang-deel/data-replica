@@ -81,6 +81,7 @@ select
     ji.project_name,
     ji.project_category,
     ji.assignee_name,
+    ji.assignee_email,
     ji.reporter_name,
     ji.lead_name,
     ji.user_group_dev,
@@ -162,7 +163,10 @@ select
     hvi.high_value,
     cea.assignees,
     ji.deel_user_profile_id,
-    ji.request_type_v2
+    ji.request_type_v2,
+    ji.withdrawal_provider,
+    ji.withdrawal_currency,
+    ji.eor_main_category
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id

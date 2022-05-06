@@ -665,6 +665,20 @@ view: fact_eor_contracts {
     sql: ${TABLE}."SALARY" ;;
   }
 
+  dimension_group: salary_effective {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."SALARY_EFFECTIVE_AT" ;;
+  }
+
   dimension: salary_number_2dp {
     type: number
     sql: replace(replace(round(${salary}, 2)::text, '.', ''), ',', '');;
@@ -1064,6 +1078,21 @@ view: fact_eor_contracts {
     sql: ${TABLE}."IS_EX_ONHOLD" ;;
   }
 
+  dimension_group: last_profile_note_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_PROFILE_NOTE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Date of the last profile note created or modified on the employee's profile."
+  }
+
 
 ########################
 # CUSTOM DIMENSIONS
@@ -1180,6 +1209,8 @@ view: fact_eor_contracts {
     sql: case when ${fact_eor_sow.amended_items}::text ilike '%startdate%' then convert_timezone(${contract.timezone}, ${fact_eor_sow.start_raw}) end;;
   }
 
+  # If natural end date has passed on active sow then use that if not termination date
+  # Else termination date only
   dimension_group: eor_end_date {
     type: time
     timeframes: [
@@ -1187,12 +1218,11 @@ view: fact_eor_contracts {
       date,
     ]
     sql: case
-          when coalesce(${actual_start_date}, ${contract.effective_date_date}) < '2022-01-01' then coalesce(${fact_eor_terminations.end_date_raw}, ${contract.completed_at_raw}, ${end_raw})
-          else coalesce(${fact_eor_terminations.end_date_raw}, ${end_raw}, ${contract.completed_at_raw})
+          when ${end_raw} < current_date() then coalesce(${fact_eor_terminations.end_date_raw}, ${end_raw})
+          else ${fact_eor_terminations.end_date_raw}
           end
         ;;
   }
-
 
 # Fields for insurer values
 
@@ -1275,12 +1305,6 @@ view: fact_eor_contracts {
     sql: ${eor_end_date_date} ;;
   }
 
-  dimension: salary_effective_date {
-    type:  string
-    group_label: "EOR Insurer fields"
-    sql: coalesce(${actual_start_date}, ${contract.effective_date_date}) ;;
-  }
-
   dimension: salary_end_date {
     type:  string
     group_label: "EOR Insurer fields"
@@ -1332,7 +1356,7 @@ view: fact_eor_contracts {
   dimension: deel_se_configured_health {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: case when ${health_provider.name} ilike 'Soderberg & Partners' then 'Yes' end ;;
+    sql: case when ${health_provider.name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
   }
 
   dimension: insurer_contract_status {
@@ -1340,7 +1364,8 @@ view: fact_eor_contracts {
     group_label: "EOR Insurer fields"
     sql: case
       when ${contract.status} in ('in_progress', 'processing_payment') then 'Active'
-      when ${contract.status} in ('completed', 'cancelled', 'user_cancelled') then 'Terminated'
+      when (${contract.status} in ('completed', 'cancelled', 'user_cancelled') 
+        or ${eor_end_date_date} <= current_date()) then 'Terminated'
       else 'Inactive'
       end;;
   }
@@ -1605,6 +1630,11 @@ view: fact_eor_contracts {
   measure: median_salary {
     type: median
     sql: ${salary} ;;
+  }
+
+  measure: avg_health_allowance {
+    type: average
+    sql: ${health_allowance} ;;
   }
 
 # EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO QUOTE RESPONDED [MINUTES]

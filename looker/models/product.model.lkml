@@ -164,6 +164,8 @@ explore: fact_referral_invitations {
 
 explore: fact_csat_ratings {}
 
+explore: signup_and_onboarding {}
+
 explore: 1099_legal_entities {
   label: "Tax 1099"
   join: 1099_tax_forms {

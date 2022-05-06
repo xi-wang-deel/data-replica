@@ -381,7 +381,7 @@ where
     i.status = 'paid'
     and i.contract_id > 0
     and i.client_profile_id > 0
-    and i.root_invoice_id is null    
+    and i.parent_invoice_id is null    
 group by 
     i.client_profile_id, 
     date_trunc('month', i.created_at)
@@ -413,7 +413,7 @@ where
     i.status = 'paid'
     and i.contract_id > 0
     and i.client_profile_id > 0
-    and i.root_invoice_id is not null
+    and i.parent_invoice_id is not null
     and date_trunc('month', i.created_at) = date_trunc('month', current_date)
 group by 
     i.client_profile_id, 

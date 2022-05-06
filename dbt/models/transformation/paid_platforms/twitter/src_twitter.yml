@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: twitter_ads
-    database: raw
+    database: RAW
     tables:
       - name: line_item_history
       - name: line_item_report

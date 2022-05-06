@@ -224,8 +224,10 @@ select
     u.name,
     u.country as country_code,
     u.last_paid_invoice,
-    iff(u.is_churn = true, 'Churned', 'Not churned') as status,
-
+    case
+        when u.is_churn = true then 'Churned'
+        when u.is_churn = false then 'Not churned'
+    end as status,
     -- CONTRACT STATS - in progress
     acs.count_total_contracts_active,
     acs.count_eor_contracts_active,

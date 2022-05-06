@@ -5,14 +5,17 @@
     tags = ["zendesk_support"]
 ) }}
 
-with deel_advance_root_cause as (
+with deel_decision_on_root_cause as (
     select
         t.ticket_id,
-        iff(t.field_name = '1900004961013', t.value, null) as deel_advance_root_cause
+        max(iff(t.field_name = '1900004961013', t.value, null)) as deel_advance_decision,
+        max(iff(t.field_name = '1900004963053', t.value, null)) as poa_decision,
+        max(iff(t.field_name = 'EOR Quotes - Root Cause', t.value, null)) as eor_quote_decision -- is a custom_field, already joined in field_history
     from
         {{ ref('zd_tickets_field_history') }} as t
-    where t.field_name = '1900004961013'
+    where t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause')
         and t.is_update_active = 'Yes'
+    group by 1
 ),
 
 norah_spam_tagged_or_csm as (
@@ -117,6 +120,23 @@ first_ever_group as (
     qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1
 ),
 
+second_ever_group as (
+     select
+        t.ticket_id,
+        t.value as second_group_id
+    from {{ source('zendesk_support', 'ticket_field_history') }} as t
+    where t.field_name = 'group_id'
+    qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 2
+),
+
+ticket_form as (
+    select
+        tf.id as form_id,
+        tf.name as form_name
+    from {{ source('zendesk_support', 'ticket_form_history') }} as tf
+group by 1, 2
+),
+
 last_comment as (
     select
         ticket_id,
@@ -154,6 +174,7 @@ select
     ur.name as submitter_name,
     ur.role as submitter_role,
     tic.ticket_form_id,
+    tf.form_name,
     tic.type,
     tic.url,
     tic.via_channel,
@@ -176,7 +197,10 @@ select
     tic.custom_agent_csat_followup,
     tic.custom_agent_owning_csat,
     tic.custom_employee_country,
-    dar.deel_advance_root_cause,
+    dar.deel_advance_decision,
+    iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
+    iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
+    iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
     case
         when tic.custom_agent_csat_score = 'agent_csat_1' then 1
         when tic.custom_agent_csat_score = 'agent_csat_2' then 2
@@ -209,7 +233,9 @@ select
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
 
+
     g.name as first_group_ever,
+    sg.name as second_group_ever,
 
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
@@ -229,7 +255,7 @@ select
 from {{ source('zendesk_support', 'ticket') }} as tic
     left join {{ source('zendesk_support', 'user') }} as ur
         on tic.submitter_id = ur.id
-    left join deel_advance_root_cause as dar
+    left join deel_decision_on_root_cause as dar
         on dar.ticket_id = tic.id
     left join norah_spam_tagged_or_csm as tg
         on tic.id = tg.ticket_id
@@ -239,5 +265,11 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on feg.ticket_id = tic.id
     left join raw.zendesk_support."GROUP" as g
         on feg.first_group_id = g.id
-    left join last_comment lc
+    left join second_ever_group as seg
+        on seg.ticket_id = tic.id
+    left join raw.zendesk_support."GROUP" as sg
+        on seg.second_group_id = sg.id
+    left join last_comment as lc
         on lc.ticket_id = tic.id
+    left join ticket_form as tf
+        on tf.form_id = tic.ticket_form_id

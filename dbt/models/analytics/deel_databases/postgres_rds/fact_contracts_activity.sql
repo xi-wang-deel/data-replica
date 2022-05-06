@@ -26,15 +26,21 @@ active_contracts as (
             when d.date = current_date() then 1
             else 0
         end as is_month_last_day_or_now,
+        case
+            when d.date = last_day(d.date, 'quarter') and date_trunc('quarter', d.date) != date_trunc('quarter', current_date()) then 1
+            when d.date = current_date() then 1
+            else 0
+        end as is_end_of_quarter_or_now,
         c.contract_id,
         'https://admin.deel.network/contracts/' || c.contract_oid as admin_dash_link,
         c.contract_type,
         c.status as contract_status,
         c.completed_at as completed_date,
-        coalesce(ec.late_start_date,ec.start_date) as start_date,
+        coalesce(ec.late_start_date,ec.start_date, c.effective_date ) as start_date,
         cli.email as client_email,
         cli.name as client_name,
         cli.country as client_country,
+        cli.last_organization_id as client_last_organization_id,
         con.email as contractor_email,
         con.name as contractor_name,
         con.country as contractor_country,
@@ -43,6 +49,7 @@ active_contracts as (
         lag(d.date) over(partition by c.contract_id order by d.date desc) as next_date,
         -- EOR Fields
         ec.employment_country,
+        ec.employment_state,
         eor.name as eor_name,
         eor.company_data['legalCompanyName']::varchar as eor_legal_name,
         case
@@ -93,15 +100,18 @@ active_contracts as (
 select
     ca.date,
     ca.is_month_last_day_or_now,
+    ca.is_end_of_quarter_or_now,
     ca.contract_id,
     ca.admin_dash_link,
     ca.contract_type,
     ca.contract_status,
     ca.completed_date,
     ca.start_date,
+    iff(to_char(ca.date, 'YYYY-MM') < to_char(ca.start_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_contract,
     ca.client_email,
     ca.client_name,
     ca.client_country,
+    ca.client_last_organization_id,
     ca.contractor_email,
     ca.contractor_name,
     ca.contractor_country,
@@ -110,6 +120,7 @@ select
     ca.next_date,
     -- EOR Fields
     ca.employment_country,
+    ca.employment_state,
     ca.eor_name,
     ca.eor_legal_name,
     ca.eor_type,

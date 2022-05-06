@@ -61,6 +61,13 @@ explore: contracts_activity {
     sql_on: ${contracts_activity.employment_country} = ${employment_country.alpha_2} ;;
     relationship: many_to_one
   }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    sql_on: ${contracts_activity.client_last_organization_id} = ${organization.id} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: fact_contracts {
@@ -148,23 +155,27 @@ explore: fact_contracts {
   }
 }
 
-explore: fact_invoice_components {
-  join: fact_invoice_real {
+explore: child_invoices {
+  from: fact_invoices
+  sql_always_where: ${child_invoices.is_parent_invoice} = false;;
+  join: parent_invoices {
+    from: fact_invoices
     type: full_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.real_invoice_id} = ${fact_invoice_real.invoice_id} ;;
+    sql_on: ${child_invoices.parent_invoice_id} = ${parent_invoices.invoice_id} ;;
+    sql_where: ${parent_invoices.is_parent_invoice} = true ;;
   }
 
   join: dim_team {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${child_invoices.team_id} = ${dim_team.team_id} ;;
   }
 
   join: fact_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${child_invoices.contract_id} = ${fact_contracts.contract_id} ;;
   }
 
   join: organization {
@@ -192,35 +203,35 @@ explore: fact_invoice_components {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_real.client_profile_id} = ${client.profile_id} ;;
+    sql_on: ${parent_invoices.client_profile_id} = ${client.profile_id} ;;
   }
 
   join: child_client {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.transformed_client_profile_id} = ${child_client.profile_id} ;;
+    sql_on: ${child_invoices.transformed_client_profile_id} = ${child_client.profile_id} ;;
   }
 
   join: child_contractor {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_components.transformed_contractor_profile_id} = ${child_contractor.profile_id} ;;
+    sql_on: ${child_invoices.transformed_contractor_profile_id} = ${child_contractor.profile_id} ;;
   }
 
   join: automation_rules {
     from: dim_automation_rule
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoice_real.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
+    sql_on: ${parent_invoices.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
   }
 
   join: fact_transactions {
     from: fact_transactions
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_transactions.transaction_id} = ${fact_invoice_components.transaction_id} ;;
+    sql_on: ${fact_transactions.transaction_id} = ${child_invoices.transaction_id} ;;
   }
 
   join: reconciliations {
@@ -246,7 +257,94 @@ explore: fact_invoice_components {
     sql_on: ${dim_team.team_id} = ${saas_fees_details.team_id} ;;
   }
 
+}
 
+
+explore: parent_invoices {
+  from: fact_invoices
+  sql_always_where: ${parent_invoices.is_parent_invoice} = true ;;
+  join: child_invoices {
+    from: fact_invoices
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${child_invoices.parent_invoice_id} = ${parent_invoices.invoice_id} ;;
+    sql_where: ${child_invoices.is_parent_invoice} = false ;;
+  }
+
+  join: dim_team {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${child_invoices.team_id} = ${dim_team.team_id} ;;
+  }
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${child_invoices.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
+  }
+
+  join: client {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${parent_invoices.client_profile_id} = ${client.profile_id} ;;
+  }
+
+  join: child_client {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${child_invoices.client_profile_id} = ${child_client.profile_id} ;;
+  }
+
+  join: child_contractor {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${child_invoices.contractor_profile_id} = ${child_contractor.profile_id} ;;
+  }
+
+  join: automation_rules {
+    from: dim_automation_rule
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${parent_invoices.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
+  }
+
+  join: invoice_payments_transactions {
+    from: fact_invoice_payments_transactions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${parent_invoices.invoice_id} = ${invoice_payments_transactions.invoice_id} ;;
+  }
+
+  join: payment_transactions {
+    from: fact_payment_transactions
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
+  }
 }
 
 explore: clients {
@@ -440,89 +538,6 @@ explore: fact_edd2_screenings {
     type: left_outer
     relationship: many_to_one
     sql_on: ${client.country} = ${client_country.alpha_2} ;;
-  }
-}
-
-explore: fact_invoice_real {
-  join: fact_invoice_components {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_invoice_components.real_invoice_id} = ${fact_invoice_real.invoice_id} ;;
-  }
-
-  join: dim_team {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_invoice_components.team_id} = ${dim_team.team_id} ;;
-  }
-
-  join: fact_contracts {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_invoice_components.contract_id} = ${fact_contracts.contract_id} ;;
-  }
-
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
-  }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
-
-  join: client {
-    from: dim_profile
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_invoice_real.client_profile_id} = ${client.profile_id} ;;
-  }
-
-  join: child_client {
-    from: dim_profile
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_invoice_components.client_profile_id} = ${child_client.profile_id} ;;
-  }
-
-  join: child_contractor {
-    from: dim_profile
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_invoice_components.contractor_profile_id} = ${child_contractor.profile_id} ;;
-  }
-
-  join: automation_rules {
-    from: dim_automation_rule
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_invoice_real.automation_rule_id} = ${automation_rules.automation_rule_id} ;;
-  }
-
-  join: invoice_payments_transactions {
-    from: fact_invoice_payments_transactions
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${fact_invoice_real.invoice_id} = ${invoice_payments_transactions.invoice_id} ;;
-  }
-
-  join: payment_transactions {
-    from: fact_payment_transactions
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
   }
 }
 

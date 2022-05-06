@@ -26,7 +26,9 @@ with base as (
         i.amount_usd as invoice_amount_usd,
         round(r.fx_rate, 2) as fx_rate,
         round(r.revenue_in_usd, 2) as revenue_in_usd,
-        r.revenue_key
+        r.revenue_key,
+        iff(i.pro_rata is not null, true, false) as is_pro_rata,
+        i.pro_rata_percentage
     from
         {{ ref('fact_revenues_base') }} r
         join {{ ref('dim_revenue_stream') }} rs
@@ -141,7 +143,9 @@ select
     b.currency,
     b.fx_rate,
     round(b.revenue_in_usd, 8) as revenue_in_usd,
-    b.revenue_key
+    b.revenue_key,
+    b.is_pro_rata,
+    b.pro_rata_percentage
 from
     base b
     left join last_profile_activity pa

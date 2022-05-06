@@ -15,5 +15,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from {{ source('deel_public', 'eor_health_providers') }}
+where _fivetran_deleted = false
 
 {% endsnapshot %}

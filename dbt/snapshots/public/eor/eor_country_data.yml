@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: eor_country_data_snapshot
+    description: EOR country settings
+
+    columns:
+      - name:  country_data_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

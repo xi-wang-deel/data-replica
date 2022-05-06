@@ -66,6 +66,11 @@ view: dim_organization {
     sql: ${TABLE}."TYPE" ;;
   }
 
+  dimension: has_early_invoice_processing {
+    type: yesno
+    sql: ${TABLE}."HAS_EARLY_INVOICE_PROCESSING" ;;
+  }
+
   dimension: billing_country_code {
     type: string
     sql: ${TABLE}."BILLING_COUNTRY_CODE" ;;
@@ -151,6 +156,36 @@ view: dim_organization {
   dimension: partner_ref_code {
     type: string
     sql: ${TABLE}."PARTNER_REF_CODE" ;;
+  }
+
+  dimension: expected_contractors {
+    type: number
+    sql: ${TABLE}."SUM_EXPECTED_CONTRACTORS" ;;
+  }
+
+  measure: sum_expected_contractors {
+    type: sum
+    sql: ${expected_contractors} ;;
+  }
+
+  dimension: expected_shield {
+    type: number
+    sql: ${TABLE}."SUM_EXPECTED_SHIELD" ;;
+  }
+
+  measure: sum_expected_shield {
+    type: sum
+    sql: ${expected_shield} ;;
+  }
+
+  dimension: expected_ftes {
+    type: number
+    sql: ${TABLE}."SUM_EXPECTED_FTES" ;;
+  }
+
+  measure: sum_expected_ftes {
+    type: sum
+    sql: ${expected_ftes} ;;
   }
 
   measure: count {

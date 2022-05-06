@@ -95,6 +95,8 @@ explore: inbound_leads_forecast_q421 {}
 
 explore: mailing_list {}
 
+explore: non_paid_camp_stats {}
+
 explore: resource_downloads {}
 #   join: orders {
 #     relationship: many_to_one

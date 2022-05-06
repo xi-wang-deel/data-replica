@@ -1,0 +1,146 @@
+{{ config(
+    materialized = "table",
+    schema = "base",
+    tags = ["hourly", "transform"]
+) }}
+
+with conversion as (
+    select
+        fxt.conversion_date::date as conversion_date,
+        fxt.to_currency,
+        avg(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2
+),
+
+-- Parent invoices
+
+invoice_root_ids as (
+    -- child invoices
+    select
+        coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) as parent_invoice_id,
+        i.invoice_id
+    from {{ active_snapshot('invoices_snapshot') }} i
+    where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
+    union all
+    -- get parent id as root_invoice_id incase it has an associated payment_cycle
+    select
+        i.invoice_id as parent_invoice_id,
+        i.invoice_id
+    from {{ active_snapshot('invoices_snapshot') }} i
+    where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is null
+),
+
+parent_invoice_due_dates as (
+    select
+        i.parent_invoice_id,
+        min(pc.due_at) as first_due_date,
+        max(pc.due_at) as last_due_date
+    from
+        invoice_root_ids i
+        left join {{ active_snapshot('invoices_payment_cycles_snapshot') }} ipc
+            on ipc.invoice_id = i.invoice_id
+        left join {{ active_snapshot('payment_cycle_snapshot') }} pc
+            on pc.payment_cycle_id = ipc.payment_cycle_id
+    group by 1
+),
+
+-- Child invoices
+
+child_invoice_due_dates as (
+    select
+        i.invoice_id,
+        min(pc.due_at) as first_due_date,
+        max(pc.due_at) as last_due_date
+    from
+        {{ active_snapshot('invoices_snapshot') }} i
+        left join {{ active_snapshot('invoices_payment_cycles_snapshot') }} ipc
+            on ipc.invoice_id = i.invoice_id
+        left join {{ active_snapshot('payment_cycle_snapshot') }} pc
+            on pc.payment_cycle_id = ipc.payment_cycle_id
+    where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
+    group by 1
+)
+
+-- Final select
+
+select
+    i.invoice_id,
+    'https://admin.deel.network/invoices/single/' || i.invoice_id as admin_dash_link,
+    i.contract_id,
+    ifnull(i.root_invoice_id, i.autopilot_root_invoice_id) as parent_invoice_id,
+    iff(ifnull(i.root_invoice_id, i.autopilot_root_invoice_id) is null, true, false) as is_parent_invoice,
+    i.contractor_profile_id,
+    i.profile_id as client_profile_id,
+    i.transaction_id,
+    i.contractor_tx_id,
+    i.team_id,
+    i.eor_team_id,
+    i.payment_method_id,
+    i.reactivated_invoice_id,
+    i.payments_transaction_id,
+    i.automation_rule_id,
+    i.autopay_rule_id,
+    i.invoice_oid,
+
+    i.type,
+    i.status,
+    i.amount,
+    iff(i.currency = 'USD', 1, ifnull(i.currency_rates['rates'][i.currency], c.rate))::numeric(38, 8) as conversion_rate,
+    iff(i.currency = 'USD', 1, ifnull(i.currency_rates['rates'][i.payment_currency], c2.rate))::numeric(38, 8) as payment_conversion_rate,
+    i.amount / conversion_rate as amount_usd,
+    i.payment_amount,
+    i.actual_amount_paid,
+    i.currency,
+    i.payment_currency,
+    i.exchange_fee,
+    i.fee,
+    i.deel_fee,
+    i.payment_method_fees,
+    i.payment_method,
+    i.external_transaction_id,
+    i.approval_required_reason,
+    i.issued_at,
+    i.paid_at,
+    i.released_by_date,
+    i.beneficiary_details,
+    i.money_received_at,
+    i.period_end,
+    i.period_start,
+    i.is_auto,
+    i.is_early_paid,
+    i.is_paid_to_contractor,
+    i.adjustment,
+    i.filename,
+    i.ref,
+    i.charge_back,
+    i.terminate_contract_after_payment,
+    i.preserve,
+    i.description,
+    i.cancellation_reason,
+    i.cancelled_at,
+    i.payment_fees,
+    i.exchange_fees,
+    i.currency_rates,
+    i.fx_fees_params,
+    i.created_at,
+    i.updated_at,
+
+    -- invoice can have multiple payment cycles
+    -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
+    coalesce(pidd.first_due_date, cidd.first_due_date) as first_due_date,
+    coalesce(pidd.last_due_date, cidd.last_due_date) as last_due_date
+
+from
+    {{ active_snapshot('invoices_snapshot') }} i
+    left join conversion as c
+        on i.currency = c.to_currency
+        and coalesce(i.paid_at::date, current_date()) = c.conversion_date
+    left join conversion as c2
+        on i.payment_currency = c2.to_currency
+        and coalesce(i.paid_at::date, current_date()) = c2.conversion_date
+    -- Due dates
+    left join parent_invoice_due_dates pidd
+        on pidd.parent_invoice_id = i.invoice_id
+    left join child_invoice_due_dates cidd
+        on cidd.invoice_id = i.invoice_id

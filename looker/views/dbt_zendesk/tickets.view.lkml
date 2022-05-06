@@ -387,6 +387,16 @@ view: tickets{
     sql: ${TABLE}.first_group_ever ;;
   }
 
+  dimension: second_group_ever {
+    type: string
+    sql: ${TABLE}.second_group_ever ;;
+  }
+
+  dimension: form_name {
+    type: string
+    sql: ${TABLE}.form_name ;;
+  }
+
   #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {
@@ -587,6 +597,25 @@ view: tickets{
     sql: ${status} = 'deleted' ;;
     drill_fields: [ticket_detail*]
   }
+
+  dimension: is_deel_advance_approved {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}.is_deel_advance_approved;;
+  }
+
+  dimension: is_poa_approved {
+    group_label: "BO dimensions"
+    type: yesno
+    sql:${TABLE}.is_poa_approved;;
+  }
+
+  dimension: is_eor_quote_approved {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}.is_eor_quote_approved;;
+  }
+
 
 
   ##############################################################
@@ -970,6 +999,13 @@ view: tickets{
   #          Fields (both dimensions and measures) FOR CS OPS NORAH      #
   ############################################################################################
 
+  dimension: first_cs_group{
+    group_label: "CS Ops dimensions"
+    label: "First CS Group"
+    type: string
+    sql: case when ${first_group_ever} like any ('%CSM Inbox%', '%OBM Inbox%') then ${first_group_ever} when ${first_group_ever} = 'Success Scale Team' and ${second_group_ever} like any ('%CSM Inbox%', '%OBM Inbox%') then ${second_group_ever} else null end;;
+  }
+
   dimension: bool_csm_internal{
     group_label: "CS Ops dimensions"
     type: yesno
@@ -988,7 +1024,14 @@ view: tickets{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) then true else false end;;
+    sql: case when ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" <> 'customer_success__partner_request' OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null) then true else false end;;
+  }
+
+  dimension: bool_csm_partner{
+    group_label: "CS Ops dimensions"
+    type: yesno
+    hidden:  yes
+    sql: case when ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" = 'customer_success__partner_request' then true else false end;;
   }
 
   dimension: bool_csm_to_norah {
@@ -1024,7 +1067,7 @@ view: tickets{
     label: "Is CSM Inbox"
     type: yesno
     hidden:  no
-    sql: case when ${TABLE}."FIRST_GROUP_EVER" like '%CSM Inbox%' then true else false end;;
+    sql: case when ${first_cs_group} like '%CSM Inbox%' then true else false end;;
   }
 
   dimension: is_obm_inbox{
@@ -1032,7 +1075,7 @@ view: tickets{
     label: "Is OBM Inbox"
     type: yesno
     hidden:  no
-    sql: case when ${TABLE}."FIRST_GROUP_EVER" like '%OBM Inbox%' then true else false end;;
+    sql: case when ${first_cs_group} like '%OBM Inbox%' then true else false end;;
   }
 
   dimension: filter_all_csm_obm{
@@ -1040,12 +1083,12 @@ view: tickets{
     label: "Filter Only CSM/OBM"
     type: yesno
     hidden:  no
-    sql: case when ${TABLE}."FIRST_GROUP_EVER" like any ('%OBM Inbox%','%CSM Inbox%') then true else false end;;
+    sql: case when ${first_cs_group} like any ('%OBM Inbox%','%CSM Inbox%') then true else false end;;
   }
 
   measure: count_csm_internal {
     group_label: "CS Ops measures"
-    label: "# CSM internal"
+    label: "# OBM/CSM internal"
     type: count_distinct
     filters: {
       field: bool_csm_internal
@@ -1057,7 +1100,7 @@ view: tickets{
 
   measure: count_csm_client {
     group_label: "CS Ops measures"
-    label: "# CSM client-facing"
+    label: "# OBM/CSM client-facing"
     type: count_distinct
     filters: {
       field: bool_csm_client
@@ -1069,7 +1112,7 @@ view: tickets{
 
   measure: count_csm_owned {
     group_label: "CS Ops measures"
-    label: "# CSM owned emails"
+    label: "# OBM/CSM owned"
     type: count_distinct
     filters: {
       field: bool_csm_owned
@@ -1079,9 +1122,21 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+  measure: count_csm_partner {
+    group_label: "CS Ops measures"
+    label: "# OBM/CSM partner"
+    type: count_distinct
+    filters: {
+      field: bool_csm_partner
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
   measure: count_csm_to_norah {
     group_label: "CS Ops measures"
-    label: "# CSM to Norah"
+    label: "# OBM/CSM to Norah"
     type: count_distinct
     filters: {
       field: bool_csm_to_norah
@@ -1093,7 +1148,7 @@ view: tickets{
 
   measure: count_csm_norah_to_ex {
     group_label: "CS Ops measures"
-    label: "# CSM to EX"
+    label: "# OBM/CSM to EX"
     type: count_distinct
     filters: {
       field: bool_csm_to_ex
@@ -1105,7 +1160,7 @@ view: tickets{
 
   measure: count_csm_to_other {
     group_label: "CS Ops measures"
-    label: "# CSM to Other"
+    label: "# OBM/CSM to Other"
     type: count_distinct
     filters: {
       field: bool_csm_to_other
@@ -1117,7 +1172,7 @@ view: tickets{
 
   measure: count_csm_to_norah_no_tag {
     group_label: "CS Ops measures"
-    label: "# CSM to Norah no tag"
+    label: "# OBM/CSM to Norah no tag"
     type: count_distinct
     filters: {
       field: bool_csm_to_norah_no_tag
@@ -1129,7 +1184,7 @@ view: tickets{
 
   measure: rate_csm_to_norah_no_tag {
     group_label: "CS Ops measures"
-    label: "% CSM to Norah no tag"
+    label: "% OBM/CSM to Norah no tag"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_client},0) * 100 ;;
@@ -1137,7 +1192,7 @@ view: tickets{
 
   measure: rate_csm_to_other {
     group_label: "CS Ops measures"
-    label: "% CSM to Other"
+    label: "% OBM/CSM to Other"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_client},0) * 100 ;;
@@ -1145,7 +1200,7 @@ view: tickets{
 
   measure: rate_csm_norah_to_ex {
     group_label: "CS Ops measures"
-    label: "% CSM to EX"
+    label: "% OBM/CSM to EX"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_client},0) * 100 ;;
@@ -1153,7 +1208,7 @@ view: tickets{
 
   measure: rate_csm_to_norah {
     group_label: "CS Ops measures"
-    label: "% CSM to Norah"
+    label: "% OBM/CSM to Norah"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_client},0) * 100 ;;
@@ -1161,12 +1216,19 @@ view: tickets{
 
   measure: rate_csm_owned {
     group_label: "CS Ops measures"
-    label: "% CSM owned"
+    label: "% OBM/CSM owned"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_owned} /nullif(${count_csm_client},0) * 100 ;;
   }
 
+  measure: rate_csm_partner {
+    group_label: "CS Ops measures"
+    label: "% OBM/CSM partner"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_partner} /nullif(${count_csm_client},0) * 100 ;;
+  }
 
   ##############################################################
   #          DIMENSIONS FOR CX      #
@@ -1262,12 +1324,6 @@ view: tickets{
     group_label: "CX dimensions"
     type: string
     sql: ${TABLE}.custom_agent_owning_csat ;;
-  }
-
-  dimension: deel_advance_root_cause {
-    group_label: "CX dimensions"
-    type: string
-    sql: ${TABLE}.deel_advance_root_cause ;;
   }
 
   dimension_group: initially_assigned{

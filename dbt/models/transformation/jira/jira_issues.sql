@@ -482,7 +482,7 @@ oshd_request_type as (
                                 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443',
                                 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441',
                                 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442',
-                                'customfield_10453', 'customfield_10454')
+                                'customfield_10453', 'customfield_10454', 'customfield_10665')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
 ),
@@ -620,6 +620,45 @@ oshd_request_type2 as (
         {{ source('jira','issue_field_history') }} as ifh
     where
         lower(ifh.field_id) in ( 'customfield_10010')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+withdrawal_provider as (
+    select
+        ifh.issue_id,
+        fo.name as withdrawal_provider
+    from {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10459')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+withdrawal_currency as (
+    select
+        ifh.issue_id,
+        substring(fo.name,-3,3) as withdrawal_currency
+    from {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10685')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+eor_main_category as (
+    select
+        ifh.issue_id,
+        fo.name as eor_main_category
+    from {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10627')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
 ),
@@ -766,7 +805,15 @@ combine as (
         ilsp.is_reporter_employee_experience,
         ec.employment_country,
         dupi.vitally_id as deel_user_profile_id,
-        ort2.value as request_type_v2
+        ort2.value as request_type_v2,
+        case
+            when wp.withdrawal_provider ilike '%jpm%' then 'jpmorgan'
+            when wp.withdrawal_provider = 'Bank Transfer (SWIFT / Local Bank)' then 'bts'
+            else lower(wp.withdrawal_provider)
+        end as withdrawal_provider,
+        wc.withdrawal_currency,
+        emc.eor_main_category
+
     from
         issues as ilsp
         left join bug_discovery as bd
@@ -845,7 +892,12 @@ combine as (
             on dupi.issue_id = ilsp.issue_id
         left join oshd_request_type2 as ort2
             on ort2.issue_id = ilsp.issue_id
-
+        left join withdrawal_provider as wp
+            on wp.issue_id = ilsp.issue_id
+        left join eor_main_category as emc
+            on emc.issue_id = ilsp.issue_id
+        left join withdrawal_currency as wc
+            on wc.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -928,7 +980,10 @@ select
     is_reporter_employee_experience,
     employment_country,
     deel_user_profile_id,
-    request_type_v2
+    request_type_v2,
+    withdrawal_provider,
+    eor_main_category,
+    withdrawal_currency
 
 from combine
 

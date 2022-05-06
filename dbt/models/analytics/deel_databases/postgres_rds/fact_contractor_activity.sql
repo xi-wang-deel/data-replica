@@ -240,6 +240,11 @@ select
         when day = current_date() then 1
         else 0
     end as is_month_last_day_or_now,
+    case
+        when day = last_day(day, 'quarter') and date_trunc('quarter', day) != date_trunc('quarter', current_date()) then 1
+        when day = current_date() then 1
+        else 0
+    end as is_end_of_quarter_or_now,
     -- Contracts
     sfo.count_total_contracts_active,
     sfo.count_unique_contracts_active,

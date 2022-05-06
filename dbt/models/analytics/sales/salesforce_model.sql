@@ -128,8 +128,8 @@ select
     a.industry as account_industry,
     a.specialities
 from
-    {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
-    left join {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
+    {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
+    left join {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
         on o.account_id = a.account_id
     left join {{ ref('active_salesforce_users') }} ssu_all
         on ssu_all.user_id = a.alliance_manager_id
