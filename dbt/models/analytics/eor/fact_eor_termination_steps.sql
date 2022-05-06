@@ -92,4 +92,4 @@ select
     step_11_deposit_refund_deleted_at,
     step_11_deposit_refund_status,
     step_11_deposit_refund_confirmed_at
-from {{ ref('fact_eor_termination_steps') }}
+from {{ ref('base_fact_eor_termination_steps') }}
