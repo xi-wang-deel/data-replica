@@ -1,0 +1,872 @@
+view: fact_eor_termination_steps {
+  sql_table_name: "DBT_EOR"."FACT_EOR_TERMINATION_STEPS"
+    ;;
+
+  dimension: eor_termination_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}."EOR_TERMINATION_ID" ;;
+  }
+
+  dimension_group: step_0_request_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_0_REQUEST_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_0_request_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_0_REQUEST_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_0_request_data_isemployeenotified {
+    type: string
+    sql: ${TABLE}."STEP_0_REQUEST_DATA_ISEMPLOYEENOTIFIED" ;;
+  }
+
+  dimension: step_0_request_data_severanceamount {
+    type: number
+    sql: ${TABLE}."STEP_0_REQUEST_DATA_SEVERANCEAMOUNT" ;;
+  }
+
+  dimension: step_0_request_data_severancetype {
+    type: string
+    sql: ${TABLE}."STEP_0_REQUEST_DATA_SEVERANCETYPE" ;;
+  }
+
+  dimension_group: step_0_request_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_0_REQUEST_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_0_request_owner {
+    type: string
+    sql: ${TABLE}."STEP_0_REQUEST_OWNER" ;;
+  }
+
+  dimension: step_0_request_status {
+    type: string
+    sql: ${TABLE}."STEP_0_REQUEST_STATUS" ;;
+  }
+
+  dimension_group: step_0_request_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_0_REQUEST_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_10_fee_and_adjustments_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_10_fee_and_adjustments_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_10_fee_and_adjustments_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_10_fee_and_adjustments_owner {
+    type: string
+    sql: ${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_OWNER" ;;
+  }
+
+  dimension: step_10_fee_and_adjustments_status {
+    type: string
+    sql: ${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_STATUS" ;;
+  }
+
+  dimension_group: step_10_fee_and_adjustments_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_11_deposit_refund_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_11_deposit_refund_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_11_deposit_refund_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_11_deposit_refund_owner {
+    type: string
+    sql: ${TABLE}."STEP_11_DEPOSIT_REFUND_OWNER" ;;
+  }
+
+  dimension: step_11_deposit_refund_status {
+    type: string
+    sql: ${TABLE}."STEP_11_DEPOSIT_REFUND_STATUS" ;;
+  }
+
+  dimension_group: step_11_deposit_refund_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_1_ex_review_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_1_EX_REVIEW_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_1_ex_review_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_1_EX_REVIEW_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_1_ex_review_data_iscsminputrequired {
+    type: string
+    sql: ${TABLE}."STEP_1_EX_REVIEW_DATA_ISCSMINPUTREQUIRED" ;;
+  }
+
+  dimension: step_1_ex_review_data_islegalinputrequired {
+    type: string
+    sql: ${TABLE}."STEP_1_EX_REVIEW_DATA_ISLEGALINPUTREQUIRED" ;;
+  }
+
+  dimension_group: step_1_ex_review_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_1_EX_REVIEW_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_1_ex_review_owner {
+    type: string
+    sql: ${TABLE}."STEP_1_EX_REVIEW_OWNER" ;;
+  }
+
+  dimension: step_1_ex_review_status {
+    type: string
+    sql: ${TABLE}."STEP_1_EX_REVIEW_STATUS" ;;
+  }
+
+  dimension_group: step_1_ex_review_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_1_EX_REVIEW_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_2_csm_review_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_2_CSM_REVIEW_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_2_csm_review_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_2_CSM_REVIEW_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_2_csm_review_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_2_CSM_REVIEW_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_2_csm_review_owner {
+    type: string
+    sql: ${TABLE}."STEP_2_CSM_REVIEW_OWNER" ;;
+  }
+
+  dimension: step_2_csm_review_status {
+    type: string
+    sql: ${TABLE}."STEP_2_CSM_REVIEW_STATUS" ;;
+  }
+
+  dimension_group: step_2_csm_review_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_2_CSM_REVIEW_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_3_legal_review_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_3_LEGAL_REVIEW_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_3_legal_review_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_3_LEGAL_REVIEW_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_3_legal_review_data_endingtype {
+    type: string
+    sql: ${TABLE}."STEP_3_LEGAL_REVIEW_DATA_ENDINGTYPE" ;;
+  }
+
+  dimension: step_3_legal_review_data_severanceamount {
+    type: number
+    sql: ${TABLE}."STEP_3_LEGAL_REVIEW_DATA_SEVERANCEAMOUNT" ;;
+  }
+
+  dimension: step_3_legal_review_data_severancetype {
+    type: string
+    sql: ${TABLE}."STEP_3_LEGAL_REVIEW_DATA_SEVERANCETYPE" ;;
+  }
+
+  dimension_group: step_3_legal_review_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_3_LEGAL_REVIEW_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_3_legal_review_owner {
+    type: string
+    sql: ${TABLE}."STEP_3_LEGAL_REVIEW_OWNER" ;;
+  }
+
+  dimension: step_3_legal_review_status {
+    type: string
+    sql: ${TABLE}."STEP_3_LEGAL_REVIEW_STATUS" ;;
+  }
+
+  dimension_group: step_3_legal_review_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_3_LEGAL_REVIEW_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_4_resignation_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_4_RESIGNATION_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_4_resignation_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_4_RESIGNATION_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_4_resignation_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_4_RESIGNATION_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_4_resignation_owner {
+    type: string
+    sql: ${TABLE}."STEP_4_RESIGNATION_OWNER" ;;
+  }
+
+  dimension: step_4_resignation_status {
+    type: string
+    sql: ${TABLE}."STEP_4_RESIGNATION_STATUS" ;;
+  }
+
+  dimension_group: step_4_resignation_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_4_RESIGNATION_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_5_end_details_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_5_END_DETAILS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_5_end_details_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_5_END_DETAILS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_5_end_details_data_endingtype {
+    type: string
+    sql: ${TABLE}."STEP_5_END_DETAILS_DATA_ENDINGTYPE" ;;
+  }
+
+  dimension: step_5_end_details_data_finalinvoicetype {
+    type: string
+    sql: ${TABLE}."STEP_5_END_DETAILS_DATA_FINALINVOICETYPE" ;;
+  }
+
+  dimension_group: step_5_end_details_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_5_END_DETAILS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_5_end_details_owner {
+    type: string
+    sql: ${TABLE}."STEP_5_END_DETAILS_OWNER" ;;
+  }
+
+  dimension: step_5_end_details_status {
+    type: string
+    sql: ${TABLE}."STEP_5_END_DETAILS_STATUS" ;;
+  }
+
+  dimension_group: step_5_end_details_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_5_END_DETAILS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_6_offboarding_payments_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_6_offboarding_payments_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_6_offboarding_payments_data_ptotimeoffdaysused {
+    type: number
+    sql: ${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_DATA_PTOTIMEOFFDAYSUSED" ;;
+  }
+
+  dimension: step_6_offboarding_payments_data_severanceamount {
+    type: number
+    sql: ${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_DATA_SEVERANCEAMOUNT" ;;
+  }
+
+  dimension: step_6_offboarding_payments_data_severanceconfirmation {
+    type: string
+    sql: ${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_DATA_SEVERANCECONFIRMATION" ;;
+  }
+
+  dimension_group: step_6_offboarding_payments_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_6_offboarding_payments_owner {
+    type: string
+    sql: ${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_OWNER" ;;
+  }
+
+  dimension: step_6_offboarding_payments_status {
+    type: string
+    sql: ${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_STATUS" ;;
+  }
+
+  dimension_group: step_6_offboarding_payments_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_7_documents_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_7_DOCUMENTS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_7_documents_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_7_DOCUMENTS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_7_documents_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_7_DOCUMENTS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_7_documents_owner {
+    type: string
+    sql: ${TABLE}."STEP_7_DOCUMENTS_OWNER" ;;
+  }
+
+  dimension: step_7_documents_status {
+    type: string
+    sql: ${TABLE}."STEP_7_DOCUMENTS_STATUS" ;;
+  }
+
+  dimension_group: step_7_documents_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_7_DOCUMENTS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_8_unenrollment_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_8_UNENROLLMENT_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_8_unenrollment_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_8_UNENROLLMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_8_unenrollment_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_8_UNENROLLMENT_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_8_unenrollment_owner {
+    type: string
+    sql: ${TABLE}."STEP_8_UNENROLLMENT_OWNER" ;;
+  }
+
+  dimension: step_8_unenrollment_status {
+    type: string
+    sql: ${TABLE}."STEP_8_UNENROLLMENT_STATUS" ;;
+  }
+
+  dimension_group: step_8_unenrollment_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_8_UNENROLLMENT_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_9_offcycle_invoice_confirmed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_9_offcycle_invoice_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: step_9_offcycle_invoice_deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: step_9_offcycle_invoice_owner {
+    type: string
+    sql: ${TABLE}."STEP_9_OFFCYCLE_INVOICE_OWNER" ;;
+  }
+
+  dimension: step_9_offcycle_invoice_status {
+    type: string
+    sql: ${TABLE}."STEP_9_OFFCYCLE_INVOICE_STATUS" ;;
+  }
+
+  dimension_group: step_9_offcycle_invoice_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+}
