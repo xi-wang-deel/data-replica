@@ -96,13 +96,15 @@ organization_country_from_legal_entity_temp1 as (
     select
         le.organization_id,
         le.country_code,
+        le.province,
+        le.city,
         count(*) as cnt,
         ifnull(sum(leac.active_contracts),0) as active_contracts
     from {{ ref('dim_legal_entity') }} as le
         left join legal_entities_active_contracts leac
             on le.legal_entity_id = leac.legal_entity_id
     where le.country_code is not null
-    group by 1, 2
+    group by 1, 2, 3, 4
 ),
 
 organization_country_from_legal_entity_temp2 as (
@@ -115,7 +117,9 @@ organization_country_from_legal_entity_temp2 as (
 organization_country_from_legal_entity as (
      select
         organization_id,
-        country_code
+        country_code,
+        province,
+        city
     from
         organization_country_from_legal_entity_temp2
     qualify row_number() over (partition by organization_id order by cnt desc) = 1
@@ -214,6 +218,8 @@ select distinct
     ssa.account_name,
     ssa.billing_country_code,
     coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
+    coalesce(ocfle.province, 'Unknown') as legal_entity_province,
+    coalesce(ocfle.city, 'Unknown') as legal_entity_city,
     ssa.source,
     coalesce(ssa.company_size_segment, 'No SF Data') as company_size_segment,
     ssa.company_segment,

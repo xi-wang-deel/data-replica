@@ -616,7 +616,12 @@ view: tickets{
     sql: ${TABLE}.is_eor_quote_approved;;
   }
 
-
+  dimension: is_isaac {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_ISAAC" = 1 then true else false end;;
+    description: "Tickets handled by Isaac Team in ZD."
+  }
 
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #

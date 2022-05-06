@@ -30,10 +30,11 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'escalate_to_emp_exp' then 1 else 0 end) as tag_cx_escalated_to_ex,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag = 'escalate_to_csm' then 1 else 0 end) as tag_cx_escalated_to_csm,
-        sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira
+        sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira,
+        sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
-    where tg.tag in ('norahspm', 'csm_email', 'norah', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalate_to_sales', 'escalate_to_csm', 'jira_escalated')
+    where tg.tag in ('norahspm', 'csm_email', 'norah', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalate_to_sales', 'escalate_to_csm', 'jira_escalated', 'assigned_to_isaac')
     group by 1
 ),
 
@@ -232,6 +233,7 @@ select
     tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
+    tg.tag_isaac as is_isaac,
 
 
     g.name as first_group_ever,
