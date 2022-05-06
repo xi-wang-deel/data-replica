@@ -124,6 +124,30 @@ last_eor_sow_changes as (
     group by 1
 ),
 
+eor_salary_changes as (
+    select
+        eor_contract_id,
+        effective_date,
+        dbt_valid_from,
+        dbt_valid_to
+    from
+        {{ ref('eor_sow_snapshot') }}
+    where
+        status = 'active'
+    qualify 
+        ifnull(lag(salary) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(salary, 0)
+),
+
+current_eor_salary_date as (
+    select 
+        eor_contract_id,
+        effective_date as salary_effective_at
+    from eor_salary_changes
+    -- want the effective_date for the latest valid salary_change
+    qualify 
+        row_number() over (partition by eor_contract_id order by dbt_valid_from desc) = 1
+),
+
 contract_changes as (
     select
         contract_id,
@@ -133,7 +157,7 @@ contract_changes as (
         {{ ref('contract_snapshot') }}
     qualify 
         row_number() over (partition by contract_id order by dbt_valid_from) != 1
-        and(ifnull(lag(effective_date) over (partition by contract_id order by dbt_valid_from), '2000-01-01') != ifnull(effective_date, '2000-01-01')
+        and (ifnull(lag(effective_date) over (partition by contract_id order by dbt_valid_from), '2000-01-01') != ifnull(effective_date, '2000-01-01')
             or ifnull(lag(completed_at) over (partition by contract_id order by dbt_valid_from), '2000-01-01') != ifnull(completed_at, '2000-01-01')
             or ifnull(lag(currency) over (partition by contract_id order by dbt_valid_from), '') != ifnull(currency, '')
         )
@@ -343,7 +367,7 @@ select
         else 'partner'
     end as eor_type,
     con.email as eor_email,
-    iff(con.name = 'Deel', con.name||' '||con.country, con.name) as eor_name,
+    iff(con.name = 'Deel', con.name || ' ' || con.country, con.name) as eor_name,
     case
         when eor.is_affiliate = true then 1
         when eor.is_deel = true then 1
@@ -421,7 +445,8 @@ select
     date_trunc(seconds,ec.ending_additional_info['requestedAt']::timestamp) as termination_requested_at,
     date_trunc(seconds,ec.ending_additional_info['requestedTerminationDate']::timestamp) as requested_termination_date,
     lhpu.health_plan_updated_at,
-    lhpu.health_plan_enrolled_at
+    lhpu.health_plan_enrolled_at,
+    cesd.salary_effective_at
 from 
     {{ active_snapshot('eor_contract_snapshot') }} ec
     left join {{ active_snapshot('eor_sow_snapshot') }} es
@@ -452,6 +477,8 @@ from
         on lecc.eor_contract_id = ec.eor_contract_id
     left join last_eor_sow_changes lesc
         on lesc.eor_contract_id = ec.eor_contract_id
+    left join current_eor_salary_date cesd
+        on cesd.eor_contract_id = ec.eor_contract_id
     left join last_contract_changes lcc
         on lcc.contract_id = ec.contract_id
     left join last_contractor_changes lconc
