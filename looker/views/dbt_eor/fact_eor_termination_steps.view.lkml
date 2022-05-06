@@ -865,8 +865,11 @@ view: fact_eor_termination_steps {
     sql: ${TABLE}.CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  measure: count {
-    type: count
-    drill_fields: []
+  # Custom dimentions
+
+  dimension: step_1_isminputrequiredtest {
+    type: string
+    sql: case when ${step_1_ex_review_data_iscsminputrequired} = true then 1 else 0 end;;
   }
+
 }

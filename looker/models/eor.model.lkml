@@ -328,6 +328,12 @@ explore: fact_eor_contracts {
     relationship: many_to_one
   }
 
+  join: eor_termination_steps {
+    from: fact_eor_termination_steps
+    type: left_outer
+    sql_on: ${eor_termination_steps.eor_termination_id} = ${fact_eor_terminations.termination_id} ;;
+    relationship: one_to_one
+  }
 }
 
 explore: health_plans {
