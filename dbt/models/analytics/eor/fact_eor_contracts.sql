@@ -223,7 +223,8 @@ select
     ec.ending_final_payment_confirmed_at,
     ec.termination_requested_at,
     ec.requested_termination_date,
-    ec.salary_effective_at,
+    -- if salary changes before start date use start date
+    iff(ec.salary_effective_at < actual_start_date, actual_start_date, ec.salary_effective_at) as salary_effective_at,
     case
         when date_part('day', invup.latest_invoice_updated_at) >= 15 then 1
         when date_part('day', invup.latest_invoice_updated_at) < 15 then 0

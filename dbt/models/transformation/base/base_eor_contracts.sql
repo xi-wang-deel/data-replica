@@ -446,7 +446,21 @@ select
     date_trunc(seconds,ec.ending_additional_info['requestedTerminationDate']::timestamp) as requested_termination_date,
     lhpu.health_plan_updated_at,
     lhpu.health_plan_enrolled_at,
-    cesd.salary_effective_at
+    convert_timezone(
+        case c.timezone -- Move case to fact_contract and read from it
+            when 'Europe/Saratov' then 'Etc/GMT-4'
+            when 'Africa/Casablanca' then 'Etc/GMT-1'
+            when 'Europe/Saratov' then 'Etc/GMT-4'
+            when 'Asia/Atyrau' then 'Etc/GMT-5'
+            when 'Asia/Qostanay' then 'Etc/GMT-6'
+            when 'Asia/Yangon' then 'Asia/Rangoon'
+            when 'Asia/Famagusta' then 'Asia/Nicosia'
+            when 'America/Nuuk' then 'America/Godthab'
+            when 'America/Punta_Arenas' then 'America/Santiago'
+            else ifnull(c.timezone, 'UTC')
+        end,
+        cesd.salary_effective_at
+    ) as salary_effective_at
 from 
     {{ active_snapshot('eor_contract_snapshot') }} ec
     left join {{ active_snapshot('eor_sow_snapshot') }} es
