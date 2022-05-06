@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     schema = "netsuite",
-    tags = ["netsuite"],
+    tags = ["netsuite", "hourly"],
     unique_key = "transaction_id",
 ) }}
 
