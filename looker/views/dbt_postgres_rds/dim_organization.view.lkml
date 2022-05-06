@@ -81,6 +81,16 @@ view: dim_organization {
     sql: ${TABLE}."LEGAL_ENTITY_COUNTRY_CODE" ;;
   }
 
+  dimension: legal_entity_province {
+    type: string
+    sql: ${TABLE}."LEGAL_ENTITY_PROVINCE" ;;
+  }
+
+  dimension: legal_entity_city {
+    type: string
+    sql: ${TABLE}."LEGAL_ENTITY_CITY" ;;
+  }
+
   dimension: source {
     type: string
     sql: ${TABLE}."SOURCE" ;;
