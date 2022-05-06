@@ -140,3 +140,33 @@ sources:
     database: "{{ var('raw_db') }}"
     tables:
       - name: tasks
+
+  - name: netsuite
+    database: raw
+    tables:
+      - name: accounting_books
+      - name: accounting_periods
+      - name: accounts
+        columns:
+          - name: accounting_period_id
+      - name: classes
+      - name: consolidated_exchange_rates
+      - name: currencies
+      - name: customers
+      - name: departments
+      - name: expense_accounts
+      - name: income_accounts
+      - name: invoice_type
+      - name: items
+      - name: journal_type
+      - name: locations
+      - name: subsidiaries
+      - name: transaction_lines
+      - name: transactions
+      - name: vendor_types
+      - name: vendors
+
+  - name: deel_accounting
+    database: raw
+    tables:
+      - name: journalentries
