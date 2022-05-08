@@ -33,6 +33,7 @@ select
     health_benefit,
     variable,
     organization_type,
+    holidays,
     holidays_type,
     probation_period_type,
     scope,
