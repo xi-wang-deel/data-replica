@@ -97,6 +97,23 @@ select
         max(case when label = 'END_DETAILS' then data['finalInvoiceType'] end)::varchar as step_5_end_details_data_finalinvoicetype
 from {{ active_snapshot('eor_termination_steps_snapshot') }}
 group by 1
+),
+
+notes_1 as (
+select
+    eor_termination_id,
+    created_at,
+    message
+from {{ source('deel_public', 'eor_termination_notes') }}
+order by created_at
+),
+
+notes_2 as (
+select
+    eor_termination_id,
+    array_to_string(array_agg(distinct message),',') as termination_notes
+from notes_1
+group by 1
 )
 
 select
@@ -185,5 +202,7 @@ select
     tsp.step_11_deposit_refund_updated_at,
     tsp.step_11_deposit_refund_deleted_at,
     tsp.step_11_deposit_refund_status,
-    tsp.step_11_deposit_refund_confirmed_at
+    tsp.step_11_deposit_refund_confirmed_at,
+    n2.termination_notes
 from termination_steps_pivot tsp
+left join notes_2 n2 on n2.eor_termination_id = tsp.eor_termination_id

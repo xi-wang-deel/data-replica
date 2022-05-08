@@ -71,6 +71,7 @@ sources:
       - name: eor_termination_steps
       - name: productreviews
       - name: eor_country_data
+      - name: eor_termination_notes
   
   - name: deel_admin
     database: RAW
