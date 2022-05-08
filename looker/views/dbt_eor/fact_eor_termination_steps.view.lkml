@@ -865,11 +865,52 @@ view: fact_eor_termination_steps {
     sql: ${TABLE}.CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: termination_notes {
+    type: string
+    sql: ${TABLE}."TERMINATION_NOTES" ;;
+  }
+
   # Custom dimentions
 
   dimension: step_1_isminputrequiredtest {
     type: string
     sql: case when ${step_1_ex_review_data_iscsminputrequired} = true then 1 else 0 end;;
+  }
+
+  dimension: eor_termination_link {
+    type: string
+    sql: concat('https://admin.deel.network/eor/termination/',${eor_termination_id});;
+  }
+
+  dimension: CSM_Input{
+    type: string
+    sql:
+    case
+        when ${step_1_ex_review_data_iscsminputrequired} is null then 'Blank'
+        when ${step_1_ex_review_data_iscsminputrequired} = 'false' then 'Not needed'
+        when ${step_1_ex_review_data_iscsminputrequired} = 'true' and ${step_2_csm_review_status} != 'COMPLETED' then 'Needed'
+        when ${step_1_ex_review_data_iscsminputrequired} = 'true' and ${step_2_csm_review_status} = 'COMPLETED' then 'Done'
+    end;;
+  }
+
+  dimension: Legal_Input{
+    type: string
+    sql:
+    case
+        when ${step_1_ex_review_data_islegalinputrequired} is null then 'Blank'
+        when ${step_1_ex_review_data_islegalinputrequired} = 'false' then 'Not needed'
+        when ${step_1_ex_review_data_islegalinputrequired} = 'true' and ${step_3_legal_review_status} != 'COMPLETED' then 'Needed'
+        when ${step_1_ex_review_data_islegalinputrequired} = 'true' and ${step_3_legal_review_status} = 'COMPLETED' then 'Done'
+    end;;
+  }
+
+  dimension: Document_status{
+    type: string
+    sql:
+    case
+        when ${step_7_documents_status} = 'COMPLETED' then 'Confirmed'
+        when ${step_7_documents_status} != 'COMPLETED' then 'Not Confirmed'
+    end;;
   }
 
 }
