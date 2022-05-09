@@ -174,7 +174,7 @@ select
     tsp.step_6_offboarding_payments_data_ptotimeoffdaysused,
     tsp.step_6_offboarding_payments_data_severanceamount,
     tsp.step_6_offboarding_payments_data_severanceconfirmation,
-    step_6_offboarding_payments_data_severancestate,
+    tsp.step_6_offboarding_payments_data_severancestate,
     tsp.step_7_documents_owner,
     tsp.step_7_documents_created_at,
     tsp.step_7_documents_updated_at,
