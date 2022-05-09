@@ -913,4 +913,12 @@ view: fact_eor_termination_steps {
     end;;
   }
 
+  dimension: Holidays_taken{
+    type: string
+    sql:
+    case
+        when ${step_6_offboarding_payments_status} = 'COMPLETED' then ${step_6_offboarding_payments_data_ptotimeoffdaysused}
+        when ${step_6_offboarding_payments_status} != 'COMPLETED' then 'Not Confirmed'
+    end;;
+  }
 }
