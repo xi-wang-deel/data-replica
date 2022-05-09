@@ -182,8 +182,9 @@ select
     {% for col in hourly_report_cols -%}
     hrp.{{ col }},
     {% if col == 'pro_rata' %} ( i.amount / (i.amount + abs(hrp.{{ col }}))) as pro_rata_percentage, {% endif %}
+    round(hrp.{{ col }} / i.conversion_rate, 2) as {{ col }}_usd,
     {% endfor %}
-    round(hrp.management_fee / i.conversion_rate, 2) as management_fee_usd,
+
 
     -- Deel Internal Fees aggregated by type
     dfa.total_saas_fee_local_currency,
