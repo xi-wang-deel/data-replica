@@ -424,10 +424,22 @@ view: fact_invoices {
     sql: ${TABLE}."ACCRUED_HOLIDAY" ;;
   }
 
+  dimension: accrued_holiday_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."ACCRUED_HOLIDAY_USD" ;;
+  }
+
   dimension: additional_fee {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."ADDITIONAL_FEE" ;;
+  }
+
+  dimension: additional_fee_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."ADDITIONAL_FEE_USD" ;;
   }
 
   dimension: allowance {
@@ -436,10 +448,22 @@ view: fact_invoices {
     sql: ${TABLE}."ALLOWANCE" ;;
   }
 
+  dimension: allowance_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."ALLOWANCE_USD" ;;
+  }
+
   dimension: bonus {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."BONUS" ;;
+  }
+
+  dimension: bonus_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."BONUS_USD" ;;
   }
 
   dimension: commission {
@@ -448,10 +472,22 @@ view: fact_invoices {
     sql: ${TABLE}."COMMISSION" ;;
   }
 
+  dimension: commission_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."COMMISSION_USD" ;;
+  }
+
   dimension: deduction {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."DEDUCTION" ;;
+  }
+
+  dimension: deduction_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."DEDUCTION_USD" ;;
   }
 
   dimension: deposit {
@@ -460,10 +496,22 @@ view: fact_invoices {
     sql: ${TABLE}."DEPOSIT" ;;
   }
 
+  dimension: deposit_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."DEPOSIT_USD" ;;
+  }
+
   dimension: employer_cost {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."EMPLOYER_COST" ;;
+  }
+
+  dimension: employer_cost_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."EMPLOYER_COST_USD" ;;
   }
 
   dimension: expense {
@@ -472,10 +520,22 @@ view: fact_invoices {
     sql: ${TABLE}."EXPENSE" ;;
   }
 
+  dimension: expense_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."EXPENSE_USD" ;;
+  }
+
   dimension: health_allowance {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."HEALTH_ALLOWANCE" ;;
+  }
+
+  dimension: health_allowance_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."HEALTH_ALLOWANCE_USD" ;;
   }
 
   dimension: health_benefit {
@@ -484,10 +544,22 @@ view: fact_invoices {
     sql: ${TABLE}."HEALTH_BENEFIT" ;;
   }
 
+  dimension: health_benefit_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."HEALTH_BENEFIT_USD" ;;
+  }
+
   dimension: health_insurance_fee {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."HEALTH_INSURANCE_FEE" ;;
+  }
+
+  dimension: health_insurance_fee_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."HEALTH_INSURANCE_FEE_USD" ;;
   }
 
   dimension: management_fee {
@@ -508,10 +580,22 @@ view: fact_invoices {
     sql: ${TABLE}."OFFCYCLE" ;;
   }
 
+  dimension: offcycle_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."OFFCYCLE_USD" ;;
+  }
+
   dimension: other {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."OTHER" ;;
+  }
+
+  dimension: other_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."OTHER_USD" ;;
   }
 
   dimension: overtime {
@@ -520,10 +604,22 @@ view: fact_invoices {
     sql: ${TABLE}."OVERTIME" ;;
   }
 
+  dimension: overtime_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."OVERTIME_USD" ;;
+  }
+
   dimension: pension {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."PENSION" ;;
+  }
+
+  dimension: pension_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."PENSION_USD" ;;
   }
 
   dimension: pro_rata {
@@ -532,10 +628,22 @@ view: fact_invoices {
     sql: ${TABLE}."PRO_RATA" ;;
   }
 
+  dimension: pro_rata_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."PRO_RATA_USD" ;;
+  }
+
   dimension: refund {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."REFUND" ;;
+  }
+
+  dimension: refund_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."REFUND_USD" ;;
   }
 
   dimension: severance {
@@ -544,10 +652,22 @@ view: fact_invoices {
     sql: ${TABLE}."SEVERANCE" ;;
   }
 
+  dimension: severance_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."SEVERANCE_USD" ;;
+  }
+
   dimension: signing_bonus {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."SIGNING_BONUS" ;;
+  }
+
+  dimension: signing_bonus_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."SIGNING_BONUS_USD" ;;
   }
 
   dimension: signing_bonus_employer_cost {
@@ -556,10 +676,22 @@ view: fact_invoices {
     sql: ${TABLE}."SIGNING_BONUS_EMPLOYER_COST" ;;
   }
 
+  dimension: signing_bonus_employer_cost_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."SIGNING_BONUS_EMPLOYER_COST_USD" ;;
+  }
+
   dimension: task {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."TASK" ;;
+  }
+
+  dimension: task_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."TASK_USD" ;;
   }
 
   dimension: vat {
@@ -568,10 +700,22 @@ view: fact_invoices {
     sql: ${TABLE}."VAT" ;;
   }
 
+  dimension: vat_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."VAT_USD" ;;
+  }
+
   dimension: witholding_tax {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."WITHOLDING_TAX" ;;
+  }
+
+  dimension: witholding_tax_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."WITHOLDING_TAX_USD" ;;
   }
 
   dimension: work_salary {
@@ -580,16 +724,34 @@ view: fact_invoices {
     sql: ${TABLE}."WORK" ;;
   }
 
+  dimension: work_salary_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."WORK_USD" ;;
+  }
+
   dimension: shield_service {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."SHIELD_SERVICE" ;;
   }
 
+  dimension: shield_service_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."SHIELD_SERVICE_USD" ;;
+  }
+
   dimension: milestone {
     type: number
     group_label: "Hourly Report Breakdown by Type"
     sql: ${TABLE}."MILESTONE" ;;
+  }
+
+  dimension: milestone_usd {
+    type: number
+    group_label: "Hourly Report Breakdown by Type"
+    sql: ${TABLE}."MILESTONE_USD" ;;
   }
 
   dimension: transformed_contract_oid {
@@ -971,6 +1133,111 @@ view: fact_invoices {
     drill_fields: [invoice_id, early_payout_fee, early_payout_fee_USD, amount, amount_usd ]
   }
 
+
+###############################################
+# Invoice Component Breakdown by Typ Measures #
+###############################################
+
+
+  measure: sum_total_saas_fee_local_currency {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_saas_fee_local_currency} ;;
+  }
+
+  measure: sum_total_custom_domain_fee_local_currency {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_custom_domain_fee_local_currency} ;;
+  }
+
+  measure: sum_total_equipment_fee_local_currency {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_equipment_fee_local_currency} ;;
+  }
+
+  measure: sum_total_dpa_fee_local_currency {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_dpa_fee_local_currency} ;;
+  }
+
+  measure: sum_total_outstanding_balance_local_currency {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_outstanding_balance_local_currency} ;;
+  }
+
+  measure: sum_total_deel_premium_fee_local_currency {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_deel_premium_fee_local_currency} ;;
+  }
+
+  measure: sum_total_deel_fees_local_currency {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${TABLE}."TOTAL_DEEL_FEES_LOCAL_CURRENCY" ;;
+  }
+
+  measure: sum_total_contractor_services_local_currency {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_contractor_services_local_currency} ;;
+  }
+
+  measure: sum_total_saas_fee_usd {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_saas_fee_usd} ;;
+  }
+
+  measure: sum_total_custom_domain_fee_usd {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_custom_domain_fee_usd};;
+  }
+
+  measure: sum_total_equipment_fee_usd {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_equipment_fee_usd} ;;
+  }
+
+  measure: sum_total_dpa_fee_usd {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_dpa_fee_usd} ;;
+  }
+
+  measure: sum_total_outstanding_balance_usd {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_outstanding_balance_usd} ;;
+  }
+
+  measure: sum_total_deel_premium_fee_usd {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_deel_premium_fee_usd} ;;
+  }
+
+  measure: sum_total_deel_fees_usd {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_deel_fees_usd} ;;
+  }
+
+  measure: sum_total_contractor_services_usd {
+    type: sum
+    group_label: "Invoice Component Breakdown by Type"
+    sql: ${total_contractor_services_usd} ;;
+  }
+
+
+
+
 ####################################
 # Hourly Report Pivoted Measures #
 ####################################
@@ -984,11 +1251,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, accrued_holiday]
   }
 
+  measure: sum_accrued_holiday_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${accrued_holiday_usd} ;;
+    drill_fields: [invoice_id, type, accrued_holiday, accrued_holiday_usd]
+  }
+
   measure: sum_additional_fee {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${additional_fee} ;;
     drill_fields: [invoice_id, type, additional_fee]
+  }
+
+  measure: sum_additional_fee_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${additional_fee} ;;
+    drill_fields: [invoice_id, type, additional_fee, additional_fee_usd]
   }
 
   measure: sum_allowance {
@@ -998,11 +1279,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, allowance]
   }
 
+  measure: sum_allowance_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${allowance_usd} ;;
+    drill_fields: [invoice_id, type, allowance, allowance_usd]
+  }
+
   measure: sum_bonus {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${bonus} ;;
     drill_fields: [invoice_id, type, bonus]
+  }
+
+  measure: sum_bonus_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${bonus_usd} ;;
+    drill_fields: [invoice_id, type, bonus, bonus_usd]
   }
 
   measure: sum_commission {
@@ -1012,11 +1307,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, commission]
   }
 
+  measure: sum_commission_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${commission_usd} ;;
+    drill_fields: [invoice_id, type, commission,commission_usd]
+  }
+
   measure: sum_deduction {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${deduction} ;;
     drill_fields: [invoice_id, type, deduction]
+  }
+
+  measure: sum_deduction_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${deduction_usd} ;;
+    drill_fields: [invoice_id, type, deduction, deduction_usd]
   }
 
   measure: sum_deposit {
@@ -1026,11 +1335,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, deposit]
   }
 
+  measure: sum_deposit_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${deposit_usd} ;;
+    drill_fields: [invoice_id, type, deposit, deposit_usd]
+  }
+
   measure: sum_employer_cost {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${employer_cost} ;;
     drill_fields: [invoice_id, type, employer_cost]
+  }
+
+  measure: sum_employer_cost_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${employer_cost_usd} ;;
+    drill_fields: [invoice_id, type, employer_cost, employer_cost_usd]
   }
 
   measure: sum_expense {
@@ -1040,11 +1363,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, expense]
   }
 
+  measure: sum_expense_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${expense_usd} ;;
+    drill_fields: [invoice_id, type, expense, expense_usd]
+  }
+
   measure: sum_health_allowance {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${health_allowance} ;;
     drill_fields: [invoice_id, type, health_allowance]
+  }
+
+  measure: sum_health_allowance_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${health_allowance_usd} ;;
+    drill_fields: [invoice_id, type, health_allowance, health_allowance_usd]
   }
 
   measure: sum_health_benefit {
@@ -1054,11 +1391,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, health_benefit]
   }
 
+  measure: sum_health_benefit_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${health_benefit_usd} ;;
+    drill_fields: [invoice_id, type, health_benefit, health_benefit_usd]
+  }
+
   measure: sum_health_insurance_fee {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${health_insurance_fee} ;;
     drill_fields: [invoice_id, type, health_insurance_fee]
+  }
+
+  measure: sum_health_insurance_fee_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${health_insurance_fee_usd} ;;
+    drill_fields: [invoice_id, type, health_insurance_fee, health_insurance_fee_usd]
   }
 
   measure: sum_management_fee {
@@ -1082,11 +1433,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, offcycle]
   }
 
+  measure: sum_offcycle_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${offcycle_usd} ;;
+    drill_fields: [invoice_id, type, offcycle, offcycle_usd]
+  }
+
   measure: sum_other {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${other} ;;
     drill_fields: [invoice_id, type, other]
+  }
+
+  measure: sum_other_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${other_usd} ;;
+    drill_fields: [invoice_id, type, other, other_usd]
   }
 
   measure: sum_overtime {
@@ -1096,11 +1461,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, overtime]
   }
 
+  measure: sum_overtime_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${overtime_usd} ;;
+    drill_fields: [invoice_id, type, overtime, overtime_usd]
+  }
+
   measure: sum_pension {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${pension} ;;
     drill_fields: [invoice_id, type, pension]
+  }
+
+  measure: sum_pension_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${pension_usd} ;;
+    drill_fields: [invoice_id, type, pension, pension_usd]
   }
 
   measure: sum_pro_rata {
@@ -1110,11 +1489,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, pro_rata]
   }
 
+  measure: sum_pro_rata_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${pro_rata_usd} ;;
+    drill_fields: [invoice_id, type, pro_rata, pro_rata_usd]
+  }
+
   measure: sum_refund {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${refund} ;;
     drill_fields: [invoice_id, type, refund]
+  }
+
+  measure: sum_refund_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${refund_usd} ;;
+    drill_fields: [invoice_id, type, refund, refund_usd]
   }
 
   measure: sum_severance {
@@ -1124,11 +1517,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, severance]
   }
 
+  measure: sum_severance_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${severance} ;;
+    drill_fields: [invoice_id, type, severance, severance_usd]
+  }
+
   measure: sum_signing_bonus {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${signing_bonus} ;;
     drill_fields: [invoice_id, type, signing_bonus]
+  }
+
+  measure: sum_signing_bonus_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${signing_bonus_usd} ;;
+    drill_fields: [invoice_id, type, signing_bonus, signing_bonus_usd]
   }
 
   measure: sum_signing_bonus_employer_cost {
@@ -1138,11 +1545,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, signing_bonus_employer_cost]
   }
 
+  measure: sum_signing_bonus_employer_cost_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${signing_bonus_employer_cost_usd} ;;
+    drill_fields: [invoice_id, type, signing_bonus_employer_cost, signing_bonus_employer_cost_usd]
+  }
+
   measure: sum_task {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${task} ;;
     drill_fields: [invoice_id, type, task]
+  }
+
+  measure: sum_task_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${task_usd} ;;
+    drill_fields: [invoice_id, type, task, task_usd]
   }
 
   measure: sum_vat {
@@ -1152,11 +1573,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, vat]
   }
 
+  measure: sum_vat_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${vat_usd} ;;
+    drill_fields: [invoice_id, type, vat, vat_usd]
+  }
+
   measure: sum_witholding_tax {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${witholding_tax} ;;
     drill_fields: [invoice_id, type, witholding_tax]
+  }
+
+  measure: sum_witholding_tax_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${witholding_tax_usd} ;;
+    drill_fields: [invoice_id, type, witholding_tax, witholding_tax_usd]
   }
 
   measure: sum_work_salary {
@@ -1166,6 +1601,13 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, work_salary]
   }
 
+  measure: sum_work_salary_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${work_salary_usd} ;;
+    drill_fields: [invoice_id, type, work_salary, work_salary_usd]
+  }
+
   measure: sum_shield_service {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
@@ -1173,11 +1615,25 @@ view: fact_invoices {
     drill_fields: [invoice_id, type, shield_service]
   }
 
+  measure: sum_shield_service_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${shield_service_usd} ;;
+    drill_fields: [invoice_id, type, shield_service, shield_service_usd]
+  }
+
   measure: sum_milestone {
     type: sum
     group_label: "Hourly Report Breakdown - measures"
     sql: ${milestone} ;;
     drill_fields: [invoice_id, type, milestone]
+  }
+
+  measure: sum_milestone_usd {
+    type: sum
+    group_label: "Hourly Report Breakdown - measures"
+    sql: ${milestone_usd} ;;
+    drill_fields: [invoice_id, type, milestone, milestone_usd]
   }
 
 
