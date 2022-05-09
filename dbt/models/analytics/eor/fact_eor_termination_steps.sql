@@ -94,5 +94,19 @@ select
     step_11_deposit_refund_deleted_at,
     step_11_deposit_refund_status,
     step_11_deposit_refund_confirmed_at,
-    termination_notes
+    termination_notes,
+    hours_to_complete_step_1,
+    hours_to_complete_step_2,
+    hours_to_complete_step_3,
+    hours_to_complete_step_4,
+    hours_to_complete_step_5,
+    hours_to_complete_step_6,
+    hours_to_complete_step_7,
+    hours_to_complete_step_8,
+    hours_to_complete_step_9,
+    hours_to_complete_step_10,
+    hours_to_complete_step_11,
+    hours_to_unenrollment_confirmed,
+    employee_experience_processing_time_hours
+
 from {{ ref('base_eor_termination_steps') }}

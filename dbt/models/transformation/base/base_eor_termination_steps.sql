@@ -207,6 +207,19 @@ select
     tsp.step_11_deposit_refund_deleted_at,
     tsp.step_11_deposit_refund_status,
     tsp.step_11_deposit_refund_confirmed_at,
-    n2.termination_notes
+    n2.termination_notes,
+    datediff(minutes, tsp.step_0_request_confirmed_at, tsp.step_1_ex_review_confirmed_at) / 60 as hours_to_complete_step_1,
+    datediff(minutes, coalesce(tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_2_csm_review_confirmed_at) / 60 as hours_to_complete_step_2,
+    datediff(minutes, coalesce(tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_3_legal_review_confirmed_at) / 60 as hours_to_complete_step_3,
+    datediff(minutes, tsp.step_0_request_confirmed_at, tsp.step_4_resignation_confirmed_at) / 60 as hours_to_complete_step_4,
+    datediff(minutes, coalesce(tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_5_end_details_confirmed_at) / 60 as hours_to_complete_step_5,
+    datediff(minutes, coalesce(tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_6_offboarding_payments_confirmed_at) / 60 as hours_to_complete_step_6,
+    datediff(minutes, coalesce(tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_7_documents_confirmed_at) / 60 as hours_to_complete_step_7,
+    datediff(minutes, coalesce(tsp.step_7_documents_confirmed_at, tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_8_unenrollment_confirmed_at) / 60 as hours_to_complete_step_8,
+    datediff(minutes, coalesce(tsp.step_8_unenrollment_confirmed_at, tsp.step_7_documents_confirmed_at, tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_9_offcycle_invoice_confirmed_at) / 60 as hours_to_complete_step_9,
+    datediff(minutes, coalesce(tsp.step_9_offcycle_invoice_confirmed_at, tsp.step_8_unenrollment_confirmed_at, tsp.step_7_documents_confirmed_at, tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_10_fee_and_adjustments_confirmed_at) / 60 as hours_to_complete_step_10,
+    datediff(minutes, coalesce(tsp.step_10_fee_and_adjustments_confirmed_at, tsp.step_9_offcycle_invoice_confirmed_at, tsp.step_8_unenrollment_confirmed_at, tsp.step_7_documents_confirmed_at, tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_11_deposit_refund_confirmed_at) / 60 as hours_to_complete_step_11,
+    datediff(minutes, tsp.step_0_request_confirmed_at, tsp.step_8_unenrollment_confirmed_at) / 60 as hours_to_unenrollment_confirmed,
+    hours_to_complete_step_1 + hours_to_complete_step_5 + hours_to_complete_step_6 + hours_to_complete_step_7 + hours_to_complete_step_8 as employee_experience_processing_time_hours
 from termination_steps_pivot tsp
 left join notes_2 n2 on n2.eor_termination_id = tsp.eor_termination_id
