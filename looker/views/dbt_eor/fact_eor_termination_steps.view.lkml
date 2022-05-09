@@ -922,7 +922,7 @@ view: fact_eor_termination_steps {
     type: string
     sql:
     case
-        when ${step_6_offboarding_payments_status} = 'COMPLETED' then ${step_6_offboarding_payments_data_ptotimeoffdaysused}
+        when ${step_6_offboarding_payments_status} = 'COMPLETED' then ${step_6_offboarding_payments_data_ptotimeoffdaysused}::varchar
         when ${step_6_offboarding_payments_status} != 'COMPLETED' then 'Not Confirmed'
     end;;
   }
@@ -932,9 +932,9 @@ view: fact_eor_termination_steps {
     sql:
     case
         when ${step_6_offboarding_payments_status} != 'COMPLETED' then 'Not confirmed' -- have to check if > '0' is actually doing this as a string
-        when ${step_6_offboarding_payments_status} = 'COMPLETED' and ${step_6_offboarding_payments_data_severanceamount} is not null and ${step_6_offboarding_payments_data_severanceconfirmation} = 'true' then ${step_6_offboarding_payments_data_severanceamount}::varchar
-        when ${step_6_offboarding_payments_status} = 'COMPLETED' and ${step_6_offboarding_payments_data_severanceamount} is null and ${step_5_end_details_data_endingtype} = 'NORMAL' and ${step_6_offboarding_payments_data_severancestate} = 'TBD' and ${step_3_legal_review_data_severancetype} = 'CASH' then ${step_3_legal_review_data_severanceamount}::varchar
-        when ${step_6_offboarding_payments_status} = 'COMPLETED' and ${step_6_offboarding_payments_data_severanceamount} is null and ${step_5_end_details_data_endingtype} = 'RESIGNATION' and ${step_6_offboarding_payments_data_severancestate} = 'TBD' and ${step_0_request_data_severancetype} = 'CASH' then ${step_0_request_data_severanceamount}::varchar
+        when ${step_6_offboarding_payments_status} = 'COMPLETED' and ${step_6_offboarding_payments_data_severanceamount}::varchar is not null and ${step_6_offboarding_payments_data_severanceconfirmation} = 'true' then ${step_6_offboarding_payments_data_severanceamount}::varchar
+        when ${step_6_offboarding_payments_status} = 'COMPLETED' and ${step_6_offboarding_payments_data_severanceamount}::varchar is null and ${step_5_end_details_data_endingtype} = 'NORMAL' and ${step_6_offboarding_payments_data_severancestate} = 'TBD' and ${step_3_legal_review_data_severancetype} = 'CASH' then ${step_3_legal_review_data_severanceamount}::varchar
+        when ${step_6_offboarding_payments_status} = 'COMPLETED' and ${step_6_offboarding_payments_data_severanceamount}::varchar is null and ${step_5_end_details_data_endingtype} = 'RESIGNATION' and ${step_6_offboarding_payments_data_severancestate} = 'TBD' and ${step_0_request_data_severancetype} = 'CASH' then ${step_0_request_data_severanceamount}::varchar
         else 'Not confirmed'
     end;;
   }
