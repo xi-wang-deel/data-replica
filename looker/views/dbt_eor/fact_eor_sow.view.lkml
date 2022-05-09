@@ -498,6 +498,47 @@ view: fact_eor_sow {
     sql: ${time_to_amendment_review} ;;
   }
 
+  measure: time_to_amendment_review_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "1) Time to amendment review [minutes]"
+    sql: ${time_to_amendment_review} ;;
+  }
+
+  measure: time_to_amendment_review_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "1) Time to amendment review [minutes]"
+    sql: ${time_to_amendment_review} ;;
+  }
+
+  measure: time_to_amendment_review_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "1) Time to amendment review [minutes]"
+    sql: ${time_to_amendment_review} ;;
+  }
+
+  measure: time_to_amendment_review_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "1) Time to amendment review [minutes]"
+    sql: ${time_to_amendment_review} ;;
+  }
+
+  measure: time_to_amendment_review_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "1) Time to amendment review [minutes]"
+    sql: case when datediff(millisecond, ${created_time}, ${sent_to_client_time}) > 0 then
+    sql: ${time_to_amendment_review} ;;
+  }
+
+
 # 2) EOR EX DASHBOARD: TIME FROM AMENDMENT SENT TO CLIENT TO SIGNED BY CLIENT [MINUTES]
 
   measure: time_amendment_sent_to_client_to_signed_by_client_AVG {
@@ -551,6 +592,56 @@ view: fact_eor_sow {
     group_label: "Processing times"
     sql: ${total_processing_time} ;;
   }
+
+  measure: time_amendment_requested_to_signed_by_all_parties_p10 {
+    type: percentile
+    percentile: 10
+    label: "p10"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(hour, ${created_time}, ${employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_requested_to_signed_by_all_parties_p25 {
+    type: percentile
+    percentile: 25
+    label: "p25"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(hour, ${created_time}, ${employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_requested_to_signed_by_all_parties_median {
+    type: median
+    label: "p50 (median)"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(hour, ${created_time}, ${employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_requested_to_signed_by_all_parties_p75 {
+    type: percentile
+    percentile: 75
+    label: "p75"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(hour, ${created_time}, ${employee_signed_time})
+              end;;
+  }
+
+  measure: time_amendment_requested_to_signed_by_all_parties_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    group_label: "KPI) Time from amendment requested to signed by all parties [hours]"
+    sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
+                   datediff(hour, ${created_time}, ${employee_signed_time})
+              end;;
+  }
+
 
 # 0) EOR EX DASHBOARD: DEEL PROCESSING TIME [HOURS]
 
