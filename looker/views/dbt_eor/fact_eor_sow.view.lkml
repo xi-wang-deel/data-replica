@@ -196,6 +196,11 @@ view: fact_eor_sow {
     sql: ${TABLE}."HEALTH_BENEFIT" ;;
   }
 
+  dimension: holidays {
+    type: number
+    sql: ${TABLE}."HOLIDAYS" ;;
+  }
+
   dimension: holidays_type {
     type: string
     sql: ${TABLE}."HOLIDAYS_TYPE" ;;
