@@ -142,7 +142,7 @@ sources:
       - name: tasks
 
   - name: netsuite
-    database: raw
+    database: RAW
     tables:
       - name: accounting_books
       - name: accounting_periods
@@ -167,6 +167,6 @@ sources:
       - name: vendors
 
   - name: deel_accounting
-    database: raw
+    database: RAW
     tables:
       - name: journalentries
