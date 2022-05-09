@@ -62,6 +62,7 @@ select
     step_6_offboarding_payments_data_ptotimeoffdaysused,
     step_6_offboarding_payments_data_severanceamount,
     step_6_offboarding_payments_data_severanceconfirmation,
+    step_6_offboarding_payments_data_severancestate,
     step_7_documents_owner,
     step_7_documents_created_at,
     step_7_documents_updated_at,

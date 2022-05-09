@@ -94,6 +94,7 @@ select
         max(case when label = 'LEGAL_REVIEW' then data['severanceType'] end)::varchar as step_3_legal_review_data_severancetype,
         max(case when label = 'OFFBOARDING_PAYMENTS' then data['severanceAmount'] end)::float as step_6_offboarding_payments_data_severanceamount,
         max(case when label = 'OFFBOARDING_PAYMENTS' then data['severanceConfirmation'] end) as step_6_offboarding_payments_data_severanceconfirmation,
+        max(case when label = 'OFFBOARDING_PAYMENTS' then data['severanceState'] end) as step_6_offboarding_payments_data_severancestate,
         max(case when label = 'END_DETAILS' then data['finalInvoiceType'] end)::varchar as step_5_end_details_data_finalinvoicetype
 from {{ active_snapshot('eor_termination_steps_snapshot') }}
 group by 1
@@ -173,6 +174,7 @@ select
     tsp.step_6_offboarding_payments_data_ptotimeoffdaysused,
     tsp.step_6_offboarding_payments_data_severanceamount,
     tsp.step_6_offboarding_payments_data_severanceconfirmation,
+    step_6_offboarding_payments_data_severancestate,
     tsp.step_7_documents_owner,
     tsp.step_7_documents_created_at,
     tsp.step_7_documents_updated_at,
