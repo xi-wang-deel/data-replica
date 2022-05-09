@@ -75,8 +75,8 @@ select
         when sf.partner_ref_code is not null then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
-        when sf.lead_source = 'Inbound-Webinar' then 'webinar'
-        when sf.lead_source = 'Inbound-Event' then 'event'
+        when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar') then 'webinar'
+        when sf.lead_source in ('Inbound-Event', 'Inbound - Event') then 'event'
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
     end as channel_first_touch,
