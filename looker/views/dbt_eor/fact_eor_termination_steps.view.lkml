@@ -738,6 +738,11 @@ view: fact_eor_termination_steps {
     sql: ${TABLE}.CAST(${TABLE}."STEP_7_DOCUMENTS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: step_7_documents_data_isemployeeinformed {
+    type: string
+    sql: ${TABLE}."STEP_7_DOCUMENTS_DATA_ISEMPLOYEEINFORMED" ;;
+  }
+
   dimension_group: step_8_unenrollment_confirmed {
     type: time
     timeframes: [
@@ -877,11 +882,6 @@ view: fact_eor_termination_steps {
 
   # Custom dimentions
 
-  dimension: step_1_isminputrequiredtest {
-    type: string
-    sql: case when ${step_1_ex_review_data_iscsminputrequired} = true then 1 else 0 end;;
-  }
-
   dimension: eor_termination_link {
     type: string
     sql: concat('https://admin.deel.network/eor/termination/',${eor_termination_id});;
@@ -947,6 +947,54 @@ view: fact_eor_termination_steps {
         when ${step_6_offboarding_payments_status} = 'COMPLETED' and ${step_6_offboarding_payments_data_severanceamount}::varchar IS NULL AND ${step_5_end_details_data_endingtype} = 'NORMAL' AND ${step_6_offboarding_payments_data_severancestate} = 'TBD' and ${step_3_legal_review_data_severancetype} != 'CASH' and ${step_3_legal_review_data_severancetype} IS NOT NULL then concat(${step_3_legal_review_data_severanceamount}::varchar,' ',${step_3_legal_review_data_severancetype})
         when ${step_6_offboarding_payments_status} = 'COMPLETED' and ${step_6_offboarding_payments_data_severanceamount}::varchar IS NULL AND ${step_5_end_details_data_endingtype} = 'RESIGNATION' AND ${step_6_offboarding_payments_data_severancestate} = 'TBD' and ${step_0_request_data_severancetype} != 'CASH' and ${step_0_request_data_severancetype} is not null then concat(${step_0_request_data_severanceamount}::varchar,' ',${step_0_request_data_severancetype})
         else 'Not confirmed'
+    end;;
+  }
+
+  dimension: Unenrollment_status{
+    type: string
+    sql:
+    case
+        when ${step_8_unenrollment_status} = 'COMPLETED' then 'Done'
+        when ${step_8_unenrollment_status} != 'COMPLETED' then 'Not done'
+    end;;
+  }
+
+  dimension: Final_payroll_type{
+    type: string
+    sql:
+    case
+        when ${step_5_end_details_status} = 'COMPLETED' then ${step_5_end_details_data_finalinvoicetype}
+        when ${step_5_end_details_status} != 'COMPLETED' then 'Not confirmed'
+    end;;
+  }
+
+  dimension: Fees_and_adjustments_or_offcycle_invoice_status{
+    type: string
+    sql:
+    case
+        when ${step_5_end_details_data_finalinvoicetype} = 'PAYROLL' and ${step_10_fee_and_adjustments_status} = 'COMPLETED' then 'Confirmed'
+        when ${step_5_end_details_data_finalinvoicetype} = 'PAYROLL' and ${step_10_fee_and_adjustments_status} != 'COMPLETED' then 'Not confirmed'
+        when ${step_5_end_details_data_finalinvoicetype} = 'OFFCYCLE' and ${step_10_fee_and_adjustments_status} = 'COMPLETED' then 'Confirmed'
+        when ${step_5_end_details_data_finalinvoicetype} = 'OFFCYCLE' and ${step_10_fee_and_adjustments_status} != 'COMPLETED' then 'Not confirmed'
+    end;;
+  }
+
+  dimension: Deposit_refund{
+    type: string
+    sql:
+    case
+        when ${step_11_deposit_refund_status} = 'COMPLETED' then 'Confirmed'
+        when ${step_11_deposit_refund_status} != 'COMPLETED' then 'Not confirmed'
+    end;;
+  }
+
+  dimension: Employee_notified_by_client{
+    type: string
+    sql:
+    case
+        when ${step_5_end_details_data_endingtype} = 'NORMAL' then 'NA'
+        when ${step_5_end_details_data_endingtype} = 'TERMINATION' and ${step_7_documents_data_isemployeeinformed} = 'true' then 'Yes'
+        when ${step_5_end_details_data_endingtype} = 'TERMINATION' and ${step_7_documents_data_isemployeeinformed} != 'true' then 'No'
     end;;
   }
 }
