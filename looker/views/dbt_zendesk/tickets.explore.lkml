@@ -171,12 +171,12 @@ explore: tickets {
     relationship: one_to_one
   }
 
-join: tickets_chats {
-  view_label: "Chats"
-  type: left_outer
-  sql_on: ${tickets_chats.ticket_id} = ${tickets.id} ;;
-  relationship: one_to_many
-}
+  join: tickets_chats {
+    view_label: "Chats"
+    type: left_outer
+    sql_on: ${tickets_chats.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_many
+  }
 
   join: tickets_escalations_to_emp_exp {
     from: tickets_escalations
@@ -273,6 +273,13 @@ join: tickets_chats {
   join: tickets_norah_history_fact{
     relationship: one_to_one
     sql_on: ${tickets_norah_history_fact.ticket_id} = ${tickets.id} ;;
+  }
+
+  join: employee_country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${tickets.standardised_custom_employee_country} = ${employee_country.country} ;;
+    relationship: many_to_one
   }
 
 }

@@ -259,7 +259,12 @@ explore: fact_jira_issues {
     sql_on: ${tickets_norah_history_fact.ticket_id} = ${tickets.id} ;;
   }
 
-
+  join: employment_country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${fact_jira_issues.standardised_employment_country} = ${employment_country.country} ;;
+    relationship: many_to_one
+  }
 
 
 }
