@@ -1039,4 +1039,11 @@ view: fact_eor_termination_steps {
     value_format: "0.00"
     sql: ${hours_to_unenrollment_confirmed} / 24 ;;
   }
+
+  measure: avg_employee_experience_processing_time_hours {
+    type: average
+    label: "Avg days of termination processing by EX team"
+    value_format: "0.00"
+    sql: ${employee_experience_processing_time_hours} / 24 ;;
+  }
 }
