@@ -69,6 +69,7 @@ select
     step_7_documents_deleted_at,
     step_7_documents_status,
     step_7_documents_confirmed_at,
+    step_7_end_details_data_isemployeeinformed,
     step_8_unenrollment_owner,
     step_8_unenrollment_created_at,
     step_8_unenrollment_updated_at,
