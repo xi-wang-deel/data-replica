@@ -147,7 +147,7 @@ view: fact_eor_terminations {
     ]
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
-  
+
   dimension: days_since_last_termination_update {
     type: number
     sql: datediff(hour, ${updated_time}, current_timestamp()) / 24 ;;
@@ -174,6 +174,14 @@ view: fact_eor_terminations {
 
   measure: count {
     type: count
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_since_last_termination_update {
+    type: average
+    label: "Avg days since the last termination update"
+    value_format: "0.00"
+    sql: ${days_since_last_termination_update} ;;
     drill_fields: [detail*]
   }
 }

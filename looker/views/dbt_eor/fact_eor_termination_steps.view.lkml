@@ -19,7 +19,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_0_REQUEST_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_0_REQUEST_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_0_request_created {
@@ -33,7 +33,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_0_REQUEST_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_0_REQUEST_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_0_request_data_isemployeenotified {
@@ -62,7 +62,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_0_REQUEST_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_0_REQUEST_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_0_request_owner {
@@ -86,7 +86,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_0_REQUEST_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_0_REQUEST_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_10_fee_and_adjustments_confirmed {
@@ -100,7 +100,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_10_fee_and_adjustments_created {
@@ -114,7 +114,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_10_fee_and_adjustments_deleted {
@@ -128,7 +128,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_10_fee_and_adjustments_owner {
@@ -152,7 +152,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_10_FEE_AND_ADJUSTMENTS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_11_deposit_refund_confirmed {
@@ -166,7 +166,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_11_deposit_refund_created {
@@ -180,7 +180,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_11_deposit_refund_deleted {
@@ -194,7 +194,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_11_deposit_refund_owner {
@@ -218,7 +218,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_11_DEPOSIT_REFUND_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_1_ex_review_confirmed {
@@ -232,7 +232,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_1_EX_REVIEW_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_1_EX_REVIEW_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_1_ex_review_created {
@@ -246,7 +246,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_1_EX_REVIEW_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_1_EX_REVIEW_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_1_ex_review_data_iscsminputrequired {
@@ -270,7 +270,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_1_EX_REVIEW_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_1_EX_REVIEW_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_1_ex_review_owner {
@@ -294,7 +294,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_1_EX_REVIEW_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_1_EX_REVIEW_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_2_csm_review_confirmed {
@@ -308,7 +308,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_2_CSM_REVIEW_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_2_CSM_REVIEW_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_2_csm_review_created {
@@ -322,7 +322,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_2_CSM_REVIEW_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_2_CSM_REVIEW_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_2_csm_review_deleted {
@@ -336,7 +336,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_2_CSM_REVIEW_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_2_CSM_REVIEW_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_2_csm_review_owner {
@@ -360,7 +360,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_2_CSM_REVIEW_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_2_CSM_REVIEW_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_3_legal_review_confirmed {
@@ -374,7 +374,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_3_LEGAL_REVIEW_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_3_LEGAL_REVIEW_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_3_legal_review_created {
@@ -388,7 +388,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_3_LEGAL_REVIEW_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_3_LEGAL_REVIEW_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_3_legal_review_data_endingtype {
@@ -417,7 +417,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_3_LEGAL_REVIEW_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_3_LEGAL_REVIEW_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_3_legal_review_owner {
@@ -441,7 +441,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_3_LEGAL_REVIEW_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_3_LEGAL_REVIEW_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_4_resignation_confirmed {
@@ -455,7 +455,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_4_RESIGNATION_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_4_RESIGNATION_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_4_resignation_created {
@@ -469,7 +469,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_4_RESIGNATION_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_4_RESIGNATION_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_4_resignation_deleted {
@@ -483,7 +483,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_4_RESIGNATION_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_4_RESIGNATION_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_4_resignation_owner {
@@ -507,7 +507,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_4_RESIGNATION_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_4_RESIGNATION_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_5_end_details_confirmed {
@@ -521,7 +521,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_5_END_DETAILS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_5_END_DETAILS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_5_end_details_created {
@@ -535,7 +535,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_5_END_DETAILS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_5_END_DETAILS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_5_end_details_data_endingtype {
@@ -559,7 +559,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_5_END_DETAILS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_5_END_DETAILS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_5_end_details_owner {
@@ -583,7 +583,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_5_END_DETAILS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_5_END_DETAILS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_6_offboarding_payments_confirmed {
@@ -597,7 +597,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_6_offboarding_payments_created {
@@ -611,7 +611,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_6_offboarding_payments_data_ptotimeoffdaysused {
@@ -645,7 +645,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_6_offboarding_payments_owner {
@@ -669,7 +669,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_6_OFFBOARDING_PAYMENTS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_7_documents_confirmed {
@@ -683,7 +683,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_7_DOCUMENTS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_7_DOCUMENTS_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_7_documents_created {
@@ -697,7 +697,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_7_DOCUMENTS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_7_DOCUMENTS_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_7_documents_deleted {
@@ -711,7 +711,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_7_DOCUMENTS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_7_DOCUMENTS_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_7_documents_owner {
@@ -735,7 +735,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_7_DOCUMENTS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_7_DOCUMENTS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_7_documents_data_isemployeeinformed {
@@ -754,7 +754,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_8_UNENROLLMENT_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_8_UNENROLLMENT_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_8_unenrollment_created {
@@ -768,7 +768,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_8_UNENROLLMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_8_UNENROLLMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_8_unenrollment_deleted {
@@ -782,7 +782,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_8_UNENROLLMENT_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_8_UNENROLLMENT_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_8_unenrollment_owner {
@@ -806,7 +806,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_8_UNENROLLMENT_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_8_UNENROLLMENT_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_9_offcycle_invoice_confirmed {
@@ -820,7 +820,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_9_offcycle_invoice_created {
@@ -834,7 +834,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: step_9_offcycle_invoice_deleted {
@@ -848,7 +848,7 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: step_9_offcycle_invoice_owner {
@@ -872,12 +872,24 @@ view: fact_eor_termination_steps {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."STEP_9_OFFCYCLE_INVOICE_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: termination_notes {
     type: string
     sql: ${TABLE}."TERMINATION_NOTES" ;;
+  }
+
+  dimension: hours_to_unenrollment_confirmed {
+    type: number
+    sql: ${TABLE}."HOURS_TO_UNENROLLMENT_CONFIRMED" ;;
+    description: "Total time from request to unenrollment being confirmed (from step 0 to 8)."
+  }
+
+  dimension: employee_experience_processing_time_hours {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_EXPERIENCE_PROCESSING_TIME_HOURS" ;;
+    description: "Time in hours of processing time by EX team. It includes steps: 1,5,6,7,8."
   }
 
   # Custom dimentions
@@ -996,5 +1008,35 @@ view: fact_eor_termination_steps {
         when ${step_5_end_details_data_endingtype} = 'TERMINATION' and ${step_7_documents_data_isemployeeinformed} = 'true' then 'Yes'
         when ${step_5_end_details_data_endingtype} = 'TERMINATION' and ${step_7_documents_data_isemployeeinformed} != 'true' then 'No'
     end;;
+  }
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_step_8_unenrollment_confirmed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${step_8_unenrollment_confirmed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${step_8_unenrollment_confirmed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_8_unenrollment_confirmed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_8_unenrollment_confirmed_quarter}
+    END ;;
+  }
+
+# MEASURES
+
+  measure: avg_days_to_unenrollment_confirmed {
+    type: average
+    label: "Avg days to unenrollment is completed."
+    value_format: "0.00"
+    sql: ${hours_to_unenrollment_confirmed} / 24 ;;
   }
 }
