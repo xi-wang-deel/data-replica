@@ -62,12 +62,14 @@ select
     step_6_offboarding_payments_data_ptotimeoffdaysused,
     step_6_offboarding_payments_data_severanceamount,
     step_6_offboarding_payments_data_severanceconfirmation,
+    step_6_offboarding_payments_data_severancestate,
     step_7_documents_owner,
     step_7_documents_created_at,
     step_7_documents_updated_at,
     step_7_documents_deleted_at,
     step_7_documents_status,
     step_7_documents_confirmed_at,
+    step_7_documents_data_isemployeeinformed,
     step_8_unenrollment_owner,
     step_8_unenrollment_created_at,
     step_8_unenrollment_updated_at,
@@ -91,5 +93,6 @@ select
     step_11_deposit_refund_updated_at,
     step_11_deposit_refund_deleted_at,
     step_11_deposit_refund_status,
-    step_11_deposit_refund_confirmed_at
+    step_11_deposit_refund_confirmed_at,
+    termination_notes
 from {{ ref('base_eor_termination_steps') }}

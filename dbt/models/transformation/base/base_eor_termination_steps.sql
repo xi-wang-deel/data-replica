@@ -94,8 +94,27 @@ select
         max(case when label = 'LEGAL_REVIEW' then data['severanceType'] end)::varchar as step_3_legal_review_data_severancetype,
         max(case when label = 'OFFBOARDING_PAYMENTS' then data['severanceAmount'] end)::float as step_6_offboarding_payments_data_severanceamount,
         max(case when label = 'OFFBOARDING_PAYMENTS' then data['severanceConfirmation'] end) as step_6_offboarding_payments_data_severanceconfirmation,
-        max(case when label = 'END_DETAILS' then data['finalInvoiceType'] end)::varchar as step_5_end_details_data_finalinvoicetype
+        max(case when label = 'OFFBOARDING_PAYMENTS' then data['severanceState'] end) as step_6_offboarding_payments_data_severancestate,
+        max(case when label = 'END_DETAILS' then data['finalInvoiceType'] end)::varchar as step_5_end_details_data_finalinvoicetype,
+        max(case when label = 'DOCUMENTS' then data['isEmployeeInformed'] end)::varchar as step_7_documents_data_isemployeeinformed
 from {{ active_snapshot('eor_termination_steps_snapshot') }}
+group by 1
+),
+
+notes_1 as (
+select
+    eor_termination_id,
+    created_at,
+    message
+from {{ source('deel_public', 'eor_termination_notes') }}
+order by created_at
+),
+
+notes_2 as (
+select
+    eor_termination_id,
+    array_to_string(array_agg(distinct message),',') as termination_notes
+from notes_1
 group by 1
 )
 
@@ -156,12 +175,14 @@ select
     tsp.step_6_offboarding_payments_data_ptotimeoffdaysused,
     tsp.step_6_offboarding_payments_data_severanceamount,
     tsp.step_6_offboarding_payments_data_severanceconfirmation,
+    tsp.step_6_offboarding_payments_data_severancestate,
     tsp.step_7_documents_owner,
     tsp.step_7_documents_created_at,
     tsp.step_7_documents_updated_at,
     tsp.step_7_documents_deleted_at,
     tsp.step_7_documents_status,
     tsp.step_7_documents_confirmed_at,
+    tsp.step_7_documents_data_isemployeeinformed,
     tsp.step_8_unenrollment_owner,
     tsp.step_8_unenrollment_created_at,
     tsp.step_8_unenrollment_updated_at,
@@ -185,5 +206,7 @@ select
     tsp.step_11_deposit_refund_updated_at,
     tsp.step_11_deposit_refund_deleted_at,
     tsp.step_11_deposit_refund_status,
-    tsp.step_11_deposit_refund_confirmed_at
+    tsp.step_11_deposit_refund_confirmed_at,
+    n2.termination_notes
 from termination_steps_pivot tsp
+left join notes_2 n2 on n2.eor_termination_id = tsp.eor_termination_id
