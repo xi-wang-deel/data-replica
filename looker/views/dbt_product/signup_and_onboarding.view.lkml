@@ -82,13 +82,22 @@ view: signup_and_onboarding {
 
   measure: signup_rate {
     type: number
+    description: "Percent of users who completed signup out of those who started the signup process"
     value_format_name: percent_2
     sql: ${profiles_signups_completed}/NULLIF(${total_profiles},0) ;;
   }
 
   measure: activation_rate {
     type: number
+    description: "Percent of users who paid/got paid out of those who completed a signup process"
     value_format_name: percent_2
     sql: ${profiles_activated}/NULLIF(${profiles_signups_completed},0) ;;
+  }
+
+  measure: signup_and_activation_rate {
+    type: number
+    description: "Percent of users who paid/got paid out of those who started a signup process"
+    value_format_name: percent_2
+    sql: ${profiles_activated}/NULLIF(${total_profiles},0) ;;
   }
 }
