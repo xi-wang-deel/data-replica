@@ -162,6 +162,7 @@ select
     count(distinct case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Returning 1 mth', 'Churn 1 mth') then f.organization_id end) as retained_orgs_v2,
 
     coalesce(sum(case when f.activity_type_v2 in ('New', 'Returning 2 mths') then coalesce(f.revenue_diff_v2, 0) end), 0) as new_mrr_v2,
+
     coalesce(sum(case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Returning 1 mth', 'Churn 1 mth') then coalesce(f.prev_revenue, 0) end), 0) as mrr_at_the_beginning_v2,
     coalesce(sum(case
                     when f.activity_type_v2 = 'Returning 1 mth' then coalesce(f.prev_revenue_2mth,0)
@@ -181,7 +182,7 @@ select
 
     --current revenue field inorder to measure changes within each month
     coalesce(sum(case when f.activity_type_v2 in ('New', 'Flat', 'Downsell', 'Upsell', 'Returning 1 mth', 'Churn 1 mth', 'Returning 2 mths', 'Churn 2 mths') then coalesce(f.current_revenue, 0) end), 0) as current_revenue,
-    -- count of currently active orgs - this does not count orgs with 2m churn
+    -- count of currently active orgs - this does not count orgs with 2month churn
     count(distinct case when f.activity_type_v2 in ('New', 'Flat', 'Downsell', 'Upsell', 'Returning 1 mth', 'Churn 1 mth', 'Returning 2 mths') then f.organization_id end) as active_org
 
 
