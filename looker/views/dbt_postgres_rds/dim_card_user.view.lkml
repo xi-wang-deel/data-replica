@@ -17,6 +17,15 @@ view: dim_card_user {
     sql: ${TABLE}."CONTRACTOR_ID" ;;
   }
 
+  dimension: admin_user_link {
+    type: string
+    sql: concat('https://admin.deel.network/users/', ${contractor_id});;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
+  }
+
   dimension: country_code {
     type: string
     sql: ${TABLE}."COUNTRY_CODE" ;;

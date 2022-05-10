@@ -600,19 +600,19 @@ view: tickets{
 
   dimension: deel_advance_decision {
     group_label: "BO dimensions"
-    type: yesno
+    type: string
     sql: ${TABLE}.deel_advance_decision;;
   }
 
   dimension: poa_decision {
     group_label: "BO dimensions"
-    type: yesno
+    type: string
     sql: ${TABLE}.poa_decision;;
   }
 
   dimension: eor_quote_decision {
     group_label: "BO dimensions"
-    type: yesno
+    type: string
     sql:${TABLE}.eor_quote_decision;;
   }
 

@@ -72,6 +72,7 @@ view: fact_poa_verifications {
 
   set: detail {
     fields: [
+      card_user.admin_user_link,
       poa_verification_id,
       created_date,
       profile_id,
