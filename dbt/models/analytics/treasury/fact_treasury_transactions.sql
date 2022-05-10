@@ -11,6 +11,7 @@ select
     tft.external_financial_account_id,
     tft.reconciliation_id,
     tft.created_at,
+    tft.deleted_at,
     tft.amount,
     tft.currency,
     tft.creator_type,

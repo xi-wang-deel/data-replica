@@ -48,6 +48,21 @@ view: fact_treasury_transactions {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+
+  dimension_group: deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: creator_email {
     type: string
     sql: ${TABLE}."CREATOR_EMAIL" ;;
