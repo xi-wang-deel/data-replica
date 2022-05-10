@@ -959,7 +959,27 @@ view: fact_invoices {
 
   dimension: days_money_received_after_issue {
     type: number
-    sql: datediff(day, ${issued_time},  ${money_received_time}) ;;
+    value_format: "0.00"
+    sql: datediff(hour, ${issued_time},  ${money_received_time}) / 24;;
+  }
+
+  dimension: hour_money_received_after_issue {
+    type: number
+    value_format: "0.00"
+    sql: datediff(minute, ${issued_time},  ${money_received_time}) / 60;;
+  }
+
+  dimension: hour_group_money_received_after_issue {
+    type: string
+    sql: case
+          when ${hour_money_received_after_issue} < 0 then '1. <0h'
+          when ${hour_money_received_after_issue} < 1 then '2. <1h'
+          when ${hour_money_received_after_issue} < 10 then '3. 1h-10h'
+          when ${hour_money_received_after_issue} < 50 then '4. 10h-50h'
+          when ${hour_money_received_after_issue} < 100 then '5. 50h-100h'
+          else '6. 100h+'
+        end
+    ;;
   }
 
   dimension: is_updated_after_25th {
