@@ -162,13 +162,11 @@ select
     count(distinct case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Returning 1 mth', 'Churn 1 mth') then f.organization_id end) as retained_orgs_v2,
 
     coalesce(sum(case when f.activity_type_v2 in ('New', 'Returning 2 mths') then coalesce(f.revenue_diff_v2, 0) end), 0) as new_mrr_v2,
-    coalesce(sum(case
-            when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Returning 1 mth', 'Churn 1 mth') then coalesce(f.prev_revenue, 0)
-            when activity_type = 'New' and prev_activity_type = 'Churn 2 mths' then 0 else prev_revenue_2mth
-        end), 0) as mrr_at_the_beginning_v2,
+    coalesce(sum(case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Returning 1 mth', 'Churn 1 mth') then coalesce(f.prev_revenue, 0) end), 0) as mrr_at_the_beginning_v2,
     coalesce(sum(case
                     when f.activity_type_v2 = 'Returning 1 mth' then coalesce(f.prev_revenue_2mth,0)
                     when f.activity_type_v2 = 'Churn 1 mth' then -1 * coalesce(f.prev_revenue,0)
+                    when f.activity_type_v2 = 'Churn 2 mths' then coalesce(f.prev_revenue_2mth,0)
                  end), 0) as churn_1mth_ph,
     coalesce(sum(case
                     when f.activity_type_v2 = 'Upsell' then f.revenue_diff_v2
