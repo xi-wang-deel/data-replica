@@ -257,6 +257,12 @@ explore: child_invoices {
     sql_on: ${dim_team.team_id} = ${saas_fees_details.team_id} ;;
   }
 
+  join: fact_hourly_report {
+    type: left_outer
+    sql_on: ${child_invoices.invoice_id} = ${fact_hourly_report.invoice_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 
@@ -656,6 +662,9 @@ explore: fact_invoices {
     sql_on: ${dim_team.team_id} = ${saas_fees_details.team_id} ;;
   }
 
-
-
+  join: fact_hourly_report {
+    type: left_outer
+    sql_on: ${fact_invoices.invoice_id} = ${fact_hourly_report.invoice_id} ;;
+    relationship: one_to_many
+  }
 }
