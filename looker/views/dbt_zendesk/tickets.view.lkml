@@ -1033,14 +1033,14 @@ view: tickets{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" in ('other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then true else false end;;
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then true else false end;;
   }
 
   dimension: bool_csm_client{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" not in ('other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null) then true else false end;;
+    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null) then true else false end;;
   }
 
   dimension: bool_csm_owned{
