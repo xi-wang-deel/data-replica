@@ -598,16 +598,22 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
-  dimension: is_deel_advance_approved {
+  dimension: deel_advance_decision {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.is_deel_advance_approved;;
+    sql: ${TABLE}.deel_advance_decision;;
   }
 
-  dimension: is_poa_approved {
+  dimension: poa_decision {
     group_label: "BO dimensions"
     type: yesno
-    sql:${TABLE}.is_poa_approved;;
+    sql: ${TABLE}.poa_decision;;
+  }
+
+  dimension: eor_quote_decision {
+    group_label: "BO dimensions"
+    type: yesno
+    sql:${TABLE}.eor_quote_decision;;
   }
 
   dimension: is_eor_quote_approved {
