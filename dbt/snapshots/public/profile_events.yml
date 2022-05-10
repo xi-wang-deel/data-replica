@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: profile_events_snapshot
+    description: ""
+
+    columns:
+      - name: profile_event_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

@@ -44,6 +44,8 @@ sources:
       - name: payrolls
       - name: payslips
       - name: profile
+      - name: profileevents
+      - name: profileeventnotes
       - name: proofofaddressdocuments
       - name: proofofaddressverifications
       - name: repayments
