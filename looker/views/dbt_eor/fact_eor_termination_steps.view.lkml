@@ -1004,9 +1004,10 @@ view: fact_eor_termination_steps {
     type: string
     sql:
     case
-        when ${step_5_end_details_data_endingtype} = 'NORMAL' then 'NA'
-        when ${step_5_end_details_data_endingtype} = 'TERMINATION' and ${step_7_documents_data_isemployeeinformed} = 'true' then 'Yes'
-        when ${step_5_end_details_data_endingtype} = 'TERMINATION' and ${step_7_documents_data_isemployeeinformed} != 'true' then 'No'
+        when ${step_5_end_details_data_endingtype} = 'RESIGNATION' then 'NA'
+        when ${step_5_end_details_data_endingtype} = 'NORMAL' and ${step_7_documents_data_isemployeeinformed} = 'true' then 'Yes'
+        when ${step_5_end_details_data_endingtype} = 'NORMAL' and ${step_7_documents_data_isemployeeinformed} != 'true' then 'No'
+        when ${step_5_end_details_data_endingtype} = 'NORMAL' and ${step_7_documents_data_isemployeeinformed} is null then 'No'
     end;;
   }
 
@@ -1029,6 +1030,15 @@ view: fact_eor_termination_steps {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_8_unenrollment_confirmed_month}
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_8_unenrollment_confirmed_quarter}
     END ;;
+  }
+
+  dimension: Holidays_per_EA{
+    type: number
+    sql:
+    case
+        when ${fact_eor_sow.holidays} is not null then ${fact_eor_sow.holidays}
+        when ${fact_eor_sow.holidays} is null then ${eor_country_data.min_holiday}
+    end;;
   }
 
 # MEASURES
