@@ -94,9 +94,15 @@ view: churn_and_retention_2mth {
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, active_org]
   }
 
-  measure: churn_1mth_risk {
+  measure: churn_risk_mrr_v2 {
     type: sum
     sql: ${TABLE}."CHURN_1MTH_PH" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, active_org]
+  }
+
+  measure: churn_risk_orgs_v2 {
+    type: sum
+    sql: case when ${TABLE}."CHURN_1MTH_PH" > 0 then 1 when ${TABLE}."CHURN_1MTH_PH" < 0 then -1 else 0 end ;;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, active_org]
   }
 
