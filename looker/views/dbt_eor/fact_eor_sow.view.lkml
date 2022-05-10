@@ -461,8 +461,8 @@ view: fact_eor_sow {
     type: number
     label: "Total processing time [hours]"
     group_label: "Processing times"
-    sql: case when datediff(millisecond, ${created_time}, ${eor_employee_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${eor_employee_signed_time}) / 60
+    sql: case when datediff(millisecond, ${created_time}, ${eor_client_signed_time}) > 0 then
+                   datediff(minute, ${created_time}, ${eor_client_signed_time}) / 60
               end;;
   }
 
