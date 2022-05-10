@@ -16,6 +16,7 @@ select
     step_0_request_data_isemployeenotified,
     step_0_request_data_severancetype,
     step_0_request_data_severanceamount,
+    step_0_request_data_reasondetail,
     step_1_ex_review_owner,
     step_1_ex_review_created_at,
     step_1_ex_review_updated_at,

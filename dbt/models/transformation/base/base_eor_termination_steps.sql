@@ -96,7 +96,8 @@ select
         max(case when label = 'OFFBOARDING_PAYMENTS' then data['severanceConfirmation'] end) as step_6_offboarding_payments_data_severanceconfirmation,
         max(case when label = 'OFFBOARDING_PAYMENTS' then data['severanceState'] end) as step_6_offboarding_payments_data_severancestate,
         max(case when label = 'END_DETAILS' then data['finalInvoiceType'] end)::varchar as step_5_end_details_data_finalinvoicetype,
-        max(case when label = 'DOCUMENTS' then data['isEmployeeInformed'] end)::varchar as step_7_documents_data_isemployeeinformed
+        max(case when label = 'DOCUMENTS' then data['isEmployeeInformed'] end)::varchar as step_7_documents_data_isemployeeinformed,
+        max(case when label = 'REQUEST' then data['reasonDetail'] end)::varchar as step_0_request_data_reasondetail
 from {{ active_snapshot('eor_termination_steps_snapshot') }}
 group by 1
 ),
@@ -129,6 +130,7 @@ select
     tsp.step_0_request_data_isemployeenotified,
     tsp.step_0_request_data_severancetype,
     tsp.step_0_request_data_severanceamount,
+    tsp.step_0_request_data_reasondetail,
     tsp.step_1_ex_review_owner,
     tsp.step_1_ex_review_created_at,
     tsp.step_1_ex_review_updated_at,
