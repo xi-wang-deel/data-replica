@@ -94,6 +94,12 @@ view: churn_and_retention_2mth {
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, active_org]
   }
 
+  measure: churn_1mth_risk {
+    type: sum
+    sql: ${TABLE}."CHURN_1MTH_PH" ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, active_org]
+  }
+
   measure: logo_retention_v2 {
     type:  number
     value_format_name: percent_2
