@@ -369,12 +369,23 @@ view: fact_eor_sow {
   dimension: dynamic_timeframe_eor_employee_signed {
     type: string
     sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${eor_employee_signed_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${eor_employee_signed_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${eor_employee_signed_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${eor_employee_signed_quarter}
-    END ;;
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${eor_employee_signed_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${eor_employee_signed_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${eor_employee_signed_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${eor_employee_signed_quarter}
+      end ;;
+  }
+
+  dimension: dynamic_timeframe_eor_client_signed {
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${eor_client_signed_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${eor_client_signed_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${eor_client_signed_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${eor_client_signed_quarter}
+      end ;;
   }
 
 
