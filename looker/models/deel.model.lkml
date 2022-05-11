@@ -153,6 +153,13 @@ explore: fact_contracts {
     relationship: one_to_one
     sql_on: ${fact_edd2_screenings.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
+
+  join: contract_hourly_report {
+    from: fact_hourly_report
+    type: left_outer
+    sql_on: ${fact_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
+    relationship: one_to_many
+  }
 }
 
 explore: child_invoices {
