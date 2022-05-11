@@ -166,7 +166,9 @@ select
     ji.request_type_v2,
     ji.withdrawal_provider,
     ji.withdrawal_currency,
-    ji.eor_main_category
+    ji.eor_main_category,
+    ji.what_is_lacking_escalation_reason,
+    ji.what_is_lacking_author_name
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id
@@ -176,3 +178,4 @@ from {{ ref('jira_issues') }} ji
         on hvi.issue_id = coalesce(ji.epic_issue_id, ji.issue_id)
     left join combined_epic_assigned cea
         on cea.epic_key = coalesce(ji.epic_key, ji.issue_key)
+-- test

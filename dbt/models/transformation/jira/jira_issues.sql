@@ -663,6 +663,23 @@ eor_main_category as (
         and ifh.value is not null
 ),
 
+what_is_lacking as (
+    select
+        ifh.issue_id,
+        fo.name as what_is_lacking_escalation_reason,
+        u.name as what_is_lacking_author_name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+        left join {{ source('jira','user') }} as u
+            on ifh.author_id = u.id
+    where
+        lower(ifh.field_id) in ('customfield_10702')
+        and ifh.is_active ilike '%true%'
+        and fo.name is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -812,7 +829,9 @@ combine as (
             else lower(wp.withdrawal_provider)
         end as withdrawal_provider,
         wc.withdrawal_currency,
-        emc.eor_main_category
+        emc.eor_main_category,
+        wil.what_is_lacking_escalation_reason,
+        wil.what_is_lacking_author_name
 
     from
         issues as ilsp
@@ -898,6 +917,8 @@ combine as (
             on emc.issue_id = ilsp.issue_id
         left join withdrawal_currency as wc
             on wc.issue_id = ilsp.issue_id
+        left join what_is_lacking as wil
+            on wil.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -983,7 +1004,9 @@ select
     request_type_v2,
     withdrawal_provider,
     eor_main_category,
-    withdrawal_currency
+    withdrawal_currency,
+    what_is_lacking_escalation_reason,
+    what_is_lacking_author_name
 
 from combine
 

@@ -549,6 +549,16 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."WITHDRAWAL_CURRENCY" ;;
   }
 
+  dimension: what_is_lacking_escalation_reason {
+    type: string
+    sql: ${TABLE}."WHAT_IS_LACKING_ESCALATION_REASON" ;;
+  }
+
+  dimension: what_is_lacking_author_name {
+    type: string
+    sql: ${TABLE}."WHAT_IS_LACKING_AUTHOR_NAME" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
