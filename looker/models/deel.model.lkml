@@ -573,6 +573,16 @@ explore: fact_edd2_screenings {
    }
  }
 
+explore: profiles {
+  from: dim_profile
+  join: profile_events {
+    from: fact_profile_events
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${profiles.profile_id} = ${profile_events.profile_id} ;;
+  }
+}
+
 explore: fact_late_payments_last_3_months {}
 
 
