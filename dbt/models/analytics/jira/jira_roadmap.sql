@@ -13,7 +13,7 @@ with epics_issues_completed as (
     from {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues
             on issues.epic_issue_id = epics.issue_id
-    group by epic_name
+    group by 1
 )
 
 ,completed_epics as (
