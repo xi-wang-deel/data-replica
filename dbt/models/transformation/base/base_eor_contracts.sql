@@ -352,6 +352,8 @@ select
     ec.health_insurance_amount_realized,
     ec.has_work_visa, 
     ec.quote,
+    ec.proof_of_work_status,
+    ec.proof_of_work_expiration_date,
     round(coalesce(es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.rate))) as management_fee_usd,
     eor.quote_currency as quote_currency,
     es.management_fee,

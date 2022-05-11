@@ -1093,6 +1093,25 @@ view: fact_eor_contracts {
     description: "Date of the last profile note created or modified on the employee's profile."
   }
 
+  dimension: proof_of_work_status {
+    type: string
+    sql: ${TABLE}."PROOF_OF_WORK_STATUS" ;;
+  }
+
+  dimension: proof_of_work_expiration_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."PROOF_OF_WORK_EXPIRATION_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
 
 ########################
 # CUSTOM DIMENSIONS

@@ -57,6 +57,8 @@ select
     resignationletterattachment as resignation_letteratt_achment,
     resignationlettersignedat as resignation_letter_signed_at,
     resignationlettersignature as resignation_letter_signature,
+    proof_of_work_status,
+    proof_of_work_expiration_date,
     data,
     createdat as created_at, 
     updatedat as updated_at,
