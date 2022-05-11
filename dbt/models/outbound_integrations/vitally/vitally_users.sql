@@ -64,7 +64,7 @@ mrr_for_active_contracts as (
         fc.client_profile_id as profile_id,
         case
             when fc.contract_type_group in ('eor') then 'eor'
-            when is_deel_shield = true then 'shield'
+            when is_shielded = true then 'shield'
             when fc.contract_type_group in ('milestone', 'fixed', 'payg') then 'contractor'
             else 'other'
         end as pricing_group,
@@ -79,7 +79,7 @@ mrr_for_active_contracts as (
         coalesce(eor_c.employee_profile_id, fc.contractor_profile_id) as profile_id,
         case
             when fc.contract_type_group in ('eor') then 'eor'
-            when fc.is_deel_shield = true then 'shield'
+            when fc.is_shielded = true then 'shield'
             when fc.contract_type_group in ('milestone', 'fixed', 'payg') then 'contractor'
             else 'other'
         end as pricing_group,

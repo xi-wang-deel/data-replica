@@ -152,7 +152,6 @@ select
     cs.client_legal_entity_id,
     cs.creator_profile_id,
     cs.team_id,
-    ts.is_deel_shield,
     cs.eor_team_id,
     ts.organization_id,
     saoh.owner_id,
@@ -189,7 +188,7 @@ select
     cs.contractor_signed_at,
     cs.first_sign,
     cs.status,
-    scs.contract_id is not null as is_shielded,
+    iff(scs.contract_id is not null, true, ts.is_deel_shield) as is_shielded,
     
     cs.currency,
     cs.country,
