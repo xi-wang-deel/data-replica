@@ -189,7 +189,7 @@ select
     cs.contractor_signed_at,
     cs.first_sign,
     cs.status,
-    scs.contract_id is not null as is_shielded,
+    iff(sc.contract_id is not null, true, t.is_deel_shield) as is_shielded,
     
     cs.currency,
     cs.country,
