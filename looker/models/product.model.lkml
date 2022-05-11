@@ -160,6 +160,12 @@ explore: fact_referral_invitations {
     relationship: many_to_one
     sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
   }
+
+  join: contracts {
+    from: fact_contracts
+    relationship: one_to_many
+    sql_on: ${fact_referral_invitations.invitee_profile_id} = ${contracts.client_profile_id} ;;
+  }
 }
 
 explore: fact_csat_ratings {}
