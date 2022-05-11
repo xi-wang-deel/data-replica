@@ -85,7 +85,7 @@ view: evaluations {
 
   dimension: evaluation_time {
     type: number
-    value_format: "hh:mm:ss"
+    value_format: "[hh]:mm:ss"
     group_label: "Evaluations"
     sql: ${TABLE}."EVALUATION_TIME" / 86400.0 ;;
   }

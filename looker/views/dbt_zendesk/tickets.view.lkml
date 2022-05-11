@@ -504,7 +504,7 @@ view: tickets{
 
   dimension: minutes_seconds_to_first_response {
     type: number
-    value_format: "hh:mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 ;;
   }
 
@@ -520,7 +520,7 @@ view: tickets{
 
   dimension: minutes_seconds_to_first_assigment {
     type: number
-    value_format: "hh:mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_time},${created_time}), coalesce(${tickets_norah_history_fact.initially_assigned_time},${tickets_history_fact.initially_assigned_time})) )/ 86400.0;;
   }
 
@@ -534,13 +534,13 @@ view: tickets{
 
   dimension: minutes_seconds_between_first_assigment_and_first_response {
     type: number
-    value_format: "hh:mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 ;;
   }
 
   dimension: hours_minutes_seconds_to_solve {
     type: number
-    value_format: "hh:mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw}))/ 86400.0 ;;
   }
 
@@ -758,7 +758,7 @@ view: tickets{
   dimension: norah_minutes_seconds_to_first_response {
     group_label: "CX dimensions"
     type: number
-    value_format: "hh:mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.first_response_raw})/ 86400.0 ;;
   }
 
@@ -777,7 +777,7 @@ view: tickets{
   dimension: norah_minutes_seconds_to_first_assigment {
     group_label: "CX dimensions"
     type: number
-    value_format: "hh:mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: (1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_time}, ${tickets_norah_history_fact.initially_assigned_time}) )/ 86400.0;;
   }
 
@@ -793,7 +793,7 @@ view: tickets{
   dimension: norah_minutes_seconds_between_first_assigment_and_first_response {
     group_label: "CX dimensions"
     type: number
-    value_format: "hh:mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.initially_assigned_raw}, ${tickets_norah_history_fact.first_response_raw})/ 86400.0 ;;
   }
 
@@ -815,7 +815,7 @@ view: tickets{
   dimension: norah_hours_minutes_seconds_to_solve {
     group_label: "CX dimensions"
     type: number
-    value_format: "hh:mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: 1.00 * TIMESTAMPDIFF(seconds,${tickets_norah_history_fact.first_sent_to_norah_raw}, ${tickets_norah_history_fact.last_solved_by_cx_raw})/ 86400.0 ;;
   }
 
