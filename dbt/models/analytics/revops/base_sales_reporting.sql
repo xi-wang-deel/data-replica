@@ -320,7 +320,7 @@ base_table_2 as (
         tbt.admin_dash_link,
         tbt.contract_category,
         tbt.contract_type,
-        tbt.is_deel_shield,
+        tbt.is_shielded,
         tbt.total_price_per_month,
         tbt.amount_flat,
         tbt.amount_free,
