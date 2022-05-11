@@ -20,7 +20,7 @@ with dummy as (
 
 select distinct
     _id as evaluation_id,
-    nullif(reference, '')::int as zendesk_ticket_id,
+    try_cast(reference as int) as zendesk_ticket_id,
     nullif(workload_id, '') as workload_id,
     nullif(monitor_id, '') as monitor_id,
     parse_json(replace(nullif(calibration_id, ''), 'None', 'null')) as calibration_id,
@@ -53,6 +53,7 @@ select distinct
     nullif(agent_agree, '')::timestamp_tz as agent_agree,
     nullif(created_at, '')::timestamp_tz as created_at,
     nullif(updated_at, '')::timestamp_tz as updated_at,
-    current_timestamp as db_updated_at
+    current_timestamp as db_updated_at,
+    reference
 from  
     {{ source('api', 'playvox_evaluations') }}
