@@ -24,7 +24,7 @@ update_of_contractor_signed_date as (
 salary_missing_country as (
     select distinct
         job_title,
-        seniority_id
+        seniority_level
     from {{ ref('fact_salary_insights') }}
 ), 
 
@@ -37,7 +37,7 @@ salary_missing_seniority as (
 
 salary_missing_jobtitle as (
     select distinct
-        seniority_id,
+        seniority_level,
         country
     from {{ ref('fact_salary_insights') }}
 ),
@@ -281,7 +281,7 @@ select
     smn.confidence,
     iff(smc.job_title is not null, true, false) as is_only_missing_country,
     iff(sms.job_title is not null, true, false) as is_only_missing_seniority,
-    iff(smj.seniority_id is not null, true, false) as is_only_missing_jobtitle,
+    iff(smj.seniority_level is not null, true, false) as is_only_missing_jobtitle,
     case 
         when ws.scale = 'hourly' then 240
         when ws.scale = 'daily' then 30
@@ -326,21 +326,21 @@ from
     -- Salary insight joins
     left join {{ ref('fact_salary_insights') }} as smn
         on lower(smn.job_title) = lower(cs.job_title_name)
-        and smn.seniority_id = iff(cs.seniority_id = 34, 2, cs.seniority_id)
+        and smn.seniority_level = iff(cs.seniority_id = 34, 2, cs.seniority_id)
         and smn.country = cs.country
         and date(cs.created_at) >= '2021-11-29'
         and smn.created_at <= cs.created_at
     -- coverage increases over time for salary insights but we take all-time for missing 1 field
     left join salary_missing_country smc
         on lower(smc.job_title) = lower(cs.job_title_name)
-        and smc.seniority_id = cs.seniority_id
+        and smc.seniority_level = cs.seniority_id
         and date(cs.created_at) >= '2021-11-29'
     left join salary_missing_seniority sms
         on lower(sms.job_title) = lower(cs.job_title_name)
         and sms.country = cs.country
         and date(cs.created_at) >= '2021-11-29'
     left join salary_missing_jobtitle smj
-        on smj.seniority_id = cs.seniority_id
+        on smj.seniority_level = cs.seniority_id
         and smj.country = cs.country
         and date(cs.created_at) >= '2021-11-29'
     left join {{ active_snapshot('work_statements_snapshot') }} as ws
