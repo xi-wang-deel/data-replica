@@ -15,9 +15,17 @@ view: dim_organization {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
-  dimension: first_payment_date {
-    type: date
-    sql: ${TABLE}."FIRST_PAYMENT_DATE" ;;
+  dimension_group: first_payment {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: account_id {
