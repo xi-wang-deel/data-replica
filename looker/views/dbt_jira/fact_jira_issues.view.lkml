@@ -236,7 +236,7 @@ dimension_group: sla_start_timer{
 
   dimension: assignee_email {
     type: string
-    sql: ${TABLE}."ASSIGNEE_EMAIL" ;;
+    sql: substring(${TABLE}."ASSIGNEE_EMAIL", 0, position('@' in ${TABLE}."ASSIGNEE_EMAIL") - 1) || '@deel.com' ;;
     description: "Person Assigned."
   }
 
