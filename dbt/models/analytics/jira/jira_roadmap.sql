@@ -5,6 +5,27 @@
     tags = ["jira"]
 ) }}
 
+
+with epics_issues_completed as (
+    select
+        epics.epic_name as epic_name,
+        count(distinct issues.issue_id) as ct_issues,
+        count(distinct case when issues.status_name = 'Closed' then issues.issue_id end) as ct_closed_issues
+    from {{ ref('fact_jira_issues') }} as epics
+        left join {{ ref('fact_jira_issues') }} as issues
+            on issues.epic_issue_id = epics.issue_id
+    group by 1
+),
+
+completed_epics as (
+    select
+        eic.epic_name,
+        case when ct_issues = ct_closed_issues then 'Closed' else 'Not Closed' end as epic_are_issues_closed
+    from epics_issues_completed eic
+    where ct_issues > 0
+)
+
+
 select
     issues.issue_id,
     issues.created_at,
@@ -58,11 +79,14 @@ select
     epics.label_tag as epic_label_tag,
     epics.impact_field as epic_impact_field,
     epics.ticket_size as epic_ticket_size,
-    epics.target_kpi as epic_target_kpi
+    epics.target_kpi as epic_target_kpi,
+    ce.epic_are_issues_closed
     from
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues
             on issues.epic_issue_id = epics.issue_id
+        left join completed_epics ce
+            on epics.epic_name = ce.epic_name
     where
         epics.issue_type = 'Epic'
         and (lower(epics.label_tag) like '%q4_2021%'
