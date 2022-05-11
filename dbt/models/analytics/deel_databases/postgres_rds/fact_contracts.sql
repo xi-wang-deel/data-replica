@@ -23,23 +23,23 @@ update_of_contractor_signed_date as (
 
 salary_missing_country as (
     select distinct
-        jobtitle,
+        job_title,
         seniority_id
-    from {{ ref('salary_model_new_20211129') }}
+    from {{ ref('fact_salary_insights') }}
 ), 
 
 salary_missing_seniority as (
     select distinct
-        jobtitle,
+        job_title,
         country
-    from {{ ref('salary_model_new_20211129') }}
+    from {{ ref('fact_salary_insights') }}
 ), 
 
 salary_missing_jobtitle as (
     select distinct
         seniority_id,
         country
-    from {{ ref('salary_model_new_20211129') }}
+    from {{ ref('fact_salary_insights') }}
 ),
 
 conversion as (
@@ -277,11 +277,11 @@ select
     -- Salary Insights
     case 
         when date(cs.created_at) < '2021-11-29' then null  -- not in product before this date
-        else iff(smn.jobtitle is not null, true, false) 
+        else iff(smn.job_title is not null, true, false) 
     end as is_salary_insight_match,
     smn.confidence,
-    iff(smc.jobtitle is not null, true, false) as is_only_missing_country,
-    iff(sms.jobtitle is not null, true, false) as is_only_missing_seniority,
+    iff(smc.job_title is not null, true, false) as is_only_missing_country,
+    iff(sms.job_title is not null, true, false) as is_only_missing_seniority,
     iff(smj.seniority_id is not null, true, false) as is_only_missing_jobtitle,
     case 
         when ws.scale = 'hourly' then 240
@@ -325,18 +325,19 @@ from
     left join saas_pricing_input_per_team as spi_ts
         on spi_ts.team_id = cs.team_id
     -- Salary insight joins
-    left join {{ ref('salary_model_new_20211129') }} as smn
-        on lower(smn.jobtitle) = lower(cs.job_title_name)
+    left join {{ ref('fact_salary_insights') }} as smn
+        on lower(smn.job_title) = lower(cs.job_title_name)
         and smn.seniority_id = iff(cs.seniority_id = 34, 2, cs.seniority_id)
         and smn.country = cs.country
         and date(cs.created_at) >= '2021-11-29'
         and smn.created_at <= cs.created_at
+    -- coverage increases over time for salary insights but we take all-time for missing 1 field
     left join salary_missing_country smc
-        on lower(smc.jobtitle) = lower(cs.job_title_name)
+        on lower(smc.job_title) = lower(cs.job_title_name)
         and smc.seniority_id = cs.seniority_id
         and date(cs.created_at) >= '2021-11-29'
     left join salary_missing_seniority sms
-        on lower(sms.jobtitle) = lower(cs.job_title_name)
+        on lower(sms.job_title) = lower(cs.job_title_name)
         and sms.country = cs.country
         and date(cs.created_at) >= '2021-11-29'
     left join salary_missing_jobtitle smj
