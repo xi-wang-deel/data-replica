@@ -103,7 +103,8 @@ first_month_by_org as (
 -- store count of orgs and current revenue for later user
     select
         organization_id,
-        analysed_month as subscription_start
+        analysed_month as subscription_start,
+        current_revenue as mrr_start
     from
         initial_activity
     --where organization_id in ('4043','5896','8467','7015','7246','3755','4537','14719','13582','13526') -- for testing cohort analysis
@@ -115,6 +116,7 @@ initial_activity_with_ss as (
         ia.analysed_month,
         ia.organization_id,
         fmbo.subscription_start,
+        fmbo.mrr_start,
         ia.prev_revenue,
         ia.current_revenue,
         ia.activity_type,
@@ -152,7 +154,7 @@ select
     f.activity_type_v2 as activity_type,
     f.subscription_start,
     datediff(month, f.subscription_start, f.analysed_month) as month_since_start,
-
+    f.mrr_start,
     -- 2 months churn & retention
     count(distinct case when f.activity_type_v2 in ('New', 'Returning 2 mths') then f.organization_id end) as new_orgs_v2,
     count(distinct case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth', 'Returning 1 mth', 'Churn 2 mths') then f.organization_id end) as orgs_at_the_beginning_v2,
@@ -191,5 +193,5 @@ select
 from final_lag f
 where
       f.analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
-group by 1, 2, 3, 4, 5
+group by 1, 2, 3, 4, 5, 6
 order by 1, 2, 3
