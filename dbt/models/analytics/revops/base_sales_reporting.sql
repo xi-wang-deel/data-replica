@@ -51,7 +51,7 @@ with contracts as (
                 then 'free_eor'
             else fc.contract_type
         end as contract_type,
-        fc.is_deel_shield,
+        fc.is_shielded,
         iff(contract_category = 'eor', fec.management_fee_usd, fc.pricing_amount_usd) as total_price_per_month,     --FOR IC (PRICING_AMOUNT_USD) CAN INCLUDE MORE THAN JUST MGMT FEES, I.E. EQUIPMENT FEE
         dt.amount_flat,
         dt.amount_free,
@@ -222,7 +222,7 @@ base_table_1 as (
         tc.admin_dash_link,
         tc.contract_category,
         tc.contract_type,
-        tc.is_deel_shield,
+        tc.is_shielded,
         tc.total_price_per_month,
         tc.amount_flat,
         tc.amount_free,

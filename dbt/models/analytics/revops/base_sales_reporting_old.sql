@@ -45,7 +45,7 @@ quotas_table as (
 select
     fc.contract_id,
     fc.team_id,
-    fc.is_deel_shield,
+    fc.is_shielded,
     fc.eor_team_id,
     case
         when fc.contract_type = 'eor'
