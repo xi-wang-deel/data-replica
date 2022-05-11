@@ -111,12 +111,24 @@ first_month_by_org as (
     qualify row_number() over(partition by organization_id order by analysed_month asc) = 1
 ),
 
-initial_activity_with_ss as (
+latest_churn_by_org as (
+    select
+        organization_id,
+        analysed_month as latest_2mth_churn
+    from
+        initial_activity
+    where activity_type = 'Churn 2 mths'
+        and analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
+    qualify row_number() over(partition by organization_id order by analysed_month desc) = 1
+),
+
+initial_activity_with_stats as (
     select
         ia.analysed_month,
         ia.organization_id,
         fmbo.subscription_start,
         fmbo.mrr_start,
+        lcbo.latest_2mth_churn,
         ia.prev_revenue,
         ia.current_revenue,
         ia.activity_type,
@@ -125,6 +137,8 @@ initial_activity_with_ss as (
         initial_activity ia
         left join first_month_by_org fmbo
             on fmbo.organization_id = ia.organization_id
+        left join latest_churn_by_org lcbo
+            on lcbo.organization_id = ia.organization_id
 ),
 
 final_lag as (
@@ -145,7 +159,7 @@ final_lag as (
         end as activity_type_v2,
         *
     from
-        initial_activity_with_ss ia
+        initial_activity_with_stats ia
 )
 
 select
@@ -155,6 +169,8 @@ select
     f.subscription_start,
     datediff(month, f.subscription_start, f.analysed_month) as month_since_start,
     f.mrr_start,
+    f.latest_2mth_churn,
+    datediff(month, f.analysed_month, f.latest_2mth_churn) as month_since_churn,
     -- 2 months churn & retention
     count(distinct case when f.activity_type_v2 in ('New', 'Returning 2 mths') then f.organization_id end) as new_orgs_v2,
     count(distinct case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth', 'Returning 1 mth', 'Churn 2 mths') then f.organization_id end) as orgs_at_the_beginning_v2,
@@ -193,5 +209,5 @@ select
 from final_lag f
 where
       f.analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
-group by 1, 2, 3, 4, 5, 6
+group by 1, 2, 3, 4, 5, 6, 7, 8
 order by 1, 2, 3
