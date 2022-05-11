@@ -226,6 +226,11 @@ view: product_roadmap_labels {
     sql: ${TABLE}."PRODUCTION_BUG" ;;
   }
 
+  dimension: epic_issues_closed {
+    type: string
+    sql: ${TABLE}."EPIC_ARE_ISSUES_CLOSED" ;;
+  }
+
   set: issue_detail {
     fields: [status_name,status_category, priority,issue_category,team_handling,issue_type, project_name, issue_summary ]
   }
@@ -301,7 +306,7 @@ view: product_roadmap_labels {
 
   measure: number_of_closed_epics {
     type: count_distinct
-    sql:  CASE WHEN ${epic_status} = 'Closed' THEN ${epic_summary} END;;
+    sql:  CASE WHEN ${epic_issues_closed} = 'Closed' THEN ${epic_summary} END;;
     drill_fields: [issue_detail*]
   }
 
