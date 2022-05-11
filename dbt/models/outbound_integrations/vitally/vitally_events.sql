@@ -43,22 +43,23 @@ with all_events as (
 
     select
         'Contract termination requested' as event,
-        eor.termination_requested_at as timestamp,
+        ft.created_at as timestamp,
         fc.organization_id as account_id,
-        eor.employee_profile_id as user_id,
+        fec.employee_profile_id as user_id,
         object_construct(
-            'Requested termination date', eor.requested_termination_date,
-            'Date requested', eor.termination_requested_at,
-            'Desired end date', eor.end_date,
-            'Ending type', eor.ending_type,
-            'Country', eor.employment_country,
-            'Employee name', eor.employee_legal_name,
-            'Employee email', eor.employee_email
-        ) as meta_data
-    from {{ ref('fact_eor_contracts') }} eor
+            'Date Requested', ft.created_at,
+            'Desired End Date', ft.client_desired_end_date,
+            'Ending Type', ft.termination_type,
+            'Country', fec.employment_country,
+            'Employee Name', fec.employee_legal_name,
+            'Employee Email', fec.employee_email
+            ) as meta_data
+    from
+        {{ ref('fact_eor_terminations') }} ft
+        join {{ ref('fact_eor_contracts') }} fec
+            on fec.eor_contract_id = ft.eor_contract_id
         join {{ ref('fact_contracts') }} fc
-            on fc.contract_id = eor.contract_id
-    where eor.termination_requested_at is not null
+            on fc.contract_id = fec.contract_id
 
     union all
 
