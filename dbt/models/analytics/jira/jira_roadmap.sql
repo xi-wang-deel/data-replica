@@ -17,9 +17,9 @@ with epics_issues_completed as (
 )
 
 ,completed_epics as (
-    select epic_name,
+    select eic.epic_name,
            case when ct_issues = ct_closed_issues then 'Closed' else 'Not Closed' end as epic_are_issues_closed
-    from epics_issues_completed
+    from epics_issues_completed eic
     where ct_issues > 0
 )
 
