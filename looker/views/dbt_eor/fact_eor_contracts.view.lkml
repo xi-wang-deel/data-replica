@@ -1098,7 +1098,7 @@ view: fact_eor_contracts {
     sql: ${TABLE}."PROOF_OF_WORK_STATUS" ;;
   }
 
-  dimension: proof_of_work_expiration_date {
+  dimension_group: proof_of_work_expiration_date {
     type: time
     timeframes: [
       raw,

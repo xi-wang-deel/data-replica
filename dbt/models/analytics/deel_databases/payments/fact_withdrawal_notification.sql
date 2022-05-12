@@ -14,6 +14,7 @@ select
     ops_review_status,
     notes,
     data,
+    is_known_error,
     completed_at,
     created_at,
     updated_at
