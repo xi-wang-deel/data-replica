@@ -174,8 +174,14 @@ select
     -- 2 months churn & retention
     count(distinct case when f.activity_type_v2 in ('New', 'Returning 2 mths') then f.organization_id end) as new_orgs_v2,
     count(distinct case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth', 'Returning 1 mth', 'Churn 2 mths') then f.organization_id end) as orgs_at_the_beginning_v2,
-    count(distinct case when f.activity_type_v2 = 'Upsell' then f.organization_id end) as upsell_orgs_v2,
-    -1 * count(distinct case when f.activity_type_v2 = 'Downsell' then f.organization_id end) as downsell_orgs_v2,
+    count(distinct case
+                    when f.activity_type_v2 = 'Upsell' then f.organization_id
+                    when f.activity_type_v2 = 'Returning 1 mth' and f.revenue_diff_v2 > 0 then f.organization_id
+                end) as upsell_orgs_v2,
+    -1 * count(distinct case
+                    when f.activity_type_v2 = 'Downsell' then f.organization_id
+                    when f.activity_type_v2 = 'Returning 1 mth' and f.revenue_diff_v2 < 0 then f.organization_id
+                end) as downsell_orgs_v2,
     -1 * count(distinct case when f.activity_type_v2 = 'Churn 2 mths' then f.organization_id end) as churned_orgs_v2,
     count(distinct case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Returning 1 mth', 'Churn 1 mth') then f.organization_id end) as retained_orgs_v2,
 
@@ -188,15 +194,15 @@ select
     coalesce(sum(case
                     when f.activity_type_v2 = 'Returning 1 mth' then coalesce(f.prev_revenue_2mth,0)
                     when f.activity_type_v2 = 'Churn 1 mth' then -1 * coalesce(f.prev_revenue, 0)
-        end), 0) as churn_1mth_ph,
+                end), 0) as churn_1mth_ph,
     coalesce(sum(case
                     when f.activity_type_v2 = 'Upsell' then f.revenue_diff_v2
                     when f.activity_type_v2 = 'Returning 1 mth' and f.revenue_diff_v2 > 0 then f.revenue_diff_v2
-                 end), 0) as upsell_mrr_v2,
+                end), 0) as upsell_mrr_v2,
     coalesce(sum(case
                     when f.activity_type_v2 = 'Downsell' then f.revenue_diff_v2
                     when f.activity_type_v2 = 'Returning 1 mth' and f.revenue_diff_v2 < 0 then f.revenue_diff_v2
-                 end), 0) as downsell_mrr_v2,
+                end), 0) as downsell_mrr_v2,
     -1 * coalesce(sum(case when f.activity_type_v2 = 'Churn 2 mths' then coalesce(f.prev_revenue, 0) end), 0) as churned_mrr_v2,
     coalesce(sum(case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth', 'Returning 1 mth') then coalesce(f.prev_revenue, 0) end), 0) as retained_mrr_v2,
 
