@@ -179,21 +179,21 @@ view: churn_and_retention_2mth {
   measure: mrr_retention_v2 {
     type:  number
     value_format_name: percent_2
-    sql: ${retained_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2},0)   ;;
+    sql: (${retained_mrr_v2} + ${churn_risk_mrr_v2}) * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_mrr_v2, mrr_at_the_beginning_v2]
   }
 
   measure: mrr_churn_v2 {
     type:  number
     value_format_name: percent_2
-    sql: -1 * ${churned_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2},0)   ;;
+    sql: -1 * ${churned_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_mrr_v2, mrr_at_the_beginning_v2]
   }
 
   measure: net_revenue_retention_v2 {
     type:  number
     value_format_name: percent_2
-    sql: nullif((${mrr_at_the_beginning_v2} + ${upsell_mrr_v2} + ${downsell_mrr_v2} + ${churned_mrr_v2}),0) / nullif(${mrr_at_the_beginning_v2},0);;
+    sql: (${mrr_at_the_beginning_v2} + ${upsell_mrr_v2} + ${downsell_mrr_v2} + ${churned_mrr_v2} + ${churn_risk_mrr_v2}) / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0);;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, mrr_at_the_beginning_v2, upsell_mrr_v2, downsell_mrr_v2, churned_mrr_v2]
   }
 
