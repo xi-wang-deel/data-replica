@@ -334,6 +334,14 @@ explore: fact_eor_contracts {
     sql_on: ${eor_termination_steps.eor_termination_id} = ${fact_eor_terminations.termination_id} ;;
     relationship: one_to_one
   }
+
+  join: eor_compliance_documents {
+    from: fact_eor_compliance_documents
+    type: left_outer
+    sql_on: ${eor_compliance_documents.eor_contract_id} = ${fact_eor_contracts.eor_contract_id} ;;
+    relationship: many_to_one
+  }
+
 }
 
 explore: health_plans {

@@ -1,0 +1,203 @@
+view: fact_eor_compliance_documents {
+  sql_table_name: "DBT_EOR"."FACT_EOR_COMPLIANCE_DOCUMENTS"
+    ;;
+
+  dimension: contract_requirement_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}."CONTRACT_REQUIREMENT_ID" ;;
+  }
+
+  dimension: country {
+    type: string
+    map_layer_name: countries
+    sql: ${TABLE}."COUNTRY" ;;
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}."DESCRIPTION" ;;
+  }
+
+  dimension: employee_profile_id {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_PROFILE_ID" ;;
+  }
+
+  dimension: eor_contract_id {
+    type: number
+    sql: ${TABLE}."EOR_CONTRACT_ID" ;;
+  }
+
+  dimension: exclude_for_global_payroll {
+    type: yesno
+    sql: ${TABLE}."EXCLUDE_FOR_GLOBAL_PAYROLL" ;;
+  }
+
+  dimension_group: file_approved {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FILE_APPROVED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: file_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FILE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: file_document_type {
+    type: string
+    sql: ${TABLE}."FILE_DOCUMENT_TYPE" ;;
+  }
+
+  dimension: file_id {
+    type: number
+    sql: ${TABLE}."FILE_ID" ;;
+  }
+
+  dimension: file_name {
+    type: string
+    sql: ${TABLE}."FILE_NAME" ;;
+  }
+
+  dimension: file_rejection_reason {
+    type: string
+    sql: ${TABLE}."FILE_REJECTION_REASON" ;;
+  }
+
+  dimension: file_status {
+    type: string
+    sql: ${TABLE}."FILE_STATUS" ;;
+  }
+
+  dimension: is_delivered {
+    type: yesno
+    sql: ${TABLE}."IS_DELIVERED" ;;
+  }
+
+  dimension: is_obsolete {
+    type: yesno
+    sql: ${TABLE}."IS_OBSOLETE" ;;
+  }
+
+  dimension: is_optional {
+    type: yesno
+    sql: ${TABLE}."IS_OPTIONAL" ;;
+  }
+
+  dimension: is_required_for_payroll {
+    type: yesno
+    sql: ${TABLE}."IS_REQUIRED_FOR_PAYROLL" ;;
+  }
+
+  dimension: is_required_in_30_days {
+    type: yesno
+    sql: ${TABLE}."IS_REQUIRED_IN_30_DAYS" ;;
+  }
+
+  dimension: legal_status {
+    type: string
+    sql: ${TABLE}."LEGAL_STATUS" ;;
+  }
+
+  dimension: pages {
+    type: number
+    sql: ${TABLE}."PAGES" ;;
+  }
+
+  dimension: state {
+    type: string
+    sql: ${TABLE}."STATE" ;;
+  }
+
+  dimension: template {
+    type: string
+    sql: ${TABLE}."TEMPLATE" ;;
+  }
+
+  dimension: title {
+    type: string
+    sql: ${TABLE}."TITLE" ;;
+  }
+
+  dimension: type {
+    type: string
+    sql: ${TABLE}."TYPE" ;;
+  }
+
+############
+#---SETS---#
+############
+
+  set: details {
+    fields: [
+      contract.admin_dash_link,
+      eor_contract_id,
+      country,
+      type,
+      title,
+      is_required_for_payroll,
+      is_delivered,
+      file_created_date,
+      file_approved_date,
+      file_status,
+      file_rejection_reason
+    ]
+  }
+
+##################
+#    MEASURES    #
+##################
+
+  measure: count_required {
+    type: count
+    drill_fields: [details*]
+  }
+
+  measure: count_required_mandatory {
+    type: sum
+    sql: case when ${is_optional} = false or ${is_optional} is null then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_required_for_payroll {
+    type: sum
+    sql: case when ${is_required_for_payroll} = true then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_delivered {
+    type: sum
+    sql: case when ${is_delivered} = true then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_delivered_mandatory {
+    type: sum
+    sql: case when ${is_delivered} = true and (${is_optional} = false or ${is_optional} is null) then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_delivered_required_for_payroll {
+    type: sum
+    sql: case when ${is_delivered} = true and ${is_required_for_payroll} = true then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+}
