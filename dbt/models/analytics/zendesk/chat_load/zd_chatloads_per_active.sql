@@ -57,6 +57,38 @@ active_contractors as (
     from {{ ref('fact_contractor_activity') }}
     where count_total_invoices_paid_at > 0
     group by 1
+),
+
+active_card_users as (   -- same definition as in Looker dash 36 for Unique Active Users : Users who made an approved tx in the last 12 months
+    select
+    date_trunc('month', fc.transaction_at) as month,
+    count(distinct fc.contractor_id) as total_distinct_card_users
+    from {{ ref('fact_cards') }} as fc
+    where ((( fc.transaction_at ) >= ((dateadd('month', -11, date_trunc('month', current_date())))) and ( fc.transaction_at ) < ((dateadd('month', 12, dateadd('month', -11, date_trunc('month', current_date())))))))
+    group by 1
+    having coalesce(sum(
+        case
+            when ( fc.type ) = 'pos_tx' and ( fc.status ) = 'approved' then ( fc.account_amount)
+        else 0
+        end), 0) > 0
+    order by 1 desc
+),
+
+card_tickets_ever_escalated_to as ( -- CTE for Fintech card users - they wanna check deel cards zd tickets ever escalated to these teams
+    select
+        date_trunc('month', jcl.field_updated_at) as month,
+        sum(case when (jcl.field_option_name = 'Technical Operations Team') then 1 else 0 end) as zd_cards_escalated_to_techops,
+        sum(case when (jcl.field_option_name = 'FinTech Operations Team') then 1 else 0 end) as zd_cards_escalated_to_fintech,
+        sum(case when (jcl.field_option_name = 'Payments Engineering Team') then 1 else 0 end) as zd_cards_escalated_to_payments_eng
+    from {{ ref('fact_jira_issues') }} as ji
+    left join {{ ref('zd_jira_links') }} as jl
+        on ji.issue_id = jl.jira_issue_id
+    left join {{ ref('jira_changelogs') }} as jcl
+        on jcl.issue_id = ji.issue_id
+    where ji.issue_type = 'FinTech - Deel Card'
+    and jl.ticket_id is not null
+    group by 1
+    order by 1 desc
 )
 
 select
@@ -73,7 +105,11 @@ select
     d.total_active_contractors,
     e.payments_oshd_tickets,
     e.eor_oshd_tickets,
-    e.contracts_oshd_tickets
+    e.contracts_oshd_tickets,
+    ac.total_distinct_card_users,
+    cee.zd_cards_escalated_to_techops,
+    cee.zd_cards_escalated_to_fintech,
+    cee.zd_cards_escalated_to_payments_eng
 from
      active_contracts a
      left join chat_loads b
@@ -84,3 +120,8 @@ from
         on a.month = d.month
      left join oshd_tickets e
         on a.month = e.month
+     left join active_card_users ac
+        on a.month = ac.month
+     left join card_tickets_ever_escalated_to as cee
+        on a.month = cee.month
+
