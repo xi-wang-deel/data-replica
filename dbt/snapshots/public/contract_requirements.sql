@@ -22,9 +22,13 @@ select
     requiredforpayroll as is_required_for_payroll,
     requiredin30days as is_required_in_30_days,
     deletedat as deleted_at,
+    is_obsolete,
+    exclude_for_global_payroll,
+    pages,
     _fivetran_deleted,
     _fivetran_synced
 from
     {{ source('deel_public', 'contractrequirements') }}
+where _fivetran_deleted = false
 
 {% endsnapshot %}
