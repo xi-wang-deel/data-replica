@@ -88,6 +88,11 @@ view: inbound_leads {
     sql: ${TABLE}."IS_HEAP_JOINED" ;;
   }
 
+  dimension: device {
+    type: string
+    sql: ${TABLE}."DEVICE" ;;
+  }
+
   dimension: opportunity_id {
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;

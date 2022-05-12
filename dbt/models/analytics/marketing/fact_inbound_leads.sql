@@ -69,6 +69,8 @@ select
     sf.opportunity_id,
     sf.stage_name,
     iff(h.work_email is not null, 1, 0) as is_heap_joined,
+    h.device_first_touch,
+    h.device_last_touch,
     h.country_first_touch,
     h.country_last_touch,
     case

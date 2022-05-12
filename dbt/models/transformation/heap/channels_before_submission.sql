@@ -32,6 +32,7 @@ joined as (
     bs.heap_session_time,
     bs.country,
     bs.channel,
+    bs.device_type,
     bs.utm_campaign,
     bs.utm_content,
     bs.utm_term,
@@ -73,6 +74,7 @@ other_cleaned as (
         jo.heap_session_time,
         jo.country,
         jo.channel,
+        jo.device_type,
         jo.utm_campaign,
         jo.utm_content,
         jo.utm_term,
@@ -93,6 +95,8 @@ attribution_added as (
         *,
         first_value(country respect nulls) over (partition by work_email order by heap_session_time asc) as country_first_touch,
         last_value(country respect nulls) over (partition by work_email order by heap_session_time asc) as country_last_touch,
+        first_value(device_type respect nulls) over (partition by work_email order by heap_session_time asc) as device_first_touch,
+        last_value(device_type respect nulls) over (partition by work_email order by heap_session_time asc) as device_last_touch,
         first_value(channel respect nulls) over (partition by work_email order by heap_session_time asc) as channel_first_touch,
         last_value(channel respect nulls) over (partition by work_email order by heap_session_time asc) as channel_last_touch,
         first_value(utm_campaign respect nulls) over (partition by work_email order by heap_session_time asc) as campaign_first_touch,
@@ -112,6 +116,8 @@ backfill as (
         lb.date::timestamp as time_of_submission,
         null as country_first_touch,
         null as country_last_touch,
+        null as device_first_touch,
+        null as device_last_touch,
         case
             when lb.utm_source = 'google' then 'google_paid_ads'
             when lb.utm_source = 'bing' then 'bing_paid_ads'
@@ -145,6 +151,8 @@ select distinct
     time_of_submission,
     country_first_touch,
     country_last_touch,
+    device_first_touch,
+    device_last_touch,
     channel_first_touch,
     channel_last_touch,
     campaign_first_touch,
