@@ -188,6 +188,7 @@ select
     coalesce(sum(case when f.activity_type_v2 in ('New', 'Returning 2 mths') then coalesce(f.revenue_diff_v2, 0) end), 0) as new_mrr_v2,
     coalesce(sum(case
                     when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth') then coalesce(f.prev_revenue, 0)
+                    when f.activity_type_v2 = 'Returning 2 mths' then 0
                     else coalesce(f.prev_revenue_2mth, 0)
                 end), 0) as mrr_at_the_beginning_v2,
     coalesce(sum(case
