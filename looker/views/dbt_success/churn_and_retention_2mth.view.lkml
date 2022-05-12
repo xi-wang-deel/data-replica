@@ -179,7 +179,7 @@ view: churn_and_retention_2mth {
   measure: mrr_retention_v2 {
     type:  number
     value_format_name: percent_2
-    sql: (${retained_mrr_v2} + ${churn_risk_mrr_v2}) * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
+    sql: ${retained_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, retained_mrr_v2, mrr_at_the_beginning_v2]
   }
 
