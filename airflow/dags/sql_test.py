@@ -14,14 +14,16 @@ from snowflake_utils import snowflake_connection
 class SQLTestOperator(BaseOperator):
 
     ui_color = '#C6E9E0'
-    DBT_HOME = Variable.get('dbt_home')
-    SQL_DIR = os.path.join(DBT_HOME, 'sql_tests')
+    date = datetime.utcnow().strftime('%Y%m%d')
+    timestamp = datetime.utcnow().strftime('%Y-%m-%d_%H-%M-%S')
+    home = Variable.get('dags_home')
+    SQL_DIR = os.path.join(home, 'sql', 'tests')
 
     def __init__(
         self, 
         test_folders: Union[str, List[str]],
         message_type: str='sql',
-        msg_header: Optional[str]=None,
+        msg_header: Optional[str]='',
         slack_conn: str='slack_conn',
         filename: str=None,
         **kwargs
@@ -29,7 +31,7 @@ class SQLTestOperator(BaseOperator):
         """
         Send a slack message to a channel if a given sql query returns any records.
 
-        arg: test_folders -> Folder/s to test under "dbt/sql_tests"
+        arg: test_folders -> Folder/s to test under "../dags/sql/tests"
         type: str or List[str]
 
         arg: msg_header -> Message header. This will be shown on top of the content
@@ -60,9 +62,6 @@ class SQLTestOperator(BaseOperator):
 
         if message_type.lower() not in ('sql', 'text', 'csv'):
             raise ValueError('"message_type" must be "sql", "text" "csv"')
-
-        if message_type.lower() == 'csv' and filename is None:
-            raise ValueError('"filename" must be set if message_type = "csv"')
 
         self.file_date = datetime.utcnow().strftime('%Y%m%d')
         self.message_type = message_type.lower()
@@ -105,9 +104,9 @@ class SQLTestOperator(BaseOperator):
                         context
                     )
                 elif self.message_type == 'csv':
-                    file_path = self._write_csv(header, rows)
-                    msg = self.msg_header
-                    send_slack_file(file_path, comment=msg, connections=self.slack_conn)
+                    file_path = self._write_csv(f'{filename}_qa_{self.date}.csv', header, rows)
+                    comment = self.msg_header.format(filename=filename, date=self.date, timestamp=self.timestamp, row_count=len(rows))
+                    send_slack_file(file_path, comment=comment, connections=self.slack_conn)
 
         except Exception as e:
             raise e
@@ -117,16 +116,16 @@ class SQLTestOperator(BaseOperator):
 
 
     def _sql_msg(self, filename:str, rows:dict, sql:str, context:dict):
-        msg = self.msg_header.format(filename=filename) if self.msg_header else f':broken_heart: *Data integrity test _{filename}_ failed*'
+        msg = self.msg_header.format(filename=filename, date=self.date, timestamp=self.timestamp, row_count=len(rows)) \
+            if self.msg_header else f':broken_heart: *Data integrity test _{filename}_ failed*'
+
         msg += '\nThe test returned {} record'.format(len(rows)) + ('s\n' if len(rows) > 1 else '\n')
         msg += f'```{sql}```'
         return send_slack(msg, context, self.slack_conn)
 
 
     def _text_msg(self, filename:str, header:list, rows:List[tuple], context:dict):
-        date = datetime.utcnow().strftime('%Y%m%d')
-        timestamp = datetime.utcnow().strftime('%Y-%m-%d_%H-%M-%S')
-        msg = (self.msg_header.format(filename=filename, date=date, timestamp=timestamp) + '\n' if self.msg_header else '')
+        msg = self.msg_header.format(filename=filename, date=self.date, timestamp=self.timestamp, row_count=len(rows)) + '\n'
 
         if len(header) <= 5:
             return self._block_msg(msg, header, rows, context)
@@ -168,9 +167,8 @@ class SQLTestOperator(BaseOperator):
         return header, rows
 
 
-    def _write_csv(self, header: str, rows: List[tuple]) -> str:
-        
-        file_path = os.path.join('/tmp', self.output_filename)
+    def _write_csv(self, filename: str, header: str, rows: List[tuple]) -> str:
+        file_path = os.path.join('/tmp', filename)
 
         with open(file_path, 'w') as f:
             writer = csv.writer(f, quoting=csv.QUOTE_MINIMAL)
@@ -198,7 +196,7 @@ class SQLTestOperator(BaseOperator):
             for f in os.listdir(folder_path):
                 file_path = os.path.join(folder_path, f)
 
-                if os.path.isfile(file_path) and f[-4:] == '.sql':
+                if os.path.isfile(file_path) and f.endswith('.sql'):
                     sql_files.append(file_path)
                 
         return sql_files

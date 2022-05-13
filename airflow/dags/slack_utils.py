@@ -176,6 +176,6 @@ def send_slack_file(file_path: str, comment: str=None, connections: str='slack_c
         'content': content,
         'filetype': extension,
     }
-    logging.info(f'Sending "{extension}" file to slack channel id/s {channels}')
+    logging.info(f'Sending "{filename_extension}" file to slack channel id/s {channels}')
     
     return requests.post(endpoint, headers=header, data=data).json()

@@ -15,8 +15,7 @@ def main():
 
     files = [file['filename'] for file in pr_files['dbt']
         if file['status'] != 'removed'
-            and file['filename'].endswith('.sql')
-            and not file['filename'].startswith('dbt/sql_tests/')]
+            and file['filename'].endswith('.sql')]
 
     if not files:
         logging.info('No .sql files to lint')

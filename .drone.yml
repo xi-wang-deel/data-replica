@@ -130,7 +130,7 @@ steps:
     - |
       export PYTHONPATH=/drone/src/orchestration
       pip3 install -r orchestration/adhoc_sql/requirements.txt
-      python3 orchestration/adhoc_sql/run_sql.py sql
+      python3 orchestration/adhoc_sql/run_sql.py adhoc
   environment:
     &common
     PRIVATE_KEY_PATH: /drone/src/airflow/dags/dbt/rsa_dbt_enc_key.p8
@@ -271,7 +271,7 @@ steps:
       chmod 777 "$PRIVATE_KEY_PATH"
       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
       pip3 install -r orchestration/adhoc_sql/requirements.txt
-      python3 orchestration/adhoc_sql/run_sql.py sql-sql_tests
+      python3 orchestration/adhoc_sql/run_sql.py adhoc-tests
   environment:
     <<: *ci-common
     PRIVATE_KEY_PATH: dbt/rsa_key.p8

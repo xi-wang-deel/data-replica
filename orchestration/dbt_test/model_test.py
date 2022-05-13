@@ -59,7 +59,7 @@ def pr_dbt_files() -> tuple:
     seed_file, adhoc = [], False
     dbt_models, dbt_snapshots, dbt_deleted = [], [], []
 
-    files = get_pr_files(['dbt'])
+    files = get_pr_files(['dbt', 'airflow'])
     if not files: 
         return
 
@@ -79,8 +79,16 @@ def pr_dbt_files() -> tuple:
             if file_parts[1] == 'data' and file_parts[-1][-4:] == '.csv':
                 seed_file.append(file_parts[-1][:-4])
 
-            if file_parts[1] in ('sql', 'sql_tests') and adhoc is False:
-                adhoc = True
+
+    for file in files['airflow']:
+        if file['status'] == 'removed':
+            continue
+        
+        if len(file['filename'].split('/')) > 3 and \
+            file['filename'].split('/')[3] == 'adhoc' and \
+            file['filename'][-4:] == '.sql':
+            adhoc = True
+            break
         
     return dbt_models, dbt_snapshots, dbt_deleted, seed_file, adhoc
 

@@ -1,4 +1,0 @@
-drop table transformation.dbt_playvox.playvox_scorecards;
-drop table transformation.dbt_playvox.playvox_scorecards_answers;
-drop table transformation.dbt_playvox.playvox_scorecards_sections;
-drop table transformation.dbt_playvox.playvox_scorecards_questions;
