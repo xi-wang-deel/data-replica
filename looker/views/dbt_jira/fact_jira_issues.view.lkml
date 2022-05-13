@@ -210,6 +210,17 @@ dimension_group: sla_start_timer{
     description: "Team Handling the Request"
   }
 
+  dimension: team_handling_group {
+    type: string
+    sql: case
+          when ${team_handling} in ('Contract Team', 'EOR Team', 'Global Payroll', 'Infra', 'Integrations Team', 'Onboarding Team', 'Platform Team', 'Payments Team', 'Payroll Team') then 'Engineering'
+          when ${team_handling} in ('Technical Operations', 'Technical Operations Team') then 'Technical Operations'
+          else 'Group Undefined'
+        end
+    ;;
+    description: "Team group handling the request"
+  }
+
   dimension: status_name {
     type: string
     sql: ${TABLE}."STATUS_NAME" ;;
