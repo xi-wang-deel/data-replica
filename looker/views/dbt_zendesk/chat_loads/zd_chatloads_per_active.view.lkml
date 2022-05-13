@@ -98,6 +98,32 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."CONTRACTS_OSHD_TICKETS" ;;
   }
 
+  dimension: total_distinct_card_users {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."TOTAL_DISTINCT_CARD_USERS" ;;
+  }
+
+  dimension: zd_cards_tickets_escalated_to_techops {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."ZD_CARDS_ESCALATED_TO_TECHOPS" ;;
+  }
+
+  dimension: zd_cards_escalated_to_fintech {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."ZD_CARDS_ESCALATED_TO_FINTECH" ;;
+  }
+
+  dimension: zd_cards_escalated_to_payments_eng {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."ZD_CARDS_ESCALATED_TO_PAYMENTS_ENG" ;;
+  }
+
+  ################# MEASURES ##################
+
   measure: overall_payments_oshd_tickets {
     type: average
     sql: ${payments_oshd_tickets};;
@@ -132,6 +158,26 @@ view: zd_chatloads_per_active {
   measure: overall_contracts_active {
     type: average
     sql: ${count_total_contracts_active};;
+  }
+
+  measure: overall_total_distinct_card_users {
+    type: average
+    sql: ${total_distinct_card_users} ;;
+  }
+
+  measure: overall_cards_tickets_escalated_to_techops {
+    type: average
+    sql: ${zd_cards_tickets_escalated_to_techops} ;;
+  }
+
+  measure: overall_cards_tickets_escalated_to_fintechops {
+    type: average
+    sql: ${zd_cards_escalated_to_fintech} ;;
+  }
+
+  measure: overall_cards_escalated_to_payments_eng {
+    type: average
+    sql: ${zd_cards_escalated_to_payments_eng} ;;
   }
 
   measure: chatload_pct_old {
@@ -202,6 +248,20 @@ view: zd_chatloads_per_active {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0) ;;
+    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+  }
+
+  measure: chatload_per_all_active_card_users {
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${total_distinct_card_users}, 0) ;;
+    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+  }
+
+  measure: chatload_per_all_active_contractors {
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${total_active_contractors}, 0) ;;
     drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
   }
 
