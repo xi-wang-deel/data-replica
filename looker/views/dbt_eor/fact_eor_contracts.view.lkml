@@ -1228,6 +1228,26 @@ view: fact_eor_contracts {
     sql: case when ${fact_eor_sow.amended_items}::text ilike '%startdate%' then convert_timezone(${contract.timezone}, ${fact_eor_sow.start_raw}) end;;
   }
 
+  dimension: proof_of_work_expiration_category {
+    type: string
+    sql: case
+            when datediff(day, current_date(), ${proof_of_work_expiration_date_date}) <= 0 then 'C) POW Expired'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date_date}) <= 30 then 'B) POW Expiring within 30 days'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date_date}) > 30 then 'A) POW Expiring in more than 30 days'
+         end
+            ;;
+    html: {% if value == 'A) POW Expiring in more than 30 days' %}
+      <div style="color: #58933f; font-size:100%; text-align:center">{{ rendered_value }}</div>
+      {% elsif value == 'B) POW Expiring within 30 days' %}
+      <div style="color: #e1ae14; font-size:100%; text-align:center">{{ rendered_value }}</div>
+      {% elsif value == 'C) POW Expired' %}
+      <div style="color: #cc0000; font-size:100%; text-align:center">{{ rendered_value }}</div>
+      {% else %}
+      <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+      {% endif %}
+    ;;
+  }
+
   # If natural end date has passed on active sow then use that if not termination date
   # Else termination date only
   dimension_group: eor_end_date {
@@ -1383,7 +1403,7 @@ view: fact_eor_contracts {
     group_label: "EOR Insurer fields"
     sql: case
       when ${contract.status} in ('in_progress', 'processing_payment') then 'Active'
-      when (${contract.status} in ('completed', 'cancelled', 'user_cancelled') 
+      when (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
         or ${eor_end_date_date} <= current_date()) then 'Terminated'
       else 'Inactive'
       end;;
