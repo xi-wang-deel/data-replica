@@ -96,6 +96,8 @@ view: churn_and_retention_2mth {
 
   measure: churn_risk_mrr_v2 {
     type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}."CHURN_1MTH_PH" ;;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, active_org]
   }
