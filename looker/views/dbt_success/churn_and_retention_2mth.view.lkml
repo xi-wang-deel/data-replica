@@ -43,7 +43,7 @@ view: churn_and_retention_2mth {
 
   dimension: month_since_start_groups {
     type: string
-    sql: case when ${month_since_start} = 0 then 'Start Phase' when ${month_since_start} >= 1 and ${month_since_start} <= 3 then 'Onboarding Phase' when ${month_since_start} >= 4 and ${month_since_start} <= 6 then 'Invest Phase' when ${month_since_start} >= 7 and ${month_since_start} <= 12 then 'Grow Phase' else 'Year 2+ Phase' end;;
+    sql: case when ${month_since_start} = 0 then '1) Start Phase (0)' when ${month_since_start} >= 1 and ${month_since_start} <= 3 then '2) Onboarding Phase (1-3)' when ${month_since_start} >= 4 and ${month_since_start} <= 6 then '3) Invest Phase (4-6)' when ${month_since_start} >= 7 and ${month_since_start} <= 12 then '4) Grow Phase (7-12)' else '5) Year 2+ Phase' end;;
   }
 
   dimension: activity_type {
@@ -184,10 +184,10 @@ view: churn_and_retention_2mth {
   }
 
   measure: mrr_start {
-    type: average
+    type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."mrr_start" ;;
+    sql: ${TABLE}."MRR_START" ;;
   }
 
   measure: mrr_retention_v2 {
@@ -220,5 +220,10 @@ view: churn_and_retention_2mth {
     type: count_distinct
     sql: ${organization_id} ;;
     drill_fields: [organization.company_name,account_owner.user_name,account_owner.team,account_owner.sales_lead,customer_success_manager.user_name,organization.company_size,]
+  }
+
+  measure: count_distinct_months {
+    type: count_distinct
+    sql: ${analysed_month_month} ;;
   }
 }
