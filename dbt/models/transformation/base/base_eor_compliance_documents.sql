@@ -33,6 +33,8 @@ select
 from
     {{ active_snapshot('eor_contract_snapshot') }} ec
     left join {{ active_snapshot('contract_requirements_snapshot') }} cr
-        on (cr.country = ec.employment_country or cr.country is null) and cr.type in ('employee', 'direct_employee')
+        on (cr.country = ec.employment_country or cr.country is null)
+            and cr.type in ('employee', 'direct_employee')
+            and (cr.state = ec.employment_state or cr.state is null)
     left join {{ active_snapshot('contractor_files_snapshot') }} cf
         on cf.profile_id = ec.employee_profile_id and cf.requirement_id = cr.contract_requirement_id
