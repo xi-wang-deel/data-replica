@@ -41,6 +41,11 @@ view: churn_and_retention_2mth {
     sql: ${TABLE}."MONTH_SINCE_START" ;;
   }
 
+  dimension: month_since_start_groups {
+    type: string
+    sql: case when ${month_since_start} = 0 then 'Start Phase' when ${month_since_start} >= 1 and ${month_since_start} <= 3 then 'Onboarding Phase' when ${month_since_start} >= 4 and ${month_since_start} <= 6 then 'Invest Phase' when ${month_since_start} >= 7 and ${month_since_start} <= 12 then 'Grow Phase' else 'Year 2+ Phase' end;;
+  }
+
   dimension: activity_type {
     type: string
     sql: ${TABLE}."ACTIVITY_TYPE" ;;
@@ -176,6 +181,13 @@ view: churn_and_retention_2mth {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}."DOWNSELL_MRR_V2" ;;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, downsell_mrr_v2]
+  }
+
+  measure: mrr_start {
+    type: average
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."mrr_start" ;;
   }
 
   measure: mrr_retention_v2 {
