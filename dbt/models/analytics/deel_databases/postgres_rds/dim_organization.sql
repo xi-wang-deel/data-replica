@@ -230,6 +230,8 @@ select distinct
     ssu_all.user_name as alliance_manager,
     ssa_all.account_name as alliance_account_name,
     ssa.csm_id,
+    ssa.sf_onboarding_manager_id, -- OBM field CS
+    ssu_obm.user_name as sf_onboarding_manager_name,
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
@@ -264,6 +266,8 @@ from {{ active_snapshot('organizations_snapshot') }} po
         on ssu_ao.user_id = ssa.owner_id
     left join {{ ref('active_salesforce_users') }} ssu_csm
         on ssu_csm.user_id = ssa.csm_id
+    left join {{ ref('active_salesforce_users') }} ssu_obm
+        on ssu_obm.user_id = ssa.sf_onboarding_manager_id
     left join {{ ref('salesforce_model') }} sso
         on sso.account_id = ssa.account_id
     left join {{ ref('fact_inbound_leads') }} fil

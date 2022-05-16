@@ -140,6 +140,11 @@ view: dim_organization {
     sql: ${TABLE}."CSM" ;;
   }
 
+  dimension: sf_onboarding_manager_name {
+    type: string
+    sql: ${TABLE}."SF_ONBOARDING_MANAGER_NAME" ;;
+  }
+
   dimension: csm_tier {
     type: string
     sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
@@ -149,6 +154,12 @@ view: dim_organization {
     type: string
     hidden:  yes
     sql: ${TABLE}."CSM_ID" ;;
+  }
+
+  dimension: sf_onboarding_manager_id {
+    type: string
+    hidden:  yes
+    sql: ${TABLE}."SF_ONBOARDING_MANAGER_ID" ;;
   }
 
   dimension: account_name {
