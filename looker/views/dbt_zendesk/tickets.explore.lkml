@@ -187,15 +187,6 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: tickets_escalations_by_cx {
-    from: tickets_escalations
-    view_label: "Escalations by CX team"
-    type: left_outer
-    sql_on: ${tickets_escalations_to_emp_exp.ticket_id} = ${tickets.id};;
-    sql_where: ${tickets_escalations_to_emp_exp.escalation_type} = 'Escalated by cx';;
-    relationship: one_to_one
-  }
-
   join: tickets_status_duration {
     from: tickets_status_duration
     view_label: "Statuses duration"
