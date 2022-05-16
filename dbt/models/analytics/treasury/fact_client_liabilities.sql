@@ -12,7 +12,7 @@ with b as (
         i.amount,
         i.currency
 from
-        {{ active_snapshot('invoices_snapshot') }} as i
+        {{ ref('base_invoices') }} as i
         join {{ active_snapshot('contract_snapshot') }} as c
             on i.contract_id = c.contract_id
             and c.contract_type != 'commission'

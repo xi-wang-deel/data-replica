@@ -81,60 +81,61 @@ active_client_contracts_effective as (
 client_invoices_paid_at as (
     select
         date_trunc('day', paid_at) as date,
-        profile_id as client_id,
+        client_profile_id as client_id,
         count(*) as count_total_invoices_paid_at,
         sum(case 
-                when contract_id > 0 and root_invoice_id is not null then 1 
+                when contract_id > 0 and is_parent_invoice = false then 1 
                 else 0 
             end) as count_contractor_invoices_paid_at,
         sum(case 
-                when contract_id > 0 and root_invoice_id is not null then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+                when contract_id > 0 and is_parent_invoice = false then amount_usd
                 else 0 
             end) as sum_contractor_invoices_paid_at_usd,
         sum(case 
-                when contract_id > 0 and root_invoice_id is not null and currency != payment_currency then 1
+                when contract_id > 0 and is_parent_invoice = false and currency != payment_currency then 1
                 else 0 
             end) as count_contractor_fx_invoices_paid_at,
         sum(case 
-                when contract_id > 0 and root_invoice_id is not null and currency != payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+                when contract_id > 0 and is_parent_invoice = false and currency != payment_currency then amount_usd
                 else 0 
             end) as sum_contractor_fx_invoices_paid_at_usd,
         sum(case 
-                when contract_id < 0 and root_invoice_id is not null then 1 
+                when contract_id < 0 and is_parent_invoice = false then 1 
                 else 0 
             end) as count_deel_invoices_paid_at,
         sum(case 
-                when contract_id < 0 and root_invoice_id is not null then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+                when contract_id < 0 and is_parent_invoice = false then amount_usd
                 else 0 
             end) as sum_deel_invoices_paid_at_usd,
         sum(case 
-                when contract_id < 0 and root_invoice_id is not null and currency != payment_currency then 1
+                when contract_id < 0 and is_parent_invoice = false and currency != payment_currency then 1
                 else 0 
             end) as count_deel_fx_invoices_paid_at,
         sum(case 
-                when contract_id < 0 and root_invoice_id is not null and currency != payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+                when contract_id < 0 and is_parent_invoice = false and currency != payment_currency then amount_usd
                 else 0 
             end) as sum_deel_fx_invoices_paid_at_usd,
         sum(case 
-                when root_invoice_id is null then 1 
+                when is_parent_invoice = true then 1 
                 else 0 
             end) as count_mass_pay_invoices_paid_at,
         sum(case 
-                when root_invoice_id is null then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+                when is_parent_invoice = true then amount_usd
                 else 0 
             end) as sum_mass_pay_invoices_paid_at_usd,
         sum(case 
-                when root_invoice_id is null and currency != payment_currency then 1
+                when is_parent_invoice = true and currency != payment_currency then 1
                 else 0 
             end) as count_mass_pay_fx_invoices_paid_at,
         sum(case 
-                when root_invoice_id is null and currency != payment_currency then amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)
+                when is_parent_invoice = true and currency != payment_currency then amount_usd
                 else 0 
             end) as sum_mass_pay_fx_invoices_paid_at_usd
-    from {{ active_snapshot('invoices_snapshot') }}
+    from {{ ref('base_invoices') }}
     where 
         status = 'paid'
         and paid_at is not null
+        and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
     group by 1,2
     order by 1,2
 ),

@@ -30,10 +30,10 @@ grouped_deposits as (
         max(ed.updated_at) as updated_at,
         count(*) as count_deposits,
         round(sum(i.amount),2) as total_deposit_paid,
-        round(sum(i.amount / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)),2) as total_deposit_paid_usd
+        round(sum(i.amount_usd),2) as total_deposit_paid_usd
     from 
         {{ active_snapshot('eor_deposits_snapshot') }} ed
-        left join {{ active_snapshot('invoices_snapshot') }} i
+        left join {{ ref('base_invoices') }} i
             on i.invoice_id = ed.invoice_id
             and i.status = 'paid'
     group by 1

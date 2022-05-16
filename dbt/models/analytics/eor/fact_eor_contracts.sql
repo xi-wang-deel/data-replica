@@ -20,14 +20,14 @@ eor_contract_accruing_deposits as (
         min(i.paid_at) as first_acrrual_deposit_paid_at,
         count(*) as count_accrual_deposits,
         sum(hr.total) as total_acrrual_deposit_paid,
-        sum(hr.total / coalesce(i.currency_rates['rates'][i.currency],1)::numeric(38,8)) as total_acrrual_deposit_paid_usd
+        sum(hr.total / i.conversion_rate) as total_acrrual_deposit_paid_usd
     from 
         {{ ref('base_eor_contracts') }} ec
         join {{ active_snapshot('hourly_report_snapshot') }} hr
             on hr.contract_id = ec.contract_id
             and hr.status = 'paid'
             and (hr.type = 'deposit' or hr.description ilike '%Accrued Severance Deposit%')
-        join {{ active_snapshot('invoices_snapshot') }} i
+        join {{ ref('base_invoices') }} i
             on i.invoice_id = hr.invoice_id
     group by 1
 ),
@@ -56,7 +56,7 @@ invoices_updated as (
         ec.eor_contract_id,
         max(i.updated_at) as latest_invoice_updated_at
     from 
-        {{ active_snapshot('invoices_snapshot') }} i
+        {{ ref('base_invoices') }} i
         join {{ active_snapshot('eor_contract_snapshot') }} ec
             on ec.contract_id = i.contract_id
     group by 1
@@ -67,7 +67,7 @@ invoices_updated as (
         ec.eor_contract_id,
         max(i.updated_at) as latest_invoice_updated_at
     from 
-        {{ active_snapshot('invoices_snapshot') }} i
+        {{ ref('base_invoices') }} i
         join {{ active_snapshot('eor_contract_snapshot') }} ec
             on ec.contract_id = i.contract_id
     where date_trunc('month', i.updated_at) = date_trunc('month', current_date())

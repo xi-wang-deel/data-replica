@@ -70,9 +70,9 @@ clean_sf_contact_info as (
 
 churn_input as (
     select
-        profile_id,
+        client_profile_id as profile_id,
         max(paid_at) as last_paid_invoice
-    from {{ active_snapshot('invoices_snapshot') }}
+    from {{ ref('base_invoices') }}
     where
         status = 'paid'
         and paid_at is not null

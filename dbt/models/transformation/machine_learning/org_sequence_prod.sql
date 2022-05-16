@@ -25,7 +25,7 @@ last_invoice_paid as (
         max(i.paid_at) as last_invoice_paid_at,
         max(last_day(i.paid_at) + interval '1 day') as window_last_invoice_paid_at
     from 
-        {{ active_snapshot('invoices_snapshot') }} i
+        {{ ref('base_invoices') }} i
         left join {{ active_snapshot('teams_snapshot') }} te 
             on i.team_id = te.team_id
     where 
@@ -95,31 +95,31 @@ invoice_series as (
         count(*) as total_invoices_paid,
         sum(i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)) as total_invoice_amount_usd,
         sum(case 
-                when i.root_invoice_id is not null
+                when i.is_parent_invoice = false
                 and i.contract_id > 0
                     then 1 
                 else 0 
             end) as total_real_contract_invoices_paid,
         sum(case 
-                when i.root_invoice_id is not null
+                when i.is_parent_invoice = false
                 and i.contract_id < 0
                     then 1 
                 else 0 
             end) as total_deel_invoices_paid,
         sum(case 
-                when i.root_invoice_id is not null
+                when i.is_parent_invoice = false
                 and i.contract_id > 0
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as total_real_contract_invoice_amount_usd,
         sum(case 
-                when i.root_invoice_id is not null
+                when i.is_parent_invoice = false
                 and i.contract_id < 0
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as total_deel_invoice_amount_usd
     from
-        {{ active_snapshot('invoices_snapshot') }} i
+        {{ ref('base_invoices') }} i
         left join {{ active_snapshot('teams_snapshot') }} te 
             on i.team_id = te.team_id
         left join last_invoice_paid lip 

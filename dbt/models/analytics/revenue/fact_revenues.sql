@@ -83,7 +83,7 @@ active_org_input as ( -- should be taken from fact_organization_activity but had
         te.organization_id,
         date_trunc('month', i.paid_at) as activity_month
     from
-        {{ active_snapshot('invoices_snapshot') }} i
+        {{ ref('base_invoices') }} i
         left join {{ active_snapshot('teams_snapshot') }} te
             on te.team_id = i.team_id
     where
@@ -96,7 +96,7 @@ first_paid_invoice_per_org as ( -- THIS HAS TO BE REDESIGNED, WE HAVE TO USE DIM
     select
         dt.organization_id,
         min(ins.paid_at)::date as first_payment_date
-    from {{ active_snapshot('invoices_snapshot') }} ins
+    from {{ ref('base_invoices') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
     where ins.paid_at is not null

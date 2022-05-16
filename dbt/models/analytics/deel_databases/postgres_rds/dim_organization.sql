@@ -39,7 +39,7 @@ first_date_for_organization_invoices_input as (
         min(pi.created_at) as first_invoice_date
     from
         {{ active_snapshot('teams_snapshot') }} pt
-        join {{ active_snapshot('invoices_snapshot') }} pi
+        join {{ ref('base_invoices') }} pi
             on pi.team_id = pt.team_id
     where
         pi.created_at is not null
@@ -148,7 +148,7 @@ first_and_last_paid_invoice_per_org as (
         dt.organization_id,
         min(ins.paid_at)::date as first_payment_date,
         max(ins.paid_at)::date as last_payment_date
-    from {{ active_snapshot('invoices_snapshot') }} ins
+    from {{ ref('base_invoices') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
     where ins.paid_at is not null

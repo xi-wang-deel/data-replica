@@ -101,9 +101,9 @@ with base as (
             on p.profile_id::varchar = cona_eor.contractor_id
                 and p.profile_type = 'contractor'
         left join (select distinct
-                        profile_id,
+                        client_profile_id as profile_id,
                         true as flag
-                    from {{ active_snapshot('invoices_snapshot') }}
+                    from {{ ref('base_invoices') }}
                     where status = 'paid') i
             on p.profile_id = i.profile_id
                 and p.profile_type = 'client'

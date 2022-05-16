@@ -12,7 +12,7 @@ with last_invoice_paid as (
         min(i.paid_at) as first_invoice_paid_at,
         max(i.paid_at) as last_invoice_paid_at
     from 
-        {{ active_snapshot('invoices_snapshot') }} i
+        {{ ref('base_invoices') }} i
         left join {{ active_snapshot('teams_snapshot') }} te 
             on i.team_id = te.team_id
     where i.status = 'paid'
@@ -54,12 +54,13 @@ invoice_with_organization as (
         te.organization_id,
         i.paid_at,
         i.contract_id,
-        i.root_invoice_id,
+        i.parent_invoice_id,
+        i.is_parent_invoice,
         i.amount,
         i.currency_rates,
         i.currency
     from 
-        {{ active_snapshot('invoices_snapshot') }} i
+        {{ ref('base_invoices') }} i
         left join {{ active_snapshot('teams_snapshot') }} te 
             on te.team_id = i.team_id
     where 
@@ -74,61 +75,61 @@ invoice_metrics as (
         count(*) as total_invoices,
         sum(case 
                 when i.paid_at >= date_trunc('month', ip.month - interval '3 months') 
-                    and i.root_invoice_id is not null
+                    and i.is_parent_invoice = false
                     then 1 
                 else 0 
             end) as invoices_paid_3_months,
         sum(case 
                 when i.paid_at >= date_trunc('month', ip.month - interval '6 months') 
-                    and i.root_invoice_id is not null
+                    and i.is_parent_invoice = false
                     then 1 
                 else 0
             end) as invoices_paid_6_months,
         sum(case 
                 when i.paid_at >= date_trunc('month', ip.month - interval '12 months') 
-                    and i.root_invoice_id is not null
+                    and i.is_parent_invoice = false
                     then 1 
                 else 0 
             end) as invoices_paid_12_months,
         sum(case 
                 when i.paid_at >= date_trunc('month', ip.month - interval '3 months') 
                     and i.contract_id > 0 
-                    and i.root_invoice_id is not null
+                    and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as real_invoices_amount_3_months,
         sum(case 
                 when i.paid_at >= date_trunc('month', ip.month - interval '6 months') 
                     and i.contract_id > 0 
-                    and i.root_invoice_id is not null
+                    and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as real_invoices_amount_6_months,
         sum(case 
                 when i.paid_at >= date_trunc('month', ip.month - interval '12 months') 
                     and i.contract_id > 0 
-                    and i.root_invoice_id is not null
+                    and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as real_invoices_amount_12_months,
         sum(case 
                 when i.paid_at >= date_trunc('month', ip.month - interval '3 months') 
                     and i.contract_id < 0 
-                    and i.root_invoice_id is not null
+                    and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as deel_invoices_amount_3_months,
         sum(case 
                 when i.paid_at >= date_trunc('month', ip.month - interval '6 months') 
                     and i.contract_id < 0 
-                    and i.root_invoice_id is not null
+                    and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as deel_invoices_amount_6_months,
         sum(case 
                 when i.paid_at >= date_trunc('month', ip.month - interval '12 months') 
                     and i.contract_id < 0 
-                    and i.root_invoice_id is not null
+                    and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as deel_invoices_amount_12_months

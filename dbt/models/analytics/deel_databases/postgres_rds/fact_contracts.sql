@@ -114,7 +114,7 @@ inv_first_last as (
         contract_id,
         min(paid_at) as first_payment_at,
         max(paid_at) as last_payment_at
-    from {{ active_snapshot('invoices_snapshot') }}
+    from {{ ref('base_invoices') }}
     where 
         status = 'paid'
         and paid_at is not null

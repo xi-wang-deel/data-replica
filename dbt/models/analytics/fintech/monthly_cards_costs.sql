@@ -8,12 +8,12 @@
 select 
     date_trunc('month', paid_at) as month,
     contractor_profile_id as contractor_id,
-    sum(amount / coalesce(currency_rates['rates'][currency],1)::numeric(38,8)) as amount_usd
+    sum(amount_usd) as amount_usd
 from 
-    {{ active_snapshot('invoices_snapshot') }}
+    {{ ref('base_invoices') }}
 where 
     team_id = 34784
     and status = 'paid'
     and contract_id > 0
-    and root_invoice_id is not null
+    and is_parent_invoice = false
 group by 1,2

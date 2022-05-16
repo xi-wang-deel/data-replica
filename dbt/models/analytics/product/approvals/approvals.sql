@@ -109,24 +109,14 @@ from
     status_history as hist
     left join {{ active_snapshot('payment_cycle_snapshot') }} as pay
         on hist.payment_cycle_id = pay.payment_cycle_id
-        and pay.dbt_valid_to is null
-        and pay._fivetran_deleted = false
     left join {{ active_snapshot('contract_snapshot') }} as contr
         on hist.contract_id = contr.contract_id
-        and contr.dbt_valid_to is null
-        and contr._fivetran_deleted = false
-    left join {{ active_snapshot('invoices_snapshot') }} as invo
+    left join {{ ref('base_invoices') }} as invo
         on hist.invoice_id = invo.invoice_id
-        and invo.dbt_valid_to is null
-        and invo._fivetran_deleted = false
     left join {{ active_snapshot('teams_snapshot') }} as team
         on team.team_id = contr.team_id
-        and team.dbt_valid_to is null
-        and team._fivetran_deleted = false
     left join {{ active_snapshot('profile_snapshot') }} as prof
         on prof.profile_id = hist.reviewer_profile_id
-        and prof.dbt_valid_to is null
-        and prof._fivetran_deleted = false
 group by
     1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
 order by

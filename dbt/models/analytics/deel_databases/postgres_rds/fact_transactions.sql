@@ -33,13 +33,14 @@ select
     t.completed_at,
     abs(t.amount) as amount_local_currency,
     t.currency as transaction_currency,
+    -- apply conversion directly here
     iff(t.currency = 'USD', 1, coalesce(i.currency_rates['rates'][t.currency], wi.rates['rates'][t.currency], fx.rate)::numeric(38,8)) as currency_fx_rate,
     abs(t.amount) / currency_fx_rate as amount_usd,
     coalesce(c.country, wi.payload['address']['country'], ts.country, org.legal_entity_country_code, pr.country, 'Unknown') as transaction_country,
     coalesce(i.payment_method, wi.used_psp, wm.payment_method) as used_psp
 from
      {{ active_snapshot('transactions_snapshot') }} as t
-    left join {{ active_snapshot('invoices_snapshot') }} as i
+    left join {{ ref('base_invoices') }} as i
         on i.invoice_id = t.invoice_id
     left join {{ active_snapshot('withdrawal_snapshot') }} as wi
         on wi.transaction_id = t.transaction_id
