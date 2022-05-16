@@ -55,6 +55,7 @@ select
        po.name,
        po.domain,
        po.billing_country_code,
+       po.has_early_invoice_processing,
        po.source,
        po.company_segment,
        po.owner_id as sf_account_owner_id,
