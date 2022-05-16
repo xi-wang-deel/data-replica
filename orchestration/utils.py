@@ -28,7 +28,7 @@ class BColors:
     UNDERLINE = '\033[4m'
 
 
-def get_pr_files(wanted_folder: list=None) -> dict:  
+def get_pr_files(wanted_folders: list=None) -> dict:  
     """Get the files from the pull request by folders"""
     global PR_NUMBER
 
@@ -48,7 +48,7 @@ def get_pr_files(wanted_folder: list=None) -> dict:
         res = make_request(pr_endpoint, headers=headers).json()
         PR_NUMBER = [pr['number'] for pr in res][0]
         
-        return get_pr_files(wanted_folder)
+        return get_pr_files(wanted_folders)
 
     else:
         raise Exception('No PR number found')
@@ -60,15 +60,12 @@ def get_pr_files(wanted_folder: list=None) -> dict:
         res = make_request(res.links['next']['url'], headers=headers)
         file_response.extend(res.json())
 
-    files = dict()
+    files = {f: [] for f in wanted_folders} if wanted_folders else {}
     for f in file_response:
         file_parts = f['filename'].split('/')
 
-        if wanted_folder and file_parts[0] not in wanted_folder:
+        if wanted_folders and file_parts[0] not in files:
             continue
-
-        if file_parts[0] not in files:
-            files[file_parts[0]] = []
 
         files[file_parts[0]].append({'filename':f['filename'], 'status':f['status']})
 
