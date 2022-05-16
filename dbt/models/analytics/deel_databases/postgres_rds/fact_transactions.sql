@@ -34,7 +34,7 @@ select
     abs(t.amount) as amount_local_currency,
     t.currency as transaction_currency,
     -- apply conversion directly here
-    iff(t.currency = 'USD', 1, coalesce(i.currency_rates['rates'][t.currency], wi.rates['rates'][t.currency], fx.rate)::numeric(38,8)) as currency_fx_rate,
+    iff(t.currency in ('USD', 'USDC'), 1, coalesce(i.currency_rates['rates'][t.currency], wi.rates['rates'][t.currency], fx.rate)::numeric(38,8)) as currency_fx_rate,
     abs(t.amount) / currency_fx_rate as amount_usd,
     coalesce(c.country, wi.payload['address']['country'], ts.country, org.legal_entity_country_code, pr.country, 'Unknown') as transaction_country,
     coalesce(i.payment_method, wi.used_psp, wm.payment_method) as used_psp
@@ -55,5 +55,5 @@ from
     left join {{ active_snapshot('profile_snapshot') }} as pr
         on pr.profile_id = t.profile_id
     left join conversion fx
-        on t.currency =fx.to_currency
+        on t.currency = fx.to_currency
         and t.created_at = fx.conversion_date 

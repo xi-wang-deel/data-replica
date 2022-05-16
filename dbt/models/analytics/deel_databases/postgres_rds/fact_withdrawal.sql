@@ -29,7 +29,7 @@ select
     w.payload['address']['postCode']::string as post_code,
     w.payload['address']['country']::varchar as country,
     ifnull(w.payload['currency'], w.payload['withdrawalCurrency'])::varchar as currency,
-    iff(t.currency = 'USD', 1, ifnull(w.rates['rates'][t.currency], c.rate))::numeric(38, 8) as conversion_rate,
+    iff(t.currency in ('USD', 'USDC'), 1, ifnull(w.rates['rates'][t.currency], c.rate))::numeric(38, 8) as conversion_rate,
     w.rates,
     w.withdrawal_method,
     w.settlement_amount,
