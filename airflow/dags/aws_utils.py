@@ -37,7 +37,7 @@ def aws_secret(secret_id: str) -> str:
 
 class S3Interface(S3Hook):
     
-    def __init__(self, bucket_name: str='deel-data'):
+    def __init__(self, bucket_name: str=Variable.get('s3_bucket')):
         super().__init__(aws_conn_id='s3_conn')
         self.bucket_name = bucket_name
 
@@ -107,7 +107,8 @@ class S3Interface(S3Hook):
 
 def prep_copy_file(s3: S3Interface, files: list, archive_folder: str):
     
-    copy_sql = 'use schema api;'
+    raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW') # Remove the default after rebooking airflow
+    copy_sql = f'use schema {raw_db}.api;'
 
     for file_path in files:
         s3.archive(file_path, archive_folder)
@@ -116,7 +117,6 @@ def prep_copy_file(s3: S3Interface, files: list, archive_folder: str):
         filename = os.path.basename(file_path)
         table_name = filename.replace('.csv', '')
         headers = get_csv_headers(file_path)
-        raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW') # Remove the default after rebooking airflow
         s3_stage = 's3_stage' if Variable.get('is_prod', 'false') == 'true' else 'dev_s3_stage'
 
         copy_sql += f"""

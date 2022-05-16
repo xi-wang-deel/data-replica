@@ -10,7 +10,7 @@ from aws_utils import (
     aws_secret,
     prep_copy_file
 )
-from utils import (
+from airflow_utils import (
     make_request,
     write_dict_csv
 )

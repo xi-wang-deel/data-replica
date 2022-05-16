@@ -11,7 +11,7 @@ from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-from utils import exe_cmd
+from airflow_utils import exe_cmd
 from dbt_utils import DBT_CONFIG
 from snowflake_utils import check_snapshot_duplicates
 from deel.contract_data import insert_contract_data_changes
