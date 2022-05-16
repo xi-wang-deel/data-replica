@@ -183,6 +183,7 @@ explore: tickets {
     view_label: "Escalations to EX team"
     type: left_outer
     sql_on: ${tickets.id} = ${tickets_escalations_to_emp_exp.ticket_id} ;;
+    sql_where: ${tickets_escalations_to_emp_exp.escalation_type} = 'Escalated to ex' or ${tickets_escalations_to_emp_exp.escalation_type} is null;;
     relationship: one_to_one
   }
 

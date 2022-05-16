@@ -570,6 +570,27 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."WHAT_IS_LACKING_AUTHOR_NAME" ;;
   }
 
+  dimension: was_escalated_to_enginnering {
+    label: "Was Escalated to Engineering"
+    type: yesno
+    sql: ${TABLE}."LABEL_WAS_ESCALATED_TO_ENGINEERING";;
+    description: "When ticket labeled as escalated to Engineering Team"
+  }
+
+  dimension: was_escalated_to_fintechops {
+    label: "Was Escalated to Fintechops"
+    type: yesno
+    sql: ${TABLE}."LABEL_WAS_ESCALATED_TO_FINTECHOPS";;
+    description: "When ticket labeled as escalated to Fintechops"
+  }
+
+  dimension: was_escalated_to_techops {
+    label: "Was Escalated to Techops"
+    type: yesno
+    sql: ${TABLE}."LABEL_WAS_ESCALATED_TO_TECHOPS";;
+    description: "When ticket labeled as escalated to Techops"
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

@@ -165,6 +165,11 @@ view: zd_chatloads_per_active {
     sql: ${total_distinct_card_users} ;;
   }
 
+  measure: overall_cards_tickets_escalated_to_jira {
+    type: average
+    sql: (${zd_cards_tickets_escalated_to_techops} + ${zd_cards_escalated_to_fintech} + ${zd_cards_escalated_to_payments_eng})  ;;
+  }
+
   measure: overall_cards_tickets_escalated_to_techops {
     type: average
     sql: ${zd_cards_tickets_escalated_to_techops} ;;
