@@ -66,6 +66,22 @@ combined_epic_assigned as (
     from {{ ref('jira_issues') }}
     where issue_type != 'Epic'
     group by 1
+),
+
+label_search as (
+    select
+        lab.issue_id,
+        case
+            when array_contains('escalated-engineering'::variant, lab.labels_array) then true
+        end as label_was_escalated_to_engineering,
+        case
+            when array_contains('escalated-fintech-ops'::variant, lab.labels_array) then true
+        end as label_was_escalated_to_fintechops,
+        case
+            when array_contains('escalated-tech-ops'::variant, lab.labels_array) then true
+        end as label_was_escalated_to_techops
+    from {{ ref('jira_issues') }} as lab
+    group by 1,2,3,4
 )
 
 select
@@ -168,7 +184,10 @@ select
     ji.withdrawal_currency,
     ji.eor_main_category,
     ji.what_is_lacking_escalation_reason,
-    ji.what_is_lacking_author_name
+    ji.what_is_lacking_author_name,
+    lab.label_was_escalated_to_engineering,
+    lab.label_was_escalated_to_fintechops,
+    lab.label_was_escalated_to_techops
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id
@@ -178,4 +197,6 @@ from {{ ref('jira_issues') }} ji
         on hvi.issue_id = coalesce(ji.epic_issue_id, ji.issue_id)
     left join combined_epic_assigned cea
         on cea.epic_key = coalesce(ji.epic_key, ji.issue_key)
+    left join label_search as lab
+        on lab.issue_id = ji.issue_id
 -- test

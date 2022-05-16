@@ -680,6 +680,15 @@ what_is_lacking as (
         and fo.name is not null
 ),
 
+labels_array as (
+    select
+        multi2.issue_id,
+        array_agg(multi2.value) as labels_array
+    from {{ source('jira','issue_multiselect_history') }} as multi2
+    where multi2.is_active ilike '%true%'
+    group by 1
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -831,7 +840,8 @@ combine as (
         wc.withdrawal_currency,
         emc.eor_main_category,
         wil.what_is_lacking_escalation_reason,
-        wil.what_is_lacking_author_name
+        wil.what_is_lacking_author_name,
+        laba.labels_array
 
     from
         issues as ilsp
@@ -919,6 +929,8 @@ combine as (
             on wc.issue_id = ilsp.issue_id
         left join what_is_lacking as wil
             on wil.issue_id = ilsp.issue_id
+        left join labels_array as laba
+            on laba.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -1006,7 +1018,8 @@ select
     eor_main_category,
     withdrawal_currency,
     what_is_lacking_escalation_reason,
-    what_is_lacking_author_name
+    what_is_lacking_author_name,
+    labels_array
 
 from combine
 
