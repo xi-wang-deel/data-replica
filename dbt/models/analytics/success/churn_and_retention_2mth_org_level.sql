@@ -107,7 +107,6 @@ first_month_by_org as (
         current_revenue as mrr_start
     from
         initial_activity
-    --where organization_id in ('4043','5896','8467','7015','7246','3755','4537','14719','13582','13526') -- for testing cohort analysis
     qualify row_number() over(partition by organization_id order by analysed_month asc) = 1
 ),
 
@@ -157,6 +156,7 @@ final_lag as (
                 and prev_activity_type = 'Churn 2 mths' then 'Returning 2 mths'
             else ia.activity_type
         end as activity_type_v2,
+        case when activity_type_v2 = 'Returning 2 mths' then lag(ia.analysed_month) over (partition by ia.organization_id order by ia.analysed_month asc) end as prev_churn_date,
         *
     from
         initial_activity_with_stats ia
@@ -171,6 +171,7 @@ select
     f.mrr_start,
     f.latest_2mth_churn,
     datediff(month, f.analysed_month, f.latest_2mth_churn) as month_since_churn,
+    f.prev_churn_date,
     -- 2 months churn & retention
     count(distinct case when f.activity_type_v2 in ('New', 'Returning 2 mths') then f.organization_id end) as new_orgs_v2,
     count(distinct case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth', 'Returning 1 mth', 'Churn 2 mths') then f.organization_id end) as orgs_at_the_beginning_v2,
@@ -217,5 +218,5 @@ select
 from final_lag f
 where
       f.analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
-group by 1, 2, 3, 4, 5, 6, 7, 8
+group by 1, 2, 3, 4, 5, 6, 7, 8, 9
 order by 1, 2, 3
