@@ -7,6 +7,7 @@
 
 select
     created_at,
+    updated_at
     request_id,
     uuid,
     amount,
