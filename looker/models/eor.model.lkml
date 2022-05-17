@@ -89,6 +89,12 @@ explore: fact_eor_contracts {
     sql_on: ${fact_eor_contracts.employment_country} = ${country.alpha_2} ;;
     relationship: many_to_one
   }
+  join: nationality_country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${fact_eor_contracts.employee_nationality} = ${country.alpha_2} ;;
+    relationship: many_to_one
+  }
   join: eor_contract_history {
     type: left_outer
     sql_on: ${fact_eor_contracts.eor_contract_id} = ${eor_contract_history.eor_contract_id} ;;
@@ -339,6 +345,7 @@ explore: fact_eor_contracts {
     from: fact_eor_compliance_documents
     type: left_outer
     sql_on: ${eor_compliance_documents.eor_contract_id} = ${fact_eor_contracts.eor_contract_id} ;;
+    sql_where: ${eor_compliance_documents.title} not in ('Employee Agreement', 'Proof of employment eligibility') and ${eor_compliance_documents.is_obsolete} = 'No' ;;
     relationship: many_to_one
   }
 

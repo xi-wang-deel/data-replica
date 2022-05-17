@@ -228,7 +228,7 @@ view: fact_eor_compliance_documents {
 
   measure: pct_missing_mandatory_documents {
     type: number
-    sql: ${count_not_delivered_mandatory} / ${count_required_mandatory} ;;
+    sql: ${count_not_delivered_mandatory} / nullif(${count_required_mandatory},0) ;;
     drill_fields: [details*]
   }
 }
