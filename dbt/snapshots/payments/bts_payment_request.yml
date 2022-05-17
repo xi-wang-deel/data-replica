@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: bts_payment_request_snapshot
+    description: ""
+
+    columns:
+      - name: request_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

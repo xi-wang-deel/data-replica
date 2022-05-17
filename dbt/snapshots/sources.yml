@@ -143,4 +143,14 @@ sources:
     database: RAW
     tables:
       - name: zd_jira_links
-  
+
+  - name: deel_bts
+    database: RAW
+    tables:
+      - name: paymentrequests
+
+  - name: deel_payments_admin
+    database: RAW
+    tables:
+      - name: paymentrequests
+
