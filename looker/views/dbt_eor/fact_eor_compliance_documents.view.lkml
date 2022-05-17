@@ -2,9 +2,15 @@ view: fact_eor_compliance_documents {
   sql_table_name: "DBT_EOR"."FACT_EOR_COMPLIANCE_DOCUMENTS"
     ;;
 
+  dimension: compound_primary_key {
+    primary_key: yes
+    hidden: yes
+    type: string
+    sql: CONCAT(${TABLE}."CONTRACT_REQUIREMENT_ID", ' ', ${TABLE}."EOR_CONTRACT_ID") ;;
+  }
+
   dimension: contract_requirement_id {
     type: number
-    primary_key: yes
     sql: ${TABLE}."CONTRACT_REQUIREMENT_ID" ;;
   }
 
@@ -155,6 +161,7 @@ view: fact_eor_compliance_documents {
       title,
       is_required_for_payroll,
       is_delivered,
+      is_optional,
       file_created_date,
       file_approved_date,
       file_status,
@@ -189,15 +196,39 @@ view: fact_eor_compliance_documents {
     drill_fields: [details*]
   }
 
+  measure: count_not_delivered {
+    type: sum
+    sql: case when ${is_delivered} = false then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
   measure: count_delivered_mandatory {
     type: sum
     sql: case when ${is_delivered} = true and (${is_optional} = false or ${is_optional} is null) then 1 else 0 end ;;
     drill_fields: [details*]
   }
 
+  measure: count_not_delivered_mandatory {
+    type: sum
+    sql: case when ${is_delivered} = false and (${is_optional} = false or ${is_optional} is null) then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
   measure: count_delivered_required_for_payroll {
     type: sum
     sql: case when ${is_delivered} = true and ${is_required_for_payroll} = true then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_not_delivered_required_for_payroll {
+    type: sum
+    sql: case when ${is_delivered} = false and ${is_required_for_payroll} = true then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: pct_missing_mandatory_documents {
+    type: number
+    sql: ${count_not_delivered_mandatory} / ${count_required_mandatory} ;;
     drill_fields: [details*]
   }
 }
