@@ -24,6 +24,7 @@ select distinct
     nullif(a.healthscore, '')::decimal(8,2) as health_score,
     nullif(a.source, '') as source,
     nullif(a.npsscore, '') as nps_score,
+    nullif(has_early_invoice_processing, '')::boolean as has_early_invoice_processing,
 
     nullif(a.billing_country_code, '') as billing_country_code,
     nullif(a.lastoutboundmessagetimestamp, '')::timestamp_tz as last_outbound_message_at,
@@ -77,6 +78,7 @@ select distinct
     nullif(a."SFDC.AM_ACCOUNT_OWNER__R.EMAIL", '') as sf_am_account_owner_email,
     nullif(a."SFDC.USER__C", '') as sf_user,
     nullif(a."SFDC.USER__R.EMAIL", '') as sf_user_email,
+    nullif(a."SFDC.USER__R.MANAGER__C", '') as sf_user_manager,
     nullif(a."SFDC.ONBOARDING_MANAGER_ACCOUNT_OWNER__R.MANAGER__C", '') as sf_onboarding_manager_account_owner_manager,
     nullif(a."SFDC.ONBOARDING_MANAGER_ACCOUNT_OWNER__C", '') as sf_onboarding_manager_account_owner,
     nullif(a."SFDC.ONBOARDING_MANAGER_ACCOUNT_OWNER__R.EMAIL", '') as sf_onboarding_manager_account_owner_email,
