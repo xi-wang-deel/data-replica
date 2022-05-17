@@ -7,7 +7,7 @@
 
 select
     created_at,
-    updated_at
+    updated_at,
     request_id as bts_request_id,
     uuid,
     amount,
