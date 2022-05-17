@@ -24,6 +24,7 @@ select
     pages,
     file_name,
     file_created_at,
+    file_updated_at,
     file_rejection_reason,
     file_approved_at,
     file_status,

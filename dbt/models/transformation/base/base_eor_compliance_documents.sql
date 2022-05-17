@@ -21,14 +21,15 @@ select
     cr.is_obsolete,
     cr.exclude_for_global_payroll,
     cr.pages,
-    cf.filename as file_name,
-    cf.created_at as file_created_at,
+    coalesce(cf.filename, ctf.filename) as file_name,
+    coalesce(cf.created_at, ctf.created_at) as file_created_at,
+    ctf.updated_at as file_updated_at,
     cf.rejection_reason as file_rejection_reason,
     cf.approved_at as file_approved_at,
     cf.status as file_status,
     cf.document_type as file_document_type,
     cf.file_id,
-    iff(cf.created_at is null, false, true) as is_delivered
+    iff(coalesce(cf.created_at, ctf.created_at) is null, false, true) as is_delivered
 
 from
     {{ active_snapshot('eor_contract_snapshot') }} ec
@@ -37,4 +38,8 @@ from
             and cr.type in ('employee', 'direct_employee')
             and (cr.state = ec.employment_state or cr.state is null)
     left join {{ active_snapshot('contractor_files_snapshot') }} cf
-        on cf.profile_id = ec.employee_profile_id and cf.requirement_id = cr.contract_requirement_id
+        on cf.profile_id = ec.employee_profile_id
+            and cf.requirement_id = cr.contract_requirement_id
+    left join {{ active_snapshot('contract_files_snapshot') }} ctf
+        on ctf.contract_id = ec.contract_id
+            and ctf.contract_requirement_id = cr.contract_requirement_id
