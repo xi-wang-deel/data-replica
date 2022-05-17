@@ -70,6 +70,12 @@ view: churn_and_retention_2mth {
     sql: datediff(month, ${latest_2mth_churn_date}, ${analysed_month_date});;
   }
 
+  dimension: is_latest_churn_2mth {
+    group_label: "Churn/Return Analytics"
+    type: yesno
+    sql: ${TABLE}."IS_LATEST_CHURN_2MTH" ;;
+  }
+
   dimension_group: prev_2mth_churn {
     group_label: "Churn/Return Analytics"
     type: time
@@ -277,15 +283,15 @@ view: churn_and_retention_2mth {
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: case when ${activity_type} = 'Churn 2 mths' and ${latest_2mth_churn_date} > ${analysed_month_date} then ${TABLE}."CHURNED_MRR_V2" else null end ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_mrr_v2]
+    sql: case when ${activity_type} = 'Churn 2 mths' and ((${latest_2mth_churn_date} <> ${analysed_month_date}) OR ${is_latest_churn_2mth} = FALSE) then ${TABLE}."CHURNED_MRR_V2" end ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_and_return_mrr]
   }
 
   measure: churn_and_return_orgs {
     group_label: "Churn/Return Analytics"
     type: sum
-    sql: case when ${activity_type} = 'Churn 2 mths' and ${latest_2mth_churn_date} > ${analysed_month_date} then ${TABLE}."CHURNED_ORGS_V2" else null end ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_orgs_v2]
+    sql: case when ${activity_type} = 'Churn 2 mths' and ((${latest_2mth_churn_date} <> ${analysed_month_date}) OR ${is_latest_churn_2mth} = FALSE) then ${TABLE}."CHURNED_ORGS_V2" end ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_and_return_orgs]
   }
 
   measure: churn_final_mrr {
@@ -293,15 +299,22 @@ view: churn_and_retention_2mth {
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: case when ${activity_type} = 'Churn 2 mths' and ${latest_2mth_churn_date} = ${analysed_month_date} then ${TABLE}."CHURNED_MRR_V2" else null end ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_mrr_v2]
+    sql: case when ${activity_type} = 'Churn 2 mths' and ${latest_2mth_churn_date} = ${analysed_month_date} and ${is_latest_churn_2mth} = TRUE then ${TABLE}."CHURNED_MRR_V2" end ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_final_mrr]
   }
 
   measure: churn_final_orgs {
     group_label: "Churn/Return Analytics"
     type: sum
-    sql: case when ${activity_type} = 'Churn 2 mths' and ${latest_2mth_churn_date} = ${analysed_month_date} then ${TABLE}."CHURNED_ORGS_V2" else null end ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churned_orgs_v2]
+    sql: case when ${activity_type} = 'Churn 2 mths' and ${latest_2mth_churn_date} = ${analysed_month_date} and ${is_latest_churn_2mth} = TRUE then ${TABLE}."CHURNED_ORGS_V2" end ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_final_orgs]
+  }
+
+  measure: churn_and_growth_orgs {
+    group_label: "Churn/Return Analytics"
+    type: sum
+    sql: case when ${activity_type} = 'Churn 2 mths' and ${TABLE}."CHURNED_MRR_V2" < ${TABLE}."FINAL_REVENUE" then ${TABLE}."CHURNED_ORGS_V2" else null end ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_and_growth_orgs]
   }
 
   measure: current_revenue {
