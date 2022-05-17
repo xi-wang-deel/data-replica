@@ -40,13 +40,55 @@ view: churn_and_retention_2mth {
   dimension: month_since_start {
     group_label: "Cohort Analytics"
     type: number
-    sql: ${TABLE}."MONTH_SINCE_START" ;;
+    sql: datediff(month, ${subscription_start_date}, ${analysed_month_date};;
   }
 
   dimension: month_since_start_groups {
     group_label: "Cohort Analytics"
     type: string
     sql: case when ${month_since_start} = 0 then '1) Start Phase (0)' when ${month_since_start} >= 1 and ${month_since_start} <= 3 then '2) Onboarding Phase (1-3)' when ${month_since_start} >= 4 and ${month_since_start} <= 6 then '3) Invest Phase (4-6)' when ${month_since_start} >= 7 and ${month_since_start} <= 12 then '4) Grow Phase (7-12)' else '5) Year 2+ Phase' end;;
+  }
+
+  dimension_group: latest_2mth_churn {
+    group_label: "Churn/Return Analytics"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."LATEST_2MTH_CHURN" ;;
+  }
+
+  dimension: month_since_churn {
+    group_label: "Cohort Analytics"
+    type: number
+    sql: datediff(month, ${latest_2mth_churn_date}, ${analysed_month_date});;
+  }
+
+  dimension_group: prev_2mth_churn {
+    group_label: "Churn/Return Analytics"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."PREV_2MTH_CHURN" ;;
+  }
+
+  dimension: months_till_return_2mth {
+    group_label: "Churn/Return Analytics"
+    type: number
+    sql: datediff(month, ${prev_2mth_churn_date}, ${analysed_month_date});;
   }
 
   dimension: activity_type {
@@ -58,6 +100,11 @@ view: churn_and_retention_2mth {
     type: number
     hidden:  yes
     sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  measure: avg_time_return_2mth {
+    type: average
+    sql: ${months_till_return_2mth} ;;
   }
 
   measure: orgs_at_the_beginning_v2 {
@@ -179,6 +226,14 @@ view: churn_and_retention_2mth {
     sql: ${TABLE}."MRR_START" ;;
   }
 
+  measure: final_revenue{
+    group_label: "Churn/Return Analytics"
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."FINAL_REVENUE" ;;
+  }
+
   measure: mrr_retention_v2 {
     type:  number
     value_format_name: percent_2
@@ -215,21 +270,6 @@ view: churn_and_retention_2mth {
     group_label: "Cohort Analytics"
     type: count_distinct
     sql: ${analysed_month_month} ;;
-  }
-
-  dimension_group: latest_2mth_churn {
-    group_label: "Churn/Return Analytics"
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."LATEST_2MTH_CHURN" ;;
   }
 
   measure: churn_and_return_mrr {
