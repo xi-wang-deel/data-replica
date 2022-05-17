@@ -1095,7 +1095,7 @@ view: fact_eor_contracts {
 
   dimension: proof_of_work_status {
     type: string
-    sql: ${TABLE}."PROOF_OF_WORK_STATUS" ;;
+    sql: case when ${TABLE}."PROOF_OF_WORK_STATUS" is null then 'not_reviewed' else ${TABLE}."PROOF_OF_WORK_STATUS" end   ;;
   }
 
   dimension_group: proof_of_work_expiration_date {
