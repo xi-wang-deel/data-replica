@@ -32,7 +32,7 @@ select
     iff(coalesce(cf.created_at, ctf.created_at) is null, false, true) as is_delivered
 
 from
-    {{ active_snapshot('eor_contract_snapshot') }} ec
+    {{ ref('base_eor_contracts') }} ec
     left join {{ active_snapshot('contract_requirements_snapshot') }} cr
         on (cr.country = ec.employment_country or cr.country is null)
             and cr.type in ('employee', 'direct_employee')
