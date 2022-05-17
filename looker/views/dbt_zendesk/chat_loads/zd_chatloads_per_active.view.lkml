@@ -145,6 +145,11 @@ view: zd_chatloads_per_active {
     sql: ${eor_oshd_tickets};;
   }
 
+  measure: overall_platform_oshd_tickets {
+    type: average
+    sql: ${platform_oshd_tickets};;
+  }
+
   measure: overall_ticket_counts {
     type: sum
     sql: ${ticket_counts};;
