@@ -8,7 +8,7 @@
 select
     created_at,
     updated_at
-    request_id,
+    request_id as bts_request_id,
     uuid,
     amount,
     currency,
