@@ -1,0 +1,67 @@
+view: fact_bts_payment_requests {
+  sql_table_name: "DBT_PAYMENTS"."FACT_BTS_PAYMENT_REQUESTS"
+    ;;
+
+  dimension: amount {
+    type: number
+    sql: ${TABLE}."AMOUNT" ;;
+  }
+
+  dimension: bts_request_id {
+    type: number
+    sql: ${TABLE}."BTS_REQUEST_ID" ;;
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT";;
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}."CURRENCY" ;;
+  }
+
+  dimension: purpose {
+    type: string
+    sql: ${TABLE}."PURPOSE" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: uuid {
+    type: string
+    sql: ${TABLE}."UUID" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+}
