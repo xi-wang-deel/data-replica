@@ -1231,16 +1231,16 @@ view: fact_eor_contracts {
   dimension: proof_of_work_expiration_category {
     type: string
     sql: case
-            when datediff(day, current_date(), ${proof_of_work_expiration_date_date}) <= 0 then 'C) POW Expired'
-            when datediff(day, current_date(), ${proof_of_work_expiration_date_date}) <= 30 then 'B) POW Expiring within 30 days'
-            when datediff(day, current_date(), ${proof_of_work_expiration_date_date}) > 30 then 'A) POW Expiring in more than 30 days'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date_date}) <= 0 then 'C) PoW Expired'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date_date}) <= 90 then 'B) PoW expiring in the next 3 months'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date_date}) > 90 then 'A) PoW expiring in more than 3 months'
          end
             ;;
-    html: {% if value == 'A) POW Expiring in more than 30 days' %}
+    html: {% if value == 'A) PoW expiring in more than 3 months' %}
       <div style="color: #58933f; font-size:100%; text-align:center">{{ rendered_value }}</div>
-      {% elsif value == 'B) POW Expiring within 30 days' %}
+      {% elsif value == 'B) PoW expiring in the next 3 months' %}
       <div style="color: #e1ae14; font-size:100%; text-align:center">{{ rendered_value }}</div>
-      {% elsif value == 'C) POW Expired' %}
+      {% elsif value == 'C) PoW Expired' %}
       <div style="color: #cc0000; font-size:100%; text-align:center">{{ rendered_value }}</div>
       {% else %}
       <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
