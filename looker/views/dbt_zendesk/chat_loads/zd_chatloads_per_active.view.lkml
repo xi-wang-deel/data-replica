@@ -230,7 +230,7 @@ view: zd_chatloads_per_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Payments' THEN ${payments_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts' THEN ${contracts_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${eor_oshd_tickets}/NULLIF(${count_eor_contracts_active}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${platform_oshd_tickets}/NULLIF((${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${platform_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
         END ;;
     drill_fields: [month_month, payments_oshd_tickets, contracts_oshd_tickets, eor_oshd_tickets]
   }
