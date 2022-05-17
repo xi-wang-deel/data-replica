@@ -20,6 +20,7 @@ where
     and i.root_invoice_id is null
     and i.created_at > '2021-01-01'
     and date_trunc('month', i.created_at) < date_trunc('month', current_date)
+    and exists (select 1 from raw.deel_public.teams where name not ilike '%shield%' and isdeelshield = false and id = c.team_id)
     and not exists (select 1 from raw.deel_accounting.journalentries j where type = 'CLIENT_PAYMENT' and try_cast(j.reference as int) = i.id)
 
 union
@@ -53,4 +54,5 @@ where
     and i.root_invoice_id is null
     and i.created_at > '2021-01-01'
     and date_trunc('month', i.created_at) < date_trunc('month', current_date)
+    and exists (select 1 from raw.deel_public.teams where name not ilike '%shield%' and isdeelshield = false and id = c.team_id)
     and not exists (select 1 from raw.deel_accounting.journalentries j where type = 'CLIENT_PAYMENT' and try_cast(j.reference as int) = i.id)

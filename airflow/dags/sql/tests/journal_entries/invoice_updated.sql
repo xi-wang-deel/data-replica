@@ -15,6 +15,7 @@ where
     and c._fivetran_deleted = false
     and i.created_at > '2021-01-01'
     and date_trunc('month', i.created_at) < date_trunc('month', current_date)
+    and exists (select 1 from raw.deel_public.teams where name not ilike '%shield%' and isdeelshield = false and id = c.team_id)
     and not exists (select 1 from raw.deel_accounting.journalentries j where type = 'INVOICE_UPDATED' and try_cast(j.reference as int) = i.id)
 
 union
@@ -43,4 +44,5 @@ where
     and eor._fivetran_deleted = false
     and i.created_at > '2021-01-01'
     and date_trunc('month', i.created_at) < date_trunc('month', current_date)
+    and exists (select 1 from raw.deel_public.teams where name not ilike '%shield%' and isdeelshield = false and id = c.team_id)
     and not exists (select 1 from raw.deel_accounting.journalentries j where type = 'INVOICE_UPDATED' and try_cast(j.reference as int) = i.id)

@@ -15,6 +15,7 @@ where
     and w._fivetran_deleted = false
     and t._fivetran_deleted = false
     and r._fivetran_deleted = false
+    and w.payment_method != 'deel_card'
     and w.created_at > '2021-01-01'
     and date_trunc('month', w.created_at) < date_trunc('month', current_date)
     and not exists (select 1 from raw.deel_accounting.journalentries j where type = 'CONTRACTOR_WITHDRAWAL' and try_cast(regexp_replace(j.reference, '[^0-9]+', '') as int) = w.id)
