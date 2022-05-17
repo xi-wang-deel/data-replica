@@ -77,6 +77,7 @@ select distinct
     nullif(a."SFDC.AM_ACCOUNT_OWNER__R.EMAIL", '') as sf_am_account_owner_email,
     nullif(a."SFDC.USER__C", '') as sf_user,
     nullif(a."SFDC.USER__R.EMAIL", '') as sf_user_email,
+    nullif(a."SFDC.ONBOARDING_MANAGER_ACCOUNT_OWNER__R.MANAGER__C", '') as sf_onboarding_manager_account_owner_manager,
     nullif(a."SFDC.ONBOARDING_MANAGER_ACCOUNT_OWNER__C", '') as sf_onboarding_manager_account_owner,
     nullif(a."SFDC.ONBOARDING_MANAGER_ACCOUNT_OWNER__R.EMAIL", '') as sf_onboarding_manager_account_owner_email,
     nullif(a."SFDC.TEAM_SIZE_SEGMENT__C", '') as sf_team_size_segment,
