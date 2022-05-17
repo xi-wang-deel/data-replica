@@ -749,6 +749,17 @@ dimension_group: sla_start_timer{
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${first_assigned_quarter}
     END ;;
   }
+
+  dimension: dynamic_timeframe_ticket_created {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_day_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_day_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_day_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_day_quarter}
+    END ;;
+  }
 #######################
 #      MEASURES       #
 #######################
