@@ -432,6 +432,7 @@ explore: fact_screenings {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_screenings.entity_id} = ${contractor.profile_id};;
+    sql_where: ${contractor.profile_type} = 'contractor' ;;
   }
 
   join: client {
@@ -439,6 +440,7 @@ explore: fact_screenings {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_screenings.entity_id} = ${client.profile_id} ;;
+    sql_where: ${client.profile_type} = 'client' ;;
   }
 
   join: contractor_country {
