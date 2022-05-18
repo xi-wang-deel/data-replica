@@ -5,6 +5,8 @@
     tags = ["hourly", "transform"]
 ) }}
 
+-- This should probably read from contract_snapshots instead of fact_contracts. Will look into re-write
+
 with active_eor_payrolls as (
     select distinct
         d.date,
@@ -32,6 +34,11 @@ active_contracts as (
             else 0
         end as is_end_of_quarter_or_now,
         c.contract_id,
+        c.client_profile_id,
+        c.contractor_profile_id,
+        c.team_id,
+        c.is_shielded,
+        c.organization_id,
         'https://admin.deel.network/contracts/' || c.contract_oid as admin_dash_link,
         c.contract_type,
         c.status as contract_status,
@@ -66,7 +73,7 @@ active_contracts as (
         iff(p.eor_contract_id is null, false, true) as is_payroll_active
     from 
         {{ ref('dim_date') }} d
-        left join {{ active_snapshot('contract_snapshot') }} c
+        left join {{ ref('fact_contracts') }} c
             on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
             and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
             and c.contract_id > 0
@@ -98,35 +105,40 @@ active_contracts as (
 )
 
 select
-    ca.date,
-    ca.is_month_last_day_or_now,
-    ca.is_end_of_quarter_or_now,
-    ca.contract_id,
-    ca.admin_dash_link,
-    ca.contract_type,
-    ca.contract_status,
-    ca.completed_date,
-    ca.start_date,
-    iff(to_char(ca.date, 'YYYY-MM') < to_char(ca.start_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_contract,
-    ca.client_email,
-    ca.client_name,
-    ca.client_country,
-    ca.client_last_organization_id,
-    ca.contractor_email,
-    ca.contractor_name,
-    ca.contractor_country,
-    ca.company_name,
-    ca.previous_date,
-    ca.next_date,
+    date,
+    is_month_last_day_or_now,
+    is_end_of_quarter_or_now,
+    contract_id,
+    client_profile_id,
+    contractor_profile_id,
+    organization_id,
+    team_id,
+    is_shielded,
+    admin_dash_link,
+    contract_type,
+    contract_status,
+    completed_date,
+    start_date,
+    iff(to_char(date, 'YYYY-MM') < to_char(start_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_contract,
+    client_email,
+    client_name,
+    client_country,
+    client_last_organization_id,
+    contractor_email,
+    contractor_name,
+    contractor_country,
+    company_name,
+    previous_date,
+    next_date,
     -- EOR Fields
-    ca.employment_country,
-    ca.employment_state,
-    ca.eor_name,
-    ca.eor_legal_name,
-    ca.eor_type,
-    ca.eor_active_type,
-    ca.is_payroll_active,
-    case when ca.previous_date is null or ca.previous_date < date - interval '1 day' then 'activated_contract'
-         when ca.next_date is null and ca.date < current_date() then 'deactivated_contract'
+    employment_country,
+    employment_state,
+    eor_name,
+    eor_legal_name,
+    eor_type,
+    eor_active_type,
+    is_payroll_active,
+    case when previous_date is null or previous_date < date - interval '1 day' then 'activated_contract'
+         when next_date is null and date < current_date() then 'deactivated_contract'
     end as is_activated_or_deactivated
-from active_contracts ca
+from active_contracts

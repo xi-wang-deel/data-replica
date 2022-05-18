@@ -18,3 +18,11 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: fact_mrr
+    description: Monthly Recurring Revenue for each contract for each month
+    columns:
+      - name: mrr_key
+        description: MRR surrogate key
+        tests:
+          - unique
