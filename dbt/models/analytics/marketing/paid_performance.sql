@@ -99,17 +99,96 @@ final as (
             end as campaign_type,
             case
                 when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'no_name_provided' then 'not_matched'
-                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%nam%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%NA%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'US%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'RS_Prosp_FB_LAL1') and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%name%' then 'NAM'
-                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%apac%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike 'SG%') then 'APAC'
+                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%nam%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%NA%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'US%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'RS_Prosp_FB_LAL1'
+                        or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
+                                    'Search_NonBranded_DSA_NAM-T1',
+                                    'KB - Search - DSA - Hiring Guide - NAM',
+                                    'Search_Brand_NAM-T1_BM',
+                                    'Search_NonBranded_Payroll_NAM-T1_EM',
+                                    'Display_Prospecting_Discovery_NAM-T1',
+                                    'Search_NonBranded_International_NAM-T1_BM',
+                                    'Search_NonBranded_Country-Hire_NAM-T2',
+                                    'Search_NonBranded_International_NAM-T2_BM',
+                                    'Search_Competitors_NAM-T1',
+                                    'Search_Competitors_NAM-T2',
+                                    'Search_Brand_NAM-T1_EM',
+                                    'Search_Brand_NAM-T2_EM',
+                                    'Search_NonBranded_International_NAM-T1_PM')) and COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) not ilike '%name%' then 'NAM'
+                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%apac%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike 'SG%'
+                        or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
+                                    'Search_Competitors_Japan-JA',
+                                    'Search_NonBranded_International_APAC-T1_BM',
+                                    'Search_Brand_APAC-T2_EM',
+                                    'Search_Brand_APAC-Japan-JA_EM',
+                                    'Search_Brand_APAC-T2_BM',
+                                    'Search_Competitors_APAC-T1',
+                                    'Search_Brand_APAC-T1_BM',
+                                    'Search_Brand_APAC-T1_EM',
+                                    'Search_Competitors_APAC-T2',
+                                    'Search_NonBranded_Country-Hire_APAC-T2',
+                                    'Search_NonBranded_International_APAC-T2_BM')) then 'APAC'
                 when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%emea%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%EU%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like 'UK%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%baltic%'
                         or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
                                     'Estonia_Branding_FB_SeriesD',
                                     'Estonia_Branding_FB_PR',
                                     'Estonia_Branding_FB_Arileht-Article',
                                     '*KB - Search - Brand - UK_T1 - BMM',
-                                    '**KB - Search - Brand - UK_T1 - EM')) then 'EMEA'
-                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%africa%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%SA%') then 'Africa'
-                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%latam%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brazil%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%mexico%') then 'LATAM'
+                                    '**KB - Search - Brand - UK_T1 - EM',
+                                    'Search_Brand_UK-T1_BM',
+                                    'Latvia_FB_Branding_FB_PR-Launch',
+                                    'Estonia_FB_Branding_FB_PR-Delfi-Apr22',
+                                    'Estonia_FB_Branding_FB_PR-Postimees-May4',
+                                    'Estonia_FB_Branding_FB_PR-Delfi-Apr26',
+                                    'Lithuania_FB_Awareness_PR-Coverage',
+                                    'Lithuania_Branding_FB_Delfi2',
+                                    'Sweden_Branding_FB_Launch-Event-Feb22',
+                                    'Search_Competitors_EMEA-T1',
+                                    'Search_Brand_EMEA-T1_EM',
+                                    '*KB - Search - NonBranded - DSA - EMEA_T1',
+                                    'UK_Search_NonBranded',
+                                    'Search_NonBranded_International_EMEA-T2_BM',
+                                    '**KB - Search - Brand - EMEA_T1 - EM Home Page vs Inbound General - EMEA',
+                                    'Display_Prospecting_Discovery_EMEA-T1',
+                                    'KB - Search - Brand - EMEA - EM',
+                                    '*KB - Search_Competitors_EMEA_T2_Broad',
+                                    '*KB - Search_Competitors_EMEA_T1_Broad',
+                                    '*KB - Search - NonBranded - International_Payroll - EMEA_T2',
+                                    'Search_NonBranded_Country-Hire_EMEA-T1',
+                                    'Search_Brand_EMEA-T2_EM',
+                                    'Search_Brand_EMEA-T2_BM',
+                                    'Search_NonBranded_International_EMEA-T1_BM',
+                                    'Search_NonBranded_International_EMEA-T3_BM',
+                                    'Search_NonBranded_Payroll_EMEA-T1',
+                                    'Search_Brand_EMEA-T1_BM',
+                                    'Search_NonBranded_Payroll_EMEA_es',
+                                    'Search_Competitors_EMEA-T2',
+                                    'Search_NonBranded_International_EMEA-T2_PM',
+                                    '*KB - Search - NonBranded - International_Payroll - EMEA_T1',
+                                    'Search_Brand_EMEA-UKI_EM',
+                                    'Search_NonBranded_Country-Hire_EMEA-T2',
+                                    'Search_Brand_EMEA-T1_BMM-RLSA')) then 'EMEA'
+                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%africa%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) like '%SA%'
+                        or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
+                                    '*KB - Search - NonBranded - Country Hire - AFRICA_T1',
+                                    'Search_Competitors_Africa-T1',
+                                    'Search_Brand_AFRICA-T1_BM',
+                                    'Search_NonBranded_International_AFRICA-T1_EM',
+                                    'Search_NonBranded_International_AFRICA-T1_BM',
+                                    'Search_Brand_AFRICA-T1_EM' )) then 'Africa'
+                when (COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%latam%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%brazil%' or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%mexico%'
+                        or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
+                                    'Search_Brand_LATAM_Chil-Peru_BM_es',
+                                    'Search_NonBranded_Payroll_LATAM_es',
+                                    'Search_NonBranded_International_LATAM_Chil-Peru_BM_es',
+                                    '*KB - Search - Brand - LATAM_T1 - BMM(eng)',
+                                    'Search_NonBranded_Payroll_LATAM-Mexico_es',
+                                    'Search_Competitors_LATAM_br',
+                                    '*KB - Search - Brand - LATAM_T2 - BMM(eng)',
+                                    'Search_NonBranded_International_LATAM_Central-Carib_BM_es',
+                                    'Search - NonBranded - International - LATAM_T1_Broad',
+                                    'KB - Search - Brand - LATAM_T1 - EM (es)',
+                                    'Search_Brand_LATAM-T1_EM-eng',
+                                    'Search_Competitors_LATAM-T1_eng')) then 'LATAM'
                 when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%row%' then 'Rest of World'
                 when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%ww%'
                         or COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) in (
@@ -143,7 +222,13 @@ final as (
                                     'RS_FB_RTG_EngagedPost_A/BtestV2',
                                     'RS_FB_RTG_EngagedPost_A/BtestV1',
                                     'KB - Website Visitors L60 - Demo Page  - Static_A/BtestV2',
-                                    'KB - Website Visitors L60 - Demo Page  - Static_A/BtestV1')
+                                    'KB - Website Visitors L60 - Demo Page  - Static_A/BtestV1',
+                                    'Display_Discovery_Remarketing',
+                                    'Display_Discovery_Remarketing',
+                                    'KB_Display_Remarketing_WW',
+                                    'RS%20_FB_RTG_Top5OnSite',
+                                    'KB - Video - Remarketing',
+                                    'WW_Search_Competitors')
                 then 'Worldwide'
                 else 'not_matched'
             end as campaign_region,
