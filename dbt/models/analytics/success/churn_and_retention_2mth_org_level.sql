@@ -123,7 +123,7 @@ last_month_by_org as (
 latest_churn_by_org as (
     select
         organization_id,
-        analysed_month as latest_2mth_churn
+        analysed_month as latest_churn_date
     from
         initial_activity
     where activity_type = 'Churn 2 mths'
@@ -134,7 +134,7 @@ latest_churn_by_org as (
 is_last_month_churn as (
     select
         organization_id,
-        activity_type = 'Churn 2 mths' as is_latest_churn_2mth
+        activity_type = 'Churn 2 mths' as latest_is_churn
     from
         initial_activity
     where analysed_month not in (date_trunc('month', current_timestamp()), date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
@@ -148,8 +148,8 @@ initial_activity_with_stats as (
         fmbo.subscription_start,
         fmbo.mrr_start,
         lmbo.final_revenue,
-        lcbo.latest_2mth_churn,
-        ilmc.is_latest_churn_2mth,
+        lcbo.latest_churn_date,
+        ilmc.latest_is_churn,
         ia.prev_revenue,
         ia.current_revenue,
         ia.activity_type,
@@ -182,7 +182,7 @@ final_lag as (
                 and prev_activity_type = 'Churn 2 mths' then 'Returning 2 mths'
             else ia.activity_type
         end as activity_type_v2,
-        case when activity_type_v2 = 'Returning 2 mths' then lag(ia.analysed_month) over (partition by ia.organization_id order by ia.analysed_month asc) end as prev_2mth_churn,
+        case when activity_type_v2 = 'Returning 2 mths' then lag(ia.analysed_month) over (partition by ia.organization_id order by ia.analysed_month asc) end as prev_churn_date,
         *
     from
         initial_activity_with_stats ia
@@ -192,12 +192,18 @@ select
     f.analysed_month,
     f.organization_id,
     f.activity_type_v2 as activity_type,
+    f.prev_churn_date,
+    f.latest_churn_date,
+    f.latest_is_churn,
+    case
+          when f.activity_type_v2 = 'Churn 2 mths' and ((f.latest_churn_date != f.analysed_month) or f.latest_is_churn = false) then 'Churn and Return'
+          when f.activity_type_v2 = 'Churn 2 mths' and f.latest_churn_date = f.analysed_month and f.latest_is_churn = true then 'Churn Final'
+          else 'N/A'
+    end as churn_return_status,
     f.subscription_start,
     f.mrr_start,
-    coalesce(f.final_revenue,0) as final_revenue,
-    f.latest_2mth_churn,
-    f.is_latest_churn_2mth,
-    f.prev_2mth_churn,
+    coalesce(f.final_revenue,0) as latest_revenue,
+
     -- 2 months churn & retention
     count(distinct case when f.activity_type_v2 in ('New', 'Returning 2 mths') then f.organization_id end) as new_orgs_v2,
     count(distinct case when f.activity_type_v2 in ('Flat', 'Downsell', 'Upsell', 'Churn 1 mth', 'Returning 1 mth', 'Churn 2 mths') then f.organization_id end) as orgs_at_the_beginning_v2,
@@ -244,7 +250,6 @@ select
 from final_lag f
 where
       f.analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
-group by 1, 2, 3, 4, 5, 6, 7, 8, 9
+group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 order by 1, 2, 3
 
---test comment

@@ -61,7 +61,7 @@ view: churn_and_retention_2mth {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."LATEST_2MTH_CHURN" ;;
+    sql: ${TABLE}."LATEST_CHURN_DATE" ;;
   }
 
   dimension: month_since_churn {
@@ -73,7 +73,13 @@ view: churn_and_retention_2mth {
   dimension: is_latest_churn_2mth {
     group_label: "Churn/Return Analytics"
     type: yesno
-    sql: ${TABLE}."IS_LATEST_CHURN_2MTH" ;;
+    sql: ${TABLE}."LATEST_IS_CHURN" ;;
+  }
+
+  dimension: churn_return_status {
+    group_label: "Churn/Return Analytics"
+    type: string
+    sql: ${TABLE}."CHURN_RETURN_STATUS" ;;
   }
 
   dimension_group: prev_2mth_churn {
@@ -88,7 +94,7 @@ view: churn_and_retention_2mth {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."PREV_2MTH_CHURN" ;;
+    sql: ${TABLE}."PREV_CHURN_DATE" ;;
   }
 
   dimension: months_till_return_2mth {
@@ -112,17 +118,22 @@ view: churn_and_retention_2mth {
     group_label: "Churn/Return Analytics"
     type: sum
     sql: case when ${TABLE}."ACTIVITY_TYPE" = 'Returning 2 mths' then 1 else 0 end ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, activity_type, analysed_month_date, prev_2mth_churn_date, returning_2mth_orgs]
   }
 
   measure: avg_month_return_2mth {
+    group_label: "Churn/Return Analytics"
     type: average
     value_format:"0.00"
     sql: ${months_till_return_2mth} ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, activity_type, analysed_month_date, prev_2mth_churn_date, sum_month_return_2mth, avg_month_return_2mth]
   }
 
   measure: sum_month_return_2mth {
+    group_label: "Churn/Return Analytics"
     type: sum
     sql: ${months_till_return_2mth} ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, activity_type, analysed_month_date, prev_2mth_churn_date, sum_month_return_2mth]
   }
 
   measure: orgs_at_the_beginning_v2 {
@@ -238,6 +249,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: mrr_start {
+    group_label: "Cohort Analytics"
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -249,7 +261,7 @@ view: churn_and_retention_2mth {
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."FINAL_REVENUE" ;;
+    sql: ${TABLE}."LATEST_REVENUE" ;;
   }
 
   measure: mrr_retention_v2 {
@@ -295,15 +307,15 @@ view: churn_and_retention_2mth {
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: case when ${activity_type} = 'Churn 2 mths' and ((${latest_2mth_churn_date} <> ${analysed_month_date}) OR ${is_latest_churn_2mth} = FALSE) then ${TABLE}."CHURNED_MRR_V2" end ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_and_return_mrr]
+    sql: case when ${churn_return_status} = 'Churn and Return' then ${TABLE}."CHURNED_MRR_V2" end ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size,  analysed_month_date, latest_2mth_churn_date, is_latest_churn_2mth, churn_return_status, churn_and_return_mrr]
   }
 
   measure: churn_and_return_orgs {
     group_label: "Churn/Return Analytics"
     type: sum
-    sql: case when ${activity_type} = 'Churn 2 mths' and ((${latest_2mth_churn_date} <> ${analysed_month_date}) OR ${is_latest_churn_2mth} = FALSE) then ${TABLE}."CHURNED_ORGS_V2" end ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_and_return_orgs]
+    sql: case when ${churn_return_status} = 'Churn and Return' then -1 end ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, analysed_month_date, latest_2mth_churn_date, is_latest_churn_2mth, churn_return_status, churn_and_return_orgs]
   }
 
   measure: churn_final_mrr {
@@ -312,21 +324,21 @@ view: churn_and_retention_2mth {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: case when ${activity_type} = 'Churn 2 mths' and ${latest_2mth_churn_date} = ${analysed_month_date} and ${is_latest_churn_2mth} = TRUE then ${TABLE}."CHURNED_MRR_V2" end ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_final_mrr]
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, analysed_month_date, latest_2mth_churn_date, is_latest_churn_2mth, churn_return_status, churn_final_mrr]
   }
 
   measure: churn_final_orgs {
     group_label: "Churn/Return Analytics"
     type: sum
-    sql: case when ${activity_type} = 'Churn 2 mths' and ${latest_2mth_churn_date} = ${analysed_month_date} and ${is_latest_churn_2mth} = TRUE then ${TABLE}."CHURNED_ORGS_V2" end ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_final_orgs]
+    sql: case when ${churn_return_status} = 'Churn Final' then -1 end ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, analysed_month_date, latest_2mth_churn_date, is_latest_churn_2mth, churn_return_status, churn_final_orgs]
   }
 
   measure: churn_and_growth_orgs {
     group_label: "Churn/Return Analytics"
     type: sum
-    sql: case when ${activity_type} = 'Churn 2 mths' and -1 * (${TABLE}."CHURNED_MRR_V2") < ${TABLE}."FINAL_REVENUE" then ${TABLE}."CHURNED_ORGS_V2" else null end ;;
-    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_and_growth_orgs]
+    sql: case when ${churn_return_status} = 'Churn and Return' and -1 * (${TABLE}."CHURNED_MRR_V2") < ${TABLE}."LATEST_REVENUE" then ${TABLE}."CHURNED_ORGS_V2" end ;;
+    drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, analysed_month_date, churned_mrr_v2, final_revenue, churn_return_status, churn_and_growth_orgs]
   }
 
   measure: current_revenue {
