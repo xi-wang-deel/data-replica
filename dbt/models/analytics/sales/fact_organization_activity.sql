@@ -107,8 +107,6 @@ base_revenues as (
         left join one_owner_per_month a
             on r.organization_id = a.organization_id
             and date_trunc('month', r.sales_revenue_date) = a.month
-    where 
-        r.organization_id is not null
     group by 1, 2, 3, 4
     order by 1,2
 ),
@@ -189,7 +187,6 @@ base_contract_invoices as (
     where
         i.status = 'paid'
         and i.paid_at is not null
-        and i.team_id is not null
 ),
 
 -- active contracts based on invoice
@@ -415,8 +412,7 @@ base_contracts as (
         left join one_owner_per_month a
             on t.organization_id = a.organization_id
             and date_trunc('month',i.paid_at) = a.month
-    where t.organization_id is not null
-        --and i.contract_id > 0 and i.is_parent_invoice = false
+    -- where i.contract_id > 0 and i.is_parent_invoice = false
     group by 1,2,3
     order by 1,2
 ),
@@ -485,7 +481,6 @@ base_invoices_paid_at as (
     where 
         i.status = 'paid'
         and i.paid_at is not null
-        and te.organization_id is not null
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
     group by 1,2,3
     order by 1,2
