@@ -108,8 +108,20 @@ view: churn_and_retention_2mth {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
-  measure: avg_time_return_2mth {
+  measure: returning_2mth_orgs {
+    group_label: "Churn/Return Analytics"
+    type: sum
+    sql: case when ${TABLE}."ACTIVITY_TYPE" = 'Returning 2 mths' then 1 else 0 end ;;
+  }
+
+  measure: avg_month_return_2mth {
     type: average
+    value_format:"0.00"
+    sql: ${months_till_return_2mth} ;;
+  }
+
+  measure: sum_month_return_2mth {
+    type: sum
     sql: ${months_till_return_2mth} ;;
   }
 
@@ -313,7 +325,7 @@ view: churn_and_retention_2mth {
   measure: churn_and_growth_orgs {
     group_label: "Churn/Return Analytics"
     type: sum
-    sql: case when ${activity_type} = 'Churn 2 mths' and ${TABLE}."CHURNED_MRR_V2" < ${TABLE}."FINAL_REVENUE" then ${TABLE}."CHURNED_ORGS_V2" else null end ;;
+    sql: case when ${activity_type} = 'Churn 2 mths' and -1 * (${TABLE}."CHURNED_MRR_V2") < ${TABLE}."FINAL_REVENUE" then ${TABLE}."CHURNED_ORGS_V2" else null end ;;
     drill_fields: [customer_success_manager.user_name, organization.company_name, organization.company_size, churn_and_growth_orgs]
   }
 
