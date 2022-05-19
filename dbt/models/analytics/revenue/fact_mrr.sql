@@ -63,10 +63,11 @@ monthly_contract as (
         a.organization_id,
         a.is_shielded,
         a.contract_type
-    from {{ ref('fact_contracts_activity') }} a
+    from {{ ref('fact_contract_history') }} a
     where 
         a.contract_type != 'employee'
-        and date = (select max(date) from {{ ref('fact_contracts_activity') }} where contract_id = a.contract_id and date_trunc(month, date) = date_trunc(month, a.date))
+        and a.is_active = true
+        and date = (select max(date) from {{ ref('fact_contract_history') }} where contract_id = a.contract_id and date_trunc(month, date) = date_trunc(month, a.date))
     order by 1, 2
 ),
 
@@ -77,6 +78,7 @@ fees as (
         ifnull(s.organization_id, c.organization_id) as organization_id,
         s.profile_id,
         iff(s.contract_id is null, s.type, s.type || '_from_contract') as fee_type,
+        s.type as raw_fee_type,
         iff(s.type != 'free', s.amount, 0) as amount,
         s.reason_for_trial,
         s.trial_end_at,
@@ -90,11 +92,9 @@ fees as (
         {{ ref('saasfees_snapshot') }} s
         left join {{ ref('fact_contracts') }} c
             on s.team_id = c.team_id
-    where
-        s.type != 'per_equipment'
-        {%- if is_incremental() %}
-        and s.dbt_valid_from > (select max(valid_from) from {{ this }}) -- or contract changes
-        {%- endif %}
+    {%- if is_incremental() %}
+    where s.dbt_valid_from > (select max(valid_from) from {{ this }}) -- or contract changes
+    {%- endif %}
     qualify row_number() over (partition by fee_type, _contract_id, s.team_id, date_trunc(month, valid_from) order by valid_from desc) = 1 -- taking the last record per month
     order by
         is_eor
@@ -145,7 +145,9 @@ fees_eor as (
         valid_to,
         valid_from_rollover
     from rollover_fees
-    where is_eor = false
+    where 
+        is_eor = false
+        and raw_fee_type != 'per_equipment'
 
     union all
     select
@@ -159,7 +161,7 @@ fees_eor as (
         min(created_at) as created_at,
         max(trial_end_at) as trial_end_at,
         min(valid_from) as valid_from,
-        max(valid_to) as valid_to,
+        max(iff(valid_to is not null, valid_to, dateadd(month, 1, current_date))) as valid_to,
         max(valid_from_rollover) as valid_from_rollover
     from rollover_fees
     where is_eor = true
