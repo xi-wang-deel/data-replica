@@ -154,6 +154,8 @@ select
 
     i.first_due_date,
     i.last_due_date,
+    i.is_first_time_parent_invoice_per_client,
+    i.was_ever_first_time_parent_invoice_per_client,
 
     -- Custom fields
     case

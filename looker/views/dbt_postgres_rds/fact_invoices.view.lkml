@@ -906,6 +906,18 @@ view: fact_invoices {
     sql: ${TABLE}."PRO_RATA_PERCENTAGE" ;;
   }
 
+  dimension: is_first_time_parent_invoice_per_client {
+    type: yesno
+    group_label: "Flag - is the first time parent invoice per client (there is no other invoice paid)."
+    sql: ${TABLE}."IS_FIRST_TIME_PARENT_INVOICE_PER_CLIENT" ;;
+  }
+
+  dimension: was_ever_first_time_parent_invoice_per_client {
+    type: yesno
+    group_label: "Flag - is the first time parent invoice per client (there is no other invoice paid)."
+    sql: ${TABLE}."WAS_EVER_FIRST_TIME_PARENT_INVOICE_PER_CLIENT" ;;
+  }
+
   #####################
   # CUSTOM DIMENSIONS #
   #####################

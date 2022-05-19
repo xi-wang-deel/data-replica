@@ -60,6 +60,16 @@ child_invoice_due_dates as (
             on pc.payment_cycle_id = ipc.payment_cycle_id
     where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
     group by 1
+),
+
+parent_paid_invoice_number_per_client as (
+select
+    i.id,
+    count(case when i.status = 'paid' then 1 end) over(partition by i.user_id) as number_of_paid_parent_invoice_per_client,
+    min(i.paid_at) over(partition by i.user_id) as first_paid_date_per_client
+from raw.deel_public.invoice i
+where i.root_invoice_id is null
+    and i.deleted_at is null
 )
 
 -- Final select
@@ -129,8 +139,9 @@ select
     -- invoice can have multiple payment cycles
     -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
     coalesce(pidd.first_due_date, cidd.first_due_date) as first_due_date,
-    coalesce(pidd.last_due_date, cidd.last_due_date) as last_due_date
-
+    coalesce(pidd.last_due_date, cidd.last_due_date) as last_due_date,
+    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 or (pinpc.number_of_paid_parent_invoice_per_client = 1 and i.status = 'paid'), true, false) as is_first_time_parent_invoice_per_client,
+    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 or (pinpc.number_of_paid_parent_invoice_per_client = 1 and i.status = 'paid') or i.paid_at = pinpc.first_paid_date_per_client or i.cancelled_at < pinpc.first_paid_date_per_client or i.updated_at < pinpc.first_paid_date_per_client, true, false) as was_ever_first_time_parent_invoice_per_client
 from
     {{ active_snapshot('invoices_snapshot') }} i
     left join conversion as c
@@ -144,3 +155,5 @@ from
         on pidd.parent_invoice_id = i.invoice_id
     left join child_invoice_due_dates cidd
         on cidd.invoice_id = i.invoice_id
+    left join parent_paid_invoice_number_per_client pinpc
+        on pinpc.id = i.invoice_id
