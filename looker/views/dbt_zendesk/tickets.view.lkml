@@ -549,7 +549,7 @@ view: tickets{
     sql: 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) ;;
   }
 
-  ### proxy calculation for chats 1st assigment (temporary)
+### proxy calculation for chats 1st assigment (temporary)
 
   dimension: days_to_chats_proxy_first_assigment {
     type: number
@@ -564,6 +564,29 @@ view: tickets{
   dimension: hours_to_chats_proxy_first_assigment {
     type: number
     sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
+  }
+
+
+  ######## Calculation for CSM Inboxes
+
+  dimension: csm_minutes_to_first_response {
+    group_label: "CS Ops dimensions"
+    type: number
+    #value_format: "0.00"
+    sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.first_response_raw}) ;;
+  }
+
+  dimension: csm_minutes_seconds_to_first_response {
+    group_label: "CS Ops dimensions"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw},${tickets_history_fact.first_response_raw})/ 86400.0 ;;
+  }
+
+  dimension: csm_hours_to_first_response {
+    group_label: "CS Ops dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw},${tickets_history_fact.first_response_raw}) ;;
   }
 
   ##############################
@@ -1251,6 +1274,15 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_partner} /nullif(${count_csm_client},0) * 100 ;;
+  }
+
+  measure: csm_avg_minutes_to_first_response {
+    group_label: "CS Ops measures"
+    type: average
+    sql: ${csm_minutes_to_first_response} ;;
+    value_format_name: decimal_2
+    filters: [is_responded_to: "Yes", is_submitter_agent: "No"]
+    drill_fields: [csm_response_detail*]
   }
 
   ##############################################################
@@ -2367,6 +2399,20 @@ view: tickets{
       norah_minutes_seconds_between_first_assigment_and_first_response,
       norah_minutes_seconds_to_first_response,
       norah_hours_minutes_seconds_to_solve
+    ]
+  }
+
+  set: csm_response_detail {
+    fields: [
+      ticket_link,
+      created_date,
+      status,
+      via_channel,
+      requester.name,
+      subject,
+      assignee.name,
+      groups.name,
+      csm_minutes_seconds_to_first_response
     ]
   }
 

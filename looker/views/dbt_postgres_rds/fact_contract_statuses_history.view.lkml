@@ -72,6 +72,11 @@ view: fact_contract_statuses_history {
     sql: CONCAT(${TABLE}."CONTRACT_ID", ' ', ${TABLE}."STATUS_UPDATED_AT", ' ', ${TABLE}."STATUS") ;;
   }
 
+  dimension: is_most_recent {
+    type: yesno
+    sql: ${TABLE}."IS_MOST_RECENT" ;;
+  }
+
 ####################
 ##    MEASURES    ##
 ####################

@@ -40,6 +40,15 @@ quotas_table as (
     where
         user_id is not null
         and user_id != 'Not Found'
+),
+
+mrr as (
+    select
+        contract_id,
+        sum(revenue_amount) as pricing_amount
+    from {{ ref('fact_mrr') }}
+    where month = date_trunc(month, current_date)
+    group by 1
 )
 
 select
@@ -75,7 +84,7 @@ select
         when fc.contract_type in ('payg_milestones', 'milestones', 'ongoing_time_based', 'time_based', 'pay_as_you_go_time_based', 'payg_tasks')
             then 'contractor'
     end as contract_category,
-    fc.pricing_amount_usd,
+    mrr.pricing_amount as pricing_amount_usd,
     fc.effective_date,
     fc.client_signed_at,
     fc.contractor_signed_at,
@@ -191,4 +200,6 @@ select
         and dsu.segment = dcpm.segment
         and crediting_date::date - cws.crediting_window_start_at::date between dcpm.window_days_from and dcpm.window_days_to
         and (crediting_date >= dcpm.valid_from and crediting_date < dcpm.valid_to)
+    left join mrr
+        on fc.contract_id = mrr.contract_id
 where fc.contract_type not in ('commission', 'employee', 'shield_msa', 'unknown', 'global_payroll')

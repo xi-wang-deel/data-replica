@@ -17,8 +17,6 @@ from airflow_utils import (
 
 
 class ZendeskApiOperator(BaseOperator):
-    _con = snowflake_connection()
-
     _ZENDES_USER = aws_secret('DATA_EMAIL')
     _ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
     AUDIT_TABLE_NAME = 'zd_ticket_audit'
@@ -45,12 +43,8 @@ class ZendeskApiOperator(BaseOperator):
             raise ValueError(f'The dataset provided "{self.dataset}" is invalid')
 
         # Save and load into Snowflake
-        s3 = S3Interface()
-        copy_sql = prep_copy_file(s3, csv_files, 'zendesk')
-        Variable.set('zd_copy_' + self.dataset, copy_sql)
-        
-        self._con.close()
-        return
+        s3 = S3Interface()    
+        return prep_copy_file(s3, csv_files, 'zendesk')
 
 
     def _get_audits(self):
@@ -157,7 +151,8 @@ class ZendeskApiOperator(BaseOperator):
                 to_varchar(ifnull(dateadd(h, -3, max(created_at)), '2010-01-01'),'yyyy-mm-dd hh:mm:ss') 
             from {target_db}.dbt_zendesk.{self.AUDIT_TABLE_NAME};
         """
-        max_date = self._con.cursor().execute(qry).fetchone()[0]
+        with snowflake_connection() as con:
+            max_date = con.cursor().execute(qry).fetchone()[0]
 
         logging.info(f'Using max audit date as: {max_date}')
         return datetime.strptime(max_date, '%Y-%m-%d %H:%M:%S')
@@ -176,5 +171,7 @@ class ZendeskApiOperator(BaseOperator):
             order by created_at
             limit 1
         """
-        id = self._con.cursor().execute(qry).fetchone()[0]
+        with snowflake_connection() as con:
+            id = con.cursor().execute(qry).fetchone()[0]
+
         return id

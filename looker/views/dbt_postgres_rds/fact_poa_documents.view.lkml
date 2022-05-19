@@ -100,6 +100,11 @@ view: fact_poa_documents {
     sql: ${TABLE}."UPLOADED_BY_AGENT_ID" ;;
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
   ############
   #---SETS---#
   ############

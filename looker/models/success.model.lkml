@@ -6,8 +6,6 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
-include: "../views/dbt_success/churn_and_retention_1mth.dashboard"
-include: "../views/dbt_success/churn_and_retention_2mth.dashboard"
 
 ################
 #---EXPLORES---#

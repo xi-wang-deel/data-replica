@@ -317,7 +317,10 @@ select
     es.end_date,
     ec.exclusivity_end,
     ec.employment_country, 
-    ec.employment_state,
+    case
+        when ec.employment_country in ('US', 'CA') then coalesce(ec.employment_state, emp.company_data['personal']['province']::varchar, emp.company_data['province']::varchar, emp.company_data['state']::varchar, emp.company_data['personal']['state']::varchar)
+        else ec.employment_state
+    end as employment_state,
     es.status as sow_status,
     es.scope,
     trim(es.job_title) as job_title,
@@ -475,6 +478,8 @@ from
         on con.profile_id = c.contractor_profile_id
     left join {{ active_snapshot('profile_snapshot') }} cli
         on cli.profile_id = c.client_profile_id
+    left join {{ active_snapshot('profile_snapshot') }} emp
+        on emp.profile_id = ec.employee_profile_id
     left join {{ active_snapshot('eor_snapshot') }} eor
         on eor.eor_id = ec.eor_id
     left join grouped_deposits ed

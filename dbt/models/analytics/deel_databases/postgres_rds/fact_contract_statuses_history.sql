@@ -81,8 +81,8 @@ full_status_history as (
         coalesce(previous_status_updated_at, created_at) as previous_status_updated_at,
         status_updated_at,
         datediff(hours, case when previous_status is null and status in('under_review', 'waiting_for_employee_contract', 'waiting_for_employee_sign') then created_at else previous_status_updated_at end, status_updated_at) as time_diff_hours,
-        datediff(minutes, case when previous_status is null and status in('under_review', 'waiting_for_employee_contract', 'waiting_for_employee_sign') then created_at else previous_status_updated_at end, status_updated_at) as time_diff_minutes
-
+        datediff(minutes, case when previous_status is null and status in('under_review', 'waiting_for_employee_contract', 'waiting_for_employee_sign') then created_at else previous_status_updated_at end, status_updated_at) as time_diff_minutes,
+        iff(rank() over(partition by contract_id order by status_updated_at desc) = 1, true, false) as is_most_recent
     from new_and_previous_statuses
 )
 

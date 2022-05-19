@@ -168,21 +168,6 @@ active_contracts as (
     group by 1
 ),
 
-mrr as (
-    select
-        fc.organization_id,
-        sum(fc.pricing_amount_usd) as current_mrr,
-        sum(iff(to_char(f.first_payment_date, 'yyyy-mm') = to_char(fc.effective_date, 'yyyy-mm'), fc.pricing_amount_usd, null)) as start_mrr
-    from
-        {{ ref('fact_contracts') }} fc
-        left join first_and_last_paid_invoice_per_org f
-            on f.organization_id = fc.organization_id
-    where 
-        fc.organization_id is not null
-        -- and exists (select 1 from {{ ref('dim_profile') }} cl where cl.profile_id = fc.client_profile_id and cl.profile_type = 'client') -- Q: The code in the task filters for cliends, do we need this?
-    group by 1
-),
-
 expected_contracts_from_opptys as (
     select
         account_id,
@@ -242,8 +227,6 @@ select distinct
     end as is_churn,
     ac.eor_contracts_count,
     ac.noneor_contracts_count,
-    mrr.start_mrr,
-    mrr.current_mrr,
     ecfo.sum_expected_contractors,
     ecfo.sum_expected_shield,
     ecfo.sum_expected_ftes,
@@ -283,7 +266,5 @@ from {{ active_snapshot('organizations_snapshot') }} po
         on falpipo.organization_id = po.organization_id
     left join active_contracts ac
         on po.organization_id = ac.organization_id
-    left join mrr
-        on po.organization_id = mrr.organization_id
     left join expected_contracts_from_opptys ecfo
         on ecfo.account_id = ssa.account_id

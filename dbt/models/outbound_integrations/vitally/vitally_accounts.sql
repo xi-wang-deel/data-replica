@@ -19,15 +19,22 @@ with clients_stats as (
         sum(count_new_contracts) as count_new_contracts,
         sum(count_waiting_for_client_sign_contracts) as count_waiting_for_client_sign_contracts,
         sum(count_waiting_for_contractor_sign_contracts) as count_waiting_for_contractor_sign_contracts,
-        sum(count_waiting_for_employee_sign_contracts) as count_waiting_for_employee_sign_contracts,
-        -- mrr
-        sum(mrr) as mrr,
-        sum(eor_mrr) as eor_mrr,
-        sum(contractor_mrr) as contractor_mrr,
-        sum(shield_mrr) as shield_mrr,
-        sum(other_mrr) as other_mrr
+        sum(count_waiting_for_employee_sign_contracts) as count_waiting_for_employee_sign_contracts
     from {{ ref('vitally_users') }} vu
     where user_type = 'client'
+    group by 1
+),
+
+mrr as (
+    select
+        m.organization_id,
+        sum(m.revenue_amount) as mrr,
+        sum(iff(m.pricing_group = 'eor', m.revenue_amount, 0)) as eor_mrr,
+        sum(iff(m.pricing_group = 'contractor', m.revenue_amount, 0)) as contractor_mrr,
+        sum(iff(m.pricing_group = 'shield', m.revenue_amount, 0)) as shield_mrr,
+        sum(iff(m.pricing_group = 'other', m.revenue_amount, 0)) as other_mrr
+    from {{ ref('fact_mrr') }} m
+    where m.month = date_trunc(month, current_date)
     group by 1
 ),
 
@@ -82,11 +89,11 @@ select
        cs.count_waiting_for_employee_sign_contracts,
 
        -- MRR
-       cs.mrr,
-       cs.eor_mrr,
-       cs.contractor_mrr,
-       cs.shield_mrr,
-       cs.other_mrr,
+       mrr.mrr,
+       mrr.eor_mrr,
+       mrr.contractor_mrr,
+       mrr.shield_mrr,
+       mrr.other_mrr,
 
        -- METRICS FROM REVENUE
        rs.total_revenue,
@@ -95,8 +102,11 @@ select
        rs.total_shield_revenue,
        rs.total_other_revenue
 
-from {{ ref('dim_organization') }} po
-left join clients_stats cs
-    on cs.vitally_accounts_id = po.organization_id
-left join reve_stats rs
-    on rs.organization_id = po.organization_id
+from 
+    {{ ref('dim_organization') }} po
+    left join clients_stats cs
+        on cs.vitally_accounts_id = po.organization_id
+    left join reve_stats rs
+        on rs.organization_id = po.organization_id
+    left join mrr
+        on mrr.organization_id = po.organization_id

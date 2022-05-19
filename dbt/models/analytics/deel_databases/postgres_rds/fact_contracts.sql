@@ -52,63 +52,6 @@ conversion as (
     group by 1, 2, 3
 ),
 
-saas_pricing_input_per_contract as (
-    select
-        sfs.contract_id,
-        sum(sfs.amount) as amount
-    from {{ active_snapshot('saasfees_snapshot') }} sfs
-    group by 1
-),
-
-saas_pricing_input_per_team as (
-    select
-        sfs.team_id,
-        sum(sfs.amount) as amount
-    from {{ active_snapshot('saasfees_snapshot') }} sfs
-    group by 1
-),
-
-org_rev as (
-    select
-        r.organization_id,
-        r.revenue_stream_id,
-        avg(r.revenue_in_usd) as avg_revenue_in_usd
-    from
-        contracts_with_last_info c
-        join {{ ref('dim_team') }} as ts
-            on c.team_id = ts.team_id
-        join {{ ref('fact_revenues') }} r
-            on r.organization_id = ts.organization_id
-            and iff(c.contract_type in ('eor', 'employee'), 9, 18) = r.revenue_stream_id
-    where
-        not exists (select 1 as v from {{ ref('fact_revenues') }} i where i.contract_id = c.contract_id)
-    group by 1, 2
-),
-
-derived_pricing as (
-    select
-        c.contract_id,
-        avg(case
-                when r.revenue_date is not null then r.revenue_in_usd
-                when o.organization_id is not null then o.avg_revenue_in_usd
-                when c.contract_type in ('eor', 'employee') then 500
-                else 49
-            end
-        ) as derived_pricing_amount_usd
-    from
-        contracts_with_last_info c
-        left join {{ ref('fact_revenues') }} r
-            on r.contract_id = c.contract_id
-            and iff(c.contract_type in ('eor', 'employee'), 9, 18) = r.revenue_stream_id
-            and r.revenue_date = (select max(revenue_date) as m from {{ ref('fact_revenues') }} i where i.contract_id = r.contract_id)
-        left join {{ ref('dim_team') }} as ts
-            on c.team_id = ts.team_id
-        left join org_rev o
-            on ts.organization_id = o.organization_id
-            and iff(c.contract_type in ('eor', 'employee'), 9, 18) = o.revenue_stream_id
-    group by 1
-),
-
 inv_first_last as (
     select
         contract_id,
@@ -175,10 +118,7 @@ select
         when cs.contract_type in ('eor', 'employee') then 'eor'
         else 'other'
     end as contract_type_group,
-    ifnull(
-        iff(cs.contract_type in ('eor', 'employee'), bec.management_fee_usd, coalesce(spi_cs.amount, spi_ts.amount)), 
-        dp.derived_pricing_amount_usd
-    ) as pricing_amount_usd,
+
     cs.is_latest_contract_for_contractor,
     cs.completed_at,
     cs.completion_date,
@@ -319,10 +259,7 @@ from
         on cs.seniority_id = ss.seniority_id
     left join update_of_contractor_signed_date uocsd
         on uocsd.contract_id = cs.contract_id
-    left join saas_pricing_input_per_contract as spi_cs
-        on spi_cs.contract_id = cs.contract_id
-    left join saas_pricing_input_per_team as spi_ts
-        on spi_ts.team_id = cs.team_id
+
     -- Salary insight joins
     left join {{ ref('fact_salary_insights') }} as smn
         on lower(smn.job_title) = lower(cs.job_title_name)
@@ -355,8 +292,6 @@ from
     left join {{ ref('sf_account_owner_history') }} as saoh
         on ts.organization_id = saoh.organization_id
         and iff(cs.contract_type = 'eor',coalesce(bec.first_deposit_paid_at::date, cs.effective_date::date), cs.effective_date::date) = saoh.date
-    left join derived_pricing dp
-        on cs.contract_id = dp.contract_id
     left join last_status_change lsc
         on lsc.contract_id = cs.contract_id
     left join {{ active_snapshot('shielded_contracts_snapshot') }} scs

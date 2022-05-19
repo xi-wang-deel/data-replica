@@ -272,6 +272,13 @@ explore: child_invoices {
 
 }
 
+explore: fact_payment_requests_via_api {
+  from: fact_payment_requests
+  join: fact_bts_payment_requests {
+    relationship: one_to_one
+    sql_on: ${fact_bts_payment_requests.uuid}=${fact_payment_requests_via_api.external_id} ;;
+  }
+}
 
 explore: parent_invoices {
   from: fact_invoices
@@ -425,6 +432,7 @@ explore: fact_screenings {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_screenings.entity_id} = ${contractor.profile_id};;
+    sql_where: ${contractor.profile_type} = 'contractor' ;;
   }
 
   join: client {
@@ -432,6 +440,7 @@ explore: fact_screenings {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_screenings.entity_id} = ${client.profile_id} ;;
+    sql_where: ${client.profile_type} = 'client' ;;
   }
 
   join: contractor_country {

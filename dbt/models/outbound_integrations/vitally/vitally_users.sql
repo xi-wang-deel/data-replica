@@ -59,49 +59,37 @@ other_contract_statuses as (
     group by 1
 ),
 
-mrr_for_active_contracts as (
+profile_mrr as (
     select
-        fc.client_profile_id as profile_id,
-        case
-            when fc.contract_type_group in ('eor') then 'eor'
-            when is_shielded = true then 'shield'
-            when fc.contract_type_group in ('milestone', 'fixed', 'payg') then 'contractor'
-            else 'other'
-        end as pricing_group,
+        client_profile_id as profile_id,
+        pricing_group,
         'client' as user_type,
-        sum(pricing_amount_usd) as pricing_amount_usd
-    from {{ ref('fact_contracts') }} fc
-    where fc.is_active_now = true
+        sum(revenue_amount) as pricing_amount
+    from {{ ref('fact_mrr') }}
+    where month = date_trunc(month, current_date)
     group by 1, 2
 
     union all
     select
-        coalesce(eor_c.employee_profile_id, fc.contractor_profile_id) as profile_id,
-        case
-            when fc.contract_type_group in ('eor') then 'eor'
-            when fc.is_shielded = true then 'shield'
-            when fc.contract_type_group in ('milestone', 'fixed', 'payg') then 'contractor'
-            else 'other'
-        end as pricing_group,
+        contractor_profile_id as profile_id,
+        pricing_group,
         'contractor' as user_type,
-        sum(fc.pricing_amount_usd) as pricing_amount_usd
-    from {{ ref('fact_contracts') }} fc
-    left join {{ ref('fact_eor_contracts') }} eor_c
-        on eor_c.contract_id = fc.contract_id
-    where fc.is_active_now = true
+        sum(revenue_amount) as pricing_amount
+    from {{ ref('fact_mrr') }}
+    where month = date_trunc(month, current_date)
     group by 1, 2
 ),
 
-mrr_stats_per_client as (
+mrr_per_client as (
     select
-        mrr.profile_id,
-        mrr.user_type,
-        sum(mrr.pricing_amount_usd) as mrr,
-        sum(iff(mrr.pricing_group = 'eor', mrr.pricing_amount_usd, 0)) as eor_mrr,
-        sum(iff(mrr.pricing_group = 'contractor', mrr.pricing_amount_usd, 0)) as contractor_mrr,
-        sum(iff(mrr.pricing_group = 'shield', mrr.pricing_amount_usd, 0)) as shield_mrr,
-        sum(iff(mrr.pricing_group = 'other', mrr.pricing_amount_usd, 0)) as other_mrr
-    from mrr_for_active_contracts mrr
+        profile_id,
+        user_type,
+        sum(pricing_amount) as mrr,
+        sum(iff(pricing_group = 'eor', pricing_amount, 0)) as eor_mrr,
+        sum(iff(pricing_group = 'contractor', pricing_amount, 0)) as contractor_mrr,
+        sum(iff(pricing_group = 'shield', pricing_amount, 0)) as shield_mrr,
+        sum(iff(pricing_group = 'other', pricing_amount, 0)) as other_mrr
+    from profile_mrr
     group by 1, 2
 ),
 
@@ -130,6 +118,7 @@ outstanding_invoices as (
     where
         status in ('pending', 'open', 'preprocessing', 'processing')
         and last_due_date::date < current_date()
+        and amount_usd != 0
     group by 1
 ),
 
@@ -258,7 +247,7 @@ from
         and ocs.user_type = u.user_type
     left join reve_stats rs
         on rs.profile_id = u.profile_id
-    left join mrr_stats_per_client mrr
+    left join mrr_per_client mrr
         on mrr.profile_id = u.profile_id
         and mrr.user_type = u.user_type
     left join outstanding_invoices i

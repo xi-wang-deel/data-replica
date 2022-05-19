@@ -11,7 +11,18 @@
 /*                                                                       */
 /* --------------------------------------------------------------------- */
 
-with contracts as (
+
+
+with mrr as (
+    select
+        contract_id,
+        sum(revenue_amount) as pricing_amount
+    from {{ ref('fact_mrr') }}
+    where month = date_trunc(month, current_date)
+    group by 1
+),
+
+contracts as (
     select
         fc.contract_id,
         fc.team_id,
@@ -52,7 +63,7 @@ with contracts as (
             else fc.contract_type
         end as contract_type,
         fc.is_shielded,
-        iff(contract_category = 'eor', fec.management_fee_usd, fc.pricing_amount_usd) as total_price_per_month,     --FOR IC (PRICING_AMOUNT_USD) CAN INCLUDE MORE THAN JUST MGMT FEES, I.E. EQUIPMENT FEE
+        iff(contract_category = 'eor', fec.management_fee_usd, mrr.pricing_amount) as total_price_per_month,     --FOR IC (PRICING_AMOUNT_USD) CAN INCLUDE MORE THAN JUST MGMT FEES, I.E. EQUIPMENT FEE
         dt.amount_flat,
         dt.amount_free,
         dt.amount_per_contract,
@@ -70,14 +81,16 @@ with contracts as (
         fc.owner_id as contract_owner_id
     from
        {{ ref('fact_contracts') }} as fc
-            left join {{ ref('fact_eor_contracts') }} as fec
+        left join {{ ref('fact_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
-            left join {{ ref('dim_team') }} as dt
+        left join {{ ref('dim_team') }} as dt
             on fc.team_id = dt.team_id
-            left join {{ ref('dim_organization') }} as dor
+        left join {{ ref('dim_organization') }} as dor
             on fc.organization_id = dor.organization_id
+        left join mrr
+            on fc.contract_id = mrr.contract_id
     where
-            fc.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll') --contracts that will not be added into overall count
+        fc.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll') --contracts that will not be added into overall count
 
 ),
 
