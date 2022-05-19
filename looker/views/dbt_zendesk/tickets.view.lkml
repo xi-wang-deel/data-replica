@@ -576,7 +576,7 @@ view: tickets{
     sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.first_response_raw}) ;;
   }
 
-  dimension: cs_minutes_seconds_to_first_response {
+  dimension: csm_minutes_seconds_to_first_response {
     group_label: "CS Ops dimensions"
     type: number
     value_format: "[hh]:mm:ss"
@@ -2412,7 +2412,7 @@ view: tickets{
       subject,
       assignee.name,
       groups.name,
-      minutes_seconds_to_first_response
+      csm_minutes_seconds_to_first_response
     ]
   }
 
