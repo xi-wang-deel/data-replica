@@ -118,6 +118,7 @@ outstanding_invoices as (
     where
         status in ('pending', 'open', 'preprocessing', 'processing')
         and last_due_date::date < current_date()
+        and amount_usd != 0
     group by 1
 ),
 
