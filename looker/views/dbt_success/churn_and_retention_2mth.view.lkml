@@ -328,6 +328,15 @@ view: churn_and_retention_2mth {
     drill_fields: [main_churn_and_return_drill*, churn_and_return_mrr]
   }
 
+  measure: churn_and_return_mrr_adjusted_rate {
+    label: "MRR Churn and Return Adjusted %"
+    group_label: "Churn/Return Analytics"
+    type:  number
+    value_format_name: percent_2
+    sql: ${churn_and_return_mrr} / nullif(${churned_mrr_v2},0)   ;;
+    drill_fields: [main_churn_and_return_drill*, churn_and_return_mrr, churned_mrr_v2]
+  }
+
   measure: churn_and_return_orgs {
     group_label: "Churn/Return Analytics"
     type: sum
@@ -342,6 +351,15 @@ view: churn_and_retention_2mth {
     value_format_name: percent_2
     sql: -1 * ${churn_and_return_orgs} / nullif(${orgs_at_the_beginning_v2},0)   ;;
     drill_fields: [main_churn_and_return_drill*, churn_and_return_orgs]
+  }
+
+  measure: churn_and_return_org_adjusted_rate{
+    label: "Logo Churn and Return Adjusted %"
+    group_label: "Churn/Return Analytics"
+    type:  number
+    value_format_name: percent_2
+    sql: ${churn_and_return_orgs} / nullif(${churned_orgs_v2},0)   ;;
+    drill_fields: [main_churn_and_return_drill*, churn_and_return_orgs, churned_orgs_v2]
   }
 
   measure: churn_final_mrr {
@@ -362,6 +380,15 @@ view: churn_and_retention_2mth {
     drill_fields: [main_churn_and_return_drill*, churn_final_mrr]
   }
 
+  measure: churn_final_mrr_adjusted_rate {
+    label: "MRR Churn Final Adjusted %"
+    group_label: "Churn/Return Analytics"
+    type:  number
+    value_format_name: percent_2
+    sql: ${churn_final_mrr} / nullif(${churned_mrr_v2},0)   ;;
+    drill_fields: [main_churn_and_return_drill*, churn_final_mrr, churned_mrr_v2]
+  }
+
   measure: churn_final_orgs {
     group_label: "Churn/Return Analytics"
     type: sum
@@ -378,6 +405,15 @@ view: churn_and_retention_2mth {
     drill_fields: [main_churn_and_return_drill*, churn_final_orgs]
   }
 
+  measure: churn_final_orgs_adjusted_rate {
+    label: "Logo Churn Final Adjusted %"
+    group_label: "Churn/Return Analytics"
+    type:  number
+    value_format_name: percent_2
+    sql: ${churn_final_orgs} / nullif(${churned_orgs_v2},0)   ;;
+    drill_fields: [main_churn_and_return_drill*, churn_final_orgs, churned_orgs_v2]
+  }
+
   measure: churn_and_growth_orgs {
     group_label: "Churn/Return Analytics"
     type: sum
@@ -390,8 +426,8 @@ view: churn_and_retention_2mth {
     group_label: "Churn/Return Analytics"
     type:  number
     value_format_name: percent_2
-    sql: -1 * ${churn_and_growth_orgs} / nullif(${orgs_at_the_beginning_v2},0)   ;;
-    drill_fields: [main_churn_and_return_drill*, churned_mrr_v2, final_revenue, churn_and_growth_orgs]
+    sql: ${churn_and_growth_orgs} / nullif(${churn_and_return_orgs},0)   ;;
+    drill_fields: [main_churn_and_return_drill*, churned_mrr_v2, final_revenue, churn_and_growth_orgs, churn_and_return_orgs]
   }
 
   measure: current_revenue {
