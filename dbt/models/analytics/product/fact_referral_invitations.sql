@@ -45,8 +45,7 @@ where ris.invitee_email not ilike '%letsdeel%'
 ),
 
 clients_with_1_contract_1 as (
-select
-    distinct fri.invitee_profile_id
+select distinct fri.invitee_profile_id
 from {{ active_snapshot('referral_invitations_snapshot') }} fri
 where fri.status != 'INVALID' and fri.invitee_profile_id is not null and fri.invitee_email not ilike '%letsdeel%'
 ),
@@ -55,8 +54,8 @@ clients_with_1_contract_2 as (
 select
     fc.client_profile_id,
     count(*) as total_contractors
-from {{ ref('fact_contracts') }} fc
-right join clients_with_1_contract_1 r
+from clients_with_1_contract_1 r
+left join {{ ref('fact_contracts') }} fc
 on r.invitee_profile_id = fc.client_profile_id
 group by 1
 having total_contractors = 1
