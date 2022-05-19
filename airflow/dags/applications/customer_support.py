@@ -1,6 +1,5 @@
 from datetime import datetime, timedelta
 from airflow import DAG
-from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
@@ -67,7 +66,7 @@ zd_audits = ZendeskApiOperator(
 stage_audits = SnowflakeOperator(
     task_id='stage_audits_api', 
     snowflake_conn_id='snowflake_load_conn', 
-    sql="{{ task_instance.xcom_pull(task_ids='fetch_audit_history') }}",
+    sql="{{ task_instance.xcom_pull(task_ids='zd_audits.fetch_audit_history') }}",
     task_group=zd_audit_group,
     dag=dag
 )
@@ -82,7 +81,7 @@ zd_jira_links = ZendeskApiOperator(
 stage_links = SnowflakeOperator(
     task_id='stage_links_api', 
     snowflake_conn_id='snowflake_load_conn', 
-    sql="{{ task_instance.xcom_pull(task_ids='fetch_jira_links') }}",
+    sql="{{ task_instance.xcom_pull(task_ids='zd_links.fetch_jira_links') }}",
     task_group=zd_link_group,
     dag=dag
 )
@@ -96,7 +95,7 @@ call_playvox = PlayvoxOperator(
 stage_playvox= SnowflakeOperator(
     task_id='stage_playvox_data', 
     snowflake_conn_id='snowflake_load_conn', 
-    sql=Variable.get('playvox_copy_api'),
+    sql="{{ task_instance.xcom_pull(task_ids='playvox.fetch_playvox_data') }}",
     task_group=playvox_group,
     dag=dag
 )

@@ -38,11 +38,9 @@ class PlayvoxOperator(BaseOperator):
 
         s3 = S3Interface()
         csv_files = [write_dict_csv(f'{name}.csv', data) for name, data in self.tables.items()]
-        copy_sql = prep_copy_file(s3, csv_files, 'playvox')
-        
-        Variable.set('playvox_copy_api', copy_sql)
         Variable.set('playvox_reload_tables', '')
-        return
+        
+        return prep_copy_file(s3, csv_files, 'playvox')
 
 
     def _holder(self, key_name:str, data: dict):
