@@ -26,13 +26,13 @@ dag = DAG(
 )
 
 VitallyOpperator(
-    task_id='fetch_notes',
+    task_id='fetch_endpoints',
     dag=dag
 ) >> \
 SnowflakeOperator(
     task_id='stage_data', 
     snowflake_conn_id='snowflake_load_conn', 
-    sql="{{ task_instance.xcom_pull(task_ids='fetch_notes') }}",
+    sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
     dag=dag
 ) >> \
 BashOperator(

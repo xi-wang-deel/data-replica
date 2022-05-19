@@ -67,7 +67,7 @@ zd_audits = ZendeskApiOperator(
 stage_audits = SnowflakeOperator(
     task_id='stage_audits_api', 
     snowflake_conn_id='snowflake_load_conn', 
-    sql=Variable.get('zd_copy_audits'),
+    sql="{{ task_instance.xcom_pull(task_ids='fetch_audit_history') }}",
     task_group=zd_audit_group,
     dag=dag
 )
@@ -82,7 +82,7 @@ zd_jira_links = ZendeskApiOperator(
 stage_links = SnowflakeOperator(
     task_id='stage_links_api', 
     snowflake_conn_id='snowflake_load_conn', 
-    sql=Variable.get('zd_copy_jira_links'),
+    sql="{{ task_instance.xcom_pull(task_ids='fetch_jira_links') }}",
     task_group=zd_link_group,
     dag=dag
 )

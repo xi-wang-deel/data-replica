@@ -3,9 +3,11 @@ import logging
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 from airflow.models.baseoperator import BaseOperator
-from snowflake.connector.errors import ProgrammingError
 
-from snowflake_utils import snowflake_connection
+from snowflake_utils import (
+    get_last_updated_at,
+    get_table_column_names
+)
 from aws_utils import (
     S3Interface,
     aws_secret,
@@ -32,16 +34,16 @@ class VitallyOpperator(BaseOperator):
 
         s3 = S3Interface()
         csv_files = [write_dict_csv(f'{name}.csv', data) for name, data in self.tables.items()]
-        copy_sql = prep_copy_file(s3, csv_files, 'vitally')
-
-        return copy_sql
+        return prep_copy_file(s3, csv_files, 'vitally')
 
 
     def _fetch_records(self, endpoint: str):
         headers = {
             'Authorization': aws_secret('VITALLY_AUTH_HEADER')
         }
-        last_updated_at = self._get_last_updated_at(f'vitally_{endpoint}')
+
+        last_updated_at = get_last_updated_at(os.getenv('SNOWFLAKE_TRANSFORMATION_DB'), 'dbt_vitally', f'vitally_{endpoint}')
+        self.existing_columns = get_table_column_names(os.getenv('SNOWFLAKE_RAW_DB'), 'api', f'vitally_{endpoint}')
         cursor = ''
 
         while cursor is not None:
@@ -66,20 +68,6 @@ class VitallyOpperator(BaseOperator):
 
                 self._holder(f'vitally_{endpoint}', result)
         return
-
-
-    def _get_last_updated_at(self, table_name: str) -> datetime:
-        db = os.getenv('SNOWFLAKE_TRANSFORMATION_DB')
-        qry = f'select max(updated_at) from {db}.dbt_vitally.{table_name}'
-
-        with snowflake_connection() as con:
-            try:
-                last_updated_at = con.cursor().execute(qry).fetchone()[0]
-            except ProgrammingError as e:
-                logging.error(f'Table {table_name} was not found. Using dummy updated date')
-                last_updated_at = datetime.strptime('2000-01-01T00:00:00.000Z', '%Y-%m-%dT%H:%M:%S.%fZ').replace(tzinfo=timezone.utc)
-
-        return last_updated_at
 
 
     def _get_tables(self, source_keys: List[str]) -> List[str]:
@@ -111,14 +99,22 @@ class VitallyOpperator(BaseOperator):
         return
 
 
-    def _process_endpoint(self, endpoint_name: str, data: dict) -> Tuple[str, dict]:
+    def _process_endpoint(self, endpoint_name: str, data: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
         short_ep = endpoint_name.replace('vitally_', '')
         dup_cols = ['mrr', 'name']
 
         if short_ep in ('account', 'notes'):
             traits = data.pop('traits') if 'traits' in data else {}
             [d.pop(col) for d in [data, traits] for col in dup_cols if col in d]
-            return endpoint_name, {**data, **traits}
+            data = {**data, **traits}
+
+            if self.existing_columns:
+                missing_cols = [col for col in data if col.upper() not in self.existing_columns]
+                [data.pop(col) for col in missing_cols]
+                logging.warning('******** Ignoring this list of new columns from table {}: ********\n{}'.\
+                    format(endpoint_name, '\n'.join(missing_cols)))
+
+            return endpoint_name, data
 
         if short_ep in ('assignedTo', 'completedBy', 'author'):
             return 'vitally_user', data

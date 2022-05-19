@@ -2,6 +2,8 @@ import os
 import json
 import logging
 import snowflake.connector
+from typing import Set
+from datetime import datetime, timezone
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
 
@@ -70,18 +72,45 @@ def get_private_key(key_path:str, passphrase:str) -> bytes:
     return pk
 
 
+def get_last_updated_at(database: str, schema_name: str, table_name: str) -> datetime:
+    qry = f'select max(updated_at) from {database}.{schema_name}.{table_name}'
+
+    with snowflake_connection() as con:
+        try:
+            last_updated_at = con.cursor().execute(qry).fetchone()[0]
+        except snowflake.connector.errors.ProgrammingError as e:
+            logging.error(f'Table {table_name} was not found. Using dummy updated date.\n{e}')
+            last_updated_at = datetime.strptime('2000-01-01T00:00:00.000Z', '%Y-%m-%dT%H:%M:%S.%fZ').replace(tzinfo=timezone.utc)
+
+    return last_updated_at
+
+
+def get_table_column_names(database: str, schema_name: str, table_name: str) -> Set[str]:
+    qry = f"""
+    select upper(column_name)
+    from {database}.information_schema.columns
+    where table_schema = upper('{schema_name}') and table_name = upper('{table_name}')
+    """
+    with snowflake_connection() as con:
+        try:
+            cols = con.cursor().execute(qry).fetchall()
+            cols = {c[0] for c in cols}
+        except snowflake.connector.errors.ProgrammingError as e:
+            logging.error(f'Returnning no columns for table {table_name}.\n{e}')
+            cols = set()
+
+    return cols
+
+
 def get_snapshot_tables():
     target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
-    con = snowflake_connection()
     qry = f"""
     select table_schema, table_name
     from {target_db}.information_schema.tables
     where table_schema like 'DEEL_%' and table_name like '%_SNAPSHOT'
     """
-    try:
+    with snowflake_connection() as con:
         results = con.cursor().execute(qry).fetchall()
-    finally:
-        con.close()
 
     tbls = {}
     for r in results:
