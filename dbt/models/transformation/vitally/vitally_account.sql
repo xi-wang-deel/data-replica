@@ -15,8 +15,7 @@ select distinct
     nullif(a.accountownerid, '') as account_owner_id,
     nullif(a.externalid, '')::int as external_id,
     nullif(a.csmid, '') as csm_id,
-
-    ifnull(nullif(a.account_name, ''), nullif(a.name, '')) as account_name,
+    (select max(ifnull(nullif(account_name, ''), nullif(name, ''))) from {{ source('api', 'vitally_account') }} where id = a.id) as account_name,
     nullif(a.status, '') as status,
     nullif(a.domain, '') as domain,
     nullif(a.churnedat, '')::timestamp_tz as churned_at,
