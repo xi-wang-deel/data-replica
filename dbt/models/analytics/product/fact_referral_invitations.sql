@@ -6,59 +6,62 @@
 ) }}
 
 with referral_invitations as (
-select
-    ris.referrals_id,
-    ris.inviter_profile_id,
-    ps.email as inviter_email,
-    ps.profile_type as inviter_type,
-    ris.invitee_profile_id,
-    ris.invitee_email,
-    ris.invitee_first_name,
-    ris.invitee_last_name,
-    ris.status,
-    ris.source,
-    ris.reward_amount,
-    ris.eligible_popup_dismissed,
-    ris.gift_order_number,
-    ris.status_description,
-    ris.suspicious_existing_invitee,
-    ris.existing_invitee_id,
-    ris.gift_country,
-    ris.suspicious_many_eligible,
-    ris.suspicious_too_fast,
-    ris.qualify_date,
-    ris.claim_date,
-    ris.expire_date,
-    ris.invalid_date,
-    ris.signup_date,
-    ris.gift_issue_date,
-    ris.demo_date,
-    ris.notified_at,
-    ris.updated_at,
-    ris.created_at,
-    ris.deleted_at
-from
-    {{ active_snapshot('referral_invitations_snapshot') }} as ris
-    left join {{ active_snapshot('profile_snapshot') }} as ps
-        on ris.inviter_profile_id = ps.profile_id
-where ris.invitee_email not ilike '%letsdeel%'
+    select
+        ris.referrals_id,
+        ris.inviter_profile_id,
+        ps.email as inviter_email,
+        ps.profile_type as inviter_type,
+        ris.invitee_profile_id,
+        ris.invitee_email,
+        ris.invitee_first_name,
+        ris.invitee_last_name,
+        ris.status,
+        ris.source,
+        ris.reward_amount,
+        ris.eligible_popup_dismissed,
+        ris.gift_order_number,
+        ris.status_description,
+        ris.suspicious_existing_invitee,
+        ris.existing_invitee_id,
+        ris.gift_country,
+        ris.suspicious_many_eligible,
+        ris.suspicious_too_fast,
+        ris.qualify_date,
+        ris.claim_date,
+        ris.expire_date,
+        ris.invalid_date,
+        ris.signup_date,
+        ris.gift_issue_date,
+        ris.demo_date,
+        ris.notified_at,
+        ris.updated_at,
+        ris.created_at,
+        ris.deleted_at
+    from
+        {{ active_snapshot('referral_invitations_snapshot') }} as ris
+        left join {{ active_snapshot('profile_snapshot') }} as ps
+            on ris.inviter_profile_id = ps.profile_id
+    where ris.invitee_email not ilike '%letsdeel%'
 ),
 
 clients_with_1_contract_1 as (
-select distinct fri.invitee_profile_id
-from {{ active_snapshot('referral_invitations_snapshot') }} fri
-where fri.status != 'INVALID' and fri.invitee_profile_id is not null and fri.invitee_email not ilike '%letsdeel%'
+    select distinct fri.invitee_profile_id
+    from {{ active_snapshot('referral_invitations_snapshot') }} fri
+    where
+        fri.status != 'INVALID'
+        and fri.invitee_profile_id is not null
+        and fri.invitee_email not ilike '%letsdeel%'
 ),
 
 clients_with_1_contract_2 as (
-select
-    fc.client_profile_id,
-    count(*) as total_contractors
-from clients_with_1_contract_1 r
-left join {{ ref('fact_contracts') }} fc
-on r.invitee_profile_id = fc.client_profile_id
-group by 1
-having total_contractors = 1
+    select
+        fc.client_profile_id,
+        count(*) as total_contractors
+    from clients_with_1_contract_1 r
+        left join {{ ref('fact_contracts') }} fc
+            on r.invitee_profile_id = fc.client_profile_id
+    group by 1
+    having total_contractors = 1
 )
 
 select
@@ -94,4 +97,4 @@ select
     ri.deleted_at,
     cc.total_contractors as clients_with_1_contract
 from referral_invitations ri
-left join clients_with_1_contract_2 cc on cc.client_profile_id = ri.invitee_profile_id
+    left join clients_with_1_contract_2 cc on cc.client_profile_id = ri.invitee_profile_id
