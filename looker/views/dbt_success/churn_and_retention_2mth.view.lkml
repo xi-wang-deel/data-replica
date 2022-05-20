@@ -356,6 +356,15 @@ view: churn_and_retention_2mth {
     drill_fields: [main_churn_and_return_drill*, churn_and_return_mrr]
   }
 
+  measure: avg_churn_and_return_mrr {
+    group_label: "Churn/Return Analytics"
+    type: average
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: case when ${churn_return_status} = 'Churn and Return' then ${TABLE}."CHURNED_MRR_V2" end ;;
+    drill_fields: [main_churn_and_return_drill*, churn_and_return_mrr, churn_and_return_orgs, avg_churn_and_return_mrr]
+  }
+
   measure: churn_and_return_mrr_rate {
     label: "MRR Churn and Return %"
     group_label: "Churn/Return Analytics"
@@ -467,6 +476,15 @@ view: churn_and_retention_2mth {
     drill_fields: [main_churn_and_return_drill*, churned_mrr_v2, final_revenue, churn_and_growth_orgs]
   }
 
+  measure: churn_and_growth_mrr {
+    group_label: "Churn/Return Analytics"
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: case when ${churn_return_status} = 'Churn and Return' and -1 * (${TABLE}."CHURNED_MRR_V2") < ${TABLE}."LATEST_REVENUE" then ${TABLE}."CHURNED_MRR_V2" end ;;
+    drill_fields: [main_churn_and_return_drill*, churned_mrr_v2, churn_and_growth_orgs, churn_and_growth_mrr]
+  }
+
   measure: churn_and_growth_orgs_rate {
     label: "Logo Churn and Growth %"
     group_label: "Churn/Return Analytics"
@@ -476,7 +494,17 @@ view: churn_and_retention_2mth {
     drill_fields: [main_churn_and_return_drill*, churned_mrr_v2, final_revenue, churn_and_growth_orgs, churn_and_return_orgs]
   }
 
+  measure: churn_and_growth_mrr_rate {
+    label: "MRR Churn and Growth %"
+    group_label: "Churn/Return Analytics"
+    type:  number
+    value_format_name: percent_2
+    sql: ${churn_and_growth_mrr} / nullif(${churn_and_return_mrr},0)   ;;
+    drill_fields: [main_churn_and_return_drill*, churned_mrr_v2, churn_and_growth_mrr, final_revenue]
+  }
+
   measure: churn_and_growth_mrr_churned {
+    label: "CG MRR Churned"
     group_label: "Churn/Return Analytics"
     type: sum
     precision: 2
@@ -486,12 +514,24 @@ view: churn_and_retention_2mth {
   }
 
   measure: churn_and_growth_mrr_latest {
+    label: "CG MRR Latest"
     group_label: "Churn/Return Analytics"
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: case when ${churn_return_status} = 'Churn and Return' and -1 * (${TABLE}."CHURNED_MRR_V2") < ${TABLE}."LATEST_REVENUE" then ${TABLE}."LATEST_REVENUE" end ;;
     drill_fields: [main_churn_and_return_drill*, churn_and_growth_mrr_churned, churn_and_growth_mrr_latest]
+  }
+
+  measure: churn_and_growth_mrr_delta{
+    label: "CG MRR Delta"
+    group_label: "Churn/Return Analytics"
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: (case when ${churn_return_status} = 'Churn and Return' and -1 * (${TABLE}."CHURNED_MRR_V2") < ${TABLE}."LATEST_REVENUE" then ${TABLE}."LATEST_REVENUE" end)
+    + (case when ${churn_return_status} = 'Churn and Return' and -1 * (${TABLE}."CHURNED_MRR_V2") < ${TABLE}."LATEST_REVENUE" then (${TABLE}."CHURNED_MRR_V2") end);;
+    drill_fields: [main_churn_and_return_drill*, churn_and_growth_mrr_churned, churn_and_growth_mrr_latest, churn_and_growth_mrr_delta]
   }
 
   measure: current_revenue {
