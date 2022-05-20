@@ -139,7 +139,7 @@ view: churn_and_retention_2mth {
   measure: returning_2mth_orgs {
     group_label: "Churn/Return Analytics"
     type: sum
-    sql: case when ${TABLE}."ACTIVITY_TYPE" = 'Returning 2 mths' then 1 else 0 end ;;
+    sql: case when ${TABLE}."ACTIVITY_TYPE" = 'Returning 2 mths' then 1 else 0 end;;
     drill_fields: [compare_to_prev_churn_drill*, returning_2mth_orgs]
   }
 
@@ -156,21 +156,21 @@ view: churn_and_retention_2mth {
     type: average
     value_format:"0.00"
     sql: ${months_till_final_churn} ;;
-    drill_fields: [compare_to_prev_churn_drill*, returning_2mth_orgs, sum_month_till_final_churn, avg_month_till_final_churn]
-  }
+    drill_fields: [main_churn_and_return_drill*, subscription_start_date, final_2mth_churn_date, sum_month_till_final_churn, avg_month_till_final_churn]
+}
 
   measure: sum_month_return_2mth {
     group_label: "Churn/Return Analytics"
     type: sum
     sql: ${months_till_return_2mth} ;;
-    drill_fields: [compare_to_prev_churn_drill*, sum_month_return_2mth]
+    drill_fields: [compare_to_prev_churn_drill*,sum_month_return_2mth]
   }
 
   measure: sum_month_till_final_churn {
     group_label: "Churn/Return Analytics"
     type: sum
     sql: ${months_till_final_churn} ;;
-    drill_fields: [compare_to_prev_churn_drill*, sum_month_till_final_churn]
+    drill_fields: [main_churn_and_return_drill*, subscription_start_date, final_2mth_churn_date, sum_month_till_final_churn]
   }
 
   measure: orgs_at_the_beginning_v2 {
