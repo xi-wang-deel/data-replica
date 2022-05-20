@@ -355,6 +355,13 @@ view: dim_profile {
     group_label: "Personal information"
   }
 
+  dimension: is_compliance_review_confirmed {
+    type: string
+    sql: ${TABLE}."IS_COMPLIANCE_REVIEW_CONFIRMED" ;;
+    group_label: "Client dimensions"
+  }
+
+
   ######################
   # CUSTOM DIMENSIONS
   ######################

@@ -119,6 +119,7 @@ select
     ps.country as country,
     ps.kyc,
     ps.job_title,
+    ps.is_compliance_review_confirmed,
     case
         when ps.profile_id = 270222 then 9644 -- ciklum -- TODO to be removed after shield release + comp. strucutre review https://letsdeel.atlassian.net/browse/DR-1864
         when ps.profile_id = 100996 then 3884 -- bitpanda
