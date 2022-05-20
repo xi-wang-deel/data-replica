@@ -259,6 +259,11 @@ view: fact_referral_invitations {
     sql: ${TABLE}."SUSPICIOUS_TOO_FAST" ;;
   }
 
+  dimension: clients_with_1_contract {
+    type: number
+    sql: ${TABLE}."CLIENTS_WITH_1_CONTRACT" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
