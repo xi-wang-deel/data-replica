@@ -23,7 +23,7 @@ view: fact_profile_events {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: payload {
@@ -34,6 +34,7 @@ view: fact_profile_events {
   dimension: profile_event_id {
     type: number
     sql: ${TABLE}."PROFILE_EVENT_ID" ;;
+    primary_key: yes
   }
 
   dimension: profile_id {
@@ -57,7 +58,7 @@ view: fact_profile_events {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   measure: count {

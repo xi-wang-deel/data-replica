@@ -590,6 +590,20 @@ explore: profiles {
     relationship: one_to_many
     sql_on: ${profiles.profile_id} = ${profile_events.profile_id} ;;
   }
+  join: event_actor_admin_user {
+    from: dim_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${profile_events.actor_id} = ${event_actor_admin_user.user_id}
+      and ${profile_events.actor_type} = 'AdminAgent' ;;
+  }
+  join: event_actor_profile {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${profile_events.actor_id} = ${event_actor_profile.profile_id}
+      and ${profile_events.actor_type} = 'Profile' ;;
+  }
 }
 
 explore: fact_late_payments_last_3_months {}
