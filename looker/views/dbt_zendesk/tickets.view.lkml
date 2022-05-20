@@ -1003,6 +1003,17 @@ view: tickets{
     drill_fields: [ticket_escalated_detail*]
   }
 
+  measure: cx_first_resolution_rate {
+    group_label: "CX measures"
+    label: "% First Resolution Rate (not Escalated)"
+    type: number
+    value_format: "0.00\%"
+    sql: 100 - (1.00 * ${count_cx_escalated_tickets} /nullif(${count},0) * 100) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+
+
 
 
   measure: count_zd_norah_resolved {
@@ -1839,6 +1850,17 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: median_minutes_seconds_to_first_assigment {
+    type: median
+    sql: ${minutes_seconds_to_first_assigment} ;;
+    value_format: "[hh]:mm:ss"
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
   measure: avg_minutes_to_first_response {
     type: average
     sql: ${minutes_to_first_response} ;;
@@ -1865,6 +1887,17 @@ view: tickets{
     type: median
     sql: ${minutes_between_first_assigment_and_first_response} ;;
     value_format_name: decimal_2
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_minutes_seconds_between_assigment_and_first_response {
+    type: median
+    sql: ${minutes_seconds_between_first_assigment_and_first_response} ;;
+    value_format: "[hh]:mm:ss"
     filters: {
       field: is_responded_to
       value: "Yes"
