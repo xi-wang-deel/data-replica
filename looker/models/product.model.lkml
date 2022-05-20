@@ -166,6 +166,18 @@ explore: fact_referral_invitations {
     relationship: one_to_many
     sql_on: ${fact_referral_invitations.invitee_profile_id} = ${contracts.client_profile_id} ;;
   }
+
+  join: invoices {
+    from: fact_invoices
+    relationship: one_to_many
+    sql_on: ${contracts.contract_id} = ${invoices.contract_id} ;;
+  }
+
+  join: dim_team {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${invoices.team_id} = ${dim_team.team_id} ;;
+  }
 }
 
 explore: fact_csat_ratings {}
