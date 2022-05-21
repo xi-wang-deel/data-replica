@@ -1924,6 +1924,18 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: median_minutes_seconds_to_first_response {
+    type: median
+    sql: ${minutes_seconds_to_first_response} ;;
+    value_format: "[hh]:mm:ss"
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+
 
   measure: median_hours_to_first_response {
     type: median
