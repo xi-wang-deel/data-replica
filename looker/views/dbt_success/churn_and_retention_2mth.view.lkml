@@ -9,6 +9,7 @@ view: churn_and_retention_2mth {
   }
 
   dimension_group: analysed_month {
+    group_label: "Date Fields"
     type: time
     timeframes: [
       date,
@@ -23,7 +24,7 @@ view: churn_and_retention_2mth {
   }
 
   dimension_group: subscription_start {
-    group_label: "Cohort Analytics"
+    group_label: "Date Fields"
     type: time
     timeframes: [
       date,
@@ -50,7 +51,7 @@ view: churn_and_retention_2mth {
   }
 
   dimension_group: latest_2mth_churn {
-    group_label: "Churn/Return Analytics"
+    group_label: "Date Fields"
     type: time
     timeframes: [
       date,
@@ -83,7 +84,7 @@ view: churn_and_retention_2mth {
   }
 
   dimension_group: prev_2mth_churn {
-    group_label: "Churn/Return Analytics"
+    group_label: "Date Fields"
     type: time
     timeframes: [
       date,
@@ -104,7 +105,7 @@ view: churn_and_retention_2mth {
   }
 
   dimension_group: final_2mth_churn {
-    group_label: "Churn/Return Analytics"
+    group_label: "Date Fields"
     type: time
     timeframes: [
       date,
@@ -148,7 +149,15 @@ view: churn_and_retention_2mth {
     type: average
     value_format:"0.00"
     sql: ${months_till_return_2mth} ;;
-    drill_fields: [compare_to_prev_churn_drill*, churn_final_orgs, sum_month_return_2mth, avg_month_return_2mth]
+    drill_fields: [compare_to_prev_churn_drill*, sum_month_return_2mth, avg_month_return_2mth]
+  }
+
+  measure: median_month_return_2mth {
+    group_label: "Churn/Return Analytics"
+    type: median
+    value_format:"0.00"
+    sql: ${months_till_return_2mth} ;;
+    drill_fields: [compare_to_prev_churn_drill*, sum_month_return_2mth, median_month_return_2mth]
   }
 
   measure: avg_month_till_final_churn {
@@ -158,6 +167,14 @@ view: churn_and_retention_2mth {
     sql: ${months_till_final_churn} ;;
     drill_fields: [main_churn_and_return_drill*, subscription_start_date, final_2mth_churn_date, sum_month_till_final_churn, avg_month_till_final_churn]
 }
+
+  measure: median_month_till_final_churn {
+    group_label: "Churn/Return Analytics"
+    type: median
+    value_format:"0.00"
+    sql: ${months_till_final_churn} ;;
+    drill_fields: [main_churn_and_return_drill*, subscription_start_date, final_2mth_churn_date, sum_month_till_final_churn, median_month_till_final_churn]
+  }
 
   measure: sum_month_return_2mth {
     group_label: "Churn/Return Analytics"
@@ -174,48 +191,56 @@ view: churn_and_retention_2mth {
   }
 
   measure: orgs_at_the_beginning_v2 {
+    group_label: "Count Org Fields"
     type: sum
     sql: ${TABLE}."ORGS_AT_THE_BEGINNING_V2" ;;
     drill_fields: [main_meta_drill*, orgs_at_the_beginning_v2]
   }
 
   measure: retained_orgs_v2 {
+    group_label: "Count Org Fields"
     type: sum
     sql: ${TABLE}."RETAINED_ORGS_V2" ;;
     drill_fields: [main_meta_drill*, retained_orgs_v2]
   }
 
   measure: churned_orgs_v2 {
+    group_label: "Count Org Fields"
     type: sum
     sql: ${TABLE}."CHURNED_ORGS_V2" ;;
     drill_fields: [main_meta_drill*, churned_orgs_v2]
   }
 
   measure: new_orgs_v2 {
+    group_label: "Count Org Fields"
     type: sum
     sql: ${TABLE}."NEW_ORGS_V2" ;;
     drill_fields: [main_meta_drill*, new_orgs_v2]
   }
 
   measure: upsell_orgs_v2 {
+    group_label: "Count Org Fields"
     type: sum
     sql: ${TABLE}."UPSELL_ORGS_V2" ;;
     drill_fields: [main_meta_drill*, upsell_orgs_v2]
   }
 
   measure: downsell_orgs_v2 {
+    group_label: "Count Org Fields"
     type: sum
     sql: ${TABLE}."DOWNSELL_ORGS_V2" ;;
     drill_fields: [main_meta_drill*, downsell_orgs_v2]
   }
 
   measure: churn_risk_orgs_v2 {
+    group_label: "Count Org Fields"
     type: sum
     sql: case when ${TABLE}."CHURN_1MTH_PH" > 0 then 1 when ${TABLE}."CHURN_1MTH_PH" < 0 then -1 else 0 end ;;
     drill_fields: [main_meta_drill*, active_org]
   }
 
   measure: logo_retention_v2 {
+    group_label: "Logo Metrics"
     type:  number
     value_format_name: percent_2
     sql: ${retained_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
@@ -223,6 +248,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: logo_churn_v2 {
+    group_label: "Logo Metrics"
     type:  number
     value_format_name: percent_2
     sql: -1 * ${churned_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
@@ -234,6 +260,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: mrr_at_the_beginning_v2 {
+    group_label: "Sum MRR Fields"
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -242,6 +269,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: retained_mrr_v2 {
+    group_label: "Sum MRR Fields"
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -250,6 +278,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: churn_risk_mrr_v2 {
+    group_label: "Sum MRR Fields"
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -258,6 +287,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: churned_mrr_v2 {
+    group_label: "Sum MRR Fields"
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -266,6 +296,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: new_mrr_v2 {
+    group_label: "Sum MRR Fields"
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -274,6 +305,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: upsell_mrr_v2 {
+    group_label: "Sum MRR Fields"
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -282,6 +314,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: downsell_mrr_v2 {
+    group_label: "Sum MRR Fields"
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -306,6 +339,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: mrr_retention_v2 {
+    group_label: "MRR Metrics"
     type:  number
     value_format_name: percent_2
     sql: ${retained_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
@@ -313,6 +347,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: mrr_churn_v2 {
+    group_label: "MRR Metrics"
     type:  number
     value_format_name: percent_2
     sql: -1 * ${churned_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
@@ -324,6 +359,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: net_revenue_retention_v2 {
+    group_label: "NRR Metrics"
     type:  number
     value_format_name: percent_2
     sql: (${mrr_at_the_beginning_v2} + ${upsell_mrr_v2} + ${downsell_mrr_v2} + ${churned_mrr_v2} + ${churn_risk_mrr_v2}) / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0);;
@@ -360,9 +396,18 @@ view: churn_and_retention_2mth {
     group_label: "Churn/Return Analytics"
     type: average
     precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: case when ${churn_return_status} = 'Churn and Return' then ${TABLE}."CHURNED_MRR_V2" end ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0;"
+    sql: case when ${churn_return_status} = 'Churn and Return' then -1 * ${TABLE}."CHURNED_MRR_V2" end ;;
     drill_fields: [main_churn_and_return_drill*, churn_and_return_mrr, churn_and_return_orgs, avg_churn_and_return_mrr]
+  }
+
+  measure: median_churn_and_return_mrr {
+    group_label: "Churn/Return Analytics"
+    type: median
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: case when ${churn_return_status} = 'Churn and Return' then -1 * ${TABLE}."CHURNED_MRR_V2" end ;;
+    drill_fields: [main_churn_and_return_drill*, churn_and_return_mrr, churn_and_return_orgs, median_churn_and_return_mrr]
   }
 
   measure: churn_and_return_mrr_rate {
@@ -422,8 +467,17 @@ view: churn_and_retention_2mth {
     type: average
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: case when ${churn_return_status} = 'Churn Final' then ${TABLE}."CHURNED_MRR_V2" end ;;
+    sql: case when ${churn_return_status} = 'Churn Final' then -1 * ${TABLE}."CHURNED_MRR_V2" end ;;
     drill_fields: [main_churn_and_return_drill*, churn_final_mrr, churn_final_orgs, avg_churn_final_mrr]
+  }
+
+  measure: median_churn_final_mrr {
+    group_label: "Churn/Return Analytics"
+    type: median
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: case when ${churn_return_status} = 'Churn Final' then -1 * ${TABLE}."CHURNED_MRR_V2" end ;;
+    drill_fields: [main_churn_and_return_drill*, churn_final_mrr, churn_final_orgs, median_churn_final_mrr]
   }
 
   measure: churn_final_mrr_rate {
@@ -535,6 +589,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: current_revenue {
+    group_label: "Cohort Analytics"
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -543,6 +598,7 @@ view: churn_and_retention_2mth {
   }
 
   measure: active_org {
+    group_label: "Cohort Analytics"
     type: sum
     sql: ${TABLE}."ACTIVE_ORG" ;;
     drill_fields: [main_meta_drill*, active_org]
