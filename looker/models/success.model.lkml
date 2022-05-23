@@ -130,3 +130,8 @@ explore: churn_and_retention_2mth {
     sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
   }
 }
+
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  # strict_value_format: yes
+}
