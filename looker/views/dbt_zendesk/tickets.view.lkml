@@ -1536,6 +1536,19 @@ view: tickets{
     default_value: "Date"
   }
 
+  dimension: dynamic_timeframe_ticket_created {
+    group_label: "CX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - created_at."
+  }
+
   dimension: dynamic_timeframe_created {
     group_label: "EX dimensions"
     type: string
