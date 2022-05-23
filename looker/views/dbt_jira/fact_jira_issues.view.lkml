@@ -463,7 +463,7 @@ dimension_group: sla_start_timer{
 
   dimension: oshd_request_type {
     type: string
-    sql: ${TABLE}."OSHD_REQUEST_TYPE" ;;
+    sql: coalesce(${TABLE}."OSHD_REQUEST_TYPE", ${TABLE}."REQUEST_TYPE_V2") ;;
     description: "Indicates the type of request from OSHD customfield"
   }
 
