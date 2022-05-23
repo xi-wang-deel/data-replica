@@ -172,7 +172,7 @@ view: churn_and_retention_2mth {
     value_format:"0.00"
     sql: ${months_till_final_churn} ;;
     drill_fields: [main_churn_and_return_drill*, subscription_start_date, final_2mth_churn_date, sum_month_till_final_churn, avg_month_till_final_churn]
-}
+  }
 
   measure: median_month_till_final_churn {
     group_label: "Churn/Return Analytics"
@@ -591,7 +591,7 @@ view: churn_and_retention_2mth {
     precision: 2
     value_format_name: currency_value_format
     sql: (case when ${churn_return_status} = 'Churn and Return' and -1 * (${TABLE}."CHURNED_MRR_V2") < ${TABLE}."LATEST_REVENUE" then ${TABLE}."LATEST_REVENUE" end)
-    + (case when ${churn_return_status} = 'Churn and Return' and -1 * (${TABLE}."CHURNED_MRR_V2") < ${TABLE}."LATEST_REVENUE" then (${TABLE}."CHURNED_MRR_V2") end);;
+      + (case when ${churn_return_status} = 'Churn and Return' and -1 * (${TABLE}."CHURNED_MRR_V2") < ${TABLE}."LATEST_REVENUE" then (${TABLE}."CHURNED_MRR_V2") end);;
     drill_fields: [main_churn_and_return_drill*, churn_and_growth_mrr_churned, churn_and_growth_mrr_latest, churn_and_growth_mrr_delta]
   }
 
@@ -697,19 +697,19 @@ view: churn_and_retention_2mth {
 
   parameter: kpi_graph_type {
     type: unquoted
-    allowed_value: {value: "Logo_Retention"}
-    allowed_value: {value: "Logo_Churn"}
-    allowed_value: {value: "MRR_Retention"}
-    allowed_value: {value: "MRR_Churn"}
-    allowed_value: {value: "Net_Revenue Retention"}
-    }
+    allowed_value: {label: "Logo Retention" value: "Logo_Retention"}
+    allowed_value: {label: "Logo Churn" value: "Logo_Churn"}
+    allowed_value: {label: "MRR Retention" value: "MRR_Retention"}
+    allowed_value: {label: "MRR Churn" value: "MRR_Churn"}
+    allowed_value: {label: "Net Revenue Retention" value: "Net_Revenue_Retention"}
+  }
 
   parameter: kpi_grouping_option {
     type: unquoted
-    allowed_value: {value: "Company_Segment"}
-    allowed_value: {value: "Company_Size"}
-    allowed_value: {value: "None"}
-    }
+    allowed_value: {label: "Company Segment" value: "Company_Segment"}
+    allowed_value: {label: "Company Size" value: "Company_Size"}
+    allowed_value: {label: "No Grouping" value: "None"}
+  }
 
   parameter: cohort_phase_type {
     type: string
@@ -729,41 +729,45 @@ view: churn_and_retention_2mth {
     {% else %}
       NULL
     {% endif %} ;;
-    # html:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %} {{ rendered_value | round }}
-    # {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %} {{ rendered_value | round }}
-    # {% endif %};;
-      value_format: "0.00"
-    }
+    html:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %} {{ rendered_value | round }}
+          {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %} {{ rendered_value | round }}
+          {% endif %};;
+    value_format: "0"
+  }
 
-    measure: cohort_field_denom {
-      group_label: "Cohort Analytics"
-      label_from_parameter: cohort_value_type
-      type: sum
-      sql:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %}
+  measure: cohort_field_denom {
+    group_label: "Cohort Analytics"
+    label_from_parameter: cohort_value_type
+    type: sum
+    sql:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %}
               ${TABLE}."NEW_ORGS_V2"
             {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %}
               ${TABLE}."NEW_MRR_V2"
             {% else %}
               NULL
             {% endif %} ;;
-    }
+    html:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %} {{ rendered_value | round }}
+      {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %} {{ rendered_value | round }}
+      {% endif %};;
+    value_format: "0"
+  }
 
-    dimension: monthly_ordering {
-      hidden: yes
-      type:  number
-      label_from_parameter: cohort_phase_type
-      sql:
+  dimension: monthly_ordering {
+    hidden: yes
+    type:  number
+    label_from_parameter: cohort_phase_type
+    sql:
           {% if cohort_phase_type._parameter_value == "'Monthly'" %}
             ${month_since_start}
           {% else %}
             NULL
           {% endif %} ;;
-    }
+  }
 
-    dimension: month_since_param {
-      group_label: "Cohort Analytics"
-      label_from_parameter: cohort_phase_type
-      sql:
+  dimension: month_since_param {
+    group_label: "Cohort Analytics"
+    label_from_parameter: cohort_phase_type
+    sql:
           {% if cohort_phase_type._parameter_value == "'Monthly'" %}
             ${month_since_start}
           {% elsif cohort_phase_type._parameter_value == "'CS Phases'" %}
@@ -773,14 +777,14 @@ view: churn_and_retention_2mth {
           {% else %}
             NULL
           {% endif %} ;;
-      order_by_field: monthly_ordering
-    }
+    order_by_field: monthly_ordering
+  }
 
-    measure: kpi_value {
-      group_label: "KPI Param-Based"
-      label_from_parameter: kpi_graph_type
-      type: number
-      sql:  {% if kpi_graph_type._parameter_value == 'Logo_Retention' %}
+  measure: kpi_value {
+    group_label: "KPI Param-Based"
+    label_from_parameter: kpi_graph_type
+    type: number
+    sql:  {% if kpi_graph_type._parameter_value == 'Logo_Retention' %}
               ${retained_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)
             {% elsif kpi_graph_type._parameter_value == 'Logo_Churn' %}
               -1* ${churned_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)
@@ -788,17 +792,17 @@ view: churn_and_retention_2mth {
               ${retained_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)
             {% elsif kpi_graph_type._parameter_value == 'MRR_Churn' %}
               -1 * ${churned_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)
-            {% elsif kpi_graph_type._parameter_value == 'Net_Revenue Retention' %}
+            {% elsif kpi_graph_type._parameter_value == 'Net_Revenue_Retention' %}
               (${mrr_at_the_beginning_v2} + ${upsell_mrr_v2} + ${downsell_mrr_v2} + ${churned_mrr_v2} + ${churn_risk_mrr_v2}) / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)
             {% else %}
               NULL
             {% endif %} ;;
-    }
+  }
 
-    dimension: kpi_grouping {
-      group_label: "KPI Param-Based"
-      label_from_parameter: kpi_grouping_option
-      sql:
+  dimension: kpi_grouping {
+    group_label: "KPI Param-Based"
+    label_from_parameter: kpi_grouping_option
+    sql:
           {% if kpi_grouping_option._parameter_value == 'Company_Segment' %}
             ${organization.company_segment}
           {% elsif kpi_grouping_option._parameter_value == 'Company_Size' %}
@@ -808,34 +812,34 @@ view: churn_and_retention_2mth {
           {% else %}
             NULL
           {% endif %} ;;
-    }
+  }
 
 # --------------------------------------------------------
 # SETS - drill fields
 # --------------------------------------------------------
 
-set: main_meta_drill{
+  set: main_meta_drill{
     fields: [
-        customer_success_manager.user_name,
-        organization.company_name,
-        organization.company_size
+      customer_success_manager.user_name,
+      organization.company_name,
+      organization.company_size
     ]
   }
 
   set: main_churn_and_return_drill{
     fields: [
-        main_meta_drill*,
-        analysed_month_date,
-        churn_return_status
+      main_meta_drill*,
+      analysed_month_date,
+      churn_return_status
     ]
   }
 
   set: compare_to_prev_churn_drill {
     fields: [
-        main_meta_drill*,
-        activity_type,
-        analysed_month_date,
-        prev_2mth_churn_date
+      main_meta_drill*,
+      activity_type,
+      analysed_month_date,
+      prev_2mth_churn_date
     ]
   }
 
