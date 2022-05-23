@@ -5,10 +5,13 @@
     tags = ["hourly", "transform"]
 ) }}
 
+-- TODO: Use fact_contract_history as the base for these queries
+
 with active_client_contracts as (
     select 
         d.date,
         c.client_profile_id as client_id,
+        c.organization_id,
         sum(case when c.contract_type != 'employee' then 1 else 0 end) as count_total_contracts_active,  -- eor and employee are duplicated
         count(distinct c.contractor_profile_id) as count_unique_contracts_active,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active,
@@ -44,7 +47,7 @@ with active_client_contracts as (
             on c.contract_id = ec.contract_id
     where 
         d.date <= current_date()
-    group by 1,2
+    group by 1,2,3
     order by 1,2
 ),
 
@@ -52,6 +55,7 @@ active_client_contracts_effective as (
     select 
         d.date,
         c.client_profile_id as client_id,
+        c.organization_id,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_effective,
         sum(case when c.contract_type = 'eor' and ec.exclusivity_end > current_date() then 1 else 0 end) as count_exclusive_eor_contracts_effective,
         sum(case when c.contract_type = 'eor' 
@@ -59,7 +63,7 @@ active_client_contracts_effective as (
             then 1 else 0 end) as count_nonexclusive_eor_contracts_effective
     from 
         {{ ref('dim_date') }} d
-        left join {{ active_snapshot('contract_snapshot') }} c
+        left join {{ ref('fact_contracts') }} c
             on c.effective_date <= d.date  -- effective from
             and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
             and c.contract_id > 0
@@ -74,7 +78,7 @@ active_client_contracts_effective as (
     -- no date filter, want everything in future also
     where 
         d.date <= current_date() + interval '3 month'
-    group by 1,2
+    group by 1,2,3
     order by 1,2
 ),
 
@@ -82,6 +86,7 @@ client_invoices_paid_at as (
     select
         date_trunc('day', paid_at) as date,
         client_profile_id as client_id,
+        organization_id,
         count(*) as count_total_invoices_paid_at,
         sum(case 
                 when contract_id > 0 and is_parent_invoice = false then 1 
@@ -136,7 +141,7 @@ client_invoices_paid_at as (
         status = 'paid'
         and paid_at is not null
         and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-    group by 1,2
+    group by 1,2,3
     order by 1,2
 ),
 
@@ -145,6 +150,7 @@ first_full_outer as (
         -- Groupings, should only duplicate columns here
         coalesce(acc.date, acce.date) as day,
         coalesce(acc.client_id, acce.client_id) as client_id,
+        coalesce(acc.organization_id, acce.organization_id) as organization_id,
         case
             when day = last_day(day) and date_trunc('month', day) != date_trunc('month', current_date()) then 1
             when day = current_date() then 1
@@ -178,6 +184,7 @@ first_full_outer as (
         full outer join active_client_contracts_effective acce
             on acc.date = acce.date
             and acc.client_id = acce.client_id
+            and ifnull(acc.organization_id, 0) = ifnull(acce.organization_id, 0)
     order by 1 desc, 2
 )
 
@@ -185,6 +192,7 @@ select
     -- Groupings, should only duplicate columns here
     coalesce(ffo.day, cip.date) as day,
     coalesce(ffo.client_id, cip.client_id) as client_id,
+    coalesce(ffo.organization_id, cip.organization_id) as organization_id,
     ffo.is_month_last_day_or_now,
     -- Contracts
     ffo.client_buckets,
@@ -220,3 +228,4 @@ from first_full_outer ffo
     full outer join client_invoices_paid_at cip
         on ffo.day = cip.date
         and ffo.client_id = cip.client_id
+        and ifnull(ffo.organization_id, 0) = ifnull(cip.organization_id, 0)

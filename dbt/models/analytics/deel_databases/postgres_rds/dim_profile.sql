@@ -109,6 +109,7 @@ contractor_files_count as (
 
 select
     ps.profile_id,
+    ps.team_id,
     ps.profile_type,
     ps.is_employee,
     ps.created_at,

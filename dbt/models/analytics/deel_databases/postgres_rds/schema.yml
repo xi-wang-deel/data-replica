@@ -23,6 +23,7 @@ models:
           combination_of_columns:
             - day
             - client_id
+            - organization_id
 
   - name: fact_contractor_activity
     tests:
@@ -30,6 +31,7 @@ models:
           combination_of_columns:
             - day
             - contractor_id
+            - organization_id
 
   - name: fact_contracts
     description: "Main contracts table"

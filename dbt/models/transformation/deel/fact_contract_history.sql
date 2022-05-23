@@ -10,6 +10,10 @@ Contracts at a daily level.
 Each contract shows the last activity for each day.
 Onece a contract is done it does not show up in future days.
 
+TODO:
+There are different ways to check if a contract is active, depending on the contract type.
+Check the activity tables for them.
+
 ********************************************/
 
 {%- if is_incremental() %}
@@ -29,7 +33,7 @@ Onece a contract is done it does not show up in future days.
 with base_contracts as (
     select
         *,
-        iff(c.dbt_valid_from = (select min(dbt_valid_from) from {{ ref('contract_snapshot') }} where contract_id = c.contract_id), c.created_at, c.dbt_valid_from) as valid_from,
+        c.dbt_valid_from as valid_from,
         ifnull(c.deleted_at, iff(c._fivetran_deleted = true, c._fivetran_synced, null)) as _deleted_at,
         iff(c.created_at > c.completed_at, c.created_at, c.completed_at) as __completed_at, -- some records have a compleation date older than the record creation. This allows them to flow in
         dateadd(d, 1, ifnull(iff(c.status in ('completed', 'cancelled', 'user_cancelled'), c.dbt_valid_from, null), __completed_at)) as _completed_at -- Account for finished contracts with no compleation date. Add a day for the dim_date join
@@ -60,32 +64,11 @@ contracts as (
     select
         *,
         row_number() over (partition by contract_id order by valid_from desc) = 1 as last_record,
-        coalesce(_deleted_at, iff(last_record = true, _completed_at, null), dbt_valid_to) as valid_to
+        coalesce(_deleted_at, iff(last_record = true, _completed_at, null), dbt_valid_to) as _valid_to,
+        iff(_valid_to::date <= valid_from::date, valid_from + interval '1 day', _valid_to) as valid_to
     from single_ending
-),
+)
 
--- Not sure if this should be here.. but maybe
-payroll as (
-    /*select
-        *,
-        iff(dbt_valid_from = (select min(dbt_valid_from) from transformation.deel_public.eor_payrolls_snapshot where payroll_id = payroll_id), start_at, dbt_valid_from) as valid_from,
-        ifnull(deleted_at, iff(_fivetran_deleted = true, _fivetran_synced, null)) as _deleted_at,
-        {{ dbt_least(['ends_at', '_deleted_at', 'dbt_valid_to']) }} as valid_to
-    from transformation.deel_public.eor_payrolls_snapshot
-    qualify row_number() over (partition by payroll_id, valid_from::date order by valid_from desc) = 1
-    */
-
-    select
-        eor_contract_id,
-        min(start_at) as valid_from,
-        max(ends_at) as valid_to
-    from {{ active_snapshot('eor_payrolls_snapshot') }}
-    where
-        status in ('completed', 'locked', 'active')
-        and deleted_at is null
-        and eor_contract_id is not null
-    group by 1
-) 
 
 select
     d.date,
@@ -95,24 +78,27 @@ select
     c.contractor_profile_id,
     c.creator_profile_id,
     c.team_id,
-    t.organization_id,
+    t.organization_id as t_organization_id,
+    ifnull(t.organization_id, po.organization_id) as organization_id,
     c.eor_team_id,
     sf.owner_id as sf_owner_id,
     c.template_id,
     c.seniority_id,
     c.client_legal_entity_id,
-
     iff(sc.contract_id is not null, true, t.is_deel_shield) as is_shielded,
 
-    -- c.contract_id > 0
-    greatest(c.client_signed_at, c.contractor_signed_at)::date <= d.date
+    -- is active
+    iff(c.contract_type = 'shield_msa', c.created_at, ifnull(greatest(c.client_signed_at, c.contractor_signed_at), d.date + interval '1 day'))::date <= d.date
         and ((c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') and c.completed_at is null)
             or (c.status in ('completed', 'cancelled', 'user_cancelled') and c.completed_at::date > d.date)
     ) as is_active,
     lag(is_active) over (partition by c.contract_id order by d.date) != is_active and is_active = false 
         and ifnull(c._completed_at, '2000-01-01')::date != d.date as is_back_inactive,
+
+    c.contract_type = 'eor' and c.effective_date <= d.date as generates_eor_revenue,
     
-    c._completed_at is not null as is_close,
+    ifnull(c._completed_at::date - interval '1 day', d.date + interval '1 day') <= d.date or c._deleted_at is not null as is_close,
+    c._completed_at as closed_at,
     coalesce(ec.late_start_date, ec.start_date, c.effective_date) as actual_start_date,
     date_trunc(month, d.date) <= date_trunc(month, actual_start_date) as is_new_contract,
 
@@ -153,6 +139,8 @@ select
     c.completed_at,
     c.completion_date,
     c.effective_date,
+    ec.first_deposit_paid_at,
+    
     c.client_signed_at,
     c.contractor_signed_at,
     datediff(d, c.created_at, greatest(c.client_signed_at, c.contractor_signed_at)) as time_to_countersign,
@@ -186,18 +174,22 @@ select
     c._deleted_at as deleted_at,
     c.valid_from,
     c.valid_to,
+    current_date as dbt_updated_at,
     {{ dbt_utils.surrogate_key(['c.contract_id', 'd.date']) }} as contract_key
 from
     contracts c
     join {{ ref('dim_date') }} d
         on d.date >= c.valid_from::date
         and d.date < ifnull(c.valid_to::date, dateadd(d, 1, current_date))
+
     left join {{ ref('dim_team') }} t
         on c.team_id = t.team_id
-    left join {{ ref('dim_profile') }} cli
-        on c.client_profile_id = cli.profile_id
-    left join {{ ref('dim_profile') }} con
-        on c.contractor_profile_id = con.profile_id
+    left join {{ ref('base_profile_organization_contract_mapping') }} po
+        on ifnull(c.client_profile_id, c.creator_profile_id) = po.profile_id
+        and c.contract_id = ifnull(po.contract_id, c.contract_id)
+        and po.profile_type = 'client'
+        and t.organization_id is null
+    
     left join {{ active_snapshot('seniority_snapshot') }} s
         on c.seniority_id = s.seniority_id
 
@@ -207,23 +199,13 @@ from
     -- for a more accurate representation we should have eor contract changes
     left join {{ ref('base_eor_contracts') }} ec
         on c.contract_id = ec.contract_id
-    left join {{ active_snapshot('profile_snapshot') }} eor
-        on ec.eor_profile_id = eor.profile_id
 
     left join {{ ref('sf_account_owner_history') }} as sf
         on t.organization_id = sf.organization_id
-        and iff(c.contract_type = 'eor', ifnull(ec.first_deposit_paid_at::date, c.effective_date::date), c.effective_date::date) = sf.date
+        and iff(c.contract_type = 'eor', ifnull(ec.first_deposit_paid_at, c.effective_date), c.effective_date)::date = sf.date
 
-    left join payroll pr
-        on ec.eor_contract_id = pr.eor_contract_id
-        and d.date between pr.valid_from and pr.valid_to
 where
     d.date <= current_date
 order by
     d.date,
     c.contract_id
-
-
-
-
-

@@ -5,10 +5,13 @@
     tags = ["hourly", "transform"]
 ) }}
 
+-- TODO: Use fact_contract_history as the base for these queries
+
 with active_contractor_contracts as (
     select 
         d.date,
         c.contractor_profile_id as contractor_id,
+        c.organization_id,
         sum(case when c.contract_type != 'employee' then 1 else 0 end) as count_total_contracts_active,  -- eor and employee are duplicated
         count(distinct c.client_profile_id) as count_unique_contracts_active,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active,
@@ -37,7 +40,7 @@ with active_contractor_contracts as (
     where 
         d.date <= current_date()
         and c.contractor_profile_id is not null
-    group by 1,2
+    group by 1,2,3
     order by 1,2
 ),
 
@@ -45,6 +48,7 @@ active_contractor_contracts_effective as (
     select 
         d.date,
         c.contractor_profile_id as contractor_id,
+        c.organization_id,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_effective,
         sum(case when c.contract_type = 'eor' and ec.exclusivity_end > current_date() then 1 else 0 end) as count_exclusive_eor_contracts_effective,
         sum(case when c.contract_type = 'eor' 
@@ -52,7 +56,7 @@ active_contractor_contracts_effective as (
             then 1 else 0 end) as count_nonexclusive_eor_contracts_effective
     from 
         {{ ref('dim_date') }} d
-        left join {{ active_snapshot('contract_snapshot') }} c 
+        left join {{ ref('fact_contracts') }} c 
             on c.effective_date <= d.date  -- effective from
             and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
             and c.contract_id > 0
@@ -67,7 +71,7 @@ active_contractor_contracts_effective as (
     where 
         d.date <= current_date() + interval '3 month'
         and c.contractor_profile_id is not null
-    group by 1,2
+    group by 1,2,3
     order by 1,2
 ),
 
@@ -75,6 +79,7 @@ contractor_invoices_paid_at as (
     select
         date_trunc('day', paid_at) as date,
         contractor_profile_id as contractor_id,
+        organization_id,
         count(*) as count_total_invoices_paid_at,
         sum(case 
                 when contract_id > 0 and is_parent_invoice = false then 1 
@@ -130,7 +135,7 @@ contractor_invoices_paid_at as (
         and paid_at is not null
         and contractor_profile_id is not null
         and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-    group by 1,2
+    group by 1,2,3
     order by 1,2
 ),
 
@@ -138,6 +143,7 @@ active_contractor_advances as (
     select 
         d.date,
         a.contractor_id,
+        (select max(organization_id) from {{ ref('fact_contracts') }} where contractor_profile_id = a.contractor_id and created_at <= d.date) as organization_id,
         count(*) as count_total_advances_active,
         sum(a.advance_amount) as sum_total_advance_amount_active_usd,
         sum(a.discount_amount) as sum_total_advance_revenue_active_usd,
@@ -159,7 +165,7 @@ active_contractor_advances as (
     where 
         d.date <= current_date()
         and a.contractor_id is not null
-    group by 1,2
+    group by 1,2,3
     order by 1,2
 ),
 
@@ -170,6 +176,7 @@ first_full_outer as (
         -- Groupings, should only duplicate columns here
         coalesce(acc.date, acce.date) as day,
         coalesce(acc.contractor_id, acce.contractor_id) as contractor_id,
+        coalesce(acc.organization_id, acce.organization_id) as organization_id,
 
         -- Contracts
         coalesce(acc.count_total_contracts_active, 0) as count_total_contracts_active,
@@ -190,6 +197,7 @@ first_full_outer as (
         full outer join active_contractor_contracts_effective acce
             on acc.date = acce.date
             and acc.contractor_id = acce.contractor_id
+            and ifnull(acc.organization_id, 0) = ifnull(acce.organization_id, 0)
     order by 1 desc, 2
 ),
 
@@ -198,6 +206,7 @@ second_full_outer as (
         -- Groupings, should only duplicate columns here
         coalesce(ffo.day, cip.date) as day,
         coalesce(ffo.contractor_id, cip.contractor_id) as contractor_id,
+        coalesce(ffo.organization_id, cip.organization_id) as organization_id,
         -- Contracts
         ffo.count_total_contracts_active,
         ffo.count_unique_contracts_active,
@@ -230,12 +239,14 @@ second_full_outer as (
         full outer join contractor_invoices_paid_at cip
             on ffo.day = cip.date
             and ffo.contractor_id = cip.contractor_id
+            and ifnull(ffo.organization_id, 0) = ifnull(cip.organization_id, 0)
 )
 
 select
     -- Groupings, should only duplicate columns here
     coalesce(sfo.day, aca.date) as day,
     coalesce(sfo.contractor_id, aca.contractor_id) as contractor_id,
+    coalesce(sfo.organization_id, aca.organization_id) as organization_id,
     case
         when day = last_day(day) and date_trunc('month', day) != date_trunc('month', current_date()) then 1
         when day = current_date() then 1
@@ -284,3 +295,4 @@ from second_full_outer sfo
     full outer join active_contractor_advances aca
         on sfo.day = aca.date
         and sfo.contractor_id = aca.contractor_id
+        and ifnull(sfo.organization_id, 0) = ifnull(aca.organization_id, 0)

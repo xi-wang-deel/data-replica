@@ -5,7 +5,7 @@
     unique_key = "daily_key",
 ) }}
 
--- TODO: Make into incremental
+-- TODO: Make into incremental | Also double check if this needss to be at the day level
 
 {%- if is_incremental() -%}
 
@@ -32,95 +32,55 @@
 
 with profiles_base as (
      select
-        profile_id,
-        team_id,
+        a.profile_id,
+        a.team_id,
+        'client' as profile_type,
         'team_profile' as source,
         '2019-01-01'::date as valid_from,
-        current_date() as valid_to,
-        dbt_valid_from
-    from {{ active_snapshot('team_profile_snapshot') }} 
-    {% if is_incremental() %}
+        current_date as valid_to
+    from {{ active_snapshot('team_profile_snapshot') }} a
     where 
-        dbt_valid_from >= '{{ processing_date }}'
-
-        {% if rollover_run %}
-            or dbt_valid_to is null
-        {% endif %}
-    {% endif %}
+        not exists (select 1 from {{ ref('profile_snapshot') }} where team_id is not null and profile_id = a.profile_id)
 
     union all
     select
         p.profile_id,
-        ifnull(p.team_id, p.last_team_id) as team_id,
+        p.team_id,
+        p.profile_type,
         'profile' as source,
-        min(p.created_at::date) as valid_from,
-        max(ifnull(p.dbt_valid_to::date, current_date())) as valid_to,
-        max(p.dbt_valid_from) as dbt_valid_from
+        p.created_at::date as valid_from,
+        coalesce(p.dbt_valid_to, p.deleted_at, iff(p._fivetran_deleted = true, p.dbt_valid_from, null), current_date)::date as valid_to
     from {{ ref('profile_snapshot') }} p
+    where p.team_id is not null
+    qualify
+        ifnull(lag(profile_type) over (partition by p.profile_id order by dbt_valid_from), '') != ifnull(profile_type, '')
+
+    union all
+    select
+        client_profile_id, 
+        team_id,
+        'client' as profile_type,
+        'contract_client' as source,
+        min(created_at::date) as valid_from,
+        min(coalesce(dbt_valid_to, deleted_at, iff(_fivetran_deleted = true, dbt_valid_from, null), current_date)::date) as valid_to
+    from {{ ref('contract_snapshot') }}
     where 
-        ifnull(team_id, last_team_id) is not null
-        and deleted_at is null
-        and _fivetran_deleted = false 
-        
-    {% if is_incremental() %}
-        and ( 
-        {% if rollover_run %}
-            dbt_valid_to is null or
-        {% endif %}
-            exists (select 1 from {{ ref('profile_snapshot') }} i where p.profile_id = i.profile_id and i.dbt_valid_from >= '{{ processing_date }}')
-        )
-    {% endif %}
+        client_profile_id is not null 
+        and team_id is not null
     group by 1, 2
 
     union all
     select
         contractor_profile_id, 
         team_id,
+        'contractor' as profile_type,
         'contract_contractor' as source,
         min(created_at::date) as valid_from,
-        max(ifnull(dbt_valid_to::date, current_date())) as valid_to,
-        max(dbt_valid_from) as dbt_valid_from
-    from 
-        {{ ref('contract_snapshot') }}
-    where
-        contractor_profile_id is not null
-        and team_id is not null
-        and deleted_at is null
-        and _fivetran_deleted = false 
-
-    {% if is_incremental() %}
-        and ( 
-        {% if rollover_run %}
-            deleted_at is null or
-        {% endif %}
-
-        dbt_valid_from >= '{{ processing_date }}')
-    {% endif %}
-    group by 1, 2
-
-    union all
-    select
-        client_profile_id, 
-        team_id,
-        'contract_client' as source,
-        min(created_at::date) as valid_from,
-        max(ifnull(dbt_valid_to::date, current_date())) as valid_to,
-        max(dbt_valid_from) as dbt_valid_from
+        min(coalesce(dbt_valid_to, deleted_at, iff(_fivetran_deleted = true, dbt_valid_from, null), current_date)::date) as valid_to
     from {{ ref('contract_snapshot') }}
     where 
-        client_profile_id is not null 
+        contractor_profile_id is not null 
         and team_id is not null
-        and deleted_at is null
-        and _fivetran_deleted = false 
-
-    {% if is_incremental() %}
-        and ( 
-        {% if rollover_run %}
-            deleted_at is null or
-        {% endif %}
-
-        dbt_valid_from >= '{{ processing_date }}')
-    {% endif %}
     group by 1, 2
 ),
 
@@ -129,12 +89,12 @@ profiles as (
     select
         profile_id,
         team_id,
+        profile_type,
         listagg(source, ', ') as sources,
         min(valid_from) as valid_from,
-        max(valid_to) as valid_to,
-        max(dbt_valid_from) as dbt_valid_from
+        max(valid_to) as valid_to
     from profiles_base
-    group by 1, 2
+    group by 1, 2, 3
 )
 
 
@@ -142,13 +102,12 @@ select
     d.date,
     p.profile_id,
     p.team_id,
+    p.profile_type,
     p.sources,
     p.valid_from,
     p.valid_to,
-    p.dbt_valid_from,
-    count(*) over (partition by d.date, p.profile_id order by p.profile_id) as team_count,
-    current_timestamp() as inserted_at,
-    {{ dbt_utils.surrogate_key(['d.date', 'p.profile_id', 'p.team_id']) }} as daily_key
+    count(*) over (partition by d.date, p.profile_id, p.profile_type order by p.profile_id) as team_count,
+    {{ dbt_utils.surrogate_key(['d.date', 'p.profile_id', 'p.team_id', 'p.profile_type']) }} as daily_key
 from
     profiles p
     join {{ ref('dim_date') }} d

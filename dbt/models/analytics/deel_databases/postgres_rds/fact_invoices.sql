@@ -101,6 +101,7 @@ select
     i.transaction_id,
     i.contractor_tx_id,
     i.team_id,
+    i.organization_id,
     i.eor_team_id,
     i.payment_method_id,
     i.reactivated_invoice_id,

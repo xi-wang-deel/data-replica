@@ -645,6 +645,7 @@ from
     left join {{ ref('base_profile_team_mapping') }} t
         on ru.profile_id = t.profile_id
         and ru.revenue_date = t.date
+        and t.profile_type = 'client'
         and ru.team_id is null
     left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
         on te.team_id = ifnull(ru.team_id, t.team_id)

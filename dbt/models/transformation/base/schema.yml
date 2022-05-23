@@ -1,0 +1,13 @@
+version: 2
+
+models:
+
+  - name: base_profile_organization_contract_mapping
+    description: Profile to org mapping, including contracts
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - profile_id
+            - profile_type
+            - organization_id
+            - contract_id

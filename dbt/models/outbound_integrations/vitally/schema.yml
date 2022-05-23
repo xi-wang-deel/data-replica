@@ -1,0 +1,12 @@
+version: 2
+
+models:
+
+  - name: vitally_users
+    description: Profiles sent to Vitally
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - profile_id
+            - vitally_accounts_id
+            - user_type
