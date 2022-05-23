@@ -175,6 +175,11 @@ view: fact_withdrawal {
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+  dimension: account_number {
+    type: string
+    sql: ${TABLE}."ACCOUNT_NUMBER" ;;
+  }
+
   ############
   #---SETS---#
   ############
