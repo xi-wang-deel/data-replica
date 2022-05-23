@@ -97,6 +97,8 @@ explore: mailing_list {}
 
 explore: non_paid_camp_stats {}
 
+explore: clients_for_case_studies {}
+
 explore: resource_downloads {}
 #   join: orders {
 #     relationship: many_to_one
