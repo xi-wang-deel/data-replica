@@ -56,6 +56,7 @@ reve_stats as (
 select
        po.organization_id,
        po.account_id as sf_account_id,
+       'https://admin.deel.network/organizations/' || po.organization_id || '/overview' as admin_link,
        po.created_date,
        po.first_payment_date,
        po.last_payment_date,
