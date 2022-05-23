@@ -1,4 +1,4 @@
-view: non_paid_camp_stats {
+view: client_for_case_studies {
   sql_table_name: "DBT_MARKETING"."CLIENT_FOR_CASE_STUDIES"
     ;;
 
