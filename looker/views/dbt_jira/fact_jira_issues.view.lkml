@@ -461,10 +461,16 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."LAST_FIELD_UPDATE_DATE" ;;
   }
 
+  dimension: oshd_subcategory {
+    type: string
+    sql: ${TABLE}."OSHD_REQUEST_TYPE" ;;
+    description: "Indicates the type of request from OSHD subcategory customfield."
+  }
+
   dimension: oshd_request_type {
     type: string
-    sql: coalesce(${TABLE}."OSHD_REQUEST_TYPE", ${TABLE}."REQUEST_TYPE_V2") ;;
-    description: "Indicates the type of request from OSHD customfield"
+    sql: ${TABLE}."REQUEST_TYPE_V2" ;;
+    description: "Indicates the request type of Jira ticket."
   }
 
   dimension: oshd_gap_type {
