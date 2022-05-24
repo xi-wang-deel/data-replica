@@ -60,7 +60,12 @@ root_cause_input as (
                                 'account__client_setup__edd_verification',
                                 'account__log_in__password_reset_issues',
                                 'account__general__email_verification',
-                                'account__log_in__system_downtime') then 'Onboarding'
+                                'account__log_in__system_downtime',
+                                'account__verifications__client_edd_verification',
+                                'account__verifications__contractor_verification__details_on_existing_manual_verification_request',
+                                'account__verifications__contractor_verification__failed_veriff_verification',
+                                'account__verifications__contractor_verification__general_verification_related_questions',
+                                'account__verifications__contractor_verification__unable_to_submit_manual_verification') then 'Onboarding'
             when tfh.value in ('account__general__email_change',
                                 'product_general__taxes__general_information',
                                 'account__general__delete_account',
@@ -95,7 +100,8 @@ root_cause_input as (
                                 'product_general__reports__issue_with_an_exisitng_report',
                                 'product_general__insurance__not_able_to_request_a_quote',
                                 'other__random/spam__random/spam',
-                                'other__duplicate_conversation__duplicate_conversation') then 'Other'
+                                'other__duplicate_conversation__duplicate_conversation',
+                                'product_general__general_info__general') then 'Other'
             when tfh.value ilike 'payments%' then 'Payments'
             when tfh.value ilike 'integrations%' then 'Integrations'
             when tfh.value ilike 'contract%' then 'Contracts'
