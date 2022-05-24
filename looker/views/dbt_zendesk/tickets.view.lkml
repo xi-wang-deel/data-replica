@@ -671,7 +671,7 @@ view: tickets{
   dimension: is_escalated_by_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED" = 1 then true else false end;;
+    sql: case when ${TABLE}."IS_CX_ESCALATED" >= 1 then true else false end;;
     description: "Tickets Escalated by CX to any team."
   }
 
