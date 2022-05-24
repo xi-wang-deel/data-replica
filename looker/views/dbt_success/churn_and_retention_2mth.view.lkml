@@ -23,6 +23,12 @@ view: churn_and_retention_2mth {
     sql: ${TABLE}."ANALYSED_MONTH" ;;
   }
 
+  dimension: exclude_last_3_months{
+    group_label: "Date Fields"
+    type: yesno
+    sql: ${TABLE}."ANALYSED_MONTH" <= DATE_TRUNC('month', GETDATE()) - interval '4 month' ;;
+  }
+
   dimension_group: subscription_start {
     group_label: "Date Fields"
     type: time
