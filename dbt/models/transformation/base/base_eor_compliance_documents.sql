@@ -23,7 +23,7 @@ select
     cr.pages,
     coalesce(cf.filename, ctf.filename) as file_name,
     coalesce(cf.created_at, ctf.created_at) as file_created_at,
-    ctf.updated_at as file_updated_at,
+    coalesce(cf.dbt_updated_at,ctf.updated_at) as file_updated_at,
     cf.rejection_reason as file_rejection_reason,
     cf.approved_at as file_approved_at,
     cf.status as file_status,
