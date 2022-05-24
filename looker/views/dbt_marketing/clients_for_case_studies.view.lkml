@@ -1,5 +1,5 @@
-view: client_for_case_studies {
-  sql_table_name: "DBT_MARKETING"."CLIENT_FOR_CASE_STUDIES"
+view: clients_for_case_studies {
+  sql_table_name: "DBT_MARKETING"."CLIENTS_FOR_CASE_STUDIES"
     ;;
 
     dimension_group: day {
