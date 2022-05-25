@@ -27,6 +27,15 @@ view: fact_advances {
 
   dimension_group: created_at {
     type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}."CREATED_AT" ;;
   }
 
@@ -123,6 +132,27 @@ view: fact_advances {
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_at_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_at_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_at_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_at_quarter}
+    END ;;
+  }
+
   ######################
   # CUSTOM DIMENSIONS
   ######################
@@ -154,6 +184,13 @@ view: fact_advances {
           when ${status} not in ('new', 'declined') then 1
           else 0
         end;;
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: avg_amount {
+    type: average
+    value_format_name: decimal_2
+    sql: ${advance_amount};;
     drill_fields: [contractor_id, status]
   }
 

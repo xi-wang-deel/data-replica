@@ -1423,6 +1423,27 @@ view: fact_eor_contracts {
       ;;
   }
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_quote_requested {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${quote_requested_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${quote_requested_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${quote_requested_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${quote_requested_quarter}
+    END ;;
+  }
+
   # dd-mm-yyyy for MX providers
 
   dimension: health_plan_enrolled_date_dd_mm_yyyy {
@@ -1734,6 +1755,7 @@ view: fact_eor_contracts {
   measure: quote_responded_time_AVG {
     type: average
     label: "AVG"
+    value_format_name: decimal_2
     group_label: "Time to quote responded [minutes]"
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
                    datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
