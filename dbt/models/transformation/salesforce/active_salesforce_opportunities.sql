@@ -1,8 +1,8 @@
-{{config({
+{{ config({
     "schema": "salesforce",
     "tags": ["salesforce"]
-  })
-}}
+    }
+) }}
 
 select
     o.opportunity_id,
@@ -38,7 +38,10 @@ select
     o.ready_for_cs_onboarding_c as ready_for_onboarding,
     o.onboarding_start_date_c as onboarding_start_date,
     o.onboarding_completed_date_c as onboarding_completed_date,
-    o.client_first_payment_date_c as client_first_payment_date
+    o.client_first_payment_date_c as client_first_payment_date,
+
+    o.main_pain_points_c,
+    o.main_value_c
 from {{ sf_active_snapshot('sf_opportunities_snapshot') }} o
 order by 1
 

@@ -52,6 +52,16 @@ view: clients_for_case_studies {
       sql: ${TABLE}."BILLING_COUNTRY_CODE" ;;
     }
 
+    dimension: main_value {
+      type: string
+      sql: ${TABLE}."MAIN_VALUE" ;;
+    }
+
+    dimension: main_pain_point {
+      type: string
+      sql: ${TABLE}."MAIN_PAIN_POINT" ;;
+    }
+
     dimension: d_shield_revenue {
       type: number
       hidden:  yes

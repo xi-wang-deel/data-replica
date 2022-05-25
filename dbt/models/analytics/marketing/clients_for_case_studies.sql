@@ -60,6 +60,28 @@ from
 where
     contract_id = -215
 group by 1,2
+),
+
+main_value_pain_point_raw as (
+select distinct
+    o.account_id,
+    o.main_pain_points_c,
+    o.main_value_c,
+    len(concat(ifnull(o.main_value_c, ''), ifnull(o.main_pain_points_c, ''))) as values_length,
+    max(len(concat(ifnull(o.main_value_c, ''), ifnull(o.main_pain_points_c, '')))) over (partition by o.account_id) as max_length
+from {{ ref('sf_opportunities_snapshot') }} as o
+     --transformation.dbt_salesforce.sf_opportunities_snapshot as o
+where (o.main_pain_points_c is not null or o.main_value_c != 'Unknown')
+    and o.opportunity_id != '0066Q000023HdtOQAS' --exclusion because of typo
+),
+
+main_value_pain_point as (
+select
+    account_id,
+    main_pain_points_c,
+    main_value_c
+from main_value_pain_point_raw
+where max_length = values_length
 )
 
 select
@@ -68,6 +90,8 @@ select
     org.company_size_segment,
     org.billing_country_code,
     org.first_payment_date,
+    mvp.main_value_c as main_value,
+    mvp.main_pain_points_c as main_pain_point,
     r.day,
     sum(r.shield_revenue) as shield_revenue,
     sum(r.premium_revenue) as premium_revenue,
@@ -87,6 +111,8 @@ from
         on d.organization_id = r.organization_id
         and d.day = r.day
     join {{ ref('dim_organization') }} as org
-         --analytics.dbt_postgres_rds.dim_organization org
+         --analytics.dbt_postgres_rds.dim_organization as org
         on org.organization_id = r.organization_id
-group by 1,2,3,4,5,6
+    left join main_value_pain_point as mvp
+        on mvp.account_id = org.account_id
+group by 1,2,3,4,5,6,7,8
