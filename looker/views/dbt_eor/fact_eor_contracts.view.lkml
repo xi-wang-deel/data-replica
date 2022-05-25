@@ -1257,6 +1257,7 @@ view: fact_eor_contracts {
       date,
     ]
     sql: case
+          when ${fact_eor_terminations.status} = 'CANCELLED' then null
           when ${end_raw} < current_date() then coalesce(${fact_eor_terminations.end_date_raw}, ${end_raw})
           else ${fact_eor_terminations.end_date_raw}
           end
