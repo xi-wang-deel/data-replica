@@ -52,7 +52,6 @@ root_cause_input as (
                                 'product_general__perks__general_question_on_an_active_perk',
                                 'product_general__referrals_functionality__feedback/request') then 'Growth'
             when tfh.value in ('account__contractor_setup__account_verification',
-                                'product_general__general_info__general',
                                 'account__contractor_setup__general_information_or_questions',
                                 'account__log_in__2fa_reset',
                                 'account__contractor_setup__compliance_documents',
