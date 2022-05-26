@@ -7,7 +7,6 @@ from airflow.models.baseoperator import BaseOperator
 from snowflake.connector.errors import ProgrammingError
 
 from snowflake_utils import (
-    get_last_updated_at,
     get_table_column_names,
     snowflake_connection
 )
@@ -51,7 +50,10 @@ class PlayvoxOperator(BaseOperator):
         if self.existing_columns:
             missing_cols = [col for col in data if col.upper() not in self.existing_columns]
             [data.pop(col) for col in missing_cols]
-                
+            logging.warning('******** Ignoring this list of new columns from table {}: ********\n{}'.\
+                    format(key_name, '\n'.join(missing_cols)))
+            self.existing_columns = None
+
         self.tables.setdefault(key_name, {'headers': set(), 'rows': []})['headers'].update(data.keys())
         self.tables[key_name]['rows'].append(data)
         return
