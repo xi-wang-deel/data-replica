@@ -6,7 +6,11 @@ from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 from snowflake.connector.errors import ProgrammingError
 
-from snowflake_utils import snowflake_connection
+from snowflake_utils import (
+    get_last_updated_at,
+    get_table_column_names,
+    snowflake_connection
+)
 from aws_utils import (
     S3Interface,
     aws_secret,
@@ -44,6 +48,10 @@ class PlayvoxOperator(BaseOperator):
 
 
     def _holder(self, key_name:str, data: dict):
+        if self.existing_columns:
+            missing_cols = [col for col in data if col.upper() not in self.existing_columns]
+            [data.pop(col) for col in missing_cols]
+                
         self.tables.setdefault(key_name, {'headers': set(), 'rows': []})['headers'].update(data.keys())
         self.tables[key_name]['rows'].append(data)
         return
@@ -56,13 +64,15 @@ class PlayvoxOperator(BaseOperator):
     
         table_name = endpoint_name.split('/')[-1]
         last_update_date = self._get_last_updated_date(table_name)
+        self.existing_columns = get_table_column_names(os.getenv('SNOWFLAKE_RAW_DB'), 'api', f'playvox_{table_name}')
         next_page = 1
 
+        
         while next_page:
             
             endpoint = f'{self.base_url}{endpoint_name}?page={next_page}' + '&query={"updated_at":{"$gt":"' + str(last_update_date) + '"}}'
             logging.info(f'Fetching data from {endpoint}')
-    
+
             resuts = make_request(endpoint, auth=(user, key)).json()
             if resuts['success'] == False:
                 raise Exception('The API request to {} failed. {}'.format(endpoint, resuts['error']))
