@@ -28,6 +28,25 @@ view: dim_organization {
     sql: CAST(${TABLE}."FIRST_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: last_payment {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: age_in_months {
+    type: number
+    sql: ${TABLE}."ORG_AGE_IN_MONTHS" ;;
+    description: "Time since Organizations' First Payment to Deel"
+  }
+
   dimension: account_id {
     type: number
     hidden:  yes

@@ -190,6 +190,7 @@ select distinct
     coalesce(fdfo.first_org_date, po.created_at) as created_date,
     falpipo.first_payment_date,
     falpipo.last_payment_date,
+    datediff('months', falpipo.first_payment_date, current_date()) as org_age_in_months,
     iff(fod.organization_id is not null, true, false) as is_fake_org,
     ssa.account_id,
     ssa.account_type,
