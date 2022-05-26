@@ -664,6 +664,11 @@ view: tickets{
     description: "Tickets handled by Isaac Team in ZD."
   }
 
+  dimension: product_area {
+    type: string
+    sql:${TABLE}.product_area;;
+  }
+
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
   ##############################################################

@@ -10,10 +10,11 @@ with deel_decision_on_root_cause as (
         t.ticket_id,
         max(iff(t.field_name = '1900004961013', t.value, null)) as deel_advance_decision,
         max(iff(t.field_name = '1900004963053', t.value, null)) as poa_decision,
-        max(iff(t.field_name = 'EOR Quotes - Root Cause', t.value, null)) as eor_quote_decision -- is a custom_field, already joined in field_history
+        max(iff(t.field_name = 'EOR Quotes - Root Cause', t.value, null)) as eor_quote_decision, -- is a custom_field, already joined in field_history
+        max(iff(t.field_name = 'Product Area', t.value, null)) as product_area
     from
         {{ ref('zd_tickets_field_history') }} as t
-    where t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause')
+    where t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause', 'Product Area')
         and t.is_update_active = 'Yes'
     group by 1
 ),
@@ -209,6 +210,7 @@ select
     iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
     iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
+    dar.product_area,
     case
         when tic.custom_agent_csat_score = 'agent_csat_1' then 1
         when tic.custom_agent_csat_score = 'agent_csat_2' then 2
