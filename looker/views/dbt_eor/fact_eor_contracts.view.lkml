@@ -650,6 +650,18 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."QUOTE_RESPONDED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: ammendments_count {
+    type: number
+    sql: ${TABLE}."AMMENDMENTS_COUNT" ;;
+  }
+
+  dimension: ammendments_count_tier {
+    type: tier
+    tiers: [0,1,3,5,10]
+    style: integer
+    sql: ${TABLE}."AMMENDMENTS_COUNT" ;;
+  }
+
   dimension: refund_client_method_id {
     type: number
     sql: ${TABLE}."REFUND_CLIENT_METHOD_ID" ;;

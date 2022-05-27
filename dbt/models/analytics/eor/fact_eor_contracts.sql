@@ -89,6 +89,15 @@ last_profile_note as (
         max(coalesce(pn.modified_at, pn.created_at)) as last_profile_note_created_at
     from {{ ref('fact_profile_notes') }} pn
     group by 1
+),
+
+ammendments_count as (
+    select
+        ch.contract_id,
+        count(*) as ammendments_count
+    from {{ ref('fact_contract_statuses_history') }} ch
+    where is_quote_ammendment = 1
+    group by 1
 )
 
 select
@@ -250,7 +259,8 @@ select
     ec.health_plan_enrolled_at,
     opn.last_onhold_note_created_at,
     iff(opn.last_onhold_note_created_at is null, false, true) as is_ex_onhold,
-    lpn.last_profile_note_created_at
+    lpn.last_profile_note_created_at,
+    aco.ammendments_count
 from
     {{ ref('base_eor_contracts') }} ec
     left join {{ active_snapshot('contract_snapshot') }} c
@@ -269,3 +279,5 @@ from
         on opn.profile_id = ec.employee_profile_id
     left join last_profile_note lpn
         on lpn.profile_id = ec.employee_profile_id
+    left join ammendments_count aco
+        on aco.contract_id = c.contract_id
