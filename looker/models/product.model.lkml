@@ -35,6 +35,8 @@ explore: dim_client {
 
 explore: heap_contracts_funnel {}
 
+explore: heap_events_monitor_test {}
+
 explore: approvals {
   join: fact_contracts {
     from: fact_contracts
