@@ -34,7 +34,7 @@ invoice_root_ids as (
 parent_invoice_due_dates as (
     select
         i.parent_invoice_id,
-        min(pc.due_at) as first_due_date,
+        min(coalesce(pc.due_at, oc.due)) as first_due_date,
         max(pc.due_at) as last_due_date
     from
         invoice_root_ids i
@@ -42,6 +42,8 @@ parent_invoice_due_dates as (
             on ipc.invoice_id = i.invoice_id
         left join {{ active_snapshot('payment_cycle_snapshot') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
+        left join {{ active_snapshot('eor_off_cycles_snapshot') }} oc
+            on oc.invoice_id = i.invoice_id
     group by 1
 ),
 
@@ -50,7 +52,7 @@ parent_invoice_due_dates as (
 child_invoice_due_dates as (
     select
         i.invoice_id,
-        min(pc.due_at) as first_due_date,
+        min(coalesce(pc.due_at, oc.due)) as first_due_date,
         max(pc.due_at) as last_due_date
     from
         {{ active_snapshot('invoices_snapshot') }} i
@@ -58,6 +60,8 @@ child_invoice_due_dates as (
             on ipc.invoice_id = i.invoice_id
         left join {{ active_snapshot('payment_cycle_snapshot') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
+        left join {{ active_snapshot('eor_off_cycles_snapshot') }} oc
+            on oc.invoice_id = i.invoice_id
     where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
     group by 1
 ),

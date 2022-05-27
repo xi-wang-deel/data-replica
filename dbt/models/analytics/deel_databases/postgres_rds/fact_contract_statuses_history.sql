@@ -82,7 +82,10 @@ full_status_history as (
         status_updated_at,
         datediff(hours, case when previous_status is null and status in('under_review', 'waiting_for_employee_contract', 'waiting_for_employee_sign') then created_at else previous_status_updated_at end, status_updated_at) as time_diff_hours,
         datediff(minutes, case when previous_status is null and status in('under_review', 'waiting_for_employee_contract', 'waiting_for_employee_sign') then created_at else previous_status_updated_at end, status_updated_at) as time_diff_minutes,
-        iff(rank() over(partition by contract_id order by status_updated_at desc) = 1, true, false) as is_most_recent
+        iff(rank() over(partition by contract_id order by status_updated_at desc) = 1, true, false) as is_most_recent,
+        case
+            when contract_type = 'eor' and previous_status = 'waiting_for_client_sign' and status = 'under_review' then 1
+        end as is_quote_ammendment
     from new_and_previous_statuses
 )
 

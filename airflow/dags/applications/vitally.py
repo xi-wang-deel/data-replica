@@ -38,5 +38,5 @@ SnowflakeOperator(
 BashOperator(
     dag=dag,
     task_id='dbt_build',
-    bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:vitally {DBT_CONFIG}'
+    bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:vitally_api {DBT_CONFIG}'
 )

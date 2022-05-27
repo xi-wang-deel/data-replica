@@ -35,6 +35,7 @@ sources:
     database: HEAP_RAW
     tables:
       - name: sessions
+      - name: all_events
       - name: website_submit_book_a_demo
       - name: website_submit_book_a_demo_v2
       - name: website_click_demo_request_continue_1
@@ -115,6 +116,38 @@ sources:
       - name: project_category
       - name: user_group
       - name: sla
+      - name: version
+
+  - name: github
+    database: RAW
+    tables:
+      - name: issue
+      - name: commit
+      - name: commit_file
+      - name: commit_parent
+      - name: commit_pull_request
+      - name: issue_assignee
+      - name: issue_assignee_history
+      - name: issue_comment
+      - name: issue_label
+      - name: issue_label_history
+      - name: issue_mention
+      - name: issue_merged
+      - name: issue_referenced
+      - name: issue_renamed
+      - name: label
+      - name: pull_request
+      - name: pull_request_ready_for_review_history
+      - name: pull_request_review
+      - name: pull_request_review_dismissed
+      - name: release
+      - name: repository
+      - name: requested_reviewer_history
+      - name: stargazer
+      - name: team
+      - name: team_membership
+      - name: user
+      - name: user_email
 
   - name: sendgrid
     database: RAW

@@ -75,22 +75,14 @@ def airflow_logs():
         
         columns = ','.join(records[0].keys())
         values = ','.join(['%s'] * len(records[0]))
-
-        con = snowflake_connection()
         query = f'insert into {target_table}({columns}) values ({values})'
 
-        try:
+        with snowflake_connection() as con:
             con.cursor().execute(f'truncate table {target_table}')
-        except Exception as e:
-            con.close()
-            raise e
 
-        try:
             for i in range(0, len(rows), 16300):
                 con.cursor().executemany(query, rows[i:i + 16300])
-        finally:
-            con.close()
-                
+
         return 'Loaded {} records into {}'.format(len(records), target_table)
 
 

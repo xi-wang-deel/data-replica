@@ -68,6 +68,20 @@ view: fact_eor_compliance_documents {
     sql: CAST(${TABLE}."FILE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: file_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FILE_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: file_document_type {
     type: string
     sql: ${TABLE}."FILE_DOCUMENT_TYPE" ;;
@@ -165,7 +179,8 @@ view: fact_eor_compliance_documents {
       file_created_date,
       file_approved_date,
       file_status,
-      file_rejection_reason
+      file_rejection_reason,
+      fact_eor_contracts.employee_email
     ]
   }
 

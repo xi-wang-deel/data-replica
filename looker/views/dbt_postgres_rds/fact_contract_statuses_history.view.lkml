@@ -77,6 +77,11 @@ view: fact_contract_statuses_history {
     sql: ${TABLE}."IS_MOST_RECENT" ;;
   }
 
+  dimension: is_quote_ammendment {
+    type: yesno
+    sql: case when ${TABLE}."IS_QUOTE_AMMENDMENT" = 1 then true else false end;;
+  }
+
 ####################
 ##    MEASURES    ##
 ####################

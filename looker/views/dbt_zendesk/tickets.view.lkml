@@ -664,6 +664,11 @@ view: tickets{
     description: "Tickets handled by Isaac Team in ZD."
   }
 
+  dimension: product_area {
+    type: string
+    sql:${TABLE}.product_area;;
+  }
+
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
   ##############################################################
@@ -671,8 +676,43 @@ view: tickets{
   dimension: is_escalated_by_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED" = 1 then true else false end;;
+    sql: case when ${TABLE}."IS_CX_ESCALATED" >= 1 then true else false end;;
     description: "Tickets Escalated by CX to any team."
+  }
+
+  dimension: is_cx_escalated_to_fincrime {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_FINCRIME" = 1 then true else false end;;
+    description: "Tickets Escalated by CX to Fincrime."
+  }
+
+  dimension: is_cx_escalated_to_ex {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_EX" = 1 then true else false end;;
+    description: "Tickets Escalated by CX to Employee Experience."
+  }
+
+  dimension: is_cx_escalated_to_sales {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_SALES" = 1 then true else false end;;
+    description: "Tickets Escalated by CX to Sales."
+  }
+
+  dimension: is_cx_escalated_to_csm {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_CSM" = 1 then true else false end;;
+    description: "Tickets Escalated by CX to CSM."
+  }
+
+  dimension: is_cx_escalated_to_jira {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_JIRA" = 1 then true else false end;;
+    description: "Tickets Escalated by CX through JIRA."
   }
 
   dimension: is_norah_escalated_by_cx {

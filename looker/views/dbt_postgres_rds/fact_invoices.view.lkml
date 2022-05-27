@@ -1131,12 +1131,14 @@ view: fact_invoices {
   measure: sum_amount {
     type: sum
     sql:  ${amount} ;;
+    drill_fields: [detail*]
   }
 
   measure: sum_amount_usd {
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql:  ${amount_usd} ;;
+    drill_fields: [detail*]
   }
 
   measure: average_amount_usd{

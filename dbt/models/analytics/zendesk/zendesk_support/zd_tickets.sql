@@ -10,10 +10,11 @@ with deel_decision_on_root_cause as (
         t.ticket_id,
         max(iff(t.field_name = '1900004961013', t.value, null)) as deel_advance_decision,
         max(iff(t.field_name = '1900004963053', t.value, null)) as poa_decision,
-        max(iff(t.field_name = 'EOR Quotes - Root Cause', t.value, null)) as eor_quote_decision -- is a custom_field, already joined in field_history
+        max(iff(t.field_name = 'EOR Quotes - Root Cause', t.value, null)) as eor_quote_decision, -- is a custom_field, already joined in field_history
+        max(iff(t.field_name = 'Product Area', t.value, null)) as product_area
     from
         {{ ref('zd_tickets_field_history') }} as t
-    where t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause')
+    where t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause', 'Product Area')
         and t.is_update_active = 'Yes'
     group by 1
 ),
@@ -25,11 +26,11 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
         sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
         sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp,
-        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'escalate_to_sales', 'escalate_to_csm', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
+        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
         sum(case when tg.tag = 'escalate_to_kyc' then 1 else 0 end) as tag_cx_escalated_to_fincrime,
-        sum(case when tg.tag = 'escalate_to_emp_exp' then 1 else 0 end) as tag_cx_escalated_to_ex,
+        sum(case when tg.tag in ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp') then 1 else 0 end) as tag_cx_escalated_to_ex,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
-        sum(case when tg.tag = 'escalate_to_csm' then 1 else 0 end) as tag_cx_escalated_to_csm,
+        sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
         sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira,
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac
     from
@@ -52,7 +53,6 @@ root_cause_input as (
                                 'product_general__perks__general_question_on_an_active_perk',
                                 'product_general__referrals_functionality__feedback/request') then 'Growth'
             when tfh.value in ('account__contractor_setup__account_verification',
-                                'product_general__general_info__general',
                                 'account__contractor_setup__general_information_or_questions',
                                 'account__log_in__2fa_reset',
                                 'account__contractor_setup__compliance_documents',
@@ -60,7 +60,12 @@ root_cause_input as (
                                 'account__client_setup__edd_verification',
                                 'account__log_in__password_reset_issues',
                                 'account__general__email_verification',
-                                'account__log_in__system_downtime') then 'Onboarding'
+                                'account__log_in__system_downtime',
+                                'account__verifications__client_edd_verification',
+                                'account__verifications__contractor_verification__details_on_existing_manual_verification_request',
+                                'account__verifications__contractor_verification__failed_veriff_verification',
+                                'account__verifications__contractor_verification__general_verification_related_questions',
+                                'account__verifications__contractor_verification__unable_to_submit_manual_verification') then 'Onboarding'
             when tfh.value in ('account__general__email_change',
                                 'product_general__taxes__general_information',
                                 'account__general__delete_account',
@@ -95,7 +100,8 @@ root_cause_input as (
                                 'product_general__reports__issue_with_an_exisitng_report',
                                 'product_general__insurance__not_able_to_request_a_quote',
                                 'other__random/spam__random/spam',
-                                'other__duplicate_conversation__duplicate_conversation') then 'Other'
+                                'other__duplicate_conversation__duplicate_conversation',
+                                'product_general__general_info__general') then 'Other'
             when tfh.value ilike 'payments%' then 'Payments'
             when tfh.value ilike 'integrations%' then 'Integrations'
             when tfh.value ilike 'contract%' then 'Contracts'
@@ -204,6 +210,7 @@ select
     iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
     iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
+    dar.product_area,
     case
         when tic.custom_agent_csat_score = 'agent_csat_1' then 1
         when tic.custom_agent_csat_score = 'agent_csat_2' then 2
