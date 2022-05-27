@@ -1571,6 +1571,22 @@ view: fact_eor_contracts {
     drill_fields: [contract.admin_dash_link,employee_legal_name, eor_name, employment_country]
   }
 
+  measure: avg_quote_ammendments {
+    type: average
+    precision: 2
+    value_format: "0.00"
+    sql: ${ammendments_count} ;;
+    drill_fields: [contract.admin_dash_link,employee_legal_name, eor_name, employment_country]
+  }
+
+  measure: sum_quote_ammendments {
+    type: sum
+    precision: 2
+    value_format: "0.00"
+    sql: ${ammendments_count} ;;
+    drill_fields: [contract.admin_dash_link,employee_legal_name, eor_name, employment_country]
+  }
+
 
   measure: count_percent {
     type: percent_of_total

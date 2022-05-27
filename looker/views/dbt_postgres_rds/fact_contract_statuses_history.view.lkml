@@ -91,6 +91,19 @@ view: fact_contract_statuses_history {
     drill_fields: [contract_id, contract_type, previous_status, status, time_diff_hours, time_diff_minutes]
   }
 
+  measure: count_quote_ammendments {
+    type: sum
+    sql: case when ${TABLE}."IS_QUOTE_AMMENDMENT" = 1 then 1 else 0 end ;;
+    drill_fields: [contract_id, contract_type, previous_status, status, time_diff_hours, time_diff_minutes]
+  }
+
+  measure: avg_quote_ammendments {
+    type: average
+    precision: 2
+    value_format: "0.00"
+    sql: case when ${TABLE}."IS_QUOTE_AMMENDMENT" = 1 then 1 else 0 end ;;
+    drill_fields: [contract_id, contract_type, previous_status, status, time_diff_hours, time_diff_minutes] }
+
   measure: avg_time_diff_minutes {
     type: average
     label: "AVG minutes"
