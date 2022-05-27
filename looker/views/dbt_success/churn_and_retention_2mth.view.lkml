@@ -618,76 +618,81 @@ view: churn_and_retention_2mth {
   }
 
 # --------------------------------------------------------
+# --------------------------------------------------------
+# --------------------------------------------------------
 # Linked Fields
 # --------------------------------------------------------
+# --------------------------------------------------------
+# --------------------------------------------------------
 
-  measure: mrr_linked {
-    group_label: "MRR Metrics"
-    type:  number
-    value_format_name: percent_2
-    sql: ${retained_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
-    drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2, churn_risk_mrr_v2, retained_mrr_v2]
+  dimension: cs_kpi_categ_links {
+    type:  string
+    sql: 'See Categorical Breakdowns'   ;;
     link: {
-      label: "Details: Retention Cohort Analysis"
-      url: "https://deel.cloud.looker.com/dashboards/435?Filter+by+Subscription+Start={{ _filters['churn_and_retention_2mth.analysed_month_date'] | url_encode }}"
+      label: "Company Segment"
+      url: "https://deel.cloud.looker.com/dashboards/436?Analysed+Month+Month={{ _filters['churn_and_retention_2mth.analysed_month_date'] | url_encode }}&Grouping+Option=Company%5E_Segment"    }
+    link: {
+      label: "Company Size"
+      url: "https://deel.cloud.looker.com/dashboards/436?Analysed+Month+Month={{ _filters['churn_and_retention_2mth.analysed_month_date'] | url_encode }}&Grouping+Option=Company%5E_Size"    }
+    link: {
+      label: "CS Tier"
+      url: "https://deel.cloud.looker.com/dashboards/436?Analysed+Month+Month={{ _filters['churn_and_retention_2mth.analysed_month_date'] | url_encode }}&Grouping+Option=CS%5E_Tier"    }
     }
-  }
-
-  measure: logo_linked {
-    group_label: "Logo Metrics"
-    type:  number
-    value_format_name: percent_2
-    sql: ${retained_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
-    drill_fields: [main_meta_drill*, orgs_at_the_beginning_v2, retained_orgs_v2]
+  dimension: cs_kpi_date_links {
+    type:  string
+    sql: 'See KPIs by Period'   ;;
     link: {
-      label: "Details: Retention Cohort Analysis"
-      url: "https://deel.cloud.looker.com/dashboards/435?Filter+by+Subscription+Start={{ _filters['churn_and_retention_2mth.analysed_month_date'] | url_encode }}"
-    }
+      label: "Monthly Breakdown"
+      url: "https://deel.cloud.looker.com/dashboards/436?Analysed+Month+Month={{ _filters['churn_and_retention_2mth.analysed_month_date'] | url_encode }}&Grouping+Option=None"    }
   }
 
-  measure: nrr_linked {
-    group_label: "NRR Metrics"
-    type:  number
-    value_format_name: percent_2
-    sql: (${mrr_at_the_beginning_v2} + ${upsell_mrr_v2} + ${downsell_mrr_v2} + ${churned_mrr_v2} + ${churn_risk_mrr_v2}) / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0);;
-    drill_fields: [net_revenue_retention_v2, analysed_month_date, organization.company_segment]
-    # drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2, upsell_mrr_v2, downsell_mrr_v2, churn_risk_mrr_v2, churned_mrr_v2]
-    link: {
-      label: "See NRR Stacked by Segment"
-      url: "
-      {% assign vis_config = '{
-      \"grouping\" : \"normal\",
-      \"legend_position\" : \"center\",
-      \"show_value_labels\": true,
-      \"x_axis_gridlines\" : false,
-      \"y_axis_gridlines\" : true,
-      \"show_view_names\" : false,
-      \"y_axis_combined\" : true,
-      \"show_y_axis_labels\" : true,
-      \"show_y_axis_ticks\" : true,
-      \"y_axis_tick_density\" : \"default\",
-      \"show_x_axis_label\" : true,
-      \"show_x_axis_ticks\" : true,
-      \"show_null_points\" : false,
-      \"interpolation\" : \"monotone\",
-      \"type\" : \"looker_column\",
-      \"colors\": [
-      \"#5245ed\",
-      \"#ff8f95\",
-      \"#1ea8df\",
-      \"#353b49\",
-      \"#49cec1\",
-      \"#b3a0dd\"
-      ],
-      \"x_axis_label\" : \"Analysed Month\"
-      }' %}
-      {{ link }}&vis_config={{ vis_config | encode_uri }}&sorts=organization.company_segment+asc,analysed_month+asc&pivots=organization.company_segment&toggle=dat,pik,vis&limit=500&column_limit=15"
-    } # NOTE the &pivots=
-  }
+  # dimension: nrr_linked {
+  #   group_label: "NRR Metrics"
+  #   type:  number
+  #   value_format_name: percent_2
+  #   sql: (${mrr_at_the_beginning_v2} + ${upsell_mrr_v2} + ${downsell_mrr_v2} + ${churned_mrr_v2} + ${churn_risk_mrr_v2}) / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0);;
+  #   drill_fields: [net_revenue_retention_v2, analysed_month_date, organization.company_segment]
+  #   # drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2, upsell_mrr_v2, downsell_mrr_v2, churn_risk_mrr_v2, churned_mrr_v2]
+  #   # link: {
+  #   #   label: "See NRR Stacked by Segment"
+  #   #   url: "
+  #   #   {% assign vis_config = '{
+  #   #   \"grouping\" : \"normal\",
+  #   #   \"legend_position\" : \"center\",
+  #   #   \"show_value_labels\": true,
+  #   #   \"x_axis_gridlines\" : false,
+  #   #   \"y_axis_gridlines\" : true,
+  #   #   \"show_view_names\" : false,
+  #   #   \"y_axis_combined\" : true,
+  #   #   \"show_y_axis_labels\" : true,
+  #   #   \"show_y_axis_ticks\" : true,
+  #   #   \"y_axis_tick_density\" : \"default\",
+  #   #   \"show_x_axis_label\" : true,
+  #   #   \"show_x_axis_ticks\" : true,
+  #   #   \"show_null_points\" : false,
+  #   #   \"interpolation\" : \"monotone\",
+  #   #   \"type\" : \"looker_column\",
+  #   #   \"colors\": [
+  #   #   \"#5245ed\",
+  #   #   \"#ff8f95\",
+  #   #   \"#1ea8df\",
+  #   #   \"#353b49\",
+  #   #   \"#49cec1\",
+  #   #   \"#b3a0dd\"
+  #   #   ],
+  #   #   \"x_axis_label\" : \"Analysed Month\"
+  #   #   }' %}
+  #   #   {{ link }}&vis_config={{ vis_config | encode_uri }}&sorts=organization.company_segment+asc,analysed_month+asc&pivots=organization.company_segment&toggle=dat,pik,vis&limit=500&column_limit=15"
+  #   # } # NOTE the &pivots=
 
+# --------------------------------------------------------
+# --------------------------------------------------------
 # --------------------------------------------------------
 # PARAMETERS
 # --------------------------------------------------------
+# --------------------------------------------------------
+# --------------------------------------------------------
+
 
   parameter: cohort_value_type {
     type: unquoted
@@ -714,7 +719,8 @@ view: churn_and_retention_2mth {
     type: unquoted
     allowed_value: {label: "Company Segment" value: "Company_Segment"}
     allowed_value: {label: "Company Size" value: "Company_Size"}
-    allowed_value: {label: "No Grouping" value: "None"}
+    allowed_value: {label: "CS Tier" value: "CS_Tier"}
+    allowed_value: {label: "Aggregate" value: "None"}
   }
 
   parameter: cohort_phase_type {
@@ -813,6 +819,8 @@ view: churn_and_retention_2mth {
             ${organization.company_segment}
           {% elsif kpi_grouping_option._parameter_value == 'Company_Size' %}
             ${organization.company_size}
+          {% elsif kpi_grouping_option._parameter_value == 'CS_Tier' %}
+            ${organization.csm_tier}
           {% elsif kpi_grouping_option._parameter_value == 'None' %}
             NULL
           {% else %}
@@ -821,8 +829,13 @@ view: churn_and_retention_2mth {
   }
 
 # --------------------------------------------------------
+# --------------------------------------------------------
+# --------------------------------------------------------
 # SETS - drill fields
 # --------------------------------------------------------
+# --------------------------------------------------------
+# --------------------------------------------------------
+
 
   set: main_meta_drill{
     fields: [
