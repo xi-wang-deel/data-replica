@@ -199,13 +199,13 @@ view: contractor_activity {
 
   measure: count {
     type: count
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, contractor_id, contractor.name, contractor.legal_company_name]
   }
 
   measure: count_distinct {
     type: count_distinct
     sql: ${contractor_id} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, contractor_id, contractor.name, contractor.legal_company_name]
   }
 
   measure: count_distinct_dates {
@@ -219,7 +219,7 @@ view: contractor_activity {
     type: sum
     precision: 2
     sql: ${count_total_contracts_active} ;;
-    drill_fields: [day_date, contractor_id]
+    drill_fields: [day_date, contractor_id, contractor.name, contractor.legal_company_name]
     description: "Active contracts on a given day."
   }
 

@@ -1568,7 +1568,7 @@ view: fact_eor_contracts {
 
   measure: count {
     type: count
-    drill_fields: [contract.admin_dash_link,employee_legal_name, eor_name, employment_country]
+    drill_fields: [contract.admin_dash_link,employee_legal_name, eor_name, employment_country, organization.company_name]
   }
 
   measure: avg_quote_ammendments {
