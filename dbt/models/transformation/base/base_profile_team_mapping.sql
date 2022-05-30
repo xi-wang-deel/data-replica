@@ -48,12 +48,10 @@ with profiles_base as (
         p.team_id,
         p.profile_type,
         'profile' as source,
-        p.created_at::date as valid_from,
-        coalesce(p.dbt_valid_to, p.deleted_at, iff(p._fivetran_deleted = true, p.dbt_valid_from, null), current_date)::date as valid_to
+        iff(p.dbt_valid_from = min(p.dbt_valid_from) over (partition by p.profile_id order by p.dbt_valid_from), p.created_at, p.dbt_valid_from)::date as valid_from,
+        coalesce(p.deleted_at, iff(p._fivetran_deleted = true, p.dbt_valid_from, null), p.dbt_valid_to, current_date)::date as valid_to
     from {{ ref('profile_snapshot') }} p
     where p.team_id is not null
-    qualify
-        ifnull(lag(profile_type) over (partition by p.profile_id order by dbt_valid_from), '') != ifnull(profile_type, '')
 
     union all
     select
@@ -61,13 +59,12 @@ with profiles_base as (
         team_id,
         'client' as profile_type,
         'contract_client' as source,
-        min(created_at::date) as valid_from,
-        min(coalesce(dbt_valid_to, deleted_at, iff(_fivetran_deleted = true, dbt_valid_from, null), current_date)::date) as valid_to
+        iff(dbt_valid_from = min(dbt_valid_from) over (partition by client_profile_id order by dbt_valid_from), created_at, dbt_valid_from)::date as valid_from,
+        coalesce(deleted_at, iff(_fivetran_deleted = true, dbt_valid_from, null), dbt_valid_to, current_date)::date as valid_to
     from {{ ref('contract_snapshot') }}
     where 
         client_profile_id is not null 
         and team_id is not null
-    group by 1, 2
 
     union all
     select
@@ -75,13 +72,12 @@ with profiles_base as (
         team_id,
         'contractor' as profile_type,
         'contract_contractor' as source,
-        min(created_at::date) as valid_from,
-        min(coalesce(dbt_valid_to, deleted_at, iff(_fivetran_deleted = true, dbt_valid_from, null), current_date)::date) as valid_to
+        iff(dbt_valid_from = min(dbt_valid_from) over (partition by contractor_profile_id order by dbt_valid_from), created_at, dbt_valid_from)::date as valid_from,
+        coalesce(deleted_at, iff(_fivetran_deleted = true, dbt_valid_from, null), dbt_valid_to, current_date)::date as valid_to
     from {{ ref('contract_snapshot') }}
     where 
         contractor_profile_id is not null 
         and team_id is not null
-    group by 1, 2
 ),
 
 -- Make sure to take the min and max vals
@@ -111,5 +107,4 @@ select
 from
     profiles p
     join {{ ref('dim_date') }} d
-        on p.valid_from <= d.date
-        and p.valid_to > d.date
+        on d.date between p.valid_from and p.valid_to

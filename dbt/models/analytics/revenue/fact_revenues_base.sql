@@ -642,13 +642,13 @@ select
     {{ dbt_utils.surrogate_key(['ru.ref_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_stream_id', 'ifnull(ru.team_id, t.team_id)', 'ru.type']) }} as revenue_key
 from
     revenue_union ru
+    left join {{ date_snapshot('profile_snapshot', 'profile_id') }} p
+        on p.profile_id = ru.profile_id
     left join {{ ref('base_profile_team_mapping') }} t
         on ru.profile_id = t.profile_id
         and ru.revenue_date = t.date
-        and t.profile_type = 'client'
+        and t.profile_type = p.profile_type
         and ru.team_id is null
     left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
         on te.team_id = ifnull(ru.team_id, t.team_id)
-    left join {{ date_snapshot('profile_snapshot', 'profile_id') }} p
-        on p.profile_id = ru.profile_id
 where ifnull(ru.profile_id, 0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815
