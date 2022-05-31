@@ -115,12 +115,29 @@ view: fact_poa_verifications {
     drill_fields: [detail*]
   }
 
+  measure: median_time_to_decision_minutes {
+    type: median
+    label: "In minutes"
+    group_label: "Median time to decision"
+    sql: datediff(minute, ${created_raw}, ${updated_raw}) ;;
+    drill_fields: [detail*]
+  }
+
   measure: average_time_to_decision_hours {
     type: average
     label: "In hours"
     value_format: "0.00"
     group_label: "Average time to decision"
     sql: datediff(hour, ${created_raw}, ${updated_raw}) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: average_time_to_decision_minutes {
+    type: average
+    label: "In minutes"
+    value_format: "0.00"
+    group_label: "Average time to decision"
+    sql: datediff(minute, ${created_raw}, ${updated_raw}) ;;
     drill_fields: [detail*]
   }
 

@@ -652,7 +652,7 @@ view: fact_eor_contracts {
 
   dimension: ammendments_count {
     type: number
-    sql: ${TABLE}."AMMENDMENTS_COUNT" ;;
+    sql: coalesce(${TABLE}."AMMENDMENTS_COUNT",0) ;;
   }
 
   dimension: ammendments_count_tier {

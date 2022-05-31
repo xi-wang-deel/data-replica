@@ -681,6 +681,19 @@ view: tickets{
     description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD."
   }
 
+  dimension: pod_groups {
+    group_label: "CX dimensions"
+    label: "Pod Groups"
+    type: string
+    sql: case
+            when ${is_platform} = true then 'Platform'
+            when ${is_layla} = true then 'People (Layla)'
+            when ${is_isaac} = true then 'Payment (Isaac)'
+            when ${is_norah} = true then 'Norah'
+        end;;
+    description: "Tickets groups for Pod Teams in ZD."
+  }
+
   dimension: product_area {
     type: string
     sql:${TABLE}.product_area;;
@@ -1849,6 +1862,17 @@ view: tickets{
   measure: avg_minutes_to_solve {
     type: average
     sql:  1.00 * TIMESTAMPDIFF(minute, ${created_raw}, ${tickets_history_fact.solved_raw}) ;;
+    value_format_name: decimal_2
+    filters: {
+      field: tickets.is_solved
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: avg_minutes_handling_time {
+    type: average
+    sql:  1.00 * TIMESTAMPDIFF(minute, coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), ${tickets_history_fact.solved_raw}) ;;
     value_format_name: decimal_2
     filters: {
       field: tickets.is_solved
