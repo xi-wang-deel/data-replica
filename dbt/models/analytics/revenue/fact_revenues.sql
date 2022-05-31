@@ -10,7 +10,7 @@ with base as (
         r.revenue_date,
         r.sales_revenue_date,
         r.revenue_stream_id,
-        r.ref_id,
+        r.transaction_id,
         r.invoice_id,
         r.invoice_oid,
         r.contract_id,
@@ -19,6 +19,7 @@ with base as (
         r.organization_id,
         a.account_id,
         a.owner_id as account_owner_id,
+        r.is_card_transaction,
         r.revenue_stream_type,
         r.profile_created_date,
         round(r.revenue_in_local_currency, 2) as revenue_in_local_currency,
@@ -106,7 +107,7 @@ first_paid_invoice_per_org as ( -- THIS HAS TO BE REDESIGNED, WE HAVE TO USE DIM
 select
     b.revenue_date,
     b.sales_revenue_date,
-    b.ref_id,
+    b.transaction_id,
     b.invoice_id,
     b.invoice_oid,
     b.contract_id,
@@ -120,6 +121,7 @@ select
     b.organization_id,
     b.account_id,
     b.account_owner_id,
+    b.is_card_transaction,
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company, -- default Deel standard
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_company_1mth,
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM'), true, false) as is_new_company_2mths,

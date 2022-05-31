@@ -15,7 +15,7 @@ view: revenues {
 
   dimension: ref_id {
     type: number
-    sql: ${TABLE}."REF_ID" ;;
+    sql: ${TABLE}."TRANSACTION_ID" ;;
   }
 
   dimension: invoice_id {
