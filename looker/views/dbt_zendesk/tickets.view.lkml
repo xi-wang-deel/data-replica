@@ -659,9 +659,26 @@ view: tickets{
 
   dimension: is_isaac {
     group_label: "CX dimensions"
+    label: "Is Payment (Isaac) tickets"
     type: yesno
     sql: case when ${TABLE}."IS_ISAAC" = 1 then true else false end;;
-    description: "Tickets handled by Isaac Team in ZD."
+    description: "Tickets handled by Isaac Team(Payment) in ZD."
+  }
+
+  dimension: is_layla {
+    group_label: "CX dimensions"
+    label: "Is People (Layla) tickets"
+    type: yesno
+    sql: case when ${TABLE}."IS_LAYLA" = 1 then true else false end;;
+    description: "Tickets handled by Layla Team(People) in ZD."
+  }
+
+  dimension: is_platform {
+    group_label: "CX dimensions"
+    label: "Is Platform tickets"
+    type: yesno
+    sql: case when ${TABLE}."IS_LAYLA" = 0 and ${TABLE}."IS_ISAAC" = 0 and ${TABLE}."IS_NORAH" = 0 then true else false end;;
+    description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD."
   }
 
   dimension: product_area {
