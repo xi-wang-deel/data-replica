@@ -56,11 +56,11 @@ transactions as (
         and t.status = 'approved'
 ),
 
--- Only get the needed conversion rates
+-- Only get the needed conversion rates, need the latest per currency to avoid possible missing values
 conversion_dates as (
     select
         t.card_transaction_id,
-        (select max(conversion_date) as mx from {{ ref('forex') }} where conversion_date <= t.created_at) as conversion_date
+        (select max(conversion_date) as mx from {{ ref('forex') }} where conversion_date <= t.created_at and to_currency = t.transaction_currency) as conversion_date
     from transactions t
     where 
         t.transaction_currency != 'USD'

@@ -5,6 +5,27 @@
     tags = ["hourly", "revenue"],
 ) }}
 
+with max_date_by_currency as (
+    select
+        fxt.to_currency,
+        max(fxt.conversion_date::date) as max_created_at_fx
+    from {{ ref('forex') }} fxt
+    group by 1
+),
+
+max_conversion_date as (
+    select
+        fxt.conversion_date::date as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    -- keep only max date per currency
+    join max_date_by_currency mdbc
+        on fxt.to_currency = mdbc.to_currency
+        and fxt.conversion_date::date = mdbc.max_created_at_fx
+    group by 1, 2, 3
+)
 
 select
     r.invoice_id,
@@ -27,7 +48,13 @@ select
     r.adjustments_usd,
     r.mobility_revenue,
     r.mobility_revenue_usd,
+    r.fx_rate,
     r.amount as revenue_amount,
-    r.amount_usd as revenue_amount_usd
+    r.amount_usd as revenue_amount_usd,
+    fxt.created_at_fx as latest_fx_date,
+    iff(r.contract_currency in ('USD', 'USDC'), 1, coalesce(r.fx_rate, fxt.rate)) as latest_fx_rate,
+    coalesce(r.amount_usd, r.amount / latest_fx_rate) as revenue_amount_usd_latest_rate
 from
     {{ ref('rev_eor_revenues') }} r
+    left join max_conversion_date fxt
+        on r.contract_currency = fxt.to_currency

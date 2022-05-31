@@ -159,7 +159,8 @@ select
     fees.fx_risk,
     fees.is_deel_shield,
     fees.rev_amount,
-    fees.rev_amount / fx_rate as amount_usd
+    -- fx_rate exists inside fact_invoices so can't use snowflake alias
+    fees.rev_amount / iff(fees.currency not like 'USD%' and fees.rate = 1, c.conv_rate, fees._fx_rate) as amount_usd
 from 
     fees
     left join {{ ref('fact_invoices') }} fc
