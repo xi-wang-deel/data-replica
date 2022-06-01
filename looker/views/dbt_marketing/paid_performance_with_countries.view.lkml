@@ -150,7 +150,7 @@ view: paid_performance_with_countries {
 
   measure: demos_completed {
     type: sum
-    sql: ${d_demos_complited} ;;
+    sql: ${d_demos_completed} ;;
     drill_fields: []
   }
 
