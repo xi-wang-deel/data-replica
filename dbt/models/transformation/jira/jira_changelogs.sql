@@ -34,4 +34,5 @@ from -- noqa: PRS
         on epi.key = ji.key
     left join {{ source('jira','user') }} as u
         on u.id = ifh.author_id
+where ji._fivetran_deleted = false
 

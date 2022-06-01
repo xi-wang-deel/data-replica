@@ -23,8 +23,8 @@ with sprint_field_history as (
             on imh.issue_id = jira.id
         join {{ source('jira','sprint') }} spr
             on spr.id = try_to_number(imh.value)
-    where
-        lower(imh.field_id) in ('customfield_10020')  -- represents the Sprint field in jira
+    where jira._fivetran_deleted = false
+        and lower(imh.field_id) in ('customfield_10020')  -- represents the Sprint field in jira
         and imh.is_active = true -- has to be still present when jira task opened
         and spr.start_date is not null
 ),

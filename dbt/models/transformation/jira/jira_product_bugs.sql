@@ -1,12 +1,13 @@
-{{config(
+{{ config(
     materialized = "table",
     schema = "jira",
     tags = ["jira"]
-)}}
+) }}
 
 
 with base as (
-    select ji.issue_id,
+    select 
+           ji.issue_id,
            ji.created_at,
            ji.resolved_at,
            ji.project_name,
@@ -23,14 +24,15 @@ with base as (
 ),
 
 pivot as (
-    select  b.issue_id,
+    select  
+            b.issue_id,
             b.created_at,
             max(case when b.field_name = 'Status' then b.status_update end) as status,
             max(case when b.field_name = 'Team Handling' then b.field_option_name end) as team_handling
     from base b
-    where (b.field_option_name in ( 'Admin Team', 'Contract Team', 'EOR Team', 'Integrations Team',  'Payments Team',  'DEV')) OR (b.status_update in ('Escalated'))
+    where (b.field_option_name in ('Admin Team', 'Contract Team', 'EOR Team', 'Integrations Team', 'Payments Team', 'DEV')) or (b.status_update in ('Escalated'))
     group by 1,2
-        ),
+),
 
 main as (
     select
@@ -38,11 +40,10 @@ main as (
            p.created_at,
            case
                 when team_handling = 'Contract Team' then 'CS-DEV Contracts'
-                when team_handling = 'EOR Team'  then 'CS-DEV EOR'
-                when team_handling = 'Admin Team'  then 'CS-DEV Admin'
-                when team_handling = 'Integrations Team'  then 'CS-DEV Integrations'
-                when team_handling = 'Payments Team'  then 'CS-DEV Payments'
-                else null
+                when team_handling = 'EOR Team' then 'CS-DEV EOR'
+                when team_handling = 'Admin Team' then 'CS-DEV Admin'
+                when team_handling = 'Integrations Team' then 'CS-DEV Integrations'
+                when team_handling = 'Payments Team' then 'CS-DEV Payments'
            end as bug_type
     from pivot p
     where p.status is not null
@@ -55,11 +56,10 @@ admin as (
             ji.created_at,
             case
                 when ji.project_name in ('Contracts') then 'Contracts'
-                when ji.project_name in ('Product-EOR' ,'PRODUCT-EOR', 'EOR-Employee App', 'EOR Service Desk')  then 'EOR'
-                when ji.project_name in ('Admin Dashboard')  then 'Admin'
-                when ji.project_name in ('Product-Integrations')  then 'Integrations'
-                when ji.project_name in ('Payments')  then 'Payments'
-                else null
+                when ji.project_name in ('Product-EOR', 'PRODUCT-EOR', 'EOR-Employee App', 'EOR Service Desk') then 'EOR'
+                when ji.project_name in ('Admin Dashboard') then 'Admin'
+                when ji.project_name in ('Product-Integrations') then 'Integrations'
+                when ji.project_name in ('Payments') then 'Payments'
            end as bug_type
     from {{ ref('jira_issues') }} ji
     where ji.issue_type = 'Bug'

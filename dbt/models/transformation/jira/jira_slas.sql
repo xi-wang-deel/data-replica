@@ -1,8 +1,8 @@
-{{config(
+{{ config(
     materialized = "table",
     schema = "jira",
     tags = ["jira"]
-)}}
+) }}
 
 select distinct
     ji.id as issue_id,
@@ -26,3 +26,4 @@ from
         on ifh.value::string = sla.sla_id::string
     left join {{ source('jira','field') }} as fd
         on fd.id = ifh.field_id
+where ji._fivetran_deleted = false
