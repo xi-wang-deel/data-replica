@@ -33,7 +33,7 @@ EmailOperator(
 
 from airflow.operators.email_operator import EmailOperator
 EmailOperator(
-        task_id='send_email',
+        task_id='send_another_email',
         to='leonardo.chacin@deel.com',
         subject='Airflow Test',
         html_content='This is a test',
