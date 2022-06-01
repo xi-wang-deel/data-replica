@@ -18,6 +18,11 @@ view: inbound_leads {
     sql: ${TABLE}."COMPANY_WEBSITE" ;;
   }
 
+  dimension: company_size {
+    type: string
+    sql: ${TABLE}."COMPANY_SIZE" ;;
+  }
+
   dimension: phone_number {
     type: string
     sql: ${TABLE}."LEAD_PHONE_NUMBER" ;;

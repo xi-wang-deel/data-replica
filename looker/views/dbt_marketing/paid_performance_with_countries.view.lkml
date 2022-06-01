@@ -66,10 +66,10 @@ view: paid_performance_with_countries {
     sql: ${TABLE}."DEMOS_BOOKED" ;;
   }
 
-  dimension: d_demos_complited {
+  dimension: d_demos_completed {
     type: number
     hidden:  yes
-    sql: ${TABLE}."DEMOS_COMPLITED" ;;
+    sql: ${TABLE}."DEMOS_COMPLETED" ;;
   }
 
   dimension: d_impressions {

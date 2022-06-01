@@ -5,17 +5,17 @@
 
 select 
     lead_email, 
-    lead_created_date as period, 
+    lead_created_date as period,
     country_first_touch as country,
     channel_first_touch as channel,
     campaign_first_touch as campaign,
     ad_first_touch as ad,
-    0.5 as weight 
+    0.5 as weight
 from {{ ref('fact_inbound_leads') }}
 where is_converted = true
-union all 
-select 
-    lead_email, 
+union all
+select
+    lead_email,
     lead_created_date as period,
     country_last_touch as country,
     channel_last_touch as channel,

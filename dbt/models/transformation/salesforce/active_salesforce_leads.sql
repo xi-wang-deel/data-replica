@@ -1,8 +1,8 @@
-{{config({
+{{ config({
     "schema": "salesforce",
     "tags": ["salesforce"]
-  })
-}}
+  }
+) }}
 
 select
     l.lead_id,
@@ -16,6 +16,7 @@ select
     l.no_of_contractors_c as no_of_contractors, -- TO DISCUSS // AFAIK Kevin to clean
     l.company as company_name,
     l.website as company_website,
+    l.company_size_c as company_size,
     l.phone as lead_phone_number,
     l.status as status, -- TO DISCUSS // looks cleaned
     l.unqualified_sub_reason_c as unqualified_reason, -- TO DISCUSS // looks cleaned
