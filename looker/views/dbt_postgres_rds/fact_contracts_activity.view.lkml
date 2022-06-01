@@ -7,6 +7,11 @@ view: contracts_activity {
     sql: ${TABLE}."CLIENT_COUNTRY" ;;
   }
 
+  dimension: contractor_country {
+    type: string
+    sql: ${TABLE}."CONTRACTOR_COUNTRY" ;;
+  }
+
   dimension: contract_id {
     type: number
     sql: ${TABLE}."CONTRACT_ID" ;;
