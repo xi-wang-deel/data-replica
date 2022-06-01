@@ -1213,6 +1213,36 @@ view: tickets{
     sql: case when ${first_cs_group} like any ('%OBM Inbox%','%CSM Inbox%') then true else false end;;
   }
 
+  # -------
+  # New Testing
+  # -------
+
+  dimension: cs_inbox_type{
+    group_label: "CS Ops dimensions"
+    type:  string
+    sql: case
+          when ${first_cs_group} like '%CSM Inbox%' then 'CSM Inbox'
+          when ${first_cs_group} like '%OBM Inbox%' then 'OBM Inbox' end;;
+  }
+
+  dimension: cs_email_type{
+    group_label: "CS Ops dimensions"
+    type:  string
+    sql: case
+          when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then 'internal'
+          when ${TABLE}."IS_CSM_EMAIL" = 1 and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null) then 'client' end;;
+  }
+
+  # dimension: cs_escalation_type{
+  #   type:  string
+  #   sql: case
+  #         when ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" <> 'customer_success__partner_request' OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null) then 'OBM/CSM owned'
+  #         when ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" = 'customer_success__partner_request' then 'OBM/CSM partner'
+  #         when ${bool_csm_client} = TRUE and ${groups.name} in ('Norah','Support L1', 'Support L2') then 'OBM/CSM to Norah'
+  #         when ${bool_csm_client} = TRUE and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') then 'OBM/CSM to EX'
+  #         when ${bool_csm_client} = TRUE and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') then 'OBM/CSM to Other' end;;
+  # }
+
   measure: count_csm_internal {
     group_label: "CS Ops measures"
     label: "# OBM/CSM internal"
