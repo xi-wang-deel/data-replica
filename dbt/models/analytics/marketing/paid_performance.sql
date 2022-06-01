@@ -234,6 +234,7 @@ final as (
             end as campaign_region,
         COALESCE(a.clicks,b.clicks,0) as clicks,
         COALESCE(a.impressions,b.impressions,0) as impressions,
+        COALESCE(a.engagements,b.engagements,0) as engagements,
         COALESCE(a.conversions,b.conversions,0) as conversions,
         COALESCE(a.amount_usd,b.amount_usd,0) as spend,
         COALESCE(final_heap_model.attribution_uniques,0) as uniques,
@@ -315,6 +316,7 @@ final_table as (
         MAX(day_of_campaign) over (partition by f.channel, f.campaign) as latest_day_of_campaign,
         f.clicks,
         f.impressions,
+        f.engagements,
         f.conversions,
         f.spend,
         SUM(f.spend)
@@ -375,6 +377,7 @@ select
     f.latest_day_of_campaign,
     f.clicks,
     f.impressions,
+    f.engagements,
     f.conversions,
     f.spend,
     f.cumulative_spend,

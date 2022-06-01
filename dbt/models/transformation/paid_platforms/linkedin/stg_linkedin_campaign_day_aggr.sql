@@ -1,31 +1,36 @@
-{{config({
+{{ config({
     "schema": "attribution",
     "tags": ["linkedin", "att_model"]
   })
 }}
 
-WITH campaign_history AS(
-    SELECT *
-    FROM(
-        SELECT
-            ID AS campaign_id,
-            name AS campaign_name,
-            row_number() OVER (PARTITION BY ID ORDER BY LAST_MODIFIED_TIME DESC) newest
-        FROM {{source('linkedin_ads','campaign_history')}}) temp
-    WHERE newest = 1
+with campaign_history_raw as (
+select
+    id as campaign_id,
+    name as campaign_name,
+    row_number() over (partition by id order by last_modified_time desc) as newest
+from {{ source('linkedin_ads', 'campaign_history') }}
+),
+
+campaign_history as (
+select
+    *
+from campaign_history_raw
+where newest = 1
 )
 
-SELECT
-    DATE_TRUNC('day',abc.DAY) as day,
-    abc.CAMPAIGN_ID AS campaign_id,
+select
+    date_trunc('day',abc.day) as day,
+    abc.campaign_id as campaign_id,
     ch.campaign_name,
     'linkedin_paid_ads' as channel,
-    SUM(COALESCE(clicks,0)) AS clicks,
-    SUM(COALESCE(impressions,0)) AS impressions,
-    SUM(COALESCE(external_website_post_click_conversions,0)) AS conversions,
-    SUM(COALESCE(cost_in_usd,0)) as amount_usd
-FROM {{source('linkedin_ads','ad_analytics_by_campaign')}} abc
-LEFT JOIN campaign_history ch
-    ON abc.CAMPAIGN_ID = ch.campaign_id
-GROUP BY 1,2,3,4
-ORDER BY 1 DESC
+    sum(coalesce(abc.clicks,0)) as clicks,
+    sum(coalesce(abc.impressions,0)) as impressions,
+    sum(coalesce(abc.total_engagements,0)) as engagements,
+    sum(coalesce(abc.external_website_post_click_conversions,0)) as conversions,
+    sum(coalesce(abc.cost_in_usd,0)) as amount_usd
+from {{ source('linkedin_ads', 'ad_analytics_by_campaign') }} abc
+left join campaign_history ch
+    on abc.campaign_id = ch.campaign_id
+group by 1,2,3,4
+order by 1 desc

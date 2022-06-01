@@ -1,4 +1,4 @@
-{{config({
+{{ config({
     "schema": "attribution",
     "tags": ["attribution_model"]
   })
@@ -12,6 +12,7 @@ with unioned as (
         channel,
         clicks,
         impressions,
+        engagements,
         conversions,
         amount_usd
     from {{ ref('stg_linkedin_campaign_day_aggr') }}
@@ -23,6 +24,7 @@ with unioned as (
         channel,
         clicks,
         impressions,
+        engagements,
         conversions,
         amount_usd
     from {{ ref('stg_facebook_campaign_day_aggr') }}
@@ -34,6 +36,7 @@ with unioned as (
         channel,
         clicks,
         impressions,
+        null as engagements,
         conversions,
         amount_usd
     from {{ ref('stg_google_campaign_day_aggr') }}
@@ -45,6 +48,7 @@ with unioned as (
         channel,
         clicks,
         impressions,
+        null as engagements,
         conversions,
         amount_usd
     from {{ ref('stg_bing_campaign_day_aggr') }}
@@ -56,6 +60,7 @@ with unioned as (
         channel,
         clicks,
         impressions,
+        engagements,
         conversions,
         amount_usd
     from {{ ref('stg_twitter_campaign_day_aggr') }}
@@ -72,6 +77,7 @@ select
     u.channel,
     u.clicks,
     u.impressions,
+    u.engagements,
     u.conversions,
     u.amount_usd
 from

@@ -92,6 +92,12 @@ view: paid_performance {
       sql: ${TABLE}."IMPRESSIONS" ;;
     }
 
+    dimension: d_engagements {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."ENGAGEMENTS" ;;
+    }
+
     dimension: d_spend {
       type: number
       hidden:  yes
@@ -253,6 +259,12 @@ view: paid_performance {
     measure: impressions {
       type: sum
       sql: ${d_impressions} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: engagements {
+      type: sum
+      sql: ${d_engagements} ;;
       drill_fields: [detail*]
     }
 
