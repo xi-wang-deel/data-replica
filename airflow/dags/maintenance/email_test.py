@@ -8,20 +8,35 @@ default_args = {
     'wait_for_downstream': False,
     'max_active_runs': 1,
     'start_date': datetime(2021, 8, 11),
-    "email": ["leonardo.chacin@deel.com"],
-    "email_on_failure": True,
+    'email': ['leonardo.chacin@deel.com', 'amit@deel.com'],
+    'email_on_failure': True,
+    'email_on_success': True,
     'retries': 0,
 }
 
-with DAG(
+dag = DAG(
     dag_id='email_test',
     schedule_interval=None,
     default_args=default_args,
     catchup=False,
-) as dag:
-    EmailOperator(
+)
+
+EmailOperator(
+    task_id='send_email',
+    to='leonardo.chacin@deel.com',
+    subject='Airflow Test',
+    html_content='This is a test',
+    conn_id='email_conn',
+    dag=dag
+)
+
+
+from airflow.operators.email_operator import EmailOperator
+EmailOperator(
         task_id='send_email',
         to='leonardo.chacin@deel.com',
         subject='Airflow Test',
         html_content='This is a test',
+        conn_id='email_conn',
+        dag=dag
     )
