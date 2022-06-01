@@ -11,6 +11,7 @@
 select
     ci.je_entity,
     ci.je_event_type,
+    ci.je_id_pk,
     ci.transaction_id as ns_transaction_id,
     ci.entity_id,
     ci.journal_entry_id,

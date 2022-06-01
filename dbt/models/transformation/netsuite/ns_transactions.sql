@@ -7,6 +7,7 @@
 
 with entry_types as (
     select distinct
+        id,
         type,
         entity
     from {{ source('deel_accounting','journalentries') }}
@@ -15,6 +16,7 @@ with entry_types as (
 select
     je.entity as je_entity,
     je.type as je_event_type,
+    je.id as je_id_pk,
     regexp_replace(t.transaction_extid, '[^0-9]+')::int as entity_id,
     t.transaction_id,
     t.tranid as journal_entry_id,
@@ -27,6 +29,7 @@ select
     t.trandate as transaction_date,
     t.due_date as transaction_due_date,
     t.transaction_type as transaction_type,
+    t.link_to_invoice,
     (lower(t.is_advanced_intercompany) = 'yes' or lower(t.is_intercompany) = 'yes') as is_transaction_intercompany,
     ap.ending as accounting_period_ending,
     ap.full_name as accounting_period_full_name,
@@ -75,14 +78,14 @@ select
         end as transaction_amount_foreign
   from {{ source('netsuite','transaction_lines') }} as tl
 
-  join {{ source('netsuite','transactions') }} as t
+  left join {{ source('netsuite','transactions') }} as t
     on t.transaction_id = tl.transaction_id
 
-  join {{ source('netsuite','journal_type') }} as j
+  left join {{ source('netsuite','journal_type') }} as j
     on t.journal_type_id = j.list_id
-  join entry_types as je
+  left join entry_types as je
     on regexp_replace(lower(j.list_item_name), '[^a-z]') = regexp_replace(lower(je.type), '[^a-z]')
-  join {{ source('netsuite','invoice_type') }} as invt
+  left join {{ source('netsuite','invoice_type') }} as invt
      on t.invoice_type_id = invt.list_id
 
   /*left join transactions_with_converted_amounts as transactions_with_converted_amounts
