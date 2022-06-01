@@ -17,6 +17,11 @@ view: non_paid_camp_stats {
       sql: ${TABLE}."SESSION_DATE" ;;
     }
 
+    dimension: domain {
+      type: string
+      sql: ${TABLE}."DOMAIN" ;;
+    }
+
     dimension: destination_url {
       type: string
       sql: ${TABLE}."DESTINATION_URL" ;;
@@ -25,6 +30,16 @@ view: non_paid_camp_stats {
     dimension: channel {
       type: string
       sql: ${TABLE}."CHANNEL" ;;
+    }
+
+    dimension: source {
+      type: string
+      sql: ${TABLE}."SOURCE" ;;
+    }
+
+    dimension: medium {
+      type: string
+      sql: ${TABLE}."MEDIUM" ;;
     }
 
     dimension: campaign {

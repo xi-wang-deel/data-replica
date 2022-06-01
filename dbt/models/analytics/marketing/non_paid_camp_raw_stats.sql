@@ -5,16 +5,16 @@
     tags = ["attribution_model"]
 ) }}
 
---DR-2859 raw click stats of urls in gated assets
 select
     heap_session_time::date as session_date,
+    case when landing_page ilike '%letsdeel%' then 'letsdeel' else split_part(landing_page, '/', 1) end as domain,
     split_part(landing_page, '/', 2) as destination_url,
     channel,
+    utm_source as source, --utm_source = 'gated_assets' for DR-2859
+    utm_medium as medium, --utm_medium = 'pdf' for DR-2859
     utm_campaign as campaign,
     count(heap_session_id) as session_count
 --from transformation.dbt_heap.base_sessions
 from
     {{ ref('base_sessions') }}
-where utm_source = 'gated_assets'
-    and utm_medium = 'pdf'
-group by 1,2,3,4
+group by 1,2,3,4,5,6,7
