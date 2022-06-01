@@ -1,6 +1,5 @@
 from datetime import datetime
 from airflow import DAG
-# from airflow.operators.email_operator import EmailOperator
 from airflow.operators.email import EmailOperator
 
 default_args = {
@@ -30,13 +29,29 @@ EmailOperator(
     dag=dag
 )
 
+EmailOperator(
+    task_id='send_email_no_conn',
+    to='leonardo.chacin@deel.com',
+    subject='Airflow Test',
+    html_content='This is another test with no connection',
+    dag=dag
+)
+
 
 from airflow.operators.email_operator import EmailOperator
 EmailOperator(
-        task_id='send_another_email',
+        task_id='send_email_operator',
         to='leonardo.chacin@deel.com',
         subject='Airflow Test',
-        html_content='This is a test',
+        html_content='This is another test email_operator',
         conn_id='email_conn',
+        dag=dag
+    )
+
+EmailOperator(
+        task_id='send_another_email_operator',
+        to='leonardo.chacin@deel.com',
+        subject='Airflow Test',
+        html_content='This is another test email_operator no connection',
         dag=dag
     )
