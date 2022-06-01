@@ -58,8 +58,8 @@ health_plan_changes as (
     from
         {{ ref('eor_contract_snapshot') }}
     qualify 
-        row_number() over (partition by eor_contract_id order by dbt_valid_from) != 1
-        and ifnull(lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(health_plan_id, 0)
+        --row_number() over (partition by eor_contract_id order by dbt_valid_from) != 1 and
+        ifnull(lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(health_plan_id, 0)
 ),
 
 last_health_plan_update as (
