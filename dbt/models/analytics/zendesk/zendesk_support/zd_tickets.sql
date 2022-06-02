@@ -26,9 +26,9 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
         sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
         sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp,
-        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
+        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
         sum(case when tg.tag = 'escalate_to_kyc' then 1 else 0 end) as tag_cx_escalated_to_fincrime,
-        sum(case when tg.tag in ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp') then 1 else 0 end) as tag_cx_escalated_to_ex,
+        sum(case when tg.tag in ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then 1 else 0 end) as tag_cx_escalated_to_ex,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
         sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira,
@@ -36,7 +36,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
-    where tg.tag in ('norahspm', 'csm_email', 'norah', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalate_to_sales', 'escalate_to_csm', 'jira_escalated', 'assigned_to_isaac')
+    where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla')
     group by 1
 ),
 
