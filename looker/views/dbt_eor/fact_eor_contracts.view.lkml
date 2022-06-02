@@ -1057,6 +1057,20 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."HEALTH_PLAN_ENROLLED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: employee_health_plan_enrolled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_HEALTH_PLAN_ENROLLED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: health_plan_updated_at {
     type: time
     timeframes: [

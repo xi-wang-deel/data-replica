@@ -234,6 +234,7 @@ select
     ec.requested_termination_date,
     ec.proof_of_work_status,
     ec.proof_of_work_expiration_date,
+    ec.employee_health_plan_enrolled_at,
     -- if salary changes before start date use start date
     iff(ec.salary_effective_at < actual_start_date, actual_start_date, ec.salary_effective_at) as salary_effective_at,
     case
