@@ -8,6 +8,7 @@
 select
     heap_session_time::date as session_date,
     case when landing_page ilike '%letsdeel%' then 'letsdeel' else split_part(landing_page, '/', 1) end as domain,
+    country,
     split_part(landing_page, '/', 2) as destination_url,
     channel,
     utm_source as source, --utm_source = 'gated_assets' for DR-2859
@@ -17,4 +18,4 @@ select
 --from transformation.dbt_heap.base_sessions
 from
     {{ ref('base_sessions') }}
-group by 1,2,3,4,5,6,7
+group by 1,2,3,4,5,6,7,8

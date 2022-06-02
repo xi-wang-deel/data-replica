@@ -22,6 +22,11 @@ view: non_paid_camp_stats {
       sql: ${TABLE}."DOMAIN" ;;
     }
 
+    dimension: country {
+      type: string
+      sql: ${TABLE}."COUNTRY" ;;
+    }
+
     dimension: destination_url {
       type: string
       sql: ${TABLE}."DESTINATION_URL" ;;
