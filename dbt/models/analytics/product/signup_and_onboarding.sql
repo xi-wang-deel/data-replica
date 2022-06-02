@@ -71,7 +71,7 @@ select
     p.current_onboarding_step_date,
     iff(p.current_onboarding_step = 'PROFILE_COMPLETED', true, false) as is_signup_completed,
     iff(iff(p.profile_type = 'client', idp.client_first_paid_invoice_at, idp.contractor_first_paid_invoice_at) is not null, true, false) as is_activation_completed,
-    iff(p.profile_type = 'client', idp.client_first_paid_invoice_at, idp.contractor_first_paid_invoice_at)  as first_received_payment_at
+    iff(p.profile_type = 'client', idp.client_first_paid_invoice_at, idp.contractor_first_paid_invoice_at) as first_received_payment_at
 from
     {{ active_snapshot('profile_snapshot') }} p
     left join invoice_data_deduped idp
