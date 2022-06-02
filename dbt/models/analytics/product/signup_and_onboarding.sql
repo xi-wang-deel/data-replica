@@ -18,12 +18,13 @@ with invoice_data_client as (
 
 invoice_data_contractor as (
     select
-        contractor_profile_id,
-        min(paid_at) as first_paid_invoice_at
-    from {{ ref('fact_invoices') }}
-    where
-        status = 'paid'
-        and paid_at is not null
+        fw.withdrawer_profile_id as contractor_profile_id,
+        min(fw.paid_at)::timestamp_ntz as first_paid_invoice_at
+    from {{ ref('dim_profile') }} dp
+    inner join {{ ref('fact_withdrawal') }} fw -- only the contractors with withdrawals
+        on fw.withdrawer_profile_id = dp.profile_id
+            and dp.profile_type = 'contractor'
+    where fw.status = 'paid'
     group by 1
 ),
 
@@ -69,7 +70,8 @@ select
     p.current_onboarding_step,
     p.current_onboarding_step_date,
     iff(p.current_onboarding_step = 'PROFILE_COMPLETED', true, false) as is_signup_completed,
-    iff(iff(p.profile_type = 'client', idp.client_first_paid_invoice_at, idp.contractor_first_paid_invoice_at) is not null, true, false) as is_activation_completed
+    iff(iff(p.profile_type = 'client', idp.client_first_paid_invoice_at, idp.contractor_first_paid_invoice_at) is not null, true, false) as is_activation_completed,
+    iff(p.profile_type = 'client', idp.client_first_paid_invoice_at, idp.contractor_first_paid_invoice_at)  as first_received_payment_at
 from
     {{ active_snapshot('profile_snapshot') }} p
     left join invoice_data_deduped idp
