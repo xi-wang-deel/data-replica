@@ -129,7 +129,7 @@ select
     end as last_organization_id,
     coalesce(ps.company_data['personal']['firstName']::varchar, split_part(ps.name, ' ', 1)) as first_name,
     coalesce(ps.company_data['personal']['lastName']::varchar, split_part(ps.name, ' ', -1)) as last_name,
-    ps.company_data['personal']['birthDate']::varchar as birth_date,
+    ps.dob as birth_date,
     ps.company_data['personal']['country']::varchar as residential_country,
     coalesce(ps.company_data['personal']['province']::varchar, ps.company_data['province']::varchar, ps.company_data['state']::varchar, ps.company_data['personal']['state']::varchar, 'Unknown') as residential_province,
     coalesce(ps.company_data['personal']['city']::varchar, ps.company_data['city']::varchar, ps.company_data['entityType']['city']::varchar, ps.company_data['registration']['city']::varchar, ps.company_data['invoice']['city']::varchar, 'Unknown') as city,
