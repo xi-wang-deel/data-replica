@@ -1267,6 +1267,18 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+  measure: count_csm_client_prev_month {
+    group_label: "CS Ops measures"
+    label: "# client-facing prev month"
+    type: count_distinct
+    filters: {
+      field: bool_csm_client
+      value: "Yes"
+    }
+    sql: case when date_trunc(month,${created_date}::date) = date_trunc(month,current_timestamp()) - interval '1 month' then ${id} end;;
+    drill_fields: [ticket_detail*]
+  }
+
   measure: count_csm_owned {
     group_label: "CS Ops measures"
     label: "# OBM/CSM owned"
@@ -1300,6 +1312,18 @@ view: tickets{
       value: "Yes"
     }
     sql: ${id};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_csm_to_norah_prev_month {
+    group_label: "CS Ops measures"
+    label: "# to Norah Prev Month"
+    type: count_distinct
+    filters: {
+      field: bool_csm_to_norah
+      value: "Yes"
+    }
+    sql: case when date_trunc(month,${created_date}::date) = date_trunc(month,current_timestamp()) - interval '1 month' then ${id} end;;
     drill_fields: [ticket_detail*]
   }
 
@@ -1369,6 +1393,14 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_client},0) * 100 ;;
+  }
+
+  measure: rate_csm_to_norah_prev_month {
+    group_label: "CS Ops measures"
+    label: "% to Norah Prev Month"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_csm_to_norah_prev_month} /nullif(${count_csm_client_prev_month},0) * 100 ;;
   }
 
   measure: rate_csm_owned {
