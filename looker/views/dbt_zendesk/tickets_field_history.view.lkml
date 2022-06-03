@@ -127,6 +127,11 @@ view: tickets_field_history {
     description: "Agents CX Support Team"
   }
 
+  dimension: was_reopened {
+    type: yesno
+    sql: ${TABLE}.was_reopened ;;
+  }
+
   ########### MEASURES #################
 
   measure: count {

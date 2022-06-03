@@ -549,6 +549,11 @@ view: tickets{
     sql: 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) ;;
   }
 
+  dimension: minutes_to_solve {
+    type: number
+    sql: 1.00 * DATEDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) ;;
+  }
+
 ### proxy calculation for chats 1st assigment (temporary)
 
   dimension: days_to_chats_proxy_first_assigment {
@@ -681,17 +686,20 @@ view: tickets{
     description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD."
   }
 
-  dimension: pod_groups {
+  dimension: is_long_hold_exit {
     group_label: "CX dimensions"
-    label: "Pod Groups"
-    type: string
-    sql: case
-            when ${is_platform} = true then 'Platform'
-            when ${is_layla} = true then 'People (Layla)'
-            when ${is_isaac} = true then 'Payment (Isaac)'
-            when ${is_norah} = true then 'Norah'
-        end;;
-    description: "Tickets groups for Pod Teams in ZD."
+    label: "Has Long_Hold_ Exit Tag"
+    type: yesno
+    sql: case when ${TABLE}."IS_LONG_HOLD_EXIT" = 1 then true else false end;;
+    description: "Tickets that has Long Hold Exit Tag."
+  }
+
+  dimension: is_reopened_by_jira_update {
+    group_label: "CX dimensions"
+    label: "Has Reopened_by_Jira_Update Tag"
+    type: yesno
+    sql: case when ${TABLE}."IS_REOPENED_BY_JIRA_UPDATE" = 1 then true else false end;;
+    description: "Tickets that has Reopened by Jira Update Tag."
   }
 
   dimension: product_area {
@@ -1565,6 +1573,14 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: median_minutes_to_first_status_update {
+    type: number
+    group_label: "CX measures"
+    sql:  median(${minutes_to_first_status_update}) ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
 
 
 ##############################################################
@@ -1923,7 +1939,18 @@ view: tickets{
 
   measure: avg_minutes_to_solve {
     type: average
-    sql:  1.00 * TIMESTAMPDIFF(minute, ${created_raw}, ${tickets_history_fact.solved_raw}) ;;
+    sql:  ${minutes_to_solve} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: tickets.is_solved
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_minutes_to_solve {
+    type: median
+    sql:${minutes_to_solve};;
     value_format_name: decimal_2
     filters: {
       field: tickets.is_solved
