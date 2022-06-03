@@ -663,6 +663,89 @@ view: churn_and_retention_2mth {
     type:  number
     value_format_name: percent_2
     sql: ${current_rev_csm_growth_sum} / nullif((${csm_subscription_stats.start_revenue_sum}),0);;
+    drill_fields: [main_meta_drill*, subscription_start_date, analysed_month_date, month_since_start, current_rev_csm_growth_sum, csm_subscription_stats.start_revenue_sum]
+  }
+
+  measure: mrr_begin_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    value_format_name: currency_value_format
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."MRR_AT_THE_BEGINNING_V2" end ;;
+  }
+
+  measure: upsell_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    value_format_name: currency_value_format
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."UPSELL_MRR_V2" end ;;
+  }
+
+  measure: downsell_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    value_format_name: currency_value_format
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."DOWNSELL_MRR_V2" end ;;
+  }
+
+  measure: churn_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    value_format_name: currency_value_format
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."CHURNED_MRR_V2" end ;;
+  }
+
+  measure: churn_risk_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    value_format_name: currency_value_format
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."CHURN_1MTH_PH" end ;;
+  }
+
+  measure: nrr_prev_month {
+    group_label: "Leaderboard Measures"
+    label: "NRR Prev Month"
+    hidden: no
+    type: number
+    value_format_name: percent_2
+    sql:(${mrr_begin_prev_month} + ${upsell_prev_month} + ${downsell_prev_month} + ${churn_prev_month} + ${churn_risk_prev_month})
+      / nullif(${mrr_begin_prev_month} + ${churn_risk_prev_month},0);;
+    drill_fields: [main_meta_drill*, mrr_begin_prev_month, upsell_prev_month, downsell_prev_month, churn_risk_prev_month, churn_prev_month]
+
+  }
+
+  measure: retained_orgs_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."RETAINED_ORGS_V2" end ;;
+  }
+
+  measure: orgs_begin_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."ORGS_AT_THE_BEGINNING_V2" end ;;
+  }
+
+  measure: lr_prev_month {
+    group_label: "Leaderboard Measures"
+    label: "LR Prev Month"
+    type:  number
+    value_format_name: percent_2
+    sql: ${retained_orgs_prev_month} * 1.0 / nullif(${orgs_begin_prev_month},0)   ;;
+    drill_fields: [main_meta_drill*, orgs_begin_prev_month, retained_orgs_prev_month]
   }
 
 # --------------------------------------------------------
