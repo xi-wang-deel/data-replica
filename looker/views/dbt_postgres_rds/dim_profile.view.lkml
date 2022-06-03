@@ -195,6 +195,20 @@ view: dim_profile {
     sql: ${TABLE}."NAME" ;;
   }
 
+  dimension_group: last_login {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_LOGIN" ;;
+  }
+
   dimension: org_status {
     type: string
     sql: ${TABLE}."ORG_STATUS" ;;

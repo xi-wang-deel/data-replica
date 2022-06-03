@@ -158,6 +158,7 @@ select
         when dop.creator_profile_id = ps.profile_id then 'org_owner'
         else 'org_member'
     end as org_status,
+    ps.last_login,
     iff(od.opp_domain is null, false, true) as is_opportunity_with_that_domain,
     iff(fpwd.profile_id is not null, true, false) as is_first_profile_with_domain,
     iff(domain_type = 'professional_domain' and

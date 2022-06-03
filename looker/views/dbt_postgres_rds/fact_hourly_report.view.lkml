@@ -77,10 +77,10 @@ view: fact_hourly_report {
     sql: ${TABLE}."IS_CONFIRMED" ;;
   }
 
-  dimension: is_on_payroll {
-    type: yesno
-    sql: ${TABLE}."IS_ON_PAYROLL" ;;
-  }
+  # dimension: is_on_payroll {
+  #   type: yesno
+  #   sql: ${TABLE}."IS_ON_PAYROLL" ;;
+  # }
 
   dimension: payment_cycle_id {
     type: number
