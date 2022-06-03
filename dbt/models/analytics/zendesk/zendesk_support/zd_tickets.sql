@@ -33,10 +33,12 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
         sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira,
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
-        sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla
+        sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
+        sum(case when tg.tag = 'long_hold_exit' then 1 else 0 end) as tag_long_hold_exit,
+        sum(case when tg.tag = 'reopened_by_jira_update' then 1 else 0 end) as tag_reopened_by_jira_update
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
-    where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla')
+    where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update')
     group by 1
 ),
 
@@ -245,6 +247,8 @@ select
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
     tg.tag_isaac as is_isaac,
     tg.tag_isaac as is_layla,
+    tg.tag_long_hold_exit as is_long_hold_exit,
+    tg.tag_reopened_by_jira_update as is_reopened_by_jira_update,
 
 
     g.name as first_group_ever,
