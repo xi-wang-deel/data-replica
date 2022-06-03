@@ -600,6 +600,16 @@ view: fact_eor_contracts {
     sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
   }
 
+  dimension: salary_usd {
+    type: number
+    sql: ${TABLE}."SALARY_USD" ;;
+  }
+
+  dimension: signing_bonus_usd {
+    type: number
+    sql: ${TABLE}."SIGNING_BONUS_USD" ;;
+  }
+
   # dimension: organisation_type {
   #   type: string
   #   sql: ${TABLE}."ORGANISATION_TYPE" ;;
