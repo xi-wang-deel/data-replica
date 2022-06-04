@@ -125,8 +125,8 @@ first_contracts as (
        fc.status
     from {{ ref('fact_contracts') }} fc
     inner join {{ ref('dim_profile') }} dp on dp.profile_id = fc.contractor_profile_id and dp.is_employee = 'true'
-    where contractor_profile_id > 0
-    qualify row_number() over (partition by contractor_profile_id order by contract_created_at asc) = 1
+    where fc.contractor_profile_id > 0
+    qualify row_number() over (partition by fc.contractor_profile_id order by contract_created_at asc) = 1
 )
 
 select
@@ -152,7 +152,7 @@ select
     fc.effective_date as first_contract_effective_date,
     fc.client_signed_at as first_contract_client_signed_at,
     fc.contractor_signed_at as first_contract_contractor_signed_at,
-    fc.contract_created_at  as first_contract_created_at,
+    fc.contract_created_at as first_contract_created_at,
     fc.updated_at as first_contract_updated_at,
     fc.status as first_contract_status,
     datediff(minute,p.created_at,first_contract_contractor_signed_at) as minutes_from_sign_up_start_to_contractor_signed,
