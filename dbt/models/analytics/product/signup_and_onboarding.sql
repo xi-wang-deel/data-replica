@@ -32,7 +32,7 @@ invoice_data_eor as (
     select
         p.profile_id as eor_profile_id,
         min(t.created_at) as first_paid_invoice_at
-    from analytics.dbt_postgres_rds.fact_contracts {{ ref('fact_contracts') }} fc
+    from {{ ref('fact_contracts') }} fc
         left join {{ ref('fact_eor_contracts') }} eor on fc.contract_id = eor.contract_id
         left join {{ ref('dim_profile') }} p on eor.employee_profile_id = p.profile_id
         left join {{ ref('fact_transactions') }} t on t.contract_id = fc.contract_id
