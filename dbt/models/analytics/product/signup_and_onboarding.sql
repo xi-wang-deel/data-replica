@@ -132,7 +132,6 @@ first_contracts as (
 select
     p.profile_id,
     p.created_at,
-    p.profile_type,
     case
         when p.is_employee = 'true' then 'eor'
         else p.profile_type
