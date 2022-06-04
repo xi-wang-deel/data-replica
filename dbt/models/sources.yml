@@ -209,3 +209,10 @@ sources:
     database: RAW
     tables:
       - name: journalentries
+
+  - name: google_search_console
+    database: RAW
+    tables:
+      - name: keyword_page_report
+    freshness:
+      warn_after: { count: 24, period: hour }
