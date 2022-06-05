@@ -149,7 +149,7 @@ select
         when p.profile_type = 'contractor' and p.is_employee = 'false' then idp.contractor_first_paid_invoice_at
         when p.profile_type = 'contractor' and p.is_employee = 'true' then idp.eor_first_paid_invoice_at
     end as first_received_payment_at,
-    fc.effective_date as first_contract_effective_date,
+    fc.effective_date::timestamp_ntz as first_contract_effective_date,
     fc.client_signed_at as first_contract_client_signed_at,
     fc.contractor_signed_at as first_contract_contractor_signed_at,
     fc.contract_created_at as first_contract_created_at,
