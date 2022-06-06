@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: country_employer_checks_snapshot
+    description: Employer Checks snapshot
+
+    columns:
+      - name: check_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

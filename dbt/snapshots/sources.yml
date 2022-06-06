@@ -74,6 +74,8 @@ sources:
       - name: productreviews
       - name: eor_country_data
       - name: eor_termination_notes
+      - name: countryemployerworkitems
+      - name: countryemployerchecks
   
   - name: deel_admin
     database: RAW

@@ -600,6 +600,16 @@ view: fact_eor_contracts {
     sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
   }
 
+  dimension: salary_usd {
+    type: number
+    sql: ${TABLE}."SALARY_USD" ;;
+  }
+
+  dimension: signing_bonus_usd {
+    type: number
+    sql: ${TABLE}."SIGNING_BONUS_USD" ;;
+  }
+
   # dimension: organisation_type {
   #   type: string
   #   sql: ${TABLE}."ORGANISATION_TYPE" ;;
@@ -1055,6 +1065,20 @@ view: fact_eor_contracts {
       year
     ]
     sql: CAST(${TABLE}."HEALTH_PLAN_ENROLLED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_health_plan_enrolled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_HEALTH_PLAN_ENROLLED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: health_plan_updated_at {

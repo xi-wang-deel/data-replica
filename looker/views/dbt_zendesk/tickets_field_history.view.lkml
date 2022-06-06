@@ -127,19 +127,82 @@ view: tickets_field_history {
     description: "Agents CX Support Team"
   }
 
+  dimension: was_reopened {
+    type: yesno
+    sql: ${TABLE}.was_reopened ;;
+  }
+
+  dimension: reopened_by {
+    type: string
+    sql: ${TABLE}.reopened_by ;;
+  }
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_ticket_updated {
+    group_label: "CX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - updated_at."
+  }
+
   ########### MEASURES #################
+  ######################################
 
   measure: count {
     type: count
     drill_fields: [tickets.ticket_link, field_name, user_name, cx_ticket_status, updated_raw]
   }
 
+  measure: count_new_tickets {
+    label: "New Tickets Count"
+    type: count_distinct
+    sql: case when ${field_name} = 'status' and ${value} = 'new' then ${ticket_id} end;;
+    drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
+  }
+
+  measure: count_reopened_tickets {
+    label: "Distinct Tickets Count Reopened"
+    type: count_distinct
+    sql: case when ${was_reopened} = true then ${ticket_id} end;;
+    drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
+  }
+
   measure: count_distinct_tickets {
-    label: "Count Distinct Tickets"
+    label: "Distinct Tickets Count "
     type: count_distinct
     sql: ${ticket_id} ;;
     drill_fields: [tickets.ticket_detail*]
   }
+
+  measure: percent_reopened_tickets {
+    label: "Distinct Tickets % Reopened"
+    type: number
+    value_format_name: percent_2
+    sql: ${count_reopened_tickets}/ nullif(${count_distinct_tickets},0) ;;
+    drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
+    html:
+
+    Count Reopened: {{count_reopened_tickets._rendered_value}} <br>
+    Count Total: {{count_distinct_tickets._rendered_value}}<br>
+    <br>
+    {{count_new_tickets._rendered_value}} New Tickets;;
+  }
+
 
   measure: count_distinct_agents {
     label: "Count Distinct Agents"

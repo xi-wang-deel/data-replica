@@ -123,6 +123,8 @@ explore: non_paid_camp_stats {}
 
 explore: clients_for_case_studies {}
 
+explore: search_keywords {}
+
 explore: resource_downloads {}
 #   join: orders {
 #     relationship: many_to_one

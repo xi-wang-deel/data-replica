@@ -22,11 +22,24 @@ view: churn_and_retention_2mth {
     sql: ${TABLE}."ANALYSED_MONTH" ;;
   }
 
+  dimension: activity_type {
+    type: string
+    sql: ${TABLE}."ACTIVITY_TYPE" ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
   dimension: exclude_last_3_months{
     group_label: "Date Filter"
     type: yesno
     sql: ${TABLE}."ANALYSED_MONTH" <= DATE_TRUNC('month', GETDATE()) - interval '4 month' ;;
   }
+
+  # --------------------------------------
 
   dimension_group: subscription_start {
     group_label: "Cohort Dates"
@@ -136,17 +149,194 @@ view: churn_and_retention_2mth {
     sql: datediff(month, ${subscription_start_date}, ${final_2mth_churn_date});;
   }
 
+  # --------------------------------------
 
-  dimension: activity_type {
-    type: string
-    sql: ${TABLE}."ACTIVITY_TYPE" ;;
+  measure: count {
+    type: count
+    drill_fields: []
   }
 
-  dimension: organization_id {
+  measure: count_distinct_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [organization.company_name,account_owner.user_name,account_owner.team,account_owner.sales_lead,customer_success_manager.user_name,organization.company_size,]
+  }
+
+  # --------------------------------------
+
+  measure: orgs_at_the_beginning_v2 {
+    group_label: "Fields - COUNT Orgs"
+    type: sum
+    sql: ${TABLE}."ORGS_AT_THE_BEGINNING_V2" ;;
+    drill_fields: [main_meta_drill*, orgs_at_the_beginning_v2]
+  }
+
+  measure: retained_orgs_v2 {
+    group_label: "Fields - COUNT Orgs"
+    type: sum
+    sql: ${TABLE}."RETAINED_ORGS_V2" ;;
+    drill_fields: [main_meta_drill*, retained_orgs_v2]
+  }
+
+  measure: churned_orgs_v2 {
+    group_label: "Fields - COUNT Orgs"
+    type: sum
+    sql: ${TABLE}."CHURNED_ORGS_V2" ;;
+    drill_fields: [main_meta_drill*, churned_orgs_v2]
+  }
+
+  measure: new_orgs_v2 {
+    group_label: "Fields - COUNT Orgs"
+    type: sum
+    sql: ${TABLE}."NEW_ORGS_V2" ;;
+    drill_fields: [main_meta_drill*, new_orgs_v2]
+  }
+
+  measure: upsell_orgs_v2 {
+    group_label: "Fields - COUNT Orgs"
+    type: sum
+    sql: ${TABLE}."UPSELL_ORGS_V2" ;;
+    drill_fields: [main_meta_drill*, upsell_orgs_v2]
+  }
+
+  measure: downsell_orgs_v2 {
+    group_label: "Fields - COUNT Orgs"
+    type: sum
+    sql: ${TABLE}."DOWNSELL_ORGS_V2" ;;
+    drill_fields: [main_meta_drill*, downsell_orgs_v2]
+  }
+
+  measure: churn_risk_orgs_v2 {
+    group_label: "Fields - COUNT Orgs"
+    type: sum
+    sql: case when ${TABLE}."CHURN_1MTH_PH" > 0 then 1 when ${TABLE}."CHURN_1MTH_PH" < 0 then -1 else 0 end ;;
+    drill_fields: [main_meta_drill*, active_org]
+  }
+
+  # --------------------------------------
+
+  measure: mrr_at_the_beginning_v2 {
+    group_label: "Fields - SUM MRR"
+    type: sum
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."MRR_AT_THE_BEGINNING_V2" ;;
+    drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2]
+  }
+
+  measure: retained_mrr_v2 {
+    group_label: "Fields - SUM MRR"
+    type: sum
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."RETAINED_MRR_V2" ;;
+    drill_fields: [main_meta_drill*, retained_mrr_v2]
+  }
+
+  measure: churn_risk_mrr_v2 {
+    group_label: "Fields - SUM MRR"
+    type: sum
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."CHURN_1MTH_PH" ;;
+    drill_fields: [main_meta_drill*, churn_risk_mrr_v2]
+  }
+
+  measure: mrr_at_the_beginning_v2_adjusted {
+    group_label: "Fields - SUM MRR"
     type: number
-    hidden:  yes
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
+    value_format_name: currency_value_format
+    sql: ${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2} ;;
   }
+
+  measure: churned_mrr_v2 {
+    group_label: "Fields - SUM MRR"
+    type: sum
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."CHURNED_MRR_V2" ;;
+    drill_fields: [main_meta_drill*, churned_mrr_v2]
+  }
+
+  measure: new_mrr_v2 {
+    group_label: "Fields - SUM MRR"
+    type: sum
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."NEW_MRR_V2" ;;
+    drill_fields: [main_meta_drill*, new_mrr_v2]
+  }
+
+  measure: upsell_mrr_v2 {
+    group_label: "Fields - SUM MRR"
+    type: sum
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."UPSELL_MRR_V2" ;;
+    drill_fields: [main_meta_drill*, upsell_mrr_v2]
+  }
+
+  measure: downsell_mrr_v2 {
+    group_label: "Fields - SUM MRR"
+    type: sum
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."DOWNSELL_MRR_V2" ;;
+    drill_fields: [main_meta_drill*, downsell_mrr_v2]
+  }
+
+  measure: final_revenue{
+    group_label: "Churn/Return Measures"
+    type: sum
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."LATEST_REVENUE" ;;
+  }
+
+  # --------------------------------------
+
+  measure: logo_retention_v2 {
+    group_label: "Logo Metrics"
+    type:  number
+    value_format_name: percent_2
+    sql: ${retained_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
+    drill_fields: [main_meta_drill*, orgs_at_the_beginning_v2, retained_orgs_v2]
+  }
+
+  measure: logo_churn_v2 {
+    group_label: "Logo Metrics"
+    type:  number
+    value_format_name: percent_2
+    sql: -1 * ${churned_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
+    drill_fields: [main_meta_drill*, orgs_at_the_beginning_v2, churned_orgs_v2, churn_and_return_orgs, churn_final_orgs]
+  }
+
+  measure: mrr_retention_v2 {
+    group_label: "MRR Metrics"
+    type:  number
+    value_format_name: percent_2
+    sql: ${retained_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
+    drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2, churn_risk_mrr_v2, retained_mrr_v2]
+  }
+
+  measure: mrr_churn_v2 {
+    group_label: "MRR Metrics"
+    type:  number
+    value_format_name: percent_2
+    sql: -1 * ${churned_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
+    drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2, churn_risk_mrr_v2, churned_mrr_v2, churn_and_return_mrr, churn_final_mrr]
+  }
+
+  measure: net_revenue_retention_v2 {
+    group_label: "NRR Metrics"
+    type:  number
+    value_format_name: percent_2
+    sql: (${mrr_at_the_beginning_v2} + ${upsell_mrr_v2} + ${downsell_mrr_v2} + ${churned_mrr_v2} + ${churn_risk_mrr_v2}) / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0);;
+    # drill_fields: [net_revenue_retention_v2, analysed_month_date, organization.company_segment]
+    drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2, upsell_mrr_v2, downsell_mrr_v2, churn_risk_mrr_v2, churned_mrr_v2]
+  }
+
+  # --------------------------------------
 
   measure: returning_2mth_orgs {
     group_label: "Churn/Return Measures"
@@ -199,192 +389,6 @@ view: churn_and_retention_2mth {
     type: sum
     sql: ${months_till_final_churn} ;;
     drill_fields: [main_churn_and_return_drill*, subscription_start_date, final_2mth_churn_date, sum_month_till_final_churn]
-  }
-
-  measure: orgs_at_the_beginning_v2 {
-    group_label: "Fields - COUNT Orgs"
-    type: sum
-    sql: ${TABLE}."ORGS_AT_THE_BEGINNING_V2" ;;
-    drill_fields: [main_meta_drill*, orgs_at_the_beginning_v2]
-  }
-
-  measure: retained_orgs_v2 {
-    group_label: "Fields - COUNT Orgs"
-    type: sum
-    sql: ${TABLE}."RETAINED_ORGS_V2" ;;
-    drill_fields: [main_meta_drill*, retained_orgs_v2]
-  }
-
-  measure: churned_orgs_v2 {
-    group_label: "Fields - COUNT Orgs"
-    type: sum
-    sql: ${TABLE}."CHURNED_ORGS_V2" ;;
-    drill_fields: [main_meta_drill*, churned_orgs_v2]
-  }
-
-  measure: new_orgs_v2 {
-    group_label: "Fields - COUNT Orgs"
-    type: sum
-    sql: ${TABLE}."NEW_ORGS_V2" ;;
-    drill_fields: [main_meta_drill*, new_orgs_v2]
-  }
-
-  measure: upsell_orgs_v2 {
-    group_label: "Fields - COUNT Orgs"
-    type: sum
-    sql: ${TABLE}."UPSELL_ORGS_V2" ;;
-    drill_fields: [main_meta_drill*, upsell_orgs_v2]
-  }
-
-  measure: downsell_orgs_v2 {
-    group_label: "Fields - COUNT Orgs"
-    type: sum
-    sql: ${TABLE}."DOWNSELL_ORGS_V2" ;;
-    drill_fields: [main_meta_drill*, downsell_orgs_v2]
-  }
-
-  measure: churn_risk_orgs_v2 {
-    group_label: "Fields - COUNT Orgs"
-    type: sum
-    sql: case when ${TABLE}."CHURN_1MTH_PH" > 0 then 1 when ${TABLE}."CHURN_1MTH_PH" < 0 then -1 else 0 end ;;
-    drill_fields: [main_meta_drill*, active_org]
-  }
-
-  measure: logo_retention_v2 {
-    group_label: "Logo Metrics"
-    type:  number
-    value_format_name: percent_2
-    sql: ${retained_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
-    drill_fields: [main_meta_drill*, orgs_at_the_beginning_v2, retained_orgs_v2]
-  }
-
-  measure: logo_churn_v2 {
-    group_label: "Logo Metrics"
-    type:  number
-    value_format_name: percent_2
-    sql: -1 * ${churned_orgs_v2} * 1.0 / nullif(${orgs_at_the_beginning_v2},0)   ;;
-    drill_fields: [main_meta_drill*, orgs_at_the_beginning_v2, churned_orgs_v2, churn_and_return_orgs, churn_final_orgs]
-  }
-
-  measure: mrr_at_the_beginning_v2 {
-    group_label: "Fields - SUM MRR"
-    type: sum
-    precision: 2
-    value_format_name: currency_value_format
-    sql: ${TABLE}."MRR_AT_THE_BEGINNING_V2" ;;
-    drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2]
-  }
-
-  measure: retained_mrr_v2 {
-    group_label: "Fields - SUM MRR"
-    type: sum
-    precision: 2
-    value_format_name: currency_value_format
-    sql: ${TABLE}."RETAINED_MRR_V2" ;;
-    drill_fields: [main_meta_drill*, retained_mrr_v2]
-  }
-
-  measure: churn_risk_mrr_v2 {
-    group_label: "Fields - SUM MRR"
-    type: sum
-    precision: 2
-    value_format_name: currency_value_format
-    sql: ${TABLE}."CHURN_1MTH_PH" ;;
-    drill_fields: [main_meta_drill*, churn_risk_mrr_v2]
-  }
-
-  measure: churned_mrr_v2 {
-    group_label: "Fields - SUM MRR"
-    type: sum
-    precision: 2
-    value_format_name: currency_value_format
-    sql: ${TABLE}."CHURNED_MRR_V2" ;;
-    drill_fields: [main_meta_drill*, churned_mrr_v2]
-  }
-
-  measure: new_mrr_v2 {
-    group_label: "Fields - SUM MRR"
-    type: sum
-    precision: 2
-    value_format_name: currency_value_format
-    sql: ${TABLE}."NEW_MRR_V2" ;;
-    drill_fields: [main_meta_drill*, new_mrr_v2]
-  }
-
-  measure: upsell_mrr_v2 {
-    group_label: "Fields - SUM MRR"
-    type: sum
-    precision: 2
-    value_format_name: currency_value_format
-    sql: ${TABLE}."UPSELL_MRR_V2" ;;
-    drill_fields: [main_meta_drill*, upsell_mrr_v2]
-  }
-
-  measure: downsell_mrr_v2 {
-    group_label: "Fields - SUM MRR"
-    type: sum
-    precision: 2
-    value_format_name: currency_value_format
-    sql: ${TABLE}."DOWNSELL_MRR_V2" ;;
-    drill_fields: [main_meta_drill*, downsell_mrr_v2]
-  }
-
-  measure: mrr_start {
-    group_label: "Cohort Measures"
-    type: sum
-    precision: 2
-    value_format_name: currency_value_format
-    sql: ${TABLE}."MRR_START" ;;
-  }
-
-  measure: final_revenue{
-    group_label: "Churn/Return Measures"
-    type: sum
-    precision: 2
-    value_format_name: currency_value_format
-    sql: ${TABLE}."LATEST_REVENUE" ;;
-  }
-
-  measure: mrr_retention_v2 {
-    group_label: "MRR Metrics"
-    type:  number
-    value_format_name: percent_2
-    sql: ${retained_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
-    drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2, churn_risk_mrr_v2, retained_mrr_v2]
-  }
-
-  measure: mrr_churn_v2 {
-    group_label: "MRR Metrics"
-    type:  number
-    value_format_name: percent_2
-    sql: -1 * ${churned_mrr_v2} * 1.0 / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0)   ;;
-    drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2, churn_risk_mrr_v2, churned_mrr_v2, churn_and_return_mrr, churn_final_mrr]
-  }
-
-  measure: net_revenue_retention_v2 {
-    group_label: "NRR Metrics"
-    type:  number
-    value_format_name: percent_2
-    sql: (${mrr_at_the_beginning_v2} + ${upsell_mrr_v2} + ${downsell_mrr_v2} + ${churned_mrr_v2} + ${churn_risk_mrr_v2}) / nullif(${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2},0);;
-    # drill_fields: [net_revenue_retention_v2, analysed_month_date, organization.company_segment]
-    drill_fields: [main_meta_drill*, mrr_at_the_beginning_v2, upsell_mrr_v2, downsell_mrr_v2, churn_risk_mrr_v2, churned_mrr_v2]
-  }
-
-  measure: count {
-    type: count
-    drill_fields: []
-  }
-
-  measure: count_distinct_organizations {
-    type: count_distinct
-    sql: ${organization_id} ;;
-    drill_fields: [organization.company_name,account_owner.user_name,account_owner.team,account_owner.sales_lead,customer_success_manager.user_name,organization.company_size,]
-  }
-
-  measure: count_distinct_months {
-    group_label: "Cohort Measures"
-    type: count_distinct
-    sql: ${analysed_month_month} ;;
   }
 
   measure: churn_and_return_mrr {
@@ -602,6 +606,30 @@ view: churn_and_retention_2mth {
     drill_fields: [main_churn_and_return_drill*, churn_and_growth_mrr_churned, churn_and_growth_mrr_latest, churn_and_growth_mrr_delta]
   }
 
+  # --------------------------------------
+
+  measure: count_distinct_months {
+    group_label: "Cohort Measures"
+    type: count_distinct
+    sql: ${analysed_month_month} ;;
+  }
+
+  measure: mrr_start_avg {
+    group_label: "Cohort Measures"
+    type: average
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."MRR_START" ;;
+  }
+
+  measure: mrr_start_sum {
+    group_label: "Cohort Measures"
+    type: sum
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."MRR_START" ;;
+  }
+
   measure: current_revenue {
     group_label: "Cohort Measures"
     type: sum
@@ -618,11 +646,106 @@ view: churn_and_retention_2mth {
     drill_fields: [main_meta_drill*, active_org]
   }
 
-  measure: mrr_at_the_beginning_v2_adjusted {
-    group_label: "Fields - SUM MRR"
-    type: number
+  # --------------------------------------
+
+  measure: current_rev_csm_growth_sum {
+    group_label: "Leaderboard Measures"
+    label: "Current Revenue (3-7)"
+    hidden: no
+    type: sum
     value_format_name: currency_value_format
-    sql: ${mrr_at_the_beginning_v2} + ${churn_risk_mrr_v2} ;;
+    sql: case when ${month_since_start} >= 3 and ${month_since_start} <= 7 then ${TABLE}."CURRENT_REVENUE" end ;;
+  }
+
+  measure: current_rev_csm_growth_rate {
+    group_label: "Leaderboard Measures"
+    label: "Revenue Growth % (3-7)"
+    type:  number
+    value_format_name: percent_2
+    sql: ${current_rev_csm_growth_sum} / nullif((${csm_subscription_stats.start_revenue_sum}),0);;
+    drill_fields: [main_meta_drill*, subscription_start_date, analysed_month_date, month_since_start, current_rev_csm_growth_sum, csm_subscription_stats.start_revenue_sum]
+  }
+
+  measure: mrr_begin_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    value_format_name: currency_value_format
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."MRR_AT_THE_BEGINNING_V2" end ;;
+  }
+
+  measure: upsell_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    value_format_name: currency_value_format
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."UPSELL_MRR_V2" end ;;
+  }
+
+  measure: downsell_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    value_format_name: currency_value_format
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."DOWNSELL_MRR_V2" end ;;
+  }
+
+  measure: churn_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    value_format_name: currency_value_format
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."CHURNED_MRR_V2" end ;;
+  }
+
+  measure: churn_risk_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    value_format_name: currency_value_format
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."CHURN_1MTH_PH" end ;;
+  }
+
+  measure: nrr_prev_month {
+    group_label: "Leaderboard Measures"
+    label: "NRR Prev Month"
+    hidden: no
+    type: number
+    value_format_name: percent_2
+    sql:(${mrr_begin_prev_month} + ${upsell_prev_month} + ${downsell_prev_month} + ${churn_prev_month} + ${churn_risk_prev_month})
+      / nullif(${mrr_begin_prev_month} + ${churn_risk_prev_month},0);;
+    drill_fields: [main_meta_drill*, mrr_begin_prev_month, upsell_prev_month, downsell_prev_month, churn_risk_prev_month, churn_prev_month]
+
+  }
+
+  measure: retained_orgs_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."RETAINED_ORGS_V2" end ;;
+  }
+
+  measure: orgs_begin_prev_month {
+    group_label: "Leaderboard Measures"
+    hidden: yes
+    type: sum
+    sql:
+    case when ${analysed_month_date} = date_trunc(month,current_timestamp()) - interval '1 month' then ${TABLE}."ORGS_AT_THE_BEGINNING_V2" end ;;
+  }
+
+  measure: lr_prev_month {
+    group_label: "Leaderboard Measures"
+    label: "LR Prev Month"
+    type:  number
+    value_format_name: percent_2
+    sql: ${retained_orgs_prev_month} * 1.0 / nullif(${orgs_begin_prev_month},0)   ;;
+    drill_fields: [main_meta_drill*, orgs_begin_prev_month, retained_orgs_prev_month]
   }
 
 # --------------------------------------------------------
@@ -699,20 +822,13 @@ view: churn_and_retention_2mth {
   parameter: date_granularity_param {
     group_label: "Parameters"
     type: unquoted
-    allowed_value: {
-      value: "Monthly"
-    }
-    allowed_value: {
-      value: "Quarterly"
-    }
-    allowed_value: {
-      value: "Yearly"
-    }
+    allowed_value: {value: "Monthly"}
+    allowed_value: {value: "Quarterly"}
+    allowed_value: {value: "Yearly"}
   }
 
   dimension: date_granularity_field{
     group_label: "Parameter Fields"
-    # group_label: ""
     label_from_parameter: date_granularity_param
     sql:
           {% if date_granularity_param._parameter_value == 'Monthly' %}
@@ -732,12 +848,8 @@ view: churn_and_retention_2mth {
   parameter: churn_metric_param {
     group_label: "Parameters"
     type: unquoted
-    allowed_value: {
-      value: "Logo"
-    }
-    allowed_value: {
-      value: "MRR"
-    }
+    allowed_value: {value: "Logo"}
+    allowed_value: {value: "MRR"}
   }
 
   measure: churn_final_value {
@@ -855,14 +967,8 @@ view: churn_and_retention_2mth {
   parameter: cohort_value_type {
     group_label: "Parameters"
     type: unquoted
-    allowed_value: {
-      label: "Logo Retention"
-      value: "Logo_Retention"
-    }
-    allowed_value: {
-      label: "Revenue Retention"
-      value: "Revenue_Retention"
-    }
+    allowed_value: { label: "Logo Retention" value: "Logo_Retention"}
+    allowed_value: {label: "Revenue Retention" value: "Revenue_Retention"}
   }
 
   measure: cohort_field_numer {
@@ -870,12 +976,12 @@ view: churn_and_retention_2mth {
     label_from_parameter: cohort_value_type
     type: sum
     sql:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %}
-      ${TABLE}."ACTIVE_ORG"
-    {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %}
-      ${TABLE}."CURRENT_REVENUE"
-    {% else %}
-      NULL
-    {% endif %} ;;
+            ${TABLE}."ACTIVE_ORG"
+          {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %}
+            ${TABLE}."CURRENT_REVENUE"
+          {% else %}
+            NULL
+          {% endif %} ;;
     html:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %} {{ rendered_value | round }}
           {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %} {{ rendered_value | round }}
           {% endif %};;
@@ -887,12 +993,12 @@ view: churn_and_retention_2mth {
     label_from_parameter: cohort_value_type
     type: sum
     sql:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %}
-              ${TABLE}."NEW_ORGS_V2"
-            {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %}
-              ${TABLE}."NEW_MRR_V2"
-            {% else %}
-              NULL
-            {% endif %} ;;
+            ${TABLE}."NEW_ORGS_V2"
+          {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %}
+            ${TABLE}."NEW_MRR_V2"
+          {% else %}
+            NULL
+          {% endif %} ;;
     html:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %} {{ rendered_value | round }}
       {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %} {{ rendered_value | round }}
       {% endif %};;

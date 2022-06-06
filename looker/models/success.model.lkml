@@ -129,6 +129,16 @@ explore: churn_and_retention_2mth {
     relationship: many_to_one
     sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
   }
+
+  join: csm_subscription_stats{
+    from:  csm_subscription_stats
+    type: left_outer
+    relationship: many_to_many
+    sql_on:
+      ${csm_subscription_stats.user_id} = ${customer_success_manager.user_id}
+      and ${csm_subscription_stats.subscription_start_month} = ${churn_and_retention_2mth.subscription_start_month}
+      and ${csm_subscription_stats.analysed_month_month} = ${churn_and_retention_2mth.analysed_month_month};;
+  }
 }
 
 named_value_format: currency_value_format {

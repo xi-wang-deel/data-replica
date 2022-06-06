@@ -4,7 +4,7 @@
     tags = ["hourly", "revenue"]
 ) }}
 
--- 9
+-- 5
 with conversion as (
     select
         fxt.conversion_date::date as created_at_fx,
@@ -29,6 +29,7 @@ shield_invoices as (
     inv.team_id,
     inv.currency_rates,
     inv.paid_at,
+    inv.issued_at,
     hr.currency as invoice_item_currency,
     hr.shield_source_invoice_id,
     hr.shield_source_contract_id,
@@ -45,8 +46,8 @@ shield_invoices as (
     join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
         on hr.invoice_id = inv.invoice_id
     where
-        inv.status = 'paid'
-        and inv.type = 'PAYMENT'
+        inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+        and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
         and hr.type = 'management_fee'
     group by
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
@@ -58,6 +59,7 @@ select
     si.invoice_oid,
     si.invoice_amount,
     si.paid_at,
+    si.issued_at,
     si.invoice_currency,
     si.msa_contract_id,
     si.invoice_status,

@@ -5,13 +5,25 @@
     tags = ["zendesk_support"]
 ) }}
 
-with reopening_status as (
+with tag_long_hold_exit as (
+    select
+       t.tag,
+       t.tagged,
+       t.ticket_id,
+       t.updated
+    from {{ source('zendesk_support', 'ticket_tag_history') }} as t
+    where t.tagged = 'TRUE'
+      and t.tag = 'long_hold_exit'
+),
+
+reopening_status as (
     select
         t.ticket_id,
         t.field_name,
         t.updated,
         t.user_id,
         t.value,
+        tth.tag,
         ur.name as user_name,
         ur.role as user_role,
         lag(t.value) over (partition by t.ticket_id order by t.updated asc) as previous_status,
@@ -26,15 +38,28 @@ with reopening_status as (
                 then null
            else t.value
            end as new_status,
-       iff(t.value = 'open' and previous_status in ('solved'), true, false) as was_reopened,
        case
            when t.value in ('hold', 'solved', 'pending') and previous_status = 'open'
                then datediff(seconds, previous_status_update, t.updated)
-           end as time_handling
+           end as time_handling,
+       iff(t.value = 'open' and previous_status in ('solved'), true, false)
+       or iff(t.value = 'open' and previous_status in ('hold', 'solved') and ur.name in ('Jira Integration', 'Anilcan Durak'), true, false)
+       or iff(t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tth.tag = 'long_hold_exit', true, false)
+       as was_reopened,
+        case
+            when t.value = 'open' and previous_status in ('solved') and (ur.role = 'end-user' or t.user_id = -1) then 'end_user'
+            when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tth.tag is null then 'end_user'
+            when t.value = 'open' and previous_status in ('solved') and ur.role in ('agent', 'admin') then 'agent'
+            when t.value = 'open' and previous_status in ('hold', 'solved') and ur.name in ('Jira Integration', 'Anilcan Durak') then 'jira'
+            when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tth.tag = 'long_hold_exit' then 'long_on_hold'
+        end as reopened_by
     from
          {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join {{ source('zendesk_support', 'user') }} as ur
             on t.user_id = ur.id
+    left join tag_long_hold_exit as tth
+            on tth.ticket_id = t.ticket_id
+            and tth.updated = t.updated
     where t.field_name = 'status'
 ),
 
@@ -45,6 +70,7 @@ calculations as (
        updated,
        user_id,
        value,
+       tag,
        user_name,
        user_role,
        new_status,
@@ -54,7 +80,8 @@ calculations as (
        previous_user_name,
        previous_status_update,
        lag(new_status) over (partition by ticket_id order by updated asc) as previous_new_status,
-       was_reopened
+       was_reopened,
+       reopened_by
     from reopening_status
 ),
 
@@ -117,6 +144,8 @@ select
         when ca.previous_new_status in ('reopened') then ca.previous_new_status
     end as new_status,
     ca.was_reopened,
+    ca.tag,
+    ca.reopened_by,
     ca.time_handling,
     iff(ca.time_handling is not null, ca.previous_status_update, null) as previous_status_update
 from {{ source('zendesk_support', 'ticket_field_history') }} as t

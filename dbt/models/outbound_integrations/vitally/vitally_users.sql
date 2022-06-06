@@ -125,7 +125,7 @@ outstanding_invoices as (
         round(sum(amount_usd),2) as total_invoice_amount_usd_outstanding_invoices
     from {{ ref('fact_invoices') }}
     where
-        status in ('pending', 'processing')
+        status = 'pending'
         and last_due_date::date < current_date()
         and amount_usd != 0
     group by 1, 2

@@ -32,7 +32,7 @@ view: signup_and_onboarding {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CURRENT_ONBOARDING_STEP_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CURRENT_ONBOARDING_STEP_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: is_activation_completed {
@@ -54,6 +54,175 @@ view: signup_and_onboarding {
   dimension: profile_type {
     type: string
     sql: ${TABLE}."PROFILE_TYPE" ;;
+  }
+
+  dimension_group: first_received_payment_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_RECEIVED_PAYMENT_AT" ;;
+  }
+
+  dimension_group: first_contract_effective_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_CONTRACT_EFFECTIVE_DATE" ;;
+  }
+
+  dimension_group: first_contract_client_signed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_CONTRACT_CLIENT_SIGNED_AT" ;;
+  }
+
+  dimension_group: first_contract_contractor_signed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_CONTRACT_CONTRACTOR_SIGNED_AT" ;;
+  }
+
+  dimension_group: first_contract_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_CONTRACT_CREATED_AT" ;;
+  }
+
+
+  dimension_group: first_contract_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_CONTRACT_UPDATED_AT" ;;
+  }
+
+  dimension: first_contract_status {
+    type: string
+    sql: ${TABLE}."FIRST_CONTRACT_STATUS" ;;
+  }
+
+  dimension: minutes_from_sign_up_start_to_contractor_signed {
+    type: number
+    sql: ${TABLE}."MINUTES_FROM_SIGN_UP_START_TO_CONTRACTOR_SIGNED" ;;
+  }
+
+  dimension: minutes_from_sign_up_end_to_contractor_signed {
+    type: number
+    sql: ${TABLE}."MINUTES_FROM_SIGN_UP_END_TO_CONTRACTOR_SIGNED" ;;
+  }
+
+  dimension: minutes_from_sign_up_start_to_first_invoice {
+    type: number
+    sql: ${TABLE}."MINUTES_FROM_SIGN_UP_START_TO_FIRST_INVOICE" ;;
+  }
+
+  dimension: minutes_from_sign_up_end_to_first_invoice {
+    type: number
+    sql: ${TABLE}."MINUTES_FROM_SIGN_UP_END_TO_FIRST_INVOICE" ;;
+  }
+
+
+######## CUSTOM DIMENSIONS #########
+
+
+  dimension: months_since_signup_created_till_contractor_signed {
+    group_label: "Cohort Dimensions"
+    type: number
+    sql: iff(datediff(month, ${created_date},${first_contract_contractor_signed_at_date})<0,0,datediff(month, ${created_date},${first_contract_contractor_signed_at_date}));;
+  }
+
+  dimension: time_passed_since_signup_created_till_contractor_signed {
+   # group_label: "Cohort Dimensions"
+    type: string
+    sql:
+      case
+        when minutes_from_sign_up_start_to_contractor_signed < 0 then '<0'
+        when minutes_from_sign_up_start_to_contractor_signed >= 0 and minutes_from_sign_up_start_to_contractor_signed <= 60 then '0-1h'
+        when minutes_from_sign_up_start_to_contractor_signed > 60 and minutes_from_sign_up_start_to_contractor_signed <= 1440 then '1h-1d'
+        when minutes_from_sign_up_start_to_contractor_signed > 1440 and minutes_from_sign_up_start_to_contractor_signed <= 2880 then '1d-2d'
+        when minutes_from_sign_up_start_to_contractor_signed > 2880 and minutes_from_sign_up_start_to_contractor_signed <= 4320 then '2d-3d'
+        when minutes_from_sign_up_start_to_contractor_signed > 4320 and minutes_from_sign_up_start_to_contractor_signed <= 5760 then '3d-4d'
+        when minutes_from_sign_up_start_to_contractor_signed > 5760 and minutes_from_sign_up_start_to_contractor_signed <= 7200 then '4d-5d'
+        when minutes_from_sign_up_start_to_contractor_signed > 7200 and minutes_from_sign_up_start_to_contractor_signed <= 8640 then '5d-6d'
+        when minutes_from_sign_up_start_to_contractor_signed > 8640 and minutes_from_sign_up_start_to_contractor_signed <= 10080 then '6d-7d'
+        when minutes_from_sign_up_start_to_contractor_signed > 10080 and minutes_from_sign_up_start_to_contractor_signed <= 20160 then '7d-14d'
+        when minutes_from_sign_up_start_to_contractor_signed > 20160 and minutes_from_sign_up_start_to_contractor_signed <= 43200 then '14d-30d'
+        when minutes_from_sign_up_start_to_contractor_signed > 43200 and minutes_from_sign_up_start_to_contractor_signed <= 86400 then '30d-60d'
+        when minutes_from_sign_up_start_to_contractor_signed > 86400 and minutes_from_sign_up_start_to_contractor_signed <= 129600 then '60d-90d'
+        else '>90d'
+      end;;
+  }
+
+  dimension: time_passed_since_signup_created_till_contractor_signed_ordering {
+    # group_label: "Cohort Dimensions"
+    type: number
+    sql:
+      case
+        when ${time_passed_since_signup_created_till_contractor_signed} = '<0' then 1
+        when ${time_passed_since_signup_created_till_contractor_signed} = '0-1h' then 2
+        when ${time_passed_since_signup_created_till_contractor_signed} = '1h-1d' then 3
+        when ${time_passed_since_signup_created_till_contractor_signed} = '1d-2d' then 4
+        when ${time_passed_since_signup_created_till_contractor_signed} = '2d-3d' then 5
+        when ${time_passed_since_signup_created_till_contractor_signed} = '3d-4d' then 6
+        when ${time_passed_since_signup_created_till_contractor_signed} = '4d-5d' then 7
+        when ${time_passed_since_signup_created_till_contractor_signed} = '5d-6d' then 8
+        when ${time_passed_since_signup_created_till_contractor_signed} = '6d-7d' then 9
+        when ${time_passed_since_signup_created_till_contractor_signed} = '7d-14d' then 10
+        when ${time_passed_since_signup_created_till_contractor_signed} = '14d-30d' then 11
+        when ${time_passed_since_signup_created_till_contractor_signed} = '30d-60d' then 12
+        when ${time_passed_since_signup_created_till_contractor_signed} = '60d-90d' then 13
+        when ${time_passed_since_signup_created_till_contractor_signed} = '>90d' then 14
+      end;;
+  }
+######## MEASURES #########
+
+  measure: count {
+    type: count
   }
 
   measure: total_profiles {
@@ -80,6 +249,18 @@ view: signup_and_onboarding {
     drill_fields: []
   }
 
+  measure: profiles_contractor_countersigned {
+    type: count_distinct
+    sql:
+      case
+      when first_contract_contractor_signed_at IS NOT NULL
+        then ${profile_id} end;;
+    drill_fields: []
+  }
+
+######## CUSTOM MEASURES #########
+
+
   measure: signup_rate {
     type: number
     description: "Percent of users who completed signup out of those who started the signup process"
@@ -99,5 +280,22 @@ view: signup_and_onboarding {
     description: "Percent of users who paid/got paid out of those who started a signup process"
     value_format_name: percent_2
     sql: ${profiles_activated}/NULLIF(${total_profiles},0) ;;
+  }
+
+  measure: signup_contractor_countersigned_distribution {
+    type: number
+    description: "Percent of users who have a contract which was countersigned in the first 6 days devided by total countersigned users"
+    #value_format_name: percent_2
+    sql:
+              iff(${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '<0'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '0-1h'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '1h-1d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '1d-2d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '2d-3d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '3d-4d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '4d-5d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '5d-6d'
+              , ${signup_and_onboarding.profiles_contractor_countersigned},null)
+           ;;
   }
 }
