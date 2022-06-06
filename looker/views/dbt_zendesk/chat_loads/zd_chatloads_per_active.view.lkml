@@ -104,6 +104,12 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."PLATFORM_OSHD_TICKETS" ;;
   }
 
+  dimension: hris_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."HRIS_OSHD_TICKETS" ;;
+  }
+
   dimension: total_distinct_card_users {
     type: number
     hidden: yes
