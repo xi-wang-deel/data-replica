@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: country_employer_work_items_snapshot
+    description: Employer Work Items snapshot
+
+    columns:
+      - name: item_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
