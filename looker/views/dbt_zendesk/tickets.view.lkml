@@ -1251,6 +1251,37 @@ view: tickets{
   #         when ${bool_csm_client} = TRUE and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') then 'OBM/CSM to Other' end;;
   # }
 
+  dimension: cs_kpi_links {
+    group_label: "CS Ops dimensions"
+    type:  string
+    sql: 'See Productivity Details'   ;;
+    link: {
+      label: "Norah KPI Breakdown"
+      url: "https://deel.cloud.looker.com/dashboards/455"    }
+  }
+
+  measure: rate_csm_to_norah_drill {
+    group_label: "CS Ops measures"
+    label: "% to Norah (Drill)"
+    type: number
+    value_format: "0.00\%"
+    sql: ${rate_csm_to_norah} ;;
+    drill_fields: [ticket_detail*]
+    link: {
+      label: "See 10 lowest by CSM"
+      url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.rate_csm_to_norah+asc&limit=10"
+    }
+  }
+
+  measure: rate_csm_to_norah_agg {
+    hidden:  yes
+    type: number
+    value_format: "0.00\%"
+    sql: ${rate_csm_to_norah} ;;
+    drill_fields: [cs_aggregates*]
+  }
+
+
   measure: count_csm_internal {
     group_label: "CS Ops measures"
     label: "# OBM/CSM internal"
@@ -1377,6 +1408,7 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_client},0) * 100 ;;
+    drill_fields: [ticket_detail*]
   }
 
   measure: rate_csm_to_other {
@@ -1385,6 +1417,7 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_client},0) * 100 ;;
+    drill_fields: [ticket_detail*]
   }
 
   measure: rate_csm_norah_to_ex {
@@ -1393,6 +1426,7 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_client},0) * 100 ;;
+    drill_fields: [ticket_detail*]
   }
 
   measure: rate_csm_to_norah {
@@ -1401,6 +1435,7 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_client},0) * 100 ;;
+    drill_fields: [ticket_detail*]
   }
 
   measure: rate_csm_to_norah_prev_month {
@@ -1409,6 +1444,7 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_norah_prev_month} /nullif(${count_csm_client_prev_month},0) * 100 ;;
+    # drill_fields: [cs_aggregates*,rate_csm_to_norah_prev_month]
   }
 
   measure: rate_csm_owned {
@@ -1417,6 +1453,7 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_owned} /nullif(${count_csm_client},0) * 100 ;;
+    drill_fields: [ticket_detail*]
   }
 
   measure: rate_csm_partner {
@@ -1425,6 +1462,7 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_partner} /nullif(${count_csm_client},0) * 100 ;;
+    drill_fields: [ticket_detail*]
   }
 
   measure: csm_avg_minutes_to_first_response {
@@ -2589,7 +2627,10 @@ view: tickets{
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, is_norah_escalated_by_cx  ]
   }
 
-
+  set: cs_aggregates {
+    fields: [first_cs_group, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
+    ]
+  }
 
   set: score_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, agent_csat_score, deel_cs_csat_score ]
