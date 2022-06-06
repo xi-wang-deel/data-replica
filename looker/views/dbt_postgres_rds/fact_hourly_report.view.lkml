@@ -155,6 +155,11 @@ view: fact_hourly_report {
     sql: ${TABLE}."TOTAL" ;;
   }
 
+  dimension: total_usd {
+    type: number
+    sql: ${TABLE}."TOTAL_USD" ;;
+  }
+
   dimension: type {
     type: string
     sql: ${TABLE}."TYPE" ;;
