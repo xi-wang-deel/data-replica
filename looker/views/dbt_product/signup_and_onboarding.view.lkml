@@ -173,12 +173,37 @@ view: signup_and_onboarding {
   dimension: months_since_signup_created_till_contractor_signed {
     group_label: "Cohort Dimensions"
     type: number
-    sql: datediff(month, ${created_date},${first_contract_contractor_signed_at_date});;
+    sql: iff(datediff(month, ${created_date},${first_contract_contractor_signed_at_date})<0,0,datediff(month, ${created_date},${first_contract_contractor_signed_at_date}));;
   }
 
+  dimension: time_passed_since_signup_created_till_contractor_signed {
+   # group_label: "Cohort Dimensions"
+    type: string
+    sql:
+      case
+        when minutes_from_sign_up_start_to_contractor_signed < 0 then 'a <0'
+        when minutes_from_sign_up_start_to_contractor_signed >= 0 and minutes_from_sign_up_start_to_contractor_signed <= 60 then 'b 0-1h'
+        when minutes_from_sign_up_start_to_contractor_signed > 60 and minutes_from_sign_up_start_to_contractor_signed <= 1440 then 'c 1h-1d'
+        when minutes_from_sign_up_start_to_contractor_signed > 1440 and minutes_from_sign_up_start_to_contractor_signed <= 2880 then 'd 1d-2d'
+        when minutes_from_sign_up_start_to_contractor_signed > 2880 and minutes_from_sign_up_start_to_contractor_signed <= 4320 then 'e 2d-3d'
+        when minutes_from_sign_up_start_to_contractor_signed > 4320 and minutes_from_sign_up_start_to_contractor_signed <= 5760 then 'f 3d-4d'
+        when minutes_from_sign_up_start_to_contractor_signed > 5760 and minutes_from_sign_up_start_to_contractor_signed <= 7200 then 'g 4d-5d'
+        when minutes_from_sign_up_start_to_contractor_signed > 7200 and minutes_from_sign_up_start_to_contractor_signed <= 8640 then 'h 5d-6d'
+        when minutes_from_sign_up_start_to_contractor_signed > 8640 and minutes_from_sign_up_start_to_contractor_signed <= 10080 then 'i 6d-7d'
+        when minutes_from_sign_up_start_to_contractor_signed > 10080 and minutes_from_sign_up_start_to_contractor_signed <= 20160 then 'j 7d-14d'
+        when minutes_from_sign_up_start_to_contractor_signed > 20160 and minutes_from_sign_up_start_to_contractor_signed <= 43200 then 'k 14d-30d'
+        when minutes_from_sign_up_start_to_contractor_signed > 43200 and minutes_from_sign_up_start_to_contractor_signed <= 86400 then 'l 30d-60d'
+        when minutes_from_sign_up_start_to_contractor_signed > 86400 and minutes_from_sign_up_start_to_contractor_signed <= 129600 then 'm 60d-90d'
+        else 'n >90d'
+      end;;
+
+  }
 
 ######## MEASURES #########
 
+  measure: count {
+    type: count
+  }
 
   measure: total_profiles {
     type: count_distinct
@@ -204,6 +229,14 @@ view: signup_and_onboarding {
     drill_fields: []
   }
 
+  measure: profiles_contractor_countersigned {
+    type: count_distinct
+    sql:
+      case
+      when first_contract_contractor_signed_at IS NOT NULL
+        then ${profile_id} end;;
+    drill_fields: []
+  }
 
 ######## CUSTOM MEASURES #########
 
