@@ -105,9 +105,14 @@ root_cause_input as (
                                 'other__random/spam__random/spam',
                                 'other__duplicate_conversation__duplicate_conversation',
                                 'product_general__general_info__general') then 'Other'
+            when tfh.value in ('contractor_contracts__managing__equipment_agreements',
+                                'contractor_contracts__managing__stock_options',
+                                'contractor_contracts__managing__dpa_agreements',
+                                'contractor_contracts__managing__upgrade_to_deel_premium') then 'Extra'
+            when tfh.value in ('contractor_contracts__managing__contract_list_buttons_and_ui') then 'HRIS'
             when tfh.value ilike 'payments%' then 'Payments'
             when tfh.value ilike 'integrations%' then 'Integrations'
-            when tfh.value ilike 'contract%' then 'Contracts'
+            when tfh.value ilike 'contract%' then 'Contracts Core'
             when tfh.value ilike 'eor%' then 'EOR'
             else 'Other'
         end as root_cause_team,
