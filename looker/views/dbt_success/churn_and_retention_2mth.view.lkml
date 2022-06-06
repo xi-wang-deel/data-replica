@@ -767,7 +767,7 @@ view: churn_and_retention_2mth {
       url: "https://deel.cloud.looker.com/dashboards/436?Analysed+Month={{ _filters['churn_and_retention_2mth.analysed_month_month'] | url_encode }}&Grouping+Option={{ _filters['churn_and_retention_2mth.kpi_grouping_option'] | url_encode }}"    }
     link: {
       label: "Cohort Visualization"
-      url: "https://deel.cloud.looker.com/dashboards/463"    }
+      url: "https://deel.cloud.looker.com/dashboards/340"    }
   }
 
   dimension: kpi_details_links {

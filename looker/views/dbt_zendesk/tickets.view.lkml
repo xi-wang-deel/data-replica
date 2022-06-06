@@ -1256,8 +1256,8 @@ view: tickets{
     type:  string
     sql: 'See Productivity Details'   ;;
     link: {
-      label: "Norah KPI Breakdown"
-      url: "https://deel.cloud.looker.com/dashboards/455"    }
+      label: "Norah details"
+      url: "https://deel.cloud.looker.com/dashboards/296"    }
   }
 
   measure: rate_csm_to_norah_drill {
@@ -1266,10 +1266,13 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: ${rate_csm_to_norah} ;;
-    drill_fields: [ticket_detail*]
     link: {
-      label: "See 10 lowest by CSM"
-      url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.rate_csm_to_norah+asc&limit=10"
+      label: "See 20 lowest by Norah %"
+      url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.rate_csm_to_norah+asc&limit=20"
+    }
+    link: {
+      label: "See 20 highest by client email volume"
+      url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.count_csm_emails+desc&limit=20"
     }
   }
 
@@ -2628,7 +2631,7 @@ view: tickets{
   }
 
   set: cs_aggregates {
-    fields: [first_cs_group, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
+    fields: [first_cs_group, count_csm_emails, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
     ]
   }
 
