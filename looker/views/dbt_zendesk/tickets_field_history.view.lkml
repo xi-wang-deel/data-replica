@@ -165,9 +165,15 @@ view: tickets_field_history {
 
   measure: count {
     type: count
-    drill_fields: [tickets.ticket_link, field_name, user_name, cx_ticket_status, updated_raw]
+    drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
   }
 
+ #measure: sum_count {
+ #  type: sum
+ #  sql:  sum(case when ${was_reopened} = true then 1 else 0 end) ;;
+ #  drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
+ #}
+#
   measure: count_new_tickets {
     label: "New Tickets Count"
     type: count_distinct
