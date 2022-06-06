@@ -782,6 +782,14 @@ view: fact_invoices {
   dimension: current_overdue_category {
     type: string
     sql: ${TABLE}."CURRENT_OVERDUE_CATEGORY" ;;
+    description: "Overdue invoices in Pending Status only"
+  }
+
+  dimension: days_overdue {
+    type: number
+    sql:  case when ${first_due_date} < CURRENT_DATE()
+          then datediff(hour, ${first_due_date}, CURRENT_DATE())/24 end;;
+    description: " Days since due for all Invoices Statuses"
   }
 
   dimension: early_payout_fee {
