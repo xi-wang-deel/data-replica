@@ -169,7 +169,7 @@ view: signup_and_onboarding {
 
 ######## CUSTOM DIMENSIONS #########
 
-
+#COUNTERSIGN DIMENSIONS
   dimension: months_since_signup_created_till_contractor_signed {
     group_label: "Cohort Dimensions"
     type: number
@@ -177,7 +177,6 @@ view: signup_and_onboarding {
   }
 
   dimension: time_passed_since_signup_created_till_contractor_signed {
-   # group_label: "Cohort Dimensions"
     type: string
     sql:
       case
@@ -199,7 +198,6 @@ view: signup_and_onboarding {
   }
 
   dimension: time_passed_since_signup_created_till_contractor_signed_ordering {
-    # group_label: "Cohort Dimensions"
     type: number
     sql:
       case
@@ -219,6 +217,56 @@ view: signup_and_onboarding {
         when ${time_passed_since_signup_created_till_contractor_signed} = '>90d' then 14
       end;;
   }
+
+#ACTIVATION DIMENSIONS
+  dimension: months_since_signup_created_till_first_payment {
+    group_label: "Cohort Dimensions"
+    type: number
+    sql: iff(datediff(month, ${created_date},${first_received_payment_at_date})<0,0,datediff(month, ${created_date},${first_received_payment_at_date}));;
+  }
+
+  dimension: time_passed_since_signup_created_till_first_payment {
+    type: string
+    sql:
+      case
+        when minutes_from_sign_up_start_to_first_invoice < 0 then '<0'
+        when minutes_from_sign_up_start_to_first_invoice >= 0 and minutes_from_sign_up_start_to_first_invoice <= 60 then '0-1h'
+        when minutes_from_sign_up_start_to_first_invoice > 60 and minutes_from_sign_up_start_to_first_invoice <= 1440 then '1h-1d'
+        when minutes_from_sign_up_start_to_first_invoice > 1440 and minutes_from_sign_up_start_to_first_invoice <= 2880 then '1d-2d'
+        when minutes_from_sign_up_start_to_first_invoice > 2880 and minutes_from_sign_up_start_to_first_invoice <= 4320 then '2d-3d'
+        when minutes_from_sign_up_start_to_first_invoice > 4320 and minutes_from_sign_up_start_to_first_invoice <= 5760 then '3d-4d'
+        when minutes_from_sign_up_start_to_first_invoice > 5760 and minutes_from_sign_up_start_to_first_invoice <= 7200 then '4d-5d'
+        when minutes_from_sign_up_start_to_first_invoice > 7200 and minutes_from_sign_up_start_to_first_invoice <= 8640 then '5d-6d'
+        when minutes_from_sign_up_start_to_first_invoice > 8640 and minutes_from_sign_up_start_to_first_invoice <= 10080 then '6d-7d'
+        when minutes_from_sign_up_start_to_first_invoice > 10080 and minutes_from_sign_up_start_to_first_invoice <= 20160 then '7d-14d'
+        when minutes_from_sign_up_start_to_first_invoice > 20160 and minutes_from_sign_up_start_to_first_invoice <= 43200 then '14d-30d'
+        when minutes_from_sign_up_start_to_first_invoice > 43200 and minutes_from_sign_up_start_to_first_invoice <= 86400 then '30d-60d'
+        when minutes_from_sign_up_start_to_first_invoice > 86400 and minutes_from_sign_up_start_to_first_invoice <= 129600 then '60d-90d'
+        else '>90d'
+      end;;
+  }
+
+  dimension: time_passed_since_signup_created_till_first_payment_ordering {
+    type: number
+    sql:
+      case
+        when ${time_passed_since_signup_created_till_first_payment} = '<0' then 1
+        when ${time_passed_since_signup_created_till_first_payment} = '0-1h' then 2
+        when ${time_passed_since_signup_created_till_first_payment} = '1h-1d' then 3
+        when ${time_passed_since_signup_created_till_first_payment} = '1d-2d' then 4
+        when ${time_passed_since_signup_created_till_first_payment} = '2d-3d' then 5
+        when ${time_passed_since_signup_created_till_first_payment} = '3d-4d' then 6
+        when ${time_passed_since_signup_created_till_first_payment} = '4d-5d' then 7
+        when ${time_passed_since_signup_created_till_first_payment} = '5d-6d' then 8
+        when ${time_passed_since_signup_created_till_first_payment} = '6d-7d' then 9
+        when ${time_passed_since_signup_created_till_first_payment} = '7d-14d' then 10
+        when ${time_passed_since_signup_created_till_first_payment} = '14d-30d' then 11
+        when ${time_passed_since_signup_created_till_first_payment} = '30d-60d' then 12
+        when ${time_passed_since_signup_created_till_first_payment} = '60d-90d' then 13
+        when ${time_passed_since_signup_created_till_first_payment} = '>90d' then 14
+      end;;
+  }
+
 ######## MEASURES #########
 
   measure: count {
@@ -258,6 +306,14 @@ view: signup_and_onboarding {
     drill_fields: []
   }
 
+  measure: profiles_first_payment_received {
+    type: count_distinct
+    sql:
+      case
+      when first_received_payment_at IS NOT NULL
+        then ${profile_id} end;;
+    drill_fields: []
+  }
 ######## CUSTOM MEASURES #########
 
 
@@ -284,7 +340,7 @@ view: signup_and_onboarding {
 
   measure: signup_contractor_countersigned_distribution {
     type: number
-    description: "Percent of users who have a contract which was countersigned in the first 6 days devided by total countersigned users"
+    description: "Percent of users who have a contract which was countersigned in the first 7 days devided by total countersigned users"
     #value_format_name: percent_2
     sql:
               iff(${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '<0'
@@ -295,7 +351,28 @@ view: signup_and_onboarding {
               OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '3d-4d'
               OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '4d-5d'
               OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '5d-6d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '6d-7d'
               , ${signup_and_onboarding.profiles_contractor_countersigned},null)
+           ;;
+  }
+
+  measure: signup_first_received_payment_distribution {
+    type: number
+    description: "Percent of users who received their first payment in the first 30 days devided by total countersigned users"
+    #value_format_name: percent_2
+    sql:
+              iff(${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '<0'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '0-1h'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '1h-1d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '1d-2d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '2d-3d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '3d-4d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '4d-5d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '5d-6d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '6d-7d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '7d-14d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '14d-30d'
+              , ${signup_and_onboarding.profiles_first_payment_received},null)
            ;;
   }
 }
