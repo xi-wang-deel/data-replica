@@ -281,4 +281,21 @@ view: signup_and_onboarding {
     value_format_name: percent_2
     sql: ${profiles_activated}/NULLIF(${total_profiles},0) ;;
   }
+
+  measure: signup_contractor_countersigned_distribution {
+    type: number
+    description: "Percent of users who have a contract which was countersigned in the first 6 days devided by total countersigned users"
+    #value_format_name: percent_2
+    sql:
+              iff(${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '<0'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '0-1h'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '1h-1d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '1d-2d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '2d-3d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '3d-4d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '4d-5d'
+              OR ${signup_and_onboarding.time_passed_since_signup_created_till_contractor_signed} = '5d-6d'
+              , ${signup_and_onboarding.profiles_contractor_countersigned},null)
+           ;;
+  }
 }
