@@ -152,6 +152,7 @@ select
     i.fx_fees_params,
     i.created_at,
     i.updated_at,
+    i.refund_for,
 
     i.first_due_date,
     i.last_due_date,

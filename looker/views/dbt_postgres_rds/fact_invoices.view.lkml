@@ -931,6 +931,11 @@ view: fact_invoices {
     sql: ${TABLE}."WAS_EVER_FIRST_TIME_PARENT_INVOICE_PER_CLIENT" ;;
   }
 
+  dimension: refund_for {
+    type: number
+    sql: ${TABLE}."REFUND_FOR" ;;
+  }
+
   #####################
   # CUSTOM DIMENSIONS #
   #####################

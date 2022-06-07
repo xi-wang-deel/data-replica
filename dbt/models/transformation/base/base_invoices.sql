@@ -140,6 +140,7 @@ select
     i.fx_fees_params,
     i.created_at,
     i.updated_at,
+    i.refund_for,
 
     -- invoice can have multiple payment cycles
     -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle

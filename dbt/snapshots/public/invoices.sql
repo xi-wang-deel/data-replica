@@ -43,6 +43,7 @@ select
     payment_method,
     tx_id as external_transaction_id,
     approval_required_reason,
+    refund_for,
     
     issued_at,
     paid_at,
