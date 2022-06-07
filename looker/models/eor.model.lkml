@@ -350,6 +350,13 @@ explore: fact_eor_contracts {
     relationship: many_to_one
   }
 
+  join: country_employer_checks {
+    from: fact_country_employer_checks
+    type: left_outer
+    sql_on:  ${country_employer_checks.eor_contract_id} =  ${fact_eor_contracts.eor_contract_id} ;;
+    relationship: many_to_one
+  }
+
 }
 
 explore: health_plans {
