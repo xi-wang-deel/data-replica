@@ -355,6 +355,7 @@ explore: fact_eor_contracts {
     sql_on: ${in_previous_payroll.hourly_report_id} = ${contract_hourly_report.hourly_report_id}
       and ${in_previous_payroll.eor_contract_id} = ${fact_eor_contracts.eor_contract_id}
       and ${in_previous_payroll.start_raw} < ${payrolls.start_raw} ;;
+  }
   join: country_employer_checks {
     from: fact_country_employer_checks
     type: left_outer
