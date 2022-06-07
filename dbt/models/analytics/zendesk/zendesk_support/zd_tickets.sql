@@ -251,7 +251,7 @@ select
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
     tg.tag_isaac as is_isaac,
-    tg.tag_isaac as is_layla,
+    tg.tag_layla as is_layla,
     tg.tag_long_hold_exit as is_long_hold_exit,
     tg.tag_reopened_by_jira_update as is_reopened_by_jira_update,
 
