@@ -12,11 +12,13 @@
 select
     id as method_id,
     user_id as profile_id,
+    organization_id,
     verify_attempts,
     payment_method,
     is_active,
     is_default,
     payload,
+    refreshed_at,
     created_at,
     updated_at,
     null::timestamp_tz as deleted_at,
