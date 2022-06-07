@@ -1271,7 +1271,7 @@ view: tickets{
       url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.rate_csm_to_norah+asc&limit=20"
     }
     link: {
-      label: "See 20 highest by client email volume"
+      label: "See 20 highest by email volume"
       url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.count_csm_emails+desc&limit=20"
     }
   }
@@ -1447,7 +1447,7 @@ view: tickets{
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_csm_to_norah_prev_month} /nullif(${count_csm_client_prev_month},0) * 100 ;;
-    # drill_fields: [cs_aggregates*,rate_csm_to_norah_prev_month]
+    drill_fields: [ticket_detail*]
   }
 
   measure: rate_csm_owned {
