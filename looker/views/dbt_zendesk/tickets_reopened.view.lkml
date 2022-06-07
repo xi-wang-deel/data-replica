@@ -15,7 +15,21 @@ view: tickets_reopened{
     drill_fields: [detail*]
   }
 
+  measure: median_times_reopened {
+    type: number
+    sql: median(${reopened}) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_times_reopened {
+    type: average
+    value_format: "0.00"
+    sql: ${reopened} ;;
+    drill_fields: [detail*]
+  }
+
   dimension: ticket_id {
+    primary_key: yes
     type: number
     sql: ${TABLE}."TICKET_ID" ;;
   }

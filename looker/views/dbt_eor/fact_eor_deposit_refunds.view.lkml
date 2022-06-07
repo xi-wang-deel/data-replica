@@ -84,4 +84,10 @@ view: fact_eor_deposit_refunds {
     type: count
     drill_fields: []
   }
+
+  measure: sum_total_deposit_refunds {
+    type: sum
+    sql: ${total} ;;
+    drill_fields: []
+  }
 }
