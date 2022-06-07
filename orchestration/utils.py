@@ -1,3 +1,4 @@
+import json
 import logging
 import requests
 import subprocess
@@ -55,7 +56,11 @@ def get_pr_files(wanted_folders: list=None) -> dict:
         
     
     res = make_request(pr_endpoint, headers=headers)
+    logging.info('pr_endpoint -> ' + pr_endpoint)
+    logging.info('headers -> ' + json.dumps(headers))
     file_response = res.json()
+    logging.info('API Response -> ')
+    logging.info(json.dumps(file_response))
     while 'next' in res.links.keys():
         res = make_request(res.links['next']['url'], headers=headers)
         file_response.extend(res.json())
