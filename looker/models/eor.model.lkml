@@ -349,7 +349,12 @@ explore: fact_eor_contracts {
     sql_where: ${eor_compliance_documents.title} not in ('Employee Agreement', 'Proof of employment eligibility') and ${eor_compliance_documents.is_obsolete} = 'No' ;;
     relationship: many_to_one
   }
-
+  join: in_previous_payroll {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${in_previous_payroll.hourly_report_id} = ${contract_hourly_report.hourly_report_id}
+      and ${in_previous_payroll.eor_contract_id} = ${fact_eor_contracts.eor_contract_id}
+      and ${in_previous_payroll.start_raw} < ${payrolls.start_raw} ;;
   join: country_employer_checks {
     from: fact_country_employer_checks
     type: left_outer
@@ -444,5 +449,12 @@ explore: health_plans {
     type: left_outer
     sql_on: ${eor_contracts.eor_contract_id} = ${fact_eor_terminations.eor_contract_id} ;;
     relationship: one_to_many
+  }
+  join: payroll_hourly_report  {
+    from: fact_eor_payroll_hourly_report
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id}
+      and ${payroll_hourly_report.hourly_report_id} = ${contract_hourly_report.hourly_report_id} ;;
   }
 }

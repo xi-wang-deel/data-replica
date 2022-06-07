@@ -23,6 +23,11 @@ view: fact_eor_revenues {
     sql: ${TABLE}."INVOICE_ISSUED_AT" ;;
   }
 
+  dimension: invoice_issued_day {
+    type: number
+    sql: date_part('day', ${invoice_issued_raw}) ;;
+  }
+
   dimension: invoice_currency {
     type: string
     sql: ${TABLE}."INVOICE_CURRENCY" ;;
@@ -71,6 +76,24 @@ view: fact_eor_revenues {
   dimension: invoice_status {
     type: string
     sql: ${TABLE}."INVOICE_STATUS" ;;
+  }
+
+  dimension_group: latest_fx {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LATEST_FX_DATE" ;;
+  }
+
+  dimension: latest_fx_rate {
+    type: number
+    sql: ${TABLE}."LATEST_FX_RATE" ;;
   }
 
   ######### MEASURES ################
@@ -138,6 +161,13 @@ view: fact_eor_revenues {
   measure: revenue_amount_usd {
     type: sum
     sql: ${TABLE}."REVENUE_AMOUNT_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    group_label: "Revenue - core EOR"
+  }
+
+  measure: revenue_amount_usd_latest_rate {
+    type: sum
+    sql: ${TABLE}."REVENUE_AMOUNT_USD_LATEST_RATE" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Revenue - core EOR"
   }

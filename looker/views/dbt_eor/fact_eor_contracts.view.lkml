@@ -1503,6 +1503,11 @@ view: fact_eor_contracts {
 
 # Payroll filter fields
 
+  parameter: date_selector {
+    type: date_time
+    description: "Use this field to select a date to filter results by."
+  }
+
   dimension_group: eor_mid_month {
     type: time
     timeframes: [
@@ -1529,22 +1534,6 @@ view: fact_eor_contracts {
     sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})));;
   }
 
-  dimension: created_approved_in_payroll {
-    type: yesno
-    group_label: "Payroll report filters"
-    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw}))) <= to_timestamp_ntz(${payrolls.lock_raw})
-      and to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw}))) > to_timestamp_ntz(${payrolls.lock_raw} - interval '1 month');;
-  }
-
-  dimension: bimonthly_before_10th {
-    type: yesno
-    group_label: "Payroll report filters"
-    sql: case
-      when day(current_timestamp()) < 10 and ${payroll_cycle_type} != 'BIMONTHLY' then 'false'
-      else 'true'
-      end;;
-  }
-
   # If monthly then lock between 14th and 18th of month
   # If not monthly (bimonthly) and after 14th, then lock between 14th and 18th of month
   # If not monthly (bimonthly). and 14th or earlier then lock between 1st and 4th of month
@@ -1552,43 +1541,61 @@ view: fact_eor_contracts {
     type: yesno
     group_label: "Payroll report filters"
     sql: case
-      when ${payroll_cycle_type} = 'MONTHLY'
-        and ${payrolls.lock_time} between date_trunc('month', current_timestamp()) + interval '13 day'
-          and date_trunc('month', current_timestamp()) + interval '17 day' then 'true'
-      when ${payroll_cycle_type} != 'MONTHLY'
-        and day(current_timestamp()) > 14
-        and ${payrolls.lock_time} between date_trunc('month', current_timestamp()) + interval '13 day'
-          and date_trunc('month', current_timestamp()) + interval '17 day' then 'true'
-      when ${payroll_cycle_type} != 'MONTHLY'
-        and day(current_timestamp()) <= 14
-        and ${payrolls.lock_time} between date_trunc('month', current_timestamp())
-          and date_trunc('month', current_timestamp()) + interval '3 day' then 'true'
-      else 'false'
-      end
+          when ${payroll_cycle_type} = 'MONTHLY'
+            and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %}) + interval '13 day'
+            and date_trunc('month', {% parameter date_selector %}) + interval '17 day' then 'true'
+          when ${payroll_cycle_type} != 'MONTHLY'
+            and day({% parameter date_selector %}) > 14
+            and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %}) + interval '13 day'
+            and date_trunc('month', {% parameter date_selector %}) + interval '17 day' then 'true'
+          when ${payroll_cycle_type} != 'MONTHLY'
+            and day({% parameter date_selector %}) <= 14
+            and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %})
+            and date_trunc('month', {% parameter date_selector %}) + interval '3 day' then 'true'
+          else 'false'
+        end
+        ;;
+  }
+
+  dimension: bimonthly_before_10th {
+    type: yesno
+    group_label: "Payroll report filters"
+    sql: case
+          when day({% parameter date_selector %}) < 10 and ${payroll_cycle_type} != 'BIMONTHLY' then 'false'
+          else 'true'
+        end;;
+  }
+
+  dimension: created_approved_in_payroll {
+    type: yesno
+    group_label: "Payroll report filters"
+    sql:  case
+            when ${payroll_cycle_type} = 'BIMONTHLY' and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
+              and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '15 day') then 'true'
+            when ${payroll_cycle_type} != 'BIMONTHLY' and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
+              and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '1 month') then 'true'
+            when convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
+              and ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id} then 'true'
+            else 'false'
+          end
+    ;;
+  }
+
+  dimension: eor_internal_in_payroll {
+    type: yesno
+    group_label: "Payroll report filters"
+    sql:  case
+            when ${eor_is_internal} is null or ${eor_is_internal} = 'false' or
+              (${eor_is_internal} = 'true' and ${eor_country} not in ('IL', 'US', 'DE', 'GB'))
+              then 'true'
+            else 'false'
+          end
       ;;
   }
 
-  # Try to include paid reports from this cycle
-  dimension: hourly_report_status_in_payroll {
-    type: yesno
-    group_label: "Payroll report filters"
-    sql:  ${contract_hourly_report.status} in ('approved', 'pending')
-          or (${contract_hourly_report.status} = 'paid'
-            and convert_timezone(${contract.timezone}, COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
-            and convert_timezone(${contract.timezone}, COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '1 month')) ;;
-  }
-
-  # Deal with recurring reports
-  dimension: recurring_report_in_payroll {
-    type: yesno
-    group_label: "Payroll report filters"
-    sql:  ${contract_hourly_report.recurring_report_id} is null
-          or ${payroll_cycle_type} = 'MONTHLY'
-          or (${payrolls.lock_time} BETWEEN date_trunc('month', current_timestamp())  + INTERVAL '0 day' and date_trunc('month', current_timestamp()) + INTERVAL '3 day') ;;
-  }
-
-
-# Measures
+  ################
+  #---MEASURES---#
+  ################
 
   measure: count {
     type: count
