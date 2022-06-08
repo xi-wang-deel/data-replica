@@ -576,6 +576,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."WHAT_IS_LACKING_AUTHOR_NAME" ;;
   }
 
+  dimension: what_type_of_access_is_required {
+    type: string
+    sql: ${TABLE}."WHAT_TYPE_OF_ACCESS_IS_REQUIRED" ;;
+  }
+
   dimension: was_escalated_to_enginnering {
     label: "Was Escalated to Engineering"
     type: yesno

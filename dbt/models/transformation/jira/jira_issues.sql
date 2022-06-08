@@ -680,6 +680,20 @@ what_is_lacking as (
         and fo.name is not null
 ),
 
+what_type_of_access_is_required as (
+    select
+        ifh.issue_id,
+        fo.name as what_type_of_access_is_required
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10736') and
+         ifh.is_active ilike '%true%' and
+         fo.name is not null
+),
+
 labels_array as (
     select
         multi2.issue_id,
@@ -841,6 +855,7 @@ combine as (
         emc.eor_main_category,
         wil.what_is_lacking_escalation_reason,
         wil.what_is_lacking_author_name,
+        wto.what_type_of_access_is_required,
         laba.labels_array
 
     from
@@ -929,6 +944,8 @@ combine as (
             on wc.issue_id = ilsp.issue_id
         left join what_is_lacking as wil
             on wil.issue_id = ilsp.issue_id
+        left join what_type_of_access_is_required as wto
+            on wto.issue_id = ilsp.issue_id
         left join labels_array as laba
             on laba.issue_id = ilsp.issue_id
         order by 1
@@ -1019,6 +1036,7 @@ select
     withdrawal_currency,
     what_is_lacking_escalation_reason,
     what_is_lacking_author_name,
+    what_type_of_access_is_required,
     labels_array
 
 from combine
