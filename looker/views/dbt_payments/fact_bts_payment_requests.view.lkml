@@ -52,7 +52,7 @@ view: fact_bts_payment_requests {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."UPDATED_AT" ;;
   }
 
   dimension: uuid {

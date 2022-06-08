@@ -56,11 +56,6 @@ view: tickets_escalations {
     sql: ${TABLE}."FIRST_EX_COMMENT_BODY" ;;
   }
 
-  dimension: escalation_type {
-    type: string
-    sql: ${TABLE}."ESCALATION_TYPE" ;;
-  }
-
   dimension: first_ex_comment_email {
     type: string
     sql: ${TABLE}."FIRST_EX_COMMENT_EMAIL" ;;

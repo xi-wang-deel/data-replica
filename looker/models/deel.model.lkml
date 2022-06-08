@@ -582,6 +582,10 @@ explore: fact_edd2_screenings {
    }
  }
 
+explore: payment_methods {
+  from: fact_payment_methods
+}
+
 explore: profiles {
   from: dim_profile
   join: profile_events {
@@ -603,6 +607,12 @@ explore: profiles {
     relationship: many_to_one
     sql_on: ${profile_events.actor_id} = ${event_actor_profile.profile_id}
       and ${profile_events.actor_type} = 'Profile' ;;
+  }
+  join: payment_methods {
+    from: fact_payment_methods
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${profiles.profile_id} = ${payment_methods.profile_id} ;;
   }
 }
 

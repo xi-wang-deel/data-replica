@@ -1,0 +1,96 @@
+view: fact_payment_methods {
+  sql_table_name: "DBT_POSTGRES_RDS"."FACT_PAYMENT_METHODS"
+    ;;
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension: is_active {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIVE" ;;
+  }
+
+  dimension: is_default {
+    type: yesno
+    sql: ${TABLE}."IS_DEFAULT" ;;
+  }
+
+  dimension: method_id {
+    type: number
+    sql: ${TABLE}."METHOD_ID" ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  dimension: payload {
+    type: string
+    sql: ${TABLE}."PAYLOAD" ;;
+  }
+
+  dimension: payment_method {
+    type: string
+    sql: ${TABLE}."PAYMENT_METHOD" ;;
+  }
+
+  dimension: profile_id {
+    type: number
+    sql: ${TABLE}."PROFILE_ID" ;;
+  }
+
+  dimension_group: refreshed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REFRESHED_AT" ;;
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."UPDATED_AT" ;;
+  }
+
+  dimension: verification_status {
+    type: string
+    sql: ${TABLE}."VERIFICATION_STATUS" ;;
+  }
+
+  dimension: verify_attempts {
+    type: number
+    sql: ${TABLE}."VERIFY_ATTEMPTS" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+}
