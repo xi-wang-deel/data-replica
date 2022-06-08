@@ -1,0 +1,1 @@
+drop table transformation.dbt_netsuite.ns_transactions
