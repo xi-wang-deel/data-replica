@@ -107,6 +107,7 @@ root_cause_input as (
                                 'product_general__general_info__general') then 'Other'
             when tfh.value in ('contractor_contracts__managing__equipment_agreements',
                                 'contractor_contracts__managing__stock_options',
+                                'eor__employee__stock_options',
                                 'contractor_contracts__managing__dpa_agreements',
                                 'contractor_contracts__managing__upgrade_to_deel_premium',
                                 'contractor_contracts__setup__deel_premium_-_general_questions_and_information') then 'Extra'
