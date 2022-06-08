@@ -209,7 +209,7 @@ view: tickets{
 
   dimension: is_responded_to {
     type: yesno
-    sql: coalesce(${norah_minutes_to_first_response},${minutes_to_first_response}) is not null ;;
+    sql: ${minutes_to_first_response} is not null ;;
   }
 
   dimension_group: last_updated {
@@ -502,6 +502,12 @@ view: tickets{
     sql: 1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) ;;
   }
 
+  dimension: seconds_to_first_response {
+    type: number
+    #value_format: "0.00"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) ;;
+  }
+
   dimension: minutes_seconds_to_first_response {
     type: number
     value_format: "[hh]:mm:ss"
@@ -518,6 +524,11 @@ view: tickets{
     sql: 1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw})) ;;
   }
 
+  dimension: seconds_to_first_assigment {
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw})) ;;
+  }
+
   dimension: minutes_seconds_to_first_assigment {
     type: number
     value_format: "[hh]:mm:ss"
@@ -528,6 +539,14 @@ view: tickets{
     type: number
     sql: case when (1.00 * TIMESTAMPDIFF(millisecond,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) >= 0)
           then (1.00 * TIMESTAMPDIFF(minute,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})))
+          else 0
+          end;;
+  }
+
+  dimension: seconds_between_first_assigment_and_first_response {
+    type: number
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) >= 0)
+          then (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})))
           else 0
           end;;
   }
@@ -2085,6 +2104,32 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: median_seconds_to_first_assigment {
+    type: median
+    sql: ${seconds_to_first_assigment} ;;
+    value_format: "0.00"
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: calculated_minutes_to_first_assigment_responded {
+    type: number
+    hidden:  yes
+    sql: case when ${is_responded_to} = true then ((${seconds_to_first_assigment})/60) end;;
+    value_format: "0.00"
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_calculated_minutes_to_first_assigment {
+    type: number
+    sql: median(${calculated_minutes_to_first_assigment_responded});;
+    value_format: "0.00"
+    drill_fields: [response_detail*]
+  }
+
   measure: avg_minutes_to_first_response {
     type: average
     sql: ${minutes_to_first_response} ;;
@@ -2115,6 +2160,32 @@ view: tickets{
       field: is_responded_to
       value: "Yes"
     }
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_seconds_between_assigment_and_first_response {
+    type: median
+    sql: ${seconds_between_first_assigment_and_first_response} ;;
+    value_format_name: decimal_2
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: calculated_minutes_between_assigment_and_first_response_responded {
+    type: number
+    hidden:  yes
+    sql: case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end;;
+    value_format: "0.00"
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_calculated_minutes_between_assigment_and_first_response {
+    type: number
+    sql: median(${calculated_minutes_between_assigment_and_first_response_responded});;
+    value_format: "0.00"
     drill_fields: [response_detail*]
   }
 
