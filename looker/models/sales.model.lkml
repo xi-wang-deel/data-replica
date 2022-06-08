@@ -4,6 +4,9 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_marketing/*.view.lkml"
+include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_revops/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 
@@ -110,4 +113,120 @@ explore: dim_crediting_multipliers {
 
 explore: dim_sales_quotas {
   required_access_grants: [can_access_crediting_data]
+}
+
+###############################
+## - Dev Ops KPI Data Pack - ##
+## - Leads                 - ##
+###############################
+
+explore: RevOp_DP_Leads_model {
+  view_name: inbound_leads
+  join: lead_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${inbound_leads.country} = ${lead_country.alpha_2} ;;
+  }
+
+  join: partner_pricebook {
+    from: dim_partnerships_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${inbound_leads.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+  }
+
+  join: lead_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${inbound_leads.lead_owner} = ${lead_owner.user_id} ;;
+  }
+
+  join: salesforce_model {
+    from: salesforce_model
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${inbound_leads.lead_id}=${salesforce_model.lead_id} ;;
+  }
+
+}
+
+###############################
+## - Dev Ops KPI Data Pack - ##
+## - Revenue               - ##
+###############################
+
+explore: RevOps_DP_rev {
+  view_name: revenues
+  join: revenue_stream {
+    from: dim_revenue_stream
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${revenues.organization_id} ;;
+  }
+
+  join: partner_pricebook {
+    from: dim_partnerships_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+  }
+
+  join: org_country {
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.account_owner_id} = ${account_owner.user_id} ;;
+  }
+  join: eor_revenue_details {
+    from: fact_eor_revenues
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.invoice_id} = ${eor_revenue_details.invoice_id} ;;
+    sql_where: ${revenue_stream.revenue_stream_id} = 9 ;;
+  }
+
+  join: eor_grid_revenue_details {
+    from: fact_eor_revenue_grid
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.invoice_id} = ${eor_grid_revenue_details.invoice_id} ;;
+    sql_where: ${revenue_stream.revenue_stream_id} = 10 ;;
+  }
+  join: eor_contracts {
+    from: fact_eor_contracts
+    fields: [eor_contracts.health_plan_enrolled_at_month, eor_contracts.health_insurance_plan_status, eor_contracts.end_month]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_grid_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
+  }
+
+  join: contracts {
+    from: fact_contracts
+    fields: [contracts.status, contracts.is_active_now, contracts.contract_type, contracts.contract_type_group, contracts.contract_label]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_grid_revenue_details.contract_id} = ${contracts.contract_id} ;;
+  }
+
+  join: saas_fees_details {
+    from: fact_saas_fees
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.team_id} = ${saas_fees_details.team_id} ;;
+  }
+
 }

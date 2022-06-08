@@ -2,6 +2,10 @@ view: inbound_leads {
   sql_table_name: "DBT_MARKETING"."FACT_INBOUND_LEADS_ATTRIBUTION"
     ;;
 
+  dimension: lead_id {
+    type: string
+    sql: ${TABLE}."LEAD_ID" ;;
+  }
 
   dimension: keyword {
     type: string

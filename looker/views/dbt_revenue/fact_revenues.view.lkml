@@ -236,6 +236,12 @@ view: revenues {
       revenue_mtd_in_usd]
   }
 
+  measure: count_distinct_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+  }
+
+
   measure: arr {
     type: sum
     precision: 2
