@@ -110,6 +110,12 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."HRIS_OSHD_TICKETS" ;;
   }
 
+  dimension: onboarding_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."ONBOARDING_OSHD_TICKETS" ;;
+  }
+
   dimension: total_distinct_card_users {
     type: number
     hidden: yes
@@ -159,6 +165,11 @@ view: zd_chatloads_per_active {
   measure: overall_platform_oshd_tickets {
     type: average
     sql: ${platform_oshd_tickets};;
+  }
+
+  measure: overall_onboarding_oshd_tickets {
+    type: average
+    sql: ${onboarding_oshd_tickets};;
   }
 
   measure: overall_ticket_counts {
@@ -249,6 +260,7 @@ view: zd_chatloads_per_active {
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${eor_oshd_tickets}/NULLIF(${count_eor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${platform_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'HRIS' THEN ${hris_oshd_tickets}/NULLIF(${count_total_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Onboarding' THEN ${onboarding_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
         END ;;
     drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets]
   }
