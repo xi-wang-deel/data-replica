@@ -314,6 +314,27 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."OBTAIN_30PCT_RULING_SUBJECT" ;;
   }
 
+  dimension: pan_card_number {
+    type:  string
+    group_label: "India Specific fields"
+    sql: ${TABLE}."PAN_CARD_NUMBER" ;;
+  }
+
+  dimension: adhar_card_number {
+    type:  string
+    group_label: "India Specific fields"
+    sql: ${TABLE}."ADHAR_CARD_NUMBER";;
+  }
+
+  dimension: uan_number {
+    type:  string
+    group_label: "India Specific fields"
+    sql: ${TABLE}."UAN_NUMBER";;
+  }
+
+
+  ####### MEASURES ##########
+
   measure: count {
     type: count
     drill_fields: [detail*]
