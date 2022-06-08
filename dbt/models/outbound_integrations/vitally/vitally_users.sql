@@ -121,6 +121,7 @@ outstanding_invoices as (
         client_profile_id as profile_id,
         organization_id,
         'client' as user_type,
+        count(distinct(case when eor_team_id is not null then invoice_id end)) as count_eor_outstanding_invoices,
         count(*) as count_outstanding_invoices,
         round(sum(amount_usd),2) as total_invoice_amount_usd_outstanding_invoices
     from {{ ref('fact_invoices') }}
@@ -144,7 +145,8 @@ users as (
         p.name,
         p.country,
         p.last_paid_invoice,
-        p.is_churn
+        p.is_churn,
+        p.last_login
     from
         {{ ref('dim_profile') }} p
         left join {{ ref('base_profile_organization_mapping') }} m -- This could be an inner join to remove internal orgs
@@ -165,7 +167,8 @@ users as (
         p.name,
         p.country,
         p.last_paid_invoice,
-        p.is_churn
+        null as is_churn,
+        null as last_login
     from
         {{ ref('dim_profile') }} p
         left join {{ ref('base_profile_organization_contract_mapping') }} m -- This could be an inner join to remove internal orgs
@@ -189,7 +192,8 @@ users as (
         cl.name,
         cl.country,
         null as last_paid_invoice,
-        null as is_churn
+        null as is_churn,
+        null as last_login
     from
         {{ ref('fact_eor_contracts') }} eor
         join {{ ref('fact_contracts') }} client
@@ -218,6 +222,7 @@ select
         when u.is_churn = true then 'Churned'
         when u.is_churn = false then 'Not churned'
     end as status,
+    u.last_login,
     -- CONTRACT STATS - in progress
     acs.count_total_contracts_active,
     acs.count_eor_contracts_active,
@@ -245,6 +250,7 @@ select
     rs.total_other_revenue,
 
     -- INVOICES
+    i.count_eor_outstanding_invoices,
     i.count_outstanding_invoices,
     i.total_invoice_amount_usd_outstanding_invoices
 
