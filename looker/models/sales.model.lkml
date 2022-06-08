@@ -219,7 +219,7 @@ explore: RevOps_DP_rev {
     fields: [contracts.status, contracts.is_active_now, contracts.contract_type, contracts.contract_type_group, contracts.contract_label]
     type: left_outer
     relationship: many_to_one
-    sql_on: ${eor_grid_revenue_details.contract_id} = ${contracts.contract_id} ;;
+    sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;
   }
 
   join: saas_fees_details {
