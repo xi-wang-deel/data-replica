@@ -25,8 +25,9 @@ oshd_tickets as (
         sum(case when (oshd.team_handling = 'Payments Team' or oshd.oshd_team_handling = 'Payments Engineering Team') then 1 else 0 end) as payments_oshd_tickets,
         sum(case when (oshd.team_handling = 'EOR Team' or oshd.oshd_team_handling = 'EOR Engineering Team') then 1 else 0 end) as eor_oshd_tickets,
         sum(case when (oshd.team_handling = 'Contract Team' or oshd.oshd_team_handling = 'Contracts Engineering Team') then 1 else 0 end) as contracts_core_oshd_tickets,
-        sum(case when (oshd.team_handling = 'Platform Team' or oshd.oshd_team_handling = 'Onboarding & Platform Team') then 1 else 0 end) as platform_oshd_tickets,
-        sum(case when oshd.team_handling = 'HRIS Team' then 1 else 0 end) as hris_oshd_tickets
+        sum(case when (oshd.team_handling = 'Platform Team' or oshd.oshd_team_handling = 'Onboarding & Platform Team' or oshd.oshd_team_handling = 'Platform Engineering Team') then 1 else 0 end) as platform_oshd_tickets,
+        sum(case when oshd.team_handling = 'HRIS Team' then 1 else 0 end) as hris_oshd_tickets,
+        sum(case when (oshd.team_handling = 'Onboarding Team' or oshd.oshd_team_handling = 'Onboarding & Platform Team') then 1 else 0 end) as onboarding_oshd_tickets
     from {{ ref('fact_jira_issues') }} oshd
     where oshd.project_key = 'OSHD'
     group by 1
@@ -110,6 +111,7 @@ select
     e.contracts_core_oshd_tickets,
     e.platform_oshd_tickets,
     e.hris_oshd_tickets,
+    e.onboarding_oshd_tickets,
     ac.total_distinct_card_users,
     cee.zd_cards_escalated_to_techops,
     cee.zd_cards_escalated_to_fintech,
