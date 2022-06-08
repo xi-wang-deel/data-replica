@@ -701,7 +701,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Platform tickets"
     type: yesno
-    sql: case when ${TABLE}."IS_LAYLA" = 0 and ${TABLE}."IS_ISAAC" = 0 and ${TABLE}."IS_NORAH" = 0 then true else false end;;
+    sql: case when ${is_layla} = false and ${is_isaac} = false and ${is_norah} = false then true else false end;;
     description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD."
   }
 
