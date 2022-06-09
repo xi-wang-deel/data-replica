@@ -86,6 +86,12 @@ deel_fees_related_contract_id as (
         left join {{ active_snapshot('contract_snapshot') }} as cs
             on cs.contract_id = i.contract_id
     where i.contract_id in ('-207', '-208', '-214', '-215', '-217', '-221')
+),
+
+eor_invoices as (
+    select distinct contract_id
+    from {{ active_snapshot('contract_snapshot') }}
+    where contract_type in ('eor', 'employee')
 )
 
 -- Final select
@@ -189,7 +195,6 @@ select
     round(hrp.{{ col }} / i.conversion_rate, 2) as {{ col }}_usd,
     {% endfor %}
 
-
     -- Deel Internal Fees aggregated by type
     dfa.total_saas_fee_local_currency,
     dfa.total_custom_domain_fee_local_currency,
@@ -206,8 +211,10 @@ select
     dfa.total_outstanding_balance_usd,
     dfa.total_deel_premium_fee_usd,
     dfa.total_deel_fees_usd,
-    round(dfa.total_contractor_services_usd, 2) as total_contractor_services_usd
+    round(dfa.total_contractor_services_usd, 2) as total_contractor_services_usd,
 
+    -- Invoice flags
+    iff(eori.contract_id is null, false, true) as is_eor_invoice
 from
     {{ ref('base_invoices') }} i
     -- Finance fields
@@ -223,3 +230,5 @@ from
         on hrp.invoice_id = i.invoice_id
     left join child_invoices_deel_fees_aggregated as dfa
         on dfa.invoice_id = i.invoice_id
+    left join eor_invoices eori
+        on eori.contract_id = i.contract_id
