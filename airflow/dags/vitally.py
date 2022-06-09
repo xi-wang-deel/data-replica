@@ -2,6 +2,7 @@ import os
 import logging
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
+from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 
 from snowflake_utils import (
@@ -26,7 +27,8 @@ class VitallyOpperator(BaseOperator):
 
 
     def execute(self, context: dict):
-        [self._fetch_records(endpoint) for endpoint in ['notes', 'tasks', 'conversations']]
+        self.missing_cols: Dict[str, set] = {}
+        [self._fetch_records(endpoint) for endpoint in ['conversations', 'notes', 'tasks']], 
 
         if not self.tables:
             logging.info('There is no new data to process')
@@ -34,6 +36,11 @@ class VitallyOpperator(BaseOperator):
 
         s3 = S3Interface()
         csv_files = [write_dict_csv(f'{name}.csv', data) for name, data in self.tables.items()]
+
+        [logging.warning('******** Ignoring this list of new columns from table {}: ********\n{}'.\
+            format(table, '\n'.join(missing))) for table, missing in self.missing_cols.items()]
+        
+        Variable.set('vitally_api_refresh', 'false', 'Set to "true" to fully refresh the vitally api dataset')
         return prep_copy_file(s3, csv_files, 'vitally')
 
 
@@ -41,20 +48,25 @@ class VitallyOpperator(BaseOperator):
         headers = {
             'Authorization': aws_secret('VITALLY_AUTH_HEADER')
         }
-
-        last_updated_at = get_last_updated_at(os.getenv('SNOWFLAKE_TRANSFORMATION_DB'), 'dbt_vitally', f'vitally_{endpoint}')
-        self.existing_columns = get_table_column_names(os.getenv('SNOWFLAKE_RAW_DB'), 'api', f'vitally_{endpoint}')
+        
+        table_name = f'vitally_{endpoint}'
+        self.existing_columns = get_table_column_names(os.getenv('SNOWFLAKE_RAW_DB'), 'api', table_name)
         cursor = ''
+
+        if Variable.get('vitally_api_refresh', 'false').lower() == 'true':
+            last_updated_at = get_last_updated_at(os.getenv('SNOWFLAKE_TRANSFORMATION_DB'), 'dbt_vitally', table_name)
+        else:
+            last_updated_at = datetime.strptime('2000-01-01T00:00:00.000Z', '%Y-%m-%dT%H:%M:%S.%fZ').replace(tzinfo=timezone.utc)
 
         while cursor is not None:
             endpoint_url = f'{self.base_url}/{endpoint}?limit=100{cursor}'
             logging.info(f'Calling URL {endpoint_url}')
 
-            r: dict = make_request(endpoint_url, headers=headers).json()
+            r: Dict[str, Any] = make_request(endpoint_url, headers=headers).json()
             cursor = r.get('next')
             cursor = f'&from={cursor}' if cursor is not None else None
 
-            for result in r.get('results'):
+            for result in r.get('results', []):
                 result: Dict[str, Any] = result
 
                 updated_at = datetime.strptime(result['updatedAt'], '%Y-%m-%dT%H:%M:%S.%fZ')
@@ -63,10 +75,10 @@ class VitallyOpperator(BaseOperator):
                     break
 
                 table_names = self._get_tables(list(result.keys()))
-                [self._holder(f'vitally_{table}', result.pop(table))
+                [self._holder(f'vitally_{table}', result.pop(table)) if table.lower() != 'account' else result.pop(table)
                     for table in table_names]
 
-                self._holder(f'vitally_{endpoint}', result)
+                self._holder(table_name, result)
         return
 
 
@@ -93,7 +105,7 @@ class VitallyOpperator(BaseOperator):
             return
 
         table_name, data = self._process_endpoint(table_name, data)
-
+        
         self.tables.setdefault(table_name, {'headers': set(), 'rows': []})['headers'].update(data.keys())
         self.tables[table_name]['rows'].append(data)
         return
@@ -111,8 +123,7 @@ class VitallyOpperator(BaseOperator):
             if self.existing_columns:
                 missing_cols = [col for col in data if col.upper() not in self.existing_columns]
                 [data.pop(col) for col in missing_cols]
-                logging.warning('******** Ignoring this list of new columns from table {}: ********\n{}'.\
-                    format(endpoint_name, '\n'.join(missing_cols)))
+                self.missing_cols.setdefault(endpoint_name, set()).update(missing_cols)
 
             return endpoint_name, data
 

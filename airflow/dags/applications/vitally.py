@@ -17,7 +17,7 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id='vitally',
+    dag_id='read_vitally_api',
     schedule_interval='30 * * * *',
     tags=['vitally', 'api', 'dbt'],
     default_args=default_args,
