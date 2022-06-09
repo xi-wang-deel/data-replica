@@ -1,0 +1,7 @@
+drop table if exists transformation.dbt_vitally.vitally_account;
+
+alter table transformation.dbt_vitally.vitally_conversations rename to transformation.dbt_vitally.vitally_api_conversations;
+alter table transformation.dbt_vitally.vitally_category rename to transformation.dbt_vitally.vitally_api_category;
+alter table transformation.dbt_vitally.vitally_notes rename to transformation.dbt_vitally.vitally_api_notes;
+alter table transformation.dbt_vitally.vitally_tasks rename to transformation.dbt_vitally.vitally_api_tasks;
+alter table transformation.dbt_vitally.vitally_user rename to transformation.dbt_vitally.vitally_api_user;

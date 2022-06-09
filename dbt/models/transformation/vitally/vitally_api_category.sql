@@ -2,15 +2,15 @@
     materialized = "incremental",
     schema = 'vitally',
     tags = ['vitally', 'vitally_api'],
-    unique_key = 'user_id',
+    unique_key = 'categoryid',
     on_schema_change = 'append_new_columns'
 ) }}
 
 
 select distinct
-    nullif(id, '') as user_id,
+    nullif(id, '') as categoryid,
     nullif(name, '') as name,
-    nullif(email, '') as email,
-    nullif(licensestatus, '') as license_status,
+    nullif(createdat, '')::timestamp_tz as created_at,
+    nullif(updatedat, '')::timestamp_tz as updated_at,
     current_timestamp as dbt_updated_at
-from {{ source('api', 'vitally_user') }}
+from {{ source('api', 'vitally_api_category') }}

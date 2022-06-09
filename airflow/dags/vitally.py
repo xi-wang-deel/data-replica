@@ -28,7 +28,7 @@ class VitallyOpperator(BaseOperator):
 
     def execute(self, context: dict):
         self.missing_cols: Dict[str, set] = {}
-        [self._fetch_records(endpoint) for endpoint in ['conversations', 'notes', 'tasks']], 
+        [self._fetch_records(endpoint) for endpoint in ['conversations', 'notes', 'tasks', 'accounts']], 
 
         if not self.tables:
             logging.info('There is no new data to process')
@@ -49,7 +49,7 @@ class VitallyOpperator(BaseOperator):
             'Authorization': aws_secret('VITALLY_AUTH_HEADER')
         }
         
-        table_name = f'vitally_{endpoint}'
+        table_name = f'vitally_api_{endpoint}'
         self.existing_columns = get_table_column_names(os.getenv('SNOWFLAKE_RAW_DB'), 'api', table_name)
         cursor = ''
 
@@ -77,7 +77,7 @@ class VitallyOpperator(BaseOperator):
                     break
 
                 table_names = self._get_tables(list(result.keys()))
-                [self._holder(f'vitally_{table}', result.pop(table)) if table.lower() != 'account' else result.pop(table)
+                [self._holder(f'vitally_api_{table}', result.pop(table)) if table.lower() != 'account' else result.pop(table)
                     for table in table_names]
 
                 self._holder(table_name, result)
@@ -114,7 +114,7 @@ class VitallyOpperator(BaseOperator):
 
 
     def _process_endpoint(self, endpoint_name: str, data: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
-        short_ep = endpoint_name.replace('vitally_', '')
+        short_ep = endpoint_name.replace('vitally_api_', '')
         dup_cols = ['mrr', 'name']
 
         if short_ep in ('account', 'notes'):
@@ -130,7 +130,7 @@ class VitallyOpperator(BaseOperator):
             return endpoint_name, data
 
         if short_ep in ('assignedTo', 'completedBy', 'author'):
-            return 'vitally_user', data
+            return 'vitally_api_user', data
 
         else:
             return endpoint_name, data

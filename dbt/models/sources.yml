@@ -23,12 +23,12 @@ sources:
       - name: playvox_assignments
       - name: playvox_assignments_skipped
       - name: playvox_assignments_interactions
-      - name: vitally_account
-      - name: vitally_user
-      - name: vitally_category
-      - name: vitally_notes
-      - name: vitally_conversations
-      - name: vitally_tasks
+      - name: vitally_api_accounts
+      - name: vitally_api_user
+      - name: vitally_api_category
+      - name: vitally_api_notes
+      - name: vitally_api_conversations
+      - name: vitally_api_tasks
       
 
   - name: heap

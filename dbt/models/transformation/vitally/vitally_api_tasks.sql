@@ -24,4 +24,4 @@ select distinct
     nullif(createdat, '')::timestamp_tz as created_at,
     nullif(updatedat, '')::timestamp_tz as updated_at,
     current_timestamp as dbt_updated_at
-from {{ source('api', 'vitally_tasks') }}
+from {{ source('api', 'vitally_api_tasks') }}
