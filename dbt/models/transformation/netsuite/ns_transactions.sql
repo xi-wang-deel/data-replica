@@ -8,6 +8,7 @@
 
 with entry_types as (
     select distinct
+        id,
         regexp_replace(reference, '[^0-9]+')::int as reference,
         type,
         entity
@@ -23,6 +24,7 @@ select
     regexp_replace(t.transaction_extid, '[^0-9]+')::int as entity_id,
     je.entity as je_entity_type,
     je.type as je_event_type,
+    je.id as je_migration_id,
     invt.list_item_name as invoice_type,
     
     tl.memo as transaction_memo,
@@ -72,6 +74,7 @@ select
      */
     iff(lower(ac.type_name) = 'income' or lower(ac.type_name) = 'other income', -tl.amount, tl.amount) as transaction_amount,
     iff(lower(ac.type_name) = 'income' or lower(ac.type_name) = 'other income', -tl.amount_foreign, tl.amount_foreign) as transaction_amount_foreign,
+    t.exchange_rate,
     {{ dbt_greatest(['t._fivetran_synced', 'tl._fivetran_synced']) }} as updated_at,
     {{ dbt_utils.surrogate_key(['t.transaction_id', 'tl.transaction_line_id']) }} as journal_entry_key
 from 
