@@ -335,6 +335,21 @@ view: fact_eor_sow {
 #    CUSTOM DIMENSIONS    #
 ###########################
 
+  dimension: amendment_type {
+    type: string
+    sql: case
+            when ${eor_client_signed_date} is not null
+              and ${client_signed_date} is not null
+              and ${eor_employee_signed_date} is null
+              and ${employee_signed_date} is null then 'SOW amendment'
+            when ${eor_client_signed_date} is not null
+              and ${client_signed_date} is not null
+              and ${eor_employee_signed_date} is not null
+              and ${employee_signed_date} is not null then 'SOW & EA amendment'
+            else 'N/A'
+        end ;;
+  }
+
   dimension: amended_start_date {
     type: string
     sql: case when ${amended_items}::text ilike '%startdate%' then ${start_date} end;;
