@@ -54,9 +54,11 @@ class VitallyOpperator(BaseOperator):
         cursor = ''
 
         if Variable.get('vitally_api_refresh', 'false').lower() == 'true':
-            last_updated_at = get_last_updated_at(os.getenv('SNOWFLAKE_TRANSFORMATION_DB'), 'dbt_vitally', table_name)
-        else:
+            logging.info(f'Getting the full dataset for enpont {endpoint}')
             last_updated_at = datetime.strptime('2000-01-01T00:00:00.000Z', '%Y-%m-%dT%H:%M:%S.%fZ').replace(tzinfo=timezone.utc)
+        else:
+            last_updated_at = get_last_updated_at(os.getenv('SNOWFLAKE_TRANSFORMATION_DB'), 'dbt_vitally', table_name)
+            
 
         while cursor is not None:
             endpoint_url = f'{self.base_url}/{endpoint}?limit=100{cursor}'
