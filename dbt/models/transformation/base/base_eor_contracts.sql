@@ -77,11 +77,13 @@ employee_selected_health_plan_changes as (
         dbt_valid_from,
         dbt_valid_to,
         employee_selected_health_plan_id,
+        health_insurance_amount_realized,
         lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) as previous_health_plan_id
     from
         {{ ref('eor_contract_snapshot') }}
     qualify
-        ifnull(lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(employee_selected_health_plan_id, 0)
+        ifnull(lag(health_insurance_amount_realized) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(health_insurance_amount_realized, 0)
+        or ifnull(lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by dbt_valid_from), employee_selected_health_plan_id) != employee_selected_health_plan_id
 ),
 
 last_employee_selected_health_plan_update as (
