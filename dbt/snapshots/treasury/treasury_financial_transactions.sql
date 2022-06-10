@@ -30,6 +30,7 @@ select
     counterpartycurrency as counter_party_currency,
     counterpartyamount as counter_party_amount,
     fee,
+    data,
 
     createdat as created_at,
     deletedat as deleted_at,

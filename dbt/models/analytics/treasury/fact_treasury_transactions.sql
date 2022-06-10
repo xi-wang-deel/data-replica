@@ -26,7 +26,8 @@ select
     tft.explanation,
     tft.counter_party_currency,
     tft.counter_party_amount,
-    tft.fee
+    tft.fee,
+    tft.data
 
 from {{ active_snapshot('treasury_financial_transactions_snapshot') }} tft
     left join {{ active_snapshot('treasury_users_snapshot') }} tu

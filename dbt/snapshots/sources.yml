@@ -127,6 +127,8 @@ sources:
       - name: financialinstitutions
       - name: financialtransactions
       - name: financialtransactiontags
+      - name: forecastfacts
+      - name: forecasts
       - name: reconciliations
       - name: tags
       - name: users

@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: treasury_forecast_facts_snapshot
+    description: ""
+
+    columns:
+      - name: forecast_fact_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
