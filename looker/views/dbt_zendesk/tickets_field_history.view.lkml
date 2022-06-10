@@ -137,6 +137,11 @@ view: tickets_field_history {
     sql: ${TABLE}.reopened_by ;;
   }
 
+  dimension: group_assigned {
+    type: string
+    sql: ${TABLE}.group_assigned ;;
+  }
+
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string

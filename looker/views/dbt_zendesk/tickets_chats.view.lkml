@@ -105,6 +105,11 @@ view: tickets_chats {
     sql: ${TABLE}.agent_messages_count ;;
   }
 
+  dimension: group_assigned{
+    type: string
+    sql: ${TABLE}.group_assigned ;;
+  }
+
 
  ######## CUSTOM DIMENSIONS ########
 

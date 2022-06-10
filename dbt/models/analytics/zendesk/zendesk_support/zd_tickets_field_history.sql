@@ -109,7 +109,7 @@ agent_lead as (
         u.support_team_lead
         from {{ ref('zd_users') }} as u
     where u.role = 'agent'
-    )
+)
 
 select
     t.ticket_id,
@@ -134,6 +134,10 @@ select
     ur.role as user_role,
     al.support_team_lead,
     g.name as group_name,
+    case when g.name is not null then t.updated end as group_updated_at,
+    last_value(group_name ignore nulls) over (partition by t.ticket_id order by t.updated, group_name rows between unbounded preceding and current row) as group_assigned,
+     --case when t.field_name = 'assignee_id' and t.value  is not null then t.updated end as assignee_updated_at,
+    --last_value(ur.name ignore nulls) over (partition by t.ticket_id order by t.updated, ur.name rows between unbounded preceding and current row) as agent_assigned,
     case
         when (sp.support_user_id is not null
             and t.user_id not in ('387334646758', '384010408438'))
