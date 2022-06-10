@@ -8,7 +8,6 @@
 
 with entry_types as (
     select distinct
-        id,
         regexp_replace(reference, '[^0-9]+')::int as reference,
         type,
         entity
@@ -24,7 +23,6 @@ select
     regexp_replace(t.transaction_extid, '[^0-9]+')::int as entity_id,
     je.entity as je_entity_type,
     je.type as je_event_type,
-    je.id as je_migration_id,
     invt.list_item_name as invoice_type,
     
     tl.memo as transaction_memo,
