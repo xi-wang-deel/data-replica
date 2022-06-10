@@ -1,7 +1,9 @@
 /****************************************************************
 
-Spent $3k on campaign without conversion.
-Include total spend and CPL (cost per lead) for last 30 days
+Campaign channel rules.
+
+Mostly spent $x amount without conversion and no conversion in last 7 days.
+Include total spend and CPL (cost per lead) for last 30 days.
 
 ****************************************************************/
 
@@ -22,7 +24,7 @@ channel_rules as (
     select
         channel,
         campaign,
-        '$3500 spend with no conversion in past 7 days' as rule
+        'No conversion in >=7 days with $3500 spend' as rule
     from analytics.dbt_marketing.paid_performance
     where 
         campaign_group not in ('awareness', 'consideration')
@@ -44,7 +46,7 @@ channel_rules as (
     select
         channel,
         campaign,
-        '$6000 spend with no conversion in past 7 days' as rule
+        'No conversion in >=7 days with $6000 spend' as rule
     from analytics.dbt_marketing.paid_performance
     where 
         campaign_group not in ('awareness', 'consideration')
@@ -64,7 +66,7 @@ channel_rules as (
     select
         channel,
         campaign,
-        '$3000 spend with no conversion in past 7 days' as rule
+        'No conversion in >=7 days with $3000 spend' as rule
     from analytics.dbt_marketing.paid_performance
     where 
         campaign_group not in ('awareness', 'consideration')
