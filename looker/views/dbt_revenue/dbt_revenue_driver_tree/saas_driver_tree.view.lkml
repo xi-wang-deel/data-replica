@@ -65,7 +65,7 @@ view: saas_driver_tree {
   }
 
   measure: m_pct_of_contracts {
-    type: max
+    type: sum
     sql: ${TABLE}."PCT_OF_CONTRACTS" ;;
   }
 
