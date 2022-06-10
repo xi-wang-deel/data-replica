@@ -66,6 +66,18 @@ explore: financial_account {
     sql_on: ${legal_entity.country} = ${le_country.country} ;;
   }
 
+  join: forecasts {
+    from:  treasury_forecasts
+    relationship: many_to_one
+    sql_on: ${forecasts.financial_account_id} = ${financial_account.financial_account_id} ;;
+  }
+
+  join: forecast_facts {
+    from:  treasury_forecast_facts
+    relationship: many_to_one
+    sql_on: ${forecast_facts.financial_account_id} = ${financial_account.financial_account_id} ;;
+  }
+
   join: cash_position_comparison {
     from:  fact_last_treasury_balance_per_day
     relationship: one_to_many

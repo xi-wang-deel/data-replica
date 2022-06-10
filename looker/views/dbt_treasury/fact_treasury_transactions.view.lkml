@@ -128,6 +128,11 @@ view: fact_treasury_transactions {
     sql: round(${TABLE}."USD_AMOUNT",2) ;;
   }
 
+  dimension: data {
+    type: string
+    sql: ${TABLE}."DATA" ;;
+  }
+
 
   ###### CUSTOM DIMENSIONS ##########
 
