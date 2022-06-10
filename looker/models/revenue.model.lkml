@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
+include: "../views/dbt_revenue/dbt_revenue_driver_tree/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 
 ################
@@ -102,3 +103,5 @@ explore: revenues {
 }
 
 explore: bod_revenues {}
+
+explore: saas_driver_tree {}
