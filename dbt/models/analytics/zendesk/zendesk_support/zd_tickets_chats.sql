@@ -103,9 +103,9 @@ left join agent_lead as al
     on al.id = c.assigned_agent_id
 left join group_window as gw
     on c.ticket_id = gw.ticket_id
-    and  (c.conversation_start >= gw.updated and c.conversation_start <= gw.next_group_update and c.event_created_at <= gw.next_group_update
+    and (c.conversation_start >= gw.updated and c.conversation_start <= gw.next_group_update and c.event_created_at <= gw.next_group_update
             or c.conversation_start >= gw.updated and c.conversation_start <= current_date)
-where c.type = 'ChatLeave' and c.assigned_agent != c.actor_name
+where c.type = 'ChatLeave' and c.assigned_agent_id != c.actor_id
 qualify row_number() over(partition by c.ticket_id, c.conversation_start order by c.conversation_start) = 1
 order by 1 desc, 3 asc
 
