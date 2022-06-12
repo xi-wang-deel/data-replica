@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "netsuite",
-    tags = ["netsuite", "hourly"]
+    tags = ["netsuite"]
 ) }}
 
 -- test for Contractor Advances RE Payment Request -- Full of Falses

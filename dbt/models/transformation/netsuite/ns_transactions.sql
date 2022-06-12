@@ -1,7 +1,7 @@
 {{ config(
     materialized = "incremental",
     schema = "netsuite",
-    tags = ["netsuite", "hourly"],
+    tags = ["netsuite"],
     unique_key = "journal_entry_key",
 ) }}
 
