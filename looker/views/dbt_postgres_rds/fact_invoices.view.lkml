@@ -1162,7 +1162,7 @@ view: fact_invoices {
   measure: sum_amount_usd_mtd {
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: case when date_part('day', ${paid_raw}) <= date_part('day', current_date()) -1 then ${amount_usd} end;;
+    sql: case when date_part('day', ${paid_raw}) <= date_part('day', current_date()) then ${amount_usd} end;;
     drill_fields: [detail*]
   }
 
