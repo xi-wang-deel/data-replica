@@ -1021,8 +1021,8 @@ view: fact_invoices {
     type:  string
     sql: case
           when datediff(day, ${issued_time}, ${paid_time}) < 0 then '1) before issue date'
-          when datediff(day, ${issued_time}, ${paid_time}) < ${dim_team.invoicereviewdays} then '2) early (during review period)'
-          when datediff(day, ${issued_time}, ${paid_time}) = ${dim_team.invoicereviewdays} then '3) on-time'
+          when datediff(day, ${issued_time}, ${paid_time}) < ${team.invoicereviewdays} then '2) early (during review period)'
+          when datediff(day, ${issued_time}, ${paid_time}) = ${team.invoicereviewdays} then '3) on-time'
           else '4) late (review period ended)'
         end ;;
   }

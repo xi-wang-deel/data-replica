@@ -1,0 +1,60 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "eor",
+    tags = ["hourly", "eor"]
+) }}
+
+
+with eor_profile_info as (
+    select
+        eor.eor_id,
+        iff(p.name = 'Deel', p.name || ' ' || p.country, p.name) as eor_name,
+        p.email as eor_email,
+        p.legal_company_name as eor_legal_name
+    from
+        {{ active_snapshot('eor_snapshot') }} eor
+        left join {{ ref('dim_profile') }} p
+            on eor.profile_id = p.profile_id
+)
+
+select
+    eor.eor_id,
+    eor.profile_id as eor_profile_id,
+    eor.team_id,
+    eor.eor_taxdata_id,
+    eor.last_health_provider_id,
+    eor.icp_id,
+    eor.legal_entity_id,
+    eor.billing_legal_entity_id,
+    eor.country,
+    eor.original_eor_management_commission,
+    eor.is_deel,
+    eor.is_affiliate,
+    case
+        when eor.is_affiliate = 'true' then 'affiliate'
+        when eor.is_deel = 'true' then 'deel'
+        else 'partner'
+    end as eor_type,
+    eor.is_enabled,
+    eor.has_health_insurance,
+    eor.payment_due_day,
+    eor.has_work_visa,
+    eor.is_deposit_accrual_enabled,
+    eor.quote_currency,
+    eor.is_internal,
+    eor.first_payroll_lock,
+    eor.second_payroll_lock,
+    eor.first_payroll_end,
+    eor.payroll_cycle_type,
+    eor.is_invoice_breakdown_enabled,
+    eor.pay_day_type,
+    eor.pay_day,
+    -- EOR Profile details
+    ep.eor_name,
+    ep.eor_email,
+    ep.eor_legal_name
+from
+    {{ active_snapshot('eor_snapshot') }} eor
+    left join eor_profile_info ep
+        on eor.eor_id = ep.eor_id

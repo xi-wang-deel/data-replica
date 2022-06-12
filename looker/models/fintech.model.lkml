@@ -88,17 +88,18 @@ explore: fact_cards {
     sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
   }
 
-  join: dim_team {
+  join: team {
+    from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${fact_contracts.team_id} = ${team.team_id} ;;
   }
 
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
+    sql_on: ${team.organization_id} = ${organization.id} ;;
   }
 
   join: organization_country {
@@ -148,10 +149,11 @@ explore: payment_transactions {
     relationship: many_to_one
     sql_on: ${invoice_payments_transactions.invoice_id} = ${invoices.invoice_id} ;;
   }
-  join: dim_team {
+  join: team {
+    from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_team.team_id} = ${invoices.team_id} ;;
+    sql_on: ${team.team_id} = ${invoices.team_id} ;;
   }
 }
 

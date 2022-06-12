@@ -1041,8 +1041,8 @@ view: fact_eor_termination_steps {
     type: number
     sql:
     case
-        when ${fact_eor_sow.holidays} is not null then ${fact_eor_sow.holidays}
-        when ${fact_eor_sow.holidays} is null then ${eor_country_data.min_holiday}
+        when ${eor_sow.holidays} is not null then ${eor_sow.holidays}
+        when ${eor_sow.holidays} is null then ${eor_country_data.min_holiday}
     end;;
   }
 

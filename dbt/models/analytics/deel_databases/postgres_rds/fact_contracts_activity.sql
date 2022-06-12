@@ -43,7 +43,7 @@ active_contracts as (
         c.contract_type,
         c.status as contract_status,
         c.completed_at as completed_date,
-        coalesce(ec.late_start_date,ec.start_date, c.effective_date ) as start_date,
+        coalesce(ec.late_start_date, ec.start_date, c.effective_date ) as start_date,
         cli.email as client_email,
         cli.name as client_name,
         cli.country as client_country,
@@ -57,13 +57,9 @@ active_contracts as (
         -- EOR Fields
         ec.employment_country,
         ec.employment_state,
-        eor.name as eor_name,
-        eor.company_data['legalCompanyName']::varchar as eor_legal_name,
-        case
-            when ec.eor_is_affiliate = 'true' then 'affiliate'
-            when ec.eor_is_deel = 'true' then 'deel'
-            else 'partner'
-        end as eor_type,
+        eor.eor_name,
+        eor.eor_legal_name,
+        eor.eor_type,
         case
             when ec.is_termination_in_progress = 1 and d.date = current_date() then 'termination_in_progress'
             when ec.first_deposit_paid_at is null then 'awaiting_deposit'
@@ -94,8 +90,8 @@ active_contracts as (
         -- EOR joins
         left join {{ ref('base_eor_contracts') }} ec
             on ec.contract_id = c.contract_id
-        left join {{ active_snapshot('profile_snapshot') }} eor
-            on ec.eor_profile_id = eor.profile_id
+        left join {{ ref('dim_eors') }} eor
+            on ec.eor_id = eor.eor_id
         left join active_eor_payrolls p
             on p.eor_contract_id = ec.eor_contract_id
             and p.date = d.date

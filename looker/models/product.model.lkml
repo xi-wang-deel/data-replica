@@ -175,10 +175,11 @@ explore: fact_referral_invitations {
     sql_on: ${contracts.contract_id} = ${invoices.contract_id} ;;
   }
 
-  join: dim_team {
+  join: team {
+    from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${invoices.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${invoices.team_id} = ${team.team_id} ;;
   }
 }
 

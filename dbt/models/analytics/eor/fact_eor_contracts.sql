@@ -11,6 +11,70 @@ with deel_eor_countries as (
     where is_deel = 'true'
 ),
 
+pivoted_onboarding_steps as (
+    select
+        eor_contract_id,
+        max(case when name = 'additional_details' then status end) as step_additional_details,
+        max(case when name = 'bank_details' then status end) as step_bank_details,
+        max(case when name = 'compliance_docs' then status end) as step_compliance_docs,
+        max(case when name = 'deposit' then status end) as step_deposit,
+        max(case when name = 'sexual_harassment_training' then status end) as step_sexual_harassment_training,
+        max(case when name = 'sign_contract' then status end) as step_sign_contract,
+        max(case when name = 'sign_up' then status end) as step_sign_up,
+        max(case when name = 'signing_bonus' then status end) as step_signing_bonus
+    from {{ active_snapshot('employee_onboarding_steps_snapshot') }}
+    group by 1
+),
+
+has_uptodate_bank_info as (
+    select
+        employee_profile_id,
+        updated_at as bank_info_updated_at,
+        payload as bank_info_payload
+    from {{ active_snapshot('employee_bank_info_snapshot') }}
+    where status = 'approved'
+),
+
+temp_contract_requirements as (
+    select
+        ec.eor_contract_id,
+        ec.contract_id,
+        ec.employee_profile_id,
+        c.country,
+        c.state,
+        cr.contract_requirement_id as requirement_id,
+        cr.is_optional,
+        coalesce(ctf.filename, conf.filename) as filename
+    from 
+        {{ active_snapshot('eor_contract_snapshot') }} ec
+        left join {{ active_snapshot('contract_snapshot') }} c
+            on c.contract_id = ec.contract_id 
+            and c.contract_type = 'eor'
+        join {{ active_snapshot('contract_requirements_snapshot') }} cr
+            on cr.country = c.country
+            and (cr.state = c.state or cr.state is null or c.state is null)
+            and cr.type = 'employee'
+        left join {{ active_snapshot('contract_files_snapshot') }} ctf
+            on ctf.contract_id = c.contract_id
+            and ctf.contract_requirement_id = cr.contract_requirement_id
+        left join {{ active_snapshot('contractor_files_snapshot') }} conf
+            on conf.profile_id = ec.employee_profile_id
+),
+
+contract_requirements_summary as (
+    select
+        eor_contract_id,
+        contract_id,
+        count(distinct requirement_id) as total_requirements,
+        count(distinct case when (is_optional != 'true' or is_optional is null) then requirement_id end) as total_non_optional_requirements,
+        count(distinct case when filename is not null then requirement_id end) as total_uploaded_files,
+        count(distinct case when (is_optional != 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_uploaded_files,
+        count(distinct requirement_id) - count(distinct case when filename is not null then requirement_id end) as total_missing_files,
+        count(distinct case when(is_optional != 'true' or is_optional is null) then requirement_id end) - count(distinct case when (is_optional != 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_missing_files
+    from temp_contract_requirements
+    group by 1,2
+),
+
 eor_contract_accruing_deposits as (
     select
         ec.eor_contract_id,
@@ -51,16 +115,7 @@ active_payslips as (
     group by 1
 ),
 
-invoices_updated as (
-    select
-        ec.eor_contract_id,
-        max(i.updated_at) as latest_invoice_updated_at
-    from 
-        {{ ref('base_invoices') }} i
-        join {{ active_snapshot('eor_contract_snapshot') }} ec
-            on ec.contract_id = i.contract_id
-    group by 1
-),
+-- Last updated dates (changelogs)
 
 invoices_updated as (
     select
@@ -70,7 +125,6 @@ invoices_updated as (
         {{ ref('base_invoices') }} i
         join {{ active_snapshot('eor_contract_snapshot') }} ec
             on ec.contract_id = i.contract_id
-    where date_trunc('month', i.updated_at) = date_trunc('month', current_date())
     group by 1
 ),
 
@@ -98,42 +152,196 @@ ammendments_count as (
     from {{ ref('fact_contract_statuses_history') }} ch
     where is_quote_ammendment = 1
     group by 1
+),
+
+-- ToDo: Deprecate healthcare changelogs
+
+health_plan_changes as (
+    select
+        eor_contract_id,
+        dbt_valid_from,
+        dbt_valid_to,
+        health_plan_id,
+        lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) as previous_health_plan_id
+    from
+        {{ ref('eor_contract_snapshot') }}
+    qualify 
+        row_number() over (partition by eor_contract_id order by dbt_valid_from) != 1
+        and ifnull(lag(health_plan_id) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(health_plan_id, 0)
+),
+
+last_health_plan_update as (
+    select
+        eor_contract_id,
+        min(dbt_valid_from) as health_plan_enrolled_at,
+        max(dbt_valid_from) as health_plan_updated_at
+    from health_plan_changes
+    group by 1
+),
+
+eor_contract_changes as (
+    select
+        eor_contract_id,
+        dbt_valid_from,
+        dbt_valid_to
+    from
+        {{ ref('eor_contract_snapshot') }}
+    qualify 
+        row_number() over (partition by eor_contract_id order by dbt_valid_from) != 1
+        and (ifnull(lag(employment_country) over (partition by eor_contract_id order by dbt_valid_from), '0') != ifnull(employment_country, '0')
+            or ifnull(lag(employment_state) over (partition by eor_contract_id order by dbt_valid_from), '0') != ifnull(employment_state, '0')
+            or ifnull(lag(health_allowance) over (partition by eor_contract_id order by dbt_valid_from), '0') != ifnull(health_allowance, '0')
+            or ifnull(lag(health_settings['healthCoverAll']::text) over (partition by eor_contract_id order by dbt_valid_from), '') != ifnull(health_settings['healthCoverAll']::text, '')
+            or ifnull(lag(health_settings['healthCoverDependents']::text) over (partition by eor_contract_id order by dbt_valid_from), '') != ifnull(health_settings['healthCoverDependents']::text, '')
+        )
+),
+
+last_eor_contract_changes as (
+    select
+        eor_contract_id,
+        max(dbt_valid_from) as eor_contract_updated_at
+    from eor_contract_changes
+    group by 1
+),
+
+eor_sow_changes as (
+    select
+        eor_contract_id,
+        dbt_valid_from,
+        dbt_valid_to
+    from
+        {{ ref('eor_sow_snapshot') }}
+    where 
+        status = 'active'
+    qualify 
+        row_number() over (partition by eor_contract_id order by dbt_valid_from) != 1
+        and (ifnull(lag(start_date) over (partition by eor_contract_id order by dbt_valid_from), '2000-01-01') != ifnull(start_date, '2000-01-01')
+            or ifnull(lag(end_date) over (partition by eor_contract_id order by dbt_valid_from), '2000-01-01') != ifnull(end_date, '2000-01-01')
+            or ifnull(lag(late_start_date) over (partition by eor_contract_id order by dbt_valid_from), '2000-01-01') != ifnull(late_start_date, '2000-01-01')
+            or ifnull(lag(employee_legal_name) over (partition by eor_contract_id order by dbt_valid_from), '') != ifnull(employee_legal_name, '')
+            or ifnull(lag(employee_email) over (partition by eor_contract_id order by dbt_valid_from), '') != ifnull(employee_email, '')
+            or ifnull(lag(salary) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(salary, 0)
+        )
+),
+
+last_eor_sow_changes as (
+    select
+        eor_contract_id,
+        max(dbt_valid_from) as eor_sow_updated_at
+    from eor_sow_changes
+    group by 1
+),
+
+eor_salary_changes as (
+    select
+        eor_contract_id,
+        effective_date,
+        dbt_valid_from,
+        dbt_valid_to
+    from
+        {{ ref('eor_sow_snapshot') }}
+    where
+        status = 'active'
+    qualify 
+        ifnull(lag(salary) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(salary, 0)
+),
+
+current_eor_salary_date as (
+    select 
+        eor_contract_id,
+        effective_date as salary_effective_at
+    from eor_salary_changes
+    -- want the effective_date for the latest valid salary_change
+    qualify 
+        row_number() over (partition by eor_contract_id order by dbt_valid_from desc) = 1
+),
+
+contract_changes as (
+    select
+        contract_id,
+        dbt_valid_from,
+        dbt_valid_to
+    from
+        {{ ref('contract_snapshot') }}
+    qualify 
+        row_number() over (partition by contract_id order by dbt_valid_from) != 1
+        and (ifnull(lag(effective_date) over (partition by contract_id order by dbt_valid_from), '2000-01-01') != ifnull(effective_date, '2000-01-01')
+            or ifnull(lag(completed_at) over (partition by contract_id order by dbt_valid_from), '2000-01-01') != ifnull(completed_at, '2000-01-01')
+            or ifnull(lag(currency) over (partition by contract_id order by dbt_valid_from), '') != ifnull(currency, '')
+        )
+),
+
+last_contract_changes as (
+    select
+        contract_id,
+        max(dbt_valid_from) as contract_updated_at
+    from contract_changes
+    group by 1
+),
+
+contractor_changes as (
+    select
+        profile_id,
+        dbt_valid_from,
+        dbt_valid_to
+    from
+        {{ ref('profile_snapshot') }}
+    where profile_type = 'contractor'
+    qualify 
+        row_number() over (partition by profile_id order by dbt_valid_from) != 1
+        and (ifnull(lag(company_data['personal']['firstName']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['firstName']::varchar, '')
+            or ifnull(lag(company_data['personal']['lastName']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['lastName']::varchar, '')
+            or ifnull(lag(company_data['personal']['birthDate']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['birthDate']::varchar, '')
+            or ifnull(lag(company_data['personal']['country']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['country']::varchar, '')
+            or ifnull(lag(company_data['personal']['city']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['city']::varchar, '')
+            or ifnull(lag(company_data['personal']['street']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['street']::varchar, '')
+            or ifnull(lag(company_data['personal']['zip']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['zip']::varchar, '')
+            or lag(coalesce(company_data['personal']['province']::varchar, 
+                company_data['province']::varchar,
+                company_data['state']::varchar,
+                company_data['personal']['state']::varchar,
+                '')) over (partition by profile_id order by dbt_valid_from) != 
+                coalesce(company_data['personal']['province']::varchar, 
+                    company_data['province']::varchar, 
+                    company_data['state']::varchar, 
+                    company_data['personal']['state']::varchar, 
+                    '')
+        )
+),
+
+last_contractor_changes as (
+    select
+        profile_id,
+        max(dbt_valid_from) as contractor_updated_at
+    from contractor_changes
+    group by 1
 )
 
 select
-    ec.eor_contract_id,
-    ec.contract_id,
-    ec.employee_contract_id,
-    ec.employee_profile_id,
+    ec.eor_contract_id, 
+    ec.active_eor_sow_id,
+    ec.contract_id, 
+    ec.employee_contract_id, 
+    ec.employee_profile_id, 
     ec.health_plan_id,
     ec.eor_id,
-    ec.eor_profile_id,
-    ec.eor_team_id,
-    ec.eor_taxdata_id,
     ec.refund_client_method_id,
-    -- ec.refund_hourly_report_id,
-    ec.updated_at,
-    ec.start_end_date_updated_at,
-    ec.created_at,
+    ec.created_at, 
+    ec.eor_contract_updated_at,
     ec.quote_requested_at,
     ec.quote_responded_at,
-    ec.sow_created_at,
-    ec.sent_to_client_at,
-    ec.sent_to_employee_at,
-    ec.start_date,
-    ec.effective_date,
+    ec.is_termination_in_progress,
+    ec.start_date,  -- ec.start_date subset of es.start_date
     ec.late_start_date,
     coalesce(ec.late_start_date,ec.start_date) as actual_start_date,
     ec.end_date,
     ec.exclusivity_end,
-    ec.employment_country,
+    ec.employment_country, 
     ec.employment_state,
+    ec.sow_effective_date,
     ec.sow_status,
     ec.scope,
     ec.job_title,
-    ec.client_email,
-    ec.client_name,
-    ec.client_country,
     ec.employee_legal_name,
     ec.employee_email,
     ec.employee_address,
@@ -141,17 +349,17 @@ select
     ec.employee_personal_id,
     ec.employment_type,
     ec.employee_qualification,
-    ec.bank_info_updated_at,
-    ec.bank_info_payload,
+    ec.sent_to_client_at,
+    ec.sent_to_employee_at,
     ec.currency,
-    ec.first_month_employer_cost,
-    ec.first_month_salary,
+    ec.first_month_employer_cost, 
+    ec.first_month_salary, 
     ec.employer_cost,
     ec.salary,
     ec.salary_usd,
     ec.signing_bonus,
     ec.signing_bonus_usd,
-    ec.deposit_months,
+    ec.deposit_months, 
     ec.health_allowance,
     ec.health_insurance_plan_status,
     ec.health_insurance_amount_paid,
@@ -165,65 +373,17 @@ select
     ec.health_insurance_offer_status,
     ec.health_allowance_realized,
     ec.health_insurance_amount_realized,
-    ec.has_work_visa,
+    ec.has_work_visa, 
     ec.quote,
+    ec.proof_of_work_status,
+    ec.proof_of_work_expiration_date,
     ec.management_fee_usd,
-    ec.quote_currency,
     ec.management_fee,
     ec.health_benefit,
     ec.variable,
     ec.organization_type,
     ec.holidays_type,
     ec.probation_period_type,
-    ec.eor_email,
-    ec.eor_name,
-    ec.eor_country,
-    case
-        when deorc.country is not null then 1
-        else 0
-    end as is_deel_covered_country,
-    ec.eor_management_commission,
-    ec.eor_payment_due_day,
-    ec.eor_type,
-    ec.eor_is_deposit_accrual_enabled,
-    ec.eor_is_enabled,
-    ec.eor_is_internal,
-    ec.eor_has_health_insurance,
-    ec.eor_has_work_visa,
-    ec.first_payroll_lock,
-    ec.second_payroll_lock,
-    ec.first_payroll_end,
-    ec.payroll_cycle_type,
-    ec.is_invoice_breakdown_enabled,
-    ec.pay_day_type,
-    ec.pay_day,
-    ec.total_requirements,
-    ec.total_non_optional_requirements,
-    ec.total_uploaded_files,
-    ec.total_non_optional_uploaded_files,
-    ec.total_missing_files,
-    ec.total_non_optional_missing_files,
-    coalesce(ec.first_deposit_created_at, ecad.first_acrrual_deposit_created_at) as first_deposit_created_at,
-    ec.first_deposit_due_at,
-    coalesce(ec.first_deposit_paid_at, ecad.first_acrrual_deposit_paid_at) as first_deposit_paid_at,
-    ec.count_deposits,
-    ec.total_deposit_paid,
-    ec.total_deposit_paid_usd,
-    ecad.total_acrrual_deposit_paid,
-    ecad.total_acrrual_deposit_paid_usd,
-    ec.deposit_accrual_created_at,
-    ec.accrual_total_months,
-    ec.accrual_months_left,
-    ec.accrual_status,
-    ec.step_additional_details,
-    ec.step_bank_details,
-    ec.step_compliance_docs,
-    ec.step_deposit,
-    ec.step_sexual_harassment_training,
-    ec.step_sign_contract,
-    ec.step_sign_up,
-    ec.step_signing_bonus,
-    ec.is_termination_in_progress,
     ec.ending_type,
     ec.ending_additional_info,
     ec.ending_additional_info['reason'] as ending_info_reason,
@@ -234,19 +394,41 @@ select
     ec.ending_final_payment_confirmed_at,
     ec.termination_requested_at,
     ec.requested_termination_date,
-    ec.proof_of_work_status,
-    ec.proof_of_work_expiration_date,
-    ec.employee_health_plan_enrolled_at,
-    -- if salary changes before start date use start date
-    iff(ec.salary_effective_at < actual_start_date, actual_start_date, ec.salary_effective_at) as salary_effective_at,
+    -- Custom fields
+    ec.is_fully_countersigned,
+    ec.created_date_category,
+    -- Deposit fields
+    ec.first_deposit_created_at,
+    ec.first_deposit_due_at,
+    ec.first_deposit_paid_at,
+    ec.count_deposits,
+    ec.total_deposit_paid,
+    ec.total_deposit_paid_usd,
+    -- Rev fields
+    ec.eor_management_commission,
+    -- Fact custom fields
     case
-        when date_part('day', invup.latest_invoice_updated_at) >= 15 then 1
-        when date_part('day', invup.latest_invoice_updated_at) < 15 then 0
-    end as invoice_updated_after_15th,
-    case
-        when date_part('day', invup.latest_invoice_updated_at) >= 25 then 1
-        when date_part('day', invup.latest_invoice_updated_at) < 25 then 0
-    end as invoice_updated_after_25th,
+        when deorc.country is not null then 1
+        else 0
+    end as is_deel_covered_country,
+    pos.step_additional_details,
+    pos.step_bank_details,
+    pos.step_compliance_docs,
+    pos.step_deposit,
+    pos.step_sexual_harassment_training,
+    pos.step_sign_contract,
+    pos.step_sign_up,
+    pos.step_signing_bonus,
+    hubi.bank_info_updated_at,
+    hubi.bank_info_payload,
+    crs.total_requirements,
+    crs.total_non_optional_requirements,
+    crs.total_uploaded_files,
+    crs.total_non_optional_uploaded_files,
+    crs.total_missing_files,
+    crs.total_non_optional_missing_files,
+    ecad.total_acrrual_deposit_paid,
+    ecad.total_acrrual_deposit_paid_usd,
     case
         when aproll.eor_contract_id is not null then 1
         else 0
@@ -254,33 +436,75 @@ select
     apslip.total_active_payslips,
     apslip.total_active_payslips_pending_approval,
     apslip.total_active_payslips_approved,
+    aco.ammendments_count,
+    -- Last updated fields
     case
-        when datediff('day',ec.created_at,current_date()) > 30 then ' 30 days +'
-        else to_char(ec.created_at,'yyyy-mm-dd')
-    end as created_date_category,
-    ec.health_plan_updated_at,
-    ec.health_plan_enrolled_at,
+        when date_part('day', invup.latest_invoice_updated_at) >= 15 then true
+        when date_part('day', invup.latest_invoice_updated_at) < 15 then false
+    end as invoice_updated_after_15th,
+    case
+        when date_part('day', invup.latest_invoice_updated_at) >= 25 then true
+        when date_part('day', invup.latest_invoice_updated_at) < 25 then false
+    end as invoice_updated_after_25th,
     opn.last_onhold_note_created_at,
     iff(opn.last_onhold_note_created_at is null, false, true) as is_ex_onhold,
     lpn.last_profile_note_created_at,
-    aco.ammendments_count
+    lhpu.health_plan_updated_at,
+    lhpu.health_plan_enrolled_at,
+    -- if salary changes before start date use start date
+   convert_timezone(
+        case ec.timezone -- Move case to fact_contract and read from it
+            when 'Europe/Saratov' then 'Etc/GMT-4'
+            when 'Africa/Casablanca' then 'Etc/GMT-1'
+            when 'Europe/Saratov' then 'Etc/GMT-4'
+            when 'Asia/Atyrau' then 'Etc/GMT-5'
+            when 'Asia/Qostanay' then 'Etc/GMT-6'
+            when 'Asia/Yangon' then 'Asia/Rangoon'
+            when 'Asia/Famagusta' then 'Asia/Nicosia'
+            when 'America/Nuuk' then 'America/Godthab'
+            when 'America/Punta_Arenas' then 'America/Santiago'
+            else ifnull(ec.timezone, 'UTC')
+        end, cesd.salary_effective_at) as salary_effective_timezone,
+    iff(salary_effective_timezone < actual_start_date, actual_start_date, salary_effective_timezone) as salary_effective_at,
+    {{ dbt_greatest(['ec.eor_contract_updated_at', 'lesc.eor_sow_updated_at']) }} as updated_at,
+    {{ dbt_greatest(['lecc.eor_contract_updated_at', 'lesc.eor_sow_updated_at', 'lcc.contract_updated_at', 'lconc.contractor_updated_at']) }} as start_end_date_updated_at
 from
     {{ ref('base_eor_contracts') }} ec
-    left join {{ active_snapshot('contract_snapshot') }} c
-        on c.contract_id = ec.contract_id
+    -- Fact custom fields
     left join deel_eor_countries deorc
         on deorc.country = ec.employment_country
+    left join pivoted_onboarding_steps pos
+        on pos.eor_contract_id = ec.eor_contract_id
+    left join has_uptodate_bank_info as hubi
+        on hubi.employee_profile_id = ec.employee_profile_id
+    left join contract_requirements_summary crs
+        on crs.eor_contract_id = ec.eor_contract_id
     left join eor_contract_accruing_deposits ecad
         on ecad.eor_contract_id = ec.eor_contract_id
     left join active_payroll aproll
         on aproll.eor_contract_id = ec.eor_contract_id
     left join active_payslips apslip
         on apslip.eor_contract_id = ec.eor_contract_id
+    left join ammendments_count aco
+        on aco.contract_id = ec.contract_id
+    -- Last updated fields
     left join invoices_updated invup
         on invup.eor_contract_id = ec.eor_contract_id
     left join onhold_profile_notes opn
         on opn.profile_id = ec.employee_profile_id
     left join last_profile_note lpn
         on lpn.profile_id = ec.employee_profile_id
-    left join ammendments_count aco
-        on aco.contract_id = c.contract_id
+    -- Once healthcare enrolment reports are migrated, deprecate these columns
+    -- Check with @Maciej before deprecating incase of non-healthcare updated field
+    left join last_health_plan_update lhpu
+        on lhpu.eor_contract_id = ec.eor_contract_id
+    left join last_eor_contract_changes lecc
+        on lecc.eor_contract_id = ec.eor_contract_id
+    left join last_eor_sow_changes lesc
+        on lesc.eor_contract_id = ec.eor_contract_id
+    left join current_eor_salary_date cesd
+        on cesd.eor_contract_id = ec.eor_contract_id
+    left join last_contract_changes lcc
+        on lcc.contract_id = ec.contract_id
+    left join last_contractor_changes lconc
+        on lconc.profile_id = ec.employee_profile_id

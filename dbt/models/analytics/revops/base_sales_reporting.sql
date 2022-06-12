@@ -48,14 +48,14 @@ contracts as (
         end as contract_category,
         case
             when fc.contract_type = 'eor'
-                and fec.eor_type = 'deel'
+                and eor.eor_type = 'deel'
                 and fec.exclusivity_end is null
                 then 'deel_eor'
             when fc.contract_type = 'eor'
-                and fec.eor_type = 'partner'
+                and eor.eor_type = 'partner'
                 then 'partner_eor'
             when fc.contract_type = 'eor'
-                and fec.eor_type = 'affiliate'
+                and eor.eor_type = 'affiliate'
                 then 'affiliate_eor'
             when fc.contract_type = 'eor'
                 and fec.exclusivity_end is not null
@@ -83,6 +83,8 @@ contracts as (
        {{ ref('fact_contracts') }} as fc
         left join {{ ref('fact_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
+        left join {{ ref('dim_eors') }} eor
+            on fec.eor_id = eor.eor_id
         left join {{ ref('dim_team') }} as dt
             on fc.team_id = dt.team_id
         left join {{ ref('dim_organization') }} as dor
@@ -109,8 +111,8 @@ min_org_dt as (
                     when fec.first_deposit_paid_at <= fc.first_payment_at then fec.first_deposit_paid_at
                     else fc.first_payment_at
                 end)
-            when fc.contract_type = 'eor' and (fec.first_deposit_paid_at is not null or fc.first_payment_at is not null) then coalesce(fec.first_deposit_paid_at, fec.effective_date)
-            when fc.contract_type = 'eor' and fec.first_deposit_paid_at is null and fc.first_payment_at is null and fc.contractor_signed_at is not null and fc.client_signed_at is not null then fec.effective_date
+            when fc.contract_type = 'eor' and (fec.first_deposit_paid_at is not null or fc.first_payment_at is not null) then coalesce(fec.first_deposit_paid_at, fec.sow_effective_date)
+            when fc.contract_type = 'eor' and fec.first_deposit_paid_at is null and fc.first_payment_at is null and fc.contractor_signed_at is not null and fc.client_signed_at is not null then fec.sow_effective_date
             when fc.contract_type != 'eor' then fc.first_payment_at
           end )) as crediting_window_start_dt
     from

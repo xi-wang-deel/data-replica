@@ -70,9 +70,9 @@ with all_events as (
         eor.employee_profile_id as user_id,
         object_construct(
             'EOR quote request', eor.quote_requested_at,
-            'Client name', eor.client_name,
+            'Client name', cli.name,
             'Job title', eor.job_title,
-            'Client country', eor.client_country,
+            'Client country', cli.country,
             'Employee nationality', eor.employee_nationality,
             'Start date', eor.start_date
         ) as meta_data
@@ -80,6 +80,8 @@ with all_events as (
         {{ ref('fact_eor_contracts') }} eor
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = eor.contract_id
+        join {{ ref('dim_profile') }} cli
+            on fc.client_profile_id = cli.profile_id
     where 
         eor.quote_requested_at is not null
 
@@ -91,15 +93,17 @@ with all_events as (
         fc.organization_id as account_id,
         eor.employee_profile_id as user_id,
         object_construct(
-            'Client name', eor.client_name,
+            'Client name', cli.name,
             'EOR quote requested', eor.quote_requested_at,
-            'Client country', eor.client_country,
+            'Client country', cli.country,
             'Employee nationality', eor.employee_nationality
         ) as meta_data
     from
         {{ ref('fact_eor_contracts') }} eor
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = eor.contract_id
+        join {{ ref('dim_profile') }} cli
+            on fc.client_profile_id = cli.profile_id
     where
         coalesce(eor.quote_responded_at, fc.contractor_signed_at) is not null
 
@@ -111,15 +115,17 @@ with all_events as (
         fc.organization_id as account_id,
         eor.employee_profile_id as user_id,
         object_construct(
-            'Client name', eor.client_name,
+            'Client name', cli.name,
             'EOR quote requested', eor.quote_requested_at,
-            'Client country', eor.client_country,
+            'Client country', cli.country,
             'Deposit amount', eor.total_deposit_paid_usd
         ) as meta_data
     from
         {{ ref('fact_eor_contracts') }} eor
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = eor.contract_id
+        join {{ ref('dim_profile') }} cli
+            on fc.client_profile_id = cli.profile_id
     where
         eor.first_deposit_paid_at is not null
 

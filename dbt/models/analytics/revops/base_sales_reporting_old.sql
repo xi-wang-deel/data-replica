@@ -58,21 +58,21 @@ select
     fc.eor_team_id,
     case
         when fc.contract_type = 'eor'
-            and fec.eor_type = 'deel'
+            and eor.eor_type = 'deel'
             and (date_trunc('month',fec.exclusivity_end) <= date_trunc('month',fr.sales_revenue_date)
                 or fec.exclusivity_end is null)
             then 'deel_eor'
         when fc.contract_type = 'eor'
-            and fec.eor_type = 'partner'
+            and eor.eor_type = 'partner'
             then 'partner_eor'
         when fc.contract_type = 'eor'
-            and fec.eor_type = 'affiliate'
+            and eor.eor_type = 'affiliate'
             then 'affiliate_eor'
         when fc.contract_type = 'eor'
             and date_trunc('month',fec.exclusivity_end) > date_trunc('month',fr.sales_revenue_date)
             then 'free_eor'
         when fc.contract_type = 'eor'
-            and fec.eor_type = 'deel'
+            and eor.eor_type = 'deel'
             then 'deel_eor'
        else fc.contract_type
     end as contract_type,
@@ -179,6 +179,8 @@ select
         on fc.team_id = dt.team_id
     left join {{ ref('fact_eor_contracts') }} as fec
         on fc.contract_id = fec.contract_id
+    left join {{ ref('dim_eors') }} eor
+        on fec.eor_id = eor.eor_id
     left join {{ ref('dim_organization') }} as dor
         on fc.organization_id = dor.organization_id
     left join crediting_window_start cws

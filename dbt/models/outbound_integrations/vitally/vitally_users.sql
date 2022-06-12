@@ -176,7 +176,7 @@ users as (
             and p.profile_type = m.profile_type
     where 
         p.profile_type = 'contractor'
-        and not exists (select 1 from {{ ref('fact_eor_contracts') }} where eor_profile_id = p.profile_id)
+        and not exists (select 1 from {{ ref('fact_eor_contracts') }} fec left join {{ ref('dim_eors') }} eor on fec.eor_id = eor.eor_id where eor.eor_profile_id = p.profile_id)
         and exists (select 1 from {{ ref('fact_contracts') }} where is_active_now = true and contract_id = m.contract_id)
 
     union all

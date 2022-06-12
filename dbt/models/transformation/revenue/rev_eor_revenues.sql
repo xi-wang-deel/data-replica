@@ -41,15 +41,15 @@ eor_invoices as (
     inv.currency as contract_currency,
     inv.profile_id,
     inv.team_id,
-    eor_c.eor_country,
+    eor.country as eor_country,
     eor_c.exclusivity_end,
-    iff(eor_c.exclusivity_end > coalesce(pi.issued_at, inv.issued_at, inv.created_at), 'free', eor_c.eor_type) as eor_type,
+    iff(eor_c.exclusivity_end > coalesce(pi.issued_at, inv.issued_at, inv.created_at), 'free', eor.eor_type) as eor_type,
     eor_c.employee_legal_name,
     eor_c.employee_email,
-    eor_c.eor_email,
-    eor_c.eor_name,
+    eor.eor_email,
+    eor.eor_name,
     eor_c.eor_management_commission,
-    eor_c.original_eor_management_commission,
+    eor.original_eor_management_commission,
     inv.currency_rates,
     iff(inv.currency_rates['rates'][inv.currency] is null and inv.currency like 'USD%', 1, inv.currency_rates['rates'][inv.currency]::numeric(38,8)) as rate,
     inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
@@ -66,6 +66,8 @@ eor_invoices as (
         and c.contract_type = 'eor'
     join {{ ref('base_eor_contracts') }} eor_c
         on eor_c.contract_id = c.contract_id
+    left join {{ ref('dim_eors') }} eor
+        on eor.eor_id = eor_c.eor_id
     left join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
         on hr.invoice_id = inv.invoice_id
     left join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} pi

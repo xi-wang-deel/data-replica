@@ -79,7 +79,7 @@ explore: revenues {
 
   join: eor_contracts {
     from: fact_eor_contracts
-    fields: [eor_contracts.health_plan_enrolled_at_month, eor_contracts.health_insurance_plan_status, eor_contracts.end_month]
+    fields: [eor_contracts.health_plan_enrolled_month, eor_contracts.health_insurance_plan_status, eor_contracts.end_month]
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_grid_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
