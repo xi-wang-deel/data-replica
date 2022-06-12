@@ -179,6 +179,29 @@ last_health_plan_update as (
     group by 1
 ),
 
+
+employee_selected_health_plan_changes as (
+    select
+        eor_contract_id,
+        dbt_valid_from,
+        dbt_valid_to,
+        employee_selected_health_plan_id,
+        lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) as previous_health_plan_id
+    from
+        {{ ref('eor_contract_snapshot') }}
+    qualify
+        ifnull(lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by dbt_valid_from), 0) != ifnull(employee_selected_health_plan_id, 0)
+),
+
+last_employee_selected_health_plan_update as (
+    select
+        eor_contract_id,
+        min(dbt_valid_from) as health_plan_enrolled_at,
+        max(dbt_valid_from) as health_plan_updated_at
+    from employee_selected_health_plan_changes
+    group by 1
+),
+
 eor_contract_changes as (
     select
         eor_contract_id,
@@ -451,6 +474,8 @@ select
     lpn.last_profile_note_created_at,
     lhpu.health_plan_updated_at,
     lhpu.health_plan_enrolled_at,
+    leshpu.health_plan_updated_at as employee_selected_health_plan_updated_at, 
+    leshpu.health_plan_enrolled_at as employee_selected_health_plan_enrolled_at,
     -- if salary changes before start date use start date
    convert_timezone(
         case ec.timezone -- Move case to fact_contract and read from it
@@ -498,6 +523,8 @@ from
     -- Check with @Maciej before deprecating incase of non-healthcare updated field
     left join last_health_plan_update lhpu
         on lhpu.eor_contract_id = ec.eor_contract_id
+    left join last_employee_selected_health_plan_update leshpu
+        on leshpu.eor_contract_id = ec.eor_contract_id
     left join last_eor_contract_changes lecc
         on lecc.eor_contract_id = ec.eor_contract_id
     left join last_eor_sow_changes lesc

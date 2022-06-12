@@ -189,7 +189,7 @@ explore: eor_contracts {
   }
   join: derived_active_nondeel_country_count {
     type: left_outer
-    sql_on: ${fact_eor_contracts.employment_country} = ${derived_active_nondeel_country_count.employment_country} ;;
+    sql_on: ${eor_contracts_base.employment_country} = ${derived_active_nondeel_country_count.employment_country} ;;
     relationship: many_to_one
   }
   join: employee_bank_info {

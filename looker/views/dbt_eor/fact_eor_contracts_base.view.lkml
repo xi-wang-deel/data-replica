@@ -57,7 +57,7 @@ view: fact_eor_contracts_base {
     sql: ${TABLE}."COUNT_DEPOSITS" ;;
   }
 
-  dimension_group: created_at {
+  dimension_group: created {
     type: time
     timeframes: [
       raw,
@@ -136,10 +136,40 @@ view: fact_eor_contracts_base {
     group_label: "Employee details"
   }
 
+  dimension_group: employee_selected_health_plan_enrolled {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ENROLLED_AT" ;;
+    group_label: "Healthcare details"
+  }
+
   dimension: employee_selected_health_plan_id {
     type: number
     sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID" ;;
     group_label: "Foreign keys"
+  }
+
+  dimension_group: employee_selected_health_plan_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_UPDATED_AT" ;;
+    group_label: "Healthcare details"
   }
 
   dimension: employer_cost {
@@ -808,7 +838,7 @@ view: fact_eor_contracts_base {
     group_label: "Contract details"
   }
 
-  dimension_group: start_date {
+  dimension_group: start {
     type: time
     timeframes: [
       raw,
