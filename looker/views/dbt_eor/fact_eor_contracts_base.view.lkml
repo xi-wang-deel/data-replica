@@ -181,6 +181,7 @@ view: fact_eor_contracts_base {
   dimension: employment_country {
     type: string
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
+    map_layer_name: countries
     group_label: "Contract details"
   }
 

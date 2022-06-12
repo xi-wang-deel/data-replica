@@ -216,6 +216,11 @@ view: fact_invoices {
     sql: ${TABLE}."IS_EARLY_PAID" ;;
   }
 
+  dimension: is_eor_invoice {
+    type: yesno
+    sql: ${TABLE}."IS_EOR_INVOICE" ;;
+  }
+
   dimension: is_paid_to_contractor {
     type: yesno
     sql: ${TABLE}."IS_PAID_TO_CONTRACTOR" ;;
@@ -1151,6 +1156,13 @@ view: fact_invoices {
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql:  ${amount_usd} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_amount_usd_mtd {
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: case when date_part('day', ${paid_raw}) <= date_part('day', current_date()) -1 then ${amount_usd} end;;
     drill_fields: [detail*]
   }
 

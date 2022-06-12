@@ -330,8 +330,6 @@ explore: eor_contracts {
 }
 
 explore: health_plans {
-  view_name: health_plans
-  extends: [eor_contracts_base]
   from: dim_health_plan
 
   join: health_plan_group {
@@ -349,6 +347,7 @@ explore: health_plans {
   join: eor_contracts_base {
     view_label: "EOR Contracts"
     from: fact_eor_contracts
+    fields: [eor_contracts_base.employment_country]
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_contracts_base.health_plan_id} = ${health_plans.health_plan_id} ;;

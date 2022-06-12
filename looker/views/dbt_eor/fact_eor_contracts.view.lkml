@@ -1119,9 +1119,10 @@ view: derived_active_nondeel_country_count {
         from "DBT_EOR"."FACT_EOR_CONTRACTS" ecs
           left join "DBT_POSTGRES_RDS"."FACT_CONTRACTS" c
           on ecs.contract_id = c.contract_id
+          left join "DBT_EOR"."DIM_EORS" eor
         where
           c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')
-          and ecs.eor_type <> 'deel'
+          and eor.eor_type <> 'deel'
         group by 1
         order by 2 desc
         ;;

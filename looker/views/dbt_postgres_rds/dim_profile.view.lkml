@@ -247,6 +247,7 @@ view: dim_profile {
   dimension: residential_country {
     type: string
     sql: ${TABLE}."RESIDENTIAL_COUNTRY" ;;
+    map_layer_name: countries
     group_label: "Personal information"
   }
 

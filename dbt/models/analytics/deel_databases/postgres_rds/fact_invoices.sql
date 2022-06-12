@@ -89,9 +89,16 @@ deel_fees_related_contract_id as (
 ),
 
 eor_invoices as (
-    select distinct contract_id
-    from {{ active_snapshot('contract_snapshot') }}
-    where contract_type in ('eor', 'employee')
+    select i.invoice_id
+    from 
+        {{ ref('base_invoices') }} as i
+        left join {{ active_snapshot('contract_snapshot') }} as cs
+            on cs.contract_id = i.contract_id
+    where 
+        -- eor contract
+        cs.contract_type in ('eor', 'employee')
+        -- or eor invoice type
+        or i.type in ('EOR_DEPOSIT', 'EOR_FIRST_PAYMENT', 'EOR_TAX_RULING', 'EOR_TERMINATION_OFFCYCLE')
 )
 
 -- Final select
@@ -214,7 +221,7 @@ select
     round(dfa.total_contractor_services_usd, 2) as total_contractor_services_usd,
 
     -- Invoice flags
-    iff(eori.contract_id is null, false, true) as is_eor_invoice
+    iff(eori.invoice_id is null, false, true) as is_eor_invoice
 from
     {{ ref('base_invoices') }} i
     -- Finance fields
@@ -231,4 +238,4 @@ from
     left join child_invoices_deel_fees_aggregated as dfa
         on dfa.invoice_id = i.invoice_id
     left join eor_invoices eori
-        on eori.contract_id = i.contract_id
+        on eori.invoice_id = i.invoice_id
