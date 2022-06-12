@@ -187,7 +187,11 @@ explore: eor_contracts {
     relationship: many_to_one
     sql_on: ${contract_hourly_report.invoice_id} = ${contract_invoice.invoice_id} ;;
   }
-
+  join: derived_active_nondeel_country_count {
+    type: left_outer
+    sql_on: ${fact_eor_contracts.employment_country} = ${derived_active_nondeel_country_count.employment_country} ;;
+    relationship: many_to_one
+  }
   join: employee_bank_info {
     from: dim_employee_bank_info
     type: left_outer
