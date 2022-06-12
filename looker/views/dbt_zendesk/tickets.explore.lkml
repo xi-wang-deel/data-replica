@@ -164,10 +164,11 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: dim_organization {
+  join: organization {
+    from: dim_organization
     view_label: "Requester Organization Postgres DB Details"
     type: left_outer
-    sql_on: ${requester.profile_organization_id} = ${dim_organization.id} ;;
+    sql_on: ${requester.profile_organization_id} = ${organization.id} ;;
     relationship: one_to_one
   }
 

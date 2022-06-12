@@ -16,10 +16,10 @@ include: "../views/dbt_success/*.view.lkml"
 ################
 
 explore: deel_premium {
-  join: dim_client {
+  join: client {
     from: dim_profile
     relationship: many_to_one
-    sql_on: ${deel_premium.client_profile_id} = ${dim_client.profile_id} ;;
+    sql_on: ${deel_premium.client_profile_id} = ${client.profile_id} ;;
   }
 }
 
@@ -27,9 +27,9 @@ explore: dim_user {
   label: "Product Users"
 }
 
-explore: dim_client {
+explore: clients {
   from: dim_profile
-  sql_always_where: ${dim_client.profile_type} = 'client' ;;
+  sql_always_where: ${clients.profile_type} = 'client' ;;
   label: "Product Clients"
 }
 
