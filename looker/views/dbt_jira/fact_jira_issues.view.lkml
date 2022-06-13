@@ -463,8 +463,14 @@ dimension_group: sla_start_timer{
 
   dimension: oshd_subcategory {
     type: string
-    sql: ${TABLE}."OSHD_REQUEST_TYPE" ;;
+    sql: ${TABLE}."OSHD_SUBCATEGORY" ;;
     description: "Indicates the type of request from OSHD subcategory customfield."
+  }
+
+  dimension: oshd_subcategory_2 {
+    type: string
+    sql: ${TABLE}."OSHD_SUBCATEGORY_2" ;;
+    description: "Indicates the type of request from OSHD subcategory 2 customfield - level below subcategory."
   }
 
   dimension: oshd_request_type {

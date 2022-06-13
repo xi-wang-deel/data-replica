@@ -469,7 +469,7 @@ decline_reason as (
         and ifh.value is not null
 ),
 
-oshd_request_type as (
+oshd_subcategory as (
     select
         ifh.issue_id,
         fo.name
@@ -482,7 +482,26 @@ oshd_request_type as (
                                 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443',
                                 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441',
                                 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442',
-                                'customfield_10453', 'customfield_10454', 'customfield_10665')
+                                'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705'
+)
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+oshd_subcategory_2 as (
+    select
+        ifh.issue_id,
+        fo.name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+        on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747',
+                                'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712',
+                                'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716',
+                                'customfield_10713', 'customfield_10715'
+)
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
 ),
@@ -841,7 +860,8 @@ combine as (
         coalesce(frt.number_of_comments,0) as number_of_comments,
         lc.last_comment_date,
         lfu.last_field_update_date,
-        ort.name as oshd_request_type,
+        sub.name as oshd_subcategory,
+        sub2.name as oshd_subcategory_2,
         ogt.name as oshd_gap_type,
         coalesce(oib.is_bug, false) as oshd_is_bug,
         lsu.last_status_updated_by_user,
@@ -926,8 +946,10 @@ combine as (
             on lc.issue_id = ilsp.issue_id
         left join last_field_update as lfu
             on lfu.issue_id = ilsp.issue_id
-        left join oshd_request_type as ort
-            on ort.issue_id = ilsp.issue_id
+        left join oshd_subcategory as sub
+            on sub.issue_id = ilsp.issue_id
+        left join oshd_subcategory_2 as sub2
+            on sub2.issue_id = ilsp.issue_id
         left join oshd_gap_type as ogt
             on ogt.issue_id = ilsp.issue_id
         left join oshd_is_bug as oib
@@ -1027,7 +1049,8 @@ select
     number_of_comments,
     last_comment_date,
     last_field_update_date,
-    oshd_request_type,
+    oshd_subcategory,
+    oshd_subcategory_2,
     oshd_gap_type,
     oshd_is_bug,
     last_status_updated_by_user,
