@@ -20,6 +20,13 @@ view: groups_members {
     description: "The ID of a group"
   }
 
+  dimension: group_name {
+    type: string
+    # hidden: yes
+    sql: ${TABLE}.group_name ;;
+    description: "The Group Name to get all members"
+  }
+
   dimension: user_id {
     type: number
     # hidden: yes

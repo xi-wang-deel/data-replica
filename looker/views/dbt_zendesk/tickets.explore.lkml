@@ -134,6 +134,12 @@ explore: tickets {
     relationship: many_to_one
   }
 
+  join: groups_members {
+    type: left_outer
+    sql_on: ${groups_members.user_id} = ${assignee.id} ;;
+    relationship: many_to_many
+  }
+
   join: tickets_rating {
     type: left_outer
     sql_on: ${tickets_rating.ticket_id} = ${tickets.id} ;;

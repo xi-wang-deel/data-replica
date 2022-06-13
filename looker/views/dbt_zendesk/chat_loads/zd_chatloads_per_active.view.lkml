@@ -2,6 +2,14 @@ view: zd_chatloads_per_active {
   sql_table_name: "DBT_ZENDESK_SUPPORT"."ZD_CHATLOADS_PER_ACTIVE"
     ;;
 
+  dimension: ticket_id {
+    type: number
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}."TICKET_ID" ;;
+  }
+
+
   dimension: total_active_clients {
     type: number
     hidden: yes
@@ -122,6 +130,12 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."TOTAL_DISTINCT_CARD_USERS" ;;
   }
 
+  dimension: zd_distinct_cards_tickets_escalated {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."ZD_CARDS_ESCALATED" ;;
+  }
+
   dimension: zd_cards_tickets_escalated_to_techops {
     type: number
     hidden: yes
@@ -200,7 +214,8 @@ view: zd_chatloads_per_active {
 
   measure: overall_cards_tickets_escalated_to_jira {
     type: average
-    sql: (${zd_cards_tickets_escalated_to_techops} + ${zd_cards_escalated_to_fintech} + ${zd_cards_escalated_to_payments_eng})  ;;
+    sql: (${zd_distinct_cards_tickets_escalated})  ;;
+    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
   }
 
   measure: overall_cards_tickets_escalated_to_techops {
