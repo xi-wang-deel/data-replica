@@ -125,6 +125,8 @@ explore: clients_for_case_studies {}
 
 explore: search_keywords {}
 
+explore: hubspot_email_campaigns {}
+
 explore: resource_downloads {}
 #   join: orders {
 #     relationship: many_to_one

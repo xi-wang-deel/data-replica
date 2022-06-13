@@ -90,6 +90,8 @@ sources:
     tables:
       - name: contact_form_submission
       - name: contact
+      - name: email_event
+      - name: email_campaign
     freshness:
       warn_after: { count: 24, period: hour }
 
