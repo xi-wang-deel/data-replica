@@ -80,6 +80,7 @@ active_card_users as (   -- same definition as in Looker dash 36 for Unique Acti
 card_tickets_ever_escalated_to as ( -- CTE for Fintech card users - they wanna check deel cards zd tickets ever escalated to these teams
     select
         date_trunc('month', jcl.field_updated_at) as month,
+        sum(case when (jcl.field_option_name in ('Technical Operations Team', 'Technical Operations Team', 'Payments Engineering Team')) then 1 else 0 end) as zd_cards_escalated,
         sum(case when (jcl.field_option_name = 'Technical Operations Team') then 1 else 0 end) as zd_cards_escalated_to_techops,
         sum(case when (jcl.field_option_name = 'FinTech Operations Team') then 1 else 0 end) as zd_cards_escalated_to_fintech,
         sum(case when (jcl.field_option_name = 'Payments Engineering Team') then 1 else 0 end) as zd_cards_escalated_to_payments_eng
@@ -113,6 +114,7 @@ select
     e.hris_oshd_tickets,
     e.onboarding_oshd_tickets,
     ac.total_distinct_card_users,
+    cee.zd_cards_escalated,
     cee.zd_cards_escalated_to_techops,
     cee.zd_cards_escalated_to_fintech,
     cee.zd_cards_escalated_to_payments_eng
