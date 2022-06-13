@@ -1,0 +1,1 @@
+drop table if exists transformation.dbt_netsuite.ns_transactions

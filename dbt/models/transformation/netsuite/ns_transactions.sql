@@ -1,16 +1,16 @@
 {{ config(
     materialized = "incremental",
     schema = "netsuite",
-    tags = ["netsuite"],
+    tags = ["netsuite", "hourly"],
     unique_key = "journal_entry_key",
+    on_schema_change = "sync_all_columns",
 ) }}
 
 
 with entry_types as (
     select distinct
         regexp_replace(reference, '[^0-9]+')::int as reference,
-        type,
-        entity
+        type
     from {{ source('deel_accounting', 'journalentries') }}
 )
 
@@ -21,7 +21,6 @@ select
     t.journal_type_id,
 
     regexp_replace(t.transaction_extid, '[^0-9]+')::int as entity_id,
-    je.entity as je_entity_type,
     je.type as je_event_type,
     invt.list_item_name as invoice_type,
     

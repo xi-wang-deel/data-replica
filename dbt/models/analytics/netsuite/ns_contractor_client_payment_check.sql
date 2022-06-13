@@ -8,7 +8,6 @@
 -- test for Contractor Invoice  Client Payment check WIPPPPPPP
 select 1 as v
 -- select
---     ci.je_entity_type,
 --     ci.je_event_type,
 --     ci.transaction_id as ns_transaction_id,
 --     ci.entity_id,

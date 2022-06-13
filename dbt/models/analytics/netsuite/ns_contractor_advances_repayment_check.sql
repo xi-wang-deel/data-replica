@@ -2,13 +2,12 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "netsuite",
-    tags = ["netsuite"]
+    tags = ["netsuite", "hourly"]
 ) }}
 
 -- test for Contractor Advances RE Payment Request -- Full of Falses
 
 select
-    ci.je_entity_type,
     ci.je_event_type,
     ci.transaction_id as ns_transaction_id,
     ci.entity_id,
