@@ -156,6 +156,11 @@ view: contracts_activity {
     sql: ${TABLE}."IS_ACTIVATED_OR_DEACTIVATED" ;;
   }
 
+  dimension: is_shielded {
+    type: yesno
+    sql: ${TABLE}."IS_SHIELDED" ;;
+  }
+
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string
