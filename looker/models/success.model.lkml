@@ -141,6 +141,8 @@ explore: churn_and_retention_2mth {
   }
 }
 
+explore: client_onboarding_and_feature_usage_funnel {}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   # strict_value_format: yes
