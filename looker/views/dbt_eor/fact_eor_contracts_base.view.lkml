@@ -617,7 +617,7 @@ view: fact_eor_contracts_base {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."LATE_START_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."LATE_START_DATE" ;;
   }
 
   dimension: management_fee {
