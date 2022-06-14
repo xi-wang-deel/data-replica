@@ -35,10 +35,17 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
         sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
         sum(case when tg.tag = 'long_hold_exit' then 1 else 0 end) as tag_long_hold_exit,
-        sum(case when tg.tag = 'reopened_by_jira_update' then 1 else 0 end) as tag_reopened_by_jira_update
+        sum(case when tg.tag = 'reopened_by_jira_update' then 1 else 0 end) as tag_reopened_by_jira_update,
+        sum(case when tg.tag = 'poa_verification' then 1 else 0 end) as tag_poa,
+        sum(case when tg.tag = 'deel_advance' then 1 else 0 end) as tag_advance,
+        sum(case when tg.tag = 'quote_requested' then 1 else 0 end) as tag_eor_quote,
+        sum(case when tg.tag = 'amendment_requested' then 1 else 0 end) as tag_eor_amendment,
+        sum(case when tg.tag in ('quote_requested', 'amendment_requested') then 1 else 0 end) as tag_eor_quote_and_amendment
+
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
-    where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update')
+    where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update',
+                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested')
     group by 1
 ),
 
@@ -256,7 +263,15 @@ select
     tg.tag_layla as is_layla,
     tg.tag_long_hold_exit as is_long_hold_exit,
     tg.tag_reopened_by_jira_update as is_reopened_by_jira_update,
+    tg.tag_poa,
+    tg.tag_advance,
+    tg.tag_eor_quote,
+    tg.tag_eor_amendment,
+    tg.tag_eor_quote_and_amendment,
 
+    substring(tic.description, position('Amount: **', tic.description) + 10, position('USD', tic.description) + -11) as advance_amount,
+    substring(tic.description, position('Contract ID', tic.description) + 15, 7) as quote_contract_id,
+    --substring(tic.description, position('Client email', tic.description) + 15, position('**Client country:', tic.description) +10) as quote_client_email,
 
     g.name as first_group_ever,
     sg.name as second_group_ever,
