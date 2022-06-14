@@ -5,7 +5,7 @@
     tags = ["netsuite", "hourly"]
 ) }}
 
--- test for Contractor Services & Early Withdrawal Payment
+-- Event 3 Payment to Contractor Services (row 103 - Event 3) & Early Withdrawal Payment to contractor ( row 329 - Event 2)
 
 select
     ci.je_event_type,
@@ -32,19 +32,23 @@ select
     fi.status as admin_status,
     fi.currency as admin_currency,
     fi.amount + fi.deel_fee as admin_amount_foreign,
+    fi.early_payout_fee,
     fi.contractor_profile_id as admin_contractor_id,
     le.legal_entity_id as admin_le_id,
     case
-        when ci.account_number = '131006' then iff(fi.amount = abs(ci.transaction_amount_foreign), true, false)
-        when ci.account_number = '132001' then iff((fi.amount + coalesce(fi.early_payout_fee,0) = abs(ci.transaction_amount_foreign)), true, false)
+        when ci.account_number = '131006' then iff(((fi.amount + coalesce(fi.adjustment,0) = abs(ci.transaction_amount_foreign)) or fi.payment_amount = abs(ci.transaction_amount_foreign)), true, false)
+        when ci.account_number = '132001' then iff((fi.amount + coalesce(fi.adjustment,0) + coalesce(fi.early_payout_fee,0) = abs(ci.transaction_amount_foreign)), true, false)
         when ci.account_number = '400007' then iff( -fi.early_payout_fee = abs(ci.transaction_amount_foreign), true, false)
-    end as amount_advance_check,
+    end as amount_check,
     iff((ci.transaction_date::date = fi.paid_at::date or ci.transaction_date::date = fi.paid_at::date + 1), true, false) as date_check,
     iff(ci.currency_name = fi.currency, true, false) as currency_check,
     case
         when ci.account_number in ('132001', '400007') then iff(ci.deel_platform_legal_entity_id = fi.contractor_profile_id, true, false)
         when ci.account_number = '131006' then iff(ci.deel_platform_legal_entity_id = le.legal_entity_id, true, false)
     end as client_or_contractor_id_check
+    --(fi.amount + coalesce(fi.adjustment,0) = abs(ci.transaction_amount_foreign)) as test,
+     --(fi.amount + coalesce(fi.adjustment,0) - abs(ci.transaction_amount_foreign))  as test2,
+      --(fi.amount + coalesce(fi.adjustment,0) + coalesce(fi.early_payout_fee,0) - abs(ci.transaction_amount_foreign)) as test3
 from
     {{ ref('ns_transactions') }} as ci
     left join {{ ref('fact_invoices') }} as fi
@@ -56,5 +60,7 @@ from
 where 
     ci.journal_type_id = 20
     and ci.account_number in ('131006', '400007', '132001')
+    --and ci.je_event_type is not null
+
 
     

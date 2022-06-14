@@ -5,7 +5,7 @@
     tags = ["netsuite", "hourly"]
 ) }}
 
--- test for Contractor Advances Payment Request
+-- test for Contractor Advances Payment Request (row 249 - event 1)
 
 select
     ci.je_event_type,

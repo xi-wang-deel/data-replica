@@ -5,7 +5,8 @@
     tags = ["netsuite", "hourly"]
 ) }}
 
--- test for Contractor Advances RE Payment Request -- Full of Falses
+-- test for Contractor Advances RE Payment Request - Client Pays Deel  ( Row 300 Event 3)
+-- Full of Falses
 
 select
     ci.je_event_type,

@@ -5,7 +5,7 @@
     tags = ["netsuite", "hourly"]
 ) }}
 
--- test for Contractor Invoice Creation to Client & Payment to Contractor & EOR
+--  Contractor Invoice Creation to Client (row 4 - event 1)  & EOR
 
 select
     ci.je_event_type,
@@ -38,7 +38,7 @@ select
     fi.currency as admin_currency,
     fi.amount + fi.deel_fee as admin_amount_foreign,
     iff(fi.amount + fi.deel_fee + fi.adjustment = abs(ci.transaction_amount_foreign), true, false) as amount_invoice_check,--fi.amount + fi.deel_fee
-    iff((ci.transaction_date::date = fi.created_at::date or ci.transaction_date::date = fi.created_at::date + 1), true, false) as date_check,
+    iff((ci.transaction_date::date = fi.created_at::date or ci.transaction_date::date = fi.created_at::date + 1 or ci.transaction_date::date = fi.updated_at::date), true, false) as date_check,
     iff(ci.currency_name = fi.currency, true, false) as currency_check,
     iff(ci.customer_name::string = rtrim(le.name, ' ')::string, true, false) as customer_check
 from
