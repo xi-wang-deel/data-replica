@@ -14,7 +14,8 @@ select
     utm_source as source, --utm_source = 'gated_assets' for DR-2859
     utm_medium as medium, --utm_medium = 'pdf' for DR-2859
     utm_campaign as campaign,
-    count(heap_session_id) as session_count
+    count(heap_session_id) as session,
+    count(heap_user_id) as visitor
 --from transformation.dbt_heap.base_sessions
 from
     {{ ref('base_sessions') }}

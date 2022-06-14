@@ -29,11 +29,12 @@ select
     sum(c.delivered_count) as delivered,
     sum(c.open_count) as open,
     sum(c.click_count) as click,
-    sum(s.session_count) as session,
+    sum(s.session) as session,
+    sum(s.visitor) as visitor,
     sum(a.attribution_demo_booked) as demo_booked
 from campaign_stats c
 left join --analytics.dbt_marketing.non_paid_camp_raw_stats s
-        {{ ref('non_paid_camp_raw_stats') }} s
+        {{ ref('heap_website_sessions') }} s
     on c.name = s.campaign
     and c.day = s.session_date
 left join --transformation.dbt_attribution.attribution_whole_funnel_pivot a

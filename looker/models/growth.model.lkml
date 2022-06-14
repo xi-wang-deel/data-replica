@@ -119,7 +119,7 @@ explore: inbound_leads_forecast_q421 {}
 
 explore: mailing_list {}
 
-explore: non_paid_camp_stats {}
+explore: heap_website_sessions {}
 
 explore: clients_for_case_studies {}
 

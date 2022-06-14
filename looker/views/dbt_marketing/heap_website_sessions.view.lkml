@@ -1,5 +1,5 @@
-view: non_paid_camp_stats {
-  sql_table_name: "DBT_MARKETING"."NON_PAID_CAMP_RAW_STATS"
+view: heap_website_sessions {
+  sql_table_name: "DBT_MARKETING"."HEAP_WEBSITE_SESSIONS"
     ;;
 
     dimension_group: session_date {
@@ -55,7 +55,13 @@ view: non_paid_camp_stats {
     dimension: d_session {
       type: number
       hidden:  yes
-      sql: ${TABLE}."SESSION_COUNT" ;;
+      sql: ${TABLE}."SESSION" ;;
+    }
+
+    dimension: d_visitor {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."VISITOR" ;;
     }
 
     ################
@@ -65,6 +71,12 @@ view: non_paid_camp_stats {
     measure: session {
       type: sum
       sql: ${d_session} ;;
+      drill_fields: []
+    }
+
+    measure: visitor {
+      type: sum
+      sql: ${d_visitor} ;;
       drill_fields: []
     }
   }

@@ -52,6 +52,12 @@ view: hubspot_email_campaigns {
       sql: ${TABLE}."SESSION" ;;
     }
 
+    dimension: d_visitor {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."VISITOR" ;;
+    }
+
     dimension: d_demo_booked {
       type: number
       hidden:  yes
@@ -89,6 +95,12 @@ view: hubspot_email_campaigns {
     measure: session {
       type: sum
       sql: ${d_session} ;;
+      drill_fields: []
+    }
+
+    measure: visitor {
+      type: sum
+      sql: ${d_visitor} ;;
       drill_fields: []
     }
 
