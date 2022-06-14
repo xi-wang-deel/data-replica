@@ -622,6 +622,7 @@ employment_country as (
 deel_user_profile_id as (
     select
         ifh.issue_id,
+        ifh.value as admin_link_to_the_profile,
         split_part(split_part(ifh.value, 'users/',2),'/',1) as vitally_id
     from
         {{ source('jira','issue_field_history') }} as ifh
@@ -892,6 +893,7 @@ combine as (
         ilsp.is_reporter_employee_experience,
         ec.employment_country,
         dupi.vitally_id as deel_user_profile_id,
+        dupi.admin_link_to_the_profile,
         ort2.value as request_type_v2,
         case
             when wp.withdrawal_provider ilike '%jpm%' then 'jpmorgan'
@@ -1087,6 +1089,7 @@ select
     is_reporter_employee_experience,
     employment_country,
     deel_user_profile_id,
+    admin_link_to_the_profile,
     request_type_v2,
     withdrawal_provider,
     eor_main_category,

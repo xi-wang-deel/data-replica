@@ -180,6 +180,7 @@ select
     hvi.high_value,
     cea.assignees,
     ji.deel_user_profile_id,
+    ji.admin_link_to_the_profile,
     ji.request_type_v2,
     ji.withdrawal_provider,
     ji.withdrawal_currency,
