@@ -23,7 +23,6 @@ view: client_onboarding_and_feature_usage_funnel {
 
   dimension: legal_entity_country_code {
     type: string
-    hidden: yes
     sql: ${TABLE}."LEGAL_ENTITY_COUNTRY_CODE" ;;
   }
 
