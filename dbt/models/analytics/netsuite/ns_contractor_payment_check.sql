@@ -56,5 +56,5 @@ from
 where 
     ci.journal_type_id = 20
     and ci.account_number in ('131006', '400007', '132001')
-    and ci.journal_entry_id in ('JEINC755212', 'JEINC2208093')
+
     
