@@ -43,6 +43,9 @@ active_contracts as (
         c.contract_type,
         c.status as contract_status,
         c.completed_at as completed_date,
+        c.country,
+        c.state,
+        c.job_title_name,
         coalesce(ec.late_start_date, ec.start_date, c.effective_date ) as start_date,
         cli.email as client_email,
         cli.name as client_name,
@@ -134,6 +137,9 @@ select
     eor_type,
     eor_active_type,
     is_payroll_active,
+    country,
+    state,
+    job_title_name,
     case when previous_date is null or previous_date < date - interval '1 day' then 'activated_contract'
          when next_date is null and date < current_date() then 'deactivated_contract'
     end as is_activated_or_deactivated

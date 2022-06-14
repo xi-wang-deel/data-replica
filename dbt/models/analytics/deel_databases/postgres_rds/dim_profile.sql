@@ -130,6 +130,19 @@ select
     coalesce(ps.company_data['personal']['firstName']::varchar, split_part(ps.name, ' ', 1)) as first_name,
     coalesce(ps.company_data['personal']['lastName']::varchar, split_part(ps.name, ' ', -1)) as last_name,
     ps.dob as birth_date,
+    case
+        when date_trunc('year', birth_date) >= '1900-01-01'
+            and date_trunc('year', birth_date) <= date_trunc('year', current_date::date)
+            then date_part('year',current_date) - date_part('year', birth_date)
+    end as age,
+    case
+        when age between 16 and 24 then '16 - 24'
+        when age between 25 and 34 then '25 - 34'
+        when age between 35 and 44 then '35 - 44'
+        when age between 45 and 54 then '45 - 54'
+        when age between 55 and 64 then '55 - 64'
+        when age between 65 and 80 then '65 - 80'
+    end as age_bracket,
     ps.company_data['personal']['country']::varchar as residential_country,
     coalesce(ps.company_data['personal']['province']::varchar, ps.company_data['province']::varchar, ps.company_data['state']::varchar, ps.company_data['personal']['state']::varchar, 'Unknown') as residential_province,
     coalesce(ps.company_data['personal']['city']::varchar, ps.company_data['city']::varchar, ps.company_data['entityType']['city']::varchar, ps.company_data['registration']['city']::varchar, ps.company_data['invoice']['city']::varchar, 'Unknown') as city,
