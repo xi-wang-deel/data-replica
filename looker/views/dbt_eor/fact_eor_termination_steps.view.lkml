@@ -56,6 +56,11 @@ view: fact_eor_termination_steps {
     sql: ${TABLE}."STEP_0_REQUEST_DATA_REASONDETAIL" ;;
   }
 
+  dimension: step_0_request_data_reason {
+    type: string
+    sql: ${TABLE}."STEP_0_REQUEST_DATA_REASON" ;;
+  }
+
   dimension_group: step_0_request_deleted {
     type: time
     timeframes: [
