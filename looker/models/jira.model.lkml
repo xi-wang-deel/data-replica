@@ -267,6 +267,13 @@ explore: fact_jira_issues {
     relationship: many_to_one
   }
 
+  join: dim_profile {
+    from: dim_profile
+    type: left_outer
+    sql_on: ${dim_profile.profile_id}::text = ${fact_jira_issues.deel_user_profile_id} ;;
+    relationship: one_to_one
+  }
+
 
 }
 

@@ -623,6 +623,22 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."AMOUNT_TO_BE_REFUNDED" ;;
   }
 
+  dimension: deel_user_profile_id {
+    type: string
+    sql: ${TABLE}."DEEL_USER_PROFILE_ID" ;;
+  }
+
+  dimension: admin_link_to_the_profile {
+    type: string
+    sql: ${TABLE}."ADMIN_LINK_TO_THE_PROFILE" ;;
+    link: {
+      label: "Go to admin"
+      url: "{{ value }}"
+    }
+
+  }
+
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

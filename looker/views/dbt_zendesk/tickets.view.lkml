@@ -726,6 +726,42 @@ view: tickets{
     sql:${TABLE}.product_area;;
   }
 
+  dimension: has_poa_tag {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: case when ${TABLE}."TAG_POA" = 1 then true else false end;;
+    description: "Tickets with tag poa_verification."
+  }
+
+  dimension: has_advance_tag {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: case when ${TABLE}."TAG_ADVANCE" = 1 then true else false end;;
+    description: "Tickets with tag deel_advance."
+  }
+
+  dimension: has_eor_quote_tag {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: case when ${TABLE}."TAG_EOR_QUOTE" = 1 then true else false end;;
+    description: "Tickets with tag quote_requested."
+  }
+
+  dimension: has_eor_amendment_tag {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: case when ${TABLE}."TAG_EOR_AMENDMENT" = 1 then true else false end;;
+    description: "Tickets with tag amendment_requested."
+  }
+
+  dimension: has_eor_quote_or_amendment_tag {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: case when ${TABLE}."TAG_EOR_QUOTE_AND_AMENDMENT" = 1 then true else false end;;
+    description: "Tickets with tag quote_requested or tag amendment_requested."
+  }
+
+
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
   ##############################################################
@@ -1641,6 +1677,45 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  ###################
+  #                 #
+  # MEASURES FOR BO #
+  ###################
+
+  measure: count_tickets_with_poa_tag {
+    group_label: "BO dimensions"
+    type: count
+    filters: [has_poa_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_tickets_with_advance_tag {
+    group_label: "BO dimensions"
+    type: count
+    filters: [has_advance_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_tickets_with_eor_quote_tag {
+    group_label: "BO dimensions"
+    type: count
+    filters: [has_eor_quote_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_tickets_with_amendment_tag {
+    group_label: "BO dimensions"
+    type: count
+    filters: [has_eor_amendment_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_tickets_with_eor_quote_or_amendment_tag {
+    group_label: "BO dimensions"
+    type: count
+    filters: [has_eor_quote_or_amendment_tag: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
 
 
 ##############################################################
