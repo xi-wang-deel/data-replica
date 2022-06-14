@@ -33,6 +33,11 @@ view: fact_contracts {
     sql: ${TABLE}."IS_ACTIVE_NOW" ;;
   }
 
+  dimension: is_shielded {
+    type: yesno
+    sql: ${TABLE}."IS_SHIELDED" ;;
+  }
+
   dimension: team_id {
     type: number
     sql: ${TABLE}."TEAM_ID" ;;
