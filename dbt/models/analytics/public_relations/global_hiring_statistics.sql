@@ -75,17 +75,20 @@ contract_country_statistics as (
         c.country,
         c.state,
         coalesce(c.job_title_name, ec.job_title) as job_title,
+        org.industry,
         con.age_bracket,
         count_if(c.is_month_last_day_or_now = 1) as total_workers,
-        count_if(c.country != cli.country and c.is_month_last_day_or_now = 1) as total_remote_workers,
+        count_if(c.country != hiring_country and c.is_month_last_day_or_now = 1) as total_remote_workers,
         count_if(date(c.start_date) = c.date) as total_new_workers,
-        count_if(date(c.start_date) = c.date and c.country != cli.country) as total_new_remote_workers,
+        count_if(date(c.start_date) = c.date and c.country != hiring_country) as total_new_remote_workers,
         sum(case when c.is_month_last_day_or_now = 1 then csal.annual_salary_usd else 0 end) as total_workers_salary,
-        sum(case when c.country != cli.country and c.is_month_last_day_or_now = 1 then csal.annual_salary_usd else 0 end) as total_remote_workers_salary,
+        sum(case when c.country != hiring_country and c.is_month_last_day_or_now = 1 then csal.annual_salary_usd else 0 end) as total_remote_workers_salary,
         sum(case when date(c.start_date) = c.date then csal.annual_salary_usd else 0 end) as total_new_workers_salary,
-        sum(case when date(c.start_date) = c.date and c.country != cli.country then csal.annual_salary_usd else 0 end) as total_new_remote_workers_salary,
+        sum(case when date(c.start_date) = c.date and c.country != hiring_country then csal.annual_salary_usd else 0 end) as total_new_remote_workers_salary,
         count(distinct case when c.is_month_last_day_or_now = 1 then c.organization_id end) as total_hiring_organizations,
-        count(distinct case when date(c.start_date) = c.date then c.organization_id end) as total_hiring_organizations_new_workers
+        count(distinct case when c.country != hiring_country and c.is_month_last_day_or_now = 1 then c.organization_id end) as total_hiring_organizations_remote_workers,
+        count(distinct case when date(c.start_date) = c.date then c.organization_id end) as total_hiring_organizations_new_workers,
+        count(distinct case when date(c.start_date) = c.date and c.country != hiring_country then c.organization_id end) as total_hiring_organizations_new_remote_workers
     from 
         {{ ref('fact_contracts_activity') }} c
         left join {{ ref('dim_profile') }} con
@@ -100,7 +103,7 @@ contract_country_statistics as (
             on c.contract_id = csal.contract_id
             and csal.month_scaling is not null
     where c.contract_type not in ('employee', 'shield_msa')
-    group by 1,2,3,4,5,6
+    group by 1,2,3,4,5,6,7
 )
 
 select

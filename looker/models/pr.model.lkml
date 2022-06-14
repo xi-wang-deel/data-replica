@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_okrs/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
+include: "../views/dbt_public_relations/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 
 ################
@@ -123,5 +124,20 @@ explore: fact_withdrawal {
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
+  }
+}
+
+explore: global_hiring_statistics{
+  join: country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${global_hiring_statistics.country} = ${country.alpha_2} ;;
+  }
+  join: hiring_country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${global_hiring_statistics.hiring_country} = ${hiring_country.alpha_2} ;;
   }
 }
