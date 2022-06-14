@@ -225,7 +225,7 @@ from
     left join service_fee f
         on c.contract_id = f.contract_id
         and d.month_date = f.created_month
-where exists (select 1 from {{ ref('fact_invoices') }} where status = 'paid' and contract_id = c.contract_id)
+where exists (select 1 from {{ ref('fact_invoices') }} where status = 'paid' and type = 'PAYMENT' and contract_id = c.contract_id)
 order by
     c.contract_id,
     ifnull(s.team_id, c.team_id),
