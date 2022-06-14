@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "success",
-    tags = ["hourly", "revenue"]
+    tags = ["hourly", "success"]
 ) }}
 
 with main_data as (
@@ -116,7 +116,7 @@ last_month_by_org as (
         current_revenue as final_revenue
     from
         initial_activity
-    where analysed_month not in (date_trunc('month', current_timestamp()), date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
+    where analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
     qualify row_number() over(partition by organization_id order by analysed_month desc) = 1
 ),
 
@@ -127,7 +127,7 @@ latest_churn_by_org as (
     from
         initial_activity
     where activity_type = 'Churn 2 mths'
-        and analysed_month not in (date_trunc('month', current_timestamp()), date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
+        and analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
     qualify row_number() over(partition by organization_id order by analysed_month desc) = 1
 ),
 
@@ -137,7 +137,7 @@ is_last_month_churn as (
         activity_type = 'Churn 2 mths' as latest_is_churn
     from
         initial_activity
-    where analysed_month not in (date_trunc('month', current_timestamp()), date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
+    where analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
     qualify row_number() over(partition by organization_id order by analysed_month desc) = 1
 ),
 

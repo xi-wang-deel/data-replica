@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "success",
-    tags = ["hourly", "revenue"]
+    tags = ["hourly", "success"]
 ) }}
 
 --Customers who completed profile set up
