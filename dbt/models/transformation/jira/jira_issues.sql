@@ -716,6 +716,30 @@ what_type_of_access_is_required as (
          fo.name is not null
 ),
 
+contractor_name as (
+    select
+        ifh.issue_id,
+        ifh.value as contractor_name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10213')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+amount_to_be_refunded as (
+    select
+        ifh.issue_id,
+        ifh.value as amount_to_be_refunded
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10745')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 labels_array as (
     select
         multi2.issue_id,
@@ -880,7 +904,9 @@ combine as (
         wil.what_is_lacking_author_name,
         wto.what_type_of_access_is_required,
         wto.what_type_of_access_is_required_author_name,
-        laba.labels_array
+        laba.labels_array,
+        cn.contractor_name,
+        atbr.amount_to_be_refunded
 
     from
         issues as ilsp
@@ -974,6 +1000,10 @@ combine as (
             on wto.issue_id = ilsp.issue_id
         left join labels_array as laba
             on laba.issue_id = ilsp.issue_id
+        left join contractor_name as cn
+            on cn.issue_id = ilsp.issue_id
+        left join amount_to_be_refunded as atbr
+            on atbr.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -1065,7 +1095,9 @@ select
     what_is_lacking_author_name,
     what_type_of_access_is_required,
     what_type_of_access_is_required_author_name,
-    labels_array
+    labels_array,
+    contractor_name,
+    amount_to_be_refunded
 
 from combine
 

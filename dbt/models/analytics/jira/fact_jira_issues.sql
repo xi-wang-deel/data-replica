@@ -190,7 +190,9 @@ select
     ji.what_type_of_access_is_required_author_name,
     lab.label_was_escalated_to_engineering,
     lab.label_was_escalated_to_fintechops,
-    lab.label_was_escalated_to_techops
+    lab.label_was_escalated_to_techops,
+    ji.contractor_name,
+    ji.amount_to_be_refunded
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id

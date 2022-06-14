@@ -613,6 +613,16 @@ dimension_group: sla_start_timer{
     description: "When ticket labeled as escalated to Techops"
   }
 
+  dimension: contractor_name {
+    type: string
+    sql: ${TABLE}."CONTRACTOR_NAME" ;;
+  }
+
+  dimension: amount_to_be_refunded {
+    type: string
+    sql: ${TABLE}."AMOUNT_TO_BE_REFUNDED" ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
