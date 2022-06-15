@@ -103,11 +103,7 @@ root_cause_input as (
                                 'product_general__general_info__service_fees_inquiry',
                                 'account__general__feedback/request',
                                 'product_general__insurance__general_information_or_questions',
-                                'product_general__reports__general_information',
-                                'product_general__reports__feedback/request',
-                                'product_general__reports__other',
                                 'product_general__insurance__other',
-                                'product_general__reports__issue_with_an_exisitng_report',
                                 'product_general__insurance__not_able_to_request_a_quote',
                                 'other__random/spam__random/spam',
                                 'other__duplicate_conversation__duplicate_conversation',
@@ -118,7 +114,11 @@ root_cause_input as (
                                 'contractor_contracts__managing__dpa_agreements',
                                 'contractor_contracts__managing__upgrade_to_deel_premium',
                                 'contractor_contracts__setup__deel_premium_-_general_questions_and_information') then 'Extra'
-            when tfh.value in ('contractor_contracts__managing__contract_list_buttons_and_ui') then 'HRIS'
+            when tfh.value in ('contractor_contracts__managing__contract_list_buttons_and_ui',
+                                'product_general__reports__general_information',
+                                'product_general__reports__issue_with_an_exisitng_report',
+                                'product_general__reports__other',
+                                'product_general__reports__feedback/request') then 'HRIS'
             when tfh.value ilike 'payments%' then 'Payments'
             when tfh.value ilike 'integrations%' then 'Integrations'
             when tfh.value ilike 'contract%' then 'Contracts Core'
