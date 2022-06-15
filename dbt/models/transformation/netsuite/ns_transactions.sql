@@ -29,6 +29,7 @@ select
     lower(tl.non_posting_line) = 'yes' as is_transaction_non_posting,
     t.trandate as transaction_date,
     t.due_date as transaction_due_date,
+    t.date_deleted as transaction_deleted_at,
     t.transaction_type as transaction_type,
     t.link_to_invoice,
     (lower(t.is_advanced_intercompany) = 'yes' or lower(t.is_intercompany) = 'yes') as is_transaction_intercompany,
@@ -73,7 +74,51 @@ select
     iff(lower(ac.type_name) = 'income' or lower(ac.type_name) = 'other income', -tl.amount_foreign, tl.amount_foreign) as transaction_amount_foreign,
     t.exchange_rate,
     {{ dbt_greatest(['t._fivetran_synced', 'tl._fivetran_synced']) }} as updated_at,
-    {{ dbt_utils.surrogate_key(['t.transaction_id', 'tl.transaction_line_id']) }} as journal_entry_key
+    {{ dbt_utils.surrogate_key(['t.transaction_id', 'tl.transaction_line_id']) }} as journal_entry_key,
+
+  -- Adding Mapping to Revenue Streams
+
+    case
+        when ac.accountnumber = '400006' then 1                                            -- AdvanceFee
+        when ac.accountnumber = '400025' then 2                                             --Deel Card Delivery Fee
+        --when when ac.accountnumber = '' then 3                                            --Deel Card Interchange - missing in NS
+        when ac.accountnumber = '400027' then 4                                             --Deel New Card Fee
+        when ac.accountnumber = '400002' then 5                                             -- Deel Shield
+        --when ac.accountnumber = '' then 6                                                 -- dlocal missing in NS
+        when ac.accountnumber = '400020' then 7                                             -- DPA Agreement
+        when ac.accountnumber = '400007' then 8                                             -- Early Payout
+        when ac.accountnumber = '400003' then 9                                             -- Eor Revenues
+        when ac.accountnumber = '400005' then 10                                            -- Eor RevenuesGrid
+        when ac.accountnumber = '400021' then 11                                            -- Deel Equipment Fee
+        --when ac.accountnumber = '' then 12                                                -- fx Advance is Missing in NS
+        when ac.accountnumber = '400028' then 13                                            -- fxDeel Cards
+        when ac.accountnumber = '400029' then 14                                            -- fx Deel Card Spend
+        --when ac.accountnumber = '' then 15                                                -- fxDeelCrypto
+        when ac.accountnumber = '400008' and tl.memo = 'Exchange fee' then 16               -- fxPayinSpread
+        when ac.accountnumber = '400009' then 17                                            --fxPayoutSpread
+        when ac.accountnumber = '400013' then 18                                            --PayinProviderFixed
+        when ac.accountnumber = '400008' and tl.memo = 'Spread payin' then 19               --payinProviderVariable
+        when ac.accountnumber = '400053' then 20                                            --paymentFees
+        --when ac.accountnumber = '' then 21                                                --payoneer
+        --when ac.accountnumber = '' then 22                                                --payoneerBankTransfer
+        when ac.accountnumber = '400015' then 23                                            --payoutExchangeFixed
+        when ac.accountnumber = '400016' then 24                                            --payoutExchangeVariable
+        when ac.accountnumber = '400017' then 25                                            --payoutProviderFixed
+        when ac.accountnumber = '400018' then 26                                            --payoutProviderVariable
+        --when ac.accountnumber = '' then 27                                                --paypal
+        when ac.accountnumber = '400001' and tl.memo = 'SaaS fee' then 28                   --saasFees
+        when ac.accountnumber = '400001' and tl.memo = 'Deel transaction fee (%)' then 29   --serviceFees
+        --when ac.accountnumber = '' then 30                                                --transferwiseFee
+        --when ac.accountnumber = '' then 31                                                --transferwiseRevenue
+        when ac.accountnumber = '400023' then 32                                            --payoutProviderVariable
+        --when ac.accountnumber = '' then 33                                                --subrental
+        when ac.accountnumber = '400001' and tl.memo = 'Deel premium fee' then 34           --deelPremium
+        --when ac.accountnumber = '' then 35                                                --deelGlobalPayroll
+        when ac.accountnumber = '400048' then 36                                            --roots
+        --when ac.accountnumber = '400023' then 37                                          --eorImmigrationServices
+    end as revenue_stream_id
+
+
 from 
     {{ source('netsuite', 'transactions') }} as t
     left join {{ source('netsuite', 'transaction_lines') }} as tl
@@ -131,8 +176,9 @@ from
       on sub.subsidiary_id = tl.subsidiary_id
 
 where
-    (ap.fiscal_calendar_id is null
-    or ap.fiscal_calendar_id = (select fiscal_calendar_id from {{ source('netsuite', 'subsidiaries') }} where parent_id is null))
+    t.date_deleted is null
+ --   (ap.fiscal_calendar_id is null
+ --   or ap.fiscal_calendar_id = (select fiscal_calendar_id from {{ source('netsuite', 'subsidiaries') }} where parent_id is null))
 
     {% if is_incremental() %}
     and (t._fivetran_synced > (select max(updated_at) from {{ this }}) -- this one might not be needed
