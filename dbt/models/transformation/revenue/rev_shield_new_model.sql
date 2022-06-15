@@ -31,7 +31,7 @@ shield_invoices as (
     inv.paid_at,
     inv.issued_at,
     hr.currency as invoice_item_currency,
-    hr.shield_source_invoice_id,
+    -- hr.shield_source_invoice_id,  -- Invoice 3583087 has more than one id. That creates dups in revenue
     hr.shield_source_contract_id,
     iff(inv.currency_rates['rates'][hr.currency] is null and hr.currency like 'USD%', 1, inv.currency_rates['rates'][hr.currency]::numeric(38,8)) as rate,
     inv.currency_rates['risks'][hr.currency]::numeric(38, 8) as fx_risks,
@@ -50,7 +50,7 @@ shield_invoices as (
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
         and hr.type = 'management_fee'
     group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
 )
 
 select
@@ -67,7 +67,7 @@ select
     si.profile_id,
     si.team_id,
     si.shield_source_contract_id,
-    si.shield_source_invoice_id,
+    -- si.shield_source_invoice_id,
     si.invoice_item_currency,
     coalesce(si.fx_rate_from_invoice, fxt.rate) as fx_rate,
     si.management_fee,
