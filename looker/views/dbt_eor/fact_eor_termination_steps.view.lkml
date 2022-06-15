@@ -1051,8 +1051,32 @@ view: fact_eor_termination_steps {
     end;;
   }
 
-#
 
+# SETS
+
+  set: detail {
+    fields: [
+      contract.admin_dash_link,
+      eor_terminations.status,
+      eor_terminations.termination_type,
+      eor_termination_steps.step_0_request_data_reason,
+      country.country,
+      organization.company_name,
+      organization.csm,
+      eor_terminations.updated_time,
+      step_0_request_confirmed_time,
+      step_1_ex_review_confirmed_time,
+      step_2_csm_review_confirmed_time,
+      step_3_legal_review_confirmed_time,
+      step_5_end_details_confirmed_time,
+      step_6_offboarding_payments_confirmed_time,
+      step_7_documents_confirmed_time,
+      step_8_unenrollment_confirmed_time,
+      step_9_offcycle_invoice_confirmed_time,
+      step_10_fee_and_adjustments_confirmed_time,
+      step_11_deposit_refund_confirmed_time
+    ]
+  }
 
 # MEASURES
 
@@ -1061,6 +1085,7 @@ view: fact_eor_termination_steps {
     label: "Avg days to unenrollment is completed."
     value_format: "0.00"
     sql: ${hours_to_unenrollment_confirmed} / 24 ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_employee_experience_processing_time_hours {
@@ -1068,6 +1093,7 @@ view: fact_eor_termination_steps {
     label: "Avg days of termination processing by EX team"
     value_format: "0.00"
     sql: ${employee_experience_processing_time_hours} / 24 ;;
+    drill_fields: [detail*]
   }
 
   #PROCESSING TIME MEASURES
@@ -1078,6 +1104,7 @@ view: fact_eor_termination_steps {
     group_label: "Processing times"
     value_format: "0.00"
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_1" end ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_hours_to_complete_step_2_csm_review {
@@ -1086,6 +1113,7 @@ view: fact_eor_termination_steps {
     group_label: "Processing times"
     value_format: "0.00"
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_2" end ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_hours_to_complete_step_3_legal_review {
@@ -1094,6 +1122,7 @@ view: fact_eor_termination_steps {
     group_label: "Processing times"
     value_format: "0.00"
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_3" end ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_hours_to_complete_step_5_end_details {
@@ -1102,6 +1131,7 @@ view: fact_eor_termination_steps {
     group_label: "Processing times"
     value_format: "0.00"
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_5" end ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_hours_to_complete_step_6_offboarding_payments {
@@ -1110,6 +1140,7 @@ view: fact_eor_termination_steps {
     group_label: "Processing times"
     value_format: "0.00"
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_6" end ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_hours_to_complete_step_7_documents {
@@ -1118,6 +1149,7 @@ view: fact_eor_termination_steps {
     group_label: "Processing times"
     value_format: "0.00"
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_7" end ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_hours_to_complete_step_8_unenrollment {
@@ -1126,6 +1158,7 @@ view: fact_eor_termination_steps {
     group_label: "Processing times"
     value_format: "0.00"
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_8" end ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_hours_to_complete_step_9_offcycle_invoice {
@@ -1134,6 +1167,7 @@ view: fact_eor_termination_steps {
     group_label: "Processing times"
     value_format: "0.00"
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_9" end ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_hours_to_complete_step_10_fee_and_adjustments {
@@ -1142,6 +1176,7 @@ view: fact_eor_termination_steps {
     group_label: "Processing times"
     value_format: "0.00"
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_10" end ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_hours_to_complete_step_11_deposit_refund {
@@ -1150,6 +1185,7 @@ view: fact_eor_termination_steps {
     group_label: "Processing times"
     value_format: "0.00"
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_11" end ;;
+    drill_fields: [detail*]
   }
 
   measure: avg_hours_offboarding_processing_time{
@@ -1168,6 +1204,7 @@ view: fact_eor_termination_steps {
           + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_9", 0)
           + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_10", 0)
           + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_11", 0) end;;
+    drill_fields: [detail*]
   }
 
   measure: avg_days_offboarding_processing_time{
@@ -1186,5 +1223,6 @@ view: fact_eor_termination_steps {
           + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_9", 0)
           + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_10", 0)
           + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_11", 0)) / 24 end;;
+    drill_fields: [detail*]
   }
 }

@@ -163,11 +163,14 @@ view: fact_eor_terminations {
 
   set: detail {
     fields: [
-      eor_contract_id,
+      contract.admin_dash_link,
       status,
-      days_since_last_termination_update,
-      updated_time,
-      fact_contracts.admin_dash_link
+      termination_type,
+      eor_termination_steps.step_0_request_data_reason,
+      country.country,
+      organization.company_name,
+      organization.csm,
+      updated_time
     ]
   }
 
@@ -197,6 +200,16 @@ view: fact_eor_terminations {
       end ;;
   }
 
+  dimension: dynamic_timeframe_updated {
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${updated_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${updated_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${updated_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${updated_quarter}
+      end ;;
+  }
 ################
 #---MEASURES---#
 ################
