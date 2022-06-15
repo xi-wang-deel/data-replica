@@ -134,7 +134,15 @@ explore: tickets {
     relationship: many_to_one
   }
 
+  join: chats_groups_members {
+    from: groups_members
+    type: left_outer
+    sql_on: ${chats_groups_members.user_id} = ${tickets_chats.assigned_agent_id} ;;
+    relationship: many_to_many
+  }
+
   join: groups_members {
+    from: groups_members
     type: left_outer
     sql_on: ${groups_members.user_id} = ${assignee.id} ;;
     relationship: many_to_many

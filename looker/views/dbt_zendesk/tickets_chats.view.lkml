@@ -90,6 +90,12 @@ view: tickets_chats {
     sql: ${TABLE}.conversation_end ;;
   }
 
+  dimension: assigned_agent_id{
+    type: number
+    hidden: yes
+    sql: ${TABLE}.assigned_agent_id ;;
+  }
+
   dimension: agent{
     type: string
     sql: ${TABLE}.assigned_agent ;;
