@@ -74,7 +74,7 @@ def audit_logs():
             insert into {raw_db}.public.audit_cdc
             select * 
             from {raw_db}.api.audit
-            where captured_at > {last_destination_date}
+            where captured_at > '{last_destination_date}'
             order by captured_at;
         """
         return copy_sql
