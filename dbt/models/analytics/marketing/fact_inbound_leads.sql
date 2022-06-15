@@ -90,6 +90,7 @@ select
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar') then 'webinar'
         when sf.lead_source in ('Inbound-Event', 'Inbound - Event') then 'event'
+        when sf.lead_source in ('Inbound-G2') then 'g2'
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch
     end as channel_last_touch,
