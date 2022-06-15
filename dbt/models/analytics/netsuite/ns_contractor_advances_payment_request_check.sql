@@ -32,7 +32,7 @@ select
     fa.advance_amount as admin_amount_usd,
     fa.contractor_id as admin_contractor_id,
     iff(fa.advance_amount = abs(ci.transaction_amount_foreign), true, false) as amount_advance_check,
-    iff((ci.transaction_date::date = fa.created_at::date or ci.transaction_date::date = fa.created_at::date + 1), true, false) as date_check,
+    iff((ci.transaction_date::date = fa.approved_at::date or ci.transaction_date::date = fa.approved_at::date + 1), true, false) as date_check,
     iff(ci.deel_platform_legal_entity_id = fa.contractor_id, true, false) as contractor_id_check
 from
     {{ ref('ns_transactions') }} as ci

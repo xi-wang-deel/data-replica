@@ -62,5 +62,4 @@ where
     and ci.account_number in ('131006', '400007', '132001')
     --and ci.je_event_type is not null
 
-
     
