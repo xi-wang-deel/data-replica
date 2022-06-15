@@ -49,24 +49,47 @@ explore: client_activity {
 }
 
 explore: contracts_activity {
+  from: fact_contracts_activity
   join: derived_active_entity_count {
     type: left_outer
     sql_on: ${contracts_activity.eor_name} = ${derived_active_entity_count.eor_name} ;;
     relationship: many_to_one
   }
-
   join: employment_country {
     from: dim_country
     type: left_outer
     sql_on: ${contracts_activity.employment_country} = ${employment_country.alpha_2} ;;
     relationship: many_to_one
   }
-
   join: organization {
     from: dim_organization
     type: left_outer
-    sql_on: ${contracts_activity.client_last_organization_id} = ${organization.id} ;;
+    sql_on: ${contracts_activity.organization_id} = ${organization.id} ;;
     relationship: many_to_one
+  }
+  join: country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contracts_activity.country} = ${country.alpha_2} ;;
+  }
+  join: hiring_country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contracts_activity.hiring_country} = ${hiring_country.alpha_2} ;;
+  }
+  join: client {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contracts_activity.client_profile_id} = ${client.profile_id} ;;
+  }
+  join: contractor {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contracts_activity.contractor_profile_id} = ${contractor.profile_id} ;;
   }
 }
 
@@ -420,12 +443,17 @@ explore: fact_withdrawal {
     relationship: many_to_one
     sql_on: ${withdrawal_notifications.payment_id} = ${fact_payments.payment_id};;
   }
-
   join: contractor {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_withdrawal.withdrawer_profile_id} = ${contractor.profile_id} ;;
+  }
+  join: contractor_country {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
   }
 }
 

@@ -180,6 +180,31 @@ view: fact_withdrawal {
     sql: ${TABLE}."ACCOUNT_NUMBER" ;;
   }
 
+  ##################
+  #---PARAMETERS---#
+  ##################
+
+  parameter: timeframe_end_date {
+    type: date_time
+    description: "Timeframe end date."
+  }
+
+  #########################
+  #---CUSTOM DIMENSIONS---#
+  #########################
+
+  dimension: is_paid_last_6_months {
+    type: yesno
+    sql: ${paid_raw} <= last_day({% parameter timeframe_end_date %})
+          and ${paid_raw} >= date_trunc('month', {% parameter timeframe_end_date %}) - interval '5 month' ;;
+  }
+
+  dimension: is_paid_last_1_year {
+    type: yesno
+    sql: ${paid_raw} <= last_day({% parameter timeframe_end_date %})
+          and ${paid_raw} >= date_trunc('month', {% parameter timeframe_end_date %}) - interval '11 month' ;;
+  }
+
   ############
   #---SETS---#
   ############

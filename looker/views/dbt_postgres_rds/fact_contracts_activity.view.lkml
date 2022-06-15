@@ -1,164 +1,276 @@
-view: contracts_activity {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_CONTRACTS_ACTIVITY"
-    ;;
+  view: fact_contracts_activity {
+    sql_table_name: "DBT_POSTGRES_RDS"."FACT_CONTRACTS_ACTIVITY"
+      ;;
 
-  dimension: client_country {
-    type: string
-    sql: ${TABLE}."CLIENT_COUNTRY" ;;
-  }
+    dimension: admin_dash_link {
+      type: string
+      sql: ${TABLE}."ADMIN_DASH_LINK" ;;
+    }
 
-  dimension: contractor_country {
-    type: string
-    sql: ${TABLE}."CONTRACTOR_COUNTRY" ;;
-  }
+    dimension: client_country {
+      type: string
+      sql: ${TABLE}."CLIENT_COUNTRY" ;;
+    }
 
-  dimension: contract_id {
-    type: number
-    sql: ${TABLE}."CONTRACT_ID" ;;
-    description: "Link to fact_contracts."
-  }
+    dimension: client_email {
+      type: string
+      sql: ${TABLE}."CLIENT_EMAIL" ;;
+    }
 
-  dimension_group: date {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."DATE" ;;
-  }
+    dimension: client_last_organization_id {
+      type: number
+      sql: ${TABLE}."CLIENT_LAST_ORGANIZATION_ID" ;;
+    }
 
-  dimension: employment_country {
-    type: string
-    sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
-  }
+    dimension: client_name {
+      type: string
+      sql: ${TABLE}."CLIENT_NAME" ;;
+    }
 
-  dimension: employment_state {
-    type: string
-    sql: ${TABLE}."EMPLOYMENT_STATE" ;;
-  }
+    dimension: client_profile_id {
+      type: number
+      sql: ${TABLE}."CLIENT_PROFILE_ID" ;;
+    }
 
-  dimension: eor_name {
-    type: string
-    sql: case
+    dimension: company_name {
+      type: string
+      sql: ${TABLE}."COMPANY_NAME" ;;
+    }
+
+    dimension_group: completed {
+      type: time
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      sql: ${TABLE}."COMPLETED_DATE" ;;
+    }
+
+    dimension: contract_id {
+      type: number
+      sql: ${TABLE}."CONTRACT_ID" ;;
+    }
+
+    dimension: contract_status {
+      type: string
+      sql: ${TABLE}."CONTRACT_STATUS" ;;
+    }
+
+    dimension: contract_type {
+      type: string
+      sql: ${TABLE}."CONTRACT_TYPE" ;;
+    }
+
+    dimension: contractor_country {
+      type: string
+      sql: ${TABLE}."CONTRACTOR_COUNTRY" ;;
+    }
+
+    dimension: contractor_email {
+      type: string
+      sql: ${TABLE}."CONTRACTOR_EMAIL" ;;
+    }
+
+    dimension: contractor_name {
+      type: string
+      sql: ${TABLE}."CONTRACTOR_NAME" ;;
+    }
+
+    dimension: contractor_profile_id {
+      type: number
+      sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
+    }
+
+    dimension: country {
+      type: string
+      map_layer_name: countries
+      sql: ${TABLE}."COUNTRY" ;;
+    }
+
+    dimension_group: date {
+      type: time
+      timeframes: [
+        raw,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      convert_tz: no
+      datatype: date
+      sql: ${TABLE}."DATE" ;;
+    }
+
+    dimension: employment_country {
+      type: string
+      sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
+    }
+
+    dimension: employment_state {
+      type: string
+      sql: ${TABLE}."EMPLOYMENT_STATE" ;;
+    }
+
+    dimension: eor_active_type {
+      type: string
+      sql: ${TABLE}."EOR_ACTIVE_TYPE" ;;
+    }
+
+    dimension: eor_legal_name {
+      type: string
+      sql: ${TABLE}."EOR_LEGAL_NAME" ;;
+    }
+
+    dimension: eor_name {
+      type: string
+      sql: case
           when ${TABLE}."EOR_NAME" = 'Credit Control' then 'People 2.0'
           else ${TABLE}."EOR_NAME"
          end ;;
-  }
-
-  dimension: eor_legal_name {
-    type: string
-    sql: ${TABLE}."EOR_LEGAL_NAME" ;;
-  }
-
-  dimension: eor_type {
-    type: string
-    sql: ${TABLE}."EOR_TYPE" ;;
-    description: "Affiliate, deel, or partner."
-  }
-
-  dimension: is_month_last_day_or_now {
-    type: number
-    sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
-    description: "Use this flag if using '_active' fields to prevent duplication over periods greater than a day."
-  }
-
-  dimension: is_end_of_quarter_or_now {
-    type: number
-    sql: ${TABLE}."IS_END_OF_QUARTER_OR_NOW" ;;
-    description: "Use this flag if using '_active' fields to prevent duplication over periods greater than a day."
-  }
-
-  dimension: eor_active_type {
-    type: string
-    sql: ${TABLE}."EOR_ACTIVE_TYPE" ;;
-    description: "Waiting for deposit, start date in the future or live employee."
-  }
-
-  dimension: is_payroll_active {
-    type: yesno
-    sql: ${TABLE}."IS_PAYROLL_ACTIVE" ;;
-  }
-
-  dimension: admin_dash_link {
-    type: string
-    sql: ${TABLE}."ADMIN_DASH_LINK" ;;
-    link: {
-      label: "Admin Dash Link"
-      url: "{{ value }}"
     }
-    description: "Admin dash link."
+
+    dimension: eor_type {
+      type: string
+      sql: ${TABLE}."EOR_TYPE" ;;
+    }
+
+    dimension: hiring_country {
+      type: string
+      sql: ${TABLE}."HIRING_COUNTRY" ;;
+    }
+
+    dimension: is_activated_or_deactivated {
+      type: string
+      sql: ${TABLE}."IS_ACTIVATED_OR_DEACTIVATED" ;;
+    }
+
+    dimension: is_end_of_quarter_or_now {
+      type: number
+      sql: ${TABLE}."IS_END_OF_QUARTER_OR_NOW" ;;
+    }
+
+    dimension: is_month_last_day_or_now {
+      type: number
+      sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
+    }
+
+    dimension: is_msa {
+      type: yesno
+      sql: ${TABLE}."IS_MSA" ;;
+    }
+
+    dimension: is_new_contract {
+      type: yesno
+      sql: ${TABLE}."IS_NEW_CONTRACT" ;;
+    }
+
+    dimension: is_payroll_active {
+      type: yesno
+      sql: ${TABLE}."IS_PAYROLL_ACTIVE" ;;
+    }
+
+    dimension: is_shielded {
+      type: yesno
+      sql: ${TABLE}."IS_SHIELDED" ;;
+    }
+
+    dimension: job_title {
+      type: string
+      sql: ${TABLE}."JOB_TITLE" ;;
+    }
+
+    dimension: job_title_group {
+      type: string
+      sql: ${TABLE}."JOB_TITLE_GROUP" ;;
+    }
+
+    dimension: job_title_name {
+      type: string
+      sql: ${TABLE}."JOB_TITLE_NAME" ;;
+    }
+
+    dimension_group: next {
+      type: time
+      timeframes: [
+        raw,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      convert_tz: no
+      datatype: date
+      sql: ${TABLE}."NEXT_DATE" ;;
+    }
+
+    dimension: organization_id {
+      type: number
+      sql: ${TABLE}."ORGANIZATION_ID" ;;
+    }
+
+    dimension_group: previous {
+      type: time
+      timeframes: [
+        raw,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      convert_tz: no
+      datatype: date
+      sql: ${TABLE}."PREVIOUS_DATE" ;;
+    }
+
+    dimension: annual_salary_usd {
+      type: number
+      sql: ${TABLE}."ANNUAL_SALARY_USD" ;;
+    }
+
+    dimension_group: start {
+      type: time
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      sql: ${TABLE}."START_DATE" ;;
+    }
+
+    dimension: state {
+      type: string
+      sql: ${TABLE}."STATE" ;;
+    }
+
+    dimension: team_id {
+      type: number
+      sql: ${TABLE}."TEAM_ID" ;;
+    }
+
+  ##################
+  #---PARAMETERS---#
+  ##################
+
+  parameter: timeframe_start_date {
+    type: date_time
+    description: "Timeframe start date."
   }
 
-  dimension: contract_status {
-    type: string
-    sql: ${TABLE}."CONTRACT_STATUS" ;;
-    description: "Current contract status."
-  }
-
-  dimension: contract_type {
-    type: string
-    sql: ${TABLE}."CONTRACT_TYPE" ;;
-  }
-
-  dimension: completed_date {
-    type: date_raw
-    sql: ${TABLE}."COMPLETED_DATE" ;;
-  }
-
-  dimension_group: start {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."START_DATE" ;;
-  }
-
-  dimension: is_new_contract {
-    type: yesno
-    sql: ${TABLE}."IS_NEW_CONTRACT" ;;
-  }
-
-  dimension: client_last_organization_id {
-    type: number
-    sql: ${TABLE}."CLIENT_LAST_ORGANIZATION_ID" ;;
-  }
-
-  dimension: client_email {
-    type: string
-    sql: ${TABLE}."CLIENT_EMAIL" ;;
-  }
-
-  dimension: client_name {
-    type: string
-    sql: ${TABLE}."CLIENT_NAME" ;;
-  }
-
-  dimension: company_name {
-    type: string
-    sql: ${TABLE}."COMPANY_NAME" ;;
-  }
-
-  dimension: is_activated_or_deactivated {
-    type: string
-    sql: ${TABLE}."IS_ACTIVATED_OR_DEACTIVATED" ;;
-  }
-
-  dimension: is_shielded {
-    type: yesno
-    sql: ${TABLE}."IS_SHIELDED" ;;
+  parameter: timeframe_end_date {
+    type: date_time
+    description: "Timeframe end date."
   }
 
   parameter: timeframe_picker {
@@ -174,17 +286,72 @@ view: contracts_activity {
   dimension: dynamic_timeframe_date {
     type: string
     sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${date_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${date_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${date_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${date_quarter}
-    END ;;
+        CASE
+        WHEN {% parameter timeframe_picker %} = 'Date' THEN ${date_date}
+        WHEN {% parameter timeframe_picker %} = 'Week' THEN ${date_week}
+        WHEN {% parameter timeframe_picker %} = 'Month' THEN ${date_month}
+        WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${date_quarter}
+        END ;;
   }
+
+  #########################
+  #---CUSTOM DIMENSIONS---#
+  #########################
+
+  dimension: date_contract_id {
+    type: string
+    sql: concat(${date_raw}, ${contract_id} ;;
+    primary_key: yes
+  }
+
+  dimension: is_start_date {
+    type: yesno
+    sql: date_trunc('month', ${date_raw}) = date_trunc('month', {% parameter timeframe_start_date %}) ;;
+  }
+
+  dimension: is_end_date {
+    type: yesno
+    sql: date_trunc('month', ${date_raw}) = date_trunc('month',{% parameter timeframe_end_date %}) ;;
+  }
+
+  dimension: is_between_start_end_date {
+    type: yesno
+    sql: ${date_raw} between date_trunc('month', {% parameter timeframe_start_date %}) and last_day({% parameter timeframe_end_date %}) ;;
+  }
+
+  dimension: is_remote {
+    type: yesno
+    sql: ${country} != ${hiring_country} ;;
+  }
+
+  dimension: is_new {
+    type: yesno
+    sql: ${start_date} = ${date_date} ;;
+  }
+
+  ############
+  #---SETS---#
+  ############
+
+  # ----- Sets of fields for drilling ------
+  set: detail {
+    fields: [
+      job_title_name,
+      company_name,
+      client_name,
+      eor_name,
+      eor_legal_name,
+      contractor_name
+    ]
+  }
+
+  ################
+  #---MEASURES---#
+  ################
 
   measure: count {
     type: count
-    drill_fields: [eor_name, eor_type]
+    drill_fields: [detail*]
   }
 
   measure: distinct_count {
@@ -205,6 +372,11 @@ view: contracts_activity {
     sql: case when ${is_activated_or_deactivated} = 'deactivated_contract' then -1 else 0 end ;;
     filters: [is_activated_or_deactivated: "deactivated_contract"]
     drill_fields: [admin_dash_link, contract_id, start_date, client_name, client_email, company_name, eor_name, contract_status]
+  }
+
+  measure: total_annual_salary_usd {
+    type: sum
+    sql: ${annual_salary_usd} ;;
   }
 
 }

@@ -2,6 +2,17 @@ view: dim_profile {
   sql_table_name: "DBT_POSTGRES_RDS"."DIM_PROFILE"
     ;;
 
+  dimension: age {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."AGE";;
+  }
+
+  dimension: age_bracket {
+    type: string
+    sql: ${TABLE}."AGE_BRACKET";;
+  }
+
   dimension: advance_user_type {
     type: string
     sql: ${TABLE}."ADVANCE_USER_TYPE" ;;
@@ -376,18 +387,6 @@ view: dim_profile {
     type: string
     group_label: "EOR Insurer fields"
     sql: right(${phone_number}, 10) ;;
-  }
-
-  dimension: age {
-    type: number
-    hidden: yes
-    sql:
-      case
-        when try_to_date(${birth_date}) is not null
-        and date_trunc('year', ${birth_date}::date) >= '1900-01-01'
-        and date_trunc('year', ${birth_date}::date) <= date_trunc('year', current_date::date)
-          then date_part('year',current_date) - date_part('year', ${birth_date}::date)
-      end;;
   }
 
   dimension: age_brackets {
