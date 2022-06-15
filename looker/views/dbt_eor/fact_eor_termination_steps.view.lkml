@@ -1051,6 +1051,9 @@ view: fact_eor_termination_steps {
     end;;
   }
 
+#
+
+
 # MEASURES
 
   measure: avg_days_to_unenrollment_confirmed {
@@ -1065,5 +1068,123 @@ view: fact_eor_termination_steps {
     label: "Avg days of termination processing by EX team"
     value_format: "0.00"
     sql: ${employee_experience_processing_time_hours} / 24 ;;
+  }
+
+  #PROCESSING TIME MEASURES
+
+  measure: avg_hours_to_complete_step_1_ex_review {
+    type: average
+    label: "Avg hours to step 1 EX review is completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_1" end ;;
+  }
+
+  measure: avg_hours_to_complete_step_2_csm_review {
+    type: average
+    label: "Avg hours to step 2 CSM review is completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_2" end ;;
+  }
+
+  measure: avg_hours_to_complete_step_3_legal_review {
+    type: average
+    label: "Avg hours to step 3 legal review is completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_3" end ;;
+  }
+
+  measure: avg_hours_to_complete_step_5_end_details {
+    type: average
+    label: "Avg hours to step 5 legal review is completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_5" end ;;
+  }
+
+  measure: avg_hours_to_complete_step_6_offboarding_payments {
+    type: average
+    label: "Avg hours to step 6 offboarding payments is completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_6" end ;;
+  }
+
+  measure: avg_hours_to_complete_step_7_documents {
+    type: average
+    label: "Avg hours to step 7 documents is completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_7" end ;;
+  }
+
+  measure: avg_hours_to_complete_step_8_unenrollment {
+    type: average
+    label: "Avg hours to step 8 unenrollment is completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_8" end ;;
+  }
+
+  measure: avg_hours_to_complete_step_9_offcycle_invoice {
+    type: average
+    label: "Avg hours to step 9 offcycle invoice is completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_9" end ;;
+  }
+
+  measure: avg_hours_to_complete_step_10_fee_and_adjustments {
+    type: average
+    label: "Avg hours to step 10 fee and adjustments is completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_10" end ;;
+  }
+
+  measure: avg_hours_to_complete_step_11_deposit_refund {
+    type: average
+    label: "Avg hours to step 11 deposit refund is completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_11" end ;;
+  }
+
+  measure: avg_hours_offboarding_processing_time{
+    type: average
+    label: "Avg hours of offboarding process - ongoing or completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then
+            coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_1", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_2", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_3", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_5", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_6", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_7", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_8", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_9", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_10", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_11", 0) end;;
+  }
+
+  measure: avg_days_offboarding_processing_time{
+    type: average
+    label: "Avg days of offboarding process - ongoing or completed"
+    group_label: "Processing times"
+    value_format: "0.00"
+    sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then
+            (coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_1", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_2", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_3", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_5", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_6", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_7", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_8", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_9", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_10", 0)
+          + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_11", 0)) / 24 end;;
   }
 }

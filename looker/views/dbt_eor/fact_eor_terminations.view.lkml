@@ -126,7 +126,10 @@ view: fact_eor_terminations {
 
   dimension: termination_type {
     type: string
-    sql: ${TABLE}."TERMINATION_TYPE" ;;
+    sql: case
+            when ${TABLE}."TERMINATION_TYPE" = 'NORMAL' then 'TERMINATION'
+            else ${TABLE}."TERMINATION_TYPE"
+         end;;
   }
 
   dimension: ex_assignee_email {
@@ -166,6 +169,32 @@ view: fact_eor_terminations {
       updated_time,
       fact_contracts.admin_dash_link
     ]
+  }
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${created_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${created_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${created_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${created_quarter}
+      end ;;
   }
 
 ################
