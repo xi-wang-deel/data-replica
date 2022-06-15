@@ -113,6 +113,7 @@ select
     ccs.country,
     ccs.state,
     ccs.job_title,
+    ccs.industry,
     ccs.age_bracket,
     -- measures
     coalesce(ccs.total_workers, 0) as total_workers,
@@ -124,7 +125,9 @@ select
     coalesce(ccs.total_new_workers_salary, 0) as total_new_workers_salary,
     coalesce(ccs.total_new_remote_workers_salary, 0) as total_new_remote_workers_salary,
     coalesce(ccs.total_hiring_organizations, 0) as total_hiring_organizations,
-    coalesce(ccs.total_hiring_organizations_new_workers, 0) as total_hiring_organizations_new_workers
+    coalesce(ccs.total_hiring_organizations_remote_workers, 0) as total_hiring_organizations_remote_workers,
+    coalesce(ccs.total_hiring_organizations_new_workers, 0) as total_hiring_organizations_new_workers,
+    coalesce(ccs.total_hiring_organizations_new_remote_workers, 0) as total_hiring_organizations_new_remote_workers
 from 
     months_base m
     left join contract_country_statistics ccs
