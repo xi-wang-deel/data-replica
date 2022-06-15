@@ -170,7 +170,8 @@ view: fact_eor_terminations {
       country.country,
       organization.company_name,
       organization.csm,
-      updated_time
+      updated_time,
+      eor_termination_steps.step_0_request_data_reasondetail
     ]
   }
 
