@@ -20,6 +20,63 @@ with active_eor_payrolls as (
         and p.eor_contract_id is not null
 ),
 
+
+conversion as (
+    select 
+        fxt.conversion_date::date as start_date_fx, 
+        fxt.from_currency, 
+        fxt.to_currency,
+        avg(fxt.rate) as rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
+),
+
+invoices as (
+    select
+        contract_id,
+        avg(amount) as average_invoice_amount
+    from {{ ref('base_invoices') }}
+    group by 1
+),
+
+contract_salaries as (
+    select
+        c.contract_id,
+        case 
+            when ifnull(ws.rate, 0) = 0 then i.average_invoice_amount 
+            else ws.rate
+        end as ws_rate,
+        case 
+            when ifnull(ws.rate, 0) = 0
+                or ws.scale = 'custom' 
+                or ws.scale is null then ws.cycle_scale 
+            else ws.scale 
+        end as ws_scale,
+        case 
+            when ws_scale = 'hourly' then 2048  -- 8 hours in a day
+            when ws_scale = 'daily' then 256
+            when ws_scale = 'weekly' then 52
+            when ws_scale = 'biweekly' then 26
+            when ws_scale = 'semimonthly' then 24
+            when ws_scale = 'monthly' then 12
+            when ws_scale = 'annual' then 1
+        end as month_scaling,
+        coalesce(ec.salary, ws_rate * month_scaling) / fxcs.rate as annual_salary_usd
+    from 
+        {{ ref('fact_contracts') }} c
+        left join {{ ref('base_eor_contracts') }} ec
+            on c.contract_id = ec.contract_id
+        left join {{ active_snapshot('work_statements_snapshot') }} as ws
+            on ws.contract_id = c.contract_id
+            and ws.status = 'active'
+        left join conversion fxcs
+            on fxcs.to_currency = c.currency
+            and fxcs.start_date_fx = c.created_at::date
+        left join invoices i 
+            on i.contract_id = c.contract_id
+),
+
+
 active_contracts as (
     select 
         d.date,
@@ -69,7 +126,77 @@ active_contracts as (
             when ec.start_date > current_date() then 'start_date_in_future'
             else 'live_employee'
         end as eor_active_type,
-        iff(p.eor_contract_id is null, false, true) as is_payroll_active
+        iff(p.eor_contract_id is null, false, true) as is_payroll_active,
+        -- PR fields
+        coalesce(c.job_title_name, ec.job_title) as job_title,
+        case
+            when coalesce(c.job_title_name, ec.job_title) ilike '%software%' 
+                or coalesce(c.job_title_name, ec.job_title) ilike '%front-end%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%frontend%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%front end%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%back-end%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%backend%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%back end%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%full-stack%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%fullstack%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%full stack%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%devops%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%developer%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%mobile engineer%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%android engineer%'
+                then 'Software Engineer'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%qa engineer%' 
+                or coalesce(c.job_title_name, ec.job_title) ilike '%quality assurance%' 
+                then 'QA Engineer'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%marketing%' 
+                then 'Marketing'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%product%' 
+                or coalesce(c.job_title_name, ec.job_title) ilike '%project manager%' 
+                then 'Product'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%account manager%' 
+                or coalesce(c.job_title_name, ec.job_title) ilike '%account executive%' 
+                or coalesce(c.job_title_name, ec.job_title) ilike '%sdr%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%sales%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%business development%'
+                then 'Sales'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%customer success%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%csm%'
+                then 'Success'    
+            when coalesce(c.job_title_name, ec.job_title) ilike '%trader%'
+                then 'Finance'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%statistician%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%machine learning%'
+                then 'Research'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%content%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%editor%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%writer%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%animator%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%artist%'
+                then 'Content'     
+            when coalesce(c.job_title_name, ec.job_title) ilike '%csr%'
+                 or coalesce(c.job_title_name, ec.job_title) ilike '%customer service%'
+                then 'Customer Support'       
+            when coalesce(c.job_title_name, ec.job_title) ilike '%recruiter%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%talent%'
+                then 'Recruiting'   
+            when coalesce(c.job_title_name, ec.job_title) ilike '%consult%'
+                then 'Consulting'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%tutor%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%teacher%'
+                then 'Teaching'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%designer%'
+                then 'Design'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%data engineer%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%data analyst%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%data scientist%'
+                or coalesce(c.job_title_name, ec.job_title) ilike 'analyst%'
+                then 'Data' 
+            when coalesce(c.job_title_name, ec.job_title) ilike '%accounting%' 
+                or coalesce(c.job_title_name, ec.job_title) ilike '%accountant%' then 'Accountant'
+            else 'Other'
+        end as job_title_group,
+        coalesce(org.billing_country_code, org.legal_entity_country_code, cli.country) as hiring_country,
+        csal.annual_salary_usd
     from 
         {{ ref('dim_date') }} d
         left join {{ ref('fact_contracts') }} c
@@ -98,6 +225,8 @@ active_contracts as (
         left join active_eor_payrolls p
             on p.eor_contract_id = ec.eor_contract_id
             and p.date = d.date
+        left join contract_salaries csal
+            on c.contract_id = csal.contract_id
     where 
         d.date <= current_date()
         and c.contract_id > 0
@@ -118,6 +247,7 @@ select
     contract_status,
     completed_date,
     start_date,
+    iff(contract_type in ('employee', 'shield_msa'), true, false) as is_msa,
     iff(to_char(date, 'YYYY-MM') < to_char(start_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_contract,
     client_email,
     client_name,
@@ -142,5 +272,9 @@ select
     job_title_name,
     case when previous_date is null or previous_date < date - interval '1 day' then 'activated_contract'
          when next_date is null and date < current_date() then 'deactivated_contract'
-    end as is_activated_or_deactivated
+    end as is_activated_or_deactivated,
+    job_title,
+    job_title_group,
+    hiring_country,
+    annual_salary_usd
 from active_contracts
