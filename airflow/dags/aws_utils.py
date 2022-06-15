@@ -105,13 +105,13 @@ class S3Interface(S3Hook):
         return self.write(file_path, f'archives/{s3_folder}/{folder_date}', replace, archive_file_name)
 
 
-def prep_copy_file(s3: S3Interface, files: list, archive_folder: str):
+def prep_copy_file(s3: S3Interface, files: list, archive_folder: str = None, archive: bool = True):
     
     raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW') # Remove the default after rebooking airflow
     copy_sql = f'use schema {raw_db}.api;'
 
     for file_path in files:
-        s3.archive(file_path, archive_folder)
+        if archive: s3.archive(file_path, archive_folder)
         s3.stage(file_path)
         
         filename = os.path.basename(file_path)
