@@ -8,6 +8,7 @@ include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../models/eor.model.lkml"
+include: "../views/dbt_treasury/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -325,6 +326,22 @@ explore: eor_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${invoices.team_id} = ${team.team_id} ;;
+  }
+
+  join: reconciliations {
+    from: fact_treasury_reconciliations
+    view_label: "Treasury Reconciliations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${invoices.invoice_id} = ${reconciliations.deel_platform_id}  ;;
+  }
+
+  join: transactions {
+    from: fact_treasury_transactions
+    view_label: "Treasury Transactions"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
   }
 
 }
