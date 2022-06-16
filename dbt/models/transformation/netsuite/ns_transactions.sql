@@ -94,10 +94,10 @@ select
         when ac.accountnumber = '400028' then 13                                            -- fxDeel Cards
         when ac.accountnumber = '400029' then 14                                            -- fx Deel Card Spend
         --when ac.accountnumber = '' then 15                                                -- fxDeelCrypto
-        when ac.accountnumber = '400008' and tl.memo = 'Exchange fee' then 16               -- fxPayinSpread
+        when ac.accountnumber = '400008' then 16                                            -- fxPayinSpread / Exchange Fee - both are 1:1
         when ac.accountnumber = '400009' then 17                                            --fxPayoutSpread
         when ac.accountnumber = '400013' then 18                                            --PayinProviderFixed
-        when ac.accountnumber = '400008' and tl.memo = 'Spread payin' then 19               --payinProviderVariable
+        when ac.accountnumber = '400014' then 19                                            --payinProviderVariable
         when ac.accountnumber = '400053' then 20                                            --paymentFees
         --when ac.accountnumber = '' then 21                                                --payoneer
         --when ac.accountnumber = '' then 22                                                --payoneerBankTransfer
