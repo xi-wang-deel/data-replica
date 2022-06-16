@@ -1,0 +1,11 @@
+version: 2
+
+snapshots:
+    - name: dim_eor_healthcare_enrolments
+      description: EOR Health Care Erolments
+              
+      columns:
+        - name: contract_oid
+          tests:
+            - unique:
+                where: "dbt_valid_to is null"

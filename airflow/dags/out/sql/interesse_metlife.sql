@@ -1,0 +1,23 @@
+-- Email daily 6am UK
+-- vcervantes@interesse.com.mx, benefitreports@letsdeel.com
+
+select
+    contract_oid as "Contract Oid",
+    last_name as "Last Name",
+    mother_maiden_name as "Mother's Maiden Name",
+    first_name as "First Name",
+    employee_email as "Email",
+    birth_date as "Birth Date",
+    to_char(birth_date, 'DD-MM-YYYY') as "Birth Date (dd-mm-yyyy)",
+    status as "Status",
+    to_char(benefit_start_date, 'DD-MM-YYYY') as "Start Date (dd-mm-yyyy)",
+    to_char(confirmed_benefit_end_date, 'DD-MM-YYYY') as "Confirmed End Date (dd-mm-yyyy)",
+    company_name as "Company Name",
+    health_plan as "Plan Name"
+from dbt_eor.dim_eor_healthcare_enrolments
+where 
+    is_insurer_list = true
+    and employment_country = 'MX'
+    and eor_type in ('deel', 'affiliate')
+    and (health_provider ilike '%interesse%'
+        or health_provider ilike '%metlife%')
