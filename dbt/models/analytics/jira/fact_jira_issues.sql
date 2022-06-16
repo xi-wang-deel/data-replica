@@ -193,7 +193,8 @@ select
     lab.label_was_escalated_to_fintechops,
     lab.label_was_escalated_to_techops,
     ji.contractor_name,
-    ji.amount_to_be_refunded
+    ji.amount_to_be_refunded,
+    ji.product_line_assignment
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id

@@ -638,6 +638,11 @@ dimension_group: sla_start_timer{
 
   }
 
+  dimension: product_line_assignment {
+    type: string
+    sql: ${TABLE}."PRODUCT_LINE_ASSIGNMENT";;
+  }
+
 
 #######################
 #  CUSTOM DIMENSIONS  #

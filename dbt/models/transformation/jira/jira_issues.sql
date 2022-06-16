@@ -750,6 +750,20 @@ labels_array as (
     group by 1
 ),
 
+product_line_assignment as (
+    select
+        ifh.issue_id,
+        fo.name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) = 'customfield_10410'
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -908,7 +922,8 @@ combine as (
         wto.what_type_of_access_is_required_author_name,
         laba.labels_array,
         cn.contractor_name,
-        atbr.amount_to_be_refunded
+        atbr.amount_to_be_refunded,
+        pla.name as product_line_assignment
 
     from
         issues as ilsp
@@ -1006,6 +1021,8 @@ combine as (
             on cn.issue_id = ilsp.issue_id
         left join amount_to_be_refunded as atbr
             on atbr.issue_id = ilsp.issue_id
+        left join product_line_assignment as pla
+            on pla.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -1100,7 +1117,8 @@ select
     what_type_of_access_is_required_author_name,
     labels_array,
     contractor_name,
-    amount_to_be_refunded
+    amount_to_be_refunded,
+    product_line_assignment
 
 from combine
 
