@@ -335,7 +335,7 @@ explore: eor_contracts {
     view_label: "Treasury Reconciliations"
     type: left_outer
     relationship: many_to_one
-    sql_on:  ${invoices.invoice_id} = ${reconciliations.deel_platform_id}  ;;
+    sql_on:  ${parent_invoices.invoice_id} = ${reconciliations.deel_platform_id}  ;;
   }
 
   join: transactions {
