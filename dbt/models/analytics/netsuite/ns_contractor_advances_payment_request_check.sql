@@ -42,3 +42,4 @@ from
 where 
     ci.journal_type_id = 22
     and ci.account_number in ('132001', '200104')
+    and ci.deleted_at is null

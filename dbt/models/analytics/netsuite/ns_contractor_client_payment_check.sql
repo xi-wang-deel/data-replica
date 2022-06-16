@@ -61,3 +61,4 @@ select 1 as v
 --     --and ci.account_number in ('111103', '111315', '131001', '132001') and
 --     and ci.JOURNAL_ENTRY_ID in ('JEINC1386641')
 --     and le.DBT_VALID_TO is null
+--      and ci.deleted_at is null

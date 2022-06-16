@@ -57,3 +57,4 @@ where
     ci.journal_type_id = 15
     --and ci.journal_entry_id ilike '%jeinc%'
     and ci.account_number in ('131001', '131006')
+    and ci.deleted_at is null

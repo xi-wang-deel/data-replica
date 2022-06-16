@@ -60,6 +60,7 @@ from
 where 
     ci.journal_type_id = 20
     and ci.account_number in ('131006', '400007', '132001')
+    and ci.deleted_at is null
     --and ci.je_event_type is not null
 
     

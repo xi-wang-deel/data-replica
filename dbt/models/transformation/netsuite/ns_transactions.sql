@@ -29,7 +29,6 @@ select
     lower(tl.non_posting_line) = 'yes' as is_transaction_non_posting,
     t.trandate as transaction_date,
     t.due_date as transaction_due_date,
-    t.date_deleted as transaction_deleted_at,
     t.transaction_type as transaction_type,
     t.link_to_invoice,
     (lower(t.is_advanced_intercompany) = 'yes' or lower(t.is_intercompany) = 'yes') as is_transaction_intercompany,
@@ -116,7 +115,8 @@ select
         --when ac.accountnumber = '' then 35                                                --deelGlobalPayroll
         when ac.accountnumber = '400048' then 36                                            --roots
         --when ac.accountnumber = '400023' then 37                                          --eorImmigrationServices
-    end as revenue_stream_id
+    end as revenue_stream_id,
+    coalesce(t.date_deleted, tl.date_deleted, iff(t._fivetran_deleted = true, t._fivetran_synced, null), iff(tl._fivetran_deleted = true, tl._fivetran_synced, null)) as deleted_at
 
 
 from 
@@ -176,9 +176,8 @@ from
       on sub.subsidiary_id = tl.subsidiary_id
 
 where
-    t.date_deleted is null
- --   (ap.fiscal_calendar_id is null
- --   or ap.fiscal_calendar_id = (select fiscal_calendar_id from {{ source('netsuite', 'subsidiaries') }} where parent_id is null))
+    (ap.fiscal_calendar_id is null
+    or ap.fiscal_calendar_id = (select fiscal_calendar_id from {{ source('netsuite', 'subsidiaries') }} where parent_id is null))
 
     {% if is_incremental() %}
     and (t._fivetran_synced > (select max(updated_at) from {{ this }}) -- this one might not be needed
