@@ -9,6 +9,8 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../models/eor.model.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
+include: "../views/dbt_payments/*.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -342,6 +344,20 @@ explore: eor_contracts {
     relationship: one_to_many
     type: left_outer
     sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
+  }
+
+  join: invoice_payments_transactions {
+    from: fact_invoice_payments_transactions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${parent_invoices.invoice_id} = ${invoice_payments_transactions.invoice_id} ;;
+  }
+
+  join: payment_transactions {
+    from: fact_payment_transactions
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
   }
 
 }
