@@ -205,7 +205,7 @@ from
     left join {{ active_snapshot('contract_snapshot') }} c
         on c.contract_id = ec.contract_id 
     left join {{ active_snapshot('contract_snapshot') }} empc
-        on c.contract_id = ec.employee_contract_id 
+        on empc.contract_id = ec.employee_contract_id 
     left join {{ active_snapshot('profile_snapshot') }} con
         on con.profile_id = c.contractor_profile_id
     left join {{ active_snapshot('profile_snapshot') }} emp
