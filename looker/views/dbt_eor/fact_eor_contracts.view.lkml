@@ -103,8 +103,9 @@ view: fact_eor_contracts {
     ]
     sql: case
           when ${eor_terminations.status} = 'CANCELLED' then null
-          when ${end_raw} < current_date() then coalesce(${eor_terminations.end_date_raw}, ${end_raw})
-          else ${eor_terminations.end_date_raw}
+          when ${end_raw} < current_date() then coalesce(
+            iff(${employment_country} = 'CA', ${eor_terminations.notice_end_raw}, ${eor_terminations.end_date_raw}), ${end_raw})
+          else iff(${employment_country} = 'CA', ${eor_terminations.notice_end_raw}, ${eor_terminations.end_date_raw})
           end
         ;;
   }

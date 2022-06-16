@@ -175,10 +175,9 @@ view: fact_eor_terminations {
     ]
   }
 
-#########################
-#---CUSTOM DIMENSIONS---#
-#########################
-
+  ##################
+  #---PARAMETERS---#
+  ##################
 
   parameter: timeframe_picker {
     label: "Date Aggregation"
@@ -188,6 +187,30 @@ view: fact_eor_terminations {
     allowed_value: { value: "Month" }
     allowed_value: { value: "Quarter" }
     default_value: "Date"
+  }
+
+  #########################
+  #---CUSTOM DIMENSIONS---#
+  #########################
+
+  dimension_group: notice_end {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: case
+          when ${eor_termination_steps.Confirmed_severance_time} ilike '%day%' then dateadd('day', split_part(${eor_termination_steps.Confirmed_severance_time}, ' ', 0), ${end_date_raw})
+          when ${eor_termination_steps.Confirmed_severance_time} ilike '%week%' then dateadd('week', split_part(${eor_termination_steps.Confirmed_severance_time}, ' ', 0), ${end_date_raw})
+          when ${eor_termination_steps.Confirmed_severance_time} ilike '%month%' then dateadd('month', split_part(${eor_termination_steps.Confirmed_severance_time}, ' ', 0), ${end_date_raw})
+          when ${eor_termination_steps.Confirmed_severance_time} ilike '%year%' then dateadd('year', split_part(${eor_termination_steps.Confirmed_severance_time}, ' ', 0), ${end_date_raw})
+          else ${end_date_raw}
+        end ;;
   }
 
   dimension: dynamic_timeframe_created {
@@ -211,9 +234,10 @@ view: fact_eor_terminations {
         when {% parameter timeframe_picker %} = 'Quarter' then ${updated_quarter}
       end ;;
   }
-################
-#---MEASURES---#
-################
+
+  ################
+  #---MEASURES---#
+  ################
 
   measure: count {
     type: count
