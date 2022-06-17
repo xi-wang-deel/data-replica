@@ -127,6 +127,17 @@ first_contracts as (
     inner join {{ ref('dim_profile') }} dp on dp.profile_id = fc.contractor_profile_id and dp.is_employee = 'true'
     where fc.contractor_profile_id > 0
     qualify row_number() over (partition by fc.contractor_profile_id order by contract_created_at asc) = 1
+),
+
+zd_tickets as (
+    select
+       zdt.id,
+       zdt.created_at as ticket_created_at,
+       dp.profile_id
+    from {{ ref('zd_tickets') }} zdt
+    inner join {{ ref('zd_users') }} zdu on zdu.id = zdt.requester_id
+    inner join {{ ref('dim_profile') }} dp on dp.email = zdu.email
+    where lower(zdt.root_cause_team) = 'onboarding'
 )
 
 select
@@ -149,6 +160,7 @@ select
         when p.profile_type = 'contractor' and p.is_employee = 'false' then idp.contractor_first_paid_invoice_at
         when p.profile_type = 'contractor' and p.is_employee = 'true' then idp.eor_first_paid_invoice_at
     end as first_received_payment_at,
+    iff(zt.ticket_created_at >= p.created_at and zt.ticket_created_at <= first_received_payment_at, true, false) as zd_ticket_in_30day_activation,
     fc.effective_date::timestamp_ntz as first_contract_effective_date,
     fc.client_signed_at as first_contract_client_signed_at,
     fc.contractor_signed_at as first_contract_contractor_signed_at,
@@ -169,7 +181,10 @@ from
         on p.profile_id = idp.profile_id
     left join first_contracts fc
         on fc.profile_id = p.profile_id
+    left join zd_tickets zt
+        on zt.profile_id = p.profile_id
 where
     p.current_onboarding_step is not null
     and date_trunc('day', p.created_at) > '2022-04-20'
     and p.profile_type in ('client', 'contractor')
+qualify row_number() over (partition by p.profile_id order by p.created_at) = 1
