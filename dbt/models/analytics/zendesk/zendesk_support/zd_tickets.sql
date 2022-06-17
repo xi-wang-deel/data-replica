@@ -127,7 +127,7 @@ root_cause_input as (
                                 'product_general__reports__issue_with_an_exisitng_report',
                                 'product_general__reports__other',
                                 'product_general__reports__feedback/request') then 'HRIS'
-            when tfh.value in  ('global_payroll__legal',
+            when tfh.value in ('global_payroll__legal',
                                 'global_payroll__payroll___payments',
                                 'global_payroll__employee_onboarding',
                                 'global_payroll__documentation_collection',
