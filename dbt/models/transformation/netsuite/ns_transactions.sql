@@ -20,7 +20,7 @@ select
     t.tranid as journal_entry_id,
     t.journal_type_id,
 
-    regexp_replace(t.transaction_extid, '[^0-9]+')::int as entity_id,
+    nullif(regexp_replace(t.transaction_extid, '[^0-9]+'), '')::int as entity_id,
     je.type as je_event_type,
     invt.list_item_name as invoice_type,
     
@@ -129,7 +129,7 @@ from
 
     left join entry_types as je
       on regexp_replace(lower(j.list_item_name), '[^a-z]') = regexp_replace(lower(je.type), '[^a-z]')
-      and regexp_replace(t.transaction_extid, '[^0-9]+')::int = je.reference
+      and nullif(regexp_replace(t.transaction_extid, '[^0-9]+'), '')::int = je.reference
 
     left join {{ source('netsuite', 'invoice_type') }} as invt
       on t.invoice_type_id = invt.list_id
