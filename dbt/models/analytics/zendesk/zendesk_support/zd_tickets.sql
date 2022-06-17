@@ -76,7 +76,7 @@ root_cause_input as (
                                 'account__verifications__contractor_verification__details_on_existing_manual_verification_request',
                                 'account__verifications__contractor_verification__failed_veriff_verification',
                                 'account__verifications__contractor_verification__general_verification_related_questions',
-                                'account__verifications__contractor_verification__unable_to_submit_manual_verification'
+                                'account__verifications__contractor_verification__unable_to_submit_manual_verification',
                                 'compliance__edd_2',
                                 'compliance__kyc_approval',
                                 'other__soc2_and_soc3_request',
