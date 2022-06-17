@@ -256,6 +256,7 @@ with DAG(
     dbt_sensor = ExternalTaskSensor(
         task_id='dbt_sensor',
         external_dag_id='midnight',
+        external_task_id='dbt_daily_group.model.heap_events_monitor_test',
         execution_delta=timedelta(minutes=30),
         timeout=60 * 60,
     )
