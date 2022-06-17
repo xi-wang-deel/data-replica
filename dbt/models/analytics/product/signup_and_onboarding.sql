@@ -135,7 +135,7 @@ zd_tickets as (
        zdt.created_at as ticket_created_at,
        dp.profile_id
     from {{ ref('zd_tickets') }} zdt
-    inner join {{ ref('zd_users') }} zdu ON zdu.id = zdt.requester_id
+    inner join {{ ref('zd_users') }} zdu on zdu.id = zdt.requester_id
     inner join {{ ref('dim_profile') }} dp on dp.email = zdu.email
     where lower(zdt.root_cause_team) = 'onboarding'
 )
@@ -160,10 +160,7 @@ select
         when p.profile_type = 'contractor' and p.is_employee = 'false' then idp.contractor_first_paid_invoice_at
         when p.profile_type = 'contractor' and p.is_employee = 'true' then idp.eor_first_paid_invoice_at
     end as first_received_payment_at,
-    case
-        when ticket_created_at >= p.created_at and ticket_created_at <= first_received_payment_at then true
-        else false
-    end as zd_ticket_in_30day_activation,
+    iff(zt.ticket_created_at >= p.created_at and zt.ticket_created_at <= first_received_payment_a, true, false) as zd_ticket_in_30day_activation,
     fc.effective_date::timestamp_ntz as first_contract_effective_date,
     fc.client_signed_at as first_contract_client_signed_at,
     fc.contractor_signed_at as first_contract_contractor_signed_at,
