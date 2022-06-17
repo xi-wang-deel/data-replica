@@ -184,9 +184,10 @@ from
         on p.profile_id = idp.profile_id
     left join first_contracts fc
         on fc.profile_id = p.profile_id
-    left join zd_tickets zt on zt.profile_id = p.profile_id
+    left join zd_tickets zt
+        on zt.profile_id = p.profile_id
 where
     p.current_onboarding_step is not null
     and date_trunc('day', p.created_at) > '2022-04-20'
     and p.profile_type in ('client', 'contractor')
-qualify row_number() over (partition by p.profile order by p.profile) = 1
+qualify row_number() over (partition by p.profile order by p.created_at) = 1
