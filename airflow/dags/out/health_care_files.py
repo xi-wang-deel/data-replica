@@ -7,6 +7,7 @@ from typing import Any, Dict
 from datetime import datetime, timedelta
 
 from airflow import DAG, AirflowException
+from airflow.exceptions import AirflowSkipException
 from airflow.sensors.external_task import ExternalTaskSensor
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from airflow.utils.email import send_email
@@ -153,6 +154,7 @@ with DAG(
             raise AirflowException(f'Got an invalid frequency: {frequency}')
         return qry
 
+
     def create_file(provider: Dict[str, Any], csv_file_name: str, content: str) -> str:
         provider_name: str = provider.get('name')
         dir_path = os.path.dirname(os.path.realpath(__file__))
@@ -205,7 +207,7 @@ with DAG(
 
         file_paths = [f for f in file_paths if f is not None]
         if not file_paths:
-            return
+            raise AirflowSkipException('There are no files to send')
 
         if provider.get('method') in ('FTP', 'SFTP'):
             path = provider.get('filepath')
