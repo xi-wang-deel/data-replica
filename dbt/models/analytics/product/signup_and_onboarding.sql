@@ -160,7 +160,7 @@ select
         when p.profile_type = 'contractor' and p.is_employee = 'false' then idp.contractor_first_paid_invoice_at
         when p.profile_type = 'contractor' and p.is_employee = 'true' then idp.eor_first_paid_invoice_at
     end as first_received_payment_at,
-    iff(zt.ticket_created_at >= p.created_at and zt.ticket_created_at <= first_received_payment_a, true, false) as zd_ticket_in_30day_activation,
+    iff(zt.ticket_created_at >= p.created_at and zt.ticket_created_at <= first_received_payment_at, true, false) as zd_ticket_in_30day_activation,
     fc.effective_date::timestamp_ntz as first_contract_effective_date,
     fc.client_signed_at as first_contract_client_signed_at,
     fc.contractor_signed_at as first_contract_contractor_signed_at,
