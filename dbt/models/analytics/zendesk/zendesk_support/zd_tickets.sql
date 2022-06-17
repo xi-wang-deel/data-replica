@@ -61,7 +61,8 @@ root_cause_input as (
                                 'product_general__demo_call__scheduling_a_demo_call_-_apac',
                                 'product_general__referrals_functionality__general_information_or_question',
                                 'product_general__perks__general_question_on_an_active_perk',
-                                'product_general__referrals_functionality__feedback/request') then 'Growth'
+                                'product_general__referrals_functionality__feedback/request',
+                                'product_general__referrals_functionality__other') then 'Growth'
             when tfh.value in ('account__contractor_setup__account_verification',
                                 'account__contractor_setup__general_information_or_questions',
                                 'account__log_in__2fa_reset',
@@ -75,7 +76,13 @@ root_cause_input as (
                                 'account__verifications__contractor_verification__details_on_existing_manual_verification_request',
                                 'account__verifications__contractor_verification__failed_veriff_verification',
                                 'account__verifications__contractor_verification__general_verification_related_questions',
-                                'account__verifications__contractor_verification__unable_to_submit_manual_verification') then 'Onboarding'
+                                'account__verifications__contractor_verification__unable_to_submit_manual_verification',
+                                'compliance__edd_2',
+                                'compliance__kyc_approval',
+                                'other__soc2_and_soc3_request',
+                                'compliance__edd_1',
+                                'compliance__client_verification___edd2',
+                                'account__general__possible_account_take_over') then 'Onboarding'
             when tfh.value in ('account__general__email_change',
                                 'product_general__taxes__general_information',
                                 'account__general__delete_account',
@@ -90,12 +97,13 @@ root_cause_input as (
                                 'product_general__notifications__other',
                                 'product_general__notifications__general_info/changes_to_notification_settings',
                                 'product_general__taxes__feedback/request',
-                                'account__general__possible_account_take_over',
                                 'product_general__taxes__form_type_change',
                                 'product_general__taxes__incorrect_amount_on_display',
                                 'product_general__notifications__feedback/request',
                                 'product_general__notifications__remove_from_mailing_list',
-                                'product_general__perks__code_not_working') then 'Platform'
+                                'product_general__perks__code_not_working',
+                                'contractor_contracts___background_check_request',
+                                'contractor_contracts__setup__filling_the_tax_forms') then 'Platform'
             when tfh.value in ('account__general__other',
                                 'product_general__other__other',
                                 'product_general__general_info__job/career_options',
@@ -119,6 +127,14 @@ root_cause_input as (
                                 'product_general__reports__issue_with_an_exisitng_report',
                                 'product_general__reports__other',
                                 'product_general__reports__feedback/request') then 'HRIS'
+            when tfh.value in ('global_payroll__legal',
+                                'global_payroll__payroll___payments',
+                                'global_payroll__employee_onboarding',
+                                'global_payroll__documentation_collection',
+                                'global_payroll__country_specific',
+                                'global_payroll__general_inquiry',
+                                'global_payroll__reports___adjustments') then 'Payroll'
+            when tfh.value in ('customer_success__termination_status') then 'Contracts Core'
             when tfh.value ilike 'payments%' then 'Payments'
             when tfh.value ilike 'integrations%' then 'Integrations'
             when tfh.value ilike 'contract%' then 'Contracts Core'
