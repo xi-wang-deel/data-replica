@@ -190,4 +190,4 @@ where
     p.current_onboarding_step is not null
     and date_trunc('day', p.created_at) > '2022-04-20'
     and p.profile_type in ('client', 'contractor')
-qualify row_number() over (partition by p.profile order by p.created_at) = 1
+qualify row_number() over (partition by p.profile_id order by p.created_at) = 1
