@@ -21,10 +21,9 @@ select
     status as "Status",
     benefit_start_date as "Start Date",
     confirmed_benefit_end_date as "Confirmed End Date"
-from dbt_eor.dim_eor_healthcare_enrolments
+from dbt_eor.dim_eor_healthcare_enrolments e
 where 
-    dbt_valid_to is null
-    and is_insurer_list = true
+    is_insurer_list = true
     and employment_country = 'SE'
     and eor_type in ('deel', 'affiliate')
     and eor_name = 'Deel SE'

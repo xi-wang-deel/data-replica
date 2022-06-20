@@ -29,8 +29,7 @@ select
     confirmed_benefit_end_date as "Salary End Date",
     null as "Inactive Date",
     null as "Rehire Date"
-from dbt_eor.dim_eor_healthcare_enrolments
+from dbt_eor.dim_eor_healthcare_enrolments e
 where 
-    is_insurer_list = true
-    and eor_type in ('deel', 'affiliate')
+    eor_type in ('deel', 'affiliate')
     and health_provider ilike '%unisure%'

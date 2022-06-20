@@ -14,10 +14,9 @@ select
     to_char(confirmed_benefit_end_date, 'DD-MM-YYYY') as "Confirmed End Date (dd-mm-yyyy)",
     company_name as "Company Name",
     health_plan as "Plan Name"
-from dbt_eor.dim_eor_healthcare_enrolments
+from dbt_eor.dim_eor_healthcare_enrolments e
 where 
-    is_insurer_list = true
-    and employment_country = 'MX'
+    employment_country = 'MX'
     and eor_type in ('deel', 'affiliate')
     and (health_provider ilike '%interesse%'
         or health_provider ilike '%metlife%')

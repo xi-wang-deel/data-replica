@@ -20,12 +20,7 @@ select
     hp.name as health_plan, 
     coalesce(ec.actual_start_date, c.effective_date) as benefit_start_date,
     iff(ec.end_date < current_date(), coalesce(term.end_date, ec.end_date), term.end_date) as confirmed_benefit_end_date,
-    ((c.status in ('in_progress', 'processing_payment'))
-        or (c.status in ('completed', 'cancelled', 'user_cancelled')
-            and confirmed_benefit_end_date between current_date() - interval '2 week' and confirmed_benefit_end_date
-            and confirmed_benefit_end_date is not null)
-        )
-    as is_insurer_list,
+    c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_list,
     case
         when c.status in ('in_progress', 'processing_payment') then 'Active'
         when (c.status in ('completed', 'cancelled', 'user_cancelled')
@@ -92,7 +87,5 @@ from
     left join {{ ref('dim_country') }} rescoun
         on ec.employment_country = rescoun.alpha_2
 where 
-    c.client_signed_at is not null
-    and c.contractor_signed_at is not null
-    and empc.client_signed_at is not null
-    and empc.contractor_signed_at is not null
+    ec.is_fully_countersigned = true
+    and is_insurer_list = true

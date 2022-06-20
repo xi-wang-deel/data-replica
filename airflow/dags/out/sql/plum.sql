@@ -12,9 +12,8 @@ select
     confirmed_benefit_end_date as "Confirmed End Date",
     company_name as "Company Name",
     health_plan as "Plan Name"
-from dbt_eor.dim_eor_healthcare_enrolments
+from dbt_eor.dim_eor_healthcare_enrolments e
 where 
-    is_insurer_list = true
-    and employment_country = 'IN'
+    employment_country = 'IN'
     and eor_type in ('deel', 'affiliate')
     and health_provider ilike '%plum%'

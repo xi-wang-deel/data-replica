@@ -51,9 +51,8 @@ select
     null as disabled,
     null as tax_exempt,
     null as division_code
-from dbt_eor.dim_eor_healthcare_enrolments
+from dbt_eor.dim_eor_healthcare_enrolments e
 where 
-    is_insurer_list = true
-    and employment_country = 'CA'
+    employment_country = 'CA'
     and eor_type in ('deel', 'affiliate')
     and legal_company_name_clean != 'Deel Inc'

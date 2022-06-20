@@ -3,10 +3,11 @@ import os
 import csv
 import ftplib
 import paramiko
-from typing import Any, Dict
+from typing import Any, Dict, List
 from datetime import datetime, timedelta
 
 from airflow import DAG, AirflowException
+from airflow.models import Variable
 from airflow.exceptions import AirflowSkipException
 from airflow.sensors.external_task import ExternalTaskSensor
 from airflow.operators.python import BranchPythonOperator, PythonOperator
@@ -19,91 +20,8 @@ from aws_utils import (
 )
 from snowflake_utils import snowflake_connection
 
-# TODO: Move dict to an airflow variable
 # Note: Frequency can be 'daily', one integer, or a list of not more than 2 integers (last day of the month == -1)
 
-providers = [
-    # {
-    #     'name': 'Unisure',
-    #     'method':'FTP',
-    #     'filename_date': True,
-    #     'filepath': '/incoming',
-    #     'frequency': 'daily',
-    #     'send_empty': True,
-    # },
-    # {
-    #     'name': 'Sterling',
-    #     'method':'SFTP',
-    #     'filename_date': False,
-    #     'filepath': '/incoming',
-    #     'frequency': 'daily',
-    #     'send_empty': True,
-    # },
-    # {
-    #     'name': 'Ben',
-    #     'method':'SFTP',
-    #     'filename_date': True,
-    #     'filepath': '',
-    #     'frequency': 'daily',
-    #     'send_empty': True,
-    # },
-    {
-        'name': 'Interesse Metlife',
-        'method': 'email',
-        'filename_date': True,
-        'to': ['leonardo.chacin@deel.com', 'anthony@deel.com'],
-        # 'to': ['vcervantes@interesse.com.mx', 'benefitreports@deel.com'],
-        'frequency': 'daily',
-        'send_empty': True,
-    },
-    {
-        'name': 'Philcare',
-        'method': 'email',
-        'filename_date': True,
-        'to': ['leonardo.chacin@deel.com', 'anthony@deel.com'],
-        # 'to': ['rachel.collens@deel.com', 'anthony@deel.com'],
-        'frequency': 'daily',
-        'send_empty': False,
-    },
-    {
-        'name': 'Plum',
-        'method': 'email',
-        'filename_date': True,
-        'to': ['leonardo.chacin@deel.com', 'anthony@deel.com'],
-        # 'to': ['monica.treat@deel.com', 'anthony@deel.com'],
-        'frequency': 'daily',
-        'send_empty': True,
-    },
-    {
-        'name': 'Soderberg Partners',
-        'method': 'email',
-        'filename_date': True,
-        'to': ['leonardo.chacin@deel.com', 'anthony@deel.com'],
-        # 'to': ['sia.mahajan@deel.com', 'Per.Lindstrom@soderbergpartners.se', 'titti.backlund@soderbergpartners.se'],
-        'frequency': [25, -1],
-        'send_empty': True,
-    },
-    {
-        'name': 'Securitas Axa',
-        'method': 'email',
-        'filename_date': True,
-        'to': ['leonardo.chacin@deel.com', 'anthony@deel.com'],
-        # 'to': ['jdiaz@sekuritas.com.co',
-        #     'bgarcia@sekuritas.com.co',
-        #     'sia.mahajan@letsdeel.com',
-        #     'tom.inoue@letsdeel.com',
-        #     'khushee@letsdeel.com',
-        #     'sindy.clavijo@deel.com',
-        #     'javier.villalobos@deel.com',
-        #     'charlyn.avila@deel.com',
-        #     'luis.ramirez@deel.com',
-        #     'mariana.escobar@letsdeel.com'],
-        'frequency': 'daily',
-        'send_empty': True,
-    },
-]
-
-# Check if catch up is needed
 
 default_args = {
     'start_date': datetime(2022,6,1),
@@ -119,12 +37,14 @@ with DAG(
     catchup=False,
 ) as dag:
 
+    PROVIDERS: List[dict] = Variable.get('health_care_provider_config', deserialize_json=True)
+
     def date_lookup() -> int:
         """Returs today's day. If it is the last day of the month it will return -1"""
         today = datetime.utcnow()
         tomorrow = today + timedelta(days=1)
         today = today.day if tomorrow.day != 1 else -1
-        return [provider.get('name').replace(' ', '_') for provider in providers 
+        return [provider.get('name').replace(' ', '_') for provider in PROVIDERS 
             if provider.get('frequency') == 'daily' or today in provider.get('frequency')]
 
 
@@ -161,17 +81,19 @@ with DAG(
         sql_file_path = os.path.join(dir_path, 'sql', provider_name.lower().replace(' ', '_') + '.sql')
 
         if content == 'full':
+            extra_col = 'from'
             delta_filter = "and dbt_valid_to is null"
         if content == 'delta':
+            extra_col = ",iff((select count(*) from dbt_eor.dim_eor_healthcare_enrolments where contract_oid = e.contract_oid) = 1, 'new', 'updated') as version\nfrom"
             if provider.get('frequency') == 'daily':
                 delta_filter = "and dbt_valid_from::date = current_date and dbt_valid_to is null"
             else:
-                delta_filter = "and dbt_valid_from::date > {} and dbt_valid_to is null".format(get_last_sent_date(provider.get('frequenncy')))
+                delta_filter = "and dbt_valid_from::date > {} and dbt_valid_to is null".format(get_last_sent_date(provider.get('frequency')))
 
         db = os.getenv('SNOWFLAKE_ANALYTICS_DB')
         with snowflake_connection(database=db) as con, open(sql_file_path, 'r') as f:
             cur, sql = con.cursor(), f.read()
-            sql = sql.replace(';', '') + delta_filter
+            sql = sql.replace('from', extra_col).replace(';', '') + delta_filter
             cur.execute(f'use database {db};')
 
             logging.info(sql)
@@ -269,7 +191,7 @@ with DAG(
     )
 
     dbt_sensor >> master
-    for provider in providers:
+    for provider in PROVIDERS:
         master >> PythonOperator(
             task_id=provider.get('name').replace(' ', '_'),
             python_callable=send_files,
