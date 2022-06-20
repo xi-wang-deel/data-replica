@@ -70,6 +70,11 @@ view: signup_and_onboarding {
     sql: ${TABLE}."FIRST_RECEIVED_PAYMENT_AT" ;;
   }
 
+  dimension: zd_ticket_in_30day_activation {
+    type: yesno
+    sql: ${TABLE}."ZD_TICKET_IN_30DAY_ACTIVATION" ;;
+  }
+
   dimension_group: first_contract_effective_date {
     type: time
     timeframes: [
@@ -374,5 +379,17 @@ view: signup_and_onboarding {
               OR ${signup_and_onboarding.time_passed_since_signup_created_till_first_payment} = '14d-30d'
               , ${signup_and_onboarding.profiles_first_payment_received},null)
            ;;
+  }
+
+  measure: activated_profiles_without_tickets_30_days {
+    type: sum
+    description: "Percent of users who got activated and had a ticket in the first 30 days after the signup process has started"
+    sql: case when zd_ticket_in_30day_activation = 'no' and minutes_from_sign_up_start_to_first_invoice <=43200 then 1 else 0 end ;;
+  }
+
+  measure: activated_profiles_30_days {
+    type: sum
+    description: "Percent of users who got activated in the first 30 days after the signup process has started"
+    sql: case when minutes_from_sign_up_start_to_first_invoice <=43200 then 1 else 0 end ;;
   }
 }
