@@ -194,7 +194,12 @@ select
     end as advance_user_type,
     cwm.preferred_withdrawal_method,
     cwm.preferred_withdrawal_currency::varchar as preferred_withdrawal_currency,
-    cf.total_contractor_uploaded_files
+    cf.total_contractor_uploaded_files,
+    case
+        when fri.invitee_profile_id iS not null then 'referral'
+        when du.email is not null then 'firstbase'
+        else null
+    end as user_source_type
 from
     {{ active_snapshot('profile_snapshot') }} ps
     -- Clients
@@ -212,6 +217,10 @@ from
         on csci.contact_email = ps.email
     left join churn_input ci
         on ci.profile_id = ps.profile_id
+    left join {{ ref('fact_referral_invitations') }} fri
+        on fri.invitee_profile_id = ps.profile_id
+    left join {{ ref('dim_user') }} du
+        on du.email = ps.email and du.source = 'firstbase'
     -- Contractors
     left join {{ active_snapshot('card_user_snapshot') }} as cu
         on cu.contractor_id = ps.profile_id
