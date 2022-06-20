@@ -196,9 +196,8 @@ select
     cwm.preferred_withdrawal_currency::varchar as preferred_withdrawal_currency,
     cf.total_contractor_uploaded_files,
     case
-        when fri.invitee_profile_id iS not null then 'referral'
+        when fri.invitee_profile_id is not null then 'referral'
         when du.email is not null then 'firstbase'
-        else null
     end as user_source_type
 from
     {{ active_snapshot('profile_snapshot') }} ps
