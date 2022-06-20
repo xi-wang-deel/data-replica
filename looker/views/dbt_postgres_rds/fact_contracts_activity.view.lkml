@@ -300,7 +300,7 @@
 
   dimension: date_contract_id {
     type: string
-    sql: concat(${date_raw}, ${contract_id} ;;
+    sql: concat(${date_raw}, ${contract_id}) ;;
     primary_key: yes
   }
 

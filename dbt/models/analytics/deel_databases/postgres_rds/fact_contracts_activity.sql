@@ -147,6 +147,7 @@ active_contracts as (
                 then 'Software Engineer'
             when coalesce(c.job_title_name, ec.job_title) ilike '%qa engineer%' 
                 or coalesce(c.job_title_name, ec.job_title) ilike '%quality assurance%' 
+                or coalesce(c.job_title_name, ec.job_title) like '%QA%' 
                 then 'QA Engineer'
             when coalesce(c.job_title_name, ec.job_title) ilike '%marketing%' 
                 then 'Marketing'
@@ -159,11 +160,16 @@ active_contracts as (
                 or coalesce(c.job_title_name, ec.job_title) ilike '%sales%'
                 or coalesce(c.job_title_name, ec.job_title) ilike '%business development%'
                 then 'Sales'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%assistant%' 
+                then 'Assistant'
             when coalesce(c.job_title_name, ec.job_title) ilike '%customer success%'
                 or coalesce(c.job_title_name, ec.job_title) ilike '%csm%'
                 then 'Success'    
-            when coalesce(c.job_title_name, ec.job_title) ilike '%trader%'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%financial%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%finance%'
                 then 'Finance'
+            when coalesce(c.job_title_name, ec.job_title) ilike '%trader%'
+                then 'Traders'
             when coalesce(c.job_title_name, ec.job_title) ilike '%statistician%'
                 or coalesce(c.job_title_name, ec.job_title) ilike '%machine learning%'
                 then 'Research'
@@ -172,13 +178,19 @@ active_contracts as (
                 or coalesce(c.job_title_name, ec.job_title) ilike '%writer%'
                 or coalesce(c.job_title_name, ec.job_title) ilike '%animator%'
                 or coalesce(c.job_title_name, ec.job_title) ilike '%artist%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%influencer%'
                 then 'Content'     
             when coalesce(c.job_title_name, ec.job_title) ilike '%csr%'
                  or coalesce(c.job_title_name, ec.job_title) ilike '%customer service%'
+                 or coalesce(c.job_title_name, ec.job_title) ilike '%customer support%'
                 then 'Customer Support'       
             when coalesce(c.job_title_name, ec.job_title) ilike '%recruiter%'
                 or coalesce(c.job_title_name, ec.job_title) ilike '%talent%'
                 then 'Recruiting'   
+            when coalesce(c.job_title_name, ec.job_title) ilike '%agent%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%teammate%'
+                or coalesce(c.job_title_name, ec.job_title) ilike '%contractor%'
+                then 'General worker'   
             when coalesce(c.job_title_name, ec.job_title) ilike '%consult%'
                 then 'Consulting'
             when coalesce(c.job_title_name, ec.job_title) ilike '%tutor%'
@@ -191,11 +203,15 @@ active_contracts as (
                 or coalesce(c.job_title_name, ec.job_title) ilike '%data scientist%'
                 or coalesce(c.job_title_name, ec.job_title) ilike 'analyst%'
                 then 'Data' 
+            when coalesce(c.job_title_name, ec.job_title) ilike '%operations%'
+                then 'Operations' 
             when coalesce(c.job_title_name, ec.job_title) ilike '%accounting%' 
                 or coalesce(c.job_title_name, ec.job_title) ilike '%accountant%' then 'Accountant'
             else 'Other'
         end as job_title_group,
-        coalesce(org.billing_country_code, org.legal_entity_country_code, cli.country) as hiring_country,
+        coalesce(iff(org.billing_country_code = 'Unknown', null, org.billing_country_code),
+                iff(org.legal_entity_country_code = 'Unknown', null, org.legal_entity_country_code), 
+                cli.country) as hiring_country,
         csal.annual_salary_usd
     from 
         {{ ref('dim_date') }} d
