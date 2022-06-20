@@ -285,7 +285,7 @@ view: zd_chatloads_per_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts Core' THEN ${contracts_core_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${eor_oshd_tickets}/NULLIF(${count_eor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${platform_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'HRIS' THEN ${hris_oshd_tickets}/NULLIF(${count_total_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'HRIS' THEN ${hris_oshd_tickets}/NULLIF(${total_active_clients}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Onboarding' THEN ${onboarding_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Extra' THEN ${extra_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
         END ;;
