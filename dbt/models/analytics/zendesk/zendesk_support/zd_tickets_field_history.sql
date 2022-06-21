@@ -144,7 +144,7 @@ select
             then 'Yes'
     end as is_support_l1_group,
     case
-        when ca.previous_new_status in ('open') then 'new'
+        when ca.previous_new_status in ('new') then ca.previous_new_status
         when ca.previous_new_status in ('reopened') then ca.previous_new_status
     end as new_status,
     ca.was_reopened,

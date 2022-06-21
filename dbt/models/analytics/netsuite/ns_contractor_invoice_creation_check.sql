@@ -9,7 +9,7 @@
 
 select
     ci.je_event_type,
-    ci.transaction_id as ns_transaction_id,
+    ci.transaction_id,
     ci.entity_id,
     ci.journal_entry_id,
     ci.journal_type_id,
@@ -54,7 +54,7 @@ from
         on le.organization_id = os.organization_id
         and os.organization_id = ts.organization_id
 where 
-    ci.journal_type_id = 15
+    ci.journal_type_id in ('15', '16')
     --and ci.journal_entry_id ilike '%jeinc%'
     and ci.account_number in ('131001', '131006')
     and ci.deleted_at is null

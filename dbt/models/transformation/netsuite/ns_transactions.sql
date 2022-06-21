@@ -10,7 +10,8 @@
 with entry_types as (
     select distinct
         regexp_replace(reference, '[^0-9]+')::int as reference,
-        type
+        type,
+        lower(split(entity, '_')[0]::string) as entity_name
     from {{ source('deel_accounting', 'journalentries') }}
 )
 
@@ -20,7 +21,11 @@ select
     t.tranid as journal_entry_id,
     t.journal_type_id,
 
+    je.entity_name,
     nullif(regexp_replace(t.transaction_extid, '[^0-9]+'), '')::int as entity_id,
+    coalesce(regexp_replace(cus.deel_legacy_id, '[^0-9]+')::int, regexp_replace(ve.deel_legacy_id, '[^0-9]+')::int) as deel_platform_legal_entity_id,
+    cus.customer_id,
+
     je.type as je_event_type,
     invt.list_item_name as invoice_type,
     
@@ -48,8 +53,6 @@ select
     coalesce(pa.name, ac.name) as parent_account_name,
     ia.income_account_id is not null as is_income_account,
     ea.expense_account_id is not null as is_expense_account,
-    coalesce(regexp_replace(cus.deel_legacy_id, '[^0-9]+')::int, regexp_replace(ve.deel_legacy_id, '[^0-9]+')::int) as deel_platform_legal_entity_id,
-    cus.customer_id,
     cus.companyname as customer_name,
     cus.country as customer_country,
     cus.date_first_order as customer_date_first_order,

@@ -11,10 +11,11 @@ with deel_decision_on_root_cause as (
         max(iff(t.field_name = '1900004961013', t.value, null)) as deel_advance_decision,
         max(iff(t.field_name = '1900004963053', t.value, null)) as poa_decision,
         max(iff(t.field_name = 'EOR Quotes - Root Cause', t.value, null)) as eor_quote_decision, -- is a custom_field, already joined in field_history
-        max(iff(t.field_name = 'Product Area', t.value, null)) as product_area
+        max(iff(t.field_name = 'Product Area', t.value, null)) as product_area,
+        max(iff(t.field_name = 'What is your request or inquiry related to?', t.value, null)) as request_type
     from
         {{ ref('zd_tickets_field_history') }} as t
-    where t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause', 'Product Area')
+    where t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause', 'Product Area', 'What is your request or inquiry related to?')
         and t.is_update_active = 'Yes'
     group by 1
 ),
@@ -306,7 +307,8 @@ select
     lc.last_requestor_comment_created_at,
     lc.last_employee_experience_comment_created_at,
     lc.last_payroll_comment_created_at,
-    lc.last_customer_support_comment_created_at
+    lc.last_customer_support_comment_created_at,
+    dar.request_type
 from {{ source('zendesk_support', 'ticket') }} as tic
     left join {{ source('zendesk_support', 'user') }} as ur
         on tic.submitter_id = ur.id

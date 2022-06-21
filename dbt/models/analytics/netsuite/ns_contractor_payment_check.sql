@@ -9,7 +9,7 @@
 
 select
     ci.je_event_type,
-    ci.transaction_id as ns_transaction_id,
+    ci.transaction_id,
     ci.entity_id,
     ci.journal_entry_id,
     ci.journal_type_id,

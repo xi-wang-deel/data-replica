@@ -107,7 +107,8 @@ first_paid_invoice_per_org as ( -- THIS HAS TO BE REDESIGNED, WE HAVE TO USE DIM
 select
     b.revenue_date,
     b.sales_revenue_date,
-    b.transaction_id,
+    iff(b.is_card_transaction = false, b.transaction_id, null) as transaction_id,
+    iff(b.is_card_transaction = true, b.transaction_id, null) as card_transaction_id,
     b.invoice_id,
     b.invoice_oid,
     b.contract_id,
@@ -121,7 +122,6 @@ select
     b.organization_id,
     b.account_id,
     b.account_owner_id,
-    b.is_card_transaction,
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company, -- default Deel standard
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_company_1mth,
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM'), true, false) as is_new_company_2mths,
@@ -145,9 +145,9 @@ select
     b.currency,
     b.fx_rate,
     round(b.revenue_in_usd, 8) as revenue_in_usd,
-    b.revenue_key,
     b.is_pro_rata,
-    b.pro_rata_percentage
+    b.pro_rata_percentage,
+    b.revenue_key
 from
     base b
     left join last_profile_activity pa

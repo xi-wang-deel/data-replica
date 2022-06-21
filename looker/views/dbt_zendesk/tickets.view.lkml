@@ -397,6 +397,12 @@ view: tickets{
     sql: ${TABLE}.form_name ;;
   }
 
+  dimension: request_type {
+    label: "What is your request or inquiry related to?"
+    type: string
+    sql: ${TABLE}.request_type ;;
+  }
+
   #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {
