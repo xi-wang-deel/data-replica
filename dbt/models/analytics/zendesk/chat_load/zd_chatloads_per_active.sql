@@ -28,6 +28,9 @@ oshd_tickets as (
         sum(case when (oshd.team_handling = 'Platform Team' or oshd.oshd_team_handling = 'Onboarding & Platform Team' or oshd.oshd_team_handling = 'Platform Engineering Team') then 1 else 0 end) as platform_oshd_tickets,
         sum(case when oshd.team_handling = 'HRIS Team' then 1 else 0 end) as hris_oshd_tickets,
         sum(case when oshd.team_handling = 'Contracts Extra Team' then 1 else 0 end) as extra_oshd_tickets,
+        sum(case when oshd.OPS_SERVICE_HELP_DESK_SUBGROUP = 'Employee Experience Service Desk' then 1 else 0 end) as ex_oshd_tickets,
+        sum(case when oshd.OPS_SERVICE_HELP_DESK_SUBGROUP = 'Core Operations Service Desk' then 1 else 0 end) as core_ops_oshd_tickets,
+        sum(case when oshd.OPS_SERVICE_HELP_DESK_SUBGROUP = 'TechOps - Product Bug Reporting & Technical Operations Request' and issue_type = 'TechOps - EOR' then 1 else 0 end) as eor_tech_ops_oshd_tickets,
         sum(case when (oshd.team_handling = 'Onboarding Team' or oshd.oshd_team_handling = 'Onboarding & Platform Team') then 1 else 0 end) as onboarding_oshd_tickets
     from {{ ref('fact_jira_issues') }} oshd
     where oshd.project_key = 'OSHD'
@@ -115,6 +118,9 @@ select
     e.hris_oshd_tickets,
     e.onboarding_oshd_tickets,
     e.extra_oshd_tickets,
+    e.ex_oshd_tickets,
+    e.core_ops_oshd_tickets,
+    e.eor_tech_ops_oshd_tickets,
     ac.total_distinct_card_users,
     cee.zd_cards_escalated,
     cee.zd_cards_escalated_to_techops,

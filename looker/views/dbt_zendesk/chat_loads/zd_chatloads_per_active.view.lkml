@@ -130,6 +130,24 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."ONBOARDING_OSHD_TICKETS" ;;
   }
 
+  dimension: ex_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."EX_OSHD_TICKETS" ;;
+  }
+
+  dimension: core_ops_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."CORE_OPS_OSHD_TICKETS" ;;
+  }
+
+  dimension: eor_tech_ops_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."EOR_TECH_OPS_OSHD_TICKETS" ;;
+  }
+
   dimension: total_distinct_card_users {
     type: number
     hidden: yes
@@ -195,6 +213,21 @@ view: zd_chatloads_per_active {
   measure: overall_onboarding_oshd_tickets {
     type: average
     sql: ${onboarding_oshd_tickets};;
+  }
+
+  measure: overall_ex_oshd_tickets {
+    type: average
+    sql: ${ex_oshd_tickets};;
+  }
+
+  measure: overall_core_ops_oshd_tickets {
+    type: average
+    sql: ${core_ops_oshd_tickets};;
+  }
+
+  measure: overall_eor_tech_ops_oshd_tickets {
+    type: average
+    sql: ${eor_tech_ops_oshd_tickets};;
   }
 
   measure: overall_ticket_counts {
@@ -272,7 +305,7 @@ view: zd_chatloads_per_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Other' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Growth' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'HRIS' THEN ${ticket_counts}/NULLIF(${count_total_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'HRIS' THEN ${ticket_counts}/NULLIF(${total_active_clients}, 0)
         END ;;
     drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
   }
