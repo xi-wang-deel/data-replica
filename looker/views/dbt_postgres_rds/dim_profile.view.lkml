@@ -378,6 +378,10 @@ view: dim_profile {
     group_label: "Client dimensions"
   }
 
+  dimension: user_source_type{
+    type: string
+    sql: ${TABLE}."USER_SOURCE_TYPE" ;;
+  }
 
   ######################
   # CUSTOM DIMENSIONS
