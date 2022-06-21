@@ -100,6 +100,12 @@ explore: revenues {
     sql_on: ${revenues.team_id} = ${saas_fees_details.team_id} ;;
   }
 
+  join: profiles {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.profile_id} = ${profiles.profile_id} ;;
+  }
 }
 
 explore: bod_revenues {}

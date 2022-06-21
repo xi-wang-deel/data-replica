@@ -39,6 +39,11 @@ view: dim_revenue_stream {
     sql: ${TABLE}."MIGRATED" ;;
   }
 
+  dimension: revenue_stream_type {
+    type: string
+    sql: case when ${revenue_stream} IN ('deelShield','dpaAgreement','equipment','advanceFee','earlyPayout','fxAdvanceFee','deelCardsDeliveryFee','deelCardsInterchange','deelCardsNewCardFee','fxDeelCards','fxDeelCardSpend','deelPremium','roots') then 'extra' else 'core' end;;
+  }
+
   measure: count {
     type: count_distinct
     sql: ${revenue_stream} ;;
