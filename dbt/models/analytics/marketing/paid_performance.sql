@@ -298,6 +298,15 @@ final_table as (
         f.channel,
         f.campaign,
         f.campaign_type,
+        case when f.campaign ilike '%^_SC^_%' escape '^' then 'LinkedIn Image Ad'
+             when f.campaign ilike '%^_SV^_%' escape '^' then 'LinkedIn Video Ad'
+             when f.campaign ilike '%^_Msg^_%' escape '^' then 'LinkedIn Message Ad'
+             when f.campaign ilike '%^_Conversation^_%' escape '^' or f.campaign ilike '%^_Conversations^_%' escape '^' then 'LinkedIn Conversation Ad'
+             when f.campaign ilike '%^_TXT^_%' escape '^' then 'LinkedIn Text Ad'
+             when f.campaign ilike '%^_FB^_%' escape '^' then 'Facebook Image & Video Ads'
+             when f.campaign ilike '%^_Carousel^_%' escape '^' or f.campaign ilike '%^-Carousel^_%' escape '^' then 'LinkedIn Carousel Ad'
+             else 'other'
+        end as ad_type,
         case
             when f.campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand') then 'acquisition'
             when f.campaign_type in ('branding', 'events', 'jobs') then 'awareness'
@@ -370,6 +379,7 @@ select
     COALESCE(case when f.campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then o.campaign_name
         else f.campaign end, 'campaign_not_available') as campaign,
     f.campaign_type,
+    f.ad_type,
     f.campaign_group,
     f.campaign_region,
     f.campaign_status,

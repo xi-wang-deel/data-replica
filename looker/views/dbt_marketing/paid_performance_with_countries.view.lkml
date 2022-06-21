@@ -18,6 +18,11 @@ view: paid_performance_with_countries {
     sql: ${TABLE}."CAMPAIGN_TYPE" ;;
   }
 
+  dimension: ad_type {
+    type: string
+    sql: ${TABLE}."AD_TYPE" ;;
+  }
+
   dimension: campaign_group {
     type: string
     sql: ${TABLE}."CAMPAIGN_GROUP" ;;

@@ -17,6 +17,11 @@ view: paid_performance {
       sql: ${TABLE}."CAMPAIGN_STATUS" ;;
     }
 
+    dimension: ad_type {
+      type: string
+      sql: ${TABLE}."AD_TYPE" ;;
+    }
+
     dimension: campaign_group {
       type: string
       sql: ${TABLE}."CAMPAIGN_GROUP" ;;
