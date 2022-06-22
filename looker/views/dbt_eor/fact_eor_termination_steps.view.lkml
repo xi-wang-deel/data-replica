@@ -1075,6 +1075,10 @@ view: fact_eor_termination_steps {
     end;;
   }
 
+  dimension: is_reason_addressable {
+    type: yesno
+    sql: iff(${TABLE}."STEP_0_REQUEST_DATA_REASON" = 'NO_LONGER_WISH_TO_WORK_WITH_DEEL', true, false) ;;
+  }
 
 # SETS
 
