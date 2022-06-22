@@ -58,7 +58,7 @@ eor_invoices as (
     sum(iff(hr.type = 'management_fee', hr.total, 0))
        + sum(iff(hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.revenue, 0)) as management_fee, -- DR-2140 off cycle revenues generating data in a dedicated revenue column
     sum(ifnull(hr.deel_commission, 0)) as adjustments,
-    sum(iff(lower(hr.description) in ('immigration processing fee', 'government and statutory legal fee'), hr.revenue, 0)) as mobility_revenue
+    sum(iff(lower(hr.description) in ('immigration processing fee', 'immigration Processing fees', 'government and statutory legal fee', 'government fee'), hr.revenue, 0)) as mobility_revenue
   from
     {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
     join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
