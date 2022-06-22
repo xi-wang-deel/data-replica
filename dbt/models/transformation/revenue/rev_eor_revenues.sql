@@ -58,7 +58,7 @@ eor_invoices as (
     sum(iff(hr.type = 'management_fee', hr.total, 0))
        + sum(iff(hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.revenue, 0)) as management_fee, -- DR-2140 off cycle revenues generating data in a dedicated revenue column
     sum(ifnull(hr.deel_commission, 0)) as adjustments,
-    sum(iff(lower(hr.description) in ('immigration processing fee', 'government and statutory legal fee'), hr.revenue, 0)) as mobility_revenue
+    sum(iff(lower(hr.description) in ('immigration processing fee', 'immigration Processing fees', 'government and statutory legal fee', 'government fee'), hr.revenue, 0)) as mobility_revenue
   from
     {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
     join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
@@ -109,7 +109,9 @@ eor_conversion as (
         e.original_eor_management_commission,
         case
             when e.eor_type = 'free' then 0
-            when e.eor_name = 'Yves Pierre Leroy' then 0.25 -- DR-2450
+            when e.eor_name in ('Yves Pierre Leroy', 'Yves Leroy') then 0.25 -- DR-2450
+            when e.eor_name = 'Credit Control' then 0.2 -- DR-3675
+            when e.eor_name = 'Adam Craighill' then 0.2 -- DR-3675
             -- GO GLOBAL commission logic
             when split_part(e.eor_email, '@', 2) = 'goglobalgeo.com' then
                 case
