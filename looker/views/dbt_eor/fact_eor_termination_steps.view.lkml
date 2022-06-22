@@ -1055,6 +1055,83 @@ view: fact_eor_termination_steps {
     default_value: "Date"
   }
 
+  dimension: dynamic_timeframe_last_confirmed_step_confirmed_at {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${last_confirmed_step_confirmed_at_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${last_confirmed_step_confirmed_at_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${last_confirmed_step_confirmed_at_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${last_confirmed_step_confirmed_at_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_step_1_ex_review_confirmed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${step_1_ex_review_confirmed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${step_1_ex_review_confirmed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_1_ex_review_confirmed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_1_ex_review_confirmed_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_step_2_csm_review_confirmed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${step_2_csm_review_confirmed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${step_2_csm_review_confirmed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_2_csm_review_confirmed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_2_csm_review_confirmed_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_step_3_legal_review_confirmed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${step_3_legal_review_confirmed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${step_3_legal_review_confirmed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_3_legal_review_confirmed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_3_legal_review_confirmed_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_step_5_end_details_confirmed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${step_5_end_details_confirmed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${step_5_end_details_confirmed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_5_end_details_confirmed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_5_end_details_confirmed_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_step_6_offboarding_payments_confirmed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${step_6_offboarding_payments_confirmed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${step_6_offboarding_payments_confirmed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_6_offboarding_payments_confirmed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_6_offboarding_payments_confirmed_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_step_7_documents_confirmed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${step_7_documents_confirmed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${step_7_documents_confirmed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_7_documents_confirmed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_7_documents_confirmed_quarter}
+    END ;;
+  }
+
   dimension: dynamic_timeframe_step_8_unenrollment_confirmed {
     type: string
     sql:
@@ -1065,6 +1142,41 @@ view: fact_eor_termination_steps {
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_8_unenrollment_confirmed_quarter}
     END ;;
   }
+
+  dimension: dynamic_timeframe_step_9_offcycle_invoice_confirmed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${step_9_offcycle_invoice_confirmed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${step_9_offcycle_invoice_confirmed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_9_offcycle_invoice_confirmed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_9_offcycle_invoice_confirmed_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_step_10_fee_and_adjustments_confirmed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${step_10_fee_and_adjustments_confirmed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${step_10_fee_and_adjustments_confirmed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_10_fee_and_adjustments_confirmed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_10_fee_and_adjustments_confirmed_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_step_11_deposit_refund_confirmed {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${step_11_deposit_refund_confirmed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${step_11_deposit_refund_confirmed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${step_11_deposit_refund_confirmed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${step_11_deposit_refund_confirmed_quarter}
+    END ;;
+  }
+
+
 
   dimension: Holidays_per_EA{
     type: number
