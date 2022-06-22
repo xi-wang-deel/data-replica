@@ -109,6 +109,9 @@ select
     hours_to_complete_step_10,
     hours_to_complete_step_11,
     hours_to_unenrollment_confirmed,
-    employee_experience_processing_time_hours
+    employee_experience_processing_time_hours,
+    last_confirmed_step_confirmed_at,
+    last_confirmed_step,
+    current_active_step
 
 from {{ ref('base_eor_termination_steps') }}

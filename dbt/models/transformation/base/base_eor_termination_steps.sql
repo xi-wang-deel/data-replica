@@ -212,6 +212,33 @@ select
     tsp.step_11_deposit_refund_status,
     tsp.step_11_deposit_refund_confirmed_at,
     n2.termination_notes,
+    coalesce(tsp.step_11_deposit_refund_confirmed_at, tsp.step_10_fee_and_adjustments_confirmed_at, tsp.step_9_offcycle_invoice_confirmed_at, tsp.step_8_unenrollment_confirmed_at, tsp.step_7_documents_confirmed_at, tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at) as last_confirmed_step_confirmed_at,
+    case
+        when tsp.step_11_deposit_refund_confirmed_at is not null then 'step_11_deposit_refund'
+        when tsp.step_10_fee_and_adjustments_confirmed_at is not null then 'step_10_fee_and_adjustments'
+        when tsp.step_9_offcycle_invoice_confirmed_at is not null then 'step_9_offcycle_invoice'
+        when tsp.step_8_unenrollment_confirmed_at is not null then 'step_8_unenrollment'
+        when tsp.step_7_documents_confirmed_at is not null then 'step_7_documents'
+        when tsp.step_6_offboarding_payments_confirmed_at is not null then 'step_6_offboarding_payments'
+        when tsp.step_5_end_details_confirmed_at is not null then 'step_5_end_details'
+        when tsp.step_3_legal_review_confirmed_at is not null then 'step_3_legal_review'
+        when tsp.step_2_csm_review_confirmed_at is not null then 'step_2_csm_review'
+        when tsp.step_1_ex_review_confirmed_at is not null then 'step_1_ex_review'
+        when tsp.step_0_request_confirmed_at is not null then 'step_0_request'
+    end as last_confirmed_step,
+    case
+        when tsp.step_11_deposit_refund_status = 'ACTIVE' then 'step_11_deposit_refund'
+        when tsp.step_10_fee_and_adjustments_status = 'ACTIVE' then 'step_10_fee_and_adjustments'
+        when tsp.step_9_offcycle_invoice_status = 'ACTIVE' then 'step_9_offcycle_invoice'
+        when tsp.step_8_unenrollment_status = 'ACTIVE' then 'step_8_unenrollment'
+        when tsp.step_7_documents_status = 'ACTIVE' then 'step_7_documents'
+        when tsp.step_6_offboarding_payments_status = 'ACTIVE' then 'step_6_offboarding_payments'
+        when tsp.step_5_end_details_status = 'ACTIVE' then 'step_5_end_details'
+        when tsp.step_3_legal_review_status = 'ACTIVE' then 'step_3_legal_review'
+        when tsp.step_2_csm_review_status = 'ACTIVE' then 'step_2_csm_review'
+        when tsp.step_1_ex_review_status = 'ACTIVE' then 'step_1_ex_review'
+        when tsp.step_0_request_status = 'ACTIVE' then 'step_0_request'
+    end as current_active_step,
     datediff(minutes, tsp.step_0_request_confirmed_at, tsp.step_1_ex_review_confirmed_at) / 60 as hours_to_complete_step_1,
     datediff(minutes, coalesce(tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_2_csm_review_confirmed_at) / 60 as hours_to_complete_step_2,
     datediff(minutes, coalesce(tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_3_legal_review_confirmed_at) / 60 as hours_to_complete_step_3,

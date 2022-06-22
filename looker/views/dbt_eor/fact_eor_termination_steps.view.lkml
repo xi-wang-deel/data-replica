@@ -902,6 +902,30 @@ view: fact_eor_termination_steps {
     description: "Time in hours of processing time by EX team. It includes steps: 1,5,6,7,8."
   }
 
+  dimension: last_confirmed_step {
+    type: string
+    sql: ${TABLE}."LAST_CONFIRMED_STEP" ;;
+  }
+
+  dimension: current_active_step {
+    type: string
+    sql: ${TABLE}."CURRENT_ACTIVE_STEP" ;;
+  }
+
+  dimension_group: last_confirmed_step_confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_CONFIRMED_STEP_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   # Custom dimentions
 
   dimension: eor_termination_link {
