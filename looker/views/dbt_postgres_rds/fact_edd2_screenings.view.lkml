@@ -154,13 +154,13 @@ view: fact_edd2_screenings {
 
   measure: count_awaiting_review {
     type: count
-    filters: [status: "awaiting_review"]
+    filters: [status: "awaiting_review, pending_review"]
     drill_fields: [details*]
   }
 
   measure: count_failed {
     type: count
-    filters: [status: "failed"]
+    filters: [status: "failed, rejected"]
     drill_fields: [details*]
   }
 
@@ -188,7 +188,7 @@ view: fact_edd2_screenings {
   measure: avg_resolution_time {
     type: average
     label: "AVG resolution time"
-    sql: case when ${status} in ('approved','failed') then datediff(minute, ${created_time},${updated_time})/60 end ;;
+    sql: case when ${status} in ('approved','failed', 'rejected') then datediff(minute, ${created_time},${updated_time})/60 end ;;
     drill_fields: [details*]
   }
 
