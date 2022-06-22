@@ -305,6 +305,22 @@ final_table as (
              when f.campaign ilike '%^_TXT^_%' escape '^' then 'LinkedIn Text Ad'
              when f.campaign ilike '%^_FB^_%' escape '^' then 'Facebook Image & Video Ads'
              when f.campaign ilike '%^_Carousel^_%' escape '^' or f.campaign ilike '%^-Carousel^_%' escape '^' then 'LinkedIn Carousel Ad'
+             when f.campaign ilike '%^-LGF^_%' escape '^' or f.campaign ilike '%^_LGF^_%' escape '^' then 'LinkedIn Lead Gen Form'
+             when f.campaign in ('NAM_Prosp_Payroll-TTL-INT',
+                                'NAM-T2_Prosp_Payroll-TTL-INT',
+                                'EMEA-T1_Prosp_Payroll-TTL-INT',
+                                'APAC-T1_Prosp_Payroll-TTL-INT',
+                                'NAM_Refresh_AB_HiringInternationally-A',
+                                'NAM_Refresh_AB_AnyoneAnywhere-B',
+                                'NAM_Refresh_AB_AnyoneAnywhere-A',
+                                'NAM_Refresh_AB_HiringInternationally-B',
+                                'EMEA-T2_Prosp_Payroll-TTL-INT',
+                                'EMEA-T3_Prosp_HR-TTL-INT',
+                                'NAM_CB_Prosp_Core-Tags_All-SNR',
+                                'EMEA-T1_CB_Prosp_Core-Industries_All',
+                                'NAM_CB_Prosp_Core-Industries_All-SNR',
+                                'NAM-T2_CB_Prosp_Core-Tags_All-SNR',
+                                'NAM-T2_CB_Prosp_Core-Industries_All-SNR') then 'Facebook Image & Video Ads'
              else 'other'
         end as ad_type,
         case

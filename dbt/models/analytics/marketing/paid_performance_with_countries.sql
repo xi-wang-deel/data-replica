@@ -244,14 +244,30 @@ select
     campaign,
     campaign_type,
     case when campaign ilike '%^_SC^_%' escape '^' then 'LinkedIn Image Ad'
-             when campaign ilike '%^_SV^_%' escape '^' then 'LinkedIn Video Ad'
-             when campaign ilike '%^_Msg^_%' escape '^' then 'LinkedIn Message Ad'
-             when campaign ilike '%^_Conversation^_%' escape '^' or campaign ilike '%^_Conversations^_%' escape '^' then 'LinkedIn Conversation Ad'
-             when campaign ilike '%^_TXT^_%' escape '^' then 'LinkedIn Text Ad'
-             when campaign ilike '%^_FB^_%' escape '^' then 'Facebook Image & Video Ads'
-             when campaign ilike '%^_Carousel^_%' escape '^' or campaign ilike '%^-Carousel^_%' escape '^' then 'LinkedIn Carousel Ad'
-             else 'other'
-        end as ad_type,
+         when campaign ilike '%^_SV^_%' escape '^' then 'LinkedIn Video Ad'
+         when campaign ilike '%^_Msg^_%' escape '^' then 'LinkedIn Message Ad'
+         when campaign ilike '%^_Conversation^_%' escape '^' or campaign ilike '%^_Conversations^_%' escape '^' then 'LinkedIn Conversation Ad'
+         when campaign ilike '%^_TXT^_%' escape '^' then 'LinkedIn Text Ad'
+         when campaign ilike '%^_FB^_%' escape '^' then 'Facebook Image & Video Ads'
+         when campaign ilike '%^_Carousel^_%' escape '^' or campaign ilike '%^-Carousel^_%' escape '^' then 'LinkedIn Carousel Ad'
+         when campaign ilike '%^-LGF^_%' escape '^' or campaign ilike '%^_LGF^_%' escape '^' then 'LinkedIn Lead Gen Form'
+         when campaign in ('NAM_Prosp_Payroll-TTL-INT',
+                            'NAM-T2_Prosp_Payroll-TTL-INT',
+                            'EMEA-T1_Prosp_Payroll-TTL-INT',
+                            'APAC-T1_Prosp_Payroll-TTL-INT',
+                            'NAM_Refresh_AB_HiringInternationally-A',
+                            'NAM_Refresh_AB_AnyoneAnywhere-B',
+                            'NAM_Refresh_AB_AnyoneAnywhere-A',
+                            'NAM_Refresh_AB_HiringInternationally-B',
+                            'EMEA-T2_Prosp_Payroll-TTL-INT',
+                            'EMEA-T3_Prosp_HR-TTL-INT',
+                            'NAM_CB_Prosp_Core-Tags_All-SNR',
+                            'EMEA-T1_CB_Prosp_Core-Industries_All',
+                            'NAM_CB_Prosp_Core-Industries_All-SNR',
+                            'NAM-T2_CB_Prosp_Core-Tags_All-SNR',
+                            'NAM-T2_CB_Prosp_Core-Industries_All-SNR') then 'Facebook Image & Video Ads'
+         else 'other'
+    end as ad_type,
     case
         when campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand') then 'acquisition'
         when campaign_type in ('branding', 'events', 'jobs') then 'awareness'
