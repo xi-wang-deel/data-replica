@@ -2,6 +2,14 @@ view: churn_and_retention_2mth {
   sql_table_name: "DBT_SUCCESS"."CHURN_AND_RETENTION_2MTH_ORG_LEVEL"
     ;;
 
+  # Note this source only contains a number of revenue streams for SaaS focused payments:
+        # deelShield
+        # eorRevenues
+        # eorRevenuesGrid
+        # saasFees
+        # serviceFees
+        # deelPremium
+
   dimension: primary_key {
     primary_key: yes
     hidden:  yes
