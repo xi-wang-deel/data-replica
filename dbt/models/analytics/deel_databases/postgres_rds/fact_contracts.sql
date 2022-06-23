@@ -170,11 +170,15 @@ select
     cs.contractor_signature,
     cs.is_main_income,
     cs.country_specific_check_items_done,
-
-    iff(cs.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')
-        and cs.completed_at is null
-        and cs.client_signed_at is not null
-        and cs.contractor_signed_at is not null, true, false) as is_active_now,
+    case
+        when cs.contract_type in ('global_payroll', 'shield_msa') then
+            iff(cs.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment'), true, false)
+        else
+            iff(cs.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')
+            and cs.completed_at is null
+            and cs.client_signed_at is not null
+            and cs.contractor_signed_at is not null, true, false)
+    end as is_active_now,
     cs.data,
     cs.created_at,
     cs.updated_at,

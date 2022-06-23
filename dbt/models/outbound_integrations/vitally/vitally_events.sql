@@ -45,11 +45,13 @@ with all_events as (
         'Contract termination requested' as event,
         ft.created_at as timestamp,
         fc.organization_id as account_id,
-        fec.employee_profile_id as user_id,
+        fc.client_profile_id as user_id,
         object_construct(
             'Date Requested', ft.created_at,
             'Desired End Date', ft.client_desired_end_date,
             'Ending Type', ft.termination_type,
+            'Termination Reason', fets.step_0_request_data_reason,
+            'Termination Details', fets.step_0_request_data_reasondetail,
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
@@ -60,6 +62,8 @@ with all_events as (
             on fec.eor_contract_id = ft.eor_contract_id
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = fec.contract_id
+        join {{ ref('fact_eor_termination_steps') }} fets
+            on fets.eor_termination_id = ft.termination_id
 
     union all
 
@@ -76,12 +80,13 @@ with all_events as (
             'Employee nationality', eor.employee_nationality,
             'Start date', eor.start_date
         ) as meta_data
-    from 
+    from
         {{ ref('fact_eor_contracts') }} eor
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = eor.contract_id
         join {{ ref('dim_profile') }} cli
-            on fc.client_profile_id = cli.profile_id
+            on coalesce(fc.client_profile_id,fc.creator_profile_id) = cli.profile_id
+            -- add coalesce here as some eor contracts are not signed during the request period
     where 
         eor.quote_requested_at is not null
 
@@ -427,21 +432,25 @@ with all_events as (
         'Termination Completed' as event,
         ft.updated_at as timestamp,
         fc.organization_id as account_id,
-        fec.employee_profile_id as user_id,
+        fc.client_profile_id as user_id,
         object_construct(
             'Date Requested', ft.created_at,
             'Desired End Date', ft.client_desired_end_date,
             'Ending Type', ft.termination_type,
+            'Termination Reason', fets.step_0_request_data_reason,
+            'Termination Details', fets.step_0_request_data_reasondetail,
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
             ) as meta_data
     from
         {{ ref('fact_eor_terminations') }} ft
-        left join {{ ref('fact_eor_contracts') }} fec
+        join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = fec.contract_id
+        join {{ ref('fact_eor_termination_steps') }} fets
+            on fets.eor_termination_id = ft.termination_id
     where
         ft.status = 'COMPLETED'
 
@@ -451,7 +460,7 @@ with all_events as (
         'Termination Cancelled' as event,
         ft.updated_at as timestamp,
         fc.organization_id as account_id,
-        fec.employee_profile_id as user_id,
+        fc.client_profile_id as user_id,
         object_construct(
             'Date Requested', ft.created_at,
             'Desired End Date', ft.client_desired_end_date,
@@ -462,7 +471,7 @@ with all_events as (
             ) as meta_data
     from
         {{ ref('fact_eor_terminations') }} ft
-        left join {{ ref('fact_eor_contracts') }} fec
+        join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = fec.contract_id
@@ -475,7 +484,7 @@ with all_events as (
         'Termination Awaiting Triage' as event,
         ft.updated_at as timestamp,
         fc.organization_id as account_id,
-        fec.employee_profile_id as user_id,
+        fc.client_profile_id as user_id,
         object_construct(
             'Date Requested', ft.created_at,
             'Desired End Date', ft.client_desired_end_date,
@@ -502,7 +511,7 @@ with all_events as (
         'Termination Awaiting Ex Actions' as event,
         ft.updated_at as timestamp,
         fc.organization_id as account_id,
-        fec.employee_profile_id as user_id,
+        fc.client_profile_id as user_id,
         object_construct(
             'Date Requested', ft.created_at,
             'Desired End Date', ft.client_desired_end_date,
@@ -531,7 +540,7 @@ with all_events as (
         'Termination Awaiting Ops Actions' as event,
         ft.updated_at as timestamp,
         fc.organization_id as account_id,
-        fec.employee_profile_id as user_id,
+        fc.client_profile_id as user_id,
         object_construct(
             'Date Requested', ft.created_at,
             'Desired End Date', ft.client_desired_end_date,

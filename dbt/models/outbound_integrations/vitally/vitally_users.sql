@@ -132,6 +132,77 @@ outstanding_invoices as (
     group by 1, 2
 ),
 
+earliest_pending_status as (
+    -- this CTE checks the snapshot for invoices to show the first record for an invoice in the pending status
+    select
+        profile_id,
+        invoice_id,
+        status,
+        dbt_valid_from
+    from {{ ref('invoices_snapshot') }}
+    where status = 'pending'
+    and deleted_at is null
+    qualify ifnull(lag(status) over (partition by invoice_id order by dbt_valid_from), '') != status
+    order by 2, 1
+),
+
+client_pending_invoices as (
+    -- this CTE utilizes the previous one to count the number of pending invoices
+    -- sum the total amount for pending invoices
+    -- additionally, we take the min timestamp for the previous CTE to derive the number of days since that timestamp
+    select
+        fi.client_profile_id as profile_id,
+        fi.organization_id,
+        'client' as user_type,
+        min(eps.dbt_valid_from::date) as min_pending_start,
+        datediff(day, min_pending_start, current_date) as count_days_pending,
+        count(*) as count_pending_invoices,
+        round(sum(fi.amount_usd),2) as usd_amount_pending_invoices
+    from {{ ref('fact_invoices') }} fi
+        left join earliest_pending_status eps
+            on fi.invoice_id = eps.invoice_id
+            and fi.client_profile_id = eps.profile_id
+    where
+        fi.status = 'pending'
+        and fi.amount_usd != 0
+    group by 1, 2
+),
+
+earliest_processing_status as (
+    -- this CTE checks the snapshot for invoices to show the first record for an invoice in the processing status
+    select
+        profile_id,
+        invoice_id,
+        status,
+        dbt_valid_from
+    from {{ ref('invoices_snapshot') }}
+    where status = 'processing'
+    and deleted_at is null
+    qualify ifnull(lag(status) over (partition by invoice_id order by dbt_valid_from), '') != status
+    order by 2,1
+),
+
+client_processing_invoices as (
+    -- similar to pending, we use the previous CTE to compare timestamp to current date
+    -- additionally, we count and sum the revenue for all processing invoices
+    select
+        fi.client_profile_id as profile_id,
+        fi.organization_id,
+        'client' as user_type,
+        min(eps.dbt_valid_from::date) as min_processing_start,
+        datediff(day, min_processing_start, current_date) as count_days_processing,
+        count(*) as count_processing_invoices,
+        round(sum(fi.amount_usd),2) as usd_amount_processing_invoices
+    from {{ ref('fact_invoices') }} fi
+        left join earliest_processing_status eps
+            on fi.invoice_id = eps.invoice_id
+            and fi.client_profile_id = eps.profile_id
+    where
+        fi.status = 'processing'
+        and fi.amount_usd != 0
+    group by 1, 2
+),
+
 users as (
     select
         p.profile_id,
@@ -252,7 +323,15 @@ select
     -- INVOICES
     i.count_eor_outstanding_invoices,
     i.count_outstanding_invoices,
-    i.total_invoice_amount_usd_outstanding_invoices
+    i.total_invoice_amount_usd_outstanding_invoices,
+    cpi.min_pending_start,
+    cpi.count_days_pending,
+    cpi.count_pending_invoices,
+    cpi.usd_amount_pending_invoices,
+    cpri.min_processing_start,
+    cpri.count_days_processing,
+    cpri.count_processing_invoices,
+    cpri.usd_amount_processing_invoices
 
 from 
     users u
@@ -277,3 +356,12 @@ from
         on i.profile_id = u.profile_id
         and i.user_type = u.user_type
         and i.organization_id = u.organization_id
+    left join client_processing_invoices cpri
+        on cpri.profile_id = u.profile_id
+        and cpri.user_type = u.user_type
+        and cpri.organization_id = u.organization_id
+    left join client_pending_invoices cpi
+        on cpi.profile_id = u.profile_id
+        and cpi.user_type = u.user_type
+        and cpi.organization_id = u.organization_id
+

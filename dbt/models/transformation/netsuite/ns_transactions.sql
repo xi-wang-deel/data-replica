@@ -67,6 +67,7 @@ select
     cur.symbol as currency_symbol,
     de.name as department_name,
     sub.name as subsidiary_name,
+    fa.advance_id as repayment_advance_id,
     /*case
       when lower(ac.type_name) = 'income' or lower(ac.type_name) = 'other income' then -converted_amount_using_transaction_accounting_period
       else converted_amount_using_transaction_accounting_period
@@ -177,6 +178,12 @@ from
 
     left join {{ source('netsuite', 'subsidiaries') }} as sub
       on sub.subsidiary_id = tl.subsidiary_id
+
+    left join {{ active_snapshot('repayments_snapshot') }} as rs
+        on rs.repayment_id = (nullif(regexp_replace(t.transaction_extid, '[^0-9]+'), '')::int)
+        and je.type = 'CONTRACTOR_ADVANCE_REPAYMENT'
+    left join {{ ref('fact_advances') }} as fa
+        on fa.advance_id = rs.advance_id
 
 where
     (ap.fiscal_calendar_id is null

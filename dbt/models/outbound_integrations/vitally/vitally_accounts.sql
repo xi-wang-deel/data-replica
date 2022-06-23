@@ -19,7 +19,19 @@ with clients_stats as (
         sum(count_new_contracts) as count_new_contracts,
         sum(count_waiting_for_client_sign_contracts) as count_waiting_for_client_sign_contracts,
         sum(count_waiting_for_contractor_sign_contracts) as count_waiting_for_contractor_sign_contracts,
-        sum(count_waiting_for_employee_sign_contracts) as count_waiting_for_employee_sign_contracts
+        sum(count_waiting_for_employee_sign_contracts) as count_waiting_for_employee_sign_contracts,
+        -- invoices (pending & processing)
+        min(min_processing_start) as min_processing_start,
+        max(count_days_processing) as count_days_processing,
+        sum(count_processing_invoices) as count_processing_invoices,
+        sum(usd_amount_processing_invoices) as usd_amount_processing_invoices,
+        min(min_pending_start) as min_pending_start,
+        max(count_days_pending) as count_days_pending,
+        sum(count_pending_invoices) as count_pending_invoices,
+        sum(usd_amount_pending_invoices) as usd_amount_pending_invoices,
+        -- invoices (all)
+        sum(count_outstanding_invoices) as count_outstanding_invoices,
+        sum(total_invoice_amount_usd_outstanding_invoices) as total_invoice_amount_usd_outstanding_invoices
     from {{ ref('vitally_users') }} vu
     where user_type = 'client'
     group by 1
@@ -88,6 +100,18 @@ select
        cs.count_waiting_for_client_sign_contracts,
        cs.count_waiting_for_contractor_sign_contracts,
        cs.count_waiting_for_employee_sign_contracts,
+
+       -- INVOICES
+       cs.min_pending_start,
+       cs.count_days_pending,
+       cs.count_pending_invoices,
+       cs.usd_amount_pending_invoices,
+       cs.min_processing_start,
+       cs.count_days_processing,
+       cs.count_processing_invoices,
+       cs.usd_amount_processing_invoices,
+       cs.count_outstanding_invoices,
+       cs.total_invoice_amount_usd_outstanding_invoices,
 
        -- MRR
        mrr.mrr,
