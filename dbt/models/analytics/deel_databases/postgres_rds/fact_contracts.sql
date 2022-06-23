@@ -81,11 +81,13 @@ last_status_change as (
     group by 1
 ),
 
+-- Note: There is no need to have an aditional CTE if there are no aggregations
 start_date_buffer as (
     select
         country_code,
         start_date_buffer
     from {{ ref('dim_eor_country_data') }}
+    where start_date_buffer is not null
 )
 
 select
