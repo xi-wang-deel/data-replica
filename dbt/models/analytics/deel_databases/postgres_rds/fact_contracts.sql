@@ -128,7 +128,7 @@ select
     cs.contractor_signed_at,
     cs.first_sign,
     cs.status,
-    iff(scs.contract_id is not null, true, ts.is_deel_shield) as is_shielded,
+    iff(scs.contract_id is not null or pp.email = 'deel-shield@deel.com', true, ts.is_deel_shield) as is_shielded,
     
     cs.currency,
     cs.country,
@@ -303,3 +303,5 @@ from
     left join start_date_buffer sdb
         on sdb.country_code = cs.country
         and cs.contract_type in ('eor', 'employee')
+    left join {{ active_snapshot('profile_snapshot') }} as pp
+        on pp.profile_id = cs.client_profile_id
