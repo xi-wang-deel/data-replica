@@ -25,6 +25,7 @@ select
     nullif(regexp_replace(t.transaction_extid, '[^0-9]+'), '')::int as entity_id,
     coalesce(regexp_replace(cus.deel_legacy_id, '[^0-9]+')::int, regexp_replace(ve.deel_legacy_id, '[^0-9]+')::int) as deel_platform_legal_entity_id,
     cus.customer_id,
+    fa.advance_id as repayment_advance_id,
 
     je.type as je_event_type,
     invt.list_item_name as invoice_type,
@@ -67,7 +68,6 @@ select
     cur.symbol as currency_symbol,
     de.name as department_name,
     sub.name as subsidiary_name,
-    fa.advance_id as repayment_advance_id,
     /*case
       when lower(ac.type_name) = 'income' or lower(ac.type_name) = 'other income' then -converted_amount_using_transaction_accounting_period
       else converted_amount_using_transaction_accounting_period
@@ -121,7 +121,6 @@ select
         --when ac.accountnumber = '400023' then 37                                          --eorImmigrationServices
     end as revenue_stream_id,
     coalesce(t.date_deleted, tl.date_deleted, iff(t._fivetran_deleted = true, t._fivetran_synced, null), iff(tl._fivetran_deleted = true, tl._fivetran_synced, null)) as deleted_at
-
 
 from 
     {{ source('netsuite', 'transactions') }} as t
@@ -180,8 +179,9 @@ from
       on sub.subsidiary_id = tl.subsidiary_id
 
     left join {{ active_snapshot('repayments_snapshot') }} as rs
-        on rs.repayment_id = (nullif(regexp_replace(t.transaction_extid, '[^0-9]+'), '')::int)
-        and je.type = 'CONTRACTOR_ADVANCE_REPAYMENT'
+        on rs.repayment_id = nullif(regexp_replace(t.transaction_extid, '[^0-9]+'), '')::int
+        and je.entity_name = 'repayment'
+
     left join {{ ref('fact_advances') }} as fa
         on fa.advance_id = rs.advance_id
 

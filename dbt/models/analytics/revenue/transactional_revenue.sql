@@ -5,7 +5,6 @@
     tags = ["hourly", "revenue"],
 ) }}
 
-
 select
     r.revenue_date,
     r.revenue_stream_id,
