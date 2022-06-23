@@ -178,6 +178,7 @@ select
     crunchbase_acquired_by_c,
     onboarding_manager_account_owner_c,
     onboarding_status_c,
+    vitally_target_first_payment_date_c,
     account_source_detail_c,
     csm_region_c,
     crunchbase_city_c,

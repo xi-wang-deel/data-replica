@@ -130,6 +130,9 @@ select
     main_poc_country_c,
     push_count,
     last_stage_change_date,
+    eors_first_pay_cycle_c,
+    ics_first_pay_cycle_c,
+    shield_first_pay_cycle_c,
 
     is_deleted,
     created_date,
