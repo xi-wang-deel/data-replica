@@ -12,12 +12,12 @@ with main_data as (
            sum(fr.revenue_in_usd) as revenue_in_usd
     from
         {{ ref('fact_revenues') }} fr
+        join {{ ref('dim_revenue_stream') }} dr
+            on dr.revenue_stream_id = fr.revenue_stream_id
     where
         fr.revenue_in_usd > 0
-        and fr.is_org_active_in_revenue_month = true
-        --and to_char(revenue_date, 'YYYY-MM') in ('2019-04', '2019-05', '2019-06', '2019-07')
-        --and organization_id in (8828, 10570, 4140, 6031, 11294, 12443)
-        --and organization_id in ('4043','5896','8467','7015','7246','3755','4537','14719','13582','13526')
+        and dr.revenue_stream_id in (5,9,10,28,29,34) -- filter accounts for only saas related revenue streams
+        -- and fr.is_org_active_in_revenue_month = true
     group by 1, 2
     order by 1, 2
 ),

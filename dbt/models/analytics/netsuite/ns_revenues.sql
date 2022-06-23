@@ -1,10 +1,8 @@
 {{ config(
-    materialized = "incremental",
+    materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "netsuite",
-    tags = ["netsuite", "hourly"],
-    unique_key = "journal_entry_key",
-    on_schema_change = "sync_all_columns",
+    tags = ["netsuite", "hourly"]
 ) }}
 
 -- NS Revenue for Looker
@@ -25,18 +23,8 @@ select
     ci.exchange_rate,
     ci.revenue_stream_id,
     ci.updated_at
-
-from
-    {{ ref('ns_transactions') }} ci
-
+from {{ ref('ns_transactions') }} ci
 where
     ci.account_type_name = 'Income'
     and ci.revenue_stream_id is not null -- not sure is necessary
     and ci.deleted_at is null
-
-{% if is_incremental() %}
-    and (ci.updated_at > (select max(updated_at) from {{ this }})
-    )
-    {% endif %}
-
-

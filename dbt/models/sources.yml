@@ -176,6 +176,7 @@ sources:
     database: RAW
     tables:
       - name: contract_changes
+      - name: audit_cdc
 
   - name: airflow
     database: "{{ var('raw_db') }}"
