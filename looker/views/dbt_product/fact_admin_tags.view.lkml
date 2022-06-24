@@ -72,8 +72,26 @@ view: fact_admin_tags {
     sql: ${TABLE}."TAG_NAME" ;;
   }
 
+  dimension: unified_entities{
+    type: string
+    sql: case
+              when contract_id IS NOT NULL then 'contract'
+              when organization_id IS NOT NULL then 'organization'
+              when profile_id IS NOT NULL then 'profile'
+          end;;
+  }
+
+  ##### MEASURES #####
+
   measure: count {
     type: count
     drill_fields: [id, tag_name]
   }
+
+  measure: distinct_count {
+    type: count_distinct
+    sql: ${tag_id};;
+  }
+
+
 }
