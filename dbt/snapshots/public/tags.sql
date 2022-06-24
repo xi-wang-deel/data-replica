@@ -18,6 +18,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_public', 'tags.sql') }}
+    {{ source('deel_public', 'tags') }}
 
 {% endsnapshot %}
