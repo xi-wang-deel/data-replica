@@ -14,6 +14,7 @@ select
     contract_id,
     invoice_id,
     type,
+    status,
     invoice_type,
     due,
     created_at,
