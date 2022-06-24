@@ -76,7 +76,7 @@ sources:
       - name: eor_termination_notes
       - name: countryemployerworkitems
       - name: countryemployerchecks
-      - name: entity_tags.sql
+      - name: entity_tags
       - name: tags
 
   - name: deel_admin
