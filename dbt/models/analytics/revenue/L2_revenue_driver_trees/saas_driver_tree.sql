@@ -54,31 +54,67 @@ final_q as (
     from previous_and_next_revenue
     where next_revenue is null
     order by 1,2
+),
+
+payment_cycle_input as (
+    select
+        contract_id,
+        to_char(created_at, 'YYYY-MM') as mth,
+        count(*) as count_payment_cycles
+    from {{ ref('fact_payment_cycle') }}
+    where status = 'paid'
+    group by 1,2
+),
+
+off_cycle_input as (
+    select
+        contract_id,
+        to_char(created_at, 'YYYY-MM') as mth,
+        count(*) as count_off_cycles
+    from {{ active_snapshot('eor_off_cycles_snapshot') }}
+    where status = 'paid'
+    group by 1,2
 )
 
 select
-    analysed_mth,
+    fq.analysed_mth,
     case
-        when revenue_in_usd is null and previous_revenue is not null then '1) Negative'
-        when revenue_in_usd < previous_revenue then '1) Negative'
-        when revenue_in_usd is not null and previous_revenue is null then '2) Positive'
-        when revenue_in_usd > previous_revenue then '2) Positive'
-        when revenue_in_usd = previous_revenue then '3) The same'
+        when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1) Negative'
+        when fq.revenue_in_usd < fq.previous_revenue then '1) Negative'
+        when fq.revenue_in_usd is not null and fq.previous_revenue is null then '2) Positive'
+        when fq.revenue_in_usd > fq.previous_revenue then '2) Positive'
+        when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
     end as level_1,
     case
-        when revenue_in_usd is null and previous_revenue is not null then '1.1) Churn'
-        when revenue_in_usd < previous_revenue then '1.2) Downsell'
-        when revenue_in_usd is not null and previous_revenue is null then '2.1) New contracts'
-        when revenue_in_usd > previous_revenue then '2.2) Upsell'
-        when revenue_in_usd = previous_revenue then '3) The same'
+        when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1.1) No payment'
+        when fq.revenue_in_usd < fq.previous_revenue then '1.2) Pricing down'
+        when fq.revenue_in_usd is not null and fq.previous_revenue is null then '2.1) New contracts'
+        when fq.revenue_in_usd > fq.previous_revenue then '2.2) Pricing up'
+        when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
     end as level_2,
+    case
+        when level_2 = '1.1) No payment' and pci.contract_id is null and oci.contract_id is null then '1.1.1) No work submitted'
+        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('completed') then '1.1.2) Contract ended'
+        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('user_cancelled') then '1.1.3) Contractor resigned'
+        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('cancelled') then '1.1.4) Client terminated a contract'
+        when level_2 = '1.1) No payment' and fc.completed_at is null and fc.status in ('cancelled', 'user_cancelled') then '1.1.5) Contract ended before start'
+        else '1.1.6) Unknown'
+    end as level_3,
     count(*) as count_number_of_contracts,
-    count(*) / sum(count(*)) over(partition by analysed_mth) as pct_of_contracts,
-    avg(coalesce(previous_revenue,0)) as avg_previous_revenue,
-    avg(coalesce(revenue_in_usd,0)) as avg_revenue,
+    count(*) / sum(count(*)) over(partition by fq.analysed_mth) as pct_of_contracts,
+    avg(coalesce(fq.previous_revenue,0)) as avg_previous_revenue,
+    avg(coalesce(fq.revenue_in_usd,0)) as avg_revenue,
     round((avg_revenue - avg_previous_revenue) * count_number_of_contracts) as net_change,
-    sum(net_change) over(partition by analysed_mth, level_1) as total_net_change_l1,
-    sum(net_change) over(partition by analysed_mth) as total_net_change
-from final_q
-group by 1,2,3
-order by 1,2,3
+    sum(net_change) over(partition by fq.analysed_mth, level_1) as total_net_change_l1,
+    sum(net_change) over(partition by fq.analysed_mth) as total_net_change
+from final_q fq
+join {{ ref('fact_contracts') }} fc
+    on fc.contract_id = fq.contract_id
+left join payment_cycle_input pci
+    on pci.contract_id = fc.contract_id
+        and pci.mth = to_char(fq.analysed_mth, 'YYYY-MM')
+left join off_cycle_input oci
+    on oci.contract_id = fc.contract_id
+        and oci.mth = to_char(fq.analysed_mth, 'YYYY-MM')
+group by 1,2,3,4
+order by 1,2,3,4
