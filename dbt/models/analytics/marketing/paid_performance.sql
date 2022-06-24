@@ -83,17 +83,16 @@ final as (
                 then 'traffic'
             when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) ilike '%webinar%'
                 then 'webinar'
-            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Website Visitors L60 - Demo Page  - Static'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) in
+                            ('KB - Website Visitors L60 - Demo Page  - Static', 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static')
                 then 'retargeting'
-            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static'
-                then 'retargeting'
-            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Job Titles - Conversation Ads - NA'
-                then 'prospecting'
-            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'KB - Target List - Conversation Ads - NA'
-                then 'prospecting'
-            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website Conversions - Jan 19th - Non list'
-                then 'prospecting'
-            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) = 'Website conversions - Jan 19, 2021'
+            when COALESCE(a.campaign_name,b.campaign_name,final_heap_model.campaign) in
+                            ('KB - Job Titles - Conversation Ads - NA', 'KB - Target List - Conversation Ads - NA',
+                            'Website Conversions - Jan 19th - Non list', 'Website conversions - Jan 19, 2021',
+                            'NAM_Refresh_AB_AnyoneAnywhere-A', 'NAM_Refresh_AB_AnyoneAnywhere-B',
+                            'NAM_Refresh_AB_HiringInternationally-A', 'NAM_Refresh_AB_HiringInternationally-B',
+                            'EMEA-T1_CB_FB_TechStack-Integrations_FNC-SNR_Sml-Med-Mid',
+                            'NAM_CB_FB_TechStack-Integrations_FNC-SNR_Sml-Med_mid')
                 then 'prospecting'
             else 'other'
             end as campaign_type,
