@@ -13,6 +13,11 @@ view: mailing_list {
     sql: ${TABLE}."COUNTRY" ;;
   }
 
+  dimension: city {
+    type: string
+    sql: ${TABLE}."CITY" ;;
+  }
+
   dimension: current_kyc {
     type: string
     sql: ${TABLE}."CURRENT_KYC" ;;
