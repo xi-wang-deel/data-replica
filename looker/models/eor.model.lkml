@@ -366,6 +366,13 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${eor_contracts_base.contract_id} = ${ex_audit_onboarding_actions.contract_id} ;;
   }
+
+  join: eor_employee_onboarding_flows {
+    from: fact_eor_employee_onboarding_flows
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_employee_onboarding_flows.eor_contract_id} ;;
+  }
 }
 
 explore: health_plans {
