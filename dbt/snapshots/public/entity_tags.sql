@@ -18,6 +18,7 @@ select
     creator_id,
     tag_id,
     created_at,
+    cast(null as timestamptz) as deleted_at,
     _fivetran_deleted,
     _fivetran_synced
 from

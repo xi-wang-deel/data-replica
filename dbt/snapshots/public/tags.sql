@@ -15,6 +15,7 @@ select
     name,
     description,
     created_at,
+    cast(null as timestamptz) as deleted_at,
     _fivetran_deleted,
     _fivetran_synced
 from
