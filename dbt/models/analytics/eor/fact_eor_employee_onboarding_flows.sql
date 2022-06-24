@@ -31,7 +31,9 @@ select
 --Awaiting Countersign step
     eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['AffiliateCountersign']::text as awaiting_countersign_affiliate_status,
     eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['BankDetails']::text as awaiting_countersign_bank_details_status,
-    eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['Deposit']::text as awaiting_countersign_deposit_status
+    eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['Deposit']::text as awaiting_countersign_deposit_status,
+    created_at,
+    updated_at
 
 from
     {{ active_snapshot('eor_employee_onboarding_flows_snapshot') }} eof
