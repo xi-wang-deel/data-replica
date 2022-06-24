@@ -104,9 +104,7 @@ select
     count(*) / sum(count(*)) over(partition by fq.analysed_mth) as pct_of_contracts,
     avg(coalesce(fq.previous_revenue,0)) as avg_previous_revenue,
     avg(coalesce(fq.revenue_in_usd,0)) as avg_revenue,
-    round((avg_revenue - avg_previous_revenue) * count_number_of_contracts) as net_change,
-    sum(net_change) over(partition by fq.analysed_mth, level_1) as total_net_change_l1,
-    sum(net_change) over(partition by fq.analysed_mth) as total_net_change
+    round((avg_revenue - avg_previous_revenue) * count_number_of_contracts) as revenue_impact
 from final_q fq
 join {{ ref('fact_contracts') }} fc
     on fc.contract_id = fq.contract_id

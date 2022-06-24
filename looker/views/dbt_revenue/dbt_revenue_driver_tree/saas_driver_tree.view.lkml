@@ -84,21 +84,9 @@ view: saas_driver_tree {
     sql: ${TABLE}."AVG_REVENUE" ;;
   }
 
-  measure: m_net_change {
-    type: max
-    sql: ${TABLE}."NET_CHANGE" ;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-  }
-
-  measure: m_total_net_change_l1 {
-    type: max
-    sql: ${TABLE}."TOTAL_NET_CHANGE_L1" ;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-  }
-
-  measure: m_total_net_change {
-    type: max
-    sql: ${TABLE}."TOTAL_NET_CHANGE" ;;
+  measure: m_revenue_impact {
+    type: sum
+    sql: ${TABLE}."REVENUE_IMPACT" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
