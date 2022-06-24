@@ -24,6 +24,11 @@ view: saas_driver_tree {
     sql: ${TABLE}."LEVEL_2" ;;
   }
 
+  dimension: level_3 {
+    type: string
+    sql: ${TABLE}."LEVEL_3" ;;
+  }
+
   dimension: contracts_count {
     type: number
     sql: ${TABLE}."COUNT_NUMBER_OF_CONTRACTS" ;;
