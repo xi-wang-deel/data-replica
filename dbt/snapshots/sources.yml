@@ -78,6 +78,10 @@ sources:
       - name: countryemployerchecks
       - name: entity_tags
       - name: tags
+      - name: eor_employee_onboarding_flows
+      - name: eor_employee_onboarding_flow_notes
+      - name: eor_employee_onboarding_statuses
+      - name: eor_employee_flow_statuses
 
   - name: deel_admin
     database: RAW
