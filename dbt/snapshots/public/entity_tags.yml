@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: entity_tags_snapshot
+    description: Usage of admin tags in the Admin app
+
+    columns:
+      - name: id
+        description: The id of the usage of the tags
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

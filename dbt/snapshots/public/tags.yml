@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: tags_snapshot
+    description: Admin tags created
+
+    columns:
+      - name: id
+        description: The id of the tag
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
