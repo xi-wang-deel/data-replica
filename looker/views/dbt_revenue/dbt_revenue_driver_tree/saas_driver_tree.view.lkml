@@ -54,18 +54,8 @@ view: saas_driver_tree {
     sql: ${TABLE}."NET_CHANGE" ;;
   }
 
-  dimension: total_net_change_l1 {
-    type: number
-    sql: ${TABLE}."TOTAL_NET_CHANGE_L1" ;;
-  }
-
-  dimension: total_net_change {
-    type: number
-    sql: ${TABLE}."TOTAL_NET_CHANGE" ;;
-  }
-
   measure: m_contracts_count {
-    type: max
+    type: sum
     sql: ${TABLE}."COUNT_NUMBER_OF_CONTRACTS" ;;
   }
 
