@@ -364,7 +364,7 @@ explore: eor_contracts {
     from: fact_ex_audit_onboarding_actions
     type: left_outer
     relationship: one_to_many
-    sql_on: ${eor_contracts_base.contract_id} = ${ex_audit_onboarding_actions.contract_id} ;;
+    sql_on: ${eor_contracts_base.employee_contract_id} = ${ex_audit_onboarding_actions.contract_id} ;;
   }
 
   join: eor_employee_onboarding_flows {

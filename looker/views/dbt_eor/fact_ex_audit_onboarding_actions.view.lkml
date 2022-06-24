@@ -51,6 +51,13 @@ view: fact_ex_audit_onboarding_actions {
     sql: ${TABLE}."USER_EMAIL" ;;
   }
 
+
+  dimension: compound_primary_key {
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}."USER_EMAIL" || '-' ||  ${TABLE}."CONTRACT_ID" || '-' ||${TABLE}."UPDATED_AT" || '-' || ${TABLE}."NEW_CONTRACT_STATUS" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [contracts.admin_dash_link, contract_id, action_type, updated_time, user_email]
