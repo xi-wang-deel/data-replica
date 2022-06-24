@@ -11,7 +11,7 @@ select et.id,
        et.creator_id,
        et.created_at as tag_assigned_at,
        t.id as tag_id,
-       t.name as tag_name,
+       t."name" as tag_name,
        t.description as tag_description,
        t.created_at as tag_created_at
 from {{ active_snapshot('entity_tags_snapshot') }} et
