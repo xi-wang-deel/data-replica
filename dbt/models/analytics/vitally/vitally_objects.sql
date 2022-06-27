@@ -9,6 +9,7 @@
 select
     vt.task_id as object_id,
     vt.account_id,
+    va.organization_id,
     vt.category_id,
     vcat.name as category_name,
     vt.assigned_to as assignee_id,
@@ -26,12 +27,15 @@ from {{ ref('vitally_api_tasks') }} vt
         on vcat.categoryid = vt.category_id
     left join {{ ref('vitally_api_user') }} vu
         on vu.user_id = vt.assigned_to
+    left join {{ ref('vitally_api_accounts') }} va
+        on va.account_id = vt.account_id
 
 union all
 
 select
     vn.note_id as object_id,
     vn.accountid as account_id,
+    va.organization_id,
     vn.category_id,
     vcat.name as category_name,
     vn.author_id as assignee_id,
@@ -49,3 +53,5 @@ from {{ ref('vitally_api_notes') }} vn
         on vcat.categoryid = vn.category_id
     left join {{ ref('vitally_api_user') }} vu
         on vu.user_id = vn.author_id
+    left join {{ ref('vitally_api_accounts') }} va
+        on va.account_id = vn.accountid
