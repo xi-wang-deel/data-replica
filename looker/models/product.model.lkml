@@ -248,3 +248,7 @@ explore: dim_equities {
     sql_on: ${organization.legal_entity_country_code} = ${client_country.alpha_2} ;;
   }
 }
+
+explore: fact_admin_tags {
+  label: "Admin Tags"
+}

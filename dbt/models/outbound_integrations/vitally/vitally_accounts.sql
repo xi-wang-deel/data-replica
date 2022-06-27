@@ -8,6 +8,10 @@
 with clients_stats as (
     select
         vu.vitally_accounts_id,
+        -- last login timestamp
+        max(last_login) as last_login,
+            -- use aggregate from users since a client can belong to multiple accounts, the dim_profile table only contains a single organization per client
+            -- we have to aggregate from users currently to have the output align on the account level
         -- in progress contracts
         sum(count_total_contracts_active) as count_total_contracts_active,
         sum(count_eor_contracts_active) as count_eor_contracts_active,
@@ -69,6 +73,7 @@ select
        po.organization_id,
        po.account_id as sf_account_id,
        'https://admin.deel.network/organizations/' || po.organization_id || '/overview' as admin_link,
+       cs.last_login,
        po.created_date,
        po.first_payment_date,
        po.last_payment_date,

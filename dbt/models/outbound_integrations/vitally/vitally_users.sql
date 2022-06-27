@@ -142,6 +142,7 @@ earliest_pending_status as (
     from {{ ref('invoices_snapshot') }}
     where status = 'pending'
     and deleted_at is null
+    and invoice_id in (select distinct invoice_id from {{ ref('fact_invoices') }} where (last_due_date >= current_date or last_due_date is null)) -- only account for invoices that are currently not outstanding
     qualify ifnull(lag(status) over (partition by invoice_id order by dbt_valid_from), '') != status
     order by 2, 1
 ),
@@ -164,6 +165,7 @@ client_pending_invoices as (
             and fi.client_profile_id = eps.profile_id
     where
         fi.status = 'pending'
+        and (fi.last_due_date::date >= current_date or fi.last_due_date is null)
         and fi.amount_usd != 0
     group by 1, 2
 ),

@@ -93,20 +93,18 @@ select
         when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
     end as level_2,
     case
-        when level_2 = '1.1) No payment' and pci.contract_id is null and oci.contract_id is null then '1.1.1) No work submitted'
-        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('completed') then '1.1.2) Contract ended'
-        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('user_cancelled') then '1.1.3) Contractor resigned'
-        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('cancelled') then '1.1.4) Client terminated a contract'
+        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('completed') then '1.1.1) Contract ended'
+        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('user_cancelled') then '1.1.2) Contractor resigned'
+        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('cancelled') then '1.1.3) Client terminated a contract'
+        when level_2 = '1.1) No payment' and fc.completed_at is null and pci.contract_id is null and oci.contract_id is null then '1.1.4) No work submitted'
         when level_2 = '1.1) No payment' and fc.completed_at is null and fc.status in ('cancelled', 'user_cancelled') then '1.1.5) Contract ended before start'
-        else '1.1.6) Unknown'
+        when level_2 = '1.1) No payment' then '1.1.6) Unknown'
     end as level_3,
     count(*) as count_number_of_contracts,
     count(*) / sum(count(*)) over(partition by fq.analysed_mth) as pct_of_contracts,
     avg(coalesce(fq.previous_revenue,0)) as avg_previous_revenue,
     avg(coalesce(fq.revenue_in_usd,0)) as avg_revenue,
-    round((avg_revenue - avg_previous_revenue) * count_number_of_contracts) as net_change,
-    sum(net_change) over(partition by fq.analysed_mth, level_1) as total_net_change_l1,
-    sum(net_change) over(partition by fq.analysed_mth) as total_net_change
+    round((avg_revenue - avg_previous_revenue) * count_number_of_contracts) as revenue_impact
 from final_q fq
 join {{ ref('fact_contracts') }} fc
     on fc.contract_id = fq.contract_id

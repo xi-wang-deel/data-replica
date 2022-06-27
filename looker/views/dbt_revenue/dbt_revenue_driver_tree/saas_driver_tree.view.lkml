@@ -24,6 +24,11 @@ view: saas_driver_tree {
     sql: ${TABLE}."LEVEL_2" ;;
   }
 
+  dimension: level_3 {
+    type: string
+    sql: ${TABLE}."LEVEL_3" ;;
+  }
+
   dimension: contracts_count {
     type: number
     sql: ${TABLE}."COUNT_NUMBER_OF_CONTRACTS" ;;
@@ -49,18 +54,8 @@ view: saas_driver_tree {
     sql: ${TABLE}."NET_CHANGE" ;;
   }
 
-  dimension: total_net_change_l1 {
-    type: number
-    sql: ${TABLE}."TOTAL_NET_CHANGE_L1" ;;
-  }
-
-  dimension: total_net_change {
-    type: number
-    sql: ${TABLE}."TOTAL_NET_CHANGE" ;;
-  }
-
   measure: m_contracts_count {
-    type: max
+    type: sum
     sql: ${TABLE}."COUNT_NUMBER_OF_CONTRACTS" ;;
   }
 
@@ -79,21 +74,9 @@ view: saas_driver_tree {
     sql: ${TABLE}."AVG_REVENUE" ;;
   }
 
-  measure: m_net_change {
-    type: max
-    sql: ${TABLE}."NET_CHANGE" ;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-  }
-
-  measure: m_total_net_change_l1 {
-    type: max
-    sql: ${TABLE}."TOTAL_NET_CHANGE_L1" ;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-  }
-
-  measure: m_total_net_change {
-    type: max
-    sql: ${TABLE}."TOTAL_NET_CHANGE" ;;
+  measure: m_revenue_impact {
+    type: sum
+    sql: ${TABLE}."REVENUE_IMPACT" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
