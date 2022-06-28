@@ -139,9 +139,22 @@ explore: churn_and_retention_2mth {
       and ${csm_subscription_stats.subscription_start_month} = ${churn_and_retention_2mth.subscription_start_month}
       and ${csm_subscription_stats.analysed_month_month} = ${churn_and_retention_2mth.analysed_month_month};;
   }
+
+  join: vitally_churn_monthly {
+    view_label: "Vitally Churn Monthly (In Review)"
+    from:  vitally_churn_monthly
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${churn_and_retention_2mth.organization_id} = ${vitally_churn_monthly.organization_id} and ${churn_and_retention_2mth.analysed_month_month} = ${vitally_churn_monthly.month_month} ;;
+  }
+
 }
 
 explore: client_onboarding_and_feature_usage_funnel {}
+
+explore: vitally_objects {
+  view_label: "Vitally Objects (In Review)"
+}
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
