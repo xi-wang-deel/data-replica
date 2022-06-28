@@ -1,8 +1,9 @@
 import datetime
 from airflow import DAG
+from airflow.operators.bash import BashOperator
 
-from dbt_utils import DbtTaskGenerator
 from slack_utils import slack_alert
+from dbt_utils import DBT_CONFIG
 
 
 default_args = {
@@ -21,7 +22,8 @@ dag = DAG(
     catchup=False,
 )
 
-integration_tasks = DbtTaskGenerator(
+dbt_build = BashOperator(
     dag=dag,
-    tag=['daily']
+    task_id='dbt_build',
+    bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:daily {DBT_CONFIG}'
 )
