@@ -300,7 +300,7 @@ view: product_roadmap_labels {
 
   measure: number_of_closed_issues {
     type: count_distinct
-    sql:  CASE WHEN ${status_name} = 'Closed' AND ${issue_type} NOT IN ('Epic') THEN ${issue_id} END;;
+    sql:  CASE WHEN (${status_name} = 'Closed' OR ${status_name} = 'Ready to Deploy' OR ${status_name} = 'Done') AND ${issue_type} NOT IN ('Epic') THEN ${issue_id};;
     drill_fields: [issue_detail*]
   }
 
@@ -323,6 +323,4 @@ view: product_roadmap_labels {
     sql:  ${number_of_closed_issues} / nullif(${distinct_issues},0);;
     drill_fields: [issue_detail*]
   }
-
-
 }
