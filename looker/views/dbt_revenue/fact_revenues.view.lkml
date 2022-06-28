@@ -259,5 +259,15 @@ view: revenues {
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream, organization.company_name, organization.company_size, revenue_mtd_in_usd]
   }
 
+  measure: avg_revenue_in_usd {
+    type: average
+    precision: 2
+    # value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: case when ${revenue_usd} > 0 then ${revenue_usd} end ;;
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
+      organization.company_name, organization.company_size,
+      revenue_in_usd]
+  }
+
 
 }

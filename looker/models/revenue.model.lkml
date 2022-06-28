@@ -40,6 +40,12 @@ explore: revenues {
     sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
   }
 
+  join: employment_country {
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${eor_grid_revenue_details.employment_country} = ${employment_country.alpha_2} ;;
+  }
+
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
