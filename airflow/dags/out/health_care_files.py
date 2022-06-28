@@ -9,11 +9,12 @@ from datetime import datetime, timedelta
 from airflow import DAG, AirflowException
 from airflow.models import Variable
 from airflow.exceptions import AirflowSkipException
-from airflow.sensors.external_task import ExternalTaskSensor
+from airflow.operators.bash import BashOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from airflow.utils.email import send_email
 
 from slack_utils import slack_alert
+from dbt_utils import DBT_CONFIG
 from aws_utils import (
     S3Interface,
     aws_secret
@@ -177,12 +178,10 @@ with DAG(
         return 
 
 
-    dbt_sensor = ExternalTaskSensor(
-        task_id='dbt_sensor',
-        external_dag_id='midnight',
-        external_task_id='dbt_daily_group.model.heap_events_monitor_test',
-        execution_delta=timedelta(minutes=30),
-        timeout=60 * 60,
+    dbt_build = BashOperator(
+        dag=dag,
+        task_id='dbt_build',
+        bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:health_care {DBT_CONFIG}'
     )
 
     master = BranchPythonOperator(
@@ -190,7 +189,7 @@ with DAG(
         python_callable=date_lookup
     )
 
-    dbt_sensor >> master
+    dbt_build >> master
     for provider in PROVIDERS:
         master >> PythonOperator(
             task_id=provider.get('name').replace(' ', '_'),
