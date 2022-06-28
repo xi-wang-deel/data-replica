@@ -38,7 +38,7 @@ left join {{ ref('input_for_clean_countries') }} ifcc
 where l.name not ilike '%test%'
     and l.email is not null
     and l.email not ilike '%test%'
-    and l.email not ilike '%letsdeel%'
+    and l.email not ilike '%deel%'
     and l.lead_source != 'EOR - CSM Assignment'
     --AND l.FIRST_DEMO_DATE_C IS NOT NULL
 qualify row_number() over (partition by l.email order by l.created_date desc) = 1

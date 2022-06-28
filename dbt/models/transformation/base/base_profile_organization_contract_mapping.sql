@@ -26,7 +26,7 @@ where
 qualify row_number() over (partition by m.profile_id order by t.organization_id desc) = 1
 
 
-union all
+union
 select
     c.client_profile_id,
     t.organization_id,
@@ -42,7 +42,7 @@ where
     not exists (select 1 from {{ ref('dim_organization') }} where domain ilike '%deel.com' and organization_id = t.organization_id)
 
 
-union all
+union
 select
     c.contractor_profile_id,
     t.organization_id,
