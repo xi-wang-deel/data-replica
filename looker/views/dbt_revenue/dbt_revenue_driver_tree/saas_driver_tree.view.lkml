@@ -49,11 +49,6 @@ view: saas_driver_tree {
     sql: ${TABLE}."AVG_REVENUE" ;;
   }
 
-  dimension: net_change {
-    type: number
-    sql: ${TABLE}."NET_CHANGE" ;;
-  }
-
   measure: m_contracts_count {
     type: sum
     sql: ${TABLE}."COUNT_NUMBER_OF_CONTRACTS" ;;
