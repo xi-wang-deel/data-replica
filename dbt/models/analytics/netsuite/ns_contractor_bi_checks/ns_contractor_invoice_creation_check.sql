@@ -5,7 +5,7 @@
     tags = ["netsuite", "hourly"]
 ) }}
 
---  Contractor Invoice Creation to Client (row 4 - event 1)  & EOR
+--  Contractor Invoice Creation to Client (row 4 - event 1)
 
 select
     ci.je_event_type,
@@ -28,6 +28,7 @@ select
     ci.transaction_amount_foreign,
     fi.created_at as admin_created_at,
     fi.updated_at as admin_updated_at,
+    fi.issued_at as admin_issued_at,
     fi.type as admin_type,
     fi.payment_method as admin_payment_method,
     fi.status as admin_status,
@@ -38,14 +39,13 @@ select
     fi.currency as admin_currency,
     fi.amount + fi.deel_fee as admin_amount_foreign,
     iff(fi.amount + fi.deel_fee + fi.adjustment = abs(ci.transaction_amount_foreign), true, false) as amount_invoice_check,--fi.amount + fi.deel_fee
-    iff((ci.transaction_date::date = fi.created_at::date or ci.transaction_date::date = fi.created_at::date + 1 or ci.transaction_date::date = fi.updated_at::date), true, false) as date_check,
+    iff((ci.transaction_date::date = fi.issued_at::date or ci.transaction_date::date = fi.issued_at::date + 1 or ci.transaction_date::date = fi.updated_at::date), true, false) as date_check,
     iff(ci.currency_name = fi.currency, true, false) as currency_check,
     iff(ci.customer_name::string = rtrim(le.name, ' ')::string, true, false) as customer_check
 from
     {{ ref('ns_transactions') }} as ci
     left join {{ ref('fact_invoices') }} as fi
         on fi.invoice_id = ci.entity_id
-        and ci.invoice_type = 'Contractor'
     left join {{ active_snapshot('teams_snapshot') }} as ts
         on fi.team_id = ts.team_id
     left join {{ active_snapshot('legal_entities_snapshot') }} as le
@@ -53,8 +53,8 @@ from
     left join {{ active_snapshot('organizations_snapshot') }} as os
         on le.organization_id = os.organization_id
         and os.organization_id = ts.organization_id
-where 
+where
     ci.journal_type_id in ('15', '16')
-    --and ci.journal_entry_id ilike '%jeinc%'
+    and ci.invoice_type = 'Contractor'
     and ci.account_number in ('131001', '131006')
     and ci.deleted_at is null
