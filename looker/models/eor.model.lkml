@@ -151,6 +151,7 @@ explore: eor_contracts_base {
     relationship: many_to_one
     sql_on: ${organization.id} = ${contract.organization_id} ;;
   }
+
   join: payrolls {
     from: fact_eor_payrolls
     type: left_outer
@@ -290,7 +291,7 @@ explore: eor_contracts {
   join: nationality_country {
     from: dim_country
     type: left_outer
-    sql_on: ${eor_contracts_base.employee_nationality} = ${country.alpha_2} ;;
+    sql_on: ${eor_contracts_base.employee_nationality} = ${nationality_country.alpha_2} ;;
     relationship: many_to_one
   }
   join: parent_invoices {
@@ -372,6 +373,12 @@ explore: eor_contracts {
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_employee_onboarding_flows.eor_contract_id} ;;
+  }
+  join: organization_country {
+    from: dim_country
+    type: left_outer
+    sql_on: coalesce(${organization.billing_country_code}, ${organization.legal_entity_country_code}) = ${organization_country.alpha_2};;
+    relationship: many_to_one
   }
 }
 

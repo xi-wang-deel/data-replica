@@ -257,6 +257,11 @@ view: inbound_leads {
     sql: ${TABLE}."PARTNER_REF_CODE" ;;
   }
 
+  dimension: inbound_product_interest {
+    type: string
+    sql: ${TABLE}."INBOUND_PRODUCT_INTEREST" ;;
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;

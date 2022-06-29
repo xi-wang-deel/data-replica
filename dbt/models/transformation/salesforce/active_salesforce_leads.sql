@@ -23,6 +23,7 @@ select
     l.lead_source as lead_source, -- TO DISCUSS
     iff(l.lead_source_detail_c is null, 'Standard',l.lead_source_detail_c) as lead_source_details,
     l.partner_lead_source_c as partner_ref_code,
+    l.inbound_product_interest_c as inbound_product_interest,
     l.created_date as lead_created_date,
     l.first_demo_date_c as first_demo_date,
     l.no_show_date_c as no_show_date, -- TO DISCUSS
@@ -38,7 +39,7 @@ left join {{ ref('input_for_clean_countries') }} ifcc
 where l.name not ilike '%test%'
     and l.email is not null
     and l.email not ilike '%test%'
-    and l.email not ilike '%letsdeel%'
+    and l.email not ilike '%deel%'
     and l.lead_source != 'EOR - CSM Assignment'
     --AND l.FIRST_DEMO_DATE_C IS NOT NULL
 qualify row_number() over (partition by l.email order by l.created_date desc) = 1

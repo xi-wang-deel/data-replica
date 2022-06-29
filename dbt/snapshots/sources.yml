@@ -53,6 +53,8 @@ sources:
       - name: salaryinsights
       - name: salesforceaccounts
       - name: screenings
+      - name: shield_approvals
+      - name: shieldagreementdata
       - name: shieldagreementdatumcontractconnections
       - name: seniority
       - name: taxforms
@@ -82,6 +84,8 @@ sources:
       - name: eor_employee_onboarding_flow_notes
       - name: eor_employee_onboarding_statuses
       - name: eor_employee_flow_statuses
+      - name: legalentityadditionaldata
+      - name: legalentityadditionaldataprofiles
 
   - name: deel_admin
     database: RAW

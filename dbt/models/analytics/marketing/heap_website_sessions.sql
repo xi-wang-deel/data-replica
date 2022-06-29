@@ -7,7 +7,9 @@
 
 select
     heap_session_time::date as session_date,
-    case when landing_page ilike '%letsdeel%' then 'letsdeel' else split_part(landing_page, '/', 1) end as domain,
+    case when landing_page ilike '%deel%' then 'deel'
+         else split_part(landing_page, '/', 1)
+    end as domain,
     country,
     split_part(landing_page, '/', 2) as destination_url,
     channel,

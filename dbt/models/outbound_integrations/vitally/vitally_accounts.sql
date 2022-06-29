@@ -67,7 +67,41 @@ reve_stats as (
     join {{ ref('dim_revenue_stream') }} rs
         on rs.revenue_stream_id = fr.revenue_stream_id
     group by 1
+),
+
+-- Section for PTS metric - time to adoption
+active_contract_history as (
+    select distinct
+        contract_id,
+        contract_type
+    from {{ ref('fact_contract_history') }} -- using fact_contract_history as this is currently used in MRR calc
+    where is_active = true
+        and date = (
+            select max(date) from {{ ref('fact_contract_history') }}
+                where contract_id = contract_id and date_trunc(month, date) = date_trunc(month, date))
+),
+
+active_contracts_with_service_payment as (
+    -- This cte joins on the active contract history to return the count of active contracts with a service payment
+    -- we check if the service payment is prior to the pts target date (pulled from salesforce input)
+    select
+        dt.organization_id,
+        count(distinct case when ins.paid_at::date <= o.target_first_payment_date::date
+            then ins.contract_id
+        end) as count_active_contracts_pts
+    from {{ ref('base_invoices') }} ins
+        join active_contract_history ach
+            on ach.contract_id = ins.contract_id
+        join {{ ref('dim_team') }} dt
+            on dt.team_id = ins.team_id
+        join {{ ref('dim_organization') }} o
+            on o.organization_id = dt.organization_id
+    where ins.paid_at is not null
+        and ins.status = 'paid'
+        and ins.type = 'PAYMENT'
+    group by 1
 )
+-- END pts section
 
 select
        po.organization_id,
@@ -94,6 +128,15 @@ select
            when po.is_churn = true then 'Churned'
            when po.is_churn = false then 'Not churned'
        end as status,
+       -- PTS Dimensions
+       po.target_first_payment_date,
+       case
+           when coalesce(acwsp.count_active_contracts_pts, 0) >= po.target_active_contracts then true
+           when coalesce(acwsp.count_active_contracts_pts, 0) < po.target_active_contracts then false
+       end as target_achieved,
+       -- PTS STATS
+       po.target_active_contracts,
+       case when po.target_first_payment_date is not null then acwsp.count_active_contracts_pts end as target_active_contracts_complete,
        -- CONTRACT STATS
        cs.count_total_contracts_active,
        cs.count_eor_contracts_active,
@@ -140,3 +183,5 @@ from
         on rs.organization_id = po.organization_id
     left join mrr
         on mrr.organization_id = po.organization_id
+    left join active_contracts_with_service_payment acwsp
+        on acwsp.organization_id = po.organization_id

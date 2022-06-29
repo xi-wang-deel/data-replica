@@ -40,6 +40,10 @@ select
     o.onboarding_completed_date_c as onboarding_completed_date,
     o.client_first_payment_date_c as client_first_payment_date,
 
+    o.eors_first_pay_cycle_c as eors_first_pay_cycle,
+    o.ics_first_pay_cycle_c as ics_first_pay_cycle,
+    o.shield_first_pay_cycle_c as shield_first_pay_cycle,
+
     o.main_pain_points_c,
     o.main_value_c
 from {{ sf_active_snapshot('sf_opportunities_snapshot') }} o

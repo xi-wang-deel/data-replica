@@ -1,8 +1,7 @@
-{{config({
+{{ config({
     "schema": "heap",
     "tags": ["attribution_model"]
-  })
-}}
+  }) }}
 
 -- USE DATABASE TRANSFORMATION;
 -- USE SCHEMA DBT_HEAP;
@@ -24,13 +23,13 @@ with users_who_downloaded as (
     from {{ source('heap','resources_form_submission') }} as rfs
     where email_cleaned is not null
         and email_cleaned ilike '%@%'
-        and not email_cleaned ilike any('%letsdeel.com%','asd@sad.com','asdas@asdsa.com')
-        and rfs.domain = 'www.letsdeel.com'
+        and not email_cleaned ilike any ('%deel.com%', 'asd@sad.com', 'asdas@asdsa.com')
+        and rfs.domain in ('www.letsdeel.com', 'www.deel.com')
     qualify row_number() over (partition by email_cleaned,gated_asset_path order by time_of_submission) = 1
     order by rfs.time desc
 ),
 
-joined_submissions_with_sessions as(
+joined_submissions_with_sessions as (
     select
         uwd.user_id,
         uwd.time_of_submission,
@@ -48,26 +47,49 @@ joined_submissions_with_sessions as(
         and uwd.time_of_submission + interval '1 minute' >= bs.heap_session_time
 ),
 
-channel_array as(
+channel_array as (
     select
         email,
         gated_asset_path,
-        array_agg(channel)within group (order by heap_session_time::timestamp asc) channel_array
+        array_agg(channel)within group (order by heap_session_time::timestamp asc) as channel_array
     from joined_submissions_with_sessions
-    group by 1,2),
+    group by 1,2
+),
 
-other_check AS(
+other_check as (
     select
         email,
         gated_asset_path,
         case
-            when array_size(ARRAY_REMOVE_JS(channel_array,'other'::variant)) > 0
+            when array_size(array_remove_js(channel_array, 'other'::variant)) > 0
                 then 'not_only_other'
                 else 'only_other'
         end as other_check
-    from channel_array),
+    from channel_array
+),
 
-other_cleaned as(
+other_cleaned_base as (
+select
+    s.user_id,
+    s.time_of_submission,
+    s.email,
+    s.gated_asset_path,
+    s.heap_session_time,
+    s.country,
+    s.channel,
+    s.utm_campaign,
+    s.utm_content,
+    s.utm_term,
+    case when o.other_check = 'not_only_other' and s.channel = 'other' then 'to_be_removed'
+         else 'to_stay'
+    end as other_removal
+from
+    joined_submissions_with_sessions s
+    join other_check o
+        on o.email = s.email
+),
+
+other_cleaned as (
     select
         user_id,
         time_of_submission,
@@ -79,31 +101,12 @@ other_cleaned as(
         utm_campaign,
         utm_content,
         utm_term,
-        row_number() over (partition by email,gated_asset_path order by heap_session_time asc) order_of_sessions
-    from (
-        select
-            user_id,
-            time_of_submission,
-            email,
-            gated_asset_path,
-            heap_session_time,
-            country,
-            channel,
-            utm_campaign,
-            utm_content,
-            utm_term,
-            case
-                when other_check = 'not_only_other' and channel = 'other'
-                   then 'to_be_removed'
-                else 'to_stay'
-            end as other_removal
-        from
-            joined_submissions_with_sessions
-            join other_check
-                using (email))
-    where other_removal = 'to_stay'),
+        row_number() over (partition by email,gated_asset_path order by heap_session_time asc) as order_of_sessions
+    from other_cleaned_base
+    where other_removal = 'to_stay'
+),
 
-attribution_added as(
+attribution_added as (
     select
         email,
         gated_asset_path,
@@ -118,7 +121,8 @@ attribution_added as(
         last_value(utm_content respect nulls) over (partition by email order by heap_session_time asc) as ad_last_touch,
         first_value(utm_term respect nulls) over (partition by email order by heap_session_time asc) as keyword_first_touch,
         last_value(utm_term respect nulls) over (partition by email order by heap_session_time asc) as keyword_last_touch
-    from other_cleaned)
+    from other_cleaned
+)
 
 select distinct
     email,

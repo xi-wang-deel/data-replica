@@ -213,6 +213,14 @@ sources:
     tables:
       - name: journalentries
 
+  - name: spekit
+    database: RAW
+    tables:
+      - name: product_usage_reactions
+      - name: product_usage_searches
+      - name: product_usage_spotlights
+      - name: product_usage_views
+
   - name: google_search_console
     database: RAW
     tables:

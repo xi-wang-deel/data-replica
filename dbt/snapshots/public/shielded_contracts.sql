@@ -12,6 +12,7 @@
 select
     contractid as contract_id,
     shieldagreementdatumid as shield_agreement_datum_id,
+    shielddepositrequiredbeforesign as is_shield_deposit_required_before_sign,
     createdat as created_at,
     updatedat as updated_at,
     null::timestamp as deleted_at,

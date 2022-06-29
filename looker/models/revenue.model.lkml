@@ -40,6 +40,12 @@ explore: revenues {
     sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
   }
 
+  join: employment_country {
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${eor_grid_revenue_details.employment_country} = ${employment_country.alpha_2} ;;
+  }
+
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
@@ -63,18 +69,16 @@ explore: revenues {
 
   join: eor_revenue_details {
     from: fact_eor_revenues
-    type: left_outer
+    type: full_outer
     relationship: many_to_one
-    sql_on: ${revenues.invoice_id} = ${eor_revenue_details.invoice_id} ;;
-    sql_where: ${revenue_stream.revenue_stream_id} = 9 ;;
+    sql_on: ${revenues.invoice_id} = ${eor_revenue_details.invoice_id} AND ${revenue_stream.revenue_stream_id} = 9;;
   }
 
   join: eor_grid_revenue_details {
     from: fact_eor_revenue_grid
-    type: left_outer
+    type: full_outer
     relationship: many_to_one
-    sql_on: ${revenues.invoice_id} = ${eor_grid_revenue_details.invoice_id} ;;
-    sql_where: ${revenue_stream.revenue_stream_id} = 10 ;;
+    sql_on: ${revenues.invoice_id} = ${eor_grid_revenue_details.invoice_id} and ${revenue_stream.revenue_stream_id} = 10 ;;
   }
 
   join: eor_contracts {

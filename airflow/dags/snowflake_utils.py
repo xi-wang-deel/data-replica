@@ -16,7 +16,7 @@ snowflake_config = BaseHook.get_connection("snowflake_conn")
 snowflake_extra = json.loads(snowflake_config.get_extra())
 
 
-def snowflake_connection(user: str=None, database: str=None) -> snowflake.connector.connection.SnowflakeConnection:
+def snowflake_connection(user: str=None, database: str=None, warehouse: str='AIRFLOW') -> snowflake.connector.connection.SnowflakeConnection:
     """
     Returns a Snowflake connector
     There are two user types dbt and airflow. airflow is the default user and it belogns to the cloner role by default.
@@ -30,6 +30,7 @@ def snowflake_connection(user: str=None, database: str=None) -> snowflake.connec
             'user': snowflake_config.login,
             'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
             'private_key': pk,
+            'warehouse': warehouse,
         }
 
     elif user == 'dbt':
@@ -42,6 +43,7 @@ def snowflake_connection(user: str=None, database: str=None) -> snowflake.connec
             'account': aws_secret('SNOWFLAKE_ACCOUNT'),
             'private_key': pk,
             'database': database,
+            'warehouse': warehouse,
         }
 
     else:
@@ -50,6 +52,7 @@ def snowflake_connection(user: str=None, database: str=None) -> snowflake.connec
             'password': snowflake_config.password,
             'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
             'database': database,
+            'warehouse': warehouse,
         }
 
     return snowflake.connector.connect(**config)

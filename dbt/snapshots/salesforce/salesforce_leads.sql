@@ -2,7 +2,7 @@
 
 {{ config(
     tags = ['salesforce'],
-    target_schema = 'dbt_salesforce',
+    target_schema = 'DBT_salesforce',
     unique_key = 'lead_id',
     strategy='check',
     check_cols='all',
@@ -173,6 +173,7 @@ select
     lead_source_detail_c,
     do_not_call,
     linked_in_profile_id_c,
+    inbound_product_interest_c,
 
     is_deleted,
     created_date,
