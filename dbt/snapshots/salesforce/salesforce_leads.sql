@@ -173,6 +173,7 @@ select
     lead_source_detail_c,
     do_not_call,
     linked_in_profile_id_c,
+    inbound_product_interest_c,
 
     is_deleted,
     created_date,
