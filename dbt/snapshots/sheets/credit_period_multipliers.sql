@@ -2,7 +2,7 @@
 
 {{ config(
     tags = ['hourly', 'deel_snapshot', 'snapshot'],
-    target_schema = 'dbt_revenue',
+    target_schema = 'DBT_revenue',
     unique_key = 'composite_key',
     strategy = 'check',
     check_cols = 'all',

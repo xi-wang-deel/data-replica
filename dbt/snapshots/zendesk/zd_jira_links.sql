@@ -3,7 +3,7 @@
 
 {{ config(
     tags = ['zendesk_api_links', 'zendesk_snapshot'],
-    target_schema = 'dbt_zendesk',
+    target_schema = 'DBT_zendesk',
     unique_key = 'link_id',
     strategy = 'check',
     check_cols = 'all',

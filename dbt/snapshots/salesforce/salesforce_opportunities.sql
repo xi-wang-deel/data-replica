@@ -2,7 +2,7 @@
 
 {{ config(
     tags = ['salesforce'],
-    target_schema = 'dbt_salesforce',
+    target_schema = 'DBT_salesforce',
     unique_key = 'opportunity_id',
     strategy='check',
     check_cols='all',
