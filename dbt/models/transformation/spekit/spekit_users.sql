@@ -1,6 +1,6 @@
 {{ config({
     "schema": "spekit",
-    "tags": ["daily"]
+    "tags": ["daily", "spekit"]
   })
 }}
 
