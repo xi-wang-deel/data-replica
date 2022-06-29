@@ -10,7 +10,7 @@ with epics_issues_completed as (
     select
         epics.epic_name as epic_name,
         count(distinct issues.issue_id) as ct_issues,
-        count(distinct case when issues.status_name in ('Closed','Ready to Deploy','Resolved','Done') then issues.issue_id end) as ct_closed_issues
+        count(distinct case when issues.status_name in ('Closed', 'Ready to Deploy', 'Resolved', 'Done') then issues.issue_id end) as ct_closed_issues
     from {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues
             on issues.epic_issue_id = epics.issue_id
