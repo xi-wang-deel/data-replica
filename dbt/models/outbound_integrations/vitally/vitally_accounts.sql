@@ -77,7 +77,8 @@ active_contract_history as (
     from {{ ref('fact_contract_history') }} -- using fact_contract_history as this is currently used in MRR calc
     where is_active = true
         and date = (
-            select max(date) from {{ ref('fact_contract_history') }} where contract_id = contract_id and date_trunc(month, date) = date_trunc(month, date))
+            select max(date) from {{ ref('fact_contract_history') }}
+                where contract_id = contract_id and date_trunc(month, date) = date_trunc(month, date))
 ),
 
 active_contracts_with_service_payment as (
@@ -135,7 +136,7 @@ select
        end as target_achieved,
        -- PTS STATS
        po.target_active_contracts,
-       case when po.target_first_payment_date is not null then acwsp.count_active_contracts_pts end as count_active_contracts_pts,
+       case when po.target_first_payment_date is not null then acwsp.count_active_contracts_pts end as target_active_contracts_complete,
        -- CONTRACT STATS
        cs.count_total_contracts_active,
        cs.count_eor_contracts_active,
