@@ -154,6 +154,16 @@ view: dim_eors {
     sql: ${TABLE}."TEAM_ID" ;;
   }
 
+  dimension: core_ops_country_owner_name {
+    type: string
+    sql: ${TABLE}."CORE_OPS_COUNTRY_OWNER_NAME" ;;
+  }
+
+  dimension: core_ops_country_owner_email {
+    type: string
+    sql: ${TABLE}."CORE_OPS_COUNTRY_OWNER_EMAIL" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [eor_legal_name, eor_name]

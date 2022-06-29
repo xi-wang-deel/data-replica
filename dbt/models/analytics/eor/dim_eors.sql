@@ -16,6 +16,20 @@ with eor_profile_info as (
         {{ active_snapshot('eor_snapshot') }} eor
         left join {{ ref('dim_profile') }} p
             on eor.profile_id = p.profile_id
+),
+
+additional_info as (
+    select
+        eor.legal_entity_id,
+        p.name as core_ops_country_owner_name,
+        p.email as core_ops_country_owner_email
+    from
+        {{ active_snapshot('eor_snapshot') }} eor
+        left join eor_profile_info ep on eor.eor_id = ep.eor_id
+        left join {{ active_snapshot('legal_entity_additional_data_snapshot') }} ads on ads.legal_entity_id = eor.legal_entity_id and ads._fivetran_deleted = false
+        left join {{ source('deel_public', 'legalentityadditionaldataprofiles') }} pro on pro.additionaldataid = ads.legal_entity_additional_data_id and pro._fivetran_deleted = false and pro.type = 'CORE_OPS'
+        left join {{ ref('dim_profile') }} p on pro.profileid = p.profile_id
+    group by 1,2,3
 )
 
 select
@@ -53,8 +67,12 @@ select
     -- EOR Profile details
     ep.eor_name,
     ep.eor_email,
-    ep.eor_legal_name
+    ep.eor_legal_name,
+    -- Additional country data
+    ai.core_ops_country_owner_name,
+    ai.core_ops_country_owner_email
 from
     {{ active_snapshot('eor_snapshot') }} eor
-    left join eor_profile_info ep
-        on eor.eor_id = ep.eor_id
+    left join eor_profile_info ep on eor.eor_id = ep.eor_id
+    left join additional_info ai on ai.legal_entity_id = eor.legal_entity_id
+
