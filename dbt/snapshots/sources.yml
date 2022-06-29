@@ -53,6 +53,8 @@ sources:
       - name: salaryinsights
       - name: salesforceaccounts
       - name: screenings
+      - name: shield_approvals
+      - name: shieldagreementdata
       - name: shieldagreementdatumcontractconnections
       - name: seniority
       - name: taxforms

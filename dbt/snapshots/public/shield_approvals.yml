@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: shield_approvals_snapshot
+    description: Shield approvals snapshot
+
+    columns:
+      - name: shield_approval_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
