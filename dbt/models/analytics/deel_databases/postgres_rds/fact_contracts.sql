@@ -249,8 +249,10 @@ select
         when (ws.rate / fxcs.rate) * month_scaling * 12 <= (smn.d9 / fxsmn.rate) then 10
         when (ws.rate / fxcs.rate) * month_scaling * 12 > (smn.d9 / fxsmn.rate) then 11
     end as salary_histogram_bucket,
+    -- Other Columns
     lsc.last_status_updated_at,
-    sdb.start_date_buffer as eor_start_date_buffer
+    sdb.start_date_buffer as eor_start_date_buffer,
+    ws_pending.contract_id is not null as has_pending_ws
 from 
     contracts_with_last_info as cs
     left join {{ ref('dim_team') }} as ts
@@ -307,3 +309,6 @@ from
         and cs.contract_type in ('eor', 'employee')
     left join {{ active_snapshot('profile_snapshot') }} as pp
         on pp.profile_id = cs.client_profile_id
+    left join {{ active_snapshot('work_statements_snapshot') }} as ws_pending
+        on ws_pending.contract_id = cs.contract_id
+        and ws_pending.status = 'pending'
