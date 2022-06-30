@@ -1,3 +1,4 @@
+-- SOLVED
 -- service fees, revenue stream 29
 -- https://letsdeel.atlassian.net/browse/DR-3664
 -- https://letsdeel.slack.com/archives/C026R1TNVUZ/p1655671077996019?thread_ts=1655666493.257769&cid=C026R1TNVUZ
