@@ -26,7 +26,7 @@ with base as (
         r.currency,
         i.amount_usd as invoice_amount_usd,
         round(r.fx_rate, 2) as fx_rate,
-        round(r.revenue_in_usd, 2) as revenue_in_usd,
+        round(r.revenue_in_usd, 8) as revenue_in_usd,
         r.revenue_key,
         iff(i.pro_rata is not null, true, false) as is_pro_rata,
         i.pro_rata_percentage
