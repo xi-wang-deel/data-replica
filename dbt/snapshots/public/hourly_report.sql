@@ -40,6 +40,7 @@ select
     reviewed_at,
     type,
     accounting_integrations_data,
+    invoice_report_category_id,
     
     created_at,
     delete_reason,
