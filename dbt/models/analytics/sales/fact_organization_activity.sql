@@ -111,88 +111,33 @@ base_revenues as (
     order by 1,2
 ),
 
-/*
-dim_date_month as(
-    select distinct date_trunc('month',date) as date
-    from {{ ref('dim_date') }} as d --ANALYTICS.DBT.DIM_DATE as d
-    order by 1 desc
-),
-
---GMV logic
- gmv as (
-    select
-        date_trunc('day', paid_at) as date,
-        team_id,
-        sum(case
-                when is_parent_invoice = true then amount_usd
-                else 0
-            end) as sum_mass_pay_invoices_paid_at_usd
-    from {{ ref('base_invoices') }}  as i
-    where
-        status = 'paid'
-        and paid_at is not null
-        and is_parent_invoice = true
-        --and contract_id = -200
-        and team_id is null
-    group by 1,2
-    order by 1 desc
-),
-
--- active contracts based on statuses and dates
-base_contracts as (
-    select
-        d.date,
-        t.organization_id,
-        count(*) total_contracts_active,
-        --round(count(*) * 100.0 / sum(count(*)) over(partition by date),2) || '%' as pct,
-        sum(case when contract_type = 'eor' then 1 else 0 end) eor_contracts_active,
-        sum(case when contract_type in ('payg_milestones','ongoing_time_based','pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) contractor_contracts_active,
-        sum(case when t.name like '%Deel Shield%' or t.is_deel_shield = true then 1 else 0 end) shield_contracts_active
-    from dim_date_month d
-            left join {{ active_snapshot('contract_snapshot') }} as c --transformation.dbt_postgres_rds.public_contracts c
-            on date_trunc('month', greatest(c.client_signed_at, c.contractor_signed_at)) <= d.date -- 'in_progress' from here onwards
-                and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
-                and c.contract_id > 0
-                and (
-                       (c.status in ('in_progress', 'processing_payment',
-                                              'waiting_for_client_payment') -- finished or still 'in_progress'
-                           and c.completed_at is null)
-                       or (c.status in ('completed', 'cancelled', 'user_cancelled')
-                       and date_trunc('month', c.completed_at) >= d.date)
-                   )
-            left join {{ active_snapshot('teams_snapshot') }} as t --transformation.dbt_postgres_rds.public_teams t
-            on c.team_id = t.team_id
-    where
-        d.date <= current_date()
-        and c.contract_id > 0
-        and c.contract_type != 'employee'
-        and t.organization_id is not null
-    group by 1, 2
-    order by 1 desc
-)
-*/
-
 -- first taking all invoices to mark contracts as new or existing
 base_contract_invoices as (
     select
-        *,
+        i.invoice_id,
+        i.contract_id,
+        i.is_parent_invoice,
+        date_trunc('month', iff(c.contract_type = 'eor', i.issued_at, i.paid_at)) as combined_paid_at, -- DTSD-87 - EOR revenues are based on the issue date, contracts active also have to be the same
         case
-            when date_trunc('month',first_value(i.paid_at) over (partition by i.contract_id order by i.paid_at)) = date_trunc('month',i.paid_at)
+            when date_trunc('month',first_value(combined_paid_at) over (partition by i.contract_id order by combined_paid_at)) = date_trunc('month',combined_paid_at)
                 then 'New_Contract'
-            when date_trunc('month',first_value(i.paid_at) over (partition by i.contract_id order by i.paid_at)) != date_trunc('month',i.paid_at)
+            when date_trunc('month',first_value(combined_paid_at) over (partition by i.contract_id order by combined_paid_at)) != date_trunc('month',combined_paid_at)
                 then 'Existing Contract'
             else 'Error'
         end as new_or_existing_contract
     from {{ ref('base_invoices') }} as i
+    left join {{ active_snapshot('contract_snapshot') }} as c
+        on i.contract_id = c.contract_id
     where
-        i.status = 'paid'
-        and i.paid_at is not null
+        iff(c.contract_type = 'eor', i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open'), i.status = 'paid')
+        and i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
+        and combined_paid_at is not null
 ),
 
 -- active contracts based on invoice
 base_contracts as (
     select
-        date_trunc('month', i.paid_at) as date,
+        i.combined_paid_at as date,
         t.organization_id as organization_id,
         coalesce(a.owner_id::string,'no_owner_found') as account_owner_id,
         count(*) as total_invoices_paid,
@@ -203,7 +148,7 @@ base_contracts as (
         count(distinct case 
                 when c.contract_type = 'eor' 
                     and eor.eor_type = 'deel' 
-                    and (date_trunc('month',fec.exclusivity_end) <= date_trunc('month',i.paid_at) 
+                    and (date_trunc('month',fec.exclusivity_end) <= date_trunc('month',i.combined_paid_at)
                         or fec.exclusivity_end is null)
                     and i.contract_id > 0 
                     and i.is_parent_invoice = false 
@@ -212,7 +157,7 @@ base_contracts as (
         ) as deel_eor_contracts_active,
         count(distinct case when c.contract_type = 'eor' and eor.eor_type = 'partner' and i.contract_id > 0 and i.is_parent_invoice = false then i.contract_id end) as partner_eor_contracts_active,
         count(distinct case when c.contract_type = 'eor' and eor.eor_type = 'affiliate' and i.contract_id > 0 and i.is_parent_invoice = false then i.contract_id end) as affiliate_eor_contracts_active,
-        count(distinct case when c.contract_type = 'eor' and date_trunc('month',fec.exclusivity_end) > date_trunc('month',i.paid_at) and i.contract_id > 0 and i.is_parent_invoice = false then i.contract_id end) as free_eor_contracts_active,
+        count(distinct case when c.contract_type = 'eor' and date_trunc('month',fec.exclusivity_end) > date_trunc('month',i.combined_paid_at) and i.contract_id > 0 and i.is_parent_invoice = false then i.contract_id end) as free_eor_contracts_active,
         count(
             distinct case 
                 when c.contract_type in ('payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks')
@@ -223,33 +168,33 @@ base_contracts as (
         ) as contractor_contracts_active,
         count(distinct case when t.name like '%Deel Shield%' or t.is_deel_shield = true and i.contract_id > 0 and i.is_parent_invoice = false then i.contract_id end) as shield_contracts_active,
         -- TOTAL ACTIVE MTD LOGIC
-        count(distinct case when i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as total_contracts_active_mtd,
+        count(distinct case when i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.combined_paid_at) then i.contract_id end) as total_contracts_active_mtd,
 
-        count(distinct case when c.contract_type = 'eor' and i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as total_eor_contracts_active_mtd,
+        count(distinct case when c.contract_type = 'eor' and i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.combined_paid_at) then i.contract_id end) as total_eor_contracts_active_mtd,
         count(distinct case
                 when c.contract_type = 'eor'
                     and eor.eor_type = 'deel'
-                    and (date_trunc('month',fec.exclusivity_end) <= date_trunc('month',i.paid_at)
+                    and (date_trunc('month',fec.exclusivity_end) <= date_trunc('month',i.combined_paid_at)
                         or fec.exclusivity_end is null)
                     and i.contract_id > 0
                     and i.is_parent_invoice = false
-                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    and date_part('day', current_date) >= date_part('day', i.combined_paid_at)
                     then i.contract_id
             end
         ) as deel_eor_contracts_active_mtd,
-        count(distinct case when c.contract_type = 'eor' and eor.eor_type = 'partner' and i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as partner_eor_contracts_active_mtd,
-        count(distinct case when c.contract_type = 'eor' and eor.eor_type = 'affiliate' and i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as affiliate_eor_contracts_active_mtd,
-        count(distinct case when c.contract_type = 'eor' and date_trunc('month',fec.exclusivity_end) > date_trunc('month',i.paid_at) and i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as free_eor_contracts_active_mtd,
+        count(distinct case when c.contract_type = 'eor' and eor.eor_type = 'partner' and i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.combined_paid_at) then i.contract_id end) as partner_eor_contracts_active_mtd,
+        count(distinct case when c.contract_type = 'eor' and eor.eor_type = 'affiliate' and i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.combined_paid_at) then i.contract_id end) as affiliate_eor_contracts_active_mtd,
+        count(distinct case when c.contract_type = 'eor' and date_trunc('month',fec.exclusivity_end) > date_trunc('month',i.combined_paid_at) and i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.combined_paid_at) then i.contract_id end) as free_eor_contracts_active_mtd,
         count(
             distinct case
                 when c.contract_type in ('payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks')
                     and i.contract_id > 0
                     and i.is_parent_invoice = false
-                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    and date_part('day', current_date) >= date_part('day', i.combined_paid_at)
                     then i.contract_id
             end
         ) as contractor_contracts_active_mtd,
-        count(distinct case when t.name like '%Deel Shield%' or t.is_deel_shield = true and i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.paid_at) then i.contract_id end) as shield_contracts_active_mtd,
+        count(distinct case when t.name like '%Deel Shield%' or t.is_deel_shield = true and i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.combined_paid_at) then i.contract_id end) as shield_contracts_active_mtd,
         -- NET NEW LOGIC
         count(distinct case 
                 when i.contract_id > 0 
@@ -269,7 +214,7 @@ base_contracts as (
         count(distinct case 
                 when c.contract_type = 'eor' 
                     and eor.eor_type = 'deel' 
-                    and (date_trunc('month',fec.exclusivity_end) <= i.paid_at 
+                    and (date_trunc('month',fec.exclusivity_end) <= i.combined_paid_at
                         or date_trunc('month',fec.exclusivity_end) is null) 
                     and i.contract_id > 0 
                     and i.is_parent_invoice = false 
@@ -297,7 +242,7 @@ base_contracts as (
         ) as new_affiliate_eor_contracts_active,
         count(distinct case 
                 when c.contract_type = 'eor' 
-                    and date_trunc('month',fec.exclusivity_end) > date_trunc('month',i.paid_at) 
+                    and date_trunc('month',fec.exclusivity_end) > date_trunc('month',i.combined_paid_at)
                     and i.contract_id > 0 
                     and i.is_parent_invoice = false 
                     and i.new_or_existing_contract = 'New_Contract' 
@@ -327,7 +272,7 @@ base_contracts as (
                 when i.contract_id > 0
                     and i.is_parent_invoice = false
                     and i.new_or_existing_contract = 'New_Contract'
-                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    and date_part('day', current_date) >= date_part('day', i.combined_paid_at)
                     then i.contract_id
                 end
         ) as new_total_contracts_active_mtd,
@@ -336,19 +281,19 @@ base_contracts as (
                     and i.contract_id > 0
                     and i.is_parent_invoice = false
                     and i.new_or_existing_contract = 'New_Contract'
-                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    and date_part('day', current_date) >= date_part('day', i.combined_paid_at)
                     then i.contract_id
                 end
         ) as new_total_eor_contracts_active_mtd,
         count(distinct case
                 when c.contract_type = 'eor'
                     and eor.eor_type = 'deel'
-                    and (date_trunc('month',fec.exclusivity_end) <= i.paid_at
+                    and (date_trunc('month',fec.exclusivity_end) <= i.combined_paid_at
                         or date_trunc('month',fec.exclusivity_end) is null)
                     and i.contract_id > 0
                     and i.is_parent_invoice = false
                     and i.new_or_existing_contract = 'New_Contract'
-                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    and date_part('day', current_date) >= date_part('day', i.combined_paid_at)
                     then i.contract_id
                 end
             ) as new_deel_eor_contracts_active_mtd,
@@ -358,7 +303,7 @@ base_contracts as (
                     and i.contract_id > 0
                     and i.is_parent_invoice = false
                     and i.new_or_existing_contract = 'New_Contract'
-                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    and date_part('day', current_date) >= date_part('day', i.combined_paid_at)
                     then i.contract_id
                 end
         ) as new_partner_eor_contracts_active_mtd,
@@ -368,17 +313,17 @@ base_contracts as (
                     and i.contract_id > 0
                     and i.is_parent_invoice = false
                     and i.new_or_existing_contract = 'New_Contract'
-                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    and date_part('day', current_date) >= date_part('day', i.combined_paid_at)
                     then i.contract_id
                 end
         ) as new_affiliate_eor_contracts_active_mtd,
         count(distinct case
                 when c.contract_type = 'eor'
-                    and date_trunc('month',fec.exclusivity_end) > date_trunc('month',i.paid_at)
+                    and date_trunc('month',fec.exclusivity_end) > date_trunc('month',i.combined_paid_at)
                     and i.contract_id > 0
                     and i.is_parent_invoice = false
                     and i.new_or_existing_contract = 'New_Contract'
-                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    and date_part('day', current_date) >= date_part('day', i.combined_paid_at)
                     then i.contract_id
             end
         ) as new_free_eor_contracts_active_mtd,
@@ -388,7 +333,7 @@ base_contracts as (
                 and i.contract_id > 0
                 and i.is_parent_invoice = false
                 and i.new_or_existing_contract = 'New_Contract'
-                and date_part('day', current_date) >= date_part('day', i.paid_at)
+                and date_part('day', current_date) >= date_part('day', i.combined_paid_at)
                 then i.contract_id
             end
         ) as new_contractor_contracts_active_mtd,
@@ -398,7 +343,7 @@ base_contracts as (
                     and i.contract_id > 0
                     and i.is_parent_invoice = false
                     and i.new_or_existing_contract = 'New_Contract'
-                    and date_part('day', current_date) >= date_part('day', i.paid_at)
+                    and date_part('day', current_date) >= date_part('day', i.combined_paid_at)
                     then i.contract_id
             end
         ) as new_shield_contracts_active_mtd
@@ -413,7 +358,7 @@ base_contracts as (
             on c.team_id = t.team_id
         left join one_owner_per_month a
             on t.organization_id = a.organization_id
-            and date_trunc('month',i.paid_at) = a.month
+            and date_trunc('month',i.combined_paid_at) = a.month
     -- where i.contract_id > 0 and i.is_parent_invoice = false
     group by 1,2,3
     order by 1,2
