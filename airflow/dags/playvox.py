@@ -48,7 +48,13 @@ class PlayvoxOperator(BaseOperator):
 
     def _holder(self, key_name:str, data: dict):
         if self.existing_columns:
+            logging.info('CSV COLUMNS')
+            for col in data:
+                logging(col)
+
             missing_cols = [col for col in data if col.upper() not in self.existing_columns]
+            logging.info('Missing Columns')
+            logging.info(missing_cols)
             [data.pop(col) for col in missing_cols]
             logging.warning('******** Ignoring this list of new columns from table {}: ********\n{}'.\
                     format(key_name, '\n'.join(missing_cols)))
@@ -67,6 +73,8 @@ class PlayvoxOperator(BaseOperator):
         table_name = endpoint_name.split('/')[-1]
         last_update_date = self._get_last_updated_date(table_name)
         self.existing_columns = get_table_column_names(os.getenv('SNOWFLAKE_RAW_DB'), 'api', f'playvox_{table_name}')
+        logging.info('Fetched Existing Columns')
+        logging.info(self.existing_columns)
         next_page = 1
 
         
