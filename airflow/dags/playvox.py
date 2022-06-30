@@ -50,7 +50,7 @@ class PlayvoxOperator(BaseOperator):
         if self.existing_columns:
             logging.info('CSV COLUMNS')
             for col in data:
-                logging(col)
+                logging.info(col)
 
             missing_cols = [col for col in data if col.upper() not in self.existing_columns]
             logging.info('Missing Columns')
