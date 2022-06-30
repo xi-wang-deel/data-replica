@@ -95,7 +95,8 @@ select
         when (utm_source = 'deel_blog' and utm_medium = 'banner') then 'blog_banners'
         when (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%' or utm_source like '%google%') and (landing_page like '%tutorials%' or landing_page like '%blog%' or landing_page ilike '%resources%') then 'organic_content'
         when (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%' or utm_source like '%google%') and (landing_page not like '%tutorials%' and landing_page not like '%blog%' or landing_page not ilike '%resources%') then 'organic_core'
-        when (referrer is null and landing_page_query is null) or ((referrer ilike '%letsdeel%' or referrer ilike '%deel%') and referrer not ilike '%?%' and landing_page_query is null) and not (referrer ilike '%deel.training%' or referrer ilike '%dev.deel%' or referrer ilike '%deel.team%') then 'other'
+        when referrer ilike '%deel.training%' or referrer ilike '%dev.deel%' or referrer ilike '%deel.team%' then 'internal_deel_testing'
+        when (referrer is null and landing_page_query is null) or ((referrer ilike '%letsdeel%' or referrer ilike '%deel%') and referrer not ilike '%?%' and landing_page_query is null) then 'other'
         else 'long_tail'
     end as channel
 from {{ source('heap','sessions') }} s

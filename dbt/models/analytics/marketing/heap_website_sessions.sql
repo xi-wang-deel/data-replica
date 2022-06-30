@@ -21,4 +21,5 @@ select
 --from transformation.dbt_heap.base_sessions
 from
     {{ ref('base_sessions') }}
+where channel != 'internal_deel_testing'
 group by 1,2,3,4,5,6,7,8

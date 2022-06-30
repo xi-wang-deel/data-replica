@@ -22,6 +22,7 @@ with users_who_submitted_demo_from as (
 base_sessions as (
     select *
     from {{ ref('base_sessions') }}
+    where channel != 'internal_deel_testing'
 ),
 
 joined as (

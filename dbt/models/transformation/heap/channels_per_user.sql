@@ -1,8 +1,7 @@
-{{config({
+{{ config({
     "schema": "heap",
     "tags": ["attribution_model"]
-  })
-}}
+  }) }}
 -- USE DATABASE DEV_TRANSFORMATION;
 -- USE SCHEMA DBT_HEAP;
 -- CREATE OR REPLACE FUNCTION array_remove_js(ARR variant, VAL variant)
@@ -27,7 +26,8 @@ with base as (
         --     array_agg(utm_campaign) WITHIN GROUP (order by heap_session_time::timestamp asc) campaign_array,
         --     array_agg(utm_content) WITHIN GROUP (order by heap_session_time::timestamp asc) ad_array
         --FROM TRANSFORMATION.DBT_HEAP.BASE_SESSIONS
-    from {{ref('base_sessions')}}
+    from {{ ref('base_sessions') }}
+    where channel != 'internal_deel_testing'
 --from DEV_TRANSFORMATION.DBT_HEAP.BASE_SESSIONS
 ),
 
@@ -36,17 +36,17 @@ channel_array as (
         heap_user_id,
         array_agg(
         channel) within
-    group (order by HEAP_SESSION_TIME::timestamp asc) channel_array
+    group (order by heap_session_time::timestamp asc) as channel_array
     from base
     group by 1
 ),
 
     other_check as (
     select
-        HEAP_USER_ID,
+        heap_user_id,
         case
         when array_size(
-        ARRAY_REMOVE_JS(
+        array_remove_js(
         channel_array, 'other'::variant)) > 0
         then 'not_only_other'
         else 'only_other'
@@ -54,67 +54,50 @@ channel_array as (
     from channel_array
 ),
 
+other_cleaned_base as (
+select
+    b.*,
+    case when o.other_check = 'not_only_other' and b.channel = 'other' then 'to_be_removed'
+         else 'to_stay'
+    end as other_removal
+from base b
+join other_check o
+    on b.heap_user_id = o.heap_user_id
+),
+
 other_cleaned as (
     select
-        HEAP_USER_ID,
-        HEAP_SESSION_TIME,
+        heap_user_id,
+        heap_session_time,
         country,
-        CHANNEL,
-        UTM_CAMPAIGN,
-        UTM_CONTENT,
-        row_number() over (partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) order_of_sessions
-    from
-        (
-        select *,
-            case when other_check = 'not_only_other' and channel = 'other'
-            then 'to_be_removed'
-            else 'to_stay'
-            end as other_removal
-        from base
-            join other_check using (heap_user_id))
+        channel,
+        utm_campaign,
+        utm_content,
+        row_number() over (partition by heap_user_id order by heap_session_time asc) as order_of_sessions
+    from other_cleaned_base
     where
-        other_removal = 'to_stay'),
+        other_removal = 'to_stay'
+),
 
 attribution_added as (
     select
         *,
-        FIRST_VALUE(
-        country respect nulls) over (
-        partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) as country_first_touch,
-        LAST_VALUE(
-        country respect nulls) over (
-        partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) as country_last_touch,
-        FIRST_VALUE(
-        HEAP_SESSION_TIME respect nulls) over (
-        partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) as time_first_touch,
-        LAST_VALUE(
-        HEAP_SESSION_TIME respect nulls) over (
-        partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) as time_last_touch,
-        FIRST_VALUE(
-        channel respect nulls) over (
-        partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) as channel_first_touch,
-        LAST_VALUE(
-        channel respect nulls) over (
-        partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) as channel_last_touch,
-        FIRST_VALUE(
-        UTM_CAMPAIGN respect nulls) over (
-        partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) as campaign_first_touch,
-        LAST_VALUE(
-        UTM_CAMPAIGN respect nulls) over (
-        partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) as campaign_last_touch,
-        FIRST_VALUE(
-        UTM_CONTENT respect nulls) over (
-        partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) as ad_first_touch,
-        LAST_VALUE(
-        UTM_CONTENT respect nulls) over (
-        partition by HEAP_USER_ID order by HEAP_SESSION_TIME asc) as ad_last_touch
+        first_value(country respect nulls) over (partition by heap_user_id order by heap_session_time asc) as country_first_touch,
+        last_value(country respect nulls) over (partition by heap_user_id order by heap_session_time asc) as country_last_touch,
+        first_value(heap_session_time respect nulls) over (partition by heap_user_id order by heap_session_time asc) as time_first_touch,
+        last_value(heap_session_time respect nulls) over (partition by heap_user_id order by heap_session_time asc) as time_last_touch,
+        first_value(channel respect nulls) over (partition by heap_user_id order by heap_session_time asc) as channel_first_touch,
+        last_value(channel respect nulls) over (partition by heap_user_id order by heap_session_time asc) as channel_last_touch,
+        first_value(utm_campaign respect nulls) over (partition by heap_user_id order by heap_session_time asc) as campaign_first_touch,
+        last_value(utm_campaign respect nulls) over (partition by heap_user_id order by heap_session_time asc) as campaign_last_touch,
+        first_value(utm_content respect nulls) over (partition by heap_user_id order by heap_session_time asc) as ad_first_touch,
+        last_value(utm_content respect nulls) over (partition by heap_user_id order by heap_session_time asc) as ad_last_touch
     from
         other_cleaned
 )
 
-select
-    distinct
-    HEAP_USER_ID,
+select distinct
+    heap_user_id,
     country_first_touch,
     country_last_touch,
     time_first_touch,
