@@ -3,6 +3,7 @@ connection: "snowflake_analytics"
 # Standard includes
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
+include: "../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_jira/*.view.lkml"
 include: "../views/dbt_zendesk/*.view.lkml"
@@ -274,6 +275,12 @@ explore: fact_jira_issues {
     relationship: one_to_one
   }
 
+  join: core_ops_country_owner {
+    from: dim_core_ops_country_owner
+    type: left_outer
+    sql_on: ${core_ops_country_owner.country}::text = ${fact_jira_issues.standardised_employment_country} ;;
+    relationship: one_to_many
+  }
 
 }
 
