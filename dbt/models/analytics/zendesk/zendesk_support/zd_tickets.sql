@@ -188,6 +188,14 @@ last_comment as (
         max(case when is_customer_support = true and public = true then created end) as last_customer_support_comment_created_at
     from {{ ref('zd_tickets_comment') }}
     group by 1
+),
+
+deel_users as (
+    select u.id
+    from {{ ref('zd_users') }} u
+    left join {{ ref('zd_groups_members') }} gm on u.id = gm.user_id
+    where gm.id is not null
+    group by 1
 )
 
 select
@@ -308,7 +316,8 @@ select
     lc.last_employee_experience_comment_created_at,
     lc.last_payroll_comment_created_at,
     lc.last_customer_support_comment_created_at,
-    dar.request_type
+    dar.request_type,
+    iff(du.id is null, 'inbound', 'outbound') as inbound_or_outbound
 from {{ source('zendesk_support', 'ticket') }} as tic
     left join {{ source('zendesk_support', 'user') }} as ur
         on tic.submitter_id = ur.id
@@ -330,3 +339,5 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on lc.ticket_id = tic.id
     left join ticket_form as tf
         on tf.form_id = tic.ticket_form_id
+    left join deel_users as du
+        on du.id = tic.submitter_id
