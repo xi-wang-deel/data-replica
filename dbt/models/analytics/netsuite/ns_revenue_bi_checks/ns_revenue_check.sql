@@ -43,6 +43,7 @@ select
     ci.journal_entry_id,
     ci.revenue_stream_id,
     ci.entity_id,
+    ci.repayment_advance_id,
     ci.entity_name,
     ci.je_event_type,
     ci.deel_platform_legal_entity_id,
