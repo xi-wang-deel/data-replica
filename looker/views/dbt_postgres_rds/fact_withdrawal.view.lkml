@@ -195,13 +195,15 @@ view: fact_withdrawal {
 
   dimension: is_paid_last_6_months {
     type: yesno
-    sql: ${paid_raw} <= last_day({% parameter timeframe_end_date %})
+    sql: ${paid_raw} is not null
+          and ${paid_raw} <= last_day({% parameter timeframe_end_date %})
           and ${paid_raw} >= date_trunc('month', {% parameter timeframe_end_date %}) - interval '5 month' ;;
   }
 
   dimension: is_paid_last_1_year {
     type: yesno
-    sql: ${paid_raw} <= last_day({% parameter timeframe_end_date %})
+    sql: ${paid_raw} is not null
+          and ${paid_raw} <= last_day({% parameter timeframe_end_date %})
           and ${paid_raw} >= date_trunc('month', {% parameter timeframe_end_date %}) - interval '11 month' ;;
   }
 

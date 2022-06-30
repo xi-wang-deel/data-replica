@@ -8,7 +8,7 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_okrs/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
+include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_zendesk/*.view.lkml"
@@ -182,6 +182,12 @@ explore: fact_contracts {
     type: left_outer
     sql_on: ${fact_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
     relationship: one_to_many
+  }
+  join: shield_approvals {
+    from: fact_shield_approvals
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_contracts.contract_id} = ${shield_approvals.contract_id} ;;
   }
 }
 
