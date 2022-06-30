@@ -45,6 +45,7 @@ joined_submissions_with_sessions as (
     join {{ ref('base_sessions') }} as bs
         on bs.heap_user_id = uwd.user_id
         and uwd.time_of_submission + interval '1 minute' >= bs.heap_session_time
+    where bs.channel != 'internal_deel_testing'
 ),
 
 channel_array as (
