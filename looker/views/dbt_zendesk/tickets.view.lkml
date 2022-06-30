@@ -403,6 +403,11 @@ view: tickets{
     sql: ${TABLE}.request_type ;;
   }
 
+  dimension: inbound_or_outbound {
+    type: string
+    sql: ${TABLE}.inbound_or_outbound;;
+  }
+
   #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {

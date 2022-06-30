@@ -1,6 +1,7 @@
 # Standard includes
 include: "../../views/dbt/*.view.lkml"
 include: "../../views/dbt_postgres_rds/*.view.lkml"
+include: "../../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../../views/dbt_aml/*.view.lkml"
 include: "../../views/dbt_jira/*.view.lkml"
@@ -285,6 +286,13 @@ explore: tickets {
     type: left_outer
     sql_on: ${tickets.standardised_custom_employee_country} = ${employee_country.country} ;;
     relationship: many_to_one
+  }
+
+  join: core_ops_country_owner {
+    from: dim_core_ops_country_owner
+    type: left_outer
+    sql_on: ${core_ops_country_owner.country}::text = ${tickets.standardised_custom_employee_country} ;;
+    relationship: one_to_many
   }
 
 }
