@@ -194,6 +194,11 @@ view: revenues {
     sql: ${TABLE}."PRO_RATA_PERCENTAGE" ;;
   }
 
+  dimension: account_id {
+    type: string
+    hidden:  yes
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
 
   ####### MEAUSRES  #######
 
