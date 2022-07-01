@@ -378,12 +378,30 @@ view: fact_eor_contracts {
   }
 
   ################
+  #---  SETS  ---#
+  ################
+
+  set: detail {
+    fields: [
+      eor_contract_id,
+      contract.admin_dash_link,
+      employee_legal_name,
+      employment_country,
+      organization.company_name,
+      contract.status,
+      actual_start_date,
+      end_date
+    ]
+  }
+
+
+  ################
   #---MEASURES---#
   ################
 
   measure: count {
     type: count
-    drill_fields: [contract.admin_dash_link,employee_legal_name, employment_country, organization.company_name]
+    drill_fields: [detail*]
   }
 
   measure: avg_quote_ammendments {
@@ -391,7 +409,7 @@ view: fact_eor_contracts {
     precision: 2
     value_format: "0.00"
     sql: ${ammendments_count} ;;
-    drill_fields: [contract.admin_dash_link,employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: sum_quote_ammendments {
@@ -399,7 +417,7 @@ view: fact_eor_contracts {
     precision: 2
     value_format: "0.00"
     sql: ${ammendments_count} ;;
-    drill_fields: [contract.admin_dash_link,employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
 
@@ -421,7 +439,7 @@ view: fact_eor_contracts {
             WHEN eor_type ='deel' THEN 1
             ELSE 0
          END;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: count_non_deel {
@@ -430,7 +448,7 @@ view: fact_eor_contracts {
             WHEN eor_type <> 'deel' THEN 1
             ELSE 0
          END;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   dimension: has_uptodate_bank_info{
@@ -445,7 +463,7 @@ view: fact_eor_contracts {
       field: has_uptodate_bank_info
       value: "no"
     }
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   dimension: has_nonoptional_missing_contract_requirements{
@@ -467,32 +485,32 @@ view: fact_eor_contracts {
   measure: sum_nonoptional_contract_requirements {
     type: sum
     sql: ${total_non_optional_requirements};;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: sum_total_active_payslips {
     type: sum
     sql: ${total_active_payslips};;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: sum_total_active_payslips_pending_approval {
     type: sum
     sql: ${total_active_payslips_pending_approval};;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: sum_total_active_payslips_approved {
     type: sum
     sql: ${total_active_payslips_approved};;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: deposit_total {
     type: sum
     precision: 2
     sql: ${total_deposit_paid} ;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: deposit_total_usd {
@@ -500,7 +518,7 @@ view: fact_eor_contracts {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${total_deposit_paid_usd} ;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: total_invoices_after_15th {
@@ -509,7 +527,7 @@ view: fact_eor_contracts {
             WHEN ${invoice_updated_after_15th} = 1 THEN 1
             ELSE 0
          END;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: total_invoices_before_15th {
@@ -518,7 +536,7 @@ view: fact_eor_contracts {
             WHEN ${invoice_updated_after_15th} = 0 THEN 1
             ELSE 0
          END;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: min_salary {
@@ -541,6 +559,21 @@ view: fact_eor_contracts {
     sql: ${health_allowance} ;;
   }
 
+  measure: sum_management_fee_usd {
+    type: sum
+    precision: 2
+    sql: ${management_fee_usd} ;;
+    drill_fields: [detail*, management_fee_usd]
+  }
+
+  measure: sum_revenue_usd {
+    type: sum
+    precision: 2
+    sql: ${management_fee_usd} * ${eor_management_commission} ;;
+    description: "= Management fee USD * management commission"
+    drill_fields: [detail*, management_fee_usd, eor_management_commission]
+  }
+
 # EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO QUOTE RESPONDED [MINUTES]
   measure: quote_responded_time_p10 {
     type: percentile
@@ -550,7 +583,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
                    datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: quote_responded_time_p25 {
@@ -561,7 +594,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
                    datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: quote_responded_time_median {
@@ -571,7 +604,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0
               then datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: quote_responded_time_p75 {
@@ -582,7 +615,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
                    datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: quote_responded_time_p90 {
@@ -593,7 +626,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
                    datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: quote_responded_time_AVG {
@@ -604,7 +637,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time})) > 0 then
                    datediff(minute, coalesce(${quote_requested_time},${contract.created_at_time}), coalesce(${quote_responded_time},${contract.contractor_signed_time}))
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
 # EOR EX DASHBOARD: TIME FROM QUOTE RESPONDED TO MSA SIGNED BY CLIENT [HOURS]
@@ -629,7 +662,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_responded_to_client_signs_msa_avg {
@@ -639,7 +672,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_responded_to_client_signs_msa_p10 {
@@ -650,7 +683,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_responded_to_client_signs_msa_p25 {
@@ -661,7 +694,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_responded_to_client_signs_msa_p75 {
@@ -672,7 +705,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_responded_to_client_signs_msa_p90 {
@@ -683,7 +716,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
 
@@ -696,7 +729,7 @@ view: fact_eor_contracts {
     sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time}) >= 0 then
                    datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_client_signs_msa_to_deposit_paid_avg {
@@ -706,7 +739,7 @@ view: fact_eor_contracts {
     sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time}) >= 0 then
                    datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_client_signs_msa_to_deposit_paid_p10 {
@@ -717,7 +750,7 @@ view: fact_eor_contracts {
     sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time}) >= 0 then
                    datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_client_signs_msa_to_deposit_paid_p25 {
@@ -728,7 +761,7 @@ view: fact_eor_contracts {
     sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time}) >= 0 then
                    datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_client_signs_msa_to_deposit_paid_p75 {
@@ -739,7 +772,7 @@ view: fact_eor_contracts {
     sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time}) >= 0 then
                    datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_client_signs_msa_to_deposit_paid_p90 {
@@ -750,7 +783,7 @@ view: fact_eor_contracts {
     sql: case when datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time}) >= 0 then
                    datediff(minute, ${contract.client_signed_time}, ${first_deposit_paid_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
 # EOR EX DASHBOARD: TIME FROM EA SIGNED BY EMPLOYEE TO DEEL COUNTERSIGN [HOURS]
@@ -762,7 +795,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
                    datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_employee_signs_ea_to_client_signs_ea_avg {
@@ -772,7 +805,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
                    datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_employee_signs_ea_to_client_signs_ea_p10 {
@@ -783,7 +816,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
                    datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_employee_signs_ea_to_client_signs_ea_p25 {
@@ -794,7 +827,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
                    datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_employee_signs_ea_to_client_signs_ea_p75 {
@@ -805,7 +838,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
                    datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_employee_signs_ea_to_client_signs_ea_p90 {
@@ -816,7 +849,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time}) >= 0 then
                    datediff(minute, ${employee_contract.contractor_signed_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
 # EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO EA SIGNED BY BOTH PARTIES [HOURS]
@@ -828,7 +861,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_ea_sign_by_both_parties_avg {
@@ -838,7 +871,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_ea_sign_by_both_parties_p10 {
@@ -849,7 +882,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_ea_sign_by_both_parties_p25 {
@@ -860,7 +893,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_ea_sign_by_both_parties_p75 {
@@ -871,7 +904,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_ea_sign_by_both_parties_p90 {
@@ -882,7 +915,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
 
@@ -895,7 +928,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${first_deposit_paid_time}, ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, ${first_deposit_paid_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_deposit_paid_to_ea_sign_by_both_parties_avg {
@@ -905,7 +938,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${first_deposit_paid_time}, ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, ${first_deposit_paid_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_deposit_paid_to_ea_sign_by_both_parties_p10 {
@@ -916,7 +949,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${first_deposit_paid_time}, ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, ${first_deposit_paid_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_deposit_paid_to_ea_sign_by_both_parties_p25 {
@@ -927,7 +960,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${first_deposit_paid_time}, ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, ${first_deposit_paid_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_deposit_paid_to_ea_sign_by_both_parties_p75 {
@@ -938,7 +971,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${first_deposit_paid_time}, ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, ${first_deposit_paid_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_deposit_paid_to_ea_sign_by_both_parties_p90 {
@@ -949,7 +982,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, ${first_deposit_paid_time}, ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, ${first_deposit_paid_time}, ${employee_contract.client_signed_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   # EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO FIRST DEPOSIT CREATED [hours]
@@ -961,7 +994,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_deposit_created_avg {
@@ -971,7 +1004,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_deposit_created_p10 {
@@ -982,7 +1015,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_deposit_created_p25 {
@@ -993,7 +1026,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_deposit_created_p75 {
@@ -1004,7 +1037,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_deposit_created_p90 {
@@ -1015,7 +1048,7 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${first_deposit_created_time})
               end;;
-    drill_fields: [employee_legal_name, employment_country]
+    drill_fields: [detail*]
   }
 
   measure: count_distinct_employee_email {
