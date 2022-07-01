@@ -11,6 +11,7 @@ with ns_revenues as (
         revenue_stream_id,
         entity_name,
         entity_id,
+        journal_entry_id,
         sum(transaction_amount) as transaction_amount
     from transformation.dbt_netsuite.ns_transactions
     where account_type_name = 'Income'
@@ -18,7 +19,7 @@ with ns_revenues as (
         and deleted_at is null
         and revenue_stream_id = 1
         and transaction_date < '2022-05-01'
-    group by 1,2,3
+    group by 1,2,3,4
 ),
 
 looker_revenues as (
@@ -39,6 +40,7 @@ final_query as (
         coalesce(ci.revenue_stream_id, ta.revenue_stream_id) as revenue_stream_id,
         ta.advance_id,
         ci.entity_id,
+        ci.journal_entry_id,
         ta.revenue_usd as looker_revenue,
         ci.transaction_amount as ns_revenue
     from ns_revenues ci
@@ -53,6 +55,7 @@ select
     revenue_stream_id,
     advance_id,
     entity_id,
+    journal_entry_id,
     case
         when looker_revenue = ns_revenue then '1) Match'
         when looker_revenue > ns_revenue then '2) Looker revenue > NS revenue'
@@ -64,7 +67,7 @@ select
     round(sum(ns_revenue),2) as ns_revenue
 from final_query
 --where comparison_outcome = '1) Match'
-group by 1,2,3,4
+group by 1,2,3,4,5
 order by 1,2
 )
 
@@ -72,12 +75,13 @@ select
     revenue_stream_id,
     advance_id,
     entity_id,
+    journal_entry_id,
     comparison_outcome,
     round(sum(looker_revenue),2) as looker_revenue,
     round(sum(ns_revenue),2) as ns_revenue
 from test
 --where comparison_outcome = '5) Nothing in NS, exists in Looker'
-group by 1,2,3,4
+group by 1,2,3,4,5
 order by 2,3
 
 

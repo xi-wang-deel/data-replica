@@ -34,7 +34,6 @@ parent_invoice as (
             on p.parent_invoice_id = i.invoice_id
 ),
 
-
 ns_revenues as (
     select
         revenue_stream_id,
