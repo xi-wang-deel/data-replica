@@ -93,6 +93,31 @@ view: fact_eor_contracts {
     ;;
   }
 
+  #Maciej: Use termination date, if not available use SOW end date
+  dimension_group: eor_anticipated_or_realized_end_date {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: coalesce(iff(${employment_country} = 'CA', ${eor_terminations.notice_end_raw}, ${eor_terminations.end_date_raw}), ${end_raw}) ;;
+  }
+  #Maciej
+  dimension: dynamic_timeframe_eor_anticipated_or_realized_end_date {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${eor_anticipated_or_realized_end_date_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${eor_anticipated_or_realized_end_date_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${eor_anticipated_or_realized_end_date_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${eor_anticipated_or_realized_end_date_quarter}
+    END ;;
+  }
+
   # If natural end date has passed on active sow then use that if not termination date
   # Else termination date only
   dimension_group: eor_end_date {
