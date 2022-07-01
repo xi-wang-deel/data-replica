@@ -215,6 +215,9 @@ def set_drone_user(dbt_models: list) -> str:
             assert user_val.name == DB_ATT
             if not user_val.value == 'open':
                 log.info(colored(f'User {user_name} is already connected to {user_val.value}', 'yellow'))
+                if user_val.value == 'ANALYTICS':
+                    log.info(f'Opening User {user_name}')
+                    open_looker_user(USER_ID)
                 continue
 
             user_att_val = sdk.set_user_attribute_user_value(
