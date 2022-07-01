@@ -2,21 +2,6 @@ view: gtm_funnel_action_date {
   sql_table_name: "DBT_MARKETING"."GTM_FUNNEL_ACTION_DATE"
     ;;
 
-  dimension: ad {
-    type: string
-    sql: ${TABLE}."AD" ;;
-  }
-
-  dimension: campaign {
-    type: string
-    sql: ${TABLE}."CAMPAIGN" ;;
-  }
-
-  dimension: channel {
-    type: string
-    sql: ${TABLE}."CHANNEL" ;;
-  }
-
   dimension_group: date {
     type: time
     timeframes: [
@@ -29,6 +14,36 @@ view: gtm_funnel_action_date {
       year
     ]
     sql: CAST(${TABLE}."DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: country {
+    type: string
+    sql: ${TABLE}."LEAD_COUNTRY_CODE" ;;
+  }
+
+  dimension: sf_no_of_contractors {
+    type: string
+    sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
+  }
+
+  dimension: channel {
+    type: string
+    sql: ${TABLE}."CHANNEL" ;;
+  }
+
+  dimension: campaign {
+    type: string
+    sql: ${TABLE}."CAMPAIGN" ;;
+  }
+
+  dimension: ad {
+    type: string
+    sql: ${TABLE}."AD" ;;
+  }
+
+  dimension: lead_owner {
+    type: string
+    sql: ${TABLE}."LEAD_OWNER" ;;
   }
 
   dimension: h_demo_forms_submitted {
@@ -55,15 +70,9 @@ view: gtm_funnel_action_date {
     sql: ${TABLE}."DEMOS_CONVERTED" ;;
   }
 
-  dimension: country {
-    type: string
-    sql: ${TABLE}."LEAD_COUNTRY_CODE" ;;
-  }
-
-  dimension: sf_no_of_contractors {
-    type: string
-    sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
-  }
+  ##################
+  #---PARAMETERS---#
+  ##################
 
   parameter: timeframe_picker {
     label: "Date Aggregation"
@@ -86,12 +95,15 @@ view: gtm_funnel_action_date {
     END ;;
   }
 
+  ################
+  #---MEASURES---#
+  ################
+
   measure: demos_booked  {
     type: sum
     sql: ${h_demos_booked} ;;
     drill_fields: []
   }
-
 
   measure: demos_completed  {
     type: sum
