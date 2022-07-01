@@ -36,6 +36,11 @@ eor_revs as (
     select
         ec.eor_contract_id,
         case
+            when ec.exclusivity_end > current_date() then 0 -- contract still fee now
+            when eor.profile_id in (48207, 43588) then 0.25 -- DR-2450
+            when eor.profile_id in (35933) then 0.2 -- DR-3675
+            when eor.profile_id in (47046) then 0.2 -- DR-3675
+            when eor.profile_id in (35470) then 0.1 -- DR-3675
             when eor.is_affiliate = true then 1
             when eor.is_deel = true then 1
             when eor.management_commission is not null then eor.management_commission
