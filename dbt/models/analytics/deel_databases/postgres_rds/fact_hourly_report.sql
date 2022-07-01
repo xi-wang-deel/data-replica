@@ -38,7 +38,8 @@ select
     hr.accounting_integrations_data,
     hr.created_at,
     hr.delete_reason,
-    hr.total / coalesce(fx_rates.fx_rate, 1) as total_usd
+    hr.total / coalesce(fx_rates.fx_rate, 1) as total_usd,
+    hr.invoice_report_category_id is not null as is_custom_category
 from
     {{ active_snapshot('hourly_report_snapshot') }} hr
 left join fx_rates on fx_rates.invoice_id = hr.invoice_id
