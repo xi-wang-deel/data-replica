@@ -93,13 +93,32 @@ active_org_input as ( -- should be taken from fact_organization_activity but had
     order by 1,2
 ),
 
+is_coming_from_partnership as (
+    select distinct
+        psa.organization_id,
+        first_value(sso.shared_partner_ref_code) ignore nulls over(partition by psa.organization_id order by sso.opportunity_created_date asc) as partner_ref_code
+    from {{ active_snapshot('salesforce_accounts_snapshot') }} psa
+        join {{ ref('active_salesforce_accounts') }} ssa
+            on ssa.account_id = psa.sf_account_id
+        join {{ ref('salesforce_model') }} sso
+            on sso.account_id = ssa.account_id
+    where
+        sso.shared_partner_ref_code is not null
+),
+
 first_paid_invoice_per_org as ( -- THIS HAS TO BE REDESIGNED, WE HAVE TO USE DIM_ORGANIZATION.FIRST_PAYMENT_DATE
     select
         dt.organization_id,
-        min(ins.paid_at)::date as first_payment_date
+        min(case
+            when icfp.organization_id is not null and ins.type = 'PAYMENT' then ins.paid_at -- DR-3515 for partnerships take into account only first payment cycle
+            when icfp.organization_id is not null then null -- DR-3515 for partnerships take into account only first payment cycle
+            else ins.paid_at
+        end)::date as first_payment_date
     from {{ ref('base_invoices') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
+        left join is_coming_from_partnership icfp
+            on icfp.organization_id = dt.organization_id
     where ins.paid_at is not null
     group by 1
 )
