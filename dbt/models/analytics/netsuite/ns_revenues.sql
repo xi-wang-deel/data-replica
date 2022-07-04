@@ -11,6 +11,7 @@ select
     ci.journal_entry_key,
     ci.je_event_type,
     ci.entity_id,
+    ci.entity_name,
     ci.journal_entry_id,
     ci.transaction_memo,
     ci.account_name,

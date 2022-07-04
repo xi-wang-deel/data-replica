@@ -5,11 +5,22 @@
     tags = ["hourly", "revenue"],
 ) }}
 
+with cards_fee_id as (
+    select
+        dc.transaction_id,
+        dc.card_id
+    from
+        {{ ref('rev_deel_cards_fee') }} dc
+    group by 1,2
+
+)
+
 select
     r.revenue_date,
     r.revenue_stream_id,
     r.transaction_id,
     r.card_transaction_id,
+    coalesce(cf.card_id, fc.card_id) as card_id,
     r.invoice_id,
     coalesce(fi.parent_invoice_id, r.invoice_id) as parent_invoice_id,
     w.withdrawal_id,
@@ -31,5 +42,9 @@ from
         on r.transaction_id = w.transaction_id
     left join {{ ref('fact_invoices') }} fi
         on r.invoice_id = fi.invoice_id
+    left join cards_fee_id as cf
+        on cf.transaction_id = r.card_transaction_id
+    left join {{ ref('fact_cards') }} as fc
+        on fc.card_transaction_id = r.card_transaction_id
 group by
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
