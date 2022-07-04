@@ -62,8 +62,31 @@ view: dim_date {
     sql: ${TABLE}."YEAR" ;;
   }
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_date {
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${date_time_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${date_time_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${date_time_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${date_time_quarter}
+      end ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [month_name]
   }
+
+
 }

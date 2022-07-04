@@ -37,6 +37,17 @@ view: fact_eor_contracts {
     END ;;
   }
 
+  dimension: dynamic_timeframe_actual_start_date {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${actual_start_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${actual_start_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${actual_start_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${actual_start_quarter}
+    END ;;
+  }
+
   dimension: employment_state_name {
     type: string
     sql: case

@@ -26,6 +26,9 @@ explore: contractor_activity {
   }
 }
 
+explore: dim_date {
+}
+
 explore: client_activity {
   join: client {
     from: dim_profile

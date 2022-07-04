@@ -200,6 +200,29 @@ view: revenues {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  ####### CUSTOM DIMENSIONS #######
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_revenue {
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${revenue_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${revenue_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${revenue_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${revenue_quarter}
+      end ;;
+  }
+
   ####### MEAUSRES  #######
 
   measure: revenue_in_usd {
