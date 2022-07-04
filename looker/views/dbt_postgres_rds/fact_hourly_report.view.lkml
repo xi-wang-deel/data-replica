@@ -182,6 +182,12 @@ view: fact_hourly_report {
     ]
     sql: coalesce(${reviewed_raw}, ${created_raw});;
   }
+  
+  dimension: is_custom_category {
+    type: yesno
+    description: "Invoice item belongs to custom category"
+    sql: ${TABLE}."IS_CUSTOM_CATEGORY";;
+  }
 
   ############################
   # MEASURES
