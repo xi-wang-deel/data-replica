@@ -100,5 +100,5 @@ select
         else 'long_tail'
     end as channel
 from {{ source('heap','sessions') }} s
-where landing_page like '%letsdeel%' --only care about main page
+where landing_page like '%deel%' --only care about main page
     and split_part(landing_page, '.', 1) not in ('demo', 'app', 'microverse') --excluding test and misc visits
