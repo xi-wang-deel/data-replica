@@ -94,6 +94,13 @@ explore: contracts_activity {
     relationship: many_to_one
     sql_on: ${contracts_activity.contractor_profile_id} = ${contractor.profile_id} ;;
   }
+  join: eor_contracts {
+    from: fact_eor_contracts
+    fields: [contract_id, actual_start_date, sum_revenue_usd]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contracts_activity.contract_id} = ${eor_contracts.contract_id} ;;
+  }
 }
 
 explore: fact_contracts {
