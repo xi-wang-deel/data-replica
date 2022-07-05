@@ -83,6 +83,6 @@ from test
 --where comparison_outcome = '2) Looker revenue > NS revenue'
 --where comparison_outcome = '3) Looker revenue < NS revenue'
 --where comparison_outcome = '4) Nothing in Looker, exists in Netsuite'
-where comparison_outcome = '5) Nothing in NS, exists in Looker'
+--where comparison_outcome = '5) Nothing in NS, exists in Looker'
 group by 1,2,3,4,5
 order by 2

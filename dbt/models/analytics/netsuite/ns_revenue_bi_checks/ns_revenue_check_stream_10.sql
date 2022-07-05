@@ -80,7 +80,7 @@ select
     round(sum(looker_revenue),2) as looker_revenue,
     round(sum(ns_revenue),2) as ns_revenue
 from test
-where comparison_outcome = '1) Match'
+--where comparison_outcome = '1) Match'
 --where comparison_outcome = '2) Looker revenue > NS revenue'
 --where comparison_outcome = '3) Looker revenue < NS revenue'
 --where comparison_outcome = '4) Nothing in Looker, exists in Netsuite'

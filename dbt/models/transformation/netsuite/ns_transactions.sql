@@ -113,12 +113,12 @@ select
         when ac.accountnumber = '400001' and tl.memo = 'Deel transaction fee (%)' then 29   --serviceFees
         --when ac.accountnumber = '' then 30                                                --transferwiseFee
         --when ac.accountnumber = '' then 31                                                --transferwiseRevenue
-        when ac.accountnumber = '400023' then 32                                            --payoutProviderVariable
+        when ac.accountnumber = '400023' then 32                                            --sorted
         --when ac.accountnumber = '' then 33                                                --subrental
         when ac.accountnumber = '400001' and tl.memo = 'Deel premium fee' then 34           --deelPremium
-        --when ac.accountnumber = '' then 35                                                --deelGlobalPayroll
-        when ac.accountnumber = '400048' then 36                                            --roots
-        --when ac.accountnumber = '400023' then 37                                          --eorImmigrationServices
+        --when ac.accountnumber = '' then 36                                                --deelGlobalPayroll
+        when ac.accountnumber = '400048' then 37                                            --roots
+        --when ac.accountnumber = '400023' then 38                                          --eorImmigrationServices
     end as revenue_stream_id,
     coalesce(t.date_deleted, tl.date_deleted, iff(t._fivetran_deleted = true, t._fivetran_synced, null), iff(tl._fivetran_deleted = true, tl._fivetran_synced, null)) as deleted_at
 

@@ -1,0 +1,116 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "netsuite",
+    tags = ["netsuite", "hourly"]
+) }}
+
+with parent_invoice_rollup as (
+    select
+        revenue_stream_id,
+        parent_invoice_id,
+        sum(revenue_local_currency) as revenue_local_currency,
+        sum(revenue_usd) as revenue_usd
+    from analytics.dbt_revenue.transactional_revenue
+    where parent_invoice_id is not null
+    group by 1, 2
+),
+
+parent_invoice as (
+    select
+        p.revenue_stream_id,
+        p.parent_invoice_id,
+        i.paid_at::date as revenue_date,
+        i.currency,
+        i.fx_rate,
+        i.client_profile_id as profile_id,
+        p.revenue_local_currency,
+        p.revenue_usd
+    from
+        parent_invoice_rollup as p
+        join analytics.dbt_postgres_rds.fact_invoices as i
+            on p.parent_invoice_id = i.invoice_id
+),
+
+
+ns_revenues as (
+    select
+        revenue_stream_id,
+        entity_name,
+        entity_id,
+        journal_entry_id,
+        sum(transaction_amount) as transaction_amount
+    from transformation.dbt_netsuite.ns_transactions
+    where account_type_name = 'Income'
+        and revenue_stream_id is not null
+        and deleted_at is null
+        and revenue_stream_id = 18
+        and transaction_date < '2022-05-01'
+    group by 1,2,3,4
+),
+
+looker_revenues as (
+    select
+        revenue_stream_id,
+        parent_invoice_id,
+        sum(revenue_usd) as revenue_usd
+    from
+        parent_invoice
+    where
+        revenue_stream_id = 18
+        and revenue_date < '2022-05-01'
+    group by 1,2
+),
+
+final_query as (
+    select
+        coalesce(ci.revenue_stream_id, ta.revenue_stream_id) as revenue_stream_id,
+        ta.parent_invoice_id,
+        ci.entity_id,
+        ci.journal_entry_id,
+        ta.revenue_usd as looker_revenue,
+        ci.transaction_amount as ns_revenue
+    from ns_revenues ci
+    full outer join looker_revenues as ta
+        on ta.revenue_stream_id = ci.revenue_stream_id
+        and ta.parent_invoice_id = ci.entity_id
+        and ta.revenue_stream_id = 18
+),
+
+test as (
+select
+    revenue_stream_id,
+    parent_invoice_id,
+    entity_id,
+    journal_entry_id,
+    case
+        when round(looker_revenue,2) = round(ns_revenue,2) then '1) Match'
+        when round(looker_revenue,2) > round(ns_revenue,2) then '2) Looker revenue > NS revenue'
+        when round(looker_revenue,2) < round(ns_revenue,2) then '3) Looker revenue < NS revenue'
+        when round(looker_revenue,2) is null and round(ns_revenue,2) is not null then '4) Nothing in Looker, exists in Netsuite'
+        when round(looker_revenue,2) is not null and round(ns_revenue,2) is null then '5) Nothing in NS, exists in Looker'
+    end as comparison_outcome,
+    round(sum(looker_revenue),2) as looker_revenue,
+    round(sum(ns_revenue),2) as ns_revenue
+from final_query
+--where comparison_outcome = '1) Match'
+group by 1,2,3,4,5
+order by 1,2
+)
+
+select
+    revenue_stream_id,
+    parent_invoice_id,
+    entity_id,
+    journal_entry_id,
+    comparison_outcome,
+    round(sum(looker_revenue),2) as looker_revenue,
+    round(sum(ns_revenue),2) as ns_revenue
+from test
+--where comparison_outcome = '1) Match'
+--where comparison_outcome = '2) Looker revenue > NS revenue'
+--where comparison_outcome = '3) Looker revenue < NS revenue'
+--where comparison_outcome = '4) Nothing in Looker, exists in Netsuite'
+--where comparison_outcome = '5) Nothing in NS, exists in Looker'
+group by 1,2,3,4,5
+order by 2
