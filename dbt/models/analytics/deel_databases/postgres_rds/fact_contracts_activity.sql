@@ -61,7 +61,13 @@ contract_salaries as (
             when ws_scale = 'monthly' then 12
             when ws_scale = 'annual' then 1
         end as month_scaling,
-        coalesce(ec.salary, ws_rate * month_scaling) / fxcs.rate as annual_salary_usd
+        coalesce(ec.salary, ws_rate * month_scaling) / fxcs.rate as annual_salary_in_usd,
+        case
+            -- Remove > $2M (want trends) and payg skew
+            when c.contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'payg_milestones') and annual_salary_in_usd >= 1000000 then null
+            when annual_salary_in_usd >= 2000000 then null
+            else annual_salary_in_usd
+        end as annual_salary_usd
     from 
         {{ ref('fact_contracts') }} c
         left join {{ ref('base_eor_contracts') }} ec
