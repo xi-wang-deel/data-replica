@@ -98,7 +98,7 @@ final_q as (
 )
 
 select
-    fq.analysed_mth,
+    to_char(fq.analysed_mth, 'YYYY-MM') as mth_to_analyse,
     case
         when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1) Negative'
         when fq.management_fee = fq.previous_management_fee
@@ -144,7 +144,7 @@ select
         when level_2 = '1.1) No payment' then '1.1.7) Unknown'
     end as level_3,
     count(*) as count_number_of_contracts,
-    count(*) / sum(count(*)) over(partition by fq.analysed_mth) as pct_of_contracts,
+    count(*) / sum(count(*)) over(partition by mth_to_analyse) as pct_of_contracts,
     avg(coalesce(fq.previous_revenue,0)) as avg_previous_revenue,
     avg(coalesce(fq.revenue_in_usd,0)) as avg_revenue,
     round((avg_revenue - avg_previous_revenue) * count_number_of_contracts) as revenue_impact

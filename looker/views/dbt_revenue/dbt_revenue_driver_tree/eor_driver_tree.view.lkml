@@ -2,14 +2,9 @@ view: eor_driver_tree {
   sql_table_name: "DBT_REVENUE_DRIVER_TREE"."EOR_DRIVER_TREE"
     ;;
 
-  dimension_group: analysed_month {
-    type: time
-    timeframes: [
-      month
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."ANALYSED_MTH" ;;
+  dimension: analysed_month {
+    type: string
+    sql: ${TABLE}."MTH_TO_ANALYSE" ;;  
   }
 
   dimension: level_1 {
