@@ -5,8 +5,6 @@ view: saas_driver_tree {
   dimension_group: analysed_month {
     type: time
     timeframes: [
-      raw,
-      date,
       month
     ]
     convert_tz: no
