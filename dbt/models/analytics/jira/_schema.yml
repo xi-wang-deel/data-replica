@@ -387,8 +387,6 @@ models:
       columns:
         - name: sprint_history_pk_id
           description: Unique identifier for each sprint created in each Board/project
-          tests:
-            - unique
 
         - name: issue_id
           description: Unique identifier for each ticket created
