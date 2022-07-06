@@ -355,7 +355,6 @@ models:
         - name: issue_id
           description: Unique identifier for each ticket created
           tests:
-            - unique
             - not_null
 
         - name: sla_name
