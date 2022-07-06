@@ -1,0 +1,595 @@
+version: 2
+
+sources:
+  - name: jira
+    description: |
+      Owner: Javier Gamboa
+      Tables containing all the JIRA Tickets, Boards, Sprints & Aggregations for Product Team.
+
+models:
+    - name: dim_jira_boards
+      description: "JIRA Boards generated for each team"
+      columns:
+        - name: board_id
+          description: Unique identifier of each Board
+          tests:
+            - not_null
+        - name: board_name
+          description: Name assigned to each Board by Creator
+        - name: board_type
+          description: Board Style (Kanban, Scrum, Simple or null)
+        - name: issue_id
+          description: Ticket identifier to link it to other tables
+
+
+    - name: dim_jira_product_bugs
+      description: "Table for Product team to assign each Bug Ticket to an especific team based on team_handling & Board fields"
+      columns:
+        - name: issue_id
+          description: Unique identifier for each bug ticket created
+          tests:
+            - not_null
+        - name: bug_type
+          description: Bug assigned Category (CS-DEV Admin, CS-DEV EOR, CS-DEV Contracts, CS-DEV Payments, CS-DEV Integrations, Admin, Payments or Contracts)
+        - name: created_at
+          description: Timestamp for ticket creation
+
+    - name: dim_jira_status_aggregation
+      description: "Table to calculate the days a ticket spent in each status"
+      columns:
+        - name: issue_id
+          description: Unique identifier for each ticket created
+          tests:
+            - unique
+            - not_null
+        - name: total_days_in_backlog
+          description: Days a ticket was in Backlog status
+        - name: total_days_in_pending
+          description: Days a ticket was in Pending status
+        - name: total_days_in_progress
+          description: Days a ticket was in Progress status
+        - name: overall_duration
+          description: Days it took a ticket from Backlog until Closed
+
+    - name: dim_jira_status_duration
+      description: "Table to calculate the hours a ticket spent in each status"
+      columns:
+        - name: issue_id
+          description: Unique identifier for each ticket created
+          tests:
+            - unique
+            - not_null
+        - name: total_hours_as_backlog
+          description: Hours a ticket was in Backlog status
+        - name: total_hours_as_pending_internal
+          description: Hours a ticket was in Pending Internal status (waiting for some action that is up to Deel)
+        - name: total_hours_as_pending_external
+          description: Hours a ticket was in Pending External status (waiting for some external actions)
+        - name: total_hours_as_in_progress
+          description: Hours a ticket was in Progress status
+        - name: total_hours_as_awaiting_feedback
+          description: Hours a ticket was in Awaiting Feedback Status
+        - name: total_hours_as_onhold
+          description: Hours a ticket was in On Hold Status
+        - name: total_hours_as_open
+          description: Hours a ticket was in Open Status
+        - name: total_hours_as_reopened
+          description: Hours a ticket was in Reopened Status
+
+    - name: fact_jira_issues
+      description: "Table with every ticket created in JIRA"
+      columns:
+        - name: issue_id
+          description: Unique identifier for each ticket created
+          tests:
+#            - unique (TODO: to be resolved by Product Team)
+            - not_null
+        - name: created_at
+          description: Timestamp indicating Ticket creation time
+        - name: issue_key
+          description: Unique identifier consisting of board key and number. Useful to searh the ticket through web address or in front-end
+        - name: issue_summary
+          description: Brief Summary of the ticket
+
+        - name: issue_description
+          description: Explanation of the root cause for creating the ticket
+
+        - name: resolution
+          description: resolution detail
+
+        - name: resolved_at
+          description: Timestamp indicating Ticket resolution time
+
+        - name: due_date
+          description: Last Day expected to be resolved at
+
+        - name: project_key
+          description: Unique Key identifier for board projects
+
+        - name: project_name
+          description: Describes the Project Name for each Board
+
+        - name: project_category
+          description: Identifies if its product related
+
+        - name: assignee_name
+          description: Agent assigned to the ticket at the current moment
+
+        - name: assignee_email
+          description: Email of the Agent assigned to the ticket at the current moment
+
+        - name: reporter_name
+          description: User who created the ticket
+
+        - name: lead_name
+          description: User assigned as lead for the ticket
+
+        - name: user_group_dev
+          description: Flag if user is from DEV Team
+
+        - name: priority
+          description: Indicates Priority/urgency of ticket ( No Priority, Low, Medium, High, Urgent)
+
+        - name: priority_order
+          description: Order assigned to Priority to sort them by number
+
+        - name: status_category
+          description: Describes the category the status belongs to (To Do, In Progress, Done)
+
+        - name: label_tag
+          description: Shows all labels assigned to the ticket. Currently is Inly used for Product team Quarter Roadmap Planning
+
+        - name: status_name
+          description: Different status created for each board under an specific category
+
+        - name: issue_type
+          description: Category created in each board to classify tickets
+
+        - name: created_date_category
+          description: Shows the date of tickets created the last 30 days or assigns them to 30days+ Category
+
+        - name: bug_discovered_on
+          description: Flags if a bug was discovered on Development or Production Environment
+
+        - name: epic_name
+          description: Epic the ticket is assigned to. Epic is the main project containing the tasks and subtasks
+
+        - name: epic_issue_id
+          description: Epic id assigned to each ticket
+
+        - name: epic_key
+          description: Epic Jira identifier in front-end
+
+        - name: top_epic_name
+          description: Epic Name assigned to Parent Ticket
+
+        - name: top_epic_issue_id
+          description: Epic id assigned to Parent Ticket
+
+        - name: top_epic_key
+          description: Epic key assigned to Parent Ticket
+
+        - name: has_code_changes
+          description: Flags if a branch from github was merged into master using the ticket name
+
+        - name: issue_category
+          description: Classifies the ticket. Each Board can create their own categories
+
+        - name: team_handling
+          description: Assigned team currently handling the ticket
+
+        - name: oshd_team_handling
+          description: Assigned team currently handling the ticket in OSHD
+
+        - name: story_points
+          description: Points assigned to ticket. Depends on ticket complexity
+
+        - name: was_escalated
+          description: Flags if a ticket was escalated
+
+        - name: times_reopened
+          description: Indicates the number of times a ticket was reopened
+
+        - name: ticket_start_date
+          description: Indicates the SLA start date for each ticket
+
+        - name: target_kpi
+          description: KPI category assigned to tickets
+
+        - name: ticket_size
+          description: Indicates the size category (S, M, L, XL)
+
+        - name: impact_field
+          description: Text indicating the impact/importance of ticket
+
+        - name: first_assigned_at
+          description: Timestamp showing the 1st time the ticket was assigned
+
+        - name: hours_to_resolution
+          description: Calculates the time it took for the ticket to get resolved
+
+        - name: product_bug_type
+          description: Category for the different bugs found
+
+        - name: production_bug
+          description: Flags if the ticket is a Production Bug
+
+        - name: client_name_requester
+          description: Indicates the requester client name
+
+        - name: legal_request_type
+          description: Category for Legal request type specific customfield
+
+        - name: incorrectly_requested
+          description: Indicates the reason why the tickets is considered incorrectly requested
+
+        - name: corresponding_type_of_this_request
+          description: Indicates the reason why the ticket was created for Product team
+
+        - name: decline_reason
+          description: States the reason why the ticket was declined by agent
+
+        - name: assigned_region_legal
+          description: States assigned legal region for Legal Team
+
+        - name: days_open
+          description: Calculates the days a ticket has been in Open Status
+
+        - name: contractor_email
+          description: Indicates the contractors' email related to the ticket
+
+        - name: sla_starting_timer
+          description: Timestamp showing the SLA starting point
+
+        - name: sla_starting_timer_category
+          description: Showing the SLA starting day
+
+        - name: first_response_time
+          description: Calculation showing the FRT
+
+        - name: team_owning_the_request
+          description: Team who originally owned the request
+
+        - name: number_of_assignees
+          description: Shows the number of different assignees the ticket had
+
+        - name: number_of_comments
+          description: Calculates the number of comments on the ticket
+
+        - name: ops_service_help_desk_subgroup
+          description: Subcategory created for each ticket category. Depends on the different categories created for each Board
+
+        - name: oshd_main_or_escalated
+          description: Flags if the ticket has been scalated internally to other teams or not
+
+        - name: oshd_number_of_escalated_tickets
+          description: Shows on parent ticket how many of the subtickets were escalated
+
+        - name: oshd_duration_min_of_escalated_tickets
+          description: Indicates the minimum time between a ticket was escalated and resolved
+
+        - name: last_comment_date
+          description: Indicates the last comment date
+
+        - name: last_field_update_date
+          description: Indicates the last date a field from the ticket was updated
+
+        - name: oshd_subcategory
+          description: Subcategory created for each ticket category. Depends on the different categories created for each Board
+
+        - name: oshd_subcategory_2
+          description: Subcategory created for each ticket category. Depends on the different categories created for each Board
+
+        - name: oshd_gap_type
+          description: Indicates the Product Gap for the ticket created
+
+        - name: oshd_is_bug
+          description: Flags if an OSHD ticket is a bug
+
+        - name: last_status_updated_by_user
+          description: Indicates the last status update done by user
+
+        - name: is_reporter_employee_experience
+          description: Flags if reporter is from EX team
+
+        - name: employment_country
+          description: indicates the EOR Country
+
+        - name: high_value
+          description: Classifies between Internal/External value
+
+        - name: assignees
+          description: Shows all agents ever assigned to the ticket
+
+        - name: deel_user_profile_id
+          description: User Unique id to link to internal Deel profile DB
+
+        - name: admin_link_to_the_profile
+          description: Show the admin link to profile stated in the ticket
+
+        - name: request_type_v2
+          description: Subcategory created for each ticket category. Depends on the different categories created for each Board
+
+        - name: withdrawal_provider
+          description: Indicates the withdrawal provider related to the issue
+
+        - name: withdrawal_currency
+          description: Indicates the withdrawal currency related to the issue
+
+        - name: eor_main_category
+          description: Classifies eor tickets into subcategories
+
+        - name: what_is_lacking_escalation_reason
+          description: Indicates the reason the team couldnt solve the ticket and they need to escalated it
+
+        - name: what_is_lacking_author_name
+          description: User who created the what_is_lacking_escalation_reason comment
+
+        - name: what_type_of_access_is_required
+          description: Access Management field stating the required access.
+
+        - name: what_type_of_access_is_required_author_name
+          description: User who created the what_type_of_access_is_required comment
+
+        - name: label_was_escalated_to_engineering
+          description: Flags if ticket has label 'escalated-engineering'
+
+        - name: label_was_escalated_to_fintechops
+          description: Flags if ticket has label 'escalated-fintech-ops'
+
+        - name: label_was_escalated_to_techops
+          description: Flags if ticket has label 'escalated-tech-ops'
+
+        - name: contractor_name
+          description: Indicates contractor name related to the issue
+
+        - name: amount_to_be_refunded
+          description: Indicates the amount requested to be refunded
+
+        - name: product_line_assignment
+          description: Indicates which product line the ticket is related to
+
+    - name: fact_jira_slas
+      description: "Table stating the SLAs for each ticket"
+      columns:
+        - name: issue_id
+          description: Unique identifier for each ticket created
+          tests:
+            - unique
+            - not_null
+
+        - name: sla_name
+          description: Name assigned to each SLA such as Time to First Response or Time to Resolution
+
+        - name: sla_start_time
+          description: Timestamp indicating the SLA kick-off
+
+        - name: sla_stop_time
+          description: Timestamp indicating the moment the SLA timer was stopped
+
+        - name: is_sla_breached
+          description: Flags if the SLA was accomplished or not
+
+        - name: sla_goal_duration_hs
+          description: Indicates the objective time in hs to accomplish the SLA
+
+        - name: sla_remaining_time_hs
+          description: Indicates the remaining time in hs to accomplish the SLA before the breach
+
+        - name: elapsed_time_business_hs_open
+          description: Indicates the time in business hs (9-18hs) the timer has been running
+
+        - name: elapsed_time_calendar_hs_open
+          description: Indicates the time in calendar hs (24hs) the timer has been running
+
+    - name: fact_jira_sprints_history
+      description: "Table showing all the sprints a ticket was assigned to"
+      columns:
+        - name: sprint_history_pk_id
+          description: Unique identifier for each sprint created in each Board/project
+          tests:
+            - unique
+
+        - name: issue_id
+          description: Unique identifier for each ticket created
+
+        - name: sprint_id
+          description: Unique identifier for each sprint created in each board
+
+        - name: sprint_start_date
+          description: Timestamp with the sprint Kick-off
+
+        - name: sprint_end_date
+          description: Timestamp when the sprint was finalized
+
+        - name: sprint_name
+          description: Indicates sprint name/number
+
+        - name: sprint_name_or_current
+          description: Indicates the sprint name or if it belongs the current ongoing sprint
+
+        - name: sprint_goal
+          description: Indicates the sprint objective
+
+        - name: is_last_sprint
+          description: Flags which was the ticket last sprint
+
+        - name: issue_sprint_status_closed
+          description: Flags if the ticket status was closed when the sprint ended
+
+        - name: issue_sprint_status_open
+          description: Flags if the ticket status was open when the sprint ended
+
+        - name: issue_sprint_status_created
+          description: Flags if the ticket was created in a given sprint
+
+        - name: diff_to_newest_sprint
+          description: Calculation to count number of sprints between that point in history and the current one. Is used to show history of X last sprints
+
+    - name: jira_roadmap
+      description: ""
+      columns:
+        - name: issue_id
+          description: ""
+
+        - name: created_at
+          description: ""
+
+        - name: issue_key
+          description: ""
+
+        - name: issue_summary
+          description: ""
+
+        - name: issue_description
+          description: ""
+
+        - name: resolution
+          description: ""
+
+        - name: resolved_at
+          description: ""
+
+        - name: due_date
+          description: ""
+
+        - name: project_key
+          description: ""
+
+        - name: project_name
+          description: ""
+
+        - name: project_category
+          description: ""
+
+        - name: assignee_name
+          description: ""
+
+        - name: lead_name
+          description: ""
+
+        - name: user_group_dev
+          description: ""
+
+        - name: priority
+          description: ""
+
+        - name: status_category
+          description: ""
+
+        - name: label_tag
+          description: ""
+
+        - name: status_name
+          description: ""
+
+        - name: issue_type
+          description: ""
+
+        - name: created_date_category
+          description: ""
+
+        - name: bug_discovered_on
+          description: ""
+
+        - name: epic_name
+          description: ""
+
+        - name: epic_issue_id
+          description: ""
+
+        - name: has_code_changes
+          description: ""
+
+        - name: issue_category
+          description: ""
+
+        - name: team_handling
+          description: ""
+
+        - name: story_points
+          description: ""
+
+        - name: was_escalated
+          description: ""
+
+        - name: times_reopened
+          description: ""
+
+        - name: ticket_start_date
+          description: ""
+
+        - name: target_kpi
+          description: ""
+
+        - name: ticket_size
+          description: ""
+
+        - name: impact_field
+          description: ""
+
+        - name: first_assigned_at
+          description: ""
+
+        - name: hours_to_resolution
+          description: ""
+
+        - name: product_bug_type
+          description: ""
+
+        - name: production_bug
+          description: ""
+
+        - name: client_name_requester
+          description: ""
+
+        - name: legal_request_type
+          description: ""
+
+        - name: assigned_region_legal
+          description: ""
+
+        - name: days_open
+          description: ""
+
+        - name: epic_summary
+          description: ""
+
+        - name: epic_name_needed
+          description: ""
+
+        - name: epic_start_date
+          description: ""
+
+        - name: epic_due_date
+          description: ""
+
+        - name: epic_project_name
+          description: ""
+
+        - name: epic_link
+          description: ""
+
+        - name: epic_priority
+          description: ""
+
+        - name: epic_status
+          description: ""
+
+        - name: epic_label_tag
+          description: ""
+
+        - name: epic_impact_field
+          description: ""
+
+        - name: epic_ticket_size
+          description: ""
+
+        - name: epic_target_kpi
+          description: ""
+
+        - name: epic_are_issues_closed
+          description: ""
+
+
+

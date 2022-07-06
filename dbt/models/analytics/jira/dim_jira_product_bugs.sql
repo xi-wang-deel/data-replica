@@ -6,5 +6,8 @@
 ) }}
 
 
-select *
-    from {{ ref('jira_product_bugs') }}
+select
+    issue_id,
+    created_at,
+    bug_type
+from {{ ref('jira_product_bugs') }}

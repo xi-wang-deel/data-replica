@@ -5,5 +5,9 @@
     tags = ["jira"]
 ) }}
 
-select *
-    from {{ ref('jira_boards') }}
+select
+    issue_id,
+    board_id,
+    board_name,
+    board_type
+from {{ ref('jira_boards') }}
