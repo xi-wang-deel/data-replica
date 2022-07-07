@@ -1,0 +1,177 @@
+version: 2
+
+models:
+  - name: fact_integrations
+    description: |
+      Owner: Javier Gamboa
+      Table used by Product Team to calculate active integrations at a certain point in time.
+      Links integrations to days in a many-to-many relationship and therefore has no primary key.
+    columns:
+      - name: date
+        description: "Calendar Date used to aggregate active integrations"
+
+      - name: organization_id
+        description: "Link to Organizations table"
+
+      - name: organization_name
+        description: "Shows Organization Name"
+
+      - name: accounting_integration_type
+        description: |
+          Shows the different accounting integrations possible options:
+          netsuite
+          quickbooks
+          xero
+
+      - name: accounting_contractors_synced
+        description: "Shows the total amount of contractors synced"
+
+      - name: accounting_contractors_not_synced
+        description: "Shows the total amount of contractors not synced"
+
+      - name: accounting_percent_synced
+        description: "Calculates the percentage of contractors synced for an organization"
+
+      - name: hr_integration_type
+        description: |
+          Shows the different hr integrations possible options:
+          bamboohr
+
+      - name: hr_contractors_synced
+        description: "Shows the total amount of contractors synced"
+
+      - name: hr_contractors_not_synced
+        description: "Shows the total amount of contractors not synced"
+
+      - name: hr_percent_synced
+        description: "Calculates the percentage of contractors synced for an organization"
+
+      - name: onboarding_integration_type
+        description: |
+          Shows the different onboarding integrations possible options:
+          ashbyhq
+          expensify
+          greenhouse
+          hibob
+          lever
+          workable
+          workday
+
+      - name: has_accounting_integration
+        description: "Flags if the organization has an accounting integration"
+
+      - name: has_hr_integration
+        description: "Flags if the organization has an hr integration"
+
+      - name: has_onboarding_integration
+        description: "Flags if the organization has an onboarding integration"
+
+  - name: fact_tax_1099_forms
+    description: |
+      Owner: Javier Gamboa
+      Table used by Product Team to calculate total tax submisison done by a Legal Entity for the necessary contractors.
+      Links tax forms to Legal Entities in a many-to-many relationship and therefore has no primary key.
+    columns:
+      - name: legal_entity_id
+        description: "LE unique identifier"
+
+      - name: legal_entity_name
+        description: "Shows the Legal Entity Name"
+
+      - name: year
+        description: "Year of form submission"
+
+      - name: contractor_profile_id
+        description: "Link to contractor profile id"
+
+      - name: yearly_tax_amount_usd
+        description: "Calculated Legal Entity yearly taxable amount"
+
+      - name: yearly_tax_extra_amount_usd
+        description: "Calculated Legal Entity yearly taxable extra amount"
+
+      - name: yearly_tax_calculated_amount_usd
+        description: "Calculated Legal Entity yearly taxable overall amount"
+
+      - name: tax_form_id
+        description: "Link to form table"
+
+      - name: tax_form_type
+        description: |
+          Shows the different types of tax forms:
+          W-8BEN
+          W-8BEN-E
+          W9
+
+      - name: tax_form_1099s_id
+        description: "Link to 1099 forms table"
+
+      - name: tax_form_status
+        description: |
+          Shows the different status for each tax form created:
+          AWAITING_VALIDATION
+          GENERATING_PDF
+          IMPORT_FAILED
+          IRS_VALIDATION_FAILED
+          PDF_GENERATED
+          PDF_GENERATION_FAILED
+          READY_TO_GENERATE
+          SUBMISSION_FAILED
+          SUBMITTED
+          SUBMITTING
+
+      - name: t1099_created_at
+        description: "Timestamp for 1099 form creation"
+
+      - name: t1099_submitted_at
+        description: "Timestamp for 1099 form submission"
+
+      - name: is_failed
+        description: "Flags if tax submission has failed"
+
+  - name: fact_tax_1099_legal_entities
+    description:  |
+      Owner: Javier Gamboa
+      Table used by Product Team to aggregate tax submission by a Legal Entity for the necessary contractors for FY2021.
+      Links Legal Entities to date in a many-to-many relationship and therefore has no primary key.
+    columns:
+      - name: legal_entity_id
+        description: "LE Unique Identifier"
+
+      - name: legal_entity_name
+        description: "Shows the LE Name"
+
+      - name: organization_id
+        description: "Organization Unique Identifier"
+
+      - name: organization_name
+        description: "Shows the Organization Name"
+
+      - name: client_name
+        description: "Shows the client Name"
+
+      - name: client_email
+        description: "Shows the client email"
+
+      - name: tax_year
+        description: "Shows the FY aggregation for a certain LE"
+
+      - name: le_overall_status
+        description: |
+          Overall LE tax submission status:
+          Failed
+          Submitted
+          Waiting for Client Submission
+          Waiting for Client Submission / Invalid LE Details / Invalid W9
+
+      - name: array_all_statuses
+        description: "Array containing all the LE form statuses"
+
+      - name: total_forms
+        description: "Count the total forms submitted by the LE"
+
+      - name: total_us_contractors
+        description: "Count the total contractors by LE"
+
+      - name: overall_submission_at
+        description: "Timestamp with overall submission date"
