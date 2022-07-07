@@ -1,0 +1,185 @@
+version: 2
+
+sources:
+  - name: playvox
+    description: |
+      Owner: Javier Gamboa
+      Tables containing all Playvox QA Reviews link to every ZD Ticket.
+
+models:
+    - name: pv_evaluations
+      description: "Table with every evaluation done in Playvox"
+      columns:
+        - name: zendesk_ticket_id
+          description: ZD Ticket Unique Identifier
+
+        - name: agent_id
+          description: Agent Unique Identifier
+
+        - name: agent
+          description: Shows Agent Name
+
+        - name: team_leader_id
+          description: Team Leader Unique Identifier
+
+        - name: team_leader
+          description: Shows Team Leader Name
+
+        - name: team_name
+          description: Shows Team Name
+
+        - name: monitor_id
+          description: Link to monitor table
+
+        - name: evaluator
+          description: Shows Evaluator Name
+
+        - name: workload_id
+          description: Link to Workload
+
+        - name: workload_name
+          description: Shows Workload Name
+
+        - name: evaluation_id
+          description: Link to Evaluations table
+
+        - name: evaluation_time
+          description: Shows the time spent during the QA Evaluation
+
+        - name: points
+          description: Shows the total points achieved in the evaluation
+
+        - name: qa_score
+          description: SHows the overal QA Score given in the evaluation
+
+        - name: scorecard_goal
+          description: Target objective for each scorecard
+
+        - name: is_goal_achieved
+          description: Flags if the target goal was achieved
+
+        - name: evaluation_date
+          description: Timestamp with the evaluation date
+
+        - name: evaluation_updated_date
+          description: Timestamp with the last evaluation update
+
+        - name: signed_date
+          description: Timestamp with the evaluation signed date
+
+        - name: is_evaluation_signed
+          description: Flags if the evaluation is signed by evaluator
+
+        - name: feedback
+          description: Shows the different feedback options the evaluator selected
+
+        - name: total_errors
+          description: Count the total errors marked in the evaluation
+
+        - name: scorecard_id
+          description: Unique Identifier for each scorecard
+
+        - name: scorecard_name
+          description: Shows the scorecard name (different type of QAs for each Team)
+
+    - name: pv_feedbacks
+      description: "Table with every feedback given for each questions in each section in each evaluation in Playvox"
+      columns:
+        - name: feedback_key
+          description: PK
+
+        - name: feedback_id
+          description: feedback unique identifier
+
+        - name: evaluation_id
+          description: link to evaluations table
+
+        - name: answer_id
+          description: link to questions table
+
+        - name: value
+          description: value given in the feedback
+
+    - name: pv_questions
+      description: "Table with every question in each section in each evaluation in Playvox"
+      columns:
+        - name: question_key
+          description: PK
+
+        - name: zendesk_ticket_id
+          description: Link to ZD Ticket
+
+        - name: evaluation_id
+          description: Link to evaluations table
+
+        - name: scorecard_id
+          description: Link to scorecard
+
+        - name: section_id
+          description: Link to section
+
+        - name: section_name
+          description: Shows the section name
+
+        - name: section_max_score
+          description: Shows the section maximum possible score
+
+        - name: question_id
+          description: Link to question
+
+        - name: answer_id
+          description: Link to answer
+
+        - name: question_name
+          description: Shows the question name
+
+        - name: question_max_score
+          description: Shows the question maximum possible score
+
+        - name: question_remediation_tip
+          description: Shows the remediation tip options for a given question
+
+        - name: question_score
+          description: Shows the question assigned score
+
+        - name: question_comment
+          description: Shows the question given comment
+
+        - name: question_label
+          description: Shows the question label
+
+        - name: question_feedback
+          description: Shows the question given feedback
+
+    - name: pv_sections
+      description: "Table with every section in each evaluation in Playvox"
+      columns:
+        - name: section_key
+          description: ""
+
+        - name: zendesk_ticket_id
+          description: Link to ZD Ticket
+
+        - name: evaluation_id
+          description: Link to evaluations table
+
+        - name: scorecard_id
+          description: Link to scorecard
+
+        - name: section_id
+          description: Link to section
+
+        - name: section_name
+          description: Shows the section name
+
+        - name: section_max_score
+          description: Shows the section maximum possible score
+
+        - name: section_overall_score
+          description: Shows the section overall given score
+
+        - name: section_performance_percentage
+          description: Shows the section performance
+
+        - name: section_feedback
+          description: Shows the section feedback
