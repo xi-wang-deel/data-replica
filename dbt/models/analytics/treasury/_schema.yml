@@ -1,0 +1,558 @@
+version: 2
+
+sources:
+  - name: treasury
+    description: |
+      Owner: Javier Gamboa
+      Tables containing all the Treasury Management System (TMS) transactions, accounts, reconciliations & Aggregations for Finance Team.
+
+models:
+    - name: dim_treasury_account
+      description: "TMS financial accounts"
+      columns:
+        - name: financial_account_id
+          description: Unique identifier of each TMS financial account
+          tests:
+            - unique
+            - not_null
+
+        - name: created_at
+          description: Timestamp for financial account creation
+
+        - name: financial_institution_id
+          description: Unique identifier for the instition the financial account is linked to
+
+        - name: treasury_legal_entity_id
+          description: Unique identifier for the LE the financial account is linked to
+
+        - name: currency_code
+          description: Unique identifier for the currecy of the account
+
+        - name: currency_name
+          description: Describes the currency name
+
+        - name: iban
+          description: Unique identifier for the International Bank Account Number of the account
+
+        - name: account_use
+          description: |
+            Describes the internal use we give to the account:
+            1.Collection
+            2.Contractor
+            3.EOR
+            4.EOR Funding
+            5.PSP
+            6.Savings
+
+        - name: account_type
+          description: |
+            Describes the type of account:
+            1.Cash assets
+            2.Cash liability
+            3.Money Market Account
+            4.PSP Account
+            5.Savings Account
+
+        - name: swift
+          description: Unique identifier for the swift transfer code
+
+        - name: account_number
+          description: Unique number for the Bank Account
+
+        - name: is_active
+          description: Flags if the account is currently active
+
+        - name: routing_number
+          description: Unique identifier for the routing number
+
+        - name: name
+          description: Account internal name
+
+        - name: opening_date
+          description: Timestamp with the account opening date
+
+    - name: dim_treasury_deel_entity
+      description: "TMS Legal Entities"
+      columns:
+        - name: treasury_legal_entity_id
+          description: Unique identifier for the LE
+          tests:
+            - unique
+            - not_null
+
+        - name: created_at
+          description: Timestamp for financial account creation
+
+        - name: owner_email
+          description: Shows the LE owners' email
+
+        - name: country
+          description: Shows the LE country
+
+        - name: zip_code
+          description: Shows the LE zip code
+
+        - name: address
+          description: Shows the LE address
+
+        - name: city
+          description: Shows the LE city
+
+        - name: display_name
+          description: Shows the LE display name
+
+        - name: legal_name
+          description: Shows the LE Legal Name
+
+        - name: vat_id
+          description: Shows the LE VAT id
+
+        - name: tax_code
+          description: Shows the LE Tax Code
+
+        - name: state
+          description: Shows the LE State
+
+    - name: dim_treasury_external_financial_account
+      description: "TMS External Financial Account Details"
+      columns:
+        - name: external_financial_account_id
+          description: Unique identifier for the Financial Account
+          tests:
+            - unique
+            - not_null
+
+        - name: external_legal_entity_id
+          description: Unique identifier for the LE
+
+        - name: iban
+          description: Unique identifier for the International Bank Account Number of the account
+
+        - name: name
+          description: Shows the external account name
+
+        - name: swift
+          description: Unique identifier for the swift transfer code
+
+        - name: account_number
+          description: Unique number for the Bank Account
+
+        - name: metadata
+          description: JSON with the account Metadata
+
+        - name: created_at
+          description: Timestamp for financial account creation
+
+        - name: updated_at
+          description: Timestamp for financial account last update
+
+    - name: dim_treasury_financial_institution
+      description: "TMS Financial Institution Details"
+      columns:
+        - name: financial_institution_id
+          description: Unique identifier for the Financial Institution
+          tests:
+            - unique
+            - not_null
+
+        - name: created_at
+          description: Timestamp for financial account creation
+
+        - name: country
+          description: Shows the Financial Institution Country
+
+        - name: zip_code
+          description: Shows the Financial Institution zip code
+
+        - name: address
+          description: Shows the Financial Institution address
+
+        - name: city
+          description: Shows the Financial Institution city
+
+        - name: type
+          description: |
+            Describes the Financial Institution type:
+            1.Bank
+            2.Payment Service Provider
+
+        - name: legal_name
+          description: Shows the Financial Institution Legal Name
+
+        - name: provider
+          description: |
+            Describes the Financial Institution Provider:
+            1.airwallex
+            2.brex
+            3.coinbase
+            4.dlocal
+            5.flutterwave
+            6.gocardless
+            7.idb
+            8.jpmThirdParty
+            9.jpmorgan
+            10.manual
+            11.mercury
+            12.nium
+            13.payoneer
+            14.paypal
+            15.ramp
+            16.rapyd
+            17.revolut
+            18.stripe
+            19.wise
+
+        - name: state
+          description: Shows the Financial Institution state
+
+    - name: fact_client_liabilities
+      description: "Calculates the Client Liabilites Aggregation to show later the FX Exposure"
+      columns:
+        - name: currency
+          description: Shows the currency for each aggregated liability
+
+        - name: amount
+          description: Shows the amount for each aggregated liability
+
+    - name: fact_contractor_liabilities
+      description: "Calculates the Contractor Liabilites Aggregation to show later the FX Exposure"
+      columns:
+        - name: currency
+          description: Shows the currency for each aggregated liability
+
+        - name: amount
+          description: Shows the amount for each aggregated liability
+
+    - name: fact_forex
+      description: "Shows the historical FX echange rate for each currency"
+      columns:
+        - name: conversion_date
+          description: Shows the conversion date
+
+        - name: from_currency
+          description: Shows the original currency to be exchanged
+
+        - name: to_currency
+          description: Shows the destination currency to be exchanged
+
+        - name: fx_rate
+          description: Shows the actual currency fx exchange rate for that given day and currencies combination
+
+    - name: fact_fx_exposure
+      description: "Calculation to see the current FX Exposure in each currency"
+      columns:
+        - name: currency
+          description: Shows the currency for each aggregated liability
+
+        - name: total_exposure_in_local_currency
+          description: Shows the exposure for each currency in LC
+
+        - name: fx_rate
+          description: Shows the current  fx exchange rate for that given day and currencies combination
+
+        - name: total_exposure_in_usd
+          description: Shows the exposure for each currency in USD
+
+    - name: fact_last_treasury_balance_per_day
+      description: "table to see the historical balance per account on every calendar day"
+      columns:
+        - name: date
+          description: Every calendar day to show the historical balance per day
+
+        - name: created_at
+          description: Timestamp for financial account creation
+
+        - name: balance_id
+          description: Unique identifier of each TMS balance
+
+        - name: creator_email
+          description: Shows the balance creator email
+
+        - name: creator_type
+          description: Describes if the balance was created by system or manually
+
+        - name: financial_account_key
+          description: Key identifier of each TMS financial account
+
+        - name: financial_account_id
+          description: Unique identifier of each TMS financial account
+
+        - name: balance
+          description: Shows the Account Balance in LC
+
+        - name: provider
+          description: Shows the Account Provider
+
+        - name: name
+          description: Shows the Account Name
+
+        - name: currency
+          description: Shows the Account Currency
+
+        - name: balance_usd
+          description: Shows the historical balance in USD for that account
+
+        - name: fx_rate
+          description: Shows the  fx exchange rate for that given day and currencies combination
+
+    - name: fact_transaction_tags
+      description: "Table with tag associated to each TMS transaction"
+      columns:
+        - name: financial_transaction_tag_id
+          description: Unique identifier for the tag
+          tests:
+            - unique
+            - not_null
+
+        - name: financial_transaction_id
+          description: Unique identifier for the transaction
+
+        - name: tag_name
+          description: Shows the tag name
+
+        - name: tag_comment
+          description: Shows the tag comment
+
+    - name: fact_treasury_balances
+      description: ""
+      columns:
+        - name: balance_id
+          description: Unique identifier of each TMS balance
+          tests:
+            - unique
+            - not_null
+
+        - name: created_at
+          description: Timestamp for financial account creation
+
+        - name: creator_email
+          description: Shows the Transaction Creator Email
+
+        - name: creator_type
+          description: Describes if the transaction was created by the system or manual
+
+        - name: financial_account_key
+          description: Key identifier of each TMS financial account
+
+        - name: financial_account_id
+          description: Unique identifier of each TMS financial account
+
+        - name: balance
+          description: Shows the Account Balance in LC
+
+        - name: provider
+          description: Shows the Account Provider
+
+        - name: name
+          description: Shows the Account Name
+
+        - name: currency
+          description: Shows the Account Currency
+
+        - name: usd_balance
+          description: Shows the historical balance in USD for that account
+
+    - name: fact_treasury_reconciliations
+      description: "Table with each reconciliation for the financial transactions in TMS"
+      columns:
+        - name: reconciliation_id
+          description: Unique identifier of each TMS Reconciliation
+          tests:
+            - unique
+            - not_null
+
+        - name: external_financial_account_id
+          description:  Unique identifier for the Financial Account
+
+        - name: receiver_id
+          description:  Unique identifier for the Receiver
+
+        - name: explanation
+          description: Describes the transaction
+
+        - name: type
+          description: |
+            Describes the transaction Type:
+            1.Failed
+            2.Inter-Account
+            3.Inter-Company
+            4.Returned
+            5.Third Party
+            6.ThirdParty
+            7.Transaction Fee
+            8.Undefined
+
+        - name: attachments
+          description: List with the transaction documents attached
+
+        - name: attachment_counter_party_amount
+          description: Shows the counter party amount displayed in the document attached
+
+        - name: attachment_counter_party_currency
+          description: Shows the counter party currency displayed in the document attached
+
+        - name: is_reconciled
+          description: Flags if the Reconciliation is True/False
+
+        - name: deel_platform_id
+          description: Unique identifier to link to an admin event
+
+        - name: deel_platform_type
+          description: Describes the admin event type
+
+        - name: netsuite_journal_entry_id
+          description: Unique identifier to link to an Netsuite Migration ID
+
+        - name: created_at
+          description: Timestamp for financial account creation
+
+    - name: fact_treasury_transactions
+      description: "Table with all TMS transactions"
+      columns:
+        - name: financial_transaction_id
+          description:  Unique identifier of each TMS Transaction
+          tests:
+            - unique
+            - not_null
+
+        - name: financial_account_id
+          description: ""
+
+        - name: external_financial_account_id
+          description: Unique identifier of each TMS external financial account
+
+        - name: reconciliation_id
+          description: Unique identifier of each TMS Reconciliation
+
+        - name: created_at
+          description: Timestamp for financial account creation
+
+        - name: deleted_at
+          description: Timestamp for financial account deletion
+
+        - name: amount
+          description: Shows the transaction amount
+
+        - name: currency
+          description: Shows the transaction currency
+
+        - name: creator_type
+          description: Describes if the balance was created by system or manually
+
+        - name: creator_email
+          description: Shows the transaction creator email
+
+        - name: description
+          description: Gives more details about the transaction
+
+        - name: provider_ref
+          description: Unique reference to each provider
+
+        - name: provider
+          description: Shows the provider name
+
+        - name: account_no
+          description: Shows the account number
+
+        - name: direction
+          description: |
+            Describes the transaction movement (payin or payout):
+            1.INCOMING
+            2.OUTGOING
+
+        - name: usd_amount
+          description: Shows the transaction amount in USD
+
+        - name: attachments
+          description: Describes the attachment name
+
+        - name: explanation
+          description: Gives more detail on the transaction
+
+        - name: counter_party_currency
+          description: Shows the counter party currency in the transaction
+
+        - name: counter_party_amount
+          description: Shows the counter party amount in the transaction
+
+        - name: fee
+          description: Shows the transaction fee
+
+        - name: data
+          description: JSON with the transaction metadata
+
+    - name: treasury_forecast_facts
+      description: "Table with Historical TMS Forecasts"
+      columns:
+        - name: forecast_fact_id
+          description: Unique identifier of each TMS Forecast
+          tests:
+            - unique
+            - not_null
+
+        - name: financial_account_id
+          description: Unique identifier of each TMS financial account
+
+        - name: forecast_category_id
+          description: Unique identifier of each TMS Forecast Category
+
+        - name: forecast_type
+          description:  |
+            Describes the forecast type:
+            1.EOR-Employer-Costs
+            2.EOR-Gross-Salary
+            3.EOR-Invoices
+            4.IC-Invoices
+            5.IC-Withdrawal
+            6.IC-Withdrawal-Platform
+            7.TMS-Account
+
+        - name: amount
+          description: Shows the forecast amount for an account
+
+        - name: forecast_date
+          description: Shows the forecast date
+
+        - name: metadata
+          description: JSON with metadata
+
+        - name: created_at
+          description: Timestamp for financial account creation
+
+    - name: treasury_forecasts
+      description: "Table with TMS current Forecast"
+      columns:
+        - name: forecast_id
+          description: Unique identifier of TMS Forecast
+          tests:
+            - unique
+            - not_null
+
+        - name: financial_account_id
+          description: Unique identifier of each TMS financial account
+
+        - name: forecast_category_id
+          description: Unique identifier of each TMS Forecast Category
+
+        - name: forecast_type
+          description:  |
+            Describes the forecast type:
+            1.EOR-Employer-Costs
+            2.EOR-Gross-Salary
+            3.EOR-Invoices
+            4.IC-Invoices
+            5.IC-Withdrawal
+            6.IC-Withdrawal-Platform
+            7.TMS-Account
+
+        - name: amount
+          description: Shows the forecast amount for an account
+
+        - name: forecast_date
+          description: Shows the forecast date
+
+        - name: metadata
+          description: JSON with metadata
+
+        - name: created_at
+          description: Timestamp for financial account creation
