@@ -67,6 +67,14 @@ explore: gtm_funnel_action_date {
     relationship: many_to_one
     sql_on: ${gtm_funnel_action_date.country} = ${dim_client_country.alpha_2} ;;
   }
+
+  join: lead_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gtm_funnel_action_date.lead_owner} = ${lead_owner.user_id} ;;
+  }
+
 }
 
 explore: multi_channel_ovierview_dashboard {}
