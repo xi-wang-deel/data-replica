@@ -6,6 +6,7 @@
 ) }}
 
 select
+    {{ dbt_utils.surrogate_key(['eor_contract_id', 'is_delivered', 'contract_requirement_id']) }} as unique_key,
     eor_contract_id,
     employee_profile_id,
     contract_requirement_id,

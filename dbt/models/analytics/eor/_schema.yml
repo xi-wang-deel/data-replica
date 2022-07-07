@@ -1,0 +1,1714 @@
+version: 2
+
+snapshots:
+    - name: dim_eor_healthcare_enrolments
+      description: EOR Health Care Erolments
+              
+      columns:
+        - name: contract_oid
+          tests:
+            - unique:
+                where: "dbt_valid_to is null"
+
+models:
+  - name: dim_core_ops_country_owner
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about country owner per country, taken from Deel Platform: EOR -> Country validations -> Employee Experience.
+    columns:
+      - name: country
+        description: "Full country name aligned with dim_country table."
+
+      - name: country_code
+        description: "Country code (ISO Alpha-2 code)."
+        tests:
+          - unique
+          - not_null
+
+      - name: core_ops_country_owner_email
+        description: "Email of a country owner."
+
+      - name: core_ops_country_owner_name
+        description: "Name of a country owner."
+
+  - name: dim_employee_contract_additional_info
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info from Contract Additional details section from Deel Platform.
+    columns:
+      - name: employee_contract_id
+        description: "Employee contract ID - can be joined to fact_contracts where contract_type = 'employee'."
+        tests:
+          - unique
+          - not_null
+
+      - name: dob
+        description: "Date of birth of an employee."
+
+      - name: marital_status
+        description: "Marital status of an employee."
+
+      - name: gender
+        description: "Gender of an employee."
+
+      - name: last_name
+        description: "Last name of an employee."
+
+      - name: first_name
+        description: "First name of an employee."
+
+      - name: emergency_contact_email
+        description: "Emergency contact email of an employee."
+
+      - name: emergency_contact_mobile
+        description: "Emergency contact mobile phone number of an employee."
+
+      - name: id_type
+        description: "Type of ID of an employee."
+
+      - name: emergency_contact_name
+        description: "Emergency contact person appointed by an employee."
+
+      - name: emergency_contact_relationship
+        description: "Relationship between an employee and emergency contact person."
+
+      - name: additional_name
+        description: "Additional name of an employee."
+
+      - name: middle_name
+        description: "Middle name of an employee."
+
+      - name: passport_issue_date
+        description: "Passport issue date."
+
+      - name: passport_number
+        description: "Passport number."
+
+      - name: passport_issue_place
+        description: "Passport issue place."
+
+      - name: passport_validate_date
+        description: "Passport validity date (expiration date)."
+
+      - name: id_number
+        description: "Number of ID."
+
+      - name: id_issue_place
+        description: "ID issue place."
+
+      - name: id_validate_date
+        description: "ID validity date (expiration date)."
+
+      - name: id_issue_date
+        description: "ID issue date."
+
+      - name: social_security
+        description: ""
+
+      - name: tax_id
+        description: ""
+
+      - name: social_insurance
+        description: ""
+
+      - name: occupation
+        description: ""
+
+      - name: deductions
+        description: ""
+
+      - name: signature_text
+        description: ""
+
+      - name: signature_date
+        description: ""
+
+      - name: nif
+        description: ""
+
+      - name: place_of_birth
+        description: ""
+
+      - name: level_of_education
+        description: ""
+
+      - name: age
+        description: ""
+
+      - name: id
+        description: ""
+
+      - name: national_insurance_number
+        description: ""
+
+      - name: rfc
+        description: ""
+
+      - name: curp
+        description: ""
+
+      - name: mother_name
+        description: ""
+
+      - name: mother_last_name
+        description: ""
+
+      - name: father_name
+        description: ""
+
+      - name: capital_forming_benefits_exists
+        description: ""
+
+      - name: insurance_number
+        description: ""
+
+      - name: denomination
+        description: ""
+
+      - name: tax_class
+        description: ""
+
+      - name: state_insurer
+        description: ""
+
+      - name: relationship_tiers
+        description: ""
+
+      - name: employee_tier
+        description: ""
+
+      - name: level_of_training
+        description: ""
+
+      - name: vwl_bic
+        description: ""
+
+      - name: vwl_amount
+        description: ""
+
+      - name: vwl_recipient
+        description: ""
+
+      - name: vwl_contractnumber
+        description: ""
+
+      - name: vwl_since
+        description: ""
+
+      - name: vwl_iban
+        description: ""
+
+      - name: number_of_children_exemptions
+        description: ""
+
+      - name: ssin
+        description: ""
+
+      - name: phone_number
+        description: ""
+
+      - name: child_tax_allowances
+        description: ""
+
+      - name: citizen_card_number
+        description: ""
+
+      - name: citizen_card_validation_date
+        description: ""
+
+      - name: tax_payer_number
+        description: ""
+
+      - name: cpf_number
+        description: ""
+
+      - name: obtain_30pct_ruling_subject
+        description: ""
+
+      - name: pan_card_number
+        description: ""
+
+      - name: adhar_card_number
+        description: ""
+
+      - name: uan_number
+        description: ""
+
+  - name: fact_eor_contracts
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about EOR contracts and quotes. To each EOR contract it's possible to join fact_contracts where type = 'eor' as well type = 'employee'.
+    columns:
+      - name: eor_contract_id
+        description: "ID of an EOR contract/quote."
+        tests:
+          - unique
+          - not_null
+
+      - name: active_eor_sow_id
+        description: "ID of an active SOW (foreign key to fact_eor_sow table)."
+
+      - name: contract_id
+        description: "ID of a main contract (foreign key to fact_contracts table)."
+
+      - name: employee_contract_id
+        description: "ID of an employee's contract, generated during the employee onboarding flow (foreign key to fact_contracts table)."
+
+      - name: employee_profile_id
+        description: "ID of an employee's profile (foreign key to dim_profile table)"
+
+      - name: health_plan_id
+        description: "ID of a health plan offered by a client."
+
+      - name: eor_id
+        description: "ID of an EOR (Employer of record) - (foreign key to dim_eors table)"
+
+      - name: refund_client_method_id
+        description: "ID of a deposit refund method selected by a client."
+
+      - name: created_at
+        description: "Timestamp of a EOR quote creation date - date when quote was requested."
+        tests:
+          - not_null
+
+      - name: eor_contract_updated_at
+        description: "Timestamp of a last update made to EOR contract."
+
+      #todo: TO BE REMOVED quote_requested_at - incomplete data, correct date is in created_at dimension
+      - name: quote_requested_at
+        description: "TO BE REMOVED - incomplete data"
+
+      #todo: TO BE REMOVED quote_responded_at - incomplete data
+      - name: quote_responded_at
+        description: "TO BE REMOVED - incomplete data"
+
+      #todo: TO BE CHANGED is_termination_in_progress - change source to fact_eor_terminations
+      - name: is_termination_in_progress
+        description: "TO BE CHANGED - link it to new termination flow"
+
+      - name: start_date
+        description: "Initial start date derived from the last active SOW."
+
+      - name: late_start_date
+        description: "Late start date derived from the last active SOW."
+
+      - name: actual_start_date
+        description: "Actual start date of a contract - either late start date if applicable or start date."
+
+      - name: end_date
+        description: "End date of a contract derived from the last active SOW."
+
+      - name: exclusivity_end
+        description: "Timestamp for exclusivity period end - after this date the full management fee will be charged."
+
+      - name: employment_country
+        description: "Country of the employment."
+
+      - name: employment_state
+        description: "State of the employment - applicable only for Canada, United States and Australia."
+
+      - name: sow_effective_date
+        description: "Effective date of the last active SOW."
+
+      - name: sow_status
+        description: "Status of the last active SOW."
+
+      - name: scope
+        description: "Job scope derived from the last active SOW."
+
+      - name: job_title
+        description: "Job title derived from the last active SOW."
+
+      - name: employee_legal_name
+        description: "Legal full name of an employee derived from the last active SOW."
+
+      - name: employee_email
+        description: "Email of an employee derived from the last active SOW."
+
+      - name: employee_address
+        description: "Address of an employee derived from the last active SOW."
+
+      - name: employee_nationality
+        description: "Nationality of an employee derived from the last active SOW."
+      #todo: TO BE REMOVED employee_personal_id - more reliable info can be found in dim_employee_contract_additional_info
+      - name: employee_personal_id
+        description: "Open field - employee's ID number - more reliable version can be found in dim_employee_contract_additional_info."
+
+      - name: employment_type
+        description: "Type of employment - full time / part time derived from the last active SOW."
+
+      - name: employee_qualification
+        description: "Employee qualification - employee / manager - derived from the last active SOW."
+
+      - name: sent_to_client_at
+        description: "Timestamp when a contract quote was sent to a client for a signature."
+
+      - name: sent_to_employee_at
+        description: "Timestamp when an employee agreement was sent to an employee for a signature."
+
+      - name: currency
+        description: "Currency of a contract."
+
+      - name: first_month_employer_cost
+        description: "Employer's cost amount in the first month of employment."
+
+      - name: first_month_salary
+        description: "Employee's salary amount in the first month of employment. "
+
+      - name: employer_cost
+        description: "Employer's cost amount derived from the last active SOW."
+
+      - name: salary
+        description: "Employee's salary amount derived from the last active SOW."
+
+      - name: salary_usd
+        description: "Employee's salary amount in USD derived from the last active SOW. (FX rate from previous day)"
+
+      - name: signing_bonus
+        description: "Signing bonus amount."
+
+      - name: signing_bonus_usd
+        description: "Signing bonus amount in USD. (FX rate from previous day)"
+
+      - name: deposit_months
+        description: "Number of months for accrual deposit."
+
+      - name: health_allowance
+        description: "Enrollment details section: Standard monthly client contribution in local currency."
+
+      - name: health_insurance_plan_status
+        description: "Enrollment details section: Current status of an enrollment to health insurance plan."
+
+      - name: health_insurance_amount_paid
+        description: "Enrollment details section: Standard monthly total cost of premium in local currency."
+
+      - name: number_of_dependents_on_plan
+        description: "Enrollment details section: Number of dependents."
+
+      - name: health_insurance_update_at
+        description: "Last update of the data in enrollment details section."
+
+      - name: employee_selected_health_plan_id
+        description: "Health plan ID selected by an employee. Applicable only when employee is actually enrolled to some health plan."
+
+      - name: health_insurance_registration_number
+        description: "Health insurance registration number."
+
+      - name: health_settings
+        description: "Health benefit client's selection section - JSON format."
+
+      - name: health_setting_cover_all
+        description: "Health benefit client's selection section: Cover 100%? - T/F"
+
+      - name: health_setting_cover_dependents
+        description: "Health benefit client's selection section: Cover dependent? - T/F"
+
+      - name: health_insurance_offer_status
+        description: "Health benefit section: Status of health benefit offer received from a client."
+
+      - name: health_allowance_realized
+        description: "Enrollment details section: Last payroll client contribution in local currency."
+
+      - name: health_insurance_amount_realized
+        description: "Enrollment details section: Last payroll total cost of premium in local currency."
+
+      - name: has_work_visa
+        description: "Contract details section: Needs a work visa?"
+
+      - name: quote
+        description: "Quote file name."
+
+      - name: proof_of_work_status
+        description: "Current status of PoW - if null then not reviewed or not required."
+
+      - name: proof_of_work_expiration_date
+        description: "Expiration date of PoW if it was accepted with expiration date."
+
+      - name: management_fee_usd
+        description: "Monthly management fee amount [USD]."
+
+      - name: management_fee
+        description: "Monthly management fee amount in local currency."
+
+      - name: health_benefit
+        description: "Max health benefit amount offered by a client in the last active SOW in local currency."
+
+      - name: variable
+        description: "Variable elements agreed in Employee Agreement."
+
+      - name: organization_type
+        description: "Working hours agreed in SOW."
+
+      - name: holidays_type
+        description: "Type of holidays agreed in SOW."
+
+      - name: probation_period_type
+        description: "Probation period duration agreed in SOW."
+      #todo: REMOVE ending_ dimensions - this is old termination flow that is no longer valid - all termination details are available in fact_eor_temrinations
+      - name: ending_type  #todo: REMOVE
+        description: ""
+
+      - name: ending_additional_info #todo: REMOVE
+        description: ""
+
+      - name: ending_info_reason #todo: REMOVE
+        description: ""
+
+      - name: ending_approval_status #todo: REMOVE
+        description: ""
+
+      - name: ending_approved_at #todo: REMOVE
+        description: ""
+
+      - name: end_date_confirmed_at #todo: REMOVE
+        description: ""
+
+      - name: ending_documents_confirmed_at #todo: REMOVE
+        description: ""
+
+      - name: ending_final_payment_confirmed_at #todo: REMOVE
+        description: ""
+
+      - name: termination_requested_at #todo: REMOVE
+        description: ""
+
+      - name: requested_termination_date #todo: REMOVE
+        description: ""
+
+      - name: is_fully_countersigned
+        description: "Flag that informs if contract is fully countersigned by all parties - Client & Deel (SOW) and Deel & EMployee (EA)."
+
+      - name: created_date_category
+        description: "Date in 'yyyy-mm-dd' format if contract was created less than 30 days ago, otherwise it returns '30 days +'"
+
+      - name: first_deposit_created_at
+        description: "Timestamp when first deposit was created at in the system."
+
+      - name: first_deposit_due_at
+        description: "Timestamp when first deposit was due at in the system."
+
+      - name: first_deposit_paid_at
+        description: "Timestamp when first deposit was paid at in the system."
+
+      - name: count_deposits
+        description: "Number of deposits received (for accrual deposits it may be higher than 1)."
+
+      - name: total_deposit_paid
+        description: "Total amount of deposits paid in local currency."
+
+      - name: total_deposit_paid_usd
+        description: "Total amount of deposits paid [USD]."
+
+      - name: eor_management_commission
+        description: "Management commission %."
+
+      - name: is_deel_covered_country
+        description: "Is employment country covered by Deel? (deel has entity in this country)."
+
+      #todo: REFACTOR - below imensions comes from old onboarding flow - remove if possible or replace with dimensions from fact_eor_employee_onboarding_flows
+      - name: step_additional_details #todo: refactor or remove
+        description: ""
+
+      - name: step_bank_details #todo: refactor or remove
+        description: ""
+
+      - name: step_compliance_docs #todo: refactor or remove
+        description: ""
+
+      - name: step_deposit #todo: refactor or remove
+        description: ""
+
+      - name: step_sexual_harassment_training #todo: refactor or remove
+        description: ""
+
+      - name: step_sign_contract #todo: refactor or remove
+        description: ""
+
+      - name: step_sign_up #todo: refactor or remove
+        description: ""
+
+      - name: step_signing_bonus #todo: refactor or remove
+        description: ""
+
+      - name: bank_info_updated_at
+        description: "Timestamp when employee's bank info was updated for the last time."
+
+      - name: bank_info_payload
+        description: "JSON with all bank details info - you can find it in table format in dim_employee_bank_info."
+
+      - name: total_requirements
+        description: "Number of all compliance documents required."
+
+      - name: total_non_optional_requirements
+        description: "Number of non-optional (mandatory) compliance documents required."
+
+      - name: total_uploaded_files
+        description: "Number of all compliance documents provided."
+
+      - name: total_non_optional_uploaded_files
+        description: "Number of non-optional (mandatory) compliance documents provided."
+
+      - name: total_missing_files
+        description: "Number of compliance documents missing."
+
+      - name: total_non_optional_missing_files
+        description: "Number of non-optional (mandatory) compliance documents missing."
+
+      - name: total_acrrual_deposit_paid
+        description: "Total amount of accrual deposits paid in local currency."
+
+      - name: total_acrrual_deposit_paid_usd
+        description: "Total amount of accrual deposits paid [USD]."
+
+      - name: is_active_payroll
+        description: "Is this contract currently on payroll? T/F"
+
+      - name: total_active_payslips
+        description: "Number of active payslips for this contract."
+
+      - name: total_active_payslips_pending_approval
+        description: "Number of active payslips for this contract that are pending approval."
+
+      - name: total_active_payslips_approved
+        description: "Number of active approved payslips for this contract."
+
+      - name: ammendments_count
+        description: "Number of amendments to the quote."
+
+      - name: invoice_updated_after_15th
+        description: "Was latest invoice updated after 15th day of a month?"
+
+      - name: invoice_updated_after_25th
+        description: "Was latest invoice updated after 25th day of a month?"
+
+      - name: last_onhold_note_created_at
+        description: "When was the last EX profile on-hold note left?"
+
+      - name: is_ex_onhold
+        description: "Was EX profile note left? T/F"
+
+      - name: last_profile_note_created_at
+        description: "When was the last profile note created at?"
+
+      #todo: Deprecate healthcare changelogs - new healthcare info is being stored in monthly ingest file
+      - name: health_plan_updated_at #todo: remove or change
+        description: ""
+
+      - name: health_plan_enrolled_at #todo: remove or change
+        description: ""
+
+      - name: employee_selected_health_plan_updated_at #todo: remove or change
+        description: ""
+
+      - name: employee_selected_health_plan_enrolled_at #todo: remove or change
+        description: ""
+
+      - name: salary_effective_timezone
+        description: "Timezone of a timestamp when last salary change in SOW is effective from."
+
+      - name: salary_effective_at
+        description: "Timestamp when last salary change in SOW is effective from."
+
+      - name: updated_at
+        description: "Timestamp when any data on EOR contract was lately updated."
+
+      - name: start_end_date_updated_at
+        description: "Timestamp when the start or end date were lately updated."
+
+  - name: dim_eors
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about EOR entities (Employer or record). Each EOR entity can be joined to dim_profile table in order to get more details.
+    columns:
+      - name: eor_id
+        description: "ID of an EOR."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_profile_id
+        description: "Profile ID of an EOR - can be used to join dim_profile table."
+        tests:
+          - not_null
+
+      - name: team_id
+        description: "Team ID of an EOR - can be used to join dim_team table."
+        tests:
+          - not_null
+
+      - name: eor_taxdata_id
+        description: "ID of a tax data."
+
+      - name: last_health_provider_id #todo: this dimension can be removed - is null for all EORs
+        description: ""
+
+      - name: icp_id
+        description: "ID of an ICP (In Country Partner)."
+
+      - name: legal_entity_id
+        description: "ID of a EOR legal entity - can be used to join dim_legal_entity table."
+        tests:
+          - not_null
+
+      - name: billing_legal_entity_id
+        description: "ID of a billing legal entity - can be used to join dim_legal_entity table."
+
+      - name: country
+        description: "Country where EOR operates / is registered."
+        tests:
+          - not_null
+
+      - name: original_eor_management_commission
+        description: "EOR management commission - what % out of management fee goes to Deel."
+
+      - name: is_deel
+        description: "Flag - is EOR a Deel entity."
+        tests:
+          - not_null
+
+      - name: is_affiliate
+        description: "Flag - is EOR an affiliate."
+        tests:
+          - not_null
+
+      - name: eor_type
+        description: "Type of an EOR - deel, partner or affiliate."
+        tests:
+          - not_null
+
+      - name: is_enabled
+        description: "Flag indicates if EOR is currently active - can be used to hire employees."
+        tests:
+          - not_null
+
+      - name: has_health_insurance
+        description: "Info about health insurance offered by EOR - enabled or disabled."
+
+      - name: payment_due_day
+        description: "Due day of a payment."
+
+      - name: has_work_visa
+        description: ""
+
+      - name: is_deposit_accrual_enabled
+        description: "Flag that informs if deposit can be accrued over some number of months."
+
+      - name: quote_currency
+        description: "Quote currency."
+
+      - name: is_internal
+        description: "Is it EOR for hiring internal Deel employees?"
+        tests:
+          - not_null
+
+      - name: first_payroll_lock
+        description: "First payroll lock day."
+
+      - name: second_payroll_lock
+        description: "Second payroll lock day (only for bimonthly cycle type)."
+
+      - name: first_payroll_end
+        description: "Payroll end day (only for bimonthly cycle type) - for monthly it's last day of the month."
+
+      - name: payroll_cycle_type
+        description: "Payroll cycle type - monthly or bimonthly."
+        tests:
+          - not_null
+
+      - name: is_invoice_breakdown_enabled
+        description: "Flag that informs if invoice breakdown is enabled."
+
+      - name: pay_day_type
+        description: "Type of a pay day - fixed or offset."
+        tests:
+          - not_null
+
+      - name: pay_day
+        description: "Pay day."
+
+      - name: eor_name
+        description: "EOR short name - used for analytical purposes."
+
+      - name: eor_email
+        description: "EOR email."
+        tests:
+          - not_null
+
+      - name: eor_legal_name
+        description: "EOR legal entity name."
+
+      - name: core_ops_country_owner_name
+        description: "Core OPS Country owner name from Deel Platform - EOR -> EOR Dashboard -> Select Country -> Select EOR -> Additional Data -> Core OPS"
+
+      - name: core_ops_country_owner_email
+        description: "Core OPS Country owner email from Deel Platform - EOR -> EOR Dashboard -> Select Country -> Select EOR -> Additional Data -> Core OPS"
+
+  - name: dim_eor_country_data
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info from Deel Platform -> EOR -> Country Validations.
+    columns:
+      - name: country_data_id
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: "Country code in ISO alpha-2 format."
+        tests:
+          - not_null
+
+      - name: standard_day_work_hours
+        description: "Number of standard working hours per day."
+
+      - name: max_day_work_hours
+        description: "Number of maximum working hours per day."
+
+      - name: standard_week_work_days
+        description: "Number of standard working days per week."
+
+      - name: max_week_work_days
+        description: "Number of maximum working days per week."
+
+      - name: min_sick_days
+        description: "Number of minimum sick days."
+
+      - name: max_sick_days
+        description: "Number of maximum sick days."
+
+      - name: min_probation
+        description: "Minimum number of probation days."
+
+      - name: max_probation
+        description: "Maximum number of probation days."
+
+      - name: insurance_fee
+        description: "Insurance fee in a country."
+
+      - name: onboarding_time_frame
+        description: "Onboarding time frame."
+
+      - name: country_owner_email
+        description: "Country owner email."
+
+      - name: hiring_guide_country_name
+        description: "Hiring guide country name."
+
+      - name: min_holiday
+        description: "Minimum number of holiday days to be taken."
+
+      - name: max_holidays_yearly_rollover
+        description: "Maximum number of holiday days to be taken."
+
+      - name: min_salary
+        description: "Minimum salary in this country."
+
+      - name: max_salary
+        description: "Maximum salary in this country."
+
+      - name: start_date_buffer
+        description: "Start date buffer."
+
+      - name: created_at
+        description: "Timestamp of record creation in the system."
+
+      - name: updated_at
+        description: "Timestamp of last record update."
+
+  - name: eor_contract_history
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about changes in employee data from SOW such as:
+
+      - Legal name change
+
+      - Email change
+
+      - Nationality change
+
+      - Address change
+
+      - Personal ID change
+
+      Each change is represented as JSON with old and new value.
+    columns:
+      - name: unique_key
+        description: "Unique composite key."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: updated_at
+        description: "Timestamp of the change."
+
+      - name: employee_legal_name_changed
+        description: "Change of legal name in a form old_value : new_value."
+
+      - name: employee_email_changed
+        description: "Change of email in a form old_value : new_value."
+
+      - name: employee_nationality_changed
+        description: "Change of nationality in a form old_value : new_value."
+
+      - name: employee_address_changed
+        description: "Change of address in a form old_value : new_value."
+
+      - name: employee_personal_id_changed
+        description: "Change of personal ID in a form old_value : new_value."
+
+  - name: fact_country_employer_checks
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info from Deel Platform -> Employer Manager -> Employer tasks about all tasks required in certain country and their status.
+    columns:
+      - name: unique_key
+        description: "Unique composite key."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: item_id
+        description: "ID of a checked item."
+
+      - name: item_status
+        description: "Status of a checked item."
+
+      - name: item_updated_at
+        description: "Timestamp of check updated at."
+
+      - name: item_created_at
+        description: "Timestamp of check created at."
+
+      - name: check_id
+        description: "Country check ID."
+
+      - name: country
+        description: "Country of a check as ISO alpha-2 code."
+
+      - name: are_docs_required
+        description: "Are any docs required for this check?"
+
+      - name: description
+        description: "Description of what needs to be checked."
+
+      - name: is_active
+        description: "Is country check active?"
+
+      - name: title
+        description: "Title of a country check."
+
+      - name: work_visa_applies
+        description: "Flag indicating if work visa is applicable."
+
+      - name: stage
+        description: "Stage at which check should happen."
+
+      - name: category
+        description: "Category of a check."
+
+      - name: other_description
+        description: "Other description."
+
+  - name: fact_employee_contract_additional_info_changes
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about any changes in the employee additional info data. Thanks to it you can know what datapoint changed when. Based on that you can build analytics how often certain datapoints are being modified and if it's update of the data or input that was previously missing.
+    columns:
+      - name: unique_key
+        description: "Unique composite key."
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "Employee contract ID."
+
+      - name: change_date
+        description: "Date when record was changed."
+
+      - name: changed_at
+        description: "Timestamp when record was changed."
+
+      - name: path_name
+        description: "Path name of an item (from JSON file)."
+
+      - name: field_name
+        description: "Name of the field that changed."
+
+      - name: change_type
+        description: "Type of the change - new or update."
+
+  - name: fact_eor_compliance_documents
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about all required compliance documents per EOR contract and info if it was delivered and review status.
+    columns:
+      - name: unique_key
+        description: "Unique composite key."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: employee_profile_id
+        description: "Employee profile ID."
+
+      - name: contract_requirement_id
+        description: "Contract requirement ID."
+
+      - name: title
+        description: "Document title."
+
+      - name: country
+        description: "Country in which document is required. If null then it's required in all countries."
+
+      - name: legal_status
+        description: "Legal status of a document."
+
+      - name: description
+        description: "Description of a document."
+
+      - name: type
+        description: "Document type."
+
+      - name: is_optional
+        description: "Flag if it's optional."
+
+      - name: template
+        description: "Template name."
+
+      - name: state
+        description: "State in which document is required - applicable for US, AU and CA."
+
+      - name: is_required_for_payroll
+        description: "Is this document required for payroll?"
+
+      - name: is_required_in_30_days
+        description: "Is this document required within 30 days?"
+
+      - name: is_obsolete
+        description: "Is this document obsolete?"
+
+      - name: exclude_for_global_payroll
+        description: "Is it excluded from global payroll?"
+
+      - name: pages
+        description: "Number of pages."
+
+      - name: file_name
+        description: "File name of a document."
+
+      - name: file_created_at
+        description: "Timestamp when uploaded file was created."
+
+      - name: file_updated_at
+        description: "Timestamp when uploaded file was updated."
+
+      - name: file_rejection_reason
+        description: "Rejection reason of a file - if applicable."
+
+      - name: file_approved_at
+        description: "Timestamp when an uploaded file was approved."
+
+      - name: file_status
+        description: "Status of an uploaded file."
+
+      - name: file_document_type
+        description: "Type of a document."
+
+      - name: file_id
+        description: "File ID."
+
+      - name: is_delivered
+        description: "Is file delivered?"
+
+  - name: fact_eor_deposit_accruals
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about deposit accruals for EOR contracts.
+    columns:
+      - name: deposit_accrual_id
+        description: "Unique ID of a deposit accrual."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: total_months
+        description: "Total number of months for accrual."
+
+      - name: months_left
+        description: "Number of months left."
+
+      - name: status
+        description: "Status of a deposit accrual - 'completed', 'active', 'pending', 'cancelled'."
+
+      - name: total
+        description: "Total amount of accrual deposit in local currency."
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."
+
+  - name: fact_eor_deposit_refunds
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about deposit refunds. This info can be also found in invoices table where invoice type = 'REFUND_STATEMENT'.
+    columns:
+      - name: deposit_refund_id
+        description: "Unique ID of a deposit refund."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: refund_invoice_id
+        description: "ID of a refund invoice."
+
+      - name: client_method_id
+        description: "Refund method ID selected by a client."
+
+      - name: amount
+        description: "Amount of a refund in local currency - only for confirmed refunds."
+
+      - name: total
+        description: "Total amount of a refund in local currency."
+
+      - name: is_refunded_off_platform
+        description: "T/F"
+
+      - name: confirmed_at
+        description: "Timestamp when refund was confirmed."
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."
+
+  - name: fact_eor_sow
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about initial SOWs as well as amendments to SOW and EA. In order to see contract amendments only please use condition is_initial = false.
+    columns:
+      - name: eor_sow_id
+        description: "Unique EOR SOW ID"
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+        tests:
+          - not_null
+
+      - name: employee_template_id
+        description: "ID of an employee template."
+
+      - name: client_template_id
+        description: "ID of an client template."
+
+      - name: employee_personal_id
+        description: "Personal ID of an employee."
+
+      - name: start_date
+        description: "Start date of an employee."
+
+      - name: late_start_date
+        description: "Late start date of an employee."
+
+      - name: created_at
+        description: "Timestamp when SOW record was created."
+        tests:
+          - not_null
+
+      - name: updated_at
+        description: "Timestamp when SOW record was lately updated."
+
+      - name: sent_to_client_at
+        description: "Timestamp when SOW was sent to a client."
+
+      - name: sent_to_employee_at
+        description: "Timestamp when EA amendment was sent to an employee."
+
+      - name: eor_client_signed_at
+        description: "Timestamp when SOW was signed by EOR (Deel)."
+
+      - name: eor_employee_signed_at
+        description: "Timestamp when EA amendment was signed by EOR (Deel)."
+
+      - name: client_signed_at
+        description: "Timestamp when SOW was signed by a client."
+
+      - name: employee_signed_at
+        description: "Timestamp when EA amendment was signed by employee."
+
+      - name: job_title
+        description: "Job title."
+
+      - name: employee_legal_name
+        description: "Employee legal name."
+
+      - name: employee_email
+        description: "Employee email."
+
+      - name: employee_address
+        description: "Employee address."
+
+      - name: employee_nationality
+        description: "Employee nationality."
+
+      - name: employment_type
+        description: "Employment type."
+
+      - name: effective_date
+        description: "Effective date - date when SOW comes to life."
+
+      - name: employer_cost
+        description: "Cost of an employer in local currency."
+
+      - name: management_fee
+        description: "Management fee in local currency."
+
+      - name: health_benefit
+        description: "Health benefit eligible in local currency."
+
+      - name: variable
+        description: "Variable elements agreed in Employee Agreement."
+
+      - name: organization_type
+        description: "Working hours agreed in SOW."
+
+      - name: holidays_type
+        description: "Type of holidays agreed in SOW."
+
+      - name: probation_period_type
+        description: "Probation period duration agreed in SOW."
+
+      - name: holidays
+        description: "Number of holidays."
+
+      - name: scope
+        description: "Job scope derived from the last active SOW."
+
+      - name: end_date
+        description: "End date of a contract."
+
+      - name: management_fee_usd
+        description: "Monthly management fee amount [USD]."
+
+      - name: amended_items
+        description: "JSON column that shows what fields have been modified."
+
+      - name: salary
+        description: "Salary amount in local currency."
+
+      - name: is_initial
+        description: "T/F - indicating if it's oroginal SOW or an amendment. If is_initial = False then it's an amendment to a contract."
+
+      - name: status
+        description: "SOW status."
+
+      - name: employee_qualification
+        description: "Employee qualification - employee / manager - derived from the last active SOW."
+
+      - name: eor_client_signature
+        description: "Signature of EOR on SOW."
+
+      - name: eor_employee_signature
+        description: "Signature of EOR on EA."
+
+      - name: employee_signature
+        description: "Signature of an employee."
+
+      - name: client_signature
+        description: "Signature of a client."
+
+      - name: amendments_order
+        description: "Order number of SOW record - if other than 1 it means it's an amendment."
+
+      - name: created_date_category
+        description: "Date in 'yyyy-mm-dd' format if contract was created less than 30 days ago, otherwise it returns '30 days +'"
+
+  - name: fact_eor_terminations
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about EOR offboardings (from new termination flow). There are two types of offboardings in this table - terminations and resignations. Contracts that just ended are not included here.
+    columns:
+      - name: termination_id
+        description: "Unique termination ID."
+        tests:
+          - unique
+          - not_null
+
+      - name: end_date
+        description: "Expected end date."
+
+      - name: severance_state
+        description: "Severance state - 'AMOUNT', 'TBD', 'NO_NEED' or null when end_date is not set."
+
+      - name: legal_fee_amount
+        description: "Amount of legal fee in local currency."
+
+      - name: termination_type
+        description: "Type of offboarding - 'RESIGNATION' or 'NORMAL', where normal means termination."
+
+      - name: pto_state
+        description: "PTO state - 'AMOUNT', 'TBD', 'NO_NEED' or null when end_date is not set."
+
+      - name: tags
+        description: "List that contains current steps of an offboarding."
+
+      - name: final_invoice_type
+        description: "Type of a final invoice that will be issued - 'PAYROLL' or 'OFFCYCLE'."
+
+      - name: ex_assignee_id
+        description: "Profile ID of an EX agent responsible for handling offboarding process."
+
+      - name: severance_amount
+        description: "Severance amount in local currency."
+
+      - name: client_desired_end_date
+        description: "Desired end date requested by client."
+
+      - name: pto_amount
+        description: "PTO amount in local currency."
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+        tests:
+          - not_null
+
+      - name: legal_fee_state
+        description: "State of legal fee - 'AMOUNT', 'TBD', 'NO_NEED' or null."
+
+      - name: requester_id
+        description: "Profile ID of an offboarding requestor."
+
+      - name: status
+        description: "Current status of an offboarding. Status is COMPLETED when all steps are done and contract terminated."
+        tests:
+          - not_null
+
+      - name: created_at
+        description: "Timestamp of when offboarding request was created."
+        tests:
+          - not_null
+
+      - name: updated_at
+        description: "Timestamp of when offboarding record was updated."
+
+      - name: deleted_at
+        description: "Timestamp of when offboarding record was deleted."
+
+      - name: ex_assignee_email
+        description: "Email of an EX agent responsible for handling offboarding process."
+
+  - name: fact_eor_termination_steps
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains detailed info about EOR offboarding steps. One record in this table matches one record in fact_eor_terminations table, join possible by using eor_termination_id. Different steps are splitted into columns in this table.
+    columns:
+      - name: eor_termination_id
+        description: "Unique termination ID."
+        tests:
+          - unique
+          - not_null
+
+      - name: step_0_request_owner
+        description: "Role of the owner of the step."
+
+      - name: step_0_request_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_0_request_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_0_request_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_0_request_status
+        description: "Current status of a step."
+
+      - name: step_0_request_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_0_request_data_isemployeenotified
+        description: "T/F - was employee notified about termination?"
+
+      - name: step_0_request_data_severancetype
+        description: "Severance type."
+
+      - name: step_0_request_data_severanceamount
+        description: "Severance amount - number of months or amount in local currency."
+
+      - name: step_0_request_data_reasondetail
+        description: "Descriptive reason from a client."
+
+      - name: step_0_request_data_reason
+        description: "Reason category set by client."
+
+      - name: step_1_ex_review_owner
+        description: "Role of the owner of the step."
+
+      - name: step_1_ex_review_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_1_ex_review_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_1_ex_review_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_1_ex_review_status
+        description: "Current status of a step."
+
+      - name: step_1_ex_review_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_1_ex_review_data_iscsminputrequired
+        description: "T/F - is CSM input required? If not, then step 2 will be skipped."
+
+      - name: step_1_ex_review_data_islegalinputrequired
+        description: "T/F - is legal input required? If not, then step 3 will be skipped."
+
+      - name: step_2_csm_review_owner
+        description: "Role of the owner of the step."
+
+      - name: step_2_csm_review_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_2_csm_review_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_2_csm_review_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_2_csm_review_status
+        description: "Current status of a step."
+
+      - name: step_2_csm_review_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_3_legal_review_owner
+        description: "Role of the owner of the step."
+
+      - name: step_3_legal_review_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_3_legal_review_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_3_legal_review_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_3_legal_review_status
+        description: "Current status of a step."
+
+      - name: step_3_legal_review_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_3_legal_review_data_endingtype
+        description: "Ending type - NORMAL or RESIGNATION."
+
+      - name: step_3_legal_review_data_severancetype
+        description: "Severance type."
+
+      - name: step_3_legal_review_data_severanceamount
+        description: "Severance amount in local currency."
+
+      - name: step_4_resignation_owner
+        description: "Role of the owner of the step."
+
+      - name: step_4_resignation_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_4_resignation_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_4_resignation_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_4_resignation_status
+        description: "Current status of a step."
+
+      - name: step_4_resignation_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_5_end_details_owner
+        description: "Role of the owner of the step."
+
+      - name: step_5_end_details_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_5_end_details_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_5_end_details_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_5_end_details_status
+        description: "Current status of a step."
+
+      - name: step_5_end_details_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_5_end_details_data_endingtype
+        description: "Ending type - NORMAL or RESIGNATION."
+
+      - name: step_5_end_details_data_finalinvoicetype
+        description: "Final invoice type - PAYROLL or OFFCYCLE"
+
+      - name: step_6_offboarding_payments_owner
+        description: "Role of the owner of the step."
+
+      - name: step_6_offboarding_payments_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_6_offboarding_payments_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_6_offboarding_payments_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_6_offboarding_payments_status
+        description: "Current status of a step."
+
+      - name: step_6_offboarding_payments_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_6_offboarding_payments_data_ptotimeoffdaysused
+        description: "Number of paid time off (PTO) used."
+
+      - name: step_6_offboarding_payments_data_severanceamount
+        description: "Severance amount."
+
+      - name: step_6_offboarding_payments_data_severanceconfirmation
+        description: "T/F - was severance confirmed?"
+
+      - name: step_6_offboarding_payments_data_severancestate
+        description: "Severance state."
+
+      - name: step_7_documents_owner
+        description: "Role of the owner of the step."
+
+      - name: step_7_documents_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_7_documents_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_7_documents_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_7_documents_status
+        description: "Current status of a step."
+
+      - name: step_7_documents_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_7_documents_data_isemployeeinformed
+        description: "T/F - was employee informed about termination?"
+
+      - name: step_8_unenrollment_owner
+        description: "Role of the owner of the step."
+
+      - name: step_8_unenrollment_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_8_unenrollment_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_8_unenrollment_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_8_unenrollment_status
+        description: "Current status of a step."
+
+      - name: step_8_unenrollment_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_9_offcycle_invoice_owner
+        description: "Role of the owner of the step."
+
+      - name: step_9_offcycle_invoice_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_9_offcycle_invoice_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_9_offcycle_invoice_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_9_offcycle_invoice_status
+        description: "Current status of a step."
+
+      - name: step_9_offcycle_invoice_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_10_fee_and_adjustments_owner
+        description: "Role of the owner of the step."
+
+      - name: step_10_fee_and_adjustments_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_10_fee_and_adjustments_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_10_fee_and_adjustments_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_10_fee_and_adjustments_status
+        description: "Current status of a step."
+
+      - name: step_10_fee_and_adjustments_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: step_11_deposit_refund_owner
+        description: "Role of the owner of the step."
+
+      - name: step_11_deposit_refund_created_at
+        description: "Timestamp when step was created - date is the same for all steps as they are created in the moment of termination request."
+
+      - name: step_11_deposit_refund_updated_at
+        description: "Timestamp when step was updated."
+
+      - name: step_11_deposit_refund_deleted_at
+        description: "Timestamp when step was deleted."
+
+      - name: step_11_deposit_refund_status
+        description: "Current status of a step."
+
+      - name: step_11_deposit_refund_confirmed_at
+        description: "Timestamp when step was confirmed (completed)."
+
+      - name: termination_notes
+        description: "Termination notes content."
+
+      - name: hours_to_complete_step_1
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_complete_step_2
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_complete_step_3
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_complete_step_4
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_complete_step_5
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_complete_step_6
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_complete_step_7
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_complete_step_8
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_complete_step_9
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_complete_step_10
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_complete_step_11
+        description: "Time to complete step in hours, calculated as time from previous completed step to current completed step."
+
+      - name: hours_to_unenrollment_confirmed
+        description: "Time to complete step in hours, calculated as time from termination created date to step_8_unenrollment step confirmed at."
+
+      - name: employee_experience_processing_time_hours
+        description: "Total duration in hours to complete steps 1,5,6,7,8 by EX agents."
+
+      - name: last_confirmed_step_confirmed_at
+        description: "Timestamp when last step was confirmed at."
+
+      - name: last_confirmed_step
+        description: "What was the name of last completed step?"
+
+      - name: current_active_step
+        description: "What is the current active step?"
+
+  - name: fact_ex_audit_onboarding_actions
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains data from AUDIT DB about EX actions during the onboarding process. Table will be deleted when new employee manager will allow to count individual agents' performance.
+    columns:
+      - name: action_type
+        description: "Type of an action performed by EX agent - ea_sent, additional_info_reviewed or country_checks."
+
+      - name: contract_id
+        description: "Contract ID."
+
+      - name: user_email
+        description: "Email of an agent performing an action."
+
+      - name: old_contract_status
+        description: "Status of a contract before action."
+
+      - name: new_contract_status
+        description: "Status of a contract after action."
+
+      - name: old_country_specific_check_items_done
+        description: "T/F if action_type = country_checks"
+
+      - name: new_country_specific_check_items_done
+        description: "T/F if action_type = country_checks"
+
+      - name: updated_at
+        description: "Timestamp when action was performed."
+
+      - name: unique_key
+        description: "Unique composite key,"
+        tests:
+          - unique
+          - not_null

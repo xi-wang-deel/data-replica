@@ -49,6 +49,7 @@ merged_results as (
 )
 
 select
+    {{ dbt_utils.surrogate_key(['mr.action_type', 'mr.id', 'mr.updated_at']) }} as unique_key,
     mr.action_type,
     mr.id as contract_id,
     mr.admin_user as user_email,
