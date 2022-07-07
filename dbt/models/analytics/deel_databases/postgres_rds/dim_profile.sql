@@ -36,9 +36,20 @@ deduping_organization_profile as (
 
 last_client_org as (
     select distinct
-        ops.profile_id,
-        first_value(ops.organization_id) over(partition by ops.profile_id order by ops.created_at desc) as last_organization_id
-    from {{ active_snapshot('organization_profile_snapshot') }} ops
+        tps.profile_id,
+        first_value(ts.organization_id) over(partition by tps.profile_id order by ts.created_at desc) as last_organization_id
+    from {{ active_snapshot('team_profile_snapshot') }} tps
+        join {{ active_snapshot('teams_snapshot') }} ts
+            on ts.team_id = tps.team_id
+),
+
+last_org_per_profile_invoice as (
+    select distinct
+        iff(inv.contractor_profile_id > 0, inv.contractor_profile_id, inv.client_profile_id) as profile_id,
+        first_value(inv.organization_id) over(partition by profile_id order by inv.paid_at desc) as last_organization_id
+    from {{ ref('fact_invoices') }} inv
+    where
+        inv.paid_at is not null
 ),
 
 opportunity_domains as (
@@ -109,6 +120,7 @@ contractor_files_count as (
 
 select
     ps.profile_id,
+    ps.user_id,
     ps.team_id,
     ps.profile_type,
     ps.is_employee,
@@ -125,7 +137,7 @@ select
         when ps.profile_id = 270222 then 9644 -- ciklum -- TODO to be removed after shield release + comp. strucutre review https://letsdeel.atlassian.net/browse/DR-1864
         when ps.profile_id = 100996 then 3884 -- bitpanda
         when ps.profile_id = 146894 then 33070 -- atelusinternational
-        else coalesce(ps.last_organization_id, lco.last_organization_id)
+        else coalesce(ps.last_organization_id, lco.last_organization_id, lop.last_organization_id)
     end as last_organization_id,
     coalesce(ps.company_data['personal']['firstName']::varchar, split_part(ps.name, ' ', 1)) as first_name,
     coalesce(ps.company_data['personal']['lastName']::varchar, split_part(ps.name, ' ', -1)) as last_name,
@@ -212,6 +224,8 @@ from
         on ps.profile_id = fpwd.profile_id
     left join last_client_org lco
         on lco.profile_id = ps.profile_id
+    left join last_org_per_profile_invoice lop
+        on lop.profile_id = ps.profile_id
     left join clean_sf_contact_info csci
         on csci.contact_email = ps.email
     left join churn_input ci
