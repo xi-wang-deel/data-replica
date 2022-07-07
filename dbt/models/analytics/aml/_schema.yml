@@ -1,0 +1,53 @@
+version: 2
+
+
+models:
+  - name: aml_rule_monitoring
+    description: |
+      Owner: Anthony Li  
+      Table of Anti money laudnering (AML) rules and their descriptions.
+    columns:
+      - name: rule_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: type
+        description: "topup, transaction, due diligence, or payout"
+
+      - name: rule
+        description: "Overview of rule"
+
+      - name: description
+        description: "Actual defintion of rule"
+
+      - name: is_active
+        description: "True/false"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: monitoring_key
+        description: "Custom primary key"
+
+
+  - name: aml_rules
+    description: |
+      Owner: Anthony Li  
+      Trigger table of Anti money laundering (AML) rules. An incremental model which has no primary key as new rows are loaded on trigger.
+    columns:
+      - name: profile_id
+        description: "Profile which triggered the rule"
+
+      - name: rule_id
+        description: "Rule which was triggered"
+
+      - name: created_at
+        description: ""
+
+      - name: metadata
+        description: "json containing relevant information about the rule trigger e.g. country or currency"

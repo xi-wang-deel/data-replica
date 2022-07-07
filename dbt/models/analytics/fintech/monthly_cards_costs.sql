@@ -8,6 +8,7 @@
 select 
     date_trunc('month', paid_at) as month,
     contractor_profile_id as contractor_id,
+    {{ dbt_utils.surrogate_key(['month', 'contractor_id']) }} as primary_key,
     sum(amount_usd) as amount_usd
 from 
     {{ ref('base_invoices') }}

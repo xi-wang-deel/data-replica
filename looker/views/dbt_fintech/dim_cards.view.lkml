@@ -1,5 +1,5 @@
 view: dim_cards {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_CARD"
+  sql_table_name: "DBT_FINTECH"."DIM_CARD"
     ;;
   drill_fields: [id]
 

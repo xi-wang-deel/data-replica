@@ -1,0 +1,392 @@
+version: 2
+
+
+models:
+  - name: fact_stripe_charges
+    description: |
+      Owner: Anthony Li  
+      Table of stripe charges pulled from the Stripe API.
+    columns:
+      - name: stripe_charge_id
+        description: "Primay key"
+        tests:
+          - unique
+          - not_null
+
+      - name: stripe_balance_transaction_id
+        description: "Link to stripe balance trasactions table"
+
+      - name: stripe_bank_account_id
+        description: "Link to stripe bank account table"
+
+      - name: stripe_card_id
+        description: "Link to stripe card table"
+
+      - name: stripe_customer_id
+        description: "Link to stripe customer table"
+
+      - name: stripe_invoice_id
+        description: "Link to stripe invoice table"
+
+      - name: stripe_payment_intent_id
+        description: "Link to stripe payment intent table"
+
+      - name: stripe_payment_method_id
+        description: "Link to stripe payment method table"
+
+      - name: stripe_source_id
+        description: "Link to stripe source table"
+
+      - name: stripe_transfer_id
+        description: "Link to stripe transfer table"
+
+      - name: connected_account_id
+        description: "Link to stripe account table"
+
+      - name: amount
+        description: "Transaction amount"
+
+      - name: amount_refunded
+        description: "Amount of transaction refunded if there was a refund"
+
+      - name: application
+        description: "null"
+
+      - name: billing_detail_address_city
+        description: "Address billing details city"
+
+      - name: billing_detail_address_country
+        description: "Address billing details country"
+
+      - name: billing_detail_address_line_1
+        description: "Address billing details line 1"
+
+      - name: billing_detail_address_line_2
+        description: "Address billing details line 2"
+
+      - name: billing_detail_address_postal_code
+        description: "Address billing details postcode"
+
+      - name: billing_detail_address_state
+        description: "Address billing details state"
+
+      - name: billing_detail_email
+        description: "User email"
+
+      - name: billing_detail_name
+        description: "User full name"
+
+      - name: billing_detail_phone
+        description: "User phone number"
+
+      - name: application_fee_amount
+        description: "null"
+
+      - name: calculated_statement_descriptor
+        description: "Some Deel ref"
+
+      - name: currency
+        description: "Transaction currency"
+
+      - name: description
+        description: "Transaction description"
+
+      - name: destination
+        description: "null"
+
+      - name: failure_code
+        description: "Reason for transaction failure"
+
+      - name: failure_message
+        description: "Description for transaction failure"
+
+      - name: fraud_details_user_report
+        description: "If transaction is considered 'fraudulent'"
+
+      - name: fraud_details_stripe_report
+        description: "If transaction is considered 'fraudulent'"
+
+      - name: on_behalf_of
+        description: "null"
+
+      - name: outcome_network_status
+        description: "'declined_by_network', 'approved_by_network', 'not_sent_to_network', or 'reversed_after_approval'"
+
+      - name: outcome_reason
+        description: "Reason for outcome"
+
+      - name: outcome_risk_level
+        description: "'unknown', 'not_assessed', 'normal, 'elevated', or 'highest'"
+
+      - name: outcome_risk_score
+        description: "null"
+
+      - name: outcome_seller_message
+        description: "Reason for decline"
+
+      - name: outcome_type
+        description: "'invalid', 'issuer_declined', 'blocked', or 'authorized'"
+
+      - name: receipt_email
+        description: "Email for receipt"
+
+      - name: receipt_number
+        description: "Number of receipt"
+
+      - name: receipt_url
+        description: "URL to access receipt"
+
+      - name: shipping_address_city
+        description: "Address shipping details city"
+
+      - name: shipping_address_country
+        description: "Address shipping details country"
+
+      - name: shipping_address_line_1
+        description: "Address shipping details line 1"
+
+      - name: shipping_address_line_2
+        description: "Address shipping details line 2"
+
+      - name: shipping_address_postal_code
+        description: "Address shipping details postcode"
+
+      - name: shipping_address_state
+        description: "Address shipping details state"
+
+      - name: shipping_carrier
+        description: "null"
+
+      - name: shipping_name
+        description: "null"
+
+      - name: shipping_phone
+        description: "null"
+
+      - name: shipping_tracking_number
+        description: "null"
+
+      - name: source_transfer
+        description: "null"
+
+      - name: statement_descriptor
+        description: "'Deel Inc.'"
+
+      - name: status
+        description: "'failed', 'succeeded', or 'pending'"
+
+      - name: transfer_data_destination
+        description: "null"
+
+      - name: transfer_group
+        description: "null"
+
+      - name: metadata
+        description: "json containing externral invoice id ref"
+
+      - name: is_captured
+        description: "True/False, is transaction captured"
+
+      - name: is_livemode
+        description: "True/False, is transaction performed live (production)"
+
+      - name: is_paid
+        description: "True/False"
+
+      - name: is_refunded
+        description: "True/False"
+
+      - name: created_at
+        description: ""
+
+
+  - name: fact_stripe_disputes
+    description: |
+      Owner: Anthony Li  
+      Table of stripe transaction disputes pulled from the Stripe API.
+    columns:
+      - name: stripe_dispute_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: stripe_charge_id
+        description: "Link to stripe charges table"
+
+      - name: connected_account_id
+        description: "Link to stripe accounts table"
+
+      - name: amount
+        description: "Amount of transaction"
+
+      - name: balance_transaction
+        description: "Link to stripe balance transaction table"
+
+      - name: currency
+        description: "Currency of transaction"
+
+      - name: evidence_access_activity_log
+        description: "json of evidence dispute info"
+
+      - name: evidence_billing_address
+        description: "Id of evidence billing address"
+
+      - name: evidence_cancellation_policy
+        description: "null"
+
+      - name: evidence_cancellation_policy_disclosure
+        description: "null"
+
+      - name: evidence_cancellation_rebuttal
+        description: "null"
+
+      - name: evidence_customer_communication
+        description: "Customer comms regarding dispute"
+
+      - name: evidence_customer_email_address
+        description: "Dispute evidence customer email"
+
+      - name: evidence_customer_name
+        description: "Dispute evidence customer name"
+
+      - name: evidence_customer_purchase_ip
+        description: "Dispute evidence customer IP address"
+
+      - name: evidence_customer_signature
+        description: "Dispute evidence customer signature"
+
+      - name: evidence_duplicate_charge_documentation
+        description: "Dispute evidence documentation if duplicate charge"
+
+      - name: evidence_duplicate_charge_explanation
+        description: "Dispute evidence explanation if duplicate charge"
+
+      - name: evidence_duplicate_charge_id
+        description: "Dispute evidence link to stripe charge table if duplicate charge"
+
+      - name: evidence_product_description
+        description: "Dispute evidence for correct charge"
+
+      - name: evidence_receipt
+        description: "Dispute evidence receipt"
+
+      - name: evidence_refund_policy
+        description: "Dispute evidence providers standard refund policy"
+
+      - name: evidence_refund_policy_disclosure
+        description: "Dispute evidence providers disclosure of standard refund policy"
+
+      - name: evidence_refund_refusal_explanation
+        description: "Dispute evidence reason for refusal of refund"
+
+      - name: evidence_service_date
+        description: "Date of dispute evidence sent"
+
+      - name: evidence_service_documentation
+        description: "Dispute evidence sent documentation"
+
+      - name: evidence_shipping_address
+        description: "Dispute evidence shipping address"
+
+      - name: evidence_shipping_carrier
+        description: "Dispute evidence shipping carrier"
+
+      - name: evidence_shipping_date
+        description: "Dispute evidence shipping date"
+
+      - name: evidence_shipping_documentation
+        description: "Dispute evidence shipping documentation"
+
+      - name: evidence_shipping_tracking_number
+        description: "Dispute evidence tracking number"
+
+      - name: evidence_uncategorized_file
+        description: "Dispute evidence files"
+
+      - name: evidence_uncategorized_text
+        description: "Dispute evidence reasons"
+
+      - name: evidence_details_due_by
+        description: "Dispute evidence upload due date"
+
+      - name: evidence_details_has_evidence
+        description: "True/False"
+
+      - name: evidence_details_past_due
+        description: "True/False"
+
+      - name: evidence_details_submission_count
+        description: "Number of evidence uploads submitted"
+
+      - name: reason
+        description: "Reason for dispute"
+
+      - name: status
+        description: "'lost', or 'warning_closed'"
+
+      - name: metadata
+        description: "empty json"
+
+      - name: is_charge_refundable
+        description: "True/False"
+
+      - name: is_livemode
+        description: "True/False, is transaction performed live (production)"
+
+      - name: created_at
+        description: ""
+
+
+  - name: fact_stripe_payment_methods
+    description: |
+      Owner: Anthony Li  
+      Table of stripe charges pulled from the Stripe API.
+    columns:
+      - name: stripe_payment_method_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: stripe_customer_id
+        description: "Link to stripe customers table"
+
+      - name: billing_detail_address_city
+        description: "Address billing details city"
+
+      - name: billing_detail_address_country
+        description: "Address billing details country"
+
+      - name: billing_detail_address_line_1
+        description: "Address billing details line 1"
+
+      - name: billing_detail_address_line_2
+        description: "Address billing details line 2"
+
+      - name: billing_detail_address_postal_code
+        description: "Address billing details postcode"
+
+      - name: billing_detail_address_state
+        description: "Address billing details state"
+
+      - name: billing_detail_email
+        description: "User email"
+
+      - name: billing_detail_name
+        description: "User full name"
+
+      - name: billing_detail_phone
+        description: "User phone number"
+
+      - name: type
+        description: "'sepa_debit', 'bacs_debit', or 'card'"
+
+      - name: metadata
+        description: "empty json"
+
+      - name: is_livemode
+        description: "True/False, is transaction performed live (production)"
+
+      - name: created_at
+        description: ""

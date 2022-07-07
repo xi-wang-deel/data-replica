@@ -1,0 +1,450 @@
+version: 2
+
+models:
+  - name: dim_automation_rule
+    description: |
+      Owner: Anthony Li  
+      Table of automation rules. Negative ids are manual rules.
+    columns:
+      - name: automation_rule_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: "Automation rule name"
+
+      - name: type
+        description: "'INVOICE', 'INVOICE-AI', 'AUTOPAY', 'WITHDRAWAL'"
+
+      - name: is_active
+        description: "True/False"
+
+
+  - name: dim_client_method
+    description: |
+      Owner: Anthony Li  
+      Table which stores saved client payment methods, this is also where the eor deposit is refunded.
+    columns:
+      - name: client_method_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "Link to profile table where profile_type = 'client'"
+
+      - name: is_default
+        description: "True/False, default payment method"
+
+      - name: payment_method
+        description: "'bank_transfer'"
+
+      - name: payload
+        description: "json of payment method info"
+
+      - name: bank_details_name
+        description: "Bank payee name"
+
+      - name: bank_details_email
+        description: "Bank payee email"
+
+      - name: bank_details_currency
+        description: "Bank account currency"
+
+      - name: bank_details_legal_type
+        description: "'BUSINESS'"
+
+      - name: bank_details_account_number
+        description: "null"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+
+  - name: dim_organization
+    description: "Organization dimension"
+    columns:
+      - name: organization_id
+        description: Technical ID
+        tests:
+          - unique
+          - not_null
+
+
+  - name: dim_profile
+    columns:
+      - name: profile_id
+        description: Technical ID
+        tests:
+          - unique
+
+
+  - name: fact_client_activity
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - day
+            - client_id
+            - organization_id
+
+
+  - name: fact_contractor_activity
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - day
+            - contractor_id
+            - organization_id
+
+
+  - name: fact_contracts
+    description: "Main contracts table"
+    columns:
+      - name: contract_id
+        description: Technical ID
+        tests:
+          - unique
+          - not_null
+
+
+  - name: fact_invoice_payments_transactions
+    description: |
+      Owner: Anthony Li  
+      Table which links invoice to payment transaction in a many-to-many relationship and therefore has no primary key.
+        Used to determine invoice associated payments.
+    columns:
+      - name: invoice_id
+        description: "Link to invoice table"
+
+      - name: payments_transaction_id
+        description: "Link to payment transactions table"
+
+
+  - name: fact_invoices_payment_cycles
+    description: |
+      Owner: Anthony Li  
+      Table which links invoices to payment cylces in a many-to-many relationship and therefore has no primary key.
+        Used to determine which payment cycles belong to an invoice.
+    columns:
+      - name: invoice_id
+        description: "Link to invoice table"
+
+      - name: payment_cycle_id
+        description: "Link to payment cycles table"
+
+
+  - name: fact_invoices
+    description: |
+      Main invoices table, containts both child and parent invoices.  
+      - [parent_invoice_id=false] Child invoices have root_invoice_id = parent_invoice_id  
+      - [parent_invoice_id=true]Parent invoices have root_invoice_id = null
+    columns:
+      - name: invoice_id
+        description: Technical ID
+        tests:
+          - unique
+          - not_null
+
+
+  - name: fact_payment_cycle
+    description: |
+      Owner: Anthony Li  
+      Table of payment cycles when each payment is due which are based on the contract terms. 
+        Most common are montly and bimonthly (2 weekly) payment cycles.
+    columns:
+      - name: payment_cycle_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "Link to contract table"
+
+      - name: is_reminder_sent
+        description: "True/False, is payment reminder sent"
+
+      - name: status
+        description: "'active', 'awaiting_payment', 'completed', 'deleted', 'overdue', 'upcoming'"
+
+      - name: disable_withholding_tax
+        description: "True/False, withhold tax from payment"
+
+      - name: completed_by_amendment
+        description: "True/False"
+
+      - name: start_at
+        description: "Payment cycle start date"
+
+      - name: end_at
+        description: "Payment cycle end date"
+
+      - name: due_at
+        description: "Payment cycle due date"
+
+      - name: issue_at
+        description: "Payment cycle payment issue date"
+
+      - name: created_at
+        description: ""
+
+
+  - name: fact_payment_methods
+    description: |
+      Owner: Anthony Li  
+      Table of all payment methods added by a client.
+    columns:
+      - name: method_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "Link to profile table"
+
+      - name: organization_id
+        description: "Link to organization table"
+
+      - name: verify_attempts
+        description: "Number of attempts taken to verify the method"
+
+      - name: payment_method
+        description: "All payin methods e.g. 'bank_transfer', 'mercury', 'stripe', and other psps."
+
+      - name: is_active
+        description: "True/False"
+
+      - name: is_default
+        description: "True/False"
+
+      - name: payload
+        description: "json of payment method info"
+
+      - name: verification_status
+        description: "'completed', 'new', 'verified', 'verification_failed'"
+
+      - name: refreshed_at
+        description: "Date the method expiry was refreshed"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+
+  - name: fact_profile_events
+    description: |
+      Owner: Anthony Li  
+      Table of profile events, usually triggered on Deel admin.
+    columns:
+      - name: profile_event_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "Link to profile table"
+
+      - name: actor_id
+        description: "Link to user table of who made the change"
+
+      - name: actor_type
+        description: "'AdminAgent' (admin) or 'Profile' (external)"
+
+      - name: type
+        description: "Type of the change"
+
+      - name: payload
+        description: "json of the profile change info"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+
+  - name: fact_transactions
+    description: |
+      Owner: Anthony Li  
+      Table of all Deel transactions, both incoming and outgoing.
+    columns:
+      - name: transaction_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "Link to profile table"
+
+      - name: contract_id
+        description: "Link to contract table"
+
+      - name: invoice_id
+        description: "Link to invoice table, transaction_type = 'pay_in' only"
+
+      - name: advance_id
+        description: "Link to advances table"
+
+      - name: item_id
+        description: "Interal Deel item id, can be used to link to invoices"
+
+      - name: card_transaction_id
+        description: "Link to card transactions (fact cards) table"
+
+      - name: repayment_id
+        description: "Link to repayments table for Deel advances"
+
+      - name: transaction_type
+        description: "'pay_in' (into the profile) or 'pay_out' (out of the profile)"
+
+      - name: pending
+        description: "True/False"
+
+      - name: team_id
+        description: "Link to teams table"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: completed_at
+        description: "Date the transaction completed"
+
+      - name: amount_local_currency
+        description: "Transaction amount"
+
+      - name: transaction_currency
+        description: "Transaction currency"
+
+      - name: currency_fx_rate
+        description: "Conversion rate for transaction currency to USD (divide)"
+
+      - name: amount_usd
+        description: "Transaction amount in USD"
+
+      - name: transaction_country
+        description: "Transaction country"
+
+      - name: used_psp
+        description: "Transaction PSP if used"
+
+
+  - name: fact_withdrawal
+    description: |
+      Owner: Anthony Li  
+      Table of withdrawals from the Deel platform.
+    columns:
+      - name: withdrawal_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: automation_rule_id
+        description: "Link to automation rule table"
+
+      - name: transaction_id
+        description: "Link to transaction table"
+
+      - name: external_transaction_id
+        description: "Link to transaction table or external transaction id ref"
+
+      - name: withdrawer_profile_id
+        description: "Link to profile table"
+
+      - name: status
+        description: "'cancelled', 'failed', 'paid', 'pending', 'processing'"
+
+      - name: reference
+        description: "Text wihdrawal reference"
+
+      - name: payment_method
+        description: "'bank_transfer', 'coinbase', 'deel_card', 'eth', 'pay_pal', 'payoneer', 'revolut', 'transferwise'"
+
+      - name: payload
+        description: "json of withdrawal info"
+
+      - name: city
+        description: "Withdrawal address city"
+
+      - name: state
+        description: "Withdrawal address state"
+
+      - name: post_code
+        description: "Withdrawal address postcode"
+
+      - name: country
+        description: "Withdrawal address country"
+
+      - name: currency
+        description: "Withdrawal currency"
+
+      - name: conversion_rate
+        description: "Conversion rate for transaction currency to USD (divide)"
+
+      - name: rates
+        description: "json of conversion rates"
+
+      - name: withdrawal_method
+        description: "Link to withdrawal method table"
+
+      - name: settlement_amount
+        description: "Amount Deel actually used for this transaction from Deel account"
+
+      - name: paid_at
+        description: "When the withdrawal was paid out"
+
+      - name: revenue
+        description: "revenue generated (manual field)"
+
+      - name: used_psp
+        description: "Transaction PSP if used"
+
+      - name: settlement_currency
+        description: "Currency Deel actually used for this transaction from Deel account"
+
+      - name: purpose
+        description: "'client_refund' or 'contractor_payment'"
+
+      - name: approval_required_reason
+        description: "If approval is required, why"
+
+      - name: client_method
+        description: "Link to client method table"
+
+      - name: created_at
+        description: ""
+
+      - name: created_date_category
+        description: "'30+' if more than 30 days ago else created_at"
+
+      - name: updated_at
+        description: ""
+
+      - name: transaction_currency
+        description: "Currency of the internal Deel transaction in the transaction table"
+
+      - name: transaction_currency_with_crypto
+        description: "Currency of the internal Deel transaction in the transaction table taking crypto into account"
+
+      - name: transaction_amount
+        description: "Amount of the internal Deel transaction in the transaction table"
+
+      - name: withdrawal_amount_usd
+        description: "Withdrawal amount in USD"
+
+      - name: account_number
+        description: "Withdrawal account number extracted from withdrawal payload json"

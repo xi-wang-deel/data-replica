@@ -1,0 +1,377 @@
+version: 2
+
+models:
+  - name: dim_card_addresses
+    description: |
+      Owner: Anthony Li  
+      Table storing addresses which are associated with Deel cards.
+    columns:
+      - name: address_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: "Address country"
+
+      - name: zip_code
+        description: "Address postcode"
+
+      - name: address1
+        description: "Address line 1"
+
+      - name: address2
+        description: "Address line 2"
+
+      - name: city
+        description: "Address city"
+
+      - name: state
+        description: "Address state"
+
+
+  - name: dim_card_user
+    description: |
+      Owner: Anthony Li  
+      Table storing Deel card user details.
+    columns:
+      - name: card_user_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: contractor_id
+        description: "Link to profile table where profile_type = 'contractor'"
+
+      - name: service_id
+        description: "4 for production"
+
+      - name: billing_address_id
+        description: "Link to card addresses table for billing address"
+
+      - name: delivery_address_id
+        description: "Link to card addresses table for delivery address"
+
+      - name: first_name
+        description: "User first name"
+
+      - name: last_name
+        description: "User last name"
+
+      - name: integrations
+        description: "json of NIUM integration details"
+
+      - name: date_of_birth
+        description: "User date of birth"
+
+      - name: nationality
+        description: "User nationality"
+
+      - name: email
+        description: "User email"
+
+      - name: mobile
+        description: "User email"
+
+      - name: country_code
+        description: "User country alpha 2"
+
+      - name: is_active
+        description: "True/False, if the user is an active card user"
+
+      - name: is_verified
+        description: "True/False"
+
+      - name: nium_compliance_status
+        description: "Whether NIUM compliance steps are 'COMPLETED'"
+
+      - name: customer_hash_id
+        description: "Customer id (hash)"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+
+  - name: dim_card
+    description: |
+      Owner: Anthony Li  
+      Table storing Deel card information.
+    columns:
+      - name: card_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: card_user_id
+        description: "Link to card user table"
+
+      - name: created_at
+        description: ""
+
+      - name: type
+        description: "'PHYSICAL' or 'VIRTUAL'"
+
+      - name: external_card_id
+        description: "External card id"
+
+      - name: is_blocked
+        description: "True/False"
+
+      - name: is_active
+        description: "True/False, has the card been activated"
+
+      - name: delivery_address_id
+        description: "Link to card addresses table for delivery address"
+
+
+  - name: fact_advances
+    description: |
+      Owner: Anthony Li  
+      Table which stores all Deel Advance requests and their current status.
+    columns:
+      - name: advance_id
+        description: "Primary key"
+        tests: 
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "Link to contract table"
+
+      - name: contractor_id
+        description: "Link to profile table where profile_type = 'contractor'"
+
+      - name: created_at
+        description: ""
+
+      - name: pending_at
+        description: "When the advance was sent for approval (pending approval)"
+
+      - name: updated_at
+        description: ""
+
+      - name: agreed_at
+        description: "When "
+
+      - name: approved_at
+        description: "When the advance was approved"
+
+      - name: settled_at
+        description: "When the advance was settled (paid back in full)"
+
+      - name: declined_at
+        description: "When the advance was declined"
+
+      - name: status
+        description: "new, pending, declined, active, overdue, lost, paid"
+
+      - name: approval_type
+        description: "manual or auto"
+
+      - name: due_date
+        description: "Date when the advance is due to be repaid by"
+
+      - name: advance_amount
+        description: "Total the user would like to borrow"
+
+      - name: discount_amount
+        description: "Total cost of the advance for the user"
+
+      - name: discount_rate
+        description: ""
+
+      - name: purchased_amount
+        description: "Total amount the user has to repay"
+
+      - name: repayment_amount
+        description: "Total amount the user has repaid"
+
+      - name: days_until_due
+        description: "Days until the advance is due to be repaid (can be negative as in overdue)"
+
+      - name: advance_amount_bucket
+        description: |
+          Advance amounts are bucketed into:
+          1. 0-50
+          2. 51-500
+          3. 501-1000
+          4. 1001-2500
+          5. 2501-5000
+          7. 5000+
+
+      - name: created_date_category
+        description: "'30+' if more than 30 days ago else created_at"
+
+
+  - name: fact_cards
+    description: |
+      Owner: Anthony Li  
+      Table which stores all Deel card transactions.
+    columns:
+      - name: card_transaction_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: card_id
+        description: "Link to cards dimension table, we have no information on the card level yet"
+
+      - name: contractor_id
+        description: "Link to profile table where profile_type = 'contractor'"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: transaction_at
+        description: "When the card transaction took place"
+
+      - name: transaction_currency
+        description: "Currency of the transaction"
+
+      - name: transaction_amount
+        description: "Amount of the transaction"
+
+      - name: account_currency
+        description: "Currency of the card account, usually in USD"
+
+      - name: account_amount
+        description: "Amount billed to the card account"
+
+      - name: type
+        description: "pox_tx is a card transaction, the rest are account transactions"
+
+      - name: status
+        description: "approved or delined"
+
+      - name: decline_reason
+        description: "Why the transaction was declined"
+
+      - name: auth_code
+        description: "Confirmation code"
+
+      - name: merchant_country
+        description: "Country of the card transaction merchant"
+
+      - name: merchant_city
+        description: "City of the card transaction merchant"
+
+      - name: merchant_id
+        description: "Id of the card transaction merchant"
+
+      - name: merchant_name
+        description: "Name of the card transaction merchant"
+
+      - name: transaction_type
+        description: "digital or in_person"
+
+      - name: acquirer_country_code
+        description: "ISO 3166-1 numeric country code of the merchant country"
+
+      - name: mcc
+        description: "Merchant Category Code (MCC) is a four-digit number listed in ISO 18245 for retail financial services"
+
+      - name: combined_description
+        description: "MCC description"
+
+      - name: irs_description
+        description: "Internal Revenue Service (IRS) description"
+
+      - name: is_irs_reportable
+        description: "True/false, does the MCC require the transaction to be reported to the IRS"
+
+
+  - name: fact_cards_balances
+    description: |
+      Owner: Anthony Li  
+      Running total of all card balances.
+    columns:
+      - name: card_balance_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: contractor_id
+        description: "Link to profile table where profile_type = 'contractor'"
+
+      - name: balance
+        description: "Total balance in USD (All card accounts are currently USD)"
+
+      - name: holder
+        description: "All cards are NIUM"
+
+      - name: created_at
+        description: ""
+
+
+  - name: fact_cards_rfis
+    description: |
+      Owner: Anthony Li  
+      Table storing Deel Card Request for Informations (RFIs) which are required by payment providers on some transactions.
+    columns:
+      - name: card_rfi_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: card_user_id
+        description: "Link to card users table"
+
+      - name: external_id
+        description: "External card transaction reference"
+
+      - name: external_service
+        description: "DEEL or NIUM"
+
+      - name: type
+        description: "DATA or DOCUMENT"
+
+      - name: description
+        description: "Reason for RFI"
+
+      - name: remarks
+        description: "Any other comments"
+
+      - name: is_mandatory
+        description: "True/False"
+
+      - name: is_provided
+        description: "True/False"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+
+  - name: monthly_cards_costs
+    description: |
+      Owner: Anthony Li  
+      Table storing monthly card costs, as they are invoiced to Deel we can pull them from the invoice table.
+    columns:
+      - name: month
+        description: "Month the cost was incurred"
+
+      - name: contractor_id
+        description: "Link to profile table where profile_type = 'contractor'"
+
+      - name: primary_key
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: amount_usd
+        description: "Total cost in USD"

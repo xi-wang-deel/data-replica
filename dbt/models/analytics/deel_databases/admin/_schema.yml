@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fact_admin_payment_transaction_info
+    description: |
+      Owner: Anthony Li  
+
+    columns:
+      - name: payments_transaction_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: payment_type
+        description: "Payment transaction type currenctly manually defined by fintech, client_payment, returned_withdrawal,
+          treasury_transaction, returned_eor, not_specified, or other"
+
+      - name: review_status
+        description: "in_progress, skipped, pending, or completed"

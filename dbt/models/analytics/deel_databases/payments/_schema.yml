@@ -1,0 +1,279 @@
+version: 2
+
+
+models:
+  - name: fact_bts_payment_requests
+    description: |
+      Owner: Anthony Li  
+      Table for payment requests to the BTS (Bank transfer service), which is a separate schema to payments.
+    columns:
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: bts_request_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: uuid
+        description: "json of the payment request information"
+
+      - name: amount
+        description: "Payment amount"
+
+      - name: currency
+        description: "Payment currency"
+
+      - name: purpose
+        description: "'INVOICE_PAYMENT' or 'SALARY'"
+
+      - name: status
+        description: "'SUCCESS' or 'FAILED'"
+
+
+  - name: fact_payment_requests
+    description: |
+      Owner: Anthony Li  
+      Table for payment requests from payments schema.
+    columns:
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: request_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: external_id
+        description: "External id reference"
+
+      - name: amount
+        description: "Payment amount"
+
+      - name: employment_country
+        description: "EOR employment country"
+
+      - name: product
+        description: "'EOR'"
+
+      - name: status
+        description: "'FAILED', 'PENDING', 'IN_PROGRESS', 'CANCELLED', 'COMPLETED'"
+
+
+  - name: fact_payment_rfis
+    description: |
+      Owner: Anthony Li  
+      Table for RFIs (Request for informations) loaded from google sheets https://docs.google.com/spreadsheets/d/1P8ZqEci9veva1ut0w7spK7xwo-uGkB9oEXKZHOQ-Ucw/edit#gid=0.
+    columns:
+      - name: rfi_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: psp
+        description: "'wise', 'jpmorgan', or 'dlocal'"
+
+      - name: type
+        description: "'rfi' or 'failed'"
+
+      - name: link
+        description: "Link to RFI email"
+
+      - name: deel_invoice_id
+        description: "Link to Deel invoice table"
+
+      - name: deel_withdrawal_id
+        description: "Link to Deel withdrawal table"
+
+      - name: deel_responed
+        description: "Date of Deel RFI response"
+
+      - name: psp_last_status
+        description: "'test' or null"
+
+      - name: rfi_created_at
+        description: "created_at"
+
+      - name: rfi_subject
+        description: "RFI email subject line"
+
+
+  - name: fact_payment_transactions
+    description: |
+      Owner: Anthony Li  
+      Table of payment transactions which makes up all Deel payments.
+    columns:
+      - name: payment_transaction_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: provider
+        description: "'revolute', 'wise', 'jpmorgan', 'mercury', 'coinbase'"
+
+      - name: provider_ref
+        description: "Provider payment reference"
+
+      - name: type
+        description: "'INCOMING', or 'OUTGOING'"
+
+      - name: account
+        description: "String, account id"
+
+      - name: amount
+        description: "Payment amount"
+
+      - name: currency
+        description: "Payment currency"
+
+      - name: description
+        description: "Payment transaction description"
+
+      - name: data
+        description: |
+          Json of transaction, some useful keys include:
+          - data -> 'narrativeText' ->> 'YOUR REF    '
+          - data ->> 'transactionRef' as transaction_ref,
+          - data -> 'bankReferenceSearchable' ->> 'searchValue'
+          - data -> 'bankReferenceSearchable' ->> 'standardValue'
+          - data -> 'customerReferenceSearchable' ->> 'searchValue'
+          - data -> 'customerReferenceSearchable' ->> 'standardValue'
+
+      - name: created_at
+        description: ""
+
+      - name: fixerio_rate
+        description: "Conversion rate for transaction currency to USD (divide)"
+
+
+  - name: fact_payments
+    description: |
+      Owner: Anthony Li  
+      Table of Deel payments.
+    columns:
+      - name: payment_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: transaction_id
+        description: "Link to transactions table"
+
+      - name: status
+        description: "'FAILED', 'NEW', 'PENDING', 'PROCESSING', 'SUCCEEDED'"
+
+      - name: provider
+        description: "'bts', 'coinbase', 'dlocal', 'jpmorgan', 'payoneer', 'paypal', 'paysend', 'revolut', 'wise'"
+
+      - name: provider_ref
+        description: "External provider transaction ref"
+
+      - name: amount
+        description: "Payment amount"
+
+      - name: currency
+        description: "Payment currency"
+
+      - name: amount_usd
+        description: "Payment amount in usd"
+
+      - name: settlement_amount
+        description: "Amount Deel actually used for this transaction from Deel account"
+
+      - name: settlement_currency
+        description: "Currency Deel actually used for this transaction from Deel account"
+
+      - name: settlement_amount_usd
+        description: "Amount in USD Deel actually used for this transaction from Deel account"
+
+      - name: result
+        description: "json of payment result"
+
+      - name: fees
+        description: "json of payment fees"
+
+      - name: data
+        description: "json of payment info"
+
+      - name: beneficiary_swift
+        description: "SWIFT beneficiary reference"
+
+      - name: intermediary_swift
+        description: "SWIFT intermediary reference"
+
+      - name: bank_data_currency
+        description: "null"
+
+      - name: is_error
+        description: "0/1 (should be True/False)"
+
+      - name: error_message
+        description: "Reason for error"
+
+      - name: country
+        description: "Country of payment"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: deleted_at
+        description: ""
+
+
+  - name: fact_withdrawal_notification
+    description: |
+      Owner: Anthony Li  
+      Table of all withdrawal notifcations to action, these are most commonly RFIs.
+    columns:
+      - name: withdrawal_notification_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: payment_id
+        description: "Link to payments table"
+
+      - name: provider
+        description: "'bts', 'dlocal', 'jpmorgan', 'revolut', 'wise'"
+
+      - name: external_ref
+        description: "External withdrawal reference"
+
+      - name: notification_type
+        description: "'UPDATE' or 'RFI'"
+
+      - name: ops_review_status
+        description: "'IN_PROGRESS', 'SKIPPED', 'PENDING', 'COMPLETED'"
+
+      - name: notes
+        description: "Notes regarding the withdrawal notification"
+
+      - name: data
+        description: "json of withdrawal info"
+
+      - name: is_known_error
+        description: "True/False"
+
+      - name: completed_at
+        description: "Default field for action completed, null in this table"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""

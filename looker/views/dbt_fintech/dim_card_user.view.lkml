@@ -1,5 +1,5 @@
 view: dim_card_user {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_CARD_USER"
+  sql_table_name: "DBT_FINTECH"."DIM_CARD_USER"
     ;;
 
   dimension: billing_address_id {
