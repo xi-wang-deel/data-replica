@@ -1,7 +1,7 @@
 {{ config(
     materialized = "incremental",
     schema = "internal_metrics",
-    tags = ["revenue", "test"],
+    tags = ["daily"],
     unique_key = "daily_unique_key",
     on_schema_change = "sync_all_columns",
 ) }}
