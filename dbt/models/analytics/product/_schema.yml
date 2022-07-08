@@ -373,7 +373,7 @@ models:
         description: "Timestamp of when the Demo was held"
 
       - name: notified_at
-        description: "We remind the invitees on the second day of their invitation to become a client of Deel"
+        description: "We remind the invitees on the second day of their invitation to book a Demo "
 
       - name: updated_at
         description: "Timestamp with custom report last update date"
