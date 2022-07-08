@@ -133,7 +133,6 @@ from
 
     left join entry_types as je
       on t.transaction_id = je.ns_transaction_id
-      and regexp_replace(lower(j.list_item_name), '[^a-z]') = regexp_replace(lower(je.type), '[^a-z]')
 
     left join {{ source('netsuite', 'invoice_type') }} as invt
       on t.invoice_type_id = invt.list_id
