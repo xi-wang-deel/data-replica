@@ -293,6 +293,9 @@ models:
     columns:
       - name: referrals_id
         description: "Primary key - the unique identifier for every invitee"
+        test:
+          - unique
+          - not_null
 
       - name: inviter_profile_id
         description: "The profile id of the inviter"
