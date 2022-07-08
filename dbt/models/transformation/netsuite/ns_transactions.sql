@@ -8,11 +8,12 @@
 
 
 with entry_types as (
-    select distinct
-        regexp_replace(reference, '[^0-9]+')::int as reference,
+    select
+        result:providerId::int as ns_transaction_id,
         type,
         lower(split(entity, '_')[0]::string) as entity_name
     from {{ source('deel_accounting', 'journalentries') }}
+    where deletedat is null
 )
 
 select
@@ -131,8 +132,8 @@ from
       on t.journal_type_id = j.list_id
 
     left join entry_types as je
-      on regexp_replace(lower(j.list_item_name), '[^a-z]') = regexp_replace(lower(je.type), '[^a-z]')
-      and nullif(regexp_replace(t.transaction_extid, '[^0-9]+'), '')::int = je.reference
+      on t.transaction_id = je.ns_transaction_id
+      and regexp_replace(lower(j.list_item_name), '[^a-z]') = regexp_replace(lower(je.type), '[^a-z]')
 
     left join {{ source('netsuite', 'invoice_type') }} as invt
       on t.invoice_type_id = invt.list_id
