@@ -1,5 +1,5 @@
 view: dim_health_provider {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_HEALTH_PROVIDER"
+  sql_table_name: "EOR"."DIM_HEALTH_PROVIDER"
     ;;
 
   dimension: client_info_banner {

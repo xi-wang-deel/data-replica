@@ -1712,3 +1712,196 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: fact_eor_employee_onboarding_flows
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains data from new employee manager (onboardings) - only current states of onboardings.
+    columns:
+      - name: onboarding_id
+        description: "Unique Onboarding ID."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+        tests:
+          - not_null
+
+      - name: current_step
+        description: "Currently active step."
+        tests:
+          - not_null
+
+      - name: is_completed
+        description: "T/F - is the onboarding fully completed?"
+        tests:
+          - not_null
+
+      - name: onboarding_compliance_docs_status
+        description: "Current status of compliance_docs check."
+
+      - name: onboarding_payroll_and_compliance_details_status
+        description: "Current status of payroll_and_compliance_details step."
+
+      - name: onboarding_work_eligibility_status
+        description: "Current status of work_eligibility step."
+
+      - name: onboarding_ea_general_status
+        description: "Current status of ea_general step."
+
+      - name: onboarding_ea_additional_details_status
+        description: "Current status of ea_additional_details step."
+
+      - name: onboarding_ea_signing_status
+        description: "Current status of ea_signing step."
+
+      - name: awaiting_countersign_affiliate_status
+        description: "Current status of countersign_affiliate step."
+
+      - name: awaiting_countersign_bank_details_status
+        description: "Current status of countersign_bank_details step."
+
+      - name: awaiting_countersign_deposit_status
+        description: "Current status of countersign_deposit step."
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."
+
+  - name: fact_eor_health_providers
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table links eor profiles with health providers.
+    columns:
+      - name: eor_id
+        description: "ID of an EOR."
+
+      - name: health_provider_id
+        description: "ID of a health provider."
+
+  - name: dim_health_plan
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains all health plans across all health plan groups from all providers.
+    columns:
+      - name: health_plan_id
+        description: "Unique ID of a health plan."
+        tests:
+          - unique
+          - not_null
+
+      - name: health_plan_group_id
+        description: "Health plan group ID."
+
+      - name: name
+        description: "Health plan name."
+
+      - name: price
+        description: "Health plan price."
+
+      - name: currency
+        description: "Price currency."
+
+      - name: index
+        description: "Health plan index number per group."
+
+      - name: is_enabled
+        description: "T/F - is enabled to use?"
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."
+
+  - name: dim_health_plan_groups
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about health plan groups.
+    columns:
+      - name: health_plan_group_id
+        description: "Unique health plan group ID."
+        tests:
+          - unique
+          - not_null
+
+      - name: health_provider_id
+        description: "Health provider ID."
+
+      - name: name
+        description: "Group name."
+
+      - name: index
+        description: "Health group index number per provider."
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."
+
+  - name: dim_health_provider
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about health providers.
+    columns:
+      - name: health_provider_id
+        description: "Unique health provider ID."
+        tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: "Health provider name."
+
+      - name: currency
+        description: "Currency of health plans."
+
+      - name: type
+        description: "Health plan type - PLAN, ALLOWANCE, TAXABLE_ALLOWANCE."
+
+      - name: ending_rule
+        description: "Health plan ending rule - INSTANTLY, END_OF_MONTH, AMOUNT_OF_DAYS."
+
+      - name: days_to_cancel
+        description: "Days to cancel health plan - applicable when ending_rule = AMOUNT_OF_DAYS."
+
+      - name: employee_editing_message
+        description: "Employee editing message."
+
+      - name: pricing_info_link
+        description: "Link to the pricing."
+
+      - name: home_page_url
+        description: "Health provider homepage."
+
+      - name: client_info_banner
+        description: "Client info banner."
+
+      - name: is_fixed_price
+        description: "T/F - is a health plan price fixed?"
+
+      - name: is_unisure
+        description: "T/F - is Unisure?"
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."
+
+

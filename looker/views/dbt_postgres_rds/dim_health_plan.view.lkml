@@ -1,5 +1,5 @@
 view: dim_health_plan {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_HEALTH_PLAN"
+  sql_table_name: "EOR"."DIM_HEALTH_PLAN"
     ;;
 
   dimension_group: created {

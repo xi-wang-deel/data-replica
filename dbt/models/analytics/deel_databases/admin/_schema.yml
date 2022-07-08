@@ -18,3 +18,43 @@ models:
 
       - name: review_status
         description: "in_progress, skipped, pending, or completed"
+
+  - name: fact_profile_notes
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains all notes from Deel Platfrom Profiles.
+    columns:
+      - name: id
+        description: "Unique ID."
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "ID of a profile, can be used to join to dim_profile table."
+
+      - name: created_at
+        description: "Timestamp of note's creation."
+
+      - name: reporter_id
+        description: "Person who left the note - can be join to dim_user table."
+
+      - name: modified_at
+        description: "Timestamp when it was last modified."
+
+      - name: note_text
+        description: "Content of a note."
+
+      - name: ex_reason
+        description: "Reason of a note left in form of a JSON file. Applicable only for EX."
+
+      - name: ex_tag
+        description: "Tag of a note left in form of a JSON file. Applicable only for EX."
+
+      - name: ex_required_action_date
+        description: "Required action date left in form of a JSON file. Applicable only for EX."
+
+      - name: ex_rank
+        description: "Number of profile note left by EX team. The most recent note = 1."
