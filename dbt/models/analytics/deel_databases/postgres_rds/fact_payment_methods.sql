@@ -19,4 +19,4 @@ select
     created_at,
     updated_at
 from
-    {{ ref('deel_payment_methods_snapshot') }}
+    {{ active_snapshot('deel_payment_methods_snapshot') }}

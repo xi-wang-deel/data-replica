@@ -1,5 +1,5 @@
-view: dim_health_plan_groups {
-  sql_table_name: "EOR"."DIM_HEALTH_PLAN_GROUPS"
+view: dim_health_plan {
+  sql_table_name: "DBT_EOR"."DIM_HEALTH_PLAN"
     ;;
 
   dimension_group: created {
@@ -16,15 +16,20 @@ view: dim_health_plan_groups {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: currency {
+    type: string
+    sql: ${TABLE}."CURRENCY" ;;
+  }
+
   dimension: health_plan_group_id {
     type: number
     sql: ${TABLE}."HEALTH_PLAN_GROUP_ID" ;;
-    primary_key: yes
   }
 
-  dimension: health_provider_id {
+  dimension: health_plan_id {
     type: number
-    sql: ${TABLE}."HEALTH_PROVIDER_ID" ;;
+    sql: ${TABLE}."HEALTH_PLAN_ID" ;;
+    primary_key: yes
   }
 
   dimension: index {
@@ -32,9 +37,19 @@ view: dim_health_plan_groups {
     sql: ${TABLE}."INDEX" ;;
   }
 
+  dimension: is_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_ENABLED" ;;
+  }
+
   dimension: name {
     type: string
     sql: ${TABLE}."NAME" ;;
+  }
+
+  dimension: price {
+    type: number
+    sql: ${TABLE}."PRICE" ;;
   }
 
   dimension_group: updated {
@@ -57,7 +72,9 @@ view: dim_health_plan_groups {
 
   set: detail {
     fields: [
-      name
+      name,
+      currency,
+      price
     ]
   }
 
