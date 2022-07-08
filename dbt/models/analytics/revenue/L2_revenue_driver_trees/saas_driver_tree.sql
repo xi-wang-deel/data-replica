@@ -100,6 +100,7 @@ select
         when level_2 = '1.1) No payment' and fc.completed_at is null and fc.status in ('cancelled', 'user_cancelled') then '1.1.5) Contract ended before start'
         when level_2 = '1.1) No payment' then '1.1.6) Unknown'
     end as level_3,
+    {{ dbt_utils.surrogate_key(['mth_to_analyse', 'level_1', 'level_2', 'level_3']) }} as pkey,
     count(*) as count_number_of_contracts,
     count(*) / sum(count(*)) over(partition by mth_to_analyse) as pct_of_contracts,
     avg(coalesce(fq.previous_revenue,0)) as avg_previous_revenue,

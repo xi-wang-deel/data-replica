@@ -109,16 +109,10 @@ is_coming_from_partnership as (
 first_paid_invoice_per_org as ( -- THIS HAS TO BE REDESIGNED, WE HAVE TO USE DIM_ORGANIZATION.FIRST_PAYMENT_DATE
     select
         dt.organization_id,
-        min(case
-            when icfp.organization_id is not null and ins.type = 'PAYMENT' then ins.paid_at -- DR-3515 for partnerships take into account only first payment cycle
-            when icfp.organization_id is not null then null -- DR-3515 for partnerships take into account only first payment cycle
-            else ins.paid_at
-        end)::date as first_payment_date
+        min(ins.paid_at)::date as first_payment_date
     from {{ ref('base_invoices') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
-        left join is_coming_from_partnership icfp
-            on icfp.organization_id = dt.organization_id
     where ins.paid_at is not null
     group by 1
 )
@@ -147,9 +141,12 @@ select
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '4 months', 'YYYY-MM'), true, false) as is_new_company_4mths,
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '6 months', 'YYYY-MM'), true, false) as is_new_company_6mths,
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '12 months', 'YYYY-MM'), true, false) as is_new_company_12mths,
+    iff(icfp.organization_id is not null
+        and to_char(b.sales_revenue_date, 'YYYY-MM') in (to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM'),
+                                                         to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM')),
+        true, false) as is_new_company_2mths_partnerships, -- DR-3515 for partnerships take into account only first payment cycle
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') = to_char(frdpc.first_revenue_date_per_contract, 'YYYY-MM'), true, false) as is_new_contract,
-    iff(aoi.activity_month is not null, true, false) as is_org_active_in_revenue_month,
-    case
+        case
         when is_new_company = true then 'New activity'
         when pa.profile_id is not null then 'Returning revenue'
         else 'Upsell'
@@ -159,6 +156,7 @@ select
         when false and pa.profile_id is not null then 'Existing company - returning revenue'
         when false and pa.profile_id is null then 'Existing company - upsell'
     end as company_description,
+    iff(aoi.activity_month is not null, true, false) as is_org_active_in_revenue_month,
     b.invoice_amount_usd,
     b.revenue_in_local_currency,
     b.currency,
@@ -182,3 +180,5 @@ from
     left join active_org_input aoi
         on aoi.organization_id = b.organization_id
         and to_char(b.sales_revenue_date, 'YYYY-MM') = to_char(aoi.activity_month, 'YYYY-MM')
+    left join is_coming_from_partnership icfp
+        on icfp.organization_id = b.organization_id

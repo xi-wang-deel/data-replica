@@ -71,6 +71,12 @@ view: revenues {
     sql: ${TABLE}."IS_NEW_COMPANY_2MTHS" = 1 ;;
   }
 
+  dimension: is_new_company_2mths_partnerships {
+    type: yesno
+    group_label: "Is new company?"
+    sql: ${TABLE}."IS_NEW_COMPANY_2MTHS_PARTNERSHIPS" = 1 ;;
+  }
+
   dimension: is_new_company_4mths {
     type: yesno
     group_label: "Is new company?"
