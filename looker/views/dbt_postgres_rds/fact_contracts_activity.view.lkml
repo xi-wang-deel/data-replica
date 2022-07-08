@@ -122,6 +122,11 @@
       sql: ${TABLE}."EOR_ACTIVE_TYPE" ;;
     }
 
+    dimension: eor_is_internal {
+      type: yesno
+      sql: ${TABLE}."EOR_IS_INTERNAL" ;;
+    }
+
     dimension: eor_legal_name {
       type: string
       sql: ${TABLE}."EOR_LEGAL_NAME" ;;

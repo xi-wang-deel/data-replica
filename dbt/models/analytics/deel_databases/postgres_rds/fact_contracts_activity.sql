@@ -126,6 +126,7 @@ active_contracts as (
         eor.eor_name,
         eor.eor_legal_name,
         eor.eor_type,
+        eor.is_internal as eor_is_internal,
         case
             when ec.is_termination_in_progress = 1 and d.date = current_date() then 'termination_in_progress'
             when ec.first_deposit_paid_at is null then 'awaiting_deposit'
@@ -287,6 +288,7 @@ select
     eor_name,
     eor_legal_name,
     eor_type,
+    eor_is_internal,
     eor_active_type,
     is_payroll_active,
     country,
