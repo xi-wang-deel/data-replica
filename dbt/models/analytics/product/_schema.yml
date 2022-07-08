@@ -175,3 +175,215 @@ models:
 
       - name: overall_submission_at
         description: "Timestamp with overall submission date"
+
+  - name: fact_admin_tags
+    description: |
+      Owner: Penko Atanaschev
+      This table represents the product Tags in the Admin app. It consists of Tags usage data and data related to each unique Tag.
+      Tags can be set on Contract, Ogranization or Profile level. The name and description are based on the creator's choice.
+    columns:
+      - name: id
+        description: "The unique id of the usage of the admin tags.Every row and thus id is a new usage of the corresponding tag. 
+          We dont have a test for not null as we might have tags which have not been used but are created and they will appear 
+          in this table due to full outer join in the transformation table. 
+          If we have multiple not used tags we will have null more than once so no unique test as well."
+
+      - name: profile_id
+        description: "The profile id on which this tag was used"
+
+      - name: contract_id
+        description: "The contract id on which the tag was used"
+
+      - name: organization_id
+        description: "The organization id on which the tag was used"
+
+      - name: creator_id
+        description: "The id of the creator of the tag"
+
+      - name: tag_assigned_at
+        description: "The timestamp of when the tag was assigned to the relevant profile, contract or organization"
+
+      - name: tag_id
+        description: "The unique tag id. Every distinct tag_id represents one unique tag"
+
+      - name: tag_name
+        description: "The corresponding distinct unique name of each tag"
+
+      - name: tag_description
+        description: "The corresponding distinct unique description of each tag"
+
+      - name: tag_created_at
+        description: "The timestamp of the creation of the tag"
+
+  - name: signup_and_onboarding
+    description: |
+      Owner: Penko Atanaschev
+      This table represents signup and onboarding steps a profile (eor, contractor, client) have to pass in order to sign and use our app.
+      It is Profile level - each row represents one unique profile sign up and onboarding.
+      It includes additional business logic and metrics to to better understand the sign up and onboarding process
+    columns:
+      - name: profile_id
+        description: "Primary key - The profile id of the profile - eor, contractor, client"
+        tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: "The timestamp of the creation of the signup flow"
+
+      - name: profile_type
+        description: "The profile type of the user"
+        tests:
+          - accepted_values:
+              values: [ 'eor', 'contractor', 'client' ]
+
+      - name: current_onboarding_step
+        description: "The step on which the profile is currently on the sign up flow. Final steps is PROFILE_COMPLETED for the sign up flow"
+
+      - name: current_onboarding_step_date
+        description: "The timestamp of the step on which the profile is - it records the timestamp of the completion of the step"
+
+      - name: is_signup_completed
+        description: "True/False - checks if the last step has been completed - PROFILE_COMPLETED"
+
+      - name: is_activation_completed
+        description: "True/False - checks if the profile has received their first payment/withdrawal/salary payment depending on the profile type"
+
+      - name: first_received_payment_at
+        description: "The timestamp of the first received payment"
+
+      - name: zd_ticket_in_30day_activation
+        description: "True/False - checks if the profile had a Zendesk ticket in the first 30 days after the sign up has started and before activation"
+
+      - name: first_contract_effective_date
+        description: "Timestamp of the first contract created for this profile"
+
+      - name: first_contract_client_signed_at
+        description: "Timestamp of the signature from the client side for the first contract of the profile"
+
+      - name: first_contract_contractor_signed_at
+        description: "Timestamp of the signature from the contractor/eor side for the first contract of the profile"
+
+      - name: first_contract_created_at
+        description: "Timestamp of the creation of the first contract for the profile"
+
+      - name: first_contract_updated_at
+        description: "Timestamp of the update of the first contract for the profile"
+
+      - name: first_contract_status
+        description: "The status of the first contract. Values come from fact_contract statuses "
+
+      - name: minutes_from_sign_up_start_to_contractor_signed
+        description: "Metric - the minutes from the start of the sign up timestamp to the contractor countersign timestamp"
+
+      - name: minutes_from_sign_up_end_to_contractor_signed
+        description: "Metric - the minutes from the sign up end timestamp to the contractor countersign timestamp"
+
+      - name: minutes_from_sign_up_start_to_first_invoice
+        description: "Metric - the minutes from the start of the sign up timestamp to the first received payment timestamp"
+
+      - name: minutes_from_sign_up_end_to_first_invoice
+        description: "Metric - the minutes from the end of the sign up timestamp to the first received payment timestamp"
+
+  - name: fact_referral_invitations
+    description:  |      
+      Owner: Penko Atanaschev
+      The Referral Program allows clients, contractors and employees to invite businesses to join Deel via a user-specific referral link. 
+      The inviter receives up to 400 dollars Amazon Gift Card upon eligibility.
+    columns:
+      - name: referrals_id
+        description: "Primary key - the unique identifier for every invitee"
+        tests:
+          - unique
+          - not_null
+
+      - name: inviter_profile_id
+        description: "The profile id of the inviter"
+
+      - name: inviter_email
+        description: "Email of the inviter"
+
+      - name: inviter_type
+        description: "The type of the inviter - might be client, contractor, employee"
+
+      - name: invitee_profile_id
+        description: "The id of the Invitee"
+
+      - name: invitee_email
+        description: "Email of the invitee"
+
+      - name: invitee_first_name
+        description: "First name of the invitee"
+
+      - name: invitee_last_name
+        description: "Last name of the invitee"
+
+      - name: status
+        description: "The status of the referral eligibility and the following payment to the inviter"
+
+      - name: source
+        description: "The source of the referral invitation"
+
+      - name: reward_amount
+        description: "The amount eligible for payment"
+
+      - name: eligible_popup_dismissed
+        description: "True/False if the the pop up in the app for eligibility was dismissed or not"
+
+      - name: gift_order_number
+        description: "The id number of the gift card"
+
+      - name: status_description
+        description: "Additional description for the different statuses - mostly used as clarification why the status is INVALID"
+
+      - name: suspicious_existing_invitee
+        description: "True/False - when another user has the same name or date of birth with the invitee"
+
+      - name: existing_invitee_id
+        description: "The id of the existing invitee "
+
+      - name: gift_country
+        description: "The country where the gift card has to be issued"
+
+      - name: suspicious_many_eligible
+        description: "True/False - when a user has more than 3 eligible already at a given time"
+
+      - name: suspicious_too_fast
+        description: "True/False - when an invitation becomes eligible in less then 7 days after sent"
+
+      - name: qualify_date
+        description: "When an invitation is done (contracts created, cards sent, $400 is taken)"
+
+      - name: claim_date
+        description: "When a user selects a country to get a gift card"
+
+      - name: expire_date
+        description: "All invitations will expire after 120 days following creation"
+
+      - name: invalid_date
+        description: "Timestamp of when the invitee was claimed as invalid"
+
+      - name: signup_date
+        description: "Timestamp of the sign up date of the invitee"
+
+      - name: gift_issue_date
+        description: "Timestamp of when the gift card was issued"
+
+      - name: demo_date
+        description: "Timestamp of when the Demo was held"
+
+      - name: notified_at
+        description: "We remind the invitees on the second day of their invitation to book a Demo "
+
+      - name: updated_at
+        description: "Timestamp with custom report last update date"
+
+      - name: created_at
+        description: "Timestamp with custom report creation date"
+
+      - name: deleted_at
+        description: "Timestamp with custom report deletion date"
+
+      - name: clients_with_1_contract
+        description: "clients (referrals) with only one contractor - this field was introduced so we can track for scams - the invitee signs to Deel platform just to get he gift card "
+
