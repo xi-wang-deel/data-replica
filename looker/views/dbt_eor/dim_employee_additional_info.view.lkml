@@ -44,6 +44,11 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."ID" ;;
   }
 
+  dimension: cpr_social_security_number {
+    type: string
+    sql: ${TABLE}."CPR_SOCIAL_SECURITY_NUMBER" ;;
+  }
+
   dimension: curp {
     type: string
     sql: ${TABLE}."CURP" ;;
@@ -148,6 +153,11 @@ view: dim_employee_contract_additional_info {
     type: string
     sql: ${TABLE}."LEVEL_OF_TRAINING" ;;
   }
+
+  dimension: main_or_second_taxation {
+    type: string
+    sql: ${TABLE}."MAIN_OR_SECOND_TAXATION" ;;
+}
 
   dimension: marital_status {
     type: string
