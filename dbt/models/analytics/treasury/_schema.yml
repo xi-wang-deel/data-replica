@@ -209,7 +209,10 @@ models:
       description: "Calculates the Client Liabilites Aggregation to show later the FX Exposure"
       columns:
         - name: currency
-          description: Shows the currency for each aggregated liability
+          description: Shows the currency for each aggregated liability (PK)
+          tests:
+            - unique
+            - not_null
 
         - name: amount
           description: Shows the amount for each aggregated liability
@@ -218,13 +221,18 @@ models:
       description: "Calculates the Contractor Liabilites Aggregation to show later the FX Exposure"
       columns:
         - name: currency
-          description: Shows the currency for each aggregated liability
+          description: Shows the currency for each aggregated liability (PK)
+          tests:
+            - unique
+            - not_null
 
         - name: amount
           description: Shows the amount for each aggregated liability
 
     - name: fact_forex
-      description: "Shows the historical FX echange rate for each currency"
+      description: |
+        Shows the historical FX echange rate for each currency.
+        Table links many-to-many days and currencies and therefore has no primary key.
       columns:
         - name: conversion_date
           description: Shows the conversion date
@@ -239,7 +247,9 @@ models:
           description: Shows the actual currency fx exchange rate for that given day and currencies combination
 
     - name: fact_fx_exposure
-      description: "Calculation to see the current FX Exposure in each currency"
+      description: |
+        .Calculation to see the current FX Exposure in each currency.
+        Table links many-to-many days and currencies and therefore has no primary key.
       columns:
         - name: currency
           description: Shows the currency for each aggregated liability
@@ -254,7 +264,9 @@ models:
           description: Shows the exposure for each currency in USD
 
     - name: fact_last_treasury_balance_per_day
-      description: "table to see the historical balance per account on every calendar day"
+      description:  |
+        Table to see the historical balance per account on every calendar day.
+        Table links many-to-many days and balances and therefore has no primary key.
       columns:
         - name: date
           description: Every calendar day to show the historical balance per day
@@ -299,7 +311,7 @@ models:
       description: "Table with tag associated to each TMS transaction"
       columns:
         - name: financial_transaction_tag_id
-          description: Unique identifier for the tag
+          description: PK
           tests:
             - unique
             - not_null
@@ -314,7 +326,7 @@ models:
           description: Shows the tag comment
 
     - name: fact_treasury_balances
-      description: ""
+      description: "Table with balances created in TMS"
       columns:
         - name: balance_id
           description: Unique identifier of each TMS balance
@@ -356,7 +368,7 @@ models:
       description: "Table with each reconciliation for the financial transactions in TMS"
       columns:
         - name: reconciliation_id
-          description: Unique identifier of each TMS Reconciliation
+          description: PK
           tests:
             - unique
             - not_null
@@ -410,13 +422,13 @@ models:
       description: "Table with all TMS transactions"
       columns:
         - name: financial_transaction_id
-          description:  Unique identifier of each TMS Transaction
+          description:  PK
           tests:
             - unique
             - not_null
 
         - name: financial_account_id
-          description: ""
+          description: Unique identifier of each TMS financial account
 
         - name: external_financial_account_id
           description: Unique identifier of each TMS external financial account

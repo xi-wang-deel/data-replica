@@ -8,7 +8,11 @@ sources:
 
 models:
     - name: ns_revenues
-      description: "Table with all Netsuite transactions that are impacting Revenue Accounts"
+      description: |
+        Owner: Javier Gamboa
+        Table with all Netsuite transactions that are impacting Revenue Accounts.
+        Table which links entities to admin events in a many-to-many relationship and therefore has no primary key.
+
       columns:
         - name: journal_entry_key
           description: Unique Surrogate identifier of each JE
@@ -78,7 +82,11 @@ models:
           description: Timestamp indicating the transaction last update
 
     - name: ns_revenue_check
-      description: "Table to compare Admin Revenues vs Data Revenue Model"
+      description:  |
+        Owner: Javier Gamboa
+        Table to compare Admin Revenues vs Data Revenue Model.
+        Table which links entities to admin events in a many-to-many relationship and therefore has no primary key.
+
       columns:
         - name: journal_entry_key
           description: Unique Surrogate identifier of each JE
@@ -161,7 +169,11 @@ models:
           description: BI check comparing profile impacted for transaction between Data Revenue Model & Netsuite Migration
 
     - name: ns_revenue_check_stream_1
-      description: "Table to compare Admin Revenues vs Data Revenue Model for revenue stream 1"
+      description: |
+        Owner: Javier Gamboa
+        Table to compare Admin Revenues vs Data Revenue Model for revenue stream 1.
+        Table which links entities to admin events in a many-to-many relationship and therefore has no primary key. This and all streams check have no PK.
+
       columns:
         - name: advance_id
           description: Unique identifier of each Advance
@@ -917,7 +929,10 @@ models:
           description: Amount of revenue in USD recognized in Netsuite Revenue Model
 
     - name: ns_contractor_advances_payment_request_check
-      description: "Table to compare Admin Contractor Advances Payments vs NS Migration"
+      description: |
+        Table to compare Admin Contractor Advances Payments vs NS Migration
+        Table links many-to-many transactions & line items and therefore has no primary key. The same applies to all BI Checks.
+
       columns:
         - name: je_event_type
           description: String to identify the vent type

@@ -5,6 +5,7 @@ models:
       description: |
         Owner: Javier Gamboa  
         Table has all revenue transaction aggregated by unique identifier (without team split) - Used to compare revenue with Netsuite
+        Table links many-to-many transactions & revenue streams and therefore has no primary key.
       columns:
         - name: revenue_date
           description: Date Calendar Stamp

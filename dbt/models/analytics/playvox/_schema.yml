@@ -10,6 +10,12 @@ models:
     - name: pv_evaluations
       description: "Table with every evaluation done in Playvox"
       columns:
+        - name: evaluation_id
+          description: PK
+          tests:
+            - unique
+            - not_null
+
         - name: zendesk_ticket_id
           description: ZD Ticket Unique Identifier
 
@@ -39,9 +45,6 @@ models:
 
         - name: workload_name
           description: Shows Workload Name
-
-        - name: evaluation_id
-          description: Link to Evaluations table
 
         - name: evaluation_time
           description: Shows the time spent during the QA Evaluation
@@ -83,10 +86,12 @@ models:
           description: Shows the scorecard name (different type of QAs for each Team)
 
     - name: pv_feedbacks
-      description: "Table with every feedback given for each questions in each section in each evaluation in Playvox"
+      description: |
+        Table with every feedback given for each questions in each section in each evaluation in Playvox
+        Table links many-to-many sections, questions & feedbacks  and therefore has no primary key.
       columns:
         - name: feedback_key
-          description: PK
+          description: feedback surrogate non unique key
 
         - name: feedback_id
           description: feedback unique identifier
@@ -101,10 +106,12 @@ models:
           description: value given in the feedback
 
     - name: pv_questions
-      description: "Table with every question in each section in each evaluation in Playvox"
+      description: |
+        Table with every question in each section in each evaluation in Playvox
+        Table links many-to-many sections, questions & evaluations and therefore has no primary key.
       columns:
         - name: question_key
-          description: PK
+          description: question surrogate non unique key
 
         - name: zendesk_ticket_id
           description: Link to ZD Ticket
@@ -152,10 +159,12 @@ models:
           description: Shows the question given feedback
 
     - name: pv_sections
-      description: "Table with every section in each evaluation in Playvox"
+      description: |
+        Table with every section in each evaluation in Playvox
+        Table links many-to-many sections, questions & evaluations and therefore has no primary key.
       columns:
         - name: section_key
-          description: ""
+          description: section surrogate non unique key
 
         - name: zendesk_ticket_id
           description: Link to ZD Ticket

@@ -11,3 +11,4 @@ select
     created_at,
     bug_type
 from {{ ref('jira_product_bugs') }}
+where bug_type is not null

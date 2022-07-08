@@ -1,14 +1,12 @@
 version: 2
 
-sources:
-  - name: jira
-    description: |
-      Owner: Javier Gamboa
-      Tables containing all the JIRA Tickets, Boards, Sprints & Aggregations for Product Team.
-
 models:
     - name: dim_jira_boards
-      description: "JIRA Boards generated for each team"
+      description:  |
+        Owner: Javier Gamboa
+        JIRA Boards generated for each team.
+        Table which links boards to issues in a many-to-many relationship and therefore has no primary key.
+
       columns:
         - name: board_id
           description: Unique identifier of each Board
@@ -23,11 +21,15 @@ models:
 
 
     - name: dim_jira_product_bugs
-      description: "Table for Product team to assign each Bug Ticket to an especific team based on team_handling & Board fields"
+      description: |
+        Owner: Javier Gamboa
+        Table for Product team to assign each Bug Ticket to an especific team based on team_handling & Board fields
+
       columns:
         - name: issue_id
-          description: Unique identifier for each bug ticket created
+          description: PK
           tests:
+            - unique
             - not_null
         - name: bug_type
           description: Bug assigned Category (CS-DEV Admin, CS-DEV EOR, CS-DEV Contracts, CS-DEV Payments, CS-DEV Integrations, Admin, Payments or Contracts)
@@ -38,7 +40,7 @@ models:
       description: "Table to calculate the days a ticket spent in each status"
       columns:
         - name: issue_id
-          description: Unique identifier for each ticket created
+          description: PK
           tests:
             - unique
             - not_null
@@ -55,7 +57,7 @@ models:
       description: "Table to calculate the hours a ticket spent in each status"
       columns:
         - name: issue_id
-          description: Unique identifier for each ticket created
+          description: PK
           tests:
             - unique
             - not_null
@@ -350,7 +352,11 @@ models:
           description: Indicates which product line the ticket is related to
 
     - name: fact_jira_slas
-      description: "Table stating the SLAs for each ticket"
+      description: |
+        Owner: Javier Gamboa
+        Table stating the SLAs for each ticket.
+        Table which links slas to issues in a many-to-many relationship and therefore has no primary key.
+
       columns:
         - name: issue_id
           description: Unique identifier for each ticket created
@@ -382,7 +388,11 @@ models:
           description: Indicates the time in calendar hs (24hs) the timer has been running
 
     - name: fact_jira_sprints_history
-      description: "Table showing all the sprints a ticket was assigned to"
+      description:  |
+        Owner: Javier Gamboa
+        Table showing all the sprints a ticket was assigned to.
+        Table which links sprints to issues in a many-to-many relationship and therefore has no primary key.
+
       columns:
         - name: sprint_history_pk_id
           description: Unique identifier for each sprint created in each Board/project

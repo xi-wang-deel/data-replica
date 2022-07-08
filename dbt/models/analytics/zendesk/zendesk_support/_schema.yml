@@ -11,7 +11,10 @@ models:
       description: "Users details from zendesk support"
       columns:
         - name: id
-          description: User ID. Automatically assigned upon creation
+          description: Primary Key
+          tests:
+            - unique
+            - not_null
         - name: name
           description: name detail
         - name: active
@@ -81,7 +84,9 @@ models:
         - name: custom_lead_or_contact_first_name
           description: if custom field created
     - name: zd_tickets_tag_history
-      description: "Ticket Tag History table from zendesk support"
+      description: |
+        Ticket Tag History table from zendesk support
+        Table links many-to-many tags & tickets and therefore has no primary key.
       columns:
         - name: ticket_id
           description: link to tickets table
@@ -96,7 +101,9 @@ models:
         - name: tagger_name
           description: Shows the tagger name
     - name: zd_tickets_tag
-      description: "Ticket Tag  table from zendesk support showing only the current tags for each ticket"
+      description: |
+        Ticket Tag  table from zendesk support showing only the current tags for each ticket
+        Table links many-to-many tags & tickets and therefore has no primary key.
       columns:
         - name: ticket_id
           description: link to tickets table
@@ -105,7 +112,9 @@ models:
         - name: team_name
           description: team name detail
     - name: zd_tickets_field_history
-      description: "Ticket Field History table shows all changelogs for each ticket"
+      description: |
+        Ticket Field History table shows all changelogs for each ticket
+        Table links many-to-many fields & tickets and therefore has no primary key.
       columns:
         - name: ticket_id
           description: link to tickets table
@@ -159,10 +168,13 @@ models:
     - name: zd_tickets_comment
       description: "Ticket Comment table shows all existing comments in tickets - chats not included"
       columns:
+        - name: id
+          description: PK
+          tests:
+            - unique
+            - not_null
         - name: ticket_id
           description: link to tickets table
-        - name: id
-          description: comment unique identifier
         - name: created
           description: timestamp for comment creation
         - name: body
@@ -188,7 +200,9 @@ models:
         - name: comment_author_role
           description: Shows the User role
     - name: zd_tickets_field_option
-      description: "Ticket Field Option table shows all the possible options to be selected for each field"
+      description: |
+        Ticket Field Option table shows all the possible options to be selected for each field
+        Table links many-to-many fields options & fields and therefore has no primary key.
       columns:
         - name: default
           description: flags if this option is the default value for an specific field
@@ -200,7 +214,10 @@ models:
       description: "Ticket Table has all the details about the issues created in Zendesk"
       columns:
         - name: id
-          description: Unique Identifier for each ticket
+          description: PK
+          tests:
+            - unique
+            - not_null
         - name: allow_channelback
           description: Flags if the ticket allows channelback - Is False by default in our organization
         - name: assignee_id
@@ -431,7 +448,10 @@ models:
       description: "Organization  details from zendesk support"
       columns:
         - name: id
-          description: organization unique identifier
+          description: PK
+          tests:
+            - unique
+            - not_null
         - name: details
           description: organization details
         - name: external_id
@@ -460,7 +480,10 @@ models:
       description: "Group details from zendesk support"
       columns:
         - name: id
-          description: Group unique identifier
+          description: PK
+          tests:
+            - unique
+            - not_null
         - name: name
           description: Shows the group name
         - name: updated_at
@@ -473,7 +496,10 @@ models:
       description: "Group member table from zendesk support"
       columns:
         - name: id
-          description: Group Member Unique identifier
+          description: PK
+          tests:
+            - unique
+            - not_null
         - name: group_id
           description: link to groups table
         - name: user_id
@@ -482,7 +508,10 @@ models:
       description: "Forum topic table from zendesk support"
       columns:
         - name: id
-          description: Forum Unique identifier
+          description: PK
+          tests:
+            - unique
+            - not_null
         - name: name
           description: Shows the topic name
         - name: description
@@ -491,7 +520,10 @@ models:
       description: "Brand table from zendesk support"
       columns:
         - name: id
-          description: Brand Unique identifier
+          description: PK
+          tests:
+            - unique
+            - not_null
         - name: active
           description: Flags if brand is active
         - name: brand_url
@@ -505,7 +537,9 @@ models:
         - name: url
           description: Shows the api url in zendesk
     - name: zd_sla_policy_history
-      description: "Sla policy history table from zendesk support"
+      description: |
+        Sla policy history table from zendesk support
+        Table links many-to-many SLAs & Name for different teams and therefore has no primary key.
       columns:
         - name: id
           description: identifier
@@ -518,7 +552,9 @@ models:
         - name: created_at
           description: detail
     - name: zd_sla_policy_metric_history
-      description: "sla metrics table from zendesk support"
+      description: |
+        Sla metrics table from zendesk support
+        Table links many-to-many SLAs & Metrics for different priorities and therefore has no primary key.
       columns:
           - name: sla_policy_id
             description: SLA unique identifier
@@ -541,7 +577,9 @@ models:
           - name: target
             description: shows the sla goal
     - name: zd_satisfaction_rating
-      description: "Tickets ratings table from zendesk support"
+      description: |
+        Tickets ratings table from zendesk support
+        Table links many-to-many rating & tickets and therefore has no primary key.
       columns:
         - name: assignee_id
           description: link to agent
@@ -561,7 +599,10 @@ models:
       description: "Tickets Status Duration table"
       columns:
         - name: ticket_id
-          description: link to tickets table
+          description: PK
+          tests:
+            - unique
+            - not_null
         - name: closed_status_duration_hours
           description: Calculates how many hours the ticket was in "closed" status
         - name: solved_status_duration_hours
@@ -587,7 +628,9 @@ models:
         - name: ex_new_status_duration_hours
           description: Calculates how many hours the ticket was in "new" status for EX team
     - name: zd_tickets_chats
-      description: "Chats details table"
+      description:  |
+        Chats details table
+        Table links many-to-many conversation & Agents participating in the same conversation and therefore has no primary key.
       columns:
         - name: ticket_id
           description: link to tickets table
@@ -625,7 +668,10 @@ models:
       description: "Table to map every user with their organization"
       columns:
         - name: id
-          description: Table unique Identifier
+          description: PK
+          tests:
+            - unique
+            - not_null
 
         - name: user_id
           description: Link to users table
@@ -633,7 +679,9 @@ models:
         - name: organization_id
           description: Link to organizations table
     - name: zd_jira_links
-      description: "Table to join ZD tickets with escalated JIRA issues"
+      description:  |
+        Table to join ZD tickets with escalated JIRA issues
+        Table links many-to-many ZD tickets & JIRA Issues and therefore has no primary key.
       columns:
         - name: ticket_id
           description: ZD ticket unique identifier
@@ -650,7 +698,9 @@ models:
         - name: jira_link_updated_at
           description: Timestamp with jira issue last update
     - name: zd_agents_aggregations
-      description: "Table with daily aggregations to see agents performance"
+      description:  |
+        Table with daily aggregations to see agents performance.
+        Table links many-to-many days & user activity and therefore has no primary key.
       columns:
         - name: date
           description: Shows the calendar date
