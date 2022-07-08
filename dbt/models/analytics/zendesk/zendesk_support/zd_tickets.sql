@@ -134,7 +134,7 @@ root_cause_input as (
                                 'global_payroll__documentation_collection',
                                 'global_payroll__country_specific',
                                 'global_payroll__general_inquiry',
-                                'global_payroll__reports___adjustments') then 'Payroll',
+                                'global_payroll__reports___adjustments') then 'Payroll'
             when tfh.value in ('payments__client_payments__setting_up_a_payment_method',
                                 'payments__deel_advance__other',
                                 'payments__early_withdrawal__feedback/request',
@@ -155,7 +155,7 @@ root_cause_input as (
                                 'payments__client_payments__other',
                                 'payments__client_payments__failed_payment_/_payment_issue',
                                 'payments__client_payments__receipt_issues/questions',
-                                'payments__early_withdrawal__other') then 'Pay-in',
+                                'payments__early_withdrawal__other') then 'Pay-in'
             when tfh.value in ('payments__contractor_withdrawals__setting_up_a_withdrawal_-_payoneer',
                                 'payments__deel_card__card_delivery',
                                 'payments__deel_card__card_verification_issues',
