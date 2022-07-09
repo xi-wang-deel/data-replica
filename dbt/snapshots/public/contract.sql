@@ -40,8 +40,7 @@ select
     currency,
     country,
     timezone,
-    
-    termination_notice_date,
+
     termination_notice_days,
     
     withholding_tax_percentage,

@@ -86,6 +86,110 @@ models:
 
 
   - name: fact_client_activity
+    description: "Client activity table, each row is the contract activity (count of active EOR, contractor, etc. contracts) on a given day for a given client."
+    columns:
+      - name: key
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: day
+        description: "Given day of client activity"
+
+      - name: client_id
+        description: "Client ID"
+
+      - name: organization_id
+        description: "Organization ID"
+
+      - name: is_month_last_day_or_now
+        description: "Flag to identify if the day of activity is the last day of the month or the current day"
+
+      - name: client_buckets
+        description: "Size bucket that client fits into (based on the number of active contracts)"
+
+      - name: count_total_contracts_active
+        description: "Count of total active contracts"
+
+      - name: count_contractor_contracts_active
+        description: "Count of active contractor contracts"
+
+      - name: count_unique_contracts_active
+        description: "Count of unique active contracts"
+
+      - name: count_eor_contracts_active
+        description: "Count of active EOR contracts"
+
+      - name: count_exclusive_eor_contracts_active
+        description: "Count of active exclusive EOR contracts"
+
+      - name: count_nonexclusive_eor_contracts_active
+        description: "Count of active non-exclusive EOR contracts"
+
+      - name: count_milestone_contracts_active
+        description: "Count of active milestone contracts"
+
+      - name: count_fixed_contracts_active
+        description: "Count of active fixed contracts"
+
+      - name: count_payg_contracts_active
+        description: "Count of active pay-as-you-go contracts"
+
+      - name: count_shield_msas_active
+        description: "Count of active Shield MSAs"
+
+      - name: count_active_shielded_contracts
+        description: "Count of active shielded contracts"
+
+      - name: count_eor_contracts_effective
+        description: "Count of effective EOR contracts"
+
+      - name: count_exclusive_eor_contracts_effective
+        description: "Count of effective and exclusive EOR contracts"
+
+      - name: count_nonexclusive_eor_contracts_effective
+        description: "Count of effective and non-exclusive EOR contracts"
+
+      - name: count_total_invoices_paid_at
+        description: "Count of total invoices paid by a client"
+
+      - name: count_contractor_invoices_paid_at
+        description: "Count of contractor invoices paid by a client"
+
+      - name: sum_contractor_invoices_paid_at_usd
+        description: "USD Amount sum of contractor invoices paid"
+
+      - name: count_contractor_fx_invoices_paid_at
+        description: "Count of FX invoices paid by a client"
+
+      - name: sum_contractor_fx_invoices_paid_at_usd
+        description: "Amount sum of FX invoices paid by a client"
+
+      - name: count_deel_invoices_paid_at
+        description: "Count of Deel invoices (DPA, equipment, advances, etc.) paid by a client"
+
+      - name: sum_deel_invoices_paid_at_usd
+        description: "USD Amount sum of Deel invoices (DPA, equipment, advances, etc.) paid by a client"
+
+      - name: count_deel_fx_invoices_paid_at
+        description: "Count of FX Deel invoices (DPA, equipment, advances, etc.) paid by a client"
+
+      - name: sum_deel_fx_invoices_paid_at_usd
+        description: "Amount sum of FX Deel invoices (DPA, equipment, advances, etc.) paid by a client"
+
+      - name: count_mass_pay_invoices_paid_at
+        description: "Count of mass invoices paid by a client"
+
+      - name: sum_mass_pay_invoices_paid_at_usd
+        description: "USD Amount sum of mass invoices paid by a client"
+
+      - name: count_mass_pay_fx_invoices_paid_at
+        description: "Count of FX mass invoices paid by a client"
+
+      - name: sum_mass_pay_fx_invoices_paid_at_usd
+        description: "USD amount sum of FX mass invoices paid by a client"
+
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
@@ -95,6 +199,122 @@ models:
 
 
   - name: fact_contractor_activity
+    description: "Contractor activity table, each row is the contract activity (count of active contractor, etc. contracts) on a given day for a given contractor."
+    columns:
+      - name: key
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: day
+        description: "Given day of client activity"
+
+      - name: contractor_id
+        description: "Contractor ID"
+
+      - name: organization_id
+        description: "Organization ID"
+
+      - name: is_month_last_day_or_now
+        description: "Flag to identify if the day of activity is the last day of the month or the current day"
+
+      - name: is_end_of_quarter_or_now
+        description: "Flag to identify if the day of activity is the last day of the quarter or the current day"
+
+      - name: count_total_contracts_active
+        description: "Count of total active contracts"
+
+      - name: count_contractor_contracts_active
+        description: "Count of active contractor contracts"
+
+      - name: count_unique_contracts_active
+        description: "Count of unique active contracts"
+
+      - name: count_eor_contracts_active
+        description: "Count of active EOR contracts"
+
+      - name: count_exclusive_eor_contracts_active
+        description: "Count of active exclusive EOR contracts"
+
+      - name: count_nonexclusive_eor_contracts_active
+        description: "Count of active non exclusive EOR contracts"
+
+      - name: count_milestone_contracts_active
+        description: "Count of active milestone contracts"
+
+      - name: count_fixed_contracts_active
+        description: "Count of active fixed contracts"
+
+      - name: count_payg_contracts_active
+        description: "Count of active pay-as-you-go contracts"
+
+      - name: count_active_shielded_contracts
+        description: "Count of active shielded contracts"
+
+      - name: count_eor_contracts_effective
+        description: "Count of effective EOR contracts"
+
+      - name: count_exclusive_eor_contracts_effective
+        description: "Count of effective and exclusive EOR contracts"
+
+      - name: count_nonexclusive_eor_contracts_effective
+        description: "Count of effective and non-exclusive EOR contracts"
+
+      - name: count_total_invoices_paid_at
+        description: "Count of total invoices paid at a given activity day"
+
+      - name: count_contractor_invoices_paid_at
+        description: "Count of contractor invoices paid at a given activity day"
+
+      - name: sum_contractor_invoices_paid_at_usd
+        description: "USD amount sum of contractor invoices paid at a given activity day"
+
+      - name: count_contractor_fx_invoices_paid_at
+        description: "Count of contractor FX invoices paid at a given activity day"
+
+      - name: sum_contractor_fx_invoices_paid_at_usd
+        description: "USD amount sum of contractor FX invoices paid at a given activity day"
+
+      - name: count_deel_invoices_paid_at
+        description: "Count of Deel invoices (DPA, equipment, advances, etc.) paid at a given activity day"
+
+      - name: sum_deel_invoices_paid_at_usd
+        description: "USD amount sum of Deel invoices (DPA, equipment, advances, etc.) paid at a given activity day"
+
+      - name: count_deel_fx_invoices_paid_at
+        description: "Count of Deel FX invoices (DPA, equipment, advances, etc.) paid at a given activity day"
+
+      - name: sum_deel_fx_invoices_paid_at_usd
+        description: "USD amount sum of Deel FX invoices (DPA, equipment, advances, etc.) paid at a given activity day"
+
+      - name: count_mass_pay_invoices_paid_at
+        description: "Count of mass pay invoices paid at a given activity day"
+
+      - name: sum_mass_pay_invoices_paid_at_usd
+        description: "USD amount sum of mass pay invoices paid at a given activity day"
+
+      - name: count_mass_pay_fx_invoices_paid_at
+        description: "Count of mass pay FX invoices paid at a given activity day"
+
+      - name: sum_mass_pay_fx_invoices_paid_at_usd
+        description: "USD amount sum of mass pay FX invoices paid at a given activity day"
+
+      - name: count_total_advances_active
+        description: ""
+
+      - name: sum_total_advance_amount_active_usd
+        description: "USD amount sum of contractor advances on a given activity day"
+
+      - name: sum_total_advance_revenue_active_usd
+        description: "USD amount of contractor advances revenue on a given activity day"
+
+      - name: sum_total_advance_purchased_active_usd
+        description: "USD amount of purchased advances (discount + advance amounts) on a given activity day"
+
+      - name: sum_total_advance_outstanding_usd
+        description: "Outstanding USD amount of advances on a given activity day"
+
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
@@ -105,8 +325,286 @@ models:
 
   - name: fact_contracts
     description: "Main contracts table"
+    Owner: Guillermo Garcia
     columns:
       - name: contract_id
+        description: Technical ID
+        tests:
+          - unique
+          - not_null
+
+      - name: client_profile_id
+        description: "Client profile ID"
+
+      - name: contractor_profile_id
+        description: "Contractor profile ID"
+
+      - name: client_legal_entity_id
+        description: "Client legal entity ID"
+
+      - name: creator_profile_id
+        description: "Contract creator profile ID"
+
+      - name: team_id
+        description: "Team ID"
+
+      - name: eor_team_id
+        description: "EOR Team ID"
+
+      - name: organization_id
+        description: "Organization ID"
+
+      - name: owner_id
+        description: "Owner ID"
+
+      - name: template_id
+        description: "Contract template ID"
+
+      - name: job_title_id
+        description: "Job title ID"
+
+      - name: seniority_id
+        description: "Seniority ID"
+
+      - name: contract_oid
+        description: "Contract OID"
+
+      - name: admin_dash_link
+        description: "Contract admin dashboard link"
+
+      - name: name
+        description: "Contract(or) Name"
+
+      - name: state
+        description: "Country state (location) of the contract"
+
+      - name: job_title_name
+        description: "Name of the contract's job title"
+
+      - name: seniority_level
+        description: "Job seniority level"
+
+      - name: seniority_name
+        description: "Job seniority name"
+
+      - name: contract_type
+        description: "Type of contract (payg tasks, time based, etc.)"
+
+      - name: contract_type_group
+        description: '{{ doc("contract_type_group") }}'
+
+      - name: is_latest_contract_for_contractor
+        description: "Boolean flag (true/false) to identify if contract is latest contract"
+
+      - name: completed_at
+        description: "Date of (actual) contract completion"
+
+      - name: completion_date
+        description: "Date of (estimated) contract completion"
+
+      - name: effective_date
+        description: "Date when contract becomes effective (start date)"
+
+      - name: client_signed_at
+        description: "Client signature date"
+
+      - name: contractor_signed_at
+        description: "Contractor signature date"
+
+      - name: first_sign
+        description: "First party to sign contract (client/contractor)"
+
+      - name: status
+        description: '{{ doc("contract_status") }}'
+
+      - name: is_shielded
+        description: "Boolean flag to identify if contract is shielded"
+
+      - name: currency
+        description: "Payment currency of the contract"
+
+      - name: country
+        description: "Contract country"
+
+      - name: timezone
+        description: "Contract timezone"
+
+      - name: termination_notice_days
+        description: "Contract termination notice days"
+
+      - name: withholding_tax_percentage
+        description: "Withholding tax rate for the contract"
+
+      - name: invited_client_email
+        description: "Client email"
+
+      - name: note
+        description: "Note attached to contract"
+
+      - name: who_reports
+        description: "Flag to identify who is allowed to submit work"
+
+      - name: approves
+        description: "Number of approves required"
+
+      - name: invited_contractor_email
+        description: "Contractor email"
+
+      - name: is_contractor_invited
+        description: "Boolean flag to identify if contractor invitation has been sent"
+
+      - name: may_have_equity
+        description: "Boolean flag to identify if contract could have equity"
+
+      - name: description
+        description: "Contract description"
+
+      - name: special_clause
+        description: "Special Clauses description"
+
+      - name: client_signature
+        description: "Client signature"
+
+      - name: pdf
+        description: "Contract PDF"
+
+      - name: attachment
+        description: "Contract attachments"
+
+      - name: additional_information_reviewed_at
+        description: "Date when additional information was reviewed"
+
+      - name: signed_completion_date
+        description: "Contract completion date, signed"
+
+      - name: contractor_signature
+        description: "Contractor signature"
+
+      - name: is_main_income
+        description: "Boolean flag to identify if contract is main income of contractor."
+
+      - name: country_specific_check_items_done
+        description: "Boolean flag to identify if contract has completed country specific items"
+
+      - name: is_active_now
+        description: "Boolean flag to identify if contract is currently active"
+
+      - name: data
+        description: "JSON with additional information (Mandatory documents, main income and using sav "
+
+      - name: created_at
+        description: "Contract creation date"
+
+      - name: updated_at
+        description: "Contract update date"
+
+      - name: first_payment_at
+        description: "Contract's first payment date"
+
+      - name: last_payment_at
+        description: "Last payment date for the contract"
+
+      - name: new_or_renewal_payment
+        description: '{{ doc("new_or_renewal_payment") }}'
+
+      - name: termination_notice_days_group
+        description: "Bucket for which the contract's termination notice days fits into"
+
+      - name: time_to_countersign
+        description: "Time elapsed to countersign contract"
+
+      - name: days_to_start
+        description: "Days until contract start date"
+
+      - name: days_to_start_bucket
+        description: "Distribution bucket for days until contract start date"
+
+      - name: next_payment_due_at
+        description: "Contract's next payment due date"
+
+      - name: payment_cycle_status
+        description: "Contract's payment cycle status"
+
+      - name: created_date_category
+        description: "Category for contract creation date (created in the last 30 days or +30 days ago)"
+
+      - name: contractor_signed_at_updated_date
+        description: "Updated contractor signature date"
+
+      - name: is_salary_insight_match
+        description: "Boolean flag to identify if contract is match for salary insights product"
+
+      - name: confidence
+        description: ""
+
+      - name: is_only_missing_country
+        description: "Boolean flag to identify if contract is missing country data"
+
+      - name: is_only_missing_seniority
+        description: "Boolean flag to identify if contract is missing seniority data"
+
+      - name: is_only_missing_jobtitle
+        description: "Boolean flag to identify if contract is missing job title data"
+
+      - name: month_scaling
+        description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
+
+      - name: salary_histogram_bucket
+        description: "Salary distribution bucket for which the contract's salary fits into"
+
+      - name: last_status_updated_at
+        description: "Contract's last status update date"
+
+      - name: eor_start_date_buffer
+        description: ""
+
+      - name: has_pending_ws
+        description: "Boolean flag to identify if the contract has pending work statement"
+
+  - name: fact_draft_contracts
+    description: "Fact table for contract drafts"
+    Owner: Guillermo Garcia
+    columns:
+      - name: draft_contract_id
+        description: Technical ID
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "Contract's ID that was created from contract draft. Null if no contracts were created using draft"
+
+      - name: organization_id
+        description: "Organization ID for organization that created draft"
+
+      - name: integration_type
+        description: "Integrated software used for contract draft"
+
+      - name: draft_name
+        description: "Name assigned to contract draft"
+
+      - name: contract_type
+        description: "Contract type of the contract draft"
+
+      - name: data
+        description: "JSON with additional data points relating to the draft contract"
+
+      - name: created_at
+        description: "Contract draft creation date"
+
+      - name: updated_at
+        description: "Contract draft update date"
+
+      - name: deleted_at
+        description: "Contract draft deletion date"
+
+  - name: fact_invoices
+    description: >
+      Main invoices table, containts both child and parent invoices.
+      - [parent_invoice_id=false] Child invoices have root_invoice_id = parent_invoice_id
+      - [parent_invoice_id=true]Parent invoices have root_invoice_id = null
+    columns:
+      - name: invoice_id
         description: Technical ID
         tests:
           - unique
@@ -138,19 +636,57 @@ models:
       - name: payment_cycle_id
         description: "Link to payment cycles table"
 
-
-  - name: fact_invoices
-    description: |
-      Main invoices table, containts both child and parent invoices.  
-      - [parent_invoice_id=false] Child invoices have root_invoice_id = parent_invoice_id  
-      - [parent_invoice_id=true]Parent invoices have root_invoice_id = null
+  - name: fact_saas_fees
+    description: "Fact table of SaaS (software as a service) fees"
+    Owner: Guillermo Garcia
     columns:
-      - name: invoice_id
+      - name: saas_fees_id
         description: Technical ID
         tests:
           - unique
           - not_null
 
+      - name: contract_id
+        description: "Contract ID to which the SaaS fee corresponds to"
+
+      - name: team_id
+        description: "Team ID to which the SaaS fee corresponds to"
+
+      - name: organization_id
+        description: "Organization ID to which the SaaS fee corresponds to"
+
+      - name: profile_id
+        description: "Profile ID to which the SaaS fee corresponds to"
+
+      - name: type
+        description: "Type of SaaS fee"
+
+      - name: amount
+        description: "Amount of the SaaS fee"
+
+      - name: reason_for_trial
+        description: ""
+
+      - name: trial_end_at
+        description: "Trial period ending date"
+
+      - name: pricing_type
+        description: "Type of pricing (Startup, standard, custom, etc.)"
+
+      - name: deel_fee_percent
+        description: "Percentage of Deel Fee"
+
+      - name: saas_fee_pricing
+        description: "Description of SaaS fee pricing"
+
+      - name: created_at
+        description: "SaaS fee record creation date"
+
+      - name: updated_at
+        description: "Saas fee record update date"
+
+      - name: deleted_at
+        description: "Saas fee record deletion date"
 
   - name: fact_payment_cycle
     description: |

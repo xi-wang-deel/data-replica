@@ -146,8 +146,7 @@ select
         when 'America/Punta_Arenas' then 'America/Santiago'
         else cs.timezone
     end as timezone,
-    
-    cs.termination_notice_date,
+
     cs.termination_notice_days,
     
     cs.withholding_tax_percentage,
