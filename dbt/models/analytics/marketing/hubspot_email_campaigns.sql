@@ -23,6 +23,7 @@ group by 1,2
 )
 
 select
+    {{ dbt_utils.surrogate_key(['c.name', 'c.day']) }} as pk,
     c.name,
     c.day,
     sum(c.sent_count) as sent,
@@ -41,4 +42,4 @@ left join --transformation.dbt_attribution.attribution_whole_funnel_pivot a
         {{ ref('attribution_whole_funnel_pivot') }} a
     on c.name = a.campaign
     and c.day = a.period::date
-group by 1,2
+group by 1,2,3

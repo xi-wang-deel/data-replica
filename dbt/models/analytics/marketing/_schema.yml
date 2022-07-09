@@ -1,0 +1,641 @@
+version: 2
+
+models:
+    - name: clients_for_case_studies
+      description: >
+        Owner: Ramazan Basaran. List of clients in order to use in case studies
+      columns:
+        - name: name
+          description: Primary key. Organization name.
+          tests:
+            - unique
+            - not_null
+        - name: account_owner
+          description: Account owner of organization. It is fetched from Salesforce.
+        - name: company_size_segment
+          description: '{{ doc("company_size_segment") }}'
+        - name: billing_country_code
+          description: Billing country of an organization. It could be different than legal entity country. It registered as alpha2 country code.
+        - name: first_payment_date
+          description: Date of first payment made by an organization.
+        - name: main_value
+          description: Main value to use Deel for an organization. It is filled by AOs on Salesforce.
+        - name: main_pain_point
+          description: Main pain point of an organization that encourages them to use Deel. It is filled by AOs on Salesforce.
+        - name: day
+          description: Date
+        - name: shield_revenue
+          description: Sum of revenue that is paid by organization for deel shield product
+        - name: premium_revenue
+          description: Sum of revenue that is paid by organization for deel premium product
+        - name: equipment_revenue
+          description: Sum of revenue that is paid to deel by organization for equipment expenses
+        - name: active_eor
+          description: Count of active EORs of an organization
+        - name: active_individual_contractor
+          description: Count of active individual contractors of an organization
+        - name: crypto_invoice_issued
+          description: Count of crypto invoices issued by an organization. Not crypto withdrawal, organizations add balance to their Deel account by crypto invoice.
+        - name: dpa_issued
+          description: Count of Data Processing Agreement (DPA) issued
+
+    - name: dim_campaign
+      description: >
+        Owner: Bilal Muhammad. Marketing campaigns properties table. It may be used as reference table if any data of
+        marketing campaigns is needed.
+      columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+        - name: campaign_name
+          description: >
+            Name of the campaign. It is created by Marketing team by following naming convention. 
+            Adset name is used as campaign name for facebook paid ads.
+        - name: campaign_id
+          description: ID of the campaign. It is automatically assigned by marketing platforms.
+        - name: channel
+          description: '{{ doc("channel") }}'
+        - name: campaign_region
+          description: '{{ doc("campaign_region") }}'
+        - name: campaign_type
+          description: '{{ doc("campaign_type") }}'
+        - name: campaign_group
+          description: '{{ doc("campaign_group") }}'
+
+    - name: fact_inbound_leads
+      description: >
+        Owner: Ramazan Basaran. Inbound leads enriched with Heap channel data. It used as base table for many Looker views/dashboards
+        for Growth team.
+      columns:
+        - name: lead_id
+          description: Primary key. ID of lead
+          tests:
+            - unique
+            - not_null
+        - name: lead_email
+          description: Email address of lead
+        - name: lead_name
+          description: Name of lead. Contains but first and last name.
+        - name: first_name
+          description: First name of lead
+        - name: last_name
+          description: Last name of lead
+        - name: industry
+          description: Industry that lead is working in
+        - name: job_title
+          description: Job title of lead
+        - name: lead_country_code
+          description: Country code of lead. It is registered as alpha2 country code.
+        - name: no_of_contractors
+          description: Count of contractors.
+        - name: company_name
+          description: Company name of lead.
+        - name: company_website
+          description: Company website of lead.
+        - name: company_size
+          description: '{{ doc("company_size_segment") }}'
+        - name: lead_phone_number
+          description: Phone number of lead.
+        - name: lead_phone_number_int
+          description: Phone number of lead as integer characters.
+        - name: status
+          description: '{{ doc("lead_status") }}'
+        - name: unqualified_reason
+          description: The details of why lead status is unqualified.
+        - name: lead_source
+          description: Inbound source of Lead. It is filled by AEs on Salesforce.
+        - name: lead_source_details
+          description: Details of Inbound source of Lead. It is filled by AEs on Salesforce.
+        - name: lead_owner
+          description: ID of lead owner sales agent.
+        - name: partner_ref_code
+          description: Code of partnership referral
+        - name: inbound_product_interest
+          description: Answers of "what do you need help with" question on lead form
+        - name: lead_created_date
+          description: Date of lead is created.
+        - name: first_demo_date
+          description: Date of first demo is booked.
+        - name: no_show_date
+          description: Date of no show to demo if lead didnt attend to demo.
+        - name: is_converted
+          description: True if lead is converted to an opportunity.
+        - name: converted_date
+          description: Date of lead is converted to an opportunity.
+        - name: opportunity_id
+          description: ID of opportunity if lead is converted to opportunity.
+        - name: stage_name
+          description: '{{ doc("opp_stage_name") }}'
+        - name: is_heap_joined
+          description: Whether session info of lead email is found on Heap and can be attributed to marketing channels.
+        - name: device_first_touch
+          description: device type of lead in the first session on Deel website.
+        - name: device_last_touch
+          description: device type of lead in the last session on Deel website.
+        - name: country_first_touch
+          description: country info of lead in the first session on Deel website.
+        - name: country_last_touch
+          description: country info of lead in the last session on Deel website.
+        - name: channel_first_touch
+          description: '{{ doc("channel_touch") }}'
+        - name: channel_last_touch
+          description: '{{ doc("channel_touch") }}'
+        - name: campaign_first_touch
+          description: marketing campaign of lead in the first session on Deel website.
+        - name: campaign_last_touch
+          description: marketing campaign of lead in the last session on Deel website.
+        - name: ad_first_touch
+          description: marketing ad of lead in the first session on Deel website.
+        - name: ad_last_touch
+          description: marketing ad of lead in the last session on Deel website.
+        - name: keyword_first_touch
+          description: marketing keyword of lead in the first session on Deel website.
+        - name: keyword_last_touch
+          description: marketing keyword of lead in the last session on Deel website.
+        - name: place_first_touch
+          description: marketing ad place of lead in the first session on Deel website.
+        - name: place_last_touch
+          description: marketing ad place of lead in the last session on Deel website.
+        - name: demo_form_submitted
+          description: Count of demo form submitted. Always 1 because lead id is only created if demo form is submitted.
+        - name: demo_booked
+          description: Count of demo booked.
+        - name: demo_completed
+          description: Count of demo completed.
+        - name: demo_converted
+          description: Count of demo converted to opportunity.
+        - name: demo_closed
+          description: Count of demo closed as won.
+
+    - name: fact_inbound_leads_attribution
+      description: >
+        Owner: Ramazan Basaran. Inbound leads enriched with Heap channel data and split to have row for first touch 
+        and row for last touch. 50-50 attribution logic is applied here to Leads.
+      columns:
+        - name: lead_id
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+        - name: lead_email
+          description: Email address of lead
+        - name: lead_name
+          description: Name of lead. Contains but first and last name.
+        - name: first_name
+          description: First name of lead
+        - name: last_name
+          description: Last name of lead
+        - name: industry
+          description: Industry that lead is working in
+        - name: job_title
+          description: Job title of lead
+        - name: lead_country_code
+          description: Country code of lead. It is registered as alpha2 country code.
+        - name: no_of_contractors
+          description: Count of contractors.
+        - name: company_name
+          description: Company name of lead.
+        - name: company_website
+          description: Company website of lead.
+        - name: company_size
+          description: '{{ doc("company_size_segment") }}'
+        - name: lead_phone_number
+          description: Phone number of lead.
+        - name: lead_phone_number_int
+          description: Phone number of lead as integer characters.
+        - name: status
+          description: '{{ doc("lead_status") }}'
+        - name: unqualified_reason
+          description: The details of why lead status is unqualified.
+        - name: lead_source
+          description: Inbound source of Lead. It is filled by AEs on Salesforce.
+        - name: lead_source_details
+          description: Details of Inbound source of Lead. It is filled by AEs on Salesforce.
+        - name: lead_owner
+          description: ID of lead owner sales agent.
+        - name: partner_ref_code
+          description: Code of partnership referral
+        - name: inbound_product_interest
+          description: Answers of "what do you need help with" question on lead form
+        - name: lead_created_date
+          description: Date of lead is created.
+        - name: first_demo_date
+          description: Date of first demo is booked.
+        - name: no_show_date
+          description: Date of no show to demo if lead didnt attend to demo.
+        - name: is_converted
+          description: True if lead is converted to an opportunity.
+        - name: converted_date
+          description: Date of lead is converted to an opportunity.
+        - name: opportunity_id
+          description: ID of opportunity if lead is converted to opportunity.
+        - name: stage_name
+          description: '{{ doc("opp_stage_name") }}'
+        - name: opportunity_id
+          description: ID of opportunity if lead is converted to opportunity.
+        - name: account_id
+          description: ID of account owner on salesforce.
+        - name: is_heap_joined
+          description: Whether session info of lead email is found on Heap and can be attributed to marketing channels.
+        - name: device
+          description: device type of lead in the session on Deel website.
+        - name: channel
+          description: '{{ doc("channel_touch") }}'
+        - name: campaign
+          description: marketing campaign of lead in the session on Deel website.
+        - name: campaign_region
+          description: '{{ doc("campaign_region") }}'
+        - name: ad
+          description: marketing ad of lead in the session on Deel website.
+        - name: keyword
+          description: marketing keyword of lead in the session on Deel website.
+        - name: place
+          description: marketing ad place of lead in the session on Deel website.
+        - name: demo_form_submitted
+          description: Count of demo form submitted. Always 1 because lead id is only created if demo form is submitted.
+        - name: demo_booked
+          description: Count of demo booked.
+        - name: demo_completed
+          description: Count of demo completed.
+        - name: demo_converted
+          description: Count of demo converted to opportunity.
+        - name: demo_closed
+          description: Count of demo closed as won.
+
+    - name: fact_outbound_leads
+      description: >
+        Owner: Ramazan Basaran. Outbound leads enriched with Heap channel data
+      columns:
+        - name: lead_id
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+        - name: lead_email
+          description: Email address of lead
+        - name: lead_name
+          description: Name of lead. Contains but first and last name.
+        - name: first_name
+          description: First name of lead
+        - name: last_name
+          description: Last name of lead
+        - name: industry
+          description: Industry that lead is working in
+        - name: job_title
+          description: Job title of lead
+        - name: lead_country_code
+          description: Country code of lead. It is registered as alpha2 country code.
+        - name: no_of_contractors
+          description: Count of contractors.
+        - name: company_name
+          description: Company name of lead.
+        - name: company_website
+          description: Company website of lead.
+        - name: company_size
+          description: '{{ doc("company_size_segment") }}'
+        - name: lead_phone_number
+          description: Phone number of lead.
+        - name: lead_phone_number_int
+          description: Phone number of lead as integer characters.
+        - name: status
+          description: '{{ doc("lead_status") }}'
+        - name: unqualified_reason
+          description: The details of why lead status is unqualified.
+        - name: lead_source
+          description: Inbound source of Lead. It is filled by AEs on Salesforce.
+        - name: lead_source_details
+          description: Details of Inbound source of Lead. It is filled by AEs on Salesforce.
+        - name: lead_owner
+          description: ID of lead owner sales agent.
+        - name: partner_ref_code
+          description: Code of partnership referral
+        - name: inbound_product_interest
+          description: Answers of "what do you need help with" question on lead form
+        - name: lead_created_date
+          description: Date of lead is created.
+        - name: first_demo_date
+          description: Date of first demo is booked.
+        - name: no_show_date
+          description: Date of no show to demo if lead didnt attend to demo.
+        - name: is_converted
+          description: True if lead is converted to an opportunity.
+        - name: converted_date
+          description: Date of lead is converted to an opportunity.
+        - name: opportunity_id
+          description: ID of opportunity if lead is converted to opportunity.
+        - name: stage_name
+          description: '{{ doc("opp_stage_name") }}'
+        - name: is_heap_joined
+          description: Whether session info of lead email is found on Heap and can be attributed to marketing channels.
+        - name: device_first_touch
+          description: device type of lead in the first session on Deel website.
+        - name: device_last_touch
+          description: device type of lead in the last session on Deel website.
+        - name: country_first_touch
+          description: country info of lead in the first session on Deel website.
+        - name: country_last_touch
+          description: country info of lead in the last session on Deel website.
+        - name: channel_first_touch
+          description: '{{ doc("channel_touch") }}'
+        - name: channel_last_touch
+          description: '{{ doc("channel_touch") }}'
+        - name: campaign_first_touch
+          description: marketing campaign of lead in the first session on Deel website.
+        - name: campaign_last_touch
+          description: marketing campaign of lead in the last session on Deel website.
+        - name: ad_first_touch
+          description: marketing ad of lead in the first session on Deel website.
+        - name: ad_last_touch
+          description: marketing ad of lead in the last session on Deel website.
+        - name: keyword_first_touch
+          description: marketing keyword of lead in the first session on Deel website.
+        - name: keyword_last_touch
+          description: marketing keyword of lead in the last session on Deel website.
+        - name: place_first_touch
+          description: marketing ad place of lead in the first session on Deel website.
+        - name: place_last_touch
+          description: marketing ad place of lead in the last session on Deel website.
+        - name: demo_form_submitted
+          description: Count of demo form submitted. Always 1 because lead id is only created if demo form is submitted.
+        - name: demo_booked
+          description: Count of demo booked.
+        - name: demo_completed
+          description: Count of demo completed.
+        - name: demo_converted
+          description: Count of demo converted to opportunity.
+        - name: demo_closed
+          description: Count of demo closed as won.
+
+    - name: fact_outbound_leads_attribution
+      description: >
+        Owner: Ramazan Basaran. Outbound leads enriched with Heap channel data and split to have row for first touch 
+        and row for last touch. 50-50 attribution logic is applied here to Leads.
+      columns:
+        - name: lead_id
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+        - name: lead_email
+          description: Email address of lead
+        - name: lead_name
+          description: Name of lead. Contains but first and last name.
+        - name: first_name
+          description: First name of lead
+        - name: last_name
+          description: Last name of lead
+        - name: industry
+          description: Industry that lead is working in
+        - name: job_title
+          description: Job title of lead
+        - name: lead_country_code
+          description: Country code of lead. It is registered as alpha2 country code.
+        - name: no_of_contractors
+          description: Count of contractors.
+        - name: company_name
+          description: Company name of lead.
+        - name: company_website
+          description: Company website of lead.
+        - name: company_size
+          description: '{{ doc("company_size_segment") }}'
+        - name: lead_phone_number
+          description: Phone number of lead.
+        - name: lead_phone_number_int
+          description: Phone number of lead as integer characters.
+        - name: status
+          description: '{{ doc("lead_status") }}'
+        - name: unqualified_reason
+          description: The details of why lead status is unqualified.
+        - name: lead_source
+          description: Inbound source of Lead. It is filled by AEs on Salesforce.
+        - name: lead_source_details
+          description: Details of Inbound source of Lead. It is filled by AEs on Salesforce.
+        - name: lead_owner
+          description: ID of lead owner sales agent.
+        - name: partner_ref_code
+          description: Code of partnership referral
+        - name: lead_created_date
+          description: Date of lead is created.
+        - name: first_demo_date
+          description: Date of first demo is booked.
+        - name: no_show_date
+          description: Date of no show to demo if lead didnt attend to demo.
+        - name: is_converted
+          description: True if lead is converted to an opportunity.
+        - name: converted_date
+          description: Date of lead is converted to an opportunity.
+        - name: opportunity_id
+          description: ID of opportunity if lead is converted to opportunity.
+        - name: stage_name
+          description: '{{ doc("opp_stage_name") }}'
+        - name: opportunity_id
+          description: ID of opportunity if lead is converted to opportunity.
+        - name: account_id
+          description: ID of account owner on salesforce.
+        - name: is_heap_joined
+          description: Whether session info of lead email is found on Heap and can be attributed to marketing channels.
+        - name: device
+          description: device type of lead in the session on Deel website.
+        - name: channel
+          description: '{{ doc("channel_touch") }}'
+        - name: campaign
+          description: marketing campaign of lead in the session on Deel website.
+        - name: campaign_region
+          description: '{{ doc("campaign_region") }}'
+        - name: ad
+          description: marketing ad of lead in the session on Deel website.
+        - name: keyword
+          description: marketing keyword of lead in the session on Deel website.
+        - name: place
+          description: marketing ad place of lead in the session on Deel website.
+        - name: demo_form_submitted
+          description: Count of demo form submitted. Always 1 because lead id is only created if demo form is submitted.
+        - name: demo_booked
+          description: Count of demo booked.
+        - name: demo_completed
+          description: Count of demo completed.
+        - name: demo_converted
+          description: Count of demo converted to opportunity.
+        - name: demo_closed
+          description: Count of demo closed as won.
+
+    - name: gtm_funnel_action_date
+      description: >
+        Owner: Ramazan Basaran. All steps of the funnel with corresponding action dates so in specific day 
+        how many demos were booked, how many demos were converted etc
+      columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+        - name: date
+          description: day of the actions
+          tests:
+          - not_null
+        - name: lead_country
+        - name: no_of_contractors
+        - name: channel
+          tests:
+            - not_null
+        - name: campaign
+        - name: ad
+
+    - name: heap_website_sessions
+      description: >
+        Owner: Ramazan Basaran. Daily session and visitor data of website for each url and campaign
+      columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+
+    - name: hubspot_email_campaigns
+      description: >
+        Owner: Ramazan Basaran. Metrics of email campaigns sent via Hubspot, enriched with session and demo booked
+      columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+
+    - name: mailing_list
+      description: >
+        Owner: Ramazan Basaran. List of emails of client/contractor/prospect.
+        Growth team uses these lists for marketing email campaigns.
+      columns:
+        - name: profile_id
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+
+    - name: multi_channel_ovierview_dashboard
+      description: >
+        Owner: Ramazan Basaran. Channels of all leads with other category split accordingly between the rest
+      columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+        - name: period
+          description: Day of the aggregation
+          tests:
+            - not_null
+        - name: channel
+          description: channel aggregation for GTM funnel data
+          tests:
+            - not_null
+
+    - name: paid_performance
+      description: >
+        Owner: Ramazan Basaran. Final table with the performance of paid campaigns, ad platform and session data joined.
+        It shows both attributed lead/demo credit and marketing spending. This is source table for marketing spending.
+      columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+        - name: day
+          description: Day of the performance metrics aggregated
+          tests:
+            - not_null
+        - name: campaign
+          description: Name of campaign specified in campaign platform
+          tests:
+            - not_null
+        - name: campaign_type
+          description: Type of the campaign
+          tests:
+            - not_null
+        - name: channel
+          description: Platform the metrics are from
+          tests:
+            - not_null
+            - accepted_values:
+                values: ['linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads','twitter_paid_ads','quora_paid_ads','capterra','g2']
+
+    - name: paid_performance_with_countries
+      description: >
+        Owner: Ramazan Basaran. Final table with the performance of paid campaigns, ad platform and session data joined
+        with country breakdown. It shows both attributed lead/demo credit and marketing spending. 
+        This is source table for marketing spending if you are interested in country breakdown.
+      columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+        - name: day
+          description: Day of the performance metrics aggregated
+          tests:
+            - not_null
+        - name: campaign
+          description: Name of campaign specified in campaign platform
+          tests:
+            - not_null
+        - name: campaign_type
+          description: Type of the campaign
+          tests:
+            - not_null
+        - name: campaign_group
+          description: Group of the campaign
+          tests:
+            - not_null
+        - name: campaign_region
+          description: Region of the campaign
+          tests:
+            - not_null
+        - name: channel
+          description: Platform the metrics are from
+          tests:
+            - not_null
+            - accepted_values:
+                values: ['linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads']
+
+    - name: resource_downloads_attribution
+      description: >
+        Owner: Ramazan Basaran. All unique resource downloads (unique for pair resource:email) 
+        with the first touch and last touch channels from Heap. 50-50 attribution logic is applied here to downloads.
+      columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
+        - name: conversion_id
+          description: Hubspot ID unique for each form submission
+          tests:
+            - not_null
+        - name: contact_id
+          description: Hubspot ID for client in CRM
+          tests:
+            - not_null
+        - name: page_url
+          description: Page on which download was initiated
+          tests:
+            - not_null
+        - name: gated_asset
+          description: Title of asset which was downloaded
+          tests:
+            - not_null
+        - name: channel
+          description: Channel of origin for user who downlaoded the gated asset
+          tests:
+            - not_null
+
+    - name: search_keywords
+      description: >
+        Owner: Ramazan Basaran. Google search console data that shows organic search performance of our website
+      columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null

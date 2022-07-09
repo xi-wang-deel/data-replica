@@ -291,7 +291,7 @@ last_day_with_conversion as (
     group by 1,2
 ),
 
-final_table as (
+final_table_base as (
     select
         f.day,
         f.channel,
@@ -369,16 +369,51 @@ google_id_overwrite as (
         campaign_name
     from all_platform_data_google
     where campaign_id in (select distinct campaign
-                        from final_table
+                        from final_table_base
                         where channel = 'google_paid_ads'
                             and campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
-)
+),
 
+final_table as (
 select
     f.day,
     f.channel,
-    COALESCE(case when f.campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then o.campaign_name
-        else f.campaign end, 'campaign_not_available') as campaign,
+    coalesce(o.campaign_name, f.campaign) as campaign,
+    f.campaign_type,
+    f.ad_type,
+    f.campaign_group,
+    f.campaign_region,
+    f.campaign_status,
+    f.day_of_campaign,
+    f.latest_day_of_campaign,
+    f.clicks,
+    f.impressions,
+    f.engagements,
+    f.conversions,
+    f.spend,
+    f.cumulative_spend,
+    f.uniques,
+    f.leads,
+    f.demos_booked,
+    f.cumulative_demos_booked,
+    f.demos_completed,
+    f.sqos,
+    f.cumulative_sqos,
+    f.closed,
+    f.resources_downloaded,
+    f.spend_since_latest_conversion,
+    f.days_since_latest_conversion,
+    f.days_since_latest_spend
+from final_table_base f
+left join google_id_overwrite o
+    on f.campaign = o.campaign_id::text
+)
+
+select
+    {{ dbt_utils.surrogate_key(['f.day', 'f.channel', 'f.campaign']) }} as pk,
+    f.day,
+    f.channel,
+    f.campaign,
     f.campaign_type,
     f.ad_type,
     f.campaign_group,
@@ -405,6 +440,5 @@ select
     f.days_since_latest_conversion,
     f.days_since_latest_spend
 from final_table f
-full outer join google_id_overwrite o
-    on f.campaign = o.campaign_id::text
 order by 2,3,1
+

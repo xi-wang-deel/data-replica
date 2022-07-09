@@ -54,8 +54,9 @@ with hubspot_with_heap as (
             left join {{ ref('channels_before_download') }} as cbd
             on dfs.contact_email = cbd.email
                 and dfs.page_url = cbd.gated_asset_path
-)
+),
 
+unioned as (
 select
     hubspot_with_heap.conversion_id,
     hubspot_with_heap.contact_id,
@@ -133,6 +134,31 @@ select
     0.5 as resource_downloaded
 from hubspot_with_heap
     where hubspot_with_heap.to_split = 1
+)
 
-
-
+select
+    {{ dbt_utils.surrogate_key(['u.conversion_id', 'u.submitted_at', 'u.form_id', 'u.portal_id', 'u.channel', 'u.campaign', 'u.ad', 'u.keyword', 'u.country_heap']) }} as pk,
+    u.conversion_id,
+    u.contact_id,
+    u.contact_email,
+    u.contact_phone,
+    u.hubspot_lastest_source,
+    u.contact_headquarters,
+    u.contact_details,
+    u.contact_company,
+    u.submitted_at,
+    u.title,
+    u.form_id,
+    u.portal_id,
+    u.page_url,
+    u.gated_asset,
+    u.language_variant,
+    u.is_heap_joined,
+    u.channel,
+    u.campaign,
+    u.ad,
+    u.keyword,
+    u.country_heap,
+    sum(u.resource_downloaded) as resource_downloaded
+from unioned u
+group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22

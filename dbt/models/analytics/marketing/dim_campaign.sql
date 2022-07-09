@@ -186,6 +186,7 @@ platform_camp_type_region as (
 )
 
 select
+    {{ dbt_utils.surrogate_key(['campaign_name', 'campaign_id']) }} as pk,
     campaign_name,
     campaign_id,
     channel,

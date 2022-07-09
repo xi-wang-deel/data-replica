@@ -66,6 +66,7 @@ other_split_logic_applied as (
 
 --pivot
 select
+    {{ dbt_utils.surrogate_key(['period', 'channel']) }} as pk,
     period,
     channel,
     sum(case when category = 'attribution_uniques' then round(unattributed_and_attributed,1) else 0 end) as attribution_uniques,
@@ -75,7 +76,5 @@ select
     sum(case when category = 'attribution_closed_won' then round(unattributed_and_attributed,1) else 0 end) as attribution_closed_won,
     sum(case when category = 'attribution_uniques' then ad_spend else 0 end) as ad_spend
 from other_split_logic_applied
-group by
-    period,
-    channel
-order by 1 desc, 2
+group by 1,2,3
+order by 2 desc, 3

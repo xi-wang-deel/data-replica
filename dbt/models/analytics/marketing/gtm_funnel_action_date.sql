@@ -71,18 +71,19 @@ unioned as (
 
  -- pivoted
  select
-    unioned.date,
-    unioned.lead_country_code,
-    unioned.no_of_contractors,
-    unioned.channel,
-    unioned.campaign,
-    unioned.ad,
-    unioned.lead_owner,
-    coalesce(sum(case when unioned.category = 'demo_forms_submitted' then unioned.occurences end),0) as demo_forms_submitted,
-    coalesce(sum(case when unioned.category = 'demos_booked' then unioned.occurences end),0) as demos_booked,
-    coalesce(sum(case when unioned.category = 'demos_completed' then unioned.occurences end),0) as demos_completed,
-    coalesce(sum(case when unioned.category = 'demos_converted' then unioned.occurences end),0) as demos_converted
-from unioned
-group by 1,2,3,4,5,6,7
-order by 1 desc
+    {{ dbt_utils.surrogate_key(['u.date', 'u.lead_country_code', 'u.no_of_contractors', 'u.channel', 'u.campaign', 'u.ad', 'u.lead_owner']) }} as pk,
+    u.date,
+    u.lead_country_code,
+    u.no_of_contractors,
+    u.channel,
+    u.campaign,
+    u.ad,
+    u.lead_owner,
+    coalesce(sum(case when u.category = 'demo_forms_submitted' then u.occurences end),0) as demo_forms_submitted,
+    coalesce(sum(case when u.category = 'demos_booked' then u.occurences end),0) as demos_booked,
+    coalesce(sum(case when u.category = 'demos_completed' then u.occurences end),0) as demos_completed,
+    coalesce(sum(case when u.category = 'demos_converted' then u.occurences end),0) as demos_converted
+from unioned u
+group by 1,2,3,4,5,6,7,8
+order by 2 desc
 

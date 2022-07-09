@@ -5,6 +5,7 @@
     tags = ["attribution_model"]
 ) }}
 
+with base as (
 select
     sc.date,
     c.name as country,
@@ -20,3 +21,17 @@ left join --analytics.dbt.dim_country c
         {{ ref('dim_country') }} c
     on sc.country = lower(c.alpha_3)
 group by 1,2,3,4,5,6
+)
+
+select
+    {{ dbt_utils.surrogate_key(['b.date', 'b.country', 'b.device', 'b.keyword', 'b.page']) }} as pk,
+    b.date,
+    b.country,
+    b.device,
+    b.keyword,
+    b.keyword_group,
+    b.page,
+    sum(b.impressions) as impressions,
+    sum(b.clicks) as clicks
+from base b
+group by 1,2,3,4,5,6,7

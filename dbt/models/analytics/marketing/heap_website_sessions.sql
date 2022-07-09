@@ -5,6 +5,7 @@
     tags = ["attribution_model"]
 ) }}
 
+with base as (
 select
     heap_session_time::date as session_date,
     case when landing_page ilike '%deel%' then 'deel'
@@ -23,3 +24,20 @@ from
     {{ ref('base_sessions') }}
 where channel != 'internal_deel_testing'
 group by 1,2,3,4,5,6,7,8
+)
+
+select
+    concat(coalesce(b.session_date,'a'), coalesce(b.domain,'a'), coalesce(b.country,'a'), coalesce(b.destination_url,'a'),
+        coalesce(b.channel,'a'),coalesce(b.source,'a'),coalesce(b.medium,'a'),coalesce(b.campaign,'a')) as pk,
+    b.session_date,
+    b.domain,
+    b.country,
+    b.destination_url,
+    b.channel,
+    b.source,
+    b.medium,
+    b.campaign,
+    sum(b.session) as session,
+    sum(b.visitor) as visitor
+from base b
+group by 1,2,3,4,5,6,7,8,9

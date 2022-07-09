@@ -238,6 +238,7 @@ final as (
 )
 
 select
+    {{ dbt_utils.surrogate_key(['day', 'country', 'channel', 'campaign', 'campaign_type', 'campaign_region']) }} as pk,
     day,
     country,
     channel,
