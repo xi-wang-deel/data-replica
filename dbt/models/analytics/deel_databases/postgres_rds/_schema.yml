@@ -1071,3 +1071,567 @@ models:
 
       - name: vesting_cliff_months
         description: "Shows the necessary minimum period to reach for the first part of the grant to be given"
+
+  - name: dim_legal_entity
+      description: |
+      Owner: Penko Atanaschev
+      Table with dimensions for the Deel legal entities. Legal entities can be either companies or individuals.
+      If its a company then it could be a singular entity for a single company or could be an entity from a multi entity company 
+      (could be a child, sister, or parent entity).
+      columns:
+        - name: legal_entity_id
+          description: "Primary key - The id of each legal entity in deal"
+          tests:
+            - unique
+            - not_null
+
+        - name: organization_id
+          description: "Id of the organization to which this entity belongs. Every organization can have more than one entity"
+
+        - name: legal_entity_name
+          description: "The name of the legal entity"
+
+        - name: legal_type
+          description: "The legal type of the entity. Accepted values currently are individual and company"
+          tests:
+            - accepted_values:
+                values: [ 'individual', 'company' ]
+
+        - name: registration_number
+          description: "Registration number of the entity, if any"
+
+        - name: vat_id
+          description: "VAT id of the entity, if any"
+
+        - name: is_deel_shield
+          description: "True/False - if the entity has Deel shield activated"
+
+        - name: country_code
+          description: "Code of the country to which the entity belongs"
+
+        - name: province
+          description: "Code of the province to which the entity belongs"
+
+        - name: city
+          description: "In which city the entity has been registered"
+
+  - name: dim_organization
+    description:  |
+      Owner: Penko Atanaschev
+      Table with dimensions for the Deel organizations. Organizations can have multiple entities.
+    columns:
+      - name: organization_id
+        description: "Primary key - the id of each organization."
+        tests:
+          - unique
+          - not_null
+
+      - name: created_date
+        description: "Timestamp of the creation of the organization in Deel"
+
+      - name: first_payment_date
+        description: "Date of the first paid invoice per organization"
+
+      - name: last_payment_date
+        description: "Date of the last paid invoice per organization"
+
+      - name: org_age_in_months
+        description: "The age of the organization in months"
+
+      - name: is_fake_org
+        description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo "
+
+      - name: account_id
+        description: "Id of the account associated with the organization"
+
+      - name: account_type
+        description: "Type of the organization. Current values are : Bad Information, Churned Customer, Customer, Prospect, Partner, Alliance, Other"
+
+      - name: name
+        description: "The name of the organization when registering at Deel"
+
+      - name: legal_company_name
+        description: "The legal name of the organization. Most of the time in includes LLC. or Ltd in addition to the Name column"
+
+      - name: legal_company_name_clean
+        description: "Gets the Legal_company_name column or if its empty then  the Name column. This is the final Legal company name"
+
+      - name: domain
+        description: "The domain of the organization."
+
+      - name: website
+        description: "The website of the organization"
+
+      - name: type
+        description: "Type of the organization. Currently we have individual, company or null"
+
+      - name: has_early_invoice_processing
+        description: "Has irregular invoice processing - before the typical dates."
+
+      - name: account_name
+        description: "Name of the account"
+
+      - name: billing_country_code
+        description: "Country code of billing"
+
+      - name: legal_entity_country_code
+        description: "Country code of the legal entity of the organization with the most active contracts"
+
+      - name: legal_entity_province
+        description: "Province of the legal entity of the organization with the most active contracts"
+
+      - name: legal_entity_city
+        description: "City of the legal entity of the organization with the most active contracts"
+
+      - name: source
+        description: "Lead source - which is the source from which we acquired this organization"
+
+      - name: company_size_segment
+        description: "Company FTE size. Data coming from Salesforce"
+        tests:
+          - accepted_values:
+              values: [ '1. Lower SMB: 1-50', '2. Upper SMB: 51-200','3. Lower MM: 201-500' , '4. Upper MM: 501-2000', '5. Ent: 2000+', 'N/A', 'No SF Data' ]
+
+      - name: company_segment
+        description: "Segment of the organization - enterprise, SMB, etc"
+
+      - name: industry
+        description: "Industry/sector of the organization"
+
+      - name: owner_id
+        description: "Id of the owner of the organization. Data from Salesforce. The owner is a Deel employee."
+
+      - name: account_owner
+        description: "Name of the account's owner at Deel"
+
+      - name: account_owner_email
+        description: "Email of the accounts owner at Deel"
+
+      - name: alliance_manager
+        description: "Name of the Alliance manager"
+
+      - name: alliance_account_name
+        description: "Name of the alliance"
+
+      - name: csm_id
+        description: "Id of the CSM agent/team"
+
+      - name: sf_onboarding_manager_id
+        description: "Id of the on-boarding manager of the organization"
+
+      - name: sf_onboarding_manager_name
+        description: "Name of the on-boarding manager of the organization"
+
+      - name: target_first_payment_date
+        description: ""
+
+      - name: target_active_contracts
+        description: ""
+
+      - name: csm
+        description: "User name of the CSM agent/team"
+
+      - name: csm_email
+        description: "Email of the CSM agent/team"
+
+      - name: cs_customer_tier
+        description: ""
+
+      - name: is_churn
+        description: "True/False - if the the last payment for this organization was made more than 2 month ago then it is considered churned"
+
+      - name: eor_contracts_count
+        description: "Total number of EOR contracts for the organization"
+
+      - name: noneor_contracts_count
+        description: "Total number of non EOR contracts for the organization - every contract which is not EOR or employee"
+
+      - name: sum_expected_contractors
+        description: "Expected contractors based on Salesforce data for opportunities for this organization"
+
+      - name: sum_expected_shield
+        description: "Expected Shield contracts based on Salesforce data for opportunities for this organization"
+
+      - name: sum_expected_ftes
+        description: "Expected FTEs based on Salesforce data for opportunities for this organization"
+
+      - name: marketing_channel
+        description: "From which Marketing channel we acquired the organization"
+
+      - name: marketing_campaign
+        description: "Id/Name of the Marketing campaign which was responsible for acquiring the organization"
+
+      - name: marketing_ad
+        description: "Id/Name of the Marketing ad which was responsible for acquiring the organization"
+
+      - name: partner_ref_code
+        description: "Code/Name of the partner referral"
+
+  - name: dim_profile
+    description: ""
+    columns:
+      - name: profile_id
+        description: ""
+
+      - name: user_id
+        description: ""
+
+      - name: team_id
+        description: ""
+
+      - name: profile_type
+        description: ""
+
+      - name: is_employee
+        description: ""
+
+      - name: created_at
+        description: ""
+
+      - name: email
+        description: ""
+
+      - name: domain
+        description: ""
+
+      - name: domain_type
+        description: ""
+
+      - name: name
+        description: ""
+
+      - name: country
+        description: ""
+
+      - name: kyc
+        description: ""
+
+      - name: job_title
+        description: ""
+
+      - name: is_compliance_review_confirmed
+        description: ""
+
+      - name: last_organization_id
+        description: ""
+
+      - name: first_name
+        description: ""
+
+      - name: last_name
+        description: ""
+
+      - name: birth_date
+        description: ""
+
+      - name: age
+        description: ""
+
+      - name: age_bracket
+        description: ""
+
+      - name: residential_country
+        description: ""
+
+      - name: residential_province
+        description: ""
+
+      - name: city
+        description: ""
+
+      - name: street
+        description: ""
+
+      - name: zip
+        description: ""
+
+      - name: phone_number
+        description: ""
+
+      - name: legal_company_name
+        description: ""
+
+      - name: is_churn
+        description: ""
+
+      - name: last_paid_invoice
+        description: ""
+
+      - name: last_sf_contact_id
+        description: ""
+
+      - name: team_status
+        description: ""
+
+      - name: org_status
+        description: ""
+
+      - name: last_login
+        description: ""
+
+      - name: is_opportunity_with_that_domain
+        description: ""
+
+      - name: is_first_profile_with_domain
+        description: ""
+
+      - name: is_self_signup
+        description: ""
+
+      - name: card_user_id
+        description: ""
+
+      - name: is_deel_card_user
+        description: ""
+
+      - name: got_deel_card_at
+        description: ""
+
+      - name: total_advances
+        description: ""
+
+      - name: advance_user_type
+        description: ""
+
+      - name: preferred_withdrawal_method
+        description: ""
+
+      - name: preferred_withdrawal_currency
+        description: ""
+
+      - name: total_contractor_uploaded_files
+        description: ""
+
+      - name: user_source_type
+        description: ""
+
+  - name: dim_team
+      description: ""
+      columns:
+        - name: team_id
+          description: ""
+
+        - name: company_id
+          description: ""
+
+        - name: organization_id
+          description: ""
+
+        - name: owner_id
+          description: ""
+
+        - name: name
+          description: ""
+
+        - name: company
+          description: ""
+
+        - name: country
+          description: ""
+
+        - name: pic_url
+          description: ""
+
+        - name: deel_fee_percent
+          description: ""
+
+        - name: invoicereviewdays
+          description: ""
+
+        - name: is_auto_pay_enabled
+          description: ""
+
+        - name: is_deel_shield
+          description: ""
+
+        - name: amount_flat
+          description: ""
+
+        - name: amount_free
+          description: ""
+
+        - name: amount_per_contract
+          description: ""
+
+        - name: amount_per_equipment
+          description: ""
+
+        - name: created_at
+          description: ""
+
+        - name: updated_at
+          description: ""
+
+  - name: dim_user
+    description: ""
+    columns:
+      - name: user_id
+        description: ""
+
+      - name: email
+        description: ""
+
+      - name: signup_route
+        description: ""
+
+      - name: source
+        description: ""
+
+      - name: other_source_input
+        description: ""
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: verified_at
+        description: ""
+
+      - name: logged_out_at
+        description: ""
+
+      - name: resetted_at
+        description: ""
+
+  - name: fact_edd1_screenings
+    description: ""
+    columns:
+      - name: screening_id
+        description: ""
+
+      - name: profile_id
+        description: ""
+
+      - name: status
+        description: ""
+
+      - name: company_linkedin_url
+        description: ""
+
+      - name: personal_linkedin_url
+        description: ""
+
+      - name: creator_id
+        description: ""
+
+      - name: company_website_url
+        description: ""
+
+      - name: comment
+        description: ""
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+  - name: fact_edd2_screenings
+    description: ""
+    columns:
+      - name: screening_id
+        description: ""
+
+      - name: profile_id
+        description: ""
+
+      - name: status
+        description: ""
+
+      - name: is_active
+        description: ""
+
+      - name: full_name
+        description: ""
+
+      - name: linkedin_url
+        description: ""
+
+      - name: client_contractor_relationship
+        description: ""
+
+      - name: website_url
+        description: ""
+
+      - name: operation_type
+        description: ""
+
+      - name: comment
+        description: ""
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: certificate_of_good_standing_file_id
+        description: ""
+
+      - name: tinorein_file_id
+        description: ""
+
+      - name: additional_file_id
+        description: ""
+
+      - name: bank_account_file_id
+        description: ""
+
+      - name: incorporation_document_file_id
+        description: ""
+
+      - name: governmentid_file_id
+        description: ""
+
+  - name: fact_screenings
+    description: ""
+    columns:
+      - name: screening_id
+        description: ""
+
+      - name: updated_by_user_id
+        description: ""
+
+      - name: entity_id
+        description: ""
+
+      - name: entity_type
+        description: ""
+
+      - name: status
+        description: ""
+
+      - name: type
+        description: ""
+
+      - name: parameters
+        description: ""
+
+      - name: response
+        description: ""
+
+      - name: first_name
+        description: ""
+
+      - name: last_name
+        description: ""
+
+      - name: is_manual_update
+        description: ""
+
+      - name: screening_at
+        description: ""
+
+      - name: expired_at
+        description: ""
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: screening_date_category
+        description: ""
