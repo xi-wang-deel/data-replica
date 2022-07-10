@@ -66,25 +66,6 @@ models:
       - name: updated_at
         description: ""
 
-
-  - name: dim_organization
-    description: "Organization dimension"
-    columns:
-      - name: organization_id
-        description: Technical ID
-        tests:
-          - unique
-          - not_null
-
-
-  - name: dim_profile
-    columns:
-      - name: profile_id
-        description: Technical ID
-        tests:
-          - unique
-
-
   - name: fact_client_activity
     description: "Client activity table, each row is the contract activity (count of active EOR, contractor, etc. contracts) on a given day for a given client."
     columns:
