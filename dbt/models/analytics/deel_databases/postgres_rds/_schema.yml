@@ -1073,47 +1073,47 @@ models:
         description: "Shows the necessary minimum period to reach for the first part of the grant to be given"
 
   - name: dim_legal_entity
-      description: |
+    description: |
       Owner: Penko Atanaschev
       Table with dimensions for the Deel legal entities. Legal entities can be either companies or individuals.
       If its a company then it could be a singular entity for a single company or could be an entity from a multi entity company 
       (could be a child, sister, or parent entity).
-      columns:
-        - name: legal_entity_id
-          description: "Primary key - The id of each legal entity in deal"
-          tests:
-            - unique
-            - not_null
+    columns:
+      - name: legal_entity_id
+        description: "Primary key - The id of each legal entity in deal"
+        tests:
+          - unique
+          - not_null
 
-        - name: organization_id
-          description: "Id of the organization to which this entity belongs. Every organization can have more than one entity"
+      - name: organization_id
+        description: "Id of the organization to which this entity belongs. Every organization can have more than one entity"
 
-        - name: legal_entity_name
-          description: "The name of the legal entity"
+      - name: legal_entity_name
+        description: "The name of the legal entity"
 
-        - name: legal_type
-          description: "The legal type of the entity. Accepted values currently are individual and company"
-          tests:
-            - accepted_values:
-                values: [ 'individual', 'company' ]
+      - name: legal_type
+        description: "The legal type of the entity. Accepted values currently are individual and company"
+        tests:
+          - accepted_values:
+              values: [ 'individual', 'company' ]
 
-        - name: registration_number
-          description: "Registration number of the entity, if any"
+      - name: registration_number
+        description: "Registration number of the entity, if any"
 
-        - name: vat_id
-          description: "VAT id of the entity, if any"
+      - name: vat_id
+        description: "VAT id of the entity, if any"
 
-        - name: is_deel_shield
-          description: "True/False - if the entity has Deel shield activated"
+      - name: is_deel_shield
+        description: "True/False - if the entity has Deel shield activated"
 
-        - name: country_code
-          description: "Code of the country to which the entity belongs"
+      - name: country_code
+        description: "Code of the country to which the entity belongs"
 
-        - name: province
-          description: "Code of the province to which the entity belongs"
+      - name: province
+        description: "Code of the province to which the entity belongs"
 
-        - name: city
-          description: "In which city the entity has been registered"
+      - name: city
+        description: "In which city the entity has been registered"
 
   - name: dim_organization
     description:  |
@@ -1432,61 +1432,61 @@ models:
               values: [ 'referral', 'firstbase' ]
 
   - name: dim_team
-      description: ""
-      columns:
-        - name: team_id
-          description: ""
+    description: ""
+    columns:
+      - name: team_id
+        description: ""
 
-        - name: company_id
-          description: ""
+      - name: company_id
+        description: ""
 
-        - name: organization_id
-          description: ""
+      - name: organization_id
+        description: ""
 
-        - name: owner_id
-          description: ""
+      - name: owner_id
+        description: ""
 
-        - name: name
-          description: ""
+      - name: name
+        description: ""
 
-        - name: company
-          description: ""
+      - name: company
+        description: ""
 
-        - name: country
-          description: ""
+      - name: country
+        description: ""
 
-        - name: pic_url
-          description: ""
+      - name: pic_url
+        description: ""
 
-        - name: deel_fee_percent
-          description: ""
+      - name: deel_fee_percent
+        description: ""
 
-        - name: invoicereviewdays
-          description: ""
+      - name: invoicereviewdays
+        description: ""
 
-        - name: is_auto_pay_enabled
-          description: ""
+      - name: is_auto_pay_enabled
+        description: ""
 
-        - name: is_deel_shield
-          description: ""
+      - name: is_deel_shield
+        description: ""
 
-        - name: amount_flat
-          description: ""
+      - name: amount_flat
+        description: ""
 
-        - name: amount_free
-          description: ""
+      - name: amount_free
+        description: ""
 
-        - name: amount_per_contract
-          description: ""
+      - name: amount_per_contract
+        description: ""
 
-        - name: amount_per_equipment
-          description: ""
+      - name: amount_per_equipment
+        description: ""
 
-        - name: created_at
-          description: ""
+      - name: created_at
+        description: ""
 
-        - name: updated_at
-          description: ""
+      - name: updated_at
+        description: ""
 
   - name: dim_user
     description: ""
