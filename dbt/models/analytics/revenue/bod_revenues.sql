@@ -12,6 +12,7 @@ select
            when bd.bod_category = 'other' then 'saas_eor'
            else bd.bod_category
         end as bod_category,
+       {{ dbt_utils.surrogate_key(['month', 'bod_category']) }} as pkey,
        sum(bd.revenue) as revenue
 from {{ ref('bod_q321_revenue') }} bd
 group by 1,2
