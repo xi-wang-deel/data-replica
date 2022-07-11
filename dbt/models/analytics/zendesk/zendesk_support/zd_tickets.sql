@@ -195,7 +195,7 @@ root_cause_input as (
                                 'payments__contractor_withdrawals__withdrawal_issue_-_paypal',
                                 'payments__contractor_withdrawals__withdrawal_eta_-_general_info',
                                 'payments__contractor_withdrawals__withdrawal_eta_-_jpm') then 'Pay-out'
-            when tfh.value in ('payments__other__other','payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance') then 'Payments'
+            when tfh.value in ('payments__other__other', 'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance') then 'Payments'
             when tfh.value in ('customer_success__termination_status') then 'Contracts Core'
             when tfh.value ilike 'integrations%' then 'Integrations'
             when tfh.value ilike 'contract%' then 'Contracts Core'
