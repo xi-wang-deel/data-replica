@@ -584,6 +584,11 @@ view: tickets{
     sql: 1.00 * DATEDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) ;;
   }
 
+  dimension: minutes_to_close {
+    type: number
+    sql: 1.00 * DATEDIFF(minute,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.max_closed_raw},${tickets_history_fact.closed_raw})) ;;
+  }
+
 ### proxy calculation for chats 1st assigment (temporary)
 
   dimension: days_to_chats_proxy_first_assigment {
@@ -2059,6 +2064,35 @@ view: tickets{
     }
   }
 
+  measure: count_solved_escalated_tickets {
+    group_label: "CX measures"
+    type: count
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_solved_not_escalated_tickets {
+    group_label: "CX measures"
+    type: count
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: count_not_solved_tickets {
+    group_label: "CX measures"
+    type: count
+    filters: [is_solved: "No"]
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: first_resolution_rate {
+    group_label: "CX measures"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_solved_not_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
+    drill_fields: [ticket_detail*]
+  }
+
   measure: count_mtd_tickets {
     type: count_distinct
     sql: CASE WHEN
@@ -2097,6 +2131,17 @@ view: tickets{
   measure: median_minutes_to_solve {
     type: median
     sql:${minutes_to_solve};;
+    value_format_name: decimal_2
+    filters: {
+      field: tickets.is_solved
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_minutes_to_close {
+    type: median
+    sql:${minutes_to_close};;
     value_format_name: decimal_2
     filters: {
       field: tickets.is_solved

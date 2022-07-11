@@ -11,6 +11,7 @@ with ns_revenues as (
         revenue_stream_id,
         entity_name,
         entity_id,
+        repayment_advance_id,
         journal_entry_id,
         sum(transaction_amount) as transaction_amount
     from transformation.dbt_netsuite.ns_transactions
@@ -19,7 +20,7 @@ with ns_revenues as (
         and deleted_at is null
         and revenue_stream_id = 1
         and transaction_date < '2022-05-01'
-    group by 1,2,3,4
+    group by 1,2,3,4,5
 ),
 
 looker_revenues as (
@@ -46,7 +47,7 @@ final_query as (
     from ns_revenues ci
     full outer join looker_revenues as ta
         on ta.revenue_stream_id = ci.revenue_stream_id
-        and ta.advance_id = ci.entity_id
+        and ta.advance_id = ci.repayment_advance_id
         and ta.revenue_stream_id = 1
 ),
 

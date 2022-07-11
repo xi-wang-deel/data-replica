@@ -89,7 +89,7 @@ view: tickets_field_history {
     sql: ${TABLE}.new_status ;;
   }
 
-  dimension_group: previous_status_update{
+  dimension_group: following_status_update{
     type: time
     datatype: timestamp
     timeframes: [
@@ -104,7 +104,7 @@ view: tickets_field_history {
       quarter,
       year
     ]
-    sql: ${TABLE}.previous_status_update ;;
+    sql: ${TABLE}.following_status_update ;;
   }
 
 
@@ -118,7 +118,7 @@ view: tickets_field_history {
   dimension: time_handling_in_minutes{
     type: number
     value_format: "0.00"
-    sql: 1.00 * TIMESTAMPDIFF(minute,${previous_status_update_raw}, ${updated_raw}) ;;
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${updated_raw}, ${following_status_update_raw}) ;;
   }
 
   dimension: support_team {
@@ -140,6 +140,26 @@ view: tickets_field_history {
   dimension: group_assigned {
     type: string
     sql: ${TABLE}.group_assigned ;;
+  }
+
+  dimension: assigned_agent {
+    type: string
+    sql: ${TABLE}.assigned_agent ;;
+  }
+
+  dimension: assigned_agent_role {
+    type: string
+    sql: ${TABLE}.assigned_agent_role ;;
+  }
+
+  dimension: assigned_agent_team_lead {
+    type: string
+    sql: ${TABLE}.assigned_agent_team_lead ;;
+  }
+
+  dimension: is_agent_support_l1_group {
+    type: yesno
+    sql: ${TABLE}.is_agent_support_l1_group = 'Yes' ;;
   }
 
   parameter: timeframe_picker {
