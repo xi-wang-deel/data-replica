@@ -1,63 +1,30 @@
 version: 2
 
 models:
-    - name: transactional_revenue
+    - name: bod_revenues
       description: |
-        Owner: Javier Gamboa  
-        Table has all revenue transaction aggregated by unique identifier (without team split) - Used to compare revenue with Netsuite
-        Table links many-to-many transactions & revenue streams and therefore has no primary key.
+        Owner: Piotr Rosiak
+
+        Dataset contains only realised revenue shared with BoD (Board of Directors).
       columns:
-        - name: revenue_date
-          description: Date Calendar Stamp
-          
-        - name: revenue_stream_id
-          description: Stream id assigned to Revenue
-          
-        - name: transaction_id
-          description: Unique transaction identifier
-          
-        - name: card_transaction_id
-          description: Unique card transaction identifier
-          
-        - name: card_id
-          description: Unique card identifier
-          
-        - name: invoice_id
-          description: Unique child invoice identifier
-          
-        - name: parent_invoice_id
-          description: Unique parent invoice identifier
-          
-        - name: withdrawal_id
-          description: Unique withdrawal identifier
-          
-        - name: advance_id
-          description: Unique advance identifier
-          
-        - name: profile_id
-          description: Unique profile identifier
-          
-        - name: revenue_stream
-          description: Shows the revenue stream name
-          
-        - name: revenue_category
-          description: Shows the revenue stream Category
-          
-        - name: currency
-          description: Shows the record local currency
-          
-        - name: fx_rate
-          description: Shows the record fx rate applied to convert to USD
-          
-        - name: revenue_local_currency
-          description: Shows the revenue amount in Local Currency
-          
-        - name: revenue_usd
-          description: Shows the revenue amount in USD
+        - name: pkey
+          description: "Primary key, generated based on month + category"
+          tests:
+            - unique
+            - not_null
+
+        - name: month
+          description: Revenue month
+
+        - name: bod_category
+          description: "Revenue category for BoD deck purposes: 'shield' and 'premium' together as 'saas_contractor'"
+
+        - name: revenue
+          description: Total revenue realised in a given category
 
     - name: dim_customer_lifetime_value
       description: |
-        Owner: Anthony Li  
+        Owner: Anthony Li
         Table which uses existing customers (organizations) to derive the average expected return from each customer
           after 12, 24, and 36 months.
       columns:
@@ -112,6 +79,250 @@ models:
         - name: total_after_36
           description: "Total average revenue from all starting organizations, after 36 months"
 
+    - name: dim_revenue_stream
+      description: |
+        Owner: Piotr Rosiak
+
+        Dictionary of all possible revenue streams and their category.
+      columns:
+        - name: revenue_stream_id
+          description: '{{ doc("revenue_stream_id") }}'
+          tests:
+            - unique
+            - not_null
+
+        - name: revenue_stream
+          description: '{{ doc("revenue_stream") }}'
+
+        - name: revenue_category
+          description: '{{ doc("revenue_category") }}'
+
+        - name: bod_revenue_category
+          description: '{{ doc("bod_revenue_category") }}'
+
+        - name: revenue_type
+          description: '{{ doc("revenue_type") }}'
+
+        - name: active
+          description: "Flag if a given revenue stream is still active and generating revenue"
+
+        - name: migrated
+          description: "Flag if a given revenue stream has been migrated to Looker"
+
+        - name: valid_from
+          description: "Date from when a given revenue stream is valid"
+
+        - name: valid_to
+          description: "Last moment of generating that revenue stream"
+
+    - name: fact_eor_revenue_grid
+      description: |
+        Owner: Piotr Rosiak
+
+        Table contains details around one revenue stream - eor grid (pension and health benefits).
+        Fact_revenues table contains only high level info about all revenue streams, but sometimes it's required to go deeper
+        and analyse pension / healtf benefits separately, apart from that with a split into client countries / comployment countries /
+        job titles and different dimensions.
+      columns:
+        - name: transaction_id
+          description: '{{ doc("transaction_id") }}'
+
+        - name: invoice_id
+          description: '{{ doc("invoice_id") }}'
+
+        - name: contract_id
+          description: '{{ doc("contract_id") }}'
+
+        - name: contract_oid
+          description: '{{ doc("contract_oid") }}'
+
+        - name: invoice_created_at
+          description: '{{ doc("invoice_created_at") }}'
+
+        - name: invoice_issued_at
+          description: '{{ doc("invoice_issued_at") }}'
+
+        - name: invoice_paid_at
+          description: '{{ doc("invoice_paid_at") }}'
+
+        - name: client_name
+          description: '{{ doc("client_name") }}'
+
+        - name: client_email
+          description: '{{ doc("client_email") }}'
+
+        - name: client_country
+          description: '{{ doc("client_country") }}'
+
+        - name: job_title
+          description: '{{ doc("job_title") }}'
+
+        - name: employee_legal_name
+          description: '{{ doc("employee_legal_name") }}'
+
+        - name: employee_email
+          description: '{{ doc("employee_email") }}'
+
+        - name: employment_type
+          description: '{{ doc("employment_type") }}'
+
+        - name: employment_country
+          description: '{{ doc("employment_country") }}'
+
+        - name: invoice_currency
+          description: '{{ doc("invoice_currency") }}'
+
+        - name: contract_currency
+          description: '{{ doc("contract_currency") }}'
+
+        - name: fx_rate
+          description: '{{ doc("fx_rate") }}'
+
+        - name: health_benefit_usd
+          description: '{{ doc("health_benefit_usd") }}'
+
+        - name: health_fee_usd
+          description: '{{ doc("health_fee_usd") }}'
+
+        - name: pension_fee_usd
+          description: '{{ doc("pension_fee_usd") }}'
+
+        - name: total_eor_grid_revenue
+          description: '{{ doc("total_eor_grid_revenue") }}'
+
+    - name: fact_eor_revenues
+      description: ""
+      columns:
+        - name: invoice_id
+          description: '{{ doc("invoice_id") }}'
+
+        - name: invoice_issued_at
+          description: '{{ doc("invoice_issued_at") }}'
+
+        - name: invoice_amount
+          description: '{{ doc("invoice_amount") }}'
+
+        - name: invoice_currency
+          description: '{{ doc("invoice_currency") }}'
+
+        - name: contract_id
+          description: '{{ doc("contract_id") }}'
+
+        - name: invoice_status
+          description: '{{ doc("invoice_status") }}'
+
+        - name: contract_currency
+          description: '{{ doc("contract_currency") }}'
+
+        - name: eor_country
+          description: '{{ doc("eor_country") }}'
+
+        - name: eor_type
+          description: '{{ doc("eor_type") }}'
+
+        - name: employee_legal_name
+          description: '{{ doc("employee_legal_name") }}'
+
+        - name: employee_email
+          description: '{{ doc("employee_email") }}'
+
+        - name: eor_email
+          description: '{{ doc("eor_email") }}'
+
+        - name: eor_name
+          description: '{{ doc("eor_name") }}'
+
+        - name: management_fee
+          description: '{{ doc("management_fee") }}'
+
+        - name: management_fee_usd
+          description: '{{ doc("management_fee_usd") }}'
+
+        - name: eor_management_commission
+          description: '{{ doc("eor_management_commission") }}'
+
+        - name: adjustments
+          description: '{{ doc("adjustments") }}'
+
+        - name: adjustments_usd
+          description: '{{ doc("adjustments_usd") }}'
+
+        - name: mobility_revenue
+          description: '{{ doc("mobility_revenue") }}'
+
+        - name: mobility_revenue_usd
+          description: '{{ doc("mobility_revenue_usd") }}'
+
+        - name: fx_rate
+          description: '{{ doc("fx_rate") }}'
+
+        - name: revenue_amount
+          description: '{{ doc("revenue_amount") }}'
+
+        - name: revenue_amount_usd
+          description: '{{ doc("revenue_amount_usd") }}'
+
+        - name: latest_fx_date
+          description: ""
+
+        - name: latest_fx_rate
+          description: ""
+
+        - name: revenue_amount_usd_latest_rate
+          description: ""
+
+    - name: transactional_revenue
+      description: |
+        Owner: Javier Gamboa
+        Table has all revenue transaction aggregated by unique identifier (without team split) - Used to compare revenue with Netsuite
+      columns:
+        - name: revenue_date
+          description: '{{ doc("revenue_date") }}'
+
+        - name: revenue_stream_id
+          description: '{{ doc("revenue_stream_id") }}'
+
+        - name: transaction_id
+          description: '{{ doc("transaction_id") }}'
+
+        - name: card_transaction_id
+          description: '{{ doc("card_transaction_id") }}'
+
+        - name: card_id
+          description: '{{ doc("card_id") }}'
+
+        - name: invoice_id
+          description: '{{ doc("invoice_id") }}'
+
+        - name: parent_invoice_id
+          description: '{{ doc("parent_invoice_id") }}'
+
+        - name: withdrawal_id
+          description: '{{ doc("withdrawal_id") }}'
+
+        - name: advance_id
+          description: '{{ doc("advance_id") }}'
+
+        - name: profile_id
+          description: '{{ doc("profile_id") }}'
+
+        - name: revenue_stream
+          description: '{{ doc("revenue_stream") }}'
+
+        - name: revenue_category
+          description: '{{ doc("revenue_category") }}'
+
+        - name: currency
+          description: Shows the record local currency
+
+        - name: fx_rate
+          description: '{{ doc("fx_rate") }}'
+
+        - name: revenue_local_currency
+          description: Shows the revenue amount in Local Currency
+
+        - name: revenue_usd
+          description: Shows the revenue amount in USD
 
     - name: fact_revenues
       description: Revenue records
@@ -138,3 +349,61 @@ models:
           description: MRR surrogate key
           tests:
             - unique
+
+        - name: month
+          description: ""
+
+        - name: fee_type
+          description: '{{ doc("fee_type") }}'
+
+        - name: contract_id
+          description: '{{ doc("contract_id") }}'
+
+        - name: eor_contract_id
+          description: '{{ doc("eor_contract_id") }}'
+
+        - name: team_id
+          description: '{{ doc("team_id") }}'
+
+        - name: organization_id
+          description: '{{ doc("organization_id") }}'
+
+        - name: client_profile_id
+          description: '{{ doc("client_profile_id") }}'
+
+        - name: contractor_profile_id
+          description: '{{ doc("contractor_profile_id") }}'
+
+        - name: pricing_amount
+          description: '{{ doc("pricing_amount") }}'
+
+        - name: service_fee
+          description: '{{ doc("service_fee") }}'
+
+        - name: revenue_amount
+          description: '{{ doc("revenue_amount") }}'
+
+        - name: team_fee_percent
+          description: '{{ doc("team_fee_percent") }}'
+
+        - name: is_shielded
+          description: '{{ doc("is_shielded") }}'
+
+        - name: reason_for_trial
+          description: '{{ doc("reason_for_trial") }}'
+
+        - name: trial_end_at
+          description: '{{ doc("trial_end_at") }}'
+
+        - name: pricing_group
+          description: '{{ doc("pricing_group") }}'
+
+        - name: pricing_type
+          description: '{{ doc("pricing_type") }}'
+
+        - name: valid_from
+          description: '{{ doc("valid_from") }}'
+
+
+
+
