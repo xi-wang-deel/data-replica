@@ -16,7 +16,7 @@ view: bod_revenues {
 
   dimension: bod_category {
     type: string
-    sql: ${TABLE}."BOD_CATEGORY" ;;
+    sql: ${TABLE}."BOD_CATEGORY_GROUP" ;;
   }
 
   measure: revenue_amount {
