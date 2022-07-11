@@ -142,7 +142,7 @@ root_cause_input as (
                                 'payments__client_payments__feedback/request',
                                 'payments__deel_advance__request_status_/_rejection_reason',
                                 'payments__deel_advance__feedback/request',
-                                'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance_client_paid_late',
+                                'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance__client_paid_late',
                                 'payments__client_payments__auto-payment_issues',
                                 'payments__deel_advance__general_information',
                                 'payments__client_payments__overdue_payments_issues',
@@ -178,7 +178,7 @@ root_cause_input as (
                                 'payments__deel_card__other',
                                 'payments__deel_card__general_information',
                                 'payments__contractor_withdrawals__withdrawal_eta_-_wise',
-                                'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance_before_payday',
+                                'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance__before_payday',
                                 'payments__contractor_withdrawals__setting_up_a_withdrawal_-_coinbase',
                                 'payments__deel_card__feedback/request',
                                 'payments__deel_card__refund_did_not_arrive_to_wallet',
@@ -195,6 +195,7 @@ root_cause_input as (
                                 'payments__contractor_withdrawals__withdrawal_issue_-_paypal',
                                 'payments__contractor_withdrawals__withdrawal_eta_-_general_info',
                                 'payments__contractor_withdrawals__withdrawal_eta_-_jpm') then 'Pay-out'
+            when tfh.value in ('payments__other__other', 'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance') then 'Payments'
             when tfh.value in ('customer_success__termination_status') then 'Contracts Core'
             when tfh.value ilike 'integrations%' then 'Integrations'
             when tfh.value ilike 'contract%' then 'Contracts Core'
