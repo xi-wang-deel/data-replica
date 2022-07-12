@@ -71,9 +71,6 @@ models:
       columns:
         - name: lead_id
           description: Primary key. ID of lead
-          tests:
-            - unique
-            - not_null
         - name: lead_email
           description: Email address of lead
         - name: lead_name
@@ -176,9 +173,6 @@ models:
       columns:
         - name: lead_id
           description: Primary key.
-          tests:
-            - unique
-            - not_null
         - name: lead_email
           description: Email address of lead
         - name: lead_name
@@ -270,9 +264,6 @@ models:
       columns:
         - name: lead_id
           description: Primary key.
-          tests:
-            - unique
-            - not_null
         - name: lead_email
           description: Email address of lead
         - name: lead_name
@@ -375,9 +366,6 @@ models:
       columns:
         - name: lead_id
           description: Primary key.
-          tests:
-            - unique
-            - not_null
         - name: lead_email
           description: Email address of lead
         - name: lead_name
