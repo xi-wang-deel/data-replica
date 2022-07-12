@@ -41,6 +41,7 @@ active_contracts as (
     select
         date_trunc('month', day) as month,
         sum(count_total_contracts_active) as count_total_contracts_active,
+        sum(count_contractor_contracts_active) as count_contractor_contracts_active,
         sum(count_eor_contracts_active) as count_eor_contracts_active
     from {{ ref('fact_client_activity') }}
     where is_month_last_day_or_now = 1
@@ -108,7 +109,7 @@ select
     b.ticket_counts,
     a.count_total_contracts_active,
     a.count_eor_contracts_active,
-    a.count_total_contracts_active - a.count_eor_contracts_active as count_contractor_contracts_active,
+    a.count_contractor_contracts_active,
     c.total_active_clients,
     d.total_active_contractors,
     e.payments_oshd_tickets,
