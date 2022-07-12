@@ -86,6 +86,8 @@ sources:
       - name: eor_employee_flow_statuses
       - name: legalentityadditionaldata
       - name: legalentityadditionaldataprofiles
+      - name: shieldsows
+      - name: shieldmsadata
 
   - name: deel_admin
     database: RAW

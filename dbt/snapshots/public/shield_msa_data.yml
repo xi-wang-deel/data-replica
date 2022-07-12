@@ -1,0 +1,11 @@
+version: 2
+
+snapshots:
+  - name: shield_msa_data_snapshot
+
+    columns:
+      - name: shield_msa_datum_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

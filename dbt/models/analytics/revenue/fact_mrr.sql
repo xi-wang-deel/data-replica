@@ -35,7 +35,43 @@ there is a paid invoice for a given month and contract.
 {%- endif %}
 
 
-with monthly_dates as (
+with recursive monthly_invoice as (
+    select
+        contract_id,
+        date_trunc(month, paid_at::date) as paid_month,
+        sum(amount_usd) as amount_usd,
+        1 as cnt
+    from {{ ref('fact_invoices') }}
+    where paid_month < date_trunc(month, current_date)
+    group by 1, 2
+
+    -- Take the prev month as the current month to populate unpaid invoices
+    union all
+    select
+        contract_id,
+        date_trunc(month, current_date) as paid_month,
+        amount_usd,
+        cnt - 1 as cnt
+    from monthly_invoice
+    where
+        paid_month = date_trunc(month, current_date) - interval '1 month'
+        and cnt > 0
+),
+
+shield_mrr as (
+    select
+        smd.contract_id,
+        i.paid_month,
+        iff(sow.platform_fee_type = 'percentage', (sow.platform_fee / 100) * i.amount_usd, sow.platform_fee) as shield_fee
+    from
+        {{ active_snapshot('shield_sows_snapshot') }} sow -- This should use snapshots to check changes per month. At the moment of writing there were no snapshots
+        join {{ active_snapshot('shield_msa_data_snapshot') }} smd
+            on sow.shield_msa_datum_id = smd.shield_msa_datum_id
+        left join monthly_invoice i
+            on smd.contract_id = i.contract_id
+),
+
+monthly_dates as (
     select distinct
         date_trunc(month, date) as month_date,
         month as month_number
@@ -188,7 +224,8 @@ select
     ifnull(e.employee_profile_id, c.contractor_profile_id) as contractor_profile_id,
     iff(s.fee_type = 'eor', e.management_fee_usd, s.amount) as pricing_amount,
     f.service_fee,
-    ifnull(f.service_fee, 0) + ifnull(pricing_amount, 0) as revenue_amount,
+    sh.shield_fee,
+    ifnull(f.service_fee, 0) + ifnull(pricing_amount, 0) + ifnull(sh.shield_fee, 0) as revenue_amount,
     t.deel_fee_percent as team_fee_percent,
     ifnull(c.is_shielded, t.is_deel_shield) as is_shielded,
     s.reason_for_trial,
@@ -225,7 +262,10 @@ from
     left join service_fee f
         on c.contract_id = f.contract_id
         and d.month_date = f.created_month
-where exists (select 1 from {{ ref('fact_invoices') }} where status = 'paid' and type = 'PAYMENT' and contract_id = c.contract_id)
+    left join shield_mrr sh
+        on s._contract_id = sh.contract_id
+        and d.month_date = sh.paid_month
+where exists (select 1 from {{ ref('fact_invoices') }} where status = 'paid' and type = 'PAYMENT' and contract_id = c.contract_id) -- This should also check if the invoice was paid no later than 2 months ago
 order by
     c.contract_id,
     ifnull(s.team_id, c.team_id),

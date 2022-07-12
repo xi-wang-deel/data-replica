@@ -1,0 +1,11 @@
+version: 2
+
+snapshots:
+  - name: shield_sows_snapshot
+
+    columns:
+      - name: shield_sow_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
