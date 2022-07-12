@@ -205,15 +205,6 @@ view: tickets_field_history {
     drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
   }
 
-  measure: average {
-    type: average
-    drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
-  }
-
-  measure: median {
-    type: median
-    drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
-  }
 
  #measure: sum_count {
  #  type: sum

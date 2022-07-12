@@ -27,6 +27,18 @@ view: groups_members {
     description: "The Group Name to get all members"
   }
 
+  dimension: pod_affiliation {
+    type: string
+    # hidden: yes
+    sql:
+    case
+      when ${TABLE}.group_name is not null
+      and ${TABLE}.group_name in ('Layla', 'Isaac', 'Platform', 'Norah')
+      then ${TABLE}.group_name
+      end;;
+    description: "The POD Name to get all members affiliated"
+  }
+
   dimension: user_id {
     type: number
     # hidden: yes
