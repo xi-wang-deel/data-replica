@@ -1432,7 +1432,7 @@ models:
         description: "Id of the organization this team belongs to"
 
       - name: owner_id
-        description: "Id of the owner of the team"
+        description: "Id of the owner of the team - Profile id of the creator of the team"
 
       - name: name
         description: "Name of the Team"
@@ -1453,7 +1453,7 @@ models:
         description: "Days to review the invoice"
 
       - name: is_auto_pay_enabled
-        description: "True\False - True if Auto pay is enabled"
+        description: "True/False - True if Auto pay is enabled"
 
       - name: is_deel_shield
         description: "True/False - True if Deel shield"
@@ -1514,7 +1514,7 @@ models:
         description: "Timestamp of the logging out of the user"
 
       - name: resetted_at
-        description: "Time stamp of resetting the user"
+        description: "Timestamp of resetting the user"
 
   - name: fact_edd1_screenings
     description: |
