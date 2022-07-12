@@ -2216,6 +2216,15 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: median_minutes_to_solve_not_escalated {
+    type: median
+    sql:  ${minutes_to_solve} ;;
+    value_format_name: decimal_2
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+
   measure: median_minutes_to_close {
     type: median
     sql:${minutes_to_close};;
