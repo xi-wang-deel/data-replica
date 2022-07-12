@@ -162,6 +162,18 @@ view: tickets_field_history {
     sql: ${TABLE}.is_agent_support_l1_group = 'Yes' ;;
   }
 
+  dimension: cx_volume_status {
+    type: string
+    sql:  case
+              when ${TABLE}.new_status = 'new' then 'New'
+              when ${TABLE}.new_status = 'reopened' and ${TABLE}.reopened_by = 'end_user' then 'Reopened - end_user'
+              when ${TABLE}.new_status = 'reopened' and ${TABLE}.reopened_by = 'agent' then 'Reopened - agent'
+              when ${TABLE}.new_status = 'reopened' and ${TABLE}.reopened_by = 'jira' then 'Reopened - jira'
+              when ${TABLE}.new_status = 'reopened' and ${TABLE}.reopened_by = 'long_on_hold' then 'Reopened - long_on_hold'
+          end;;
+  }
+
+
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string
@@ -190,7 +202,17 @@ view: tickets_field_history {
 
   measure: count {
     type: count
-    drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
+    drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
+  }
+
+  measure: average {
+    type: average
+    drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
+  }
+
+  measure: median {
+    type: median
+    drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
   }
 
  #measure: sum_count {
@@ -217,7 +239,7 @@ view: tickets_field_history {
     label: "Distinct Tickets Count "
     type: count_distinct
     sql: ${ticket_id} ;;
-    drill_fields: [tickets.ticket_detail*]
+    drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
   }
 
   measure: percent_reopened_tickets {

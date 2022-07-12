@@ -721,6 +721,18 @@ view: tickets{
     description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD."
   }
 
+  dimension: pod_name {
+    group_label: "CX dimensions"
+    type: string
+    sql: case
+          when ${is_layla} = true then 'POD People (Layla)'
+          when ${is_isaac} = true then 'POD Payment (Isaac)'
+          when ${is_norah} = true then 'POD Norah'
+          when ${is_platform} = true then 'POD Platform'
+        end;;
+    description: "POD Classification."
+  }
+
   dimension: is_long_hold_exit {
     group_label: "CX dimensions"
     label: "Has Long_Hold_ Exit Tag"
@@ -1848,6 +1860,55 @@ view: tickets{
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
   }
 
+  parameter: date_selector {
+    type: date_time
+    description: "Use this field to select a date to filter results by."
+  }
+
+  dimension: is_created_last_2_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+    when ${created_raw} is not null
+      and ${created_raw} between date_trunc('day', {% parameter date_selector %}) - interval '1 day'
+      and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+      else 'false'
+    end;;
+  }
+
+  dimension: is_created_last_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${created_raw} is not null
+            and ${created_raw} between date_trunc('day', {% parameter date_selector %}) - interval '6 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_created_last_7_weeks {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${created_raw} is not null
+            and ${created_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_solved_last_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${tickets_history_fact.solved_raw} is not null
+            and ${tickets_history_fact.solved_raw} between date_trunc('day', {% parameter date_selector %}) - interval '6 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+  }
+
   dimension: dynamic_timeframe_created {
     group_label: "EX dimensions"
     type: string
@@ -2128,6 +2189,14 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: avg_minutes_to_solve_escalated {
+    type: average
+    sql:  ${minutes_to_solve} ;;
+    value_format_name: decimal_2
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
   measure: median_minutes_to_solve {
     type: median
     sql:${minutes_to_solve};;
@@ -2221,7 +2290,7 @@ view: tickets{
       field: is_responded_to
       value: "Yes"
     }
-    drill_fields: [response_detail*]
+    drill_fields: [response_detail2*]
   }
 
   measure: median_minutes_seconds_to_first_assigment {
@@ -2232,7 +2301,7 @@ view: tickets{
       field: is_responded_to
       value: "Yes"
     }
-    drill_fields: [response_detail*]
+    drill_fields: [response_detail2*]
   }
 
   measure: median_seconds_to_first_assigment {
@@ -2243,7 +2312,7 @@ view: tickets{
       field: is_responded_to
       value: "Yes"
     }
-    drill_fields: [response_detail*]
+    drill_fields: [response_detail2*]
   }
 
   measure: calculated_minutes_to_first_assigment_responded {
@@ -2328,7 +2397,7 @@ view: tickets{
       field: is_responded_to
       value: "Yes"
     }
-    drill_fields: [response_detail*]
+    drill_fields: [response_detail2*]
   }
 
 
@@ -2358,7 +2427,7 @@ view: tickets{
       field: is_responded_to
       value: "Yes"
     }
-    drill_fields: [response_detail*]
+    drill_fields: [response_detail2*]
   }
 
 
@@ -2850,6 +2919,23 @@ view: tickets{
       requester.name,
       subject,
       assignee.name,
+      groups.name,
+      minutes_seconds_to_first_assigment,
+      minutes_seconds_between_first_assigment_and_first_response,
+      minutes_seconds_to_first_response,
+      hours_minutes_seconds_to_solve
+    ]
+  }
+
+  set: response_detail2 {
+    fields: [
+      ticket_link,
+      created_date,
+      status,
+      via_channel,
+      requester.name,
+      subject,
+      tickets_first_ever_assignee.first_ever_assignee_name,
       groups.name,
       minutes_seconds_to_first_assigment,
       minutes_seconds_between_first_assigment_and_first_response,
