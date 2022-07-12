@@ -1413,232 +1413,269 @@ models:
               values: [ 'referral', 'firstbase' ]
 
   - name: dim_team
-    description: ""
+    description: |
+      Owner: Penko Atanaschev
+      Table with dimensions for Deel Teams. 
+      Teams are a collection of people in a company e.g. a department or smaller - a team within a department. 
+      It is up to the managers of the team to decide how they want to divide up their people.
     columns:
       - name: team_id
-        description: ""
+        description: "Primary key - the id of every team"
+        tests:
+          - unique
+          - not_null
 
       - name: company_id
-        description: ""
+        description: "Id of the company"
 
       - name: organization_id
-        description: ""
+        description: "Id of the organization this team belongs to"
 
       - name: owner_id
-        description: ""
+        description: "Id of the owner of the team - Profile id of the creator of the team"
 
       - name: name
-        description: ""
+        description: "Name of the Team"
 
       - name: company
-        description: ""
+        description: "JSON format data for the Company details this team belongs to"
 
       - name: country
-        description: ""
+        description: "Country of the team"
 
       - name: pic_url
-        description: ""
+        description: "URL of the pic associated with this team"
 
       - name: deel_fee_percent
-        description: ""
+        description: "Deel fee percent"
 
       - name: invoicereviewdays
-        description: ""
+        description: "Days to review the invoice"
 
       - name: is_auto_pay_enabled
-        description: ""
+        description: "True/False - True if Auto pay is enabled"
 
       - name: is_deel_shield
-        description: ""
+        description: "True/False - True if Deel shield"
 
       - name: amount_flat
-        description: ""
+        description: "Saas flat fee for the team"
 
       - name: amount_free
-        description: ""
+        description: "Saas free (trial) amount for the team"
 
       - name: amount_per_contract
-        description: ""
+        description: "Saas fee amount per contract"
 
       - name: amount_per_equipment
-        description: ""
+        description: "Saas fee amount per equipment"
 
       - name: created_at
-        description: ""
+        description: "Timestamp - when the team was created"
 
       - name: updated_at
-        description: ""
+        description: "Timestamp - when the team data was last updated"
 
   - name: dim_user
-    description: ""
+    description:  |
+      Owner: Penko Atanaschev
+      Table with dimensions for Deel Users. 
+      Users carry individual information. One user can have multiple profiles.
+      For example: User john@doe.com can have a client profile and a contractor profile.
     columns:
       - name: user_id
-        description: ""
+        description: "Primary key - Unique id for each user"
+        tests:
+          - unique
+          - not_null
 
       - name: email
-        description: ""
+        description: "Email of the user"
 
       - name: signup_route
-        description: ""
+        description: "Route of the signup process. Current values are : unknown, joinTeam, sales, self"
 
       - name: source
-        description: ""
+        description: "Free text - Additional notes for source"
 
       - name: other_source_input
-        description: ""
+        description: "Free text - Additional notes for source"
 
       - name: created_at
-        description: ""
+        description: "Timestamp of the creation of the user"
 
       - name: updated_at
-        description: ""
+        description: "Timestamp of the update (if any) of the user data"
 
       - name: verified_at
-        description: ""
+        description: "Timestamp of the verification of the user"
 
       - name: logged_out_at
-        description: ""
+        description: "Timestamp of the logging out of the user"
 
       - name: resetted_at
-        description: ""
+        description: "Timestamp of resetting the user"
 
   - name: fact_edd1_screenings
-    description: ""
+    description: |
+      Owner: Penko Atanaschev
+      EDD1 is a screening related to Clients KYC. It exist to verify the Entity. 
+      There is a EDD2 screening which is more detailed and is done when EDD1 screening has been rejected.
     columns:
       - name: screening_id
-        description: ""
+        description: "Primary key - unique id of the screening EDD1"
+        tests:
+          - unique
+          - not_null
 
       - name: profile_id
-        description: ""
+        description: "Profile id to which the EDD1 screening is applied"
 
       - name: status
-        description: ""
+        description: "Status of the EDD1 screening"
 
       - name: company_linkedin_url
-        description: ""
+        description: "URL of the company LinkedIn profile"
 
       - name: personal_linkedin_url
-        description: ""
+        description: "URL of the personal LinkedIn profile"
 
       - name: creator_id
-        description: ""
+        description: "Id of the creator of EDD1 screening"
 
       - name: company_website_url
-        description: ""
+        description: "URL of the company's website"
 
       - name: comment
-        description: ""
+        description: "Free text - comments on the EDD1 screening"
 
       - name: created_at
-        description: ""
+        description: "Timestamp - EDD1 screening created at"
 
       - name: updated_at
-        description: ""
+        description: "Timestamp - EDD1 screening data updated at"
 
   - name: fact_edd2_screenings
-    description: ""
+    description:  |
+      Owner: Penko Atanaschev
+      EDD2 is screening related to Clients KYC. EDD1 and EDD2 exist to verify the Entity.
+      EDD2 is required when EDD1 was rejected. EDD2 is a more detailed screening than EDD1.
     columns:
       - name: screening_id
-        description: ""
+        description: "Primary key - unique id of the screening EDD2"
+        tests:
+          - unique
+          - not_null
 
       - name: profile_id
-        description: ""
+        description: "Profile id to which the EDD2 screening is applied"
 
       - name: status
-        description: ""
+        description: "Status of the EDD2 screening"
 
       - name: is_active
-        description: ""
+        description: "If the EDD2 screening is active or not"
 
       - name: full_name
-        description: ""
+        description: "Full name of the company to which the EDD2 is applied"
 
       - name: linkedin_url
-        description: ""
+        description: "LinkedIn URL"
 
       - name: client_contractor_relationship
-        description: ""
+        description: "Free text - description of the client - contractor relationship"
 
       - name: website_url
-        description: ""
+        description: "URL of the website"
 
       - name: operation_type
-        description: ""
+        description: "Where the entity is operating. Current values are individual, entityInUS, entityOutsideUS"
 
       - name: comment
-        description: ""
+        description: "Free text - comments on the EDD2 screening"
 
       - name: created_at
-        description: ""
+        description: "Timestamp - EDD2 screening created at"
 
       - name: updated_at
-        description: ""
+        description: "Timestamp - EDD2 screening data updated at"
 
       - name: certificate_of_good_standing_file_id
-        description: ""
+        description: "ID of the certificate of good standing (if any)"
 
       - name: tinorein_file_id
-        description: ""
+        description: "ID of the tinorein file (if any)"
 
       - name: additional_file_id
-        description: ""
+        description: "ID of the additionl file (if any)"
 
       - name: bank_account_file_id
-        description: ""
+        description: "ID of the bank account file (if any)"
 
       - name: incorporation_document_file_id
-        description: ""
+        description: "ID of the incorporation_document file (if any)"
 
       - name: governmentid_file_id
-        description: ""
+        description: "ID of the government file"
 
   - name: fact_screenings
-    description: ""
+    description: |
+      Owner: Penko Atanaschev
+      KYC for entities. Can be individual or company.
+      Types of verifications : 
+        Veriff - third party verification
+        sanctionsIO - another third party verification. It is used to check if a person has any sanctions
+        Custom verification - verification that is made by deel CS, and trigger only if there is issues with Veriff 
+        UserBlock is a "fake" screening. We use it to override all screenings and reject (block) the user
+        Auto - for EORs
     columns:
       - name: screening_id
-        description: ""
+        description: "Primary key - unique id of the screening EDD2"
+        tests:
+          - unique
+          - not_null
 
       - name: updated_by_user_id
-        description: ""
+        description: "ID of the user which made an update (if any)"
 
       - name: entity_id
-        description: ""
+        description: "ID of the related entity"
 
       - name: entity_type
-        description: ""
+        description: "Type of the entity - current values are Profile, Withdrawal, ShareholderBeneficialOwner, Shareholder"
 
       - name: status
-        description: ""
+        description: "Status of the screening"
 
       - name: type
-        description: ""
+        description: "Type of the screening"
 
       - name: parameters
-        description: ""
+        description: "Parameters we send to the third party verification"
 
       - name: response
-        description: ""
+        description: "The response from the third party verification"
 
       - name: first_name
-        description: ""
+        description: "First name "
 
       - name: last_name
-        description: ""
+        description: "Last name"
 
       - name: is_manual_update
-        description: ""
+        description: "True/False is it a manual update or not"
 
       - name: screening_at
-        description: ""
+        description: "Timestamp of the screening"
 
       - name: expired_at
-        description: ""
+        description: "Timestamp of expiration of the screening"
 
       - name: created_at
-        description: ""
+        description: "Timestamp of the creation of the screening"
 
       - name: updated_at
-        description: ""
+        description: "Timestamp of the update of the screening"
 
       - name: screening_date_category
-        description: ""
+        description: "Column for back-office cleanliness dashboard"

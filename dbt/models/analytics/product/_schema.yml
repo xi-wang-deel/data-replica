@@ -179,8 +179,9 @@ models:
   - name: fact_admin_tags
     description: |
       Owner: Penko Atanaschev
-      This table represents the product Tags in the Admin app. It consists of Tags usage data and data related to each unique Tag.
-      Tags can be set on Contract, Ogranization or Profile level. The name and description are based on the creator's choice.
+      Admin tags product is a tag management system, where the Deel team can create and manage tags and apply then in organizations and in their employees/contractors.
+      Who can use it: only admin roles at Deel.
+      The purpose is to create a simple way to identify clients/contractor/employees with specific cases and situations In order to better manage and serve our customer base.
     columns:
       - name: id
         description: "The unique id of the usage of the admin tags.Every row and thus id is a new usage of the corresponding tag. 
