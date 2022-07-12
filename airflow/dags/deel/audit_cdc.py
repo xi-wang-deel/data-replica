@@ -37,7 +37,7 @@ def audit_logs():
         query = f"""
         copy(
             select
-                pkey as id,
+                coalesce(new_data::json ->> 'id', old_data::json ->> 'id') as id,
                 schema_name,
                 table_name,
                 url,
