@@ -116,6 +116,23 @@ reve_stats as (
     group by 1, 2
 ),
 
+outstanding_invoices_input as (
+    select distinct -- distinct as we can have many payment cycles for one invoice, we just need to have one to count and sum the amount in the nest subquery
+        inv.client_profile_id,
+        inv.organization_id,
+        inv.eor_team_id,
+        inv.invoice_id,
+        inv.amount_usd
+    from {{ ref('fact_invoices') }} inv
+        join {{ ref('fact_invoices_payment_cycles') }} ipc
+            on ipc.invoice_id = inv.invoice_id
+        join {{ ref('fact_payment_cycle') }} pc
+            on pc.payment_cycle_id = ipc.payment_cycle_id
+    where
+        pc.status = 'overdue' -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
+        and inv.amount_usd != 0
+),
+
 outstanding_invoices as (
     select
         client_profile_id as profile_id,
@@ -124,11 +141,7 @@ outstanding_invoices as (
         count(distinct(case when eor_team_id is not null then invoice_id end)) as count_eor_outstanding_invoices,
         count(*) as count_outstanding_invoices,
         round(sum(amount_usd),2) as total_invoice_amount_usd_outstanding_invoices
-    from {{ ref('fact_invoices') }}
-    where
-        status = 'pending'
-        and first_due_date::date < current_date()
-        and amount_usd != 0
+    from outstanding_invoices_input
     group by 1, 2
 ),
 
@@ -147,26 +160,40 @@ earliest_pending_status as (
     order by 2, 1
 ),
 
+client_pending_invoices_input as (
+    -- prepare unique rows for pending invoices
+    select distinct
+        fi.client_profile_id as profile_id,
+        fi.organization_id,
+        fi.invoice_id,
+        fi.amount_usd
+    from {{ ref('fact_invoices') }} fi
+        left join {{ ref('fact_invoices_payment_cycles') }} ipc
+            on ipc.invoice_id = fi.invoice_id
+        left join {{ ref('fact_payment_cycle') }} pc
+            on pc.payment_cycle_id = ipc.payment_cycle_id
+    where
+        fi.status = 'pending'
+        and fi.amount_usd != 0
+        and (pc.payment_cycle_id is null or pc.status != 'overdue') -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
+),
+
 client_pending_invoices as (
     -- this CTE utilizes the previous one to count the number of pending invoices
     -- sum the total amount for pending invoices
     -- additionally, we take the min timestamp for the previous CTE to derive the number of days since that timestamp
     select
-        fi.client_profile_id as profile_id,
+        fi.profile_id,
         fi.organization_id,
         'client' as user_type,
         min(eps.dbt_valid_from::date) as min_pending_start,
         datediff(day, min_pending_start, current_date) as count_days_pending,
         count(*) as count_pending_invoices,
         round(sum(fi.amount_usd),2) as usd_amount_pending_invoices
-    from {{ ref('fact_invoices') }} fi
+    from client_pending_invoices_input fi
         left join earliest_pending_status eps
             on fi.invoice_id = eps.invoice_id
-            and fi.client_profile_id = eps.profile_id
-    where
-        fi.status = 'pending'
-        and (fi.first_due_date::date >= current_date or fi.first_due_date is null)
-        and fi.amount_usd != 0
+            and fi.profile_id = eps.profile_id
     group by 1, 2
 ),
 
