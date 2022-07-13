@@ -85,6 +85,7 @@ where max_length = values_length
 )
 
 select
+    {{ dbt_utils.surrogate_key(['org.name', 'r.day']) }} as pk,
     org.name,
     org.account_owner,
     org.company_size_segment,
@@ -115,4 +116,4 @@ from
         on org.organization_id = r.organization_id
     left join main_value_pain_point as mvp
         on mvp.account_id = org.account_id
-group by 1,2,3,4,5,6,7,8
+group by 1,2,3,4,5,6,7,8,9

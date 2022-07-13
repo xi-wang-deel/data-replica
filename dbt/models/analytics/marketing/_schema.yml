@@ -5,11 +5,13 @@ models:
       description: >
         Owner: Ramazan Basaran. List of clients in order to use in case studies
       columns:
-        - name: name
-          description: Primary key. Organization name.
+        - name: pk
+          description: Primary key.
           tests:
             - unique
             - not_null
+        - name: name
+          description: Organization name.
         - name: account_owner
           description: Account owner of organization. It is fetched from Salesforce.
         - name: company_size_segment
@@ -71,6 +73,9 @@ models:
       columns:
         - name: lead_id
           description: Primary key. ID of lead
+          tests:
+            - unique
+            - not_null
         - name: lead_email
           description: Email address of lead
         - name: lead_name
@@ -171,6 +176,11 @@ models:
         Owner: Ramazan Basaran. Inbound leads enriched with Heap channel data and split to have row for first touch 
         and row for last touch. 50-50 attribution logic is applied here to Leads.
       columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
         - name: lead_id
           description: Primary key.
         - name: lead_email
@@ -264,6 +274,9 @@ models:
       columns:
         - name: lead_id
           description: Primary key.
+          tests:
+            - unique
+            - not_null
         - name: lead_email
           description: Email address of lead
         - name: lead_name
@@ -364,6 +377,11 @@ models:
         Owner: Ramazan Basaran. Outbound leads enriched with Heap channel data and split to have row for first touch 
         and row for last touch. 50-50 attribution logic is applied here to Leads.
       columns:
+        - name: pk
+          description: Primary key.
+          tests:
+            - unique
+            - not_null
         - name: lead_id
           description: Primary key.
         - name: lead_email
