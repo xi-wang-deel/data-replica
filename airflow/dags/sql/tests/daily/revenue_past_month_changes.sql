@@ -16,5 +16,5 @@ select a.*,
 from cte_prev_month a
          join cte_prev_month b on a.rev_month = b.rev_month
     and a.revenue_stream_id = b.revenue_stream_id
-    and a.total_revenue_usd <= (b.total_revenue_usd + 50000)
+    and (a.total_revenue_usd + 50000) <= b.total_revenue_usd
 order by a.rev_month desc;
