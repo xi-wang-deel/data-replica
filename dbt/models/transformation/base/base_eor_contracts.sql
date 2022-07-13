@@ -160,6 +160,7 @@ select
     ec.health_insurance_offer_status,
     ec.health_allowance_realized,
     ec.health_insurance_amount_realized,
+    ec.health_insurance_last_ingest_at,
     ec.has_work_visa, 
     ec.quote,
     ec.proof_of_work_status,

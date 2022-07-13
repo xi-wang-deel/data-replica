@@ -400,6 +400,21 @@ models:
       - name: health_insurance_registration_number
         description: "Health insurance registration number."
 
+      - name: health_allowance_realized
+        description: "Enrollment details section: Last payroll client contribution in local currency."
+
+      - name: health_insurance_amount_realized
+        description: "Enrollment details section: Last payroll total cost of premium in local currency."
+
+      - name: employee_selected_health_plan_updated_at
+        description: "Enrollment details section: "
+
+      - name: employee_selected_health_plan_enrolled_at
+        description: "Enrollment details section: "
+
+      - name: health_insurance_last_ingest_at
+        description: "Enrollment details section: "
+
       - name: health_settings
         description: "Health benefit client's selection section - JSON format."
 
@@ -411,12 +426,6 @@ models:
 
       - name: health_insurance_offer_status
         description: "Health benefit section: Status of health benefit offer received from a client."
-
-      - name: health_allowance_realized
-        description: "Enrollment details section: Last payroll client contribution in local currency."
-
-      - name: health_insurance_amount_realized
-        description: "Enrollment details section: Last payroll total cost of premium in local currency."
 
       - name: has_work_visa
         description: "Contract details section: Needs a work visa?"
@@ -601,12 +610,6 @@ models:
         description: ""
 
       - name: health_plan_enrolled_at #todo: remove or change
-        description: ""
-
-      - name: employee_selected_health_plan_updated_at #todo: remove or change
-        description: ""
-
-      - name: employee_selected_health_plan_enrolled_at #todo: remove or change
         description: ""
 
       - name: salary_effective_timezone
