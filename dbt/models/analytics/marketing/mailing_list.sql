@@ -149,10 +149,35 @@ leads as (
             on fil.lead_email = ps.email
     where ps.email is null
         and fil.lead_email not ilike '%qq.com%'
+),
+
+final as (
+    select *
+    from base
+    union
+    select *
+    from leads
 )
 
-select *
-from base
-union
-select *
-from leads
+select
+    {{ dbt_utils.surrogate_key(['profile_id', 'email']) }} as pk,
+    profile_id,
+    email,
+    name,
+    first_name,
+    profile_type,
+    timezone,
+    all_roles,
+    country,
+    city,
+    deel_region,
+    unsubscribed,
+    current_kyc,
+    last_login_date,
+    logged_in_last_month,
+    has_active_contract,
+    ever_had_active_contract,
+    has_active_eor,
+    ever_had_active_eor,
+    ever_paid_invoice
+from final

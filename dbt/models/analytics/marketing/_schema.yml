@@ -514,7 +514,7 @@ models:
         Owner: Ramazan Basaran. List of emails of client/contractor/prospect.
         Growth team uses these lists for marketing email campaigns.
       columns:
-        - name: profile_id
+        - name: pk
           description: Primary key.
           tests:
             - unique
