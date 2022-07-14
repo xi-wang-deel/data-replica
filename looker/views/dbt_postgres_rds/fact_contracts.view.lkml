@@ -218,6 +218,17 @@ view: fact_contracts {
 
   dimension_group: termination_notice_date {
     type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week
+    ]
     sql: ${TABLE}."TERMINATION_NOTICE_DATE" ;;
   }
 

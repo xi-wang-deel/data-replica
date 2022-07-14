@@ -310,6 +310,17 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
   }
 
+  measure: total_lost_or_overdue {
+    type: sum
+    sql: case
+          when ${status} in ('overdue', 'lost') then ${purchased_amount} - ${repayment_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+  }
+
+
   measure: avg_minutes_to_respond {
     type: average
     sql: case
