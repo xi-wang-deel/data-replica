@@ -52,6 +52,7 @@ select
     money_received_at,
     period_end,
     period_start,
+    payment_processed_at,
     
     is_auto,
     is_early_paid,

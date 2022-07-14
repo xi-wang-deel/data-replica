@@ -273,6 +273,20 @@ view: fact_invoices {
     sql: ${TABLE}."MONEY_RECEIVED_AT" ;;
   }
 
+  dimension_group: payment_processed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."PAYMENT_PROCESSED_AT" ;;
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;

@@ -145,6 +145,8 @@ select
     i.released_by_date,
     i.beneficiary_details,
     i.money_received_at,
+    i.payment_processed_at,
+
     i.period_end,
     i.period_start,
     i.is_auto,

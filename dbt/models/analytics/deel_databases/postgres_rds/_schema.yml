@@ -591,6 +591,9 @@ models:
           - unique
           - not_null
 
+      - name: payment_processed_at
+        description: Timestamp when the invoice was moved to paid status (regardless if deel received the funds or not).
+
 
   - name: fact_invoice_payments_transactions
     description: |
