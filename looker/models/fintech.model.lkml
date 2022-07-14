@@ -28,6 +28,12 @@ explore: fact_advances {
     relationship: many_to_one
     sql_on: ${contract.client_profile_id} = ${client.profile_id} ;;
   }
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${contract.organization_id} ;;
+  }
 }
 
 explore: fact_cards {

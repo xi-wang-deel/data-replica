@@ -269,6 +269,27 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
   }
 
+  measure: total_overdue_amount {
+    type: sum
+    sql: case
+          when ${status} in ('overdue') then ${purchased_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_amount_not_paid_in_time {
+    type: sum
+    sql: case
+          when ${status} in ('overdue') then ${purchased_amount}
+          when ${status} in ('paid') and ${due_date_date} < ${settled_at_date} then ${purchased_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+  }
+
   measure: total_lost_amount {
     type: sum
     sql: case
