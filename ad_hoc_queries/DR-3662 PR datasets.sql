@@ -64,8 +64,8 @@ with avg_salary_per_contract as (
     group by 1
 ), main_q as (
     select
-           pr.age_bracket,
-           datediff('months', fc.EFFECTIVE_DATE, current_date()) experience_on_deel_in_months,
+           --pr.age_bracket,
+           --datediff('months', fc.EFFECTIVE_DATE, current_date()) experience_on_deel_in_months,
            coalesce(pr.COUNTRY, pr.RESIDENTIAL_COUNTRY, fc.COUNTRY) as country,
            round(coalesce(wss.RATE / coalesce(fx.avg_fx_rate, 1) *
                case
@@ -78,11 +78,11 @@ with avg_salary_per_contract as (
                 else 1
                end, avg_salary)) as salary,
            wss.CURRENCY,
-           coalesce(wss.JOB_TITLE_NAME, fc.JOB_TITLE_NAME) as job_title_name,
-           md5(org.ORGANIZATION_ID) hashed_org_id,
-           org.INDUSTRY as org_industry,
-           org.COMPANY_SIZE_SEGMENT as org_size,
-           coalesce(org.BILLING_COUNTRY_CODE, org.LEGAL_ENTITY_COUNTRY_CODE) as org_country
+           --coalesce(wss.JOB_TITLE_NAME, fc.JOB_TITLE_NAME) as job_title_name,
+           --md5(org.ORGANIZATION_ID) hashed_org_id,
+           org.INDUSTRY as org_industry
+           --org.COMPANY_SIZE_SEGMENT as org_size,
+           --coalesce(org.BILLING_COUNTRY_CODE, org.LEGAL_ENTITY_COUNTRY_CODE) as org_country
     from DEV_ANALYTICS.DBT_POSTGRES_RDS.DIM_PROFILE pr
     join ANALYTICS.DBT_POSTGRES_RDS.DIM_USER usr on usr.USER_ID = pr.USER_ID
     join ANALYTICS.DBT_POSTGRES_RDS.FACT_CONTRACTS fc on fc.CONTRACTOR_PROFILE_ID = pr.PROFILE_ID
@@ -95,7 +95,8 @@ with avg_salary_per_contract as (
     and coalesce(wss.JOB_TITLE_NAME, fc.JOB_TITLE_NAME) is not null
 ), salary_bucketed as (
     select
-           age_bracket, experience_on_deel_in_months, country, job_title_name,
+           country, salary, CURRENCY, org_industry
+           /* age_bracket, experience_on_deel_in_months, country, job_title_name,
            case
             when salary between 0 and 100 then '1) 0 - 100'
             when salary between 101 and 500 then '2) 100 - 500'
@@ -109,18 +110,17 @@ with avg_salary_per_contract as (
             when salary between 70001 and 100000 then '10) 70001 - 100000'
             when salary > 100000 then '11) 100000+'
            end as salary,
-           CURRENCY, hashed_org_id, org_industry, org_size, org_country
+           CURRENCY, hashed_org_id, org_industry, org_size, org_country */
     from main_q
     where salary between 1 and 999999
 
 ), final_q as (
     select *, count(1) number_of_contracts
     from salary_bucketed
-    group by 1,2,3,4,5,6,7,8,9,10
+    group by 1,2,3,4--,5,6,7,8,9,10
 )
 
--- select * from final_q
---order by 11 desc;
+select * from final_q order by 5 desc;
 select
        case
            when number_of_contracts = 1 then '1) Only 1 contract'
