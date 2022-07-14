@@ -202,6 +202,26 @@ last_employee_selected_health_plan_update as (
     group by 1
 ),
 
+was_first_time_healthcare_enrolled as (
+    select
+        eor_contract_id,
+        min(dbt_valid_from) as first_time_healthcare_enrolled
+    from
+        {{ ref('eor_contract_snapshot') }}
+    where health_insurance_plan_status = 'SIGNED_UP'
+    group by 1
+),
+
+was_first_time_healthcare_offered as (
+    select
+        eor_contract_id,
+        min(dbt_valid_from) as first_time_healthcare_offered
+    from
+        {{ ref('eor_contract_snapshot') }}
+    where health_insurance_offer_status = 'OFFERED'
+    group by 1
+),
+
 eor_contract_changes as (
     select
         eor_contract_id,
@@ -477,6 +497,10 @@ select
     lhpu.health_plan_enrolled_at,
     leshpu.health_plan_updated_at as employee_selected_health_plan_updated_at, 
     leshpu.health_plan_enrolled_at as employee_selected_health_plan_enrolled_at,
+    wftho.first_time_healthcare_offered,
+    wfthe.first_time_healthcare_enrolled,
+    iff(wftho.first_time_healthcare_offered is null, false, true) as was_healthcare_ever_offered,
+    iff(wfthe.first_time_healthcare_enrolled is null, false, true) as was_healthcare_ever_enrolled,
     -- if salary changes before start date use start date
    convert_timezone(
         case ec.timezone -- Move case to fact_contract and read from it
@@ -536,3 +560,7 @@ from
         on lcc.contract_id = ec.contract_id
     left join last_contractor_changes lconc
         on lconc.profile_id = ec.employee_profile_id
+    left join was_first_time_healthcare_offered wftho
+        on wftho.eor_contract_id = ec.eor_contract_id
+    left join was_first_time_healthcare_enrolled wfthe
+        on wfthe.eor_contract_id = ec.eor_contract_id

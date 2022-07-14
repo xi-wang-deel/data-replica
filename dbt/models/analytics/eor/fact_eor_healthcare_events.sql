@@ -74,6 +74,18 @@ termination_plan_change as (
         and lag(health_insurance_plan_status) over (partition by eor_contract_id order by dbt_valid_from) = 'SIGNED_UP'
     ),
 
+new_offered as (
+    select
+        'first_offered' as event_type,
+        eor_contract_id,
+        date_trunc(day, dbt_valid_from) as event_timestamp
+    from
+        {{ ref('eor_contract_snapshot') }}
+    qualify
+        ifnull(lag(health_insurance_offer_status) over (partition by eor_contract_id order by dbt_valid_from), 'x') != ifnull(health_insurance_offer_status, 'x')
+        and health_insurance_offer_status = 'OFFERED'
+    ),
+
 merged as (
     select * from new_health_enrolments
     union all
@@ -82,6 +94,8 @@ merged as (
     select * from new_terminations
     union all
     select * from termination_plan_change
+    union all
+    select * from new_offered
     )
 
 select
