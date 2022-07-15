@@ -36,16 +36,17 @@ select
         when current_step = 'COMPANY_CREATED' and profile_type = 'contractor' then 4
         when current_step = 'COMPANY_ADDRESS_UPDATED' and profile_type = 'contractor' then 5
         when current_step = 'PROFILE_COMPLETED' and profile_type = 'contractor' then 6
-        when current_step = 'CREATE_A_CONTRACT' and profile_type = 'contractor' then 7
-        when current_step = 'VERIFY_YOUR_IDENTITY' and profile_type = 'contractor' then 8
-        when current_step = 'VERIFY_YOUR_SHAREHOLDERS' and profile_type = 'contractor' then 9
-        when current_step = 'UPLOAD_COMPLIANCE_DOCUMENTS' and profile_type = 'contractor' then 10
-        when current_step = 'SET_A_WITHDRAWAL_METHOD' and profile_type = 'contractor' then 11
-        when current_step = 'ONBOARDING_COMPLETED' and profile_type = 'contractor' then 12
+        when current_step = 'SIGN_YOUR_CONTRACT' and profile_type = 'contractor' then 7
+        when current_step = 'CREATE_A_CONTRACT' and profile_type = 'contractor' then 8
+        when current_step = 'VERIFY_YOUR_IDENTITY' and profile_type = 'contractor' then 9
+        when current_step = 'VERIFY_YOUR_SHAREHOLDERS' and profile_type = 'contractor' then 10
+        when current_step = 'UPLOAD_COMPLIANCE_DOCUMENTS' and profile_type = 'contractor' then 11
+        when current_step = 'SET_A_WITHDRAWAL_METHOD' and profile_type = 'contractor' then 12
+        when current_step = 'ONBOARDING_COMPLETED' and profile_type = 'contractor' then 13
     end as funnel_steps_number,  -- will add all other profile types steps gradually
     case
         when current_step in ('USER_REGISTERED','PROFILE_TYPE_CHOSEN','USER_VERIFIED','COMPANY_CREATED','COMPANY_ADDRESS_UPDATED','PROFILE_COMPLETED') then 'signup_step'
-        when current_step in ('CREATE_A_CONTRACT','VERIFY_YOUR_IDENTITY','VERIFY_YOUR_SHAREHOLDERS','UPLOAD_COMPLIANCE_DOCUMENTS','UPLOAD_COMPLIANCE_DOCUMENTS','SET_A_WITHDRAWAL_METHOD','ONBOARDING_COMPLETED') then 'onboarding_step'
+        when current_step in ('SIGN_YOUR_CONTRACT','CREATE_A_CONTRACT','VERIFY_YOUR_IDENTITY','VERIFY_YOUR_SHAREHOLDERS','UPLOAD_COMPLIANCE_DOCUMENTS','UPLOAD_COMPLIANCE_DOCUMENTS','SET_A_WITHDRAWAL_METHOD','ONBOARDING_COMPLETED') then 'onboarding_step'
     end as signup_or_onboarding_step -- will add all other profile types steps gradually
 from {{ active_snapshot('profile_snapshot') }} dp
 left join remove_duplicates rd on rd.profile_id = dp.profile_id
