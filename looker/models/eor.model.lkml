@@ -138,6 +138,24 @@ explore: eor_contracts_base {
     sql_on: ${health_provider.health_provider_id} = ${health_plan_group.health_provider_id} ;;
     relationship: many_to_one
   }
+  join: health_plan_employee_selection {
+    from: dim_health_plan
+    type: left_outer
+    sql_on: ${eor_contracts_base.employee_selected_health_plan_id} = ${health_plan_employee_selection.health_plan_id} ;;
+    relationship: many_to_one
+  }
+  join: health_plan_group_employee_selection{
+    from:  dim_health_plan_groups
+    type: left_outer
+    sql_on: ${health_plan_employee_selection.health_plan_group_id} = ${health_plan_group_employee_selection.health_plan_group_id} ;;
+    relationship: many_to_one
+  }
+  join: health_provider_employee_selection {
+    from: dim_health_provider
+    type: left_outer
+    sql_on: ${health_provider_employee_selection.health_provider_id} = ${health_plan_group_employee_selection.health_provider_id} ;;
+    relationship: many_to_one
+  }
   join: in_previous_payroll {
     type: left_outer
     relationship: one_to_one
@@ -380,6 +398,13 @@ explore: eor_contracts {
     sql_on: coalesce(${organization.billing_country_code}, ${organization.legal_entity_country_code}) = ${organization_country.alpha_2};;
     relationship: many_to_one
   }
+  join: healthcare_events {
+    from: fact_eor_healthcare_events
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${healthcare_events.eor_contract_id} ;;
+  }
+
 }
 
 explore: health_plans {

@@ -148,13 +148,14 @@ view: fact_eor_contracts_base {
       year
     ]
     sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ENROLLED_AT" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - enrollment details"
   }
 
   dimension: employee_selected_health_plan_id {
     type: number
     sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID" ;;
     group_label: "Foreign keys"
+    description: "Health plan ID selected by an employee."
   }
 
   dimension_group: employee_selected_health_plan_updated {
@@ -169,7 +170,7 @@ view: fact_eor_contracts_base {
       year
     ]
     sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_UPDATED_AT" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - enrollment details"
   }
 
   dimension: employer_cost {
@@ -409,50 +410,50 @@ view: fact_eor_contracts_base {
   dimension: health_allowance {
     type: number
     sql: ${TABLE}."HEALTH_ALLOWANCE" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - enrollment details"
   }
 
   dimension: health_allowance_realized {
     type: number
     sql: ${TABLE}."HEALTH_ALLOWANCE_REALIZED" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - enrollment details"
   }
 
   dimension: health_benefit {
     type: number
     sql: ${TABLE}."HEALTH_BENEFIT" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - client selection"
   }
 
   dimension: health_insurance_amount_paid {
     type: number
     value_format_name: id
     sql: ${TABLE}."HEALTH_INSURANCE_AMOUNT_PAID" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - enrollment details"
   }
 
   dimension: health_insurance_amount_realized {
     type: number
     sql: ${TABLE}."HEALTH_INSURANCE_AMOUNT_REALIZED" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - enrollment details"
   }
 
   dimension: health_insurance_offer_status {
     type: string
     sql: ${TABLE}."HEALTH_INSURANCE_OFFER_STATUS" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - client selection"
   }
 
   dimension: health_insurance_plan_status {
     type: string
     sql: ${TABLE}."HEALTH_INSURANCE_PLAN_STATUS" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - enrollment details"
   }
 
   dimension: health_insurance_registration_number {
     type: string
     sql: ${TABLE}."HEALTH_INSURANCE_REGISTRATION_NUMBER" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - enrollment details"
   }
 
   dimension_group: health_insurance_update {
@@ -467,7 +468,7 @@ view: fact_eor_contracts_base {
       year
     ]
     sql: ${TABLE}."HEALTH_INSURANCE_UPDATE_AT" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - enrollment details"
   }
 
   dimension_group: health_plan_enrolled {
@@ -482,13 +483,15 @@ view: fact_eor_contracts_base {
       year
     ]
     sql: ${TABLE}."HEALTH_PLAN_ENROLLED_AT" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - client selection"
   }
 
   dimension: health_plan_id {
     type: number
     sql: ${TABLE}."HEALTH_PLAN_ID" ;;
     group_label: "Foreign keys"
+    description: "Health plan ID selected and offered by the client."
+
   }
 
   dimension_group: health_plan_updated {
@@ -503,25 +506,25 @@ view: fact_eor_contracts_base {
       year
     ]
     sql: ${TABLE}."HEALTH_PLAN_UPDATED_AT" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - client selection"
   }
 
   dimension: health_setting_cover_all {
     type: yesno
     sql: ${TABLE}."HEALTH_SETTING_COVER_ALL" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - client selection"
   }
 
   dimension: health_setting_cover_dependents {
     type: yesno
     sql: ${TABLE}."HEALTH_SETTING_COVER_DEPENDENTS" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - client selection"
   }
 
   dimension: health_settings {
     type: string
     sql: ${TABLE}."HEALTH_SETTINGS" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - client selection"
   }
 
   dimension: holidays_type {
@@ -635,7 +638,7 @@ view: fact_eor_contracts_base {
   dimension: number_of_dependents_on_plan {
     type: number
     sql: ${TABLE}."NUMBER_OF_DEPENDENTS_ON_PLAN" ;;
-    group_label: "Healthcare details"
+    group_label: "Healthcare - enrollment details"
   }
 
   dimension: organization_type {
@@ -1029,6 +1032,36 @@ view: fact_eor_contracts_base {
     sql: ${TABLE}."VARIABLE" ;;
     group_label: "Contract details"
   }
+
+  dimension: was_healthcare_ever_offered {
+    type: string
+    sql: ${TABLE}."WAS_HEALTHCARE_EVER_OFFERED" ;;
+    description: ""
+    group_label: "Healthcare - client selection"
+  }
+
+  dimension: was_healthcare_ever_enrolled {
+    type: string
+    sql: ${TABLE}."WAS_HEALTHCARE_EVER_ENROLLED" ;;
+    group_label: "Healthcare - enrollment details"
+  }
+
+  dimension_group: health_insurance_last_ingest_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."HEALTH_INSURANCE_LAST_INGEST_AT" ;;
+    group_label: "Healthcare - enrollment details"
+  }
+
+
 
 ########################
 # CUSTOM DIMENSIONS

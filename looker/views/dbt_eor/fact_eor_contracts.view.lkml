@@ -472,7 +472,7 @@ view: fact_eor_contracts {
   measure: count_deel {
     type: sum
     sql: CASE
-            WHEN eor_type ='deel' THEN 1
+            WHEN ${eor.eor_type} ='deel' THEN 1
             ELSE 0
          END;;
     drill_fields: [detail*]
@@ -481,7 +481,7 @@ view: fact_eor_contracts {
   measure: count_non_deel {
     type: sum
     sql: CASE
-            WHEN eor_type <> 'deel' THEN 1
+            WHEN ${eor.eor_type} <> 'deel' THEN 1
             ELSE 0
          END;;
     drill_fields: [detail*]
