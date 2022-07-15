@@ -130,6 +130,7 @@ outstanding_invoices_input as (
             on pc.payment_cycle_id = ipc.payment_cycle_id
     where
         pc.status = 'overdue' -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
+        and inv.status = 'pending'
         and inv.amount_usd != 0
 ),
 
@@ -155,7 +156,6 @@ earliest_pending_status as (
     from {{ ref('invoices_snapshot') }}
     where status = 'pending'
     and deleted_at is null
-    and invoice_id in (select distinct invoice_id from {{ ref('fact_invoices') }} where (first_due_date::date >= current_date or first_due_date is null)) -- only account for invoices that are currently not outstanding
     qualify ifnull(lag(status) over (partition by invoice_id order by dbt_valid_from), '') != status
     order by 2, 1
 ),
@@ -175,6 +175,7 @@ client_pending_invoices_input as (
     where
         fi.status = 'pending'
         and fi.amount_usd != 0
+        and fi.contract_id > 0
         and (pc.payment_cycle_id is null or pc.status != 'overdue') -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
 ),
 
@@ -229,6 +230,7 @@ client_processing_invoices as (
     where
         fi.status = 'processing'
         and fi.amount_usd != 0
+        and fi.contract_id > 0
     group by 1, 2
 ),
 
