@@ -145,6 +145,12 @@ view: tickets_chats {
     description: "Agents CX Support Team"
   }
 
+  dimension: pod_affiliation {
+    type: string
+    sql: ${TABLE}.POD_AFFILIATION ;;
+    description: "Agents CX POD Team"
+  }
+
  ######## MEASURES ########
 
   measure: count_conversations {

@@ -16,8 +16,19 @@ with tag_long_hold_exit as (
       and t.tag = 'long_hold_exit'
 ),
 
-reopening_status as (
+ticket_created_time as (
     select
+       t.ticket_id,
+       t.updated as created_at
+    from {{ source('zendesk_support', 'ticket_field_history') }} as t
+    where t.field_name = 'status'
+        and t.value is not null
+        and t.value != ''
+        qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1
+),
+
+reopening_status as (
+select
         t.ticket_id,
         t.field_name,
         t.updated,
@@ -26,22 +37,14 @@ reopening_status as (
         tth.tag,
         ur.name as user_name,
         ur.role as user_role,
-        lag(t.value) over (partition by t.ticket_id order by t.updated asc) as previous_status,
-        lag(t.user_id) over (partition by t.ticket_id order by t.updated asc) as previous_user,
-        lag(ur.name) over (partition by t.ticket_id order by t.updated asc) as previous_user_name,
-        lag(t.updated) over (partition by t.ticket_id order by t.updated asc) as previous_status_update,
+        lag(t.value) over (partition by t.ticket_id, t.field_name = 'status' order by t.updated asc) as previous_status,
+        lag(t.user_id) over (partition by t.ticket_id, t.field_name = 'status' order by t.updated asc) as previous_user,
+        lag(ur.name) over (partition by t.ticket_id, t.field_name = 'status' order by t.updated asc) as previous_user_name,
+        lag(t.updated) over (partition by t.ticket_id, t.field_name = 'status' order by t.updated asc) as previous_status_update,
         lead(t.value) over (partition by t.ticket_id, t.field_name = 'status' order by t.updated asc) as following_status,
         lead(t.user_id) over (partition by t.ticket_id, t.field_name = 'status' order by t.updated asc) as following_user,
         lead(ur.name) over (partition by t.ticket_id, t.field_name = 'status' order by t.updated asc) as following_user_name,
         lead(t.updated) over (partition by t.ticket_id, t.field_name = 'status' order by t.updated asc) as following_status_update,
-        case
-           when t.value = 'open' and previous_status in ('hold', 'solved', 'pending')
-               and previous_user != t.user_id
-               then 'reopened'
-           when previous_user = t.user_id
-                then null
-           else t.value
-           end as new_status,
        case
            when t.value = 'open' and following_status in ('hold', 'solved', 'pending')
                then datediff(seconds, t.updated, following_status_update)
@@ -49,45 +52,27 @@ reopening_status as (
         case
             when t.value = 'open' and previous_status in ('solved') and (ur.role = 'end-user' or t.user_id = -1) then 'end_user'
             when t.value = 'open' and previous_status in ('hold') and (ur.role = 'end-user' or t.user_id = -1) and tth.tag is null then 'end_user'
-            when t.value = 'open' and previous_status in ('solved') and ur.role in ('agent', 'admin') then 'agent'
+            when t.value = 'open' and previous_status in ('solved', 'hold') and ur.role in ('agent', 'admin') then 'agent'
             when t.value = 'open' and previous_status in ('hold', 'solved') and ur.name in ('Jira Integration', 'Anilcan Durak') then 'jira'
             when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tth.tag = 'long_hold_exit' then 'long_on_hold'
-        end as reopened_by
+        end as reopened_by,
+        iff(reopened_by is not null, true, false) as was_reopened,
+        tct.created_at,
+       case
+            when t.value = 'open' and (previous_status in ('new') or previous_status is null) then previous_status
+            when t.value = 'open' and previous_status in ('hold', 'solved') and reopened_by is not null and date_trunc('hour', t.updated) = date_trunc('hour',tct.created_at) then 'reopened_in_first_hour'
+            when t.value = 'open' and previous_status in ('hold', 'solved') and reopened_by is not null then 'reopened'
+         end as new_status
     from
-         {{ source('zendesk_support', 'ticket_field_history') }} as t
+        {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join {{ source('zendesk_support', 'user') }} as ur
             on t.user_id = ur.id
     left join tag_long_hold_exit as tth
             on tth.ticket_id = t.ticket_id
             and tth.updated = t.updated
+    left join ticket_created_time as tct
+            on tct.ticket_id = t.ticket_id
     where t.field_name = 'status'
-),
-
-calculations as (
-    select
-        ticket_id,
-        field_name,
-        updated,
-        user_id,
-        value,
-        tag,
-        user_name,
-        user_role,
-        new_status,
-        time_handling,
-        previous_status,
-        previous_user,
-        previous_user_name,
-        previous_status_update,
-        lag(new_status) over (partition by ticket_id order by updated asc) as previous_new_status,
-        lead(new_status) over (partition by ticket_id order by updated asc) as following_new_status,
-        iff(reopened_by is not null, true, false) as was_reopened,
-        reopened_by,
-        following_status,
-        following_user,
-        following_user_name,
-        following_status_update
-    from reopening_status
 ),
 
 support_people as (
@@ -141,22 +126,22 @@ select
     g.name as group_name,
     case when g.name is not null then t.updated end as group_updated_at,
     last_value(group_name ignore nulls) over (partition by t.ticket_id order by t.updated, group_name rows between unbounded preceding and current row) as group_assigned,
-     --case when t.field_name = 'assignee_id' and t.value  is not null then t.updated end as assignee_updated_at,
-    --last_value(ur.name ignore nulls) over (partition by t.ticket_id order by t.updated, ur.name rows between unbounded preceding and current row) as agent_assigned,
     case
         when (sp.support_user_id is not null
             and t.user_id not in ('387334646758', '384010408438'))
             then 'Yes'
     end as is_support_l1_group,
-    case
-        when t.value = 'open' and (ca.previous_new_status in ('new') or ca.previous_new_status is null) then ca.previous_new_status
-        when t.value = 'open' and ca.previous_status in ('hold', 'solved') and ca.reopened_by is not null then 'reopened'
-    end as new_status,
+    ca.new_status,
     ca.previous_status,
+    ca.following_status,
+    ca.previous_user,
+    ca.previous_user_name,
     ca.following_user as assigned_agent_id,
     ca.following_user_name as assigned_agent,
-    al2.support_team_lead as assigned_agent_team_lead,
+    ur2.support_team_lead as assigned_agent_team_lead,
     ur2.role as assigned_agent_role,
+    ur2.pod_affiliation as assigned_agent_pod,
+    ur2.iana_time_zone as assigned_agent_timezone,
     case
         when (sp2.support_user_id is not null)
             then 'Yes'
@@ -164,12 +149,14 @@ select
     ca.was_reopened,
     ca.tag,
     ca.reopened_by,
+    ca.created_at,
     ca.time_handling,
-    iff(ca.time_handling is not null, ca.previous_status_update, null) as following_status_update
+    ca.previous_status_update,
+    ca.following_status_update
 from {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join {{ source('zendesk_support', 'user') }} as ur
             on t.user_id = ur.id
-    left join calculations as ca
+    left join reopening_status as ca
             on ca.ticket_id = t.ticket_id
             and ca.field_name = t.field_name
             and ca.updated = t.updated
@@ -184,10 +171,10 @@ from {{ source('zendesk_support', 'ticket_field_history') }} as t
             and t.field_name = iua.field_name
             and t.updated = iua.last_field_update
     left join agent_lead as al
-            on al.id = t.user_id
+        on al.id = t.user_id
     left join agent_lead as al2
-            on al2.id = ca.following_user
-    left join {{ source('zendesk_support', 'user') }} as ur2
+        on al2.id = ca.following_user
+    left join {{ ref('zd_users') }} as ur2
             on ca.following_user = ur2.id
     left join support_people as sp2
             on sp2.support_user_id = ca.following_user

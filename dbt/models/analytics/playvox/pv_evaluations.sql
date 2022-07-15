@@ -7,16 +7,23 @@
 
 with users as (
     select
-    user_id,
-    concat( u.name, ' ', u.last_name) as full_name
+    u.user_id,
+    concat( u.name, ' ', u.last_name) as full_name,
+    zdu.support_team_lead,
+    zdu.pod_affiliation
     from
         {{ ref('playvox_users') }} as u
+    left join
+        {{ ref('zd_users') }} as zdu
+        on zdu.email = u.email
 )
 
 select
     pe.zendesk_ticket_id,
     pe.agent_id,
     u1.full_name as agent,
+    u1.support_team_lead,
+    u1.pod_affiliation,
     pe.team_leader_id,
     u2.name as team_leader,
     u2.description as team_name,

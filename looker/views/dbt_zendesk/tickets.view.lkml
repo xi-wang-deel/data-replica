@@ -789,6 +789,12 @@ view: tickets{
     description: "Tickets with tag quote_requested or tag amendment_requested."
   }
 
+  dimension: has_tags_to_exclude_for_cx {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."TAG_to_exclude_for_cx" = 1 then true else false end;;
+    description: "Tickets with a tag requested to be excluded by CX."
+  }
 
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
@@ -2585,6 +2591,43 @@ view: tickets{
     drill_fields: [score_detail*]
   }
 
+  measure: count_chats_breach_higher_1m {
+    type: number
+    label: "Count Breach Speed of Answer in Chats (More than 1m) "
+    group_label: "CX Breach measures"
+    value_format: "0"
+    sql:sum(case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then 1 end);;
+    drill_fields: [response_detail2*]
+  }
+
+  measure: pct_breach_higher_1m {
+    type: number
+    label: "% Breach Speed of Answer in Chats (More than 1m) "
+    group_label: "CX Breach measures"
+    value_format: "0.00\%"
+    sql:
+    coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+  }
+
+  measure: count_email_breach_higher_8hs {
+    type: number
+    label: "Count Breach Speed of Answer in Email (More than 8hs) "
+    group_label: "CX Breach measures"
+    value_format: "0"
+    sql:sum(case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then 1 end);;
+    drill_fields: [response_detail2*]
+  }
+
+  measure: pct_breach_higher_8hsm {
+    type: number
+    label: "% Breach Speed of Answer in Emails (More than 8hs) "
+    group_label: "CX Breach measures"
+    value_format: "0.00\%"
+    sql:
+    coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+  }
 
 ##############################################################
 #          MEASURES FOR EMPLOYEE EXPERIENCE DASHBOARD        #

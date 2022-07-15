@@ -51,18 +51,30 @@ select
     u.signature,
     u.ticket_restriction,
     u.time_zone,
+    case
+        when u.iana_time_zone = 'Etc/UTC' then 'UTC'
+        else initcap(concat(split_part(u.iana_time_zone, '/', 1)))
+    end as iana_time_zone,
     u.two_factor_auth_enabled,
     u.updated_at,
     u.url,
     u.verified,
     concat(initcap(concat(split_part(u.custom_agent_support_team, '_', 1), ' Support Team'))) as support_team_lead,
+    case
+        when u.custom_pod_affiliation = 'norah_agent' then 'norah'
+        when u.custom_pod_affiliation = 'payments_agent' then 'payments'
+        when u.custom_pod_affiliation = 'people_agent' then 'people'
+        when u.custom_pod_affiliation = 'platform_agent' then 'platform'
+        when u.custom_pod_affiliation = 'reviews_and_complaints_agent' then 'reviews and complaints'
+        when u.custom_pod_affiliation = 'seniors_agent' then 'seniors'
+    end as pod_affiliation,
     b.profile_type,
     b.profile_organization_id,
     b.organization_name
 from
     {{ source('zendesk_support', 'user') }} as u
 left join base as b
-    on u.id = b.id
+    on u.id = b.id ---
 
 
 

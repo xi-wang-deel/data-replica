@@ -45,6 +45,18 @@ view: evaluations {
     sql: ${TABLE}."AGENT" ;;
   }
 
+  dimension: support_team_lead {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."SUPPORT_TEAM_LEAD" ;;
+  }
+
+  dimension: pod_affiliation {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."POD_AFFILIATION" ;;
+  }
+
   dimension: team_leader_id {
     hidden:  yes
     type: string

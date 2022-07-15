@@ -61,7 +61,8 @@ events_calculations as (
 agent_lead as (
     select
         u.id,
-        u.support_team_lead
+        u.support_team_lead,
+        u.pod_affiliation
         from {{ ref('zd_users') }} as u
     where u.role = 'agent'
 ),
@@ -89,6 +90,7 @@ select
     c.assigned_agent_id,
     c.assigned_agent,
     al.support_team_lead,
+    al.pod_affiliation,
     gw.group_assigned,
     datediff(seconds, c.conversation_start, c.event_created_at) as conversation_lenght,
     cfr.chat_first_response,

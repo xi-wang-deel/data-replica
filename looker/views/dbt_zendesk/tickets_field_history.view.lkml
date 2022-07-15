@@ -157,6 +157,16 @@ view: tickets_field_history {
     sql: ${TABLE}.assigned_agent_team_lead ;;
   }
 
+  dimension: assigned_agent_pod {
+    type: string
+    sql: ${TABLE}.assigned_agent_pod ;;
+  }
+
+  dimension: assigned_agent_timezone {
+    type: string
+    sql: ${TABLE}.assigned_agent_timezone ;;
+  }
+
   dimension: is_agent_support_l1_group {
     type: yesno
     sql: ${TABLE}.is_agent_support_l1_group = 'Yes' ;;

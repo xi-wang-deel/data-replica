@@ -28,6 +28,16 @@ view: tickets_rating {
     sql: ${TABLE}.agent_scored ;;
   }
 
+  dimension: support_team_lead {
+    type: string
+    sql: ${TABLE}.support_team_lead ;;
+  }
+
+  dimension: pod_affiliation {
+    type: string
+    sql: ${TABLE}.pod_affiliation ;;
+  }
+
   dimension_group: updated {
     type: time
     datatype: timestamp

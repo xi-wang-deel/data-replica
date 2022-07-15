@@ -7,6 +7,7 @@
        ,tfh.value
        ,u.name
        ,u.support_team_lead
+       ,u.pod_affiliation
        ,(case when field_name = 'assignee_id' then updated else null end) AS initially_assigned
        FROM dbt_zendesk_support.zd_tickets_field_history as tfh
        LEFT JOIN dbt_zendesk_support.zd_users u on u.id = try_cast(tfh.value as integer)
@@ -15,7 +16,7 @@
        and u.role in ('agent')
 
        )
-   select ticket_id, value , name, support_team_lead, initially_assigned
+   select ticket_id, value , name, support_team_lead, pod_affiliation, initially_assigned
    from (select
          ticket_id, value , name, support_team_lead, initially_assigned, min(initially_assigned) over (partition by ticket_id) as min_assigned
          from base ) a
@@ -49,5 +50,11 @@
       type: string
       sql: ${TABLE}.support_team_lead ;;
       description: "Agents CX Support Team"
+    }
+
+    dimension: pod_affiliation {
+      type: string
+      sql: ${TABLE}.pod_affiliation ;;
+      description: "Agents CX POD Team"
     }
   }

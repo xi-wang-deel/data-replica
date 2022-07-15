@@ -41,12 +41,13 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'deel_advance' then 1 else 0 end) as tag_advance,
         sum(case when tg.tag = 'quote_requested' then 1 else 0 end) as tag_eor_quote,
         sum(case when tg.tag = 'amendment_requested' then 1 else 0 end) as tag_eor_amendment,
-        sum(case when tg.tag in ('quote_requested', 'amendment_requested') then 1 else 0 end) as tag_eor_quote_and_amendment
+        sum(case when tg.tag in ('quote_requested', 'amendment_requested') then 1 else 0 end) as tag_eor_quote_and_amendment,
+        sum(case when tg.tag in ('account__log_in__2fa_reset') then 1 else 0 end) as tags_to_exclude_for_cx
 
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
     where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update',
-                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested')
+                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset')
     group by 1
 ),
 
@@ -353,6 +354,7 @@ select
     tg.tag_eor_quote,
     tg.tag_eor_amendment,
     tg.tag_eor_quote_and_amendment,
+    tg.tags_to_exclude_for_cx,
 
     substring(tic.description, position('Amount: **', tic.description) + 10, position('USD', tic.description) + -11) as advance_amount,
     substring(tic.description, position('Contract ID', tic.description) + 15, 7) as quote_contract_id,

@@ -280,6 +280,18 @@ view: users {
     description: "Agents CX Support Team"
   }
 
+  dimension: pod_affiliation {
+    type: string
+    sql: ${TABLE}.POD_AFFILIATION ;;
+    description: "Agents CX POD Team"
+  }
+
+  dimension: time_zone {
+    type: string
+    sql: ${TABLE}.IANA_TIME_ZONE ;;
+    description: "Agents CX Work Time Zone"
+  }
+
 
   ############ MEASURES ###############
 
