@@ -22,7 +22,7 @@ with remove_duplicates as (
 
 select
     dp.profile_id,
-    dp.profile_type,
+    dp.profile_type,  -- will add all profile types incrementally
     rd.type,
     rd.current_step,
     lag(rd.current_step) over (partition by rd.profile_id order by rd.current_step_completed_datetime asc) as previous_step,
