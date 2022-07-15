@@ -18,7 +18,7 @@
        )
    select ticket_id, value , name, support_team_lead, pod_affiliation, initially_assigned
    from (select
-         ticket_id, value , name, support_team_lead, initially_assigned, min(initially_assigned) over (partition by ticket_id) as min_assigned
+         ticket_id, value , name, support_team_lead, pod_affiliation, initially_assigned, min(initially_assigned) over (partition by ticket_id) as min_assigned
          from base ) a
    where initially_assigned = min_assigned
    and name is not null

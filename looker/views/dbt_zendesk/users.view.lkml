@@ -211,12 +211,6 @@ view: users {
     description: "Specifies which tickets the user has access to. Possible values are: 'organization', 'groups', 'assigned', 'requested', null"
   }
 
-  dimension: time_zone {
-    type: string
-    sql: ${TABLE}.time_zone ;;
-    description: "The user's time zone."
-  }
-
   dimension: two_factor_auth_enabled {
     type: yesno
     sql: ${TABLE}.two_factor_auth_enabled ;;
