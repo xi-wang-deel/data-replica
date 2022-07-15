@@ -42,7 +42,7 @@ select
         when current_step = 'UPLOAD_COMPLIANCE_DOCUMENTS' and profile_type = 'contractor' then 10
         when current_step = 'SET_A_WITHDRAWAL_METHOD' and profile_type = 'contractor' then 11
         when current_step = 'ONBOARDING_COMPLETED' and profile_type = 'contractor' then 12
-    end as funnel_steps,  -- will add all other profile types steps gradually
+    end as funnel_steps_number,  -- will add all other profile types steps gradually
     case
         when current_step in ('USER_REGISTERED','PROFILE_TYPE_CHOSEN','USER_VERIFIED','COMPANY_CREATED','COMPANY_ADDRESS_UPDATED','PROFILE_COMPLETED') then 'signup_step'
         when current_step in ('CREATE_A_CONTRACT','VERIFY_YOUR_IDENTITY','VERIFY_YOUR_SHAREHOLDERS','UPLOAD_COMPLIANCE_DOCUMENTS','UPLOAD_COMPLIANCE_DOCUMENTS','SET_A_WITHDRAWAL_METHOD','ONBOARDING_COMPLETED') then 'onboarding_step'
