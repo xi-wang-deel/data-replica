@@ -13,6 +13,12 @@ view: revenues {
     sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
   }
 
+  dimension: previous_account_owner_id {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."PREVIOUS_ACCOUNT_OWNER_ID" ;;
+  }
+
   dimension: ref_id {
     type: number
     sql: ${TABLE}."TRANSACTION_ID" ;;

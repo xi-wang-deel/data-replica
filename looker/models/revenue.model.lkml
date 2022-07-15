@@ -53,6 +53,13 @@ explore: revenues {
     sql_on: ${revenues.account_owner_id} = ${account_owner.user_id} ;;
   }
 
+  join: previous_account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.previous_account_owner_id} = ${previous_account_owner.user_id} ;;
+  }
+
   join: customer_success_manager {
     from: dim_salesforce_user
     type: left_outer

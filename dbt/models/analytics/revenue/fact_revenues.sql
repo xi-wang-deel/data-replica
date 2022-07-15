@@ -43,6 +43,27 @@ with base as (
         (r.revenue_stream_id = 16 and ifnull(r.organization_id, 0) in (3536, 18019, 24217)) = false
 ),
 
+previous_account_owner_input as (
+    select
+        b.account_id,
+        b.account_owner_id,
+        to_char(b.revenue_date, 'YYYY-MM') as mth,
+        to_char(b.revenue_date, 'DD') as dd,
+        sum(b.revenue_in_usd) as rev
+    from base b
+    group by 1,2,3,4
+    qualify rank() over(partition by b.account_id, mth order by dd desc) = 1 -- Shuo's request: previous account owner, the one from the previous month or current active if there were not changes
+    order by 1,3,4
+),
+
+final_previous_account_owner as (
+    select distinct
+        account_id,
+        mth,
+        coalesce(lag(account_owner_id) over(partition by account_id order by mth), account_owner_id) as previous_account_owner_id
+    from previous_account_owner_input
+),
+
 first_revenue_date_per_contract as (
     select
         contract_id,
@@ -135,6 +156,7 @@ select
     b.organization_id,
     b.account_id,
     b.account_owner_id,
+    fpao.previous_account_owner_id,
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company, -- default Deel standard
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_company_1mth,
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM'), true, false) as is_new_company_2mths,
@@ -182,3 +204,6 @@ from
         and to_char(b.sales_revenue_date, 'YYYY-MM') = to_char(aoi.activity_month, 'YYYY-MM')
     left join is_coming_from_partnership icfp
         on icfp.organization_id = b.organization_id
+    left join final_previous_account_owner fpao
+        on fpao.account_id = b.account_id
+        and fpao.mth = to_char(b.revenue_date, 'YYYY-MM')
