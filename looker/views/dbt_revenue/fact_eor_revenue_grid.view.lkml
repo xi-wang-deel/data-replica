@@ -129,6 +129,12 @@ view: fact_eor_revenue_grid {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
+  measure: health_allowance_usd {
+    type: sum
+    sql: ${TABLE}."HEALTH_ALLOWANCE_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
   measure: health_fee_usd {
     type: sum
     sql: ${TABLE}."HEALTH_FEE_USD" ;;
