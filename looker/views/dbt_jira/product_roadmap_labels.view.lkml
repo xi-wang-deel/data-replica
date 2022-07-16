@@ -288,7 +288,7 @@ view: product_roadmap_labels {
     drill_fields: [issue_detail*]
   }
 
-  measure: number_of_open_issues {
+  measure: number_of_open_issues_old {
     type: count
 
     filters: {
@@ -298,9 +298,27 @@ view: product_roadmap_labels {
     drill_fields: [issue_detail*]
   }
 
+  measure: number_of_open_issues {
+    type: count_distinct
+    sql:  case when ${status_name} = 'Open' and ${issue_type} not in ('Epic') then ${issue_id} end;;
+    drill_fields: [issue_detail*]
+  }
+
   measure: number_of_closed_issues {
     type: count_distinct
-    sql:  case when ${status_name} in ('Closed','Ready to Deploy','Done','Resolved') and ${issue_type} not in ('Epic') then ${issue_id} end;;
+    sql:  case when ${status_name} in ('Closed','Ready to Deploy','Done','Resolved','Resolved on Branch') and ${issue_type} not in ('Epic') then ${issue_id} end;;
+    drill_fields: [issue_detail*]
+  }
+
+ measure: number_of_declined_issues {
+    type: count_distinct
+    sql:  case when ${status_name} = 'Declined' and ${issue_type} not in ('Epic') then ${issue_id} end;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: number_of_started_or_completed_issues {
+    type: count_distinct
+    sql:  CASE WHEN ${status_name} IN ('Closed','Resolved','In Progress','Reopened', 'Pending Merge','Ready to Deploy', 'Resolved on Branch', 'In Review') AND ${issue_type} NOT IN ('Epic') THEN ${issue_id} END;;
     drill_fields: [issue_detail*]
   }
 
