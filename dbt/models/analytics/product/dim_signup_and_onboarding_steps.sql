@@ -48,9 +48,9 @@ select
         when current_step in ('USER_REGISTERED','PROFILE_TYPE_CHOSEN','USER_VERIFIED','COMPANY_CREATED','COMPANY_ADDRESS_UPDATED','PROFILE_COMPLETED') then 'signup_step'
         when current_step in ('SIGN_YOUR_CONTRACT','CREATE_A_CONTRACT','VERIFY_YOUR_IDENTITY','VERIFY_YOUR_SHAREHOLDERS','UPLOAD_COMPLIANCE_DOCUMENTS','UPLOAD_COMPLIANCE_DOCUMENTS','SET_A_WITHDRAWAL_METHOD','ONBOARDING_COMPLETED') then 'onboarding_step'
     end as signup_or_onboarding_step, -- will add all other profile types steps gradually
-    sum(ifnull(SECONDS_SPENT_AT_EACH_STEP,0)) over (partition by PROFILE_ID ) as total_time_spent_on_all_steps,
-    (case when signup_or_onboarding_step = 'signup_step' then sum(ifnull(SECONDS_SPENT_AT_EACH_STEP,0)) over (partition by PROFILE_ID, signup_or_onboarding_step ) end)/60 as total_time_spent_on_signup_steps_minutes,
-    (case when signup_or_onboarding_step = 'onboarding_step' then sum(ifnull(SECONDS_SPENT_AT_EACH_STEP,0)) over (partition by PROFILE_ID, signup_or_onboarding_step ) end)/60 as total_time_spent_on_onboarding_steps_minutes
+    sum(ifnull(seconds_spent_at_each_step,0)) over (partition by dp.profile_id ) as total_time_spent_on_all_steps,
+    (case when signup_or_onboarding_step = 'signup_step' then sum(ifnull(seconds_spent_at_each_step,0)) over (partition by dp.profile_id, signup_or_onboarding_step ) end)/60 as total_time_spent_on_signup_steps_minutes,
+    (case when signup_or_onboarding_step = 'onboarding_step' then sum(ifnull(seconds_spent_at_each_step,0)) over (partition by dp.profile_id, signup_or_onboarding_step ) end)/60 as total_time_spent_on_onboarding_steps_minutes
 from {{ active_snapshot('profile_snapshot') }} dp
 left join remove_duplicates rd on rd.profile_id = dp.profile_id
 where dp.created_at > '2022-07-07 06:00:00.000000000'
