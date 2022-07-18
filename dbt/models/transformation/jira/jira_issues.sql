@@ -460,7 +460,8 @@ corresponding_type_of_this_request as (
 decline_reason as (
     select
         ifh.issue_id,
-        fo.name
+        fo.name,
+        row_number() over(partition by ifh.issue_id order by ifh.time) as row_no --this line removes decline_reson duplicates from incorrectly raised OSHD tickets - each ticket should have only 1 subcategory
     from
         {{ source('jira','issue_field_history') }} as ifh
         left join {{ source('jira','field_option') }} as fo
@@ -469,12 +470,14 @@ decline_reason as (
         lower(ifh.field_id) in ('customfield_10403', 'customfield_10405')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
+    qualify row_number() over(partition by ifh.issue_id order by ifh.time) = 1
 ),
 
 oshd_subcategory as (
     select
         ifh.issue_id,
-        fo.name
+        fo.name,
+        row_number() over(partition by ifh.issue_id order by ifh.time) as row_no --this line removes subcategory duplicates from incorrectly raised OSHD tickets - each ticket should have only 1 subcategory
     from
         {{ source('jira','issue_field_history') }} as ifh
         left join {{ source('jira','field_option') }} as fo
@@ -488,12 +491,14 @@ oshd_subcategory as (
 )
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
+    qualify row_number() over(partition by ifh.issue_id order by ifh.time) = 1
 ),
 
 oshd_subcategory_2 as (
     select
         ifh.issue_id,
-        fo.name
+        fo.name,
+        row_number() over(partition by ifh.issue_id order by ifh.time) as row_no --this line removes subcategory duplicates from incorrectly raised OSHD tickets - each ticket should have only 1 subcategory
     from
         {{ source('jira','issue_field_history') }} as ifh
         left join {{ source('jira','field_option') }} as fo
@@ -506,6 +511,7 @@ oshd_subcategory_2 as (
 )
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
+    qualify row_number() over(partition by ifh.issue_id order by ifh.time) = 1
 ),
 
 oshd_gap_type as (
