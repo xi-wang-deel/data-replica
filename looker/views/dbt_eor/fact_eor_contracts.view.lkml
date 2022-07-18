@@ -413,6 +413,23 @@ view: fact_eor_contracts {
       ;;
   }
 
+  dimension: registered_by_icp {
+    type: yesno
+    sql: ${TABLE}."REGISTERED_BY_ICP" ;;
+  }
+
+  dimension_group: registered_by_icp_at {
+    type: time
+    timeframe: [
+        date,
+        week,
+        month,
+        quarter,
+        year
+    ]
+    sql: CAST(${TABLE}."REGISTERED_BY_ICP_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   ################
   #---  SETS  ---#
   ################

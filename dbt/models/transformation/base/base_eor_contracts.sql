@@ -180,6 +180,8 @@ select
     ec.end_date_confirmed_at,
     ec.ending_documents_confirmed_at,
     ec.ending_final_payment_confirmed_at,
+    ec.registered_by_icp,
+    ec.registered_by_icp_at,
     date_trunc(seconds,ec.ending_additional_info['requestedAt']::timestamp) as termination_requested_at,
     date_trunc(seconds,ec.ending_additional_info['requestedTerminationDate']::timestamp) as requested_termination_date,
     -- Custom fields
