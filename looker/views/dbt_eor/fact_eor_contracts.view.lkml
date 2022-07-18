@@ -420,7 +420,7 @@ view: fact_eor_contracts {
 
   dimension_group: registered_by_icp_at {
     type: time
-    timeframe: [
+    timeframes: [
         date,
         week,
         month,
@@ -1187,6 +1187,61 @@ view: fact_eor_contracts {
     sql: ${count_terminated}* 1.0 /NULLIF(${count},0) ;;
 
   }
+
+  measure: count_quotes_requested_mtd {
+    type: sum
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_raw})
+      THEN 1 END ;;
+    drill_fields: [detail*]
+    group_label:  "EX - Month to date measures"
+  }
+
+  measure: count_signed_by_client_mtd {
+    type: sum
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${contract.client_signed_raw})
+      THEN 1 END ;;
+    drill_fields: [detail*]
+    group_label: "EX - Month to date measures"
+  }
+
+  measure: count_additional_info_reviewed_mtd {
+    type: sum
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${employee_contract.additional_information_reviewed_at_raw})
+      THEN 1 END ;;
+    drill_fields: [detail*]
+    group_label: "EX - Month to date measures"
+  }
+
+  measure: count_signed_by_employee_mtd {
+    type: sum
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${employee_contract.contractor_signed_raw})
+      THEN 1 END ;;
+    drill_fields: [detail*]
+    group_label: "EX - Month to date measures"
+  }
+
+  measure: count_signed_by_deel_mtd {
+    type: sum
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${employee_contract.client_signed_raw})
+      THEN 1 END ;;
+    drill_fields: [detail*]
+    group_label: "EX - Month to date measures"
+  }
+
+  measure: count_contract_started_mtd {
+    type: sum
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
+      THEN 1 END ;;
+    drill_fields: [detail*]
+    group_label: "EX - Month to date measures"
+  }
+
 
 }
 
