@@ -8,8 +8,8 @@
 with owners as (
     select
         account_id,
-        new_value as owner_id,
-        old_value as old_owner_id,
+        iff(new_value = '0056Q000007YfVzQAK', '0056Q000007YgC0QAK', new_value) as owner_id, -- juan saldarriaga fake account created in a wrong way
+        iff(old_value = '0056Q000007YfVzQAK', '0056Q000007YgC0QAK', old_value) as old_owner_id,
         created_date as valid_from,
         lead(created_date) over (partition by account_id order by created_date) as valid_to,
         row_number() over (partition by account_id order by created_date) = 1 as is_first_owner
@@ -49,7 +49,7 @@ owners_sequence as (
 opportunity as (
     select
         o.account_id,
-        o.owner_id,
+        iff(o.owner_id = '0056Q000007YfVzQAK', '0056Q000007YgC0QAK', o.owner_id) as owner_id,
         min(o.close_date) as first_close_date,
         row_number() over (partition by o.account_id order by first_close_date) = 1 as is_first_owner,
         lead(first_close_date) over (partition by o.account_id order by first_close_date) as valid_to,
@@ -60,7 +60,7 @@ opportunity as (
     where
         o.account_id is not null
         and o.stage_name = 'Closed Won'
-        and exists (select 1 as v from {{ ref('active_salesforce_users') }} u where u.user_id = o.owner_id and ifnull(u.department, '') not ilike '%success%')
+        and exists (select 1 as v from {{ ref('active_salesforce_users') }} u where u.user_id = iff(o.owner_id = '0056Q000007YfVzQAK', '0056Q000007YgC0QAK', o.owner_id) and ifnull(u.department, '') not ilike '%success%')
     group by 
         1, 2
 ),

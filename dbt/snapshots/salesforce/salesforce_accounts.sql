@@ -39,7 +39,7 @@ select
     industry,
     number_of_employees,
     description,
-    owner_id,
+    iff(owner_id = '0056Q000007YfVzQAK', '0056Q000007YgC0QAK', owner_id) as owner_id, -- mistake on SF, two users created have to be fixed here
     created_by_id,
     last_modified_by_id,
     system_modstamp,
