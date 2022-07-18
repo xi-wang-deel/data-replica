@@ -185,7 +185,16 @@ explore: fact_referral_invitations {
 
 explore: fact_csat_ratings {}
 
-explore: signup_and_onboarding {}
+explore: signup_and_onboarding {
+  label: "Signup and Onboarding"
+  join: dim_signup_and_onboarding_steps {
+    from: dim_signup_and_onboarding_steps
+    type: left_outer
+    sql_on: ${signup_and_onboarding.profile_id} = ${dim_signup_and_onboarding_steps.profile_id} ;;
+    relationship: one_to_many
+  }
+
+}
 
 explore: 1099_legal_entities {
   label: "Tax 1099"
