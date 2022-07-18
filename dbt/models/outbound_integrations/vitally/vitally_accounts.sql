@@ -27,17 +27,95 @@ with clients_stats as (
         -- invoices (pending & processing)
         min(min_processing_start) as min_processing_start,
         max(count_days_processing) as count_days_processing,
-        sum(count_processing_invoices) as count_processing_invoices,
-        sum(usd_amount_processing_invoices) as usd_amount_processing_invoices,
+--         sum(count_processing_invoices) as count_processing_invoices,
+--         sum(usd_amount_processing_invoices) as usd_amount_processing_invoices,
         min(min_pending_start) as min_pending_start,
-        max(count_days_pending) as count_days_pending,
-        sum(count_pending_invoices) as count_pending_invoices,
-        sum(usd_amount_pending_invoices) as usd_amount_pending_invoices,
+        max(count_days_pending) as count_days_pending
+--         sum(count_pending_invoices) as count_pending_invoices,
+--         sum(usd_amount_pending_invoices) as usd_amount_pending_invoices,
         -- invoices (all)
-        sum(count_outstanding_invoices) as count_outstanding_invoices,
-        sum(total_invoice_amount_usd_outstanding_invoices) as total_invoice_amount_usd_outstanding_invoices
+--         sum(count_outstanding_invoices) as count_outstanding_invoices,
+--         sum(total_invoice_amount_usd_outstanding_invoices) as total_invoice_amount_usd_outstanding_invoices
     from {{ ref('vitally_users') }} vu
     where user_type = 'client'
+    group by 1
+),
+
+outstanding_invoices_input as (
+    select distinct -- distinct as we can have many payment cycles for one invoice, we just need to have one to count and sum the amount in the nest subquery
+        dt.organization_id,
+        inv.eor_team_id,
+        inv.invoice_id,
+        inv.amount_usd
+    from {{ ref('fact_invoices') }} inv
+        join {{ ref('dim_team') }} dt
+            on dt.team_id = inv.team_id
+        join {{ ref('fact_invoices_payment_cycles') }} ipc
+            on ipc.invoice_id = inv.invoice_id
+        join {{ ref('fact_payment_cycle') }} pc
+            on pc.payment_cycle_id = ipc.payment_cycle_id
+    where
+        pc.status = 'overdue' -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
+        and inv.status = 'pending'
+        and inv.amount_usd != 0
+        and inv.client_profile_id != 94040
+),
+
+outstanding_invoices as (
+    select
+        organization_id,
+        'client' as user_type,
+        count(distinct(case when eor_team_id is not null then invoice_id end)) as count_eor_outstanding_invoices,
+        count(*) as count_outstanding_invoices,
+        round(sum(amount_usd),2) as total_invoice_amount_usd_outstanding_invoices
+    from outstanding_invoices_input
+    group by 1
+),
+
+pending_invoices_input as (
+    select distinct
+        dt.organization_id,
+        fi.invoice_id,
+        fi.amount_usd
+    from {{ ref('fact_invoices') }} fi
+        join {{ ref('dim_team') }} dt
+            on dt.team_id = fi.team_id
+        left join {{ ref('fact_invoices_payment_cycles') }} ipc
+            on ipc.invoice_id = fi.invoice_id
+        left join {{ ref('fact_payment_cycle') }} pc
+            on pc.payment_cycle_id = ipc.payment_cycle_id
+    where
+        fi.status = 'pending'
+        and fi.amount_usd != 0
+        and fi.contract_id > 0
+        and (pc.payment_cycle_id is null or pc.status != 'overdue') -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
+        and fi.client_profile_id != 94040
+),
+
+pending_invoices as (
+    select
+        organization_id,
+        'client' as user_type,
+        count(*) as count_pending_invoices,
+        round(sum(fi.amount_usd),2) as usd_amount_pending_invoices
+    from pending_invoices_input fi
+    group by 1
+),
+
+processing_invoices as (
+    select
+        dt.organization_id,
+        'client' as user_type,
+        count(*) as count_processing_invoices,
+        round(sum(fi.amount_usd),2) as usd_amount_processing_invoices
+    from {{ ref('fact_invoices') }} fi
+        join {{ ref('dim_team') }} dt
+            on dt.team_id = fi.team_id
+    where
+        fi.status = 'processing'
+        and fi.amount_usd != 0
+        and fi.contract_id > 0
+        and fi.client_profile_id != 94040
     group by 1
 ),
 
@@ -152,14 +230,14 @@ select
        -- INVOICES
        cs.min_pending_start,
        cs.count_days_pending,
-       cs.count_pending_invoices,
-       cs.usd_amount_pending_invoices,
+       pi.count_pending_invoices,
+       pi.usd_amount_pending_invoices,
        cs.min_processing_start,
        cs.count_days_processing,
-       cs.count_processing_invoices,
-       cs.usd_amount_processing_invoices,
-       cs.count_outstanding_invoices,
-       cs.total_invoice_amount_usd_outstanding_invoices,
+       pri.count_processing_invoices,
+       pri.usd_amount_processing_invoices,
+       oi.count_outstanding_invoices,
+       oi.total_invoice_amount_usd_outstanding_invoices,
 
        -- MRR
        mrr.mrr,
@@ -181,6 +259,12 @@ from
         on cs.vitally_accounts_id = po.organization_id
     left join reve_stats rs
         on rs.organization_id = po.organization_id
+    left join outstanding_invoices oi
+        on oi.organization_id = po.organization_id
+    left join pending_invoices pi
+        on pi.organization_id = po.organization_id
+    left join processing_invoices pri
+        on pri.organization_id = po.organization_id
     left join mrr
         on mrr.organization_id = po.organization_id
     left join active_contracts_with_service_payment acwsp
