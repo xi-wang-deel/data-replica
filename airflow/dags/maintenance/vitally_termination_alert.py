@@ -49,7 +49,7 @@ def main(**context):
 
 dag = DAG(
     'vitally_termination_notes_alert',
-    schedule_interval='@hourly',
+    schedule_interval='*/5 * * * *',
     tags=["alert"],
     default_args=default_args,
     description='Sends alerts to #termination-notes channel regarding new terminations',
