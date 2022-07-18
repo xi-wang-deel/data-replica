@@ -66,7 +66,7 @@ select
     amplemarket_restructure_c,
     closed_reason_c,
     mass_delete_c,
-    company_size_c,
+    coalesce(company_size_c, team_size_segment_c) as company_size_c,
     account_notes_c,
     stage_c,
     user_c,
