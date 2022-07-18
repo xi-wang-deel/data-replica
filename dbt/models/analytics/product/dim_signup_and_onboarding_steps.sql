@@ -6,8 +6,7 @@
 ) }}
 
 with remove_duplicates as (
-    select
-        distinct -- get unique rows and types for each Profile_id. There are many IDs in the original table for the same profile and step.
+    select distinct -- get unique rows and types for each Profile_id. There are many IDs in the original table for the same profile and step.
         pe.profile_id,
         pe.type,
         pe.payload,
@@ -23,31 +22,31 @@ with remove_duplicates as (
 additional_aggregations as (
     select
         dp.profile_id,
-        case when dp.profile_type = 'contractor' and dp.is_employee = 'true' then 'eor' else profile_type end as profile_type,  -- will add all profile types incrementally
+        case when dp.profile_type = 'contractor' and dp.is_employee = 'true' then 'eor' else dp.profile_type end as profile_type,  -- will add all profile types incrementally
         rd.type,
         rd.current_step,
         lag(rd.current_step) over (partition by rd.profile_id order by rd.current_step_completed_datetime asc) as previous_step,
-        current_step_completed_datetime,
+        rd.current_step_completed_datetime,
         lag(rd.current_step_completed_datetime) over (partition by rd.profile_id order by rd.current_step_completed_datetime asc) as previous_step_completed_datetime,
-        datediff(second, previous_step_completed_datetime, current_step_completed_datetime) as seconds_spent_at_each_step,
-            case
-            when current_step = 'USER_REGISTERED' and profile_type = 'contractor' then 1
-            when current_step = 'PROFILE_TYPE_CHOSEN' and profile_type = 'contractor' then 2
-            when current_step = 'USER_VERIFIED' and profile_type = 'contractor' then 3
-            when current_step = 'COMPANY_CREATED' and profile_type = 'contractor' then 4
-            when current_step = 'COMPANY_ADDRESS_UPDATED' and profile_type = 'contractor' then 5
-            when current_step = 'PROFILE_COMPLETED' and profile_type = 'contractor' then 6
-            when current_step = 'SIGN_YOUR_CONTRACT' and profile_type = 'contractor' then 7
-            when current_step = 'CREATE_A_CONTRACT' and profile_type = 'contractor' then 8
-            when current_step = 'VERIFY_YOUR_IDENTITY' and profile_type = 'contractor' then 9
-            when current_step = 'VERIFY_YOUR_SHAREHOLDERS' and profile_type = 'contractor' then 10
-            when current_step = 'UPLOAD_COMPLIANCE_DOCUMENTS' and profile_type = 'contractor' then 11
-            when current_step = 'SET_A_WITHDRAWAL_METHOD' and profile_type = 'contractor' then 12
-            when current_step = 'ONBOARDING_COMPLETED' and profile_type = 'contractor' then 13
+        datediff(second, previous_step_completed_datetime, rd.current_step_completed_datetime) as seconds_spent_at_each_step,
+        case
+            when rd.current_step = 'USER_REGISTERED' and profile_type = 'contractor' then 1
+            when rd.current_step = 'PROFILE_TYPE_CHOSEN' and profile_type = 'contractor' then 2
+            when rd.current_step = 'USER_VERIFIED' and profile_type = 'contractor' then 3
+            when rd.current_step = 'COMPANY_CREATED' and profile_type = 'contractor' then 4
+            when rd.current_step = 'COMPANY_ADDRESS_UPDATED' and profile_type = 'contractor' then 5
+            when rd.current_step = 'PROFILE_COMPLETED' and profile_type = 'contractor' then 6
+            when rd.current_step = 'SIGN_YOUR_CONTRACT' and profile_type = 'contractor' then 7
+            when rd.current_step = 'CREATE_A_CONTRACT' and profile_type = 'contractor' then 8
+            when rd.current_step = 'VERIFY_YOUR_IDENTITY' and profile_type = 'contractor' then 9
+            when rd.current_step = 'VERIFY_YOUR_SHAREHOLDERS' and profile_type = 'contractor' then 10
+            when rd.current_step = 'UPLOAD_COMPLIANCE_DOCUMENTS' and profile_type = 'contractor' then 11
+            when rd.current_step = 'SET_A_WITHDRAWAL_METHOD' and profile_type = 'contractor' then 12
+            when rd.current_step = 'ONBOARDING_COMPLETED' and profile_type = 'contractor' then 13
         end as funnel_steps_number,  -- will add all other profile types steps gradually
         case
-            when current_step in ('USER_REGISTERED','PROFILE_TYPE_CHOSEN','USER_VERIFIED','COMPANY_CREATED','COMPANY_ADDRESS_UPDATED','PROFILE_COMPLETED') then 'signup_step'
-            when current_step in ('SIGN_YOUR_CONTRACT','CREATE_A_CONTRACT','VERIFY_YOUR_IDENTITY','VERIFY_YOUR_SHAREHOLDERS','UPLOAD_COMPLIANCE_DOCUMENTS','UPLOAD_COMPLIANCE_DOCUMENTS','SET_A_WITHDRAWAL_METHOD','ONBOARDING_COMPLETED') then 'onboarding_step'
+            when rd.current_step in ('USER_REGISTERED', 'PROFILE_TYPE_CHOSEN', 'USER_VERIFIED', 'COMPANY_CREATED', 'COMPANY_ADDRESS_UPDATED', 'PROFILE_COMPLETED') then 'signup_step'
+            when rd.current_step in ('SIGN_YOUR_CONTRACT', 'CREATE_A_CONTRACT', 'VERIFY_YOUR_IDENTITY', 'VERIFY_YOUR_SHAREHOLDERS', 'UPLOAD_COMPLIANCE_DOCUMENTS', 'UPLOAD_COMPLIANCE_DOCUMENTS', 'SET_A_WITHDRAWAL_METHOD', 'ONBOARDING_COMPLETED') then 'onboarding_step'
         end as signup_or_onboarding_step -- will add all other profile types steps gradually
     from {{ active_snapshot('profile_snapshot') }} dp
     left join remove_duplicates rd on rd.profile_id = dp.profile_id
@@ -67,6 +66,6 @@ select
     ac.seconds_spent_at_each_step,
     ac.funnel_steps_number,
     ac.signup_or_onboarding_step,
-    sum(ifnull(SECONDS_SPENT_AT_EACH_STEP,0)) over (partition by ac.PROFILE_ID ) as total_time_spent_on_all_steps
+    sum(ifnull(seconds_spent_at_each_step,0)) over (partition by ac.profile_id ) as total_time_spent_on_all_steps
 from additional_aggregations ac
 
