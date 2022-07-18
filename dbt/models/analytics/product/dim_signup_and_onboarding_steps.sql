@@ -23,7 +23,7 @@ with remove_duplicates as (
 additional_aggregations as (
     select
         dp.profile_id,
-        case when dp.profile_type = 'contractor' and dp.IS_EMPLOYEE = 'true' then 'eor' else PROFILE_TYPE end as profile_type,  -- will add all profile types incrementally
+        case when dp.profile_type = 'contractor' and dp.is_employee = 'true' then 'eor' else profile_type end as profile_type,  -- will add all profile types incrementally
         rd.type,
         rd.current_step,
         lag(rd.current_step) over (partition by rd.profile_id order by rd.current_step_completed_datetime asc) as previous_step,
