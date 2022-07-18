@@ -209,12 +209,3 @@ SQLTestOperator(
     msg_header='Campaigns which {filename}\n As of {date}',
     slack_conn='slack_growth_campaign_notifications_conn'
 )
-
-SQLTestOperator(
-    dag=dag, 
-    task_id='journal_entries_tests',
-    test_folders='journal_entries',
-    message_type='csv',
-    msg_header='As of {date}, there are *{row_count}* missing *{filename}* entries.',
-    slack_conn='journal_entries'
-)
