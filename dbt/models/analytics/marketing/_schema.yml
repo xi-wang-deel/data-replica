@@ -519,7 +519,7 @@ models:
             - unique
             - not_null
 
-    - name: multi_channel_ovierview_dashboard
+    - name: multi_channel_overview_dashboard
       description: >
         Owner: Ramazan Basaran. Channels of all leads with other category split accordingly between the rest
       columns:

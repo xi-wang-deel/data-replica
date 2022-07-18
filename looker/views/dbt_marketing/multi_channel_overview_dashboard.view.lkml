@@ -1,5 +1,5 @@
-view: multi_channel_ovierview_dashboard {
-  sql_table_name: "DBT_MARKETING"."MULTI_CHANNEL_OVIERVIEW_DASHBOARD"
+view: multi_channel_overview_dashboard {
+  sql_table_name: "DBT_MARKETING"."MULTI_CHANNEL_OVERVIEW_DASHBOARD"
     ;;
 
   dimension: h_ad_spend {
