@@ -1033,6 +1033,12 @@ view: fact_eor_contracts_base {
     group_label: "Contract details"
   }
 
+  dimension: annual_variable_compensation {
+    type: number
+    sql: ${TABLE}."ANNUAL_VARIABLE_COMPENSATION" ;;
+    group_label: "Contract details"
+  }
+
   dimension: was_healthcare_ever_offered {
     type: string
     sql: ${TABLE}."WAS_HEALTHCARE_EVER_OFFERED" ;;

@@ -169,6 +169,7 @@ select
     es.management_fee,
     es.health_benefit,
     es.variable,
+    es.annual_variable_compensation,
     es.organization_type,
     es.holidays_type,
     es.probation_period_type,
