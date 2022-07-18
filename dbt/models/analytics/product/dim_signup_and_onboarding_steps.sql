@@ -23,7 +23,7 @@ with remove_duplicates as (
 additional_aggregations as (
     select
         dp.profile_id,
-        dp.profile_type,  -- will add all profile types incrementally
+        case when dp.profile_type = 'contractor' and dp.IS_EMPLOYEE = 'true' then 'eor' else PROFILE_TYPE end as profile_type,  -- will add all profile types incrementally
         rd.type,
         rd.current_step,
         lag(rd.current_step) over (partition by rd.profile_id order by rd.current_step_completed_datetime asc) as previous_step,
@@ -67,4 +67,4 @@ select
     ac.signup_or_onboarding_step,
     sum(ifnull(SECONDS_SPENT_AT_EACH_STEP,0)) over (partition by ac.PROFILE_ID ) as total_time_spent_on_all_steps
 from additional_aggregations ac
-order by PROFILE_ID
+
