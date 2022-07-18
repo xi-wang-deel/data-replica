@@ -52,6 +52,8 @@ additional_aggregations as (
     from {{ active_snapshot('profile_snapshot') }} dp
     left join remove_duplicates rd on rd.profile_id = dp.profile_id
     where dp.created_at > '2022-07-07 06:00:00.000000000'
+        and dp.profile_id != 499372 -- this user has a bug - the first step is s sign_your_contract which should not be possible and its messing the results
+
 )
 
 select
