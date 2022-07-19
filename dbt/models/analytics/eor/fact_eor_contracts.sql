@@ -438,6 +438,8 @@ select
     ec.ending_documents_confirmed_at,
     ec.ending_final_payment_confirmed_at,
     ec.termination_requested_at,
+    ec.registered_by_icp,
+    ec.registered_by_icp_at,
     ec.requested_termination_date,
     -- Custom fields
     ec.is_fully_countersigned,
