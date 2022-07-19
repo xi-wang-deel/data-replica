@@ -1188,6 +1188,8 @@ view: fact_eor_contracts {
 
   }
 
+
+# Month to date measures
   measure: count_quotes_requested_mtd {
     type: sum
     sql: CASE WHEN
@@ -1241,6 +1243,57 @@ view: fact_eor_contracts {
     drill_fields: [detail*]
     group_label: "EX - Month to date measures"
   }
+
+# Funnel measures
+
+  measure: count_quotes_requested {
+    type: sum
+    sql: case when ${created_raw} is not null then 1 end;;
+    drill_fields: [detail*]
+    label: "1) Count requested quotes"
+    group_label:  "EX - Funnel measures"
+  }
+
+  measure: count_signed_by_client {
+    type: sum
+    sql: case when ${contract.client_signed_raw} is not null then 1 end;;
+    drill_fields: [detail*]
+    label: "2) Count signed by client"
+    group_label: "EX - Funnel measures"
+  }
+
+  measure: count_additional_info_reviewed {
+    type: sum
+    sql: case when ${employee_contract.additional_information_reviewed_at_raw} is not null then 1 end;;
+    drill_fields: [detail*]
+    label: "3) Count additional info reviewed"
+    group_label: "EX - Funnel measures"
+  }
+
+  measure: count_signed_by_employee {
+    type: sum
+    sql: case when ${employee_contract.contractor_signed_raw} is not null then 1 end;;
+    drill_fields: [detail*]
+    label: "4) Count signed by employee"
+    group_label: "EX - Funnel measures"
+  }
+
+  measure: count_signed_by_deel {
+    type: sum
+    sql: case when ${employee_contract.client_signed_raw} is not null then 1 end;;
+    drill_fields: [detail*]
+    label: "5) Count signed by Deel"
+    group_label: "EX - Funnel measures"
+  }
+
+  measure: count_contract_started {
+    type: sum
+    sql: case when ${eor_contracts_base.actual_start_raw} < CURRENT_TIMESTAMP AND ${eor_contracts_base.is_fully_countersigned} = true then 1 end;;
+    drill_fields: [detail*]
+    label: "6) Count contract started"
+    group_label: "EX - Funnel measures"
+  }
+
 
 
 }
