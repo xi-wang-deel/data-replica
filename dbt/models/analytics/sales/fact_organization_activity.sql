@@ -117,7 +117,7 @@ base_contract_invoices as (
         i.invoice_id,
         i.contract_id,
         i.is_parent_invoice,
-        date_trunc('month', iff(c.contract_type = 'eor', i.issued_at, i.paid_at)) as combined_paid_at, -- DTSD-87 - EOR revenues are based on the issue date, contracts active also have to be the same
+        date_trunc('day', iff(c.contract_type = 'eor', i.issued_at, i.paid_at)) as combined_paid_at, -- DTSD-87 - EOR revenues are based on the issue date, contracts active also have to be the same
         case
             when date_trunc('month',first_value(combined_paid_at) over (partition by i.contract_id order by combined_paid_at)) = date_trunc('month',combined_paid_at)
                 then 'New_Contract'
@@ -137,7 +137,7 @@ base_contract_invoices as (
 -- active contracts based on invoice
 base_contracts as (
     select
-        i.combined_paid_at as date,
+        date_trunc('month', i.combined_paid_at) as date,
         t.organization_id as organization_id,
         coalesce(a.owner_id::string,'no_owner_found') as account_owner_id,
         count(*) as total_invoices_paid,
