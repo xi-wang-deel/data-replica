@@ -94,16 +94,8 @@ view: paid_ads_performance {
   set: detail {
     fields: [
       day_date,
-      channel,
-      campaign,
-      campaign_type,
-      campaign_group,
-      campaign_region,
-      campaign_status,
-      spend,
-      d_demos_booked,
-      spend_MTD,
-      demos_booked_MTD
+      ad_name,
+      channel
     ]
   }
 
