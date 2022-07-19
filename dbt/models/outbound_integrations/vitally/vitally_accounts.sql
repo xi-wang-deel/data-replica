@@ -164,7 +164,7 @@ active_contracts_with_service_payment as (
     -- we check if the service payment is prior to the pts target date (pulled from salesforce input)
     select
         dt.organization_id,
-        count(distinct case when ins.paid_at::date <= o.target_first_payment_date::date
+        count(distinct case when ins.paid_at::date <= o.pts_target_first_payment_date::date
             then ins.contract_id
         end) as count_active_contracts_pts
     from {{ ref('base_invoices') }} ins
@@ -207,14 +207,14 @@ select
            when po.is_churn = false then 'Not churned'
        end as status,
        -- PTS Dimensions
-       po.target_first_payment_date,
+       po.pts_target_first_payment_date,
        case
-           when coalesce(acwsp.count_active_contracts_pts, 0) >= po.target_active_contracts then true
-           when coalesce(acwsp.count_active_contracts_pts, 0) < po.target_active_contracts then false
-       end as target_achieved,
+           when coalesce(acwsp.count_active_contracts_pts, 0) >= po.pts_target_active_contracts then true
+           when coalesce(acwsp.count_active_contracts_pts, 0) < po.pts_target_active_contracts then false
+       end as pts_target_achieved,
        -- PTS STATS
-       po.target_active_contracts,
-       case when po.target_first_payment_date is not null then acwsp.count_active_contracts_pts end as target_active_contracts_complete,
+       po.pts_target_active_contracts,
+       case when po.pts_target_first_payment_date is not null then acwsp.count_active_contracts_pts end as pts_target_active_contracts_complete,
        -- CONTRACT STATS
        cs.count_total_contracts_active,
        cs.count_eor_contracts_active,

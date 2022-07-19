@@ -244,8 +244,8 @@ select distinct
     ssa.csm_id,
     ssa.sf_onboarding_manager_id, -- OBM field CS
     ssu_obm.user_name as sf_onboarding_manager_name,
-    ssa.target_first_payment_date,
-    case when ssa.target_first_payment_date is not null then pof.target_active_contracts end as target_active_contracts,
+    ssa.target_first_payment_date as pts_target_first_payment_date,
+    case when ssa.target_first_payment_date is not null then pof.target_active_contracts end as pts_target_active_contracts,
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
