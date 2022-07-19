@@ -183,8 +183,8 @@ client_pending_invoices_input as (
         fi.status = 'pending'
         and fi.amount_usd != 0
         and fi.contract_id > 0
-        and (pc.payment_cycle_id is null or pc.status != 'overdue') -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
-        and fi.client_profile_id != 94040
+        and (pc.payment_cycle_id is null or pc.status not in ('overdue', 'deleted', 'completed')) -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
+        and fi.client_profile_id != 94040 -- remove any invoice with client as internal account
 
 ),
 
@@ -243,7 +243,7 @@ client_processing_invoices as (
         fi.status = 'processing'
         and fi.amount_usd != 0
         and fi.contract_id > 0
-        and fi.client_profile_id != 94040
+        and fi.client_profile_id != 94040 -- remove any invoice with client as internal account
     group by 1, 2
 ),
 

@@ -24,18 +24,11 @@ with clients_stats as (
         sum(count_waiting_for_client_sign_contracts) as count_waiting_for_client_sign_contracts,
         sum(count_waiting_for_contractor_sign_contracts) as count_waiting_for_contractor_sign_contracts,
         sum(count_waiting_for_employee_sign_contracts) as count_waiting_for_employee_sign_contracts,
-        -- invoices (pending & processing)
+        -- invoices (min and max of max of status change tracking)
         min(min_processing_start) as min_processing_start,
         max(count_days_processing) as count_days_processing,
---         sum(count_processing_invoices) as count_processing_invoices,
---         sum(usd_amount_processing_invoices) as usd_amount_processing_invoices,
         min(min_pending_start) as min_pending_start,
         max(count_days_pending) as count_days_pending
---         sum(count_pending_invoices) as count_pending_invoices,
---         sum(usd_amount_pending_invoices) as usd_amount_pending_invoices,
-        -- invoices (all)
---         sum(count_outstanding_invoices) as count_outstanding_invoices,
---         sum(total_invoice_amount_usd_outstanding_invoices) as total_invoice_amount_usd_outstanding_invoices
     from {{ ref('vitally_users') }} vu
     where user_type = 'client'
     group by 1
@@ -88,7 +81,7 @@ pending_invoices_input as (
         fi.status = 'pending'
         and fi.amount_usd != 0
         and fi.contract_id > 0
-        and (pc.payment_cycle_id is null or pc.status != 'overdue') -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
+        and (pc.payment_cycle_id is null or pc.status not in ('overdue', 'deleted', 'completed')) -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
         and fi.client_profile_id != 94040
 ),
 
