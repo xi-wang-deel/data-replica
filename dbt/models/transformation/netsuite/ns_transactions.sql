@@ -24,7 +24,7 @@ select
 
     je.entity_name,
     nullif(regexp_replace(t.transaction_extid, '[^0-9]+'), '')::int as entity_id,
-    coalesce(regexp_replace(cus.deel_legacy_id, '[^0-9]+')::int, regexp_replace(ve.deel_legacy_id, '[^0-9]+')::int) as deel_platform_legal_entity_id,
+    nullif(coalesce(regexp_replace(cus.deel_legacy_id, '[^0-9]+'), regexp_replace(ve.deel_legacy_id, '[^0-9]+')),'')::int as deel_platform_legal_entity_id,
     cus.customer_id,
     fa.advance_id as repayment_advance_id,
 
