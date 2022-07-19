@@ -32,6 +32,7 @@ select
     managementfee as management_fee,
     healthbenefit as health_benefit,
     variable,
+    variablecompensation as annual_variable_compensation,
     organizationtype as organization_type,
     holidays,
     holidaystype as holidays_type,

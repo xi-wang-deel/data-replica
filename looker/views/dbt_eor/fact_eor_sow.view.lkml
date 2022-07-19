@@ -255,6 +255,11 @@ view: fact_eor_sow {
     sql: ${TABLE}."SALARY" ;;
   }
 
+  dimension: annual_variable_compensation {
+    type: number
+    sql: ${TABLE}."ANNUAL_VARIABLE_COMPENSATION" ;;
+  }
+
   dimension: scope {
     type: string
     sql: ${TABLE}."SCOPE" ;;

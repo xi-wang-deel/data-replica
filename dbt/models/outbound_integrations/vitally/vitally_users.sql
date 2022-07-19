@@ -118,24 +118,29 @@ reve_stats as (
 
 outstanding_invoices_input as (
     select distinct -- distinct as we can have many payment cycles for one invoice, we just need to have one to count and sum the amount in the nest subquery
-        inv.client_profile_id,
+        tp.profile_id,
         inv.organization_id,
         inv.eor_team_id,
         inv.invoice_id,
         inv.amount_usd
     from {{ ref('fact_invoices') }} inv
+        join {{ active_snapshot('team_profile_snapshot') }} tp
+            on tp.team_id = inv.team_id
+            and tp.role in ('ADMIN', 'CONTROLLER')
         join {{ ref('fact_invoices_payment_cycles') }} ipc
             on ipc.invoice_id = inv.invoice_id
         join {{ ref('fact_payment_cycle') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
     where
         pc.status = 'overdue' -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
+        and inv.status = 'pending'
         and inv.amount_usd != 0
+        and inv.client_profile_id != 94040
 ),
 
 outstanding_invoices as (
     select
-        client_profile_id as profile_id,
+        profile_id,
         organization_id,
         'client' as user_type,
         count(distinct(case when eor_team_id is not null then invoice_id end)) as count_eor_outstanding_invoices,
@@ -155,7 +160,6 @@ earliest_pending_status as (
     from {{ ref('invoices_snapshot') }}
     where status = 'pending'
     and deleted_at is null
-    and invoice_id in (select distinct invoice_id from {{ ref('fact_invoices') }} where (first_due_date::date >= current_date or first_due_date is null)) -- only account for invoices that are currently not outstanding
     qualify ifnull(lag(status) over (partition by invoice_id order by dbt_valid_from), '') != status
     order by 2, 1
 ),
@@ -163,11 +167,14 @@ earliest_pending_status as (
 client_pending_invoices_input as (
     -- prepare unique rows for pending invoices
     select distinct
-        fi.client_profile_id as profile_id,
+        tp.profile_id,
         fi.organization_id,
         fi.invoice_id,
         fi.amount_usd
     from {{ ref('fact_invoices') }} fi
+        join {{ active_snapshot('team_profile_snapshot') }} tp
+            on tp.team_id = fi.team_id
+            and tp.role in ('ADMIN', 'CONTROLLER')
         left join {{ ref('fact_invoices_payment_cycles') }} ipc
             on ipc.invoice_id = fi.invoice_id
         left join {{ ref('fact_payment_cycle') }} pc
@@ -175,7 +182,10 @@ client_pending_invoices_input as (
     where
         fi.status = 'pending'
         and fi.amount_usd != 0
+        and fi.contract_id > 0
         and (pc.payment_cycle_id is null or pc.status != 'overdue') -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
+        and fi.client_profile_id != 94040
+
 ),
 
 client_pending_invoices as (
@@ -206,7 +216,7 @@ earliest_processing_status as (
         dbt_valid_from
     from {{ ref('invoices_snapshot') }}
     where status = 'processing'
-    and deleted_at is null
+        and deleted_at is null
     qualify ifnull(lag(status) over (partition by invoice_id order by dbt_valid_from), '') != status
     order by 2,1
 ),
@@ -215,7 +225,7 @@ client_processing_invoices as (
     -- similar to pending, we use the previous CTE to compare timestamp to current date
     -- additionally, we count and sum the revenue for all processing invoices
     select
-        fi.client_profile_id as profile_id,
+        tp.profile_id,
         fi.organization_id,
         'client' as user_type,
         min(eps.dbt_valid_from::date) as min_processing_start,
@@ -223,12 +233,17 @@ client_processing_invoices as (
         count(*) as count_processing_invoices,
         round(sum(fi.amount_usd),2) as usd_amount_processing_invoices
     from {{ ref('fact_invoices') }} fi
+        join {{ active_snapshot('team_profile_snapshot') }} tp
+            on tp.team_id = fi.team_id
+--             and tp.role in ('ADMIN', 'CONTROLLER') -- only for overdue and due invoices
         left join earliest_processing_status eps
             on fi.invoice_id = eps.invoice_id
             and fi.client_profile_id = eps.profile_id
     where
         fi.status = 'processing'
         and fi.amount_usd != 0
+        and fi.contract_id > 0
+        and fi.client_profile_id != 94040
     group by 1, 2
 ),
 

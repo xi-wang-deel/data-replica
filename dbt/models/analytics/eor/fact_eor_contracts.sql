@@ -425,6 +425,7 @@ select
     ec.management_fee,
     ec.health_benefit,
     ec.variable,
+    ec.annual_variable_compensation,
     ec.organization_type,
     ec.holidays_type,
     ec.probation_period_type,

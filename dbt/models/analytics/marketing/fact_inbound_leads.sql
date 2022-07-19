@@ -109,21 +109,25 @@ select
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when h.channel_first_touch = 'google_paid_ads' and h.channel_last_touch = 'google_paid_ads' and h.campaign_first_touch = h.campaign_last_touch and (h.ad_first_touch = ('') or h.ad_first_touch is null) then null --some google ads registered as null and blank
         else h.ad_first_touch
     end as ad_first_touch,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when h.channel_first_touch = 'google_paid_ads' and h.channel_last_touch = 'google_paid_ads' and h.campaign_first_touch = h.campaign_last_touch and (h.ad_last_touch = ('') or h.ad_last_touch is null) then null --some google ads registered as null and blank
         else h.ad_last_touch
     end as ad_last_touch,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when h.channel_first_touch = 'google_paid_ads' and h.channel_last_touch = 'google_paid_ads' and h.campaign_first_touch = h.campaign_last_touch and (h.keyword_first_touch = ('') or h.keyword_first_touch is null) then null --some google kws registered as null and blank
         else h.keyword_first_touch
     end as keyword_first_touch,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when h.channel_first_touch = 'google_paid_ads' and h.channel_last_touch = 'google_paid_ads' and h.campaign_first_touch = h.campaign_last_touch and (h.keyword_last_touch = ('') or h.keyword_last_touch is null) then null --some google kws registered as null and blank
         else h.keyword_last_touch
     end as keyword_last_touch,
     case

@@ -733,6 +733,9 @@ models:
       - name: start_end_date_updated_at
         description: "Timestamp when the start or end date were lately updated."
 
+      - name: annual_variable_compensation
+        description: "Annual variable compensation in local currency from compensation details section."
+
   - name: dim_eors
     description: |
 
@@ -1380,6 +1383,9 @@ models:
 
       - name: created_date_category
         description: "Date in 'yyyy-mm-dd' format if contract was created less than 30 days ago, otherwise it returns '30 days +'"
+
+      - name: annual_variable_compensation
+        description: "Annual variable compensation in local currency from compensation details section."
 
   - name: fact_eor_terminations
     description: |
