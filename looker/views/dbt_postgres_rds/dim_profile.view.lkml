@@ -13,6 +13,11 @@ view: dim_profile {
     sql: ${TABLE}."AGE_BRACKET";;
   }
 
+  dimension: age_bracket_year {
+    type: string
+    sql: ${TABLE}."AGE_BRACKET_YEAR";;
+  }
+
   dimension: advance_user_type {
     type: string
     sql: ${TABLE}."ADVANCE_USER_TYPE" ;;

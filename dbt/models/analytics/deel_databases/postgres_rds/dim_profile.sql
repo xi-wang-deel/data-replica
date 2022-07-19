@@ -145,7 +145,7 @@ select
     case
         when date_trunc('year', birth_date) >= '1900-01-01'
             and date_trunc('year', birth_date) <= date_trunc('year', current_date::date)
-            then date_part('year',current_date) - date_part('year', birth_date)
+            then date_part('year', current_date) - date_part('year', birth_date)
     end as age,
     case
         when age between 16 and 24 then '16 - 24'
@@ -155,6 +155,13 @@ select
         when age between 55 and 64 then '55 - 64'
         when age between 65 and 80 then '65 - 80'
     end as age_bracket,
+    case
+        when age >= 16 and date_part('year', birth_date) >= 2000 then 'Post 00s'
+        when date_part('year', birth_date) >= 1990 then 'Post 90s'
+        when date_part('year', birth_date) >= 1980 then 'Post 80s'
+        when date_part('year', birth_date) >= 1970 then 'Post 70s'
+        when date_part('year', birth_date) >= 1900 and date_part('year', birth_date) < 1970 then 'Pre 70s'
+    end as age_bracket_year,
     ps.company_data['personal']['country']::varchar as residential_country,
     coalesce(ps.company_data['personal']['province']::varchar, ps.company_data['province']::varchar, ps.company_data['state']::varchar, ps.company_data['personal']['state']::varchar, 'Unknown') as residential_province,
     coalesce(ps.company_data['personal']['city']::varchar, ps.company_data['city']::varchar, ps.company_data['entityType']['city']::varchar, ps.company_data['registration']['city']::varchar, ps.company_data['invoice']['city']::varchar, 'Unknown') as city,
