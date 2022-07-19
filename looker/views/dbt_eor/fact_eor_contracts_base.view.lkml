@@ -19,7 +19,7 @@ view: fact_eor_contracts_base {
       quarter,
       year
     ]
-    sql: ${TABLE}."ACTUAL_START_DATE" ;;
+    sql: CAST(${TABLE}."ACTUAL_START_DATE" AS TIMESTAMP_NTZ);;
   }
 
   dimension: ammendments_count {

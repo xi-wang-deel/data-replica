@@ -1288,12 +1288,37 @@ view: fact_eor_contracts {
 
   measure: count_contract_started {
     type: sum
-    sql: case when ${eor_contracts_base.actual_start_raw} < CURRENT_TIMESTAMP AND ${eor_contracts_base.is_fully_countersigned} = true then 1 end;;
+    sql: case when ${actual_start_raw} <= CURRENT_TIMESTAMP AND ${is_fully_countersigned} = true then 1 end;;
     drill_fields: [detail*]
     label: "6) Count contract started"
     group_label: "EX - Funnel measures"
   }
 
+  measure: count_contract_start_in_future {
+    type: sum
+    sql: case when ${actual_start_raw} > CURRENT_TIMESTAMP AND ${is_fully_countersigned} = true then 1 end;;
+    drill_fields: [detail*]
+    label: "7) Count contract starts in future"
+    group_label: "EX - Funnel measures"
+  }
+
+  measure: count_contract_ended {
+    type: sum
+    sql: case when ${eor_anticipated_or_realized_end_date_date} < CURRENT_TIMESTAMP AND ${is_fully_countersigned} = true then 1 end;;
+    drill_fields: [detail*]
+    label: "8) Count contract ended"
+    group_label: "EX - Funnel measures"
+  }
+
+  measure: count_during_onboarding {
+    type: sum
+    sql: case
+            when ${is_fully_countersigned} = false AND ${contract.status} not in ('cancelled','completed','user_cancelled', 'in_progress', 'processing_payment','rejected') then 1
+          end;;
+    drill_fields: [detail*]
+    label: "0) Count during onboarding"
+    group_label: "EX - Funnel measures"
+  }
 
 
 }
