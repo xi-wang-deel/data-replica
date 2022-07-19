@@ -1,0 +1,41 @@
+{{ config({
+    "schema": "attribution",
+    "tags": ["attribution_model"]
+  })
+}}
+
+with unioned as (
+    select
+        day,
+        ad_name,
+        channel,
+        impressions,
+        clicks,
+        engagements,
+        conversions,
+        amount_usd
+    from {{ ref('stg_linkedin_ad_day_aggr') }}
+    union all
+    select
+        day,
+        ad_name,
+        channel,
+        impressions,
+        clicks,
+        engagements,
+        conversions,
+        amount_usd
+    from {{ ref('stg_facebook_ad_day_aggr') }}
+)
+
+select
+    u.day,
+    u.ad_name,
+    u.channel,
+    u.impressions,
+    u.clicks,
+    u.engagements,
+    u.conversions,
+    u.amount_usd
+from
+    unioned u

@@ -7,6 +7,8 @@ sources:
       - name: adset_insights
       - name: adset_insights_actions
       - name: adset_country_insights
+      - name: all_levels_insights
+      - name: all_levels_insights_actions
 
     freshness:
       warn_after: {count: 24, period: hour}
