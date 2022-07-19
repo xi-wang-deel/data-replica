@@ -79,8 +79,6 @@ explore: gtm_funnel_action_date {
 
 explore: multi_channel_overview_dashboard {}
 
-explore: paid_ads_performance {}
-
 explore: paid_performance {}
 
 explore: paid_performance_with_countries {}
