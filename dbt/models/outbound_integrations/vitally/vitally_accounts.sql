@@ -115,11 +115,11 @@ processing_invoices as (
 mrr as (
     select
         m.organization_id,
-        sum(m.revenue_amount) as mrr,
-        sum(iff(m.pricing_group = 'eor', m.revenue_amount, 0)) as eor_mrr,
-        sum(iff(m.pricing_group = 'contractor', m.revenue_amount, 0)) as contractor_mrr,
-        sum(iff(m.pricing_group = 'shield', m.revenue_amount, 0)) as shield_mrr,
-        sum(iff(m.pricing_group = 'other', m.revenue_amount, 0)) as other_mrr
+        sum(m.mrr) as mrr,
+        sum(iff(m.pricing_group = 'eor', m.mrr, 0)) as eor_mrr,
+        sum(iff(m.pricing_group = 'contractor', m.mrr, 0)) as contractor_mrr,
+        sum(iff(m.pricing_group = 'shield', m.mrr, 0)) as shield_mrr,
+        sum(iff(m.pricing_group = 'other', m.mrr, 0)) as other_mrr
     from {{ ref('fact_mrr') }} m
     where m.month = date_trunc(month, current_date)
     group by 1

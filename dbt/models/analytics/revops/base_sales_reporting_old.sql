@@ -45,7 +45,7 @@ quotas_table as (
 mrr as (
     select
         contract_id,
-        sum(revenue_amount) as pricing_amount
+        sum(mrr) as mrr
     from {{ ref('fact_mrr') }}
     where month = date_trunc(month, current_date)
     group by 1
@@ -84,7 +84,7 @@ select
         when fc.contract_type in ('payg_milestones', 'milestones', 'ongoing_time_based', 'time_based', 'pay_as_you_go_time_based', 'payg_tasks')
             then 'contractor'
     end as contract_category,
-    mrr.pricing_amount as pricing_amount_usd,
+    mrr.mrr as pricing_amount_usd,
     fc.effective_date,
     fc.client_signed_at,
     fc.contractor_signed_at,

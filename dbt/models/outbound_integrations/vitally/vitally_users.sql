@@ -69,7 +69,7 @@ profile_mrr as (
         pricing_group,
         organization_id,
         'client' as user_type,
-        sum(revenue_amount) as pricing_amount
+        sum(mrr) as pricing_amount
     from {{ ref('fact_mrr') }}
     where month = date_trunc(month, current_date)
     group by 1, 2, 3
@@ -80,7 +80,7 @@ profile_mrr as (
         pricing_group,
         organization_id,
         'contractor' as user_type,
-        sum(revenue_amount) as pricing_amount
+        sum(mrr) as pricing_amount
     from {{ ref('fact_mrr') }}
     where month = date_trunc(month, current_date)
     group by 1, 2, 3

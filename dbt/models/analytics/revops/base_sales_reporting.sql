@@ -16,7 +16,7 @@
 with mrr as (
     select
         contract_id,
-        sum(revenue_amount) as pricing_amount
+        sum(mrr) as mrr
     from {{ ref('fact_mrr') }}
     where month = date_trunc(month, current_date)
     group by 1
@@ -63,7 +63,7 @@ contracts as (
             else fc.contract_type
         end as contract_type,
         fc.is_shielded,
-        iff(contract_category = 'eor', fec.management_fee_usd, mrr.pricing_amount) as total_price_per_month,     --FOR IC (PRICING_AMOUNT_USD) CAN INCLUDE MORE THAN JUST MGMT FEES, I.E. EQUIPMENT FEE
+        iff(contract_category = 'eor', fec.management_fee_usd, mrr.mrr) as total_price_per_month,     --FOR IC (PRICING_AMOUNT_USD) CAN INCLUDE MORE THAN JUST MGMT FEES, I.E. EQUIPMENT FEE
         dt.amount_flat,
         dt.amount_free,
         dt.amount_per_contract,

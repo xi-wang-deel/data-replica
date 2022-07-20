@@ -60,15 +60,19 @@ with recursive monthly_invoice as (
 
 shield_mrr as (
     select
-        smd.contract_id,
+        scs.contract_id, -- real contracts (under msa agreement)
         i.paid_month,
         iff(sow.platform_fee_type = 'percentage', (sow.platform_fee / 100) * i.amount_usd, sow.platform_fee) as shield_fee
     from
         {{ active_snapshot('shield_sows_snapshot') }} sow -- This should use snapshots to check changes per month. At the moment of writing there were no snapshots
         join {{ active_snapshot('shield_msa_data_snapshot') }} smd
             on sow.shield_msa_datum_id = smd.shield_msa_datum_id
+        join {{ active_snapshot('shield_agreement_snapshot') }} sas
+            on sas.msa_contract_id = smd.contract_id
+        join {{ active_snapshot('shielded_contracts_snapshot') }} scs
+            on scs.shield_agreement_datum_id = sas.shield_agreement_id
         left join monthly_invoice i
-            on smd.contract_id = i.contract_id
+            on scs.contract_id = i.contract_id
 ),
 
 monthly_dates as (
@@ -85,6 +89,7 @@ service_fee as (
         contract_id,
         sum(amount_usd) as service_fee
     from {{ ref('rev_service_fees') }}
+    where is_deel_shield = false -- exclude service fees for shield not to duplicate with shield_mrr subquery
     group by
         1, 2
 ),
@@ -222,10 +227,10 @@ select
     ifnull(c.organization_id, t.organization_id) as organization_id,
     c.client_profile_id,
     ifnull(e.employee_profile_id, c.contractor_profile_id) as contractor_profile_id,
-    iff(s.fee_type = 'eor', e.management_fee_usd, s.amount) as pricing_amount,
-    f.service_fee,
-    sh.shield_fee,
-    ifnull(f.service_fee, 0) + ifnull(pricing_amount, 0) + ifnull(sh.shield_fee, 0) as revenue_amount,
+    coalesce(iff(s.fee_type = 'eor', e.management_fee_usd, s.amount), 0) as pricing_amount,
+    coalesce(f.service_fee, 0) as service_fee,
+    coalesce(sh.shield_fee, 0) as shield_fee,
+    ifnull(f.service_fee, 0) + ifnull(pricing_amount, 0) + ifnull(sh.shield_fee, 0) as mrr,
     t.deel_fee_percent as team_fee_percent,
     ifnull(c.is_shielded, t.is_deel_shield) as is_shielded,
     s.reason_for_trial,
