@@ -437,6 +437,14 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."REGISTERED_BY_ICP_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  # Dimension is_during_onboarding is required for EOR funnel in order to exclude all contracts that are during onboarding process and it's hard to indicate their final outcome.
+  dimension: is_during_onboarding {
+    type: yesno
+    sql: case
+            when ${is_fully_countersigned} = false AND ${contract.status} not in ('cancelled','completed','user_cancelled', 'in_progress', 'processing_payment','rejected') then true else false
+         end ;;
+  }
+
   ################
   #---  SETS  ---#
   ################
@@ -449,6 +457,24 @@ view: fact_eor_contracts {
       employment_country,
       organization.company_name,
       contract.status,
+      actual_start_date,
+      end_date
+    ]
+  }
+
+  set: detail_funnel {
+    fields: [
+      eor_contract_id,
+      contract.admin_dash_link,
+      employee_legal_name,
+      employment_country,
+      organization.company_name,
+      contract.status,
+      created_time,
+      contract.client_signed_time,
+      employee_contract.additional_information_reviewed_at_time,
+      employee_contract.contractor_signed_time,
+      employee_contract.client_signed_raw,
       actual_start_date,
       end_date
     ]
@@ -1202,7 +1228,7 @@ view: fact_eor_contracts {
     sql: CASE WHEN
       iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${created_raw})
       THEN 1 END ;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     group_label:  "EX - Month to date measures"
   }
 
@@ -1211,7 +1237,7 @@ view: fact_eor_contracts {
     sql: CASE WHEN
       iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${contract.client_signed_raw})
       THEN 1 END ;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
   }
 
@@ -1220,7 +1246,7 @@ view: fact_eor_contracts {
     sql: CASE WHEN
       iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${employee_contract.additional_information_reviewed_at_raw})
       THEN 1 END ;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
   }
 
@@ -1229,7 +1255,7 @@ view: fact_eor_contracts {
     sql: CASE WHEN
       iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${employee_contract.contractor_signed_raw})
       THEN 1 END ;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
   }
 
@@ -1238,7 +1264,7 @@ view: fact_eor_contracts {
     sql: CASE WHEN
       iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${employee_contract.client_signed_raw})
       THEN 1 END ;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
   }
 
@@ -1248,7 +1274,7 @@ view: fact_eor_contracts {
       iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
       AND ${eor_contracts_base.actual_start_date} <= CURRENT_DATE
       THEN 1 END ;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
   }
 
@@ -1258,7 +1284,7 @@ view: fact_eor_contracts {
       iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
       AND ${eor_contracts_base.actual_start_date} > CURRENT_DATE
       THEN 1 END ;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
   }
 
@@ -1269,16 +1295,17 @@ view: fact_eor_contracts {
             AND ${eor_contracts_base.is_fully_countersigned} = true
             AND ${eor_anticipated_or_realized_end_date_date} <= CURRENT_DATE
         THEN 1 END ;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
   }
 
 # Funnel measures
 
+
   measure: count_quotes_requested {
     type: sum
     sql: case when ${created_raw} is not null then 1 end;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     label: "1) Count requested quotes"
     group_label:  "EX - Funnel measures"
   }
@@ -1286,7 +1313,7 @@ view: fact_eor_contracts {
   measure: count_signed_by_client {
     type: sum
     sql: case when ${contract.client_signed_raw} is not null then 1 end;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     label: "2) Count signed by client"
     group_label: "EX - Funnel measures"
   }
@@ -1294,7 +1321,7 @@ view: fact_eor_contracts {
   measure: count_additional_info_reviewed {
     type: sum
     sql: case when ${employee_contract.additional_information_reviewed_at_raw} is not null then 1 end;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     label: "3) Count additional info reviewed"
     group_label: "EX - Funnel measures"
   }
@@ -1302,7 +1329,7 @@ view: fact_eor_contracts {
   measure: count_signed_by_employee {
     type: sum
     sql: case when ${employee_contract.contractor_signed_raw} is not null then 1 end;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     label: "4) Count signed by employee"
     group_label: "EX - Funnel measures"
   }
@@ -1310,7 +1337,7 @@ view: fact_eor_contracts {
   measure: count_signed_by_deel {
     type: sum
     sql: case when ${employee_contract.client_signed_raw} is not null then 1 end;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     label: "5) Count signed by Deel"
     group_label: "EX - Funnel measures"
   }
@@ -1318,7 +1345,7 @@ view: fact_eor_contracts {
   measure: count_contract_started {
     type: sum
     sql: case when ${actual_start_raw} <= CURRENT_TIMESTAMP AND ${is_fully_countersigned} = true then 1 end;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     label: "6) Count contract started"
     group_label: "EX - Funnel measures"
   }
@@ -1326,7 +1353,7 @@ view: fact_eor_contracts {
   measure: count_contract_start_in_future {
     type: sum
     sql: case when ${actual_start_raw} > CURRENT_TIMESTAMP AND ${is_fully_countersigned} = true then 1 end;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     label: "7) Count contract starts in future"
     group_label: "EX - Funnel measures"
   }
@@ -1334,7 +1361,7 @@ view: fact_eor_contracts {
   measure: count_contract_ended {
     type: sum
     sql: case when ${eor_anticipated_or_realized_end_date_date} <= CURRENT_DATE AND ${is_fully_countersigned} = true then 1 end;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     label: "8) Count contract ended"
     group_label: "EX - Funnel measures"
   }
@@ -1344,11 +1371,18 @@ view: fact_eor_contracts {
     sql: case
             when ${is_fully_countersigned} = false AND ${contract.status} not in ('cancelled','completed','user_cancelled', 'in_progress', 'processing_payment','rejected') then 1
           end;;
-    drill_fields: [detail*]
+    drill_fields: [detail_funnel*]
     label: "0) Count during onboarding"
     group_label: "EX - Funnel measures"
   }
 
+  measure: count_contract_active {
+    type: sum
+    sql: case when ${contract.is_active_now} = true then 1 end;;
+    drill_fields: [detail_funnel*]
+    label: "9) Count contract active"
+    group_label: "EX - Funnel measures"
+  }
 
 }
 
