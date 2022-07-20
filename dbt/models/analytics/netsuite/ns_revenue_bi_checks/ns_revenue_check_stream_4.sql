@@ -13,28 +13,32 @@ ns_revenues as (
         entity_name,
         entity_id,
         journal_entry_id,
+        date_trunc('month',to_date(transaction_date)) as revenue_month,
         sum(transaction_amount) as transaction_amount
     from transformation.dbt_netsuite.ns_transactions
     where account_type_name = 'Income'
         and revenue_stream_id is not null
         and deleted_at is null
         and revenue_stream_id = 4
+        and transaction_date >= '2021-01-01'
         and transaction_date < '2022-05-01'
-    group by 1,2,3,4
+    group by 1,2,3,4,5
 ),
 
 looker_revenues as (
     select
         ft.revenue_stream_id,
         ft.card_transaction_id,
+        date_trunc('month',revenue_date) as revenue_month,
         ft.card_id,
         sum(ft.revenue_usd) as revenue_usd
     from
         {{ ref('transactional_revenue') }} as ft
     where
         ft.revenue_stream_id = 4
+        and ft.revenue_date >= '2021-01-01'
         and ft.revenue_date < '2022-05-01'
-    group by 1,2,3
+    group by 1,2,3,4
 ),
 
 final_query as (
@@ -45,11 +49,13 @@ final_query as (
         ci.entity_id,
         ci.journal_entry_id,
         ta.revenue_usd as looker_revenue,
+        coalesce(ci.revenue_month,ta.revenue_month) as revenue_month,
         ci.transaction_amount as ns_revenue
     from ns_revenues ci
     full outer join looker_revenues as ta
         on ta.revenue_stream_id = ci.revenue_stream_id
         and ta.card_id = ci.entity_id
+        and ta.revenue_month = ci.revenue_month
         and ta.revenue_stream_id = 4
 ),
 
@@ -67,10 +73,11 @@ select
         when looker_revenue is null and ns_revenue is not null then '4) Nothing in Looker, exists in Netsuite'
         when looker_revenue is not null and ns_revenue is null then '5) Nothing in NS, exists in Looker'
     end as comparison_outcome,
+    revenue_month,
     round(sum(looker_revenue),2) as looker_revenue,
     round(sum(ns_revenue),2) as ns_revenue
 from final_query
-group by 1,2,3,4,5,6
+group by 1,2,3,4,5,6,7
 order by 1,2
 )
 
@@ -79,6 +86,7 @@ select
     card_transaction_id,
     card_id,
     entity_id,
+    revenue_month,
     journal_entry_id,
     comparison_outcome,
     round(sum(looker_revenue),2) as looker_revenue,
@@ -89,5 +97,5 @@ from test
 --where comparison_outcome = '3) Looker revenue < NS revenue'
 --where comparison_outcome = '4) Nothing in Looker, exists in Netsuite'
 --where comparison_outcome = '5) Nothing in NS, exists in Looker'
-group by 1,2,3,4,5,6
+group by 1,2,3,4,5,6,7
 order by 2
