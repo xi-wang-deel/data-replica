@@ -1618,6 +1618,16 @@ view: tickets{
     sql: ${TABLE}.custom_agent_csat_score ;;
   }
 
+  dimension: agent_csat_score_categories {
+    group_label: "CX dimensions"
+    type: number
+    sql: case
+            when ${TABLE}.custom_agent_csat_score in ('1','2') then 'Negative'
+            when ${TABLE}.custom_agent_csat_score in ('3') then 'Neutral'
+            when ${TABLE}.custom_agent_csat_score in ('4','5') then 'Positive'
+            end;;
+  }
+
   dimension: deel_cs_csat_score {
     group_label: "CX dimensions"
     type: number
@@ -2521,11 +2531,52 @@ view: tickets{
     drill_fields: [score_detail*]
   }
 
+  dimension: is_agent_csat_score_1_or_2 {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when  ${agent_csat_score} in ('1','2')   then true else false end;;
+    drill_fields: [score_detail*]
+  }
+
+  dimension: is_agent_csat_score_3 {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when  ${agent_csat_score} in ('3')   then true else false end;;
+    drill_fields: [score_detail*]
+  }
+
+
   dimension: is_agent_csat_score_4_or_5 {
     group_label: "CX measures"
     type: yesno
     hidden: yes
     sql: case when  ${agent_csat_score} in ('4','5')   then true else false end;;
+    drill_fields: [score_detail*]
+  }
+
+  measure: count_agent_csat_score_1_or_2  {
+    group_label: "CX measures"
+    label: "Count Distinct Csat 1 or 2"
+    type: count_distinct
+    filters: {
+      field: is_agent_csat_score_1_or_2
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [score_detail*]
+  }
+
+  measure: count_agent_csat_score_3  {
+    group_label: "CX measures"
+    label: "Count Distinct Csat 3"
+    type: count_distinct
+    filters: {
+      field: is_agent_csat_score_3
+      value: "Yes"
+    }
+    sql: ${id};;
     drill_fields: [score_detail*]
   }
 
@@ -2541,6 +2592,24 @@ view: tickets{
     drill_fields: [score_detail*]
   }
 
+  measure: avg_agent_csat_score_negative {
+    group_label: "CX measures"
+    label: "Avg % Csat 1 or 2"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_agent_csat_score_1_or_2}/nullif(${count_agent_csat_responses},0) * 100 ;;
+    drill_fields: [score_detail*]
+  }
+
+  measure: avg_agent_csat_score_neutral {
+    group_label: "CX measures"
+    label: "Avg % Csat 3"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_agent_csat_score_3}/nullif(${count_agent_csat_responses},0) * 100 ;;
+    drill_fields: [score_detail*]
+  }
+
   measure: avg_agent_csat_score {
     group_label: "CX measures"
     label: "Avg % Csat 4 or 5"
@@ -2548,7 +2617,15 @@ view: tickets{
     type: number
     sql: 1.00 * ${count_agent_csat_score_4_or_5}/nullif(${count_agent_csat_responses},0) * 100 ;;
     drill_fields: [score_detail*]
+  }
 
+  measure: pct_agent_csat_score_categories {
+    group_label: "CX measures"
+    label: " % Csat Score in Categories"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count}/nullif(${count_agent_csat_responses},0) * 100 ;;
+    drill_fields: [score_detail*]
   }
 
 
@@ -2591,12 +2668,20 @@ view: tickets{
     drill_fields: [score_detail*]
   }
 
+  dimension: is_chats_breach_higher_1m {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then true else false end;;
+  }
+
   measure: count_chats_breach_higher_1m {
-    type: number
+    type: count_distinct
     label: "Count Breach Speed of Answer in Chats (More than 1m) "
     group_label: "CX Breach measures"
     value_format: "0"
-    sql:sum(case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then 1 end);;
+    filters: [is_chats_breach_higher_1m: "Yes"]
+    sql:case when ${is_chats_breach_higher_1m} = 'Yes' then ${id} end;;
     drill_fields: [response_detail2*]
   }
 
@@ -2610,12 +2695,20 @@ view: tickets{
     drill_fields: [response_detail2*]
   }
 
+  dimension: is_email_breach_higher_8hs {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then true else false end;;
+  }
+
   measure: count_email_breach_higher_8hs {
-    type: number
+    type: count_distinct
     label: "Count Breach Speed of Answer in Email (More than 8hs) "
     group_label: "CX Breach measures"
     value_format: "0"
-    sql:sum(case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then 1 end);;
+    filters: [is_email_breach_higher_8hs: "Yes"]
+    sql:case when ${is_email_breach_higher_8hs} = 'Yes' then ${id} end;;
     drill_fields: [response_detail2*]
   }
 

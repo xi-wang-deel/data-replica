@@ -280,6 +280,15 @@ view: users {
     description: "Agents CX POD Team"
   }
 
+  dimension: support_agent_name {
+    type: string
+    sql: case
+            when ${TABLE}."POD_AFFILIATION" is not null
+            or  ${TABLE}."POD_AFFILIATION" is not null
+            then ${name} end;;
+    description: "CX Agents Name"
+  }
+
   dimension: time_zone {
     type: string
     sql: ${TABLE}.IANA_TIME_ZONE ;;
