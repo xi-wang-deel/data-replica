@@ -20,6 +20,18 @@ left join --raw.hubspot.email_campaign c
     on e.email_campaign_id = c.id
 where c.type in ('AUTOMATED_EMAIL', 'BATCH_EMAIL', 'AB_EMAIL')
 group by 1,2
+),
+
+website_data as (
+select
+    campaign,
+    session_date,
+    sum(session) as session,
+    sum(visitor) as visitor
+from --analytics.dbt_marketing.heap_website_sessions
+    {{ ref('heap_website_sessions') }}
+where campaign is not null
+group by 1,2
 )
 
 select
@@ -34,8 +46,7 @@ select
     sum(s.visitor) as visitor,
     sum(a.attribution_demo_booked) as demo_booked
 from campaign_stats c
-left join --analytics.dbt_marketing.non_paid_camp_raw_stats s
-        {{ ref('heap_website_sessions') }} s
+left join website_data s
     on c.name = s.campaign
     and c.day = s.session_date
 left join --transformation.dbt_attribution.attribution_whole_funnel_pivot a
