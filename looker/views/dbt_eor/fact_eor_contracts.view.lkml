@@ -22,6 +22,13 @@ view: fact_eor_contracts {
     description: "Use this field to select a date to filter results by."
   }
 
+  parameter: month_to_date {
+    label: "Month to date - day number"
+    type: string
+    default_value: "Current Day"
+  }
+
+
   #########################
   #---CUSTOM DIMENSIONS---#
   #########################
@@ -1193,7 +1200,7 @@ view: fact_eor_contracts {
   measure: count_quotes_requested_mtd {
     type: sum
     sql: CASE WHEN
-      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_raw})
+      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${created_raw})
       THEN 1 END ;;
     drill_fields: [detail*]
     group_label:  "EX - Month to date measures"
@@ -1202,7 +1209,7 @@ view: fact_eor_contracts {
   measure: count_signed_by_client_mtd {
     type: sum
     sql: CASE WHEN
-      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${contract.client_signed_raw})
+      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${contract.client_signed_raw})
       THEN 1 END ;;
     drill_fields: [detail*]
     group_label: "EX - Month to date measures"
@@ -1211,7 +1218,7 @@ view: fact_eor_contracts {
   measure: count_additional_info_reviewed_mtd {
     type: sum
     sql: CASE WHEN
-      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${employee_contract.additional_information_reviewed_at_raw})
+      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${employee_contract.additional_information_reviewed_at_raw})
       THEN 1 END ;;
     drill_fields: [detail*]
     group_label: "EX - Month to date measures"
@@ -1220,7 +1227,7 @@ view: fact_eor_contracts {
   measure: count_signed_by_employee_mtd {
     type: sum
     sql: CASE WHEN
-      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${employee_contract.contractor_signed_raw})
+      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${employee_contract.contractor_signed_raw})
       THEN 1 END ;;
     drill_fields: [detail*]
     group_label: "EX - Month to date measures"
@@ -1229,7 +1236,7 @@ view: fact_eor_contracts {
   measure: count_signed_by_deel_mtd {
     type: sum
     sql: CASE WHEN
-      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${employee_contract.client_signed_raw})
+      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${employee_contract.client_signed_raw})
       THEN 1 END ;;
     drill_fields: [detail*]
     group_label: "EX - Month to date measures"
@@ -1238,8 +1245,30 @@ view: fact_eor_contracts {
   measure: count_contract_started_mtd {
     type: sum
     sql: CASE WHEN
-      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
+      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
+      AND ${eor_contracts_base.actual_start_date} <= CURRENT_DATE
       THEN 1 END ;;
+    drill_fields: [detail*]
+    group_label: "EX - Month to date measures"
+  }
+
+  measure: count_contract_start_in_future_mtd {
+    type: sum
+    sql: CASE WHEN
+      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
+      AND ${eor_contracts_base.actual_start_date} > CURRENT_DATE
+      THEN 1 END ;;
+    drill_fields: [detail*]
+    group_label: "EX - Month to date measures"
+  }
+
+  measure: count_contract_ended_mtd {
+    type: sum
+    sql: CASE WHEN
+            iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', to_date(${eor_anticipated_or_realized_end_date_date}))
+            AND ${eor_contracts_base.is_fully_countersigned} = true
+            AND ${eor_anticipated_or_realized_end_date_date} <= CURRENT_DATE
+        THEN 1 END ;;
     drill_fields: [detail*]
     group_label: "EX - Month to date measures"
   }
@@ -1304,7 +1333,7 @@ view: fact_eor_contracts {
 
   measure: count_contract_ended {
     type: sum
-    sql: case when ${eor_anticipated_or_realized_end_date_date} < CURRENT_TIMESTAMP AND ${is_fully_countersigned} = true then 1 end;;
+    sql: case when ${eor_anticipated_or_realized_end_date_date} <= CURRENT_DATE AND ${is_fully_countersigned} = true then 1 end;;
     drill_fields: [detail*]
     label: "8) Count contract ended"
     group_label: "EX - Funnel measures"
