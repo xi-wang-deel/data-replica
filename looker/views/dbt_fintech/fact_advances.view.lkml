@@ -326,7 +326,7 @@ view: fact_advances {
     type: sum
     sql: case
           when ${status} in ('lost')
-            or (${status} in ('overdue') and current_date() > ${due_date_raw} + interval '6 months')
+          ---  or (${status} in ('overdue') and current_date() > ${due_date_raw} + interval '6 months') ---Jaafar requested to delete this part
             then ${advance_amount} - ${repayment_amount}
           else 0
         end;;
@@ -339,7 +339,7 @@ view: fact_advances {
     type: sum
     sql: case
           when ${status} in ('active')
-            or (${status} in ('overdue') and current_date() <= ${due_date_raw} + interval '6 months')
+            or (${status} in ('overdue') ---and current_date() <= ${due_date_raw} + interval '6 months') ---Jaafar requested to delete this part
             then ${advance_amount} - ${repayment_amount}
           else 0
         end;;
