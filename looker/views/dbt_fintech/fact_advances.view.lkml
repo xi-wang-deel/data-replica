@@ -83,6 +83,15 @@ view: fact_advances {
 
   dimension_group: due_date {
     type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}."DUE_DATE" ;;
   }
 
@@ -283,7 +292,7 @@ view: fact_advances {
     type: sum
     sql: case
           when ${status} in ('overdue') then ${purchased_amount}
-          when ${status} in ('paid') and ${due_date_date} < ${settled_at_date} then ${purchased_amount}
+          when ${status} in ('paid') and ${due_date_raw} < ${settled_at_raw} then ${purchased_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -317,7 +326,7 @@ view: fact_advances {
     type: sum
     sql: case
           when ${status} in ('lost')
-            or (${status} in ('overdue') and current_date() > ${due_date_date} + interval '6 months')
+            or (${status} in ('overdue') and current_date() > ${due_date_raw} + interval '6 months')
             then ${advance_amount} - ${repayment_amount}
           else 0
         end;;
@@ -330,7 +339,7 @@ view: fact_advances {
     type: sum
     sql: case
           when ${status} in ('active')
-            or (${status} in ('overdue') and current_date() <= ${due_date_date} + interval '6 months')
+            or (${status} in ('overdue') and current_date() <= ${due_date_raw} + interval '6 months')
             then ${advance_amount} - ${repayment_amount}
           else 0
         end;;
