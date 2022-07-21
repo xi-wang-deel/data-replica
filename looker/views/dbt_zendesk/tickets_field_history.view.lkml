@@ -269,6 +269,13 @@ view: tickets_field_history {
     drill_fields: [tickets.ticket_detail*]
   }
 
+  measure: count_distinct_assigned_agents {
+    label: "Count Distinct Assigned Agents"
+    type: count_distinct
+    sql: ${assigned_agent} ;;
+    drill_fields: [ticket_id ,assigned_agent]
+  }
+
 
   measure: max_updated_time {
     type: date
