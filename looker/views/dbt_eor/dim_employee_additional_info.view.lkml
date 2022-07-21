@@ -184,6 +184,11 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."NATIONAL_INSURANCE_NUMBER" ;;
   }
 
+  dimension: national_insurance_or_tax_payer_number {
+    type: string
+    sql: coalesce(${TABLE}."NATIONAL_INSURANCE_NUMBER", ${TABLE}."TAX_PAYER_NUMBER") ;;
+  }
+
   dimension: nif {
     type: string
     sql: ${TABLE}."NIF" ;;
