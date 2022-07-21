@@ -249,7 +249,7 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
   }
 
-  measure: total_settled_amount {
+  measure: total_purchased_amount_paid {
     type: sum
     sql: case
           when ${status} = 'paid' then ${purchased_amount}
@@ -259,7 +259,7 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
   }
 
-  measure: total_oustanding_amount {
+  measure: total_purchased_amount_active_overdue {
     type: sum
     sql: case
           when ${status} in ('active', 'overdue') then ${purchased_amount}
@@ -269,7 +269,7 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
   }
 
-  measure: total_overdue_amount {
+  measure: total_purchased_amount_overdue {
     type: sum
     sql: case
           when ${status} in ('overdue') then ${purchased_amount}
@@ -279,21 +279,11 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
   }
 
-  measure: total_amount_not_paid_in_time {
+  measure: total_purchased_amount_paid_late {
     type: sum
     sql: case
           when ${status} in ('overdue') then ${purchased_amount}
           when ${status} in ('paid') and ${due_date_date} < ${settled_at_date} then ${purchased_amount}
-          else 0
-        end;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
-    drill_fields: [contractor_id, status]
-  }
-
-  measure: total_lost_amount {
-    type: sum
-    sql: case
-          when ${status} = 'lost' then ${advance_amount} - ${repayment_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -310,16 +300,54 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
   }
 
-  measure: total_lost_or_overdue {
+  measure: total_amount_outstanding {
     type: sum
     sql: case
-          when ${status} in ('overdue', 'lost') then ${purchased_amount} - ${repayment_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${advance_amount} - ${repayment_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
   }
 
+  # Used to check real amount lost (amount lent - amount repaid)
+  # Set overdue more than 6 months to lost
+  # Requested by @jaafar.altell@deel.com
+  measure: total_amount_outstanding_lost {
+    type: sum
+    sql: case
+          when ${status} in ('lost')
+            or (${status} in ('overdue') and current_date() > ${due_date_date} + interval '6 months')
+            then ${advance_amount} - ${repayment_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+  }
+
+  # Only overdue if less than 6 months overdue in this view
+  measure: total_amount_outstanding_active_overdue {
+    type: sum
+    sql: case
+          when ${status} in ('active')
+            or (${status} in ('overdue') and current_date() <= ${due_date_date} + interval '6 months')
+            then ${advance_amount} - ${repayment_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+  }
+
+  # Both lost and overdue so don't need to check due date
+  measure: total_amount_outstanding_lost_overdue {
+    type: sum
+    sql: case
+          when ${status} in ('lost', 'overdue') then ${advance_amount} - ${repayment_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+  }
 
   measure: avg_minutes_to_respond {
     type: average
