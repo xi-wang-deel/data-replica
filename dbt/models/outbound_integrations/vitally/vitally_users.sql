@@ -69,7 +69,7 @@ profile_mrr as (
         pricing_group,
         organization_id,
         'client' as user_type,
-        sum(mrr) as pricing_amount
+        sum(mrr) as mrr
     from {{ ref('fact_mrr') }}
     where month = date_trunc(month, current_date)
     group by 1, 2, 3
@@ -80,7 +80,7 @@ profile_mrr as (
         pricing_group,
         organization_id,
         'contractor' as user_type,
-        sum(mrr) as pricing_amount
+        sum(mrr) as mrr
     from {{ ref('fact_mrr') }}
     where month = date_trunc(month, current_date)
     group by 1, 2, 3
@@ -91,11 +91,11 @@ mrr_per_client as (
         profile_id,
         user_type,
         organization_id,
-        sum(pricing_amount) as mrr,
-        sum(iff(pricing_group = 'eor', pricing_amount, 0)) as eor_mrr,
-        sum(iff(pricing_group = 'contractor', pricing_amount, 0)) as contractor_mrr,
-        sum(iff(pricing_group = 'shield', pricing_amount, 0)) as shield_mrr,
-        sum(iff(pricing_group = 'other', pricing_amount, 0)) as other_mrr
+        sum(mrr) as mrr,
+        sum(iff(pricing_group = 'eor', mrr, 0)) as eor_mrr,
+        sum(iff(pricing_group = 'contractor', mrr, 0)) as contractor_mrr,
+        sum(iff(pricing_group = 'shield', mrr, 0)) as shield_mrr,
+        sum(iff(pricing_group = 'other', mrr, 0)) as other_mrr
     from profile_mrr
     group by 1, 2, 3
 ),
