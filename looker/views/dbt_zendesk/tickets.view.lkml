@@ -2685,6 +2685,7 @@ view: tickets{
     drill_fields: [response_detail2*]
   }
 
+
   measure: pct_breach_higher_1m {
     type: number
     label: "% Breach Speed of Answer in Chats (More than 1m) "
@@ -2720,6 +2721,70 @@ view: tickets{
     sql:
     coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
+  }
+
+  dimension: is_chats_frt_breach_higher_2m {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>2 then true else false end;;
+  }
+
+  measure: count_chats_breach_higher_2m {
+    type: count_distinct
+    label: "Count Breach FRT in Chats (More than 2m) "
+    group_label: "CX Breach measures"
+    value_format: "0"
+    filters: [is_chats_breach_higher_1m: "Yes"]
+    sql:case when ${is_chats_frt_breach_higher_2m} = 'Yes' then ${id} end;;
+    drill_fields: [response_detail2*]
+  }
+
+
+  measure: pct_breach_higher_2m {
+    type: number
+    label: "% Breach FRT in Chats (More than 2m) "
+    group_label: "CX Breach measures"
+    value_format: "0.00\%"
+    sql:
+    coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>2 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+  }
+
+  dimension: is_email_frt_breach_higher_8hs {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>480 then true else false end;;
+  }
+
+  measure: count_email_frt_breach_higher_8hs {
+    type: count_distinct
+    label: "Count Breach FRT in Email (More than 8hs) "
+    group_label: "CX Breach measures"
+    value_format: "0"
+    filters: [is_email_breach_higher_8hs: "Yes"]
+    sql:case when ${is_email_frt_breach_higher_8hs} = 'Yes' then ${id} end;;
+    drill_fields: [response_detail2*]
+  }
+
+  measure: pct_breach_frt_higher_8hs {
+    type: number
+    label: "% Breach FRT in Emails (More than 8hs) "
+    group_label: "CX Breach measures"
+    value_format: "0.00\%"
+    sql:
+    coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+  }
+
+
+
+  measure: count_distinct_dates {
+    label: "Count Distinct Dates"
+    type: count_distinct
+    sql: ${created_date} ;;
+    drill_fields: [ticket_link, created_date ]
   }
 
 ##############################################################
