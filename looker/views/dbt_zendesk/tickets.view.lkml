@@ -1672,6 +1672,16 @@ view: tickets{
     sql: ${TABLE}.custom_agent_owning_csat ;;
   }
 
+  dimension: csat_agent_team_lead {
+    type: string
+    sql: ${TABLE}.csat_agent_team_lead ;;
+  }
+
+  dimension: csat_agent_pod {
+    type: string
+    sql: ${TABLE}.csat_agent_pod ;;
+  }
+
   dimension_group: initially_assigned{
     group_label: "CX dimensions"
     #hidden:  yes

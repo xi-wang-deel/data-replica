@@ -305,7 +305,9 @@ select
     tic.custom_agent_resolution,
     tic.custom_other_feedback,
     tic.custom_agent_csat_followup,
-    tic.custom_agent_owning_csat,
+    coalesce(ur2.name, tic.custom_agent_owning_csat) as custom_agent_owning_csat,
+    ur2.support_team_lead as csat_agent_team_lead,
+    ur2.pod_affiliation as csat_agent_pod,
     tic.custom_employee_country,
     dar.deel_advance_decision,
     dar.poa_decision,
@@ -403,3 +405,5 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on tf.form_id = tic.ticket_form_id
     left join deel_users as du
         on du.id = tic.submitter_id
+    left join {{ ref('zd_users') }} as ur2
+        on tic.custom_agent_owning_csat_id = ur2.id
