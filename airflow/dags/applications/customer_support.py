@@ -31,6 +31,7 @@ dag = DAG(
     tags=['zendesk', 'playvox', 'fivetran', 'api', 'dbt'],
     default_args=default_args,
     description='Fetch zendesk and playvox data and create data models',
+    max_active_runs = 1,
     catchup=False,
 )
 
