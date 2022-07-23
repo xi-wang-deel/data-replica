@@ -29,6 +29,7 @@ sources:
       - name: vitally_api_notes
       - name: vitally_api_conversations
       - name: vitally_api_tasks
+      - name: simplesat_api_data
       
 
   - name: heap

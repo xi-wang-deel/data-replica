@@ -105,11 +105,11 @@ class S3Interface(S3Hook):
         return self.write(file_path, f'archives/{s3_folder}/{folder_date}', replace, archive_file_name)
 
 
-def prep_copy_file(s3: S3Interface, files: list, archive_folder: str = None, archive: bool = True):
+def prep_copy_file(s3: S3Interface, files: list, archive_folder: str = None, archive: bool = True, do_truncate = True):
     
     raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW') # Remove the default after rebooking airflow
     copy_sql = f'use schema {raw_db}.api;'
-
+    
     for file_path in files:
         if archive: s3.archive(file_path, archive_folder)
         s3.stage(file_path)
@@ -118,9 +118,9 @@ def prep_copy_file(s3: S3Interface, files: list, archive_folder: str = None, arc
         table_name = filename.replace('.csv', '')
         headers = get_csv_headers(file_path)
         s3_stage = 's3_stage' if Variable.get('is_prod', 'false') == 'true' else 'dev_s3_stage'
+        sql_truncate = f"""          truncate table {raw_db}.api.{table_name};""" if do_truncate else ''
 
-        copy_sql += f"""
-            truncate table {raw_db}.api.{table_name};
+        copy_sql = copy_sql + sql_truncate + f"""
 
             copy into {raw_db}.api.{table_name}({headers})
             from @{s3_stage}/{filename}
