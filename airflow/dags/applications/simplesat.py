@@ -40,7 +40,7 @@ truncate_raw = SnowflakeOperator(
 dbt_build = BashOperator(
     dag=dag,
     task_id='dbt_build',
-    bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:vitally_api {DBT_CONFIG}'
+    bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:simplesat {DBT_CONFIG}'
 )
 
 for i in range(1, SIMPLESET_WORKERS+1):
