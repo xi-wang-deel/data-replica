@@ -9,7 +9,8 @@ with cte as (select
                 nullif(rating, '') as rating,
                 follow_up_answer_comment,
                 answer_label,
-                question_id
+                question_id,
+                comment
             from {{ source('api','simplesat_api_data') }}
                 where nullif(survey_id, '') = '21295'
         )
@@ -18,11 +19,11 @@ select
     a.ticket_external_id as external_id,
     a.rating as agent_csat_score,
     a.follow_up_answer_comment as follow_up_answer,
-    b.rating as agent_resolution,
+    case when b.rating = 4 then 'Yes' else 'No' end as agent_resolution, 
     c.rating as agent_empathy_score,
     d.rating as deel_csat,
     e.answer_label as agent_csta_reason,
-    f.answer_label as other_feedback
+    f.comment as other_feedback
 from cte a
     left join cte b on b.ticket_external_id = a.ticket_external_id and b.question_id = 63682
     left join cte c on c.ticket_external_id = a.ticket_external_id and c.question_id = 63681
