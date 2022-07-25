@@ -27,9 +27,10 @@ def stage_data(task_name,ti):
     sql_query = ti.xcom_pull(
         task_ids=task_name, key="return_value"
     )
-    sql_query = sql_query.split(';')[1]
+    sql_queries = sql_query.split(';')[1]
     with snowflake_connection() as con:
-        con.cursor().execute(sql_query).fetchall()
+        for q in sql_queries:
+            con.cursor().execute(q).fetchall()
 
 dag = DAG(
     dag_id='read_simplesat_api',
