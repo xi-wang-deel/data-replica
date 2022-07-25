@@ -4,7 +4,36 @@
     tags = ["jira"]
 ) }}
 
-with issues as (
+with user_group_array as (
+    select
+        u.id as user_id,
+        array_agg(g.group_name) as user_groups
+    from {{ source('jira','user') }} u
+    left join {{ source('jira','user_group') }} g on u.id = g.user_id
+    where g.group_name in ('Customer Support',
+        'product',
+        'Payroll Managers',
+        'Sales',
+        'Customer Success',
+        'Expansion Operations',
+        'FinCrime Operations',
+        'Business Operation',
+        'People Team',
+        'Finance',
+        'FinTech & Platform Ops',
+        'Data & Analytics',
+        'Growth Team',
+        'CX App & Automation Ops',
+        'Legal Operations',
+        'Core Ops',
+        'Global Mobility',
+        'Employee Experience',
+        'Revenue Operations',
+        'Technical Operations')
+    group by 1
+),
+
+issues as (
     select
         ji.id as issue_id,
         ji.created as created_at,
@@ -58,7 +87,8 @@ with issues as (
         case
             when datediff('day',created_at,current_date()) > 30 then ' 30 days +'
             else to_char(created_at,'yyyy-mm-dd')
-        end as created_date_category
+        end as created_date_category,
+        uga_rep.user_groups as reporter_groups
 
     from -- noqa: PRS
         {{ source('jira','issue') }} as ji
@@ -97,6 +127,8 @@ with issues as (
         left join {{ source('jira','user_group') }} as gr3
             on gr3.user_id = u3.id
             and gr3.group_name = 'Employee Experience'
+        left join user_group_array as uga_rep
+            on uga_rep.user_id = ji.reporter
     where ji._fivetran_deleted = false
 ),
 
@@ -799,6 +831,7 @@ combine as (
         ilsp.status_name,
         ilsp.issue_type,
         ilsp.created_date_category,
+        ilsp.reporter_groups,
         bd.name as bug_discovered_on,
         case
             when ilsp.issue_type = 'Epic'
@@ -1053,6 +1086,7 @@ select
     reporter_id,
     reporter_name,
     reporter_email,
+    reporter_groups,
     lead_name,
     user_group_dev,
     priority,

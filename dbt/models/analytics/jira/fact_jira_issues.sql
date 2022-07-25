@@ -99,6 +99,7 @@ select
     ji.assignee_name,
     ji.assignee_email,
     ji.reporter_name,
+    ji.reporter_groups,
     ji.lead_name,
     ji.user_group_dev,
     ji.priority,

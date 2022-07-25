@@ -534,6 +534,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."REPORTER_NAME" ;;
   }
 
+  dimension: reporter_groups {
+    type: string
+    sql: ${TABLE}."REPORTER_GROUPS" ;;
+  }
+
   dimension:   is_reporter_team_employee_experience {
     type: yesno
     sql: ${TABLE}."IS_REPORTER_EMPLOYEE_EXPERIENCE" ;;
