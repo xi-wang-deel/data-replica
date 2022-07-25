@@ -30,7 +30,7 @@ def stage_data(task_name,ti):
     sql_queries = sql_query.split(';')
     with snowflake_connection() as con:
         for q in sql_queries:
-            con.cursor().execute(q).fetchall()
+            con.cursor().execute(q)
 
 dag = DAG(
     dag_id='read_simplesat_api',
