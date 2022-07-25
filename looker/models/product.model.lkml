@@ -197,7 +197,7 @@ explore: signup_and_onboarding {
   join: profiles {
     from: dim_profile
     relationship: many_to_one
-    sql_on: ${signup_and_onboarding.profile_id}} = ${profiles.profile_id} ;;
+    sql_on: ${signup_and_onboarding.profile_id} = ${profiles.profile_id} ;;
   }
 
 }
