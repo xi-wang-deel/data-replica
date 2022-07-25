@@ -388,6 +388,11 @@ view: dim_profile {
     sql: ${TABLE}."USER_SOURCE_TYPE" ;;
   }
 
+  dimension: tax_residence_country{
+    type: string
+    sql: ${TABLE}."TAX_RESIDENCE_COUNTRY" ;;
+  }
+
   ######################
   # CUSTOM DIMENSIONS
   ######################
