@@ -15,4 +15,4 @@ select
     te._fivetran_deleted,
     te._fivetran_synced
 from
-    {{ active_snapshot('team_profile') }} te
+    {{ active_snapshot('team_profile_snapshot') }} te
