@@ -62,7 +62,7 @@ view: fact_bts_payment_requests {
 
   measure: count_distinct_id {
     type: count_distinct
-    sql: ${bts_request_id}
+    sql: ${bts_request_id} ;;
   }
 
   measure: count {
