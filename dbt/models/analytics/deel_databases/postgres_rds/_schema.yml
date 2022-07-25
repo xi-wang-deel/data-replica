@@ -1429,7 +1429,7 @@ models:
           - not_null
 
       - name: company_id
-        description: "Id of the company"
+        description: "Deprecated, we now use organisations and legal entities instead"
 
       - name: organization_id
         description: "Id of the organization this team belongs to"
@@ -1450,13 +1450,13 @@ models:
         description: "URL of the pic associated with this team"
 
       - name: deel_fee_percent
-        description: "Deel fee percent"
+        description: "Some teams have a percentage saas fee instead of being charged flat fee per contract, so this is where that’s configured"
 
       - name: invoicereviewdays
-        description: "Days to review the invoice"
+        description: " Related to net x, as to when their invoices would be made available to be paid"
 
       - name: is_auto_pay_enabled
-        description: "True/False - True if Auto pay is enabled"
+        description: "True/False - True if Auto pay is enabled - do they allow deel to automatically use a direct debit method to pay for their outstanding invoices without having to do it themselves"
 
       - name: is_deel_shield
         description: "True/False - True if Deel shield"
