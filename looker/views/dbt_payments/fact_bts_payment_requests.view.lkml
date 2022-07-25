@@ -60,6 +60,11 @@ view: fact_bts_payment_requests {
     sql: ${TABLE}."UUID" ;;
   }
 
+  measure: count_distinct_id {
+    type: count_distinct
+    sql: ${bts_request_id}
+  }
+
   measure: count {
     type: count
     drill_fields: []
