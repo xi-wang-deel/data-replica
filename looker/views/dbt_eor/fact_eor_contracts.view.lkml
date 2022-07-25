@@ -327,6 +327,13 @@ view: fact_eor_contracts {
     sql: concat(split_part(${actual_start_date}, '-', 3), '-', split_part(${actual_start_date}, '-', 2), '-', split_part(${actual_start_date}, '-', 1));;
   }
 
+  dimension: confirmed_end_date_dd_mm_yyyy {
+    group_label: "dd-mm-yyyy"
+    type: string
+    sql: concat(split_part(${eor_end_date_date}, '-', 3), '-', split_part(${eor_end_date_date}, '-', 2), '-', split_part(${eor_end_date_date}, '-', 1));;
+  }
+
+
   dimension: start_end_updated_date_dd_mm_yyyy {
     group_label: "dd-mm-yyyy"
     type: string
