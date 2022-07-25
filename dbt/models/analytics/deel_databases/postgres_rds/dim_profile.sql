@@ -163,6 +163,7 @@ select
         when date_part('year', birth_date) >= 1900 and date_part('year', birth_date) < 1970 then 'Pre 70s'
     end as age_bracket_year,
     ps.company_data['personal']['country']::varchar as residential_country,
+    ps.company_data['personal']['taxResidence']::varchar as tax_residence_country,
     coalesce(ps.company_data['personal']['province']::varchar, ps.company_data['province']::varchar, ps.company_data['state']::varchar, ps.company_data['personal']['state']::varchar, 'Unknown') as residential_province,
     coalesce(ps.company_data['personal']['city']::varchar, ps.company_data['city']::varchar, ps.company_data['entityType']['city']::varchar, ps.company_data['registration']['city']::varchar, ps.company_data['invoice']['city']::varchar, 'Unknown') as city,
     ps.company_data['personal']['street']::varchar as street,
