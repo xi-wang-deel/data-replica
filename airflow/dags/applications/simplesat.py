@@ -27,6 +27,7 @@ def stage_data(task_name,ti):
     sql_query = ti.xcom_pull(
         task_ids=task_name, key="return_value"
     )
+    sql_query = sql_query.split(';')[1]
     with snowflake_connection() as con:
         con.cursor().execute(sql_query).fetchall()
 
