@@ -15,6 +15,7 @@ select
     role,
     approver,
     itemapprover as has_item_approver,
+    itemadjuster as has_item_adjuster,
     _fivetran_deleted,
     _fivetran_synced
 from

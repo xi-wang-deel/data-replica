@@ -1,0 +1,5 @@
+version: 2
+
+snapshots:
+  - name: teams_snapshot
+    description: Team profiles snapshot. It is used to check the roles assigned to each profile and team it is part of.
