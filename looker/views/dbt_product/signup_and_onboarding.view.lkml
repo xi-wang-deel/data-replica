@@ -272,6 +272,12 @@ view: signup_and_onboarding {
       end;;
   }
 
+  dimension: profile_country {
+    type: string
+    description: "If tax_residence country is available then tax_residence country, if not, then country field from dim_profile table"
+    sql: case when ${profiles.tax_residence_country} is not null then ${profiles.tax_residence_country} else ${profiles.country} end;;
+  }
+
 ######## MEASURES #########
 
   measure: count {
