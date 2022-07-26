@@ -190,6 +190,7 @@ select
     partner_type_c_c,
     rh_2_test_currency_c,
     main_poc_country_c,
+    main_poc_territory_c,
     prospect_hq_c,
     alliance_manager_c,
     referrer_first_name_c,
