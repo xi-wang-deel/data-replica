@@ -50,7 +50,7 @@ def main(folder_names: List[str]):
         return
 
     sql_files = [file_atts(file['filename']) for file in files['airflow']
-        if file['status'] != 'removed']
+        if file['status'] != 'removed' and file['filename'].endswith('.sql')]
 
     sql_files = [f for f in sql_files 
         if f.sql_dir and f.sql_dir in folder_names and f.extension == '.sql']
