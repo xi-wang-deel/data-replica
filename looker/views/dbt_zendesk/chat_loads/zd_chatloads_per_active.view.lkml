@@ -246,6 +246,16 @@ view: zd_chatloads_per_active {
     sql: ${count_contractor_contracts_active};;
   }
 
+measure: overall_contractors_active {
+    type: average
+    sql: ${total_active_contractors};;
+  }
+
+  measure: overall_clients_active {
+    type: average
+    sql: ${total_active_clients};;
+  }
+
   measure: overall_contracts_active {
     type: average
     sql: ${count_total_contracts_active};;
@@ -297,7 +307,7 @@ view: zd_chatloads_per_active {
     type: sum
     value_format: "0.0%"
     sql: CASE
-         WHEN ${TABLE}."TEAM_NAME" in ('Pay-in','Pay-out') THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" in ('Pay-in','Pay-out','Payments') THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${ticket_counts}/NULLIF(${count_total_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts Core' THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${ticket_counts}/NULLIF(${count_eor_contracts_active}, 0)
