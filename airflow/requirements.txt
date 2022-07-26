@@ -3,5 +3,6 @@ apache-airflow-providers-slack[http]==4.1.0
 airflow-provider-fivetran==1.1.2
 looker-sdk==21.18.0
 paramiko==2.7.2
-dbt-snowflake==1.1.0
-typing-extensions==3.6.2
+snowflake-connector-python==2.7.9
+dbt-snowflake==1.0.0
+markupsafe==1.1.1
