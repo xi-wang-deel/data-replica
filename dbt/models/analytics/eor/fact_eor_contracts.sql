@@ -358,6 +358,14 @@ last_contractor_changes as (
         max(dbt_valid_from) as contractor_updated_at
     from contractor_changes
     group by 1
+),
+
+has_eor_adjustments_needing_approval as (
+    select
+        distinct eor_contract_id
+    from
+        {{ active_snapshot('eor_adjustment_requests_snapshot') }}
+    where status = 'NEEDS_APPROVAL'
 )
 
 select
@@ -504,6 +512,7 @@ select
     wfthe.first_time_healthcare_enrolled,
     iff(wftho.first_time_healthcare_offered is null, false, true) as was_healthcare_ever_offered,
     iff(wfthe.first_time_healthcare_enrolled is null, false, true) as was_healthcare_ever_enrolled,
+    heana.eor_contract_id is not null as has_adjs_to_approve,
     -- if salary changes before start date use start date
    convert_timezone(
         case ec.timezone -- Move case to fact_contract and read from it
@@ -567,3 +576,5 @@ from
         on wftho.eor_contract_id = ec.eor_contract_id
     left join was_first_time_healthcare_enrolled wfthe
         on wfthe.eor_contract_id = ec.eor_contract_id
+    left join has_eor_adjustments_needing_approval heana
+        on heana.eor_contract_id = ec.eor_contract_id
