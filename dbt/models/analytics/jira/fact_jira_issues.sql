@@ -171,6 +171,7 @@ select
     end as oshd_duration_min_of_escalated_tickets,
     ji.last_comment_date,
     ji.last_field_update_date,
+    ji.payments_oshd_tier,
     ji.oshd_subcategory,
     ji.oshd_subcategory_2,
     ji.oshd_gap_type,

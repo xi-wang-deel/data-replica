@@ -252,13 +252,72 @@ commits_pr as (
 team_handling as (
     select
         jcl.issue_id,
-        max(case when jcl.field_name = 'Team Handling' then jcl.field_option_name end) as team_handling
+
+        max(case when jcl.field_name = 'Team Handling' then jcl.field_option_name end) as team_handling,
+        max(case when jcl.field_name = 'Team  Handling' then jcl.field_option_name end) as team__handling,
+
+        max(case when jcl.field_name = 'Team Handling' then jcl.field_updated_at end) as team_handling_last_update_at,
+        max(case when jcl.field_name = 'Team  Handling' then jcl.field_updated_at end) as team__handling_last_update_at
     from {{ ref('jira_changelogs') }} as jcl
     where
-        jcl.field_name = 'Team Handling'
+        -- OPS SD Category = Fintech Service Desk, then use: 'Team  Handling' (with 2 spaces in between)
+        -- OPS SD Category = product bug reporting, then use: 'Team Handling' (with 1 space in between)
+        jcl.field_name in ('Team Handling', 'Team  Handling')
         and jcl.field_option_name is not null
         and jcl.update_is_active = 'TRUE'
     group by 1
+),
+
+payments_oshd_tier as (
+    select
+        th.issue_id,
+
+        -- Based on the below logic, a ticket can be both in Tier 2 & 3 at the same time.
+        -- The precedence here should be on basis of which team updated the issue last.
+        -- As a result, a ticket can swing back-and-forth between being in Tier 2 and 3.
+
+        case
+        -- If both "Team Handling" and "Team  Handling" are relevant, the team that updated last is the relevant
+        when (team_handling_last_update_at is not null) and (team__handling_last_update_at is not null) then
+            case
+            when team__handling_last_update_at > team_handling_last_update_at then
+                -- TIER 3 definitions:
+                coalesce(
+                    case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team_handling = 'Payments Team' then 'Tier 3' end,
+                    case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team__handling = 'Payments Engineering Team' then 'Tier 3' end,
+                    case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Fraudulent Contractor Invoice Reversal', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'Subtask') and th.team_handling = 'Payments Team' then 'Tier 3' end,
+                    case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Fraudulent Contractor Invoice Reversal', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'Subtask') and th.team__handling in ('Payments Engineering Team', 'Contracts Engineering Team', 'EOR Engineering Team', 'Integrations Engineering Team', 'Onboarding Engineering Team', 'Platform Engineering Team') then 'Tier 3' end,
+                    case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Fraudulent Contractor Invoice Reversal', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'Subtask') and th.team__handling = 'Payments Engineering Team' and th.team_handling = 'Payments Team' then 'Tier 3' end,
+                    case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team__handling = 'Payments Engineering Team' and th.team_handling = 'Payments Team' then 'Tier 3' end
+                    )
+            else
+                -- TIER 2 definitions:
+                coalesce(
+                    case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Fraudulent Contractor Invoice Reversal', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'New Escalation', 'Subtask') and th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team') then 'Tier 2' end,
+                    case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Fraudulent Contractor Invoice Reversal', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'Subtask') and th.team__handling is null and th.team_handling in ('Fintech Ops', 'Technical Operations') then 'Tier 2' end,
+                    case when i.issue_type in ('New Escalation', 'TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team_handling = 'Fintech Ops' then 'Tier 2' end
+                    )
+            end
+        -- In any other case, we use the following definition:
+        else
+            coalesce(
+                -- TIER 3 definitions:
+                case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team_handling = 'Payments Team' then 'Tier 3' end,
+                case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team__handling = 'Payments Engineering Team' then 'Tier 3' end,
+                case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Fraudulent Contractor Invoice Reversal', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'Subtask') and th.team_handling = 'Payments Team' then 'Tier 3' end,
+                case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Fraudulent Contractor Invoice Reversal', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'Subtask') and th.team__handling in ('Payments Engineering Team', 'Contracts Engineering Team', 'EOR Engineering Team', 'Integrations Engineering Team', 'Onboarding Engineering Team', 'Platform Engineering Team') then 'Tier 3' end,
+                case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Fraudulent Contractor Invoice Reversal', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'Subtask') and th.team__handling = 'Payments Engineering Team' and th.team_handling = 'Payments Team' then 'Tier 3' end,
+                case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team__handling = 'Payments Engineering Team' and th.team_handling = 'Payments Team' then 'Tier 3' end,
+                -- TIER 2 definitions:
+                case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Fraudulent Contractor Invoice Reversal', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'New Escalation', 'Subtask') and th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team') then 'Tier 2' end,
+                case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Fraudulent Contractor Invoice Reversal', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'Subtask') and th.team__handling is null and th.team_handling in ('Fintech Ops', 'Technical Operations') then 'Tier 2' end,
+                case when i.issue_type in ('New Escalation', 'TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team_handling = 'Fintech Ops' then 'Tier 2' end
+            )
+        end as payments_oshd_tier
+    from team_handling as th
+    left join issues as i
+        on th.issue_id = i.issue_id
+    where i.project_key = 'OSHD'
 ),
 
 assignees as (
@@ -942,6 +1001,7 @@ combine as (
         coalesce(frt.number_of_comments,0) as number_of_comments,
         lc.last_comment_date,
         lfu.last_field_update_date,
+        pot.payments_oshd_tier,
         sub.name as oshd_subcategory,
         sub2.name as oshd_subcategory_2,
         ogt.name as oshd_gap_type,
@@ -982,6 +1042,8 @@ combine as (
             on ilsp.issue_id = com.issue_id
         left join team_handling as th
             on ilsp.issue_id = th.issue_id
+        left join payments_oshd_tier as pot
+            on ilsp.issue_id = pot.issue_id
         left join oshd_team_handling as osth
             on ilsp.issue_id = osth.issue_id
         left join escalated as es
@@ -1144,6 +1206,7 @@ select
     number_of_comments,
     last_comment_date,
     last_field_update_date,
+    payments_oshd_tier,
     oshd_subcategory,
     oshd_subcategory_2,
     oshd_gap_type,

@@ -22,7 +22,8 @@ with chat_loads as (
 oshd_tickets as (
     select
         cast(date_trunc('month', oshd.created_at) as date) as month,
-        sum(case when (oshd.team_handling = 'Payments Team' or oshd.oshd_team_handling = 'Payments Engineering Team') then 1 else 0 end) as payments_oshd_tickets,
+        sum(case when oshd.payments_oshd_tier = 'Tier 3' then 1 else 0 end) as payments_oshd_tickets,
+        sum(case when oshd.payments_oshd_tier = 'Tier 2' then 1 else 0 end) as payments_oshd_tier2_tickets,
         sum(case when (oshd.team_handling = 'EOR Team' or oshd.oshd_team_handling = 'EOR Engineering Team') then 1 else 0 end) as eor_oshd_tickets,
         sum(case when (oshd.team_handling = 'Contract Team' or oshd.oshd_team_handling = 'Contracts Engineering Team') then 1 else 0 end) as contracts_core_oshd_tickets,
         sum(case when (oshd.team_handling = 'Platform Team' or oshd.oshd_team_handling = 'Onboarding & Platform Team' or oshd.oshd_team_handling = 'Platform Engineering Team') then 1 else 0 end) as platform_oshd_tickets,
@@ -113,6 +114,7 @@ select
     c.total_active_clients,
     d.total_active_contractors,
     e.payments_oshd_tickets,
+    e.payments_oshd_tier2_tickets,
     e.eor_oshd_tickets,
     e.contracts_core_oshd_tickets,
     e.platform_oshd_tickets,
