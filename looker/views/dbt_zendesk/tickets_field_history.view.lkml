@@ -207,6 +207,34 @@ view: tickets_field_history {
     description: "Dynamic timeframe allowing date agregation in filters - updated_at."
   }
 
+  parameter: date_selector {
+    type: date_time
+    description: "Use this field to select a date to filter results by."
+  }
+
+  dimension: is_updated_following_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${updated_raw} is not null
+            and ${updated_raw} between date_trunc('day', {% parameter date_selector %})
+            and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
+            then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_updated_last_7_weeks {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${updated_raw} is not null
+            and ${updated_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
+            else 'false'
+          end;;
+  }
+
   ########### MEASURES #################
   ######################################
 
@@ -290,6 +318,13 @@ view: tickets_field_history {
 
   measure: avg_handle_time {
     type: average
+    sql: ${time_handling_in_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [tickets.ticket_link, user_name, cx_ticket_status, avg_handle_time]
+  }
+
+  measure: median_handle_time {
+    type: median
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [tickets.ticket_link, user_name, cx_ticket_status, avg_handle_time]

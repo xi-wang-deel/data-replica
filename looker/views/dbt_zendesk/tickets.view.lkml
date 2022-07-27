@@ -1912,6 +1912,8 @@ view: tickets{
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
   }
 
+    ############################### CX Reporting Filters for Specific Dashes #######################################################
+
   parameter: date_selector {
     type: date_time
     description: "Use this field to select a date to filter results by."
@@ -1939,12 +1941,47 @@ view: tickets{
           end;;
   }
 
+  dimension: is_created_following_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${created_raw} is not null
+            and ${created_raw} between date_trunc('day', {% parameter date_selector %})
+            and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
+            then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_updated_following_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${tickets_field_history.updated_raw} is not null
+            and ${tickets_field_history.updated_raw} between date_trunc('day', {% parameter date_selector %})
+            and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
+            then 'true'
+            else 'false'
+          end;;
+  }
+
   dimension: is_created_last_7_weeks {
     type: yesno
     group_label: "CX report filters"
     sql: case
           when ${created_raw} is not null
             and ${created_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_updated_last_7_weeks {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${tickets_field_history.updated_raw} is not null
+            and ${tickets_field_history.updated_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
             and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
             else 'false'
           end;;
@@ -1960,6 +1997,31 @@ view: tickets{
             else 'false'
           end;;
   }
+
+  dimension: is_solved_following_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${tickets_history_fact.solved_raw} is not null
+            and ${tickets_history_fact.solved_raw} between date_trunc('day', {% parameter date_selector %})
+            and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
+            then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_solved_last_7_weeks {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${tickets_history_fact.solved_raw} is not null
+            and ${tickets_history_fact.solved_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  ################################################################################################
 
   dimension: dynamic_timeframe_created {
     group_label: "EX dimensions"
