@@ -36,3 +36,12 @@ explore: fact_ns_monthly_revenues {
   }
 
 }
+
+explore: ns_looker_weekly_revenue_snapshots {
+  join: revenue_stream {
+    from: dim_revenue_stream
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${ns_looker_weekly_revenue_snapshots.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+  }
+}
