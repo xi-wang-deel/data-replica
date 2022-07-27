@@ -122,6 +122,11 @@ sources:
       - name: integrations
       - name: vendors
 
+  - name: deel_eor_experience
+    database: RAW
+    tables:
+      - name: adjustmentrequest
+
   - name: deel_hr
     database: RAW
     tables:
