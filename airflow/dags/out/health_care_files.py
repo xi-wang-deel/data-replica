@@ -81,18 +81,20 @@ with DAG(
         dir_path = os.path.dirname(os.path.realpath(__file__))
         sql_file_path = os.path.join(dir_path, 'sql', provider_name.lower().replace(' ', '_') + '.sql')
 
-        # if content == 'full':
+        if content == 'full':
+            # Assign variable but not used as {interval_filter} not in sql file
+            delta_filter = ''
         if content == 'delta':
             sql_file_path = sql_file_path.replace('.sql', '_changelog.sql')  # read sql file
             if provider.get('frequency') == 'daily':
                 delta_filter = "and dbt_valid_from >= current_timestamp() - interval '1 day'"
             else:
                 delta_filter = "and dbt_valid_from::date > {}".format(get_last_sent_date(provider.get('frequency')))
-            sql = sql.format(interval_filter=delta_filter)
 
         db = os.getenv('SNOWFLAKE_ANALYTICS_DB')
         with snowflake_connection(database=db) as con, open(sql_file_path, 'r') as f:
             cur, sql = con.cursor(), f.read()
+            sql = sql.format(interval_filter=delta_filter)
             cur.execute(f'use database {db};')
 
             logging.info(sql)
