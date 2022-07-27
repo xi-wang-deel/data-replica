@@ -14,7 +14,8 @@ select
     health_plan as "Plan Name"
 from dbt_eor.dim_eor_healthcare_enrolments e
 where 
-    employment_country = 'CO'
+    dbt_valid_to is null
+    and employment_country = 'CO'
     and eor_type in ('deel', 'affiliate')
     and (health_provider ilike '%securitas%'
         or health_provider ilike '%axa%')

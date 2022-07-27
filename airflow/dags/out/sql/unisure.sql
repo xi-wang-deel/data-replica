@@ -31,5 +31,6 @@ select
     null as "Rehire Date"
 from dbt_eor.dim_eor_healthcare_enrolments e
 where 
-    eor_type in ('deel', 'affiliate')
+    dbt_valid_to is null
+    and eor_type in ('deel', 'affiliate')
     and health_provider ilike '%unisure%'

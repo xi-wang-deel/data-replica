@@ -81,12 +81,9 @@ with DAG(
         dir_path = os.path.dirname(os.path.realpath(__file__))
         sql_file_path = os.path.join(dir_path, 'sql', provider_name.lower().replace(' ', '_') + '.sql')
 
-        if content == 'full':
-            extra_col = 'from'
-            delta_filter = "and dbt_valid_to is null"
+        # if content == 'full':
         if content == 'delta':
             sql_file_path = sql_file_path.replace('.sql', '_changelog.sql')  # read sql file
-            extra_col = ",iff((select count(*) from dbt_eor.dim_eor_healthcare_enrolments where contract_oid = e.contract_oid) = 1, 'new', 'updated') as version\nfrom"
             if provider.get('frequency') == 'daily':
                 delta_filter = "and dbt_valid_from >= current_timestamp() - interval '1 day'"
             else:
@@ -95,8 +92,8 @@ with DAG(
         db = os.getenv('SNOWFLAKE_ANALYTICS_DB')
         with snowflake_connection(database=db) as con, open(sql_file_path, 'r') as f:
             cur, sql = con.cursor(), f.read()
-            # Will only apply .format if {} is present (only present in delta)
-            sql = sql.replace('from', extra_col).replace(';', '').format(interval_filter=delta_filter)
+            # Will only apply .format if {interval_filtter} is present (only present in delta)
+            sql = sql.format(interval_filter=delta_filter)
             cur.execute(f'use database {db};')
 
             logging.info(sql)

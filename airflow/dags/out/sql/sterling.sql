@@ -65,6 +65,7 @@ select
     null as waive_dental
 from dbt_eor.dim_eor_healthcare_enrolments e
 where 
-    employment_country = 'CA'
+    dbt_valid_to is null
+    and employment_country = 'CA'
     and eor_type in ('deel', 'affiliate')
     and legal_company_name_clean != 'Deel Inc'

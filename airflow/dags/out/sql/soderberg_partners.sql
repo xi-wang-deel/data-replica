@@ -23,6 +23,7 @@ select
     confirmed_benefit_end_date as "Confirmed End Date"
 from dbt_eor.dim_eor_healthcare_enrolments e
 where 
-    employment_country = 'SE'
+    dbt_valid_to is null
+    and employment_country = 'SE'
     and eor_type in ('deel', 'affiliate')
     and eor_name = 'Deel SE'

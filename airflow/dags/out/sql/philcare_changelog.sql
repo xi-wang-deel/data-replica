@@ -46,7 +46,8 @@ select
     sc.confirmed_benefit_end_date,
     sc.health_plan,
     case when array_size(ac.arr_changes) = 0 then null else ac.arr_changes end as columns_changed,
-    sc.dbt_valid_from::date as change_date
+    sc.dbt_valid_from::date as change_date,
+    iff((select count(*) from dbt_eor.dim_eor_healthcare_enrolments where contract_oid = sc.contract_oid) = 1, 'new', 'updated') as version
 from 
     snapshot_changes sc
     left join all_changes ac
