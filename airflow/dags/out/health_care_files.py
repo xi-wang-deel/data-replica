@@ -87,9 +87,9 @@ with DAG(
         if content == 'delta':
             sql_file_path = sql_file_path.replace('.sql', '_changelog.sql')  # read sql file
             if provider.get('frequency') == 'daily':
-                delta_filter = "and dbt_valid_from >= current_timestamp() - interval '1 day'"
+                delta_filter = "dbt_valid_from >= current_timestamp() - interval '1 day'"
             else:
-                delta_filter = "and dbt_valid_from::date > {}".format(get_last_sent_date(provider.get('frequency')))
+                delta_filter = "dbt_valid_from::date > {}".format(get_last_sent_date(provider.get('frequency')))
 
         db = os.getenv('SNOWFLAKE_ANALYTICS_DB')
         with snowflake_connection(database=db) as con, open(sql_file_path, 'r') as f:
