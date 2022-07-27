@@ -46,6 +46,8 @@ select
     coninfo.mother_last_name as mother_maiden_name,
     ec.employee_personal_id,
     coninfo.social_security,
+    coninfo.national_insurance_number,
+    coninfo.tax_payer_number,
     ec.employment_type,
     c.currency,
     ec.salary,

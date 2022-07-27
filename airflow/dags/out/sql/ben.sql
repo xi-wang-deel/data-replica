@@ -1,4 +1,3 @@
-
 -- SFTP daily
 -- 3am UK
 
@@ -12,6 +11,7 @@ select
     first_name as "First Name",
     last_name as "Last Name",
     employee_email as "Email",
+    coalesce(national_insurance_number, tax_payer_number) as "National Insurance Number",
     company_name as "Company Name",
     job_title as "Job Title",
     status as "Status",

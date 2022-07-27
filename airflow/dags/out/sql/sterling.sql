@@ -2,16 +2,21 @@
 -- 3am Canada
 
 select
-    contract_oid as "employee_Id",
+    1046 as client_id,
+    contract_oid as employee_id,
     null as payroll_file_number,
     null as position_id,
+    null as payroll_group,
+    null as division_code,
     employee_email as email,
+    null as alternate_email,
     first_name,
     null as middle_name,
     last_name,
     null as known_as,
     gender,
     birth_date,
+    'en' as preffered_language,
     case
         when working_province = 'ON' then 'Ontario'
         when working_province = 'QC' then 'Quebec'
@@ -33,6 +38,7 @@ select
     zip as residential_postcode,
     right(phone_number, 10) as home_phone_number,
     null as mobile_phone_number,
+    null as work_phone_number,
     benefit_start_date as first_hire_date,
     benefit_start_date as hire_date,
     employment_type,
@@ -40,7 +46,7 @@ select
     status,
     confirmed_benefit_end_date as termination_date,
     replace(replace(round(salary, 2)::text, '.', ''), ',', '') as annual_salary,
-    null as payroll_group,
+    
     company_name as benefit_class,
     health_plan as plan_name,
     benefit_start_date as benefit_effective_date,
@@ -50,7 +56,13 @@ select
     null as smoker,
     null as disabled,
     null as tax_exempt,
-    null as division_code
+    null as PHCC,
+    null as bridge_coverage,
+    null as coverage_coordination,
+    null as insurer_name,
+    null as policy_number,
+    null as waive_health,
+    null as waive_dental
 from dbt_eor.dim_eor_healthcare_enrolments e
 where 
     employment_country = 'CA'

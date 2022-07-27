@@ -19,4 +19,4 @@ from dbt_eor.dim_eor_healthcare_enrolments e
 where 
     employment_country = 'PH'
     and eor_type in ('deel', 'affiliate')
-    and health_provider ilike '%philecare%'
+    and health_provider ilike '%philcare%'

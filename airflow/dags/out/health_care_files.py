@@ -87,14 +87,14 @@ with DAG(
         if content == 'delta':
             extra_col = ",iff((select count(*) from dbt_eor.dim_eor_healthcare_enrolments where contract_oid = e.contract_oid) = 1, 'new', 'updated') as version\nfrom"
             if provider.get('frequency') == 'daily':
-                delta_filter = "and dbt_valid_from::date = current_date and dbt_valid_to is null"
+                delta_filter = "and dbt_valid_from >= current_timestamp() - interval '1 day'"
             else:
-                delta_filter = "and dbt_valid_from::date > {} and dbt_valid_to is null".format(get_last_sent_date(provider.get('frequency')))
+                delta_filter = "and dbt_valid_from::date > {}".format(get_last_sent_date(provider.get('frequency')))
 
         db = os.getenv('SNOWFLAKE_ANALYTICS_DB')
         with snowflake_connection(database=db) as con, open(sql_file_path, 'r') as f:
             cur, sql = con.cursor(), f.read()
-            sql = sql.replace('from', extra_col).replace(';', '') + delta_filter
+            sql = sql.replace('from', extra_col).replace(';', '').format(interval_filter=delta_filter)
             cur.execute(f'use database {db};')
 
             logging.info(sql)
@@ -102,8 +102,8 @@ with DAG(
             header = [str(col[0]).title() for col in cur.description]
             rows = [[str(val) for val in row] for row in cur.fetchall()]
 
-        if content == 'delta':
-            csv_file_name = csv_file_name.replace('.csv', '_changes.csv')
+        # if content == 'delta':
+        #     csv_file_name = csv_file_name.replace('.csv', '_changes.csv')
 
         if not provider.get('send_empty') and len(rows) == 0:
             logging.warning(f'There are no records for the {content} file {csv_file_name}. Skipping')
@@ -126,12 +126,13 @@ with DAG(
 
         file_paths = [create_file(provider, filename_to_load, 'full')]
         if provider.get('method') == 'email':
-            file_paths.append(create_file(provider, filename_to_load, 'delta'))
+            file_paths.append(create_file(provider, filename_to_load + 'changes', 'delta'))
 
         file_paths = [f for f in file_paths if f is not None]
         if not file_paths:
             raise AirflowSkipException('There are no files to send')
 
+        # No changelog for (S)FTP providers
         if provider.get('method') in ('FTP', 'SFTP'):
             path = provider.get('filepath')
             host = aws_secret(f'{provider_name}_HOST'.upper())
