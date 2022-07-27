@@ -85,6 +85,7 @@ with DAG(
             extra_col = 'from'
             delta_filter = "and dbt_valid_to is null"
         if content == 'delta':
+            sql_file_path = sql_file_path.replace('.sql', '_changelog.sql')  # read sql file
             extra_col = ",iff((select count(*) from dbt_eor.dim_eor_healthcare_enrolments where contract_oid = e.contract_oid) = 1, 'new', 'updated') as version\nfrom"
             if provider.get('frequency') == 'daily':
                 delta_filter = "and dbt_valid_from >= current_timestamp() - interval '1 day'"
@@ -94,6 +95,7 @@ with DAG(
         db = os.getenv('SNOWFLAKE_ANALYTICS_DB')
         with snowflake_connection(database=db) as con, open(sql_file_path, 'r') as f:
             cur, sql = con.cursor(), f.read()
+            # Will only apply .format if {} is present (only present in delta)
             sql = sql.replace('from', extra_col).replace(';', '').format(interval_filter=delta_filter)
             cur.execute(f'use database {db};')
 
@@ -102,8 +104,9 @@ with DAG(
             header = [str(col[0]).title() for col in cur.description]
             rows = [[str(val) for val in row] for row in cur.fetchall()]
 
+        # Done in file_paths.append below
         # if content == 'delta':
-        #     csv_file_name = csv_file_name.replace('.csv', '_changes.csv')
+        #     csv_file_name = csv_file_name.replace('.csv', '_changelog.csv')
 
         if not provider.get('send_empty') and len(rows) == 0:
             logging.warning(f'There are no records for the {content} file {csv_file_name}. Skipping')
@@ -125,8 +128,9 @@ with DAG(
         filename_to_load = filename if provider.get('filename_date') else f'{provider_name}_deel_members.csv'
 
         file_paths = [create_file(provider, filename_to_load, 'full')]
+        # Also send delta file if method is email
         if provider.get('method') == 'email':
-            file_paths.append(create_file(provider, filename_to_load + 'changes', 'delta'))
+            file_paths.append(create_file(provider, filename_to_load.replace('.csv', '_changelog.csv'), 'delta'))
 
         file_paths = [f for f in file_paths if f is not None]
         if not file_paths:
