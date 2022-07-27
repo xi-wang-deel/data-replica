@@ -88,12 +88,11 @@ with DAG(
                 delta_filter = "and dbt_valid_from >= current_timestamp() - interval '1 day'"
             else:
                 delta_filter = "and dbt_valid_from::date > {}".format(get_last_sent_date(provider.get('frequency')))
+            sql = sql.format(interval_filter=delta_filter)
 
         db = os.getenv('SNOWFLAKE_ANALYTICS_DB')
         with snowflake_connection(database=db) as con, open(sql_file_path, 'r') as f:
             cur, sql = con.cursor(), f.read()
-            # Will only apply .format if {interval_filtter} is present (only present in delta)
-            sql = sql.format(interval_filter=delta_filter)
             cur.execute(f'use database {db};')
 
             logging.info(sql)
