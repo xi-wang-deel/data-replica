@@ -232,6 +232,14 @@ explore: fact_jira_issues {
       relationship: one_to_one
     }
 
+    join: tickets_status_duration {
+      from: tickets_status_duration
+      view_label: "Ι ZD Tickets Statuses duration"
+      type: left_outer
+      sql_on: ${tickets_status_duration.ticket_id} = ${tickets.id};;
+      relationship: one_to_one
+    }
+
     join: organization {
       from: dim_organization
       view_label: "Ι ZD Requester Organization Postgres DB Details"
