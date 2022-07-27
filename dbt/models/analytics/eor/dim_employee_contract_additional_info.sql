@@ -72,7 +72,8 @@ select
     c.data['additionalInfo']['adharCardNumber']::varchar as adhar_card_number,
     c.data['additionalInfo']['UANNumber']::varchar as uan_number,
     c.data['additionalInfo']['cprSocialSecurityNumber']::varchar as cpr_social_security_number,
-    c.data['additionalInfo']['mainOrSecondTaxation']::varchar as main_or_second_taxation
+    c.data['additionalInfo']['mainOrSecondTaxation']::varchar as main_or_second_taxation,
+    c.data['additionalInfo']['PESEL']::varchar as pesel_number
 from
     {{ active_snapshot('contract_snapshot') }} as c
 where

@@ -184,9 +184,9 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."NATIONAL_INSURANCE_NUMBER" ;;
   }
 
-  dimension: national_insurance_or_tax_payer_number {
+  dimension: national_insurance_number_ben {
     type: string
-    sql: coalesce(${TABLE}."NATIONAL_INSURANCE_NUMBER", ${TABLE}."TAX_PAYER_NUMBER") ;;
+    sql: coalesce(${TABLE}."NATIONAL_INSURANCE_NUMBER", ${TABLE}."TAX_PAYER_NUMBER", ${TABLE}."CPR_SOCIAL_SECURITY_NUMBER") ;;
   }
 
   dimension: nif {
@@ -222,6 +222,11 @@ view: dim_employee_contract_additional_info {
   dimension: passport_validate_date {
     type: string
     sql: ${TABLE}."PASSPORT_VALIDATE_DATE" ;;
+  }
+
+  dimension: pesel_number {
+    type: string
+    sql: ${TABLE}."PESEL_NUMBER" ;;
   }
 
   dimension: phone_number {
@@ -346,7 +351,6 @@ view: dim_employee_contract_additional_info {
     group_label: "India Specific fields"
     sql: ${TABLE}."UAN_NUMBER";;
   }
-
 
   ####### MEASURES ##########
 
