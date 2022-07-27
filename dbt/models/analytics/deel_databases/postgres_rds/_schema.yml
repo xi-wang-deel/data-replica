@@ -1207,10 +1207,10 @@ models:
         description: "Name of the on-boarding manager of the organization"
 
       - name: target_first_payment_date
-        description: ""
+        description: "Target date entered in salesforce for first payment cycle contract setup"
 
       - name: target_active_contracts
-        description: ""
+        description: "Sum of target contracts from latest salesforce 'new business' opportunity"
 
       - name: csm
         description: "User name of the CSM agent/team"
@@ -1219,7 +1219,10 @@ models:
         description: "Email of the CSM agent/team"
 
       - name: cs_customer_tier
-        description: ""
+        description: "Current tier value entered on salesforce"
+
+      - name: main_poc_territory
+        description: "Territory for main point of contact at organization"
 
       - name: is_churn
         description: "True/False - if the the last payment for this organization was made more than 2 month ago then it is considered churned"

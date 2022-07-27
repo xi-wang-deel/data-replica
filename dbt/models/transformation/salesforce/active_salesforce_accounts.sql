@@ -15,6 +15,7 @@ select
     a.onboarding_manager_account_owner_c as sf_onboarding_manager_id, -- OBM field CS
     a.vitally_target_first_payment_date_c as target_first_payment_date,
     a.cs_customer_tier_c as cs_customer_tier,
+    a.main_poc_territory_c as main_poc_territory,
     a.ex_owner_c as experience_owner,
     a.type as account_type, -- TO DISCUSS
     a.account_source as source, -- TO DISCUSS // 56% null

@@ -169,6 +169,11 @@ view: dim_organization {
     sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
   }
 
+  dimension: main_poc_territory {
+    type: string
+    sql: ${TABLE}."MAIN_POC_TERRITORY" ;;
+  }
+
   dimension: csm_id {
     type: string
     hidden:  yes

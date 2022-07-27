@@ -249,6 +249,7 @@ select distinct
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
+    ssa.main_poc_territory,
     case
         when falpipo.last_payment_date is null then null
         when date_trunc('month', falpipo.last_payment_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
