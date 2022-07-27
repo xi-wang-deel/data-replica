@@ -1,1 +1,4 @@
-dbt-snowflake==1.1.0
+snowflake-connector-python==2.7.9
+markupsafe==1.1.1
+dbt-core==1.0.0
+dbt-snowflake==1.0.0

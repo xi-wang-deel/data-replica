@@ -14,7 +14,7 @@ DB_PREFIX = f'PR{PR_NUMBER}_'
 
 def main():
     new_files = pr_dbt_files()
-    if not new_files:
+    if not any(new_files):
         log.info('No dbt models or snapshots to test. Exiting..')
         exit()
 
