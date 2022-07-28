@@ -183,6 +183,8 @@ explore: fact_referral_invitations {
   }
 }
 
+explore: fact_referral_emails {}
+
 explore: fact_csat_ratings {}
 
 explore: signup_and_onboarding {
