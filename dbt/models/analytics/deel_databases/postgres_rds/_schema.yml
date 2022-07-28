@@ -1221,8 +1221,8 @@ models:
       - name: cs_customer_tier
         description: "Current tier value entered on salesforce"
 
-#      - name: main_poc_territory
-#        description: "Territory for main point of contact at organization"
+      - name: main_poc_territory
+        description: "Territory for main point of contact at organization"
 
       - name: is_churn
         description: "True/False - if the the last payment for this organization was made more than 2 month ago then it is considered churned"
