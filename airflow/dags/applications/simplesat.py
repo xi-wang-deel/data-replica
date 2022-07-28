@@ -32,6 +32,24 @@ def stage_data(task_name,ti):
         for q in sql_queries:
             con.cursor().execute(q)
 
+def remove_duplicates():
+    sql_query = """
+    create or replace temp table RAW.API.SIMPLESAT_DUPS_TEMP AS
+    select distinct *
+                    from RAW.API.SIMPLESAT_API_DATA where ID IN(select ID
+    from RAW.api.simplesat_api_data
+    group by ID
+    having count(1) > 1);
+
+    delete from RAW.API.SIMPLESAT_API_DATA where id in (select id from RAW.API.SIMPLESAT_DUPS_TEMP);
+    insert into RAW.API.SIMPLESAT_API_DATA select * from RAW.API.SIMPLESAT_DUPS_TEMP"""
+    sql_queries = sql_query.split(';')
+    with snowflake_connection() as con:
+        for q in sql_queries:
+            con.cursor().execute(q)
+
+
+
 dag = DAG(
     dag_id='read_simplesat_api',
     schedule_interval='@hourly',
@@ -69,4 +87,10 @@ for i in range(1, SIMPLESET_WORKERS+1):
     )
     truncate_raw >> api_task >> stage_task >> dbt_build
 
+remove_dups = PythonOperator(
+        task_id='remove_dups', 
+        dag=dag, 
+        python_callable=remove_duplicates
+    )
+dbt_build >> remove_dups
 

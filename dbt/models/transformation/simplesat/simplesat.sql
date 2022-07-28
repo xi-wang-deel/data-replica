@@ -10,13 +10,15 @@ with cte as (select
                 follow_up_answer_comment,
                 answer_label,
                 question_id,
-                comment
+                comment,
+                ticket_team_member_email
             from {{ source('api','simplesat_api_data') }}
                 where nullif(survey_id, '') = '21295'
         )
 
 select 
     a.ticket_external_id as external_id,
+    a.ticket_team_member_email as ticket_team_member_email,
     a.rating as agent_csat_score,
     a.follow_up_answer_comment as follow_up_answer,
     case when b.rating = 4 then 'Yes' else 'No' end as agent_resolution, 
