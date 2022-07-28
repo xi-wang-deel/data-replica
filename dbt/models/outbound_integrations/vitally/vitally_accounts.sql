@@ -112,6 +112,29 @@ processing_invoices as (
     group by 1
 ),
 
+contracts_req_sign as (
+    select
+        organization_id,
+        count(distinct contract_oid) as count_contracts_req_sign,
+        array_agg(distinct contract_oid) as contracts_req_sign
+    from {{ ref('fact_contracts') }}
+    where is_shielded = true
+        and status = 'waiting_for_client_sign'
+    group by 1
+),
+
+amends_req_sign as (
+    select
+        organization_id,
+        count(distinct contract_oid) as count_amends_req_sign,
+        array_agg(distinct contract_oid) as amends_req_sign
+    from {{ ref('fact_contracts') }}
+    where is_shielded = true
+        and status = 'in_progress'
+        and has_pending_ws = true
+    group by 1
+),
+
 mrr as (
     select
         m.organization_id,
@@ -232,6 +255,12 @@ select
        oi.count_outstanding_invoices,
        oi.total_invoice_amount_usd_outstanding_invoices,
 
+       -- Pending Signature
+       ars.count_amends_req_sign,
+       ars.amends_req_sign,
+       crs.count_contracts_req_sign,
+       crs.contracts_req_sign,
+
        -- MRR
        mrr.mrr,
        mrr.eor_mrr,
@@ -258,6 +287,10 @@ from
         on pi.organization_id = po.organization_id
     left join processing_invoices pri
         on pri.organization_id = po.organization_id
+    left join contracts_req_sign crs
+        on crs.organization_id = po.organization_id
+    left join amends_req_sign ars
+        on ars.organization_id = po.organization_id
     left join mrr
         on mrr.organization_id = po.organization_id
     left join active_contracts_with_service_payment acwsp
