@@ -72,6 +72,12 @@ dbt_build = BashOperator(
     bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:simplesat {DBT_CONFIG}'
 )
 
+remove_dups = PythonOperator(
+        task_id='remove_dups', 
+        dag=dag, 
+        python_callable=remove_duplicates
+    )
+
 for i in range(1, SIMPLESET_WORKERS+1):
     task_name = 'fetch_endpoints_' + str(i)
     api_task = SimplesatApiOperator(
@@ -85,12 +91,7 @@ for i in range(1, SIMPLESET_WORKERS+1):
         python_callable=stage_data,
         op_kwargs={'task_name':task_name}
     )
-    truncate_raw >> api_task >> stage_task >> dbt_build
+    truncate_raw >> api_task >> stage_task >> remove_dups
 
-remove_dups = PythonOperator(
-        task_id='remove_dups', 
-        dag=dag, 
-        python_callable=remove_duplicates
-    )
-dbt_build >> remove_dups
+remove_dups >> dbt_build
 
