@@ -45,7 +45,7 @@ select
     _fivetran_id,
     _fivetran_deleted,
     _fivetran_synced
-from{{ source('mail_db_public', 'events_p2022_08') }}
+from {{ source('mail_db_public', 'events_p2022_08') }}
 
 union all
 
