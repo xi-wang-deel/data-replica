@@ -87,13 +87,7 @@ select
         else inv.health_fee_usd
     end as health_fee_usd,
     inv.health_allowance_usd,
-    inv.pension_fee_usd,
-    hprov.name as health_provider_name,
-    case
-        when inv.invoice_created_at >= '2021-08-01' and hprov.name = 'Canada life' then coalesce(health_benefit_usd, inv.health_allowance_usd) * 0.1 --Sterling
-        when inv.invoice_created_at >= '2021-08-01' and hprov.name ilike '%unisure%' then coalesce(health_benefit_usd, inv.health_allowance_usd) * 0.05 --Unisure
-        when inv.invoice_created_at >= '2022-02-01' and hprov.name = 'Interesse' then coalesce(health_benefit_usd, inv.health_allowance_usd) * 0.1 --Interesse
-    else 0 end as revenue_share_usd
+    inv.pension_fee_usd
 from invoice_data inv
     join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
         on inv.contract_id = c.contract_id
@@ -101,12 +95,6 @@ from invoice_data inv
         on cli.profile_id = c.client_profile_id
     join {{ date_snapshot('eor_contract_snapshot', 'eor_contract_id') }} eor_c
         on eor_c.contract_id = c.contract_id
-    left join {{ ref('dim_health_plan') }} hp
-        on eor_c.employee_selected_health_plan_id = hp.health_plan_id
-    left join {{ ref('dim_health_plan_groups') }} hpg
-        on hp.health_plan_group_id = hpg.health_plan_group_id
-    left join {{ ref('dim_health_provider') }} hprov
-        on hpg.health_provider_id = hprov.health_provider_id
     join {{ date_snapshot('eor_sow_snapshot', 'eor_sow_id') }} es
         on es.eor_contract_id = eor_c.eor_contract_id
         and es.status = 'active'
