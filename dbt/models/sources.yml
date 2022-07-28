@@ -228,3 +228,20 @@ sources:
       - name: keyword_page_report
     freshness:
       warn_after: { count: 24, period: hour }
+
+  - name: mail_db_public
+    database: RAW
+    tables:
+      - name: events_p2022_06
+      - name: events_p2022_07
+      - name: events_p2022_08
+      - name: events_p2022_09
+      - name: events_p2022_10
+      - name: events_p2022_11
+      - name: sent_mails_p2022_06
+      - name: sent_mails_p2022_07
+      - name: sent_mails_p2022_08
+      - name: sent_mails_p2022_09
+      - name: sent_mails_p2022_10
+      - name: sent_mails_p2022_11
+      - name: template
