@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "aws_emails",
+    schema = "base",
     tags = ["hourly"]
 ) }}
 
