@@ -314,7 +314,7 @@ select
     looker_revenue,
     ns_revenue,
     comparison_outcome, 
-                revenue_month,
+    revenue_month,
     {{ dbt_utils.surrogate_key(['run_timestamp', 'revenue_stream_id']) }} as unique_key
 from
     combined_streams

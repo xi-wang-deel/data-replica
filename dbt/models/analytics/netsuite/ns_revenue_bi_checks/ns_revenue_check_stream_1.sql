@@ -41,8 +41,8 @@ final_query as (
     select
         coalesce(ci.revenue_stream_id, ta.revenue_stream_id) as revenue_stream_id,
         ta.advance_id,
-        ta.revenue_usd as looker_revenue,
-        ci.transaction_amount as ns_revenue,
+        round(ta.revenue_usd,2) as looker_revenue,
+        round(ci.transaction_amount,2) as ns_revenue,
         coalesce(ci.revenue_month,ta.revenue_month) as revenue_month
     from ns_revenues ci
     full outer join looker_revenues as ta
