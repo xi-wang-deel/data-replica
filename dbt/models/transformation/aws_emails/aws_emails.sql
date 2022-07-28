@@ -1,0 +1,99 @@
+{{ config(
+    materialized = "table",
+    schema = "emails",
+    tags = ["hourly"]
+) }}
+
+select
+    id as email_id,
+    created_at as email_created_at,
+    to_address as email_address,
+    template_id as email_template_id,
+    subject,
+    data as email_data,
+    other_recipients,
+    updated_at as email_updated_at,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'sent_mails_p2022_06') }}
+
+union all
+
+select
+    id as email_id,
+    created_at as email_created_at,
+    to_address as email_address,
+    template_id as email_template_id,
+    subject,
+    data as email_data,
+    other_recipients,
+    updated_at as email_updated_at,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'sent_mails_p2022_07') }}
+
+union all
+
+select
+    id as email_id,
+    created_at as email_created_at,
+    to_address as email_address,
+    template_id as email_template_id,
+    subject,
+    data as email_data,
+    other_recipients,
+    updated_at as email_updated_at,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'sent_mails_p2022_08') }}
+
+union all
+
+select
+    id as email_id,
+    created_at as email_created_at,
+    to_address as email_address,
+    template_id as email_template_id,
+    subject,
+    data as email_data,
+    other_recipients,
+    updated_at as email_updated_at,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'sent_mails_p2022_09') }}
+
+union all
+
+select
+    id as email_id,
+    created_at as email_created_at,
+    to_address as email_address,
+    template_id as email_template_name,
+    subject,
+    data as email_data,
+    other_recipients,
+    updated_at as email_updated_at,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'sent_mails_p2022_10') }}
+
+union all
+
+select
+    id as email_id,
+    created_at as email_created_at,
+    to_address as email_address,
+    template_id as email_template_name,
+    subject,
+    data as email_data,
+    other_recipients,
+    updated_at as email_updated_at,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'sent_mails_p2022_11') }}
