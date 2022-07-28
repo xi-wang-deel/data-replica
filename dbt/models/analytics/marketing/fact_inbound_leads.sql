@@ -83,6 +83,7 @@ select
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar') then 'webinar'
         when sf.lead_source in ('Inbound-Event', 'Inbound - Event') then 'event'
+        when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
     end as channel_first_touch,
@@ -92,6 +93,7 @@ select
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar') then 'webinar'
         when sf.lead_source in ('Inbound-Event', 'Inbound - Event') then 'event'
+        when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source in ('Inbound-G2') then 'g2'
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch
@@ -151,5 +153,5 @@ from
      active_salesforce_leads as sf
     left join channels_before_submission as h
         on sf.lead_email = h.work_email
-where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn' )
+where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App' )
 order by sf.lead_created_date desc
