@@ -96,6 +96,27 @@ explore: revenues {
     sql_on: ${eor_grid_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
   }
 
+  join: health_plan_employee_selection {
+    from: dim_health_plan
+    type: left_outer
+    sql_on: ${eor_contracts.employee_selected_health_plan_id} = ${health_plan_employee_selection.health_plan_id} ;;
+    relationship: many_to_one
+  }
+
+  join: health_plan_group_employee_selection{
+    from:  dim_health_plan_groups
+    type: left_outer
+    sql_on: ${health_plan_employee_selection.health_plan_group_id} = ${health_plan_group_employee_selection.health_plan_group_id} ;;
+    relationship: many_to_one
+  }
+
+  join: health_provider_employee_selection {
+    from: dim_health_provider
+    type: left_outer
+    sql_on: ${health_provider_employee_selection.health_provider_id} = ${health_plan_group_employee_selection.health_provider_id} ;;
+    relationship: many_to_one
+  }
+
   join: contracts {
     from: fact_contracts
     fields: [contracts.status]
