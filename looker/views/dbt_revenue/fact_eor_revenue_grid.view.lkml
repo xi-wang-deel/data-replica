@@ -123,6 +123,11 @@ view: fact_eor_revenue_grid {
     sql: ${TABLE}."FX_RATE" ;;
   }
 
+  dimension: health_provider_name {
+    type: string
+    sql: ${TABLE}."HEALTH_PROVIDER_NAME" ;;
+  }
+
   measure: health_benefit_usd {
     type: sum
     sql: ${TABLE}."HEALTH_BENEFIT_USD" ;;
@@ -144,6 +149,12 @@ view: fact_eor_revenue_grid {
   measure: pension_fee_usd {
     type: sum
     sql: ${TABLE}."PENSION_FEE_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  measure: revenue_share_usd {
+    type: sum
+    sql: ${TABLE}."REVENUE_SHARE_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 

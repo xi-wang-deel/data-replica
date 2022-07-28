@@ -29,7 +29,9 @@ select
     r.health_fee_usd,
     r.pension_fee_usd,
     r.health_fee_usd + r.pension_fee_usd as total_eor_grid_revenue,
-    r.health_allowance_usd
+    r.health_allowance_usd,
+    r.health_provider_name,
+    r.revenue_share_usd --NOT YET CATEGORIZED AS REVENUE - FOR BENEFIT INTERNAL USE ONLY
 
 from
     {{ ref('rev_eor_revenue_grid') }} r
