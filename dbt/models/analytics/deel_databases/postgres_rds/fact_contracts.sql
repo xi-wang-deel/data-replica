@@ -130,7 +130,7 @@ select
     cs.contractor_signed_at,
     cs.first_sign,
     cs.status,
-    iff(scs.contract_id is not null or pp.email = 'deel-shield@deel.com', true, ts.is_deel_shield) as is_shielded,
+    scs.contract_id is not null as is_shielded,
     
     cs.currency,
     cs.country,
