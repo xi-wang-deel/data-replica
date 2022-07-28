@@ -444,6 +444,11 @@ view: fact_eor_contracts {
     sql: CAST(${TABLE}."REGISTERED_BY_ICP_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: has_adjs_to_approve {
+    type: yesno
+    sql: ${TABLE}."HAS_ADJS_TO_APPROVE" ;;
+  }
+
   # Dimension is_during_onboarding is required for EOR funnel in order to exclude all contracts that are during onboarding process and it's hard to indicate their final outcome.
   dimension: is_during_onboarding {
     type: yesno
