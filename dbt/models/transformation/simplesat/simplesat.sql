@@ -34,5 +34,5 @@ from cte a
     left join cte f on f.ticket_external_id = a.ticket_external_id and f.question_id = 63678
 
 where a.question_id = 63683
-    and other_feedback is not null
+    --and other_feedback is not null
 order by 1 desc

@@ -861,6 +861,13 @@ view: tickets{
     description: "Tickets Escalated by CX to CSM."
   }
 
+  dimension: is_cx_escalated_to_payroll {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_PAYROLL" = 1 then true else false end;;
+    description: "Tickets Escalated by CX to Payroll Managers."
+  }
+
   dimension: is_cx_escalated_to_jira {
     group_label: "CX dimensions"
     type: yesno
