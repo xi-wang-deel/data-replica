@@ -894,6 +894,9 @@ models:
       - name: payment_method
         description: "'bank_transfer', 'coinbase', 'deel_card', 'eth', 'pay_pal', 'payoneer', 'revolut', 'transferwise'"
 
+      - name: type
+        description: 'Type of payment extracted from json payload object'
+
       - name: payload
         description: "json of withdrawal info"
 
