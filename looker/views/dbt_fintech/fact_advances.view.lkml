@@ -334,12 +334,22 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
   }
 
+  measure: total_amount_outstanding_overdue {
+    type: sum
+    sql: case
+          when ${status} in ('overdue') then ${advance_amount} - ${repayment_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+  }
+
   # Only overdue if less than 6 months overdue in this view
   measure: total_amount_outstanding_active_overdue {
     type: sum
     sql: case
           when ${status} in ('active')
-            or (${status} in ('overdue') ---and current_date() <= ${due_date_raw} + interval '6 months') ---Jaafar requested to delete this part
+            or ${status} in ('overdue') ---and current_date() <= ${due_date_raw} + interval '6 months') ---Jaafar requested to delete this part
             then ${advance_amount} - ${repayment_amount}
           else 0
         end;;
