@@ -88,6 +88,8 @@ sources:
       - name: legalentityadditionaldataprofiles
       - name: shieldsows
       - name: shieldmsadata
+      - name: edd1checks
+      - name: edd2checks
 
   - name: deel_admin
     database: RAW
