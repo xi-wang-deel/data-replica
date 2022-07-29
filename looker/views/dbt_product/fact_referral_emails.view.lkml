@@ -23,7 +23,7 @@ view: fact_referral_emails {
 
   dimension: email_template_name {
     type: string
-    sql: ${TABLE}."EMAIL_TEMPLATE_NAME" ;;
+    sql:case when ${TABLE}."EMAIL_TEMPLATE_NAME" = 'CLIENT_REFERRAL_CSAT_FOLLOW_UP' then 'CLIENT_OR_CONTRACTOR_REFERRAL_CSAT_FOLLOW_UP' else ${TABLE}."EMAIL_TEMPLATE_NAME" end;;
   }
 
   dimension: email_address {
