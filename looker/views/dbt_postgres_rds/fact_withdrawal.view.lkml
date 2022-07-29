@@ -85,6 +85,19 @@ view: fact_withdrawal {
       end;;
   }
 
+  dimension: type {
+    type: string
+    sql: ${TABLE}."TYPE" ;;
+  }
+
+  dimension: type_group {
+    type: string
+    sql: case
+          when ${TABLE}."TYPE" = 'swift_code' then 'swift_code'
+          when ${TABLE}."TYPE" is not null and ${TABLE}."TYPE" != 'swift_code' then 'other'
+        end ;;
+  }
+
   dimension: purpose {
     type: string
     sql: ${TABLE}."PURPOSE" ;;
