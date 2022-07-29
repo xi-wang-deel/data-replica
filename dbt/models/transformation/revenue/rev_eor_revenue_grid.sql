@@ -47,6 +47,16 @@ invoice_data as (
         (hr.type in ('health_benefit', 'pension', 'health_insurance_fee', 'health_allowance') or
         (hr.type = 'other' and lower(hr.description) in ('insruance fee', 'health insurance fee')) )
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
+),
+
+health_insurance_amount_realized as (
+    select
+        contract_id,
+        date_trunc(month, dbt_valid_from) as date_month,
+        max(health_insurance_amount_realized) as premium_paid,
+        max(employee_selected_health_plan_id) as employee_selected_health_plan_id
+    from {{ ref('eor_contract_snapshot') }}
+    group by 1, 2
 )
 
 select
@@ -87,7 +97,16 @@ select
         else inv.health_fee_usd
     end as health_fee_usd,
     inv.health_allowance_usd,
-    inv.pension_fee_usd
+    inv.pension_fee_usd,
+    iff(health_benefit_usd > 0 or inv.health_allowance_usd > 0, hiar.premium_paid, 0) as insurance_premium_paid,
+    insurance_premium_paid / inv.fx_rate as insurance_premium_paid_usd,
+    hiar.date_month,
+    hprov.name as health_provider_name,
+    case
+        when inv.invoice_created_at >= '2021-08-01' and hprov.name = 'Canada life' then insurance_premium_paid_usd * 0.1 --Sterling
+        when inv.invoice_created_at >= '2021-08-01' and hprov.name ilike '%unisure%' then insurance_premium_paid_usd * 0.05 --Unisure
+        when inv.invoice_created_at >= '2022-02-01' and hprov.name = 'Interesse' then insurance_premium_paid_usd * 0.1 --Interesse
+    else 0 end as revenue_premium_share_usd
 from invoice_data inv
     join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
         on inv.contract_id = c.contract_id
@@ -98,3 +117,12 @@ from invoice_data inv
     join {{ date_snapshot('eor_sow_snapshot', 'eor_sow_id') }} es
         on es.eor_contract_id = eor_c.eor_contract_id
         and es.status = 'active'
+    left join health_insurance_amount_realized hiar
+        on hiar.contract_id = inv.contract_id
+        and hiar.date_month = date_trunc(month, inv.invoice_issued_at)
+    left join {{ ref('dim_health_plan') }} hp
+        on hiar.employee_selected_health_plan_id = hp.health_plan_id
+    left join {{ ref('dim_health_plan_groups') }} hpg
+        on hp.health_plan_group_id = hpg.health_plan_group_id
+    left join {{ ref('dim_health_provider') }} hprov
+        on hpg.health_provider_id = hprov.health_provider_id

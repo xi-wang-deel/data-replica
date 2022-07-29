@@ -123,6 +123,11 @@ view: fact_eor_revenue_grid {
     sql: ${TABLE}."FX_RATE" ;;
   }
 
+  dimension: health_provider_name {
+    type: string
+    sql: ${TABLE}."HEALTH_PROVIDER_NAME" ;;
+  }
+
   measure: health_benefit_usd {
     type: sum
     sql: ${TABLE}."HEALTH_BENEFIT_USD" ;;
@@ -147,9 +152,21 @@ view: fact_eor_revenue_grid {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
+  measure: revenue_premium_share_usd {
+    type: sum
+    sql: ${TABLE}."REVENUE_PREMIUM_SHARE_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
   measure: total_eor_grid_revenue {
     type: sum
     sql: ${TABLE}."TOTAL_EOR_GRID_REVENUE" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  measure: insurance_premium_paid_usd {
+    type: sum
+    sql: ${TABLE}."INSURANCE_PREMIUM_PAID_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
