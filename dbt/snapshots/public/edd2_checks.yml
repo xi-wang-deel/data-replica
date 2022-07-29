@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: edd2_checks_snapshot
+    description:  edd2checks snapshot
+
+    columns:
+      - name: edd2_check_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
