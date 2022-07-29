@@ -606,6 +606,13 @@ explore: fact_edd1_screenings {
     relationship: many_to_one
   }
 
+  join: fact_edd1_checks {
+    from: fact_edd1_checks
+    type: left_outer
+    sql_on: ${fact_edd1_checks.screening_id} = ${fact_edd1_screenings.screening_id} ;;
+    relationship: many_to_one
+  }
+
 }
 
 explore: fact_edd2_screenings {
@@ -621,6 +628,13 @@ explore: fact_edd2_screenings {
     type: left_outer
     relationship: many_to_one
     sql_on: ${client.country} = ${client_country.alpha_2} ;;
+  }
+
+  join: fact_edd2_checks {
+    from: fact_edd2_checks
+    type: left_outer
+    sql_on: ${fact_edd2_checks.screening_id} = ${fact_edd2_screenings.screening_id} ;;
+    relationship: many_to_one
   }
 }
 

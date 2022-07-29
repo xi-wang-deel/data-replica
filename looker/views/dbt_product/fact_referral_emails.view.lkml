@@ -4,6 +4,7 @@ view: fact_referral_emails {
 
   dimension: email_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."EMAIL_ID" ;;
   }
 
