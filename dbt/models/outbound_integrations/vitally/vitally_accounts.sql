@@ -262,11 +262,11 @@ select
        crs.contracts_req_sign,
 
        -- MRR
-       mrr.mrr,
-       mrr.eor_mrr,
-       mrr.contractor_mrr,
-       mrr.shield_mrr,
-       mrr.other_mrr,
+       coalesce(mrr.mrr, 0) as mrr,
+       coalesce(mrr.eor_mrr, 0) as eor_mrr,
+       coalesce(mrr.contractor_mrr, 0) as contractor_mrr,
+       coalesce(mrr.shield_mrr, 0) as shield_mrr,
+       coalesce(mrr.other_mrr, 0) as other_mrr,
 
        -- METRICS FROM REVENUE
        rs.total_revenue,

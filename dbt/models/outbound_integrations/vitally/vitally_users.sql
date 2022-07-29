@@ -352,11 +352,11 @@ select
     ocs.count_waiting_for_employee_sign_contracts,
 
     -- METRICS FROM REVENUE
-    mrr.mrr,
-    mrr.eor_mrr,
-    mrr.contractor_mrr,
-    mrr.shield_mrr,
-    mrr.other_mrr,
+    coalesce(mrr.mrr, 0) as mrr,
+    coalesce(mrr.eor_mrr, 0) as eor_mrr,
+    coalesce(mrr.contractor_mrr, 0) as contractor_mrr,
+    coalesce(mrr.shield_mrr, 0) as shield_mrr,
+    coalesce(mrr.other_mrr, 0) as other_mrr,
 
     rs.total_revenue,
     rs.total_eor_revenue,
