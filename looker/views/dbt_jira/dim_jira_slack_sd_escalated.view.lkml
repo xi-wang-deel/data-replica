@@ -1,5 +1,5 @@
 view: dim_jira_slack_sd_escalated {
-    sql_table_name: "DBT_JIRA"."DIM_JIRA_SLACK_ESCALATED"
+    sql_table_name: "DBT_JIRA"."DIM_JIRA_SLACK_SD_ESCALATED"
 
       ;;
 
