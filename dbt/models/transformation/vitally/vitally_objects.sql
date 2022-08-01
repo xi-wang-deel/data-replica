@@ -1,6 +1,5 @@
 {{ config(
     materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "vitally",
     tags = ["hourly", "success"]
 ) }}
@@ -14,6 +13,7 @@ select
     vcat.name as category_name,
     vt.assigned_to as assignee_id,
     vu.name as assignee_name,
+    vu.email as assignee_email,
     'Task' as type,
     vt.name as subject,
     vt.created_at,
@@ -40,6 +40,7 @@ select
     vcat.name as category_name,
     vn.author_id as assignee_id,
     vu.name as assignee_name,
+    vu.email as assignee_email,
     'Note' as type,
     vn.subject as subject,
     vn.created_at,

@@ -1,6 +1,5 @@
 {{ config(
     materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "success",
     tags = ["salesforce", "success"]
 ) }}
@@ -24,7 +23,7 @@ with monthly_records as (
         stage,
         count(*) as count_rows
     from
-        {{ ref('sf_assignment_history') }}
+        {{ ref('sf_assignments_daily') }}
     group by 1,2,3,4,5,6,7,8,9,10,11,12,13
     qualify row_number() over (partition by month,organization_id order by count_rows desc) = 1
 ),
@@ -115,10 +114,12 @@ select
     ead.month as ex_owner_start,
     mr.obm_id,
     ssu_obm.user_name as obm_name,
+    ssu_obm.user_email as obm_email, -- needed for linking to external sources (vitally)
     oad.month as obm_start,
     mr.onboarding_status,
     mr.csm_id,
     ssu_csm.user_name as csm_name,
+    ssu_csm.user_email as csm_email, -- needed for linking to external sources (vitally)
     cad.month as csm_start,
     mr.cs_tier,
     mr.company_size,
