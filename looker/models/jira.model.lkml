@@ -43,6 +43,13 @@ explore: fact_jira_issues {
     relationship: one_to_one
   }
 
+  #join: slack_sd_escalated{
+  #  from: dim_jira_slack_sd_escalated
+  #  type: full_outer
+  #  sql_on: ${fact_jira_issues.issue_key} = ${slack_sd_escalated.jira_issue_key} ;;
+  #  relationship: one_to_one
+  #}
+
   join: zd_jira_links {
     view_label: "Ι Linked ZD Tickets"
     type: left_outer
