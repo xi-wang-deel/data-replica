@@ -35,16 +35,25 @@ def stage_data(task_name,ti):
 def remove_duplicates():
     sql_query = """
     create or replace temp table RAW.API.SIMPLESAT_DUPS_TEMP AS
-    select max(id) as id, concat(question_id,ticket_external_id) as concat_key
+    select distinct *
+                    from RAW.API.SIMPLESAT_API_DATA where ID IN(select ID
+    from RAW.api.simplesat_api_data
+    group by ID
+    having count(1) > 1);
+
+    delete from RAW.API.SIMPLESAT_API_DATA where id in (select id from RAW.API.SIMPLESAT_DUPS_TEMP);
+    insert into RAW.API.SIMPLESAT_API_DATA select * from RAW.API.SIMPLESAT_DUPS_TEMP;
+    
+    create or replace temp table RAW.API.SIMPLESAT_DUPS_TEMP AS
+    select distinct *
                     from RAW.API.SIMPLESAT_API_DATA A where concat(question_id,ticket_external_id) IN(select concat(question_id,ticket_external_id)
     from RAW.api.simplesat_api_data B
     where ticket_external_id <> ''
     group by ticket_external_id,question_id
-    having count(1) > 1)
-    group by ticket_external_id,question_id;
-    
-    delete from RAW.API.SIMPLESAT_API_DATA A where exists  (select concat(question_id,ticket_external_id) from RAW.API.SIMPLESAT_DUPS_TEMP B where concat(A.question_id,A.ticket_external_id) = B.concat_key and A.id <> B.id  )
-    """
+    having count(1) > 1);
+
+    delete from RAW.API.SIMPLESAT_API_DATA A where concat(question_id,ticket_external_id) IN (select concat(question_id,ticket_external_id) from RAW.API.SIMPLESAT_DUPS_TEMP );
+    insert into RAW.API.SIMPLESAT_API_DATA select * from RAW.API.SIMPLESAT_DUPS_TEMP"""
     sql_queries = sql_query.split(';')
     with snowflake_connection() as con:
         for q in sql_queries:
