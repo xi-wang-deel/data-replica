@@ -172,6 +172,8 @@ select
     ji.last_comment_date,
     ji.last_field_update_date,
     ji.payments_oshd_tier,
+    ji.onboarding_oshd_tier,
+    ji.platform_oshd_tier,
     ji.oshd_subcategory,
     ji.oshd_subcategory_2,
     ji.oshd_gap_type,
