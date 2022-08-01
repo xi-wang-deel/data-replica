@@ -335,9 +335,7 @@ onboarding_oshd_tier as (
                     )
             else
                 -- TIER 2 definitions:
-                coalesce(
-                    case when i.issue_type = ('TechOps - Onboarding') and th.team_handling = ('Technical Operations') then 'Tier 2' end
-                    )
+                    case when i.issue_type = 'TechOps - Onboarding' and th.team_handling = 'Technical Operations' then 'Tier 2' end
             end
         -- In any other case, we use the following definition:
         else
@@ -370,9 +368,7 @@ platform_oshd_tier as (
                     )
             else
                 -- TIER 2 definitions:
-                coalesce(
                     case when i.issue_type = ('TechOps - Platform') and th.team_handling = ('Technical Operations') then 'Tier 2' end
-                    )
             end
         -- In any other case, we use the following definition:
         else
