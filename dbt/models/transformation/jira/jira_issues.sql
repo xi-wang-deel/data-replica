@@ -344,7 +344,7 @@ onboarding_oshd_tier as (
             coalesce(
                 -- TIER 3 definitions:
                 case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Sub-task') and th.team_handling = 'Onboarding Team' then 'Tier 3' end,
-                case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'FinTech - FinCrime - 2FA Reset', 'FinTech - FinCrime - Background Checks', 'FinTech - FinCrime - Fraud Incidents', 'FinTech - FinCrime - Reviews', 'FinTech - Fraudulent Contractor Invoice Reversal', 'Sub-task') and (th.team__handling = 'Onboarding Engineering Team' or th.team__handling = 'Onboarding Team') then 'Tier 3' end
+                case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'FinTech - FinCrime - 2FA Reset', 'FinTech - FinCrime - Background Checks', 'FinTech - FinCrime - Fraud Incidents', 'FinTech - FinCrime - Reviews', 'FinTech - Fraudulent Contractor Invoice Reversal', 'Sub-task') and (th.team__handling = 'Onboarding Engineering Team' or th.team__handling = 'Onboarding Team') then 'Tier 3' end,
                 -- TIER 2 definitions:
                 case when i.issue_type in ('TechOps - Onboarding') and th.team_handling in ('Technical Operations') then 'Tier 2' end
                 )
@@ -379,7 +379,7 @@ platform_oshd_tier as (
             coalesce(
                 -- TIER 3 definitions:
                 case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Sub-task') and th.team_handling = 'Platform Team' then 'Tier 3' end,
-                case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'FinTech - FinCrime - 2FA Reset', 'FinTech - FinCrime - Background Checks', 'FinTech - FinCrime - Fraud Incidents', 'FinTech - FinCrime - Reviews', 'FinTech - Fraudulent Contractor Invoice Reversal', 'Sub-task') and (th.team__handling = 'Platform Engineering Team' or th.team__handling = 'Platform Team') then 'Tier 3' end
+                case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others', 'FinTech - FinCrime - 2FA Reset', 'FinTech - FinCrime - Background Checks', 'FinTech - FinCrime - Fraud Incidents', 'FinTech - FinCrime - Reviews', 'FinTech - Fraudulent Contractor Invoice Reversal', 'Sub-task') and (th.team__handling = 'Platform Engineering Team' or th.team__handling = 'Platform Team') then 'Tier 3' end,
                 -- TIER 2 definitions:
                 case when i.issue_type in ('TechOps - Onboarding') and th.team_handling in ('Technical Operations') then 'Tier 2' end
                 )
