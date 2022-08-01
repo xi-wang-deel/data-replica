@@ -52,8 +52,8 @@ def remove_duplicates():
     group by ticket_external_id,question_id
     having count(1) > 1);
 
-    delete from RAW.API.SIMPLESAT_API_DATA A where concat(question_id,ticket_external_id) IN (select concat(question_id,ticket_external_id) from RAW.API.SIMPLESAT_DUPS_TEMP );
-    insert into RAW.API.SIMPLESAT_API_DATA select * from RAW.API.SIMPLESAT_DUPS_TEMP"""
+    delete from RAW.API.SIMPLESAT_API_DATA A where concat(question_id,ticket_external_id) IN (select concat(question_id,ticket_external_id) from RAW.API.SIMPLESAT_DUPS_TEMP )
+    """
     sql_queries = sql_query.split(';')
     with snowflake_connection() as con:
         for q in sql_queries:
