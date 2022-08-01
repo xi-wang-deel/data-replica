@@ -23,6 +23,7 @@ select
     w.status,
     w.reference,
     w.payment_method,
+    w.payload['type']::string as type,
     w.payload,
     w.payload['address']['city']::string as city,
     w.payload['address']['state']::string as state,

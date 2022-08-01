@@ -27,11 +27,12 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
         sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
         sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp,
-        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
+        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_prm', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
         sum(case when tg.tag = 'escalate_to_kyc' then 1 else 0 end) as tag_cx_escalated_to_fincrime,
         sum(case when tg.tag in ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then 1 else 0 end) as tag_cx_escalated_to_ex,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
+        sum(case when tg.tag = 'escalated_to_prm' then 1 else 0 end) as tag_cx_escalated_to_payroll,
         sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira,
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
         sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
@@ -69,6 +70,7 @@ root_cause_input as (
                                 'account__contractor_setup__general_information_or_questions',
                                 'account__log_in__2fa_reset',
                                 'account__contractor_setup__compliance_documents',
+                                'account__contractor_setup__changing_personal_details',
                                 'account__log_in__other',
                                 'account__client_setup__edd_verification',
                                 'account__log_in__password_reset_issues',
@@ -79,19 +81,18 @@ root_cause_input as (
                                 'account__verifications__contractor_verification__failed_veriff_verification',
                                 'account__verifications__contractor_verification__general_verification_related_questions',
                                 'account__verifications__contractor_verification__unable_to_submit_manual_verification',
+                                'account__general__email_change',
                                 'compliance__edd_2',
                                 'compliance__kyc_approval',
                                 'other__soc2_and_soc3_request',
                                 'compliance__edd_1',
                                 'compliance__client_verification___edd2',
                                 'account__general__possible_account_take_over') then 'Onboarding'
-            when tfh.value in ('account__general__email_change',
-                                'product_general__taxes__general_information',
+            when tfh.value in ('product_general__taxes__general_information',
                                 'account__general__delete_account',
                                 'product_general__taxes__1099_inquiry_/_submission',
                                 'product_general__taxes__other',
                                 'account__other__other',
-                                'account__contractor_setup__changing_personal_details',
                                 'account__client_setup__setting_up_teams',
                                 'account__contractor_setup__changing_account_type',
                                 'account__client_setup__setting_permissions_for_team_members',
@@ -301,13 +302,6 @@ select
     tic.custom_new_kyc_request_root_cause,
     tic.custom_sunshine_user_id,
     tic.custom_sunshine_conversation_id,
-    tic.custom_csat_reason,
-    tic.custom_agent_resolution,
-    tic.custom_other_feedback,
-    tic.custom_agent_csat_followup,
-    coalesce(ur2.name, tic.custom_agent_owning_csat) as custom_agent_owning_csat,
-    ur2.support_team_lead as csat_agent_team_lead,
-    ur2.pod_affiliation as csat_agent_pod,
     tic.custom_employee_country,
     dar.deel_advance_decision,
     dar.poa_decision,
@@ -316,27 +310,38 @@ select
     iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
     dar.product_area,
-    case
-        when tic.custom_agent_csat_score = 'agent_csat_1' then 1
-        when tic.custom_agent_csat_score = 'agent_csat_2' then 2
-        when tic.custom_agent_csat_score = 'agent_csat_3' then 3
-        when tic.custom_agent_csat_score = 'agent_csat_4' then 4
-        when tic.custom_agent_csat_score = 'agent_csat_5' then 5
-    end as custom_agent_csat_score,
-    case
-        when tic.custom_deel_cs_csat_score = 'deel_csat_1' then 1
-        when tic.custom_deel_cs_csat_score = 'deel_csat_2' then 2
-        when tic.custom_deel_cs_csat_score = 'deel_csat_3' then 3
-        when tic.custom_deel_cs_csat_score = 'deel_csat_4' then 4
-        when tic.custom_deel_cs_csat_score = 'deel_csat_5' then 5
-    end as custom_deel_cs_csat_score,
-    case
-        when tic.custom_agent_empathy_score = 'agent_empathy_score_1' then 1
-        when tic.custom_agent_empathy_score = 'agent_empathy_score_2' then 2
-        when tic.custom_agent_empathy_score = 'agent_empathy_score_3' then 3
-        when tic.custom_agent_empathy_score = 'agent_empathy_score_4' then 4
-        when tic.custom_agent_empathy_score = 'agent_empathy_score_5' then 5
-    end as custom_agent_empathy_score,
+
+    ---Simplesat & ZD integration
+    coalesce(ur3.name, ur2.name, tic.custom_agent_owning_csat) as custom_agent_owning_csat,
+    coalesce(ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
+    coalesce(ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
+    coalesce(ss.agent_csta_reason, tic.custom_csat_reason) as custom_csat_reason,
+    coalesce(ss.agent_resolution, tic.custom_agent_resolution) as custom_agent_resolution,
+    coalesce(ss.other_feedback, tic.custom_other_feedback) as custom_other_feedback,
+    coalesce(ss.follow_up_answer, tic.custom_agent_csat_followup) as custom_agent_csat_followup,
+    coalesce(ss.agent_csat_score,
+                iff(tic.custom_agent_csat_score = 'agent_csat_1',1,null),
+                iff(tic.custom_agent_csat_score = 'agent_csat_2',2,null),
+                iff(tic.custom_agent_csat_score = 'agent_csat_3',3,null),
+                iff(tic.custom_agent_csat_score = 'agent_csat_4',4,null),
+                iff(tic.custom_agent_csat_score = 'agent_csat_5',5,null)
+            )::int as custom_agent_csat_score,
+    coalesce(ss.deel_csat,
+                iff(tic.custom_deel_cs_csat_score = 'agent_csat_1',1,null),
+                iff(tic.custom_deel_cs_csat_score = 'agent_csat_2',2,null),
+                iff(tic.custom_deel_cs_csat_score = 'agent_csat_3',3,null),
+                iff(tic.custom_deel_cs_csat_score = 'agent_csat_4',4,null),
+                iff(tic.custom_deel_cs_csat_score = 'agent_csat_5',5,null)
+            )::int as custom_deel_cs_csat_score,
+    coalesce(ss.agent_empathy_score,
+                iff(tic.custom_agent_empathy_score = 'agent_csat_1',1,null),
+                iff(tic.custom_agent_empathy_score = 'agent_csat_2',2,null),
+                iff(tic.custom_agent_empathy_score = 'agent_csat_3',3,null),
+                iff(tic.custom_agent_empathy_score = 'agent_csat_4',4,null),
+                iff(tic.custom_agent_empathy_score = 'agent_csat_5',5,null)
+            )::int as custom_agent_empathy_score,
+
+    --Tickets tagging for different flows
     tg.tag_norah as is_norah,
     tg.tag_norah_spam as is_norah_spam,
     tg.tag_csm_email as is_csm_email,
@@ -346,6 +351,7 @@ select
     tg.tag_cx_escalated_to_ex as is_cx_escalated_to_ex,
     tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
+    tg.tag_cx_escalated_to_payroll as is_cx_escalated_to_payroll,
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
     tg.tag_isaac as is_isaac,
     tg.tag_layla as is_layla,
@@ -405,5 +411,9 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on tf.form_id = tic.ticket_form_id
     left join deel_users as du
         on du.id = tic.submitter_id
+    left join "TRANSFORMATION"."DBT_SIMPLESAT"."SIMPLESAT" as ss
+        on ss.external_id = tic.id
     left join {{ ref('zd_users') }} as ur2
         on tic.custom_agent_owning_csat_id = ur2.id
+    left join {{ ref('zd_users') }} as ur3
+        on ss.ticket_team_member_email = ur3.email

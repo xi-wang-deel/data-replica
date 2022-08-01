@@ -12,9 +12,22 @@ with tag_long_hold_exit as (
        t.ticket_id,
        t.updated
     from {{ source('zendesk_support', 'ticket_tag_history') }} as t
-    where t.tagged = 'TRUE'
-      and t.tag = 'long_hold_exit'
+    where t.tag = 'long_hold_exit'  -- only implemented starting Jan22
+    and t.tagged = 'TRUE'
+
 ),
+
+tag_short_hold_exit as (
+    select
+       t.tag,
+       t.tagged,
+       t.ticket_id,
+       t.updated
+    from {{ source('zendesk_support', 'ticket_tag_history') }} as t
+    where t.tag = 'short_hold_exit' -- only implemented starting Jan22
+    and t.tagged = 'TRUE'
+),
+
 
 ticket_created_time as (
     select
@@ -34,7 +47,7 @@ select
         t.updated,
         t.user_id,
         t.value,
-        tth.tag,
+        coalesce(tth.tag, tsh.tag) as tag,
         ur.name as user_name,
         ur.role as user_role,
         lag(t.value) over (partition by t.ticket_id, t.field_name = 'status' order by t.updated asc) as previous_status,
@@ -51,10 +64,11 @@ select
            end as time_handling,
         case
             when t.value = 'open' and previous_status in ('solved') and (ur.role = 'end-user' or t.user_id = -1) then 'end_user'
-            when t.value = 'open' and previous_status in ('hold') and (ur.role = 'end-user' or t.user_id = -1) and tth.tag is null then 'end_user'
-            when t.value = 'open' and previous_status in ('solved', 'hold') and ur.role in ('agent', 'admin') then 'agent'
+            when t.value = 'open' and previous_status in ('hold') and (ur.role = 'end-user' or t.user_id = -1) and tth.tag is null and tsh.tag is null then 'end_user'
+            when t.value = 'open' and previous_status in ('solved', 'hold') and ur.role in ('agent', 'admin') and ur.name not in ('Jira Integration', 'Anilcan Durak') then 'agent'
             when t.value = 'open' and previous_status in ('hold', 'solved') and ur.name in ('Jira Integration', 'Anilcan Durak') then 'jira'
             when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tth.tag = 'long_hold_exit' then 'long_on_hold'
+            when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tsh.tag = 'short_hold_exit' then 'short_on_hold'
         end as reopened_by,
         iff(reopened_by is not null, true, false) as was_reopened,
         tct.created_at,
@@ -70,6 +84,9 @@ select
     left join tag_long_hold_exit as tth
             on tth.ticket_id = t.ticket_id
             and tth.updated = t.updated
+    left join tag_short_hold_exit as tsh
+            on tsh.ticket_id = t.ticket_id
+            and tsh.updated = t.updated
     left join ticket_created_time as tct
             on tct.ticket_id = t.ticket_id
     where t.field_name = 'status'
@@ -99,6 +116,61 @@ agent_lead as (
         u.support_team_lead
         from {{ ref('zd_users') }} as u
     where u.role = 'agent'
+),
+
+base_conversation as (
+        select
+            tc.ticket_id,
+            tc.created,
+            case
+                when tc.is_deel_agent = 'FALSE' then 'end-user'
+                when tc.is_deel_agent = 'TRUE' then 'agent'
+            end as role,
+            row_number() over (partition by tc.ticket_id order by tc.created asc) as comment_sequence
+        from
+             {{ ref('zd_tickets_comment') }} as tc
+        where tc.public = 'TRUE' --and tc.is_deel_agent = 'TRUE'
+        union all
+        select
+            tchat.ticket_id,
+            tchat.timestamp as created,
+            tchat.actor_type as role,
+            row_number() over (partition by tchat.ticket_id order by tchat.timestamp asc) as comment_sequence
+        from
+            {{ ref('zd_ticket_audit_event_history') }} as tchat
+        where tchat.actor_type in ('agent', 'end-user') and tchat.type in ('ChatMessage', 'ChatFileAttachment')
+),
+
+ min_reply as (
+    select
+           b.ticket_id,
+           tfh.updated,
+           tfh.value,
+           min(b.created) as response_time
+    from base_conversation as b
+    left join
+        reopening_status as tfh
+        on b.ticket_id = tfh.ticket_id
+        and (b.created >= tfh.updated and b.created <= tfh.following_status_update)
+    where tfh.value = 'open'
+    and b.role = 'agent'
+    group by 1, 2, 3
+),
+
+user_comment_reopen as (
+    select
+           b.ticket_id,
+           tfh.updated,
+           tfh.value,
+           min(b.created) as user_comment_time
+    from base_conversation as b
+    left join
+        reopening_status as tfh
+        on b.ticket_id = tfh.ticket_id
+        and (b.created >= (tfh.updated - interval '2 second') and b.created <= tfh.following_status_update)
+    where tfh.value = 'open'
+    and b.role = 'end-user'
+    group by 1, 2, 3
 )
 
 select
@@ -148,11 +220,20 @@ select
     end as is_agent_support_l1_group,
     ca.was_reopened,
     ca.tag,
-    ca.reopened_by,
+    case
+        when ca.reopened_by = 'end_user' and uc.user_comment_time is null then 'agent'
+        else ca.reopened_by
+    end as reopened_by,
     ca.created_at,
     ca.time_handling,
     ca.previous_status_update,
-    ca.following_status_update
+    ca.following_status_update,
+    uc.user_comment_time,
+    mr.response_time,
+    case
+       when ca.new_status = 'new' then datediff(seconds, ca.created_at, coalesce(mr.response_time, ca.following_status_update))
+       when ca.new_status in ('reopened_in_first_hour', 'reopened') then datediff(seconds, t.updated, coalesce(mr.response_time, ca.following_status_update))
+    end as time_to_response_seconds
 from {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join {{ source('zendesk_support', 'user') }} as ur
             on t.user_id = ur.id
@@ -175,9 +256,17 @@ from {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join agent_lead as al2
         on al2.id = ca.following_user
     left join {{ ref('zd_users') }} as ur2
-            on ca.following_user = ur2.id
+        on ca.following_user = ur2.id
     left join support_people as sp2
-            on sp2.support_user_id = ca.following_user
+        on sp2.support_user_id = ca.following_user
     left join raw.zendesk_support."GROUP" as g
-            on g.id::string = t.value::string
+        on g.id::string = t.value::string
+    left join min_reply as mr
+        on mr.ticket_id = t.ticket_id
+        and mr.updated = t.updated
+        and mr.value = t.value
+    left join user_comment_reopen as uc
+        on uc.ticket_id = t.ticket_id
+        and uc.updated = t.updated
+        and uc.value = t.value
 

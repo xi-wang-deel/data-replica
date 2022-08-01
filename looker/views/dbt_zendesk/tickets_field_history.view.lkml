@@ -235,6 +235,37 @@ view: tickets_field_history {
           end;;
   }
 
+  dimension: time_to_response_in_seconds_minutes {
+    type: number
+    hidden: yes
+    value_format: "mm:ss"
+    sql: ${TABLE}.time_to_response_seconds / 86400.0 ;;
+  }
+
+  dimension: time_to_response_in_minutes {
+    type: number
+    value_format: "0.00"
+    sql: ${TABLE}.time_to_response_seconds / 60 ;;
+  }
+
+  dimension_group: response {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.response_time ;;
+  }
+
   ########### MEASURES #################
   ######################################
 
@@ -320,21 +351,49 @@ view: tickets_field_history {
     type: average
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
-    drill_fields: [tickets.ticket_link, user_name, cx_ticket_status, avg_handle_time]
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_handle_time]
   }
 
   measure: median_handle_time {
     type: median
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
-    drill_fields: [tickets.ticket_link, user_name, cx_ticket_status, avg_handle_time]
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_handle_time]
   }
 
   measure: count_distinct_dates {
     label: "Count Distinct Dates"
     type: count_distinct
     sql: ${updated_date} ;;
-    drill_fields: [tickets.ticket_link, user_name, cx_ticket_status, updated_date ]
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, updated_date ]
+  }
+
+   measure: avg_response_time {
+    type: average
+    sql: ${time_to_response_in_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_response_time]
+  }
+
+  measure: median_response_time {
+    type: median
+    sql: ${time_to_response_in_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
+  }
+
+  measure: median_minutes_seconds_to_response_time {
+    type: median
+    sql: ${time_to_response_in_seconds_minutes} ;;
+    value_format: "[hh]:mm:ss"
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
+  }
+
+  measure: avg_minutes_seconds_to_response_time {
+    type: average
+    sql: ${time_to_response_in_seconds_minutes} ;;
+    value_format: "[hh]:mm:ss"
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
   }
 
 ###
