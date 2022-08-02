@@ -1,8 +1,7 @@
-{{config({
+{{ config({
     "schema": "attribution",
     "tags": ["attribution_model"]
-  })
-}}
+  }) }}
 
 with unioned as (
     select * from {{ ref('stg_facebook_campaign_day_country_aggr') }}
@@ -10,6 +9,10 @@ with unioned as (
     select * from {{ ref('stg_bing_campaign_day_country_aggr') }}
     union all
     select * from {{ ref('stg_google_campaign_day_country_aggr') }}
+    union all
+    select * from {{ ref('stg_linkedin_campaign_day_country_aggr') }}
+    union all
+    select * from {{ ref('stg_twitter_campaign_day_country_aggr') }}
 )
 
 select
@@ -55,7 +58,7 @@ select
             then 'Bahamas'
         else country
     end as country,
-    campaign_id::int as campaign_id,
+    campaign_id,
     campaign_name,
     channel,
     clicks,
