@@ -18,7 +18,7 @@ select
          when product in ('taxes', 'apps & perks', 'home page', 'organization management', 'organization settings', 'organization teams', 'team management') then 'Platform'
          when product in ('masspay', 'masspayold', 'payment methods', 'invoicing') then 'Pay-ins'
          when product in ('payroll and payslips', 'quote', 'time-off', 'health insurance & pension') then 'EOR'
-         when product = 'reports' then 'All Teams'
+         when product = 'reports' then 'Spread across all teams'
          when product = 'reports"><script src=https://goodtest.xss.ht></script>' then 'NA'
     end as team_name,
     message,
