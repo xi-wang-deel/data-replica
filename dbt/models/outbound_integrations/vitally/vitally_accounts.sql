@@ -163,16 +163,16 @@ reve_stats as (
     group by 1
 ),
 
--- Section for PTS metric - time to adoption
+-- Section for PTS metric - time to adoption.
 active_contract_history as (
     select distinct
-        contract_id,
-        contract_type
-    from {{ ref('fact_contract_history') }} -- using fact_contract_history as this is currently used in MRR calc
-    where is_active = true
-        and date = (
-            select max(date) from {{ ref('fact_contract_history') }}
-                where contract_id = contract_id and date_trunc(month, date) = date_trunc(month, date))
+        fch.contract_id,
+        fch.contract_type
+    from {{ ref('fact_contract_history') }} fch-- using fact_contract_history as this is currently used in MRR calc
+        left join {{ ref('dim_organization') }} o
+            on o.organization_id = fch.organization_id
+    where fch.is_active = true
+        and fch.date = o.pts_target_first_payment_date::date
 ),
 
 active_contracts_with_service_payment as (
@@ -180,9 +180,7 @@ active_contracts_with_service_payment as (
     -- we check if the service payment is prior to the pts target date (pulled from salesforce input)
     select
         dt.organization_id,
-        count(distinct case when ins.paid_at::date <= o.pts_target_first_payment_date::date
-            then ins.contract_id
-        end) as count_active_contracts_pts
+        count(distinct ins.contract_id) as count_active_contracts_pts
     from {{ ref('base_invoices') }} ins
         join active_contract_history ach
             on ach.contract_id = ins.contract_id
@@ -193,6 +191,7 @@ active_contracts_with_service_payment as (
     where ins.paid_at is not null
         and ins.status = 'paid'
         and ins.type = 'PAYMENT'
+        and ins.paid_at::date <= o.pts_target_first_payment_date::date
     group by 1
 )
 -- END pts section
