@@ -41,6 +41,11 @@ view: fact_csat_ratings {
     sql: ${TABLE}."PRODUCT" ;;
   }
 
+  dimension: team_name {
+    type: string
+    sql: ${TABLE}."TEAM_NAME" ;;
+  }
+
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;
