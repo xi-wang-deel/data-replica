@@ -34,6 +34,14 @@ explore: inbound_leads {
     sql_on: ${inbound_leads.lead_owner} = ${lead_owner.user_id} ;;
   }
 
+  join: aug2022_signup_test_users {
+    from: dim_user
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${inbound_leads.email} = ${aug2022_signup_test_users.email}
+     and ${aug2022_signup_test_users.source} = 'website-self-signup';;
+  }
+
 }
 
 explore: outbound_leads {
