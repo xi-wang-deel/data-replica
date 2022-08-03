@@ -42,6 +42,7 @@ select
     _user_id as global_parameter_user_id,
     version as global_parameter_version,
     account as global_parameter_account,
+    profile_id as global_parameter_profile_id,
 
     -- mandatory event parameters
     event_area as parameter_event_area,
