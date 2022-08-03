@@ -648,6 +648,21 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."PRODUCT_LINE_ASSIGNMENT";;
   }
 
+  dimension: zd_escalator {
+    type: string
+    sql: ${TABLE}."ZD_ESCALATOR";;
+  }
+
+  dimension: zd_escalator_team {
+    type: string
+    sql: ${TABLE}."ZD_ESCALATOR_TEAM";;
+  }
+
+  dimension: zd_escalator_pod {
+    type: string
+    sql: ${TABLE}."ZD_ESCALATOR_POD";;
+  }
+
 
 #######################
 #  CUSTOM DIMENSIONS  #
