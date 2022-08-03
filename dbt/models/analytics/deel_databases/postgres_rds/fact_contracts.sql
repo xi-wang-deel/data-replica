@@ -311,4 +311,4 @@ from
     left join {{ active_snapshot('work_statements_snapshot') }} as ws_pending
         on ws_pending.contract_id = cs.contract_id
         and ws_pending.status = 'pending'
-        and ws_pending.client_signature is not null
+        and ws_pending.client_signature is null
