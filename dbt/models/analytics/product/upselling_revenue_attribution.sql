@@ -10,6 +10,7 @@ select
     event_timestamp,
     parameter_slide_name,
     global_parameter_user_id,
+    global_parameter_profile_id,
     heap_domain
 from {{ ref('events') }}
 where event_name = 'App - Submit - Deel Shield Pop-up - Book a call'
