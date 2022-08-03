@@ -45,7 +45,7 @@ stage_zendesk = FivetranOperator(
     fivetran_conn_id='fivetran_conn',
     connector_id='peach_dispatched',
     task_group=fivetran_group,
-    execution_timeout=datetime.timedelta(minutes=60),
+    execution_timeout=timedelta(minutes=60),
     dag=dag
 )
 
@@ -54,7 +54,7 @@ zendesk_sensor = FivetranSensor(
     fivetran_conn_id='fivetran_conn',
     connector_id='peach_dispatched',
     poke_interval=5,
-    execution_timeout=datetime.timedelta(minutes=60),
+    execution_timeout=timedelta(minutes=60),
     task_group=fivetran_group,
     dag=dag
 )
@@ -62,7 +62,7 @@ zendesk_sensor = FivetranSensor(
 zd_audits = ZendeskApiOperator(
     task_id='fetch_audit_history',
     dataset='audits',
-    execution_timeout=datetime.timedelta(minutes=60),
+    execution_timeout=timedelta(minutes=60),
     task_group=zd_audit_group,
     dag=dag,
 )
@@ -71,14 +71,14 @@ stage_audits = SnowflakeOperator(
     task_id='stage_audits_api', 
     snowflake_conn_id='snowflake_load_conn', 
     sql="{{ task_instance.xcom_pull(task_ids='zd_audits.fetch_audit_history') }}",
-    execution_timeout=datetime.timedelta(minutes=60),
+    execution_timeout=timedelta(minutes=60),
     task_group=zd_audit_group,
     dag=dag
 )
 
 zd_jira_links = ZendeskApiOperator(
     task_id='fetch_jira_links',
-    execution_timeout=datetime.timedelta(minutes=60),
+    execution_timeout=timedelta(minutes=60),
     dataset='jira_links',
     task_group=zd_link_group,
     dag=dag,
@@ -86,7 +86,7 @@ zd_jira_links = ZendeskApiOperator(
 
 stage_links = SnowflakeOperator(
     task_id='stage_links_api', 
-    execution_timeout=datetime.timedelta(minutes=60),
+    execution_timeout=timedelta(minutes=60),
     snowflake_conn_id='snowflake_load_conn', 
     sql="{{ task_instance.xcom_pull(task_ids='zd_links.fetch_jira_links') }}",
     task_group=zd_link_group,
@@ -94,7 +94,7 @@ stage_links = SnowflakeOperator(
 )
 
 call_playvox = PlayvoxOperator(
-    execution_timeout=datetime.timedelta(minutes=60),
+    execution_timeout=timedelta(minutes=60),
     task_id='fetch_playvox_data',
     task_group=playvox_group,
     dag=dag,
@@ -102,7 +102,7 @@ call_playvox = PlayvoxOperator(
 
 stage_playvox= SnowflakeOperator(
     task_id='stage_playvox_data', 
-    execution_timeout=datetime.timedelta(minutes=60),
+    execution_timeout=timedelta(minutes=60),
     snowflake_conn_id='snowflake_load_conn', 
     sql="{{ task_instance.xcom_pull(task_ids='playvox.fetch_playvox_data') }}",
     task_group=playvox_group,
@@ -118,7 +118,7 @@ tags = ' tag:'.join([
 
 dbt_build = BashOperator(
     dag=dag,
-    execution_timeout=datetime.timedelta(minutes=60),
+    execution_timeout=timedelta(minutes=60),
     task_id='dbt_build',
     bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:{tags} {DBT_CONFIG}'
 )
