@@ -759,16 +759,16 @@ first_response_time as (
 ),
 
 team_owner as (
-        select
-            ifh.issue_id,
-            fo.name as team_owning_the_request
-        from {{ source('jira','issue_field_history') }} as ifh
-            left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-        where
-            lower(ifh.field_id) in ('customfield_10416')
-            and ifh.is_active ilike '%true%'
-            and ifh.value is not null
+    select
+        ifh.issue_id,
+        fo.name as team_owning_the_request
+    from {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10416')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
 ),
 
 employment_country as (
@@ -925,22 +925,6 @@ product_line_assignment as (
             on fo.id::string = ifh.value::string
     where
         lower(ifh.field_id) = 'customfield_10410'
-        and ifh.is_active ilike '%true%'
-        and ifh.value is not null
-),
-
-zd_escalator as (
-    select
-        ifh.issue_id,
-        ifh.value,
-        u.name as zd_escalator,
-        u.support_team_lead as zd_escalator_team,
-        u.pod_affiliation as zd_escalator_pod
-    from {{ source('jira','issue_field_history') }} as ifh
-        left join {{ ref('zd_users') }} as u
-            on u.id::string = ifh.value::string
-    where
-        lower(ifh.field_id) in ('customfield_10879')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
 ),
@@ -1110,10 +1094,7 @@ combine as (
         laba.labels_array,
         cn.contractor_name,
         atbr.amount_to_be_refunded,
-        pla.name as product_line_assignment,
-        ze.zd_escalator,
-        ze.zd_escalator_team,
-        ze.zd_escalator_pod
+        pla.name as product_line_assignment
 
     from
         issues as ilsp
@@ -1219,8 +1200,6 @@ combine as (
             on atbr.issue_id = ilsp.issue_id
         left join product_line_assignment as pla
             on pla.issue_id = ilsp.issue_id
-        left join zd_escalator as ze
-            on ze.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -1322,10 +1301,7 @@ select
     labels_array,
     contractor_name,
     amount_to_be_refunded,
-    product_line_assignment,
-    zd_escalator,
-    zd_escalator_team,
-    zd_escalator_pod
+    product_line_assignment
 
 from combine
 
