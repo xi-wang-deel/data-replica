@@ -177,3 +177,7 @@ sources:
     tables:
       - name: paymentrequests
 
+  - name: heap
+    database: heap_raw
+    tables:
+      - name: interaction
