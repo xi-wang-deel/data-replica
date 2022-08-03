@@ -26,5 +26,5 @@ where t.sendgrid_template_id in
         'd-57aa2caad2ab4ebba1a628ef6e6401f3', -- Footer - New balance available
         'd-25224ddd109f49d6a64cebed8e2511de') -- Footer - Your team member has signed the contract
 and sm.email_created_at::date >= '2022-07-19' and sm.email_created_at::time >= '10:12'
-and sm.email_address not like '%deel%'
+and sm.email_address not like '%@%deel.%'
 group by 1,2,3,4,5
