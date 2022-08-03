@@ -1,5 +1,5 @@
 view: dim_jira_slack_sd_escalated {
-    sql_table_name: "DBT_JIRA"."DBT_JIRA"."DIM_JIRA_SLACK_SD_ESCALATED";;
+    sql_table_name: "DBT_JIRA"."DIM_JIRA_SLACK_SD_ESCALATED";;
 
   dimension_group: escalated{
     type: time
@@ -39,7 +39,7 @@ view: dim_jira_slack_sd_escalated {
 
   dimension: message {
     type: string
-    hidden:yes
+    #hidden:yes
     sql: ${TABLE}."MESSAGE"  ;;
     description: "Slack Message"
   }
@@ -57,13 +57,13 @@ view: dim_jira_slack_sd_escalated {
     description: "Request in Message"
   }
 
-  dimension: assignee_of_jira_ticket {
+  dimension: assignee_of_jira_ticket_in_message {
     type: string
     sql: ${TABLE}."ASSIGNEE_OF_JIRA_TICKET"  ;;
     description: "Assignee in Message"
   }
 
-  dimension: assignee_team {
+  dimension: assigned_team_in_message {
     type: string
     sql: ${TABLE}."ASSIGNEE_TEAM"  ;;
     description: "Assignee Team in Message"
