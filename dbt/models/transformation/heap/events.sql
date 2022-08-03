@@ -1,13 +1,8 @@
-{% snapshot events_snapshot %}
-
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
-    target_schema = 'heap',
-    unique_key = 'heap_event_id',
-    strategy = 'check',
-    check_cols = 'all',
-  )
-}}
+    materialized = "table",
+    schema = "heap",
+    tags = ["hourly", "heap"]
+) }}
 
 select
     user_id as heap_user_id,
@@ -87,5 +82,3 @@ select
     perk_company_name as parameter_perk_company_name
 from
     {{ source('heap', 'interaction') }}
-
-{% endsnapshot %}

@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: shield_agreement_contract_connections_snapshot
+    description: Connection between Shield MSAs and Shielded Contractors contracts
+
+    columns:
+      - name: contract_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
