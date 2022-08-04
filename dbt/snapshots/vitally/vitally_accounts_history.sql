@@ -7,8 +7,11 @@
     unique_key = 'organization_id',
     strategy = 'check',
     check_cols = 'all',
+    post_hook = "delete from {{this}} where dbt_valid_to < date_trunc(hour, current_timestamp) - interval '3 hour'"
   )
 }}
+
+-- Note: The post hook in the model configuration will filter to only keep current records or changes with the last 3 hours.
 
 -- Description: snapshot for vitally aggregation. This is used to feed all active records to the vitally outbound integrations.
 -- We create snapshots for the ability to track field changes. This timestamp is used to create an incremental refresh within vitally.

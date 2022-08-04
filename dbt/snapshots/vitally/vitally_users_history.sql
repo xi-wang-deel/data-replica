@@ -7,8 +7,11 @@
     unique_key = 'user_key',
     strategy = 'check',
     check_cols = 'all',
+    post_hook = "delete from {{this}} where dbt_valid_to < date_trunc(hour, current_timestamp) - interval '3 hour'"
   )
 }}
+
+-- Note: The post hook in the model configuration will filter to only keep current records or changes with the last 3 hours.
 
 -- Description: snapshot for vitally aggregation. This is used to feed all active records to the vitally outbound integrations.
 -- We create snapshots for the ability to track field changes. This timestamp is used to create an incremental refresh within vitally.
@@ -267,6 +270,7 @@ users as (
         p.domain_type,
         p.name,
         p.country,
+        p.last_paid_invoice,
         p.is_churn,
         p.last_login
     from
@@ -288,6 +292,7 @@ users as (
         p.domain_type,
         p.name,
         p.country,
+        null as last_paid_invoice,
         null as is_churn,
         null as last_login
     from
@@ -312,6 +317,7 @@ users as (
         cl.domain_type,
         cl.name,
         cl.country,
+        null as last_paid_invoice,
         null as is_churn,
         null as last_login
     from
@@ -338,7 +344,7 @@ select
     u.domain_type,
     u.name,
     u.country as country_code,
-    bpom.last_paid_invoice,
+    u.last_paid_invoice,
     case
         when u.is_churn = true then 'Churned'
         when u.is_churn = false then 'Not churned'
