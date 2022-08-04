@@ -12,10 +12,7 @@ select
     ad_first_touch as ad,
     0.5 as weight
 from {{ ref('fact_inbound_leads') }}
-where
-    first_demo_date is not null
-    and no_show_date is null
-    and first_demo_date::timestamp <= current_timestamp
+where demo_completed = 1
 union all
 select
     lead_email,
@@ -26,7 +23,4 @@ select
     ad_last_touch as ad,
     0.5 as weight
 from {{ ref('fact_inbound_leads') }}
-where
-    first_demo_date is not null
-    and no_show_date is null
-    and first_demo_date::timestamp <= current_timestamp
+where demo_completed = 1
