@@ -15,7 +15,10 @@ select
     createdAt as created_at,
     updatedAt as updated_at,
     shieldDepositRequiredBeforeSign as shield_deposit_required_before_sign,
-    is_deposit_required
+    is_deposit_required,
+    null as deleted_at,
+    _fivetran_deleted,
+    _fivetran_synced
 from
     {{ source('deel_public', 'shieldagreementdatumcontractconnections') }}
 

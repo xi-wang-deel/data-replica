@@ -5,6 +5,15 @@
     tags = ["hourly", "product"]
 ) }}
 
+with deel_premium_created as (
+select
+    contractid as contract_id,
+    createdat as deel_premium_created_at
+from {{ source('deel_public', 'servicereports') }}
+where type = 'deel_guarantee'
+qualify row_number() over (partition by contract_id order by deel_premium_created_at asc) = 1
+)
+
 select
     c.contract_id,
     'https://admin.deel.network/contracts_new/' || c.contract_oid as admin_dash_link,
@@ -42,7 +51,8 @@ select
     g.plan,
     g.plan_notice_period,
     c.created_at as contract_created_at,
-    g.created_at as guaran_created_at
+    g.created_at as guaran_created_at,
+    dpc.deel_premium_created_at
 from
     {{ active_snapshot('contract_snapshot') }} as c
     left join {{ active_snapshot('guarantees_snapshot') }} as g
@@ -55,3 +65,5 @@ from
         and tm.dbt_valid_to is null
     left join {{ ref('dim_organization') }} as org
         on tm.organization_id = org.organization_id
+    left join deel_premium_created dpc
+        on dpc.contract_id = c.contract_id

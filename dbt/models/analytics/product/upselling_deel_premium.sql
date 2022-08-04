@@ -16,7 +16,6 @@ select
     global_parameter_account,
     heap_domain
 from {{ ref('events') }}
---where event_name = 'App - Submit - Deel Shield Pop-up - Book a call'
 where (event_name = 'App - Click - Upselling - Show me' and parameter_slide_name = 'deel-premium')
 and heap_domain = 'app.deel.com' -- only prod events
 order by global_parameter_user_id
@@ -34,9 +33,10 @@ select
     ep.heap_domain,
     dep.contract_id,
     dep.assessment,
-    dep.guaran_created_at,
-    case when guaran_created_at <= event_timestamp then 1 else 0 end as contract_after_click,
-    case when guaran_created_at >= event_timestamp and assessment = 'APPROVED' then 1 else 0 end as premium_contract_after_click
+    dep.plan,
+    dep.deel_premium_created_at,
+    case when dep.deel_premium_created_at >= ep.event_timestamp then 1 else 0 end as contract_after_click,
+    case when dep.deel_premium_created_at >= ep.event_timestamp and dep.assessment = 'APPROVED' and dep.plan is not null then 1 else 0 end as premium_contract_after_click
 from events_premium ep
 left join {{ ref('dim_profile') }} dp
     on dp.user_id = ep.global_parameter_user_id
@@ -44,7 +44,6 @@ left join {{ ref('fact_contracts') }} fc
     on fc.client_profile_id = dp.profile_id
 left join {{ ref('deel_premium') }} dep
     on dep.contract_id = fc.contract_id
-order by global_parameter_user_id
 
 --additional query for DP revenue when we have a Deel premium contract available
 -- select
