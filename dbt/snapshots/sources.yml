@@ -90,6 +90,7 @@ sources:
       - name: shieldmsadata
       - name: edd1checks
       - name: edd2checks
+      - name: employee_onboarding_steps_durations
       - name: servicereports
 
   - name: deel_admin

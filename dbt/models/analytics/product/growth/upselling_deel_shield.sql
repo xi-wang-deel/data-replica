@@ -52,3 +52,8 @@ select
     sc.contractor_shielded_contract_created_at
 from events_shield ep
     left join shield_msa_and_contracts sc on sc.user_id = ep.global_parameter_user_id
+
+-- Follow up logic for revenue from Deel shield when the need arises
+-- select * from ANALYTICS.DBT_REVENUE.FACT_REVENUES fc
+--     left join ANALYTICS.DBT_REVENUE.DIM_REVENUE_STREAM rs on rs.REVENUE_STREAM_ID = fc.REVENUE_STREAM_ID
+-- where REVENUE_STREAM = 'deelShield'
