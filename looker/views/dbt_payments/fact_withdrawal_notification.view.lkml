@@ -195,8 +195,9 @@ view: fact_withdrawal_notification {
 
   measure: pct_completed {
     type: number
-    sql: ${count_completed} / nullif(${count}) ;;
+    sql: ${count_completed} / nullif(${count}, 0) ;;
     drill_fields: [detail*]
+    value_format: "0.0%"
   }
 
   measure: count_rfis {
@@ -240,6 +241,13 @@ view: fact_withdrawal_notification {
     type:  average
     group_label: "Processing times"
     sql: ${TABLE}."DAYS_PAYMENT_CREATED_TO_COMPLETED" ;;
+  }
+
+  measure: pct_not_linked_with_payment {
+    type: number
+    sql: ${count_not_linked_with_payment} / nullif(${count}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
   }
 
 }
