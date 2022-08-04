@@ -130,6 +130,25 @@ view: fact_withdrawal_notification {
     sql: ${TABLE}."IS_KNOWN_ERROR" ;;
   }
 
+  dimension: is_linked_to_payment {
+    type: yesno
+    sql: ${TABLE}."IS_LINKED_TO_PAYMENT" ;;
+  }
+
+  dimension_group: linked_payment_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LINKED_PAYMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
 
 ############
 #---SETS---#
@@ -152,6 +171,18 @@ view: fact_withdrawal_notification {
 
   measure: count {
     type: count
+    drill_fields: [detail*]
+  }
+
+  measure: count_not_linked_with_payment {
+    type: sum
+    sql: case when ${payment_id} is null then 1 end;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_linked_with_payment {
+    type: sum
+    sql: case when ${payment_id} is not null then 1 end;;
     drill_fields: [detail*]
   }
 
@@ -185,6 +216,30 @@ view: fact_withdrawal_notification {
     type: average
     sql:  ${time_to_completed_hours} ;;
     drill_fields: [detail*]
+  }
+
+  measure: days_payment_created_to_notification_created {
+    type:  average
+    group_label: "Processing times"
+    sql: ${TABLE}."DAYS_PAYMENT_CREATED_TO_NOTIFICATION_CREATED" ;;
+  }
+
+  measure: days_notification_created_to_linked_to_payment {
+    type:  average
+    group_label: "Processing times"
+    sql: ${TABLE}."DAYS_NOTIFICATION_CREATED_TO_LINKED_TO_PAYMENT" ;;
+  }
+
+  measure: days_linked_to_payment_to_completed {
+    type:  average
+    group_label: "Processing times"
+    sql: ${TABLE}."DAYS_LINKED_TO_PAYMENT_TO_COMPLETED" ;;
+  }
+
+  measure: days_payment_created_to_completed {
+    type:  average
+    group_label: "Processing times"
+    sql: ${TABLE}."DAYS_PAYMENT_CREATED_TO_COMPLETED" ;;
   }
 
 }
