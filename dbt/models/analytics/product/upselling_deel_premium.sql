@@ -35,8 +35,7 @@ select
     dep.assessment,
     dep.plan,
     dep.deel_premium_created_at,
-    case when dep.deel_premium_created_at >= ep.event_timestamp then 1 else 0 end as contract_after_click,
-    case when dep.deel_premium_created_at >= ep.event_timestamp and dep.assessment = 'APPROVED' and dep.plan is not null then 1 else 0 end as premium_contract_after_click
+    case when dep.deel_premium_created_at >= ep.event_timestamp then 1 else 0 end as premium_contract_after_click
 from events_premium ep
 left join {{ ref('dim_profile') }} dp
     on dp.user_id = ep.global_parameter_user_id
