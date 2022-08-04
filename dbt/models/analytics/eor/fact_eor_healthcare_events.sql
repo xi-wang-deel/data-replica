@@ -5,102 +5,206 @@
     tags = ["hourly", "eor"]
 ) }}
 
-with new_health_enrolments as (
+with conversion as (
     select
-        'first_enrolment' as event_type,
-        eor_contract_id,
-        dbt_valid_from as event_timestamp
-    from
-        {{ ref('eor_contract_snapshot') }}
-    qualify
-        ifnull(lag(health_insurance_plan_status) over (partition by eor_contract_id order by dbt_valid_from), 'x') != ifnull(health_insurance_plan_status, 'x')
-        and health_insurance_plan_status = 'SIGNED_UP'
-    ),
-
-
-enrolment_plan_change as (
-    select
-        'enrolment_plan_change' as event_type,
-        eor_contract_id,
-        dbt_valid_from as event_timestamp
-    from
-        {{ ref('eor_contract_snapshot') }}
-    qualify
-        ifnull(lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by dbt_valid_from), '0') != ifnull(employee_selected_health_plan_id, '0')
-        and lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) is not null
-        and employee_selected_health_plan_id is not null
-        and health_insurance_plan_status = 'SIGNED_UP'
-        and lag(health_insurance_plan_status) over (partition by eor_contract_id order by dbt_valid_from) = 'SIGNED_UP'
-    ),
-
-signed_up_during_a_month as (
-    select
-        eor_contract_id,
-        date_trunc(month, dbt_valid_from) as date_month
-    from
-        {{ ref('eor_contract_snapshot') }}
-    where health_insurance_plan_status = 'SIGNED_UP'
-    group by 1,2
+        date_trunc(month, fxt.conversion_date::date) as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as fx_rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
 ),
 
-new_terminations as (
+-- HEALTHCARE OFFERED
+healthcare_offered_monthly as (
     select
-        'final_termination' as event_type,
-        eor_snap.eor_contract_id,
-        eor.end_date as event_timestamp
-
-    from
-        {{ ref('eor_contract_snapshot') }} eor_snap
-    left join {{ ref('fact_eor_contracts') }} eor on eor.eor_contract_id = eor_snap.eor_contract_id
-    left join {{ ref('fact_contracts') }} fc on fc.contract_id = eor.contract_id
-    join signed_up_during_a_month sudam on sudam.eor_contract_id = eor_snap.eor_contract_id and sudam.date_month = date_trunc(month, eor.end_date)
-    where eor.end_date is not null
-    and eor.end_date < current_date
-    group by 1,2,3
-),
-
-termination_plan_change as (
-    select
-        'termination_plan_change' as event_type,
         eor_contract_id,
-        dbt_valid_from as event_timestamp
-    from
-        {{ ref('eor_contract_snapshot') }}
-    qualify
-        ifnull(lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by dbt_valid_from), '0') != ifnull(employee_selected_health_plan_id, '0')
-        and lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by dbt_valid_from) is not null
-        and employee_selected_health_plan_id is not null
-        and health_insurance_plan_status = 'SIGNED_UP'
-        and lag(health_insurance_plan_status) over (partition by eor_contract_id order by dbt_valid_from) = 'SIGNED_UP'
-    ),
-
-new_offered as (
-    select
-        'first_offered' as event_type,
-        eor_contract_id,
-        date_trunc(day, dbt_valid_from) as event_timestamp
-    from
-        {{ ref('eor_contract_snapshot') }}
+        contract_id,
+        date_trunc(month, dbt_valid_from) as event_timestamp
+    from {{ ref('eor_contract_snapshot') }}
     qualify
         ifnull(lag(health_insurance_offer_status) over (partition by eor_contract_id order by dbt_valid_from), 'x') != ifnull(health_insurance_offer_status, 'x')
         and health_insurance_offer_status = 'OFFERED'
-    ),
+),
+
+first_time_offered as (
+    select
+        'first_offered' as event_type,
+        eor_contract_id,
+        contract_id,
+        0 as premium_paid,
+        min(event_timestamp) as event_timestamp,
+        null as employee_selected_health_plan_id
+    from healthcare_offered_monthly
+    group by 1, 2, 3, 4, 6
+),
+
+-- ENROLLMENTS
+
+healthcare_enrollments_monthly as (
+    -- TEMP - READ FROM CSV INGEST FILE
+    select
+        eor.contract_id,
+        eor.eor_contract_id,
+        csv.ingest_month as date_month,
+        csv.premium_paid,
+        csv.health_plan_id as employee_selected_health_plan_id
+    from {{ ref('healthcare_ingest_file') }} csv
+    left join {{ ref('fact_contracts') }} fc on fc.contract_oid = csv.contract_oid
+    left join {{ ref('fact_eor_contracts') }} eor on eor.contract_id = fc.contract_id
+
+--     select
+--       contract_id,
+--       eor_contract_id,
+--       date_trunc(month, dbt_valid_from) as date_month,
+--       max(health_insurance_amount_realized) as premium_paid,
+--       max(employee_selected_health_plan_id) as employee_selected_health_plan_id
+--     from {{ ref('eor_contract_snapshot') }}
+--     where health_insurance_amount_realized is not null
+--         and to_char(dbt_valid_from, 'yyyy-mm-dd') in ('2022-04-14', '2022-05-14', '2022-06-15', '2022-07-16')
+--     group by 1, 2, 3
+),
+
+new_health_enrolments as (
+    select
+        'first_enrolment' as event_type,
+        eor_contract_id,
+        contract_id,
+        premium_paid,
+        date_month as event_timestamp,
+        employee_selected_health_plan_id
+    from
+        healthcare_enrollments_monthly
+    qualify
+        eor_contract_id is not null
+        and (lag(eor_contract_id) over (partition by eor_contract_id order by date_month) is null
+            or lag(event_timestamp) over (partition by eor_contract_id order by date_month) != add_months(event_timestamp, -1))
+),
+
+ongoing_enrolments as (
+    select
+        'ongoing_enrolment' as event_type,
+        eor_contract_id,
+        contract_id,
+        premium_paid,
+        date_month as event_timestamp,
+        employee_selected_health_plan_id
+    from
+        healthcare_enrollments_monthly
+    qualify
+        eor_contract_id is not null
+        and lag(eor_contract_id) over (partition by eor_contract_id order by date_month) is not null
+        and lag(event_timestamp) over (partition by eor_contract_id order by date_month) = add_months(event_timestamp, -1)
+        and ifnull(lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by date_month),0) = ifnull(employee_selected_health_plan_id, 0)
+),
+
+change_of_enrolment as (
+    select
+        'change_of_enrolment' as event_type,
+        eor_contract_id,
+        contract_id,
+        premium_paid,
+        date_month as event_timestamp,
+        employee_selected_health_plan_id
+    from
+        healthcare_enrollments_monthly
+    qualify
+        eor_contract_id is not null
+        and lag(eor_contract_id) over (partition by eor_contract_id order by date_month) is not null
+        and lag(event_timestamp) over (partition by eor_contract_id order by date_month) = add_months(event_timestamp, -1)
+        and ifnull(lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by date_month), 0) != ifnull(employee_selected_health_plan_id, 0)
+),
+
+-- TERMINATIONS
+
+healthcare_opted_out_monthly as (
+    select distinct
+        eor_contract_id,
+        contract_id,
+        date_trunc(month, dbt_valid_from) as event_timestamp
+    from {{ ref('eor_contract_snapshot') }}
+    where health_insurance_plan_status = 'OPTED_OUT'
+),
+
+all_terminations as (
+    select
+        eor_contract_id,
+        contract_id,
+        add_months(date_month, 1) as event_timestamp
+    from
+        healthcare_enrollments_monthly
+      qualify
+        eor_contract_id is not null
+        and (lag(eor_contract_id) over (partition by eor_contract_id order by date_month desc) is null
+            or lag(event_timestamp) over (partition by eor_contract_id order by date_month desc) != add_months(event_timestamp, 1))
+        and add_months(date_month, 1) <= max(date_month) over()
+),
+
+contract_termination as (
+    select
+        'contract_termination' as event_type,
+        nt.eor_contract_id,
+        nt.contract_id,
+        0 as premium_paid,
+        nt.event_timestamp,
+        null as employee_selected_health_plan_id
+    from
+        all_terminations nt
+            left join healthcare_opted_out_monthly opt_out
+            on opt_out.eor_contract_id = nt.eor_contract_id and opt_out.event_timestamp = nt.event_timestamp
+    where opt_out.eor_contract_id is null
+),
+
+opted_out_termination as (
+    select
+        'opted_out_termination' as event_type,
+        nt.eor_contract_id,
+        nt.contract_id,
+        0 as premium_paid,
+        nt.event_timestamp,
+        null as employee_selected_health_plan_id
+    from
+        all_terminations nt
+            left join healthcare_opted_out_monthly opt_out
+            on opt_out.eor_contract_id = nt.eor_contract_id and opt_out.event_timestamp = nt.event_timestamp
+    where opt_out.eor_contract_id is not null
+),
 
 merged as (
     select * from new_health_enrolments
     union all
-    select * from enrolment_plan_change
+    select * from ongoing_enrolments
     union all
-    select * from new_terminations
+    select * from change_of_enrolment
     union all
-    select * from termination_plan_change
+    select * from contract_termination
     union all
-    select * from new_offered
-    )
+    select * from opted_out_termination
+    union all
+    select * from first_time_offered
+)
 
 select
-    {{ dbt_utils.surrogate_key(['event_type', 'eor_contract_id', 'event_timestamp']) }} as unique_key,
-    event_type,
-    eor_contract_id,
-    event_timestamp
+    distinct
+    {{ dbt_utils.surrogate_key(['merged.event_type', 'merged.eor_contract_id', 'merged.event_timestamp']) }} as unique_key,
+    merged.event_type,
+    merged.eor_contract_id,
+    merged.event_timestamp,
+    merged.premium_paid,
+    merged.premium_paid / fx.fx_rate as premium_paid_usd,
+    merged.employee_selected_health_plan_id,
+    case
+        when merged.event_timestamp >= '2021-08-01' and hprov.name = 'Canada life' then merged.premium_paid * 0.1 --Sterling
+        when merged.event_timestamp >= '2021-08-01' and hprov.name ilike '%unisure%' then merged.premium_paid * 0.05 --Unisure
+        when merged.event_timestamp >= '2022-02-01' and hprov.name = 'Interesse' then merged.premium_paid * 0.1 --Interesse
+    else 0 end as revenue_premium_share_usd
 from merged
+left join {{ ref('fact_contracts') }} fc on fc.contract_id = merged.contract_id
+left join conversion fx
+    on fc.currency = fx.to_currency and date_trunc(month, merged.event_timestamp) = fx.created_at_fx
+    left join {{ ref('dim_health_plan') }} hp
+        on merged.employee_selected_health_plan_id = hp.health_plan_id
+    left join {{ ref('dim_health_plan_groups') }} hpg
+        on hp.health_plan_group_id = hpg.health_plan_group_id
+    left join {{ ref('dim_health_provider') }} hprov
+        on hpg.health_provider_id = hprov.health_provider_id

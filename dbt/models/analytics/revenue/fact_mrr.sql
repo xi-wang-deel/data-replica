@@ -7,8 +7,7 @@
 ) }}
 
 /****************** TODO ********************
-Change to incremental once contract_activity is udpated. Then fees should read from it
-Change rev_service_fees to incremental
+Change to incremental
 ********************************************/
 
 /********************************************
@@ -42,7 +41,9 @@ with recursive monthly_invoice as (
         sum(amount_usd) as amount_usd,
         1 as cnt
     from {{ ref('fact_invoices') }}
-    where paid_month < date_trunc(month, current_date)
+    where 
+        paid_month < date_trunc(month, current_date)
+        and status = 'paid'
     group by 1, 2
 
     -- Take the prev month as the current month to populate unpaid invoices
@@ -227,11 +228,12 @@ select
     ifnull(c.organization_id, t.organization_id) as organization_id,
     c.client_profile_id,
     ifnull(e.employee_profile_id, c.contractor_profile_id) as contractor_profile_id,
+    t.deel_fee_percent / 100 as team_fee_percent,
+    i.amount_usd * team_fee_percent as team_service_fee,
     coalesce(iff(s.fee_type = 'eor', e.management_fee_usd, s.amount), 0) as pricing_amount,
     coalesce(f.service_fee, 0) as service_fee,
     coalesce(sh.shield_fee, 0) as shield_fee,
-    ifnull(f.service_fee, 0) + ifnull(pricing_amount, 0) + ifnull(sh.shield_fee, 0) as mrr,
-    t.deel_fee_percent as team_fee_percent,
+    ifnull(service_fee, 0) + ifnull(pricing_amount, 0) + ifnull(sh.shield_fee, 0) + ifnull(team_service_fee, 0) as mrr,
     ifnull(c.is_shielded, t.is_deel_shield) as is_shielded,
     s.reason_for_trial,
     s.trial_end_at,
@@ -270,6 +272,9 @@ from
     left join shield_mrr sh
         on s._contract_id = sh.contract_id
         and d.month_date = sh.paid_month
+    left join monthly_invoice i
+        on d.month_date = i.paid_month
+        and s._contract_id = i.contract_id
 where exists (select 1 from {{ ref('fact_invoices') }} where status = 'paid' and type = 'PAYMENT' and contract_id = c.contract_id) -- This should also check if the invoice was paid no later than 2 months ago
 order by
     c.contract_id,

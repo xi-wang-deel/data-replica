@@ -274,7 +274,7 @@ select
        rs.total_shield_revenue,
        rs.total_other_revenue
 
-from 
+from
     {{ ref('dim_organization') }} po
     left join clients_stats cs
         on cs.vitally_accounts_id = po.organization_id
