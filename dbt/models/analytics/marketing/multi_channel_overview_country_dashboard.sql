@@ -20,7 +20,7 @@ with stg_paid_campaign_day_aggr_country as (
 attribution_whole_funnel as (
     select
         period,
-        country,
+        coalesce(country, 'not-available') as country,
         channel,
         category,
         sum(occurences) as occurences
