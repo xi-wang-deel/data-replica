@@ -6,28 +6,29 @@
 ) }}
 
 select
-    country_data_id,
-    country_code,
-    standard_day_work_hours,
-    max_day_work_hours,
-    standard_week_work_days,
-    max_week_work_days,
-    min_sick_days,
-    max_sick_days,
-    min_probation,
-    max_probation,
-    insurance_fee,
-    onboarding_time_frame,
-    country_owner_email,
-    hiring_guide_country_name,
-    min_holiday,
-    max_holidays_yearly_rollover,
-    min_salary,
-    max_salary,
-    start_date_buffer,
-    created_at,
-    updated_at
+    cd.country_data_id,
+    cd.country_code,
+    cd.standard_day_work_hours,
+    cd.max_day_work_hours,
+    cd.standard_week_work_days,
+    cd.max_week_work_days,
+    cd.min_sick_days,
+    cd.max_sick_days,
+    cd.min_probation,
+    cd.max_probation,
+    cd.insurance_fee,
+    cd.onboarding_time_frame,
+    sd.country_owner_email,
+    cd.hiring_guide_country_name,
+    cd.min_holiday,
+    cd.max_holidays_yearly_rollover,
+    cd.min_salary,
+    cd.max_salary,
+    cd.start_date_buffer,
+    cd.created_at,
+    cd.updated_at
 
 from
-    {{ active_snapshot('eor_country_data_snapshot') }}
+    {{ active_snapshot('eor_country_data_snapshot') }} cd
+left join {{ source('deel_public', 'employee_onboarding_steps_durations') }} sd on sd.country = cd.country_code
 
