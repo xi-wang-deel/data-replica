@@ -269,3 +269,8 @@ explore: dim_equities {
 explore: fact_admin_tags {
   label: "Admin Tags"
 }
+
+explore: fact_emails {
+  from: fact_emails
+  label: "Emails"
+}
