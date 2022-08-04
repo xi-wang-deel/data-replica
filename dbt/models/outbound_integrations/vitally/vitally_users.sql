@@ -17,7 +17,7 @@ with active_contract_stats as (
         ca.count_payg_contracts_active,
         ca.count_active_shielded_contracts as count_shielded_contracts_active
     from {{ ref('fact_client_activity') }} ca
-    where 
+    where
         to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and ca.is_month_last_day_or_now = 1
 
@@ -33,7 +33,7 @@ with active_contract_stats as (
         ca.count_payg_contracts_active,
         ca.count_active_shielded_contracts as count_shielded_contracts_active
     from {{ ref('fact_contractor_activity') }} ca
-    where 
+    where
         to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and ca.is_month_last_day_or_now = 1
 ),
@@ -109,7 +109,7 @@ reve_stats as (
         round(sum(iff(rs.revenue_category = 'Contractor fees', fr.revenue_in_usd, 0)), 2) as total_contractor_revenue,
         round(sum(iff(rs.revenue_category = 'Deel shield', fr.revenue_in_usd, 0)), 2) as total_shield_revenue,
         round(sum(iff(rs.revenue_category not in ('EOR', 'Contractor fees', 'Deel shield'), fr.revenue_in_usd, 0)), 2) as total_other_revenue
-    from 
+    from
         {{ ref('fact_revenues') }} fr
         join {{ ref('dim_revenue_stream') }} rs
             on rs.revenue_stream_id = fr.revenue_stream_id
@@ -289,7 +289,7 @@ users as (
         left join {{ ref('base_profile_organization_contract_mapping') }} m -- This could be an inner join to remove internal orgs
             on p.profile_id = m.profile_id
             and p.profile_type = m.profile_type
-    where 
+    where
         p.profile_type = 'contractor'
         and not exists (select 1 from {{ ref('fact_eor_contracts') }} fec left join {{ ref('dim_eors') }} eor on fec.eor_id = eor.eor_id where eor.eor_profile_id = p.profile_id)
         and exists (select 1 from {{ ref('fact_contracts') }} where is_active_now = true and contract_id = m.contract_id)
@@ -377,7 +377,7 @@ select
     cpri.count_processing_invoices,
     cpri.usd_amount_processing_invoices
 
-from 
+from
     users u
     left join {{ ref('dim_organization') }} org
         on org.organization_id = u.organization_id
