@@ -50,7 +50,7 @@ select
     sc.msa_contract_created_at,
     sc.contractor_shielded_contract_id,
     sc.contractor_shielded_contract_created_at,
-    case when sc.msa_contract_created_at >= ep.event_timestamp then 1 else 0 end as shield_msa_contract_after_click
+    case when sc.msa_contract_created_at >= ep.event_timestamp then sc.msa_contract_id end as shield_msa_contract_after_click
 from events_shield ep
     left join shield_msa_and_contracts sc on sc.user_id = ep.global_parameter_user_id
 
