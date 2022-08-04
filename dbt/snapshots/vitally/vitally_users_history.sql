@@ -4,7 +4,7 @@
     tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'dbt_vitally',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
-    unique_key = 'unique_key',
+    unique_key = 'user_key',
     strategy = 'check',
     check_cols = 'all',
   )
@@ -267,7 +267,6 @@ users as (
         p.domain_type,
         p.name,
         p.country,
-        p.last_paid_invoice,
         p.is_churn,
         p.last_login
     from
@@ -289,7 +288,6 @@ users as (
         p.domain_type,
         p.name,
         p.country,
-        p.last_paid_invoice,
         null as is_churn,
         null as last_login
     from
@@ -314,7 +312,6 @@ users as (
         cl.domain_type,
         cl.name,
         cl.country,
-        null as last_paid_invoice,
         null as is_churn,
         null as last_login
     from
@@ -329,7 +326,7 @@ users as (
 )
 
 select
-    u.profile_id || '-' || u.organization_id as unique_key,
+    {{ dbt_utils.surrogate_key(['u.profile_id','u.organization_id']) }} as user_key,
     u.profile_id,
     u.last_sf_contact_id,
     u.user_type,
@@ -341,7 +338,7 @@ select
     u.domain_type,
     u.name,
     u.country as country_code,
-    u.last_paid_invoice,
+    bpom.last_paid_invoice,
     case
         when u.is_churn = true then 'Churned'
         when u.is_churn = false then 'Not churned'
@@ -390,6 +387,10 @@ from
     users u
     left join {{ ref('dim_organization') }} org
         on org.organization_id = u.organization_id
+    left join {{ ref('base_profile_organization_mapping') }} bpom
+        on bpom.profile_id = u.profile_id
+        and bpom.organization_id = u.organization_id
+        and bpom.profile_type = 'client'
     left join active_contract_stats acs
         on acs.profile_id = u.profile_id
         and acs.user_type = u.user_type
