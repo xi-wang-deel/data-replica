@@ -10,11 +10,11 @@
 }}
 
 select
-    ContractId as contract_id,
-    ShieldAgreementDatumId as shield_agreement_datum_id,
-    createdAt as created_at,
-    updatedAt as updated_at,
-    shieldDepositRequiredBeforeSign as shield_deposit_required_before_sign,
+    contractid as contract_id,
+    shieldagreementdatumid as shield_agreement_datum_id,
+    createdat as created_at,
+    updatedat as updated_at,
+    shielddepositrequiredbeforesign as shield_deposit_required_before_sign,
     is_deposit_required,
     null as deleted_at,
     _fivetran_deleted,

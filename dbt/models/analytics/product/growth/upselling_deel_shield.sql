@@ -25,13 +25,13 @@ shield_msa_and_contracts as (
 select
     fc.contract_id as msa_contract_id,
     fc.created_at as msa_contract_created_at,
-    fc.CLIENT_PROFILE_ID,
-    dp.USER_ID,
-    fcc.CONTRACT_ID as contractor_shielded_contract_id,
+    fc.client_profile_id,
+    dp.user_id,
+    fcc.contract_id as contractor_shielded_contract_id,
     fcc.created_at as contractor_shielded_contract_created_at
 from {{ ref('fact_contracts') }} fc
-    left join {{ ref('fact_contracts') }} fcc on fcc.SHIELD_MSA_CONTRACT_ID = fc.CONTRACT_ID
-    left join {{ ref('dim_profile') }} dp on dp.PROFILE_ID = fc.CLIENT_PROFILE_ID
+    left join {{ ref('fact_contracts') }} fcc on fcc.shield_msa_contract_id = fc.contract_id
+    left join {{ ref('dim_profile') }} dp on dp.profile_id = fc.client_profile_id
 where fc.contract_type = 'shield_msa'
 order by 1, contractor_shielded_contract_created_at
 )
