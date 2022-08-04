@@ -91,6 +91,7 @@ sources:
       - name: edd1checks
       - name: edd2checks
       - name: employee_onboarding_steps_durations
+      - name: servicereports
 
   - name: deel_admin
     database: RAW
@@ -178,3 +179,7 @@ sources:
     tables:
       - name: paymentrequests
 
+  - name: heap
+    database: heap_raw
+    tables:
+      - name: interaction
