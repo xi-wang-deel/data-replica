@@ -59,6 +59,7 @@ view: tickets{
     timeframes: [
       raw,
       time,
+      minute30,
       date,
       week,
       month,
@@ -1226,7 +1227,6 @@ view: tickets{
 
 
 
-
   measure: count_zd_norah_resolved {
     group_label: "CX measures"
     label: "Count Norah tickets resolved in ZD"
@@ -2283,6 +2283,14 @@ view: tickets{
     type: number
     value_format: "0.00%"
     sql: ${count_solved_not_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: escalation_rate {
+    group_label: "CX measures"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_solved_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
     drill_fields: [ticket_detail*]
   }
 
