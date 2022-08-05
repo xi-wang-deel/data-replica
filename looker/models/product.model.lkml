@@ -269,3 +269,11 @@ explore: dim_equities {
 explore: fact_admin_tags {
   label: "Admin Tags"
 }
+
+explore: upselling_deel_premium {
+  label: "Upselling Deel Premium"
+}
+
+explore: upselling_deel_shield {
+  label: "Upselling Deel Shield"
+}
