@@ -104,7 +104,7 @@ explore: contracts_activity {
   join: core_ops_country_owner {
     from: dim_core_ops_country_owner
     type: left_outer
-    sql_on: ${core_ops_country_owner.country}::text = ${eor_contracts.employment_country} ;;
+    sql_on: ${core_ops_country_owner.country_code}::text = ${eor_contracts.employment_country} ;;
     relationship: one_to_many
   }
 }
