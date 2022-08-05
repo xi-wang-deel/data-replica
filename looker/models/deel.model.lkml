@@ -101,6 +101,12 @@ explore: contracts_activity {
     relationship: many_to_one
     sql_on: ${contracts_activity.contract_id} = ${eor_contracts.contract_id} ;;
   }
+  join: core_ops_country_owner {
+    from: dim_core_ops_country_owner
+    type: left_outer
+    sql_on: ${core_ops_country_owner.country}::text = ${eor_contracts.employment_country} ;;
+    relationship: one_to_many
+  }
 }
 
 explore: fact_contracts {
