@@ -1,1 +1,0 @@
-drop table outbound_integrations.dbt_vitally.vitally_users_history
