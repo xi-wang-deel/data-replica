@@ -267,6 +267,10 @@ select
     tic.assignee_id,
     tic.brand_id,
     tic.created_at,
+    case
+        when extract('minute', tic.created_at) >= 30 then time(date_trunc('hour', tic.created_at)) + interval '30 minute'
+        else time(date_trunc('hour', tic.created_at))
+    end as created_half_interval,
     tic.description,
     tic.due_at,
     tic.external_id,
