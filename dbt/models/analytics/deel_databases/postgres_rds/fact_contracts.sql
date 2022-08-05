@@ -131,6 +131,7 @@ select
     cs.first_sign,
     cs.status,
     scs.contract_id is not null as is_shielded,
+    sas.msa_contract_id as shield_msa_contract_id,
     
     cs.currency,
     cs.country,
@@ -303,6 +304,10 @@ from
         on lsc.contract_id = cs.contract_id
     left join {{ active_snapshot('shielded_contracts_snapshot') }} scs
         on scs.contract_id = cs.contract_id
+    left join {{ active_snapshot('shield_agreement_contract_connections_snapshot') }} sacc
+        on sacc.contract_id = cs.contract_id
+    left join {{ active_snapshot('shield_agreement_snapshot') }} sas
+        on sas.shield_agreement_id = sacc.shield_agreement_datum_id
     left join start_date_buffer sdb
         on sdb.country_code = cs.country
         and cs.contract_type in ('eor', 'employee')
@@ -311,4 +316,4 @@ from
     left join {{ active_snapshot('work_statements_snapshot') }} as ws_pending
         on ws_pending.contract_id = cs.contract_id
         and ws_pending.status = 'pending'
-        and ws_pending.client_signature is not null
+        and ws_pending.client_signature is null

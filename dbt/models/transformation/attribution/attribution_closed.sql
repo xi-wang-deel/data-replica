@@ -12,7 +12,7 @@ select
     ad_first_touch as ad,
     0.5 as weight
 from {{ ref('fact_inbound_leads') }}
-where stage_name = 'Closed Won'
+where demo_closed = 1
 union all
 select
     lead_email,
@@ -23,4 +23,4 @@ select
     ad_last_touch as ad,
     0.5 as weight
 from {{ ref('fact_inbound_leads') }}
-where stage_name = 'Closed Won'
+where demo_closed = 1

@@ -72,6 +72,13 @@ view: users {
     description: "The time the user was created"
   }
 
+  dimension_group: User_age {
+    description: "User Age"
+    type: duration
+    sql_end: CURRENT_TIMESTAMP ;;
+    sql_start: ${created_raw} ;;
+  }
+
  #dimension: custom_lead_or_contact_first_name {
   #  type: string
   #  sql: ${TABLE}.custom_lead_or_contact_first_name ;;

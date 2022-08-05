@@ -25,8 +25,8 @@ class VitallyOpperator(BaseOperator):
     tables = {}
     base_url = 'https://rest.vitally.io/resources'
 
-
     def execute(self, context: dict):
+        self.raw_db = os.getenv('SNOWFLAKE_RAW_DB')
         self.missing_cols: Dict[str, set] = {}
         [self._fetch_records(endpoint) for endpoint in ['conversations', 'notes', 'tasks', 'accounts']], 
 
@@ -41,7 +41,10 @@ class VitallyOpperator(BaseOperator):
             format(table, '\n'.join(missing))) for table, missing in self.missing_cols.items()]
         
         Variable.set('vitally_api_refresh', 'false', 'Set to "true" to fully refresh the vitally api dataset')
-        return prep_copy_file(s3, csv_files, 'vitally')
+        query = prep_copy_file(s3, csv_files, 'vitally')
+
+        # Add api notes if not in the list - (This is needed to avoid sending repeted termination ontes notifications)
+        return query if 'vitally_api_notes' not in query else query + f'truncate table {self.raw_db}.api.vitally_api_notes;'
 
 
     def _fetch_records(self, endpoint: str):
@@ -50,7 +53,7 @@ class VitallyOpperator(BaseOperator):
         }
         
         table_name = f'vitally_api_{endpoint}'
-        self.existing_columns = get_table_column_names(os.getenv('SNOWFLAKE_RAW_DB'), 'api', table_name)
+        self.existing_columns = get_table_column_names(self.raw_db, 'api', table_name)
         cursor = ''
 
         if Variable.get('vitally_api_refresh', 'false').lower() == 'true':

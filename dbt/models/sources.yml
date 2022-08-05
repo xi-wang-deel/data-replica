@@ -30,6 +30,8 @@ sources:
       - name: vitally_api_conversations
       - name: vitally_api_tasks
       - name: simplesat_api_data
+      - name: service_desk_escalations
+      - name: slack_users
       
 
   - name: heap

@@ -4,6 +4,7 @@ from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from vitally import VitallyOpperator
+from sql_test import SQLTestOperator
 from slack_utils import slack_alert
 from dbt_utils import DBT_CONFIG
 
@@ -25,18 +26,31 @@ dag = DAG(
     catchup=False,
 )
 
-VitallyOpperator(
+extract = VitallyOpperator(
     task_id='fetch_endpoints',
     dag=dag
-) >> \
-SnowflakeOperator(
+)
+
+load = SnowflakeOperator(
     task_id='stage_data', 
     snowflake_conn_id='snowflake_load_conn', 
     sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
     dag=dag
-) >> \
-BashOperator(
+)
+
+transform = BashOperator(
     dag=dag,
     task_id='dbt_build',
     bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:vitally_api {DBT_CONFIG}'
 )
+
+alter = SQLTestOperator(
+    dag=dag,
+    task_id='termination_alert',
+    slack_conn='slack_termination_notes',
+    test_folders='vitally',
+    message_type='text',
+    msg_header='New termination found',
+)
+
+extract >> load >> [transform, alter]

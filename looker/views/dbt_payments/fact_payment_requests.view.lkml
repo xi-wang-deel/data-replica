@@ -64,4 +64,9 @@ view: fact_payment_requests {
     type: count
     drill_fields: []
   }
+
+  measure: count_distinct_country {
+    type: count_distinct
+    sql: ${employment_country}  ;;
+  }
 }

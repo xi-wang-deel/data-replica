@@ -25,6 +25,7 @@ select
     tr.team_id,
     tr.created_at,
     tr.currency,
+    a.advance_id,
     abs(tr.amount)::float * 0.006 as rev_amount,
     ifnull(r.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
     iff(tr.currency not like 'USD%' and tr_rate = 1, c.conv_rate, tr_rate) as fx_rate,

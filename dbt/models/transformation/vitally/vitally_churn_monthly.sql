@@ -1,6 +1,5 @@
 {{ config(
     materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "vitally",
     tags = ["hourly", "success"]
 ) }}
@@ -17,7 +16,7 @@ with monthly_records as (
         churned_sub_reason,
         count(*) as count_rows
     from
-        {{ ref('vitally_churn_history') }}
+        {{ ref('vitally_churn_daily') }}
     group by 1,2,3,4
     qualify row_number() over (partition by month,organization_id order by count_rows desc) = 1
 )

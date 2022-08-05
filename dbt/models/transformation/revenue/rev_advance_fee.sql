@@ -11,6 +11,7 @@ select
     tr.invoice_id,
     tr.profile_id, 
     tr.team_id,
+    a.advance_id,
     a.approved_at as paid_at, 
     tr.currency,
     abs(a.advance_amount) as advance_amount,

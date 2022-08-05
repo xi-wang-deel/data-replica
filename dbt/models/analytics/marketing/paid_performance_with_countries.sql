@@ -6,7 +6,7 @@
 ) }}
 
 with final_heap_model as (
-    select
+    (select
         period,
         country,
         channel,
@@ -20,8 +20,36 @@ with final_heap_model as (
         {{ ref('attribution_whole_funnel_countries') }}
     where
         period >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads')
-    group by 1,2,3,4
+        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads')
+    group by 1,2,3,4)
+    union
+    (select distinct
+        day as period,
+        country,
+        channel,
+        campaign_name as campaign,
+        0 as attribution_uniques,
+        0 as attribution_demo_booked,
+        0 as attribution_demo_completed,
+        0 as attribution_sqo,
+        0 as attribution_closed_won
+    from --transformation.dbt_attribution.stg_linkedin_campaign_day_country_aggr l
+        {{ ref('stg_linkedin_campaign_day_country_aggr') }}
+    ) --added to have not-available country for join later
+    union
+    (select distinct
+        day as period,
+        country,
+        channel,
+        campaign_name as campaign,
+        0 as attribution_uniques,
+        0 as attribution_demo_booked,
+        0 as attribution_demo_completed,
+        0 as attribution_sqo,
+        0 as attribution_closed_won
+    from --transformation.dbt_attribution.stg_twitter_campaign_day_country_aggr t
+        {{ ref('stg_twitter_campaign_day_country_aggr') }}
+    ) --added to have not-available country for join later
 ),
 
 all_platform_data_google as (

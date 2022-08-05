@@ -199,6 +199,7 @@ view: fact_withdrawal {
 
   parameter: timeframe_end_date {
     type: date_time
+    default_value: "1990-01-01"
     description: "Timeframe end date."
   }
 

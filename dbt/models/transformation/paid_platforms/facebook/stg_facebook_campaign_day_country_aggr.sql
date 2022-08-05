@@ -15,7 +15,7 @@ with campaign_history as (
 select
     date_trunc('day',aci.date) as day,
     coalesce(iff(aci.country = 'XK', 'Kosovo', dc.name),'unknown') as country,
-    c.campaign_id,
+    c.campaign_id::varchar(256) as campaign_id,
     aci.adset_name as campaign_name,
     'facebook_paid_ads' as channel,
     sum(coalesce(aci.inline_link_clicks,0)) as clicks,

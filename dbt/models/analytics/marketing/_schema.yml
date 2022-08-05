@@ -602,7 +602,7 @@ models:
           tests:
             - not_null
             - accepted_values:
-                values: ['linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads']
+                values: ['linkedin_paid_ads','google_paid_ads','facebook_paid_ads','bing_paid_ads','twitter_paid_ads']
 
     - name: resource_downloads_attribution
       description: >

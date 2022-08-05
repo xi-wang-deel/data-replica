@@ -312,11 +312,11 @@ explore: child_invoices {
 
 }
 
-explore: fact_payment_requests_via_api {
+explore: fact_payment_requests {
   from: fact_payment_requests
   join: fact_bts_payment_requests {
     relationship: one_to_one
-    sql_on: ${fact_bts_payment_requests.uuid}=${fact_payment_requests_via_api.external_id} ;;
+    sql_on: ${fact_bts_payment_requests.uuid}=${fact_payment_requests.external_id} ;;
   }
 }
 

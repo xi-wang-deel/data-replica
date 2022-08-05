@@ -522,7 +522,7 @@ view: fact_eor_contracts {
   measure: count_percent {
     type: percent_of_total
     hidden: yes
-    sql: ${count} ;;
+    sql: ${count};;
   }
 
   measure: count_and_percentage_hovering {

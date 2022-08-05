@@ -5,6 +5,21 @@
     tags = ["hourly", "product"]
 ) }}
 
+with deel_premium_created as (
+select
+    contractid as contract_id,
+    createdat as deel_premium_activated_at
+from {{ source('deel_public', 'servicereports') }}
+where type = 'deel_guarantee'
+qualify row_number() over (partition by contract_id order by deel_premium_activated_at asc) = 1
+)
+
+-- Logic for created and activated Deel Premium from Egor Yatsuk - DEV Lead
+-- when Premium is activated by client and contract is signed both sides ServiceReport with type = 'deel_guarantee' is created, createdAt timestamp is the moment when plan is populated in Guarantee table.
+-- Service report can be created for the future period, if the contract effective date is in the next month for example. periodId field identifies when Premium actually starts working, it happens the same date as contract effective date.
+-- So if we need to find when contract got upgraded to Premium - it’s ServiceReport createdAt timestamp.
+-- If we want to know when Premium starts working - it’s not earlier than contract effective date and not later than ServiceReport periodId
+
 select
     c.contract_id,
     'https://admin.deel.network/contracts_new/' || c.contract_oid as admin_dash_link,
@@ -42,7 +57,8 @@ select
     g.plan,
     g.plan_notice_period,
     c.created_at as contract_created_at,
-    g.created_at as guaran_created_at
+    g.created_at as guaran_created_at,
+    dpc.deel_premium_activated_at
 from
     {{ active_snapshot('contract_snapshot') }} as c
     left join {{ active_snapshot('guarantees_snapshot') }} as g
@@ -55,3 +71,5 @@ from
         and tm.dbt_valid_to is null
     left join {{ ref('dim_organization') }} as org
         on tm.organization_id = org.organization_id
+    left join deel_premium_created dpc
+        on dpc.contract_id = c.contract_id
