@@ -4,6 +4,15 @@
     tags = ["netsuite", "hourly"],
     unique_key = "journal_entry_key",
     on_schema_change = "sync_all_columns",
+    post_hook = "
+      update {{ this }} t
+      set t.deleted_at = ifnull(s.date_deleted, s._fivetran_synced)
+      from {{ source('netsuite', 'transactions') }} s
+      where
+          s.transaction_id = t.transaction_id
+          and t.deleted_at is null
+          and (s.date_deleted is not null or s._fivetran_deleted = true)
+    "
 ) }}
 
 
@@ -14,6 +23,21 @@ with entry_types as (
         lower(split(entity, '_')[0]::string) as entity_name
     from {{ source('deel_accounting', 'journalentries') }}
     where deletedat is null
+),
+
+new_transactions as (
+    select transaction_id
+    from {{ source('netsuite', 'transactions') }}
+    {% if is_incremental() %}
+    where _fivetran_synced > (select max(updated_at) from {{ this }}) 
+    {% endif %}
+
+    union
+    select transaction_id
+    from {{ source('netsuite', 'transaction_lines') }}
+    {% if is_incremental() %}
+    where _fivetran_synced > (select max(updated_at) from {{ this }}) 
+    {% endif %}
 )
 
 select
@@ -188,9 +212,4 @@ from
 where
     (ap.fiscal_calendar_id is null
     or ap.fiscal_calendar_id = (select fiscal_calendar_id from {{ source('netsuite', 'subsidiaries') }} where parent_id is null))
-
-    {% if is_incremental() %}
-    and (t._fivetran_synced > (select max(updated_at) from {{ this }}) -- this one might not be needed
-        or tl._fivetran_synced > (select max(updated_at) from {{ this }})
-    )
-    {% endif %}
+    and exists (select 1 from new_transactions where transaction_id = t.transaction_id)
