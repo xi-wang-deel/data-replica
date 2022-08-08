@@ -72,7 +72,6 @@ issues as (
             else '5) No priority'
         end as priority_order,
         sc.name as status_category,
-        multi.value as label_tag,
         case
             when lower(st.name) in ('to do')
                 then 'To Do'
@@ -106,15 +105,6 @@ issues as (
             on sc.id = st.status_category_id
         left join {{ source('jira','issue_type') }} as it
             on it.id = ji.issue_type
-        left join {{ source('jira','issue_multiselect_history') }} as multi
-            on multi.issue_id = ji.id
-            and lower(multi.field_id) like '%label%'
-            and (lower(multi.value) like '%q4_2021%'
-            or lower(multi.value) like '%q1_2022%'
-            or lower(multi.value) like '%q2_2022%'
-            or lower(multi.value) like '%q3_2022%'
-            or lower(multi.value) like '%q4_2022%')
-            and multi.is_active ilike '%true%'
         left join {{ source('jira','user') }} as u
             on u.id = ji.assignee
         left join {{ source('jira','user') }} as u2
@@ -1090,7 +1080,6 @@ combine as (
         ilsp.priority,
         ilsp.priority_order,
         ilsp.status_category,
-        ilsp.label_tag,
         ilsp.status_name,
         ilsp.issue_type,
         ilsp.created_date_category,
@@ -1378,7 +1367,6 @@ select
     priority,
     priority_order,
     status_category,
-    label_tag,
     status_name,
     issue_type,
     created_date_category,

@@ -43,7 +43,7 @@ select
     issues.user_group_dev,
     issues.priority,
     issues.status_category,
-    issues.label_tag,
+    multi_issue.value as label_tag,
     issues.status_name,
     issues.issue_type,
     issues.created_date_category,
@@ -76,7 +76,7 @@ select
     concat('https://letsdeel.atlassian.net/browse/',epics.issue_key) as epic_link,
     epics.priority as epic_priority,
     epics.status_name as epic_status,
-    epics.label_tag as epic_label_tag,
+    multi_epic.value as epic_label_tag,
     epics.impact_field as epic_impact_field,
     epics.ticket_size as epic_ticket_size,
     epics.target_kpi as epic_target_kpi,
@@ -85,12 +85,30 @@ select
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues
             on issues.epic_issue_id = epics.issue_id
+        left join {{ source('jira','issue_multiselect_history') }} as multi_epic
+            on multi_epic.issue_id = epics.issue_id
+            and lower(multi_epic.field_id) like '%label%'
+            and (lower(multi_epic.value) like '%q4_2021%'
+            or lower(multi_epic.value) like '%q1_2022%'
+            or lower(multi_epic.value) like '%q2_2022%'
+            or lower(multi_epic.value) like '%q3_2022%'
+            or lower(multi_epic.value) like '%q4_2022%')
+            and multi_epic.is_active ilike '%true%'
+        left join {{ source('jira','issue_multiselect_history') }} as multi_issue
+            on multi_issue.issue_id = issues.issue_id
+            and lower(multi_issue.field_id) like '%label%'
+            and (lower(multi_issue.value) like '%q4_2021%'
+            or lower(multi_issue.value) like '%q1_2022%'
+            or lower(multi_issue.value) like '%q2_2022%'
+            or lower(multi_issue.value) like '%q3_2022%'
+            or lower(multi_issue.value) like '%q4_2022%')
+            and multi_issue.is_active ilike '%true%'
         left join completed_epics ce
             on epics.epic_name = ce.epic_name
     where
         epics.issue_type = 'Epic'
-        and (lower(epics.label_tag) like '%q4_2021%'
-            or lower(epics.label_tag) like '%q1_2022%'
-            or lower(epics.label_tag) like '%q2_2022%'
-            or lower(epics.label_tag) like '%q3_2022%'
-            or lower(epics.label_tag) like '%q4_2022%')
+--         and (lower(epics.label_tag) like '%q4_2021%'
+--             or lower(epics.label_tag) like '%q1_2022%'
+--             or lower(epics.label_tag) like '%q2_2022%'
+--             or lower(epics.label_tag) like '%q3_2022%'
+--             or lower(epics.label_tag) like '%q4_2022%')

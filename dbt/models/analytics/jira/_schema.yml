@@ -84,7 +84,7 @@ models:
         - name: issue_id
           description: Unique identifier for each ticket created
           tests:
-#            - unique (TODO: to be resolved by Product Team)
+            - unique
             - not_null
         - name: created_at
           description: Timestamp indicating Ticket creation time

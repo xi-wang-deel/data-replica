@@ -105,7 +105,7 @@ select
     ji.priority,
     ji.priority_order,
     ji.status_category,
-    ji.label_tag,
+    ji.labels_array,
     ji.status_name,
     case
         when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to is not null then 'Escalated from ' || ct2.parent_service_help_desk_subgroup
