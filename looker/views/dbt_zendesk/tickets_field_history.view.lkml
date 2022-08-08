@@ -44,6 +44,7 @@ view: tickets_field_history {
       raw,
       time,
       hour_of_day,
+      time_of_day,
       day_of_week,
       day_of_month,
       date,
@@ -54,6 +55,12 @@ view: tickets_field_history {
     ]
     sql: ${TABLE}.updated ;;
   }
+
+ dimension: updated_30m_interval {
+  type: date_time
+   sql: ${TABLE}.updated_half_interval ;;
+  html: {{ rendered_value | date: "%R" }};;
+ }
 
   dimension: user_id {
     type: number
@@ -266,11 +273,47 @@ view: tickets_field_history {
     sql: ${TABLE}.response_time ;;
   }
 
+  dimension: waiting_time_in_seconds_minutes {
+    type: number
+    hidden: yes
+    value_format: "mm:ss"
+    sql: ${TABLE}.waiting_time_seconds / 86400.0 ;;
+  }
+
+  dimension: waiting_time_in_minutes {
+    type: number
+    value_format: "0.00"
+    sql: ${TABLE}.waiting_time_seconds / 60 ;;
+  }
+
+  dimension_group: assignment_time {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.assignment_time ;;
+  }
+
   ########### MEASURES #################
   ######################################
 
   measure: count {
     type: count
+    drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
+  }
+
+  measure: average {
+    type: average
     drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
   }
 
@@ -393,6 +436,56 @@ view: tickets_field_history {
     type: average
     sql: ${time_to_response_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
+  }
+
+  measure: avg_waiting_time {
+    type: average
+    sql: ${waiting_time_in_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_waiting_time]
+  }
+
+  measure: median_waiting_time {
+    type: median
+    sql: ${waiting_time_in_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_waiting_time]
+  }
+
+  measure: median_minutes_seconds_waiting_time {
+    type: median
+    sql: ${waiting_time_in_seconds_minutes} ;;
+    value_format: "[hh]:mm:ss"
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_waiting_time]
+  }
+
+  measure: avg_minutes_seconds_waiting_time {
+    type: average
+    sql: ${waiting_time_in_seconds_minutes} ;;
+    value_format: "[hh]:mm:ss"
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_waiting_time]
+  }
+
+
+
+  measure: pct_breach_higher_2m {
+    type: number
+    label: "% Breach RT in Chats (More than 2m) "
+    group_label: "CX Breach measures"
+    value_format: "0.00\%"
+    sql:
+    coalesce(sum(case when(case when ${tickets.is_responded_to} = true then ((${TABLE}.time_to_response_seconds)/60) end)>2 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
+  }
+
+  measure: pct_breach_frt_higher_8hs {
+    type: number
+    label: "% Breach RT in Emails (More than 8hs) "
+    group_label: "CX Breach measures"
+    value_format: "0.00\%"
+    sql:
+    coalesce(sum(case when(case when ${tickets.is_responded_to} = true then ((${TABLE}.time_to_response_seconds)/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
   }
 
