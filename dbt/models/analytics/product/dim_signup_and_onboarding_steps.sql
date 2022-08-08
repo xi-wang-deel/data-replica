@@ -79,7 +79,7 @@ additional_aggregations as (
             when groups_minutes_spent_on_each_step = '5d-6d' then 12
             when groups_minutes_spent_on_each_step = '6d-7d' then 13
             when groups_minutes_spent_on_each_step = '7d<' then 14
-         end as groups_number
+         end as groups_minutes_spent_on_each_step_number
     from {{ active_snapshot('profile_snapshot') }} dp
     left join remove_duplicates rd on rd.profile_id = dp.profile_id
     where dp.created_at > '2022-07-07 06:00:00.000000000'
@@ -98,6 +98,8 @@ select
     ac.seconds_spent_at_each_step,
     ac.funnel_steps_number,
     ac.signup_or_onboarding_step,
-    sum(ifnull(seconds_spent_at_each_step,0)) over (partition by ac.profile_id ) as total_time_spent_on_all_steps
+    sum(ifnull(seconds_spent_at_each_step,0)) over (partition by ac.profile_id ) as total_time_spent_on_all_steps,
+    groups_minutes_spent_on_each_step,
+    groups_minutes_spent_on_each_step_number
 from additional_aggregations ac
 
