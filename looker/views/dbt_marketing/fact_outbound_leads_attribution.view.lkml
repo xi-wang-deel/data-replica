@@ -20,7 +20,7 @@ view: outbound_leads {
 
   dimension: company_size {
     type: string
-    sql: ${TABLE}."COMPANY_SIZE" ;;
+    sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
   }
 
   dimension: phone_number {
