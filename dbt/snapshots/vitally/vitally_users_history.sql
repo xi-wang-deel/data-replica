@@ -8,7 +8,8 @@
     strategy = 'check',
     check_cols = 'all',
     post_hook = ["delete from {{this}} where dbt_valid_to < date_trunc(hour, current_timestamp) - interval '24 hour'",
-                "update {{ this }} t set t.deleted_at = current_timestamp where t.deleted_at is null and not exists (select 1 from {{ ref('dim_profile') }} o where o.profile_id = t.profile_id)"
+                "update {{ this }} t set t.deleted_at = current_timestamp where t.deleted_at is null and not exists (select 1 from {{ ref('dim_profile') }} o where o.profile_id = t.profile_id)",
+                "update {{ this }} t set t.deleted_at = current_timestamp where t.deleted_at is null and t.vitally_accounts_id is not null and not exists (select 1 from {{ ref('dim_organization') }} o where o.organization_id = t.vitally_accounts_id)"
                 ]  )
 }}
 
