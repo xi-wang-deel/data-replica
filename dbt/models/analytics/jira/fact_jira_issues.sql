@@ -177,6 +177,8 @@ select
     ji.contracts_core_oshd_tier,
     ji.extra_oshd_tier,
     ji.shield_oshd_tier,
+    ji.integrations_oshd_tier,
+    ji.eor_oshd_tier,
     ji.oshd_subcategory,
     ji.oshd_subcategory_2,
     ji.oshd_gap_type,

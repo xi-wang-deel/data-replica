@@ -24,7 +24,6 @@ oshd_tickets as (
         cast(date_trunc('month', oshd.created_at) as date) as month,
         sum(case when oshd.payments_oshd_tier = 'Tier 3' then 1 else 0 end) as payments_oshd_tickets,
         sum(case when oshd.payments_oshd_tier = 'Tier 2' then 1 else 0 end) as payments_oshd_tier2_tickets,
-        sum(case when (oshd.team_handling = 'EOR Team' or oshd.oshd_team_handling = 'EOR Engineering Team') then 1 else 0 end) as eor_oshd_tickets,
         sum(case when oshd.contracts_core_oshd_tier = 'Tier 3' then 1 else 0 end) as contracts_core_oshd_tickets,
         sum(case when oshd.contracts_core_oshd_tier = 'Tier 2' then 1 else 0 end) as contracts_core_oshd_tier2_tickets,
         sum(case when oshd.extra_oshd_tier = 'Tier 3' then 1 else 0 end) as extra_oshd_tickets,
@@ -38,7 +37,11 @@ oshd_tickets as (
         sum(case when oshd.ops_service_help_desk_subgroup = 'Core Operations Service Desk' then 1 else 0 end) as core_ops_oshd_tickets,
         sum(case when oshd.ops_service_help_desk_subgroup = 'TechOps - Product Bug Reporting & Technical Operations Request' and issue_type = 'TechOps - EOR' then 1 else 0 end) as eor_tech_ops_oshd_tickets,
         sum(case when oshd.onboarding_oshd_tier = 'Tier 3' then 1 else 0 end) as onboarding_oshd_tickets,
-        sum(case when oshd.onboarding_oshd_tier = 'Tier 2' then 1 else 0 end) as onboarding_oshd_tier2_tickets
+        sum(case when oshd.onboarding_oshd_tier = 'Tier 2' then 1 else 0 end) as onboarding_oshd_tier2_tickets,
+        sum(case when oshd.integrations_oshd_tier = 'Tier 3' then 1 else 0 end) as integrations_oshd_tickets,
+        sum(case when oshd.integrations_oshd_tier = 'Tier 2' then 1 else 0 end) as integrations_oshd_tier2_tickets,
+        sum(case when oshd.eor_oshd_tier = 'Tier 3' then 1 else 0 end) as eor_oshd_tickets,
+        sum(case when oshd.eor_oshd_tier = 'Tier 2' then 1 else 0 end) as eor_oshd_tier2_tickets
     from {{ ref('fact_jira_issues') }} oshd
     where oshd.project_key = 'OSHD'
     group by 1
