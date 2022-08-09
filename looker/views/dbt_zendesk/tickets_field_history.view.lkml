@@ -169,6 +169,11 @@ view: tickets_field_history {
     sql: ${TABLE}.assigned_agent_pod ;;
   }
 
+  dimension: assigned_agent_age {
+    type: string
+    sql: ${TABLE}.assigned_agent_age ;;
+  }
+
   dimension: assigned_agent_timezone {
     type: string
     sql: ${TABLE}.assigned_agent_timezone ;;

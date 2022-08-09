@@ -206,7 +206,8 @@ select
     ji.product_line_assignment,
     ji.zd_escalator,
     ji.zd_escalator_team,
-    ji.zd_escalator_pod
+    ji.zd_escalator_pod,
+    ji.zd_escalator_age
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id

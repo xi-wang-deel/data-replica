@@ -663,6 +663,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."ZD_ESCALATOR_POD";;
   }
 
+  dimension: zd_escalator_age {
+    type: string
+    sql: ${TABLE}."ZD_ESCALATOR_AGE";;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

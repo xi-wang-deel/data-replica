@@ -415,6 +415,11 @@ view: tickets{
     sql: ${TABLE}.inbound_or_outbound;;
   }
 
+  dimension: support_internal_help_request_type {
+    type: string
+    sql: ${TABLE}.custom_support_internal_help_request_type;;
+  }
+
   #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {
@@ -1730,6 +1735,11 @@ view: tickets{
   dimension: csat_agent_pod {
     type: string
     sql: ${TABLE}.csat_agent_pod ;;
+  }
+
+  dimension: csat_agent_age {
+    type: string
+    sql: ${TABLE}.csat_agent_age ;;
   }
 
   dimension_group: initially_assigned{

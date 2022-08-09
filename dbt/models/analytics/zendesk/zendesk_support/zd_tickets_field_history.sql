@@ -237,6 +237,7 @@ select
     ur2.support_team_lead as assigned_agent_team_lead,
     ur2.role as assigned_agent_role,
     ur2.pod_affiliation as assigned_agent_pod,
+    ur2.user_age as assigned_agent_age,
     ur2.iana_time_zone as assigned_agent_timezone,
     case
         when (sp2.support_user_id is not null)

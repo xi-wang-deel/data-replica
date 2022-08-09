@@ -57,6 +57,12 @@ view: evaluations {
     sql: ${TABLE}."POD_AFFILIATION" ;;
   }
 
+  dimension: agent_age {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."agent_age" ;;
+  }
+
   dimension: team_leader_id {
     hidden:  yes
     type: string

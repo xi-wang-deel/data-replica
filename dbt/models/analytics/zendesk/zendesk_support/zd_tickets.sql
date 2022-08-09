@@ -308,6 +308,8 @@ select
     tic.custom_sunshine_user_id,
     tic.custom_sunshine_conversation_id,
     tic.custom_employee_country,
+    tic.custom_support_internal_help_request_type,
+
     dar.deel_advance_decision,
     dar.poa_decision,
     dar.eor_quote_decision,
@@ -320,6 +322,7 @@ select
     coalesce(ur3.name, ur2.name, tic.custom_agent_owning_csat) as custom_agent_owning_csat,
     coalesce(ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
     coalesce(ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
+    coalesce(ur3.user_age, ur2.user_age) as csat_agent_age,
     coalesce(ss.agent_csta_reason, tic.custom_csat_reason) as custom_csat_reason,
     coalesce(ss.agent_resolution, tic.custom_agent_resolution) as custom_agent_resolution,
     coalesce(ss.other_feedback, tic.custom_other_feedback) as custom_other_feedback,

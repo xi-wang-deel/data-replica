@@ -1115,7 +1115,8 @@ zd_escalator as (
         ifh.value,
         u.name as zd_escalator,
         u.support_team_lead as zd_escalator_team,
-        u.pod_affiliation as zd_escalator_pod
+        u.pod_affiliation as zd_escalator_pod,
+        u.user_age as zd_escalator_age
     from {{ source('jira','issue_field_history') }} as ifh
         left join {{ ref('zd_users') }} as u
             on u.id::string = ifh.value::string
@@ -1297,7 +1298,8 @@ combine as (
         pla.name as product_line_assignment,
         ze.zd_escalator,
         ze.zd_escalator_team,
-        ze.zd_escalator_pod
+        ze.zd_escalator_pod,
+        ze.zd_escalator_age
 
     from
         issues as ilsp
@@ -1523,7 +1525,8 @@ select
     product_line_assignment,
     zd_escalator,
     zd_escalator_team,
-    zd_escalator_pod
+    zd_escalator_pod,
+    zd_escalator_age
 
 from combine
 
