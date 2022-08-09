@@ -3288,6 +3288,50 @@ view: tickets{
 
 
 
+  ########################## Cohort CX EndUser Ager - LifeCycle Tickets ###############
+  dimension: months_since_user_created{
+    type: number
+    sql: datediff(month, ${enduser_profile.created_date}, ${created_date})  ;;
+  }
+
+
+  parameter: cohort_value_type {
+    group_label: "Parameters"
+    type: unquoted
+    allowed_value: { label: "Contact Rate Over Active Contractors" value: "contractors"}
+    allowed_value: {label: "Contact Rate Over Active Clients" value: "clients"}
+    allowed_value: {label: "Contact Rate Over Active Contracts" value: "contracts_active"}
+    allowed_value: {label: "Contact Rate Over Active Contractors Contracts" value: "contractors_contracts"}
+    allowed_value: {label: "Contact Rate Over Active EOR Contracts" value: "eor_contracts"}
+    allowed_value: {label: "Contact Rate Over Active Card Users" value: "card_users"}
+  }
+
+  measure: cohort_field_denom {
+    group_label: "Parameter Fields"
+    label_from_parameter: cohort_value_type
+    type: number
+    sql:  {% if cohort_value_type._parameter_value == 'contractors' %}
+            ${zd_chatloads_per_active.overall_contractors_active}
+          {% elsif cohort_value_type._parameter_value == 'clients' %}
+            ${zd_chatloads_per_active.overall_clients_active}
+          {% elsif cohort_value_type._parameter_value == 'contracts_active' %}
+            ${zd_chatloads_per_active.overall_contractors_active}
+          {% elsif cohort_value_type._parameter_value == 'contractors_contracts' %}
+            ${zd_chatloads_per_active.overall_contractors_contracts}
+          {% elsif cohort_value_type._parameter_value == 'eor_contracts' %}
+            ${zd_chatloads_per_active.overall_eor_contracts}
+          {% elsif cohort_value_type._parameter_value == 'card_users' %}
+            ${zd_chatloads_per_active.overall_total_distinct_card_users}
+          {% else %}
+            NULL
+          {% endif %} ;;
+    value_format: "0"
+  }
+
+
+
+
+
   #######################
 
 
