@@ -4,6 +4,9 @@
     tags = ["hourly", "success"]
 ) }}
 
+-- Description:
+-- This table is designed for seeing the tasks and notes from the vitally api output. This provides a single source for tracking vitally productivity.
+-- The purpose of this source is to provide a base level to build analytical aggregations.
 
 select
     vt.task_id as object_id,
@@ -13,7 +16,7 @@ select
     vcat.name as category_name,
     vt.assigned_to as assignee_id,
     vu.name as assignee_name,
-    vu.email as assignee_email,
+    vu.email as assignee_email, -- include emails for join to interal deel users
     'Task' as type,
     vt.name as subject,
     vt.created_at,
@@ -30,7 +33,7 @@ from {{ ref('vitally_api_tasks') }} vt
     left join {{ ref('vitally_api_accounts') }} va
         on va.account_id = vt.account_id
 
-union all
+union all -- union the tasks and notes into a single source
 
 select
     vn.note_id as object_id,
@@ -40,12 +43,12 @@ select
     vcat.name as category_name,
     vn.author_id as assignee_id,
     vu.name as assignee_name,
-    vu.email as assignee_email,
+    vu.email as assignee_email, -- include emails for join to interal deel users
     'Note' as type,
     vn.subject as subject,
     vn.created_at,
-    vn.note_date as due_date,
-    null as completed_at,
+    vn.note_date as due_date, -- use the note date as the due_date
+    null as completed_at, -- there is NO completed at field - we use the due date to assume a note past its date is complete
     vn.note as description,
     vn.tags,
     null as projects

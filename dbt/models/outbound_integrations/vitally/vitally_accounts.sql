@@ -5,7 +5,8 @@
     tags = ["hourly", "vitally"]
 ) }}
 
--- Description: this is the outbound accounts table that populates the data in Vitally.
+-- Description:
+-- This is the outbound accounts table that populates the data in Vitally.
 -- This pulls from the snapshot table to only include active records.
 
 select

@@ -5,6 +5,10 @@
   )
 }}
 
+-- Description:
+-- This table is designed to track changes in the salesforce accounts snapshot by day.
+-- The purpose of this table is to attribute account values and assignments to historical dates.
+
 select
     coalesce(d.date,dd.date) as date,
     ao.organization_id,
@@ -32,6 +36,6 @@ from
         on a.dbt_valid_to is null
         and dd.date = current_date
 where coalesce(d.date,dd.date) is not null
--- use qualify to remove any duplicate for the current date
-qualify row_number() over (partition by a.account_id, coalesce(d.date,dd.date) order by a.dbt_valid_to nulls first) = 1
+    and a.is_deleted = false -- remove salesforce records with is_deleted = true
+qualify row_number() over (partition by a.account_id, coalesce(d.date,dd.date) order by a.dbt_valid_to nulls first) = 1 -- use qualify to remove any duplicate for the current date
 
