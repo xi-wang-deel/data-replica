@@ -352,6 +352,30 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."UAN_NUMBER";;
   }
 
+  dimension: resume_degree {
+    type:  string
+    group_label: "Portugal Specific fields"
+    sql: ${TABLE}."RESUME_DEGREE";;
+  }
+
+  dimension: education_area {
+    type:  string
+    group_label: "Portugal Specific fields"
+    sql: ${TABLE}."EDUCATION_AREA";;
+  }
+
+  dimension: household_constitution {
+    type:  string
+    group_label: "Portugal Specific fields"
+    sql: ${TABLE}."HOUSEHOLD_CONSTITUTION";;
+  }
+
+  dimension: number_of_children {
+    type:  string
+    group_label: "Portugal Specific fields"
+    sql: ${TABLE}."NUMBER_OF_CHILDREN";;
+  }
+
   ####### MEASURES ##########
 
   measure: count {
