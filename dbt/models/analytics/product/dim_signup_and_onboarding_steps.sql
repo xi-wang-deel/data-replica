@@ -29,6 +29,7 @@ additional_aggregations as (
         rd.current_step_completed_datetime,
         lag(rd.current_step_completed_datetime) over (partition by rd.profile_id order by rd.current_step_completed_datetime asc) as previous_step_completed_datetime,
         datediff(second, previous_step_completed_datetime, rd.current_step_completed_datetime) as seconds_spent_at_each_step,
+        datediff(second, previous_step_completed_datetime, rd.current_step_completed_datetime) / 60 as minutes_spent_at_each_step,
         case
             when rd.current_step = 'USER_REGISTERED' and profile_type = 'contractor' then 1
             when rd.current_step = 'PROFILE_TYPE_CHOSEN' and profile_type = 'contractor' then 2
@@ -49,21 +50,21 @@ additional_aggregations as (
             when rd.current_step in ('SIGN_YOUR_CONTRACT', 'CREATE_A_CONTRACT', 'VERIFY_YOUR_IDENTITY', 'VERIFY_YOUR_SHAREHOLDERS', 'UPLOAD_COMPLIANCE_DOCUMENTS', 'UPLOAD_COMPLIANCE_DOCUMENTS', 'SET_A_WITHDRAWAL_METHOD', 'ONBOARDING_COMPLETED') then 'onboarding_step'
         end as signup_or_onboarding_step, -- will add all other profile types steps gradually
         case
-            when seconds_spent_at_each_step/60 >= 0 and seconds_spent_at_each_step/60 <= 10 then '<10m'
-            when seconds_spent_at_each_step/60 > 10 and seconds_spent_at_each_step/60 <= 20 then '10m-20m'
-            when seconds_spent_at_each_step/60 > 20 and seconds_spent_at_each_step/60 <= 30 then '20m-30m'
-            when seconds_spent_at_each_step/60 > 30 and seconds_spent_at_each_step/60 <= 60 then '30m-1h'
-            when seconds_spent_at_each_step/60 > 60 and seconds_spent_at_each_step/60 <= 120 then '1h-2h'
-            when seconds_spent_at_each_step/60 > 120 and seconds_spent_at_each_step/60 <= 720 then '2h-12h'
-            when seconds_spent_at_each_step/60 > 720 and seconds_spent_at_each_step/60 <= 1440 then '12h-1d'
-            when seconds_spent_at_each_step/60 > 1440 and seconds_spent_at_each_step/60 <= 2880 then '1d-2d'
-            when seconds_spent_at_each_step/60 > 2880 and seconds_spent_at_each_step/60 <= 4320 then '2d-3d'
-            when seconds_spent_at_each_step/60 > 4320 and seconds_spent_at_each_step/60 <= 5760 then '3d-4d'
-            when seconds_spent_at_each_step/60 > 5760 and seconds_spent_at_each_step/60 <= 7200 then '4d-5d'
-            when seconds_spent_at_each_step/60 > 7200 and seconds_spent_at_each_step/60 <= 8640 then '5d-6d'
-            when seconds_spent_at_each_step/60 > 8640 and seconds_spent_at_each_step/60 <= 10080 then '6d-7d'
-            when seconds_spent_at_each_step/60 > 10080  then '7d<'
-        end as  groups_minutes_spent_on_each_step,
+            when minutes_spent_at_each_step >= 0 and minutes_spent_at_each_step <= 10 then '<10m'
+            when minutes_spent_at_each_step > 10 and minutes_spent_at_each_step <= 20 then '10m-20m'
+            when minutes_spent_at_each_step > 20 and minutes_spent_at_each_step <= 30 then '20m-30m'
+            when minutes_spent_at_each_step > 30 and minutes_spent_at_each_step <= 60 then '30m-1h'
+            when minutes_spent_at_each_step > 60 and minutes_spent_at_each_step <= 120 then '1h-2h'
+            when minutes_spent_at_each_step > 120 and minutes_spent_at_each_step <= 720 then '2h-12h'
+            when minutes_spent_at_each_step > 720 and minutes_spent_at_each_step <= 1440 then '12h-1d'
+            when minutes_spent_at_each_step > 1440 and minutes_spent_at_each_step <= 2880 then '1d-2d'
+            when minutes_spent_at_each_step > 2880 and minutes_spent_at_each_step <= 4320 then '2d-3d'
+            when minutes_spent_at_each_step > 4320 and minutes_spent_at_each_step <= 5760 then '3d-4d'
+            when minutes_spent_at_each_step > 5760 and minutes_spent_at_each_step <= 7200 then '4d-5d'
+            when minutes_spent_at_each_step > 7200 and minutes_spent_at_each_step <= 8640 then '5d-6d'
+            when minutes_spent_at_each_step > 8640 and minutes_spent_at_each_step <= 10080 then '6d-7d'
+            when minutes_spent_at_each_step > 10080 then '7d<'
+        end as groups_minutes_spent_on_each_step,
         case
             when groups_minutes_spent_on_each_step = '<10m' then 1
             when groups_minutes_spent_on_each_step = '10m-20m' then 2
@@ -96,6 +97,7 @@ select
     ac.current_step_completed_datetime,
     ac.previous_step_completed_datetime,
     ac.seconds_spent_at_each_step,
+    ac.minutes_spent_at_each_step,
     ac.funnel_steps_number,
     ac.signup_or_onboarding_step,
     sum(ifnull(seconds_spent_at_each_step,0)) over (partition by ac.profile_id ) as total_time_spent_on_all_steps,
