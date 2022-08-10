@@ -146,6 +146,18 @@ view: fact_screenings {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN ${screening_month}
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${screening_quarter}
     END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - screening date."
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    END ;;
     description: "Dynamic timeframe allowing date agregation in filters - created date."
   }
 
