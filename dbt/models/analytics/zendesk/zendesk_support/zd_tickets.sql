@@ -262,6 +262,7 @@ deel_users as (
 )
 
 select
+    distinct
     tic.id,
     tic.allow_channelback,
     tic.assignee_id,
