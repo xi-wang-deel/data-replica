@@ -60,7 +60,7 @@ view: evaluations {
   dimension: agent_age {
     type: string
     group_label: "Evaluations"
-    sql: ${TABLE}."agent_age" ;;
+    sql: ${TABLE}."AGENT_AGE" ;;
   }
 
   dimension: team_leader_id {
