@@ -178,6 +178,11 @@ view: fact_emails {
     sql: ${TABLE}."OTHER_RECIPIENTS" ;;
   }
 
+  dimension: is_employee {
+    type: string
+    sql: case when ${TABLE}."IS_EMPLOYEE" is not null then 'Yes' else 'No' end;;
+  }
+
   measure: count {
     type: count
     drill_fields: [email_template_name]

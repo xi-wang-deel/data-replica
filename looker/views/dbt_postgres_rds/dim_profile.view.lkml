@@ -8,6 +8,12 @@ view: dim_profile {
     sql: ${TABLE}."AGE";;
   }
 
+  dimension: users_id {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."USER_ID";;
+  }
+
   dimension: age_bracket {
     type: string
     sql: ${TABLE}."AGE_BRACKET";;
