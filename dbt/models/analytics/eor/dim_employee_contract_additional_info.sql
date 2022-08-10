@@ -73,7 +73,12 @@ select
     c.data['additionalInfo']['UANNumber']::varchar as uan_number,
     c.data['additionalInfo']['cprSocialSecurityNumber']::varchar as cpr_social_security_number,
     c.data['additionalInfo']['mainOrSecondTaxation']::varchar as main_or_second_taxation,
-    c.data['additionalInfo']['PESEL']::varchar as pesel_number
+    c.data['additionalInfo']['PESEL']::varchar as pesel_number,
+    c.data['additionalInfo']['resumeDegree']::varchar as resume_degree,
+    c.data['additionalInfo']['educationArea']::varchar as education_area,
+    c.data['additionalInfo']['householdConstitution']::varchar as household_constitution,
+    c.data['additionalInfo']['numberOFChildren']::varchar as number_of_children
+
 from
     {{ active_snapshot('contract_snapshot') }} as c
 where

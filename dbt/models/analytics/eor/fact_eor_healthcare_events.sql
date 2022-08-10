@@ -40,6 +40,11 @@ first_time_offered as (
 ),
 
 -- ENROLLMENTS
+dates as (
+    select distinct date_trunc(month, date) as date_month
+    from {{ ref('dim_date') }}
+    where date >='2022-07-01' and date < current_date()
+),
 
 healthcare_enrollments_monthly as (
     -- TEMP - READ FROM CSV INGEST FILE
@@ -47,22 +52,33 @@ healthcare_enrollments_monthly as (
         eor.contract_id,
         eor.eor_contract_id,
         csv.ingest_month as date_month,
-        csv.premium_paid,
+        0 as premium_paid, -- CSV is reliable only in terms of enrollments, premiums do not match
         csv.health_plan_id as employee_selected_health_plan_id
     from {{ ref('healthcare_ingest_file') }} csv
     left join {{ ref('fact_contracts') }} fc on fc.contract_oid = csv.contract_oid
     left join {{ ref('fact_eor_contracts') }} eor on eor.contract_id = fc.contract_id
+    where date_month < '2022-07-01'
 
---     select
---       contract_id,
---       eor_contract_id,
---       date_trunc(month, dbt_valid_from) as date_month,
---       max(health_insurance_amount_realized) as premium_paid,
---       max(employee_selected_health_plan_id) as employee_selected_health_plan_id
---     from {{ ref('eor_contract_snapshot') }}
---     where health_insurance_amount_realized is not null
---         and to_char(dbt_valid_from, 'yyyy-mm-dd') in ('2022-04-14', '2022-05-14', '2022-06-15', '2022-07-16')
---     group by 1, 2, 3
+    union all
+
+    select
+        o.contract_id,
+        o.eor_contract_id,
+        dates.date_month as date_month,
+        max(o.health_insurance_amount_realized) as premium_paid,
+        max(o.employee_selected_health_plan_id) as employee_selected_health_plan_id
+    from
+        {{ ref('eor_contract_snapshot') }} o
+            join dates
+    where
+        o.deleted_at is null
+        and o._fivetran_deleted = false
+        and o.dbt_valid_from = (
+            select max(i.dbt_valid_from)
+            from {{ ref('eor_contract_snapshot') }} i
+            where o.eor_contract_id = i.eor_contract_id and i.dbt_valid_from <= last_day(dates.date_month)::timestamp)
+        and o.health_insurance_last_ingest_at between dates.date_month and last_day(dates.date_month)
+    group by 1, 2, 3
 ),
 
 new_health_enrolments as (
@@ -194,9 +210,9 @@ select
     merged.premium_paid / fx.fx_rate as premium_paid_usd,
     merged.employee_selected_health_plan_id,
     case
-        when merged.event_timestamp >= '2021-08-01' and hprov.name = 'Canada life' then merged.premium_paid * 0.1 --Sterling
-        when merged.event_timestamp >= '2021-08-01' and hprov.name ilike '%unisure%' then merged.premium_paid * 0.05 --Unisure
-        when merged.event_timestamp >= '2022-02-01' and hprov.name = 'Interesse' then merged.premium_paid * 0.1 --Interesse
+        when merged.event_timestamp >= '2021-08-01' and hprov.name = 'Canada life' then merged.premium_paid / fx.fx_rate * 0.1 --Sterling
+        when merged.event_timestamp >= '2021-08-01' and hprov.name ilike '%unisure%' then merged.premium_paid / fx.fx_rate * 0.05 --Unisure
+        when merged.event_timestamp >= '2022-02-01' and hprov.name = 'Interesse' then merged.premium_paid / fx.fx_rate * 0.1 --Interesse
     else 0 end as revenue_premium_share_usd
 from merged
 left join {{ ref('fact_contracts') }} fc on fc.contract_id = merged.contract_id

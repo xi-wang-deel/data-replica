@@ -430,14 +430,12 @@ view: paid_performance {
     }
 
     measure: total_cumulative_demos {
-      value_format: "$###,###.00"
       type: sum
       sql: ${cumulative_demos_booked} ;;
       drill_fields: [detail*]
     }
 
     measure: total_cumulative_sqos {
-      value_format: "$###,###.00"
       type: sum
       sql: ${cumulative_sqos} ;;
       drill_fields: [detail*]

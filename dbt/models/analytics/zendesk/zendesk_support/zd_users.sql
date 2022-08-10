@@ -30,6 +30,7 @@ select
     u.authenticity_token,
     u.chat_only,
     u.created_at,
+    datediff('month', u.created_at, current_date()) as user_age,
     u.custom_role_id,
     u.details,
     u.email,

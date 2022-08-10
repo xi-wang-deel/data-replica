@@ -7,6 +7,7 @@ include: "../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_jira/*.view.lkml"
 include: "../views/dbt_zendesk/*.view.lkml"
+include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -254,6 +255,22 @@ explore: fact_jira_issues {
       view_label: "Ι ZD Requester Organization Postgres DB Details"
       type: left_outer
       sql_on: ${requester.profile_organization_id} = ${organization.id} ;;
+      relationship: one_to_one
+    }
+
+    join: enduser_profile {
+      from: dim_profile
+      view_label: "Ι ZD Requester Profile Postgres DB Details"
+      type: left_outer
+      sql_on: ${requester.email} = ${enduser_profile.email} ;;
+      relationship: one_to_one
+    }
+
+    join: zd_chatloads_per_active {
+      from: zd_chatloads_per_active
+      view_label: "Ι ZD Support Ticket Rate"
+      type: left_outer
+      sql_on: ${zd_chatloads_per_active.ticket_id} = ${tickets.id} ;;
       relationship: one_to_one
     }
 

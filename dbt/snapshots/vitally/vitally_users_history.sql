@@ -7,8 +7,10 @@
     unique_key = 'user_key',
     strategy = 'check',
     check_cols = 'all',
-    post_hook = "delete from {{this}} where dbt_valid_to < date_trunc(hour, current_timestamp) - interval '3 hour'"
-  )
+    post_hook = ["delete from {{this}} where dbt_valid_to < date_trunc(hour, current_timestamp) - interval '24 hour'",
+                "update {{ this }} t set t.deleted_at = current_timestamp where t.deleted_at is null and not exists (select 1 from {{ ref('dim_profile') }} o where o.profile_id = t.profile_id)",
+                "update {{ this }} t set t.deleted_at = current_timestamp where t.deleted_at is null and t.vitally_accounts_id is not null and not exists (select 1 from {{ ref('dim_organization') }} o where o.organization_id = t.vitally_accounts_id)"
+                ]  )
 }}
 
 -- Note: The post hook in the model configuration will filter to only keep current records or changes with the last 3 hours.
@@ -272,7 +274,8 @@ users as (
         p.country,
         p.last_paid_invoice,
         p.is_churn,
-        p.last_login
+        p.last_login,
+        true as is_active
     from
         {{ ref('dim_profile') }} p
         left join {{ ref('base_profile_organization_mapping') }} m -- This could be an inner join to remove internal orgs
@@ -281,7 +284,7 @@ users as (
     where p.profile_type = 'client'
 
     union all
-    select distinct
+    select
         p.profile_id,
         p.last_sf_contact_id,
         p.profile_type as user_type,
@@ -294,7 +297,9 @@ users as (
         p.country,
         null as last_paid_invoice,
         null as is_churn,
-        null as last_login
+        null as last_login,
+        listagg(iff(exists (select 1 from {{ ref('fact_contracts') }} where is_active_now = true and contract_id = m.contract_id),true,false)) like '%true%' as is_active
+
     from
         {{ ref('dim_profile') }} p
         left join {{ ref('base_profile_organization_contract_mapping') }} m -- This could be an inner join to remove internal orgs
@@ -303,10 +308,10 @@ users as (
     where
         p.profile_type = 'contractor'
         and not exists (select 1 from {{ ref('fact_eor_contracts') }} fec left join {{ ref('dim_eors') }} eor on fec.eor_id = eor.eor_id where eor.eor_profile_id = p.profile_id)
-        and exists (select 1 from {{ ref('fact_contracts') }} where is_active_now = true and contract_id = m.contract_id)
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13
 
     union all
-    select distinct
+    select
         eor.employee_profile_id as profile_id,
         null as last_sf_contact_id,
         'eor' as user_type,
@@ -319,7 +324,8 @@ users as (
         cl.country,
         null as last_paid_invoice,
         null as is_churn,
-        null as last_login
+        null as last_login,
+        listagg(client.is_active_now) like '%true%' as is_active
     from
         {{ ref('fact_eor_contracts') }} eor
         join {{ ref('fact_contracts') }} client
@@ -327,12 +333,11 @@ users as (
         join {{ ref('dim_profile') }} cl
             on eor.employee_profile_id = cl.profile_id
             and cl.profile_type = 'contractor'
-    where
-        client.is_active_now = true
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13
 )
 
 select
-    {{ dbt_utils.surrogate_key(['u.profile_id','u.organization_id']) }} as user_key,
+    {{ dbt_utils.surrogate_key(['u.profile_id','u.organization_id','u.user_type']) }} as user_key,
     u.profile_id,
     u.last_sf_contact_id,
     u.user_type,
@@ -387,7 +392,9 @@ select
     cpri.min_processing_start,
     cpri.count_days_processing,
     cpri.count_processing_invoices,
-    cpri.usd_amount_processing_invoices
+    cpri.usd_amount_processing_invoices,
+    u.is_active,
+    null::timestamp as deleted_at
 
 from
     users u

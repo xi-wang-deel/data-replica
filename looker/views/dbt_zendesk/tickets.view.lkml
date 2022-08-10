@@ -73,6 +73,12 @@ view: tickets{
     sql: ${TABLE}.created_at ;;
   }
 
+  dimension: created_30m_interval {
+    type: date_time
+    sql: ${TABLE}.created_half_interval ;;
+    html: {{ rendered_value | date: "%R" }};;
+  }
+
   dimension: custom_github_issue {
     type: string
     sql: ${TABLE}.custom_github_issue ;;
@@ -407,6 +413,11 @@ view: tickets{
   dimension: inbound_or_outbound {
     type: string
     sql: ${TABLE}.inbound_or_outbound;;
+  }
+
+  dimension: support_internal_help_request_type {
+    type: string
+    sql: ${TABLE}.custom_support_internal_help_request_type;;
   }
 
   #### CUSTOM DIMENSIONS ####
@@ -1726,6 +1737,11 @@ view: tickets{
     sql: ${TABLE}.csat_agent_pod ;;
   }
 
+  dimension: csat_agent_age {
+    type: string
+    sql: ${TABLE}.csat_agent_age ;;
+  }
+
   dimension_group: initially_assigned{
     group_label: "CX dimensions"
     #hidden:  yes
@@ -2038,6 +2054,67 @@ view: tickets{
             else 'false'
           end;;
   }
+
+  dimension: has_tags_user_non_responsive {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}.tags_non_responsive = 1 then true else false end;;
+    description: "Tickets with a tag of User non-responsive from the initial_message."
+  }
+
+  dimension: is_chat_abandoned_by_enduser_after_5m_rt {
+    label: "End-User Abandoned chat after Waiting 5m "
+    group_label: "CX dimensions"
+    type: yesno
+    sql:${TABLE}.enduser_abandoned_after_5m_frt ;;
+    description: "Tickets with a tag of User non-responsive from the initial_message."
+  }
+
+  measure: count_abandoned_chats {
+    group_label: "CX measures"
+    label: "Count Abandoned Chats"
+    type: count_distinct
+    filters: {
+      field: is_chat_abandoned_by_enduser_after_5m_rt
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count chats enduser never replied back (and response time was higher than 5m)"
+  }
+
+  measure: count_chats_with_tag_non_responsive {
+    group_label: "CX measures"
+    label: "Count chats tagged as Non-Responsive"
+    type: count_distinct
+    filters: {
+      field: has_tags_user_non_responsive
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count chats tagged as enduser Non-Responsive"
+  }
+
+  measure: pct_abandoned_chats {
+    group_label: "CX measures"
+    label: "% abandoned chats "
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_abandoned_chats}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: pct_nonresponsive {
+    group_label: "CX measures"
+    label: "% Non-Responsive "
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_chats_with_tag_non_responsive}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
+
 
   ################################################################################################
 
@@ -3218,6 +3295,50 @@ view: tickets{
     sql: 1.00 * ${ex_count_first_solved_outside_sla}/nullif(${ex_count_first_solved_inside_sla}+${ex_count_first_solved_outside_sla},0) ;;
     drill_fields: [ticket_detail*]
   }
+
+
+
+  ########################## Cohort CX EndUser Ager - LifeCycle Tickets ###############
+  dimension: months_since_user_created{
+    type: number
+    sql: datediff(month, ${enduser_profile.created_date}, ${created_date})  ;;
+  }
+
+
+  parameter: cohort_value_type {
+    group_label: "Parameters"
+    type: unquoted
+    allowed_value: { label: "Contact Rate Over Active Contractors" value: "contractors"}
+    allowed_value: {label: "Contact Rate Over Active Clients" value: "clients"}
+    allowed_value: {label: "Contact Rate Over Active Contracts" value: "contracts_active"}
+    allowed_value: {label: "Contact Rate Over Active Contractors Contracts" value: "contractors_contracts"}
+    allowed_value: {label: "Contact Rate Over Active EOR Contracts" value: "eor_contracts"}
+    allowed_value: {label: "Contact Rate Over Active Card Users" value: "card_users"}
+  }
+
+  measure: cohort_field_denom {
+    group_label: "Parameter Fields"
+    label_from_parameter: cohort_value_type
+    type: number
+    sql:  {% if cohort_value_type._parameter_value == 'contractors' %}
+            ${zd_chatloads_per_active.overall_contractors_active}
+          {% elsif cohort_value_type._parameter_value == 'clients' %}
+            ${zd_chatloads_per_active.overall_clients_active}
+          {% elsif cohort_value_type._parameter_value == 'contracts_active' %}
+            ${zd_chatloads_per_active.overall_contractors_active}
+          {% elsif cohort_value_type._parameter_value == 'contractors_contracts' %}
+            ${zd_chatloads_per_active.overall_contractors_contracts}
+          {% elsif cohort_value_type._parameter_value == 'eor_contracts' %}
+            ${zd_chatloads_per_active.overall_eor_contracts}
+          {% elsif cohort_value_type._parameter_value == 'card_users' %}
+            ${zd_chatloads_per_active.overall_total_distinct_card_users}
+          {% else %}
+            NULL
+          {% endif %} ;;
+    value_format: "0"
+  }
+
+
 
 
 

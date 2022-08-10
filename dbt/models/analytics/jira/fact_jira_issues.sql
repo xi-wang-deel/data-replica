@@ -105,7 +105,7 @@ select
     ji.priority,
     ji.priority_order,
     ji.status_category,
-    ji.label_tag,
+    ji.labels_array,
     ji.status_name,
     case
         when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ct2.escalated_to is not null then 'Escalated from ' || ct2.parent_service_help_desk_subgroup
@@ -174,6 +174,11 @@ select
     ji.payments_oshd_tier,
     ji.onboarding_oshd_tier,
     ji.platform_oshd_tier,
+    ji.contracts_core_oshd_tier,
+    ji.extra_oshd_tier,
+    ji.shield_oshd_tier,
+    ji.integrations_oshd_tier,
+    ji.eor_oshd_tier,
     ji.oshd_subcategory,
     ji.oshd_subcategory_2,
     ji.oshd_gap_type,
@@ -201,7 +206,8 @@ select
     ji.product_line_assignment,
     ji.zd_escalator,
     ji.zd_escalator_team,
-    ji.zd_escalator_pod
+    ji.zd_escalator_pod,
+    ji.zd_escalator_age
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id

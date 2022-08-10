@@ -7,7 +7,9 @@
     unique_key = 'organization_id',
     strategy = 'check',
     check_cols = 'all',
-    post_hook = "delete from {{this}} where dbt_valid_to < date_trunc(hour, current_timestamp) - interval '3 hour'"
+    post_hook = ["delete from {{this}} where dbt_valid_to < date_trunc(hour, current_timestamp) - interval '24 hour'",
+                "update {{ this }} t set t.deleted_at = current_timestamp where t.deleted_at is null and not exists (select 1 from {{ ref('dim_organization') }} o where o.organization_id = t.organization_id)"
+                ]
   )
 }}
 
@@ -283,7 +285,8 @@ select
        rs.total_eor_revenue,
        rs.total_contractor_revenue,
        rs.total_shield_revenue,
-       rs.total_other_revenue
+       rs.total_other_revenue,
+       null::timestamp as deleted_at
 
 from 
     {{ ref('dim_organization') }} po

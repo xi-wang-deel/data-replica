@@ -171,12 +171,36 @@ user_comment_reopen as (
     where tfh.value = 'open'
     and b.role = 'end-user'
     group by 1, 2, 3
+),
+
+assignment_time as (
+    select
+       tfh.ticket_id,
+       tfh.field_name,
+       tfh.updated,
+       tfh.new_status,
+       case
+           when tfh.new_status = 'new' then tfh.updated
+           else min(case when tfh2.field_name = 'assignee_id' then tfh2.updated end)
+        end as initially_assigned
+    from
+    reopening_status as tfh
+    left join {{ source('zendesk_support', 'ticket_field_history') }} as tfh2
+        on tfh.ticket_id = tfh2.ticket_id
+        and tfh.updated <= (tfh2.updated - interval '5 second')
+    where tfh.new_status is not null
+    group by 1, 2, 3, 4
+    order by tfh.updated desc
 )
 
 select
     t.ticket_id,
     coalesce(tcf.title, t.field_name)::string as field_name,
     t.updated,
+    case
+        when extract('minute', t.updated) >= 30 then time(date_trunc('hour', t.updated)) + interval '30 minute'
+        else time(date_trunc('hour', t.updated))
+    end as updated_half_interval,
     coalesce(tfo.name, t.value)::string as value,
     iff(t.field_name = '360026775198', t.value, null) as root_cause,
     iff(t.field_name = '1900004961013', t.value, null) as deel_advance_root_cause,
@@ -213,6 +237,7 @@ select
     ur2.support_team_lead as assigned_agent_team_lead,
     ur2.role as assigned_agent_role,
     ur2.pod_affiliation as assigned_agent_pod,
+    ur2.user_age as assigned_agent_age,
     ur2.iana_time_zone as assigned_agent_timezone,
     case
         when (sp2.support_user_id is not null)
@@ -233,7 +258,9 @@ select
     case
        when ca.new_status = 'new' then datediff(seconds, ca.created_at, coalesce(mr.response_time, ca.following_status_update))
        when ca.new_status in ('reopened_in_first_hour', 'reopened') then datediff(seconds, t.updated, coalesce(mr.response_time, ca.following_status_update))
-    end as time_to_response_seconds
+    end as time_to_response_seconds,
+    iff(agt.initially_assigned is null, t.updated, agt.initially_assigned) as assignment_time,
+    datediff(seconds, coalesce(agt.initially_assigned, t.updated),coalesce(mr.response_time, ca.following_status_update)) as waiting_time_seconds    ----time between assignment and response/status change
 from {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join {{ source('zendesk_support', 'user') }} as ur
             on t.user_id = ur.id
@@ -269,4 +296,8 @@ from {{ source('zendesk_support', 'ticket_field_history') }} as t
         on uc.ticket_id = t.ticket_id
         and uc.updated = t.updated
         and uc.value = t.value
+    left join assignment_time as agt
+        on agt.ticket_id = t.ticket_id
+        and agt.updated = t.updated
+        and agt.new_status = ca.new_status
 

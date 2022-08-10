@@ -32,6 +32,7 @@ sources:
       - name: simplesat_api_data
       - name: service_desk_escalations
       - name: slack_users
+      - name: typeform_api_data
       
 
   - name: heap

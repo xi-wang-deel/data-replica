@@ -27,12 +27,12 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
         sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
         sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp,
-        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_prm', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
+        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
         sum(case when tg.tag = 'escalate_to_kyc' then 1 else 0 end) as tag_cx_escalated_to_fincrime,
         sum(case when tg.tag in ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then 1 else 0 end) as tag_cx_escalated_to_ex,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
-        sum(case when tg.tag = 'escalated_to_prm' then 1 else 0 end) as tag_cx_escalated_to_payroll,
+        sum(case when tg.tag = 'escalated_to_payroll' then 1 else 0 end) as tag_cx_escalated_to_payroll,
         sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira,
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
         sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
@@ -43,12 +43,13 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'quote_requested' then 1 else 0 end) as tag_eor_quote,
         sum(case when tg.tag = 'amendment_requested' then 1 else 0 end) as tag_eor_amendment,
         sum(case when tg.tag in ('quote_requested', 'amendment_requested') then 1 else 0 end) as tag_eor_quote_and_amendment,
-        sum(case when tg.tag in ('account__log_in__2fa_reset') then 1 else 0 end) as tags_to_exclude_for_cx
+        sum(case when tg.tag in ('account__log_in__2fa_reset') then 1 else 0 end) as tags_to_exclude_for_cx,
+        sum(case when tg.tag in ('other__user_is_non-responsive_from_the_initial_message') then 1 else 0 end) as tags_non_responsive
 
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
     where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update',
-                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset')
+                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message')
     group by 1
 ),
 
@@ -261,11 +262,16 @@ deel_users as (
 )
 
 select
+    distinct
     tic.id,
     tic.allow_channelback,
     tic.assignee_id,
     tic.brand_id,
     tic.created_at,
+    case
+        when extract('minute', tic.created_at) >= 30 then time(date_trunc('hour', tic.created_at)) + interval '30 minute'
+        else time(date_trunc('hour', tic.created_at))
+    end as created_half_interval,
     tic.description,
     tic.due_at,
     tic.external_id,
@@ -303,6 +309,8 @@ select
     tic.custom_sunshine_user_id,
     tic.custom_sunshine_conversation_id,
     tic.custom_employee_country,
+    tic.custom_support_internal_help_request_type,
+
     dar.deel_advance_decision,
     dar.poa_decision,
     dar.eor_quote_decision,
@@ -315,6 +323,7 @@ select
     coalesce(ur3.name, ur2.name, tic.custom_agent_owning_csat) as custom_agent_owning_csat,
     coalesce(ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
     coalesce(ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
+    coalesce(ur3.user_age, ur2.user_age) as csat_agent_age,
     coalesce(ss.agent_csta_reason, tic.custom_csat_reason) as custom_csat_reason,
     coalesce(ss.agent_resolution, tic.custom_agent_resolution) as custom_agent_resolution,
     coalesce(ss.other_feedback, tic.custom_other_feedback) as custom_other_feedback,
@@ -363,6 +372,7 @@ select
     tg.tag_eor_amendment,
     tg.tag_eor_quote_and_amendment,
     tg.tags_to_exclude_for_cx,
+    tg.tags_non_responsive,
 
     substring(tic.description, position('Amount: **', tic.description) + 10, position('USD', tic.description) + -11) as advance_amount,
     substring(tic.description, position('Contract ID', tic.description) + 15, 7) as quote_contract_id,
@@ -370,6 +380,7 @@ select
 
     g.name as first_group_ever,
     sg.name as second_group_ever,
+    ab.enduser_abandoned_after_5m_frt,
 
     'test' as custom_github_issue,
     'test' as custom_relevant_integration,
@@ -417,3 +428,5 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on tic.custom_agent_owning_csat_id = ur2.id
     left join {{ ref('zd_users') }} as ur3
         on ss.ticket_team_member_email = ur3.email
+    left join {{ ref('zd_tickets_abandoned_chats') }} as ab
+        on ab.ticket_id = tic.id
