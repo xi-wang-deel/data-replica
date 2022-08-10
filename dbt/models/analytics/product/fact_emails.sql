@@ -40,7 +40,7 @@ employee_emails as (
         du.email,
         dp.is_employee
     from {{ ref('dim_user') }} du
-    left join {{ ref('dim_profile') }} dp on dp.user_id = du.user_Id
+    left join {{ ref('dim_profile') }} dp on dp.user_id = du.user_id
     where dp.is_employee = 'true'
 ),
 
