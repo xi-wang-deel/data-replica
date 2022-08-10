@@ -78,12 +78,12 @@ view: dim_signup_and_onboarding_steps {
     sql: ${TABLE}."TOTAL_TIME_SPENT_ON_ALL_STEPS" / 60 ;;
   }
 
-  dimension: groups_minutes_spent_on_each_step {
+  dimension: groups_minutes_spent_on_each_step_1 {
     type: number
     sql: ${TABLE}."GROUPS_MINUTES_SPENT_ON_EACH_STEP" ;;
   }
 
-  dimension: groups_minutes_spent_on_each_step_number {
+  dimension: groups_minutes_spent_on_each_step_number_1 {
     type: number
     sql: ${TABLE}."GROUPS_MINUTES_SPENT_ON_EACH_STEP_NUMBER" ;;
   }
