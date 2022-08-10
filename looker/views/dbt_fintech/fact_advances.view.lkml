@@ -221,7 +221,7 @@ view: fact_advances {
   measure: total_advance_amount {
     type: sum
     sql: case
-          when status not in ('new', 'pending', 'declined') then ${advance_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${advance_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -231,7 +231,7 @@ view: fact_advances {
   measure: total_purchased_amount {
     type: sum
     sql: case
-          when status not in ('new', 'pending', 'declined') then ${purchased_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${purchased_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -241,7 +241,7 @@ view: fact_advances {
   measure: average_advance_amount {
     type: average
     sql: case
-          when status not in ('new', 'pending', 'declined') then ${advance_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${advance_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -251,7 +251,7 @@ view: fact_advances {
   measure: total_revenue_amount {
     type: sum
     sql: case
-          when status not in ('new', 'pending', 'declined') then ${discount_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${discount_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
