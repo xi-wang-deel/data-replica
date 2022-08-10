@@ -132,38 +132,45 @@ view: fact_emails {
   }
 
   dimension: has_bounced {
-    type: yesno
-    sql: ${TABLE}."HAS_BOUNCED" ;;
+    type: string
+    sql: case when ${TABLE}."HAS_BOUNCED" = 'true' then 'Yes'
+              when ${TABLE}."HAS_BOUNCED" = 'false' then 'No' else 'Null' end;;
   }
 
   dimension: has_clicked {
-    type: yesno
-    sql: ${TABLE}."HAS_CLICKED" ;;
+    type: string
+    sql: case when ${TABLE}."HAS_CLICKED" = 'true' then 'Yes'
+              when ${TABLE}."HAS_CLICKED" = 'false' then 'No' else 'Null' end;;
   }
 
   dimension: has_complaint {
-    type: yesno
-    sql: ${TABLE}."HAS_COMPLAINT" ;;
+    type: string
+    sql: case when ${TABLE}."HAS_COMPLAINT" = 'true' then 'Yes'
+              when ${TABLE}."HAS_COMPLAINT" = 'false' then 'No' else 'Null' end;;
   }
 
   dimension: has_delivered {
-    type: yesno
-    sql: ${TABLE}."HAS_DELIVERED" ;;
+    type: string
+    sql: case when ${TABLE}."HAS_DELIVERED" = 'true' then 'Yes'
+              when ${TABLE}."HAS_DELIVERED" = 'false' then 'No' else 'Null' end;;
   }
 
   dimension: has_opened {
-    type: yesno
-    sql: ${TABLE}."HAS_OPENED" ;;
+    type: string
+    sql: case when ${TABLE}."HAS_OPENED" = 'true' then 'Yes'
+              when ${TABLE}."HAS_OPENED" = 'false' then 'No' else 'Null' end;;
   }
 
   dimension: has_rendered_failure {
-    type: yesno
-    sql: ${TABLE}."HAS_RENDERED_FAILURE" ;;
+    type: string
+    sql: case when ${TABLE}."HAS_RENDERED_FAILURE" = 'true' then 'Yes'
+              when ${TABLE}."HAS_RENDERED_FAILURE" = 'false' then 'No' else 'Null' end;;
   }
 
   dimension: has_sent {
-    type: yesno
-    sql: ${TABLE}."HAS_SENT" ;;
+    type: string
+    sql: case when ${TABLE}."HAS_SENT" = 'true' then 'Yes'
+              when ${TABLE}."HAS_SENT" = 'false' then 'No' else 'Null' end;;
   }
 
   dimension: other_recipients {
@@ -174,5 +181,70 @@ view: fact_emails {
   measure: count {
     type: count
     drill_fields: [email_template_name]
+  }
+
+  measure: count_distinct {
+    type: count_distinct
+    sql: ${email_id} ;;
+  }
+
+  measure: emails_sent {
+    type: count_distinct
+    sql: case when ${has_sent} = 'Yes' then ${email_id} end;;
+  }
+
+  measure: emails_delivered {
+    type: count_distinct
+    sql: case when ${has_delivered} = 'Yes' then ${email_id} end;;
+  }
+
+  measure: emails_bounced {
+    type: count_distinct
+    sql: case when ${has_bounced} = 'Yes' then ${email_id} end;;
+  }
+
+  measure: emails_clicked {
+    type: count_distinct
+    sql: case when ${has_clicked} = 'Yes' then ${email_id} end;;
+  }
+
+  measure: emails_opened {
+    type: count_distinct
+    sql: case when ${has_opened} = 'Yes' then ${email_id} end;;
+  }
+
+  measure: emails_rendering_failure {
+    type: count_distinct
+    sql: case when ${has_rendered_failure} = 'Yes' then ${email_id} end;;
+  }
+
+  measure: open_rate {
+    type: number
+    value_format: "0.0%"
+    sql: ${emails_opened}/NULLIF(${emails_delivered},0);;
+  }
+
+  measure: click_through_rate{
+    type: number
+    value_format: "0.0%"
+    sql: ${emails_clicked}/NULLIF(${emails_delivered},0);;
+  }
+
+  measure: bounce_rate{
+    type: number
+    value_format: "0.0%"
+    sql: ${emails_bounced}/NULLIF(${emails_sent},0);;
+  }
+
+  measure: delivery_rate{
+    type: number
+    value_format: "0.0%"
+    sql: ${emails_delivered}/NULLIF(${emails_sent},0);;
+  }
+
+  measure: click_to_open_rate{
+    type: number
+    value_format: "0.0%"
+    sql: ${emails_clicked}/NULLIF(${emails_opened},0);;
   }
 }
