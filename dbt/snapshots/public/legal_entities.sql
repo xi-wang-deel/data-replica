@@ -26,7 +26,7 @@ select
     replace(address['province'], '"', '') as province,
     replace(address['city'], '"', '') as city,
     useaddressaspostaladdress as is_use_addressas_postal_address,
-    
+
     email,
     phone,
     debughash,

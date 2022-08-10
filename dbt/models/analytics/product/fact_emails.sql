@@ -35,6 +35,15 @@ email_event_type_counts as (
     group by 1,2,3
 ),
 
+employee_emails as (
+    select distinct
+        du.email,
+        dp.is_employee
+    from {{ ref('dim_user') }} du
+    left join {{ ref('dim_profile') }} dp on dp.user_id = du.user_id
+    where dp.is_employee = 'true'
+),
+
 email_event_dimensions as (
     select
         email_id,
@@ -84,7 +93,8 @@ select
     eed.email_clicked_at,
     eed.email_bounced_at,
     eed.email_rendering_failure_at,
-    eed.email_complaint_at
+    eed.email_complaint_at,
+    ee.is_employee
 from emails as e
 left join email_event_dimensions as eed
     on e.email_id = eed.email_id
@@ -92,4 +102,5 @@ left join email_templates as et
     on e.email_template_name = et.template_name
 left join email_templates as et_sendgrid
     on e.email_template_name = et_sendgrid.sendgrid_template_id
+left join employee_emails ee on ee.email = e.email_address
 
