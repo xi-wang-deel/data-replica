@@ -64,6 +64,12 @@ with unions as (
         time as time_of_submission,
         lower(coalesce(work_email, work_mail, work_mail_2, work_mail_3, work_emailx)) as work_email
     from {{ source('heap','website_submit_book_a_demo_getv5') }}
+    union all
+    select
+        user_id,
+        time as time_of_submission,
+        lower(coalesce(work_email, work_mail, work_mail_2, work_mail_3, work_emailx)) as work_email
+    from {{ source('heap','web_form_request_a_demo_book_a_demo_combo') }}
 ),
 
 first_dedups as (
