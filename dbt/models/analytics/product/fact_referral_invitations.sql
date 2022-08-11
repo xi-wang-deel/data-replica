@@ -62,6 +62,32 @@ clients_with_1_contract_2 as (
             on r.invitee_profile_id = fc.client_profile_id
     group by 1
     having total_contractors = 1
+),
+
+paid_rewards as (     -- referrals 2.0 logic
+select
+    referral_invitation_id,
+    count(*) as paid_rewards
+from {{ active_snapshot('referral_invitation_rewards_snapshot') }}
+where reward_status = 'PAID'
+group by 1
+),
+
+pending_rewards as (     -- referrals 2.0 logic
+select
+    referral_invitation_id,
+    count(*) as pending_rewards
+from {{ active_snapshot('referral_invitation_rewards_snapshot') }}
+where reward_status = 'PENDING'
+group by 1
+),
+
+total_rewards as (      -- referrals 2.0 logic
+select
+    referral_invitation_id,
+    count(*) as total_rewards
+from {{ active_snapshot('referral_invitation_rewards_snapshot') }}
+group by 1
 )
 
 select
@@ -91,6 +117,10 @@ select
     ri.signup_date,
     ri.gift_issue_date,
     ri.demo_date,
+    pr.paid_rewards,
+    per.pending_rewards,
+    tr.total_rewards,
+    case when tr.total_rewards is not null then 'yes' end as referral_2_has_reward,
     ri.notified_at,
     ri.updated_at,
     ri.created_at,
@@ -98,3 +128,6 @@ select
     cc.total_contractors as clients_with_1_contract
 from referral_invitations ri
     left join clients_with_1_contract_2 cc on cc.client_profile_id = ri.invitee_profile_id
+    left join paid_rewards pr on pr.referral_invitation_id = ri.referrals_id
+    left join pending_rewards per on per.referral_invitation_id = ri.referrals_id
+    left join total_rewards tr on tr.referral_invitation_id = ri.referrals_id
