@@ -63,8 +63,8 @@ clients_with_1_contract_2 as (
     group by 1
     having total_contractors = 1
 ),
-    -- referrals 2.0 logic
-paid_rewards as (
+
+paid_rewards as (     -- referrals 2.0 logic
 select
     referral_invitation_id,
     count(*) as paid_rewards
@@ -72,8 +72,8 @@ from {{ active_snapshot('referral_invitation_rewards_snapshot') }}
 where reward_status = 'PAID'
 group by 1
 ),
-    -- referrals 2.0 logic
-pending_rewards as (
+
+pending_rewards as (     -- referrals 2.0 logic
 select
     referral_invitation_id,
     count(*) as pending_rewards
@@ -81,8 +81,8 @@ from {{ active_snapshot('referral_invitation_rewards_snapshot') }}
 where reward_status = 'PENDING'
 group by 1
 ),
-    -- referrals 2.0 logic
-total_rewards as (
+
+total_rewards as (      -- referrals 2.0 logic
 select
     referral_invitation_id,
     count(*) as total_rewards

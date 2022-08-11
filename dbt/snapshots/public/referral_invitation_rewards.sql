@@ -24,6 +24,6 @@ select
     updated_at,
     _fivetran_deleted,
     _fivetran_synced
-from   {{ source('deel_public', 'referral_invitation_rewards') }}
+from {{ source('deel_public', 'referral_invitation_rewards') }}
 
 {% endsnapshot %}
