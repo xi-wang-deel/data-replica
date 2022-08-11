@@ -13,6 +13,8 @@ select
     l.industry as industry,
     l.title as job_title,
     coalesce(ifcc.map_to, 'Unknown') as lead_country_code, --l.COUNTRY as country, -- TO DISCUSS
+    c.name as country_name,
+    coalesce(cu.region_c, c.deel_region, 'Unknown') as account_region,
     l.no_of_contractors_c as no_of_contractors, -- TO DISCUSS // AFAIK Kevin to clean
     l.company as company_name,
     l.website as company_website,
@@ -36,6 +38,13 @@ left join {{ sf_active_snapshot('sf_opportunities_snapshot') }} as o
     on l.converted_opportunity_id = o.opportunity_id
 left join {{ ref('input_for_clean_countries') }} ifcc
     on lower(ifcc.map_from) = lower(l.country)
+left join --analytics.dbt.dim_country as c
+        {{ ref('dim_country') }} as c
+    on c.alpha_2 = ifcc.map_to
+left join --raw.salesforce.user as cu
+        {{ source('salesforce','user') }} as cu
+    on cu.id = l.owner_id
+    and cu.region_c in ('LATAM')
 where l.name not ilike '%test%'
     and l.email is not null
     and l.email not ilike '%test%'
