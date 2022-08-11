@@ -69,7 +69,7 @@ select
     referral_invitation_id,
     count(*) as paid_rewards
 from {{ active_snapshot('referral_invitation_rewards_snapshot') }}
-where status = 'PAID'
+where reward_status = 'PAID'
 group by 1
 ),
     -- referrals 2.0 logic
@@ -78,7 +78,7 @@ select
     referral_invitation_id,
     count(*) as pending_rewards
 from {{ active_snapshot('referral_invitation_rewards_snapshot') }}
-where status = 'PENDING'
+where reward_status = 'PENDING'
 group by 1
 ),
     -- referrals 2.0 logic
