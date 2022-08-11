@@ -11,6 +11,7 @@ select
     created_at,
     type,
     external_card_id,
+    logo_id,
     is_blocked,
     is_active,
     delivery_address_id

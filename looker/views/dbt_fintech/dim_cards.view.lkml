@@ -19,6 +19,11 @@ view: dim_cards {
     sql: ${TABLE}."EXTERNAL_CARD_ID" ;;
   }
 
+  dimension: logo_id {
+    type: string
+    sql: ${TABLE}."LOGO_ID" ;;
+  }
+
   dimension: is_active {
     type: yesno
     sql: ${TABLE}."IS_ACTIVE" ;;
