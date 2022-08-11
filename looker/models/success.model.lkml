@@ -12,6 +12,7 @@ include: "../views/dbt_success/*.view.lkml"
 ################
 
 explore: churn_and_retention {
+  label: "Churn and Retention - Deprecated"
   view_label: "Churn and Retention - Deprecated"
   join: organization {
     from: dim_organization
@@ -43,6 +44,8 @@ explore: churn_and_retention {
 }
 
 explore: churn_and_retention_org_and_prod_level {
+  label: "Churn and Retention Prod Level - Deprecated"
+  view_label: "Churn and Retention Prod Level - Deprecated"
   join: organization {
     from: dim_organization
     type: left_outer
