@@ -79,7 +79,7 @@ view: dim_signup_and_onboarding_steps {
   }
 
   dimension: groups_minutes_spent_on_each_step {
-    type: number
+    type: string
     sql: ${TABLE}."GROUPS_MINUTES_SPENT_ON_EACH_STEP" ;;
   }
 
