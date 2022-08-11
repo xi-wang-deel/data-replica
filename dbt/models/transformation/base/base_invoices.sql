@@ -68,12 +68,57 @@ child_invoice_due_dates as (
 
 parent_paid_invoice_number_per_client as (
 select
-    i.id,
-    count(case when i.status = 'paid' then 1 end) over(partition by i.user_id) as number_of_paid_parent_invoice_per_client,
-    min(i.paid_at) over(partition by i.user_id) as first_paid_date_per_client
-from raw.deel_public.invoice i
+    i.invoice_id,
+    count(case when i.status = 'paid' then 1 end) over(partition by i.profile_id) as number_of_paid_parent_invoice_per_client,
+    min(i.paid_at) over(partition by i.profile_id) as first_paid_date_per_client
+from {{ active_snapshot('invoices_snapshot') }} i
 where i.root_invoice_id is null
     and i.deleted_at is null
+),
+
+-- Flags indicating currency change or amount change higher than 50%
+
+sum_work_invoices as (
+        select
+        i.invoice_id,
+        i.contract_id,
+        i.currency as invoice_currency,
+        i.status as invoice_status,
+        i.issued_at,
+        i.paid_at,
+        sum(hr.total) as invoice_work_amount
+    from
+         {{ active_snapshot('invoices_snapshot') }} i
+            join {{ active_snapshot('hourly_report_snapshot') }} hr
+            on i.invoice_id = hr.invoice_id and hr.type = 'work' and hr.total > 0
+    where i.invoice_id > 0
+    group by 1, 2, 3, 4, 5, 6
+
+),
+
+previous_invoices as (
+    select
+        i.invoice_id,
+        i.contract_id,
+        i.invoice_work_amount,
+        i.invoice_currency,
+        i.invoice_status,
+        i.issued_at,
+        i.paid_at,
+        lag(i.invoice_work_amount) over(partition by i.contract_id order by i.issued_at) as previous_invoice_work_amount,
+        lag(i.invoice_currency) over(partition by i.contract_id order by i.issued_at) as previous_invoice_currency,
+        lag(i.invoice_status) over(partition by i.contract_id order by i.issued_at) as previous_invoice_status,
+        lag(i.issued_at) over(partition by i.contract_id order by i.issued_at) as previous_issued_at
+    from sum_work_invoices i
+    qualify lag(i.invoice_status) over(partition by i.contract_id order by i.issued_at) = 'paid'
+),
+
+flags as (
+    select
+        invoice_id,
+        invoice_currency != previous_invoice_currency as flag_currency_changed,
+        invoice_work_amount >= previous_invoice_work_amount * 1.5 and invoice_currency = previous_invoice_currency as flag_salary_changed_over_50_pct
+    from previous_invoices
 )
 
 -- Final select
@@ -142,6 +187,8 @@ select
     i.created_at,
     i.updated_at,
     i.refund_for,
+    f.flag_currency_changed,
+    f.flag_salary_changed_over_50_pct,
 
     -- invoice can have multiple payment cycles
     -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
@@ -165,4 +212,6 @@ from
     left join child_invoice_due_dates cidd
         on cidd.invoice_id = i.invoice_id
     left join parent_paid_invoice_number_per_client pinpc
-        on pinpc.id = i.invoice_id
+        on pinpc.invoice_id = i.invoice_id
+    left join flags f
+        on f.invoice_id = i.invoice_id

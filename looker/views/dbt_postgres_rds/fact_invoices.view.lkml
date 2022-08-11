@@ -437,6 +437,16 @@ view: fact_invoices {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: flag_currency_changed {
+    type: yesno
+    sql: ${TABLE}."FLAG_CURRENCY_CHANGED" ;;
+  }
+
+  dimension: flag_salary_changed_over_50_pct {
+    type: yesno
+    sql: ${TABLE}."FLAG_SALARY_CHANGED_OVER_50_PCT" ;;
+  }
+
 
   ##################################
   # Hourly Report Pivoted Dimensions

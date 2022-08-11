@@ -173,6 +173,8 @@ select
     i.last_due_date,
     i.is_first_time_parent_invoice_per_client,
     i.was_ever_first_time_parent_invoice_per_client,
+    i.flag_currency_changed,
+    i.flag_salary_changed_over_50_pct,
 
     -- Custom fields
     case
