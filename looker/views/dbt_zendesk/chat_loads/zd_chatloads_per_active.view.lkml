@@ -106,6 +106,12 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."EOR_OSHD_TICKETS" ;;
   }
 
+  dimension: eor_oshd_tier2_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."EOR_OSHD_TIER2_TICKETS" ;;
+  }
+
   dimension: contracts_core_oshd_tickets {
     type: number
     hidden: yes
@@ -190,6 +196,18 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."EOR_TECH_OPS_OSHD_TICKETS" ;;
   }
 
+    dimension: integrations_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."INTEGRATIONS_OSHD_TICKETS" ;;
+  }
+
+  dimension: integrations_oshd_tier2_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."INTEGRATIONS_OSHD_TIER2_TICKETS" ;;
+  }
+
   dimension: total_distinct_card_users {
     type: number
     hidden: yes
@@ -272,6 +290,11 @@ view: zd_chatloads_per_active {
     sql: ${eor_oshd_tickets};;
   }
 
+  measure: overall_eor_oshd_tier2_tickets {
+    type: average
+    sql: ${eor_oshd_tier2_tickets};;
+  }
+
   measure: overall_platform_oshd_tickets {
     type: average
     sql: ${platform_oshd_tickets};;
@@ -305,6 +328,16 @@ view: zd_chatloads_per_active {
   measure: overall_eor_tech_ops_oshd_tickets {
     type: average
     sql: ${eor_tech_ops_oshd_tickets};;
+  }
+
+  measure: overall_integrations_oshd_tickets {
+    type: average
+    sql: ${integrations_oshd_tickets};;
+  }
+
+  measure: overall_integrations_tier2_tickets {
+    type: average
+    sql: ${integrations_oshd_tier2_tickets};;
   }
 
   measure: overall_ticket_counts {
@@ -408,8 +441,9 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'HRIS' THEN ${hris_oshd_tickets}/NULLIF(${total_active_clients}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Onboarding' THEN ${onboarding_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Extra' THEN ${extra_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${integrations_oshd_tickets}/NULLIF(${count_total_contracts_active}, 0)
         END ;;
-    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets]
+    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets]
   }
 
   measure: oshd_tier2_pct {
@@ -421,9 +455,10 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${platform_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts Core' THEN ${contracts_core_oshd_tier2_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Extra' THEN ${extra_oshd_tier2_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
-
+         WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${integrations_oshd_tier2_tickets}/NULLIF(${count_total_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${eor_oshd_tier2_tickets}/NULLIF(${count_eor_contracts_active}, 0)
         END ;;
-    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets]
+    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets]
   }
 
   measure: chatload_per_all_active_contracts {
