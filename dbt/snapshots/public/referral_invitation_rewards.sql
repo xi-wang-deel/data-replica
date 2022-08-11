@@ -25,3 +25,5 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from   {{ source('deel_public', 'referral_invitation_rewards') }}
+
+{% endsnapshot %}
