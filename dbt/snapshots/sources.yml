@@ -92,6 +92,7 @@ sources:
       - name: edd2checks
       - name: employee_onboarding_steps_durations
       - name: servicereports
+      - name: referral_invitation_rewards
 
   - name: deel_admin
     database: RAW
