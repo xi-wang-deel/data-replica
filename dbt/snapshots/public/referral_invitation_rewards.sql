@@ -1,4 +1,4 @@
-{% snapshot referral_invitations_snapshot %}
+{% snapshot referral_invitation_rewards_snapshot %}
 
 {{ config(
     tags = ['hourly', 'deel_snapshot', 'snapshot'],
