@@ -120,6 +120,7 @@ select
     pr.paid_rewards,
     per.pending_rewards,
     tr.total_rewards,
+    case when tr.total_rewards is not null then 'yes' end as referral_2_has_reward,
     ri.notified_at,
     ri.updated_at,
     ri.created_at,
