@@ -8,6 +8,7 @@ with unioned as (
     select
         day,
         ad_name,
+        campaign_name,
         channel,
         impressions,
         clicks,
@@ -19,6 +20,7 @@ with unioned as (
     select
         day,
         ad_name,
+        campaign_name,
         channel,
         impressions,
         clicks,
@@ -31,6 +33,7 @@ with unioned as (
 select
     u.day,
     u.ad_name,
+    u.campaign_name,
     u.channel,
     u.impressions,
     u.clicks,

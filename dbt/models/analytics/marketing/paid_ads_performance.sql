@@ -8,6 +8,8 @@
 select
     day,
     ad_name,
+    campaign,
+    campaign_region,
     channel,
     impressions,
     clicks,

@@ -19,7 +19,7 @@ group by 1,2
 select
     ai.date as day,
     ai.ad_name,
-    --ai.adset_name,
+    ai.adset_name as campaign_name,
     --ai.campaign_name,
     'facebook_paid_ads' as channel,
     coalesce(sum(ai.impressions), 0) as impressions,
@@ -32,5 +32,4 @@ from --raw.facebook_ads.all_levels_insights ai
 left join ad_insights_actions aia
     on ai.ad_id = aia.ad_id
     and ai.date = aia.date
-group by 1,2
-order by 1 desc
+group by 1,2,3

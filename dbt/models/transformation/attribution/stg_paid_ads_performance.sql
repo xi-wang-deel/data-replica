@@ -5,8 +5,8 @@
 
 with all_platform_data as (
 select *
---from transformation.dbt_attribution.stg_paid_ad_day_aggr
-from {{ ref('stg_paid_ad_day_aggr') }}
+from --transformation.dbt_attribution.stg_paid_ad_day_aggr
+    {{ ref('stg_paid_ad_day_aggr') }}
 where day >= '2021-06-01'
 ),
 
@@ -15,21 +15,32 @@ select
     date_trunc(day, lead_created_date)::date as day,
     channel,
     ad,
+    campaign,
     coalesce(sum(demo_form_submitted), 0) as demo_form_submitted,
     coalesce(sum(demo_booked), 0) as demo_booked,
     coalesce(sum(demo_completed), 0) as demo_completed,
     coalesce(sum(demo_converted), 0) as demo_converted,
     coalesce(sum(demo_closed), 0) as demo_closed
---from analytics.dbt_marketing.fact_inbound_leads_attribution
-from {{ ref('fact_inbound_leads_attribution') }}
+from --analytics.dbt_marketing.fact_inbound_leads_attribution
+    {{ ref('fact_inbound_leads_attribution') }}
 where lead_created_date >= '2021-06-01'
     and channel in ('facebook_paid_ads', 'linkedin_paid_ads') --as of july22, ad level metrics are only available for fb and li
-group by 1,2,3
+group by 1,2,3,4
+),
+
+campaign_region as (
+select distinct
+    campaign_name,
+    campaign_region
+from --analytics.dbt_marketing.dim_campaign
+    {{ ref('dim_campaign') }}
 )
 
 select
     p.day,
     p.ad_name,
+    p.campaign_name as campaign,
+    cr.campaign_region,
     p.channel,
     coalesce(sum(p.impressions), 0) as impressions,
     coalesce(sum(p.clicks), 0) as clicks,
@@ -44,6 +55,9 @@ select
 from all_platform_data p
 left join lead_attribution_data l
     on p.channel = l.channel
+    and p.campaign_name = l.campaign
     and p.ad_name = l.ad
     and p.day = l.day
-group by 1,2,3
+left join campaign_region cr
+    on cr.campaign_name = p.campaign_name
+group by 1,2,3,4,5
