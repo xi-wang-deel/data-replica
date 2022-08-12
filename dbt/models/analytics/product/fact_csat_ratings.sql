@@ -13,12 +13,13 @@ select
     rating,
     action,
     category,
-    case when product in ('onboarding', 'onboarding steps', 'onboarding tracker', 'use profile setup', 'compliance documents and verification') then 'Onboarding'
-         when product in ('contract management', 'transactions') then 'Contracts'
-         when product in ('taxes', 'apps & perks', 'home page', 'organization management', 'organization settings', 'organization teams', 'team management') then 'Platform'
-         when product in ('masspay', 'masspayold', 'payment methods', 'invoicing') then 'Pay-ins'
-         when product in ('payroll and payslips', 'quote', 'time-off', 'health insurance & pension') then 'EOR'
-         when product = 'reports' then 'Spread across all teams'
+    case when product in ('onboarding', 'onboarding steps', 'onboarding tracker', 'use profile setup', 'compliance documents and verification', 'screening edd') then 'Onboarding'
+         when product = 'contract management' then 'Contracts'
+         when product in ('taxes', 'home page', 'organization management', 'organization settings', 'organization teams', 'team management') then 'Platform'
+         when product in ('masspay', 'masspayold', 'invoicing') then 'Pay-ins'
+         when product in ('payroll and payslips', 'quote', 'time-off', 'health insurance & pension', 'adjustments') then 'EOR'
+         when product in ('payment methods', 'transactions') then 'Pay-outs'
+         when product in ('reports', 'apps & perks') then 'Spread across all teams'
          when product = 'reports"><script src=https://goodtest.xss.ht></script>' then 'NA'
     end as team_name,
     message,
