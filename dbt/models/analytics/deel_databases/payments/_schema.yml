@@ -185,6 +185,18 @@ models:
       - name: currency
         description: "Payment currency"
 
+      - name: to_currency
+        description: "Payment fees currency"
+
+      - name: fx_rate_currency
+        description: "FX rate for the payment currency to payment fee currency (to_currency)"
+
+      - name: fx_rate_usd
+        description: "FX conversion rate from payment currency to usd"
+      
+      - name: to_currency_amount
+        description: "Payment amount in payment fee currency (to_currency)"
+
       - name: amount_usd
         description: "Payment amount in usd"
 

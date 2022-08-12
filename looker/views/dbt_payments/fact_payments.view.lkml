@@ -16,7 +16,7 @@ view: fact_payments {
     type: string
     sql: ${TABLE}."BENEFICIARY_SWIFT" ;;
   }
-
+  
   dimension: client_ref {
     type: string
     sql: ${TABLE}."TRANSACTION_ID" ;;
@@ -70,6 +70,16 @@ view: fact_payments {
     sql: ${TABLE}."FEES" ;;
   }
 
+  dimension: fx_rate_currency {
+    type: number
+    sql: ${TABLE}."FX_RATE_CURRENCY" ;;
+  }
+
+  dimension: fx_rate_usd {
+    type: number
+    sql: ${TABLE}."FX_RATE_USD" ;;
+  }
+
   dimension: intermediary_swift {
     type: string
     sql: ${TABLE}."INTERMEDIARY_SWIFT" ;;
@@ -114,6 +124,16 @@ view: fact_payments {
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: to_currency {
+    type: string
+    sql: ${TABLE}."TO_CURRENCY" ;;
+  }
+
+  dimension: to_currency_amount {
+    type: number
+    sql: ${TABLE}."TO_CURRENCY_AMOUNT" ;;
   }
 
   dimension_group: updated {

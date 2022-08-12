@@ -39,7 +39,7 @@ select
     coalesce(c.country, wi.payload['address']['country'], ts.country, org.legal_entity_country_code, pr.country, 'Unknown') as transaction_country,
     coalesce(i.payment_method, wi.used_psp, wm.payment_method) as used_psp
 from
-     {{ active_snapshot('transactions_snapshot') }} as t
+    {{ active_snapshot('transactions_snapshot') }} as t
     left join {{ ref('base_invoices') }} as i
         on i.invoice_id = t.invoice_id
     left join {{ active_snapshot('withdrawal_snapshot') }} as wi
@@ -56,4 +56,4 @@ from
         on pr.profile_id = t.profile_id
     left join conversion fx
         on t.currency = fx.to_currency
-        and t.created_at = fx.conversion_date 
+        and t.created_at::date = fx.conversion_date 
