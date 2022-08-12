@@ -171,6 +171,10 @@ view: signup_and_onboarding {
     sql: ${TABLE}."MINUTES_FROM_SIGN_UP_END_TO_FIRST_INVOICE" ;;
   }
 
+  dimension: onboarding_csat_review_id {
+    type: number
+    sql: ${TABLE}."ONBOARDING_CSAT_REVIEW_ID" ;;
+  }
 
 ######## CUSTOM DIMENSIONS #########
 
@@ -397,5 +401,17 @@ view: signup_and_onboarding {
     type: sum
     description: "Percent of users who got activated in the first 30 days after the signup process has started"
     sql: case when minutes_from_sign_up_start_to_first_invoice <=43200 then 1 else 0 end ;;
+  }
+
+  measure: count_onboarding_csat {
+    label: "Count Onboarding CSATs"
+    type: count_distinct
+    sql:  ${onboarding_csat_review_id} ;;
+  }
+
+  measure: count_onboarding_completions {
+    label: "Count Onboarding completions"
+    type: count_distinct
+    sql:  case when ${current_onboarding_step} = 'ONBOARDING_COMPLETED' then ${profile_id} end ;;
   }
 }
