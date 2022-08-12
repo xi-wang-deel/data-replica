@@ -174,7 +174,8 @@ select
     datediff(minute,p.created_at,first_received_payment_at) as minutes_from_sign_up_start_to_first_invoice,
     case
         when is_signup_completed = 'true' then datediff(minute,p.current_onboarding_step_date,first_received_payment_at)
-    end as minutes_from_sign_up_end_to_first_invoice
+    end as minutes_from_sign_up_end_to_first_invoice,
+    fcr.review_id as onboarding_csat_review_id
 from
     {{ active_snapshot('profile_snapshot') }} p
     left join invoice_data_deduped idp
@@ -183,6 +184,8 @@ from
         on fc.profile_id = p.profile_id
     left join zd_tickets zt
         on zt.profile_id = p.profile_id
+    left join {{ ref('fact_csat_ratings') }} fcr
+        on fcr.profile_id = p.profile_id and fcr.product = 'onboarding'
 where
     p.current_onboarding_step is not null
     and date_trunc('day', p.created_at) > '2022-04-20'
