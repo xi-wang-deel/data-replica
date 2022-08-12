@@ -160,6 +160,13 @@ view: salesforce_model {
     ;;
   }
 
+  dimension_group: sales_cycle{
+    type: duration
+    intervals: [hour, day]
+    sql_start: ${TABLE}."OPP_CREATED_OR_DEMO_DATE" ;;
+    sql_end: ${TABLE}."CLOSE_DATE";;
+  }
+
   dimension_group: shared_first_demo_date {
     group_label: "Global"
     type: time
@@ -521,6 +528,20 @@ view: salesforce_model {
     group_label: "Global"
     type: count
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+  }
+
+  measure: avg_sales_cycle_days {
+    group_label: "Global"
+    type: average
+    sql: ${days_sales_cycle} ;;
+    drill_fields: []
+  }
+
+  measure: avg_sales_cycle_hours {
+    group_label: "Global"
+    type: average
+    sql: ${hours_sales_cycle} ;;
+    drill_fields: []
   }
 
   measure: opp_created {
