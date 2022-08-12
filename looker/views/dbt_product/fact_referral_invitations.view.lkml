@@ -293,6 +293,35 @@ view: fact_referral_invitations {
     ]
   }
 
+  dimension: referral_2_has_reward {
+    type: string
+    sql: ${TABLE}."REFERRAL_2_HAS_REWARD" ;;
+  }
+
+
+##### MEASURES #####
+
+
+  measure: referrals_2_paid_rewards {
+    type: number
+    sql: sum(${TABLE}."PAID_REWARDS") ;;
+  }
+
+  measure: referrals_2_pending_rewards {
+    type: number
+    sql: sum(${TABLE}."PENDING_REWARDS") ;;
+  }
+
+  measure: referrals_2_total_rewards {
+    type: number
+    sql: sum(${TABLE}."TOTAL_REWARDS") ;;
+  }
+
+  measure: referrals_2_with_rewards {
+    type: count_distinct
+    sql: case when ${referral_2_has_reward} is not null then ${inviter_profile_id} end ;;
+  }
+
   measure: invited {
     type: count
     drill_fields: [detail*]
