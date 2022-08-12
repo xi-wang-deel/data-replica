@@ -7,7 +7,7 @@
 select
     user_id as heap_user_id,
     event_id as heap_event_id,
-    time as event_timestamp,
+    time as pageview_timestamp,
     domain as heap_domain,
     path as heap_page_path,
     session_id as heap_session_id,
