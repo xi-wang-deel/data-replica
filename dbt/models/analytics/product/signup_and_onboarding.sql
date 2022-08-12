@@ -185,7 +185,7 @@ from
     left join zd_tickets zt
         on zt.profile_id = p.profile_id
     left join {{ ref('fact_csat_ratings') }} fcr
-        on fcr.profile_id = p.profile_id and fcr.product = 'onboarding'
+        on fcr.profile_id = p.profile_id and fcr.product = 'onboarding' and p.profile_type = 'contractor' and p.is_employee = 'false'
 where
     p.current_onboarding_step is not null
     and date_trunc('day', p.created_at) > '2022-04-20'
