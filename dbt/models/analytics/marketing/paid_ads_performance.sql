@@ -10,6 +10,8 @@ select
     ad_name,
     campaign,
     campaign_region,
+    campaign_type,
+    campaign_group,
     channel,
     impressions,
     clicks,
