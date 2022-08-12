@@ -32,6 +32,16 @@ view: paid_ads_performance {
       sql: ${TABLE}."CAMPAIGN_REGION" ;;
     }
 
+    dimension: campaign_type {
+      type: string
+      sql: ${TABLE}."CAMPAIGN_TYPE" ;;
+    }
+
+    dimension: campaign_group {
+      type: string
+      sql: ${TABLE}."CAMPAIGN_GROUP" ;;
+    }
+
     dimension: channel {
       type: string
       sql: ${TABLE}."CHANNEL" ;;

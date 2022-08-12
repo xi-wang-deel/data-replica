@@ -28,10 +28,12 @@ where lead_created_date >= '2021-06-01'
 group by 1,2,3,4
 ),
 
-campaign_region as (
+campaign_properties as (
 select distinct
     campaign_name,
-    campaign_region
+    campaign_region,
+    campaign_type,
+    campaign_group
 from --analytics.dbt_marketing.dim_campaign
     {{ ref('dim_campaign') }}
 )
@@ -40,7 +42,9 @@ select
     p.day,
     p.ad_name,
     p.campaign_name as campaign,
-    cr.campaign_region,
+    cp.campaign_region,
+    cp.campaign_type,
+    cp.campaign_group,
     p.channel,
     coalesce(sum(p.impressions), 0) as impressions,
     coalesce(sum(p.clicks), 0) as clicks,
@@ -58,6 +62,6 @@ left join lead_attribution_data l
     and p.campaign_name = l.campaign
     and p.ad_name = l.ad
     and p.day = l.day
-left join campaign_region cr
-    on cr.campaign_name = p.campaign_name
-group by 1,2,3,4,5
+left join campaign_properties cp
+    on cp.campaign_name = p.campaign_name
+group by 1,2,3,4,5,6,7
