@@ -648,6 +648,21 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."PRODUCT_LINE_ASSIGNMENT";;
   }
 
+  dimension: payroll_month {
+    type: string
+    sql: ${TABLE}."PAYROLL_MONTH";;
+  }
+
+  dimension: payroll_year {
+    type: string
+    sql: ${TABLE}."PAYROLL_YEAR";;
+  }
+
+  dimension: was_this_false_alarm {
+    type: string
+    sql: ${TABLE}."WAS_THIS_FALSE_ALARM";;
+  }
+
   dimension: zd_escalator {
     type: string
     sql: ${TABLE}."ZD_ESCALATOR";;

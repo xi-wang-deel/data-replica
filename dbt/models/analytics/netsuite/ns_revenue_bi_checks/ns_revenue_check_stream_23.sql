@@ -35,6 +35,7 @@ looker_revenues as (
         revenue_stream_id = 23
         and revenue_date >= '2021-01-01'
         and revenue_date < '2022-05-01'
+        and revenue_usd != 0
     group by 1,2,3
 ),
 

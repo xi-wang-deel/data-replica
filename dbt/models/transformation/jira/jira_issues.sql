@@ -1142,6 +1142,48 @@ product_line_assignment as (
         and ifh.value is not null
 ),
 
+payroll_month as (
+    select
+        ifh.issue_id,
+        fo.name as payroll_month
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10310')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+payroll_year as (
+    select
+        ifh.issue_id,
+        fo.name as payroll_year
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10903')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+false_alarm as (
+    select
+        ifh.issue_id,
+        fo.name as was_this_false_alarm
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10835')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 zd_escalator as (
     select
         ifh.issue_id,
@@ -1329,6 +1371,9 @@ combine as (
         cn.contractor_name,
         atbr.amount_to_be_refunded,
         pla.name as product_line_assignment,
+        pm.payroll_month,
+        py.payroll_year,
+        fa.was_this_false_alarm,
         ze.zd_escalator,
         ze.zd_escalator_team,
         ze.zd_escalator_pod,
@@ -1448,6 +1493,12 @@ combine as (
             on atbr.issue_id = ilsp.issue_id
         left join product_line_assignment as pla
             on pla.issue_id = ilsp.issue_id
+        left join payroll_month as pm
+            on pm.issue_id = ilsp.issue_id
+        left join payroll_year as py
+            on py.issue_id = ilsp.issue_id
+        left join false_alarm as fa
+            on fa.issue_id = ilsp.issue_id
         left join zd_escalator as ze
             on ze.issue_id = ilsp.issue_id
         order by 1
@@ -1556,6 +1607,9 @@ select
     contractor_name,
     amount_to_be_refunded,
     product_line_assignment,
+    payroll_month,
+    payroll_year,
+    was_this_false_alarm,
     zd_escalator,
     zd_escalator_team,
     zd_escalator_pod,
