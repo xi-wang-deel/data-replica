@@ -87,6 +87,7 @@ sources:
       - name: demo_form_submission_partners
       - name: demo_form_submission_experiment
       - name: resources_form_submission
+      - name: pageviews
     freshness:
       warn_after: {count: 24, period: hour}
 
