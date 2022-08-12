@@ -131,7 +131,7 @@ dimension_group: sla_start_timer{
 
   dimension: label_tag {
     type: string
-    sql: ${TABLE}."LABEL_TAG" ;;
+    sql: array_to_string(${TABLE}."LABELS_ARRAY", ', ') ;;
     description: "Label tag"
   }
 

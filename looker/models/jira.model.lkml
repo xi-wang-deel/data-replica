@@ -90,7 +90,7 @@ explore: fact_jira_issues {
     join: tickets_tag_history {
       view_label: "Ι ZD Tickets Tag History"
       type: left_outer
-      sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
+      sql_on: ${tickets.id} = ${tickets_tag_history.ticket_id} ;;
       relationship: many_to_many
     }
 
