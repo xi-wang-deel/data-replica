@@ -18,17 +18,17 @@ with conversion as (
 invoice_root_ids as (
     -- child invoices
     select
-        coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) as parent_invoice_id,
+        i.root_invoice_id as parent_invoice_id,
         i.invoice_id
     from {{ active_snapshot('invoices_snapshot') }} i
-    where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
+    where i.root_invoice_id is not null
     union all
     -- get parent id as root_invoice_id incase it has an associated payment_cycle
     select
         i.invoice_id as parent_invoice_id,
         i.invoice_id
     from {{ active_snapshot('invoices_snapshot') }} i
-    where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is null
+    where i.root_invoice_id is null
 ),
 
 parent_invoice_due_dates as (
@@ -62,7 +62,7 @@ child_invoice_due_dates as (
             on pc.payment_cycle_id = ipc.payment_cycle_id
         left join {{ active_snapshot('eor_off_cycles_snapshot') }} oc
             on oc.invoice_id = i.invoice_id
-    where coalesce(i.root_invoice_id, i.autopilot_root_invoice_id) is not null
+    where i.root_invoice_id is not null
     group by 1
 ),
 
@@ -127,8 +127,8 @@ select
     i.invoice_id,
     'https://admin.deel.network/invoices/single/' || i.invoice_id as admin_dash_link,
     i.contract_id,
-    ifnull(i.root_invoice_id, i.autopilot_root_invoice_id) as parent_invoice_id,
-    iff(ifnull(i.root_invoice_id, i.autopilot_root_invoice_id) is null, true, false) as is_parent_invoice,
+    i.root_invoice_id as parent_invoice_id,
+    iff(i.root_invoice_id is null, true, false) as is_parent_invoice,
     i.contractor_profile_id,
     i.profile_id as client_profile_id,
     i.transaction_id,
