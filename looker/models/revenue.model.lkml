@@ -117,6 +117,14 @@ explore: revenues {
     relationship: many_to_one
   }
 
+  join: revenue_contracts {
+    from: fact_contracts
+    fields: [revenue_contracts.status, revenue_contracts.count]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.contract_id} = ${revenue_contracts.contract_id} ;;
+  }
+
   join: contracts {
     from: fact_contracts
     fields: [contracts.status]
