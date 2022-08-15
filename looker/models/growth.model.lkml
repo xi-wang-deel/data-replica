@@ -135,7 +135,7 @@ explore: paid_performance_summary {
   }
 }
 
-explore: inbound_leads_forecast_q421 {}
+explore: inbound_leads_forecast_q4211 {}
 
 explore: mailing_list {}
 

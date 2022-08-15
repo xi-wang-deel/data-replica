@@ -1,4 +1,4 @@
-view: inbound_leads_forecast_q421 {
+view: inbound_leads_forecast_q4211 {
   sql_table_name: "DBT_MARKETING"."INBOUND_LEADS_FORECAST_Q421"
     ;;
 
