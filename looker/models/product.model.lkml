@@ -58,7 +58,7 @@ explore: integrations {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
+    sql_on: ${organization.id} = ifnull(${fact_organization_activity.organization_id},${integrations.organization_id});; ### use ifnull for the full outer join
   }
 
   join: account_owner {
