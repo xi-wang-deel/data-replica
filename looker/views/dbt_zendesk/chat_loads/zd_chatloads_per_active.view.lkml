@@ -243,107 +243,127 @@ view: zd_chatloads_per_active {
   measure: overall_payments_oshd_tickets {
     type: average
     sql: ${payments_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_payments_oshd_tier2_tickets {
     type: average
     sql: ${payments_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_contracts_core_oshd_tickets {
     type: average
     sql: ${contracts_core_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_shield_oshd_tickets {
     type: average
     sql: ${shield_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_shield_oshd_tier2_tickets {
     type: average
     sql: ${shield_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_contracts_core_oshd_tier2_tickets {
     type: average
     sql: ${contracts_core_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_hris_oshd_tickets {
     type: average
     sql: ${hris_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_extra_oshd_tickets {
     type: average
     sql: ${extra_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_extra_oshd_tier2_tickets {
     type: average
     sql: ${extra_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_eor_oshd_tickets {
     type: average
     sql: ${eor_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_eor_oshd_tier2_tickets {
     type: average
     sql: ${eor_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_platform_oshd_tickets {
     type: average
     sql: ${platform_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_platform_oshd_tier2_tickets {
     type: average
     sql: ${platform_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_onboarding_oshd_tickets {
     type: average
     sql: ${onboarding_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_onboarding_oshd_tier2_tickets {
     type: average
     sql: ${onboarding_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_ex_oshd_tickets {
     type: average
     sql: ${ex_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_core_ops_oshd_tickets {
     type: average
     sql: ${core_ops_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_eor_tech_ops_oshd_tickets {
     type: average
     sql: ${eor_tech_ops_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_integrations_oshd_tickets {
     type: average
     sql: ${integrations_oshd_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_integrations_tier2_tickets {
     type: average
     sql: ${integrations_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_ticket_counts {
     type: sum
     sql: ${ticket_counts};;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [issue_details*]
   }
 
   measure: overall_eor_contracts {
@@ -379,22 +399,25 @@ measure: overall_contractors_active {
   measure: overall_cards_tickets_escalated_to_jira {
     type: average
     sql: (${zd_distinct_cards_tickets_escalated})  ;;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [issue_details*]
   }
 
   measure: overall_cards_tickets_escalated_to_techops {
     type: average
     sql: ${zd_cards_tickets_escalated_to_techops} ;;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_cards_tickets_escalated_to_fintechops {
     type: average
     sql: ${zd_cards_escalated_to_fintech} ;;
+    drill_fields: [issue_details*]
   }
 
   measure: overall_cards_escalated_to_payments_eng {
     type: average
     sql: ${zd_cards_escalated_to_payments_eng} ;;
+    drill_fields: [issue_details*]
   }
 
   measure: chatload_pct_old {
@@ -410,7 +433,7 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Other' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Growth' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
         END ;;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [issue_details*]
   }
 
   measure: chatload_pct {
@@ -427,7 +450,7 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Growth' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'HRIS' THEN ${ticket_counts}/NULLIF(${total_active_clients}, 0)
         END ;;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [issue_details*]
   }
 
   measure: oshd_pct {
@@ -465,42 +488,45 @@ measure: overall_contractors_active {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${count_total_contracts_active}, 0) ;;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [issue_details*]
   }
 
   measure: chatload_per_eor_active_contracts {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${count_eor_contracts_active}, 0) ;;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [issue_details*]
   }
 
   measure: chatload_per_contractor_active_contracts {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0) ;;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [issue_details*]
   }
 
   measure: chatload_per_all_active_users {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0) ;;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [issue_details*]
   }
 
   measure: chatload_per_all_active_card_users {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${total_distinct_card_users}, 0) ;;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [issue_details*]
   }
 
   measure: chatload_per_all_active_contractors {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${total_active_contractors}, 0) ;;
-    drill_fields: [month_month, team_name, last_chat_load_root_cause, ticket_link, ticket_counts]
+    drill_fields: [issue_details*]
   }
 
+  set: issue_details {
+    fields: [month_month, ticket_link, team_name, last_chat_load_root_cause, ticket_counts]
+  }
 }
