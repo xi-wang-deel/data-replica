@@ -1,5 +1,7 @@
--- Email daily 6am UK
--- @Maciej owns the current recipients
+-- CO
+-- Daily
+-- https://www.notion.so/deel/Enrollment-Report-Change-Report-d1f3e0f040c248e1a8cf20fdd78a125f
+-- "bgarcia@sekuritas.com.co", "jdiaz@sekuritas.com.co", "giselle.hernandez@letsdeel.com", "mariana.escobar@deel.com", "zoe.allen@deel.com", "javier.villalobos@deel.com", "tom.inoue@deel.com"
 
 select
     contract_oid as "Contract Oid",

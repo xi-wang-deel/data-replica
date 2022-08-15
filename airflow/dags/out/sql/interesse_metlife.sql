@@ -1,5 +1,7 @@
--- Email daily 6am UK
--- vcervantes@interesse.com.mx, benefitreports@letsdeel.com
+-- MX
+-- Weekly on mondays
+-- https://www.notion.so/deel/Enrollment-Report-Change-Report-d1f3e0f040c248e1a8cf20fdd78a125f
+-- "cdelariva@interesse.com.mx", "vcervantes@interesse.com.mx", "madeleine.solares@deel.com", "mariana.escobar@deel.com", "nicolas.loterstein@deel.com", "tom.inoue@deel.com"
 
 select
     contract_oid as "Contract Oid",

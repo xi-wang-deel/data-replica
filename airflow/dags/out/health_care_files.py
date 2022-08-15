@@ -21,8 +21,8 @@ from aws_utils import (
 )
 from snowflake_utils import snowflake_connection
 
-# Note: Frequency can be 'daily', one integer, or a list of not more than 2 integers (last day of the month == -1)
-
+# Note: Frequency can be 'daily', 'weekly' (on monday), one integer, or a list of not more than 2 integers (last day of the month == -1)
+# Any config changes make sure to update the airflow variable health_care_provider_config_final and copy this to the active config health_care_provider_config once changes are merged
 
 default_args = {
     'start_date': datetime(2022,6,1),
@@ -44,9 +44,12 @@ with DAG(
         """Returs today's day. If it is the last day of the month it will return -1"""
         today = datetime.utcnow()
         tomorrow = today + timedelta(days=1)
+        monday = (today - timedelta(days = today.weekday())).day
+        # Comvert timestamp to day of month
         today = today.day if tomorrow.day != 1 else -1
         return [provider.get('name').replace(' ', '_') for provider in PROVIDERS 
-            if provider.get('frequency') == 'daily' or today in provider.get('frequency')]
+            if provider.get('frequency') == 'daily' or today in provider.get('frequency')
+            or (provider.get('frequency') == 'weekly' and today == monday)]
 
 
     def get_last_sent_date(frequency: Any) -> str:
@@ -88,6 +91,8 @@ with DAG(
             sql_file_path = sql_file_path.replace('.sql', '_changelog.sql')  # read sql file
             if provider.get('frequency') == 'daily':
                 delta_filter = "dbt_valid_from >= current_timestamp() - interval '1 day'"
+            elif provider.get('frequency') == 'weekly':
+                delta_filter = "dbt_valid_from >= current_timestamp() - interval '7 day'"
             else:
                 delta_filter = "dbt_valid_from::date > {}".format(get_last_sent_date(provider.get('frequency')))
 

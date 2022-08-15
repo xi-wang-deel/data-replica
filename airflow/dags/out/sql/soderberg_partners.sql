@@ -1,5 +1,7 @@
--- Email monthly on the 25th and last day 6am UK
--- sia.mahajan@deel.com, Per.Lindstrom@soderbergpartners.se, titti.backlund@soderbergpartners.se
+-- SE
+-- Monthly on the 25th
+-- https://www.notion.so/deel/Enrollment-Report-Change-Report-d1f3e0f040c248e1a8cf20fdd78a125f
+-- "titti.backlund@soderbergpartners.se", "Per.Lindstrom@soderbergpartners.se", "klas.lovius@deel.com", "alexander@deel.com", "mohamed.tantawy@deel.com", "yonit.menashe@letsdeel.com", "ljubica.andjelic@deel.com", "tom.inoue@deel.com"
 
 select
     contract_oid as "Contract Oid",
