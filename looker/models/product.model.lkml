@@ -283,3 +283,13 @@ explore: fact_emails {
   from: fact_emails
   label: "Emails"
 }
+
+explore: growth_tools_events {
+  from: growth_tools_events
+  label: "Global Hiring Tools events"
+}
+
+explore: growth_tools_pageviews {
+  from: growth_tools_pageviews
+  label: "Global Hiring Tools pageviews"
+}
