@@ -16,8 +16,8 @@ with base_revs as (
         datediff('month', org.first_payment_date, org.last_payment_date) as month_tenure,
         floor(month_tenure / 12) * 12 as month_tenure_bucket,
         case 
-            when org.last_payment_date >= current_date() - interval '2 month' then 0
-            else 1
+            when org.is_churn = true then 1
+            else 0
         end as churned,
         sum(case when datediff('day', org.first_payment_date, rev.revenue_date) <= 365 then rev.revenue_in_usd else 0 end) as total_usd_12,
         sum(case when datediff('day', org.first_payment_date, rev.revenue_date) <= 730 then rev.revenue_in_usd else 0 end) as total_usd_24,
