@@ -29,3 +29,4 @@ where
     and employment_country = 'SE'
     and eor_type in ('deel', 'affiliate')
     and eor_name = 'Deel SE'
+order by first_name, last_name

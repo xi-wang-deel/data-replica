@@ -18,3 +18,4 @@ where
     and employment_country = 'IN'
     and eor_type in ('deel', 'affiliate')
     and health_provider ilike '%plum%'
+order by first_name, last_name

@@ -21,3 +21,4 @@ where
     and eor_type in ('deel', 'affiliate')
     and (health_provider ilike '%securitas%'
         or health_provider ilike '%axa%')
+order by first_name, last_name

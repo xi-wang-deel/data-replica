@@ -69,3 +69,4 @@ where
     and employment_country = 'CA'
     and eor_type in ('deel', 'affiliate')
     and legal_company_name_clean != 'Deel Inc'
+order by first_name, last_name

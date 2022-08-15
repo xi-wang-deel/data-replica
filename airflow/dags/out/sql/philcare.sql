@@ -21,3 +21,4 @@ where
     and employment_country = 'PH'
     and eor_type in ('deel', 'affiliate')
     and health_provider ilike '%philcare%'
+order by first_name, last_name
