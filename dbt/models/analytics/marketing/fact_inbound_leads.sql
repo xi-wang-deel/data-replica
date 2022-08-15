@@ -82,68 +82,69 @@ select
     h.country_first_touch,
     h.country_last_touch,
     case
-        when sf.partner_ref_code is not null then 'partnerships'
+        when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar') then 'webinar'
         when sf.lead_source in ('Inbound-Event', 'Inbound - Event') then 'event'
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
+        when sf.lead_source = 'Inbound-G2' then 'g2'
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
     end as channel_first_touch,
     case
-        when sf.partner_ref_code is not null then 'partnerships'
+        when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar') then 'webinar'
         when sf.lead_source in ('Inbound-Event', 'Inbound - Event') then 'event'
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
-        when sf.lead_source in ('Inbound-G2') then 'g2'
+        when sf.lead_source = 'Inbound-G2' then 'g2'
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch
     end as channel_last_touch,
     case
         when sf.partner_ref_code is not null then null
-        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.campaign_first_touch
     end as campaign_first_touch,
     case
         when sf.partner_ref_code is not null then null
-        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.campaign_last_touch
     end as campaign_last_touch,
     case
         when sf.partner_ref_code is not null then null
-        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         when h.channel_first_touch = 'google_paid_ads' and h.channel_last_touch = 'google_paid_ads' and h.campaign_first_touch = h.campaign_last_touch and (h.ad_first_touch = ('') or h.ad_first_touch is null) then null --some google ads registered as null and blank
         else h.ad_first_touch
     end as ad_first_touch,
     case
         when sf.partner_ref_code is not null then null
-        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         when h.channel_first_touch = 'google_paid_ads' and h.channel_last_touch = 'google_paid_ads' and h.campaign_first_touch = h.campaign_last_touch and (h.ad_last_touch = ('') or h.ad_last_touch is null) then null --some google ads registered as null and blank
         else h.ad_last_touch
     end as ad_last_touch,
     case
         when sf.partner_ref_code is not null then null
-        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         when h.channel_first_touch = 'google_paid_ads' and h.channel_last_touch = 'google_paid_ads' and h.campaign_first_touch = h.campaign_last_touch and (h.keyword_first_touch = ('') or h.keyword_first_touch is null) then null --some google kws registered as null and blank
         else h.keyword_first_touch
     end as keyword_first_touch,
     case
         when sf.partner_ref_code is not null then null
-        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         when h.channel_first_touch = 'google_paid_ads' and h.channel_last_touch = 'google_paid_ads' and h.campaign_first_touch = h.campaign_last_touch and (h.keyword_last_touch = ('') or h.keyword_last_touch is null) then null --some google kws registered as null and blank
         else h.keyword_last_touch
     end as keyword_last_touch,
     case
         when sf.partner_ref_code is not null then null
-        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.place_first_touch
     end as place_first_touch,
     case
         when sf.partner_ref_code is not null then null
-        when sf.lead_source in ('Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event') then null
+        when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.place_last_touch
     end as place_last_touch,
     1 as demo_form_submitted,

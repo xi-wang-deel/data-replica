@@ -5,13 +5,30 @@
 ) }}
 
 with platform_camp_raw as (
-    select distinct
+    (select distinct
         campaign_name,
         campaign_id,
         channel
     from
         {{ ref('stg_paid_campaign_day_aggr') }}
         --transformation.dbt_attribution.stg_paid_campaign_day_aggr
+    )
+    union
+    (select distinct
+        a.campaign as campaign_name,
+        0::text as campaign_id,
+        a.channel
+    from --transformation.dbt_attribution.attribution_whole_funnel_pivot as a
+        {{ ref('attribution_whole_funnel_pivot') }} as a
+    left join --transformation.dbt_attribution.stg_paid_campaign_day_aggr c
+        {{ ref('stg_paid_campaign_day_aggr') }} as c
+        on a.campaign = c.campaign_name
+        and a.channel = c.channel
+    where c.campaign_name is null
+        and a.channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads')
+        and not (a.campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
+        and (a.campaign is not null or a.campaign != '')
+    )
 ),
 
 platform_camp_type_region as (
@@ -180,18 +197,30 @@ platform_camp_type_region as (
             when campaign_name = 'Website Conversions - Jan 19th - Non list' then 'prospecting'
             when campaign_name = 'Website conversions - Jan 19, 2021' then 'prospecting'
             else 'other'
-        end as campaign_type
+        end as campaign_type,
+    case when campaign_name ilike '%^_SC^_%' escape '^' then 'LinkedIn Image Ad'
+         when campaign_name ilike '%^_SV^_%' escape '^' then 'LinkedIn Video Ad'
+         when campaign_name ilike '%^_Msg^_%' escape '^' then 'LinkedIn Message Ad'
+         when campaign_name ilike '%^_Conversation^_%' escape '^' or campaign_name ilike '%^_Conversations^_%' escape '^' then 'LinkedIn Conversation Ad'
+         when campaign_name ilike '%^_TXT^_%' escape '^' then 'LinkedIn Text Ad'
+         when campaign_name ilike '%^_Carousel^_%' escape '^' or campaign_name ilike '%^-Carousel^_%' escape '^' then 'LinkedIn Carousel Ad'
+         when campaign_name ilike '%^-LGF^_%' escape '^' or campaign_name ilike '%^_LGF^_%' escape '^' then 'LinkedIn Lead Gen Form'
+         when campaign_name ilike '%^_FB^_%' escape '^' then 'Facebook Image & Video Ads'
+         when channel = 'facebook_paid_ads' then 'Facebook Image & Video Ads'
+         else 'other'
+    end as ad_type
     from
         platform_camp_raw
 )
 
 select
-    {{ dbt_utils.surrogate_key(['campaign_name', 'campaign_id']) }} as pk,
+    {{ dbt_utils.surrogate_key(['campaign_name', 'campaign_id', 'channel']) }} as pk,
     campaign_name,
     campaign_id,
     channel,
     campaign_region,
     campaign_type,
+    ad_type,
     --paid_performance
     case
         when campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand') then 'acquisition'
@@ -201,3 +230,4 @@ select
     end as campaign_group
 from
     platform_camp_type_region
+where campaign_name != ''

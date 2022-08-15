@@ -270,62 +270,7 @@ select
     com.country,
     com.channel,
     coalesce(gi.campaign_name, com.campaign) as campaign,
-    case
-        when coalesce(gi.campaign_name, com.campaign) = 'no_name_provided' then 'not_matched'
-        when (coalesce(gi.campaign_name, com.campaign) ilike '%nam%'
-                or coalesce(gi.campaign_name, com.campaign) like '%na%' 
-                or coalesce(gi.campaign_name, com.campaign) like 'us%' 
-                or coalesce(gi.campaign_name, com.campaign) = 'rs_prosp_fb_lal1') 
-            and coalesce(gi.campaign_name, com.campaign) not ilike '%name%' 
-            then 'nam'
-        when (coalesce(gi.campaign_name, com.campaign) ilike '%apac%' 
-                or coalesce(gi.campaign_name, com.campaign) ilike 'sg%') 
-            then 'apac'
-        when (coalesce(gi.campaign_name, com.campaign) ilike '%emea%' 
-                or coalesce(gi.campaign_name, com.campaign) like '%eu%' 
-                or coalesce(gi.campaign_name, com.campaign) like 'uk%' 
-                or coalesce(gi.campaign_name, com.campaign) ilike '%baltic%') 
-            then 'emea'
-        when (coalesce(gi.campaign_name, com.campaign) ilike '%africa%' 
-                or coalesce(gi.campaign_name, com.campaign) like '%sa%') 
-            then 'africa'
-        when (coalesce(gi.campaign_name, com.campaign) ilike '%latam%' 
-                or coalesce(gi.campaign_name, com.campaign) ilike '%brazil%' 
-                or coalesce(gi.campaign_name, com.campaign) ilike '%mexico%') 
-            then 'latam'
-        when coalesce(gi.campaign_name, com.campaign) ilike '%ww%' then 'worldwide'
-        when coalesce(gi.campaign_name, com.campaign) ilike '%row%' then 'rest of world'
-        when coalesce(gi.campaign_name, com.campaign) in (
-                'rs+_fb_rtg_top5onsite',
-                'fb_oohtest_lal_june2021+-+version+b',
-                'fb_oohtest_lal_june2021 - version a',
-                'rs _fb_rtg_top5onsite',
-                'full video_awareness',
-                'fb_oohtest_lal_june2021+-+version+c',
-                'rfh-conference_li_2021',
-                'rfh-conference_fb_2021',
-                'kb - website visitors l60 - demo page  - static',
-                'full+video_awareness',
-                'ooh+test',
-                'tier2_prospecting_conversions',
-                'kb - discovery -remarketing',
-                'kb_retargeting_conversations_ads',
-                'rs_fb_rtg_request',
-                'rs_fb_rtg_engagedpost',
-                'website conversions - jan 19, 2021',
-                'li_oohcreative-test_june2021',
-                'fb_oohtest_lal_june2021 - version b',
-                'fb_oohtest_lal_june2021 - version d',
-                'fb_oohtest_lal_june2021+-+version+d',
-                'website conversions - jan 19th - non list',
-                'kb+-+website+visitors+l60+-+demo+page++-+static',
-                'brand awareness - may 21, 2021',
-                'fb_oohtest_lal_june2021',
-                'fb_oohtest_lal_june2021 - version c',
-                'ooh+test+ad+set')
-            then 'worldwide'
-        else 'not_matched'
-    end as campaign_region,
+    coalesce(c.campaign_region, 'not-matched') as campaign_region,
     com.ad,
     com.keyword,
     com.place,
@@ -342,6 +287,9 @@ from
         on com.opportunity_id = smo.opportunity_id
     left join google_ids gi
         on com.campaign = gi.campaign_id
+    left join {{ ref('dim_campaign') }} as c
+        on c.campaign_name = coalesce(gi.campaign_name, com.campaign)
+        and c.channel = com.channel
 )
 
 select
