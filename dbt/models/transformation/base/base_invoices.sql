@@ -198,7 +198,7 @@ select
     iff(pinpc.number_of_paid_parent_invoice_per_client = 0 or (pinpc.number_of_paid_parent_invoice_per_client = 1 and i.status = 'paid') or i.paid_at = pinpc.first_paid_date_per_client or i.cancelled_at < pinpc.first_paid_date_per_client or i.updated_at < pinpc.first_paid_date_per_client, true, false) as was_ever_first_time_parent_invoice_per_client
 from
     {{ active_snapshot('invoices_snapshot') }} i
-    left join {{ ref('dim_team') }} t
+    left join {{ ref('base_team') }} t
         on i.team_id = t.team_id
     left join conversion as c
         on i.currency = c.to_currency

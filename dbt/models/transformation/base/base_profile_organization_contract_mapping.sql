@@ -14,11 +14,11 @@ select
     'profile_team' as source
 from
     {{ ref('base_profile_team_mapping') }} m
-    join {{ ref('dim_team') }} t
+    join {{ ref('base_team') }} t
         on m.team_id = t.team_id
         and t.organization_id is not null
 where
-    not exists (select 1 from {{ ref('dim_organization') }} where domain ilike '%deel.com' and organization_id = t.organization_id)
+    not exists (select 1 from {{ ref('base_organization') }} where domain ilike '%deel.com' and organization_id = t.organization_id)
     and not exists (select 1 from {{ active_snapshot('contract_snapshot') }} where profile_type = 'client' and client_profile_id = m.profile_id)
     and not exists (select 1 from {{ active_snapshot('contract_snapshot') }} where profile_type = 'contractor' and contractor_profile_id = m.profile_id)
     
@@ -35,11 +35,11 @@ select
     'contract' as source
 from
     {{ active_snapshot('contract_snapshot') }} c
-    join {{ ref('dim_team') }} t
+    join {{ ref('base_team') }} t
         on c.team_id = t.team_id
         and t.organization_id is not null
 where
-    not exists (select 1 from {{ ref('dim_organization') }} where domain ilike '%deel.com' and organization_id = t.organization_id)
+    not exists (select 1 from {{ ref('base_organization') }} where domain ilike '%deel.com' and organization_id = t.organization_id)
 
 
 union
@@ -51,8 +51,8 @@ select
     'contract' as source
 from
     {{ active_snapshot('contract_snapshot') }} c
-    join {{ ref('dim_team') }} t
+    join {{ ref('base_team') }} t
         on c.team_id = t.team_id
         and t.organization_id is not null
 where
-    not exists (select 1 from {{ ref('dim_organization') }} where domain ilike '%deel.com' and organization_id = t.organization_id)
+    not exists (select 1 from {{ ref('base_organization') }} where domain ilike '%deel.com' and organization_id = t.organization_id)

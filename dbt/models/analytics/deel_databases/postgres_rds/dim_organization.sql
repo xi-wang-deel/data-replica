@@ -7,27 +7,27 @@
 
 with first_date_for_organization_profiles_input as ( -- noqa: PRS
     select
-        pt.organization_id,
-        min(pp.created_at) as first_profile_date
+        bt.organization_id,
+        min(bp.created_at) as first_profile_date
     from
-        {{ active_snapshot('teams_snapshot') }} pt
+        {{ ref('base_team') }} bt
         join {{ active_snapshot('team_profile_snapshot') }} ptp
-            on ptp.team_id = pt.team_id
-        join {{ active_snapshot('profile_snapshot') }} pp
-            on pp.profile_id = ptp.profile_id
+            on ptp.team_id = bt.team_id
+        join {{ ref('base_profile') }} bp
+            on bp.profile_id = ptp.profile_id
     where
-        pp.created_at is not null
+        bp.created_at is not null
     group by 1
 ),
 
 first_date_for_organization_contracts_input as (
     select
-        pt.organization_id,
+        bt.organization_id,
         min(pc.created_at) as first_contract_date
     from
-        {{ active_snapshot('teams_snapshot') }} pt
+        {{ ref('base_team') }} bt
         join {{ active_snapshot('contract_snapshot') }} pc
-            on pc.team_id = pt.team_id
+            on pc.team_id = bt.team_id
     where
         pc.created_at is not null
     group by 1
@@ -35,42 +35,42 @@ first_date_for_organization_contracts_input as (
 
 first_date_for_organization_invoices_input as (
     select
-        pt.organization_id,
-        min(pi.created_at) as first_invoice_date
+        bt.organization_id,
+        min(bi.created_at) as first_invoice_date
     from
-        {{ active_snapshot('teams_snapshot') }} pt
-        join {{ ref('base_invoices') }} pi
-            on pi.team_id = pt.team_id
+        {{ ref('base_team') }} bt
+        join {{ ref('base_invoices') }} bi
+            on bi.team_id = bt.team_id
     where
-        pi.created_at is not null
+        bi.created_at is not null
     group by 1
 ),
 
 first_date_for_organization as (
     select
-        pt.organization_id,
+        bt.organization_id,
         min(
         least(
-            coalesce(pt.created_at, '2999-12-31'),
+            coalesce(bt.created_at, '2999-12-31'),
             coalesce(pi.first_profile_date, '2999-12-31'),
             coalesce(ci.first_contract_date, '2999-12-31'),
             coalesce(ii.first_invoice_date, '2999-12-31')
             )) as first_org_date
     from
-        {{ active_snapshot('teams_snapshot') }} pt
+        {{ ref('base_team') }} bt
         left join first_date_for_organization_profiles_input pi
-            on pi.organization_id = pt.organization_id
+            on pi.organization_id = bt.organization_id
         left join first_date_for_organization_contracts_input ci
-            on ci.organization_id = pt.organization_id
+            on ci.organization_id = bt.organization_id
         left join first_date_for_organization_invoices_input ii
-            on ii.organization_id = pt.organization_id
+            on ii.organization_id = bt.organization_id
     group by 1
     order by 1 desc
 ),
 
 legal_entities_active_contracts as (
     select
-        t.debuglegalentityid as legal_entity_id,
+        t.debuglegalentityid as legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
         count(distinct cs.contract_id) as active_contracts
     from {{ active_snapshot('contract_snapshot') }} as cs
         join {{ source('deel_public', 'teams') }} as t
@@ -212,21 +212,21 @@ pts_opps_fields as (
 --------
 
 select distinct
-    po.organization_id,
-    coalesce(fdfo.first_org_date, po.created_at) as created_date,
+    bo.organization_id,
+    coalesce(fdfo.first_org_date, bo.created_at) as created_date,
     falpipo.first_payment_date,
     falpipo.last_payment_date,
     datediff('months', falpipo.first_payment_date, current_date()) as org_age_in_months,
     iff(fod.organization_id is not null, true, false) as is_fake_org,
     ssa.account_id,
     ssa.account_type,
-    po.name,
-    po.extracted_legal_company_name as legal_company_name,
-    replace(replace(coalesce(po.extracted_legal_company_name, po.name), ',', ''), '.', '') as legal_company_name_clean,
-    po.extracted_domain as domain,
-    psa.website,
-    po.type,
-    po.has_early_invoice_processing,
+    bo.name,
+    bo.legal_company_name,
+    bo.legal_company_name_clean,
+    bo.domain,
+    ssa.website,
+    bo.type,
+    bo.has_early_invoice_processing,
     ssa.account_name,
     ssa.billing_country_code,
     coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
@@ -262,15 +262,13 @@ select distinct
     ecfo.sum_expected_ftes,
 
     -- TODO: Remove window functions
-    first_value(fil.channel_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_channel,
-    first_value(fil.campaign_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_campaign,
-    first_value(fil.ad_last_touch) over(partition by po.organization_id order by fil.lead_created_date desc) as marketing_ad,
-    first_value(sso.shared_partner_ref_code) ignore nulls over(partition by po.organization_id order by sso.opportunity_created_date asc) as partner_ref_code
-from {{ active_snapshot('organizations_snapshot') }} po
-    left join {{ active_snapshot('salesforce_accounts_snapshot') }} psa
-        on psa.organization_id = po.organization_id
+    first_value(fil.channel_last_touch) over(partition by bo.organization_id order by fil.lead_created_date desc) as marketing_channel,
+    first_value(fil.campaign_last_touch) over(partition by bo.organization_id order by fil.lead_created_date desc) as marketing_campaign,
+    first_value(fil.ad_last_touch) over(partition by bo.organization_id order by fil.lead_created_date desc) as marketing_ad,
+    first_value(sso.shared_partner_ref_code) ignore nulls over(partition by bo.organization_id order by sso.opportunity_created_date asc) as partner_ref_code
+from {{ ref('base_organization') }} bo
     left join {{ ref('active_salesforce_accounts') }} ssa
-        on ssa.account_id = psa.sf_account_id
+        on ssa.deel_organization_id = bo.organization_id
     left join {{ ref('active_salesforce_users') }} ssu_all
         on ssu_all.user_id = ssa.alliance_manager_id
     left join {{ ref('active_salesforce_accounts') }} ssa_all
@@ -286,16 +284,16 @@ from {{ active_snapshot('organizations_snapshot') }} po
     left join {{ ref('fact_inbound_leads') }} fil
         on fil.opportunity_id = sso.opportunity_id
     left join first_date_for_organization fdfo
-        on fdfo.organization_id = po.organization_id
+        on fdfo.organization_id = bo.organization_id
         and fdfo.first_org_date is not null
     left join organization_country_from_legal_entity ocfle
-        on po.organization_id = ocfle.organization_id
+        on bo.organization_id = ocfle.organization_id
     left join fake_org_definition fod
-        on fod.organization_id = po.organization_id
+        on fod.organization_id = bo.organization_id
     left join first_and_last_paid_invoice_per_org falpipo
-        on falpipo.organization_id = po.organization_id
+        on falpipo.organization_id = bo.organization_id
     left join active_contracts ac
-        on po.organization_id = ac.organization_id
+        on bo.organization_id = ac.organization_id
     left join expected_contracts_from_opptys ecfo
         on ecfo.account_id = ssa.account_id
     left join pts_opps_fields pof
