@@ -21,6 +21,7 @@ select
     domain,
     billing_country_code,
     has_early_invoice_processing,
+    integrations,
     source,
     company_segment,
     sf_account_owner_id,

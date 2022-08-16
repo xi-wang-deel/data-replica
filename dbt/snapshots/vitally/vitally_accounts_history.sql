@@ -206,8 +206,16 @@ active_contracts_with_service_payment as (
         and ins.type = 'PAYMENT'
         and ins.paid_at::date <= o.pts_target_first_payment_date::date
     group by 1
-)
+),
 -- END pts section
+
+integrations_list as (
+    select
+        organization_id,
+        listagg(distinct type || '-' || status,', ') as integrations
+    from {{ ref('base_integrations') }}
+    group by 1
+)
 
 select
        po.organization_id,
@@ -221,6 +229,7 @@ select
        po.domain,
        po.billing_country_code,
        po.has_early_invoice_processing,
+       il.integrations,
        po.source,
        po.company_segment,
        po.owner_id as sf_account_owner_id,
@@ -308,5 +317,7 @@ from
         on mrr.organization_id = po.organization_id
     left join active_contracts_with_service_payment acwsp
         on acwsp.organization_id = po.organization_id
+    left join integrations_list il
+        on il.organization_id = po.organization_id
 
 {% endsnapshot %}
