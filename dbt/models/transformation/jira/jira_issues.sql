@@ -877,7 +877,7 @@ oshd_subcategory_2 as (
         lower(ifh.field_id) in ('customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747',
                                 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712',
                                 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716',
-                                'customfield_10713', 'customfield_10715'
+                                'customfield_10713', 'customfield_10715', 'customfield_10828'
 )
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
