@@ -80,8 +80,8 @@ select
         when datediff(days, so.current_step_completed_datetime, ad.manual_verification_screening_at) > 30 then '> 30 days'
     end as manual_verification_time_from_signup,
     case
-        when final_kyc_status = 'pending' and datediff(days, so.current_step_completed_datetime, current_date) <= 30 then '<= 30 days'
-        when final_kyc_status = 'pending' and datediff(days, so.current_step_completed_datetime, current_date) > 30 then '> 30 days'
+        when ad.final_kyc_status = 'pending' and datediff(days, so.current_step_completed_datetime, current_date) <= 30 then '<= 30 days'
+        when ad.final_kyc_status = 'pending' and datediff(days, so.current_step_completed_datetime, current_date) > 30 then '> 30 days'
     end as pending_verification_time_from_signup,
     case
         when ad.final_kyc_status like '%veriff%' then veriff_verification_time_from_signup
