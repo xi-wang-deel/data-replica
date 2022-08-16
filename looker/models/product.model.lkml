@@ -293,3 +293,8 @@ explore: growth_tools_pageviews {
   from: growth_tools_pageviews
   label: "Global Hiring Tools pageviews"
 }
+
+explore: onboarding_kyc_status {
+  from: onboarding_kyc_status
+  label: "Profile KYC verification"
+}
