@@ -328,6 +328,15 @@ view: paid_performance {
       drill_fields: [detail*]
     }
 
+    measure: demos_converted_MTD {
+      type: sum
+      sql:
+          CASE WHEN
+          date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
+          THEN ${d_sqos} ELSE NULL END ;;
+      drill_fields: [detail*]
+    }
+
     measure: demos_completed {
       type: sum
       sql: ${d_demos_completed} ;;
@@ -406,6 +415,13 @@ view: paid_performance {
       type:  number
       value_format_name: percent_2
       sql: ${demos_booked}/NULLIF(${conversions},0) ;;
+      drill_fields: [detail*]
+    }
+
+    measure: ratio_lead_to_demo_booked {
+      type:  number
+      value_format_name: percent_2
+      sql: ${demos_booked}/NULLIF(${leads},0) ;;
       drill_fields: [detail*]
     }
 
