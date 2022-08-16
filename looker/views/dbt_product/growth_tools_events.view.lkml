@@ -371,6 +371,7 @@ view: growth_tools_events {
               when ${event_name} = 'Web - Form - Salary Insights - Search' then 'Salary Insights'
               when ${event_name} = 'Web - Click - Take Home Calculator - Calculate' then 'Take Home Calculator'
               when ${event_name} = 'Web - Click - Employee Cost Calculator v2 - Calculate' then 'Employee Cost Calculator 2.0'
+              when ${event_name} = 'Web - Form - Employee Cost Calculator - Calculate' then 'Employee Cost Calculator'
               end;;
   }
 
