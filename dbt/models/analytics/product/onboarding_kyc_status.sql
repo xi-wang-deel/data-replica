@@ -22,7 +22,7 @@ select
     max(case when type = 'veriff' then status end) as veriff_screening_status,
     max(case when type = 'veriff' then screening_at end) as veriff_screening_screening_at,
     max(case when type = 'customVerification' then status end) as manual_verification_status,
-    max(case when type = 'customVerification' then screening_at end) manual_verification_screening_at
+    max(case when type = 'customVerification' then screening_at end) as manual_verification_screening_at
 from {{ ref('fact_screenings') }}
 where entity_type = 'Profile'
 group by 1
