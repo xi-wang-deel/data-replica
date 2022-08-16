@@ -80,13 +80,13 @@ select
         when datediff(days, so.current_step_completed_datetime, ad.manual_verification_screening_at) > 30 then '> 30 days'
     end as manual_verification_time_from_signup,
     case
-        when ad.final_kyc_status = 'pending' and datediff(days, so.current_step_completed_datetime, current_date) <= 30 then '<= 30 days'
-        when ad.final_kyc_status = 'pending' and datediff(days, so.current_step_completed_datetime, current_date) > 30 then '> 30 days'
+        when final_kyc_status = 'pending' and datediff(days, so.current_step_completed_datetime, current_date) <= 30 then '<= 30 days'
+        when final_kyc_status = 'pending' and datediff(days, so.current_step_completed_datetime, current_date) > 30 then '> 30 days'
     end as pending_verification_time_from_signup,
     case
-        when ad.final_kyc_status like '%veriff%' then veriff_verification_time_from_signup
-        when ad.final_kyc_status like '%manual%' then manual_verification_time_from_signup
-        when ad.final_kyc_status = 'pending' then pending_verification_time_from_signup
+        when final_kyc_status like '%veriff%' then veriff_verification_time_from_signup
+        when final_kyc_status like '%manual%' then manual_verification_time_from_signup
+        when final_kyc_status = 'pending' then pending_verification_time_from_signup
     end as filter_30_days
 from contractors_signup_completed so
 left join additions ad on ad.entity_id = so.profile_id
