@@ -48,8 +48,10 @@ with DAG(
         # Comvert timestamp to day of month
         today = today.day if tomorrow.day != 1 else -1
         return [provider.get('name').replace(' ', '_') for provider in PROVIDERS 
-            if provider.get('frequency') == 'daily' or today in provider.get('frequency')
-            or (provider.get('frequency') == 'weekly' and today == monday)]
+            if provider.get('frequency') == 'daily' 
+            or (provider.get('frequency') == 'weekly' and today == monday)
+            or (type(provider.get('frequency')) == list and today in provider.get('frequency'))
+            ]
 
 
     def get_last_sent_date(frequency: Any) -> str:
