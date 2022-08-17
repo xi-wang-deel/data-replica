@@ -906,11 +906,11 @@ view: fact_organization_activity {
   }
 
 ###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
-########CLIENTS
+########ORGANIZATIONS
 ##TOTAL
-  measure: total_clients_active {
+  measure: total_orgs_active {
     type: sum
-    group_label: "Clients - Totals"
+    group_label: "Organizations - Totals"
     sql:
       CASE WHEN
                   ${h_total_contracts_active} > 0
@@ -921,9 +921,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure:eor_clients_active {
+  measure:eor_orgs_active {
     type: sum
-    group_label: "Clients - Totals"
+    group_label: "Organizations - Totals"
     sql:
       CASE WHEN
                   ${h_eor_contracts_active} > 0
@@ -931,9 +931,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure: contractor_clients_active {
+  measure: contractor_orgs_active {
     type: sum
-    group_label: "Clients - Totals"
+    group_label: "Organizations - Totals"
     sql:
       CASE WHEN
                   ${h_contractor_contracts_active} > 0
@@ -941,9 +941,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure: shield_clients_active {
+  measure: shield_orgs_active {
     type: sum
-    group_label: "Clients - Totals"
+    group_label: "Organizations - Totals"
     sql:
       CASE WHEN
                   ${h_shield_contracts_active} >0
@@ -951,9 +951,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
   ##NEW
-  measure: new_total_clients_active {
+  measure: new_total_orgs_active {
     type: sum
-    group_label: "Clients - New"
+    group_label: "Organizations - New"
     sql:
       CASE WHEN
                   (${h_total_contracts_active} > 0
@@ -965,9 +965,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure:new_eor_clients_active {
+  measure:new_eor_orgs_active {
     type: sum
-    group_label: "Clients - New"
+    group_label: "Organizations - New"
     sql:
       CASE WHEN
                   ${h_eor_contracts_active} > 0
@@ -976,9 +976,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure: new_contractor_clients_active {
+  measure: new_contractor_orgs_active {
     type: sum
-    group_label: "Clients - New"
+    group_label: "Organizations - New"
     sql:
       CASE WHEN
                   ${h_contractor_contracts_active} > 0
@@ -987,9 +987,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure: new_shield_clients_active {
+  measure: new_shield_orgs_active {
     type: sum
-    group_label: "Clients - New"
+    group_label: "Organizations - New"
     sql:
       CASE WHEN
                   ${h_shield_contracts_active} >0
@@ -998,9 +998,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 ## TOTAL MTD
-  measure: total_clients_active_mtd {
+  measure: total_orgs_active_mtd {
     type: sum
-    group_label: "Clients - Totals MTD"
+    group_label: "Organizations - Totals MTD"
     sql:
       CASE WHEN
                   ${h_total_contracts_active_mtd} > 0
@@ -1011,9 +1011,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure:eor_clients_active_mtd {
+  measure:eor_orgs_active_mtd {
     type: sum
-    group_label: "Clients - Totals MTD"
+    group_label: "Organizations - Totals MTD"
     sql:
       CASE WHEN
                   ${h_total_eor_contracts_active_mtd} > 0
@@ -1021,9 +1021,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure: contractor_clients_active_mtd {
+  measure: contractor_orgs_active_mtd {
     type: sum
-    group_label: "Clients - Totals MTD"
+    group_label: "Organizations - Totals MTD"
     sql:
       CASE WHEN
                   ${h_contractor_contracts_active_mtd} > 0
@@ -1031,9 +1031,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure: shield_clients_active_mtd {
+  measure: shield_orgs_active_mtd {
     type: sum
-    group_label: "Clients - Totals MTD"
+    group_label: "Organizations - Totals MTD"
     sql:
       CASE WHEN
                   ${h_shield_contracts_active_mtd} >0
@@ -1041,9 +1041,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
   ##NEW MTD
-  measure: new_total_clients_active_mtd {
+  measure: new_total_orgs_active_mtd {
     type: sum
-    group_label: "Clients - New MTD"
+    group_label: "Organizations - New MTD"
     sql:
       CASE WHEN
                   (${h_total_contracts_active_mtd} > 0
@@ -1055,9 +1055,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure:new_eor_clients_active_mtd {
+  measure:new_eor_orgs_active_mtd {
     type: sum
-    group_label: "Clients - New MTD"
+    group_label: "Organizations - New MTD"
     sql:
       CASE WHEN
                   ${h_total_eor_contracts_active_mtd} > 0
@@ -1066,9 +1066,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure: new_contractor_clients_active_mtd {
+  measure: new_contractor_orgs_active_mtd {
     type: sum
-    group_label: "Clients - New MTD"
+    group_label: "Organizations - New MTD"
     sql:
       CASE WHEN
                   ${h_contractor_contracts_active_mtd} > 0
@@ -1077,9 +1077,9 @@ view: fact_organization_activity {
     drill_fields: [invoices_detail*]
   }
 
-  measure: new_shield_clients_active_mtd {
+  measure: new_shield_orgs_active_mtd {
     type: sum
-    group_label: "Clients - New MTD"
+    group_label: "Organizations - New MTD"
     sql:
       CASE WHEN
                   ${h_shield_contracts_active_mtd} >0
@@ -1092,35 +1092,35 @@ view: fact_organization_activity {
 ###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
 ########CALCULATED
 
-  measure: avg_revenue_per_client {
+  measure: avg_revenue_per_org {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${total_revenue}/NULLIF(${total_clients_active},0) ;;
+    sql: ${total_revenue}/NULLIF(${total_orgs_active},0) ;;
     drill_fields: []
   }
 
-  measure: avg_eor_revenue_per_client {
+  measure: avg_eor_revenue_per_org {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${eor_revenue}/NULLIF(${eor_clients_active},0) ;;
+    sql: ${eor_revenue}/NULLIF(${eor_orgs_active},0) ;;
     drill_fields: []
   }
 
-  measure: avg_contractor_revenue_per_client {
+  measure: avg_contractor_revenue_per_org {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${contractor_revenue}/NULLIF(${contractor_clients_active},0) ;;
+    sql: ${contractor_revenue}/NULLIF(${contractor_orgs_active},0) ;;
     drill_fields: []
   }
 
-  measure: avg_shield_revenue_per_client {
+  measure: avg_shield_revenue_per_org {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${shield_revenue}/NULLIF(${shield_clients_active},0) ;;
+    sql: ${shield_revenue}/NULLIF(${shield_orgs_active},0) ;;
     drill_fields: []
   }
 
