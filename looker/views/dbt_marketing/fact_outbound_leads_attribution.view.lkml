@@ -53,6 +53,26 @@ view: outbound_leads {
     sql: ${TABLE}."CAMPAIGN" ;;
   }
 
+  dimension: campaign_region {
+    type: string
+    sql: ${TABLE}."CAMPAIGN_REGION" ;;
+  }
+
+  dimension: campaign_type {
+    type: string
+    sql: ${TABLE}."CAMPAIGN_TYPE" ;;
+  }
+
+  dimension: campaign_group {
+    type: string
+    sql: ${TABLE}."CAMPAIGN_GROUP" ;;
+  }
+
+  dimension: ad_type {
+    type: string
+    sql: ${TABLE}."AD_TYPE" ;;
+  }
+
   dimension: channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;

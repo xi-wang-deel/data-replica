@@ -26,16 +26,6 @@ from --analytics.dbt_marketing.fact_inbound_leads_attribution
 where lead_created_date >= '2021-06-01'
     and channel in ('facebook_paid_ads', 'linkedin_paid_ads') --as of july22, ad level metrics are only available for fb and li
 group by 1,2,3,4
-),
-
-campaign_properties as (
-select distinct
-    campaign_name,
-    campaign_region,
-    campaign_type,
-    campaign_group
-from --analytics.dbt_marketing.dim_campaign
-    {{ ref('dim_campaign') }}
 )
 
 select
@@ -45,6 +35,7 @@ select
     cp.campaign_region,
     cp.campaign_type,
     cp.campaign_group,
+    cp.ad_type,
     p.channel,
     coalesce(sum(p.impressions), 0) as impressions,
     coalesce(sum(p.clicks), 0) as clicks,
@@ -62,6 +53,8 @@ left join lead_attribution_data l
     and p.campaign_name = l.campaign
     and p.ad_name = l.ad
     and p.day = l.day
-left join campaign_properties cp
+left join --analytics.dbt_marketing.dim_campaign cp
+    {{ ref('dim_campaign') }} cp
     on cp.campaign_name = p.campaign_name
-group by 1,2,3,4,5,6,7
+    and cp.channel = p.channel
+group by 1,2,3,4,5,6,7,8
