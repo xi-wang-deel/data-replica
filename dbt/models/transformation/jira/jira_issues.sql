@@ -403,7 +403,7 @@ contracts_core_oshd_tier as (
             when team__handling_last_update_at > team_handling_last_update_at then
                 -- TIER 3 definitions:
                 coalesce(
-                    case when (i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') or ort2.value = 'Non-Shield Contracts (OSHD)') and th.team_handling in ('Contract Team','Contracts Extra Team') then 'Tier 3' end,
+                    case when (i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') or ort2.value = 'Non-Shield Contracts (OSHD)') and th.team_handling in ('Contract Team') then 'Tier 3' end,
                     case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others') and (th.team__handling = 'Contracts Engineering Team' or th.team_handling = 'Contract Team') then 'Tier 3' end
                     )
             else
@@ -411,7 +411,7 @@ contracts_core_oshd_tier as (
                 -- TIER 2 definitions:
                     case when (i.issue_type = ('TechOps - Contracts') OR ort2.value = 'Non-Shield Contracts (OSHD)') and th.team_handling = ('Technical Operations') then 'Tier 2' end,
                 -- TIER 3 definitions:
-                    case when (i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') or ort2.value = 'Non-Shield Contracts (OSHD)') and th.team_handling in ('Contract Team','Contracts Extra Team') then 'Tier 3' end,
+                    case when (i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') or ort2.value = 'Non-Shield Contracts (OSHD)') and th.team_handling in ('Contract Team') then 'Tier 3' end,
                     case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others') and (th.team__handling = 'Contracts Engineering Team' or th.team_handling = 'Contract Team') then 'Tier 3' end
                     )
             end
@@ -419,7 +419,7 @@ contracts_core_oshd_tier as (
         else
             coalesce(
                 -- TIER 3 definitions:
-                case when (i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') or ort2.value = 'Non-Shield Contracts (OSHD)') and th.team_handling in ('Contract Team','Contracts Extra Team') then 'Tier 3' end,
+                case when (i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') or ort2.value = 'Non-Shield Contracts (OSHD)') and th.team_handling in ('Contract Team') then 'Tier 3' end,
                 case when i.issue_type in ('FinTech - Deel Advance', 'FinTech - Deel Card', 'FinTech - EOR Payments', 'FinTech - Invoices', 'FinTech - Others', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others') and (th.team__handling = 'Contracts Engineering Team' or th.team_handling = 'Contract Team') then 'Tier 3' end,
                 -- TIER 2 definitions:
                 case when (i.issue_type = ('TechOps - Contracts') OR ort2.value = 'Non-Shield Contracts (OSHD)') and th.team_handling = ('Technical Operations') then 'Tier 2' end
