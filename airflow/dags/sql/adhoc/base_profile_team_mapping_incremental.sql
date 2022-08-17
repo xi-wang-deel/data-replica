@@ -1,0 +1,1 @@
+drop table transformation.dbt_base.base_profile_team_mapping
