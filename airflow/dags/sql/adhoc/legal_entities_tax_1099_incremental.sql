@@ -1,0 +1,4 @@
+drop table transformation.dbt_product.legal_entities_tax_1099;
+
+alter table transformation.deel_public.tax_form_extras_snapshot
+add column deleted_at timestamptz;
