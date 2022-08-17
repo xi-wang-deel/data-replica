@@ -259,6 +259,38 @@ deel_users as (
     left join {{ ref('zd_groups_members') }} gm on u.id = gm.user_id
     where gm.id is not null
     group by 1
+),
+
+zd_profile_type as (
+    select pt.ticket_id,
+        listagg(distinct split_part(pt.value, '_', 1), ', ') within group (order by split_part(pt.value, '_', 1)) as zd_profile_type
+    from
+        {{ source('zendesk_support', 'ticket_field_profile_type') }} as pt
+    group by 1
+),
+
+admin_tag as (
+    select atg.ticket_id,
+        listagg(distinct atg.value, ', ') within group (order by atg.value) as admin_tag
+    from
+        {{ source('zendesk_support', 'ticket_field_admin_tag') }} as atg
+    group by 1
+),
+
+sf_tier as (
+    select sft.ticket_id,
+        listagg(distinct sft.value, ', ') within group (order by sft.value) as sf_tier
+    from
+        {{ source('zendesk_support', 'ticket_field_sf_customer_tier') }} as sft
+    group by 1
+),
+
+sf_team_size as (
+    select sfz.ticket_id,
+           listagg(distinct sfz.value, ', ') within group (order by sfz.value) as sf_team_size
+    from
+        {{ source('zendesk_support', 'ticket_field_sf_team_size_category') }} as sfz
+        group by 1
 )
 
 select
@@ -310,6 +342,9 @@ select
     tic.custom_sunshine_conversation_id,
     tic.custom_employee_country,
     tic.custom_support_internal_help_request_type,
+    tic.custom_team as opening_team_identity,
+    tic.custom_what_is_your_request_or_inquiry_related_to_,
+    tic.custom_why_did_the_user_reach_out,
 
     dar.deel_advance_decision,
     dar.poa_decision,
@@ -398,7 +433,12 @@ select
     lc.last_payroll_comment_created_at,
     lc.last_customer_support_comment_created_at,
     dar.request_type,
-    iff(du.id is null, 'inbound', 'outbound') as inbound_or_outbound
+    iff(du.id is null, 'inbound', 'outbound') as inbound_or_outbound,
+    pt.zd_profile_type,
+    atg.admin_tag,
+    sft.sf_tier,
+    sfz.sf_team_size
+
 from {{ source('zendesk_support', 'ticket') }} as tic
     left join {{ source('zendesk_support', 'user') }} as ur
         on tic.submitter_id = ur.id
@@ -430,3 +470,11 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on ss.ticket_team_member_email = ur3.email
     left join {{ ref('zd_tickets_abandoned_chats') }} as ab
         on ab.ticket_id = tic.id
+    left join zd_profile_type as pt
+        on pt.ticket_id = tic.id
+    left join admin_tag as atg
+        on atg.ticket_id = tic.id
+    left join sf_tier as sft
+        on sft.ticket_id = tic.id
+    left join sf_team_size as sfz
+        on sfz.ticket_id = tic.id

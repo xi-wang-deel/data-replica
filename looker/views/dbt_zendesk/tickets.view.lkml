@@ -1742,6 +1742,41 @@ view: tickets{
     sql: ${TABLE}.csat_agent_age ;;
   }
 
+  dimension: opening_team_identity {
+    type: string
+    sql: ${TABLE}.opening_team_identity ;;
+  }
+
+  dimension: what_is_your_request_or_inquiry_related_to_ {
+    type: string
+    sql: ${TABLE}.custom_what_is_your_request_or_inquiry_related_to_ ;;
+  }
+
+  dimension: why_did_the_user_reach_out {
+    type: string
+    sql: ${TABLE}.custom_why_did_the_user_reach_out ;;
+  }
+
+  dimension: zd_profile_type {
+    type: string
+    sql: ${TABLE}.zd_profile_type ;;
+  }
+
+  dimension: admin_tag {
+    type: string
+    sql: ${TABLE}.admin_tag ;;
+  }
+
+  dimension: sf_tier {
+    type: string
+    sql: ${TABLE}.sf_tier ;;
+  }
+
+  dimension: sf_team_size {
+    type: string
+    sql: ${TABLE}.sf_team_size ;;
+  }
+
   dimension_group: initially_assigned{
     group_label: "CX dimensions"
     #hidden:  yes
