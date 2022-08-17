@@ -101,6 +101,12 @@ view: paid_performance_with_countries {
     sql: ${TABLE}."UNIQUES" ;;
   }
 
+  dimension: d_leads {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."LEADS" ;;
+  }
+
   measure: clicks {
     type: sum
     sql: ${d_clicks} ;;
@@ -135,6 +141,12 @@ view: paid_performance_with_countries {
   measure: uniques {
     type: sum
     sql: ${d_uniques} ;;
+    drill_fields: []
+  }
+
+  measure: leads {
+    type: sum
+    sql: ${d_leads} ;;
     drill_fields: []
   }
 
@@ -223,6 +235,12 @@ view: paid_performance_with_countries {
     type:  number
     value_format_name: percent_2
     sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
+  }
+
+  measure: ratio_lead_to_demo_booked {
+    type:  number
+    value_format_name: percent_2
+    sql: ${demos_booked}/NULLIF(${leads},0) ;;
   }
 
 }
