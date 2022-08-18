@@ -176,6 +176,11 @@ view: fact_advances {
         end;;
   }
 
+  dimension: approved_at_week_str {
+    type: string
+    sql: ${approved_at_week} ;;
+  }
+
   ######################
   #  MEASURES
   ######################
