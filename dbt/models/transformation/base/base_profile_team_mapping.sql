@@ -134,7 +134,7 @@ rollover as (
         t.team_id,
         t.profile_type,
         t.sources,
-        t.valid_from,
+        current_date - interval '1 day' as valid_from,
         current_date as valid_to
     from {{ this }} t
     where 
@@ -149,7 +149,7 @@ profiles as (
         profile_id,
         team_id,
         profile_type,
-        listagg(source, ', ') as sources,
+        listagg(distinct source, ', ') as sources,
         min(valid_from) as valid_from,
         max(valid_to) as valid_to,
         max(valid_from) as updated_at
