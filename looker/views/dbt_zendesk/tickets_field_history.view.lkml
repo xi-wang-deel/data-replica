@@ -282,13 +282,19 @@ view: tickets_field_history {
     type: number
     hidden: yes
     value_format: "mm:ss"
-    sql: ${TABLE}.waiting_time_seconds / 86400.0 ;;
+    sql: case when (${TABLE}.waiting_time_seconds / 86400.0 >= 0)
+          then (${TABLE}.waiting_time_seconds / 86400.0)
+          else 0
+          end;;
   }
 
   dimension: waiting_time_in_minutes {
     type: number
     value_format: "0.00"
-    sql: ${TABLE}.waiting_time_seconds / 60 ;;
+    sql: case when (${TABLE}.waiting_time_seconds / 60 >= 0)
+          then (${TABLE}.waiting_time_seconds / 60)
+          else 0
+          end;;
   }
 
   dimension_group: assignment_time {
