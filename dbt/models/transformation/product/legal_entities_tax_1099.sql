@@ -1,7 +1,7 @@
 {{ config(
     materialized = "incremental",
     schema = "product",
-    tags = ["hourly", "product"],
+    tags = ["daily", "product"],
 	unique_key = "legal_entity_id",
 	post_hook = "
 		delete from {{ this }} t 

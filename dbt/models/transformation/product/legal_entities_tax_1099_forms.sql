@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     schema = "product",
-    tags = ["hourly", "product"]
+    tags = ["daily", "product"]
 ) }}
 
 with exclude_report_total as (
