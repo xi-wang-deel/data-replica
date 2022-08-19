@@ -38,10 +38,10 @@ view: parameters_cs {
   parameter: churn_metric_param {
     group_label: "Parameters"
     type: unquoted
-    allowed_value: {label: "Logo & MRR" value: "logo_mrr"}
+    allowed_value: {label: "Logo & MRR" value: "logomrr"}
     allowed_value: {label: "Logo" value: "logo"}
     allowed_value: {label: "MRR" value: "mrr"}
-    allowed_value: {label: "Avg Months till Return" value: "months_till_return"}
+    allowed_value: {label: "Avg Months till Return" value: "monthstillreturn"}
     }
 
 }

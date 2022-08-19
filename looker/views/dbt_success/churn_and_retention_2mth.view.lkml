@@ -1056,7 +1056,7 @@ view: churn_and_retention_2mth {
     value_format: "0.00%"
     sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'logo' %}
             ${logo_churn_v2}
-          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logo_mrr' %}
+          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logomrr' %}
             ${logo_churn_v2}
           {% else %}
             NULL
@@ -1071,7 +1071,7 @@ view: churn_and_retention_2mth {
     value_format: "0.00%"
     sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'logo' %}
             ${churn_final_orgs_rate}
-          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logo_mrr' %}
+          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logomrr' %}
             ${churn_final_orgs_rate}
           {% else %}
             NULL
@@ -1084,7 +1084,7 @@ view: churn_and_retention_2mth {
     label_from_parameter: parameters_cs.churn_metric_param
     type: number
     value_format: "0.00\%"
-    sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'months_till_return' %}
+    sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'monthstillreturn' %}
             ${avg_month_return_2mth}
           {% else %}
             NULL
@@ -1098,7 +1098,7 @@ view: churn_and_retention_2mth {
     value_format: "0.00%"
     sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'mrr' %}
             ${mrr_churn_v2}
-          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logo_mrr' %}
+          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logomrr' %}
             ${mrr_churn_v2}
           {% else %}
             NULL
@@ -1113,7 +1113,7 @@ view: churn_and_retention_2mth {
     value_format: "0.00%"
     sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'mrr' %}
             ${churn_final_mrr_rate}
-          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logo_mrr' %}
+          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logomrr' %}
             ${churn_final_mrr_rate}
           {% else %}
             NULL
