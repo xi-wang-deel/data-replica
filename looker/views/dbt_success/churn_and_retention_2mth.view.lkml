@@ -427,7 +427,7 @@ view: churn_and_retention_2mth {
 
   measure: churn_and_return_mrr_adjusted_rate {
     label: "MRR Churn and Return Adjusted %"
-    group_label: "Churn/Return Analytics"
+    group_label: "Churn/Return Measures"
     type:  number
     value_format_name: percent_2
     sql: ${churn_and_return_mrr} / nullif(${churned_mrr_v2},0)   ;;
@@ -777,7 +777,7 @@ view: churn_and_retention_2mth {
     sql: 'See Retention KPI Details'   ;;
     link: {
       label: "KPI Breakdown"
-      url: "https://deel.cloud.looker.com/dashboards/436?Analysed+Month={{ _filters['churn_and_retention_2mth.analysed_month_month'] | url_encode }}&Grouping+Option={{ _filters['churn_and_retention_2mth.kpi_grouping_option'] | url_encode }}"    }
+      url: "https://deel.cloud.looker.com/dashboards/436?Analysed+Month={{ _filters['churn_and_retention_2mth.analysed_month_month'] | url_encode }}&Grouping+Option={{ _filters['parameters_cs.kpi_grouping_option'] | url_encode }}"    }
     link: {
       label: "Cohort Visualization"
       url: "https://deel.cloud.looker.com/dashboards/340"    }
@@ -789,7 +789,7 @@ view: churn_and_retention_2mth {
     sql: 'See Churn/Return Details'   ;;
     link: {
       label: "Churn/Return Stats"
-      url: "https://deel.cloud.looker.com/dashboards/464?Analysed+Month={{ _filters['churn_and_retention_2mth.analysed_month_date'] | url_encode }}&Grouping+Option={{ _filters['churn_and_retention_2mth.kpi_grouping_option'] | url_encode }}"    }
+      url: "https://deel.cloud.looker.com/dashboards/464?Analysed+Month={{ _filters['churn_and_retention_2mth.analysed_month_date'] | url_encode }}&Grouping+Option={{ _filters['parameters_cs.kpi_grouping_option'] | url_encode }}"    }
   }
 
 
@@ -801,23 +801,15 @@ view: churn_and_retention_2mth {
 # --------------------------------------------------------
 # --------------------------------------------------------
 
-  parameter: date_granularity_param {
-    group_label: "Parameters"
-    type: unquoted
-    allowed_value: {value: "Monthly"}
-    allowed_value: {value: "Quarterly"}
-    allowed_value: {value: "Yearly"}
-  }
-
   dimension: date_granularity_field{
     group_label: "Parameter Fields"
-    label_from_parameter: date_granularity_param
+    label_from_parameter: parameters.date_granularity_param
     sql:
-          {% if date_granularity_param._parameter_value == 'Monthly' %}
+          {% if parameters.date_granularity_param._parameter_value == 'Monthly' %}
             ${analysed_month_month}
-          {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
+          {% elsif parameters.date_granularity_param._parameter_value == 'Quarterly' %}
             ${analysed_month_quarter}
-          {% elsif date_granularity_param._parameter_value == 'Yearly' %}
+          {% elsif parameters.date_granularity_param._parameter_value == 'Yearly' %}
             ${analysed_month_year}
           {% else %}
             ${analysed_month_month}
@@ -826,29 +818,19 @@ view: churn_and_retention_2mth {
 
   # --------------------------------------------------------
 
-  parameter: kpi_grouping_option {
-    group_label: "Parameters"
-    type: unquoted
-    allowed_value: {label: "Aggregate" value: "None"}
-    allowed_value: {label: "CS Tier" value: "CS_Tier"}
-    allowed_value: {label: "Company Segment" value: "Company_Segment"}
-    allowed_value: {label: "Company Size" value: "Company_Size"}
-    allowed_value: {label: "CSM" value: "CSM"}
-  }
-
   dimension: kpi_grouping {
     group_label: "Parameter Fields"
-    label_from_parameter: kpi_grouping_option
+    label_from_parameter: parameters_cs.kpi_grouping_option
     sql:
-          {% if kpi_grouping_option._parameter_value == 'CSM' %}
+          {% if parameters_cs.kpi_grouping_option._parameter_value == 'CSM' %}
             ${customer_success_manager.user_name}
-          {% elsif kpi_grouping_option._parameter_value == 'Company_Segment' %}
+          {% elsif parameters_cs.kpi_grouping_option._parameter_value == 'Company_Segment' %}
             ${organization.company_segment}
-          {% elsif kpi_grouping_option._parameter_value == 'Company_Size' %}
+          {% elsif parameters_cs.kpi_grouping_option._parameter_value == 'Company_Size' %}
             ${organization.company_size}
-          {% elsif kpi_grouping_option._parameter_value == 'CS_Tier' %}
+          {% elsif parameters_cs.kpi_grouping_option._parameter_value == 'CS_Tier' %}
             ${organization.csm_tier}
-          {% elsif kpi_grouping_option._parameter_value == 'None' %}
+          {% elsif parameters_cs.kpi_grouping_option._parameter_value == 'None' %}
             'Aggregate'
           {% else %}
             NULL
@@ -856,52 +838,43 @@ view: churn_and_retention_2mth {
   }
 
 # --------------------------------------------------------
-  parameter: kpi_graph_type {
-    group_label: "Parameters"
-    type: unquoted
-    allowed_value: {label: "Logo Retention" value: "Logo_Retention"}
-    allowed_value: {label: "Logo Churn" value: "Logo_Churn"}
-    allowed_value: {label: "MRR Retention" value: "MRR_Retention"}
-    allowed_value: {label: "MRR Churn" value: "MRR_Churn"}
-    allowed_value: {label: "Net Revenue Retention" value: "Net_Revenue_Retention"}
-  }
 
   measure: kpi_value {
     group_label: "Parameter Fields"
-    label_from_parameter: kpi_graph_type
+    label_from_parameter: parameters_cs.kpi_graph_type
     type: number
-    sql:  {% if kpi_graph_type._parameter_value == 'Logo_Retention' %}
+    sql:  {% if parameters_cs.kpi_graph_type._parameter_value == 'Logo_Retention' %}
             ${logo_retention_v2}
-          {% elsif kpi_graph_type._parameter_value == 'Logo_Churn' %}
+          {% elsif parameters_cs.kpi_graph_type._parameter_value == 'Logo_Churn' %}
             ${logo_churn_v2}
-          {% elsif kpi_graph_type._parameter_value == 'MRR_Retention' %}
+          {% elsif parameters_cs.kpi_graph_type._parameter_value == 'MRR_Retention' %}
             ${mrr_retention_v2}
-          {% elsif kpi_graph_type._parameter_value == 'MRR_Churn' %}
+          {% elsif parameters_cs.kpi_graph_type._parameter_value == 'MRR_Churn' %}
             ${mrr_churn_v2}
-          {% elsif kpi_graph_type._parameter_value == 'Net_Revenue_Retention' %}
+          {% elsif parameters_cs.kpi_graph_type._parameter_value == 'Net_Revenue_Retention' %}
             ${net_revenue_retention_v2}
           {% else %}
             NULL
           {% endif %} ;;
     drill_fields: [main_meta_drill*, analysed_month_date, mrr_at_the_beginning_v2, upsell_mrr_v2, downsell_mrr_v2, churn_risk_mrr_v2, churned_mrr_v2]
     html:
-          {% if kpi_graph_type._parameter_value == 'Logo_Retention' %}
+          {% if parameters_cs.kpi_graph_type._parameter_value == 'Logo_Retention' %}
               Logo Retention: {{ logo_retention_v2._rendered_value }} <br>
               Organizations: {{ orgs_at_the_beginning_v2._rendered_value }} <br>
               Retained: {{ retained_orgs_v2._rendered_value }}
-          {% elsif kpi_graph_type._parameter_value == 'Logo_Churn' %}
+          {% elsif parameters_cs.kpi_graph_type._parameter_value == 'Logo_Churn' %}
               Logo Churn: {{ logo_churn_v2._rendered_value }} <br>
               Organizations: {{ orgs_at_the_beginning_v2._rendered_value }} <br>
               Churned: {{ churned_orgs_v2._rendered_value }}
-          {% elsif kpi_graph_type._parameter_value == 'MRR_Retention' %}
+          {% elsif parameters_cs.kpi_graph_type._parameter_value == 'MRR_Retention' %}
               MRR Retention: {{ mrr_retention_v2._rendered_value }} <br>
               MRR (Adj): {{ mrr_at_the_beginning_v2_adjusted._rendered_value }} <br>
               Retained: {{ retained_mrr_v2._rendered_value }}
-          {% elsif kpi_graph_type._parameter_value == 'MRR_Churn' %}
+          {% elsif parameters_cs.kpi_graph_type._parameter_value == 'MRR_Churn' %}
               MRR Churn: {{ mrr_churn_v2._rendered_value }} <br>
               MRR (Adj): {{ mrr_at_the_beginning_v2_adjusted._rendered_value }} <br>
               Churned: {{ churned_mrr_v2._rendered_value }}
-          {% elsif kpi_graph_type._parameter_value == 'Net_Revenue_Retention' %}
+          {% elsif parameters_cs.kpi_graph_type._parameter_value == 'Net_Revenue_Retention' %}
               Net Revenue Retention: {{ net_revenue_retention_v2._rendered_value }} <br>
               MRR (Adj): {{ mrr_at_the_beginning_v2_adjusted._rendered_value }} <br>
               Upsell: {{ upsell_mrr_v2._rendered_value }} <br>
@@ -962,20 +935,13 @@ view: churn_and_retention_2mth {
 
 # --------------------------------------------------------
 
-  parameter: cohort_value_type {
-    group_label: "Parameters"
-    type: unquoted
-    allowed_value: { label: "Logo Retention" value: "Logo_Retention"}
-    allowed_value: {label: "Revenue Retention" value: "Revenue_Retention"}
-  }
-
   measure: cohort_field_numer {
     group_label: "Parameter Fields"
-    label_from_parameter: cohort_value_type
+    label_from_parameter: parameters_cs.cohort_value_type
     type: sum
-    sql:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %}
+    sql:  {% if parameters_cs.cohort_value_type._parameter_value == 'Logo_Retention' %}
             ${TABLE}."ACTIVE_ORG"
-          {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %}
+          {% elsif parameters_cs.cohort_value_type._parameter_value == 'Revenue_Retention' %}
             ${TABLE}."CURRENT_REVENUE"
           {% else %}
             NULL
@@ -985,11 +951,11 @@ view: churn_and_retention_2mth {
 
   measure: cohort_field_denom {
     group_label: "Parameter Fields"
-    label_from_parameter: cohort_value_type
+    label_from_parameter: parameters_cs.cohort_value_type
     type: sum
-    sql:  {% if cohort_value_type._parameter_value == 'Logo_Retention' %}
+    sql:  {% if parameters_cs.cohort_value_type._parameter_value == 'Logo_Retention' %}
             ${TABLE}."NEW_ORGS_V2"
-          {% elsif cohort_value_type._parameter_value == 'Revenue_Retention' %}
+          {% elsif parameters_cs.cohort_value_type._parameter_value == 'Revenue_Retention' %}
             ${TABLE}."NEW_MRR_V2"
           {% else %}
             NULL
@@ -999,20 +965,12 @@ view: churn_and_retention_2mth {
 
   # --------------------------------------------------------
 
-  parameter: cohort_phase_type {
-    group_label: "Parameters"
-    type: string
-    allowed_value: { value: "Monthly" }
-    allowed_value: { value: "CS Phases" }
-    allowed_value: { value: "Sales Phases" }
-  }
-
   dimension: monthly_ordering {
     hidden: yes
     type:  number
-    label_from_parameter: cohort_phase_type
+    label_from_parameter: parameters_cs.cohort_phase_type
     sql:
-          {% if cohort_phase_type._parameter_value == "'Monthly'" %}
+          {% if parameters_cs.cohort_phase_type._parameter_value == "'Monthly'" %}
             ${month_since_start}
           {% else %}
             NULL
@@ -1021,13 +979,13 @@ view: churn_and_retention_2mth {
 
   dimension: month_since_param {
     group_label: "Parameter Fields"
-    label_from_parameter: cohort_phase_type
+    label_from_parameter: parameters_cs.cohort_phase_type
     sql:
-          {% if cohort_phase_type._parameter_value == "'Monthly'" %}
+          {% if parameters_cs.cohort_phase_type._parameter_value == "'Monthly'" %}
             ${month_since_start}
-          {% elsif cohort_phase_type._parameter_value == "'CS Phases'" %}
+          {% elsif parameters_cs.cohort_phase_type._parameter_value == "'CS Phases'" %}
             ${month_since_start_groups}
-          {% elsif cohort_phase_type._parameter_value == "'Sales Phases'" %}
+          {% elsif parameters_cs.cohort_phase_type._parameter_value == "'Sales Phases'" %}
             ${month_since_start_groups_sales}
           {% else %}
             NULL
@@ -1037,32 +995,25 @@ view: churn_and_retention_2mth {
 
 # ---------------------------------------------------------
 
-parameter: churn_metric_param {
-    group_label: "Parameters"
-    type: unquoted
-    allowed_value: {value: "Logo"}
-    allowed_value: {value: "MRR"}
-  }
-
   measure: churn_final_value {
     group_label: "Parameter Fields"
-    label_from_parameter: churn_metric_param
+    label_from_parameter: parameters_cs.churn_metric_param
     type: number
-    sql:  {% if churn_metric_param._parameter_value == 'Logo' %}
+    sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'logo' %}
             ${churn_final_orgs_rate}
-          {% elsif churn_metric_param._parameter_value == 'MRR' %}
+          {% elsif parameters_cs.churn_metric_param._parameter_value == 'mrr' %}
             ${churn_final_mrr_rate}
           {% else %}
             NULL
           {% endif %} ;;
     drill_fields: [main_meta_drill*, analysed_month_date, mrr_at_the_beginning_v2_adjusted, churn_final_mrr, orgs_at_the_beginning_v2, churn_final_orgs]
     html:
-          {% if churn_metric_param._parameter_value == 'Logo' %}
+          {% if parameters_cs.churn_metric_param._parameter_value == 'logo' %}
             Logo Churn Final: {{ churn_final_orgs_rate._rendered_value }} <br>
             Orgs at beginning: {{ orgs_at_the_beginning_v2._rendered_value }} <br>
             Orgs Churn Final: {{ churn_final_orgs._rendered_value }} <br>
             Avg Months Till Final Churn: {{ avg_month_till_final_churn._rendered_value }}
-          {% elsif churn_metric_param._parameter_value == 'MRR' %}
+          {% elsif parameters_cs.churn_metric_param._parameter_value == 'mrr' %}
             MRR Churn Final: {{ churn_final_mrr_rate._rendered_value }} <br>
             MRR at beginning (Adj): {{ mrr_at_the_beginning_v2_adjusted._rendered_value }} <br>
             MRR Churn Final: {{ churn_final_mrr._rendered_value }} <br>
@@ -1098,6 +1049,77 @@ parameter: churn_metric_param {
 
   # --------------------------------------------------------
 
+  measure: churn_return_graph_logo_1 {
+    group_label: "Parameter Fields"
+    label_from_parameter: parameters_cs.churn_metric_param
+    type: number
+    value_format: "0.00%"
+    sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'logo' %}
+            ${logo_churn_v2}
+          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logo_mrr' %}
+            ${logo_churn_v2}
+          {% else %}
+            NULL
+          {% endif %} ;;
+    drill_fields: [main_meta_drill*, analysed_month_date, mrr_at_the_beginning_v2_adjusted, churn_final_mrr, orgs_at_the_beginning_v2, churn_final_orgs]
+  }
+
+  measure: churn_return_graph_logo_2 {
+    group_label: "Parameter Fields"
+    label_from_parameter: parameters_cs.churn_metric_param
+    type: number
+    value_format: "0.00%"
+    sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'logo' %}
+            ${churn_final_orgs_rate}
+          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logo_mrr' %}
+            ${churn_final_orgs_rate}
+          {% else %}
+            NULL
+          {% endif %} ;;
+    drill_fields: [main_meta_drill*, analysed_month_date, mrr_at_the_beginning_v2_adjusted, churn_final_mrr, orgs_at_the_beginning_v2, churn_final_orgs]
+  }
+
+  measure: churn_return_graph_months_1 {
+    group_label: "Parameter Fields"
+    label_from_parameter: parameters_cs.churn_metric_param
+    type: number
+    value_format: "0.00\%"
+    sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'months_till_return' %}
+            ${avg_month_return_2mth}
+          {% else %}
+            NULL
+          {% endif %} ;;
+  }
+
+  measure: churn_return_graph_mrr_1 {
+    group_label: "Parameter Fields"
+    label_from_parameter: parameters_cs.churn_metric_param
+    type: number
+    value_format: "0.00%"
+    sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'mrr' %}
+            ${mrr_churn_v2}
+          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logo_mrr' %}
+            ${mrr_churn_v2}
+          {% else %}
+            NULL
+          {% endif %} ;;
+    drill_fields: [main_meta_drill*, analysed_month_date, mrr_at_the_beginning_v2_adjusted, churn_final_mrr, orgs_at_the_beginning_v2, churn_final_orgs]
+  }
+
+  measure: churn_return_graph_mrr_2 {
+    group_label: "Parameter Fields"
+    label_from_parameter: parameters_cs.churn_metric_param
+    type: number
+    value_format: "0.00%"
+    sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'mrr' %}
+            ${churn_final_mrr_rate}
+          {% elsif parameters_cs.churn_metric_param._parameter_value == 'logo_mrr' %}
+            ${churn_final_mrr_rate}
+          {% else %}
+            NULL
+          {% endif %} ;;
+    drill_fields: [main_meta_drill*, analysed_month_date, mrr_at_the_beginning_v2_adjusted, churn_final_mrr, orgs_at_the_beginning_v2, churn_final_orgs]
+  }
 
 # --------------------------------------------------------
 # --------------------------------------------------------

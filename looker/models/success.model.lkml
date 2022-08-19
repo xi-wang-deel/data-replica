@@ -144,6 +144,13 @@ explore: churn_and_retention_2mth {
       and ${csm_subscription_stats.analysed_month_month} = ${churn_and_retention_2mth.analysed_month_month};;
   }
 
+  join: parameters {
+    view_label: "Parameters"
+  }
+  join: parameters_cs {
+    view_label: "Parameters"
+
+  }
 
 }
 
