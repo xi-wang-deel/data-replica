@@ -109,6 +109,12 @@ view: paid_performance {
       sql: ${TABLE}."SPEND" ;;
     }
 
+    dimension: d_spend_acq {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."SPEND_ACQ" ;;
+    }
+
     dimension: d_sqos {
       type: number
       hidden:  yes
@@ -198,6 +204,9 @@ view: paid_performance {
   parameter: measure_selector {
     type: string
     allowed_value: { label: "Spend" value: "spend" }
+    allowed_value: { label: "Spend_MTD" value: "spend_mtd" }
+    allowed_value: { label: "Spend_Acq" value: "spend_acq" }
+    allowed_value: { label: "Spend_Acq_MTD" value: "spend_acq_mtd" }
     allowed_value: { label: "Leads" value: "leads" }
     allowed_value: { label: "Demo Booked" value: "demos_booked" }
     allowed_value: { label: "SQO" value: "demos_converted" }
@@ -212,6 +221,9 @@ view: paid_performance {
     sql:
       CASE
       WHEN {% parameter measure_selector %} = 'spend' THEN ${spend}
+      WHEN {% parameter measure_selector %} = 'spend_mtd' THEN ${spend_MTD}
+      WHEN {% parameter measure_selector %} = 'spend_acq' THEN ${spend_acq}
+      WHEN {% parameter measure_selector %} = 'spend_acq_mtd' THEN ${spend_acq_MTD}
       WHEN {% parameter measure_selector %} = 'leads' THEN ${leads}
       WHEN {% parameter measure_selector %} = 'demos_booked' THEN ${demos_booked}
       WHEN {% parameter measure_selector %} = 'demos_converted' THEN ${demos_converted}
@@ -247,8 +259,10 @@ view: paid_performance {
       campaign_region,
       campaign_status,
       spend,
+      spend_acq,
       d_demos_booked,
       spend_MTD,
+      spend_acq_MTD,
       demos_booked_MTD
     ]
   }
@@ -290,6 +304,14 @@ view: paid_performance {
       drill_fields: [channel,spend]
     }
 
+    measure: spend_acq {
+      type: sum
+      precision: 2
+      value_format: "$###,###"
+      sql: ${d_spend_acq} ;;
+      drill_fields: []
+    }
+
     measure: spend_MTD {
       type: sum
       precision: 2
@@ -299,6 +321,17 @@ view: paid_performance {
       date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
       THEN ${d_spend} ELSE NULL END ;;
       drill_fields: [channel,spend_MTD]
+    }
+
+    measure: spend_acq_MTD {
+      type: sum
+      precision: 2
+      value_format: "$###,###"
+      sql:
+      CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
+      THEN ${d_spend_acq} ELSE NULL END ;;
+      drill_fields: []
     }
 
     measure: uniques {
@@ -386,28 +419,28 @@ view: paid_performance {
     measure: cost_per_demo_booked {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demos_booked},0) ;;
+      sql: ${spend_acq}/NULLIF(${demos_booked},0) ;;
       drill_fields: [detail*]
     }
 
     measure: cost_per_demo_completed {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demos_completed},0) ;;
+      sql: ${spend_acq}/NULLIF(${demos_completed},0) ;;
       drill_fields: [detail*]
     }
 
     measure: cost_per_demo_converted {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demos_converted},0) ;;
+      sql: ${spend_acq}/NULLIF(${demos_converted},0) ;;
       drill_fields: [detail*]
     }
 
     measure: cost_per_demo_closed {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demos_closed},0) ;;
+      sql: ${spend_acq}/NULLIF(${demos_closed},0) ;;
       drill_fields: [detail*]
     }
 
