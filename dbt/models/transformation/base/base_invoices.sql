@@ -76,6 +76,35 @@ where i.root_invoice_id is null
     and i.deleted_at is null
 ),
 
+earliest_processing_status as (
+    -- this CTE checks the snapshot for invoices to show the first record for an invoice in the processing status
+    select
+        profile_id,
+        invoice_id,
+        status,
+        updated_at
+    from {{ ref('invoices_snapshot') }}
+    where status = 'processing'
+        and deleted_at is null
+        and _fivetran_deleted = false
+    qualify ifnull(lag(status) over (partition by invoice_id order by dbt_valid_from), '') != status
+    order by 2,1
+),
+
+earliest_profile_compliance_review_approved as (
+    -- this CTE checks the snapshot for invoices to show the first record for an invoice in the processing status
+    select
+        profile_id,
+        is_compliance_review_confirmed,
+        updated_at
+    from {{ ref('profile_snapshot') }}
+    where is_compliance_review_confirmed = true
+        and deleted_at is null
+        and _fivetran_deleted = false
+    qualify row_number() over (partition by profile_id order by dbt_valid_from) = 1
+    order by 2,1
+),
+
 -- Flags indicating currency change or amount change higher than 50%
 
 sum_work_invoices as (
@@ -195,7 +224,9 @@ select
     coalesce(pidd.first_due_date, cidd.first_due_date) as first_due_date,
     coalesce(pidd.last_due_date, cidd.last_due_date) as last_due_date,
     iff(pinpc.number_of_paid_parent_invoice_per_client = 0 or (pinpc.number_of_paid_parent_invoice_per_client = 1 and i.status = 'paid'), true, false) as is_first_time_parent_invoice_per_client,
-    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 or (pinpc.number_of_paid_parent_invoice_per_client = 1 and i.status = 'paid') or i.paid_at = pinpc.first_paid_date_per_client or i.cancelled_at < pinpc.first_paid_date_per_client or i.updated_at < pinpc.first_paid_date_per_client, true, false) as was_ever_first_time_parent_invoice_per_client
+    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 or (pinpc.number_of_paid_parent_invoice_per_client = 1 and i.status = 'paid') or i.paid_at = pinpc.first_paid_date_per_client or i.cancelled_at < pinpc.first_paid_date_per_client or i.updated_at < pinpc.first_paid_date_per_client, true, false) as was_ever_first_time_parent_invoice_per_client,
+    eps.updated_at as first_processing_at_status,
+    ecra.updated_at as first_client_compliance_review_approved_at
 from
     {{ active_snapshot('invoices_snapshot') }} i
     left join {{ ref('base_team') }} t
@@ -215,3 +246,7 @@ from
         on pinpc.invoice_id = i.invoice_id
     left join flags f
         on f.invoice_id = i.invoice_id
+    left join earliest_processing_status eps
+        on i.invoice_id = eps.invoice_id
+    left join earliest_profile_compliance_review_approved ecra
+        on i.profile_id = ecra.profile_id

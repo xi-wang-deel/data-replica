@@ -835,6 +835,21 @@ view: fact_invoices {
     description: " Early Payout Fee in USD"
   }
 
+  dimension_group: first_client_compliance_review_approved {
+    type: time
+    hidden: yes
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_CLIENT_COMPLIANCE_REVIEW_APPROVED_AT" ;;
+  }
+
   ##################################
   # Deel internal fee aggregations
   ##################################
@@ -996,6 +1011,18 @@ view: fact_invoices {
     label: "In hours"
     group_label: "Time to process"
     sql: datediff(minute, ${paid_time}, ${money_received_time}) / 60 ;;
+  }
+
+  dimension: first_time_invoice_review {
+    type: number
+    label: "In Hours"
+    group_label: "Time to First Invoice Review"
+    sql: case
+          when datediff(minute, ${created_time}, ${first_client_compliance_review_approved_time}) >=0
+          then datediff(minute, ${created_time}, ${first_client_compliance_review_approved_time}) / 60
+          else 0
+          end;;
+    description: "Time between first client invoice created and client Compliance Review Approved"
   }
 
   dimension: payment_method_is_manual_or_direct_debit {
@@ -1200,6 +1227,12 @@ view: fact_invoices {
     type: average
     value_format: "0.00"
     sql: ${time_to_process};;
+  }
+
+  measure: average_time_to_first_invoice_review{
+    type: average
+    value_format: "0.00"
+    sql: ${first_time_invoice_review};;
   }
 
   measure: hours_to_process_p10 {
