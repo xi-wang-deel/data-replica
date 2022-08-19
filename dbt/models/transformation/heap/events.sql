@@ -1,7 +1,8 @@
 {{ config(
-    materialized = "table",
+    materialized = "incremental",
     schema = "heap",
-    tags = ["hourly", "heap"]
+    tags = ["daily", "heap"],
+    unique_key = "heap_event_id"
 ) }}
 
 select
@@ -70,7 +71,7 @@ select
     category as parameter_category,
     company_website as parameter_company_website,
     menu_dropdown as parameter_menu_dropdown,
-    type_profile as parameter_type_profile,
+    null as parameter_type_profile,
     work_email as parameter_work_email,
     company_name as parameter_company_name,
     salary as parameter_salary,
@@ -83,3 +84,6 @@ select
     perk_company_name as parameter_perk_company_name
 from
     {{ source('heap', 'interaction') }}
+{% if is_incremental() %}
+where time > (select max(event_timestamp) from {{ this }})
+{% endif %}
