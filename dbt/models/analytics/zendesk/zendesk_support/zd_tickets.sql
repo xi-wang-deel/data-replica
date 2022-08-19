@@ -347,6 +347,11 @@ select
     tic.custom_why_did_the_user_reach_out,
     tic.custom_ex_escalated_ticket,
     tic.custom_ticket_escalated_from,
+    tic.custom_fin_crime_escalated_ticket,
+    tic.custom_payroll_escalated_ticket,
+    tic.custom_legal_escalated_ticket,
+    tic.custom_mobility_escalated_ticket,
+    tic.custom_global_payroll_escalated_ticket,
 
     dar.deel_advance_decision,
     dar.poa_decision,

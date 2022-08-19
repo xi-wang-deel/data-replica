@@ -109,6 +109,31 @@ view: tickets{
     sql: ${TABLE}.custom_ticket_escalated_from ;;
   }
 
+  dimension: fin_crime_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_fin_crime_escalated_ticket ;;
+  }
+
+  dimension: payroll_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_payroll_escalated_ticket ;;
+  }
+
+  dimension: legal_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_legal_escalated_ticket ;;
+  }
+
+  dimension: mobility_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_mobility_escalated_ticket ;;
+  }
+
+  dimension: global_payroll_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_global_payroll_escalated_ticket ;;
+  }
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
