@@ -267,8 +267,10 @@ select distinct
     first_value(fil.ad_last_touch) over(partition by bo.organization_id order by fil.lead_created_date desc) as marketing_ad,
     first_value(sso.shared_partner_ref_code) ignore nulls over(partition by bo.organization_id order by sso.opportunity_created_date asc) as partner_ref_code
 from {{ ref('base_organization') }} bo
+    left join {{ active_snapshot('salesforce_accounts_snapshot') }} psa
+        on psa.organization_id = bo.organization_id
     left join {{ ref('active_salesforce_accounts') }} ssa
-        on ssa.deel_organization_id = bo.organization_id
+        on ssa.account_id = psa.sf_account_id
     left join {{ ref('active_salesforce_users') }} ssu_all
         on ssu_all.user_id = ssa.alliance_manager_id
     left join {{ ref('active_salesforce_accounts') }} ssa_all
