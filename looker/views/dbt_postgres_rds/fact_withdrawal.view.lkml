@@ -287,6 +287,24 @@ view: fact_withdrawal {
     drill_fields: [detail*]
   }
 
+  measure: count_swift {
+    type: sum
+    sql: case
+          when ${type} = 'swift_code' then 1
+          else 0
+        end;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_paysend {
+    type: sum
+    sql: case
+          when ${payment_method} = 'instant_card_transfer' then 1
+          else 0
+        end;;
+    drill_fields: [detail*]
+  }
+
   measure: sum_withdrawal_amount_usd {
     type: sum
     precision: 2
