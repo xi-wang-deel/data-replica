@@ -99,6 +99,16 @@ view: tickets{
     sql: ${TABLE}.custom_root_cause_employee_experience_ ;;
   }
 
+  dimension: ex_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_ex_escalated_ticket ;;
+  }
+
+  dimension: ticket_escalated_from {
+    type: string
+    sql: ${TABLE}.custom_ticket_escalated_from ;;
+  }
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;

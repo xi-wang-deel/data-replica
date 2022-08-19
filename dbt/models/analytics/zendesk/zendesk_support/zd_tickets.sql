@@ -345,6 +345,8 @@ select
     tic.custom_team as opening_team_identity,
     tic.custom_what_is_your_request_or_inquiry_related_to_,
     tic.custom_why_did_the_user_reach_out,
+    tic.custom_ex_escalated_ticket,
+    tic.custom_ticket_escalated_from,
 
     dar.deel_advance_decision,
     dar.poa_decision,
