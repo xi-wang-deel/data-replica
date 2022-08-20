@@ -26,7 +26,8 @@ with unions as (
     select
         user_id,
         time as time_of_submission,
-        lower(work_email) as work_email
+        --lower(work_email) as work_email
+        null as work_email
     from {{ source('heap','submit_request_a_demo') }}
     union all
     select
@@ -38,7 +39,8 @@ with unions as (
     select
         user_id,
         time as time_of_submission,
-        lower(work_email) as work_email
+        --lower(work_email) as work_email
+        null as work_email
     from {{ source('heap','demo_form_submission_main') }}
     union all
     select
@@ -50,7 +52,8 @@ with unions as (
     select
         user_id,
         time as time_of_submission,
-        lower(work_email) as work_email
+        --lower(work_email) as work_email
+        null as work_email
     from {{ source('heap','demo_form_submission_partners') }}
     union all
     select

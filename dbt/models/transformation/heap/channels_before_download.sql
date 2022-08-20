@@ -18,7 +18,8 @@ with users_who_downloaded as (
     select
         rfs.user_id,
         rfs.time as time_of_submission,
-        lower(iff(rfs.time <= '2021-12-29 12:03:00.574000000 +00:00', rfs.email, rfs.businesstype)) as email_cleaned,
+        --lower(iff(rfs.time <= '2021-12-29 12:03:00.574000000 +00:00', rfs.email, rfs.businesstype)) as email_cleaned,
+        null as email_cleaned,
         rfs.path as gated_asset_path
     from {{ source('heap','resources_form_submission') }} as rfs
     where email_cleaned is not null
