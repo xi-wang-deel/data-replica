@@ -148,6 +148,111 @@ ticket_legal_region as (
         and ifh.is_active ilike '%true%'
 ),
 
+gtm_release_date as (
+    select
+        issue_id,
+        value as release_date
+    from
+        {{ source('jira','issue_field_history') }}
+    where
+        field_id = 'customfield_10893'
+        and is_active
+),
+
+gtm_release_status as (
+    select
+        ifh.issue_id,
+        fo.name as release_status
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10012')
+        and ifh.is_active
+),
+
+gtm_release_pm as (
+    select
+        issue_id,
+        value as release_pm
+    from
+        {{ source('jira','issue_field_history') }}
+    where
+        field_id = 'customfield_10931'
+        and is_active
+),
+
+gtm_product_ops as (
+    select
+        issue_id,
+        value as product_ops
+    from
+        {{ source('jira','issue_field_history') }}
+    where
+        field_id = 'customfield_10932'
+        and is_active
+),
+
+gtm_release_tier as (
+    select
+        ifh.issue_id,
+        fo.name as release_tier
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10892')
+        and ifh.is_active
+),
+
+gtm_release_product_area as (
+    select
+        issue_id,
+        value as release_product_area
+    from
+        {{ source('jira','issue_field_history') }}
+    where
+        field_id = 'customfield_10894'
+        and is_active
+),
+
+gtm_release_type as (
+    select
+        issue_id,
+        value as release_type
+    from
+        {{ source('jira','issue_field_history') }}
+    where
+        field_id = 'customfield_10895'
+        and is_active
+),
+
+gtm_release_item as (
+    select
+        ifh.issue_id,
+        fo.name as gtm_item
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10891')
+        and ifh.is_active
+),
+
+gtm_financial_implications as (
+    select
+        issue_id,
+        value as financial_implications
+    from
+        {{ source('jira','issue_field_history') }}
+    where
+        field_id = 'customfield_10897'
+        and is_active
+),
+
 epic as (
     select
         ji.id as issue_id,
@@ -1377,7 +1482,16 @@ combine as (
         ze.zd_escalator,
         ze.zd_escalator_team,
         ze.zd_escalator_pod,
-        ze.zd_escalator_age
+        ze.zd_escalator_age,
+        grd.release_date,
+        grs.release_status,
+        grp.release_pm,
+        gpo.product_ops,
+        grt.release_tier,
+        grpa.release_product_area,
+        gry.release_type,
+        gri.gtm_item,
+        gfi.financial_implications
 
     from
         issues as ilsp
@@ -1501,6 +1615,24 @@ combine as (
             on fa.issue_id = ilsp.issue_id
         left join zd_escalator as ze
             on ze.issue_id = ilsp.issue_id
+        left join gtm_release_date as grd
+            on grd.issue_id = ilsp.issue_id
+        left join gtm_release_status as grs
+            on grs.issue_id = ilsp.issue_id
+        left join gtm_release_pm as grp
+            on grp.issue_id = ilsp.issue_id
+        left join gtm_product_ops as gpo
+            on gpo.issue_id = ilsp.issue_id
+        left join gtm_release_tier as grt
+            on grt.issue_id = ilsp.issue_id
+        left join gtm_release_product_area as grpa
+            on grpa.issue_id = ilsp.issue_id
+        left join gtm_release_type as gry
+            on gry.issue_id = ilsp.issue_id
+        left join gtm_release_item as gri
+            on gri.issue_id = ilsp.issue_id
+        left join gtm_financial_implications as gfi
+            on gfi.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -1613,7 +1745,17 @@ select
     zd_escalator,
     zd_escalator_team,
     zd_escalator_pod,
-    zd_escalator_age
+    zd_escalator_age,
+    release_date,
+    release_status,
+    release_pm,
+    product_ops,
+    release_tier,
+    release_product_area,
+    release_type,
+    gtm_item,
+    financial_implications
+
 
 from combine
 

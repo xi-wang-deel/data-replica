@@ -210,7 +210,16 @@ select
     ji.zd_escalator,
     ji.zd_escalator_team,
     ji.zd_escalator_pod,
-    ji.zd_escalator_age
+    ji.zd_escalator_age,
+    ji.release_date,
+    ji.release_status,
+    ji.release_pm,
+    ji.product_ops,
+    ji.release_tier,
+    ji.release_product_area,
+    ji.release_type,
+    ji.gtm_item,
+    ji.financial_implications
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id
