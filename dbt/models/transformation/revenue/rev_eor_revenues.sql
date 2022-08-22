@@ -57,7 +57,7 @@ eor_invoices as (
     inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
     rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
     sum(iff(hr.type = 'management_fee', hr.total, 0))
-       + sum(iff(hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.revenue, 0)) as management_fee, -- DR-2140 off cycle revenues generating data in a dedicated revenue column
+       + sum(iff(hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.total, 0)) as management_fee, -- DR-2140, DR-4426 off cycle revenues generating data in a dedicated revenue column
     sum(ifnull(hr.deel_commission, 0)) as adjustments,
     sum(iff(lower(hr.description) ilike any ('%immigration%processing%fee%'), hr.revenue, 0)) as immigration_fees,
     sum(iff(lower(hr.description) ilike any ('%government%statutory%legal%', '%government%fee%'), hr.revenue, 0)) as government_fees,
