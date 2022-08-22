@@ -203,6 +203,41 @@ view: dim_profile {
     sql: ${TABLE}."LEGAL_COMPANY_NAME" ;;
   }
 
+  dimension: company_country {
+    type: string
+    sql: ${TABLE}."COMPANY_COUNTRY" ;;
+  }
+
+  dimension: company_province {
+    type: string
+    sql: ${TABLE}."COMPANY_PROVINCE" ;;
+  }
+
+  dimension: company_city {
+    type: string
+    sql: ${TABLE}."COMPANY_CITY" ;;
+  }
+
+  dimension: company_zip {
+    type: string
+    sql: ${TABLE}."COMPANY_ZIP" ;;
+  }
+
+  dimension: company_street {
+    type: string
+    sql: ${TABLE}."COMPANY_STREET" ;;
+  }
+
+  dimension: company_timezone {
+    type: string
+    sql: ${TABLE}."COMPANY_TIMEZONE" ;;
+  }
+
+  dimension: company_type {
+    type: string
+    sql: ${TABLE}."COMPANY_TYPE" ;;
+  }
+
   dimension: name {
     type: string
     sql: ${TABLE}."NAME" ;;

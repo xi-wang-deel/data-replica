@@ -61,6 +61,13 @@ select
         else company_data['phone']::varchar
     end as phone_number,
     company_data['legalCompanyName']::varchar as legal_company_name,
+    company_data['country']::varchar as company_country,
+    company_data['province']::varchar as company_province,
+    company_data['city']::varchar as company_city,
+    company_data['zip']::varchar as company_zip,
+    company_data['street']::varchar as company_street,
+    company_data['timezone']::varchar as company_timezone,
+    company_data['type']::varchar as company_type,
     last_login
 from
     {{ active_snapshot('profile_snapshot') }}

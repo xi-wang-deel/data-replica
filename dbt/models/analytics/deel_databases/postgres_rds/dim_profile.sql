@@ -150,6 +150,13 @@ select
     bp.zip,
     bp.phone_number,
     bp.legal_company_name,
+    bp.company_country,
+    bp.company_province,
+    bp.company_city,
+    bp.company_zip,
+    bp.company_street,
+    bp.company_timezone,
+    bp.company_type,
     -- Clients
     case
         when ci.last_paid_invoice is null then null
