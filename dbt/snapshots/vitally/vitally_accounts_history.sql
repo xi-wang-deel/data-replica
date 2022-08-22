@@ -251,7 +251,8 @@ select
        end as pts_target_achieved,
        -- PTS STATS
        po.pts_target_active_contracts,
-       case when po.pts_target_first_payment_date is not null then acwsp.count_active_contracts_pts end as pts_target_active_contracts_complete,
+       case when po.pts_target_first_payment_date is not null then coalesce(acwsp.count_active_contracts_pts, 0) end as pts_target_active_contracts_complete,
+       round((coalesce(acwsp.count_active_contracts_pts, 0) / nullif(po.pts_target_active_contracts,0) * 100),0) || '%' as pts_percent_achieved, -- no ability to present percent in vitally frontend
        -- CONTRACT STATS
        cs.count_total_contracts_active,
        cs.count_eor_contracts_active,

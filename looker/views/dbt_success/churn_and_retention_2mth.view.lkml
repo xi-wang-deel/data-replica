@@ -1083,7 +1083,7 @@ view: churn_and_retention_2mth {
     group_label: "Parameter Fields"
     label_from_parameter: parameters_cs.churn_metric_param
     type: number
-    value_format: "0.00\%"
+    value_format: "0.00"
     sql:  {% if parameters_cs.churn_metric_param._parameter_value == 'monthstillreturn' %}
             ${avg_month_return_2mth}
           {% else %}
