@@ -2,10 +2,30 @@ view: paid_performance_with_countries {
   sql_table_name: "DBT_MARKETING"."PAID_PERFORMANCE_WITH_COUNTRIES"
     ;;
 
+  dimension_group: day {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."DAY" ;;
+  }
+
   dimension: country {
     type: string
     map_layer_name: countries
     sql: ${TABLE}."COUNTRY" ;;
+  }
+
+  dimension: channel {
+    type: string
+    sql: ${TABLE}."CHANNEL" ;;
   }
 
   dimension: campaign {
@@ -33,48 +53,10 @@ view: paid_performance_with_countries {
     sql: ${TABLE}."CAMPAIGN_REGION" ;;
   }
 
-  dimension: channel {
-    type: string
-    sql: ${TABLE}."CHANNEL" ;;
-  }
-
   dimension: d_clicks {
     type: number
     hidden:  yes
     sql: ${TABLE}."CLICKS" ;;
-  }
-
-  dimension: d_closed {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."CLOSED" ;;
-  }
-
-  dimension_group: day {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."DAY" ;;
-  }
-
-  dimension: d_demos_booked {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMOS_BOOKED" ;;
-  }
-
-  dimension: d_demos_completed {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMOS_COMPLETED" ;;
   }
 
   dimension: d_impressions {
@@ -95,12 +77,6 @@ view: paid_performance_with_countries {
     sql: ${TABLE}."SPEND_ACQ" ;;
   }
 
-  dimension: d_sqos {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."SQOS" ;;
-  }
-
   dimension: d_uniques {
     type: number
     hidden:  yes
@@ -112,6 +88,34 @@ view: paid_performance_with_countries {
     hidden:  yes
     sql: ${TABLE}."LEADS" ;;
   }
+
+  dimension: d_demos_booked {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."DEMOS_BOOKED" ;;
+  }
+
+  dimension: d_demos_completed {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."DEMOS_COMPLETED" ;;
+  }
+
+  dimension: d_sqos {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."SQOS" ;;
+  }
+
+  dimension: d_closed {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."CLOSED" ;;
+  }
+
+    ################
+    #---MEASURES---#
+    ################
 
   measure: clicks {
     type: sum
@@ -133,14 +137,6 @@ view: paid_performance_with_countries {
     drill_fields: []
   }
 
-  measure: spend_acq {
-    type: sum
-    precision: 2
-    value_format: "$###,###"
-    sql: ${d_spend_acq} ;;
-    drill_fields: []
-  }
-
   measure: spend_MTD {
     type: sum
     precision: 2
@@ -149,6 +145,14 @@ view: paid_performance_with_countries {
       CASE WHEN
       date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
       THEN ${d_spend} ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: spend_acq {
+    type: sum
+    precision: 2
+    value_format: "$###,###"
+    sql: ${d_spend_acq} ;;
     drill_fields: []
   }
 
@@ -235,10 +239,22 @@ view: paid_performance_with_countries {
   measure: cost_per_demo_booked {
     type:  number
     value_format: "$###,###.00"
+    sql: ${spend}/NULLIF(${demos_booked},0) ;;
+  }
+
+  measure: cost_per_demo_booked_acq {
+    type:  number
+    value_format: "$###,###.00"
     sql: ${spend_acq}/NULLIF(${demos_booked},0) ;;
   }
 
   measure: cost_per_demo_completed {
+    type:  number
+    value_format: "$###,###.00"
+    sql: ${spend}/NULLIF(${demos_completed},0) ;;
+  }
+
+  measure: cost_per_demo_completed_acq {
     type:  number
     value_format: "$###,###.00"
     sql: ${spend_acq}/NULLIF(${demos_completed},0) ;;
@@ -247,10 +263,22 @@ view: paid_performance_with_countries {
   measure: cost_per_demo_converted {
     type:  number
     value_format: "$###,###.00"
+    sql: ${spend}/NULLIF(${demos_converted},0) ;;
+  }
+
+  measure: cost_per_demo_converted_acq {
+    type:  number
+    value_format: "$###,###.00"
     sql: ${spend_acq}/NULLIF(${demos_converted},0) ;;
   }
 
   measure: cost_per_demo_closed {
+    type:  number
+    value_format: "$###,###.00"
+    sql: ${spend}/NULLIF(${demos_closed},0) ;;
+  }
+
+  measure: cost_per_demo_closed_acq {
     type:  number
     value_format: "$###,###.00"
     sql: ${spend_acq}/NULLIF(${demos_closed},0) ;;
