@@ -18,7 +18,10 @@ select
     name,
     pin,
     active as is_active,
-    nullif(last4, '----')::int as last_4,
+    -- nullif(last4, '----')::int as last_4,
+    case when last4 = '----' or last4 = '****' then null
+    else last4
+    end::int as last_4,
     type,
     blocked as is_blocked,
     expiration as expiration_date,
