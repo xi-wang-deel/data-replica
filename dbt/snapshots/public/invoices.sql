@@ -18,6 +18,7 @@ select
     root_invoice_id,
     internal_tx_id as transaction_id,
     contractor_tx_id,
+    organization_id,
     team_id,
     eor_team_id,
     payment_method_id,

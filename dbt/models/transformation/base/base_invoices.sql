@@ -162,8 +162,8 @@ select
     i.profile_id as client_profile_id,
     i.transaction_id,
     i.contractor_tx_id,
-    i.team_id,
-    t.organization_id,
+    coalesce(i.team_id, root.team_id) as team_id, -- use the team id from the root invoice when null
+    coalesce(i.organization_id, root.organization_id, t.organization_id) as organization_id, -- use the root invoice team to get org when null, use org id field when team when null
     i.eor_team_id,
     i.payment_method_id,
     i.reactivated_invoice_id,
@@ -229,8 +229,10 @@ select
     ecra.updated_at as first_client_compliance_review_approved_at
 from
     {{ active_snapshot('invoices_snapshot') }} i
+    left join {{ active_snapshot('invoices_snapshot') }} root
+        on i.root_invoice_id = root.invoice_id
     left join {{ ref('base_team') }} t
-        on i.team_id = t.team_id
+        on i.team_id = ifnull(t.team_id, root.team_id)
     left join conversion as c
         on i.currency = c.to_currency
         and coalesce(i.paid_at::date, current_date()) = c.conversion_date
