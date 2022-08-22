@@ -28,8 +28,7 @@ class VitallyOpperator(BaseOperator):
     def execute(self, context: dict):
         self.raw_db = os.getenv('SNOWFLAKE_RAW_DB')
         self.missing_cols: Dict[str, set] = {}
-        # [self._fetch_records(endpoint) for endpoint in ['conversations', 'notes', 'tasks', 'accounts']], 
-        [self._fetch_records(endpoint) for endpoint in ['conversations', 'tasks', 'accounts']], 
+        [self._fetch_records(endpoint) for endpoint in ['conversations', 'notes', 'tasks', 'accounts']], 
 
         if not self.tables:
             logging.info('There is no new data to process')
