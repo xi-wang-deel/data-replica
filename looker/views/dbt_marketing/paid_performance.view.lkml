@@ -2,6 +2,26 @@ view: paid_performance {
   sql_table_name: "DBT_MARKETING"."PAID_PERFORMANCE"
     ;;
 
+    dimension_group: day {
+      type: time
+      timeframes: [
+        raw,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      convert_tz: no
+      datatype: date
+      sql: ${TABLE}."DAY" ;;
+    }
+
+    dimension: channel {
+      type: string
+      sql: ${TABLE}."CHANNEL" ;;
+    }
+
     dimension: campaign {
       type: string
       sql: ${TABLE}."CAMPAIGN" ;;
@@ -10,11 +30,6 @@ view: paid_performance {
     dimension: campaign_type {
       type: string
       sql: ${TABLE}."CAMPAIGN_TYPE" ;;
-    }
-
-    dimension: campaign_status {
-      type: string
-      sql: ${TABLE}."CAMPAIGN_STATUS" ;;
     }
 
     dimension: ad_type {
@@ -41,54 +56,25 @@ view: paid_performance {
       sql: ${TABLE}."CAMPAIGN_REGION" ;;
     }
 
-    dimension: channel {
+    dimension: campaign_status {
       type: string
-      sql: ${TABLE}."CHANNEL" ;;
+      sql: ${TABLE}."CAMPAIGN_STATUS" ;;
+    }
+
+    dimension: day_of_campaign {
+      type: number
+      sql: ${TABLE}."DAY_OF_CAMPAIGN" ;;
+    }
+
+    dimension: latest_day_of_campaign {
+      type: number
+      sql: ${TABLE}."LATEST_DAY_OF_CAMPAIGN" ;;
     }
 
     dimension: d_clicks {
       type: number
       hidden:  yes
       sql: ${TABLE}."CLICKS" ;;
-    }
-
-    dimension: d_closed {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."CLOSED" ;;
-    }
-
-    dimension: d_conversions {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."CONVERSIONS" ;;
-    }
-
-    dimension_group: day {
-      type: time
-      timeframes: [
-        raw,
-        date,
-        week,
-        month,
-        quarter,
-        year
-      ]
-      convert_tz: no
-      datatype: date
-      sql: ${TABLE}."DAY" ;;
-    }
-
-    dimension: d_demos_booked {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."DEMOS_BOOKED" ;;
-    }
-
-    dimension: d_demos_completed {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."DEMOS_COMPLETED" ;;
     }
 
     dimension: d_impressions {
@@ -103,6 +89,12 @@ view: paid_performance {
       sql: ${TABLE}."ENGAGEMENTS" ;;
     }
 
+    dimension: d_conversions {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."CONVERSIONS" ;;
+    }
+
     dimension: d_spend {
       type: number
       hidden:  yes
@@ -115,10 +107,11 @@ view: paid_performance {
       sql: ${TABLE}."SPEND_ACQ" ;;
     }
 
-    dimension: d_sqos {
+    dimension: cumulative_spend {
+      group_label: "Cumulative metrics"
       type: number
-      hidden:  yes
-      sql: ${TABLE}."SQOS" ;;
+      value_format: "$###,###.00"
+      sql: ${TABLE}."CUMULATIVE_SPEND" ;;
     }
 
     dimension: d_uniques {
@@ -127,33 +120,16 @@ view: paid_performance {
       sql: ${TABLE}."UNIQUES" ;;
     }
 
-    dimension: d_resources_downloaded {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."RESOURCES_DOWNLOADED" ;;
-    }
-
-    dimension: day_of_campaign {
-      type: number
-      sql: ${TABLE}."DAY_OF_CAMPAIGN" ;;
-    }
-
-    dimension: latest_day_of_campaign {
-      type: number
-      sql: ${TABLE}."LATEST_DAY_OF_CAMPAIGN" ;;
-    }
-
     dimension: d_leads {
       type: number
       hidden:  yes
       sql: ${TABLE}."LEADS" ;;
     }
 
-    dimension: cumulative_spend {
-      group_label: "Cumulative metrics"
+    dimension: d_demos_booked {
       type: number
-      value_format: "$###,###.00"
-      sql: ${TABLE}."CUMULATIVE_SPEND" ;;
+      hidden:  yes
+      sql: ${TABLE}."DEMOS_BOOKED" ;;
     }
 
     dimension: cumulative_demos_booked {
@@ -162,11 +138,16 @@ view: paid_performance {
       sql: ${TABLE}."CUMULATIVE_DEMOS_BOOKED" ;;
     }
 
-    dimension: cumulative_cost_per_demo {
-      group_label: "Cumulative metrics"
+    dimension: d_demos_completed {
       type: number
-      value_format: "$###,###.00"
-      sql: ${cumulative_spend} / iff(${cumulative_demos_booked} = 0, null, ${cumulative_demos_booked}) ;;
+      hidden:  yes
+      sql: ${TABLE}."DEMOS_COMPLETED" ;;
+    }
+
+    dimension: d_sqos {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."SQOS" ;;
     }
 
     dimension: cumulative_sqos {
@@ -175,11 +156,16 @@ view: paid_performance {
       sql: ${TABLE}."CUMULATIVE_SQOS" ;;
     }
 
-    dimension: cumulative_cost_per_sqo {
-      group_label: "Cumulative metrics"
+    dimension: d_closed {
       type: number
-      value_format: "$###,###.00"
-      sql: ${cumulative_spend} / iff(${cumulative_sqos} = 0, null, ${cumulative_sqos}) ;;
+      hidden:  yes
+      sql: ${TABLE}."CLOSED" ;;
+    }
+
+    dimension: d_resources_downloaded {
+      type: number
+      hidden:  yes
+      sql: ${TABLE}."RESOURCES_DOWNLOADED" ;;
     }
 
     dimension: spend_since_latest_conversion {
@@ -195,44 +181,62 @@ view: paid_performance {
       sql: ${TABLE}."DAYS_SINCE_LATEST_CONVERSION" ;;
     }
 
-  dimension: days_since_latest_spend {
-    group_label: "Cumulative metrics"
-    type: number
-    sql: ${TABLE}."DAYS_SINCE_LATEST_SPEND" ;;
-  }
+    dimension: days_since_latest_spend {
+      group_label: "Cumulative metrics"
+      type: number
+      sql: ${TABLE}."DAYS_SINCE_LATEST_SPEND" ;;
+    }
 
-  parameter: measure_selector {
-    type: string
-    allowed_value: { label: "Spend" value: "spend" }
-    allowed_value: { label: "Spend_MTD" value: "spend_mtd" }
-    allowed_value: { label: "Spend_Acq" value: "spend_acq" }
-    allowed_value: { label: "Spend_Acq_MTD" value: "spend_acq_mtd" }
-    allowed_value: { label: "Leads" value: "leads" }
-    allowed_value: { label: "Demo Booked" value: "demos_booked" }
-    allowed_value: { label: "SQO" value: "demos_converted" }
-    allowed_value: { label: "Cost per Demo Booked" value: "cost_per_demo_booked" }
-    allowed_value: { label: "Cost per Demo Converted" value: "cost_per_demo_converted" }
-    allowed_value: { label: "Ratio Demo to SQO" value: "ratio_demo_booked_to_sqo" }
-  }
+    dimension: cumulative_cost_per_demo {
+      group_label: "Cumulative metrics"
+      type: number
+      value_format: "$###,###.00"
+      sql: ${cumulative_spend} / iff(${cumulative_demos_booked} = 0, null, ${cumulative_demos_booked}) ;;
+    }
 
-  measure: metric {
-    label_from_parameter: measure_selector
-    type: number
-    sql:
-      CASE
-      WHEN {% parameter measure_selector %} = 'spend' THEN ${spend}
-      WHEN {% parameter measure_selector %} = 'spend_mtd' THEN ${spend_MTD}
-      WHEN {% parameter measure_selector %} = 'spend_acq' THEN ${spend_acq}
-      WHEN {% parameter measure_selector %} = 'spend_acq_mtd' THEN ${spend_acq_MTD}
-      WHEN {% parameter measure_selector %} = 'leads' THEN ${leads}
-      WHEN {% parameter measure_selector %} = 'demos_booked' THEN ${demos_booked}
-      WHEN {% parameter measure_selector %} = 'demos_converted' THEN ${demos_converted}
-      WHEN {% parameter measure_selector %} = 'cost_per_demo_booked' THEN ${cost_per_demo_booked}
-      WHEN {% parameter measure_selector %} = 'cost_per_demo_converted' THEN ${cost_per_demo_converted}
-      WHEN {% parameter measure_selector %} = 'ratio_demo_booked_to_sqo' THEN ${ratio_demo_booked_to_sqo}
-      ELSE NULL
-    END ;;
-  }
+    dimension: cumulative_cost_per_sqo {
+      group_label: "Cumulative metrics"
+      type: number
+      value_format: "$###,###.00"
+      sql: ${cumulative_spend} / iff(${cumulative_sqos} = 0, null, ${cumulative_sqos}) ;;
+    }
+
+    parameter: measure_selector {
+      type: string
+      allowed_value: { label: "Spend" value: "spend" }
+      allowed_value: { label: "Spend MTD" value: "spend_mtd" }
+      allowed_value: { label: "Spend Acq" value: "spend_acq" }
+      allowed_value: { label: "Spend Acq MTD" value: "spend_acq_mtd" }
+      allowed_value: { label: "Leads" value: "leads" }
+      allowed_value: { label: "Demo Booked" value: "demos_booked" }
+      allowed_value: { label: "Demo Booked MTD" value: "demos_booked_mtd" }
+      allowed_value: { label: "SQO" value: "demos_converted" }
+      allowed_value: { label: "SQO MTD" value: "demos_converted_mtd" }
+      allowed_value: { label: "Cost per Demo Booked" value: "cost_per_demo_booked" }
+      allowed_value: { label: "Cost per Demo Converted" value: "cost_per_demo_converted" }
+      allowed_value: { label: "Ratio Demo to SQO" value: "ratio_demo_booked_to_sqo" }
+    }
+
+    measure: metric {
+      label_from_parameter: measure_selector
+      type: number
+      sql:
+        CASE
+        WHEN {% parameter measure_selector %} = 'spend' THEN ${spend}
+        WHEN {% parameter measure_selector %} = 'spend_mtd' THEN ${spend_MTD}
+        WHEN {% parameter measure_selector %} = 'spend_acq' THEN ${spend_acq}
+        WHEN {% parameter measure_selector %} = 'spend_acq_mtd' THEN ${spend_acq_MTD}
+        WHEN {% parameter measure_selector %} = 'leads' THEN ${leads}
+        WHEN {% parameter measure_selector %} = 'demos_booked' THEN ${demos_booked}
+        WHEN {% parameter measure_selector %} = 'demos_booked_mtd' THEN ${demos_booked_MTD}
+        WHEN {% parameter measure_selector %} = 'demos_converted' THEN ${demos_converted}
+        WHEN {% parameter measure_selector %} = 'demos_converted_mtd' THEN ${demos_converted_MTD}
+        WHEN {% parameter measure_selector %} = 'cost_per_demo_booked' THEN ${cost_per_demo_booked}
+        WHEN {% parameter measure_selector %} = 'cost_per_demo_converted' THEN ${cost_per_demo_converted}
+        WHEN {% parameter measure_selector %} = 'ratio_demo_booked_to_sqo' THEN ${ratio_demo_booked_to_sqo}
+        ELSE NULL
+      END ;;
+    }
 
   #########################
   #---CUSTOM DIMENSIONS---#
@@ -361,15 +365,6 @@ view: paid_performance {
       drill_fields: [detail*]
     }
 
-    measure: demos_converted_MTD {
-      type: sum
-      sql:
-          CASE WHEN
-          date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
-          THEN ${d_sqos} ELSE NULL END ;;
-      drill_fields: [detail*]
-    }
-
     measure: demos_completed {
       type: sum
       sql: ${d_demos_completed} ;;
@@ -382,9 +377,24 @@ view: paid_performance {
       drill_fields: [detail*]
     }
 
+    measure: demos_converted_MTD {
+      type: sum
+      sql:
+          CASE WHEN
+          date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
+          THEN ${d_sqos} ELSE NULL END ;;
+      drill_fields: [detail*]
+    }
+
     measure: demos_closed {
       type: sum
       sql: ${d_closed} ;;
+      drill_fields: [detail*]
+    }
+
+    measure: resources_downloaded {
+      type: sum
+      sql: ${d_resources_downloaded} ;;
       drill_fields: [detail*]
     }
 
@@ -419,11 +429,25 @@ view: paid_performance {
     measure: cost_per_demo_booked {
       type:  number
       value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${demos_booked},0) ;;
+      drill_fields: [detail*]
+    }
+
+    measure: cost_per_demo_booked_acq {
+      type:  number
+      value_format: "$###,###.00"
       sql: ${spend_acq}/NULLIF(${demos_booked},0) ;;
       drill_fields: [detail*]
     }
 
     measure: cost_per_demo_completed {
+      type:  number
+      value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${demos_completed},0) ;;
+      drill_fields: [detail*]
+    }
+
+    measure: cost_per_demo_completed_acq {
       type:  number
       value_format: "$###,###.00"
       sql: ${spend_acq}/NULLIF(${demos_completed},0) ;;
@@ -433,11 +457,25 @@ view: paid_performance {
     measure: cost_per_demo_converted {
       type:  number
       value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${demos_converted},0) ;;
+      drill_fields: [detail*]
+    }
+
+    measure: cost_per_demo_converted_acq {
+      type:  number
+      value_format: "$###,###.00"
       sql: ${spend_acq}/NULLIF(${demos_converted},0) ;;
       drill_fields: [detail*]
     }
 
     measure: cost_per_demo_closed {
+      type:  number
+      value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${demos_closed},0) ;;
+      drill_fields: [detail*]
+    }
+
+    measure: cost_per_demo_closed_acq {
       type:  number
       value_format: "$###,###.00"
       sql: ${spend_acq}/NULLIF(${demos_closed},0) ;;
@@ -462,12 +500,6 @@ view: paid_performance {
       type:  number
       value_format_name: percent_2
       sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
-      drill_fields: [detail*]
-    }
-
-    measure: resources_downloaded {
-      type: sum
-      sql: ${d_resources_downloaded} ;;
       drill_fields: [detail*]
     }
 
