@@ -145,6 +145,8 @@ explore: search_keywords {}
 
 explore: hubspot_email_campaigns {}
 
+explore: unsubscribe_list {}
+
 explore: resource_downloads {}
 #   join: orders {
 #     relationship: many_to_one
