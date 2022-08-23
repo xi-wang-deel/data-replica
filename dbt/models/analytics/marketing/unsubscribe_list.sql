@@ -45,6 +45,8 @@ select --DR 4295
 )
 
 select
-    *,
+    email,
+    channel,
+    unsubscribe_time,
     min(unsubscribe_time) over(partition by email) as first_unsubscribe_time
 from raw_union
