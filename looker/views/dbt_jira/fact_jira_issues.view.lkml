@@ -683,6 +683,74 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."ZD_ESCALATOR_AGE";;
   }
 
+  dimension: release_date {
+    label: "GTM Release Date"
+    type: date
+    sql: ${TABLE}."RELEASE_DATE";;
+  }
+
+  dimension: release_pm {
+    label: "GTM Release PM"
+    type: string
+    sql: ${TABLE}."RELEASE_PM";;
+  }
+
+  dimension: product_ops {
+    label: "GTM Product Ops"
+    type: string
+    sql: ${TABLE}."PRODUCT_OPS";;
+  }
+
+  dimension: release_tier {
+    label: "GTM Release Tier"
+    type: string
+    sql: ${TABLE}."RELEASE_TIER";;
+  }
+
+  dimension: release_product_area {
+    label: "GTM Release Product Area"
+    type: string
+    sql: ${TABLE}."RELEASE_PRODUCT_AREA";;
+  }
+
+  dimension: release_type {
+    label: "GTM Release Type"
+    type: string
+    sql: ${TABLE}."RELEASE_TYPE";;
+  }
+
+  dimension: gtm_item {
+    type: yesno
+    sql: ${TABLE}."GTM_ITEM";;
+  }
+
+  dimension: financial_implications {
+    type: string
+    sql: ${TABLE}."FINANCIAL_IMPLICATIONS";;
+  }
+
+  dimension: caused_by_issue_id {
+    type: string
+    sql: ${TABLE}."CAUSED_BY_ISSUE_ID";;
+  }
+
+  dimension: caused_by_issue_key {
+    type: string
+    sql: ${TABLE}."CAUSED_BY_ISSUE_KEY";;
+  }
+
+  dimension: caused_by_issue_status {
+    type: string
+    sql: ${TABLE}."CAUSED_BY_ISSUE_STATUS";;
+  }
+
+  dimension: gtm_issue_link {
+    type: string
+    sql: ${TABLE}."CAUSED_BY_ISSUE_KEY"  ;;
+    html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+    label: "View GTM project issue in Jira"
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
