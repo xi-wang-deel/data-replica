@@ -253,6 +253,25 @@ gtm_financial_implications as (
         and is_active
 ),
 
+gtm_caused_by_issue as (
+    select
+        ji.id as issue_id,
+        il.related_issue_id as caused_by_issue_id,
+        ji2.key as caused_by_issue_key,
+        st.name as caused_by_issue_status
+    from
+        {{source('jira','issue_link') }} as il
+        left join {{ source('jira','issue') }} as ji
+                on ji.id = il.issue_id
+        left join {{ source('jira','issue') }} as ji2
+                on ji2.id = il.related_issue_id
+        left join {{ source('jira','status') }} as st
+            on st.id = ji2.status
+    where
+        il.relationship = 'is caused by'
+        and ji.project ='10253'
+),
+
 epic as (
     select
         ji.id as issue_id,
@@ -1491,7 +1510,10 @@ combine as (
         grpa.release_product_area,
         gry.release_type,
         gri.gtm_item,
-        gfi.financial_implications
+        gfi.financial_implications,
+        cbi.caused_by_issue_id,
+        cbi.caused_by_issue_key,
+        cbi.caused_by_issue_status
 
     from
         issues as ilsp
@@ -1633,6 +1655,8 @@ combine as (
             on gri.issue_id = ilsp.issue_id
         left join gtm_financial_implications as gfi
             on gfi.issue_id = ilsp.issue_id
+        left join gtm_caused_by_issue as cbi
+            on cbi.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -1754,7 +1778,10 @@ select
     release_product_area,
     release_type,
     gtm_item,
-    financial_implications
+    financial_implications,
+    caused_by_issue_id,
+    caused_by_issue_key,
+    caused_by_issue_status
 
 
 from combine

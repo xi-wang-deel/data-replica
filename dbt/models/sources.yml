@@ -125,6 +125,7 @@ sources:
       - name: user_group
       - name: sla
       - name: version
+      - name: issue_link
 
   - name: github
     database: RAW

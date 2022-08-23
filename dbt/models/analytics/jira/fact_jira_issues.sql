@@ -219,7 +219,10 @@ select
     ji.release_product_area,
     ji.release_type,
     ji.gtm_item,
-    ji.financial_implications
+    ji.financial_implications,
+    ji.caused_by_issue_id,
+    ji.caused_by_issue_key,
+    ji.caused_by_issue_status
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id
