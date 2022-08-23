@@ -397,7 +397,16 @@ view: fact_eor_contracts_base {
 
   dimension: first_month_salary {
     type: number
-    sql: ${TABLE}."FIRST_MONTH_SALARY" ;;
+    sql:
+      case
+        when ${eor.is_internal} = false then ${TABLE}."FIRST_MONTH_SALARY"
+        else
+          {% if _user_attributes['can_view_internal_eor_salaries']  == 'yes' %}
+            ${TABLE}."FIRST_MONTH_SALARY"
+          {% else %}
+            -1
+          {% endif %}
+        end;;
     group_label: "Cost details"
   }
 
@@ -733,7 +742,16 @@ view: fact_eor_contracts_base {
 
   dimension: salary {
     type: number
-    sql: ${TABLE}."SALARY" ;;
+    sql:
+      case
+        when ${eor.is_internal} = false then ${TABLE}."SALARY"
+        else
+          {% if _user_attributes['can_view_internal_eor_salaries']  == 'yes' %}
+            ${TABLE}."SALARY"
+          {% else %}
+            -1
+          {% endif %}
+        end;;
     group_label: "Contract details"
   }
 
@@ -769,7 +787,16 @@ view: fact_eor_contracts_base {
 
   dimension: salary_usd {
     type: number
-    sql: ${TABLE}."SALARY_USD" ;;
+    sql:
+      case
+        when ${eor.is_internal} = false then ${TABLE}."SALARY_USD"
+        else
+          {% if _user_attributes['can_view_internal_eor_salaries']  == 'yes' %}
+            ${TABLE}."SALARY_USD"
+          {% else %}
+            -1
+          {% endif %}
+        end;;
     group_label: "Contract details"
   }
 
