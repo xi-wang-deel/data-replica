@@ -158,13 +158,15 @@ first_full_outer as (
             else 0
         end as is_month_last_day_or_now,
         -- Contracts
-        case when acc.count_total_contracts_active <= 1 then '1'
-             when acc.count_total_contracts_active <= 5 then '2-5'
-             when acc.count_total_contracts_active <= 10 then '6-10'
-             when acc.count_total_contracts_active <= 50 then '11-50'
-             when acc.count_total_contracts_active <= 100 then '51-100'
-             when acc.count_total_contracts_active <= 200 then '101-200'
-             when acc.count_total_contracts_active <= 500 then '201-500'
+        case
+             when coalesce(acc.count_total_contracts_active, 0) = 0 then '0' -- classify 0 and null as 0
+             when acc.count_total_contracts_active = 1 then '1'
+             when acc.count_total_contracts_active between 2 and 5 then '2-5'
+             when acc.count_total_contracts_active between 6 and 10 then '6-10'
+             when acc.count_total_contracts_active between 11 and 50 then '11-50'
+             when acc.count_total_contracts_active between 51 and 100 then '51-100'
+             when acc.count_total_contracts_active between 101 and 200 then '101-200'
+             when acc.count_total_contracts_active between 201 and 500 then '201-500'
              else '500+' end as client_buckets,
         coalesce(acc.count_total_contracts_active, 0) as count_total_contracts_active,
         coalesce(acc.count_contractor_contracts_active, 0) as count_contractor_contracts_active,
