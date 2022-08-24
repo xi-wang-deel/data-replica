@@ -216,6 +216,24 @@ models:
       - name: tag_created_at
         description: "The timestamp of the creation of the tag"
 
+  - name: fact_csat_ratings
+    description: |
+        Owner: Michaela Luecke
+        This table contains CSAT ratings of Deel products.
+    columns:
+        - name: review_id
+          description: "The unique id of the product review."
+          tests:
+            - unique
+            - not_null
+
+        - name: team_name
+          description: "The assigned team name based on the product."
+          tests:
+            - not_null:
+                config:
+                  severity: warn
+
   - name: signup_and_onboarding
     description: |
       Owner: Penko Atanaschev
