@@ -125,6 +125,22 @@ explore: revenues {
     sql_on: ${revenues.contract_id} = ${revenue_contracts.contract_id} ;;
   }
 
+  join: revenue_eor_contracts {
+    from: fact_eor_contracts
+    fields: []
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenue_contracts.contract_id} = ${revenue_eor_contracts.contract_id} ;;
+  }
+
+  join: revenue_eors {
+    from: dim_eors
+    fields: [revenue_eors.eor_type]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenue_eor_contracts.eor_id} = ${revenue_eors.eor_id} ;;
+  }
+
   join: contracts {
     from: fact_contracts
     fields: [contracts.status]
