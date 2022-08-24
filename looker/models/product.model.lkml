@@ -202,6 +202,12 @@ explore: signup_and_onboarding {
     sql_on: ${signup_and_onboarding.profile_id} = ${profiles.profile_id} ;;
   }
 
+  join: csat_ratings {
+    from: fact_csat_ratings
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${signup_and_onboarding.profile_id} = ${csat_ratings.profile_id} ;;
+  }
 }
 
 explore: 1099_legal_entities {

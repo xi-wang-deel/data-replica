@@ -414,4 +414,11 @@ view: signup_and_onboarding {
     type: count_distinct
     sql:  case when ${current_onboarding_step} = 'ONBOARDING_COMPLETED' then ${profile_id} end ;;
   }
+
+  measure: count_platform_completions {
+    label: "Count Platform completions"
+    type: count_distinct
+    sql:  case when ${csat_ratings.product} in ('organization management','organization settings','team management','organization teams') then ${profile_id} end ;;
+  }
+
 }
