@@ -24,6 +24,11 @@ explore: contractor_activity {
     relationship: many_to_one
     sql_on: ${contractor_activity.contractor_id} = ${contractor.profile_id} ;;
   }
+  join: contractor_country {
+    from: dim_country
+    relationship: many_to_one
+    sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
+  }
 }
 
 explore: dim_date {
