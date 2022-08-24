@@ -50,7 +50,6 @@ other_split_logic_applied as (
         coalesce(o.other_total, 0) * (a.occurences * 1.0 / sum(a.occurences) over (partition by a.category, a.country, a.period)) as unattributed,
         (a.occurences + ((coalesce(o.other_total, 0)) * (a.occurences * 1.0 / sum(a.occurences) over (partition by a.category, a.country, a.period)))) as unattributed_and_attributed,
         a.category,
-        coalesce(p.ad_spend_usd,0) as ad_spend,
         a.occurences * 1.0 / sum(a.occurences) over (partition by a.category, a.country, a.period) as share_chan_day,
         coalesce(o.total,0) as heap_total,
         coalesce(o.other_total,0) as other_total
@@ -60,12 +59,89 @@ other_split_logic_applied as (
             on o.period = a.period
             and o.country = a.country
             and o.category = a.category
-        left join stg_paid_campaign_day_aggr_country p
-            on p.day = a.period
-            and p.country = a.country
-            and p.channel = a.channel
-            and o.category = 'attribution_uniques'
     where a.channel != 'other'
+),
+
+other_only_countries as (
+    select
+        period,
+        country,
+        category,
+        sum(total) as total
+    from other_only
+    where total = other_total
+    group by 1,2,3
+),
+
+monthly_chan_share_base as (
+    select
+        date_trunc(month, period) as month,
+        country,
+        channel,
+        category,
+        sum(unattributed_and_attributed) as unattributed_and_attributed
+    from other_split_logic_applied
+    group by 1,2,3,4
+),
+
+monthly_chan_share as (
+    select
+        month,
+        country,
+        channel,
+        category,
+        unattributed_and_attributed,
+        sum(unattributed_and_attributed) over (partition by month, country, category) as total_attributed,
+        (unattributed_and_attributed * 1.0 / sum(unattributed_and_attributed) over (partition by month, country, category)) as chan_share
+    from monthly_chan_share_base
+),
+
+other_only_attributed as (
+    select
+        oc.period,
+        oc.country,
+        mcs.channel,
+        oc.category,
+        mcs.chan_share,
+        sum(oc.total) * mcs.chan_share as attributed
+    from other_only_countries oc
+    left join monthly_chan_share mcs
+        on date_trunc(month, oc.period) = mcs.month
+        and oc.country = mcs.country
+        and oc.category = mcs.category
+    group by 1,2,3,4,5
+),
+
+unioned as (
+    select
+        period,
+        country,
+        channel,
+        category,
+        sum(unattributed_and_attributed) as unattributed_and_attributed,
+        null as ad_spend
+    from other_split_logic_applied
+    group by 1,2,3,4
+    union
+    select
+        period,
+        country,
+        channel,
+        category,
+        sum(attributed) as unattributed_and_attributed,
+        null as ad_spend
+    from other_only_attributed
+    group by 1,2,3,4
+    union
+    select
+        day as period,
+        country,
+        channel,
+        'ad_spend' as category,
+        null as unattributed_and_attributed,
+        sum(ad_spend_usd) as ad_spend
+    from stg_paid_campaign_day_aggr_country
+    group by 1,2,3
 )
 
 select
@@ -78,7 +154,7 @@ select
     sum(case when category = 'attribution_demo_completed' then round(unattributed_and_attributed,1) else 0 end) as attribution_demo_completed,
     sum(case when category = 'attribution_sqo' then round(unattributed_and_attributed,1) else 0 end) as attribution_sqo,
     sum(case when category = 'attribution_closed_won' then round(unattributed_and_attributed,1) else 0 end) as attribution_closed_won,
-    sum(case when category = 'attribution_uniques' then ad_spend else 0 end) as ad_spend
-from other_split_logic_applied
+    sum(case when category = 'ad_spend' then ad_spend else 0 end) as ad_spend
+from unioned
 group by 1,2,3,4
 order by 2 desc, 3
