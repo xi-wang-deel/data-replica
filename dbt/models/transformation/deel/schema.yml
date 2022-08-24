@@ -2,7 +2,18 @@ version: 2
 
 models:
   - name: fact_contract_history
-    description: "Main contracts table"
+    description: "
+      The objective of this table is to show the state of a contract per day.
+      As we know, contract attributes change over time, like statuses. So, having a
+      table that reflects all of these events comes in handy when needing to know
+      what a contract looked like at a given date.
+      A record of a contract will appear everyday from the day it got created until it 
+      gets cancel/terminated, ends, or gets deleted.
+
+      Another goal for this table is to be the source of truth for all contract related
+      queries. Anything that build form contracts should come from this table.
+      This allows to keep all the definitions, such as `is_active` in one place.
+    "
     columns:
       - name: contract_key
         tests:
