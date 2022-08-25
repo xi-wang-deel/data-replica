@@ -1,8 +1,25 @@
 {{ config(
-    materialized = "table",
+    materialized = "incremental",
     schema = "base",
-    tags = ["hourly", "transform"]
+    tags = ["hourly", "transform"],
+    unique_key = "invoice_id",
+    on_schema_change = "append_new_columns",
+    post_hook = "delete from {{ this }} where deleted_at is not null"
 ) }}
+
+{%- if is_incremental() -%}
+    {%- set date_query -%}
+        select max(valid_from) from {{ this }}
+    {% endset %}
+
+    {%- if execute -%}
+        {%- set date_result = run_query(date_query) -%}
+        {%- set processing_date = date_result.columns[0].values()[0] -%}
+
+        {{ log("Invoice processing date: " ~ processing_date, True) }}
+    {% endif %}
+{% endif %}
+
 
 with conversion as (
     select
@@ -14,21 +31,29 @@ with conversion as (
 ),
 
 -- Parent invoices
-
 invoice_root_ids as (
     -- child invoices
     select
         i.root_invoice_id as parent_invoice_id,
         i.invoice_id
     from {{ active_snapshot('invoices_snapshot') }} i
-    where i.root_invoice_id is not null
+    where 
+        i.root_invoice_id is not null
+        {% if is_incremental() %}
+        and i.dbt_valid_from > '{{ processing_date }}'
+        {% endif %}
+
     union all
     -- get parent id as root_invoice_id incase it has an associated payment_cycle
     select
         i.invoice_id as parent_invoice_id,
         i.invoice_id
     from {{ active_snapshot('invoices_snapshot') }} i
-    where i.root_invoice_id is null
+    where 
+        i.root_invoice_id is null
+        {% if is_incremental() %}
+        and i.dbt_valid_from > '{{ processing_date }}'
+        {% endif %}
 ),
 
 parent_invoice_due_dates as (
@@ -48,7 +73,6 @@ parent_invoice_due_dates as (
 ),
 
 -- Child invoices
-
 child_invoice_due_dates as (
     select
         i.invoice_id,
@@ -62,18 +86,12 @@ child_invoice_due_dates as (
             on pc.payment_cycle_id = ipc.payment_cycle_id
         left join {{ active_snapshot('eor_off_cycles_snapshot') }} oc
             on oc.invoice_id = i.invoice_id
-    where i.root_invoice_id is not null
+    where 
+        i.root_invoice_id is not null
+        {% if is_incremental() %}
+        and i.dbt_valid_from > '{{ processing_date }}'
+        {% endif %}
     group by 1
-),
-
-parent_paid_invoice_number_per_client as (
-select
-    i.invoice_id,
-    count(case when i.status = 'paid' then 1 end) over(partition by i.profile_id) as number_of_paid_parent_invoice_per_client,
-    min(i.paid_at) over(partition by i.profile_id) as first_paid_date_per_client
-from {{ active_snapshot('invoices_snapshot') }} i
-where i.root_invoice_id is null
-    and i.deleted_at is null
 ),
 
 earliest_processing_status as (
@@ -118,9 +136,12 @@ sum_work_invoices as (
         sum(hr.total) as invoice_work_amount
     from
          {{ active_snapshot('invoices_snapshot') }} i
-            join {{ active_snapshot('hourly_report_snapshot') }} hr
+        join {{ active_snapshot('hourly_report_snapshot') }} hr
             on i.invoice_id = hr.invoice_id and hr.type = 'work' and hr.total > 0
     where i.invoice_id > 0
+    {% if is_incremental() %}
+    and i.dbt_valid_from > '{{ processing_date }}'
+    {% endif %}
     group by 1, 2, 3, 4, 5, 6
 
 ),
@@ -149,8 +170,6 @@ flags as (
         invoice_work_amount >= previous_invoice_work_amount * 1.5 and invoice_currency = previous_invoice_currency as flag_salary_changed_over_50_pct
     from previous_invoices
 )
-
--- Final select
 
 select
     i.invoice_id,
@@ -223,32 +242,36 @@ select
     -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
     coalesce(pidd.first_due_date, cidd.first_due_date) as first_due_date,
     coalesce(pidd.last_due_date, cidd.last_due_date) as last_due_date,
-    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 or (pinpc.number_of_paid_parent_invoice_per_client = 1 and i.status = 'paid'), true, false) as is_first_time_parent_invoice_per_client,
-    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 or (pinpc.number_of_paid_parent_invoice_per_client = 1 and i.status = 'paid') or i.paid_at = pinpc.first_paid_date_per_client or i.cancelled_at < pinpc.first_paid_date_per_client or i.updated_at < pinpc.first_paid_date_per_client, true, false) as was_ever_first_time_parent_invoice_per_client,
     eps.updated_at as first_processing_at_status,
-    ecra.updated_at as first_client_compliance_review_approved_at
+    ecra.updated_at as first_client_compliance_review_approved_at,
+    iff(i._fivetran_deleted = true, i._fivetran_synced, i.deleted_at) as deleted_at,
+    i.dbt_valid_from as valid_from
 from
-    {{ active_snapshot('invoices_snapshot') }} i
+    {{ ref('invoices_snapshot') }} i
     left join {{ active_snapshot('invoices_snapshot') }} root
         on i.root_invoice_id = root.invoice_id
     left join {{ ref('base_team') }} t
         on i.team_id = ifnull(t.team_id, root.team_id)
     left join conversion as c
         on i.currency = c.to_currency
-        and coalesce(i.paid_at::date, current_date()) = c.conversion_date
+        and coalesce(i.paid_at, i.updated_at)::date = c.conversion_date
     left join conversion as c2
         on i.payment_currency = c2.to_currency
-        and coalesce(i.paid_at::date, current_date()) = c2.conversion_date
+        and coalesce(i.paid_at, i.updated_at)::date = c2.conversion_date
+
     -- Due dates
     left join parent_invoice_due_dates pidd
         on pidd.parent_invoice_id = i.invoice_id
     left join child_invoice_due_dates cidd
         on cidd.invoice_id = i.invoice_id
-    left join parent_paid_invoice_number_per_client pinpc
-        on pinpc.invoice_id = i.invoice_id
     left join flags f
         on f.invoice_id = i.invoice_id
     left join earliest_processing_status eps
         on i.invoice_id = eps.invoice_id
     left join earliest_profile_compliance_review_approved ecra
         on i.profile_id = ecra.profile_id
+where
+    i.dbt_valid_to is null
+    {% if is_incremental() %}
+    and i.dbt_valid_from > '{{ processing_date }}'
+    {% endif %}

@@ -2,6 +2,13 @@ version: 2
 
 models:
 
+  - name: base_invoices
+    description: Base invoice table
+    columns:
+      - name: invoice_id
+        tests:
+          - unique
+
   - name: base_profile_organization_contract_mapping
     description: Profile to org mapping, including contracts
     tests:

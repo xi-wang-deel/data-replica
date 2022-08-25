@@ -79,5 +79,7 @@ select
     _fivetran_synced
 from
     {{ source('deel_public', 'invoice') }}
+where
+    _fivetran_synced > (select max(_fivetran_synced) from {{ this }} where dbt_valid_to is null)
 
 {% endsnapshot %}
