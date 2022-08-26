@@ -46,34 +46,6 @@ view: gtm_funnel_action_date {
     sql: ${TABLE}."LEAD_OWNER" ;;
   }
 
-  dimension: h_demo_forms_submitted {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMO_FORMS_SUBMITTED" ;;
-  }
-
-  dimension: h_demos_booked {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMOS_BOOKED" ;;
-  }
-
-  dimension: h_demos_completed {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMOS_COMPLETED" ;;
-  }
-
-  dimension: h_demos_converted {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMOS_CONVERTED" ;;
-  }
-
-  ##################
-  #---PARAMETERS---#
-  ##################
-
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string
@@ -99,75 +71,75 @@ view: gtm_funnel_action_date {
   #---MEASURES---#
   ################
 
-  measure: demos_booked  {
+  measure: demo_form_submitted  {
     type: sum
-    sql: ${h_demos_booked} ;;
+    sql: ${TABLE}."DEMO_FORM_SUBMITTED" ;;
     drill_fields: []
   }
 
-  measure: demos_completed  {
-    type: sum
-    sql: ${h_demos_completed} ;;
-    drill_fields: []
-  }
-
-  measure: demos_converted  {
-    type: sum
-    sql: ${h_demos_converted} ;;
-    drill_fields: []
-  }
-
-  measure: demo_forms_submitted  {
-    type: sum
-    sql: ${h_demo_forms_submitted} ;;
-    drill_fields: []
-  }
-
-  measure: demos_booked_MTD  {
+  measure: demo_form_submitted_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${date_raw})
-    THEN ${h_demos_booked} ELSE NULL END ;;
+    THEN ${TABLE}."DEMO_FORM_SUBMITTED" ELSE NULL END ;;
     drill_fields: []
   }
 
-  measure: demos_completed_MTD  {
+  measure: demo_booked  {
+    type: sum
+    sql: ${TABLE}."DEMO_BOOKED" ;;
+    drill_fields: []
+  }
+
+  measure: demo_booked_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${date_raw})
-    THEN ${h_demos_completed} ELSE NULL END ;;
+    THEN ${TABLE}."DEMO_BOOKED" ELSE NULL END ;;
     drill_fields: []
   }
 
-  measure: demos_converted_MTD  {
+  measure: demo_completed  {
+    type: sum
+    sql: ${TABLE}."DEMO_COMPLETED" ;;
+    drill_fields: []
+  }
+
+  measure: demo_completed_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${date_raw})
-    THEN ${h_demos_converted} ELSE NULL END ;;
+    THEN ${TABLE}."DEMO_COMPLETED" ELSE NULL END ;;
     drill_fields: []
   }
 
-  measure: demo_forms_submitted_MTD  {
+  measure: demo_converted  {
+    type: sum
+    sql: ${TABLE}."DEMO_CONVERTED" ;;
+    drill_fields: []
+  }
+
+  measure: demo_converted_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${date_raw})
-    THEN ${h_demo_forms_submitted} ELSE NULL END ;;
+    THEN ${TABLE}."DEMO_CONVERTED" ELSE NULL END ;;
     drill_fields: []
   }
 
   measure: ratio_form_to_demo_booked {
     type: number
     value_format_name: percent_2
-    sql: ${demos_booked}/NULLIF(${demo_forms_submitted},0) ;;
+    sql: ${demo_booked}/NULLIF(${demo_form_submitted},0) ;;
   }
 
   measure: ratio_demo_booked_to_sqo {
     type: number
     value_format_name: percent_2
-    sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
+    sql: ${demo_converted}/NULLIF(${demo_booked},0) ;;
   }
 }

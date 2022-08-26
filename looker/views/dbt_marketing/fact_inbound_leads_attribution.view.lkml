@@ -57,11 +57,6 @@ view: inbound_leads {
     sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
   }
 
-  dimension: company_size {
-    type: string
-    sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
-  }
-
   dimension: company_name {
     type: string
     sql: ${TABLE}."COMPANY_NAME" ;;
@@ -70,6 +65,11 @@ view: inbound_leads {
   dimension: company_website {
     type: string
     sql: ${TABLE}."COMPANY_WEBSITE" ;;
+  }
+
+  dimension: company_size {
+    type: string
+    sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
   }
 
   dimension: phone_number {
@@ -246,36 +246,6 @@ view: inbound_leads {
     sql: ${TABLE}."PLACE" ;;
   }
 
-  dimension: h_demo_form_submitted {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMO_FORM_SUBMITTED" ;;
-  }
-
-  dimension: h_demo_booked {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMO_BOOKED" ;;
-  }
-
-  dimension: h_demo_completed {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMO_COMPLETED" ;;
-  }
-
-  dimension: h_demo_converted {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMO_CONVERTED" ;;
-  }
-
-  dimension: h_demo_closed {
-    type: number
-    hidden:  yes
-    sql: ${TABLE}."DEMO_CLOSED" ;;
-  }
-
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string
@@ -297,102 +267,106 @@ view: inbound_leads {
     END ;;
   }
 
-  measure: demo_forms_submitted  {
+    ################
+    #---MEASURES---#
+    ################
+
+  measure: demo_form_submitted  {
     type: sum
-    sql: ${h_demo_form_submitted} ;;
+    sql: ${TABLE}."DEMO_FORM_SUBMITTED" ;;
     drill_fields: []
   }
 
-  measure: demo_forms_submitted_MTD  {
+  measure: demo_form_submitted_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
-    THEN ${h_demo_form_submitted} ELSE NULL END ;;
+    THEN ${TABLE}."DEMO_FORM_SUBMITTED" ELSE NULL END ;;
     drill_fields: []
   }
 
-  measure: demos_booked  {
+  measure: demo_booked  {
     type: sum
-    sql: ${h_demo_booked} ;;
+    sql: ${TABLE}."DEMO_BOOKED" ;;
     drill_fields: []
   }
 
-  measure: demos_booked_MTD  {
-    type: sum
-    sql:
-    CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
-    THEN ${h_demo_booked} ELSE NULL END ;;
-    drill_fields: []
-  }
-
-  measure: demos_completed  {
-    type: sum
-    sql: ${h_demo_completed} ;;
-    drill_fields: []
-  }
-
-  measure: demos_completed_MTD  {
+  measure: demo_booked_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
-    THEN ${h_demo_completed} ELSE NULL END ;;
+    THEN ${TABLE}."DEMO_BOOKED" ELSE NULL END ;;
     drill_fields: []
   }
 
-  measure: demos_converted  {
+  measure: demo_completed  {
     type: sum
-    sql: ${h_demo_converted} ;;
+    sql: ${TABLE}."DEMO_COMPLETED" ;;
     drill_fields: []
   }
 
-  measure: demos_converted_MTD  {
-    type: sum
-    sql:
-    CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
-    THEN ${h_demo_converted} ELSE NULL END ;;
-    drill_fields: []
-  }
-
-  measure: demos_closed  {
-    type: sum
-    sql: ${h_demo_closed} ;;
-    drill_fields: []
-  }
-
-  measure: demos_closed_MTD  {
+  measure: demo_completed_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
-    THEN ${h_demo_closed} ELSE NULL END ;;
+    THEN ${TABLE}."DEMO_COMPLETED" ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: demo_converted  {
+    type: sum
+    sql: ${TABLE}."DEMO_CONVERTED" ;;
+    drill_fields: []
+  }
+
+  measure: demo_converted_MTD  {
+    type: sum
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    THEN ${TABLE}."DEMO_CONVERTED" ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: demo_closed  {
+    type: sum
+    sql: ${TABLE}."DEMO_CLOSED" ;;
+    drill_fields: []
+  }
+
+  measure: demo_closed_MTD  {
+    type: sum
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    THEN ${TABLE}."DEMO_CLOSED" ELSE NULL END ;;
     drill_fields: []
   }
 
   measure: ratio_form_to_demo_booked {
     type: number
     value_format_name: percent_2
-    sql: ${demos_booked}/NULLIF(${demo_forms_submitted},0) ;;
+    sql: ${demo_booked}/NULLIF(${demo_form_submitted},0) ;;
   }
 
   measure: ratio_demo_booked_to_converted {
     type: number
     value_format_name: percent_2
-    sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
+    sql: ${demo_converted}/NULLIF(${demo_booked},0) ;;
   }
 
   measure: ratio_demo_converted_to_closed {
     type: number
     value_format_name: percent_2
-    sql: ${demos_closed}/NULLIF(${demos_converted},0) ;;
+    sql: ${demo_closed}/NULLIF(${demo_converted},0) ;;
   }
 
   measure: ratio_demo_booked_to_closed {
     type: number
     value_format_name: percent_2
-    sql: ${demos_closed}/NULLIF(${demos_booked},0) ;;
+    sql: ${demo_closed}/NULLIF(${demo_booked},0) ;;
   }
 }

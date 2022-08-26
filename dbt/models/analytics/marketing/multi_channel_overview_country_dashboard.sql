@@ -149,11 +149,12 @@ select
     period,
     country,
     channel,
-    sum(case when category = 'attribution_uniques' then round(unattributed_and_attributed,1) else 0 end) as attribution_uniques,
-    sum(case when category = 'attribution_demo_booked' then round(unattributed_and_attributed,1) else 0 end) as attribution_demo_booked,
-    sum(case when category = 'attribution_demo_completed' then round(unattributed_and_attributed,1) else 0 end) as attribution_demo_completed,
-    sum(case when category = 'attribution_sqo' then round(unattributed_and_attributed,1) else 0 end) as attribution_sqo,
-    sum(case when category = 'attribution_closed_won' then round(unattributed_and_attributed,1) else 0 end) as attribution_closed_won,
+    sum(case when category = 'attribution_uniques' then round(unattributed_and_attributed,1) else 0 end) as uniques,
+    sum(case when category = 'attribution_demo_form_submitted' then round(unattributed_and_attributed,1) else 0 end) as demo_form_submitted,
+    sum(case when category = 'attribution_demo_booked' then round(unattributed_and_attributed,1) else 0 end) as demo_booked,
+    sum(case when category = 'attribution_demo_completed' then round(unattributed_and_attributed,1) else 0 end) as demo_completed,
+    sum(case when category = 'attribution_demo_converted' then round(unattributed_and_attributed,1) else 0 end) as demo_converted,
+    sum(case when category = 'attribution_demo_closed' then round(unattributed_and_attributed,1) else 0 end) as demo_closed,
     sum(case when category = 'ad_spend' then ad_spend else 0 end) as ad_spend
 from unioned
 group by 1,2,3,4

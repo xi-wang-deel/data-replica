@@ -42,31 +42,19 @@ view: search_keywords {
       sql: ${TABLE}."PAGE" ;;
     }
 
-    dimension: d_impressions {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."IMPRESSIONS" ;;
-    }
-
-    dimension: d_clicks {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."CLICKS" ;;
-    }
-
     ################
     #---MEASURES---#
     ################
 
     measure: impressions {
       type: sum
-      sql: ${d_impressions} ;;
+      sql: ${TABLE}."IMPRESSIONS" ;;
       drill_fields: []
     }
 
     measure: clicks {
       type: sum
-      sql: ${d_clicks} ;;
+      sql: ${TABLE}."CLICKS" ;;
       drill_fields: []
     }
   }

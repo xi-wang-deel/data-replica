@@ -20,7 +20,7 @@ unioned as (
         campaign,
         ad,
         lead_owner,
-        'demo_forms_submitted' as category,
+        'demo_form_submitted' as category,
         sum(demo_form_submitted) as occurences
     from leads_data
     where demo_form_submitted > 0
@@ -34,7 +34,7 @@ unioned as (
         campaign,
         ad,
         lead_owner,
-        'demos_booked' as category,
+        'demo_booked' as category,
         sum(demo_booked) as demos_booked
     from leads_data
     where demo_booked > 0
@@ -48,7 +48,7 @@ unioned as (
         campaign,
         ad,
         lead_owner,
-        'demos_completed' as category,
+        'demo_completed' as category,
         sum(demo_completed) as demos_completed
     from leads_data
     where demo_completed > 0
@@ -62,7 +62,7 @@ unioned as (
         campaign,
         ad,
         lead_owner,
-        'demos_converted' as category,
+        'demo_converted' as category,
         sum(demo_converted) as demos_converted
      from leads_data
     where demo_converted > 0
@@ -79,10 +79,10 @@ unioned as (
     u.campaign,
     u.ad,
     u.lead_owner,
-    coalesce(sum(case when u.category = 'demo_forms_submitted' then u.occurences end),0) as demo_forms_submitted,
-    coalesce(sum(case when u.category = 'demos_booked' then u.occurences end),0) as demos_booked,
-    coalesce(sum(case when u.category = 'demos_completed' then u.occurences end),0) as demos_completed,
-    coalesce(sum(case when u.category = 'demos_converted' then u.occurences end),0) as demos_converted
+    coalesce(sum(case when u.category = 'demo_form_submitted' then u.occurences end),0) as demo_form_submitted,
+    coalesce(sum(case when u.category = 'demo_booked' then u.occurences end),0) as demo_booked,
+    coalesce(sum(case when u.category = 'demo_completed' then u.occurences end),0) as demo_completed,
+    coalesce(sum(case when u.category = 'demo_converted' then u.occurences end),0) as demo_converted
 from unioned u
 group by 1,2,3,4,5,6,7,8
 order by 2 desc

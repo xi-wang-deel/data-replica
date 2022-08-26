@@ -33,8 +33,8 @@ models:
           tests:
             - not_null
 
-    - name: attribution_sqo
-      description: "Attribution of all Leads converted to SQO"
+    - name: attribution_demo_converted
+      description: "Attribution of all Leads converted"
       columns:
         - name: lead_email
           description: Email of lead
@@ -49,7 +49,7 @@ models:
           tests:
             - not_null
 
-    - name: attribution_closed
+    - name: attribution_demo_closed
       description: "Attribution of all Leads with demo closed won"
       columns:
         - name: lead_email
@@ -80,7 +80,7 @@ models:
           description: Categories of all occurences
           tests:
             - accepted_values:
-                values: ['attribution_uniques','attribution_leads','attribution_demo_booked','attribution_demo_completed','attribution_sqo','attribution_closed_won']
+                values: ['attribution_uniques','attribution_demo_form_submitted','attribution_demo_booked','attribution_demo_completed','attribution_demo_converted','attribution_demo_closed']
 
     - name: attribution_whole_funnel_pivot
       description: "attribution for each step of the GTM funnel pivoted"

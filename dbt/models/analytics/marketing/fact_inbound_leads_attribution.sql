@@ -112,7 +112,7 @@ combined as (
         ad_first_touch as ad,
         keyword_first_touch as keyword,
         place_first_touch as place,
-        demo_form_submitted as demo_form_submitted,
+        demo_form_submitted,
         demo_booked,
         demo_completed,
         demo_converted,

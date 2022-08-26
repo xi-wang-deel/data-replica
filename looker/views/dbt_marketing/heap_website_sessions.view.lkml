@@ -52,31 +52,19 @@ view: heap_website_sessions {
       sql: ${TABLE}."CAMPAIGN" ;;
     }
 
-    dimension: d_session {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."SESSION" ;;
-    }
-
-    dimension: d_visitor {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."VISITOR" ;;
-    }
-
     ################
     #---MEASURES---#
     ################
 
     measure: session {
       type: sum
-      sql: ${d_session} ;;
+      sql: ${TABLE}."SESSION" ;;
       drill_fields: []
     }
 
     measure: visitor {
       type: sum
-      sql: ${d_visitor} ;;
+      sql: ${TABLE}."VISITOR" ;;
       drill_fields: []
     }
   }

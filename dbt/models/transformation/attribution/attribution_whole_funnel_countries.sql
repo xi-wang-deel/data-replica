@@ -21,8 +21,8 @@ with unioned as (
         channel,
         campaign,
         sum(weight) as occurences,
-        'attribution_leads' as category
-    from {{ ref('attribution_leads') }}
+        'attribution_demo_form_submitted' as category
+    from {{ ref('attribution_demo_form_submitted') }}
     group by 1,2,3,4
     union all
     select
@@ -51,8 +51,8 @@ with unioned as (
         channel,
         campaign,
         sum(weight) as occurences,
-        'attribution_sqo' as category
-    from {{ ref('attribution_sqo') }}
+        'attribution_demo_converted' as category
+    from {{ ref('attribution_demo_converted') }}
     group by 1,2,3,4
     union all
     select
@@ -61,8 +61,8 @@ with unioned as (
         channel,
         campaign,
         sum(weight) as occurences,
-        'attribution_closed_won' as category
-    from {{ ref('attribution_closed') }}
+        'attribution_demo_closed' as category
+    from {{ ref('attribution_demo_closed') }}
     group by 1,2,3,4
 )
 

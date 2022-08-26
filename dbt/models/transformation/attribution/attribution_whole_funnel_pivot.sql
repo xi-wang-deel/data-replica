@@ -39,11 +39,11 @@ select
         else campaign
     end as campaign,
     sum(case when category = 'attribution_uniques' then occurences else 0 end) as attribution_uniques,
-    sum(case when category = 'attribution_leads' then occurences else 0 end) as attribution_leads,
+    sum(case when category = 'attribution_demo_form_submitted' then occurences else 0 end) as attribution_demo_form_submitted,
     sum(case when category = 'attribution_demo_booked' then occurences else 0 end) as attribution_demo_booked,
     sum(case when category = 'attribution_demo_completed' then occurences else 0 end) as attribution_demo_completed,
-    sum(case when category = 'attribution_sqo' then occurences else 0 end) as attribution_sqo,
-    sum(case when category = 'attribution_closed_won' then occurences else 0 end) as attribution_closed_won
+    sum(case when category = 'attribution_demo_converted' then occurences else 0 end) as attribution_demo_converted,
+    sum(case when category = 'attribution_demo_closed' then occurences else 0 end) as attribution_demo_closed
 from {{ ref('attribution_whole_funnel') }}
 group by 1,2,3
 order by 1 desc, 2,3

@@ -62,91 +62,49 @@ view: clients_for_case_studies {
       sql: ${TABLE}."MAIN_PAIN_POINT" ;;
     }
 
-    dimension: d_shield_revenue {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."SHIELD_REVENUE" ;;
-    }
-
-    dimension: d_premium_revenue {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."PREMIUM_REVENUE" ;;
-    }
-
-    dimension: d_equipment_revenue {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."EQUIPMENT_REVENUE" ;;
-    }
-
-    dimension: d_active_eor {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."ACTIVE_EOR" ;;
-    }
-
-    dimension: d_active_individual_contractor {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."ACTIVE_INDIVIDUAL_CONTRACTOR" ;;
-    }
-
-    dimension: d_crypto_invoice_issued {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."CRYPTO_INVOICE_ISSUED" ;;
-    }
-
-    dimension: d_dpa_issued {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."DPA_ISSUED" ;;
-    }
-
     ################
     #---MEASURES---#
     ################
 
     measure: shield_revenue {
       type: sum
-      sql: ${d_shield_revenue} ;;
+      sql: ${TABLE}."SHIELD_REVENUE" ;;
       drill_fields: []
     }
 
     measure: premium_revenue {
       type: sum
-      sql: ${d_premium_revenue} ;;
+      sql: ${TABLE}."PREMIUM_REVENUE" ;;
       drill_fields: []
     }
 
     measure: equipment_revenue {
       type: sum
-      sql: ${d_equipment_revenue} ;;
+      sql: ${TABLE}."EQUIPMENT_REVENUE" ;;
       drill_fields: []
     }
 
     measure: active_eor {
       type: sum
-      sql: ${d_active_eor} ;;
+      sql: ${TABLE}."ACTIVE_EOR" ;;
       drill_fields: []
     }
 
     measure: active_individual_contractor {
       type: sum
-      sql: ${d_active_individual_contractor} ;;
+      sql: ${TABLE}."ACTIVE_INDIVIDUAL_CONTRACTOR" ;;
       drill_fields: []
     }
 
     measure: crypto_invoice_issued {
       type: sum
-      sql: ${d_crypto_invoice_issued} ;;
+      sql: ${TABLE}."CRYPTO_INVOICE_ISSUED" ;;
       drill_fields: []
     }
 
     measure: dpa_issued {
       type: sum
-      sql: ${d_dpa_issued} ;;
+      sql: ${TABLE}."DPA_ISSUED" ;;
       drill_fields: []
     }
   }

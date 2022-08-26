@@ -52,66 +52,6 @@ view: paid_ads_performance {
       sql: ${TABLE}."CHANNEL" ;;
     }
 
-    dimension: d_impressions {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."IMPRESSIONS" ;;
-    }
-
-    dimension: d_clicks {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."CLICKS" ;;
-    }
-
-    dimension: d_engagements {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."ENGAGEMENTS" ;;
-    }
-
-    dimension: d_conversions {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."CONVERSIONS" ;;
-    }
-
-    dimension: d_spend {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."SPEND" ;;
-    }
-
-    dimension: d_leads {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."LEADS" ;;
-    }
-
-    dimension: d_demos_booked {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."DEMOS_BOOKED" ;;
-    }
-
-    dimension: d_demos_completed {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."DEMOS_COMPLETED" ;;
-    }
-
-    dimension: d_demos_converted {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."DEMOS_CONVERTED" ;;
-    }
-
-    dimension: d_demos_closed {
-      type: number
-      hidden:  yes
-      sql: ${TABLE}."DEMOS_CLOSED" ;;
-    }
-
   ############
   #---SETS---#
   ############
@@ -130,26 +70,26 @@ view: paid_ads_performance {
 
     measure: impressions {
       type: sum
-      sql: ${d_impressions} ;;
+      sql: ${TABLE}."IMPRESSIONS" ;;
       drill_fields: [detail*]
     }
 
     measure: clicks {
       type: sum
-      sql: ${d_clicks} ;;
+      sql: ${TABLE}."CLICKS" ;;
       drill_fields: [detail*]
     }
 
     measure: engagements {
       type: sum
-      sql: ${d_engagements} ;;
+      sql: ${TABLE}."ENGAGEMENTS" ;;
       drill_fields: [detail*]
     }
 
     measure: conversions {
       type: sum
       precision: 2
-      sql: ${d_conversions} ;;
+      sql: ${TABLE}."CONVERSIONS" ;;
       drill_fields: [detail*]
     }
 
@@ -157,37 +97,37 @@ view: paid_ads_performance {
       type: sum
       precision: 2
       value_format: "$###,###"
-      sql: ${d_spend} ;;
+      sql: ${TABLE}."SPEND" ;;
       drill_fields: [detail*]
     }
 
-    measure: leads {
+    measure: demo_form_submitted {
       type: sum
-      sql: ${d_leads} ;;
+      sql: ${TABLE}."DEMO_FORM_SUBMITTED" ;;
       drill_fields: [detail*]
     }
 
-    measure: demos_booked {
+    measure: demo_booked {
       type: sum
-      sql: ${d_demos_booked} ;;
+      sql: ${TABLE}."DEMO_BOOKED" ;;
       drill_fields: [detail*]
     }
 
-    measure: demos_completed {
+    measure: demo_completed {
       type: sum
-      sql: ${d_demos_completed} ;;
+      sql: ${TABLE}."DEMO_COMPLETED" ;;
       drill_fields: [detail*]
     }
 
-    measure: demos_converted {
+    measure: demo_converted {
       type: sum
-      sql: ${d_demos_converted} ;;
+      sql: ${TABLE}."DEMO_CONVERTED" ;;
       drill_fields: [detail*]
     }
 
-    measure: demos_closed {
+    measure: demo_closed {
       type: sum
-      sql: ${d_demos_closed} ;;
+      sql: ${TABLE}."DEMO_CLOSED" ;;
       drill_fields: [detail*]
     }
 
@@ -212,59 +152,59 @@ view: paid_ads_performance {
       drill_fields: [detail*]
     }
 
-    measure: cost_per_lead {
+    measure: cost_per_demo_form_submitted {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${leads},0) ;;
+      sql: ${spend}/NULLIF(${demo_form_submitted},0) ;;
       drill_fields: [detail*]
     }
 
     measure: cost_per_demo_booked {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demos_booked},0) ;;
+      sql: ${spend}/NULLIF(${demo_booked},0) ;;
       drill_fields: [detail*]
     }
 
     measure: cost_per_demo_completed {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demos_completed},0) ;;
+      sql: ${spend}/NULLIF(${demo_completed},0) ;;
       drill_fields: [detail*]
     }
 
     measure: cost_per_demo_converted {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demos_converted},0) ;;
+      sql: ${spend}/NULLIF(${demo_converted},0) ;;
       drill_fields: [detail*]
     }
 
     measure: cost_per_demo_closed {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demos_closed},0) ;;
+      sql: ${spend}/NULLIF(${demo_closed},0) ;;
       drill_fields: [detail*]
     }
 
     measure: ratio_conversion_to_demo_booked {
       type:  number
       value_format_name: percent_2
-      sql: ${demos_booked}/NULLIF(${conversions},0) ;;
+      sql: ${demo_booked}/NULLIF(${conversions},0) ;;
       drill_fields: [detail*]
     }
 
     measure: ratio_demo_booked_to_converted {
       type:  number
       value_format_name: percent_2
-      sql: ${demos_converted}/NULLIF(${demos_booked},0) ;;
+      sql: ${demo_converted}/NULLIF(${demo_booked},0) ;;
       drill_fields: [detail*]
     }
 
     measure: ratio_demo_booked_to_closed {
       type:  number
       value_format_name: percent_2
-      sql: ${demos_closed}/NULLIF(${demos_booked},0) ;;
+      sql: ${demo_closed}/NULLIF(${demo_booked},0) ;;
       drill_fields: [detail*]
     }
 

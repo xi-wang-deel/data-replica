@@ -12,11 +12,11 @@ with final_heap_model as (
         channel,
         campaign,
         sum(case when category = 'attribution_uniques' then occurences end) as attribution_uniques,
-        sum(case when category = 'attribution_leads' then occurences end) as attribution_leads,
+        sum(case when category = 'attribution_demo_form_submitted' then occurences end) as attribution_demo_form_submitted,
         sum(case when category = 'attribution_demo_booked' then occurences end) as attribution_demo_booked,
         sum(case when category = 'attribution_demo_completed' then occurences end) as attribution_demo_completed,
-        sum(case when category = 'attribution_sqo' then occurences end) as attribution_sqo,
-        sum(case when category = 'attribution_closed_won' then occurences end) as attribution_closed_won
+        sum(case when category = 'attribution_demo_converted' then occurences end) as attribution_demo_converted,
+        sum(case when category = 'attribution_demo_closed' then occurences end) as attribution_demo_closed
     from --transformation.dbt_attribution.attribution_whole_funnel_countries
         {{ ref('attribution_whole_funnel_countries') }}
     where
@@ -30,11 +30,11 @@ with final_heap_model as (
         channel,
         campaign_name as campaign,
         0 as attribution_uniques,
-        0 as attribution_leads,
+        0 as attribution_demo_form_submitted,
         0 as attribution_demo_booked,
         0 as attribution_demo_completed,
-        0 as attribution_sqo,
-        0 as attribution_closed_won
+        0 as attribution_demo_converted,
+        0 as attribution_demo_closed
     from --transformation.dbt_attribution.stg_linkedin_campaign_day_country_aggr l
         {{ ref('stg_linkedin_campaign_day_country_aggr') }}
     ) --added to have not-available country for join later
@@ -45,11 +45,11 @@ with final_heap_model as (
         channel,
         campaign_name as campaign,
         0 as attribution_uniques,
-        0 as attribution_leads,
+        0 as attribution_demo_form_submitted,
         0 as attribution_demo_booked,
         0 as attribution_demo_completed,
-        0 as attribution_sqo,
-        0 as attribution_closed_won
+        0 as attribution_demo_converted,
+        0 as attribution_demo_closed
     from --transformation.dbt_attribution.stg_twitter_campaign_day_country_aggr t
         {{ ref('stg_twitter_campaign_day_country_aggr') }}
     ) --added to have not-available country for join later
@@ -86,11 +86,11 @@ select
     coalesce(a.amount_usd, b.amount_usd, 0) as spend,
     case when dc.campaign_group = 'acquisition' then coalesce(a.amount_usd, b.amount_usd, 0) end as spend_acq,
     coalesce(fhm.attribution_uniques, 0) as uniques,
-    coalesce(fhm.attribution_leads, 0) as leads,
-    coalesce(fhm.attribution_demo_booked, 0) as demos_booked,
-    coalesce(fhm.attribution_demo_completed, 0) as demos_completed,
-    coalesce(fhm.attribution_sqo, 0) as sqos,
-    coalesce(fhm.attribution_closed_won, 0) as closed
+    coalesce(fhm.attribution_demo_form_submitted, 0) as demo_form_submitted,
+    coalesce(fhm.attribution_demo_booked, 0) as demo_booked,
+    coalesce(fhm.attribution_demo_completed, 0) as demo_completed,
+    coalesce(fhm.attribution_demo_converted, 0) as demo_converted,
+    coalesce(fhm.attribution_demo_closed, 0) as demo_closed
 from
     final_heap_model as fhm
     full outer join all_platform_data_other as a
@@ -122,9 +122,9 @@ select
     spend,
     spend_acq,
     uniques,
-    leads,
-    demos_booked,
-    demos_completed,
-    sqos,
-    closed
+    demo_form_submitted,
+    demo_booked,
+    demo_completed,
+    demo_converted,
+    demo_closed
 from final

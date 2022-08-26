@@ -42,11 +42,11 @@ select
     coalesce(sum(p.engagements), 0) as engagements,
     coalesce(sum(p.conversions), 0) as conversions,
     coalesce(sum(p.amount_usd), 0) as spend,
-    coalesce(sum(l.demo_form_submitted), 0) as leads,
-    coalesce(sum(l.demo_booked), 0) as demos_booked,
-    coalesce(sum(l.demo_completed), 0) as demos_completed,
-    coalesce(sum(l.demo_converted), 0) as demos_converted,
-    coalesce(sum(l.demo_closed), 0) as demos_closed
+    coalesce(sum(l.demo_form_submitted), 0) as demo_form_submitted,
+    coalesce(sum(l.demo_booked), 0) as demo_booked,
+    coalesce(sum(l.demo_completed), 0) as demo_completed,
+    coalesce(sum(l.demo_converted), 0) as demo_converted,
+    coalesce(sum(l.demo_closed), 0) as demo_closed
 from all_platform_data p
 left join lead_attribution_data l
     on p.channel = l.channel
