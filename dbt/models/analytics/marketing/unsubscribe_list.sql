@@ -28,10 +28,17 @@ where property_hs_email_optout = true
     or property_hs_email_optout_48988883 = true
 group by 1
 union
-select --DR 4293
-    null as email,
+select
+    pe.email,
     'outreach' as channel,
-    null::timestamp as unsubscribe_time
+    min(p.opted_out_at)::timestamp as unsubscribe_time
+from --raw.outreach.prospect p
+    {{ source('outreach','prospect') }} p
+left join --raw.outreach.prospect_email pe
+    {{ source('outreach','prospect_email') }} pe
+    on p.id = pe.prospect_id
+where p.opted_out = true
+group by 1
 union
 select --DR 4294
     null as email,

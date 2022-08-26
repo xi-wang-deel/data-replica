@@ -165,6 +165,14 @@ sources:
     freshness:
       warn_after: { count: 24, period: hour }
 
+  - name: outreach
+    database: RAW
+    tables:
+      - name: prospect
+      - name: prospect_email
+    freshness:
+      warn_after: { count: 24, period: hour }
+
   - name: sendgrid_events_historical
     database: RAW
     tables:
