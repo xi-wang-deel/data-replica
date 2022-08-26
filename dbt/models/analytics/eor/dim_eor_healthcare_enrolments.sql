@@ -10,7 +10,9 @@
 
 select
     -- Enrolments
+    c.contract_id,
     c.contract_oid,
+    ec.eor_contract_id,
     ec.health_plan_id,
     ec.employment_country,
     eor.eor_type,
