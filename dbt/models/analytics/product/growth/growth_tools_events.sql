@@ -88,5 +88,7 @@ where event_name in ('Web - Form - EOR Comparison tool - Compare',
                      'Web - Click - Employee Cost Calculator v2 - Calculate',
                      'Web - Form - Employee Cost Calculator - Calculate',
                      'App - View - Whats New - Slide visualised',
-                     'App - Click - Whats New - Show me'
+                     'App - Click - Whats New - Show me',
+                     'App - View - Upselling - Slide visualised',
+                     'App - Click - Upselling - Show me'
                     )
