@@ -374,6 +374,10 @@ view: growth_tools_events {
               when ${event_name} = 'Web - Form - Employee Cost Calculator - Calculate' then 'Employee Cost Calculator'
               when ${event_name} = 'App - View - Whats New - Slide visualised' then 'Whats New - Slide visualised'
               when ${event_name} = 'App - Click - Whats New - Show me' then 'Whats New - Show me'
+              when ${event_name} = 'App - View - Upselling - Slide visualised' then 'Upselling cards - Slide visualised'
+              when ${event_name} = 'App - Click - Upselling - Show me' then 'Upselling cards - Show me'
+              when ${event_name} = 'App - View - Banner - Visualised' then 'Banners - Visualised'
+              when ${event_name} = 'App - Click - Banner - Learn more' then 'Banners - Learn more'
               end;;
   }
 
