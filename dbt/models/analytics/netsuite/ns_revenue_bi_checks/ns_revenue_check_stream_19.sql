@@ -84,9 +84,8 @@ final_query as (
         and ta.parent_invoice_id = ci.entity_id
         and ta.revenue_month = ci.revenue_month
         and ta.revenue_stream_id = 19
-),
+)
 
-test as (
 select
     revenue_stream_id,
     parent_invoice_id,
@@ -94,7 +93,8 @@ select
     revenue_month,
     journal_entry_id,
     case
-        when round(looker_revenue,2) = round(ns_revenue,2) then '1) Match'
+        when coalesce(looker_revenue, 0) between coalesce(ns_revenue, 0) - '{{ var("netsuite_looker_threshold") }}'
+                                             and coalesce(ns_revenue, 0) + '{{ var("netsuite_looker_threshold") }}' then '1) Match'
         when round(looker_revenue,2) > round(ns_revenue,2) then '2) Looker revenue > NS revenue'
         when round(looker_revenue,2) < round(ns_revenue,2) then '3) Looker revenue < NS revenue'
         when round(looker_revenue,2) is null and round(ns_revenue,2) is not null then '4) Nothing in Looker, exists in Netsuite'
@@ -103,25 +103,5 @@ select
     round(sum(looker_revenue),2) as looker_revenue,
     round(sum(ns_revenue),2) as ns_revenue
 from final_query
---where comparison_outcome = '1) Match'
 group by 1,2,3,4,5,6
 order by 1,2
-)
-
-select
-    revenue_stream_id,
-    revenue_month,
-    parent_invoice_id,
-    entity_id,
-    journal_entry_id,
-    comparison_outcome,
-    round(sum(looker_revenue),2) as looker_revenue,
-    round(sum(ns_revenue),2) as ns_revenue
-from test
---where comparison_outcome = '1) Match'
---where comparison_outcome = '2) Looker revenue > NS revenue'
---where comparison_outcome = '3) Looker revenue < NS revenue'
---where comparison_outcome = '4) Nothing in Looker, exists in Netsuite'
---where comparison_outcome = '5) Nothing in NS, exists in Looker'
-group by 1,2,3,4,5,6
-order by 2

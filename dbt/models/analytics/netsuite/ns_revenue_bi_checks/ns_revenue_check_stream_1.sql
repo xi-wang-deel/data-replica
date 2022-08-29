@@ -51,14 +51,14 @@ final_query as (
         and ta.advance_id = ci.repayment_advance_id
         and ta.revenue_stream_id = 1
         and ta.revenue_month = ci.revenue_month
-),
+)
 
-test as (
 select
     revenue_stream_id,
     advance_id,
     case
-        when looker_revenue = ns_revenue then '1) Match'
+        when coalesce(looker_revenue, 0) between coalesce(ns_revenue, 0) - '{{ var("netsuite_looker_threshold") }}'
+                                             and coalesce(ns_revenue, 0) + '{{ var("netsuite_looker_threshold") }}' then '1) Match'
         when looker_revenue > ns_revenue then '2) Looker revenue > NS revenue'
         when looker_revenue < ns_revenue then '3) Looker revenue < NS revenue'
         when looker_revenue is null and ns_revenue is not null then '4) Nothing in Looker, exists in Netsuite'
@@ -68,21 +68,5 @@ select
     round(sum(looker_revenue),2) as looker_revenue,
     round(sum(ns_revenue),2) as ns_revenue
 from final_query
---where comparison_outcome = '1) Match'
 group by 1,2,3,4
 order by 1,2
-)
-
-select
-    revenue_stream_id,
-    advance_id,
-    comparison_outcome,
-    revenue_month,
-    round(sum(looker_revenue),2) as looker_revenue,
-    round(sum(ns_revenue),2) as ns_revenue
-from test
---where comparison_outcome = '5) Nothing in NS, exists in Looker'
-group by 1,2,3,4
-order by 2,3
-
-

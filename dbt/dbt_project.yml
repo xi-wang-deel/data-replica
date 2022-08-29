@@ -39,7 +39,7 @@ models:
       analytics:
           materialized: view
 
-# Lookup date variable used in the dat_snapshot() macro. E.g: --vars '{"lookup_date": "2021-12-28 06:50:00"}'
 vars:
-  lookup_date: null
+  lookup_date: null # Lookup date variable used in the dat_snapshot() macro. E.g: --vars '{"lookup_date": "2021-12-28 06:50:00"}'
   raw_db: DEV_RAW
+  netsuite_looker_threshold: 0.01 # Threshold used in Looker <> Netsuite revenue comparison. $0.01 change is acceptable

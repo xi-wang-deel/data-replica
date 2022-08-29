@@ -91,7 +91,8 @@ select
     revenue_month,
     entity_id,
     case
-        when looker_revenue = ns_revenue then '1) Match'
+        when looker_revenue between coalesce(ns_revenue, 0) - '{{ var("netsuite_looker_threshold") }}'
+                                and coalesce(ns_revenue, 0) + '{{ var("netsuite_looker_threshold") }}' then '1) Match'
         when looker_revenue > ns_revenue then '2) Looker revenue > NS revenue'
         when looker_revenue < ns_revenue then '3) Looker revenue < NS revenue'
         when looker_revenue is null and ns_revenue is not null then '4) Nothing in Looker, exists in Netsuite'
@@ -100,7 +101,6 @@ select
     round(sum(looker_revenue),2) as looker_revenue,
     round(sum(ns_revenue),2) as ns_revenue
 from final_query
---where comparison_outcome = '5) Nothing in NS, exists in Looker'
 group by 1,2,3,4,5
 order by 1,2
 
