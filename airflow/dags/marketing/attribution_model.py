@@ -2,11 +2,11 @@ import datetime
 from airflow import DAG
 from datetime import timedelta
 from fivetran_provider.operators.fivetran import FivetranOperator
+from airflow.operators.bash import BashOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
-from airflow.operators.dummy import DummyOperator
 
 from sql_test import SQLTestOperator
-from dbt_utils import DbtTaskGenerator
+from dbt_utils import DBT_CONFIG
 from slack_utils import(
     slack_alert,
     slack_miss_sla
@@ -33,7 +33,6 @@ fivetran_ids = {
     'hubspot': 'wildcard_worshipping'
 }
 
-dbt_tags = list(fivetran_ids.keys()) + ['attribution_model']
 
 dag = DAG(
     dag_id='attribution_model',
@@ -45,14 +44,17 @@ dag = DAG(
     catchup=False
 )
 
-sales_transformations = DbtTaskGenerator(
-    dag=dag,
-    tag=dbt_tags
+attribution_tests = SQLTestOperator(
+    dag=dag, 
+    task_id='attribution_tests',
+    test_folders='attribution'
 )
 
-upstream = {
-    'attribution_model': DummyOperator(dag=dag, task_id='heap_dummy')
-}
+dbt_build_attribution = BashOperator(
+        dag=dag,
+        task_id='dbt_build_attribution',
+        bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:attribution_model {DBT_CONFIG}'
+    )
 
 for source, conn_id in fivetran_ids.items():
     opt = FivetranOperator(
@@ -68,16 +70,11 @@ for source, conn_id in fivetran_ids.items():
         poke_interval=5,
         dag=dag
     )
-    opt >> snr
-    upstream.setdefault(source, []).append(snr)
+    dbt_build = BashOperator(
+        dag=dag,
+        task_id=f'{source}_dbt_build',
+        bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:{source} {DBT_CONFIG}'
+    )
+    opt >> snr >> dbt_build >> dbt_build_attribution
 
-attribution_tests = SQLTestOperator(
-    dag=dag, 
-    task_id='attribution_tests',
-    test_folders='attribution'
-)
-
-sales_transformations.map_tasks(
-    upstream=upstream,
-    downstream=attribution_tests
-)
+dbt_build_attribution >> attribution_tests
