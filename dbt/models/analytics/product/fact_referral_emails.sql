@@ -24,7 +24,10 @@ where t.sendgrid_template_id in
         'd-b175305e5f4e4ae480a029519d5cc237', -- Footer - Your balance withdrawal is processing
         'd-264f54a5b0614d978cfe9dfce225a8a0', -- Footer - Upcoming payment's due
         'd-57aa2caad2ab4ebba1a628ef6e6401f3', -- Footer - New balance available
-        'd-25224ddd109f49d6a64cebed8e2511de') -- Footer - Your team member has signed the contract
+        'd-07623c94560c4de4b163b418f159163e', -- Footer - Your team member has signed the contract
+        'd-25224ddd109f49d6a64cebed8e2511de', -- Deel Advance Approval
+        'd-71c9ccb8ffc94b07a7afc6e7ecf5465f', -- Your money is on the way
+        'd-26804ff3e4b0497e839b7667bdfdf103', -- Employee agreement signed)
 and sm.email_created_at::date >= '2022-07-19' and sm.email_created_at::time >= '10:12'
 and sm.email_address not like '%@%deel.%'
 group by 1,2,3,4,5
