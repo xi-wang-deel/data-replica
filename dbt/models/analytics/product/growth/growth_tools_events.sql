@@ -90,5 +90,7 @@ where event_name in ('Web - Form - EOR Comparison tool - Compare',
                      'App - View - Whats New - Slide visualised',
                      'App - Click - Whats New - Show me',
                      'App - View - Upselling - Slide visualised',
-                     'App - Click - Upselling - Show me'
+                     'App - Click - Upselling - Show me',
+                     'App - View - Banner - Visualised',
+                     'App - Click - Banner - Learn more'
                     )
