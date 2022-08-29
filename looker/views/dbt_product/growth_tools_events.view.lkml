@@ -372,6 +372,8 @@ view: growth_tools_events {
               when ${event_name} = 'Web - Click - Take Home Calculator - Calculate' then 'Take Home Calculator'
               when ${event_name} = 'Web - Click - Employee Cost Calculator v2 - Calculate' then 'Employee Cost Calculator 2.0'
               when ${event_name} = 'Web - Form - Employee Cost Calculator - Calculate' then 'Employee Cost Calculator'
+              when ${event_name} = 'App - View - Whats New - Slide visualised' then 'Whats New - Slide visualised'
+              when ${event_name} = 'App - Click - Whats New - Show me' then 'Whats New - Show me'
               end;;
   }
 

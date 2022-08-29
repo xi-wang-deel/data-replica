@@ -82,4 +82,11 @@ select
     parameter_skill_level,
     parameter_social
 from {{ ref('events') }}
-where event_name in ('Web - Form - EOR Comparison tool - Compare', 'Web - Form - Salary Insights - Search', 'Web - Click - Take Home Calculator - Calculate', 'Web - Click - Employee Cost Calculator v2 - Calculate', 'Web - Form - Employee Cost Calculator - Calculate')
+where event_name in ('Web - Form - EOR Comparison tool - Compare',
+                     'Web - Form - Salary Insights - Search',
+                     'Web - Click - Take Home Calculator - Calculate',
+                     'Web - Click - Employee Cost Calculator v2 - Calculate',
+                     'Web - Form - Employee Cost Calculator - Calculate',
+                     'App - View - Whats New - Slide visualised',
+                     'App - Click - Whats New - Show me'
+                    )
