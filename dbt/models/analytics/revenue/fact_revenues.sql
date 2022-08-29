@@ -41,6 +41,7 @@ with base as (
             on r.invoice_id = i.invoice_id
     where
         (r.revenue_stream_id = 16 and ifnull(r.organization_id, 0) in (3536, 18019, 24217)) = false
+        and (r.invoice_id != 3705248 or r.invoice_id is null) -- TODO change using refunds in the future
 ),
 
 previous_account_owner_input as (
