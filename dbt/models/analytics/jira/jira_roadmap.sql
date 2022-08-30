@@ -99,10 +99,10 @@ select
     epics.ticket_size as epic_ticket_size,
     epics.target_kpi as epic_target_kpi,
     ce.epic_are_issues_closed,
-    pds.figma_first_pass,
-    pds.documentation_first_pass ,
-    pds.storybook_first_pass ,
-    pds.platform_improvement_tickets_solved
+    pds.design_system_figma_first_pass,
+    pds.design_system_documentation_first_pass ,
+    pds.design_system_storybook_first_pass ,
+    pds.design_system_improvement_tickets_solved
     from
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues
