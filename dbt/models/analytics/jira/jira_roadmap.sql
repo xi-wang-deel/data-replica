@@ -23,8 +23,26 @@ completed_epics as (
         case when ct_issues = ct_closed_issues then 'Closed' else 'Not Closed' end as epic_are_issues_closed
     from epics_issues_completed eic
     where ct_issues > 0
-)
+),
 
+platform_design_system_tickets as (
+select
+    epic_key,
+    max(case
+        when array_to_string(labels_array, ', ') like '%DES-Figma%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Done' then 'DONE'
+    end) as design_system_figma_first_pass,
+    max(case
+        when array_to_string(labels_array, ', ') like '%DES-Documentation%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Done' then 'DONE'
+    end) as design_system_documentation_first_pass,
+    max(case
+        when array_to_string(labels_array, ', ') like '%DES-Storybook%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Done' then 'DONE'
+    end) as design_system_storybook_first_pass,
+    count(case
+        when array_to_string(labels_array, ', ') like '%DES-Improvement%' and status_name = 'Done' then 'DONE'
+    end) as design_system_improvement_tickets_solved
+from {{ ref('fact_jira_issues') }}
+group by 1
+)
 
 select
     issues.issue_id,
@@ -80,7 +98,11 @@ select
     epics.impact_field as epic_impact_field,
     epics.ticket_size as epic_ticket_size,
     epics.target_kpi as epic_target_kpi,
-    ce.epic_are_issues_closed
+    ce.epic_are_issues_closed,
+    pds.design_system_figma_first_pass,
+    pds.design_system_documentation_first_pass,
+    pds.design_system_storybook_first_pass,
+    pds.design_system_improvement_tickets_solved
     from
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues
@@ -105,6 +127,8 @@ select
             and multi_issue.is_active ilike '%true%'
         left join completed_epics ce
             on epics.epic_name = ce.epic_name
+        left join platform_design_system_tickets pds
+            on pds.epic_key = epics.issue_key
     where
         epics.issue_type = 'Epic'
 --         and (lower(epics.label_tag) like '%q4_2021%'
