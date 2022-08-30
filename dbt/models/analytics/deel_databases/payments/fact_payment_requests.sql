@@ -6,8 +6,8 @@
 ) }}
 
 select
-    created_at,
-    updated_at,
+    created_at as request_created_at,
+    updated_at as request_updated_at,
     request_id,
     external_id,
     amount,

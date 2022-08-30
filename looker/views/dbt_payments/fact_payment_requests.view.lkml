@@ -18,7 +18,7 @@ view: fact_payment_requests {
       quarter,
       year
     ]
-    sql: ${TABLE}."CREATED_AT";;
+    sql: ${TABLE}."REQUEST_CREATED_AT";;
   }
 
   dimension: employment_country {
@@ -57,7 +57,7 @@ view: fact_payment_requests {
       quarter,
       year
     ]
-    sql: ${TABLE}."UPDATED_AT" ;;
+    sql: ${TABLE}."REQUEST_UPDATED_AT" ;;
   }
 
   measure: count {

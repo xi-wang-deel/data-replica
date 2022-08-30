@@ -4,7 +4,7 @@ view: fact_bts_payment_requests {
 
   dimension: amount {
     type: number
-    sql: ${TABLE}."AMOUNT" ;;
+    sql: ${TABLE}."BTS_AMOUNT" ;;
   }
 
   dimension: bts_request_id {
@@ -23,22 +23,22 @@ view: fact_bts_payment_requests {
       quarter,
       year
     ]
-    sql: ${TABLE}."CREATED_AT";;
+    sql: ${TABLE}."BTS_REQUEST_CREATED_AT";;
   }
 
   dimension: currency {
     type: string
-    sql: ${TABLE}."CURRENCY" ;;
+    sql: ${TABLE}."BTS_CURRENCY" ;;
   }
 
   dimension: purpose {
     type: string
-    sql: ${TABLE}."PURPOSE" ;;
+    sql: ${TABLE}."BTS_PURPOSE" ;;
   }
 
   dimension: status {
     type: string
-    sql: ${TABLE}."STATUS" ;;
+    sql: ${TABLE}."BTS_STATUS" ;;
   }
 
   dimension_group: updated {
@@ -52,7 +52,7 @@ view: fact_bts_payment_requests {
       quarter,
       year
     ]
-    sql: ${TABLE}."UPDATED_AT" ;;
+    sql: ${TABLE}."BTS_REQUEST_UPDATED_AT" ;;
   }
 
   dimension: uuid {

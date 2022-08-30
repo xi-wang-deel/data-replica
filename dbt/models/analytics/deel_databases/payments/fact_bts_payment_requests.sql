@@ -6,13 +6,13 @@
 ) }}
 
 select
-    created_at,
-    updated_at,
     request_id as bts_request_id,
     uuid,
-    amount,
-    currency,
-    purpose,
-    status
+    created_at as bts_request_created_at,
+    updated_at as bts_request_updated_at,
+    amount as bts_amount,
+    currency as bts_currency,
+    purpose as bts_purpose,
+    status as bts_status
 from
     {{ active_snapshot('bts_payment_request_snapshot') }}
