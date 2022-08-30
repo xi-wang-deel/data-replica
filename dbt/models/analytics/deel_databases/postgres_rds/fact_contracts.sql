@@ -98,7 +98,7 @@ select
     cs.creator_profile_id,
     cs.team_id,
     cs.eor_team_id,
-    ts.organization_id,
+    bt.organization_id,
     saoh.owner_id,
 
     cs.template_id,
@@ -255,8 +255,8 @@ select
     ws_pending.contract_id is not null as has_pending_ws
 from 
     contracts_with_last_info as cs
-    left join {{ ref('dim_team') }} as ts
-        on cs.team_id = ts.team_id
+    left join {{ ref('base_team') }} as bt
+        on cs.team_id = bt.team_id
     left join {{ ref('base_eor_contracts') }} as bec
         on bec.contract_id = cs.contract_id
     left join inv_first_last as i
@@ -298,7 +298,7 @@ from
         on fxsmn.to_currency = smn.currency
         and fxsmn.created_at_fx = '2021-11-29'
     left join {{ ref('sf_account_owner_history') }} as saoh
-        on ts.organization_id = saoh.organization_id
+        on bt.organization_id = saoh.organization_id
         and iff(cs.contract_type = 'eor',coalesce(bec.first_deposit_paid_at::date, cs.effective_date::date), cs.effective_date::date) = saoh.date
     left join last_status_change lsc
         on lsc.contract_id = cs.contract_id
@@ -311,8 +311,6 @@ from
     left join start_date_buffer sdb
         on sdb.country_code = cs.country
         and cs.contract_type in ('eor', 'employee')
-    left join {{ active_snapshot('profile_snapshot') }} as pp
-        on pp.profile_id = cs.client_profile_id
     left join {{ active_snapshot('work_statements_snapshot') }} as ws_pending
         on ws_pending.contract_id = cs.contract_id
         and ws_pending.status = 'pending'
