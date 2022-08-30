@@ -30,16 +30,16 @@ select
     epic_key,
     max(case
         when array_to_string(labels_array, ', ') like '%DES-Figma%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Done' then 'DONE'
-    end) as figma_first_pass,
+    end) as design_system_figma_first_pass,
     max(case
         when array_to_string(labels_array, ', ') like '%DES-Documentation%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Done' then 'DONE'
-    end) as documentation_first_pass,
+    end) as design_system_documentation_first_pass,
     max(case
         when array_to_string(labels_array, ', ') like '%DES-Storybook%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Done' then 'DONE'
-    end) as storybook_first_pass,
+    end) as design_system_storybook_first_pass,
     count(case
         when array_to_string(labels_array, ', ') like '%DES-Improvement%' and status_name = 'Done' then 'DONE'
-    end) as platform_improvement_tickets_solved
+    end) as design_system_improvement_tickets_solved
 from {{ ref('fact_jira_issues') }}
 group by 1
 )
@@ -100,8 +100,8 @@ select
     epics.target_kpi as epic_target_kpi,
     ce.epic_are_issues_closed,
     pds.design_system_figma_first_pass,
-    pds.design_system_documentation_first_pass ,
-    pds.design_system_storybook_first_pass ,
+    pds.design_system_documentation_first_pass,
+    pds.design_system_storybook_first_pass,
     pds.design_system_improvement_tickets_solved
     from
         {{ ref('fact_jira_issues') }} as epics
