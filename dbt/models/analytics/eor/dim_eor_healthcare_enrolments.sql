@@ -3,7 +3,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "eor",
     tags = ["health_care", "eor"],
-    unique_key = 'contract_oid',
+    unique_key = 'contract_id',
     strategy = 'check',
     check_cols = ['salary', 'salary_effective_at', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider'],
 ) }}

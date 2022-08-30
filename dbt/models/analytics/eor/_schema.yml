@@ -8,12 +8,16 @@ models:
       Owner: Maciej Szturo
 
       Table contains info about health enrollments per contract, personal info required by provider and unisure columns. Each new enrollment (followed by status change) and unenrollment is captured.
-    columns:
-      - name: contract_oid
-        description: "Contract OID."
+        columns:
+      - name: contract_id
+        description: "Contract ID."
         tests:
           - unique:
               where: "dbt_valid_to is null"
+    
+    columns:
+      - name: contract_oid
+        description: "Contract OID."
 
       - name: health_plan_id
         description: "ID of a health plan offered by a client."

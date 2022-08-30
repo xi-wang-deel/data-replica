@@ -21,8 +21,7 @@ with snapshot_changes as (
     from dbt_eor.dim_eor_healthcare_enrolments e
     -- GU Health
     where 
-        dbt_valid_to is null
-        and employment_country = 'AU'
+        employment_country = 'AU'
         and eor_type in ('deel', 'affiliate')
         and health_provider ilike '%GU Health%'
 ),

@@ -24,8 +24,7 @@ with snapshot_changes as (
     from dbt_eor.dim_eor_healthcare_enrolments e
     -- Soderberg & Partners
     where 
-        is_insurer_list = true
-        and employment_country = 'SE'
+        employment_country = 'SE'
         and eor_type in ('deel', 'affiliate')
         and eor_name = 'Deel SE'
 
