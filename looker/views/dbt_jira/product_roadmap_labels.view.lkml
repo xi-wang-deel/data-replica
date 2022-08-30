@@ -100,6 +100,30 @@ view: product_roadmap_labels {
     sql: ${TABLE}."ISSUE_TYPE" ;;
   }
 
+    dimension: design_system_figma_first_pass {
+    type: string
+    label: "Figma First Pass"
+    sql: ${TABLE}."DESIGN_SYSTEM_FIGMA_FIRST_PASS" ;;
+  }
+
+  dimension: design_system_documentation_first_pass {
+    type: string
+    label: "Documentation First Pass"
+    sql: ${TABLE}."DESIGN_SYSTEM_DOCUMENTATION_FIRST_PASS" ;;
+  }
+
+  dimension: design_system_storybook_first_pass {
+    type: string
+    label: "Storybook First Pass"
+    sql: ${TABLE}."DESIGN_SYSTEM_STORYBOOK_FIRST_PASS" ;;
+  }
+
+  dimension: design_system_improvement_tickets_solved {
+    type: number
+    label: "Improvements Tickets"
+    sql: ${TABLE}."DESIGN_SYSTEM_IMPROVEMENT_TICKETS_SOLVED" ;;
+  }
+
   ########################
   # Dimension Custom #####
   ########################
@@ -340,5 +364,62 @@ view: product_roadmap_labels {
     value_format_name: percent_2
     sql:  ${number_of_closed_issues} / nullif(${distinct_issues},0);;
     drill_fields: [issue_detail*]
+  }
+
+  measure: figma_first_pass_completed {
+    type: count_distinct
+    sql:  case when ${design_system_figma_first_pass} = 'DONE' then ${epic_summary} end;;
+  }
+
+  measure: documentation_first_pass_completed {
+    type: count_distinct
+    sql:  case when ${design_system_documentation_first_pass} = 'DONE' then ${epic_summary} end;;
+  }
+
+  measure: storybook_first_pass_completed {
+    type: count_distinct
+    sql:  case when ${design_system_storybook_first_pass} = 'DONE' then ${epic_summary} end;;
+  }
+
+  measure: design_system_figma_first_pass_percent {
+    type: number
+    value_format_name: percent_2
+    label: "Figma First Pass Completion"
+    sql: ${figma_first_pass_completed} / ${distinct_epics};;
+  }
+
+  measure: design_system_documentation_first_pass_percent {
+    type: number
+    value_format_name: percent_2
+    label: "Documentation First Pass Completion"
+    sql: ${documentation_first_pass_completed} / ${distinct_epics};;
+  }
+
+  measure: design_system_storybook_first_pass_percent {
+    type: number
+    value_format_name: percent_2
+    label: "Storybook First Pass Completion"
+    sql: ${storybook_first_pass_completed} / ${distinct_epics} ;;
+  }
+
+  measure: design_system_figma_first_pass_percent_hardcoded {
+    type: number
+    value_format_name: percent_2
+    label: "Figma First Pass Completion Hardcoded"
+    sql: ${figma_first_pass_completed} / 43;;
+  }
+
+  measure: design_system_documentation_first_pass_percent_hardcoded {
+    type: number
+    value_format_name: percent_2
+    label: "Documentation First Pass Completion Hardcoded"
+    sql: ${documentation_first_pass_completed} / 33;;
+  }
+
+  measure: design_system_storybook_first_pass_percent_hardcoded {
+    type: number
+    value_format_name: percent_2
+    label: "Storybook First Pass Completion Hardcoded"
+    sql: ${storybook_first_pass_completed} / 33 ;;
   }
 }
