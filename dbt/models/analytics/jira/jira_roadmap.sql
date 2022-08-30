@@ -98,7 +98,11 @@ select
     epics.impact_field as epic_impact_field,
     epics.ticket_size as epic_ticket_size,
     epics.target_kpi as epic_target_kpi,
-    ce.epic_are_issues_closed
+    ce.epic_are_issues_closed,
+    pds.figma_first_pass,
+    pds.documentation_first_pass ,
+    pds.storybook_first_pass ,
+    pds.platform_improvement_tickets_solved
     from
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues
