@@ -50,6 +50,16 @@ revenue_attribution as (
 -- we will a new row for each new revenue transaction, with duplicated data for everything else despite revenue
     --in Looker we will be counting distinct values
 select
+    pc.contract_id,
+    fr.revenue_date,
+    fr.revenue_in_usd
+from premium_contracts pc
+left join {{ ref('fact_revenues') }} fr on fr.contract_id = pc.contract_id and pc.premium_contract_after_click is not null
+left join {{ ref('dim_revenue_stream') }} drs on drs.revenue_stream_id = fr.revenue_stream_id
+where drs.revenue_stream = 'deelPremium'
+)
+
+select
     pc.event_name,
     pc.heap_event_id,
     pc.event_timestamp,
@@ -63,14 +73,7 @@ select
     pc.plan,
     pc.deel_premium_activated_at,
     pc.premium_contract_after_click,
-    fr.revenue_date,
-    fr.revenue_in_usd
+    ra.revenue_date,
+    ra.revenue_in_usd
 from premium_contracts pc
-left join {{ ref('fact_revenues') }} fr on fr.contract_id = pc.contract_id and pc.premium_contract_after_click is not null
-left join {{ ref('dim_revenue_stream') }} drs on drs.revenue_stream_id = fr.revenue_stream_id
-where drs.revenue_stream = 'deelPremium'
-)
-
-select
-    *
-from revenue_attribution
+left join revenue_attribution ra on ra.contract_id = pc.contract_id
