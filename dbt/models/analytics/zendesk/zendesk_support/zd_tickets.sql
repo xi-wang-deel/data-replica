@@ -61,10 +61,8 @@ root_cause_input as (
             when tfh.value in ('product_general__partnership_offerrings__partnership_offering',
                                 'product_general__demo_call__scheduling_a_demo_call_-_emea',
                                 'product_general__demo_call__scheduling_a_demo_call_-_nam_/_latam',
-                                'product_general__perks__other',
                                 'product_general__demo_call__scheduling_a_demo_call_-_apac',
                                 'product_general__referrals_functionality__general_information_or_question',
-                                'product_general__perks__general_question_on_an_active_perk',
                                 'product_general__referrals_functionality__feedback/request',
                                 'product_general__referrals_functionality__other') then 'Growth'
             when tfh.value in ('account__contractor_setup__account_verification',
@@ -105,7 +103,6 @@ root_cause_input as (
                                 'product_general__taxes__incorrect_amount_on_display',
                                 'product_general__notifications__feedback/request',
                                 'product_general__notifications__remove_from_mailing_list',
-                                'product_general__perks__code_not_working',
                                 'contractor_contracts___background_check_request',
                                 'contractor_contracts__setup__filling_the_tax_forms') then 'Platform'
             when tfh.value in ('account__general__other',
@@ -125,7 +122,10 @@ root_cause_input as (
                                 'eor__employee__stock_options',
                                 'contractor_contracts__managing__dpa_agreements',
                                 'contractor_contracts__managing__upgrade_to_deel_premium',
-                                'contractor_contracts__setup__deel_premium_-_general_questions_and_information') then 'Extra'
+                                'contractor_contracts__setup__deel_premium_-_general_questions_and_information',
+                                'product_general__perks__code_not_working',
+                                'product_general__perks__general_question_on_an_active_perk',
+                                'product_general__perks__other') then 'Extra'
             when tfh.value in ('contractor_contracts__managing__contract_list_buttons_and_ui',
                                 'product_general__reports__general_information',
                                 'product_general__reports__issue_with_an_exisitng_report',
