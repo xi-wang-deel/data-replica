@@ -9,5 +9,10 @@ sources:
       - name: ad_analytics_by_creative
       - name: creative_history
 
+  - name: google_sheets
+    database: RAW
+    tables:
+      - name: linkedin_creative_id
+
     freshness:
       warn_after: {count: 24, period: hour}
