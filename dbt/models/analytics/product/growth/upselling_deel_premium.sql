@@ -65,9 +65,9 @@ select
     fr.revenue_date,
     fr.revenue_in_usd
 from premium_contracts pc
-left join {{ ref('fact_revenues') }} fr on fr.contract_id = pc.contract_id
+left join {{ ref('fact_revenues') }} fr on fr.contract_id = pc.contract_id --and pc.premium_contract_after_click is not null
 left join {{ ref('dim_revenue_stream') }} drs on drs.revenue_stream_id = fr.revenue_stream_id
-left join {{ ref('dim_profile') }} dp on dp.profile_id = fr.profile_id
+--left join {{ ref('dim_profile') }} dp on dp.profile_id = fr.profile_id
 where drs.revenue_stream = 'deelPremium'
 )
 
