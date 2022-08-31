@@ -1,7 +1,7 @@
 view: parameters_cs {
 
   parameter: kpi_grouping_option {
-    group_label: "Parameters"
+    group_label: "KPI Parameters"
     type: unquoted
     allowed_value: {label: "Aggregate" value: "None"}
     allowed_value: {label: "CS Tier" value: "CS_Tier"}
@@ -11,7 +11,7 @@ view: parameters_cs {
   }
 
   parameter: kpi_graph_type {
-    group_label: "Parameters"
+    group_label: "KPI Parameters"
     type: unquoted
     allowed_value: {label: "Logo Retention" value: "Logo_Retention"}
     allowed_value: {label: "Logo Churn" value: "Logo_Churn"}
@@ -21,14 +21,14 @@ view: parameters_cs {
   }
 
   parameter: cohort_value_type {
-    group_label: "Parameters"
+    group_label: "Cohort Parameters"
     type: unquoted
     allowed_value: { label: "Logo Retention" value: "Logo_Retention"}
     allowed_value: {label: "Revenue Retention" value: "Revenue_Retention"}
   }
 
   parameter: cohort_phase_type {
-    group_label: "Parameters"
+    group_label: "Cohort Parameters"
     type: string
     allowed_value: { value: "Monthly" }
     allowed_value: { value: "CS Phases" }
@@ -36,7 +36,7 @@ view: parameters_cs {
   }
 
   parameter: churn_metric_param {
-    group_label: "Parameters"
+    group_label: "Churn/Return Parameters"
     type: unquoted
     allowed_value: {label: "Logo & MRR" value: "logomrr"}
     allowed_value: {label: "Logo" value: "logo"}

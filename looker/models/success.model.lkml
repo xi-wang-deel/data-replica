@@ -135,6 +135,7 @@ explore: churn_and_retention_2mth {
   }
 
   join: csm_subscription_stats{
+    view_label: "Churn and Retention 2mth"
     from:  csm_subscription_stats
     type: left_outer
     relationship: many_to_many

@@ -47,12 +47,8 @@ view: csm_subscription_stats {
     sql:CONCAT(${TABLE}."SUBSCRIPTION_START", ${TABLE}."ANALYSED_MONTH", ${TABLE}."USER_ID");;
   }
 
-  measure: count {
-    hidden: yes
-    type: count
-  }
-
   dimension: user_id {
+    hidden: yes
     type: string
     sql: ${TABLE}."USER_ID" ;;
   }
