@@ -331,6 +331,8 @@ explore: fact_payment_requests {
   }
 }
 
+explore: payment_requests_joined {}
+
 explore: parent_invoices {
   from: fact_invoices
   sql_always_where: ${parent_invoices.is_parent_invoice} = true ;;
