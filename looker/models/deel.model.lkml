@@ -700,6 +700,12 @@ explore: profiles {
     relationship: one_to_many
     sql_on: ${profiles.profile_id} = ${payment_methods.profile_id} ;;
   }
+  join: organizations {
+    from:  dim_organization
+    type:  left_outer
+    relationship: one_to_one
+    sql_on: ${profiles.last_organization_id} = ${organizations.organization_id} ;;
+  }
 }
 
 explore: fact_late_payments_last_3_months {}

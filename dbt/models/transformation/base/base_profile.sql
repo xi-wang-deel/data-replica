@@ -68,6 +68,7 @@ select
     company_data['street']::varchar as company_street,
     company_data['timezone']::varchar as company_timezone,
     company_data['type']::varchar as company_type,
+    case when dashboard['isPeopleListEnabled'] is null then false else dashboard['isPeopleListEnabled'] end as hris_beta_flag,
     last_login
 from
     {{ active_snapshot('profile_snapshot') }}
