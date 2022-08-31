@@ -47,6 +47,7 @@ select
     
     issued_at,
     paid_at,
+    (status = 'paid' and paid_at is not null) as is_paid, -- single field for PAID invoice logic
     released_by_date,
     beneficiary_details,
     money_received_at,

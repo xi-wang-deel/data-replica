@@ -210,6 +210,7 @@ select
     i.approval_required_reason,
     i.issued_at,
     i.paid_at,
+    i.is_paid,
     i.released_by_date,
     i.beneficiary_details,
     i.money_received_at,
