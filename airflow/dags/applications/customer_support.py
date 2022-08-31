@@ -11,6 +11,7 @@ from playvox import PlayvoxOperator
 from slack_utils import slack_alert
 from dbt_utils import DBT_CONFIG
 
+
 """
 To rerun a given ticket set var zendesk_api_rerun_ticket_id.
 The ZendeskApiOperator sets an env variable with the copy query.
