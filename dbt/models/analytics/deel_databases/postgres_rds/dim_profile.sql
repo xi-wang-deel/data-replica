@@ -203,7 +203,7 @@ select
         when fri.invitee_profile_id is not null then 'referral'
         when du.email is not null then 'firstbase'
     end as user_source_type,
-    bp.hris_beta_flag
+    bp.is_hris_beta_flag
 from
     {{ ref('base_profile') }} bp
     -- Clients
