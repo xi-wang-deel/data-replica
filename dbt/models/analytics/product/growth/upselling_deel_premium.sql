@@ -19,8 +19,9 @@ from {{ ref('events') }}
 where (event_name = 'App - Click - Upselling - Show me' and parameter_slide_name = 'deel-premium')
 and heap_domain = 'app.deel.com' -- only prod events
 order by global_parameter_user_id
-)
+),
 
+premium_contracts as (
 select
     -- it is checking for every click for every contract
     ep.event_name,
@@ -43,19 +44,36 @@ left join {{ ref('fact_contracts') }} fc
     on fc.client_profile_id = dp.profile_id
 left join {{ ref('deel_premium') }} dep
     on dep.contract_id = fc.contract_id
+),
 
---additional query for DP revenue when we have a Deel premium contract available
--- select
---     fr.REVENUE_DATE,
---     dp.USER_ID,
---     fr.PROFILE_ID,
---     fr.CONTRACT_ID,
---     fr.INVOICE_ID,
---     fr.TRANSACTION_ID,
---     fr.revenue_in_usd,
---     drs.REVENUE_STREAM
--- from ANALYTICS.DBT_REVENUE.FACT_REVENUES fr
--- left join ANALYTICS.DBT_REVENUE.DIM_REVENUE_STREAM drs on drs.REVENUE_STREAM_ID = fr.REVENUE_STREAM_ID
--- left join ANALYTICS.DBT_POSTGRES_RDS.DIM_PROFILE dp on dp.PROFILE_ID = fr.PROFILE_ID
--- where drs.REVENUE_STREAM = 'deelPremium'
--- order by USER_ID,PROFILE_ID,CONTRACT_ID,REVENUE_DATE
+revenue_attribution as (
+-- we will a new row for each new revenue transaction, with duplicated data for everything else despite revenue
+    --in Looker we will be counting distinct values
+select
+    pc.contract_id,
+    fr.revenue_date,
+    fr.revenue_in_usd
+from premium_contracts pc
+left join {{ ref('fact_revenues') }} fr on fr.contract_id = pc.contract_id and pc.premium_contract_after_click is not null
+left join {{ ref('dim_revenue_stream') }} drs on drs.revenue_stream_id = fr.revenue_stream_id
+where drs.revenue_stream = 'deelPremium'
+)
+
+select
+    pc.event_name,
+    pc.heap_event_id,
+    pc.event_timestamp,
+    pc.parameter_slide_name,
+    pc.global_parameter_user_id,
+    pc.global_parameter_profile_id,
+    pc.global_parameter_account,
+    pc.heap_domain,
+    pc.contract_id,
+    pc.assessment,
+    pc.plan,
+    pc.deel_premium_activated_at,
+    pc.premium_contract_after_click,
+    ra.revenue_date,
+    ra.revenue_in_usd
+from premium_contracts pc
+left join revenue_attribution ra on ra.contract_id = pc.contract_id
