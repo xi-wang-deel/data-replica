@@ -320,6 +320,13 @@ view: paid_performance {
       drill_fields: [detail*]
     }
 
+    measure: cost_per_resource_download {
+      type:  number
+      value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${resources_downloaded},0) ;;
+      drill_fields: [detail*]
+    }
+
     measure: CTR {
       type:  number
       value_format_name: percent_2
