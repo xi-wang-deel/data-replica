@@ -434,9 +434,9 @@ view: dim_profile {
     sql: ${TABLE}."TAX_RESIDENCE_COUNTRY" ;;
   }
 
-  dimension: hris_beta_flag {
+  dimension: is_hris_beta_flag {
     type: yesno
-    sql: ${TABLE}."HRIS_BETA_FLAG" ;;
+    sql: ${TABLE}."IS_HRIS_BETA_FLAG" ;;
   }
 
   ######################
