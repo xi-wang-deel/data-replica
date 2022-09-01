@@ -8,7 +8,7 @@
 with chat_loads as (
     select
         tic.id as ticket_id,
-        cast(date_trunc('month', tic.last_root_cause_date) as date) as month,
+        cast(date_trunc('month', tic.created_at) as date) as month,
         tic.last_chat_load_root_cause,
         tic.root_cause_team as team_name,
         zd_groups.name as group_name,
@@ -16,7 +16,8 @@ with chat_loads as (
     from {{ ref('zd_tickets') }} as tic
     left join {{ ref('zd_groups') }} as zd_groups on tic.group_id = zd_groups.id
     where tic.last_chat_load_root_cause not in ('other__internal_email', 'other__duplicate_conversation__duplicate_conversation',
-    'other__random/spam__random/spam') and tic.form_name != 'Internal Help'
+    'other__random/spam__random/spam')
+    and tic.form_name != 'Support Internal requests'
 ),
 
 oshd_tickets as (
