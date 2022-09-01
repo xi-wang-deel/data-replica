@@ -39,8 +39,7 @@ platform_camp_type_region as (
         --paid_performance
         case
             when campaign_name = 'no_name_provided' then 'not_matched'
-            when (campaign_name ilike '%nam%' or campaign_name like '%NA%' or campaign_name like 'US%' or
-                  campaign_name = 'RS_Prosp_FB_LAL1'
+            when (campaign_name ilike '%nam%' or campaign_name like '%NA%' or campaign_name like 'US%'
                     or campaign_name in (
                                     'Search_NonBranded_DSA_NAM-T1',
                                     'KB - Search - DSA - Hiring Guide - NAM',
@@ -54,7 +53,8 @@ platform_camp_type_region as (
                                     'Search_Competitors_NAM-T2',
                                     'Search_Brand_NAM-T1_EM',
                                     'Search_Brand_NAM-T2_EM',
-                                    'Search_NonBranded_International_NAM-T1_PM')) and campaign_name not ilike '%name%' then 'NAM'
+                                    'Search_NonBranded_International_NAM-T1_PM',
+                                    'RS_Prosp_FB_LAL1')) and campaign_name not ilike '%name%' then 'NAM'
             when (campaign_name ilike '%apac%' or campaign_name ilike 'SG%'
                     or campaign_name in (
                                     'Search_Competitors_Japan-JA',
@@ -68,7 +68,7 @@ platform_camp_type_region as (
                                     'Search_Competitors_APAC-T2',
                                     'Search_NonBranded_Country-Hire_APAC-T2',
                                     'Search_NonBranded_International_APAC-T2_BM')) then 'APAC'
-            when (campaign_name ilike '%emea%' or campaign_name like '%EU%' or campaign_name like 'UK%' or campaign_name ilike '%baltic%'
+            when campaign_name ilike '%emea%' or campaign_name like '%EU%' or campaign_name like 'UK%' or campaign_name ilike '%baltic%'
                     or campaign_name in (
                                     'Estonia_Branding_FB_SeriesD',
                                     'Estonia_Branding_FB_PR',
@@ -107,16 +107,18 @@ platform_camp_type_region as (
                                     '*KB - Search - NonBranded - International_Payroll - EMEA_T1',
                                     'Search_Brand_EMEA-UKI_EM',
                                     'Search_NonBranded_Country-Hire_EMEA-T2',
-                                    'Search_Brand_EMEA-T1_BMM-RLSA')) then 'EMEA'
-            when (campaign_name ilike '%africa%' or campaign_name like '%SA%'
+                                    'Search_Brand_EMEA-T1_BMM-RLSA',
+                                    'Estonia_Branding_FB_PR-Ohtuleht-Aug22',
+                                    'Estonia_Branding_FB_PR-Foundme-Aug22 - Copy') then 'EMEA'
+            when campaign_name ilike '%africa%' or campaign_name like '%SA%'
                     or campaign_name in (
                                     '*KB - Search - NonBranded - Country Hire - AFRICA_T1',
                                     'Search_Competitors_Africa-T1',
                                     'Search_Brand_AFRICA-T1_BM',
                                     'Search_NonBranded_International_AFRICA-T1_EM',
                                     'Search_NonBranded_International_AFRICA-T1_BM',
-                                    'Search_Brand_AFRICA-T1_EM' )) then 'Africa'
-            when (campaign_name ilike '%latam%' or campaign_name ilike '%brazil%' or campaign_name ilike '%mexico%'
+                                    'Search_Brand_AFRICA-T1_EM' ) then 'Africa'
+            when campaign_name ilike '%latam%' or campaign_name ilike '%brazil%' or campaign_name ilike '%mexico%'
                     or campaign_name in (
                                     'Search_Brand_LATAM_Chil-Peru_BM_es',
                                     'Search_NonBranded_Payroll_LATAM_es',
@@ -129,9 +131,8 @@ platform_camp_type_region as (
                                     'Search - NonBranded - International - LATAM_T1_Broad',
                                     'KB - Search - Brand - LATAM_T1 - EM (es)',
                                     'Search_Brand_LATAM-T1_EM-eng',
-                                    'Search_Competitors_LATAM-T1_eng')) then 'LATAM'
-            when campaign_name ilike '%ww%' then 'Worldwide'
-            when campaign_name ilike '%row%' then 'Rest of World'
+                                    'Search_Competitors_LATAM-T1_eng') then 'LATAM'
+            when campaign_name ilike '%ww%' or campaign_name ilike '%row%' then 'Worldwide'
             when campaign_name in ('RS+_FB_RTG_Top5OnSite',
                                     'FB_OOHTest_LAL_June2021+-+Version+B',
                                     'FB_OOHTest_LAL_June2021 - Version A',
@@ -168,34 +169,36 @@ platform_camp_type_region as (
                                     'KB_Display_Remarketing_WW',
                                     'RS%20_FB_RTG_Top5OnSite',
                                     'KB - Video - Remarketing',
-                                    'WW_Search_Competitors')
-                then 'Worldwide'
+                                    'WW_Search_Competitors',
+                                    'RS_FB_RTG_EngagedPost_AB') then 'Worldwide'
             else 'not_matched'
         end as campaign_region,
         case
-            when channel = 'google_paid_ads' and campaign_name ilike '%brand%' and campaign_name ilike '%search%' and
-                 campaign_name not ilike '%non%' then 'search-brand'
-            when channel = 'google_paid_ads' and campaign_name ilike '%search%' then 'search-nonbrand'
-            when channel = 'bing_paid_ads' and campaign_name ilike '%brand%' and campaign_name ilike '%search%' and
-                 campaign_name not ilike '%non%' then 'search-brand'
-            when channel = 'bing_paid_ads' and campaign_name ilike '%search%' then 'search-nonbrand'
-            when campaign_name ilike '%prosp%' then 'prospecting'
+            when (channel = 'google_paid_ads' and campaign_name ilike '%brand%' and campaign_name ilike '%search%' and campaign_name not ilike '%non%') or
+                 (channel = 'bing_paid_ads' and campaign_name ilike '%brand%' and campaign_name ilike '%search%' and campaign_name not ilike '%non%')
+                then 'search-brand'
+            when (channel = 'google_paid_ads' and campaign_name ilike '%search%') or
+                 (channel = 'bing_paid_ads' and campaign_name ilike '%search%') then 'search-nonbrand'
+            when campaign_name ilike '%prosp%'
+                     or campaign_name in ('KB - Job Titles - Conversation Ads - NA',
+                                        'KB - Target List - Conversation Ads - NA',
+                                        'Website Conversions - Jan 19th - Non list',
+                                        'Website conversions - Jan 19, 2021',
+                                        'NAM_Refresh_AB_AnyoneAnywhere-B',
+                                        'NAM_CB_FB_HR_All',
+                                        'EMEA-T1_CB_FB_TechStack-Integrations_FNC-SNR_Sml-Med-Mid',
+                                        'NAM_CB_FB_TechStack-Integrations_FNC-SNR_Sml-Med_mid',
+                                        'NAM_Refresh_AB_HiringInternationally-B ') then 'prospecting'
             when campaign_name ilike '%retarget%' or campaign_name ilike '%rtg%' or campaign_name ilike '%remarket%' then 'retargeting'
-            when campaign_name ilike '%brand%' then 'branding'
-            when campaign_name ilike '%awareness%' then 'branding'
-            when campaign_name = 'Full Video' then 'branding'
+            when campaign_name ilike '%brand%' or campaign_name ilike '%awareness%' or campaign_name = 'Full Video' then 'branding'
             when campaign_name ilike '%events%' then 'events'
             when campaign_name ilike '%job-posting%' then 'jobs'
             when campaign_name ilike '%calculate%' then 'calculate'
             when campaign_name ilike '%download%' then 'download'
             when campaign_name ilike '%traffic%' then 'traffic'
             when campaign_name ilike '%webinar%' then 'webinar'
-            when campaign_name = 'KB - Website Visitors L60 - Demo Page  - Static' then 'retargeting'
-            when campaign_name = 'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static' then 'retargeting'
-            when campaign_name = 'KB - Job Titles - Conversation Ads - NA' then 'prospecting'
-            when campaign_name = 'KB - Target List - Conversation Ads - NA' then 'prospecting'
-            when campaign_name = 'Website Conversions - Jan 19th - Non list' then 'prospecting'
-            when campaign_name = 'Website conversions - Jan 19, 2021' then 'prospecting'
+            when campaign_name in ('KB - Website Visitors L60 - Demo Page  - Static',
+                                    'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static') then 'retargeting'
             else 'other'
         end as campaign_type,
     case when campaign_name ilike '%^_SC^_%' escape '^' then 'LinkedIn Image Ad'
@@ -206,6 +209,10 @@ platform_camp_type_region as (
          when campaign_name ilike '%^_Carousel^_%' escape '^' or campaign_name ilike '%^-Carousel^_%' escape '^' then 'LinkedIn Carousel Ad'
          when campaign_name ilike '%^-LGF^_%' escape '^' or campaign_name ilike '%^_LGF^_%' escape '^' then 'LinkedIn Lead Gen Form'
          when campaign_name ilike '%^_FB^_%' escape '^' then 'Facebook Image & Video Ads'
+         when campaign_name ilike '%^_brand^_%' escape '^' then 'brand'
+         when campaign_name ilike '%^_nonbranded^_%' escape '^' or campaign_name ilike '%^_competitors^_%' escape '^' then 'nonbranded'
+         when campaign_name ilike '%^_display^_%' escape '^' then 'Display'
+         when campaign_name ilike '%^_TW^_%' escape '^' then 'Twitter Ads'
          when channel = 'facebook_paid_ads' then 'Facebook Image & Video Ads'
          else 'other'
     end as ad_type

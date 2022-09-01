@@ -23,14 +23,14 @@ all_platform_data as (
 ),
 
 all_platform_data_channels as (
-    select * 
-    from all_platform_data 
+    select *
+    from all_platform_data
     where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'capterra', 'quora_paid_ads')
 ),
 
 all_platform_data_google as (
-    select * 
-    from all_platform_data 
+    select *
+    from all_platform_data
     where channel in ('google_paid_ads')
 ),
 
@@ -50,16 +50,11 @@ select
     coalesce(a.day, b.day, fhm.period)::date as day,
     coalesce(a.channel, b.channel, fhm.channel) as channel,
     coalesce(a.campaign_name, b.campaign_name, fhm.campaign, 'campaign_not_available') as campaign,
-    coalesce(dc.campaign_type, 'not-matched') as campaign_type,
-    coalesce(dc.campaign_group, 'not-matched') as campaign_group,
-    coalesce(dc.ad_type, 'not-matched') as ad_type,
-    coalesce(dc.campaign_region, 'not-matched') as campaign_region,
     coalesce(a.clicks, b.clicks, 0) as clicks,
     coalesce(a.impressions, b.impressions, 0) as impressions,
     coalesce(a.engagements, b.engagements, 0) as engagements,
     coalesce(a.conversions, b.conversions, 0) as conversions,
     coalesce(a.amount_usd, b.amount_usd, 0) as spend,
-    case when dc.campaign_group = 'acquisition' then coalesce(a.amount_usd, b.amount_usd, 0) end as spend_acq,
     coalesce(fhm.attribution_uniques, 0) as uniques,
     coalesce(fhm.attribution_demo_form_submitted, 0) as demo_form_submitted,
     coalesce(fhm.attribution_demo_booked, 0) as demo_booked,
@@ -83,10 +78,6 @@ from
         on dr.day = coalesce(a.day,b.day,fhm.period)::date
         and dr.channel = coalesce(a.channel,b.channel,fhm.channel)
         and dr.campaign = coalesce(a.campaign_name,b.campaign_name,fhm.campaign,'campaign_not_available')
-    left join --analytics.dbt_marketing.dim_campaign dc
-            {{ ref('dim_campaign') }} as dc
-        on dc.campaign_name = coalesce(a.campaign_name, b.campaign_name, fhm.campaign)
-        and dc.channel = coalesce(a.channel, b.channel, fhm.channel)
 ),
 
 first_day_of_campaign as (
@@ -122,10 +113,6 @@ select
     f.day,
     f.channel,
     f.campaign,
-    f.campaign_type,
-    f.ad_type,
-    f.campaign_group,
-    f.campaign_region,
     case
         when ldws.last_paid_day < CURRENT_DATE - 4
             then 'Inactive'
@@ -140,7 +127,6 @@ select
     f.engagements,
     f.conversions,
     f.spend,
-    f.spend_acq,
     sum(f.spend) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_spend,
     f.uniques,
     f.demo_form_submitted,
@@ -187,10 +173,6 @@ select
     f.day,
     f.channel,
     coalesce(o.campaign_name, f.campaign) as campaign,
-    f.campaign_type,
-    f.ad_type,
-    f.campaign_group,
-    f.campaign_region,
     f.campaign_status,
     f.day_of_campaign,
     f.latest_day_of_campaign,
@@ -199,7 +181,6 @@ select
     f.engagements,
     f.conversions,
     f.spend,
-    f.spend_acq,
     f.cumulative_spend,
     f.uniques,
     f.demo_form_submitted,
@@ -223,32 +204,36 @@ select
     f.day,
     f.channel,
     f.campaign,
-    f.campaign_type,
-    f.ad_type,
-    f.campaign_group,
-    f.campaign_region,
+    coalesce(dc.campaign_type, 'not-matched') as campaign_type,
+    coalesce(dc.campaign_group, 'not-matched') as campaign_group,
+    coalesce(dc.ad_type, 'not-matched') as ad_type,
+    coalesce(dc.campaign_region, 'not-matched') as campaign_region,
     f.campaign_status,
     f.day_of_campaign,
     f.latest_day_of_campaign,
-    f.clicks,
-    f.impressions,
-    f.engagements,
-    f.conversions,
-    f.spend,
-    f.spend_acq,
-    f.cumulative_spend,
-    f.uniques,
-    f.demo_form_submitted,
-    f.demo_booked,
-    f.cumulative_demo_booked,
-    f.demo_completed,
-    f.demo_converted,
-    f.cumulative_demo_converted,
-    f.demo_closed,
-    f.resources_downloaded,
     f.spend_since_latest_conversion,
     f.days_since_latest_conversion,
-    f.days_since_latest_spend
+    f.days_since_latest_spend,
+    sum(f.clicks) as clicks,
+    sum(f.impressions) as impressions,
+    sum(f.engagements) as engagements,
+    sum(f.conversions) as conversions,
+    sum(f.spend) as spend,
+    sum(case when dc.campaign_group = 'acquisition' then f.spend end) as spend_acq,
+    sum(f.cumulative_spend) as cumulative_spend,
+    sum(f.uniques) as uniques,
+    sum(f.demo_form_submitted) as demo_form_submitted,
+    sum(f.demo_booked) as demo_booked,
+    sum(f.cumulative_demo_booked) as cumulative_demo_booked,
+    sum(f.demo_completed) as demo_completed,
+    sum(f.demo_converted) as demo_converted,
+    sum(f.cumulative_demo_converted) as cumulative_demo_converted,
+    sum(f.demo_closed) as demo_closed,
+    sum(f.resources_downloaded) as resources_downloaded
 from final_table f
+left join --analytics.dbt_marketing.dim_campaign dc
+        {{ ref('dim_campaign') }} as dc
+    on dc.campaign_name = f.campaign
+    and dc.channel = f.channel
+group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14
 order by 2,3,1
-
