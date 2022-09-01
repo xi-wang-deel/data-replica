@@ -85,6 +85,25 @@ view: upselling_deel_premium {
     sql: ${TABLE}."PREMIUM_CONTRACT_AFTER_CLICK" ;;
   }
 
+dimension_group: revenue_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REVENUE_DATE" ;;
+  }
+
+  dimension: revenue_in_usd {
+    type: number
+    sql: ${TABLE}."REVENUE_IN_USD" ;;
+  }
+
 
 ##### MEASURES #####
 
@@ -103,6 +122,13 @@ view: upselling_deel_premium {
   measure: premium_contracts_from_upselling {
     type: count_distinct
     sql: ${premium_contract_after_click} ;;
+    drill_fields: [parameter_slide_name, event_name]
+  }
+
+  measure: deel_premium_revenue {
+    type: sum
+    value_format: "$0.00"
+    sql: ${revenue_in_usd} ;;
     drill_fields: [parameter_slide_name, event_name]
   }
 
