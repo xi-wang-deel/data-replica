@@ -1,0 +1,98 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "product",
+    tags = ["hourly", "product", "tags"]
+) }}
+
+with events_upselling_deel_advance as (
+select
+    event_name,
+    event_timestamp,
+    heap_event_id,
+    parameter_slide_name,
+    global_parameter_user_id,
+    global_parameter_profile_id,
+    global_parameter_account,
+    heap_domain
+from {{ ref('events') }}
+where (event_name = 'App - Click - Upselling - Show me' and parameter_slide_name = 'deel-advance')
+and heap_domain = 'app.deel.com' -- only prod events
+order by global_parameter_user_id
+),
+
+deel_advance_converted as (
+select
+    da.*,
+    fa.advance_id,
+    fa.status,
+    fa.contractor_id,
+    fa.advance_amount,
+    fa.discount_amount,
+    fa.created_at,
+    datediff(min,da.event_timestamp,fa.created_at) as mins,
+    case when datediff(min,da.event_timestamp,fa.created_at) >= -30 and datediff(min,da.event_timestamp,fa.created_at) <= 43200 then '30 days' else 'more than 30 days' end as day_diff
+from events_upselling_deel_advance da
+left join {{ ref('fact_advances') }} fa
+    on fa.contractor_id = da.global_parameter_profile_id
+where fa.advance_id is not null
+and day_diff = '30 days'
+),
+
+converted_contractors as (
+select
+    distinct
+    contractor_id,
+    min(created_at) as converted_date
+from deel_advance_converted da
+group by 1
+),
+
+total_events as (
+select
+    date_trunc(day,event_timestamp)::date as event_date,
+    count(distinct heap_event_id) as total_events
+from events_upselling_deel_advance
+group by 1
+order by 1
+),
+
+converted_contractors_revenue as (
+    select
+    date_trunc(day,created_at)::date as conversion_date,
+    count(distinct contractor_id) as converted_contractors
+from deel_advance_converted
+where day_diff = '30 days'
+group by 1
+),
+
+attributed_revenue as (
+select
+    date_trunc(day,fr.revenue_date) as revenue_date,
+    sum(fr.revenue_in_usd) as revenue_in_usd
+from converted_contractors r
+left join {{ ref('fact_revenues') }} fr
+    on fr.profile_id = r.contractor_id
+           and fr.revenue_stream_id in (1,12)
+            and fr.revenue_date::date >= converted_date::date
+group by 1
+),
+
+getting_all_dates as (
+select
+    distinct coalesce(te.event_date,cc.conversion_date,ar.revenue_date) as date
+from total_events te
+full outer join converted_contractors_revenue cc on cc.conversion_date = te.event_date
+full outer join attributed_revenue ar on ar.revenue_date = te.event_date
+)
+
+select
+    gad.date,
+    te.total_events,
+    cc.converted_contractors,
+    ar.revenue_in_usd
+from getting_all_dates gad
+left join total_events te on te.event_date = gad.date
+left join converted_contractors_revenue cc on cc.conversion_date = gad.date
+left join attributed_revenue ar on ar.revenue_date = gad.date
+where gad.date is not null
