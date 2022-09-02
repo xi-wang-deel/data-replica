@@ -36,7 +36,8 @@ select
     dep.assessment,
     dep.plan,
     dep.deel_premium_activated_at,
-    case when dep.deel_premium_activated_at >= ep.event_timestamp then dep.contract_id end as premium_contract_after_click
+    case when dep.deel_premium_activated_at >= ep.event_timestamp then dep.contract_id end as premium_contract_after_click,
+    case when premium_contract_after_click is not null then datediff(min,ep.event_timestamp,dep.deel_premium_activated_at) end as date_diff
 from events_premium ep
 left join {{ ref('dim_profile') }} dp
     on dp.user_id = ep.global_parameter_user_id
@@ -57,6 +58,7 @@ from premium_contracts pc
 left join {{ ref('fact_revenues') }} fr on fr.contract_id = pc.contract_id and pc.premium_contract_after_click is not null
 left join {{ ref('dim_revenue_stream') }} drs on drs.revenue_stream_id = fr.revenue_stream_id
 where drs.revenue_stream = 'deelPremium'
+and pc.date_diff <= 43200 -- for contracts which converted in 30 days
 )
 
 select
