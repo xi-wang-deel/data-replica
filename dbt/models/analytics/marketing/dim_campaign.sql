@@ -201,7 +201,7 @@ platform_camp_type_region as (
                                     'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static') then 'retargeting'
             else 'other'
         end as campaign_type,
-    case when campaign_name ilike '%^_SC^_%' escape '^' then 'LinkedIn Image Ad'
+    case when campaign_name ilike '%^_SC^_%' escape '^' or campaign_name ilike '%^_SC^-%' escape '^' then 'LinkedIn Image Ad'
          when campaign_name ilike '%^_SV^_%' escape '^' then 'LinkedIn Video Ad'
          when campaign_name ilike '%^_Msg^_%' escape '^' then 'LinkedIn Message Ad'
          when campaign_name ilike '%^_Conversation^_%' escape '^' or campaign_name ilike '%^_Conversations^_%' escape '^' then 'LinkedIn Conversation Ad'
