@@ -89,7 +89,7 @@ select
         when sf.lead_source in ('Inbound-Event', 'Inbound - Event') then 'event'
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source = 'Inbound-G2' then 'g2'
-        when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'LinkedIn'
+        when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
     end as channel_first_touch,
@@ -101,7 +101,7 @@ select
         when sf.lead_source in ('Inbound-Event', 'Inbound - Event') then 'event'
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source = 'Inbound-G2' then 'g2'
-        when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'LinkedIn'
+        when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch
     end as channel_last_touch,
