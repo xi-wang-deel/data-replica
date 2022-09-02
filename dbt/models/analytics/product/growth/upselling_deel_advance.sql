@@ -41,10 +41,9 @@ and day_diff = '30 days' -- only the conversions within 30 days after a click
 
 converted_contractors as (  -- only contractors within 30 days conversion and the minimum date for each contractor as we will attribute all the revenue after the first conversion
 select
-    distinct
     contractor_id,
     min(created_at) as converted_date
-from deel_advance_converted da
+from deel_advance_converted
 group by 1
 ),
 
@@ -74,13 +73,12 @@ from converted_contractors r
 left join {{ ref('fact_revenues') }} fr
     on fr.profile_id = r.contractor_id
            and fr.revenue_stream_id in (1,12)
-            and fr.revenue_date::date >= converted_date::date
+            and fr.revenue_date::date >= r.converted_date::date
 group by 1
 ),
 
 getting_all_dates as ( -- getting all dates available for the 3 metrics, as if we get only one of them, one date might be missing for the other 2 and all the data for this day will be missed
-select
-    distinct coalesce(te.event_date,cc.conversion_date,ar.revenue_date) as date
+select distinct coalesce(te.event_date,cc.conversion_date,ar.revenue_date) as date
 from total_events te
 full outer join final_converted_contractors cc on cc.conversion_date = te.event_date
 full outer join attributed_revenue ar on ar.revenue_date = te.event_date
