@@ -201,6 +201,11 @@ view: inbound_leads {
     sql: ${TABLE}."DEVICE" ;;
   }
 
+  dimension: heap_country {
+    type: string
+    sql: ${TABLE}."COUNTRY" ;;
+  }
+
   dimension: channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;
