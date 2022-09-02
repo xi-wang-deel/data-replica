@@ -298,7 +298,7 @@ users as (
         null as last_paid_invoice,
         null as is_churn,
         null as last_login,
-        listagg(iff(exists (select 1 from {{ ref('fact_contracts') }} where is_active_now = true and contract_id = m.contract_id),true,false)) like '%true%' as is_active
+        boolor_agg(iff(exists (select 1 from {{ ref('fact_contracts') }} where is_active_now = true and contract_id = m.contract_id),true,false)) as is_active
 
     from
         {{ ref('dim_profile') }} p
@@ -325,7 +325,7 @@ users as (
         null as last_paid_invoice,
         null as is_churn,
         null as last_login,
-        listagg(client.is_active_now) like '%true%' as is_active
+        boolor_agg(client.is_active_now) as is_active
     from
         {{ ref('fact_eor_contracts') }} eor
         join {{ ref('fact_contracts') }} client
