@@ -411,3 +411,14 @@ select
  1 as migrated,
  '2021-10-01' as valid_from,
  '2999-12-31' as valid_to
+union all
+select
+ 39 as revenue_stream_id,
+ 'legalpadVisas' as revenue_stream,
+ 'Legalpad' as revenue_category,
+ 'Legalpad' as bod_revenue_category,
+ 'Company' as revenue_type,
+ 1 as active,
+ 1 as migrated,
+ '2022-08-01' as valid_from,
+ '2999-12-31' as valid_to
