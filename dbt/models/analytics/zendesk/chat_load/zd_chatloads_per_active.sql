@@ -18,6 +18,8 @@ with chat_loads as (
     where tic.last_chat_load_root_cause not in ('other__internal_email', 'other__duplicate_conversation__duplicate_conversation',
     'other__random/spam__random/spam')
     and tic.form_name != 'Support Internal requests'
+    and tic.via_channel != 'side_conversation'
+    and zd_groups.name in ('Support L1', 'Norah')
 ),
 
 oshd_tickets as (
