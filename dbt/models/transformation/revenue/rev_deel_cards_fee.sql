@@ -12,7 +12,7 @@ with base as (
         f.card_id, 
         f.payment_date as paid_at, 
         f.description as type,
-        f.amount::float as amount_usd, 
+        f.amount::float as amount_usd,
         u.contractor_id as profile_id
     from 
         {{ date_snapshot('card_fees_snapshot', 'fee_id') }} f

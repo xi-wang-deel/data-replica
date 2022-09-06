@@ -21,6 +21,7 @@ with base as (
         a.owner_id as account_owner_id,
         r.is_card_transaction,
         r.revenue_stream_type,
+        r.payment_method,
         r.profile_created_date,
         round(r.revenue_in_local_currency, 2) as revenue_in_local_currency,
         r.currency,
@@ -180,6 +181,7 @@ select
         when false and pa.profile_id is null then 'Existing company - upsell'
     end as company_description,
     iff(aoi.activity_month is not null, true, false) as is_org_active_in_revenue_month,
+    b.payment_method,
     b.invoice_amount_usd,
     b.revenue_in_local_currency,
     b.currency,
