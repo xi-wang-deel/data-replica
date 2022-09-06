@@ -212,6 +212,11 @@ view: revenues {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: payment_method {
+    type: string
+    sql: ${TABLE}."PAYMENT_METHOD" ;;
+  }
+
   ####### CUSTOM DIMENSIONS #######
 
   parameter: timeframe_picker {
