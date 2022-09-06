@@ -373,6 +373,11 @@ select
     tic.custom_legal_escalated_ticket,
     tic.custom_mobility_escalated_ticket,
     tic.custom_global_payroll_escalated_ticket,
+    tic.custom_escalator_id,
+    ur4.name as escalator_name,
+    ur4.support_team_lead as escalator_team_lead,
+    ur4.pod_affiliation as escalator_pod,
+    ur4.user_age as escalator_age,
 
     dar.deel_advance_decision,
     dar.poa_decision,
@@ -502,6 +507,8 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on tic.custom_agent_owning_csat_id = ur2.id
     left join {{ ref('zd_users') }} as ur3
         on ss.ticket_team_member_email = ur3.email
+    left join {{ ref('zd_users') }} as ur4
+        on tic.custom_escalator_id = ur4.id
     left join {{ ref('zd_tickets_abandoned_chats') }} as ab
         on ab.ticket_id = tic.id
     left join zd_profile_type as pt

@@ -1777,6 +1777,27 @@ view: tickets{
     sql: ${TABLE}.csat_agent_age ;;
   }
 
+  dimension: escalator_name {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.escalator_name ;;
+  }
+
+  dimension: escalator_team_lead {
+    type: string
+    sql: ${TABLE}.escalator_team_lead ;;
+  }
+
+  dimension: escalator_pod {
+    type: string
+    sql: ${TABLE}.escalator_pod ;;
+  }
+
+  dimension: escalator_age {
+    type: string
+    sql: ${TABLE}.escalator_age ;;
+  }
+
   dimension: opening_team_identity {
     type: string
     sql: ${TABLE}.opening_team_identity ;;

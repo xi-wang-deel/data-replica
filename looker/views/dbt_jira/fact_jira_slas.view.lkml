@@ -55,6 +55,11 @@ view: fact_jira_slas {
     sql: ${TABLE}."IS_SLA_BREACHED" ;;
   }
 
+  dimension: is_sla_paused {
+    type: yesno
+    sql: ${TABLE}."IS_SLA_PAUSED";;
+  }
+
   dimension: sla_goal_duration_hs {
     type: number
     sql: ${TABLE}."SLA_GOAL_DURATION_HS" ;;

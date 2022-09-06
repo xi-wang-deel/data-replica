@@ -17,7 +17,8 @@ select distinct
         when sla.stop_time is null
             then datediff(hour,current_date(),sla.start_time)
         else datediff(hour,sla.start_time,sla.stop_time)
-    end as elapsed_time_calendar_hs_open
+    end as elapsed_time_calendar_hs_open,
+    sla.paused as is_sla_paused
 from
     {{ source('jira','issue') }} as ji
     left join {{ source('jira','sla') }} as sla
