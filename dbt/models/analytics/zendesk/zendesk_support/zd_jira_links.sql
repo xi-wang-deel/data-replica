@@ -5,21 +5,26 @@
     tags = ["zendesk_support"]
 ) }}
 
+with jira_incorrectly_escalated as (
+    select
+        ji.issue_id,
+        iff(corresponding_type_of_this_request = 'Incorrectly Requested', true, false) as incorrectly_escalated,
+        ji.status_category
+    from {{ ref('jira_issues') }} as ji
+
+)
+
 select
     jl.ticket_id,
     jl.issue_id as jira_issue_id,
     jl.issue_key as jira_issue_key,
     jl.created_at as jira_link_created_at,
-    jl.updated_at as jira_link_updated_at
---     ji.reporter_id,
---     ji.reporter_name,
---     ji.reporter_email,
---     zdu.name
+    jl.updated_at as jira_link_updated_at,
+    ji.incorrectly_escalated as was_incorrectly_escalated,
+    ji.status_category
+
 from
      {{ ref('zd_jira_links_snapshot') }} as jl
--- left join {{ ref('jira_issues') }} as ji   ---dups are caused by error in jira_issues labels and oshd subcategory to be fixed
---     on jl.issue_id = ji.issue_id
--- left join {{ ref('zd_users') }} as zdu
---     on zdu.email = ji.reporter_email
---     and zdu.role = 'agent'
+left join jira_incorrectly_escalated as ji
+    on jl.issue_id = ji.issue_id
 where jl.dbt_valid_to is null

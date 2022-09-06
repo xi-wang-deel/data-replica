@@ -44,12 +44,14 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'amendment_requested' then 1 else 0 end) as tag_eor_amendment,
         sum(case when tg.tag in ('quote_requested', 'amendment_requested') then 1 else 0 end) as tag_eor_quote_and_amendment,
         sum(case when tg.tag in ('account__log_in__2fa_reset') then 1 else 0 end) as tags_to_exclude_for_cx,
-        sum(case when tg.tag in ('other__user_is_non-responsive_from_the_initial_message') then 1 else 0 end) as tags_non_responsive
+        sum(case when tg.tag in ('other__user_is_non-responsive_from_the_initial_message') then 1 else 0 end) as tags_non_responsive,
+        sum(case when tg.tag in ('escalated_from_support') then 1 else 0 end) as tags_escalated_from_support,
+        sum(case when tg.tag in ('deescalate_to_support') then 1 else 0 end) as tags_deescalate_to_support
 
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
     where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update',
-                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message')
+                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket', 'escalated_from_support', 'deescalate_to_support')
     group by 1
 ),
 
@@ -291,6 +293,25 @@ sf_team_size as (
     from
         {{ source('zendesk_support', 'ticket_field_sf_team_size_category') }} as sfz
         group by 1
+),
+
+zd_jira_incorrectly_escalated as (
+    select
+        jl.ticket_id,
+        jl.was_incorrectly_escalated
+    from
+        {{ ref('zd_jira_links')}} as jl
+    where jl.was_incorrectly_escalated = 'true'
+    group by 1, 2
+),
+
+zd_with_jira_done as (
+    select
+        jl.ticket_id,
+        sum(case when jl.status_category != 'Done' then 1 else 0 end) as zd_has_active_jira_issues
+    from
+        {{ ref('zd_jira_links')}} as jl
+    group by 1
 )
 
 select
@@ -415,6 +436,12 @@ select
     tg.tag_eor_quote_and_amendment,
     tg.tags_to_exclude_for_cx,
     tg.tags_non_responsive,
+    tg.tags_escalated_from_support,
+    tg.tags_deescalate_to_support,
+
+    iff(tg.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
+
+    iff(tic.status = 'hold' and zdji.zd_has_active_jira_issues = 0, true, false ) as zd_on_hold_with_jira_escalated_already_closed,
 
     substring(tic.description, position('Amount: **', tic.description) + 10, position('USD', tic.description) + -11) as advance_amount,
     substring(tic.description, position('Contract ID', tic.description) + 15, 7) as quote_contract_id,
@@ -485,3 +512,7 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on sft.ticket_id = tic.id
     left join sf_team_size as sfz
         on sfz.ticket_id = tic.id
+    left join zd_jira_incorrectly_escalated as zdes
+        on zdes.ticket_id = tic.id
+    left join zd_with_jira_done as zdji
+        on zdji.ticket_id = tic.id

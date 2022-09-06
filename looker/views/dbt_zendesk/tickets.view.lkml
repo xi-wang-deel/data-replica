@@ -1861,6 +1861,21 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: count_incorrectly_escalated {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${was_incorrectly_escalated} = 'Yes' then ${id} end ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: incorrectly_escalated_percentage {
+    type: number
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [ticket_detail*]
+  }
+
   ###################
   #                 #
   # MEASURES FOR BO #
@@ -2130,6 +2145,34 @@ view: tickets{
     type: yesno
     sql: case when ${TABLE}.tags_non_responsive = 1 then true else false end;;
     description: "Tickets with a tag of User non-responsive from the initial_message."
+  }
+
+  dimension: has_tags_escalated_from_support {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}.tags_escalated_from_support = 1 then true else false end;;
+    description: "Tickets with a tag of escalated_from_support."
+  }
+
+  dimension: has_tags_deescalated_to_support {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}.tags_deescalate_to_support = 1 then true else false end;;
+    description: "Tickets with a tag of deescalate_to_support."
+  }
+
+  dimension: was_incorrectly_escalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.was_incorrectly_escalated;;
+    description: "Tickets that were incorrectly escalated to other teams."
+  }
+
+  dimension: is_on_hold_with_jira_escalated_closed {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.zd_on_hold_with_jira_escalated_already_closed;;
+    description: "Tickets that were incorrectly escalated to other teams."
   }
 
   dimension: is_chat_abandoned_by_enduser_after_5m_rt {
