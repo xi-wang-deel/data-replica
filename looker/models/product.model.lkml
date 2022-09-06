@@ -285,6 +285,10 @@ explore: upselling_deel_shield {
   label: "Upselling Deel Shield"
 }
 
+explore: upselling_deel_advance {
+  label: "Upselling Deel Advance"
+}
+
 explore: fact_emails {
   from: fact_emails
   label: "Emails"
