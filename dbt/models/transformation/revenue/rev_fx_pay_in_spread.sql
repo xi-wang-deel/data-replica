@@ -15,34 +15,46 @@ with conversion as (
     group by 1, 2, 3
 ),
 
+refunded_input as (
+    select
+        root_invoice_id,
+        round(sum(child_invoice_exchange_fees),2) as refunded_exchange_fee
+    from {{ ref('refunded_invoices') }}
+    where child_invoice_exchange_fees > 0
+    group by 1
+),
+
 spread as (
-  select 
-      tr.transaction_id, 
+    select
+      tr.transaction_id,
       inv.invoice_id,
       inv.invoice_oid,
-      tr.created_at, 
-      tr.profile_id, 
-      tr.team_id as team_id,  
-      inv.paid_at, 
+      tr.created_at,
+      tr.profile_id,
+      tr.team_id as team_id,
+      inv.paid_at,
       inv.payment_currency as currency,
       inv.exchange_fee,
+      coalesce(ri.refunded_exchange_fee, 0) as refunded_exchange_fee,
       abs(tr.amount) as amount,
       coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
       iff(tr.currency not like 'USD%' and tr_rate = 1, c.conv_rate, tr_rate) as fx_rate,
       inv.currency_rates['risks'][inv.payment_currency]::numeric(38, 8) as fx_risks,
       inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-      case 
+      case
           when inv.created_at < '2020-09-09' and ifnull(inv.exchange_fee, 0) = 0 and inv.currency != inv.payment_currency then 'v1'
-          when inv.created_at >= '2020-08-17' and inv.exchange_fee > 0 then 'v2'  
+          when inv.created_at >= '2020-08-17' and inv.exchange_fee > 0 then 'v2'
       end as version
-  from 
-      {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-      join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
-          on inv.transaction_id = tr.transaction_id
+    from
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
+            on inv.transaction_id = tr.transaction_id
         left join conversion c
             on tr.currency = c.to_currency
             and inv.paid_at::date = c.created_at_fx
-  where 
+        left join refunded_input ri on ri.root_invoice_id = inv.invoice_id
+
+    where
       inv.status = 'paid'
       and inv.root_invoice_id is null
 )
@@ -57,13 +69,14 @@ select
     paid_at, 
     currency,
     exchange_fee,
+    refunded_exchange_fee,
     fx_rate,
     fx_risks,
     fx_risk,
     version,
     case version 
         when 'v1' then amount * coalesce(fx_risks, fx_risk, 0)
-        when 'v2' then exchange_fee
+        when 'v2' then exchange_fee - refunded_exchange_fee
     end as rev_amount,
     rev_amount / fx_rate as amount_usd
 from spread
