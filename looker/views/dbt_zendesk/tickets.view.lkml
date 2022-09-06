@@ -1872,7 +1872,7 @@ view: tickets{
     type: number
     group_label: "CX measures"
     value_format: "0.0%"
-    sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count},0) ;;
+    sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
     drill_fields: [ticket_detail*]
   }
 
