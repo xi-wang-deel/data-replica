@@ -169,11 +169,30 @@ reve_stats as (
         round(sum(iff(rs.revenue_category = 'Contractor fees', fr.revenue_in_usd, 0)), 2) as total_contractor_revenue,
         round(sum(iff(rs.revenue_category = 'Deel shield', fr.revenue_in_usd, 0)), 2) as total_shield_revenue,
         round(sum(iff(rs.revenue_category not in ('EOR', 'Contractor fees', 'Deel shield'), fr.revenue_in_usd, 0)), 2) as total_other_revenue
-
     from {{ ref('fact_revenues') }} fr
     join {{ ref('dim_revenue_stream') }} rs
         on rs.revenue_stream_id = fr.revenue_stream_id
     group by 1
+),
+
+previous_saas_revenues as (
+    select
+        cr.organization_id,
+        cr.analysed_month,
+        sum(cr.current_revenue) as current_revenue
+    from {{ ref('churn_and_retention_2mth_org_level') }} cr
+    where
+        cr.analysed_month in (date_trunc(month, current_date) - interval '1 months', date_trunc(month, current_date) - interval '2 months')
+    group by 1, 2
+),
+
+prev_saas_change as (
+    select
+        organization_id,
+        analysed_month,
+        current_revenue as latest_revenue,
+        lag(current_revenue, 1) over (partition by organization_id order by analysed_month) as previous_revenue
+    from previous_saas_revenues
 ),
 
 -- Section for PTS metric - time to adoption.
@@ -242,6 +261,7 @@ select
            when po.is_churn = true then 'Churned'
            when po.is_churn = false then 'Not churned'
        end as status,
+       round((coalesce(psc.latest_revenue - psc.previous_revenue, 0) / nullif(psc.previous_revenue,0) * 100),0) || '%' as latest_saas_change,
        -- PTS Dimensions
        po.pts_target_first_payment_date,
        case
@@ -303,6 +323,9 @@ from
         on cs.vitally_accounts_id = po.organization_id
     left join reve_stats rs
         on rs.organization_id = po.organization_id
+    left join prev_saas_change psc
+        on psc.organization_id = po.organization_id
+        and psc.analysed_month = date_trunc(month, current_date) - interval '1 months'
     left join outstanding_invoices oi
         on oi.organization_id = po.organization_id
     left join pending_invoices pi

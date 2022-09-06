@@ -31,6 +31,7 @@ select
     sf_csm,
     sf_csm_email,
     status,
+    latest_saas_change,
     pts_target_first_payment_date,
     pts_target_achieved,
     pts_target_active_contracts,
