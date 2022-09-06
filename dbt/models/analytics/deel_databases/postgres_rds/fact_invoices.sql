@@ -103,13 +103,12 @@ eor_invoices as (
 
 -- Added in PR 2445 ** THIS NEEDS TO NBE REVISED **
 parent_paid_invoice_number_per_client as (
-select
-    i.invoice_id,
-    count(case when i.status = 'paid' then 1 end) over(partition by i.profile_id) as number_of_paid_parent_invoice_per_client,
-    min(i.paid_at) over(partition by i.profile_id) as first_paid_date_per_client
-from {{ active_snapshot('invoices_snapshot') }} i
-where i.root_invoice_id is null
-    and i.deleted_at is null
+    select
+        i.invoice_id,
+        count(case when i.status = 'paid' then 1 end) over(partition by i.client_profile_id) as number_of_paid_parent_invoice_per_client,
+        min(i.paid_at) over(partition by i.client_profile_id) as first_paid_date_per_client
+    from {{ ref('base_invoices') }} i
+    where i.parent_invoice_id is null
 )
 
 -- Final select
