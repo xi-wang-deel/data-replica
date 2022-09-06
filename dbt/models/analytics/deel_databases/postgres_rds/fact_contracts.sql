@@ -87,6 +87,16 @@ start_date_buffer as (
         start_date_buffer
     from {{ ref('dim_eor_country_data') }}
     where start_date_buffer is not null
+),
+
+tags as (
+    select
+        et.contract_id,
+        array_agg(t.name) as current_tags
+    from {{ active_snapshot('entity_tags_snapshot') }} et
+    left join {{ active_snapshot('tags_snapshot') }} t on et.tag_id = t.id
+    where et.contract_id is not null
+    group by 1
 )
 
 select
@@ -251,7 +261,8 @@ select
     -- Other Columns
     lsc.last_status_updated_at,
     sdb.start_date_buffer as eor_start_date_buffer,
-    ws_pending.contract_id is not null as has_pending_ws
+    ws_pending.contract_id is not null as has_pending_ws,
+    t.current_tags
 from 
     contracts_with_last_info as cs
     left join {{ ref('base_team') }} as bt
@@ -314,3 +325,5 @@ from
         on ws_pending.contract_id = cs.contract_id
         and ws_pending.status = 'pending'
         and ws_pending.client_signature is null
+    left join tags t
+        on t.contract_id = cs.contract_id

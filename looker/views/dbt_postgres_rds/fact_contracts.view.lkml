@@ -464,6 +464,11 @@ view: fact_contracts {
     sql: ${TABLE}."EOR_START_DATE_BUFFER" ;;
   }
 
+  dimension: current_tags {
+    type: string
+    sql: ${TABLE}."CURRENT_TAGS" ;;
+  }
+
 
   ################
   # SETS
