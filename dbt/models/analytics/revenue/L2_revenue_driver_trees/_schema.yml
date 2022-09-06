@@ -46,22 +46,13 @@ models:
           - 1.1.5) Contract ended before start
           - 1.1.6) Unknown
 
-      - name: pkey
-        description: "Primary key, generated based on month + all 3 levels"
-        tests:
-          - unique
-          - not_null
-
       - name: count_number_of_contracts
         description: "Number of contracts in a given bucket"
 
-      - name: pct_of_contracts
-        description: "% of contracts in a given bucket, out of total contracts analysed"
-
-      - name: avg_previous_revenue
+      - name: prev_revenue
         description: "Average revenue for a given bucket from the previous month - helps to understand all the pricing changes"
 
-      - name: avg_revenue
+      - name: revenue
         description: "Average revenue for a given bucket in the current month"
 
       - name: revenue_impact
@@ -116,22 +107,13 @@ models:
           - 1.1.6) Overdue payment
           - 1.1.7) Unknown
 
-      - name: pkey
-        description: "Primary key, generated based on month + all 3 levels"
-        tests:
-          - unique
-          - not_null
-
       - name: count_number_of_contracts
         description: "Number of contracts in a given bucket"
 
-      - name: pct_of_contracts
-        description: "% of contracts in a given bucket, out of total contracts analysed"
-
-      - name: avg_previous_revenue
+      - name: prev_revenue
         description: "Average revenue for a given bucket from the previous month - helps to understand all the pricing changes"
 
-      - name: avg_revenue
+      - name: revenue
         description: "Average revenue for a given bucket in the current month"
 
       - name: revenue_impact

@@ -143,7 +143,7 @@ explore: revenues {
 
   join: contracts {
     from: fact_contracts
-    fields: [contracts.status]
+    fields: [contracts.status, contracts.contract_type]
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_grid_revenue_details.contract_id} = ${contracts.contract_id} ;;
@@ -166,6 +166,64 @@ explore: revenues {
 
 explore: bod_revenues {}
 
-explore: saas_driver_tree {}
+explore: saas_driver_tree {
+  join: contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${saas_driver_tree.contract_id} = ${contracts.contract_id} ;;
+    sql_where: ${contracts.contract_type_group} != 'eor' ;;
+  }
 
-explore: eor_driver_tree {}
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${contracts.organization_id} ;;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${account_owner.user_id} = ${contracts.owner_id};;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${customer_success_manager.user_id} = ${organization.csm_id};;
+  }
+}
+
+explore: eor_driver_tree {
+  join: contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_driver_tree.contract_id} = ${contracts.contract_id} ;;
+    sql_where: ${contracts.contract_type_group} = 'eor' ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${contracts.organization_id} ;;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${account_owner.user_id} = ${contracts.owner_id};;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${customer_success_manager.user_id} = ${organization.csm_id};;
+  }
+}

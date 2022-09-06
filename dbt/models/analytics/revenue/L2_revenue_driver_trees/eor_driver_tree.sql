@@ -99,6 +99,7 @@ final_q as (
 
 select
     to_char(fq.analysed_mth, 'YYYY-MM') as mth_to_analyse,
+    fc.contract_id,
     case
         when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1) Negative'
         when fq.management_fee = fq.previous_management_fee
@@ -143,12 +144,10 @@ select
             and fc.status in ('in_progress', 'processing_payment') then '1.1.6) Overdue payment'
         when level_2 = '1.1) No payment' then '1.1.7) Unknown'
     end as level_3,
-    {{ dbt_utils.surrogate_key(['mth_to_analyse', 'level_1', 'level_2', 'level_3']) }} as pkey,
-    count(*) as count_number_of_contracts,
-    count(*) / sum(count(*)) over(partition by mth_to_analyse) as pct_of_contracts,
-    avg(coalesce(fq.previous_revenue,0)) as avg_previous_revenue,
-    avg(coalesce(fq.revenue_in_usd,0)) as avg_revenue,
-    round((avg_revenue - avg_previous_revenue) * count_number_of_contracts) as revenue_impact
+    1 as count_number_of_contracts,
+    coalesce(fq.previous_revenue,0) as prev_revenue,
+    coalesce(fq.revenue_in_usd,0) as revenue,
+    revenue - prev_revenue as revenue_impact
 from final_q fq
     left join {{ ref('fact_contracts') }} fc
         on fc.contract_id = fq.contract_id
@@ -159,5 +158,3 @@ from final_q fq
             and term.status != 'CANCELLED'
 where
     fq.analysed_mth < date_trunc('month', current_date())
-group by 1,2,3,4
-order by 1,2,3,4

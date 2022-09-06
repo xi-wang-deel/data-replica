@@ -7,6 +7,11 @@ view: eor_driver_tree {
     sql: ${TABLE}."MTH_TO_ANALYSE" ;;  
   }
 
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
   dimension: level_1 {
     type: string
     sql: ${TABLE}."LEVEL_1" ;;
@@ -22,44 +27,24 @@ view: eor_driver_tree {
     sql: ${TABLE}."LEVEL_3" ;;
   }
 
-  dimension: contracts_count {
-    type: number
-    sql: ${TABLE}."COUNT_NUMBER_OF_CONTRACTS" ;;
-  }
-
-  dimension: pct_of_contracts {
-    type: number
-    sql: ${TABLE}."PCT_OF_CONTRACTS" ;;
-  }
-
-  dimension: avg_previous_revenue {
-    type: number
-    sql: ${TABLE}."AVG_PREVIOUS_REVENUE" ;;
-  }
-
-  dimension: avg_revenue {
-    type: number
-    sql: ${TABLE}."AVG_REVENUE" ;;
-  }
-
   measure: m_contracts_count {
     type: sum
     sql: ${TABLE}."COUNT_NUMBER_OF_CONTRACTS" ;;
   }
 
   measure: m_pct_of_contracts {
-    type: sum
-    sql: ${TABLE}."PCT_OF_CONTRACTS" ;;
+    type: percent_of_total
+    sql: ${m_contracts_count} ;;
   }
 
   measure: m_avg_previous_revenue {
-    type: max
-    sql: ${TABLE}."AVG_PREVIOUS_REVENUE" ;;
+    type: average
+    sql: ${TABLE}."PREV_REVENUE" ;;
   }
 
   measure: m_avg_revenue {
-    type: max
-    sql: ${TABLE}."AVG_REVENUE" ;;
+    type: average
+    sql: ${TABLE}."REVENUE" ;;
   }
 
   measure: m_revenue_impact {
