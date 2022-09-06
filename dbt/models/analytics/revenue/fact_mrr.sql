@@ -43,7 +43,7 @@ with recursive monthly_invoice as (
     from {{ ref('fact_invoices') }}
     where 
         paid_month < date_trunc(month, current_date)
-        and status = 'paid'
+        and is_paid = true
     group by 1, 2
 
     -- Take the prev month as the current month to populate unpaid invoices
@@ -275,7 +275,7 @@ from
     left join monthly_invoice i
         on d.month_date = i.paid_month
         and s._contract_id = i.contract_id
-where exists (select 1 from {{ ref('fact_invoices') }} where status = 'paid' and type = 'PAYMENT' and contract_id = c.contract_id) -- This should also check if the invoice was paid no later than 2 months ago
+where exists (select 1 from {{ ref('fact_invoices') }} where is_paid = true and type = 'PAYMENT' and contract_id = c.contract_id) -- This should also check if the invoice was paid no later than 2 months ago
 order by
     c.contract_id,
     ifnull(s.team_id, c.team_id),

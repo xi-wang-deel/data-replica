@@ -14,7 +14,7 @@ from
     {{ ref('base_invoices') }}
 where 
     team_id = 34784
-    and status = 'paid'
+    and is_paid = true
     and contract_id > 0
     and is_parent_invoice = false
 group by 1,2

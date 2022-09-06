@@ -40,7 +40,7 @@ invoice_details as (
 		left join {{ active_snapshot('legal_entities_snapshot') }} as le
 			on c.client_legal_entity_id = le.legal_entity_id
 	where
-		i.status = 'paid'
+		i.is_paid = true
 		and i.paid_at between '2021-01-01' and '2022-01-01'
 		and c.client_legal_entity_id is not null
 		and (contractor.is_eor is null

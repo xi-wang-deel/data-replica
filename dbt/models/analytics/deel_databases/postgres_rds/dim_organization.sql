@@ -151,8 +151,7 @@ first_and_last_paid_invoice_per_org as (
     from {{ ref('base_invoices') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
-    where ins.paid_at is not null
-        and ins.status = 'paid'
+    where ins.is_paid = true
     group by 1
 ),
 

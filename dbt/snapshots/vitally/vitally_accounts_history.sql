@@ -190,7 +190,7 @@ active_contract_history as (
 
 active_contracts_with_service_payment as (
     -- This cte joins on the active contract history to return the count of active contracts with a service payment
-    -- we check if the service payment is prior to the pts target date (pulled from salesforce input)
+    -- We check if the service payment is prior to the pts target date (pulled from salesforce input)
     select
         dt.organization_id,
         count(distinct ins.contract_id) as count_active_contracts_pts
@@ -201,8 +201,7 @@ active_contracts_with_service_payment as (
             on dt.team_id = ins.team_id
         join {{ ref('dim_organization') }} o
             on o.organization_id = dt.organization_id
-    where ins.paid_at is not null
-        and ins.status = 'paid'
+    where ins.is_paid = true
         and ins.type = 'PAYMENT'
         and ins.paid_at::date <= o.pts_target_first_payment_date::date
     group by 1

@@ -46,7 +46,7 @@ last_org_per_profile_invoice as (
         first_value(inv.organization_id) over(partition by profile_id order by inv.paid_at desc) as last_organization_id
     from {{ ref('fact_invoices') }} inv
     where
-        inv.paid_at is not null
+        inv.is_paid = true
 ),
 
 opportunity_domains as (
@@ -82,8 +82,7 @@ churn_input as (
         max(paid_at) as last_paid_invoice
     from {{ ref('base_invoices') }}
     where
-        status = 'paid'
-        and paid_at is not null
+        is_paid = true
     group by 1
 ),
 

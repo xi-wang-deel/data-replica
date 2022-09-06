@@ -131,8 +131,7 @@ contractor_invoices_paid_at as (
             end) as sum_mass_pay_fx_invoices_paid_at_usd
     from {{ ref('base_invoices') }}
     where 
-        status = 'paid'
-        and paid_at is not null
+        is_paid = true
         and contractor_profile_id is not null
         and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
     group by 1,2,3

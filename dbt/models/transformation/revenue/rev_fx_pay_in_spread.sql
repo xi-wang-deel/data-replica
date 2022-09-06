@@ -53,9 +53,8 @@ spread as (
             on tr.currency = c.to_currency
             and inv.paid_at::date = c.created_at_fx
         left join refunded_input ri on ri.root_invoice_id = inv.invoice_id
-
-    where
-      inv.status = 'paid'
+    where 
+      inv.is_paid = true
       and inv.root_invoice_id is null
 )
 

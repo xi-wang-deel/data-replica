@@ -102,7 +102,7 @@ inner join --analytics.dbt_postgres_rds.fact_contracts c
     and c.contract_type not in ('eor', 'employee')
     and c.client_signed_at is not null
     and c.contractor_signed_at is not null
-where i.status = 'paid'
+where i.is_paid = true
 group by 1
 ),
 
@@ -124,7 +124,7 @@ inner join --analytics.dbt_postgres_rds.fact_contracts c
     and c.client_signed_at is not null
     and c.contractor_signed_at is not null
 where i.is_parent_invoice = true
-    and i.status = 'paid'
+    and i.is_paid = true
 group by 1
 ),
 

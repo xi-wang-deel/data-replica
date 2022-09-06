@@ -21,8 +21,7 @@ invoice_input as ( -- use this CTE to define logic for invoices to be included i
         paid_at
     from {{ ref('base_invoices') }}
     where
-        status = 'paid'
-        and paid_at is not null
+        is_paid = true
 ),
 
 first_invoice as ( -- use this CTE to grab FIRST invoice and timestamp for client-org mapped

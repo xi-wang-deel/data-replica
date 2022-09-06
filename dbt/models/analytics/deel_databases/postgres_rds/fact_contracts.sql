@@ -59,8 +59,7 @@ inv_first_last as (
         max(paid_at) as last_payment_at
     from {{ ref('base_invoices') }}
     where 
-        status = 'paid'
-        and paid_at is not null
+        is_paid = true
     group by 1
 ),
 

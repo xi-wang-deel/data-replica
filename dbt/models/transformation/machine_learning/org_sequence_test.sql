@@ -27,7 +27,7 @@ last_invoice_paid as (
         {{ ref('base_invoices') }} i
         left join {{ active_snapshot('teams_snapshot') }} te 
             on i.team_id = te.team_id
-    where i.status = 'paid'
+    where i.is_paid = true
     and i.paid_at < date_trunc('month', current_date())
     group by 1
 ),
@@ -41,7 +41,7 @@ window_last_invoice_paid as (
         left join {{ active_snapshot('teams_snapshot') }} te 
             on i.team_id = te.team_id
     where 
-        i.status = 'paid'
+        i.is_paid = true
         and i.paid_at < date_trunc('month', current_date() - interval '2 month')
     group by 1
 ),
@@ -137,7 +137,7 @@ invoice_series as (
         left join window_last_invoice_paid wlip 
             on te.organization_id = wlip.organization_id
     where 
-        i.status = 'paid'
+        i.is_paid = true
         and i.paid_at < coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
     group by 1,2
 ),

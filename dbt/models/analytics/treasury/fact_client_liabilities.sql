@@ -23,7 +23,7 @@ from
             and t.transaction_type = 'pay_in'
 where
         i.contract_id > 0
-        and i.status = 'paid'
+        and i.is_paid = true
         and i.money_received_at <= current_date()
         and t.transaction_id is null
 )

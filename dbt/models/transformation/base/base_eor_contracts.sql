@@ -28,7 +28,7 @@ grouped_deposits as (
         {{ active_snapshot('eor_deposits_snapshot') }} ed
         left join {{ ref('base_invoices') }} i
             on i.invoice_id = ed.invoice_id
-            and i.status = 'paid'
+            and i.is_paid = true
     group by 1
 ),
 

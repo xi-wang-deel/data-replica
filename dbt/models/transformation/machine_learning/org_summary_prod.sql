@@ -16,7 +16,7 @@ with last_invoice_paid as (
         left join {{ active_snapshot('teams_snapshot') }} te 
             on i.team_id = te.team_id
     where 
-        i.status = 'paid'
+        i.is_paid = true
         and i.paid_at < date_trunc('month', current_date())
     group by 1
 ),
@@ -113,7 +113,7 @@ invoice_metrics as (
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
     where 
-        i.status = 'paid'
+        i.is_paid = true
         and i.paid_at < coalesce(lip.window_last_invoice_paid_at, date_trunc('month', current_date()))
     group by 1
 ),

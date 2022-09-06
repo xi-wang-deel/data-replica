@@ -36,7 +36,7 @@ from
         on tr.currency = c.to_currency
         and inv.paid_at::date = c.created_at_fx
 where 
-      inv.status = 'paid'
+      inv.is_paid = true
       and tr.transaction_type = 'pay_in'
       and tr.created_at between '2000-01-01' and '2021-04-22'
       and inv.root_invoice_id is null

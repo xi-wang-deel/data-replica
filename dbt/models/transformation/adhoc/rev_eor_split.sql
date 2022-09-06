@@ -61,7 +61,7 @@ total_payin_usd as (
         left join {{ ref('fact_contracts') }} c
             on i.contract_id = c.contract_id
     where 
-        i.status = 'paid'
+        i.is_paid = true
         and i.issued_at is not null
         and i.is_parent_invoice = false
     group by 1

@@ -11,8 +11,7 @@ with invoice_data_client as (
         min(paid_at) as first_paid_invoice_at
     from {{ ref('fact_invoices') }}
     where
-        status = 'paid'
-        and paid_at is not null
+        is_paid = true
     group by 1
 ),
 

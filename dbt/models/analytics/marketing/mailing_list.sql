@@ -105,7 +105,7 @@ with base as (
                         client_profile_id as profile_id,
                         true as flag
                     from {{ ref('base_invoices') }}
-                    where status = 'paid') i
+                    where is_paid = true) i
             on p.profile_id = i.profile_id
                 and p.profile_type = 'client'
         left join (select

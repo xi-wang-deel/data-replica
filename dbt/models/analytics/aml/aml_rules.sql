@@ -378,7 +378,7 @@ select
     ) as metadata
 from {{ ref('fact_invoices') }} i
 where
-    i.status = 'paid'
+    i.is_paid = true
     and i.contract_id > 0
     and i.client_profile_id > 0
     and i.parent_invoice_id is null    
@@ -410,7 +410,7 @@ select
     ) as metadata
 from {{ ref('fact_invoices') }} i
 where
-    i.status = 'paid'
+    i.is_paid = true
     and i.contract_id > 0
     and i.client_profile_id > 0
     and i.parent_invoice_id is not null

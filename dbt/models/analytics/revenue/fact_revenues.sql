@@ -111,8 +111,7 @@ active_org_input as ( -- should be taken from fact_organization_activity but had
         left join {{ active_snapshot('teams_snapshot') }} te
             on te.team_id = i.team_id
     where
-        i.status = 'paid'
-        and i.paid_at is not null
+        i.is_paid = true
     order by 1,2
 ),
 
@@ -136,7 +135,7 @@ first_paid_invoice_per_org as ( -- THIS HAS TO BE REDESIGNED, WE HAVE TO USE DIM
     from {{ ref('base_invoices') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
-    where ins.paid_at is not null
+    where ins.is_paid = true
     group by 1
 )
 

@@ -84,7 +84,7 @@ invoices as (
         count(invoice_id) as counts
     from {{ ref('fact_invoices') }}
     where contract_id > 0
-        and status = 'paid'
+        and is_paid = true
     group by 1
 )
 

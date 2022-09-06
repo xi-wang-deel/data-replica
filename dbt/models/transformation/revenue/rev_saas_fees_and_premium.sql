@@ -44,7 +44,7 @@ fees as (
             on inv.team_id = te.team_id
     where
         inv.created_at >= '2019-01-01' and inv.created_at < '2020-08-01'
-        and inv.status = 'paid'
+        and inv.is_paid = true
         and inv.contract_id in (-207, -208)
 
     union all
@@ -87,7 +87,7 @@ fees as (
     where
         inv.created_at >= '2020-08-01'
         and tr.transaction_type = 'pay_out'
-        and inv.status = 'paid'
+        and inv.is_paid = true
         and inv.contract_id in (-207)
         and inv.contractor_profile_id = -100
 
@@ -132,7 +132,7 @@ fees as (
     where
         inv.created_at >= '2020-08-01'
         and tr.transaction_type = 'pay_out'
-        and inv.status = 'paid'
+        and inv.is_paid = true
         and inv.contract_id in (-208, -221)
         and inv.contractor_profile_id = -100
 )

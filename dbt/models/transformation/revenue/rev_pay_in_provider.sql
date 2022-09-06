@@ -38,7 +38,7 @@ providers as (
             on tr.currency = c.to_currency
             and inv.paid_at::date = c.created_at_fx
     where 
-        inv.status = 'paid'
+        inv.is_paid = true
         and inv.root_invoice_id is null
         and inv.payment_method_fees is not null
 )

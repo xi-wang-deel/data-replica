@@ -129,7 +129,7 @@ base_contract_invoices as (
     left join {{ active_snapshot('contract_snapshot') }} as c
         on i.contract_id = c.contract_id
     where
-        iff(c.contract_type = 'eor', i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open'), i.status = 'paid')
+        iff(c.contract_type = 'eor', i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open'), i.is_paid = true)
         and i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
         and combined_paid_at is not null
 ),
@@ -426,8 +426,7 @@ base_invoices_paid_at as (
             on te.organization_id = a.organization_id
             and date_trunc('month',i.paid_at) = a.month
     where 
-        i.status = 'paid'
-        and i.paid_at is not null
+        i.is_paid = true
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
     group by 1,2,3
     order by 1,2

@@ -15,7 +15,7 @@ with last_invoice_paid as (
         {{ ref('base_invoices') }} i
         left join {{ active_snapshot('teams_snapshot') }} te 
             on i.team_id = te.team_id
-    where i.status = 'paid'
+    where i.is_paid = true
     group by 1
 ),
 
@@ -64,7 +64,7 @@ invoice_with_organization as (
         left join {{ active_snapshot('teams_snapshot') }} te 
             on te.team_id = i.team_id
     where 
-        i.status = 'paid'
+        i.is_paid = true
 ),
 
 invoice_metrics as (
