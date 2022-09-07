@@ -223,7 +223,10 @@ select
     ji.stakeholders,
     ji.caused_by_issue_id,
     ji.caused_by_issue_key,
-    ji.caused_by_issue_status
+    ji.caused_by_issue_status,
+    ji.all_countries,
+    ji.is_customer_request
+
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id

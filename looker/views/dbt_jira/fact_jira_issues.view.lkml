@@ -756,6 +756,16 @@ dimension_group: sla_start_timer{
     label: "View GTM project issue in Jira"
   }
 
+  dimension: all_countries {
+    type: string
+    sql: ${TABLE}."ALL_COUNTRIES";;
+  }
+
+  dimension: is_customer_request {
+    type: yesno
+    sql: ${TABLE}."IS_CUSTOMER_REQUEST";;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

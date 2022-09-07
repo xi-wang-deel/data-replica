@@ -294,6 +294,32 @@ gtm_caused_by_issue as (
         and ji.project ='10253'
 ),
 
+all_countries as (
+    select
+        ifh.issue_id,
+        fo.name as all_countries
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10808')
+        and ifh.is_active = true
+),
+
+is_customer_request as (
+    select
+        ifh.issue_id,
+        fo.name as is_customer_request
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10732')
+        and ifh.is_active = true
+),
+
 epic as (
     select
         ji.id as issue_id,
@@ -1536,7 +1562,9 @@ combine as (
         gs.stakeholders,
         cbi.caused_by_issue_id,
         cbi.caused_by_issue_key,
-        cbi.caused_by_issue_status
+        cbi.caused_by_issue_status,
+        alc.all_countries,
+        isr.is_customer_request
 
     from
         issues as ilsp
@@ -1682,6 +1710,10 @@ combine as (
             on gs.issue_id = ilsp.issue_id
         left join gtm_caused_by_issue as cbi
             on cbi.issue_id = ilsp.issue_id
+        left join all_countries as alc
+            on alc.issue_id = ilsp.issue_id
+        left join is_customer_request as isr
+            on isr.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -1807,8 +1839,9 @@ select
     stakeholders,
     caused_by_issue_id,
     caused_by_issue_key,
-    caused_by_issue_status
-
+    caused_by_issue_status,
+    all_countries,
+    is_customer_request
 
 from combine
 
