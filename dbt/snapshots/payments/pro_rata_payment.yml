@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: pro_rata_payment_snapshot
+    description: ""
+
+    columns:
+      - name: payment_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

@@ -48,6 +48,7 @@ sources:
       - name: profileeventnotes
       - name: proofofaddressdocuments
       - name: proofofaddressverifications
+      - name: pro_rata_payments
       - name: repayments
       - name: saasfees
       - name: salaryinsights
