@@ -490,6 +490,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."OSHD_IS_BUG" ;;
   }
 
+  dimension: payments_oshd_tier {
+    type: string
+    sql: ${TABLE}."PAYMENTS_OSHD_TIER";;
+  }
+
   dimension: incorrectly_requested_where_should_have_been_created_instead {
     label: "Incorrectly Requested - Which Team should have received it instead"
     type: string
