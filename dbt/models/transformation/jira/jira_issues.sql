@@ -209,24 +209,30 @@ gtm_release_tier as (
 
 gtm_release_product_area as (
     select
-        issue_id,
-        value as release_product_area
+        imh.issue_id,
+        array_agg(fo.name) as release_product_area
     from
-        {{ source('jira','issue_field_history') }}
+        {{ source('jira','issue_multiselect_history') }} as imh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = imh.value
     where
-        field_id = 'customfield_10894'
-        and is_active
+        lower(imh.field_id) in ('customfield_10894')
+        and imh.is_active
+    group by 1
 ),
 
 gtm_release_type as (
     select
-        issue_id,
-        value as release_type
+        imh.issue_id,
+        array_agg(fo.name) as release_type
     from
-        {{ source('jira','issue_field_history') }}
+        {{ source('jira','issue_multiselect_history') }} as imh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = imh.value
     where
-        field_id = 'customfield_10895'
-        and is_active
+        lower(imh.field_id) in ('customfield_10895')
+        and imh.is_active
+    group by 1
 ),
 
 gtm_release_item as (
@@ -243,14 +249,30 @@ gtm_release_item as (
 ),
 
 gtm_financial_implications as (
-    select
-        issue_id,
-        value as financial_implications
+   select
+        ifh.issue_id,
+        fo.name as financial_implications
     from
-        {{ source('jira','issue_field_history') }}
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
     where
-        field_id = 'customfield_10897'
-        and is_active
+        lower(ifh.field_id) in ('customfield_10924')
+        and ifh.is_active
+),
+
+gtm_stakeholders as (
+    select
+        imh.issue_id,
+        array_agg(fo.name) as stakeholders
+    from
+        {{ source('jira','issue_multiselect_history') }} as imh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = imh.value
+    where
+        lower(imh.field_id) in ('customfield_10927')
+        and imh.is_active
+    group by 1
 ),
 
 gtm_caused_by_issue as (
@@ -1511,6 +1533,7 @@ combine as (
         gry.release_type,
         gri.gtm_item,
         gfi.financial_implications,
+        gs.stakeholders,
         cbi.caused_by_issue_id,
         cbi.caused_by_issue_key,
         cbi.caused_by_issue_status
@@ -1655,6 +1678,8 @@ combine as (
             on gri.issue_id = ilsp.issue_id
         left join gtm_financial_implications as gfi
             on gfi.issue_id = ilsp.issue_id
+        left join gtm_stakeholders as gs
+            on gs.issue_id = ilsp.issue_id
         left join gtm_caused_by_issue as cbi
             on cbi.issue_id = ilsp.issue_id
         order by 1
@@ -1779,6 +1804,7 @@ select
     release_type,
     gtm_item,
     financial_implications,
+    stakeholders,
     caused_by_issue_id,
     caused_by_issue_key,
     caused_by_issue_status
