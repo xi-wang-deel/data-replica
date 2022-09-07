@@ -195,6 +195,17 @@ prev_saas_change as (
     from previous_saas_revenues
 ),
 
+last_month_active_contracts as (
+    select
+        fca.organization_id,
+        sum(fca.count_total_contracts_active) as prev_contracts_active
+    from {{ ref('fact_client_activity') }} fca
+    where
+        fca.day = (date_trunc(month, current_date) - interval '1 day')
+        and exists (select 1 from {{ ref('vitally_users') }} where profile_id = fca.client_id and vitally_accounts_id = fca.organization_id)
+    group by 1
+),
+
 -- Section for PTS metric - time to adoption.
 active_contract_history as (
     select distinct
@@ -261,7 +272,8 @@ select
            when po.is_churn = true then 'Churned'
            when po.is_churn = false then 'Not churned'
        end as status,
-       round((coalesce(psc.latest_revenue - psc.previous_revenue, 0) / nullif(psc.previous_revenue,0) * 100),0) || '%' as latest_saas_change,
+       round(coalesce(psc.latest_revenue - psc.previous_revenue, 0) / nullif(psc.previous_revenue,0),2) as latest_saas_change,
+       round((ifnull(cs.count_total_contracts_active,0) - ifnull(lmac.prev_contracts_active,0)) / nullif(lmac.prev_contracts_active,0),2) as latest_active_contracts_change,
        -- PTS Dimensions
        po.pts_target_first_payment_date,
        case
@@ -326,6 +338,8 @@ from
     left join prev_saas_change psc
         on psc.organization_id = po.organization_id
         and psc.analysed_month = date_trunc(month, current_date) - interval '1 months'
+    left join last_month_active_contracts lmac
+        on lmac.organization_id = po.organization_id
     left join outstanding_invoices oi
         on oi.organization_id = po.organization_id
     left join pending_invoices pi
