@@ -466,7 +466,7 @@ view: fact_contracts {
 
   dimension: current_tags {
     type: string
-    sql: ${TABLE}."CURRENT_TAGS" ;;
+    sql: ${TABLE}."CURRENT_TAGS"::text ;;
   }
 
 
