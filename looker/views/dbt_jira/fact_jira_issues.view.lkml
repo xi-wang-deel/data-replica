@@ -1177,6 +1177,15 @@ dimension_group: sla_start_timer{
     drill_fields: [issue_detail*]
   }
 
+  measure: avg_days_to_resolve_from_new_incl_escalations {
+    type: average
+    label: "Avg days to resolve"
+    group_label: "Time from new to resolved (escalations included)"
+    value_format: "0.0"
+    sql: datediff('day', ${sla_start_timer_raw}, ${resolution_day_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
   measure: median_hours_to_resolve_from_new_incl_escalations {
     type: number
     label: "Median hours to resolve"
