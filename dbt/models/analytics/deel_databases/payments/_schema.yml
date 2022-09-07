@@ -289,3 +289,15 @@ models:
 
       - name: updated_at
         description: ""
+
+  - name: fact_pro_rata_payments
+    description: |
+      Owner: Guillermo Garcia  
+      Table of all pro rated payments, commonly first and last payments of a contract.
+
+    columns:
+      - name: payment_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
