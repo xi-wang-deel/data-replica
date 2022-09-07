@@ -51,7 +51,7 @@ def audit_logs():
                 timestamp_clk as captured_at
             from public.audit
             where
-                timestamp_clk between '{last_destination_date}' and current_date - interval '1 second'
+                timestamp_clk >= '{last_destination_date}' and timestamp_clk < current_date
                 and schema_name = 'public'
                 and table_name in ('contract', 'EORSOW')
                 and admin_user is not null
