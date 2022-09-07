@@ -182,7 +182,7 @@ view: fact_hourly_report {
     ]
     sql: coalesce(${reviewed_raw}, ${created_raw});;
   }
-  
+
   dimension: is_custom_category {
     type: yesno
     description: "Invoice item belongs to custom category"
@@ -195,7 +195,8 @@ view: fact_hourly_report {
 
   measure: count {
     type: count
-    drill_fields: [filename]
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total, description ]
   }
 
   measure: sum_total {
