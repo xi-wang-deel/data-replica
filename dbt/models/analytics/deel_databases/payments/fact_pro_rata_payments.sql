@@ -5,7 +5,6 @@
     tags = ["payments", "hourly", "transform"]
 ) }}
 
-select
-    *
+select *
 from
     {{ active_snapshot('pro_rata_payment_snapshot') }}
