@@ -97,6 +97,15 @@ tags as (
     left join {{ active_snapshot('tags_snapshot') }} t on et.tag_id = t.id
     where et.contract_id is not null
     group by 1
+),
+
+contract_first_version as (
+    select
+        contract_id,
+        effective_date as start_date_on_creation,
+        completion_date as end_date_on_creation
+    from {{ ref('contract_snapshot') }}
+    qualify row_number() over (partition by contract_id order by dbt_valid_from asc) = 1
 )
 
 select
@@ -262,7 +271,10 @@ select
     lsc.last_status_updated_at,
     sdb.start_date_buffer as eor_start_date_buffer,
     ws_pending.contract_id is not null as has_pending_ws,
-    t.current_tags
+    t.current_tags,
+    iff(cfv.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
+    iff(cfv.end_date_on_creation is not null, true, false) as has_end_date_on_creation
+
 from 
     contracts_with_last_info as cs
     left join {{ ref('base_team') }} as bt
@@ -327,3 +339,5 @@ from
         and ws_pending.client_signature is null
     left join tags t
         on t.contract_id = cs.contract_id
+    left join contract_first_version cfv
+        on cs.contract_id = cfv.contract_id
