@@ -51,7 +51,7 @@ explore: client_activity {
   join: organization {
     from: dim_organization
     type: left_outer
-    sql_on: ${client.last_organization_id} = ${organization.id} ;;
+    sql_on: ${client_activity.organization_id} = ${organization.id} ;;
     relationship: many_to_one
   }
 }
