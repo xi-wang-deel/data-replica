@@ -101,11 +101,11 @@ tags as (
 
 contract_first_version as (
     select
-        CONTRACT_ID,
-        EFFECTIVE_DATE as start_date_on_creation,
-        COMPLETION_DATE as end_date_on_creation
+        contract_id,
+        effective_date as start_date_on_creation,
+        completion_date as end_date_on_creation
     from {{ ref('contract_snapshot') }}
-    qualify row_number() over (partition by CONTRACT_ID order by DBT_VALID_FROM asc) = 1
+    qualify row_number() over (partition by contract_id order by dbt_valid_from asc) = 1
 )
 
 select
