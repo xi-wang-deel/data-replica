@@ -22,6 +22,11 @@ view: client_activity {
     sql: ${TABLE}."CLIENT_ID" ;;
   }
 
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
   dimension: is_month_last_day_or_now {
     type: number
     sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
