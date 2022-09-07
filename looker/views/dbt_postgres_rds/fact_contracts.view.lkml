@@ -469,6 +469,16 @@ view: fact_contracts {
     sql: ${TABLE}."CURRENT_TAGS" ;;
   }
 
+  dimension: has_start_date_on_creation {
+    type: yesno
+    sql: ${TABLE}."HAS_START_DATE_ON_CREATION" ;;
+  }
+
+  dimension: has_end_date_on_creation {
+    type: yesno
+    sql: ${TABLE}."HAS_END_DATE_ON_CREATION" ;;
+  }
+
 
   ################
   # SETS
