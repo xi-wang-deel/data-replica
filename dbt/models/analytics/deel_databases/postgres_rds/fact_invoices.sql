@@ -214,7 +214,7 @@ select
     --hourly_report_pivoted fields for finance csv tables
     {% for col in hourly_report_cols -%}
     hrp.{{ col }},
-    {% if col == 'pro_rata' %} ( i.amount / (i.amount + abs(hrp.{{ col }}))) as pro_rata_percentage, {% endif %}
+    {% if col == 'pro_rata' %} ( i.amount / nullif((i.amount + abs(hrp.{{ col }})),0)) as pro_rata_percentage, {% endif %}
     round(hrp.{{ col }} / i.conversion_rate, 2) as {{ col }}_usd,
     {% endfor %}
 
