@@ -11,7 +11,9 @@ with users as (
     concat( u.name, ' ', u.last_name) as full_name,
     zdu.support_team_lead,
     zdu.pod_affiliation,
-    zdu.user_age as agent_age
+    zdu.user_age as agent_age,
+    zdu.agent_cohort,
+    zdu.agent_cohort_starting_flag
     from
         {{ ref('playvox_users') }} as u
     left join
@@ -26,6 +28,9 @@ select
     u1.support_team_lead,
     u1.pod_affiliation,
     u1.agent_age,
+    u1.agent_cohort,
+    u1.agent_cohort_starting_flag,
+    iff(pe.date_created > u1.agent_cohort_starting_flag, true, false) as agent_cohort_flag,
     pe.team_leader_id,
     u2.name as team_leader,
     u2.description as team_name,
