@@ -715,13 +715,13 @@ dimension_group: sla_start_timer{
   dimension: release_product_area {
     label: "GTM Release Product Area"
     type: string
-    sql: ${TABLE}."RELEASE_PRODUCT_AREA";;
+    sql: array_to_string(${TABLE}."RELEASE_PRODUCT_AREA", ', ') ;;
   }
 
   dimension: release_type {
     label: "GTM Release Type"
     type: string
-    sql: ${TABLE}."RELEASE_TYPE";;
+    sql: array_to_string(${TABLE}."RELEASE_TYPE", ', ') ;;
   }
 
   dimension: gtm_item {
@@ -730,8 +730,21 @@ dimension_group: sla_start_timer{
   }
 
   dimension: financial_implications {
+    hidden:yes
     type: string
     sql: ${TABLE}."FINANCIAL_IMPLICATIONS";;
+  }
+
+  dimension: caused_by_issue_financial_implications {
+    label: "GTM Financial Implications"
+    type: string
+    sql: ${TABLE}."CAUSED_BY_ISSUE_FINANCIAL_IMPLICATIONS";;
+  }
+
+  dimension: gtm_stakeholders {
+    label: "GTM Stakeholders"
+    type: string
+    sql: array_to_string(${TABLE}."STAKEHOLDERS", ', ') ;;
   }
 
   dimension: caused_by_issue_id {
