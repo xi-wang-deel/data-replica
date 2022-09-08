@@ -1197,6 +1197,20 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
+  measure: count_clients {
+    type: count_distinct
+    sql: ${client_profile_id};;
+    drill_fields: [detail*]
+  }
+
+  measure: count_late_payer_clients {
+    type: count_distinct
+    sql: case
+          when ${days_paid_before_due} < 0 then ${client_profile_id}
+        end;;
+    drill_fields: [detail*]
+  }
+
   measure: sum_amount {
     type: sum
     sql:  ${amount} ;;
