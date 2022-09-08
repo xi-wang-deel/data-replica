@@ -2343,7 +2343,7 @@ view: tickets{
   dimension: ex_is_solved_inside_sla {
     group_label: "EX dimensions"
     type: yesno
-    sql: case when ${ex_hours_to_solve} <= 48 then true else false end;;
+    sql: case when ${ex_hours_to_solve} <= 48 and ${is_solved} = true then true else false end;;
     description: "EX ticket is solved within SLA (48h)."
   }
 
