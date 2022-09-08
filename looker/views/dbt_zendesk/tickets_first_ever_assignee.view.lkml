@@ -9,6 +9,8 @@
        ,u.support_team_lead
        ,u.pod_affiliation
        ,u.User_age
+       ,u.agent_cohort
+       ,u.agent_cohort_starting_flag
        ,(case when field_name = 'assignee_id' then updated else null end) AS initially_assigned
        FROM dbt_zendesk_support.zd_tickets_field_history as tfh
        LEFT JOIN dbt_zendesk_support.zd_users u on u.id = try_cast(tfh.value as integer)
@@ -17,9 +19,9 @@
        and u.role in ('agent')
 
        )
-   select ticket_id, value , name, support_team_lead, pod_affiliation, User_age, initially_assigned
+   select ticket_id, value , name, support_team_lead, pod_affiliation, User_age, agent_cohort, agent_cohort_starting_flag, initially_assigned
    from (select
-         ticket_id, value , name, support_team_lead, pod_affiliation, User_age, initially_assigned, min(initially_assigned) over (partition by ticket_id) as min_assigned
+         ticket_id, value , name, support_team_lead, pod_affiliation, User_age, agent_cohort, agent_cohort_starting_flag, initially_assigned, min(initially_assigned) over (partition by ticket_id) as min_assigned
          from base ) a
    where initially_assigned = min_assigned
    and name is not null
@@ -64,4 +66,24 @@
       sql: ${TABLE}.User_age ;;
       description: "Agents CX Age in Team"
     }
+
+    dimension: agent_cohort {
+      type: time
+      sql: ${TABLE}.agent_cohort ;;
+      description: "Agents CX Cohort in Team"
+    }
+
+    dimension: agent_cohort_starting_flag {
+      type: time
+      hidden:yes
+      sql: ${TABLE}.agent_cohort_starting_flag ;;
+      description: "Agents CX Cohort in Team"
+    }
+
+    dimension: assigned_agent_cohort_flag {
+    type: yesno
+    sql:  case
+              when ${TABLE}.agent_cohort_starting_flag > ${tickets.created_raw}  then true
+          end;;
+  }
   }

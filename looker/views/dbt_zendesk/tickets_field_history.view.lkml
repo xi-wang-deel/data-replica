@@ -174,6 +174,34 @@ view: tickets_field_history {
     sql: ${TABLE}.assigned_agent_age ;;
   }
 
+  dimension: assigned_agent_cohort {
+    type: time
+    sql: ${TABLE}.assigned_agent_cohort ;;
+  }
+
+  dimension: assigned_agent_cohort_flag {
+    type: yesno
+    sql: ${TABLE}.assigned_agent_cohort ;;
+  }
+
+  dimension: assigned_agent_cohort_flag_created {
+    type: yesno
+    sql:  case
+              when ${TABLE}.agent_cohort_starting_flag > ${tickets.created_raw}  then true
+          end;;
+  }
+  dimension: assigned_agent_cohort_flag_solved {
+    type: yesno
+    sql:  case
+              when ${TABLE}.agent_cohort_starting_flag > ${tickets_history_fact.solved_raw}  then true
+          end;;
+  }
+  dimension: assigned_agent_cohort_flag_closed {
+    type: yesno
+    sql:  case
+              when ${TABLE}.agent_cohort_starting_flag > ${tickets_history_fact.closed_raw}  then true
+          end;;
+  }
   dimension: assigned_agent_timezone {
     type: string
     sql: ${TABLE}.assigned_agent_timezone ;;
