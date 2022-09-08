@@ -71,9 +71,7 @@ select
     end as pod_affiliation,
     b.profile_type,
     b.profile_organization_id,
-    b.organization_name,
-    case when u.role = 'agent' then date_trunc(week, u.created_at) end as agent_cohort,
-    case when u.role = 'agent' then date_trunc(week,dateadd(week, 3, u.created_at)) end as agent_cohort_starting_flag
+    b.organization_name
 from
     {{ source('zendesk_support', 'user') }} as u
 left join base as b

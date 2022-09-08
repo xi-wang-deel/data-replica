@@ -378,8 +378,6 @@ select
     ur4.support_team_lead as escalator_team_lead,
     ur4.pod_affiliation as escalator_pod,
     ur4.user_age as escalator_age,
-    ur4.agent_cohort as escalator_cohort,
-    iff(tic.created_at > ur4.agent_cohort_starting_flag, true, false) as escalator_cohort_flag,
 
     dar.deel_advance_decision,
     dar.poa_decision,
@@ -394,9 +392,6 @@ select
     coalesce(ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
     coalesce(ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
     coalesce(ur3.user_age, ur2.user_age) as csat_agent_age,
-    coalesce(ur3.agent_cohort, ur2.agent_cohort) as csat_agent_cohort,
-    coalesce(ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
-    iff(tic.created_at > coalesce(ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false) as csat_agent_cohort_flag,
     coalesce(ss.agent_csta_reason, tic.custom_csat_reason) as custom_csat_reason,
     coalesce(ss.agent_resolution, tic.custom_agent_resolution) as custom_agent_resolution,
     coalesce(ss.other_feedback, tic.custom_other_feedback) as custom_other_feedback,

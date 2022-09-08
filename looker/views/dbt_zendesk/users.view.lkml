@@ -302,18 +302,6 @@ view: users {
     description: "Agents CX Work Time Zone"
   }
 
-  dimension_group: agent_cohort_week {
-    type: time
-    sql: ${TABLE}.agent_cohort ;;
-    description: "The week the Agent cohort started"
-  }
-
-  dimension_group: agent_cohort_starting_flag {
-    type: time
-    sql: ${TABLE}.agent_cohort_starting_flag ;;
-    description: "3 weeks after the Agent cohort started"
-  }
-
 
   ############ MEASURES ###############
 

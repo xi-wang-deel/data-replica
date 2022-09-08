@@ -63,18 +63,6 @@ view: evaluations {
     sql: ${TABLE}."AGENT_AGE" ;;
   }
 
-  dimension: agent_cohort {
-    type: string
-    group_label: "Evaluations"
-    sql: ${TABLE}."AGENT_COHORT" ;;
-  }
-
-  dimension: agent_cohort_flag {
-    type: yesno
-    group_label: "Evaluations"
-    sql: ${TABLE}."AGENT_COHORT_FLAG" ;;
-  }
-
   dimension: team_leader_id {
     hidden:  yes
     type: string

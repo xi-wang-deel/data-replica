@@ -1777,23 +1777,6 @@ view: tickets{
     sql: ${TABLE}.csat_agent_age ;;
   }
 
-  dimension: csat_agent_cohort {
-    type: string
-    sql: ${TABLE}.csat_agent_cohort ;;
-  }
-
-  dimension: csat_agent_cohort_flag_created {
-    type: yesno
-    sql: ${TABLE}.csat_agent_cohort_flag ;;
-  }
-
-  dimension: csat_agent_cohort_flag_solved {
-    type: yesno
-    sql:  case
-              when ${TABLE}.csat_cohort_starting_flag > ${tickets_history_fact.solved_raw}  then true
-          end;;
-  }
-
   dimension: escalator_name {
     group_label: "CX dimensions"
     type: string
@@ -1813,16 +1796,6 @@ view: tickets{
   dimension: escalator_age {
     type: string
     sql: ${TABLE}.escalator_age ;;
-  }
-
-  dimension: escalator_cohort {
-    type: string
-    sql: ${TABLE}.escalator_cohort ;;
-  }
-
-  dimension: escalator_cohort_flag {
-    type: yesno
-    sql: ${TABLE}.escalator_cohort_flag ;;
   }
 
   dimension: opening_team_identity {
