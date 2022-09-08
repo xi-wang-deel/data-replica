@@ -261,6 +261,26 @@ gtm_financial_implications as (
         and ifh.is_active
 ),
 
+gtm_caused_by_issue_financial_implications as (
+   select
+        ji.id as issue_id,
+        il.related_issue_id as caused_by_issue_id,
+        fo.name as caused_by_issue_financial_implications
+    from
+        {{source('jira','issue_link') }} as il
+        left join {{ source('jira','issue') }} as ji
+                on ji.id = il.issue_id
+        left join {{ source('jira','issue') }} as ji2
+                on ji2.id = il.related_issue_id
+        left join {{ source('jira','issue_field_history') }} as ifh
+                on ji2.id = ifh.issue_id
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10924')
+        and ifh.is_active
+),
+
 gtm_stakeholders as (
     select
         imh.issue_id,
@@ -1559,6 +1579,7 @@ combine as (
         gry.release_type,
         gri.gtm_item,
         gfi.financial_implications,
+        gcfi.caused_by_issue_financial_implications,
         gs.stakeholders,
         cbi.caused_by_issue_id,
         cbi.caused_by_issue_key,
@@ -1706,6 +1727,8 @@ combine as (
             on gri.issue_id = ilsp.issue_id
         left join gtm_financial_implications as gfi
             on gfi.issue_id = ilsp.issue_id
+        left join gtm_caused_by_issue_financial_implications as gcfi
+            on gcfi.issue_id = ilsp.issue_id
         left join gtm_stakeholders as gs
             on gs.issue_id = ilsp.issue_id
         left join gtm_caused_by_issue as cbi
@@ -1836,6 +1859,7 @@ select
     release_type,
     gtm_item,
     financial_implications,
+    caused_by_issue_financial_implications,
     stakeholders,
     caused_by_issue_id,
     caused_by_issue_key,

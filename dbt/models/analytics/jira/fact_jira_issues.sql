@@ -220,6 +220,7 @@ select
     ji.release_type,
     ji.gtm_item,
     ji.financial_implications,
+    ji.caused_by_issue_financial_implications,
     ji.stakeholders,
     ji.caused_by_issue_id,
     ji.caused_by_issue_key,
