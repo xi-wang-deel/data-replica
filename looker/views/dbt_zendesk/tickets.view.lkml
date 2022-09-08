@@ -2081,6 +2081,18 @@ view: tickets{
           end;;
   }
 
+  dimension: is_closed_last_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${tickets_history_fact.closed_raw} is not null
+            and ${tickets_history_fact.closed_raw} between date_trunc('day', {% parameter date_selector %}) - interval '6 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+  }
+
+
   dimension: is_created_following_7_days {
     type: yesno
     group_label: "CX report filters"
@@ -2111,6 +2123,17 @@ view: tickets{
     sql: case
           when ${created_raw} is not null
             and ${created_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_closed_last_7_weeks {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${tickets_history_fact.closed_raw} is not null
+            and ${tickets_history_fact.closed_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
             and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
             else 'false'
           end;;
