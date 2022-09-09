@@ -24,5 +24,4 @@ where
     and employment_country = 'GB'
     and eor_type in ('deel', 'affiliate')
     and health_provider ilike '%ben%'
-    and dbt_valid_to is null
 order by first_name, last_name
