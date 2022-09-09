@@ -1094,7 +1094,11 @@ view: fact_eor_contracts_base {
     group_label: "Healthcare - enrollment details"
   }
 
-
+  dimension: country_data_version_id {
+    type: number
+    sql: ${TABLE}."COUNTRY_DATA_VERSION_ID" ;;
+    group_label: "Foreign keys"
+  }
 
 ########################
 # CUSTOM DIMENSIONS

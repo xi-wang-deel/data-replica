@@ -126,4 +126,74 @@ view: dim_eor_country_data {
     ]
     sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
+
+  dimension: expected_registration_date_offset_in_days {
+    type: number
+    sql: ${TABLE}."EXPECTED_REGISTRATION_DATE_OFFSET_IN_DAYS" ;;
+  }
+
+  dimension: min_part_time_probation {
+    type: number
+    sql: ${TABLE}."MIN_PART_TIME_PROBATION" ;;
+  }
+
+  dimension: max_part_time_probation {
+    type: number
+    sql: ${TABLE}."MAX_PART_TIME_PROBATION" ;;
+  }
+
+  dimension: vat_percentage {
+    type: number
+    sql: ${TABLE}."VAT_PERCENTAGE" ;;
+  }
+
+  dimension: min_part_time_holiday {
+    type: number
+    sql: ${TABLE}."MIN_PART_TIME_HOLIDAY" ;;
+  }
+
+  dimension: maximum_limitation {
+    type: number
+    sql: ${TABLE}."MAXIMUM_LIMITATION" ;;
+  }
+
+  dimension: min_part_time_holiday_type {
+    type: string
+    sql: ${TABLE}."MIN_PART_TIME_HOLIDAY_TYPE" ;;
+  }
+
+  dimension: definite_contract {
+    type: string
+    sql: ${TABLE}."DEFINITE_CONTRACT" ;;
+  }
+
+  dimension: adjustments_information_box {
+    type: string
+    sql: ${TABLE}."ADJUSTMENTS_INFORMATION_BOX" ;;
+  }
+
+  dimension: holidays_rollover_type {
+    type: string
+    sql: ${TABLE}."HOLIDAYS_ROLLOVER_TYPE" ;;
+  }
+
+  dimension: expected_registration_date_rule_type {
+    type: string
+    sql: ${TABLE}."EXPECTED_REGISTRATION_DATE_RULE_TYPE" ;;
+  }
+
+  dimension: is_change_request_limited_to_vacations {
+    type: yesno
+    sql: ${TABLE}."IS_CHANGE_REQUEST_LIMITED_TO_VACATIONS" ;;
+  }
+
+  dimension: is_active {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIVE" ;;
+  }
+
+  dimension: is_reduction_allowed {
+    type: yesno
+    sql: ${TABLE}."IS_REDUCTION_ALLOWED" ;;
+  }
 }

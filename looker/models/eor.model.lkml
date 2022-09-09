@@ -86,7 +86,7 @@ explore: eor_contracts_base {
   join: eor_country_data {
     from: dim_eor_country_data
     type: left_outer
-    sql_on: ${eor_contracts_base.employment_country} = ${eor_country_data.country_code} ;;
+    sql_on: ${eor_contracts_base.employment_country} = ${eor_country_data.country_code} and ${eor_contracts_base.country_data_version_id} = ${eor_country_data.country_data_id};;
     relationship: many_to_one
   }
   join: eor_terminations {
