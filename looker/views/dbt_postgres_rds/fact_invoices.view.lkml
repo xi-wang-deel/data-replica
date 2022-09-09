@@ -1211,6 +1211,20 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
+  measure: count_transactions {
+    type: count_distinct
+    sql:  ${transaction_id};;
+    drill_fields: [detail*]
+  }
+
+  measure: count_late_paid_transactions {
+    type: count_distinct
+    sql: case
+          when ${days_paid_before_due} < 0 then ${transaction_id}
+        end;;
+    drill_fields: [detail*]
+  }
+
   measure: sum_amount {
     type: sum
     sql:  ${amount} ;;
