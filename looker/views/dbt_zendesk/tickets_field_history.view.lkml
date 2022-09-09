@@ -181,25 +181,28 @@ view: tickets_field_history {
 
   dimension: assigned_agent_cohort_flag {
     type: yesno
-    sql: ${TABLE}.assigned_agent_cohort ;;
+    sql: ${TABLE}.assigned_agent_cohort_flag ;;
   }
 
   dimension: assigned_agent_cohort_flag_created {
     type: yesno
     sql:  case
-              when ${TABLE}.agent_cohort_starting_flag > ${tickets.created_raw}  then true
+              when ${TABLE}.agent_cohort_starting_flag < ${tickets.created_raw}  then true
+              else false
           end;;
   }
   dimension: assigned_agent_cohort_flag_solved {
     type: yesno
     sql:  case
-              when ${TABLE}.agent_cohort_starting_flag > ${tickets_history_fact.solved_raw}  then true
+              when ${TABLE}.agent_cohort_starting_flag < ${tickets_history_fact.solved_raw}  then true
+              else false
           end;;
   }
   dimension: assigned_agent_cohort_flag_closed {
     type: yesno
     sql:  case
-              when ${TABLE}.agent_cohort_starting_flag > ${tickets_history_fact.closed_raw}  then true
+              when ${TABLE}.agent_cohort_starting_flag < ${tickets_history_fact.closed_raw}  then true
+              else false
           end;;
   }
   dimension: assigned_agent_timezone {

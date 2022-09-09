@@ -3670,4 +3670,19 @@ view: tickets{
          ;;
   }
 
+  dimension_group: solved {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql:${tickets_history_fact.solved_raw} ;;
+  }
+
 }

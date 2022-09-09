@@ -83,7 +83,8 @@
     dimension: assigned_agent_cohort_flag {
     type: yesno
     sql:  case
-              when ${TABLE}.agent_cohort_starting_flag > ${tickets.created_raw}  then true
+              when ${TABLE}.agent_cohort_starting_flag < ${tickets.created_raw}  then 'true'
+              else 'false'
           end;;
   }
   }
