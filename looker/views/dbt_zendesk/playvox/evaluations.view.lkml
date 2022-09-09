@@ -63,7 +63,7 @@ view: evaluations {
     sql: ${TABLE}."AGENT_AGE" ;;
   }
 
-  dimension: agent_cohort {
+  dimension_group: agent_cohort {
     type: time
     group_label: "Evaluations"
     sql: ${TABLE}."AGENT_COHORT" ;;

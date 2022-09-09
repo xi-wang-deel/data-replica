@@ -174,7 +174,7 @@ view: tickets_field_history {
     sql: ${TABLE}.assigned_agent_age ;;
   }
 
-  dimension: assigned_agent_cohort {
+  dimension_group: assigned_agent_cohort {
     type: time
     sql: ${TABLE}.assigned_agent_cohort ;;
   }

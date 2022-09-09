@@ -67,13 +67,13 @@
       description: "Agents CX Age in Team"
     }
 
-    dimension: agent_cohort {
+    dimension_group: agent_cohort {
       type: time
       sql: ${TABLE}.agent_cohort ;;
       description: "Agents CX Cohort in Team"
     }
 
-    dimension: agent_cohort_starting_flag {
+    dimension_group: agent_cohort_starting_flag {
       type: time
       hidden:yes
       sql: ${TABLE}.agent_cohort_starting_flag ;;

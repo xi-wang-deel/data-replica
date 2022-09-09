@@ -1777,7 +1777,7 @@ view: tickets{
     sql: ${TABLE}.csat_agent_age ;;
   }
 
-  dimension: csat_agent_cohort {
+  dimension_group: csat_agent_cohort {
     type: time
     sql: ${TABLE}.csat_agent_cohort ;;
   }
@@ -1815,7 +1815,7 @@ view: tickets{
     sql: ${TABLE}.escalator_age ;;
   }
 
-  dimension: escalator_cohort {
+  dimension_group: escalator_cohort {
     type: time
     sql: ${TABLE}.escalator_cohort ;;
   }
