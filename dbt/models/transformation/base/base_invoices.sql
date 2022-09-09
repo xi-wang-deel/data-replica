@@ -193,6 +193,7 @@ select
 
     i.type,
     i.status,
+    i.shield_shielded_status,
     i.amount,
     iff(i.currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.currency], c.rate))::numeric(38, 8) as conversion_rate,
     iff(i.currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.payment_currency], c2.rate))::numeric(38, 8) as payment_conversion_rate,
@@ -239,10 +240,31 @@ select
     f.flag_currency_changed,
     f.flag_salary_changed_over_50_pct,
 
+    case
+        when (i.status = 'processing' 
+                or i.shield_shielded_status = 'processing')
+            and i.contract_id > 0
+            and i.amount > 0
+            then 'processing'
+        when i.status = 'pending' 
+            and i.shield_shielded_status = 'pending'
+            and i.contract_id > 0
+            and i.amount > 0
+            and current_timestamp() <= i.due_date
+            then 'pending'
+        -- overdue if pending and past due date
+        when i.status = 'pending' 
+            and i.shield_shielded_status = 'pending'
+            and i.contract_id > 0
+            and i.amount > 0
+            and current_timestamp() > i.due_date then 'overdue'
+    end as base_receivable_status,
+
     -- invoice can have multiple payment cycles
     -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
     coalesce(pidd.first_due_date, cidd.first_due_date) as first_due_date,
     coalesce(pidd.last_due_date, cidd.last_due_date) as last_due_date,
+    i.due_date,
     eps.updated_at as first_processing_at_status,
     ecra.updated_at as first_client_compliance_review_approved_at,
     iff(i._fivetran_deleted = true, i._fivetran_synced, i.deleted_at) as deleted_at,

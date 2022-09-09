@@ -135,6 +135,7 @@ select
 
     i.type,
     i.status,
+    i.shield_shielded_status,
     i.amount,
     i.conversion_rate as fx_rate,
     i.payment_conversion_rate as fx_rate_payment,
@@ -180,6 +181,7 @@ select
     i.updated_at,
     i.refund_for,
 
+    i.due_date,
     i.first_due_date,
     i.last_due_date,
 
@@ -193,14 +195,16 @@ select
         when datediff('day', i.created_at, current_date()) > 30 then ' 30 days +'
         else to_char(i.created_at, 'yyyy-mm-dd')
     end as created_date_category,
-
-    case when i.status = 'pending' and datediff(hour, i.first_due_date, current_date()) / 24 <= 0 then '1) current'
-         when i.status = 'pending' and datediff(hour, i.first_due_date, current_date()) / 24 between 0 and 10 then '2) overdue 0 - 10 days'
-         when i.status = 'pending' and datediff(hour, i.first_due_date, current_date()) / 24 between 10 and 20 then '3) overdue 11 - 20 days'
-         when i.status = 'pending' and datediff(hour, i.first_due_date, current_date()) / 24 between 20 and 30 then '4) overdue 21 - 30 days'
-         when i.status = 'pending' and datediff(hour, i.first_due_date, current_date()) / 24 between 30 and 60 then '5) overdue 31 - 60 days'
-         when i.status = 'pending' and datediff(hour, i.first_due_date, current_date()) / 24 between 60 and 90 then '6) overdue 61 - 90 days'
-         when i.status = 'pending' and datediff(hour, i.first_due_date, current_date()) / 24 > 90 then '7) overdue 90+ days'
+    iff(cs.contract_type in ('shield_msa', 'gp_client_agreement'), null, i.base_receivable_status) as receivable_status,
+    iff(receivable_status = 'overdue', true, false) as is_overdue,
+    case
+         when receivable_status = 'pending' and datediff(hour, i.due_date, current_timestamp()) / 24 <= 0 then '1) current'
+         when receivable_status = 'overdue' and datediff(hour, i.due_date, current_timestamp()) / 24 between 0 and 10 then '2) overdue 0 - 10 days'
+         when receivable_status = 'overdue' and datediff(hour, i.due_date, current_timestamp()) / 24 between 10 and 20 then '3) overdue 11 - 20 days'
+         when receivable_status = 'overdue' and datediff(hour, i.due_date, current_timestamp()) / 24 between 20 and 30 then '4) overdue 21 - 30 days'
+         when receivable_status = 'overdue' and datediff(hour, i.due_date, current_timestamp()) / 24 between 30 and 60 then '5) overdue 31 - 60 days'
+         when receivable_status = 'overdue' and datediff(hour, i.due_date, current_timestamp()) / 24 between 60 and 90 then '6) overdue 61 - 90 days'
+         when receivable_status = 'overdue' and datediff(hour, i.due_date, current_timestamp()) / 24 > 90 then '7) overdue 90+ days'
     end as current_overdue_category,
 
     -- Finance fields
@@ -238,8 +242,18 @@ select
 
     -- Invoice flags
     iff(eori.invoice_id is null, false, true) as is_eor_invoice,
-    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 or (pinpc.number_of_paid_parent_invoice_per_client = 1 and i.is_paid = true), true, false) as is_first_time_parent_invoice_per_client,
-    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 or (pinpc.number_of_paid_parent_invoice_per_client = 1 and i.is_paid = true) or i.paid_at = pinpc.first_paid_date_per_client or i.cancelled_at < pinpc.first_paid_date_per_client or i.updated_at < pinpc.first_paid_date_per_client, true, false) as was_ever_first_time_parent_invoice_per_client
+    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 
+        or (pinpc.number_of_paid_parent_invoice_per_client = 1 
+            and i.status = 'paid'), 
+        true, false) as is_first_time_parent_invoice_per_client,
+    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 
+        or (pinpc.number_of_paid_parent_invoice_per_client = 1 
+            and i.status = 'paid') 
+        or i.paid_at = pinpc.first_paid_date_per_client 
+        or i.cancelled_at < pinpc.first_paid_date_per_client 
+        or i.updated_at < pinpc.first_paid_date_per_client, 
+        true, false) as was_ever_first_time_parent_invoice_per_client
+
 from
     {{ ref('base_invoices') }} i
     -- Finance fields

@@ -31,6 +31,7 @@ select
 
     type,
     status,
+    shield_shielded_status,
     amount,
     payment_amount,
     actual_amount_paid,
@@ -44,7 +45,8 @@ select
     tx_id as external_transaction_id,
     approval_required_reason,
     refund_for,
-    
+
+    due_date,
     issued_at,
     paid_at,
     (status = 'paid' and paid_at is not null) as is_paid, -- single field for PAID invoice logic
