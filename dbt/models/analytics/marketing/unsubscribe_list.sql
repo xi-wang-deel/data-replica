@@ -26,6 +26,7 @@ where property_hs_email_optout = true
     or property_hs_email_optout_26592387 = true
     or property_hs_email_optout_29808666 = true
     or property_hs_email_optout_48988883 = true
+    or property_hs_email_optout_55120038 = true
 group by 1
 union
 select
