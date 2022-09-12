@@ -239,6 +239,7 @@ select
     ur2.pod_affiliation as assigned_agent_pod,
     ur2.user_age as assigned_agent_age,
     ur2.agent_cohort as assigned_agent_cohort,
+    ur2.agent_cohort_starting_flag as agent_cohort_starting_flag,
     iff(t.updated > ur2.agent_cohort_starting_flag, true, false) as assigned_agent_cohort_flag,
     ur2.iana_time_zone as assigned_agent_timezone,
     case
