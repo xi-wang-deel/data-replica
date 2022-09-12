@@ -355,6 +355,13 @@ view: paid_performance {
       drill_fields: [detail*]
     }
 
+    measure: cost_per_demo_form_submitted {
+      type:  number
+      value_format: "$###,###.00"
+      sql: ${spend}/NULLIF(${demo_form_submitted},0) ;;
+      drill_fields: [detail*]
+    }
+
     measure: cost_per_demo_booked {
       type:  number
       value_format: "$###,###.00"
