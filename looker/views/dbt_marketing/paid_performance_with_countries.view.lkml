@@ -180,7 +180,6 @@ view: paid_performance_with_countries {
       type:  number
       value_format: "$###,###.00"
       sql: ${spend}/NULLIF(${demo_form_submitted},0) ;;
-      drill_fields: [detail*]
     }
 
   measure: cost_per_demo_booked {
