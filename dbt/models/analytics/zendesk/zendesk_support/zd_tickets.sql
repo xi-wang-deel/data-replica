@@ -312,6 +312,18 @@ zd_with_jira_done as (
     from
         {{ ref('zd_jira_links')}} as jl
     group by 1
+),
+
+first_escalated_at as (
+    select
+        tg.ticket_id,
+        tg.tag,
+        tg.updated as first_escalated_at
+    from
+        raw.zendesk_support.ticket_tag_history as tg
+    where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'escalated_from_support')
+    and tg.tagged = true
+    qualify row_number() over(partition by tg.ticket_id order by tg.updated asc) = 1
 )
 
 select
@@ -481,7 +493,8 @@ select
     pt.zd_profile_type,
     atg.admin_tag,
     sft.sf_tier,
-    sfz.sf_team_size
+    sfz.sf_team_size,
+    fet.first_escalated_at
 
 from {{ source('zendesk_support', 'ticket') }} as tic
     left join {{ source('zendesk_support', 'user') }} as ur
@@ -528,3 +541,5 @@ from {{ source('zendesk_support', 'ticket') }} as tic
         on zdes.ticket_id = tic.id
     left join zd_with_jira_done as zdji
         on zdji.ticket_id = tic.id
+    left join first_escalated_at as fet
+        on fet.ticket_id = tic.id
