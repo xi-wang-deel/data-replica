@@ -11,7 +11,7 @@ with final_heap_model as (
         {{ ref('attribution_whole_funnel_pivot') }}
     where
         period >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads')--, 'quora_paid_ads', 'capterra')
+        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads')
     order by 1 desc
 ),
 
@@ -25,7 +25,7 @@ all_platform_data as (
 all_platform_data_channels as (
     select *
     from all_platform_data
-    where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'capterra', 'quora_paid_ads')
+    where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads')
 ),
 
 all_platform_data_google as (
@@ -39,7 +39,7 @@ resources_downloaded as (
         DATE_TRUNC(day, submitted_at)::date as day,
         channel,
         campaign,
-        SUM(resource_downloaded) as resources_downloaded
+        sum(resource_downloaded) as resources_downloaded
     from --analytics.dbt_marketing.resource_downloads_attribution
         {{ ref('resource_downloads_attribution') }}
     group by 1,2,3

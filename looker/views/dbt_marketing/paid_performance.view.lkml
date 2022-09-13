@@ -134,8 +134,8 @@ view: paid_performance {
       allowed_value: { label: "Demo Booked MTD" value: "demo_booked_mtd" }
       allowed_value: { label: "Demo Converted" value: "demo_converted" }
       allowed_value: { label: "Demo Converted MTD" value: "demo_converted_mtd" }
-      allowed_value: { label: "Cost per Demo Booked" value: "cost_per_demo_booked" }
-      allowed_value: { label: "Cost per Demo Converted" value: "cost_per_demo_converted" }
+      allowed_value: { label: "Cost per Demo Booked Acq" value: "cost_per_demo_booked_acq" }
+      allowed_value: { label: "Cost per Demo Converted Acq" value: "cost_per_demo_converted_acq" }
       allowed_value: { label: "Ratio Demo Booked to Converted" value: "ratio_demo_booked_to_converted" }
     }
 
@@ -153,8 +153,8 @@ view: paid_performance {
         WHEN {% parameter measure_selector %} = 'demo_booked_mtd' THEN ${demo_booked_MTD}
         WHEN {% parameter measure_selector %} = 'demo_converted' THEN ${demo_converted}
         WHEN {% parameter measure_selector %} = 'demo_converted_mtd' THEN ${demo_converted_MTD}
-        WHEN {% parameter measure_selector %} = 'cost_per_demo_booked' THEN ${cost_per_demo_booked}
-        WHEN {% parameter measure_selector %} = 'cost_per_demo_converted' THEN ${cost_per_demo_converted}
+        WHEN {% parameter measure_selector %} = 'cost_per_demo_booked_acq' THEN ${cost_per_demo_booked_acq}
+        WHEN {% parameter measure_selector %} = 'cost_per_demo_converted_acq' THEN ${cost_per_demo_converted_acq}
         WHEN {% parameter measure_selector %} = 'ratio_demo_booked_to_converted' THEN ${ratio_demo_booked_to_converted}
         ELSE NULL
       END ;;
