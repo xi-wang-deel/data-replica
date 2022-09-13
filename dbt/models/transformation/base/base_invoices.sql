@@ -242,7 +242,8 @@ select
 
     case
         when (i.status = 'processing' 
-                or i.shield_shielded_status = 'processing')
+                or (i.status = 'pending'
+                    and i.shield_shielded_status = 'processing'))
             and i.contract_id > 0
             and i.amount > 0
             then 'processing'
@@ -250,7 +251,8 @@ select
             and i.shield_shielded_status = 'pending'
             and i.contract_id > 0
             and i.amount > 0
-            and current_timestamp() <= i.due_date
+            and (current_timestamp() <= i.due_date
+                or i.due_date is null)
             then 'pending'
         -- overdue if pending and past due date
         when i.status = 'pending' 
