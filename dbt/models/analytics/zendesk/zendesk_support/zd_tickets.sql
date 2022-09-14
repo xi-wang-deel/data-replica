@@ -317,13 +317,12 @@ zd_with_jira_done as (
 first_escalated_at as (
     select
         tg.ticket_id,
-        tg.tag,
-        tg.updated as first_escalated_at
+        min(tg.updated) as first_escalated_at
     from
         raw.zendesk_support.ticket_tag_history as tg
     where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'escalated_from_support')
     and tg.tagged = true
-    qualify row_number() over(partition by tg.ticket_id order by tg.updated asc) = 1
+    group by 1
 )
 
 select
