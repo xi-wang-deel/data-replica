@@ -5,32 +5,58 @@
     tags = ["hourly", "revenue"],
 ) }}
 
-with invoices_revenue as (
+with health_fee_revenue as (
     select
         contract_id,
+        'health_fee_revenue' as revenue_type,
         date_trunc('month', invoice_issued_at) as date_month,
-        sum(health_fee_usd) as health_fee_usd,
-        sum(pension_fee_usd) as pension_fee_usd
+        sum(health_fee_usd) as revenue_usd
     from {{ ref('fact_eor_revenue_grid') }}
-    group by 1, 2
+    group by 1, 2, 3
+),
+
+pension_fee_revenue as (
+    select
+        contract_id,
+        'pension_fee_revenue' as revenue_type,
+        date_trunc('month', invoice_issued_at) as date_month,
+        sum(pension_fee_usd) as revenue_usd
+    from {{ ref('fact_eor_revenue_grid') }}
+    group by 1, 2, 3
 ),
 
 premium_share_revenue as (
     select
         contract_id,
+        'premium_share_revenue' as revenue_type,
         date_trunc('month', event_timestamp) as date_month,
-        sum(revenue_premium_share_usd) as revenue_premium_share_usd
+        sum(revenue_premium_share_usd) as revenue_usd
     from {{ ref('fact_eor_healthcare_events') }}
     where event_type in ('first_enrolment', 'ongoing_enrolment', 'change_of_enrolment')
-    group by 1, 2
+    group by 1, 2, 3
+),
+
+merged as (
+    select *
+    from health_fee_revenue
+
+    union all
+
+    select *
+    from pension_fee_revenue
+
+    union all
+
+    select *
+    from premium_share_revenue
 )
 
 select
-    ir.contract_id,
-    ir.date_month,
-    round(coalesce(ir.health_fee_usd, 0), 2) as health_fee_usd,
-    round(coalesce(ir.pension_fee_usd, 0), 2) as pension_fee_usd,
-    round(coalesce(psr.revenue_premium_share_usd, 0), 2) as revenue_premium_share_usd,
-    round(coalesce(ir.health_fee_usd, 0) + coalesce(ir.pension_fee_usd, 0) + coalesce(psr.revenue_premium_share_usd, 0), 2) as total_benefits_revenue_usd
-from invoices_revenue ir
-left join premium_share_revenue psr on ir.contract_id = psr.contract_id and ir.date_month = psr.date_month
+    contract_id,
+    date_month,
+    sum(case when revenue_type = 'health_fee_revenue' then revenue_usd end) as health_fee_usd,
+    sum(case when revenue_type = 'pension_fee_revenue' then revenue_usd end) as pension_fee_usd,
+    sum(case when revenue_type = 'premium_share_revenue' then revenue_usd end) as revenue_premium_share_usd,
+    sum(revenue_usd) as total_benefits_revenue_usd
+from merged
+group by 1, 2
