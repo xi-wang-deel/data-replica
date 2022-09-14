@@ -212,8 +212,8 @@ select
     t.amount / i.conversion_rate as early_payout_fee_usd,
     rci.transformed_contract_oid,
     rci.outstanding_balance_payment_id,
-    coalesce(cs.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
-    coalesce(cs.client_profile_id, i.client_profile_id) as transformed_client_profile_id,
+    coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
+    coalesce(cs_internal.client_profile_id, i.client_profile_id) as transformed_client_profile_id,
 
     --hourly_report_pivoted fields for finance csv tables
     {% for col in hourly_report_cols -%}
@@ -263,8 +263,11 @@ from
         and t.transaction_type = 'pay_out'
     left join deel_fees_related_contract_id as rci
         on rci.invoice_id = i.invoice_id
+    left join {{ active_snapshot('contract_snapshot') }} as cs_internal
+        on cs_internal.contract_oid = rci.transformed_contract_oid
     left join {{ active_snapshot('contract_snapshot') }} as cs
-        on cs.contract_oid = rci.transformed_contract_oid
+        on cs.contract_id = i.contract_id
+        and cs.contract_id > 0
     left join hourly_report_pivoted as hrp
         on hrp.invoice_id = i.invoice_id
     left join child_invoices_deel_fees_aggregated as dfa
