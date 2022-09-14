@@ -354,6 +354,14 @@ select
     tic.submitter_id,
     ur.name as submitter_name,
     ur.role as submitter_role,
+    case
+        when tf.form_name = 'Support Internal requests' and ur.role = 'agent'
+        then ur.support_team_lead
+    end as internal_help_requester_team_lead,
+    case
+        when tf.form_name = 'Support Internal requests' and ur.role = 'agent'
+        then ur.pod_affiliation
+    end as internal_help_requester_pod,
     tic.ticket_form_id,
     tf.form_name,
     tic.type,
@@ -496,7 +504,7 @@ select
     fet.first_escalated_at
 
 from {{ source('zendesk_support', 'ticket') }} as tic
-    left join {{ source('zendesk_support', 'user') }} as ur
+    left join {{ ref('zd_users') }} as ur
         on tic.submitter_id = ur.id
     left join deel_decision_on_root_cause as dar
         on dar.ticket_id = tic.id

@@ -346,6 +346,11 @@ view: tickets_field_history {
     sql: ${TABLE}.assignment_time ;;
   }
 
+  dimension: assigned_agent_requested_internal_help {
+    type: yesno
+    sql: ${TABLE}.requested_internal_help ;;
+  }
+
   ########### MEASURES #################
   ######################################
 

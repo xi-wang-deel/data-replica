@@ -28,6 +28,18 @@ tag_short_hold_exit as (
     and t.tagged = 'TRUE'
 ),
 
+requests_internal_help_tag as (
+    select
+        t.ticket_id,
+        t.user_id as tagger_id,
+        t.updated
+    from {{ source('zendesk_support', 'ticket_tag_history') }} as t
+    where t.tag ilike '%internal_help%' -- cause has multiple tags that start like this
+    and t.tagged = true
+    and t.user_id != 387334646758
+    qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1 -- only care about first tag, that repeats in each automation trigger
+),
+
 
 ticket_created_time as (
     select
@@ -263,7 +275,10 @@ select
        when ca.new_status in ('reopened_in_first_hour', 'reopened') then datediff(seconds, t.updated, coalesce(mr.response_time, ca.following_status_update))
     end as time_to_response_seconds,
     iff(agt.initially_assigned is null, t.updated, agt.initially_assigned) as assignment_time,
-    datediff(seconds, coalesce(agt.initially_assigned, t.updated),coalesce(mr.response_time, ca.following_status_update)) as waiting_time_seconds    ----time between assignment and response/status change
+    datediff(seconds, coalesce(agt.initially_assigned, t.updated),coalesce(mr.response_time, ca.following_status_update)) as waiting_time_seconds,    ----time between assignment and response/status change
+    case
+        when ca.new_status = 'new' and riht.tagger_id is not null then true
+    end as requested_internal_help
 from {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join {{ source('zendesk_support', 'user') }} as ur
             on t.user_id = ur.id
@@ -303,4 +318,8 @@ from {{ source('zendesk_support', 'ticket_field_history') }} as t
         on agt.ticket_id = t.ticket_id
         and agt.updated = t.updated
         and agt.new_status = ca.new_status
+    left join requests_internal_help_tag as riht
+        on riht.ticket_id = t.ticket_id
+        and riht.tagger_id = ca.following_user
+        and date_trunc(day, riht.updated) = date_trunc(day, t.updated)
 

@@ -347,6 +347,18 @@ view: tickets{
     description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
   }
 
+  dimension: internal_help_requester_team_lead {
+    type: string
+    sql: ${TABLE}.internal_help_requester_team_lead ;;
+    description: "The Team of the user who requested help"
+  }
+
+  dimension: internal_help_requester_pod {
+    type: string
+    sql: ${TABLE}.internal_help_requester_pod ;;
+    description: "The POD of the user who requested help."
+  }
+
   dimension: ticket_age_days_tier {
     description: "Tiered ticket age in days"
     type: tier
