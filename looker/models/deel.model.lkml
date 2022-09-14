@@ -378,6 +378,13 @@ explore: parent_invoices {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
   }
 
+  join: parent_organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${parent_invoices.organization_id} = ${parent_organization.id} ;;
+  }
+
   join: client {
     from: dim_profile
     type: left_outer
