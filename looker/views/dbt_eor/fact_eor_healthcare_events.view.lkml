@@ -7,25 +7,15 @@ view: fact_eor_healthcare_events {
     sql: ${TABLE}."EOR_CONTRACT_ID" ;;
   }
 
-  # dimension: premium_paid {
-  #   type: number
-  #   sql: ${TABLE}."PREMIUM_PAID" ;;
-  # }
-
-  # dimension: premium_paid_usd {
-  #   type: number
-  #   sql: ${TABLE}."PREMIUM_PAID_USD" ;;
-  # }
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
 
   dimension: employee_selected_health_plan_id {
     type: number
     sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID" ;;
   }
-
-  # dimension: revenue_premium_share_usd {
-  #   type: number
-  #   sql: ${TABLE}."REVENUE_PREMIUM_SHARE_USD" ;;
-  # }
 
   dimension_group: event_timestamp {
     type: time

@@ -10,6 +10,7 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../models/eor.model.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
+include: "../views/dbt_revenue/*.view.lkml"
 
 
 ################
@@ -403,6 +404,12 @@ explore: eor_contracts {
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_contract_id} = ${healthcare_events.eor_contract_id} ;;
+  }
+  join: eor_benefit_revenues {
+    from: fact_eor_benefit_revenues
+    type: left_outer
+    sql_on: ${eor_contracts_base.contract_id} = ${eor_benefit_revenues.contract_id} ;;
+    relationship: one_to_many
   }
 
 }
