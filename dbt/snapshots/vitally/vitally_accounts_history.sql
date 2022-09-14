@@ -36,93 +36,15 @@ with clients_stats as (
         sum(count_new_contracts) as count_new_contracts,
         sum(count_waiting_for_client_sign_contracts) as count_waiting_for_client_sign_contracts,
         sum(count_waiting_for_contractor_sign_contracts) as count_waiting_for_contractor_sign_contracts,
-        sum(count_waiting_for_employee_sign_contracts) as count_waiting_for_employee_sign_contracts,
-        -- invoices (min and max of max of status change tracking)
-        min(min_processing_start) as min_processing_start,
-        max(count_days_processing) as count_days_processing,
-        min(min_pending_start) as min_pending_start,
-        max(count_days_pending) as count_days_pending
+        sum(count_waiting_for_employee_sign_contracts) as count_waiting_for_employee_sign_contracts
     from {{ ref('vitally_users') }} vu
     where user_type = 'client'
     group by 1
 ),
 
-outstanding_invoices_input as (
-    select distinct -- distinct as we can have many payment cycles for one invoice, we just need to have one to count and sum the amount in the nest subquery
-        dt.organization_id,
-        inv.eor_team_id,
-        inv.invoice_id,
-        inv.amount_usd
-    from {{ ref('fact_invoices') }} inv
-        join {{ ref('dim_team') }} dt
-            on dt.team_id = inv.team_id
-        join {{ ref('fact_invoices_payment_cycles') }} ipc
-            on ipc.invoice_id = inv.invoice_id
-        join {{ ref('fact_payment_cycle') }} pc
-            on pc.payment_cycle_id = ipc.payment_cycle_id
-    where
-        pc.status = 'overdue' -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
-        and inv.status = 'pending'
-        and inv.amount_usd != 0
-        and inv.client_profile_id != 94040
-),
-
-outstanding_invoices as (
-    select
-        organization_id,
-        'client' as user_type,
-        count(distinct(case when eor_team_id is not null then invoice_id end)) as count_eor_outstanding_invoices,
-        count(*) as count_outstanding_invoices,
-        round(sum(amount_usd),2) as total_invoice_amount_usd_outstanding_invoices
-    from outstanding_invoices_input
-    group by 1
-),
-
-pending_invoices_input as (
-    select distinct
-        dt.organization_id,
-        fi.invoice_id,
-        fi.amount_usd
-    from {{ ref('fact_invoices') }} fi
-        join {{ ref('dim_team') }} dt
-            on dt.team_id = fi.team_id
-        left join {{ ref('fact_invoices_payment_cycles') }} ipc
-            on ipc.invoice_id = fi.invoice_id
-        left join {{ ref('fact_payment_cycle') }} pc
-            on pc.payment_cycle_id = ipc.payment_cycle_id
-    where
-        fi.status = 'pending'
-        and fi.amount_usd != 0
-        and fi.contract_id > 0
-        and (pc.payment_cycle_id is null or pc.status not in ('overdue', 'deleted', 'completed')) -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
-        and fi.client_profile_id != 94040
-),
-
-pending_invoices as (
-    select
-        organization_id,
-        'client' as user_type,
-        count(*) as count_pending_invoices,
-        round(sum(fi.amount_usd),2) as usd_amount_pending_invoices
-    from pending_invoices_input fi
-    group by 1
-),
-
-processing_invoices as (
-    select
-        dt.organization_id,
-        'client' as user_type,
-        count(*) as count_processing_invoices,
-        round(sum(fi.amount_usd),2) as usd_amount_processing_invoices
-    from {{ ref('fact_invoices') }} fi
-        join {{ ref('dim_team') }} dt
-            on dt.team_id = fi.team_id
-    where
-        fi.status = 'processing'
-        and fi.amount_usd != 0
-        and fi.contract_id > 0
-        and fi.client_profile_id != 94040
-    group by 1
+invoice_report_organization as (
+    select *
+    from {{ ref('invoice_report_organization') }}
 ),
 
 contracts_req_sign as (
@@ -297,16 +219,19 @@ select
        cs.count_waiting_for_employee_sign_contracts,
 
        -- INVOICES
-       cs.min_pending_start,
-       cs.count_days_pending,
-       pi.count_pending_invoices,
-       pi.usd_amount_pending_invoices,
-       cs.min_processing_start,
-       cs.count_days_processing,
-       pri.count_processing_invoices,
-       pri.usd_amount_processing_invoices,
-       oi.count_outstanding_invoices,
-       oi.total_invoice_amount_usd_outstanding_invoices,
+       iro.count_eor_overdue_invoices as count_eor_outstanding_invoices,
+       iro.min_overdue_start as min_outstanding_start,
+       datediff(day, iro.min_overdue_start::date, current_date) as count_days_outstanding,
+       iro.count_overdue_invoices as count_outstanding_invoices,
+       iro.usd_amount_overdue_invoices as total_invoice_amount_usd_outstanding_invoices,
+       iro.min_pending_start,
+       datediff(day, iro.min_pending_start::date, current_date) as count_days_pending,
+       iro.count_pending_invoices,
+       iro.usd_amount_pending_invoices,
+       iro.min_processing_start,
+       datediff(day, iro.min_processing_start::date, current_date) as count_days_processing,
+       iro.count_processing_invoices,
+       iro.usd_amount_processing_invoices,
 
        -- Pending Signature
        ars.count_amends_req_sign,
@@ -340,12 +265,8 @@ from
         and psc.analysed_month = date_trunc(month, current_date) - interval '1 months'
     left join last_month_active_contracts lmac
         on lmac.organization_id = po.organization_id
-    left join outstanding_invoices oi
-        on oi.organization_id = po.organization_id
-    left join pending_invoices pi
-        on pi.organization_id = po.organization_id
-    left join processing_invoices pri
-        on pri.organization_id = po.organization_id
+    left join invoice_report_organization iro
+        on iro.organization_id = po.organization_id
     left join contracts_req_sign crs
         on crs.organization_id = po.organization_id
     left join amends_req_sign ars
