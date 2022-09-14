@@ -11,7 +11,7 @@ with final_heap_model as (
         {{ ref('attribution_whole_funnel_pivot') }}
     where
         period >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads')
+        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople')
     order by 1 desc
 ),
 
@@ -25,7 +25,7 @@ all_platform_data as (
 all_platform_data_channels as (
     select *
     from all_platform_data
-    where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads')
+    where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople')
 ),
 
 all_platform_data_google as (

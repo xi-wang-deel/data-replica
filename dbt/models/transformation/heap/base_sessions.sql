@@ -65,6 +65,8 @@ select
         when (utm_source like '%capterra%') and utm_medium in ('company_profile', 'cpc', 'cpm') then 'capterra'
         when (utm_source like '%g2%') and utm_medium = 'company_profile' then 'g2'
         when (utm_source like '%geekonomy%') and utm_medium = 'podcast' then 'geekonomy'
+        when utm_source = 'naturalint' and utm_medium = 'cpc' then 'natural_intelligence'
+        when utm_source = 'peoplemanagingpeople' and utm_medium = 'cpc' then 'peoplemanagingpeople'
         when (utm_source not like '%google%'
                 and utm_source not like '%facebook%' and utm_source != 'fb' and utm_source not like '%instagram%' and utm_source != 'ig'
                 and utm_source not like '%twitter%' and utm_source != 'tw'
