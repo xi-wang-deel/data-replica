@@ -880,6 +880,26 @@ view: tickets{
     description: "Tickets with a tag requested to be excluded by CX."
   }
 
+  dimension_group: first_escalated {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.first_escalated_at ;;
+  }
+
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
   ##############################################################
@@ -1913,7 +1933,8 @@ view: tickets{
     type: count_distinct
     group_label: "CX measures"
     sql: case when ${was_incorrectly_escalated} = 'Yes' then ${id} end ;;
-    drill_fields: [ticket_detail*]
+    filters: [was_incorrectly_escalated: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
   }
 
   measure: incorrectly_escalated_percentage {
@@ -1921,7 +1942,7 @@ view: tickets{
     group_label: "CX measures"
     value_format: "0.0%"
     sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
-    drill_fields: [ticket_detail*]
+    drill_fields: [ticket_escalated_detail*]
   }
 
   ###################
@@ -2547,11 +2568,34 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+  measure: count_created_escalated_same_day_tickets {
+    group_label: "CX measures"
+    type: count
+    filters: [is_created_escalated_same_day: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+ measure: count_created_escalated_or_solved_same_day {
+   group_label: "CX measures"
+   type: count
+   filters: [is_created_escalated_or_solved_same_day: "Yes"]
+   drill_fields: [ticket_detail*]
+ }
+
+###############
+ #measure: escalation_rate {
+ #  group_label: "CX measures"
+ #  type: number
+ #  value_format: "0.00%"
+ #  sql: ${count_solved_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
+ #  drill_fields: [ticket_detail*]
+ #}
+
   measure: escalation_rate {
     group_label: "CX measures"
     type: number
     value_format: "0.00%"
-    sql: ${count_solved_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
+    sql: ${count_created_escalated_same_day_tickets} / nullif(${count_created_escalated_or_solved_same_day},0);;
     drill_fields: [ticket_detail*]
   }
 
@@ -3545,7 +3589,7 @@ view: tickets{
   }
 
   set: ticket_escalated_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, is_norah_escalated_by_cx  ]
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, was_incorrectly_escalated, escalator_name  ]
   }
 
   set: cs_aggregates {
@@ -3652,6 +3696,19 @@ view: tickets{
   dimension: is_solved {
     type: yesno
     sql: ${status} = 'solved' OR ${status} = 'closed' ;;
+  }
+
+  # Customize: Define what makes a ticket created and escalated the same day
+  dimension: is_created_escalated_same_day {
+    type: yesno
+    hidden:  yes
+    sql: case when date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) then true end ;;
+  }
+
+  dimension: is_created_escalated_or_solved_same_day {
+    type: yesno
+    hidden:  yes
+    sql: case when (date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) or date_trunc(day,${created_date}::date) = date_trunc(day,${tickets_history_fact.first_solved_date}::date)) then true end ;;
   }
 
   # Customize: Define your subject category buckets
