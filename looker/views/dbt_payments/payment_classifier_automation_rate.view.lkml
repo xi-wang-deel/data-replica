@@ -1,21 +1,24 @@
 view: payment_classifier_automation_rate {
-  sql_table_name: "DBT_PAYMENTS"."FACT_PAYMENT_CLASSIFIER_AUTOMATION_RATE"
+  sql_table_name: "DBT_PAYMENTS"."PAYMENT_CLASSIFIER_AUTOMATION_RATE"
     ;;
 
   dimension_group: month {
     type: time
     timeframes: [
       raw,
+      time,
+      date,
+      week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}."REQUEST_CREATED_AT";;
+    sql: ${TABLE}."MONTH";;
   }
-  
-  dimension: amount_usd {
-    type: number
-    sql: ${TABLE}."AMOUNT_USD" ;;
+
+  dimension: payment_type {
+    type: string
+    sql: ${TABLE}."PAYMENT_TYPE" ;;
   }
 
   measure: count {
