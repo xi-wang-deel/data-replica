@@ -35,21 +35,6 @@ with base_invoice_report as (
     where inv.receivable_status in ('pending', 'overdue', 'processing')
 ),
 
-earliest_overdue_status as (
-    select
-        invoice_id,
-        min(dbt_valid_from) as min_overdue_start
-    from {{ ref('invoices_snapshot') }}
-    where status = 'pending'
-        and shield_shielded_status = 'pending'
-        and contract_id > 0
-        and amount > 0
-        and dbt_valid_from > due_date
-        and deleted_at is null
-        and _fivetran_deleted = false
-    group by 1
-),
-
 earliest_pending_status as (
     select
         invoice_id,
@@ -59,8 +44,6 @@ earliest_pending_status as (
         and shield_shielded_status = 'pending'
         and contract_id > 0
         and amount > 0
-        and (dbt_valid_from <= due_date
-            or due_date is null)
         and deleted_at is null
         and _fivetran_deleted = false
     group by 1
@@ -94,13 +77,11 @@ select
     br.due_date,
     br.amount_usd,
     case
-        when br.receivable_status = 'overdue' then eos.min_overdue_start
+        when br.receivable_status = 'overdue' then br.due_date -- use due date as min date for overdue invoices
         when br.receivable_status = 'pending' then eps.min_pending_start
         when br.receivable_status = 'processing' then eprs.min_processing_start
     end as min_status_change_at
 from base_invoice_report br
-    left join earliest_overdue_status eos
-        on eos.invoice_id = br.invoice_id
     left join earliest_pending_status eps
         on eps.invoice_id = br.invoice_id
     left join earliest_processing_status eprs
