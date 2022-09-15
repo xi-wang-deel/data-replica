@@ -36,4 +36,4 @@ select
 from
     {{ ref('pageviews') }}
 where heap_domain = 'www.deel.com'
-and heap_page_path in ('/employee-cost-calculator', '/salary-insights', '/employment-comparison', '/take-home-pay-calculator')
+and heap_page_path in ('/employee-cost-calculator', '/salary-insights', '/employment-comparison', '/take-home-pay-calculator', '/benefits-tool')
