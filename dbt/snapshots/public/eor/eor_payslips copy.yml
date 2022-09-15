@@ -1,0 +1,5 @@
+version: 2
+
+snapshots:
+  - name: eor_payslip_approvals_snapshot
+    description: Check the approver of payslip packages

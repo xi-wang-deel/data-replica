@@ -42,6 +42,7 @@ sources:
       - name: payment_cycle
       - name: payrollhourlyreport
       - name: payrolls
+      - name: payslipapprovals
       - name: payslips
       - name: profile
       - name: profileevents
