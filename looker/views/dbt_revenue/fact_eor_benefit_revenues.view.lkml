@@ -10,10 +10,6 @@ view: fact_eor_benefit_revenues {
   dimension_group: date_month {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
       month,
       quarter,
       year
@@ -44,20 +40,30 @@ view: fact_eor_benefit_revenues {
   measure: sum_health_fee_usd {
     type: sum
     sql: ${health_fee_usd} ;;
+    value_format_name:: currency_value_format
   }
 
   measure: sum_pension_fee_usd {
     type: sum
     sql: ${pension_fee_usd} ;;
+    value_format_name:: currency_value_format
   }
 
   measure: sum_revenue_premium_share_usd {
     type: sum
     sql: ${revenue_premium_share_usd} ;;
+    value_format_name:: currency_value_format
   }
 
   measure: sum_total_benefits_revenue_usd {
     type: sum
     sql: ${total_benefits_revenue_usd} ;;
+    value_format_name:: currency_value_format
+  }
+
+  measure: avg_total_benefits_revenue_usd {
+    type: average
+    sql: case when ${total_benefits_revenue_usd} > 0 then ${total_benefits_revenue_usd} end ;;
+    value_format_name:: currency_value_format
   }
 }

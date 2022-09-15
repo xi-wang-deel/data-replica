@@ -476,3 +476,7 @@ explore: eors {
     sql_on: ${eor_contracts_base.eor_id} = ${eors.eor_id} ;;
   }
 }
+
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
