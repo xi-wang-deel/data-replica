@@ -117,6 +117,11 @@ view: inbound_leads {
     sql: ${TABLE}."INBOUND_PRODUCT_INTEREST" ;;
   }
 
+  dimension: sfdc_campaign {
+    type: string
+    sql: ${TABLE}."SFDC_CAMPAIGN" ;;
+  }
+
   dimension_group: lead_created {
     type: time
     timeframes: [
