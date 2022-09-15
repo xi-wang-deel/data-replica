@@ -740,16 +740,30 @@ view: fact_eor_contracts {
 # EOR EX DASHBOARD: TIME FROM QUOTE RESPONDED TO MSA SIGNED BY CLIENT [HOURS]
   measure: time_to_onboard_employee_median {
     type: median
-    label: "p50 (median)"
+    label: "p50 (median) hours"
     group_label: "Time to onboard employee [hours]"
-    sql: datediff(hours, ${contract.client_signed_time},${employee_contract.contractor_signed_time});;
+    sql: datediff(hours, ${contract.client_signed_time},${employee_contract.client_signed_time});;
+  }
+
+  measure: time_to_onboard_employee_median_days {
+    type: median
+    label: "p50 (median) days"
+    group_label: "Time to onboard employee [days]"
+    sql: datediff(days, ${contract.client_signed_time},${employee_contract.client_signed_time});;
   }
 
   measure: time_to_onboard_employee_average {
     type: average
-    label: "AVG"
+    label: "AVG hours"
     group_label: "Time to onboard employee [hours]"
-    sql: datediff(hours, ${contract.client_signed_time},${employee_contract.contractor_signed_time});;
+    sql: datediff(hours, ${contract.client_signed_time},${employee_contract.client_signed_time});;
+  }
+
+  measure: time_to_onboard_employee_average_days {
+    type: average
+    label: "AVG days"
+    group_label: "Time to onboard employee [days]"
+    sql: datediff(days, ${contract.client_signed_time},${employee_contract.client_signed_time});;
   }
 
   measure: time_quote_responded_to_client_signs_msa_median {
