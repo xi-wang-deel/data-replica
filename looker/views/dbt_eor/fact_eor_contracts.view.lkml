@@ -671,6 +671,12 @@ view: fact_eor_contracts {
     drill_fields: [detail*, management_fee_usd, eor_management_commission]
   }
 
+  measure: count_distinct_employment_country {
+    type: count_distinct
+    sql: ${employment_country};;
+  }
+
+
 # EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO QUOTE RESPONDED [MINUTES]
   measure: quote_responded_time_p10 {
     type: percentile
