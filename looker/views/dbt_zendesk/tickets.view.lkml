@@ -79,16 +79,6 @@ view: tickets{
     html: {{ rendered_value | date: "%R" }};;
   }
 
-  dimension: custom_github_issue {
-    type: string
-    sql: ${TABLE}.custom_github_issue ;;
-  }
-
-  dimension: custom_relevant_integration {
-    type: string
-    sql: ${TABLE}.custom_relevant_integration ;;
-  }
-
   dimension: custom_root_cause_support {
     type: string
     sql: ${TABLE}.custom_root_cause_support ;;
@@ -156,11 +146,6 @@ view: tickets{
       year
     ]
     sql: ${TABLE}.last_root_cause_date ;;
-  }
-
-  dimension: custom_ticket_type {
-    type: string
-    sql: ${TABLE}.custom_ticket_type ;;
   }
 
   dimension: custom_employee_country {
@@ -910,6 +895,18 @@ view: tickets{
       month_name
     ]
     sql: ${TABLE}.first_escalated_at ;;
+  }
+
+  dimension: internal_request_original_ticket_id {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.internal_request_original_ticket_id ;;
+  }
+
+  dimension: original_ticket_was_incorrectly_escalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.original_ticket_was_incorrectly_escalated ;;
   }
 
   ##############################################################
