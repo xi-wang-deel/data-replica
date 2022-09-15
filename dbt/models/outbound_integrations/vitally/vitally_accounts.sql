@@ -32,6 +32,7 @@ select
     sf_csm_email,
     status,
     latest_saas_change,
+    latest_total_rev_change,
     latest_active_contracts_change,
     pts_target_first_payment_date,
     pts_target_achieved,
@@ -73,6 +74,7 @@ select
     total_revenue,
     total_eor_revenue,
     total_contractor_revenue,
+    total_saas_revenue,
     total_shield_revenue,
     total_other_revenue,
     dbt_updated_at as updated_at

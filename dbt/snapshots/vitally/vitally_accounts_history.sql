@@ -87,6 +87,7 @@ reve_stats as (
     select
         fr.organization_id,
         round(sum(fr.revenue_in_usd), 2) as total_revenue,
+        round(sum(iff(rs.is_saas = true, fr.revenue_in_usd, 0)), 2) as total_saas_revenue,
         round(sum(iff(rs.revenue_category = 'EOR', fr.revenue_in_usd, 0)), 2) as total_eor_revenue,
         round(sum(iff(rs.revenue_category = 'Contractor fees', fr.revenue_in_usd, 0)), 2) as total_contractor_revenue,
         round(sum(iff(rs.revenue_category = 'Deel shield', fr.revenue_in_usd, 0)), 2) as total_shield_revenue,
@@ -97,24 +98,38 @@ reve_stats as (
     group by 1
 ),
 
-previous_saas_revenues as (
+latest_revenue_input as (
     select
-        cr.organization_id,
-        cr.analysed_month,
-        sum(cr.current_revenue) as current_revenue
-    from {{ ref('churn_and_retention_2mth_org_level') }} cr
+        fr.organization_id,
+        iff(rs.is_saas = true, 'saas', 'other') as type, -- separate revenue into two categories, to be summed later for TOTAL
+        type || datediff(month, date_trunc(month, fr.sales_revenue_date), date_trunc(month, current_date)) as month_num,
+            -- concatenate the month with type to create pivot, important to use both fields as you will generate saas and other for month 1 and 2
+        round(sum(fr.revenue_in_usd), 2) as value
+    from
+        {{ ref('fact_revenues') }} fr
+        join {{ ref('dim_revenue_stream') }} rs
+            on rs.revenue_stream_id = fr.revenue_stream_id
     where
-        cr.analysed_month in (date_trunc(month, current_date) - interval '1 months', date_trunc(month, current_date) - interval '2 months')
-    group by 1, 2
+         datediff(month, date_trunc(month, fr.sales_revenue_date), date_trunc(month, current_date)) in (1,2) -- filters for previous 2 months ONLY
+    group by 1,2,3
 ),
 
-prev_saas_change as (
+latest_revenue_comparison as (
     select
         organization_id,
-        analysed_month,
-        current_revenue as latest_revenue,
-        lag(current_revenue, 1) over (partition by organization_id order by analysed_month) as previous_revenue
-    from previous_saas_revenues
+        coalesce(sum(saas1),0) as sum_saas1, -- saas and other 1,2 fields are pulled from PIVOT table (represent last two completed months)
+        coalesce(sum(other1),0) as sum_other1,
+        coalesce(sum(saas2),0) as sum_saas2,
+        coalesce(sum(other2),0) as sum_other2,
+        sum_saas1 + sum_other1 as sum_total1, -- sum other and saas for TOTAL
+        sum_saas2 + sum_other2 as sum_total2,
+        round(coalesce(sum_saas1 - sum_saas2, 0) / nullif(sum_saas2,0),2) as latest_saas_change,
+        round(coalesce(sum_total1 - sum_total2, 0) / nullif(sum_total2,0),2) as latest_total_rev_change
+    from
+        latest_revenue_input
+        pivot(sum(value) for month_num in ('saas1', 'other1', 'saas2', 'other2')) -- pivot by concatenated field to show all values
+          as p (organization_id, type, saas1, other1, saas2, other2)
+    group by 1
 ),
 
 last_month_active_contracts as (
@@ -194,7 +209,8 @@ select
            when po.is_churn = true then 'Churned'
            when po.is_churn = false then 'Not churned'
        end as status,
-       round(coalesce(psc.latest_revenue - psc.previous_revenue, 0) / nullif(psc.previous_revenue,0),2) as latest_saas_change,
+       lrc.latest_saas_change,
+       lrc.latest_total_rev_change,
        round((ifnull(cs.count_total_contracts_active,0) - ifnull(lmac.prev_contracts_active,0)) / nullif(lmac.prev_contracts_active,0),2) as latest_active_contracts_change,
        -- PTS Dimensions
        po.pts_target_first_payment_date,
@@ -250,6 +266,7 @@ select
        rs.total_revenue,
        rs.total_eor_revenue,
        rs.total_contractor_revenue,
+       rs.total_saas_revenue,
        rs.total_shield_revenue,
        rs.total_other_revenue,
        null::timestamp as deleted_at
@@ -260,9 +277,8 @@ from
         on cs.vitally_accounts_id = po.organization_id
     left join reve_stats rs
         on rs.organization_id = po.organization_id
-    left join prev_saas_change psc
-        on psc.organization_id = po.organization_id
-        and psc.analysed_month = date_trunc(month, current_date) - interval '1 months'
+    left join latest_revenue_comparison lrc
+        on lrc.organization_id = po.organization_id
     left join last_month_active_contracts lmac
         on lmac.organization_id = po.organization_id
     left join invoice_report_organization iro
