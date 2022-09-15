@@ -425,6 +425,22 @@ view: tickets_field_history {
     drill_fields: [ticket_id ,assigned_agent]
   }
 
+  measure: count_requested_internal_help_tickets {
+    label: "Count Internal Help Requested Tickets "
+    type: count_distinct
+    sql: case when ${assigned_agent_requested_internal_help} = true then ${ticket_id} end;;
+    drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
+  }
+
+  measure: agent_assistance_rate {
+    type: number
+    label: "Assistance Rate % "
+    value_format: "0.00\%"
+    sql: ${count_requested_internal_help_tickets}/nullif(${count_distinct_tickets},0) * 100;;
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, assigned_agent_requested_internal_help]
+    description: "Internal help tickets an agent raises compared to the amount of tickets they handle"
+  }
+
 
   measure: max_updated_time {
     type: date

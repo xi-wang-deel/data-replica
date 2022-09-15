@@ -36,7 +36,7 @@ view: tickets_history_fact {
           FROM  dbt_zendesk_support.zd_tickets_comment
           LEFT JOIN dbt_zendesk_support.zd_users
             on zd_tickets_comment.user_id = zd_users.id
-          WHERE public = 'TRUE' and is_deel_agent = 'TRUE'
+          WHERE public = 'TRUE' and is_deel_agent = 'TRUE' and comment_author_role != 'Requester'
                AND (zd_users.role = 'agent' or zd_users.role is null)
       ) tc on tc.ticket_id = tfh.ticket_id and tc.comment_sequence = 1
       LEFT JOIN
