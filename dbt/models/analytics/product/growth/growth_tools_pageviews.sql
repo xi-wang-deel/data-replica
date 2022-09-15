@@ -35,5 +35,5 @@ select
     heap_previous_page
 from
     {{ ref('pageviews') }}
-where heap_domain = 'www.deel.com'
+where (heap_domain = 'www.deel.com' or heap_domain like '%deel.team%')
 and heap_page_path in ('/employee-cost-calculator', '/salary-insights', '/employment-comparison', '/take-home-pay-calculator', '/benefits-tool')
