@@ -477,6 +477,36 @@ explore: eors {
   }
 }
 
+explore: eor_payslip_approvals {
+  from: fact_eor_payslip_approvals
+  join: users {
+    from: dim_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_payslip_approvals.approver_user_id} = ${users.user_id} ;;
+  }
+  join: payslips {
+    from: fact_eor_payslips
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_payslip_approvals.payslip_id} = ${payslips.payslip_id} ;;
+  }
+  join: eor_contracts {
+    view_label: "EOR Contracts"
+    from: fact_eor_contracts
+    fields: [eor_contracts.employment_country, eor_contracts.eor_id]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payslips.eor_contract_id} = ${eor_contracts.eor_contract_id} ;;
+  }
+  join: eor {
+    from: dim_eors
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_contracts.eor_id} = ${eor.eor_id} ;;
+  }
+}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
