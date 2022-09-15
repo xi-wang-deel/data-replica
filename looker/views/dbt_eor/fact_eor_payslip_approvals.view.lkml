@@ -18,7 +18,7 @@ view: fact_eor_payslip_approvals {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_AT" ;;
   }
 
   dimension: payslip_id {
