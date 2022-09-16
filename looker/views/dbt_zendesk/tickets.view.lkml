@@ -2154,6 +2154,28 @@ view: tickets{
           end;;
   }
 
+  dimension: is_created_last_14_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${created_raw} is not null
+            and ${created_raw} between date_trunc('day', {% parameter date_selector %}) - interval '13 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_created_last_30_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${created_raw} is not null
+            and ${created_raw} between date_trunc('day', {% parameter date_selector %}) - interval '29 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+  }
+
 
   dimension: is_created_following_7_days {
     type: yesno
