@@ -203,7 +203,18 @@ assignment_time as (
     where tfh.new_status is not null
     group by 1, 2, 3, 4
     order by tfh.updated desc
-)
+),
+
+side_convo_type as (
+    select
+        t.id,
+        ti.custom_support_internal_help_request_type
+    from
+        {{ source('zendesk_support', 'ticket') }} as t
+    left join {{ source('zendesk_support', 'ticket') }} as ti
+        on t.custom_side_ticket_id = ti.id
+    where ti.custom_support_internal_help_request_type is not null
+    )
 
 select
     t.ticket_id,
@@ -278,7 +289,10 @@ select
     datediff(seconds, coalesce(agt.initially_assigned, t.updated),coalesce(mr.response_time, ca.following_status_update)) as waiting_time_seconds,    ----time between assignment and response/status change
     case
         when ca.new_status = 'new' and riht.tagger_id is not null then true
-    end as requested_internal_help
+    end as requested_internal_help,
+    case
+        when requested_internal_help = true then sct.custom_support_internal_help_request_type
+    end as internal_help_request_type
 from {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join {{ source('zendesk_support', 'user') }} as ur
             on t.user_id = ur.id
@@ -322,4 +336,6 @@ from {{ source('zendesk_support', 'ticket_field_history') }} as t
         on riht.ticket_id = t.ticket_id
         and riht.tagger_id = ca.following_user
         and date_trunc(day, riht.updated) = date_trunc(day, t.updated)
+    left join side_convo_type as sct
+        on sct.id = t.ticket_id
 
