@@ -378,6 +378,7 @@ view: growth_tools_events {
               when ${event_name} = 'App - Click - Upselling - Show me' then 'Upselling cards - Show me'
               when ${event_name} = 'App - View - Banner - Visualised' then 'Banners - Visualised'
               when ${event_name} = 'App - Click - Banner - Learn more' then 'Banners - Learn more'
+              when ${event_name} = 'Web - Click - Benefits Tool - View Benefits' then 'Benefits tool'
               end;;
   }
 
