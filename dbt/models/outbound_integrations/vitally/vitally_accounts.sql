@@ -34,6 +34,8 @@ select
     latest_saas_change,
     latest_total_rev_change,
     latest_active_contracts_change,
+    latest_paid_contracts_change,
+    latest_paid_contracts_diff,
     pts_target_first_payment_date,
     pts_target_achieved,
     pts_target_active_contracts,

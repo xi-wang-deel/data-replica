@@ -132,7 +132,7 @@ latest_revenue_comparison as (
     group by 1
 ),
 
-last_month_active_contracts as (
+last_month_active_contracts as ( -- cte for grabbing the contract active from the last day of the previous month / will be used to compare to current value on maind table
     select
         fca.organization_id,
         sum(fca.count_total_contracts_active) as prev_contracts_active
@@ -141,6 +141,35 @@ last_month_active_contracts as (
         fca.day = (date_trunc(month, current_date) - interval '1 day')
         and exists (select 1 from {{ ref('vitally_users') }} where profile_id = fca.client_id and vitally_accounts_id = fca.organization_id)
     group by 1
+),
+
+latest_paid_contracts_input as ( -- input for paid contracts - using invoice and paid timestamp to count distinct contracts
+    select
+        bt.organization_id,
+        datediff(month, date_trunc(month, bi.paid_at), date_trunc(month, current_date)) as month_num, -- used to create PIVOT
+        count(distinct bi.contract_id) as count_contracts_paid
+    from {{ ref('base_invoices') }} bi
+        join {{ ref('base_team') }} bt
+            on bt.team_id = bi.team_id
+    where bi.is_paid = true
+        and bi.type = 'PAYMENT'
+        and bi.contract_id > 0
+        and bi.amount_usd > 0
+        and month_num in (0,1) -- filters for current and previous month
+    group by 1,2
+),
+
+latest_paid_contracts_comparison as (
+    select
+        organization_id,
+        current_contracts_paid, -- pulled from PIVOT - count contracts in current month
+        previous_contracts_paid, -- count contracts in previous month
+        ifnull(current_contracts_paid,0) - previous_contracts_paid as latest_paid_contracts_diff,
+        round((ifnull(current_contracts_paid,0) - previous_contracts_paid) / nullif(previous_contracts_paid,0),2) as latest_paid_contracts_change
+    from
+        latest_paid_contracts_input
+        pivot(sum(count_contracts_paid) for month_num in (0, 1))
+          as p (organization_id, current_contracts_paid, previous_contracts_paid)
 ),
 
 -- Section for PTS metric - time to adoption.
@@ -212,6 +241,8 @@ select
        lrc.latest_saas_change,
        lrc.latest_total_rev_change,
        round((ifnull(cs.count_total_contracts_active,0) - ifnull(lmac.prev_contracts_active,0)) / nullif(lmac.prev_contracts_active,0),2) as latest_active_contracts_change,
+       lpcc.latest_paid_contracts_change,
+       lpcc.latest_paid_contracts_diff,
        -- PTS Dimensions
        po.pts_target_first_payment_date,
        case
@@ -281,6 +312,8 @@ from
         on lrc.organization_id = po.organization_id
     left join last_month_active_contracts lmac
         on lmac.organization_id = po.organization_id
+    left join latest_paid_contracts_comparison lpcc
+        on lpcc.organization_id = po.organization_id
     left join invoice_report_organization iro
         on iro.organization_id = po.organization_id
     left join contracts_req_sign crs
