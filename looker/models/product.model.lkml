@@ -308,3 +308,8 @@ explore: onboarding_kyc_status {
   from: onboarding_kyc_status
   label: "Profile KYC verification"
 }
+
+explore: growth_demos_booked {
+  from: growth_demos_booked
+  label: "Growth Product - Demos booked"
+}
