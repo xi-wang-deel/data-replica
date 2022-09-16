@@ -325,6 +325,14 @@ first_escalated_at as (
     group by 1
 ),
 
+tags as (
+    select tg.ticket_id,
+        listagg(distinct tg.tag, ', ') within group (order by tg.tag) as tags
+    from
+        {{ source('zendesk_support', 'ticket_tag') }} as tg
+    group by 1
+),
+
 base as (
 
     select
@@ -506,7 +514,8 @@ base as (
         atg.admin_tag,
         sft.sf_tier,
         sfz.sf_team_size,
-        fet.first_escalated_at
+        fet.first_escalated_at,
+        tags.tags
 
     from {{ source('zendesk_support', 'ticket') }} as tic
         left join {{ ref('zd_users') }} as ur
@@ -555,6 +564,8 @@ base as (
             on zdji.ticket_id = tic.id
         left join first_escalated_at as fet
             on fet.ticket_id = tic.id
+        left join tags
+            on tags.ticket_id = tic.id
 )
 
 select
@@ -696,6 +707,7 @@ select
     t.sf_team_size,
     t.first_escalated_at,
     t.internal_request_original_ticket_id,
+    t.tags,
     case
         when t.form_name = 'Support Internal requests' and ti.was_incorrectly_escalated = true
         then true
