@@ -40,7 +40,8 @@ transformed_base as ( -- remove the custom order column - ONLY keep question and
         question_order,
         question_title,
         answer_order,
-        answer_value
+        answer_value,
+        submitted_at
     from base
 ),
 
@@ -53,6 +54,7 @@ results_pivot as ( -- PIVOT by BOTH - answer and question order fields
         csm_email,
         user_id,
         user_email,
+        submitted_at,
         max(q1) as question1, -- create fields for question and answer 1-5
         max(a1) as answer1,
         max(q2) as question2,
@@ -66,8 +68,8 @@ results_pivot as ( -- PIVOT by BOTH - answer and question order fields
     from transformed_base
            pivot(max(answer_value) for answer_order in ('a1', 'a2', 'a3', 'a4', 'a5')) as a
            pivot(max(question_title) for question_order in ('q1', 'q2', 'q3', 'q4', 'q5')) as q
-         (survey_id, survey_type, organization_id, obm_email, csm_email, user_id, user_email, a1, a2, a3, a4, a5, q1, q2, q3, q4, q5)
-    group by 1, 2, 3, 4, 5, 6, 7
+         (survey_id, survey_type, organization_id, obm_email, csm_email, user_id, user_email, submitted_at, a1, a2, a3, a4, a5, q1, q2, q3, q4, q5)
+    group by 1, 2, 3, 4, 5, 6, 7, 8
 ),
 
 
@@ -123,7 +125,8 @@ select
     rp.question4,
     rp.answer4,
     rp.question5,
-    rp.answer5
+    rp.answer5,
+    rp.submitted_at
 from results_pivot rp
     left join results_logic_aggregation rla
         on rla.survey_id = rp.survey_id
