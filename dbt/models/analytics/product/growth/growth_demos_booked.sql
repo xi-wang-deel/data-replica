@@ -20,8 +20,7 @@ order by 2, 3
 ),
 
 calculator_header_button_demos as (
-select
-    distinct
+select distinct
     e.event_timestamp,
     e.event_name,
     e.heap_event_id,
@@ -49,8 +48,7 @@ order by 2, 3
 ),
 
  eor_header_button_demos as (
-select
-    distinct
+select distinct
     e.event_timestamp,
     e.event_name,
     e.heap_event_id,
@@ -78,8 +76,7 @@ order by 2, 3
 ),
 
  salary_insights_header_button_demos as (
-select
-    distinct
+select distinct
     e.event_timestamp,
     e.event_name,
     e.heap_event_id,
@@ -107,8 +104,7 @@ order by 2, 3
 ),
 
 take_home_header_button_demos as (
-select
-    distinct
+select distinct
     e.event_timestamp,
     e.event_name,
     e.heap_event_id,
@@ -136,8 +132,7 @@ order by 2, 3
 ),
 
 benefits_tool_header_button_demos as (
-select
-    distinct
+select distinct
     e.event_timestamp,
     e.event_name,
     e.heap_event_id,
@@ -151,24 +146,19 @@ and e.heap_domain = 'www.deel.com'
 ),
 
 all_header_demos_booked as (
-select
-    *
+select *
 from calculator_header_button_demos
 union all
-select
-    *
+select *
 from eor_header_button_demos
 union all
-select
-    *
+select *
 from salary_insights_header_button_demos
 union all
-select
-    *
+select *
 from take_home_header_button_demos
 union all
-select
-    *
+select *
 from benefits_tool_header_button_demos
 ),
 
@@ -181,6 +171,7 @@ select
 from all_header_demos_booked
 group by 1,2,3
 ),
+
 -- Bottom Request a demo button - Demos booked
 bottom_request_a_demo_button as (
 select
@@ -199,7 +190,7 @@ select
         when event_name = 'Web - Submit - Benefits Tool - Book a call' then 'Benefits tool'
     end as product_name
 from {{ ref('events') }}
-where event_name IN ('Web - Submit - Employee Cost Calculator v2 - Book a call',
+where event_name in ('Web - Submit - Employee Cost Calculator v2 - Book a call',
                      'Web - Submit - EOR Comparison tool - Book a call',
                      'Web - Submit - Salary Insights - Book a call',
                      'Web - Submit - Take Home Calculator - Book a call',
@@ -218,6 +209,7 @@ select
 from bottom_request_a_demo_button
 group by 1,2,3
 ),
+
 -- Unlock table - Booked a demo events
 unlock_table_booked_demos as (
 select
@@ -233,12 +225,13 @@ select
         when event_name = 'Web - Submit - Salary Insights - Unlock' then 'Global Salary Insights'
     end as product_name
 from {{ ref('events') }}
-where event_name IN ('Web - Submit - EOR Comparison tool - Unlock',
+where event_name in ('Web - Submit - EOR Comparison tool - Unlock',
                      'Web - Submit - Salary Insights - Unlock'
                      )
 and heap_domain = 'www.deel.com'
 and global_parameter_deel_internal != 'true'
 ),
+
 final_unlock_table_demos_booked as (
 select
     event_timestamp::date as event_date,
@@ -249,14 +242,11 @@ from unlock_table_booked_demos
 group by 1,2,3
 )
 
-select
-    *
+select *
 from final_header_demos
 union all
-select
-    *
+select *
 from final_bottom_button_demos
 union all
-select
-    *
+select *
 from final_unlock_table_demos_booked
