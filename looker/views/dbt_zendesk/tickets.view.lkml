@@ -1879,6 +1879,11 @@ view: tickets{
     sql: ${TABLE}.admin_tag ;;
   }
 
+  dimension: tags {
+    type: string
+    sql: ${TABLE}.tags ;;
+  }
+
   dimension: sf_tier {
     type: string
     sql: ${TABLE}.sf_tier ;;
