@@ -1,0 +1,24 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "product",
+    tags = ["hourly", "product"]
+) }}
+
+select
+    prt.product_review_id,
+    count(case when prt.topic = 'ONBOARDING_SET_A_WITHDRAWAL_METHOD' and fcr.rating = 'bad' then prt.product_review_id end) as ONBOARDING_SET_A_WITHDRAWAL_METHOD_BAD_RATING,
+    count(case when prt.topic = 'ONBOARDING_SIGN_UP_TO_DEEL' and fcr.rating = 'bad' then prt.product_review_id end) as ONBOARDING_SIGN_UP_TO_DEEL_BAD_RATING,
+    count(case when prt.topic = 'ONBOARDING_UPLOAD_COMPLIANCE_DOCUMENTS' and fcr.rating = 'bad' then prt.product_review_id end) as ONBOARDING_UPLOAD_COMPLIANCE_DOCUMENTS_BAD_RATING,
+    count(case when prt.topic = 'ONBOARDING_VERIFY_YOUR_IDENTITY' and fcr.rating = 'bad' then prt.product_review_id end) as ONBOARDING_VERIFY_YOUR_IDENTITY_BAD_RATING,
+    count(case when prt.topic = 'ONBOARDING_SIGN_YOUR_CONTRACT' and fcr.rating = 'bad' then prt.product_review_id end) as ONBOARDING_SIGN_YOUR_CONTRACT_BAD_RATING,
+    count(case when prt.topic = 'OTHER' and fcr.rating = 'bad' then prt.product_review_id end) as OTHER_BAD_RATING,
+    count(case when prt.topic = 'ONBOARDING_SET_A_WITHDRAWAL_METHOD' and fcr.rating = 'neutral' then prt.product_review_id end) as ONBOARDING_SET_A_WITHDRAWAL_METHOD_NEUTRAL_RATING,
+    count(case when prt.topic = 'ONBOARDING_SIGN_UP_TO_DEEL' and fcr.rating = 'neutral' then prt.product_review_id end) as ONBOARDING_SIGN_UP_TO_DEEL_NEUTRAL_RATING,
+    count(case when prt.topic = 'ONBOARDING_UPLOAD_COMPLIANCE_DOCUMENTS' and fcr.rating = 'neutral' then prt.product_review_id end) as ONBOARDING_UPLOAD_COMPLIANCE_DOCUMENTS_NEUTRAL_RATING,
+    count(case when prt.topic = 'ONBOARDING_VERIFY_YOUR_IDENTITY' and fcr.rating = 'neutral' then prt.product_review_id end) as ONBOARDING_VERIFY_YOUR_IDENTITY_NEUTRAL_RATING,
+    count(case when prt.topic = 'ONBOARDING_SIGN_YOUR_CONTRACT' and fcr.rating = 'neutral' then prt.product_review_id end) as ONBOARDING_SIGN_YOUR_CONTRACT_NEUTRAL_RATING,
+    count(case when prt.topic = 'OTHER' and fcr.rating = 'neutral' then prt.product_review_id end) as OTHER_NEUTRAL_RATING
+from {{ source('deel_public', 'product_review_topics') }} prt
+left join {{ ref('fact_csat_ratings') }} fcr on fcr.review_id = prt.product_review_id
+group by prt.product_review_id
