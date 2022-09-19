@@ -561,6 +561,114 @@ with all_events as (
             '%AWAITING_OFFCYCLE_CONFIRMATION%',
             '%AWAITING_REFUND_AMOUNT_CONFIRMATION%')
 
+    union all
+
+    select
+        'Scale CSAT (Bad)' as event,
+        ccts.submitted_at as timestamp,
+        ccts.organization_id as account_id,
+        ccts.user_id as user_id,
+        object_construct('1) ' || ccts.question1, ccts.answer1,
+                         '2) ' || ccts.question2, ccts.answer2,
+                         '3) ' || ccts.question3, ccts.answer3,
+                         '4) ' || ccts.question4, ccts.answer4,
+                         '5) ' || ccts.question5, ccts.answer5,
+                         'CSM', csm_email,
+                         'Survey ID', survey_id
+                         ) as meta_data
+    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    where survey_score = 'Scale CSAT (-)'
+
+    union all
+
+    select
+        'Scale CSAT (Good)' as event,
+        ccts.submitted_at as timestamp,
+        ccts.organization_id as account_id,
+        ccts.user_id as user_id,
+        object_construct('1) ' || ccts.question1, ccts.answer1,
+                         '2) ' || ccts.question2, ccts.answer2,
+                         '3) ' || ccts.question3, ccts.answer3,
+                         '4) ' || ccts.question4, ccts.answer4,
+                         '5) ' || ccts.question5, ccts.answer5,
+                         'CSM', csm_email,
+                         'Survey ID', survey_id
+                         ) as meta_data
+    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    where survey_score = 'Scale CSAT (+)'
+
+    union all
+
+        select
+        'CSM CSAT (Bad)' as event,
+        ccts.submitted_at as timestamp,
+        ccts.organization_id as account_id,
+        ccts.user_id as user_id,
+        object_construct('1) ' || ccts.question1, ccts.answer1,
+                         '2) ' || ccts.question2, ccts.answer2,
+                         '3) ' || ccts.question3, ccts.answer3,
+                         '4) ' || ccts.question4, ccts.answer4,
+                         '5) ' || ccts.question5, ccts.answer5,
+                         'CSM', csm_email,
+                         'Survey ID', survey_id
+                         ) as meta_data
+    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    where survey_score = 'CSM CSAT (-)'
+
+    union all
+
+    select
+        'CSM CSAT (Good)' as event,
+        ccts.submitted_at as timestamp,
+        ccts.organization_id as account_id,
+        ccts.user_id as user_id,
+        object_construct('1) ' || ccts.question1, ccts.answer1,
+                         '2) ' || ccts.question2, ccts.answer2,
+                         '3) ' || ccts.question3, ccts.answer3,
+                         '4) ' || ccts.question4, ccts.answer4,
+                         '5) ' || ccts.question5, ccts.answer5,
+                         'CSM', csm_email,
+                         'Survey ID', survey_id
+                         ) as meta_data
+    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    where survey_score = 'CSM CSAT (+)'
+
+    union all
+
+        select
+        'OBM CSAT (Bad)' as event,
+        ccts.submitted_at as timestamp,
+        ccts.organization_id as account_id,
+        ccts.user_id as user_id,
+        object_construct('1) ' || ccts.question1, ccts.answer1,
+                         '2) ' || ccts.question2, ccts.answer2,
+                         '3) ' || ccts.question3, ccts.answer3,
+                         '4) ' || ccts.question4, ccts.answer4,
+                         '5) ' || ccts.question5, ccts.answer5,
+                         'OBM', obm_email,
+                         'Survey ID', survey_id
+                         ) as meta_data
+    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    where survey_score = 'OBM CSAT (-)'
+
+    union all
+
+    select
+        'OBM CSAT (Good)' as event,
+        ccts.submitted_at as timestamp,
+        ccts.organization_id as account_id,
+        ccts.user_id as user_id,
+        object_construct('1) ' || ccts.question1, ccts.answer1,
+                         '2) ' || ccts.question2, ccts.answer2,
+                         '3) ' || ccts.question3, ccts.answer3,
+                         '4) ' || ccts.question4, ccts.answer4,
+                         '5) ' || ccts.question5, ccts.answer5,
+                         'OBM', obm_email,
+                         'Survey ID', survey_id
+                         ) as meta_data
+    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    where survey_score = 'OBM CSAT (+)'
+
 )
 
 select

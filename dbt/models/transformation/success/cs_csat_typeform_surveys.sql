@@ -7,21 +7,6 @@
 with base as ( -- create manual labeling of order - TEMP solution - need column in source table.
     select
         *,
-        case
-            when question_id = 'WQVFiPfuokdg' then 1
-            when question_id = 'ACAO5L92cTA8' then 2
-            when question_id = 'ZvlZQVWyRJMB' then 3
-            when question_id = '9ZDA5hlt8sFq' then 4
-            when question_id = 'f3VMW8jTgp2X' then 1
-            when question_id = 'ChPgBYzfv8gO' then 2
-            when question_id = 'QVZtKBcGSeUa' then 3
-            when question_id = 'ccvliKwoUVhP' then 4
-            when question_id = 'vqwz8NfBUhnE' then 1
-            when question_id = 'b9wlppkhVAlu' then 2
-            when question_id = 'BdoL19Dq0oYr' then 3
-            when question_id = 'zdyE5QW7MNlo' then 4
-            when question_id = 'Zrt9KN63bO1n' then 5
-        end as num_order,
         'q' || num_order as question_order, -- create questions to PIVOT by
         'a' || num_order as answer_order -- create answers to PIVOT by
     from
@@ -38,7 +23,7 @@ transformed_base as ( -- remove the custom order column - ONLY keep question and
         user_id,
         user_email,
         question_order,
-        question_title,
+        question_category,
         answer_order,
         answer_value,
         submitted_at
@@ -67,7 +52,7 @@ results_pivot as ( -- PIVOT by BOTH - answer and question order fields
         max(a5) as answer5
     from transformed_base
            pivot(max(answer_value) for answer_order in ('a1', 'a2', 'a3', 'a4', 'a5')) as a
-           pivot(max(question_title) for question_order in ('q1', 'q2', 'q3', 'q4', 'q5')) as q
+           pivot(max(question_category) for question_order in ('q1', 'q2', 'q3', 'q4', 'q5')) as q
          (survey_id, survey_type, organization_id, obm_email, csm_email, user_id, user_email, submitted_at, a1, a2, a3, a4, a5, q1, q2, q3, q4, q5)
     group by 1, 2, 3, 4, 5, 6, 7, 8
 ),
