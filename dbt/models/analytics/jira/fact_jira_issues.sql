@@ -228,6 +228,8 @@ select
     ji.caused_by_issue_id,
     ji.caused_by_issue_key,
     ji.caused_by_issue_status,
+    ji.ct_child_issues,
+    ji.ct_closed_child_issues,
     ji.all_countries,
     ji.is_customer_request
 

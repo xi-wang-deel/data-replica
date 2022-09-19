@@ -314,6 +314,20 @@ gtm_caused_by_issue as (
         and ji.project ='10253'
 ),
 
+gtm_caused_by_child_issue as (
+    select
+        ji2.id as child_issue_id,
+        count(ji2.id) as ct_child_issues,
+        count(case when st.name in ('Closed', 'Ready to Deploy', 'Done') then ji2.id end) as ct_closed_child_issues
+    from
+        {{source('jira','issue') }} as ji
+        left join {{ source('jira','issue') }} as ji2
+                on ji.parent_id = ji2.id
+        left join {{ source('jira','status') }} as st
+            on st.id = ji.status
+    group by 1
+),
+
 all_countries as (
     select
         ifh.issue_id,
@@ -1711,6 +1725,8 @@ combine as (
         cbi.caused_by_issue_id,
         cbi.caused_by_issue_key,
         cbi.caused_by_issue_status,
+        cbci.ct_child_issues,
+        cbci.ct_closed_child_issues,
         alc.all_countries,
         isr.is_customer_request
 
@@ -1866,6 +1882,8 @@ combine as (
             on gs.issue_id = ilsp.issue_id
         left join gtm_caused_by_issue as cbi
             on cbi.issue_id = ilsp.issue_id
+        left join gtm_caused_by_child_issue as cbci
+            on cbci.child_issue_id = ilsp.issue_id
         left join all_countries as alc
             on alc.issue_id = ilsp.issue_id
         left join is_customer_request as isr
@@ -1998,8 +2016,10 @@ select
     caused_by_issue_financial_implications,
     stakeholders,
     caused_by_issue_id,
-    caused_by_issue_key,
     caused_by_issue_status,
+    caused_by_issue_key,
+    ct_child_issues,
+    ct_closed_child_issues,
     all_countries,
     is_customer_request
 
