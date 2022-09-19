@@ -143,6 +143,12 @@ view: tickets_status_duration {
     sql: ${ex_actionable_duration_hours} ;;
   }
 
+  measure: median_ex_actionable_duration_hours {
+    group_label: "Employee experience measures"
+    type: number
+    sql: median(${ex_actionable_duration_hours}) ;;
+  }
+
   measure: avg_hold_status_duration_hours {
     group_label: "General measures"
     type: average

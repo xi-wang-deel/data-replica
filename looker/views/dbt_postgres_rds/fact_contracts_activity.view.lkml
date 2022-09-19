@@ -341,12 +341,19 @@
   # ----- Sets of fields for drilling ------
   set: detail {
     fields: [
-      job_title_name,
+      admin_dash_link,
+      contract_id,
+      eor_contracts.employment_country,
+      contract_status,
+      contract.client_signed_date,
+      employee_contract.contractor_signed_date,
+      eor_contracts.actual_start_date,
+      eor_contracts.employee_legal_name,
+      eor_contracts.employee_email,
       company_name,
       client_name,
-      eor_name,
-      eor_legal_name,
-      contractor_name
+      client_email,
+      eor_name
     ]
   }
 
@@ -362,7 +369,7 @@
   measure: distinct_count {
     type: count_distinct
     sql: ${TABLE}."CONTRACT_ID" ;;
-    drill_fields: [admin_dash_link, contract_id, start_date, client_name, client_email, company_name, eor_name, contract_status]
+    drill_fields: [detail*]
   }
 
   measure: count_activated {

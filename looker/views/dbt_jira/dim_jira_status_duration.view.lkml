@@ -115,7 +115,13 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_processing_by_ex {
     type: average
     sql: ${total_hours_processing_by_ex} ;;
-    description: "Total time in hours on statuses being actionable by EX"
+    description: "Total AVG time in hours on statuses being actionable by EX"
+    drill_fields: [details*]
+  }
+  measure: median_total_hours_processing_by_ex {
+    type: number
+    sql: median(${total_hours_processing_by_ex}) ;;
+    description: "Total median time in hours on statuses being actionable by EX"
     drill_fields: [details*]
   }
   measure: avg_total_hours_processing_by_non_ex {

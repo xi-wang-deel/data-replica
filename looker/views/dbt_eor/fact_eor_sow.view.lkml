@@ -683,6 +683,13 @@ view: fact_eor_sow {
     sql: ${deel_processing_time};;
   }
 
+  measure: median_deel_processing_time {
+    type: number
+    label: "Median Deel processing time [hours]"
+    group_label: "Processing times"
+    sql: median(${deel_processing_time});;
+  }
+
   measure: avg_days_since_last_sow_update {
     type: average
     label: "Avg days since the last SOW update"

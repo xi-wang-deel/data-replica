@@ -101,10 +101,22 @@ explore: contracts_activity {
   }
   join: eor_contracts {
     from: fact_eor_contracts
-    fields: [contract_id, actual_start_date, sum_revenue_usd]
+    fields: [contract_id, actual_start_date, sum_revenue_usd, employment_country, employee_legal_name, employee_email]
     type: left_outer
     relationship: many_to_one
     sql_on: ${contracts_activity.contract_id} = ${eor_contracts.contract_id} ;;
+  }
+  join: contract {
+    from: fact_contracts
+    type: left_outer
+    sql_on: ${eor_contracts.contract_id} = ${contract.contract_id} ;;
+    relationship: one_to_one
+  }
+  join: employee_contract {
+    from: fact_contracts
+    type: left_outer
+    sql_on: ${eor_contracts.employee_contract_id} = ${employee_contract.contract_id} ;;
+    relationship: one_to_one
   }
   join: core_ops_country_owner {
     from: dim_core_ops_country_owner
