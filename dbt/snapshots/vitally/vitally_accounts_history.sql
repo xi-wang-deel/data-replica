@@ -172,6 +172,17 @@ latest_paid_contracts_comparison as (
           as p (organization_id, current_contracts_paid, previous_contracts_paid)
 ),
 
+current_payg_no_work_submitted as (
+    select
+        organization_id,
+        count(distinct contract_id) as count_payg_contracts_no_work
+    from {{ ref('fact_contracts') }}
+    where
+        has_work_submitted_payg = false
+        and is_active_now = true
+    group by 1
+),
+
 -- Section for PTS metric - time to adoption.
 active_contract_history as (
     select distinct
@@ -254,6 +265,7 @@ select
        case when po.pts_target_first_payment_date is not null then coalesce(acwsp.count_active_contracts_pts, 0) end as pts_target_active_contracts_complete,
        round((coalesce(acwsp.count_active_contracts_pts, 0) / nullif(po.pts_target_active_contracts,0) * 100),0) || '%' as pts_percent_achieved, -- no ability to present percent in vitally frontend
        -- CONTRACT STATS
+       nws.count_payg_contracts_no_work,
        cs.count_total_contracts_active,
        cs.count_eor_contracts_active,
        cs.count_milestone_contracts_active,
@@ -326,5 +338,8 @@ from
         on acwsp.organization_id = po.organization_id
     left join integrations_list il
         on il.organization_id = po.organization_id
+    left join current_payg_no_work_submitted nws
+        on nws.organization_id = po.organization_id
+
 
 {% endsnapshot %}

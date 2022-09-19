@@ -106,6 +106,16 @@ contract_first_version as (
         completion_date as end_date_on_creation
     from {{ ref('contract_snapshot') }}
     qualify row_number() over (partition by contract_id order by dbt_valid_from asc) = 1
+),
+
+payg_work_submitted as (
+    select distinct contract_id
+    from
+        {{ ref('fact_hourly_report') }}
+    where
+        date_trunc(month, reported_at) >= date_trunc(month, current_date)
+        and status not in ('new', 'not_payable', 'declined')
+        and type not in ('deduction', 'time_off')
 )
 
 select
@@ -273,7 +283,9 @@ select
     ws_pending.contract_id is not null as has_pending_ws,
     t.current_tags,
     iff(cfv.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
-    iff(cfv.end_date_on_creation is not null, true, false) as has_end_date_on_creation
+    iff(cfv.end_date_on_creation is not null, true, false) as has_end_date_on_creation,
+    iff(contract_type_group in ('payg'), pmws.contract_id is not null, null) as has_work_submitted_payg
+
 
 from 
     contracts_with_last_info as cs
@@ -341,3 +353,5 @@ from
         on t.contract_id = cs.contract_id
     left join contract_first_version cfv
         on cs.contract_id = cfv.contract_id
+    left join payg_work_submitted pmws
+        on cs.contract_id = pmws.contract_id
