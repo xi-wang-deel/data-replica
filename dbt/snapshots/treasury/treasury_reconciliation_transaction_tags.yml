@@ -1,11 +1,11 @@
 version: 2
 
 snapshots:
-  - name: treasury_financial_transaction_tags_snapshot
+  - name: treasury_reconciliation_transaction_tags_snapshot
     description: ""
 
     columns:
-      - name: financial_transaction_tag_id
+      - name: reconciliation_transaction_tag_id
         description: ""
         tests:
           - unique:

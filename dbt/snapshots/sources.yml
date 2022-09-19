@@ -150,13 +150,13 @@ sources:
       - name: financialaccounts
       - name: financialinstitutions
       - name: financialtransactions
-      - name: financialtransactiontags
+      - name: reconciliationtransactiontags
       - name: forecastfacts
       - name: forecasts
       - name: reconciliations
       - name: tags
       - name: users
-      
+
   - name: google_sheets
     database: RAW
     tables:

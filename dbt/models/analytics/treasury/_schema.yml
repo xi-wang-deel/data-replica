@@ -307,23 +307,20 @@ models:
         - name: fx_rate
           description: Shows the  fx exchange rate for that given day and currencies combination
 
-    - name: fact_transaction_tags
-      description: "Table with tag associated to each TMS transaction"
+    - name: fact_reconciliation_transaction_tags
+      description: "Table with tag associated to each TMS reconciliation transaction"
       columns:
-        - name: financial_transaction_tag_id
+        - name: reconciliation_transaction_tag_id
           description: PK
           tests:
             - unique
             - not_null
 
-        - name: financial_transaction_id
-          description: Unique identifier for the transaction
+        - name: tag_id
+          description: Shows the tag id
 
-        - name: tag_name
-          description: Shows the tag name
-
-        - name: tag_comment
-          description: Shows the tag comment
+        - name: reconciliation_id
+          description: Shows the reconciliation id
 
     - name: fact_treasury_balances
       description: "Table with balances created in TMS"
