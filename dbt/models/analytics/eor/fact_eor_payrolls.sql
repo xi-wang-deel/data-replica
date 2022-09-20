@@ -43,4 +43,4 @@ from
         on pe.payroll_event_id = epe.payroll_event_id
     left join {{ active_snapshot('employments_snapshot') }} emp
         on epe.employment_id = emp.employment_id
-where pe."START" >= '2022-08-01'  -- use this table from this date
+where pe.start_at >= '2022-08-01'  -- use this table from this date
