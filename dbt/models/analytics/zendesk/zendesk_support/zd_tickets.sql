@@ -402,6 +402,7 @@ base as (
         tic.custom_legal_escalated_ticket,
         tic.custom_mobility_escalated_ticket,
         tic.custom_global_payroll_escalated_ticket,
+        coalesce(tic.custom_ex_escalated_ticket, tic.custom_fin_crime_escalated_ticket, tic.custom_payroll_escalated_ticket, tic.custom_payroll_escalated_ticket, tic.custom_legal_escalated_ticket, tic.custom_mobility_escalated_ticket, custom_ticket_escalated_from ) as escalated_side_ticket,
         tic.custom_escalator_id,
         tic.custom_side_ticket_id,
         case
@@ -625,6 +626,8 @@ select
     t.custom_legal_escalated_ticket,
     t.custom_mobility_escalated_ticket,
     t.custom_global_payroll_escalated_ticket,
+    t.escalated_side_ticket,
+    ti2.status as escalated_side_ticket_status,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
     t.escalator_name,
@@ -716,4 +719,6 @@ select
 from base as t
 left join base as ti
     on t.internal_request_original_ticket_id = ti.id
+left join base as ti2
+    on t.escalated_side_ticket = ti2.id
 

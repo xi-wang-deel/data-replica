@@ -124,6 +124,16 @@ view: tickets{
     sql: ${TABLE}.custom_global_payroll_escalated_ticket ;;
   }
 
+  dimension: escalated_side_ticket {
+    type: string
+    sql: ${TABLE}.escalated_side_ticket ;;
+  }
+
+  dimension: escalated_side_ticket_status {
+    type: string
+    sql: ${TABLE}.escalated_side_ticket_status ;;
+  }
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
