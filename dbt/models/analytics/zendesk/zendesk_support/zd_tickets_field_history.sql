@@ -77,7 +77,7 @@ select
         case
             when t.value = 'open' and previous_status in ('solved') and (ur.role = 'end-user' or t.user_id = -1) then 'end_user'
             when t.value = 'open' and previous_status in ('hold') and (ur.role = 'end-user' or t.user_id = -1) and tth.tag is null and tsh.tag is null then 'end_user'
-            when t.value = 'open' and previous_status in ('solved', 'hold') and ur.role in ('agent', 'admin') and ur.name not in ('Jira Integration', 'Anilcan Durak') then 'agent'
+            when t.value = 'open' and previous_status in ('solved') and ur.role in ('agent', 'admin') and ur.name not in ('Jira Integration', 'Anilcan Durak') then 'agent'
             when t.value = 'open' and previous_status in ('hold', 'solved') and ur.name in ('Jira Integration', 'Anilcan Durak') then 'jira'
             when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tth.tag = 'long_hold_exit' then 'long_on_hold'
             when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tsh.tag = 'short_hold_exit' then 'short_on_hold'
@@ -272,7 +272,7 @@ select
     ca.was_reopened,
     ca.tag,
     case
-        when ca.reopened_by = 'end_user' and uc.user_comment_time is null then 'agent'
+        when ca.reopened_by = 'end_user' and uc.user_comment_time is null then 'other_on_holds_or_side_conversations'
         else ca.reopened_by
     end as reopened_by,
     ca.created_at,
