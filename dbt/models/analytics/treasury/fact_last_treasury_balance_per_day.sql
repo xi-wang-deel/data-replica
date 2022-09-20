@@ -84,7 +84,7 @@ min_balance_x_month as (
         b.balance_id
     from
     base as b
-    qualify row_number() over(partition by b.financial_account_key, date_trunc('month', b.date) order by b.created_at desc) = 1
+    qualify row_number() over(partition by b.financial_account_key, date_trunc('month', b.date) order by b.date asc) = 1
 ),
 
 max_balance_x_month as (
@@ -94,7 +94,7 @@ max_balance_x_month as (
         b.balance_id
     from
     base as b
-    qualify row_number() over(partition by b.financial_account_key, date_trunc('month', b.date) order by b.created_at asc) = 1
+    qualify row_number() over(partition by b.financial_account_key, date_trunc('month', b.date) order by b.date desc) = 1
 )
 
 select
