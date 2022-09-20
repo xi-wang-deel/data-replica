@@ -585,7 +585,7 @@ models:
       Main table for hofy equipment contracts.
 
     columns:
-      - name: equipment_id
+      - name: hofy_equipment_id
         description: Technical id
         tests:
           - unique

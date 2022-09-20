@@ -11,7 +11,7 @@
 }}
 
 select
-    id as equipment_id,
+    id as hofy_equipment_id,
     assignment_id,
     variant_id,
     contract_id,
