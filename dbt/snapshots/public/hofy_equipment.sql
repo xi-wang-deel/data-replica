@@ -25,5 +25,4 @@ from
     {{ source('deel_public', 'hofy_equipments') }}
 
 
-
 {% endsnapshot %}
