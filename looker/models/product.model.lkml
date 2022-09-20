@@ -185,7 +185,14 @@ explore: fact_referral_invitations {
 
 explore: fact_referral_emails {}
 
-explore: fact_csat_ratings {}
+explore: fact_csat_ratings {
+  join: dim_csat_sub_flows {
+    from: dim_csat_sub_flows
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_csat_sub_flows.product_review_id} = ${fact_csat_ratings.review_id} ;;
+  }
+}
 
 explore: signup_and_onboarding {
   label: "Signup and Onboarding"
