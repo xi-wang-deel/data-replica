@@ -213,7 +213,7 @@ dimension_group: sla_start_timer{
   dimension: team_handling_group {
     type: string
     sql: case
-          when ${team_handling} in ('Contract Team', 'Contracts Extra Team', 'EOR Team', 'Global Payroll', 'Growth Team', 'HRIS Team', 'Infra', 'Integrations Team', 'Onboarding Team', 'Platform Team', 'Payments Team', 'Payroll Team', 'Sorted Team', 'Payments Team') then 'Engineering'
+          when ${team_handling} in ('Contract Team', 'Contracts Extra Team', 'EOR Team', 'Global Payroll', 'Growth Team', 'HRIS Team', 'Infra', 'Integrations Team', 'Onboarding Team', 'Platform Team', 'Payments Team', 'Payroll Team', 'Sorted Team', 'Payments Engineering Team') then 'Engineering'
           when ${team_handling} in ('Technical Operations', 'Technical Operations Team') then 'Technical Operations'
           else 'Group Undefined'
         end
