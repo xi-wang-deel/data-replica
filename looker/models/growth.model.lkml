@@ -147,6 +147,8 @@ explore: hubspot_email_campaigns {}
 
 explore: unsubscribe_list {}
 
+explore: salesforce_campaigns {}
+
 explore: resource_downloads {}
 #   join: orders {
 #     relationship: many_to_one
