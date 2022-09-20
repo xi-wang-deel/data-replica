@@ -6,7 +6,7 @@
 ) }}
 
 select 
-    payroll_id,
+    payroll_id::varchar,
     eor_contract_id,
     payment_cycle_id,
     status,
@@ -20,3 +20,25 @@ select
     updated_at
 from 
     {{ active_snapshot('eor_payrolls_snapshot') }}
+
+union all 
+
+select
+    epe.employment_payroll_event_id as payroll_id,
+    emp.eor_contract_id,
+    null as payment_cycle_id,
+    lower(pe.state) as status,
+    pe."START" as "start",
+    pe.lock,
+    pe."END" as end,
+    null as net_payment,
+    null as amendment_user_id,
+    null as is_amended,
+    pe.created_at,
+    pe.updated_at
+from 
+    {{ active_snapshot('payroll_events_snapshot') }} pe
+    left join {{ active_snapshot('employment_payroll_events_snapshot') }} epe
+        on pe.payroll_event_id = epe.payroll_event_id
+    left join {{ active_snapshot('employments_snapshot') }} emp
+        on epe.employment_id = emp.employment_id

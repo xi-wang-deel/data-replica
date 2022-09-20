@@ -70,7 +70,7 @@ view: fact_eor_payrolls {
   }
 
   dimension: payroll_id {
-    type: number
+    type: string
     sql: ${TABLE}."PAYROLL_ID" ;;
   }
 
