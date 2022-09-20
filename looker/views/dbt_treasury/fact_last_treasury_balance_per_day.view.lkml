@@ -48,7 +48,7 @@ view: fact_last_treasury_balance_per_day {
   }
 
   dimension: financial_account_id {
-    type: number
+    type: string
     sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
   }
 
@@ -80,6 +80,11 @@ view: fact_last_treasury_balance_per_day {
   dimension: fx_rate {
     type: string
     sql: ${TABLE}."FX_RATE" ;;
+  }
+
+  dimension: balance_monthly_phase {
+    type: string
+    sql: ${TABLE}."BALANCE_MONTHLY_PHASE" ;;
   }
 
   ########## MEASURES ##################
@@ -119,6 +124,58 @@ view: fact_last_treasury_balance_per_day {
                then sum(${usd_balances})
          else 0
          end;;
+  }
+
+  measure: start_balance {
+    type: sum
+    value_format:"#,##0.00"
+    sql: ${TABLE}."BALANCE" ;;
+    filters: {
+      field: balance_monthly_phase
+      value: "First"
+    }
+  }
+
+  measure: start_balance_usd {
+    type: sum
+    value_format:"#,##0.00"
+    sql: ${TABLE}."BALANCE_USD" ;;
+    filters: {
+      field: balance_monthly_phase
+      value: "First"
+    }
+  }
+
+  measure: end_balance {
+    type: sum
+    value_format:"#,##0.00"
+    sql: ${TABLE}."BALANCE" ;;
+    filters: {
+      field: balance_monthly_phase
+      value: "Last"
+    }
+  }
+
+  measure: end_balance_usd {
+    type: sum
+    value_format:"#,##0.00"
+    sql: ${TABLE}."BALANCE_USD" ;;
+    filters: {
+      field: balance_monthly_phase
+      value: "Last"
+    }
+  }
+
+  measure: delta_balance {
+    type: number
+    value_format:"#,##0.00"
+    sql: ifnull(${start_balance} -${end_balance},0) ;;
+  }
+
+  measure: delta_balance_usd {
+    type: number
+    value_format:"#,##0.00"
+    sql: ifnull(${start_balance_usd} -${end_balance_usd},0) ;;
   }
 
 

@@ -28,10 +28,25 @@ view: treasury_forecasts {
     sql: ${TABLE}."METADATA" ;;
   }
 
+  dimension: currency_code {
+    type: string
+    sql: ${TABLE}."CURRENCY_CODE" ;;
+  }
+
+  dimension: fx_rate {
+    type: string
+    sql: ${TABLE}."FX_RATE" ;;
+  }
+
     dimension: amount {
       type: number
       sql: ${TABLE}."AMOUNT" ;;
     }
+
+  dimension: amount_usd {
+    type: number
+    sql: ${TABLE}."AMOUNT_USD" ;;
+  }
 
     dimension_group: forecast_date {
       type: time
@@ -77,6 +92,24 @@ view: treasury_forecasts {
       value_format:"#,##0.00"
       sql: ${TABLE}."AMOUNT" ;;
     }
+
+  measure: avg_amount {
+    type: average
+    value_format:"#,##0.00"
+    sql: ${TABLE}."AMOUNT" ;;
+  }
+
+  measure: sum_amount_usd {
+    type: sum
+    value_format:"#,##0.00"
+    sql: ${TABLE}."AMOUNT_USD" ;;
+  }
+
+  measure: avg_amount_usd {
+    type: sum
+    value_format:"#,##0.00"
+    sql: ${TABLE}."AMOUNT_USD" ;;
+  }
 
 
 

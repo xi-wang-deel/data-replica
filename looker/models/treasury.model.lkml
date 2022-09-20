@@ -68,14 +68,22 @@ explore: financial_account {
 
   join: forecasts {
     from:  treasury_forecasts
+    type: left_outer
     relationship: many_to_one
-    sql_on: ${forecasts.financial_account_id} = ${financial_account.financial_account_id} ;;
+    sql_on: ${forecasts.financial_account_id} = ${financial_account.financial_account_id}
+            and ${forecasts.forecast_date_month} = ${last_balance_per_day.created_month};;
   }
 
   join: forecast_facts {
     from:  treasury_forecast_facts
     relationship: many_to_one
     sql_on: ${forecast_facts.financial_account_id} = ${financial_account.financial_account_id} ;;
+  }
+
+  join: reconciliation_tags {
+    from:  fact_reconciliation_tags
+    relationship: many_to_one
+    sql_on: ${reconciliation_tags.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
   }
 
   join: cash_position_comparison {
