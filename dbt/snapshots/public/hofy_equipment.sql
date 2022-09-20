@@ -4,7 +4,7 @@
 {{ config(
     tags = ['hourly', 'hofy_equipment_snapshot', 'snapshot'],
     target_schema = 'deel_public',
-    unique_key = 'equipment_id',
+    unique_key = 'hofy_equipment_id',
     strategy = 'check',
     check_cols = 'all',
   )
