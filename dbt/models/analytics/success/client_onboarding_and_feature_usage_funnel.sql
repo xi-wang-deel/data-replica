@@ -168,8 +168,8 @@ select
     case when datediff(minute, pm.created_at, pii.created_at) > 0 then datediff(minute, pm.created_at, pii.created_at) end as payment_method_to_invoice_diff,
     mp.created_at as time_used_mass_pay_ic,
     case when datediff(minute, pii.created_at, mp.created_at) > 0 then datediff(minute, pii.created_at, mp.created_at) end as invoice_to_mass_pay_diff
-from analytics.dbt_postgres_rds.dim_profile d
-     --{{ ref('dim_profile') }} d
+from --analytics.dbt_postgres_rds.dim_profile d
+     {{ ref('dim_profile') }} d
 left join account_steps a
     on d.profile_id = a.client_profile_id
 left join clients_requested_eor_quote req
@@ -217,20 +217,20 @@ select
     --if hiring FTEs via EOR
     time_requested_eor_quote,
     time_signed_sow_eor,
-    requested_quote_to_sow_diff,
-    percentile_cont(0.90) within group(order by requested_quote_to_sow_diff) over () as requested_quote_to_sow_diff_p90,
+    requested_quote_to_sow_diff / 60 as requested_quote_to_sow_diff,
+    (percentile_cont(0.90) within group(order by requested_quote_to_sow_diff) over ()) / 60 as requested_quote_to_sow_diff_p90,
     time_paid_deposit_eor,
-    sow_to_paid_deposit_diff,
-    percentile_cont(0.90) within group(order by sow_to_paid_deposit_diff) over () as sow_to_paid_deposit_diff_p90,
+    sow_to_paid_deposit_diff / 60 as sow_to_paid_deposit_diff,
+    (percentile_cont(0.90) within group(order by sow_to_paid_deposit_diff) over ()) / 60 as sow_to_paid_deposit_diff_p90,
     --if hiring ICs
     time_created_contract_ic,
     time_added_payment_method_ic,
-    contract_to_payment_method_diff,
-    percentile_cont(0.90) within group(order by contract_to_payment_method_diff) over () as contract_to_payment_method_diff_p90,
+    contract_to_payment_method_diff / 60 as contract_to_payment_method_diff,
+    (percentile_cont(0.90) within group(order by contract_to_payment_method_diff) over ()) / 60 as contract_to_payment_method_diff_p90,
     time_paid_invoice_ic,
-    payment_method_to_invoice_diff,
-    percentile_cont(0.90) within group(order by payment_method_to_invoice_diff) over () as payment_method_to_invoice_diff_p90,
+    payment_method_to_invoice_diff / 60 as payment_method_to_invoice_diff,
+    (percentile_cont(0.90) within group(order by payment_method_to_invoice_diff) over ()) / 60 as payment_method_to_invoice_diff_p90,
     time_used_mass_pay_ic,
-    invoice_to_mass_pay_diff,
-    percentile_cont(0.90) within group(order by invoice_to_mass_pay_diff) over () as invoice_to_mass_pay_diff_p90
+    invoice_to_mass_pay_diff / 60 as invoice_to_mass_pay_diff,
+    (percentile_cont(0.90) within group(order by invoice_to_mass_pay_diff) over ()) / 60 as invoice_to_mass_pay_diff_p90
 from final_table

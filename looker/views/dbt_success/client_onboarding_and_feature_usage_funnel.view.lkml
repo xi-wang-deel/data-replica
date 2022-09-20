@@ -127,8 +127,8 @@ view: client_onboarding_and_feature_usage_funnel {
                    then ${TABLE}."PROFILE_ID" end ;;
     html:
         <ul>
-          <li> Average min diff: {{ avg_requested_quote_to_sow_diff }} </li>
-          <li> Average min diff of 90% of clients: {{ avg_requested_quote_to_sow_diff_p90 }} </li>
+          <li> Average hour diff: {{ avg_requested_quote_to_sow_diff }} </li>
+          <li> Average hour diff of 90% of clients: {{ avg_requested_quote_to_sow_diff_p90 }} </li>
         </ul> ;;
     drill_fields: []
   }
@@ -136,12 +136,14 @@ view: client_onboarding_and_feature_usage_funnel {
   measure: avg_requested_quote_to_sow_diff {
     type: average
     sql: ${TABLE}."REQUESTED_QUOTE_TO_SOW_DIFF" ;;
+    value_format: "0.##"
     drill_fields: []
   }
 
   measure: avg_requested_quote_to_sow_diff_p90 {
     type: average
     sql: case when ${TABLE}."REQUESTED_QUOTE_TO_SOW_DIFF" < ${TABLE}."REQUESTED_QUOTE_TO_SOW_DIFF_P90" then ${TABLE}."REQUESTED_QUOTE_TO_SOW_DIFF" end ;;
+    value_format: "0.##"
     drill_fields: []
   }
 
@@ -150,8 +152,8 @@ view: client_onboarding_and_feature_usage_funnel {
     sql: case when ${TABLE}."TIME_PAID_DEPOSIT_EOR" is not null then ${TABLE}."PROFILE_ID" end ;;
     html:
         <ul>
-          <li> Average min diff: {{ avg_sow_to_paid_deposit_diff }} </li>
-          <li> Average min diff of 90% of clients: {{ avg_sow_to_paid_deposit_diff_p90 }} </li>
+          <li> Average hour diff: {{ avg_sow_to_paid_deposit_diff }} </li>
+          <li> Average hour diff of 90% of clients: {{ avg_sow_to_paid_deposit_diff_p90 }} </li>
         </ul> ;;
     drill_fields: []
   }
@@ -159,12 +161,14 @@ view: client_onboarding_and_feature_usage_funnel {
   measure: avg_sow_to_paid_deposit_diff {
     type: average
     sql: ${TABLE}."SOW_TO_PAID_DEPOSIT_DIFF" ;;
+    value_format: "0.##"
     drill_fields: []
   }
 
   measure: avg_sow_to_paid_deposit_diff_p90 {
     type: average
     sql: case when ${TABLE}."SOW_TO_PAID_DEPOSIT_DIFF" < ${TABLE}."SOW_TO_PAID_DEPOSIT_DIFF_P90" then ${TABLE}."SOW_TO_PAID_DEPOSIT_DIFF" end ;;
+    value_format: "0.##"
     drill_fields: []
   }
 
@@ -186,8 +190,8 @@ view: client_onboarding_and_feature_usage_funnel {
                    then ${TABLE}."PROFILE_ID" end ;;
     html:
         <ul>
-          <li> Average min diff: {{ avg_contract_to_payment_method_diff }} </li>
-          <li> Average min diff of 90% of clients: {{ avg_contract_to_payment_method_diff_p90 }} </li>
+          <li> Average hour diff: {{ avg_contract_to_payment_method_diff }} </li>
+          <li> Average hour diff of 90% of clients: {{ avg_contract_to_payment_method_diff_p90 }} </li>
         </ul> ;;
     drill_fields: []
   }
@@ -195,12 +199,14 @@ view: client_onboarding_and_feature_usage_funnel {
   measure: avg_contract_to_payment_method_diff {
     type: average
     sql: ${TABLE}."CONTRACT_TO_PAYMENT_METHOD_DIFF" ;;
+    value_format: "0.##"
     drill_fields: []
   }
 
   measure: avg_contract_to_payment_method_diff_p90 {
     type: average
     sql: case when ${TABLE}."CONTRACT_TO_PAYMENT_METHOD_DIFF" < ${TABLE}."CONTRACT_TO_PAYMENT_METHOD_DIFF_P90" then ${TABLE}."CONTRACT_TO_PAYMENT_METHOD_DIFF" end ;;
+    value_format: "0.##"
     drill_fields: []
   }
 
@@ -211,8 +217,8 @@ view: client_onboarding_and_feature_usage_funnel {
                    then ${TABLE}."PROFILE_ID" end ;;
     html:
         <ul>
-          <li> Average min diff: {{ avg_payment_method_to_invoice_diff }} </li>
-          <li> Average min diff of 90% of clients: {{ avg_payment_method_to_invoice_diff_p90 }} </li>
+          <li> Average hour diff: {{ avg_payment_method_to_invoice_diff }} </li>
+          <li> Average hour diff of 90% of clients: {{ avg_payment_method_to_invoice_diff_p90 }} </li>
         </ul> ;;
     drill_fields: []
   }
@@ -220,12 +226,14 @@ view: client_onboarding_and_feature_usage_funnel {
   measure: avg_payment_method_to_invoice_diff {
     type: average
     sql: ${TABLE}."PAYMENT_METHOD_TO_INVOICE_DIFF" ;;
+    value_format: "0.##"
     drill_fields: []
   }
 
   measure: avg_payment_method_to_invoice_diff_p90 {
     type: average
     sql: case when ${TABLE}."PAYMENT_METHOD_TO_INVOICE_DIFF" < ${TABLE}."PAYMENT_METHOD_TO_INVOICE_DIFF_P90" then ${TABLE}."PAYMENT_METHOD_TO_INVOICE_DIFF" end ;;
+    value_format: "0.##"
     drill_fields: []
   }
 
@@ -235,8 +243,8 @@ view: client_onboarding_and_feature_usage_funnel {
                    then ${TABLE}."PROFILE_ID" end ;;
     html:
         <ul>
-          <li> Average min diff: {{ avg_invoice_to_mass_pay_diff }} </li>
-          <li> Average min diff of 90% of clients: {{ avg_invoice_to_mass_pay_diff_p90 }} </li>
+          <li> Average hour diff: {{ avg_invoice_to_mass_pay_diff }} </li>
+          <li> Average hour diff of 90% of clients: {{ avg_invoice_to_mass_pay_diff_p90 }} </li>
         </ul> ;;
     drill_fields: []
   }
@@ -244,12 +252,14 @@ view: client_onboarding_and_feature_usage_funnel {
   measure: avg_invoice_to_mass_pay_diff {
     type: average
     sql: ${TABLE}."INVOICE_TO_MASS_PAY_DIFF" ;;
+    value_format: "0.##"
     drill_fields: []
   }
 
   measure: avg_invoice_to_mass_pay_diff_p90 {
     type: average
     sql: case when ${TABLE}."INVOICE_TO_MASS_PAY_DIFF" < ${TABLE}."INVOICE_TO_MASS_PAY_DIFF_P90" then ${TABLE}."INVOICE_TO_MASS_PAY_DIFF" end ;;
+    value_format: "0.##"
     drill_fields: []
   }
 }
