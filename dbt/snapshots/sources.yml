@@ -32,6 +32,7 @@ sources:
       - name: health_plans
       - name: health_providers
       - name: hourly_report
+      - name: hofy_equipments
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions

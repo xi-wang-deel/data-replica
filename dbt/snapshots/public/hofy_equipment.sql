@@ -1,0 +1,28 @@
+
+{% snapshot hofy_equipment_snapshot %}
+
+{{ config(
+    tags = ['hourly', 'hofy_equipment_snapshot', 'snapshot'],
+    target_schema = 'deel_public',
+    unique_key = 'equipment_id',
+    strategy = 'check',
+    check_cols = 'all',
+  )
+}}
+
+select
+    id as hofy_equipment_id,
+    assignment_id,
+    variant_id,
+    contract_id,
+    rental_term,
+    created_at,
+    updated_at,
+    cast(null as timestamptz) as deleted_at,
+    _fivetran_deleted,
+    _fivetran_synced
+from
+    {{ source('deel_public', 'hofy_equipments') }}
+
+
+{% endsnapshot %}
