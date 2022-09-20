@@ -5,7 +5,7 @@ snapshots:
     description: ""
 
     columns:
-      - name: equipment_id
+      - name: hofy_equipment_id
         description: ""
         tests:
           - unique:
