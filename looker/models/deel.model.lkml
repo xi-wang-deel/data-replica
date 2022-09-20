@@ -714,6 +714,21 @@ explore: fact_late_payments_last_3_months {}
 
 explore: fact_pro_rata_payments {}
 
+explore: fact_hofy_equipments {
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_hofy_equipments.contract_id}=${fact_contracts.contract_id} ;;
+  }
+
+  join: organizations {
+    from:  dim_organization
+    type:  left_outer
+    relationship: many_to_one
+    sql_on:  ${fact_contracts.organization_id}=${organizations.id};;
+  }
+}
+
 explore: fact_payment_transactions {
   label: "Direct Transactions"
 }
