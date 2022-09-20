@@ -28,6 +28,7 @@ with active_salesforce_leads as (
         l.lead_owner,
         l.partner_ref_code,
         l.inbound_product_interest,
+        l.sfdc_campaign,
         l.lead_created_date,
         l.first_demo_date,
         l.no_show_date,
@@ -35,14 +36,29 @@ with active_salesforce_leads as (
         l.converted_date,
         l.opportunity_id,
         o.stage_name
-    from {{ ref('active_salesforce_leads') }} as l
-        left join {{ ref('active_salesforce_opportunities') }} as o
+    from --transformation.dbt_salesforce.active_salesforce_leads as l
+        {{ ref('active_salesforce_leads') }} as l
+        left join --transformation.dbt_salesforce.active_salesforce_opportunities as o
+            {{ ref('active_salesforce_opportunities') }} as o
             on l.opportunity_id = o.opportunity_id
 ),
 
 channels_before_submission as (
     select *
-    from {{ ref('channels_before_submission') }}
+    from --transformation.dbt_heap.channels_before_submission
+        {{ ref('channels_before_submission') }}
+),
+
+linkedin_lgf_hubspot_campaign as (
+    select
+        property_email,
+        split_part(split_part(property_hs_analytics_last_url, 'utm_campaign=', 2), '&', 1) as campaign
+    from --raw.hubspot.contact
+        {{ source('hubspot','contact') }}
+    where id in (select distinct hubspot_id_c
+                 from --raw.salesforce.lead
+                    {{ source('salesforce','lead') }}
+                 where lead_source = 'Inbound-LinkedIn' and lead_source_detail_c = 'Standard')
 )
 
 select
@@ -69,6 +85,7 @@ select
     sf.lead_owner,
     sf.partner_ref_code,
     sf.inbound_product_interest,
+    sf.sfdc_campaign,
     sf.lead_created_date,
     sf.first_demo_date,
     sf.no_show_date,
@@ -107,11 +124,13 @@ select
     end as channel_last_touch,
     case
         when sf.partner_ref_code is not null then null
+        when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then lgf.campaign
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.campaign_first_touch
     end as campaign_first_touch,
     case
         when sf.partner_ref_code is not null then null
+        when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then lgf.campaign
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.campaign_last_touch
     end as campaign_last_touch,
@@ -162,5 +181,7 @@ from
      active_salesforce_leads as sf
     left join channels_before_submission as h
         on sf.lead_email = h.work_email
+    left join linkedin_lgf_hubspot_campaign lgf
+        on lgf.property_email = sf.lead_email
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2')
 order by sf.lead_created_date desc

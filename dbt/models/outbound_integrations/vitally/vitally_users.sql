@@ -45,6 +45,8 @@ select
     total_shield_revenue,
     total_other_revenue,
     count_eor_outstanding_invoices,
+    min_outstanding_start,
+    count_days_outstanding,
     count_outstanding_invoices,
     total_invoice_amount_usd_outstanding_invoices,
     min_pending_start,

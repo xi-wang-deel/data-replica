@@ -52,18 +52,6 @@ view: paid_ads_performance {
       sql: ${TABLE}."CHANNEL" ;;
     }
 
-  ############
-  #---SETS---#
-  ############
-
-  set: detail {
-    fields: [
-      day_date,
-      ad_name,
-      channel
-    ]
-  }
-
     ################
     #---MEASURES---#
     ################
@@ -71,26 +59,26 @@ view: paid_ads_performance {
     measure: impressions {
       type: sum
       sql: ${TABLE}."IMPRESSIONS" ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: clicks {
       type: sum
       sql: ${TABLE}."CLICKS" ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: engagements {
       type: sum
       sql: ${TABLE}."ENGAGEMENTS" ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: conversions {
       type: sum
       precision: 2
       sql: ${TABLE}."CONVERSIONS" ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: spend {
@@ -98,114 +86,121 @@ view: paid_ads_performance {
       precision: 2
       value_format: "$###,###"
       sql: ${TABLE}."SPEND" ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: demo_form_submitted {
       type: sum
       sql: ${TABLE}."DEMO_FORM_SUBMITTED" ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: demo_booked {
       type: sum
       sql: ${TABLE}."DEMO_BOOKED" ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: demo_completed {
       type: sum
       sql: ${TABLE}."DEMO_COMPLETED" ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: demo_converted {
       type: sum
       sql: ${TABLE}."DEMO_CONVERTED" ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: demo_closed {
       type: sum
       sql: ${TABLE}."DEMO_CLOSED" ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: CTR {
       type:  number
       value_format_name: percent_2
       sql: ${clicks}/NULLIF(${impressions},0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: CPC {
       type:  number
       value_format_name: usd
       sql: ${spend}/NULLIF(${clicks},0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: CPM {
       type:  number
       value_format_name: usd
       sql: ${spend}/NULLIF((${impressions}/1000),0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: cost_per_demo_form_submitted {
       type:  number
       value_format: "$###,###.00"
       sql: ${spend}/NULLIF(${demo_form_submitted},0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: cost_per_demo_booked {
       type:  number
       value_format: "$###,###.00"
       sql: ${spend}/NULLIF(${demo_booked},0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: cost_per_demo_completed {
       type:  number
       value_format: "$###,###.00"
       sql: ${spend}/NULLIF(${demo_completed},0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: cost_per_demo_converted {
       type:  number
       value_format: "$###,###.00"
       sql: ${spend}/NULLIF(${demo_converted},0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: cost_per_demo_closed {
       type:  number
       value_format: "$###,###.00"
       sql: ${spend}/NULLIF(${demo_closed},0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: ratio_conversion_to_demo_booked {
       type:  number
       value_format_name: percent_2
       sql: ${demo_booked}/NULLIF(${conversions},0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
+    }
+
+    measure: ratio_demo_form_submitted_to_booked {
+      type:  number
+      value_format_name: percent_2
+      sql: ${demo_booked}/NULLIF(${demo_form_submitted},0) ;;
+      drill_fields: []
     }
 
     measure: ratio_demo_booked_to_converted {
       type:  number
       value_format_name: percent_2
       sql: ${demo_converted}/NULLIF(${demo_booked},0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
     measure: ratio_demo_booked_to_closed {
       type:  number
       value_format_name: percent_2
       sql: ${demo_closed}/NULLIF(${demo_booked},0) ;;
-      drill_fields: [detail*]
+      drill_fields: []
     }
 
   }

@@ -721,6 +721,13 @@ view: fact_contracts {
     drill_fields: [details*]
   }
 
+  measure: median_time_countersign {
+    type:  number
+    value_format: "0.00"
+    sql: median(${time_to_countersign}) ;;
+    drill_fields: [details*]
+  }
+
   measure: avg_days_since_last_update {
     type: average
     label: "Avg days since last contract update"

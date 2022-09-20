@@ -22,39 +22,37 @@ select
     a.partner_lead_source_c as partner_ref_code,
     a.partner_channel_c_c as partner_channel,
     a.partner_type_c_c as partner_type,
-    a.company_size_c,
+    coalesce(a.company_size_c::text, a.company_size_number_c::text) as company_size,
     case
-        when a.company_size_c = '0-1' then '1. Lower SMB: 1-50'
-        when a.company_size_c in ('1-10', '1 to 10', '2-10', '1-50', '10-15', '1-15') then '1. Lower SMB: 1-50'
-        when a.company_size_c in ('11-50', '11 to 50') then '1. Lower SMB: 1-50'
-        when a.company_size_c in ('51-200', '51 to 200', '50-100', '51-200 employess', '50-200', '100-200') then '2. Upper SMB: 51-200'
-        when a.company_size_c in ('201-500', '201 to 500', '200-500', '251-500', '200 - 500') then '3. Lower MM: 201-500'
-        when a.company_size_c in ('501-1000', '501 to 1000', '201-1000', '200-1000') then '4. Upper MM: 501-2000'
-        when a.company_size_c in ('1001-5000', '1001 to 5000', '201-2000', '200-2000') then '4. Upper MM: 501-2000'
-        when a.company_size_c in ('5001-10000', '5001 to 10000', '5001-10,000', '10,001+', '1K+', '10000+', '31K+', '10001+') then '4. Upper MM: 501-2000'
-        when a.company_size_c in ('10001 to 100000000') then '5. Ent: 2000+'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 0 and 50 then '1. Lower SMB: 1-50'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 51 and 200 then '2. Upper SMB: 51-200'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 201 and 500 then '3. Lower MM: 201-500'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 501 and 2000 then '4. Upper MM: 501-2000'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) > 2000 then '5. Ent: 2000+'
+        when replace(company_size, ' ', '') in ('0-1', '1-1', '1-10', '1to10', '2-10', '1-50', '10-15', '1-15', 'SMB') then '1. Lower SMB: 1-50'
+        when replace(company_size, ' ', '') in ('11-50', '11to50', '21-50') then '1. Lower SMB: 1-50'
+        when replace(company_size, ' ', '') in ('51-200', '51to200', '50-100', '51-200employess', '50-200', '100-200', '101-250', '51-100') then '2. Upper SMB: 51-200'
+        when replace(company_size, ' ', '') in ('201-500', '201to500', '200-500', '251-500', '200-500', 'Medium(200-499Employees)', 'MM') then '3. Lower MM: 201-500'
+        when replace(company_size, ' ', '') in ('501-1000', '500-1000', '501-1,000', '501to1000', '201-1000', '200-1000', '>850') then '4. Upper MM: 501-2000'
+        when replace(company_size, ' ', '') in ('1001-5000', '1,001-5,000employees', '1,001-5,000', '1001to5000', '201-2000', '200-2000') then '4. Upper MM: 501-2000'
+        when replace(company_size, ' ', '') in ('5001-10000', '5001-1000', '5,001-10,000', '5001to10000', '5001-10,000', '10,001+', '1K+', '10000+', '31K+', '10001+', '10001to100000000',
+                                 '16K+', '7.5K+', 'Enterprise', '2,000-5,000', '8.5K+', '58K+', '44K+', '34K+') then '5. Ent: 2000+'
+        when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 0 and 50 then '1. Lower SMB: 1-50'
+        when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 51 and 200 then '2. Upper SMB: 51-200'
+        when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 201 and 500 then '3. Lower MM: 201-500'
+        when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 501 and 2000 then '4. Upper MM: 501-2000'
+        when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) > 2000 then '5. Ent: 2000+'
         else 'N/A'
     end as company_size_segment,
     case
-        when a.company_size_c = '0-1' then 'SMB'
-        when a.company_size_c in ('1-10', '1 to 10', '2-10', '1-50', '10-15', '1-15') then 'SMB'
-        when a.company_size_c in ('11-50', '11 to 50') then 'SMB'
-        when a.company_size_c in ('51-200', '51 to 200', '50-100', '51-200 employess', '50-200', '100-200') then 'SMB'
-        when a.company_size_c in ('201-500', '201 to 500', '200-500', '251-500', '200 - 500') then 'MM'
-        when a.company_size_c in ('501-1000', '501 to 1000', '201-1000', '200-1000') then 'MM'
-        when a.company_size_c in ('1001-5000', '1001 to 5000', '201-2000', '200-2000') then 'MM'
-        when a.company_size_c in ('5001-10000', '5001 to 10000', '5001-10,000', '10,001+', '1K+', '10000+', '31K+', '10001+') then 'MM'
-        when a.company_size_c in ('10001 to 100000000') then 'ENT'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 0 and 50 then 'SMB'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 51 and 200 then 'SMB'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 201 and 500 then 'MM'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) between 501 and 2000 then 'MM'
-        when try_cast(replace(replace(a.company_size_c, '+', ''), ',', '') as int) > 2000 then 'ENT'
+        when replace(company_size, ' ', '') in ('0-1', '1-1', '1-10', '1to10', '2-10', '1-50', '10-15', '1-15', 'SMB') then 'SMB'
+        when replace(company_size, ' ', '') in ('11-50', '11to50', '21-50') then 'SMB'
+        when replace(company_size, ' ', '') in ('51-200', '51to200', '50-100', '51-200employess', '50-200', '100-200', '101-250', '51-100') then 'SMB'
+        when replace(company_size, ' ', '') in ('201-500', '201to500', '200-500', '251-500', '200-500', 'Medium(200-499Employees)', 'MM') then 'MM'
+        when replace(company_size, ' ', '') in ('501-1000', '500-1000', '501-1,000', '501to1000', '201-1000', '200-1000', '>850') then 'MM'
+        when replace(company_size, ' ', '') in ('1001-5000', '1,001-5,000employees', '1,001-5,000', '1001to5000', '201-2000', '200-2000') then 'MM'
+        when replace(company_size, ' ', '') in ('5001-10000', '5001-1000', '5,001-10,000', '5001to10000', '5001-10,000', '10,001+', '1K+', '10000+', '31K+', '10001+', '10001to100000000',
+                                 '16K+', '7.5K+', 'Enterprise', '2,000-5,000', '8.5K+', '58K+', '44K+', '34K+') then 'ENT'
+        when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 0 and 50 then 'SMB'
+        when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 51 and 200 then 'SMB'
+        when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 201 and 500 then 'MM'
+        when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 501 and 2000 then 'MM'
+        when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) > 2000 then 'ENT'
         else 'N/A'
     end as company_segment,
     coalesce(ifcc.map_to, 'Unknown') as billing_country_code,

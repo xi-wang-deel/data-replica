@@ -7,25 +7,15 @@ view: fact_eor_healthcare_events {
     sql: ${TABLE}."EOR_CONTRACT_ID" ;;
   }
 
-  # dimension: premium_paid {
-  #   type: number
-  #   sql: ${TABLE}."PREMIUM_PAID" ;;
-  # }
-
-  # dimension: premium_paid_usd {
-  #   type: number
-  #   sql: ${TABLE}."PREMIUM_PAID_USD" ;;
-  # }
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
 
   dimension: employee_selected_health_plan_id {
     type: number
     sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ID" ;;
   }
-
-  # dimension: revenue_premium_share_usd {
-  #   type: number
-  #   sql: ${TABLE}."REVENUE_PREMIUM_SHARE_USD" ;;
-  # }
 
   dimension_group: event_timestamp {
     type: time
@@ -53,7 +43,7 @@ view: fact_eor_healthcare_events {
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [detail*]
   }
 
   measure: last_ingest_month {
@@ -65,25 +55,43 @@ view: fact_eor_healthcare_events {
   measure: count_enrolled {
     type: count_distinct
     sql: case when ${event_type} in ('change_of_enrolment','ongoing_enrolment','first_enrolment') then ${eor_contract_id} end ;;
-    drill_fields: []
+    drill_fields: [detail*]
   }
 
   measure: premium_paid {
     type: sum
     sql: ${TABLE}."PREMIUM_PAID" ;;
-    drill_fields: []
+    drill_fields: [detail*]
   }
 
   measure: premium_paid_usd {
     type: sum
     sql: ${TABLE}."PREMIUM_PAID_USD" ;;
-    drill_fields: []
+    drill_fields: [detail*]
   }
 
   measure: revenue_premium_share_usd {
     type: sum
     sql: ${TABLE}."REVENUE_PREMIUM_SHARE_USD" ;;
-    drill_fields: []
+    drill_fields: [detail*]
+  }
+
+  ################
+  #---  SETS  ---#
+  ################
+
+  set: detail {
+    fields: [
+      eor_contract_id,
+      contract.admin_dash_link,
+      contract.status,
+      contract.contract_oid,
+      organization.company_name,
+      eor_contracts.actual_start_date,
+      employee_selected_health_plan_id,
+      event_type,
+      event_timestamp_month
+    ]
   }
 
 }

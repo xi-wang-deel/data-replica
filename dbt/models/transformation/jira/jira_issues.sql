@@ -261,6 +261,26 @@ gtm_financial_implications as (
         and ifh.is_active
 ),
 
+gtm_caused_by_issue_financial_implications as (
+   select
+        ji.id as issue_id,
+        il.related_issue_id as caused_by_issue_id,
+        fo.name as caused_by_issue_financial_implications
+    from
+        {{source('jira','issue_link') }} as il
+        left join {{ source('jira','issue') }} as ji
+                on ji.id = il.issue_id
+        left join {{ source('jira','issue') }} as ji2
+                on ji2.id = il.related_issue_id
+        left join {{ source('jira','issue_field_history') }} as ifh
+                on ji2.id = ifh.issue_id
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_10924')
+        and ifh.is_active
+),
+
 gtm_stakeholders as (
     select
         imh.issue_id,
@@ -292,6 +312,20 @@ gtm_caused_by_issue as (
     where
         il.relationship = 'is caused by'
         and ji.project ='10253'
+),
+
+gtm_caused_by_child_issue as (
+    select
+        ji2.id as child_issue_id,
+        count(ji2.id) as ct_child_issues,
+        count(case when st.name in ('Closed', 'Ready to Deploy', 'Done') then ji2.id end) as ct_closed_child_issues
+    from
+        {{source('jira','issue') }} as ji
+        left join {{ source('jira','issue') }} as ji2
+                on ji.parent_id = ji2.id
+        left join {{ source('jira','status') }} as st
+            on st.id = ji.status
+    group by 1
 ),
 
 all_countries as (
@@ -411,6 +445,18 @@ commits_pr as (
         and ifh.is_active = 'True'
 ),
 
+main_category__payments as (
+    select
+        issue_id,
+
+        field_option_name as main_category__payments
+    from {{ ref('jira_changelogs') }}
+    where
+        field_name = 'Main-category - Payments'
+        and field_option_name is not null
+        and update_is_active = 'TRUE'
+),
+
 team_handling as (
     select
         jcl.issue_id,
@@ -486,6 +532,118 @@ payments_oshd_tier as (
     from team_handling as th
     left join issues as i
         on th.issue_id = i.issue_id
+    where i.project_key = 'OSHD'
+),
+
+payin_oshd_tier as (
+    select
+        th.issue_id,
+
+        coalesce(
+                -- TIER 3 definition:
+                case when (
+                        (issue_type in ('FinTech - Deel Advance', 'FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal', 'TechOps - Invoices', 'TechOps - Deposit Refunds', 'TechOps - Contracts', 'FinTech - Deel Advance')
+                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
+                        OR
+                        (issue_type in ('TechOps - Payments')
+                            AND main_category__payments in ('Client Invoices & Payment', 'Deel Advance')
+                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
+                           )
+                    then 'Tier 3' end,
+                -- TIER 2 definition:
+                case when (
+                        (issue_type in ('FinTech - Deel Advance', 'FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal')
+                            AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
+                                OR th.team_handling in ('Fintech Ops' , 'Technical Operations')))
+                            OR
+                        (issue_type in ('TechOps - Contracts','TechOps - Invoices','TechOps - Deposit Refunds','TechOps - EOR','TechOps - Other')
+                            AND (th.team__handling in ('Cards Operations Team', 'FinTech Operations Team', 'Payments Operations Team')
+                                OR th.team_handling in ('Fintech Ops')))
+                            OR
+                        (issue_type = 'TechOps - Payments'
+                            AND main_category__payments in ('Client Invoices & Payment', 'Deel Advance')
+                            AND (th.team_handling in ('Technical Operations', 'Fintech Ops')))
+                            )
+                    then 'Tier 2' end
+                ) as payin_oshd_tier
+
+    from team_handling as th
+    left join issues as i
+        on th.issue_id = i.issue_id
+    left join main_category__payments as mcp
+        on th.issue_id = mcp.issue_id
+    where i.project_key = 'OSHD'
+),
+
+payout_oshd_tier as (
+    select
+        th.issue_id,
+
+        coalesce(
+                -- TIER 3 definition:
+                case when (
+                        (issue_type in ('FinTech - EOR Payments', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others')
+                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
+                        OR
+                        (issue_type in ('TechOps - Payments')
+                            AND main_category__payments in ('Contractor Withdrawals', 'EOR Payments')
+                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
+                           )
+                    then 'Tier 3' end,
+                -- TIER 2 definition:
+                case when (
+                        (issue_type in ('FinTech - EOR Payments', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others')
+                            AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team')
+                                OR th.team_handling in ('Fintech Ops' , 'Technical Operations')))
+                            OR
+                        (issue_type = 'TechOps - Payments'
+                            AND main_category__payments in ('Contractor Withdrawals', 'EOR Payments')
+                            AND (th.team_handling in ('Technical Operations', 'Fintech Ops')))
+                            )
+                    then 'Tier 2' end
+                ) as payout_oshd_tier
+
+    from team_handling as th
+    left join issues as i
+        on th.issue_id = i.issue_id
+    left join main_category__payments as mcp
+        on th.issue_id = mcp.issue_id
+    where i.project_key = 'OSHD'
+),
+
+deel_card_oshd_tier as (
+    select
+        th.issue_id,
+
+        coalesce(
+                -- TIER 3 definition:
+                case when (
+                        (issue_type in ('FinTech - Deel Card')
+                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
+                        OR
+                        (issue_type in ('TechOps - Payments')
+                            AND main_category__payments in ('Deel Card')
+                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
+                           )
+                    then 'Tier 3' end,
+                -- TIER 2 definition:
+               case when (
+                        (issue_type in ('FinTech - Deel Card')
+                            AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team')
+                                OR th.team_handling in ('Fintech Ops' , 'Technical Operations')))
+                            OR
+                        (issue_type = 'TechOps - Payments'
+                            AND main_category__payments in ('Deel Card')
+                            AND (th.team__handling in ('Cards Operations Team', 'Fintech Customer Operations Team', 'FinTech Operations Team', 'Technical Operations Team') or th.team_handling in ('Technical Operations', 'Fintech Ops')))
+                            )
+                    then 'Tier 2' end
+                ) as deel_card_oshd_tier
+
+    from team_handling as th
+    left join issues as i
+        on th.issue_id = i.issue_id
+    left join main_category__payments as mcp
+        on th.issue_id = mcp.issue_id
     where i.project_key = 'OSHD'
 ),
 
@@ -1511,6 +1669,9 @@ combine as (
         lc.last_comment_date,
         lfu.last_field_update_date,
         pot.payments_oshd_tier,
+        piot.payin_oshd_tier,
+        poot.payout_oshd_tier,
+        dcot.deel_card_oshd_tier,
         oot.onboarding_oshd_tier,
         plot.platform_oshd_tier,
         ccot.contracts_core_oshd_tier,
@@ -1559,10 +1720,13 @@ combine as (
         gry.release_type,
         gri.gtm_item,
         gfi.financial_implications,
+        gcfi.caused_by_issue_financial_implications,
         gs.stakeholders,
         cbi.caused_by_issue_id,
         cbi.caused_by_issue_key,
         cbi.caused_by_issue_status,
+        cbci.ct_child_issues,
+        cbci.ct_closed_child_issues,
         alc.all_countries,
         isr.is_customer_request
 
@@ -1582,6 +1746,12 @@ combine as (
             on ilsp.issue_id = th.issue_id
         left join payments_oshd_tier as pot
             on ilsp.issue_id = pot.issue_id
+        left join payin_oshd_tier as piot
+            on ilsp.issue_id = piot.issue_id
+        left join payout_oshd_tier as poot
+            on ilsp.issue_id = poot.issue_id
+        left join deel_card_oshd_tier as dcot
+            on ilsp.issue_id = dcot.issue_id
         left join onboarding_oshd_tier as oot
             on ilsp.issue_id = oot.issue_id
         left join platform_oshd_tier as plot
@@ -1706,10 +1876,14 @@ combine as (
             on gri.issue_id = ilsp.issue_id
         left join gtm_financial_implications as gfi
             on gfi.issue_id = ilsp.issue_id
+        left join gtm_caused_by_issue_financial_implications as gcfi
+            on gcfi.issue_id = ilsp.issue_id
         left join gtm_stakeholders as gs
             on gs.issue_id = ilsp.issue_id
         left join gtm_caused_by_issue as cbi
             on cbi.issue_id = ilsp.issue_id
+        left join gtm_caused_by_child_issue as cbci
+            on cbci.child_issue_id = ilsp.issue_id
         left join all_countries as alc
             on alc.issue_id = ilsp.issue_id
         left join is_customer_request as isr
@@ -1792,6 +1966,9 @@ select
     last_comment_date,
     last_field_update_date,
     payments_oshd_tier,
+    payin_oshd_tier,
+    payout_oshd_tier,
+    deel_card_oshd_tier,
     onboarding_oshd_tier,
     platform_oshd_tier,
     contracts_core_oshd_tier,
@@ -1836,10 +2013,13 @@ select
     release_type,
     gtm_item,
     financial_implications,
+    caused_by_issue_financial_implications,
     stakeholders,
     caused_by_issue_id,
-    caused_by_issue_key,
     caused_by_issue_status,
+    caused_by_issue_key,
+    ct_child_issues,
+    ct_closed_child_issues,
     all_countries,
     is_customer_request
 

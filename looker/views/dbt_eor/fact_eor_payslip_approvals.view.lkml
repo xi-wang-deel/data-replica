@@ -1,0 +1,47 @@
+view: fact_eor_payslip_approvals {
+  sql_table_name: "DBT_EOR"."FACT_EOR_PAYSLIP_APPROVALS"
+    ;;
+
+  dimension: approver_user_id {
+    type: number
+    sql: ${TABLE}."APPROVER_USER_ID" ;;
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension: payslip_id {
+    type: number
+    sql: ${TABLE}."PAYSLIP_ID" ;;
+  }
+
+  dimension: payslip_approver_user_id {
+    type: number
+    sql: concat(${TABLE}."PAYSLIP_ID", '-', ${TABLE}."APPROVER_USER_ID") ;;
+    primary_key: yes
+    hidden: yes
+  }
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+
+# There can only be 1 AI approval per payslip
+  measure: count_ai_approvals {
+    type: sum
+    sql: case when ${approver_user_id} = -123 then 1 else 0 end ;;
+    drill_fields: []
+  }
+}

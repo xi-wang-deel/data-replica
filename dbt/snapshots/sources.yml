@@ -32,6 +32,7 @@ sources:
       - name: health_plans
       - name: health_providers
       - name: hourly_report
+      - name: hofy_equipments
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions
@@ -42,6 +43,7 @@ sources:
       - name: payment_cycle
       - name: payrollhourlyreport
       - name: payrolls
+      - name: payslipapprovals
       - name: payslips
       - name: profile
       - name: profileevents
@@ -94,6 +96,7 @@ sources:
       - name: employee_onboarding_steps_durations
       - name: servicereports
       - name: referral_invitation_rewards
+      - name: product_review_topics
 
   - name: deel_admin
     database: RAW
@@ -128,6 +131,13 @@ sources:
       - name: integrations
       - name: vendors
 
+  - name: deel_employment
+    database: RAW
+    tables:      
+      - name: employments
+      - name: employment_payroll_events
+      - name: payroll_events
+
   - name: deel_eor_experience
     database: RAW
     tables:
@@ -149,13 +159,13 @@ sources:
       - name: financialaccounts
       - name: financialinstitutions
       - name: financialtransactions
-      - name: financialtransactiontags
+      - name: reconciliationtransactiontags
       - name: forecastfacts
       - name: forecasts
       - name: reconciliations
       - name: tags
       - name: users
-      
+
   - name: google_sheets
     database: RAW
     tables:

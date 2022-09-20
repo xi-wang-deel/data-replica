@@ -26,9 +26,24 @@ view: fact_profile_events {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: new_event_value {
+    type: string
+    sql: ${TABLE}."NEW_EVENT_VALUE" ;;
+  }
+
   dimension: payload {
     type: string
     sql: ${TABLE}."PAYLOAD" ;;
+  }
+
+  dimension: payment_transaction_id {
+    type: string
+    sql: ${TABLE}."PAYMENT_TRANSACTION_ID" ;;
+  }
+
+  dimension: previous_event_value {
+    type: string
+    sql: ${TABLE}."PREVIOUS_EVENT_VALUE" ;;
   }
 
   dimension: profile_event_id {

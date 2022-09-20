@@ -174,6 +174,37 @@ view: tickets_field_history {
     sql: ${TABLE}.assigned_agent_age ;;
   }
 
+  dimension_group: assigned_agent_cohort {
+    type: time
+    sql: ${TABLE}.assigned_agent_cohort ;;
+  }
+
+  dimension: assigned_agent_cohort_flag {
+    type: yesno
+    sql: ${TABLE}.assigned_agent_cohort_flag ;;
+  }
+
+  dimension: assigned_agent_cohort_flag_created {
+    type: yesno
+    sql:  case
+              when ${TABLE}.agent_cohort_starting_flag < ${tickets.created_raw}  then true
+              else false
+          end;;
+  }
+  dimension: assigned_agent_cohort_flag_solved {
+    type: yesno
+    sql:  case
+              when ${TABLE}.agent_cohort_starting_flag < ${tickets_history_fact.solved_raw}  then true
+              else false
+          end;;
+  }
+  dimension: assigned_agent_cohort_flag_closed {
+    type: yesno
+    sql:  case
+              when ${TABLE}.agent_cohort_starting_flag < ${tickets_history_fact.closed_raw}  then true
+              else false
+          end;;
+  }
   dimension: assigned_agent_timezone {
     type: string
     sql: ${TABLE}.assigned_agent_timezone ;;
@@ -232,6 +263,17 @@ view: tickets_field_history {
             and ${updated_raw} between date_trunc('day', {% parameter date_selector %})
             and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
             then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_updated_last_14_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${updated_raw} is not null
+            and ${updated_raw} between date_trunc('day', {% parameter date_selector %}) - interval '13 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
             else 'false'
           end;;
   }
@@ -315,6 +357,21 @@ view: tickets_field_history {
     sql: ${TABLE}.assignment_time ;;
   }
 
+  dimension: assigned_agent_requested_internal_help {
+    type: yesno
+    sql: ${TABLE}.requested_internal_help ;;
+  }
+
+  dimension: internal_help_request_type {
+    type: string
+    sql: ${TABLE}.internal_help_request_type ;;
+  }
+
+  dimension: internal_help_request_type_assistance {
+    type: yesno
+    sql: case when ${TABLE}.internal_help_request_type = 'assistance_request' then true end ;;
+  }
+
   ########### MEASURES #################
   ######################################
 
@@ -387,6 +444,46 @@ view: tickets_field_history {
     type: count_distinct
     sql: ${assigned_agent} ;;
     drill_fields: [ticket_id ,assigned_agent]
+  }
+
+  measure: count_requested_internal_help_tickets {
+    label: "Count Internal Help Requested Tickets (any Type) "
+    type: count_distinct
+    sql: case when ${assigned_agent_requested_internal_help} = true then ${ticket_id} end;;
+    filters: {
+      field: assigned_agent_requested_internal_help
+      value: "yes"
+    }
+    drill_fields: [tickets.ticket_link, cx_ticket_status, assigned_agent, updated_raw]
+  }
+
+  measure: count_requested_internal_help_assistance_tickets {
+    label: "Count Internal Help Assistance Requested Tickets "
+    type: count_distinct
+    sql: case when ${internal_help_request_type_assistance} = true then ${ticket_id} end;;
+    filters: {
+      field: internal_help_request_type_assistance
+      value: "yes"
+    }
+    drill_fields: [tickets.ticket_link, cx_ticket_status, assigned_agent, internal_help_request_type, updated_raw]
+  }
+
+  measure: agent_assistance_rate {
+    type: number
+    label: "Assistance Rate % "
+    value_format: "0.00\%"
+    sql: ${count_requested_internal_help_assistance_tickets}/nullif(${count_distinct_tickets},0) * 100;;
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, internal_help_request_type_assistance]
+    description: "Internal Assistance help tickets an agent raises compared to the amount of tickets they handle"
+  }
+
+  measure: agent_help_requested_rate {
+    type: number
+    label: "Help Requested Rate % "
+    value_format: "0.00\%"
+    sql: ${count_requested_internal_help_tickets}/nullif(${count_distinct_tickets},0) * 100;;
+    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, assigned_agent_requested_internal_help]
+    description: "Internal help tickets (any Type) an agent raises compared to the amount of tickets they handle"
   }
 
 

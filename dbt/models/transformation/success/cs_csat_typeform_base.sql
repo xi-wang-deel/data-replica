@@ -1,0 +1,58 @@
+{{ config(
+    materialized = "table",
+    schema = "success",
+    tags = ["hourly", "success"]
+) }}
+
+select
+    tad.unique_record_id,
+    tad.response_id as survey_id,
+    dtq.endpoint,
+    case
+        when dtq.question_id = 'WQVFiPfuokdg' then 1
+        when dtq.question_id = 'ACAO5L92cTA8' then 2
+        when dtq.question_id = 'ZvlZQVWyRJMB' then 3
+        when dtq.question_id = '9ZDA5hlt8sFq' then 4
+        when dtq.question_id = 'f3VMW8jTgp2X' then 1
+        when dtq.question_id = 'ChPgBYzfv8gO' then 2
+        when dtq.question_id = 'QVZtKBcGSeUa' then 3
+        when dtq.question_id = 'ccvliKwoUVhP' then 4
+        when dtq.question_id = 'vqwz8NfBUhnE' then 1
+        when dtq.question_id = 'b9wlppkhVAlu' then 2
+        when dtq.question_id = 'BdoL19Dq0oYr' then 3
+        when dtq.question_id = 'zdyE5QW7MNlo' then 4
+        when dtq.question_id = 'Zrt9KN63bO1n' then 5
+    end as num_order,
+    dtq.question_id,
+    dtq.title as question_title,
+    case
+        when dtq.question_id = 'WQVFiPfuokdg' then 'Team Rating'
+        when dtq.question_id = 'ACAO5L92cTA8' then 'Platform Rating'
+        when dtq.question_id = 'ZvlZQVWyRJMB' then 'Reason'
+        when dtq.question_id = '9ZDA5hlt8sFq' then 'Reach Out'
+        when dtq.question_id = 'f3VMW8jTgp2X' then 'CSM Rating'
+        when dtq.question_id = 'ChPgBYzfv8gO' then 'Platform Rating'
+        when dtq.question_id = 'QVZtKBcGSeUa' then 'Reason'
+        when dtq.question_id = 'ccvliKwoUVhP' then 'Reach Out'
+        when dtq.question_id = 'vqwz8NfBUhnE' then 'OBM Rating'
+        when dtq.question_id = 'b9wlppkhVAlu' then 'Onboarding Rating'
+        when dtq.question_id = 'BdoL19Dq0oYr' then 'Platform Rating'
+        when dtq.question_id = 'zdyE5QW7MNlo' then 'Reason'
+        when dtq.question_id = 'Zrt9KN63bO1n' then 'Reach Out'
+    end as question_category,
+    tad.answer_field_ref as answer_id,
+    tad.answer_field_type as answer_type,
+    tad.type as answer_type_category,
+    tad.value as answer_value,
+    tad.survey_type,
+    nullif(tad.hidden_obm_email,'') as obm_email,
+    nullif(tad.hidden_csm_email,'') as csm_email,
+    iff(replace(tad.hidden_org_id,',','') = '', null, replace(tad.hidden_org_id,',',''))::numeric as organization_id,
+    iff(replace(tad.hidden_user_id,',','') = '', null, replace(tad.hidden_user_id,',',''))::numeric as user_id,
+    coalesce(nullif(tad.hidden_user_email,''),nullif(tad.hidden_email,'')) as user_email,
+    tad.submitted_at,
+    tad.updated_at
+from {{ ref('typeform_api_data') }} tad
+    left join {{ ref('dim_typeform_questions') }} dtq
+        on dtq.question_id = tad.answer_field_id
+where tad.hidden_adhoc != '1'

@@ -100,6 +100,42 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."PAYMENTS_OSHD_TIER2_TICKETS" ;;
   }
 
+  dimension: payin_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."PAYIN_OSHD_TICKETS" ;;
+  }
+
+  dimension: payin_oshd_tier2_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."PAYIN_OSHD_TIER2_TICKETS" ;;
+  }
+
+  dimension: payout_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."PAYOUT_OSHD_TICKETS" ;;
+  }
+
+  dimension: payout_oshd_tier2_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."PAYOUT_OSHD_TIER2_TICKETS" ;;
+  }
+
+  dimension: deel_card_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."DEEL_CARD_OSHD_TICKETS" ;;
+  }
+
+  dimension: deel_card_oshd_tier2_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."DEEL_CARD_OSHD_TIER2_TICKETS" ;;
+  }
+
   dimension: eor_oshd_tickets {
     type: number
     hidden: yes
@@ -249,6 +285,42 @@ view: zd_chatloads_per_active {
   measure: overall_payments_oshd_tier2_tickets {
     type: average
     sql: ${payments_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_payin_oshd_tickets {
+    type: average
+    sql: ${payin_oshd_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_payin_oshd_tier2_tickets {
+    type: average
+    sql: ${payin_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_payout_oshd_tickets {
+    type: average
+    sql: ${payout_oshd_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_payout_oshd_tier2_tickets {
+    type: average
+    sql: ${payout_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_deel_card_oshd_tickets {
+    type: average
+    sql: ${deel_card_oshd_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_deel_card_oshd_tier2_tickets {
+    type: average
+    sql: ${deel_card_oshd_tier2_tickets};;
     drill_fields: [issue_details*]
   }
 
@@ -440,7 +512,7 @@ measure: overall_contractors_active {
     type: sum
     value_format: "0.0%"
     sql: CASE
-         WHEN ${TABLE}."TEAM_NAME" in ('Pay-in','Pay-out','Payments') THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" in ('Pay-in','Pay-out','Deel Card','Payments') THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${ticket_counts}/NULLIF(${count_total_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts Core' THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${ticket_counts}/NULLIF(${count_eor_contracts_active}, 0)
@@ -457,7 +529,9 @@ measure: overall_contractors_active {
     type: average
     value_format: "0.00%"
     sql: CASE
-         WHEN ${TABLE}."TEAM_NAME" in ('Pay-in','Pay-out') THEN ${payments_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Pay-in' THEN ${payin_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Pay-out' THEN ${payout_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Deel Card' THEN ${deel_card_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts Core' THEN ${contracts_core_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${eor_oshd_tickets}/NULLIF(${count_eor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${platform_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
@@ -473,7 +547,9 @@ measure: overall_contractors_active {
     type: average
     value_format: "0.00%"
     sql: CASE
-         WHEN ${TABLE}."TEAM_NAME" in ('Pay-in','Pay-out') THEN ${payments_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Pay-in' THEN ${payin_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Pay-out' THEN ${payout_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Deel Card' THEN ${deel_card_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Onboarding' THEN ${onboarding_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${platform_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts Core' THEN ${contracts_core_oshd_tier2_tickets}/NULLIF(${count_contractor_contracts_active}, 0)

@@ -79,16 +79,6 @@ view: tickets{
     html: {{ rendered_value | date: "%R" }};;
   }
 
-  dimension: custom_github_issue {
-    type: string
-    sql: ${TABLE}.custom_github_issue ;;
-  }
-
-  dimension: custom_relevant_integration {
-    type: string
-    sql: ${TABLE}.custom_relevant_integration ;;
-  }
-
   dimension: custom_root_cause_support {
     type: string
     sql: ${TABLE}.custom_root_cause_support ;;
@@ -134,6 +124,16 @@ view: tickets{
     sql: ${TABLE}.custom_global_payroll_escalated_ticket ;;
   }
 
+  dimension: escalated_side_ticket {
+    type: string
+    sql: ${TABLE}.escalated_side_ticket ;;
+  }
+
+  dimension: escalated_side_ticket_status {
+    type: string
+    sql: ${TABLE}.escalated_side_ticket_status ;;
+  }
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
@@ -156,11 +156,6 @@ view: tickets{
       year
     ]
     sql: ${TABLE}.last_root_cause_date ;;
-  }
-
-  dimension: custom_ticket_type {
-    type: string
-    sql: ${TABLE}.custom_ticket_type ;;
   }
 
   dimension: custom_employee_country {
@@ -345,6 +340,18 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.submitter_role = 'agent' ;;
     description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+  }
+
+  dimension: internal_help_requester_team_lead {
+    type: string
+    sql: ${TABLE}.internal_help_requester_team_lead ;;
+    description: "The Team of the user who requested help"
+  }
+
+  dimension: internal_help_requester_pod {
+    type: string
+    sql: ${TABLE}.internal_help_requester_pod ;;
+    description: "The POD of the user who requested help."
   }
 
   dimension: ticket_age_days_tier {
@@ -878,6 +885,38 @@ view: tickets{
     type: yesno
     sql: case when ${TABLE}."TAG_to_exclude_for_cx" = 1 then true else false end;;
     description: "Tickets with a tag requested to be excluded by CX."
+  }
+
+  dimension_group: first_escalated {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.first_escalated_at ;;
+  }
+
+  dimension: internal_request_original_ticket_id {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.internal_request_original_ticket_id ;;
+  }
+
+  dimension: original_ticket_was_incorrectly_escalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.original_ticket_was_incorrectly_escalated ;;
   }
 
   ##############################################################
@@ -1777,6 +1816,23 @@ view: tickets{
     sql: ${TABLE}.csat_agent_age ;;
   }
 
+  dimension_group: csat_agent_cohort {
+    type: time
+    sql: ${TABLE}.csat_agent_cohort ;;
+  }
+
+  dimension: csat_agent_cohort_flag_created {
+    type: yesno
+    sql: ${TABLE}.csat_agent_cohort_flag ;;
+  }
+
+  dimension: csat_agent_cohort_flag_solved {
+    type: yesno
+    sql:  case
+              when ${TABLE}.csat_cohort_starting_flag > ${tickets_history_fact.solved_raw}  then true
+          end;;
+  }
+
   dimension: escalator_name {
     group_label: "CX dimensions"
     type: string
@@ -1796,6 +1852,16 @@ view: tickets{
   dimension: escalator_age {
     type: string
     sql: ${TABLE}.escalator_age ;;
+  }
+
+  dimension_group: escalator_cohort {
+    type: time
+    sql: ${TABLE}.escalator_cohort ;;
+  }
+
+  dimension: escalator_cohort_flag {
+    type: yesno
+    sql: ${TABLE}.escalator_cohort_flag ;;
   }
 
   dimension: opening_team_identity {
@@ -1821,6 +1887,11 @@ view: tickets{
   dimension: admin_tag {
     type: string
     sql: ${TABLE}.admin_tag ;;
+  }
+
+  dimension: tags {
+    type: string
+    sql: ${TABLE}.tags ;;
   }
 
   dimension: sf_tier {
@@ -1886,7 +1957,8 @@ view: tickets{
     type: count_distinct
     group_label: "CX measures"
     sql: case when ${was_incorrectly_escalated} = 'Yes' then ${id} end ;;
-    drill_fields: [ticket_detail*]
+    filters: [was_incorrectly_escalated: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
   }
 
   measure: incorrectly_escalated_percentage {
@@ -1894,7 +1966,7 @@ view: tickets{
     group_label: "CX measures"
     value_format: "0.0%"
     sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
-    drill_fields: [ticket_detail*]
+    drill_fields: [ticket_escalated_detail*]
   }
 
   ###################
@@ -2081,6 +2153,40 @@ view: tickets{
           end;;
   }
 
+  dimension: is_closed_last_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${tickets_history_fact.closed_raw} is not null
+            and ${tickets_history_fact.closed_raw} between date_trunc('day', {% parameter date_selector %}) - interval '6 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_created_last_14_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${created_raw} is not null
+            and ${created_raw} between date_trunc('day', {% parameter date_selector %}) - interval '13 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_created_last_30_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${created_raw} is not null
+            and ${created_raw} between date_trunc('day', {% parameter date_selector %}) - interval '29 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+  }
+
+
   dimension: is_created_following_7_days {
     type: yesno
     group_label: "CX report filters"
@@ -2111,6 +2217,17 @@ view: tickets{
     sql: case
           when ${created_raw} is not null
             and ${created_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_closed_last_7_weeks {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${tickets_history_fact.closed_raw} is not null
+            and ${tickets_history_fact.closed_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
             and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
             else 'false'
           end;;
@@ -2343,7 +2460,7 @@ view: tickets{
   dimension: ex_is_solved_inside_sla {
     group_label: "EX dimensions"
     type: yesno
-    sql: case when ${ex_hours_to_solve} <= 48 then true else false end;;
+    sql: case when ${ex_hours_to_solve} <= 48 and ${is_solved} = true then true else false end;;
     description: "EX ticket is solved within SLA (48h)."
   }
 
@@ -2497,11 +2614,34 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+  measure: count_created_escalated_same_day_tickets {
+    group_label: "CX measures"
+    type: count
+    filters: [is_created_escalated_same_day: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
+
+ measure: count_created_escalated_or_solved_same_day {
+   group_label: "CX measures"
+   type: count
+   filters: [is_created_escalated_or_solved_same_day: "Yes"]
+   drill_fields: [ticket_detail*]
+ }
+
+###############
+ #measure: escalation_rate {
+ #  group_label: "CX measures"
+ #  type: number
+ #  value_format: "0.00%"
+ #  sql: ${count_solved_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
+ #  drill_fields: [ticket_detail*]
+ #}
+
   measure: escalation_rate {
     group_label: "CX measures"
     type: number
     value_format: "0.00%"
-    sql: ${count_solved_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
+    sql: ${count_created_escalated_same_day_tickets} / nullif(${count_created_escalated_or_solved_same_day},0);;
     drill_fields: [ticket_detail*]
   }
 
@@ -3495,7 +3635,7 @@ view: tickets{
   }
 
   set: ticket_escalated_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, is_norah_escalated_by_cx  ]
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, was_incorrectly_escalated, escalator_name  ]
   }
 
   set: cs_aggregates {
@@ -3604,6 +3744,19 @@ view: tickets{
     sql: ${status} = 'solved' OR ${status} = 'closed' ;;
   }
 
+  # Customize: Define what makes a ticket created and escalated the same day
+  dimension: is_created_escalated_same_day {
+    type: yesno
+    hidden:  yes
+    sql: case when date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) then true end ;;
+  }
+
+  dimension: is_created_escalated_or_solved_same_day {
+    type: yesno
+    hidden:  yes
+    sql: case when (date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) or date_trunc(day,${created_date}::date) = date_trunc(day,${tickets_history_fact.first_solved_date}::date)) then true end ;;
+  }
+
   # Customize: Define your subject category buckets
   dimension: subject_category {
     sql: CASE
@@ -3618,6 +3771,21 @@ view: tickets{
   dimension: sample_trigger {
     sql: random()
          ;;
+  }
+
+  dimension_group: solved {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql:${tickets_history_fact.solved_raw} ;;
   }
 
 }

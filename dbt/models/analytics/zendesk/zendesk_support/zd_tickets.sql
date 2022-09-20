@@ -312,214 +312,413 @@ zd_with_jira_done as (
     from
         {{ ref('zd_jira_links')}} as jl
     group by 1
+),
+
+first_escalated_at as (
+    select
+        tg.ticket_id,
+        min(tg.updated) as first_escalated_at
+    from
+        raw.zendesk_support.ticket_tag_history as tg
+    where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'escalated_from_support')
+    and tg.tagged = true
+    group by 1
+),
+
+tags as (
+    select tg.ticket_id,
+        listagg(distinct tg.tag, ', ') within group (order by tg.tag) as tags
+    from
+        {{ source('zendesk_support', 'ticket_tag') }} as tg
+    group by 1
+),
+
+base as (
+
+    select
+        distinct
+        tic.id,
+        tic.allow_channelback,
+        tic.assignee_id,
+        tic.brand_id,
+        tic.created_at,
+        case
+            when extract('minute', tic.created_at) >= 30 then time(date_trunc('hour', tic.created_at)) + interval '30 minute'
+            else time(date_trunc('hour', tic.created_at))
+        end as created_half_interval,
+        tic.description,
+        tic.due_at,
+        tic.external_id,
+        tic.forum_topic_id,
+        tic.group_id,
+        tic.has_incidents,
+        tic.is_public,
+        tic.updated_at,
+        tic.organization_id,
+        tic.priority,
+        tic.problem_id,
+        tic.recipient,
+        tic.requester_id,
+        tic.status,
+        tic.subject,
+        tic.submitter_id,
+        ur.name as submitter_name,
+        ur.role as submitter_role,
+        case
+            when tf.form_name = 'Support Internal requests' and ur.role = 'agent'
+            then ur.support_team_lead
+        end as internal_help_requester_team_lead,
+        case
+            when tf.form_name = 'Support Internal requests' and ur.role = 'agent'
+            then ur.pod_affiliation
+        end as internal_help_requester_pod,
+        tic.ticket_form_id,
+        tf.form_name,
+        tic.type,
+        tic.url,
+        tic.via_channel,
+        tic.via_source_from_id,
+        tic.via_source_from_title,
+        tic.via_source_rel,
+        tic.custom_root_cause_employee_experience_,
+        tic.custom_root_cause_support,
+        tic.custom_role,
+        tic.custom_jira_active_,
+        tic.custom_issue_type,
+        tic.custom_manual_kyc_root_cause,
+        tic.custom_country,
+        tic.custom_new_kyc_request_root_cause,
+        tic.custom_sunshine_user_id,
+        tic.custom_sunshine_conversation_id,
+        tic.custom_employee_country,
+        tic.custom_support_internal_help_request_type,
+        tic.custom_team as opening_team_identity,
+        tic.custom_what_is_your_request_or_inquiry_related_to_,
+        tic.custom_why_did_the_user_reach_out,
+        tic.custom_ex_escalated_ticket,
+        tic.custom_ticket_escalated_from,
+        tic.custom_fin_crime_escalated_ticket,
+        tic.custom_payroll_escalated_ticket,
+        tic.custom_legal_escalated_ticket,
+        tic.custom_mobility_escalated_ticket,
+        tic.custom_global_payroll_escalated_ticket,
+        coalesce(tic.custom_ex_escalated_ticket, tic.custom_fin_crime_escalated_ticket, tic.custom_payroll_escalated_ticket, tic.custom_payroll_escalated_ticket, tic.custom_legal_escalated_ticket, tic.custom_mobility_escalated_ticket, custom_ticket_escalated_from ) as escalated_side_ticket,
+        tic.custom_escalator_id,
+        tic.custom_side_ticket_id,
+        case
+            when tf.form_name = 'Support Internal requests' and tic.external_id is not null
+            then substring(tic.external_id, position('ticket:', tic.external_id) + 7)
+        end as internal_request_original_ticket_id,
+
+        ur4.name as escalator_name,
+        ur4.support_team_lead as escalator_team_lead,
+        ur4.pod_affiliation as escalator_pod,
+        ur4.user_age as escalator_age,
+        ur4.agent_cohort as escalator_cohort,
+        iff(tic.created_at > ur4.agent_cohort_starting_flag, true, false) as escalator_cohort_flag,
+
+        dar.deel_advance_decision,
+        dar.poa_decision,
+        dar.eor_quote_decision,
+        iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
+        iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
+        iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
+        dar.product_area,
+
+        ---Simplesat & ZD integration
+        coalesce(ur3.name, ur2.name, tic.custom_agent_owning_csat) as custom_agent_owning_csat,
+        coalesce(ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
+        coalesce(ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
+        coalesce(ur3.user_age, ur2.user_age) as csat_agent_age,
+        coalesce(ur3.agent_cohort, ur2.agent_cohort) as csat_agent_cohort,
+        coalesce(ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
+        iff(tic.created_at > coalesce(ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false) as csat_agent_cohort_flag,
+        coalesce(ss.agent_csta_reason, tic.custom_csat_reason) as custom_csat_reason,
+        coalesce(ss.agent_resolution, tic.custom_agent_resolution) as custom_agent_resolution,
+        coalesce(ss.other_feedback, tic.custom_other_feedback) as custom_other_feedback,
+        coalesce(ss.follow_up_answer, tic.custom_agent_csat_followup) as custom_agent_csat_followup,
+        coalesce(ss.agent_csat_score,
+                    iff(tic.custom_agent_csat_score = 'agent_csat_1',1,null),
+                    iff(tic.custom_agent_csat_score = 'agent_csat_2',2,null),
+                    iff(tic.custom_agent_csat_score = 'agent_csat_3',3,null),
+                    iff(tic.custom_agent_csat_score = 'agent_csat_4',4,null),
+                    iff(tic.custom_agent_csat_score = 'agent_csat_5',5,null)
+                )::int as custom_agent_csat_score,
+        coalesce(ss.deel_csat,
+                    iff(tic.custom_deel_cs_csat_score = 'agent_csat_1',1,null),
+                    iff(tic.custom_deel_cs_csat_score = 'agent_csat_2',2,null),
+                    iff(tic.custom_deel_cs_csat_score = 'agent_csat_3',3,null),
+                    iff(tic.custom_deel_cs_csat_score = 'agent_csat_4',4,null),
+                    iff(tic.custom_deel_cs_csat_score = 'agent_csat_5',5,null)
+                )::int as custom_deel_cs_csat_score,
+        coalesce(ss.agent_empathy_score,
+                    iff(tic.custom_agent_empathy_score = 'agent_csat_1',1,null),
+                    iff(tic.custom_agent_empathy_score = 'agent_csat_2',2,null),
+                    iff(tic.custom_agent_empathy_score = 'agent_csat_3',3,null),
+                    iff(tic.custom_agent_empathy_score = 'agent_csat_4',4,null),
+                    iff(tic.custom_agent_empathy_score = 'agent_csat_5',5,null)
+                )::int as custom_agent_empathy_score,
+
+        --Tickets tagging for different flows
+        tg.tag_norah as is_norah,
+        tg.tag_norah_spam as is_norah_spam,
+        tg.tag_csm_email as is_csm_email,
+        tg.tag_halp as is_slack_norah,
+        tg.tag_cx_escalated as is_cx_escalated,
+        tg.tag_cx_escalated_to_fincrime as is_cx_escalated_to_fincrime,
+        tg.tag_cx_escalated_to_ex as is_cx_escalated_to_ex,
+        tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
+        tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
+        tg.tag_cx_escalated_to_payroll as is_cx_escalated_to_payroll,
+        tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
+        tg.tag_isaac as is_isaac,
+        tg.tag_layla as is_layla,
+        tg.tag_long_hold_exit as is_long_hold_exit,
+        tg.tag_reopened_by_jira_update as is_reopened_by_jira_update,
+        tg.tag_poa,
+        tg.tag_advance,
+        tg.tag_eor_quote,
+        tg.tag_eor_amendment,
+        tg.tag_eor_quote_and_amendment,
+        tg.tags_to_exclude_for_cx,
+        tg.tags_non_responsive,
+        tg.tags_escalated_from_support,
+        tg.tags_deescalate_to_support,
+
+        iff(tg.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
+
+        iff(tic.status = 'hold' and zdji.zd_has_active_jira_issues = 0, true, false ) as zd_on_hold_with_jira_escalated_already_closed,
+
+        substring(tic.description, position('Amount: **', tic.description) + 10, position('USD', tic.description) + -11) as advance_amount,
+        substring(tic.description, position('Contract ID', tic.description) + 15, 7) as quote_contract_id,
+        --substring(tic.description, position('Client email', tic.description) + 15, position('**Client country:', tic.description) +10) as quote_client_email,
+
+        g.name as first_group_ever,
+        sg.name as second_group_ever,
+        ab.enduser_abandoned_after_5m_frt,
+
+        case
+            when datediff('day',tic.created_at,current_date()) > 30 then ' 30 days +'
+            else to_char(tic.created_at,'yyyy-mm-dd')
+        end as created_date_category,
+        rci.last_chat_load_root_cause,
+        rci.root_cause_team,
+        rci.last_root_cause_date,
+        lc.last_agent_comment_created_at,
+        lc.last_requestor_comment_created_at,
+        lc.last_employee_experience_comment_created_at,
+        lc.last_payroll_comment_created_at,
+        lc.last_customer_support_comment_created_at,
+        dar.request_type,
+        iff(du.id is null, 'inbound', 'outbound') as inbound_or_outbound,
+        pt.zd_profile_type,
+        atg.admin_tag,
+        sft.sf_tier,
+        sfz.sf_team_size,
+        fet.first_escalated_at,
+        tags.tags
+
+    from {{ source('zendesk_support', 'ticket') }} as tic
+        left join {{ ref('zd_users') }} as ur
+            on tic.submitter_id = ur.id
+        left join deel_decision_on_root_cause as dar
+            on dar.ticket_id = tic.id
+        left join norah_spam_tagged_or_csm as tg
+            on tic.id = tg.ticket_id
+        left join root_cause_input as rci
+            on rci.ticket_id = tic.id
+        left join first_ever_group as feg
+            on feg.ticket_id = tic.id
+        left join raw.zendesk_support."GROUP" as g
+            on feg.first_group_id = g.id
+        left join second_ever_group as seg
+            on seg.ticket_id = tic.id
+        left join raw.zendesk_support."GROUP" as sg
+            on seg.second_group_id = sg.id
+        left join last_comment as lc
+            on lc.ticket_id = tic.id
+        left join ticket_form as tf
+            on tf.form_id = tic.ticket_form_id
+        left join deel_users as du
+            on du.id = tic.submitter_id
+        left join "TRANSFORMATION"."DBT_SIMPLESAT"."SIMPLESAT" as ss
+            on ss.external_id = tic.id
+        left join {{ ref('zd_users') }} as ur2
+            on tic.custom_agent_owning_csat_id = ur2.id
+        left join {{ ref('zd_users') }} as ur3
+            on ss.ticket_team_member_email = ur3.email
+        left join {{ ref('zd_users') }} as ur4
+            on tic.custom_escalator_id = ur4.id
+        left join {{ ref('zd_tickets_abandoned_chats') }} as ab
+            on ab.ticket_id = tic.id
+        left join zd_profile_type as pt
+            on pt.ticket_id = tic.id
+        left join admin_tag as atg
+            on atg.ticket_id = tic.id
+        left join sf_tier as sft
+            on sft.ticket_id = tic.id
+        left join sf_team_size as sfz
+            on sfz.ticket_id = tic.id
+        left join zd_jira_incorrectly_escalated as zdes
+            on zdes.ticket_id = tic.id
+        left join zd_with_jira_done as zdji
+            on zdji.ticket_id = tic.id
+        left join first_escalated_at as fet
+            on fet.ticket_id = tic.id
+        left join tags
+            on tags.ticket_id = tic.id
 )
 
 select
-    distinct
-    tic.id,
-    tic.allow_channelback,
-    tic.assignee_id,
-    tic.brand_id,
-    tic.created_at,
-    case
-        when extract('minute', tic.created_at) >= 30 then time(date_trunc('hour', tic.created_at)) + interval '30 minute'
-        else time(date_trunc('hour', tic.created_at))
-    end as created_half_interval,
-    tic.description,
-    tic.due_at,
-    tic.external_id,
-    tic.forum_topic_id,
-    tic.group_id,
-    tic.has_incidents,
-    tic.is_public,
-    tic.updated_at,
-    tic.organization_id,
-    tic.priority,
-    tic.problem_id,
-    tic.recipient,
-    tic.requester_id,
-    tic.status,
-    tic.subject,
-    tic.submitter_id,
-    ur.name as submitter_name,
-    ur.role as submitter_role,
-    tic.ticket_form_id,
-    tf.form_name,
-    tic.type,
-    tic.url,
-    tic.via_channel,
-    tic.via_source_from_id,
-    tic.via_source_from_title,
-    tic.via_source_rel,
-    tic.custom_root_cause_employee_experience_,
-    tic.custom_root_cause_support,
-    tic.custom_role,
-    tic.custom_jira_active_,
-    tic.custom_issue_type,
-    tic.custom_manual_kyc_root_cause,
-    tic.custom_country,
-    tic.custom_new_kyc_request_root_cause,
-    tic.custom_sunshine_user_id,
-    tic.custom_sunshine_conversation_id,
-    tic.custom_employee_country,
-    tic.custom_support_internal_help_request_type,
-    tic.custom_team as opening_team_identity,
-    tic.custom_what_is_your_request_or_inquiry_related_to_,
-    tic.custom_why_did_the_user_reach_out,
-    tic.custom_ex_escalated_ticket,
-    tic.custom_ticket_escalated_from,
-    tic.custom_fin_crime_escalated_ticket,
-    tic.custom_payroll_escalated_ticket,
-    tic.custom_legal_escalated_ticket,
-    tic.custom_mobility_escalated_ticket,
-    tic.custom_global_payroll_escalated_ticket,
-    tic.custom_escalator_id,
-    ur4.name as escalator_name,
-    ur4.support_team_lead as escalator_team_lead,
-    ur4.pod_affiliation as escalator_pod,
-    ur4.user_age as escalator_age,
+    t.id,
+    t.allow_channelback,
+    t.assignee_id,
+    t.brand_id,
+    t.created_at,
+    t.created_half_interval,
+    t.description,
+    t.due_at,
+    t.external_id,
+    t.forum_topic_id,
+    t.group_id,
+    t.has_incidents,
+    t.is_public,
+    t.updated_at,
+    t.organization_id,
+    t.priority,
+    t.problem_id,
+    t.recipient,
+    t.requester_id,
+    t.status,
+    t.subject,
+    t.submitter_id,
+    t.submitter_name,
+    t.submitter_role,
+    t.internal_help_requester_team_lead,
+    t.internal_help_requester_pod,
+    t.ticket_form_id,
+    t.form_name,
+    t.type,
+    t.url,
+    t.via_channel,
+    t.via_source_from_id,
+    t.via_source_from_title,
+    t.via_source_rel,
+    t.custom_root_cause_employee_experience_,
+    coalesce(t.custom_root_cause_support, ti.custom_root_cause_support) as custom_root_cause_support,
+    t.custom_role,
+    t.custom_jira_active_,
+    t.custom_issue_type,
+    t.custom_manual_kyc_root_cause,
+    t.custom_country,
+    t.custom_new_kyc_request_root_cause,
+    t.custom_sunshine_user_id,
+    t.custom_sunshine_conversation_id,
+    t.custom_employee_country,
+    t.custom_support_internal_help_request_type,
+    t.opening_team_identity,
+    t.custom_what_is_your_request_or_inquiry_related_to_,
+    t.custom_why_did_the_user_reach_out,
+    t.custom_ex_escalated_ticket,
+    t.custom_ticket_escalated_from,
+    t.custom_fin_crime_escalated_ticket,
+    t.custom_payroll_escalated_ticket,
+    t.custom_legal_escalated_ticket,
+    t.custom_mobility_escalated_ticket,
+    t.custom_global_payroll_escalated_ticket,
+    t.escalated_side_ticket,
+    ti2.status as escalated_side_ticket_status,
+    t.custom_escalator_id,
+    t.custom_side_ticket_id,
+    t.escalator_name,
+    t.escalator_team_lead,
+    t.escalator_pod,
+    t.escalator_age,
+    t.escalator_cohort,
+    t.escalator_cohort_flag,
 
-    dar.deel_advance_decision,
-    dar.poa_decision,
-    dar.eor_quote_decision,
-    iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
-    iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
-    iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
-    dar.product_area,
+    t.deel_advance_decision,
+    t.poa_decision,
+    t.eor_quote_decision,
+    t.is_deel_advance_approved,
+    t.is_poa_approved,
+    t.is_eor_quote_approved,
+    t.product_area,
 
     ---Simplesat & ZD integration
-    coalesce(ur3.name, ur2.name, tic.custom_agent_owning_csat) as custom_agent_owning_csat,
-    coalesce(ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
-    coalesce(ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
-    coalesce(ur3.user_age, ur2.user_age) as csat_agent_age,
-    coalesce(ss.agent_csta_reason, tic.custom_csat_reason) as custom_csat_reason,
-    coalesce(ss.agent_resolution, tic.custom_agent_resolution) as custom_agent_resolution,
-    coalesce(ss.other_feedback, tic.custom_other_feedback) as custom_other_feedback,
-    coalesce(ss.follow_up_answer, tic.custom_agent_csat_followup) as custom_agent_csat_followup,
-    coalesce(ss.agent_csat_score,
-                iff(tic.custom_agent_csat_score = 'agent_csat_1',1,null),
-                iff(tic.custom_agent_csat_score = 'agent_csat_2',2,null),
-                iff(tic.custom_agent_csat_score = 'agent_csat_3',3,null),
-                iff(tic.custom_agent_csat_score = 'agent_csat_4',4,null),
-                iff(tic.custom_agent_csat_score = 'agent_csat_5',5,null)
-            )::int as custom_agent_csat_score,
-    coalesce(ss.deel_csat,
-                iff(tic.custom_deel_cs_csat_score = 'agent_csat_1',1,null),
-                iff(tic.custom_deel_cs_csat_score = 'agent_csat_2',2,null),
-                iff(tic.custom_deel_cs_csat_score = 'agent_csat_3',3,null),
-                iff(tic.custom_deel_cs_csat_score = 'agent_csat_4',4,null),
-                iff(tic.custom_deel_cs_csat_score = 'agent_csat_5',5,null)
-            )::int as custom_deel_cs_csat_score,
-    coalesce(ss.agent_empathy_score,
-                iff(tic.custom_agent_empathy_score = 'agent_csat_1',1,null),
-                iff(tic.custom_agent_empathy_score = 'agent_csat_2',2,null),
-                iff(tic.custom_agent_empathy_score = 'agent_csat_3',3,null),
-                iff(tic.custom_agent_empathy_score = 'agent_csat_4',4,null),
-                iff(tic.custom_agent_empathy_score = 'agent_csat_5',5,null)
-            )::int as custom_agent_empathy_score,
+    t.custom_agent_owning_csat,
+    t.csat_agent_team_lead,
+    t.csat_agent_pod,
+    t.csat_agent_age,
+    t.csat_agent_cohort,
+    t.csat_cohort_starting_flag,
+    t.csat_agent_cohort_flag,
+    t.custom_csat_reason,
+    t.custom_agent_resolution,
+    t.custom_other_feedback,
+    t.custom_agent_csat_followup,
+    t.custom_agent_csat_score,
+    t.custom_deel_cs_csat_score,
+    t.custom_agent_empathy_score,
 
     --Tickets tagging for different flows
-    tg.tag_norah as is_norah,
-    tg.tag_norah_spam as is_norah_spam,
-    tg.tag_csm_email as is_csm_email,
-    tg.tag_halp as is_slack_norah,
-    tg.tag_cx_escalated as is_cx_escalated,
-    tg.tag_cx_escalated_to_fincrime as is_cx_escalated_to_fincrime,
-    tg.tag_cx_escalated_to_ex as is_cx_escalated_to_ex,
-    tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
-    tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
-    tg.tag_cx_escalated_to_payroll as is_cx_escalated_to_payroll,
-    tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
-    tg.tag_isaac as is_isaac,
-    tg.tag_layla as is_layla,
-    tg.tag_long_hold_exit as is_long_hold_exit,
-    tg.tag_reopened_by_jira_update as is_reopened_by_jira_update,
-    tg.tag_poa,
-    tg.tag_advance,
-    tg.tag_eor_quote,
-    tg.tag_eor_amendment,
-    tg.tag_eor_quote_and_amendment,
-    tg.tags_to_exclude_for_cx,
-    tg.tags_non_responsive,
-    tg.tags_escalated_from_support,
-    tg.tags_deescalate_to_support,
-
-    iff(tg.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
-
-    iff(tic.status = 'hold' and zdji.zd_has_active_jira_issues = 0, true, false ) as zd_on_hold_with_jira_escalated_already_closed,
-
-    substring(tic.description, position('Amount: **', tic.description) + 10, position('USD', tic.description) + -11) as advance_amount,
-    substring(tic.description, position('Contract ID', tic.description) + 15, 7) as quote_contract_id,
-    --substring(tic.description, position('Client email', tic.description) + 15, position('**Client country:', tic.description) +10) as quote_client_email,
-
-    g.name as first_group_ever,
-    sg.name as second_group_ever,
-    ab.enduser_abandoned_after_5m_frt,
-
-    'test' as custom_github_issue,
-    'test' as custom_relevant_integration,
-    'test' as custom_ticket_type,
+    t.is_norah,
+    t.is_norah_spam,
+    t.is_csm_email,
+    t.is_slack_norah,
+    t.is_cx_escalated,
+    t.is_cx_escalated_to_fincrime,
+    t.is_cx_escalated_to_ex,
+    t.is_cx_escalated_to_sales,
+    t.is_cx_escalated_to_csm,
+    t.is_cx_escalated_to_payroll,
+    t.is_cx_escalated_to_jira,
+    t.is_isaac,
+    t.is_layla,
+    t.is_long_hold_exit,
+    t.is_reopened_by_jira_update,
+    t.tag_poa,
+    t.tag_advance,
+    t.tag_eor_quote,
+    t.tag_eor_amendment,
+    t.tag_eor_quote_and_amendment,
+    t.tags_to_exclude_for_cx,
+    t.tags_non_responsive,
+    t.tags_escalated_from_support,
+    t.tags_deescalate_to_support,
+    t.was_incorrectly_escalated,
+    t.zd_on_hold_with_jira_escalated_already_closed,
+    t.advance_amount,
+    t.quote_contract_id,
+    t.first_group_ever,
+    t.second_group_ever,
+    t.enduser_abandoned_after_5m_frt,
+    t.created_date_category,
+    t.last_chat_load_root_cause,
+    t.root_cause_team,
+    t.last_root_cause_date,
+    t.last_agent_comment_created_at,
+    t.last_requestor_comment_created_at,
+    t.last_employee_experience_comment_created_at,
+    t.last_payroll_comment_created_at,
+    t.last_customer_support_comment_created_at,
+    t.request_type,
+    t.inbound_or_outbound,
+    t.zd_profile_type,
+    t.admin_tag,
+    t.sf_tier,
+    t.sf_team_size,
+    t.first_escalated_at,
+    t.internal_request_original_ticket_id,
+    t.tags,
     case
-        when datediff('day',tic.created_at,current_date()) > 30 then ' 30 days +'
-         else to_char(tic.created_at,'yyyy-mm-dd')
-    end as created_date_category,
-    rci.last_chat_load_root_cause,
-    rci.root_cause_team,
-    rci.last_root_cause_date,
-    lc.last_agent_comment_created_at,
-    lc.last_requestor_comment_created_at,
-    lc.last_employee_experience_comment_created_at,
-    lc.last_payroll_comment_created_at,
-    lc.last_customer_support_comment_created_at,
-    dar.request_type,
-    iff(du.id is null, 'inbound', 'outbound') as inbound_or_outbound,
-    pt.zd_profile_type,
-    atg.admin_tag,
-    sft.sf_tier,
-    sfz.sf_team_size
+        when t.form_name = 'Support Internal requests' and ti.was_incorrectly_escalated = true
+        then true
+    end as original_ticket_was_incorrectly_escalated
 
-from {{ source('zendesk_support', 'ticket') }} as tic
-    left join {{ source('zendesk_support', 'user') }} as ur
-        on tic.submitter_id = ur.id
-    left join deel_decision_on_root_cause as dar
-        on dar.ticket_id = tic.id
-    left join norah_spam_tagged_or_csm as tg
-        on tic.id = tg.ticket_id
-    left join root_cause_input as rci
-        on rci.ticket_id = tic.id
-    left join first_ever_group as feg
-        on feg.ticket_id = tic.id
-    left join raw.zendesk_support."GROUP" as g
-        on feg.first_group_id = g.id
-    left join second_ever_group as seg
-        on seg.ticket_id = tic.id
-    left join raw.zendesk_support."GROUP" as sg
-        on seg.second_group_id = sg.id
-    left join last_comment as lc
-        on lc.ticket_id = tic.id
-    left join ticket_form as tf
-        on tf.form_id = tic.ticket_form_id
-    left join deel_users as du
-        on du.id = tic.submitter_id
-    left join "TRANSFORMATION"."DBT_SIMPLESAT"."SIMPLESAT" as ss
-        on ss.external_id = tic.id
-    left join {{ ref('zd_users') }} as ur2
-        on tic.custom_agent_owning_csat_id = ur2.id
-    left join {{ ref('zd_users') }} as ur3
-        on ss.ticket_team_member_email = ur3.email
-    left join {{ ref('zd_users') }} as ur4
-        on tic.custom_escalator_id = ur4.id
-    left join {{ ref('zd_tickets_abandoned_chats') }} as ab
-        on ab.ticket_id = tic.id
-    left join zd_profile_type as pt
-        on pt.ticket_id = tic.id
-    left join admin_tag as atg
-        on atg.ticket_id = tic.id
-    left join sf_tier as sft
-        on sft.ticket_id = tic.id
-    left join sf_team_size as sfz
-        on sfz.ticket_id = tic.id
-    left join zd_jira_incorrectly_escalated as zdes
-        on zdes.ticket_id = tic.id
-    left join zd_with_jira_done as zdji
-        on zdji.ticket_id = tic.id
+from base as t
+left join base as ti
+    on t.internal_request_original_ticket_id = ti.id
+left join base as ti2
+    on t.escalated_side_ticket = ti2.id
+

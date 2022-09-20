@@ -1,0 +1,29 @@
+{% snapshot payroll_events_snapshot %}
+
+{{ config(
+    tags = ['hourly', 'admin_snapshot', 'snapshot'],
+    target_schema = 'deel_employment',
+    unique_key = 'payroll_event_id',
+    strategy = 'check',
+    check_cols = 'all',
+  )
+}}
+
+select
+    id as payroll_event_id,
+    payroll_settings_id,
+    payroll_schedule_id,
+    reference,
+    "START" as start_at,
+    lock,
+    "END" as end_at,
+    state,
+    created_at,
+    updated_at,
+    null as deleted_at,
+    _fivetran_deleted,
+    _fivetran_synced
+from
+    {{ source('deel_employment', 'payroll_events') }}
+
+{% endsnapshot %}

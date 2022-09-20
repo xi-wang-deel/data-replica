@@ -117,6 +117,11 @@ view: inbound_leads {
     sql: ${TABLE}."INBOUND_PRODUCT_INTEREST" ;;
   }
 
+  dimension: sfdc_campaign {
+    type: string
+    sql: ${TABLE}."SFDC_CAMPAIGN" ;;
+  }
+
   dimension_group: lead_created {
     type: time
     timeframes: [
@@ -351,7 +356,7 @@ view: inbound_leads {
     drill_fields: []
   }
 
-  measure: ratio_form_to_demo_booked {
+  measure: ratio_demo_form_submitted_to_booked {
     type: number
     value_format_name: percent_2
     sql: ${demo_booked}/NULLIF(${demo_form_submitted},0) ;;

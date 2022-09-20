@@ -131,5 +131,5 @@ from
      active_salesforce_leads as sf
     left join channels_before_submission as h
         on sf.lead_email = h.work_email
-where sf.lead_source in ('Outbound-AE', 'Outbound-Alliance', 'Outbound-Amplemarket', 'Outbound-Apollo', 'Outbound-Chilipiper Demo Booking', 'Outbound-SDR')
+where sf.lead_source in ('Outbound-AE', 'Outbound-Alliance', 'Outbound-Amplemarket', 'Outbound-Apollo', 'Outbound-Chilipiper Demo Booking', 'Outbound-SDR', 'Outbound-Outreach.io')
 order by sf.lead_created_date desc

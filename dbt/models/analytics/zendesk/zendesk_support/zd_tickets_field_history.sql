@@ -28,6 +28,18 @@ tag_short_hold_exit as (
     and t.tagged = 'TRUE'
 ),
 
+requests_internal_help_tag as (
+    select
+        t.ticket_id,
+        t.user_id as tagger_id,
+        t.updated
+    from {{ source('zendesk_support', 'ticket_tag_history') }} as t
+    where t.tag ilike '%internal_help%' -- cause has multiple tags that start like this
+    and t.tagged = true
+    and t.user_id != 387334646758
+    qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1 -- only care about first tag, that repeats in each automation trigger
+),
+
 
 ticket_created_time as (
     select
@@ -191,7 +203,18 @@ assignment_time as (
     where tfh.new_status is not null
     group by 1, 2, 3, 4
     order by tfh.updated desc
-)
+),
+
+side_convo_type as (
+    select
+        t.id,
+        ti.custom_support_internal_help_request_type
+    from
+        {{ source('zendesk_support', 'ticket') }} as t
+    left join {{ source('zendesk_support', 'ticket') }} as ti
+        on t.custom_side_ticket_id = ti.id
+    where ti.custom_support_internal_help_request_type is not null
+    )
 
 select
     t.ticket_id,
@@ -238,6 +261,9 @@ select
     ur2.role as assigned_agent_role,
     ur2.pod_affiliation as assigned_agent_pod,
     ur2.user_age as assigned_agent_age,
+    ur2.agent_cohort as assigned_agent_cohort,
+    ur2.agent_cohort_starting_flag as agent_cohort_starting_flag,
+    iff(t.updated > ur2.agent_cohort_starting_flag, true, false) as assigned_agent_cohort_flag,
     ur2.iana_time_zone as assigned_agent_timezone,
     case
         when (sp2.support_user_id is not null)
@@ -260,7 +286,13 @@ select
        when ca.new_status in ('reopened_in_first_hour', 'reopened') then datediff(seconds, t.updated, coalesce(mr.response_time, ca.following_status_update))
     end as time_to_response_seconds,
     iff(agt.initially_assigned is null, t.updated, agt.initially_assigned) as assignment_time,
-    datediff(seconds, coalesce(agt.initially_assigned, t.updated),coalesce(mr.response_time, ca.following_status_update)) as waiting_time_seconds    ----time between assignment and response/status change
+    datediff(seconds, coalesce(agt.initially_assigned, t.updated),coalesce(mr.response_time, ca.following_status_update)) as waiting_time_seconds,    ----time between assignment and response/status change
+    case
+        when ca.new_status = 'new' and riht.tagger_id is not null then true
+    end as requested_internal_help,
+    case
+        when requested_internal_help = true then sct.custom_support_internal_help_request_type
+    end as internal_help_request_type
 from {{ source('zendesk_support', 'ticket_field_history') }} as t
     left join {{ source('zendesk_support', 'user') }} as ur
             on t.user_id = ur.id
@@ -300,4 +332,10 @@ from {{ source('zendesk_support', 'ticket_field_history') }} as t
         on agt.ticket_id = t.ticket_id
         and agt.updated = t.updated
         and agt.new_status = ca.new_status
+    left join requests_internal_help_tag as riht
+        on riht.ticket_id = t.ticket_id
+        and riht.tagger_id = ca.following_user
+        and date_trunc(day, riht.updated) = date_trunc(day, t.updated)
+    left join side_convo_type as sct
+        on sct.id = t.ticket_id
 

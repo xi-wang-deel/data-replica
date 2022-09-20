@@ -129,135 +129,9 @@ reve_stats as (
     group by 1, 2
 ),
 
-outstanding_invoices_input as (
-    select distinct -- distinct as we can have many payment cycles for one invoice, we just need to have one to count and sum the amount in the nest subquery
-        tp.profile_id,
-        inv.organization_id,
-        inv.eor_team_id,
-        inv.invoice_id,
-        inv.amount_usd
-    from {{ ref('fact_invoices') }} inv
-        join {{ active_snapshot('team_profile_snapshot') }} tp
-            on tp.team_id = inv.team_id
-            and tp.role in ('ADMIN', 'CONTROLLER')
-        join {{ ref('fact_invoices_payment_cycles') }} ipc
-            on ipc.invoice_id = inv.invoice_id
-        join {{ ref('fact_payment_cycle') }} pc
-            on pc.payment_cycle_id = ipc.payment_cycle_id
-    where
-        pc.status = 'overdue' -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
-        and inv.status = 'pending'
-        and inv.amount_usd != 0
-        and inv.client_profile_id != 94040
-),
-
-outstanding_invoices as (
-    select
-        profile_id,
-        organization_id,
-        'client' as user_type,
-        count(distinct(case when eor_team_id is not null then invoice_id end)) as count_eor_outstanding_invoices,
-        count(*) as count_outstanding_invoices,
-        round(sum(amount_usd),2) as total_invoice_amount_usd_outstanding_invoices
-    from outstanding_invoices_input
-    group by 1, 2
-),
-
-earliest_pending_status as (
-    -- this CTE checks the snapshot for invoices to show the first record for an invoice in the pending status
-    select
-        profile_id,
-        invoice_id,
-        status,
-        dbt_valid_from
-    from {{ ref('invoices_snapshot') }}
-    where status = 'pending'
-    and deleted_at is null
-    qualify ifnull(lag(status) over (partition by invoice_id order by dbt_valid_from), '') != status
-    order by 2, 1
-),
-
-client_pending_invoices_input as (
-    -- prepare unique rows for pending invoices
-    select distinct
-        tp.profile_id,
-        fi.organization_id,
-        fi.invoice_id,
-        fi.amount_usd
-    from {{ ref('fact_invoices') }} fi
-        join {{ active_snapshot('team_profile_snapshot') }} tp
-            on tp.team_id = fi.team_id
-            and tp.role in ('ADMIN', 'CONTROLLER')
-        left join {{ ref('fact_invoices_payment_cycles') }} ipc
-            on ipc.invoice_id = fi.invoice_id
-        left join {{ ref('fact_payment_cycle') }} pc
-            on pc.payment_cycle_id = ipc.payment_cycle_id
-    where
-        fi.status = 'pending'
-        and fi.amount_usd != 0
-        and fi.contract_id > 0
-        and (pc.payment_cycle_id is null or pc.status not in ('overdue', 'deleted', 'completed')) -- https://letsdeel.slack.com/archives/C03LEJESRH8/p1656947827657219?thread_ts=1656617584.493999&cid=C03LEJESRH8
-        and fi.client_profile_id != 94040 -- remove any invoice with client as internal account
-
-),
-
-client_pending_invoices as (
-    -- this CTE utilizes the previous one to count the number of pending invoices
-    -- sum the total amount for pending invoices
-    -- additionally, we take the min timestamp for the previous CTE to derive the number of days since that timestamp
-    select
-        fi.profile_id,
-        fi.organization_id,
-        'client' as user_type,
-        min(eps.dbt_valid_from::date) as min_pending_start,
-        datediff(day, min_pending_start, current_date) as count_days_pending,
-        count(*) as count_pending_invoices,
-        round(sum(fi.amount_usd),2) as usd_amount_pending_invoices
-    from client_pending_invoices_input fi
-        left join earliest_pending_status eps
-            on fi.invoice_id = eps.invoice_id
-            and fi.profile_id = eps.profile_id
-    group by 1, 2
-),
-
-earliest_processing_status as (
-    -- this CTE checks the snapshot for invoices to show the first record for an invoice in the processing status
-    select
-        profile_id,
-        invoice_id,
-        status,
-        dbt_valid_from
-    from {{ ref('invoices_snapshot') }}
-    where status = 'processing'
-        and deleted_at is null
-    qualify ifnull(lag(status) over (partition by invoice_id order by dbt_valid_from), '') != status
-    order by 2,1
-),
-
-client_processing_invoices as (
-    -- similar to pending, we use the previous CTE to compare timestamp to current date
-    -- additionally, we count and sum the revenue for all processing invoices
-    select
-        tp.profile_id,
-        fi.organization_id,
-        'client' as user_type,
-        min(eps.dbt_valid_from::date) as min_processing_start,
-        datediff(day, min_processing_start, current_date) as count_days_processing,
-        count(*) as count_processing_invoices,
-        round(sum(fi.amount_usd),2) as usd_amount_processing_invoices
-    from {{ ref('fact_invoices') }} fi
-        join {{ active_snapshot('team_profile_snapshot') }} tp
-            on tp.team_id = fi.team_id
---             and tp.role in ('ADMIN', 'CONTROLLER') -- only for overdue and due invoices
-        left join earliest_processing_status eps
-            on fi.invoice_id = eps.invoice_id
-            and fi.client_profile_id = eps.profile_id
-    where
-        fi.status = 'processing'
-        and fi.amount_usd != 0
-        and fi.contract_id > 0
-        and fi.client_profile_id != 94040 -- remove any invoice with client as internal account
-    group by 1, 2
+invoice_report_profile as (
+    select *
+    from {{ ref('invoice_report_profile') }}
 ),
 
 users as (
@@ -382,17 +256,19 @@ select
     rs.total_other_revenue,
 
     -- INVOICES
-    i.count_eor_outstanding_invoices,
-    i.count_outstanding_invoices,
-    i.total_invoice_amount_usd_outstanding_invoices,
-    cpi.min_pending_start,
-    cpi.count_days_pending,
-    cpi.count_pending_invoices,
-    cpi.usd_amount_pending_invoices,
-    cpri.min_processing_start,
-    cpri.count_days_processing,
-    cpri.count_processing_invoices,
-    cpri.usd_amount_processing_invoices,
+    irp.count_eor_overdue_invoices as count_eor_outstanding_invoices,
+    irp.min_overdue_start as min_outstanding_start,
+    datediff(day, irp.min_overdue_start::date, current_date) as count_days_outstanding,
+    irp.count_overdue_invoices as count_outstanding_invoices,
+    irp.usd_amount_overdue_invoices as total_invoice_amount_usd_outstanding_invoices,
+    irp.min_pending_start,
+    datediff(day, irp.min_pending_start::date, current_date) as count_days_pending,
+    irp.count_pending_invoices,
+    irp.usd_amount_pending_invoices,
+    irp.min_processing_start,
+    datediff(day, irp.min_processing_start::date, current_date) as count_days_processing,
+    irp.count_processing_invoices,
+    irp.usd_amount_processing_invoices,
     u.is_active,
     null::timestamp as deleted_at
 
@@ -419,18 +295,10 @@ from
         on mrr.profile_id = u.profile_id
         and mrr.user_type = u.user_type
         and mrr.organization_id = u.organization_id
-    left join outstanding_invoices i
-        on i.profile_id = u.profile_id
-        and i.user_type = u.user_type
-        and i.organization_id = u.organization_id
-    left join client_processing_invoices cpri
-        on cpri.profile_id = u.profile_id
-        and cpri.user_type = u.user_type
-        and cpri.organization_id = u.organization_id
-    left join client_pending_invoices cpi
-        on cpi.profile_id = u.profile_id
-        and cpi.user_type = u.user_type
-        and cpi.organization_id = u.organization_id
+    left join invoice_report_profile irp
+        on irp.profile_id = u.profile_id
+        and irp.organization_id = u.organization_id
+        and u.user_type = 'client'
 
 
 {% endsnapshot %}

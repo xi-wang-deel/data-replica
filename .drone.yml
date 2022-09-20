@@ -344,6 +344,36 @@ steps:
     LOOKERSDK_CLIENT_SECRET_2:
       from_secret: DRONE_LOOKER_CLIENT_SECRET_2
 
+- name: looker user release
+  image: python:3.7.10-slim
+  depends_on:
+    - looker test
+  when:
+    event:
+      - pull_request
+    status:
+      - success
+      - failure
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      pip3 install -r orchestration/looker_test/requirements.txt
+      python3 orchestration/looker_test/force_release_drone_user.py
+  environment:
+    <<: *ci-common
+    LOOKERSDK_BASE_URL:
+      from_secret: LOOKER_BASE_URL
+    LOOKERSDK_VERIFY_SSL:
+      from_secret: LOOKER_VERIFY_SSL
+    LOOKERSDK_CLIENT_ID:
+      from_secret: DRONE_LOOKER_CLIENT_ID
+    LOOKERSDK_CLIENT_SECRET:
+      from_secret: DRONE_LOOKER_CLIENT_SECRET
+    LOOKERSDK_CLIENT_ID_2:
+      from_secret: DRONE_LOOKER_CLIENT_ID_2
+    LOOKERSDK_CLIENT_SECRET_2:
+      from_secret: DRONE_LOOKER_CLIENT_SECRET_2
+
 
 ---
 kind: secret

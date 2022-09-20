@@ -119,7 +119,8 @@ select
     ) as late_start_date,
     es.end_date,
     ec.exclusivity_end,
-    ec.employment_country, 
+    ec.employment_country,
+    ec.country_data_version_id,
     case
         when ec.employment_country in ('US', 'CA') then coalesce(ec.employment_state, emp.company_data['personal']['province']::varchar, emp.company_data['province']::varchar, emp.company_data['state']::varchar, emp.company_data['personal']['state']::varchar)
         else ec.employment_state

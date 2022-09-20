@@ -328,13 +328,13 @@ view: product_roadmap_labels {
     drill_fields: [issue_detail*]
   }
 
-  measure: number_of_closed_issues {
+  measure: number_of_closed_or_ready_to_deploy_issues {
     type: count_distinct
     sql:  case when ${status_name} in ('Closed','Ready to Deploy','Done') and ${issue_type} not in ('Epic') then ${issue_id} end;;
     drill_fields: [issue_detail*]
   }
 
- measure: number_of_declined_issues {
+  measure: number_of_declined_issues {
     type: count_distinct
     sql:  case when ${status_name} = 'Declined' and ${issue_type} not in ('Epic') then ${issue_id} end;;
     drill_fields: [issue_detail*]
@@ -342,7 +342,33 @@ view: product_roadmap_labels {
 
   measure: number_of_started_or_completed_issues {
     type: count_distinct
-    sql:  CASE WHEN ${status_name} IN ('Closed','Resolved','In Progress','Reopened', 'Pending Merge','Ready to Deploy', 'Resolved on Branch', 'In Review') AND ${issue_type} NOT IN ('Epic') THEN ${issue_id} END;;
+    sql:  case when ${status_name} in ('Closed','Resolved','In Progress','Reopened','Pending Merge','Ready to Deploy','Resolved on Branch','In Review','Done') AND ${issue_type} NOT IN ('Epic') THEN ${issue_id} END;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: number_of_ready_to_deploy_issues {
+    type: count_distinct
+    sql:  case when ${status_name} = 'Ready to Deploy' and ${issue_type} not in ('Epic') then ${issue_id} end;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: number_of_closed_issues {
+    type: count_distinct
+    sql:  case when ${status_name} in ('Closed','Done') and ${issue_type} not in ('Epic') then ${issue_id} end;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: issues_ready_to_deploy_rate {
+    type: number
+    value_format_name: percent_2
+    sql:  ${number_of_ready_to_deploy_issues} / nullif(${distinct_issues},0);;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: issues_closed_rate {
+    type: number
+    value_format_name: percent_2
+    sql:  ${number_of_closed_issues} / nullif(${distinct_issues},0);;
     drill_fields: [issue_detail*]
   }
 
@@ -362,7 +388,7 @@ view: product_roadmap_labels {
   measure: issues_completion_rate {
     type: number
     value_format_name: percent_2
-    sql:  ${number_of_closed_issues} / nullif(${distinct_issues},0);;
+    sql:  ${number_of_closed_or_ready_to_deploy_issues} / nullif(${distinct_issues},0);;
     drill_fields: [issue_detail*]
   }
 

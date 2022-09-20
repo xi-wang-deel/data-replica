@@ -172,6 +172,9 @@ select
     ji.last_comment_date,
     ji.last_field_update_date,
     ji.payments_oshd_tier,
+    ji.payin_oshd_tier,
+    ji.payout_oshd_tier,
+    ji.deel_card_oshd_tier,
     ji.onboarding_oshd_tier,
     ji.platform_oshd_tier,
     ji.contracts_core_oshd_tier,
@@ -220,10 +223,13 @@ select
     ji.release_type,
     ji.gtm_item,
     ji.financial_implications,
+    ji.caused_by_issue_financial_implications,
     ji.stakeholders,
     ji.caused_by_issue_id,
     ji.caused_by_issue_key,
     ji.caused_by_issue_status,
+    ji.ct_child_issues,
+    ji.ct_closed_child_issues,
     ji.all_countries,
     ji.is_customer_request
 

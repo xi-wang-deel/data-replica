@@ -10,6 +10,7 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../models/eor.model.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
+include: "../views/dbt_revenue/*.view.lkml"
 
 
 ################
@@ -86,7 +87,7 @@ explore: eor_contracts_base {
   join: eor_country_data {
     from: dim_eor_country_data
     type: left_outer
-    sql_on: ${eor_contracts_base.employment_country} = ${eor_country_data.country_code} ;;
+    sql_on: ${eor_contracts_base.employment_country} = ${eor_country_data.country_code} and ${eor_contracts_base.country_data_version_id} = ${eor_country_data.country_data_id};;
     relationship: many_to_one
   }
   join: eor_terminations {
@@ -404,6 +405,12 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_contract_id} = ${healthcare_events.eor_contract_id} ;;
   }
+  join: eor_benefit_revenues {
+    from: fact_eor_benefit_revenues
+    type: left_outer
+    sql_on: ${eor_contracts_base.contract_id} = ${eor_benefit_revenues.contract_id} ;;
+    relationship: one_to_many
+  }
 
 }
 
@@ -468,4 +475,38 @@ explore: eors {
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_id} = ${eors.eor_id} ;;
   }
+}
+
+explore: eor_payslip_approvals {
+  from: fact_eor_payslip_approvals
+  join: users {
+    from: dim_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_payslip_approvals.approver_user_id} = ${users.user_id} ;;
+  }
+  join: payslips {
+    from: fact_eor_payslips
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_payslip_approvals.payslip_id} = ${payslips.payslip_id} ;;
+  }
+  join: eor_contracts {
+    view_label: "EOR Contracts"
+    from: fact_eor_contracts
+    fields: [eor_contracts.employment_country, eor_contracts.eor_id]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payslips.eor_contract_id} = ${eor_contracts.eor_contract_id} ;;
+  }
+  join: eor {
+    from: dim_eors
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_contracts.eor_id} = ${eor.eor_id} ;;
+  }
+}
+
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }

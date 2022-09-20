@@ -213,7 +213,7 @@ dimension_group: sla_start_timer{
   dimension: team_handling_group {
     type: string
     sql: case
-          when ${team_handling} in ('Contract Team', 'EOR Team', 'Global Payroll', 'Infra', 'Integrations Team', 'Onboarding Team', 'Platform Team', 'Payments Team', 'Payroll Team') then 'Engineering'
+          when ${team_handling} in ('Contract Team', 'Contracts Extra Team', 'EOR Team', 'Global Payroll', 'Growth Team', 'HRIS Team', 'Infra', 'Integrations Team', 'Onboarding Team', 'Platform Team', 'Payments Team', 'Payroll Team', 'Sorted Team', 'Payments Engineering Team') then 'Engineering'
           when ${team_handling} in ('Technical Operations', 'Technical Operations Team') then 'Technical Operations'
           else 'Group Undefined'
         end
@@ -715,13 +715,13 @@ dimension_group: sla_start_timer{
   dimension: release_product_area {
     label: "GTM Release Product Area"
     type: string
-    sql: ${TABLE}."RELEASE_PRODUCT_AREA";;
+    sql: array_to_string(${TABLE}."RELEASE_PRODUCT_AREA", ', ') ;;
   }
 
   dimension: release_type {
     label: "GTM Release Type"
     type: string
-    sql: ${TABLE}."RELEASE_TYPE";;
+    sql: array_to_string(${TABLE}."RELEASE_TYPE", ', ') ;;
   }
 
   dimension: gtm_item {
@@ -730,8 +730,21 @@ dimension_group: sla_start_timer{
   }
 
   dimension: financial_implications {
+    hidden:yes
     type: string
     sql: ${TABLE}."FINANCIAL_IMPLICATIONS";;
+  }
+
+  dimension: caused_by_issue_financial_implications {
+    label: "GTM Financial Implications"
+    type: string
+    sql: ${TABLE}."CAUSED_BY_ISSUE_FINANCIAL_IMPLICATIONS";;
+  }
+
+  dimension: gtm_stakeholders {
+    label: "GTM Stakeholders"
+    type: string
+    sql: array_to_string(${TABLE}."STAKEHOLDERS", ', ') ;;
   }
 
   dimension: caused_by_issue_id {

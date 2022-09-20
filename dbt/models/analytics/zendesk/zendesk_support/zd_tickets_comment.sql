@@ -27,6 +27,7 @@ select
     tc.tweet,
     tc.user_id,
     tc.voice_comment,
+    tc.via_channel,
     iff(ag.user_id is not null, true, false) as is_deel_agent,
     iff(ag.is_employee_experience = 1, true, false) as is_employee_experience,
     iff(ag.is_customer_support = 1, true, false) as is_customer_support,

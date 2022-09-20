@@ -1228,11 +1228,27 @@ view: fact_eor_termination_steps {
     drill_fields: [detail*]
   }
 
+  measure: median_days_to_unenrollment_confirmed {
+    type: number
+    label: "Median days to unenrollment is completed."
+    value_format: "0.00"
+    sql: median(${hours_to_unenrollment_confirmed} / 24) ;;
+    drill_fields: [detail*]
+  }
+
   measure: avg_employee_experience_processing_time_hours {
     type: average
     label: "Avg days of termination processing by EX team"
     value_format: "0.00"
     sql: ${employee_experience_processing_time_hours} / 24 ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_employee_experience_processing_time_hours {
+    type: number
+    label: "Median days of termination processing by EX team"
+    value_format: "0.00"
+    sql: median(${employee_experience_processing_time_hours} / 24);;
     drill_fields: [detail*]
   }
 
