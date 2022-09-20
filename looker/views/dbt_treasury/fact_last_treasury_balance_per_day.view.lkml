@@ -169,15 +169,15 @@ view: fact_last_treasury_balance_per_day {
   measure: delta_balance {
     type: number
     value_format:"#,##0.00"
-    sql: ifnull(${start_balance} -${end_balance},0) ;;
+    sql: ifnull(${end_balance} -${start_balance},0) ;;
   }
 
   measure: delta_balance_usd {
     type: number
     value_format:"#,##0.00"
-    sql: ifnull(${start_balance_usd} -${end_balance_usd},0) ;;
-  }
+    sql: ifnull(${end_balance_usd} -${start_balance_usd},0) ;;
 
+  }
 
 
 }
