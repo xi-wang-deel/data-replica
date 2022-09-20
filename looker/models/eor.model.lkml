@@ -181,7 +181,7 @@ explore: eor_contracts_base {
     from: fact_eor_payroll_hourly_report
     type: left_outer
     relationship: many_to_one
-    sql_on: ${payroll_hourly_report.payroll_id}::varchar = ${payrolls.payroll_id}::varchar
+    sql_on: ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id}
       and ${payroll_hourly_report.hourly_report_id} = ${contract_hourly_report.hourly_report_id} ;;
   }
   join: payslips {

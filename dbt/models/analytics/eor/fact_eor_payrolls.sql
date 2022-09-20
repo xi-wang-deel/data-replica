@@ -6,7 +6,7 @@
 ) }}
 
 select 
-    payroll_id::varchar,
+    payroll_id,
     eor_contract_id,
     payment_cycle_id,
     status,
@@ -20,11 +20,12 @@ select
     updated_at
 from 
     {{ active_snapshot('eor_payrolls_snapshot') }}
+where start_at < '2022-08-01'  -- deprecated from this date
 
 union all 
 
 select
-    epe.employment_payroll_event_id as payroll_id,
+    epe.employment_payroll_event_id + 120000 as payroll_id,  -- payrolls max is 116881 for before August 2022
     emp.eor_contract_id,
     null as payment_cycle_id,
     lower(pe.state) as status,
@@ -38,7 +39,8 @@ select
     pe.updated_at
 from 
     {{ active_snapshot('payroll_events_snapshot') }} pe
-    left join {{ active_snapshot('employment_payroll_events_snapshot') }} epe
+    inner join {{ active_snapshot('employment_payroll_events_snapshot') }} epe
         on pe.payroll_event_id = epe.payroll_event_id
     left join {{ active_snapshot('employments_snapshot') }} emp
         on epe.employment_id = emp.employment_id
+where pe."START" >= '2022-08-01'  -- use this table from this date
