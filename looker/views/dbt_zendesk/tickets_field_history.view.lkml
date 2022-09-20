@@ -473,7 +473,7 @@ view: tickets_field_history {
     label: "Assistance Rate % "
     value_format: "0.00\%"
     sql: ${count_requested_internal_help_assistance_tickets}/nullif(${count_distinct_tickets},0) * 100;;
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, internal_help_request_type_assistance]
+    drill_fields: [count_requested_internal_help_assistance_tickets, count_distinct_tickets]
     description: "Internal Assistance help tickets an agent raises compared to the amount of tickets they handle"
   }
 
@@ -482,7 +482,7 @@ view: tickets_field_history {
     label: "Help Requested Rate % "
     value_format: "0.00\%"
     sql: ${count_requested_internal_help_tickets}/nullif(${count_distinct_tickets},0) * 100;;
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, assigned_agent_requested_internal_help]
+    drill_fields: [count_requested_internal_help_assistance_tickets, count_distinct_tickets]
     description: "Internal help tickets (any Type) an agent raises compared to the amount of tickets they handle"
   }
 
