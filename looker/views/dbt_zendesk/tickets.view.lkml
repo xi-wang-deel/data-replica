@@ -3009,7 +3009,6 @@ view: tickets{
     group_label: "CX measures"
     sql: case
             when ${agent_csat_score} is not null then ${id}
-            else 0
          end ;;
     drill_fields: [score_detail*]
   }
@@ -3116,9 +3115,9 @@ view: tickets{
   measure: count_deel_cs_csat_responses {
     type: count_distinct
     group_label: "CX measures"
+
     sql: case
             when ${deel_cs_csat_score} is not null then ${id}
-            else 0
          end ;;
     drill_fields: [score_detail*]
   }
