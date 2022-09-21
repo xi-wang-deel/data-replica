@@ -250,7 +250,10 @@ select
             and t.user_id not in ('387334646758', '384010408438'))
             then 'Yes'
     end as is_support_l1_group,
-    ca.new_status,
+    case
+        when ca.new_status = 'reopened' and ca.reopened_by = 'end_user' and uc.user_comment_time is null then null
+        else ca.new_status
+    end as new_status,
     ca.previous_status,
     ca.following_status,
     ca.previous_user,
@@ -272,7 +275,7 @@ select
     ca.was_reopened,
     ca.tag,
     case
-        when ca.reopened_by = 'end_user' and uc.user_comment_time is null then 'other_on_holds_or_side_conversations'
+        when ca.reopened_by = 'end_user' and uc.user_comment_time is null then null
         else ca.reopened_by
     end as reopened_by,
     ca.created_at,
