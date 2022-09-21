@@ -37,7 +37,7 @@ with final_heap_model as (
         0 as attribution_demo_closed
     from --transformation.dbt_attribution.stg_linkedin_campaign_day_country_aggr l
         {{ ref('stg_linkedin_campaign_day_country_aggr') }}
-    ) --added to have not-available country for join later
+    ) --added to have linkedin country for join later
     union
     (select distinct
         day as period,
@@ -52,7 +52,7 @@ with final_heap_model as (
         0 as attribution_demo_closed
     from --transformation.dbt_attribution.stg_twitter_campaign_day_country_aggr t
         {{ ref('stg_twitter_campaign_day_country_aggr') }}
-    ) --added to have not-available country for join later
+    ) --added to have twitter country for join later
 ),
 
 all_platform_data_google as (

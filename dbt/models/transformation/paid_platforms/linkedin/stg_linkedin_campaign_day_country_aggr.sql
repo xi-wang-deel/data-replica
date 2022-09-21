@@ -6,7 +6,7 @@
 
 select
     day::date as day,
-    'not-available' as country,
+    'linkedin' as country,
     campaign_id::varchar(256) as campaign_id,
     campaign_name,
     channel,
