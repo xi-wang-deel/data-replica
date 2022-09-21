@@ -59,6 +59,19 @@ linkedin_lgf_hubspot_campaign as (
                  from --raw.salesforce.lead
                     {{ source('salesforce','lead') }}
                  where lead_source = 'Inbound-LinkedIn' and lead_source_detail_c = 'Standard')
+),
+
+sfdc_download_campaigns as (
+    select
+        cm.lead_id,
+        c.name as campaign_name
+    from --raw.salesforce.campaign_member cm
+        {{ source('salesforce','campaign_member') }} cm
+    left join --raw.salesforce.campaign c
+        {{ source('salesforce','campaign') }} c
+        on cm.campaign_id = c.id
+    where cm.lead_id is not null
+    qualify row_number() over (partition by cm.lead_id order by cm.created_date desc) = 1
 )
 
 select
@@ -107,6 +120,7 @@ select
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source = 'Inbound-G2' then 'g2'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
+        when sf.lead_source = 'Inbound-Deel website' and sf.lead_source_details = 'Gated Content' and sdc.lead_id is not null then 'other_paid_ads'
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
     end as channel_first_touch,
@@ -119,18 +133,21 @@ select
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source = 'Inbound-G2' then 'g2'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
+        when sf.lead_source = 'Inbound-Deel website' and sf.lead_source_details = 'Gated Content' and sdc.lead_id is not null then 'other_paid_ads'
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch
     end as channel_last_touch,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then lgf.campaign
+        when sf.lead_source = 'Inbound-Deel website' and sf.lead_source_details = 'Gated Content' and sdc.lead_id is not null then sdc.campaign_name
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.campaign_first_touch
     end as campaign_first_touch,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then lgf.campaign
+        when sf.lead_source = 'Inbound-Deel website' and sf.lead_source_details = 'Gated Content' and sdc.lead_id is not null then sdc.campaign_name
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.campaign_last_touch
     end as campaign_last_touch,
@@ -183,5 +200,7 @@ from
         on sf.lead_email = h.work_email
     left join linkedin_lgf_hubspot_campaign lgf
         on lgf.property_email = sf.lead_email
+    left join sfdc_download_campaigns sdc
+        on sdc.lead_id = sf.lead_id
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2')
 order by sf.lead_created_date desc

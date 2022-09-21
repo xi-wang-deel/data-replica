@@ -25,7 +25,7 @@ with platform_camp_raw as (
         on a.campaign = c.campaign_name
         and a.channel = c.channel
     where c.campaign_name is null
-        and a.channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople')
+        and a.channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads')
         and not (a.campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
         and (a.campaign is not null or a.campaign != '')
     )
@@ -175,11 +175,8 @@ platform_camp_type_region as (
         end as campaign_region,
         case
             when channel in ('natural_intelligence', 'peoplemanagingpeople') then 'prospecting'
-            when (channel = 'google_paid_ads' and campaign_name ilike '%brand%' and campaign_name ilike '%search%' and campaign_name not ilike '%non%') or
-                 (channel = 'bing_paid_ads' and campaign_name ilike '%brand%' and campaign_name ilike '%search%' and campaign_name not ilike '%non%')
-                then 'search-brand'
-            when (channel = 'google_paid_ads' and campaign_name ilike '%search%') or
-                 (channel = 'bing_paid_ads' and campaign_name ilike '%search%') then 'search-nonbrand'
+            when campaign_name ilike '%hrdive%' and campaign_name ilike '%complaince%' then 'prospecting'
+            when campaign_name ilike '%hrpronews%' and campaign_name ilike '%dec21%' then 'prospecting'
             when campaign_name ilike '%prosp%'
                      or campaign_name in ('KB - Job Titles - Conversation Ads - NA',
                                         'KB - Target List - Conversation Ads - NA',
@@ -190,19 +187,27 @@ platform_camp_type_region as (
                                         'EMEA-T1_CB_FB_TechStack-Integrations_FNC-SNR_Sml-Med-Mid',
                                         'NAM_CB_FB_TechStack-Integrations_FNC-SNR_Sml-Med_mid',
                                         'NAM_Refresh_AB_HiringInternationally-B ') then 'prospecting'
+            when (channel = 'google_paid_ads' and campaign_name ilike '%brand%' and campaign_name ilike '%search%' and campaign_name not ilike '%non%') or
+                 (channel = 'bing_paid_ads' and campaign_name ilike '%brand%' and campaign_name ilike '%search%' and campaign_name not ilike '%non%')
+                then 'search-brand'
+            when (channel = 'google_paid_ads' and campaign_name ilike '%search%') or
+                 (channel = 'bing_paid_ads' and campaign_name ilike '%search%') then 'search-nonbrand'
             when campaign_name ilike '%retarget%' or campaign_name ilike '%rtg%' or campaign_name ilike '%remarket%' then 'retargeting'
+            when campaign_name in ('KB - Website Visitors L60 - Demo Page  - Static',
+                                    'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static') then 'retargeting'
             when campaign_name ilike '%brand%' or campaign_name ilike '%awareness%' or campaign_name = 'Full Video' then 'branding'
             when campaign_name ilike '%events%' then 'events'
             when campaign_name ilike '%job-posting%' then 'jobs'
             when campaign_name ilike '%calculate%' then 'calculate'
             when campaign_name ilike '%download%' then 'download'
+            when campaign_name ilike '%hrdive%' and campaign_name ilike '%halfblast%' then 'download'
+            when campaign_name ilike '%hrpronews%' and campaign_name ilike '%intl-hiring-guide%' then 'download'
             when campaign_name ilike '%traffic%' then 'traffic'
             when campaign_name ilike '%webinar%' then 'webinar'
-            when campaign_name in ('KB - Website Visitors L60 - Demo Page  - Static',
-                                    'KB+-+Website+Visitors+L60+-+Demo+Page++-+Static') then 'retargeting'
             else 'other'
         end as campaign_type,
     case when channel in ('natural_intelligence', 'peoplemanagingpeople') then 'paid-listicles'
+         when campaign_name ilike '%hrdive%' or campaign_name ilike '%hrpronews%' or campaign_name ilike '%ceotrends%' then 'email-newsletter'
          when campaign_name ilike '%^_SC^_%' escape '^' or campaign_name ilike '%^_SC^-%' escape '^' then 'LinkedIn Image Ad'
          when campaign_name ilike '%^_SV^_%' escape '^' then 'LinkedIn Video Ad'
          when campaign_name ilike '%^_Msg^_%' escape '^' then 'LinkedIn Message Ad'
@@ -232,7 +237,7 @@ select
     ad_type,
     --paid_performance
     case
-        when campaign_type in ('prospecting', 'search-brand', 'retargeting', 'search-nonbrand') then 'acquisition'
+        when campaign_type in ('prospecting', 'search-brand', 'search-nonbrand', 'retargeting') then 'acquisition'
         when campaign_type in ('branding', 'events', 'jobs') then 'awareness'
         when campaign_type in ('download', 'calculate', 'traffic', 'webinar') then 'consideration'
         else 'other'
