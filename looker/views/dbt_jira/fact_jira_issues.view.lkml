@@ -893,6 +893,22 @@ dimension_group: sla_start_timer{
     description: "Calculate if ticket resolution is inside/outside SLA"
   }
 
+  dimension: sla_calculation_temporary {
+    type: string
+    label: "SLA Status Time to Resolution (Questions & Issues/ Customer Requests)"
+    sql: case
+           when  (${issue_project_key} in ('OSHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to Resolution SLA - For Questions & Issues'))
+                then 'Outside SLA'
+          when  (${issue_project_key} in ('OSHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to Resolution SLA - For Customer Requests'))
+                then 'Outside SLA'
+          else 'Inside SLA'
+          end;;
+    description: "Calculate if ticket resolution is inside/outside SLA for OSHD (Questions & Issues/ Customer Requests)"
+  }
+
+
+
+
 # dimension: sla_frt {
 #   type: string
 #   label: "SLA First Response Time"
@@ -1088,6 +1104,19 @@ dimension_group: sla_start_timer{
     end;;
     filters: {
       field: sla_calculation
+      value: "Outside SLA"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_outside_sla_temporary {
+    type: count_distinct
+    label: "Count Ouside SLA OSHD (Questions & Issues/ Customer Requests) "
+    sql: case
+          when ${sla_calculation_temporary} = 'Outside SLA' then ${id}
+    end;;
+    filters: {
+      field: sla_calculation_temporary
       value: "Outside SLA"
     }
     drill_fields: [issue_detail*]
