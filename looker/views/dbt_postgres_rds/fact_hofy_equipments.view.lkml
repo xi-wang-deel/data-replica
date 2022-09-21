@@ -19,6 +19,11 @@ view: fact_hofy_equipments {
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
+  dimension: order_is_placed {
+    type: yesno
+    sql: ${assignment_id} is not null;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
@@ -30,7 +35,7 @@ view: fact_hofy_equipments {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_AT";;
   }
 
   dimension: rental_term {
@@ -49,7 +54,7 @@ view: fact_hofy_equipments {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."UPDATED_AT";;
   }
 
   dimension: variant_id {
