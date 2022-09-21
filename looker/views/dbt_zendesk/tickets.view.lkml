@@ -3142,11 +3142,41 @@ view: tickets{
     drill_fields: [score_detail*]
   }
 
-  measure: avg_deel_csat_score {
+  measure: pct_deel_csat_score {
     type: number
+    label: "% positive DSAT "
     group_label: "CX measures"
     value_format: "0.00\%"
     sql: ${count_deel_csat_score_4_or_5}/ nullif(${count_deel_cs_csat_responses}, 0) * 100 ;;
+    drill_fields: [score_detail*]
+  }
+
+  dimension: is_deel_csat_score_1_or_2 {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when  ${deel_cs_csat_score} in ('1','2')   then true else false end;;
+    drill_fields: [score_detail*]
+  }
+
+  measure: count_deel_csat_score_1_or_2  {
+    group_label: "CX measures"
+    label: "Count Distinct Deel Csat 1 or 2"
+    type: count_distinct
+    filters: {
+      field: is_deel_csat_score_1_or_2
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [score_detail*]
+  }
+
+  measure: pct_negative_deel_csat_score {
+    type: number
+    label: "% Negative DSAT "
+    group_label: "CX measures"
+    value_format: "0.00\%"
+    sql: ${count_deel_csat_score_1_or_2}/ nullif(${count_deel_cs_csat_responses}, 0) * 100 ;;
     drill_fields: [score_detail*]
   }
 
