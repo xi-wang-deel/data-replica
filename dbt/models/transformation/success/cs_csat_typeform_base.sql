@@ -4,6 +4,8 @@
     tags = ["hourly", "success"]
 ) }}
 
+-- Description: Base table for survey questions and answers
+
 select
     tad.unique_record_id,
     tad.response_id as survey_id,
@@ -22,7 +24,7 @@ select
         when dtq.question_id = 'BdoL19Dq0oYr' then 3
         when dtq.question_id = 'zdyE5QW7MNlo' then 4
         when dtq.question_id = 'Zrt9KN63bO1n' then 5
-    end as num_order,
+    end as num_order, -- create order of questions - based on CS Team
     dtq.question_id,
     dtq.title as question_title,
     case
@@ -39,7 +41,7 @@ select
         when dtq.question_id = 'BdoL19Dq0oYr' then 'Platform Rating'
         when dtq.question_id = 'zdyE5QW7MNlo' then 'Reason'
         when dtq.question_id = 'Zrt9KN63bO1n' then 'Reach Out'
-    end as question_category,
+    end as question_category, -- create abbreviated names for question titles, used for vitally columns
     tad.answer_field_ref as answer_id,
     tad.answer_field_type as answer_type,
     tad.type as answer_type_category,
@@ -47,10 +49,12 @@ select
     tad.survey_type,
     nullif(tad.hidden_obm_email,'') as obm_email,
     nullif(tad.hidden_csm_email,'') as csm_email,
-    iff(replace(tad.hidden_org_id,',','') = '', null, replace(tad.hidden_org_id,',',''))::numeric as organization_id,
-    iff(replace(tad.hidden_user_id,',','') = '', null, replace(tad.hidden_user_id,',',''))::numeric as user_id,
-    coalesce(nullif(tad.hidden_user_email,''),nullif(tad.hidden_email,'')) as user_email,
+    iff(replace(tad.hidden_org_id,',','') = '', null, replace(tad.hidden_org_id,',',''))::numeric as organization_id, -- revise org id to be numeric and no blanks ''
+    iff(replace(tad.hidden_user_id,',','') = '', null, replace(tad.hidden_user_id,',',''))::numeric as profile_id,
+    coalesce(nullif(tad.hidden_user_email,''),nullif(tad.hidden_email,'')) as profile_email,
     tad.submitted_at,
+    tad.submitted_at = max(tad.submitted_at) over (partition by profile_id, tad.survey_type) as is_last_submission, -- last submission per user and survey type
+    dtq.question_id in ('ACAO5L92cTA8', 'ChPgBYzfv8gO', 'BdoL19Dq0oYr') and tad.submitted_at = max(tad.submitted_at) over (partition by profile_id) as is_last_platform_rating, -- filter for platform rating questions, last submission per user
     tad.updated_at
 from {{ ref('typeform_api_data') }} tad
     left join {{ ref('dim_typeform_questions') }} dtq

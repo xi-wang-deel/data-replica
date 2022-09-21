@@ -4,6 +4,8 @@
     tags = ["hourly", "success"]
 ) }}
 
+-- Description: Table for aggregating and scoring survey base answers per survey id. Used to power vitally EVENTS for CSAT
+
 with base as ( -- create manual labeling of order - TEMP solution - need column in source table.
     select
         *,
@@ -11,6 +13,7 @@ with base as ( -- create manual labeling of order - TEMP solution - need column 
         'a' || num_order as answer_order -- create answers to PIVOT by
     from
         {{ ref('cs_csat_typeform_base') }}
+    where endpoint in ('dMKUxHlw', 'fiTacGjM', 'mgUwvsKu')
 ),
 
 transformed_base as ( -- remove the custom order column - ONLY keep question and answer orders
@@ -20,8 +23,8 @@ transformed_base as ( -- remove the custom order column - ONLY keep question and
         organization_id,
         obm_email,
         csm_email,
-        user_id,
-        user_email,
+        profile_id,
+        profile_email,
         question_order,
         question_category,
         answer_order,
@@ -37,8 +40,8 @@ results_pivot as ( -- PIVOT by BOTH - answer and question order fields
         organization_id,
         obm_email,
         csm_email,
-        user_id,
-        user_email,
+        profile_id,
+        profile_email,
         submitted_at,
         max(q1) as question1, -- create fields for question and answer 1-5
         max(a1) as answer1,
@@ -53,7 +56,7 @@ results_pivot as ( -- PIVOT by BOTH - answer and question order fields
     from transformed_base
            pivot(max(answer_value) for answer_order in ('a1', 'a2', 'a3', 'a4', 'a5')) as a
            pivot(max(question_category) for question_order in ('q1', 'q2', 'q3', 'q4', 'q5')) as q
-         (survey_id, survey_type, organization_id, obm_email, csm_email, user_id, user_email, submitted_at, a1, a2, a3, a4, a5, q1, q2, q3, q4, q5)
+         (survey_id, survey_type, organization_id, obm_email, csm_email, profile_id, profile_email, submitted_at, a1, a2, a3, a4, a5, q1, q2, q3, q4, q5)
     group by 1, 2, 3, 4, 5, 6, 7, 8
 ),
 
@@ -98,8 +101,8 @@ select
     rp.organization_id,
     rp.obm_email,
     rp.csm_email,
-    rp.user_id,
-    rp.user_email,
+    rp.profile_id,
+    rp.profile_email,
     rla.survey_score,
     rp.question1,
     rp.answer1,

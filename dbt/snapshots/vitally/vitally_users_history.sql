@@ -134,6 +134,11 @@ invoice_report_profile as (
     from {{ ref('invoice_report_profile') }}
 ),
 
+cs_csat_typeform_profile_latest as (
+    select *
+    from {{ ref('cs_csat_typeform_profile_latest') }}
+),
+
 users as (
     select
         p.profile_id,
@@ -229,6 +234,17 @@ select
         when u.is_churn = false then 'Not churned'
     end as status,
     u.last_login,
+
+    -- CSAT TYPEFORM
+    cctpl.csm_rating,
+    cctpl.obm_rating,
+    cctpl.oboarding_rating,
+    cctpl.team_rating,
+    cctpl.platform_rating,
+    cctpl.last_csm_csat_submitted_at,
+    cctpl.last_obm_csat_submitted_at,
+    cctpl.last_scale_csat_submitted_at,
+
     -- CONTRACT STATS - in progress
     acs.count_total_contracts_active,
     acs.count_eor_contracts_active,
@@ -299,6 +315,8 @@ from
         on irp.profile_id = u.profile_id
         and irp.organization_id = u.organization_id
         and u.user_type = 'client'
-
+    left join cs_csat_typeform_profile_latest cctpl
+        on cctpl.profile_id = u.profile_id
+        and cctpl.organization_id = u.organization_id
 
 {% endsnapshot %}
