@@ -447,6 +447,13 @@ view: fact_invoices {
     sql: ${TABLE}."FLAG_SALARY_CHANGED_OVER_50_PCT" ;;
   }
 
+  dimension_group: saas_fee_service_report_period {
+    type: time
+    timeframes: [
+      month
+    ]
+    sql: ${TABLE}."SAAS_FEE_SERVICE_REPORT_PERIOD" ;;
+  }
 
   ##################################
   # Hourly Report Pivoted Dimensions

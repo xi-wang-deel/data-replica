@@ -348,7 +348,7 @@ from
     left join {{ active_snapshot('work_statements_snapshot') }} as ws_pending
         on ws_pending.contract_id = cs.contract_id
         and ws_pending.status = 'pending'
-        and ws_pending.client_signature is null
+        --and ws_pending.client_signature is null
     left join tags t
         on t.contract_id = cs.contract_id
     left join contract_first_version cfv

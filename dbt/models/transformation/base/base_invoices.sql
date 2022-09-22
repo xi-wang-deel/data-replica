@@ -30,6 +30,15 @@ with conversion as (
     group by 1, 2
 ),
 
+saas_fee_service_report as (
+    select
+        invoiceid,
+        periodid
+    from {{ source('deel_public', 'servicereports') }}
+    where type = 'saas_per_contract'
+    qualify row_number() over (partition by invoiceid order by periodid desc) = 1
+),
+
 -- Parent invoices
 invoice_root_ids as (
     -- child invoices
@@ -269,6 +278,7 @@ select
     i.due_date,
     eps.updated_at as first_processing_at_status,
     ecra.updated_at as first_client_compliance_review_approved_at,
+    to_date(sfsr.periodid, 'yyyy-mm') as saas_fee_service_report_period,
     iff(i._fivetran_deleted = true, i._fivetran_synced, i.deleted_at) as deleted_at,
     i.dbt_valid_from as valid_from
 from
@@ -295,6 +305,8 @@ from
         on i.invoice_id = eps.invoice_id
     left join earliest_profile_compliance_review_approved ecra
         on i.profile_id = ecra.profile_id
+    left join saas_fee_service_report sfsr
+        on sfsr.invoiceid = i.invoice_id
 where
     i.dbt_valid_to is null
     {% if is_incremental() %}
