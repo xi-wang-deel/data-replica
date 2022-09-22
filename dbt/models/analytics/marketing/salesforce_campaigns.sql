@@ -8,6 +8,7 @@
 select
     c.name as campaign_name,
     c.id as campaign_id,
+    iff(c.name ilike '%paid%', 1, 0) as is_paid_campaign,
     c.created_date as campaign_created_date,
     cm.id as campaign_member_id,
     cm.lead_id,

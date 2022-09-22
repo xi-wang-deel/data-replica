@@ -207,6 +207,7 @@ platform_camp_type_region as (
             else 'other'
         end as campaign_type,
     case when channel in ('natural_intelligence', 'peoplemanagingpeople') then 'paid-listicles'
+         when channel in ('capterra', 'g2', 'ssr') then 'review-sites'
          when campaign_name ilike '%hrdive%' or campaign_name ilike '%hrpronews%' or campaign_name ilike '%ceotrends%' then 'email-newsletter'
          when campaign_name ilike '%^_SC^_%' escape '^' or campaign_name ilike '%^_SC^-%' escape '^' then 'LinkedIn Image Ad'
          when campaign_name ilike '%^_SV^_%' escape '^' then 'LinkedIn Video Ad'
@@ -217,8 +218,8 @@ platform_camp_type_region as (
          when campaign_name ilike '%^-LGF^_%' escape '^' or campaign_name ilike '%^_LGF^_%' escape '^' then 'LinkedIn Lead Gen Form'
          when campaign_name ilike '%^_FB^_%' escape '^' then 'Facebook Image & Video Ads'
          when campaign_name ilike '%^_brand^_%' escape '^' then 'brand'
-         when campaign_name ilike '%^_nonbranded^_%' escape '^' or campaign_name ilike '%^_competitors^_%' escape '^' then 'nonbranded'
-         when campaign_name ilike '%^_display^_%' escape '^' then 'Display'
+         when campaign_name ilike '%^_nonbranded^_%' escape '^' or campaign_name ilike '%^_competitors^_%' escape '^' or campaign_name ilike '%^_nonbranded^-%' escape '^' then 'nonbranded'
+         when campaign_name ilike '%^_display^_%' escape '^' or campaign_name ilike '%^-display^_%' escape '^' or campaign_name ilike '%^_display^-%' escape '^' or campaign_name ilike '%^-display^-%' escape '^' then 'Display'
          when campaign_name ilike '%^_TW^_%' escape '^' then 'Twitter Ads'
          when channel = 'facebook_paid_ads' then 'Facebook Image & Video Ads'
          else 'other'

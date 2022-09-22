@@ -12,6 +12,11 @@ view: salesforce_campaigns {
       sql: ${TABLE}."CAMPAIGN_ID" ;;
     }
 
+    dimension: is_paid_campaign {
+      type: yesno
+      sql: ${TABLE}."IS_PAID_CAMPAIGN" ;;
+    }
+
     dimension_group: campaign_created_date {
       type: time
       timeframes: [
