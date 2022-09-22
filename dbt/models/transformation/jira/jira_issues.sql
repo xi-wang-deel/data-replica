@@ -1643,21 +1643,21 @@ combine as (
         end as days_open,
         coalesce(ce1.contractor_email1, ce2.contractor_email2) as contractor_email,
         case
-            when ilsp.project_key in ('OSHD') and (ilsp.issue_type ilike '%TechOps%' and ilsp.issue_type not in ('TechOps - Deposit Refunds'))
+            when ilsp.project_key in ('OSHD', 'COHD') and (coalesce(ilsp.issue_type, ort2.value) ilike '%TechOps%') and (coalesce(ilsp.issue_type, ort2.value) not in ('TechOps - Deposit Refunds'))
                 then 'TechOps - Product Bug Reporting & Technical Operations Request'
-            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%EX%'
+            when ilsp.project_key in ('OSHD', 'COHD') and (coalesce(ilsp.issue_type, ort2.value) ilike '%EX%')
                 then 'Employee Experience Service Desk'
-            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Fintech%'
+            when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, ort2.value) ilike '%Fintech%'
                 then 'Fintech Service Desk'
-            when ilsp.project_key in ('OSHD') and (ilsp.issue_type ilike '%Core Operations%' or ilsp.issue_type in ('TechOps - Deposit Refunds'))
+            when ilsp.project_key in ('OSHD', 'COHD') and (coalesce(ilsp.issue_type, ort2.value) ilike '%Core Operations%' or ilsp.issue_type in ('TechOps - Deposit Refunds'))
                 then 'Core Operations Service Desk'
-            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Expansion Operations%'
+            when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, ort2.value) ilike '%Expansion Operations%'
                 then 'Expansion Operations Service Desk'
-            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Legal%'
+            when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, ort2.value) ilike '%Legal%'
                 then 'Legal Service Desk'
-            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Immigration and Mobility%'
+            when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, ort2.value) ilike '%Immigration and Mobility%'
                 then 'Immigration and Mobility Service Desk'
-            when ilsp.project_key in ('OSHD') and ilsp.issue_type ilike '%Customer Success %'
+            when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, ort2.value) ilike '%Customer Success %'
                 then 'Customer Success Service Desk'
         end as ops_service_help_desk_subgroup,
         sst.sla_starting_timer,
