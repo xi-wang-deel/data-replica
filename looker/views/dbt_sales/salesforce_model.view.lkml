@@ -533,17 +533,38 @@ view: salesforce_model {
   measure: avg_sales_cycle_days {
     group_label: "Global"
     type: average
+    precision: 2
     sql: ${days_sales_cycle} ;;
+    drill_fields: []
+  }
+
+  measure: avg_sales_cycle_days_mtd {
+    group_label: "Global"
+    type: average
+    precision: 2
+    sql:
+      case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${close_date_date})
+            then ${days_sales_cycle} end ;;
     drill_fields: []
   }
 
   measure: avg_sales_cycle_hours {
     group_label: "Global"
     type: average
+    precision: 2
     sql: ${hours_sales_cycle} ;;
     drill_fields: []
   }
 
+  measure: avg_sales_cycle_hours_mtd {
+    group_label: "Global"
+    type: average
+    precision: 2
+    sql:
+    case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${close_date_date})
+     then ${hours_sales_cycle} end ;;
+    drill_fields: []
+  }
   measure: opp_created {
     group_label: "Opportunities"
     type: sum

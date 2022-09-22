@@ -46,19 +46,19 @@ explore: leads_inbound_weekly {
 }
 
 explore: organization_summary {
-  view_name: fact_organization_activity
+  view_name: org_activity_extend
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
+    sql_on: ${organization.id} = ${org_activity_extend.organization_id} ;;
   }
 
   join: account_owner {
-    from: dim_salesforce_user
+    from: dim_salesforce_user_extend
     type: full_outer
     relationship: many_to_one
-    sql_on: ${fact_organization_activity.account_owner_id} = ${account_owner.user_id} ;;
+    sql_on: ${org_activity_extend.account_owner_id} = ${account_owner.user_id} ;;
   }
 
   join: customer_success_manager {
@@ -74,45 +74,46 @@ explore: organization_summary {
     relationship: many_to_one
     sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
   }
+  join: parameters_revops {view_label: "Parameters"}   ## RevOps parameter file hidden from this explore
 }
 
 
 explore: salesforce {
-  view_name: salesforce_model
+  view_name: salesforce_model_extend
 
   join: lead_owner {
-    from: dim_salesforce_user
+    from: dim_salesforce_user_extend
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_model.lead_owner_id} = ${lead_owner.user_id} ;;
+    sql_on: ${salesforce_model_extend.lead_owner_id} = ${lead_owner.user_id} ;;
   }
 
   join: opportunity_owner {
-    from: dim_salesforce_user
+    from: dim_salesforce_user_extend
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_model.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
+    sql_on: ${salesforce_model_extend.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
   }
 
   join: account_owner {
-    from: dim_salesforce_user
+    from: dim_salesforce_user_extend
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_model.account_owner_id} = ${account_owner.user_id} ;;
+    sql_on: ${salesforce_model_extend.account_owner_id} = ${account_owner.user_id} ;;
   }
 
   join: shared_owner {
-    from: dim_salesforce_user
+    from: dim_salesforce_user_extend
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_model.shared_owner_id} = ${shared_owner.user_id} ;;
+    sql_on: ${salesforce_model_extend.shared_owner_id} = ${shared_owner.user_id} ;;
   }
 
   join: partnership_manager {
     from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_model.partner_ref_code} = ${partnership_manager.partner_ref_code} ;;
+    sql_on: ${salesforce_model_extend.partner_ref_code} = ${partnership_manager.partner_ref_code} ;;
   }
 
   join: customer_success_manager {
@@ -126,7 +127,7 @@ explore: salesforce {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_model.account_id} = ${organization.account_id} ;;
+    sql_on: ${salesforce_model_extend.account_id} = ${organization.account_id} ;;
   }
 
   join: organization_country {
@@ -137,27 +138,28 @@ explore: salesforce {
   }
 
   join: organization_activity {
-    from: fact_organization_activity
+    from: org_activity_extend
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_model.deel_organization_id} = ${organization_activity.organization_id} ;;
+    sql_on: ${salesforce_model_extend.deel_organization_id} = ${organization_activity.organization_id} ;;
   }
+  join: parameters_revops {view_label: "Parameters"}   ## RevOps parameter file hidden from this explore
 }
 
 
 explore: revenue {
-  view_name: revenues
+  view_name: fact_revenue_ro_extend
   join: revenue_stream {
     from: dim_revenue_stream
     type: full_outer
     relationship: many_to_one
-    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+    sql_on: ${fact_revenue_ro_extend.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
   }
 
   join: organization {
     from: dim_organization
     relationship: many_to_one
-    sql_on: ${organization.id} = ${revenues.organization_id} ;;
+    sql_on: ${organization.id} = ${fact_revenue_ro_extend.organization_id} ;;
   }
 
   join: partner_pricebook {
@@ -174,10 +176,10 @@ explore: revenue {
   }
 
   join: account_owner {
-    from: dim_salesforce_user
+    from: dim_salesforce_user_extend
     type: left_outer
     relationship: many_to_one
-    sql_on: ${revenues.account_owner_id} = ${account_owner.user_id} ;;
+    sql_on: ${fact_revenue_ro_extend.account_owner_id} = ${account_owner.user_id} ;;
   }
 
   join: customer_success_manager {
@@ -191,14 +193,14 @@ explore: revenue {
     from: fact_eor_revenues
     type: full_outer
     relationship: many_to_one
-    sql_on: ${revenues.invoice_id} = ${eor_revenue_details.invoice_id} AND ${revenue_stream.revenue_stream_id} = 9;;
+    sql_on: ${fact_revenue_ro_extend.invoice_id} = ${eor_revenue_details.invoice_id} AND ${revenue_stream.revenue_stream_id} = 9;;
   }
 
   join: eor_grid_revenue_details {
     from: fact_eor_revenue_grid
     type: full_outer
     relationship: many_to_one
-    sql_on: ${revenues.invoice_id} = ${eor_grid_revenue_details.invoice_id} and ${revenue_stream.revenue_stream_id} = 10 ;;
+    sql_on: ${fact_revenue_ro_extend.invoice_id} = ${eor_grid_revenue_details.invoice_id} and ${revenue_stream.revenue_stream_id} = 10 ;;
   }
 
   join: eor_contracts {
@@ -221,6 +223,7 @@ explore: revenue {
     from: fact_saas_fees
     type: left_outer
     relationship: many_to_one
-    sql_on: ${revenues.team_id} = ${saas_fees_details.team_id} ;;
+    sql_on: ${fact_revenue_ro_extend.team_id} = ${saas_fees_details.team_id} ;;
   }
+  join: parameters_revops {view_label: "Parameters"}   ## RevOps parameter file hidden from this explore
 }
