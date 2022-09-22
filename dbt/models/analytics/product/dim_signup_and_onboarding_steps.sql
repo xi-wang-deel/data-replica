@@ -22,6 +22,7 @@ with remove_duplicates as (
 additional_aggregations as (
     select
         dp.profile_id,
+        dp.created_at,
         case when dp.profile_type = 'contractor' and dp.is_employee = 'true' then 'eor' else dp.profile_type end as profile_type,  -- will add all profile types incrementally
         rd.type,
         rd.current_step,
