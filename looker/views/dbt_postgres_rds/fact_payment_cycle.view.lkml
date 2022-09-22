@@ -81,6 +81,7 @@ view: fact_payment_cycle {
   dimension: payment_cycle_id {
     type: number
     sql: ${TABLE}."PAYMENT_CYCLE_ID" ;;
+    primary_key: yes
   }
 
   dimension_group: start {
