@@ -21,6 +21,7 @@ class ZendeskApiOperator(BaseOperator):
     _ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
     AUDIT_TABLE_NAME = 'zd_ticket_audit'
     JIRA_TABLE_NAME = 'zd_jira_links'
+    METRICS_EVENTS_TABLE_NAME = 'zd_metric_events'
 
     def __init__(self, dataset: str, **kwargs):
         super().__init__(**kwargs)
@@ -38,6 +39,10 @@ class ZendeskApiOperator(BaseOperator):
         elif self.dataset == 'jira_links':
             data = self._get_jira_links()
             csv_files = [write_dict_csv(self.JIRA_TABLE_NAME + '.csv', data)]
+
+        elif self.dataset == 'metric_events':
+            data = self._get_ticket_metric_events()
+            csv_files = [write_dict_csv(self.METRICS_EVENTS_TABLE_NAME + '.csv', data)]
 
         else:
             raise ValueError(f'The dataset provided "{self.dataset}" is invalid')
@@ -120,6 +125,32 @@ class ZendeskApiOperator(BaseOperator):
             return records
         return add_record
 
+
+    def _get_ticket_metric_events(self):
+        from_time = Variable.get('zendesk_metric_events_start_time', '0')
+        endpoint_url = self.base_url + '/incremental/ticket_metric_events?start_time=' + from_time
+        data = []
+        end_time = from_time
+        all_keys = set()
+        while endpoint_url:
+            links = make_request(endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)).json()
+            logging.info('Downloading from following URL:' + endpoint_url)
+            endpoint_url = links.get('next_page')
+            data += links.get('ticket_metric_events')
+            end_time = links.get('end_time')
+            all_keys = all_keys.union(set().union(*(d.keys() for d in links.get('ticket_metric_events'))))
+            if links.get('end_of_stream'):
+                break
+
+        Variable.set('zendesk_metric_events_start_time', end_time)
+
+        logging.info(all_keys)
+        if data:
+            return {
+                'headers': all_keys,
+                'rows': data
+            }
+        return
 
     def _get_jira_links(self) -> dict:
         if Variable.get('zendesk_jira_full_load', None):
