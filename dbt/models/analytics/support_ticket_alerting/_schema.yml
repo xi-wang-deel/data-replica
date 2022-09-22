@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: daily_active_profiles
+    description: |
+      Owner: Daniel Horvath
+
+      For more information visit the Notion page: {{ doc("alerting_system_notion_link") }}
+
+      Activity is defined on two components:
+      - Login activity to Deel's platform, and
+        - account is considered active if they logged in the past 14 days (this is configurable)
+      - Contract activity
+        - account is considered active if there is an associated contract that is not cancelled
+        - this applies to contractors, clients, and creator as well
+        - e.g. we want to count profiles even with contracts that are waiting for signature
+
+      We use email address as a proxy for active profiles as unsigned contracts for example
+      have no associated profile IDs just yet, however, we want to take them into account as well.
+
+      **IMPROTANT**: The suggested denominator is independent from the current active contract definition!
+
+    columns:
+      - name: daily_active_profile_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: zd_support_tickets
+    description: |
+      Owner: Daniel Horvath
+
+      For more information visit the Notion page: {{ doc("alerting_system_notion_link") }}
+
+      Filtered Zendesk support tickets that belong to ZD group of Norah, or Support L1
+      and has no internal email, spam, or duplicated converation root cause.
+
+      This metric is the numerator for our support ticket alerting system.
+
+    columns:
+      - name: zd_support_ticket_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: daily_normalized_support_ticket_rates
+    description: |
+      Owner: Daniel Horvath
+
+      For more information visit the Notion page: {{ doc("alerting_system_notion_link") }}
+
+      The purpose of this model is to be the basis for our support ticket alerting system.
+      We have to recognize daily demand spikes in support tickets on a root cause-level so we can achieve
+      faster incident response times by tracking the ratio of:
+        - the # of tickets raised,
+        - the # of daily active profiles (DAP)
+
+    columns:
+      - name: daily_normalized_support_ticket_rate_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
