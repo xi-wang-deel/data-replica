@@ -42,7 +42,7 @@ fivetran_group = TaskGroup(group_id='fivetran', dag=dag)
 zd_audit_group = TaskGroup(group_id='zd_audits', dag=dag)
 zd_link_group = TaskGroup(group_id='zd_links', dag=dag)
 playvox_group = TaskGroup(group_id='playvox', dag=dag)
-zd_metric_events = TaskGroup(group_id='zd_metric_events', dag=dag)
+zd_metric_events_group = TaskGroup(group_id='zd_metric_events', dag=dag)
 
 stage_zendesk = FivetranOperator(
     task_id='stage_zendesk',
@@ -102,7 +102,7 @@ zd_metric_events = ZendeskApiOperator(
     task_id='fetch_metric_events',
     execution_timeout=timedelta(minutes=60),
     dataset='metric_events',
-    task_group=zd_metric_events,
+    task_group=zd_metric_events_group,
     dag=dag,
 )
 
@@ -111,7 +111,7 @@ stage_metric_events = SnowflakeOperator(
     execution_timeout=timedelta(minutes=60),
     snowflake_conn_id='snowflake_load_conn', 
     sql="{{ task_instance.xcom_pull(task_ids='zd_metric_events.fetch_metric_events') }}",
-    task_group=zd_metric_events,
+    task_group=zd_metric_events_group,
     dag=dag
 )
 
@@ -121,6 +121,7 @@ delete_dups = SnowflakeOperator(
     snowflake_conn_id='snowflake_dbt_conn',
     sql=Variable.get('delete_dups_zendesk_metrics_events'),
     database=os.getenv("SNOWFLAKE_RAW_DB"),
+    task_group=zd_metric_events_group,
     schema='api',
 )
 
@@ -157,6 +158,7 @@ dbt_build = BashOperator(
 dbt_build_metrics = BashOperator(
     dag=dag,
     execution_timeout=timedelta(minutes=60),
+    task_group=zd_metric_events_group,
     task_id='dbt_build',
     bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:zendesk_metric_events {DBT_CONFIG}'
 )
