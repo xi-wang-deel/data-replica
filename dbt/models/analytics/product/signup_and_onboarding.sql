@@ -16,14 +16,25 @@ with invoice_data_client as (
 ),
 
 invoice_data_contractor as (
+    -- old logic - using withdrawals
+--     select
+--         fw.withdrawer_profile_id as contractor_profile_id,
+--         min(fw.paid_at)::timestamp_ntz as first_paid_invoice_at
+--     from {{ ref('dim_profile') }} dp
+--     inner join {{ ref('fact_withdrawal') }} fw -- only the contractors with withdrawals
+--         on fw.withdrawer_profile_id = dp.profile_id
+--             and dp.profile_type = 'contractor'
+--     where fw.status = 'paid'
+--     group by 1
+
+    -- new logic - using pay-ins from Deel to the contractors account at Deel.
     select
-        fw.withdrawer_profile_id as contractor_profile_id,
-        min(fw.paid_at)::timestamp_ntz as first_paid_invoice_at
+        dp.profile_id as contractor_profile_id,
+        min(ft.created_at)::timestamp_ntz first_paid_invoice_at
     from {{ ref('dim_profile') }} dp
-    inner join {{ ref('fact_withdrawal') }} fw -- only the contractors with withdrawals
-        on fw.withdrawer_profile_id = dp.profile_id
-            and dp.profile_type = 'contractor'
-    where fw.status = 'paid'
+    left join {{ ref('fact_transactions') }} ft on ft.profile_id = dp.profile_id
+    where dp.profile_type = 'contractor'
+    and ft.transaction_type = 'pay_in'
     group by 1
 ),
 
@@ -137,6 +148,20 @@ zd_tickets as (
     inner join {{ ref('zd_users') }} zdu on zdu.id = zdt.requester_id
     inner join {{ ref('dim_profile') }} dp on dp.email = zdu.email
     where lower(zdt.root_cause_team) = 'onboarding'
+),
+
+-- changing the logic for current_onboarding_step and current_onboarding_step_date as after introducing the onboarding steps,
+    -- the signup steps got overwritten and PROFILE_COMPLETED steps is no longer the final step
+change_current_onboarding_step as (
+    select
+        sao.profile_id,
+        case when dsao.current_step = 'PROFILE_COMPLETED' then dsao.current_step else sao.current_onboarding_step end as current_onboarding_step,
+        case when dsao.current_step = 'PROFILE_COMPLETED' then dsao.current_step_completed_datetime else sao.current_onboarding_step_date end as current_onboarding_step_date
+    from {{ active_snapshot('profile_snapshot') }} sao
+    left join {{ ref('dim_signup_and_onboarding_steps') }} dsao
+        on dsao.profile_id = sao.profile_id
+            and dsao.current_step = 'PROFILE_COMPLETED'
+    order by sao.profile_id, dsao.current_step_completed_datetime
 )
 
 select
@@ -146,9 +171,9 @@ select
         when p.is_employee = 'true' then 'eor'
         else p.profile_type
     end as profile_type,
-    p.current_onboarding_step,
-    p.current_onboarding_step_date,
-    iff(p.current_onboarding_step = 'PROFILE_COMPLETED', true, false) as is_signup_completed,
+    cos.current_onboarding_step,
+    cos.current_onboarding_step_date,
+    iff(cos.current_onboarding_step = 'PROFILE_COMPLETED', true, false) as is_signup_completed,
     iff((case
             when p.profile_type = 'client' and p.is_employee = 'false' then idp.client_first_paid_invoice_at
             when p.profile_type = 'contractor' and p.is_employee = 'false' then idp.contractor_first_paid_invoice_at
@@ -168,17 +193,19 @@ select
     fc.status as first_contract_status,
     datediff(minute,p.created_at,first_contract_contractor_signed_at) as minutes_from_sign_up_start_to_contractor_signed,
     case
-        when is_signup_completed = 'true' then datediff(minute,p.current_onboarding_step_date,first_contract_contractor_signed_at)
+        when is_signup_completed = 'true' then datediff(minute,cos.current_onboarding_step_date,first_contract_contractor_signed_at)
     end as minutes_from_sign_up_end_to_contractor_signed,
     datediff(minute,p.created_at,first_received_payment_at) as minutes_from_sign_up_start_to_first_invoice,
     case
-        when is_signup_completed = 'true' then datediff(minute,p.current_onboarding_step_date,first_received_payment_at)
+        when is_signup_completed = 'true' then datediff(minute,cos.current_onboarding_step_date,first_received_payment_at)
     end as minutes_from_sign_up_end_to_first_invoice,
     fcr.review_id as onboarding_csat_review_id
 from
     {{ active_snapshot('profile_snapshot') }} p
     left join invoice_data_deduped idp
         on p.profile_id = idp.profile_id
+    left join change_current_onboarding_step cos
+        on cos.profile_id = p.profile_id
     left join first_contracts fc
         on fc.profile_id = p.profile_id
     left join zd_tickets zt
