@@ -33,6 +33,7 @@ sources:
       - name: service_desk_escalations
       - name: slack_users
       - name: typeform_api_data
+      - name: zd_metric_events
       
 
   - name: heap
