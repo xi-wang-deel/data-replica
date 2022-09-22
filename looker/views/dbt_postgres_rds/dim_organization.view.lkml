@@ -15,6 +15,14 @@ view: dim_organization {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: admin_org_link {
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ID"  ;;
+    html: <a href="https://admin.deel.network/organizations/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.deel.com" height=16 width=16> {{ value }}</a> ;;
+    label: "View Org in Admin"
+  }
+
+
   dimension_group: first_payment {
     type: time
     timeframes: [
@@ -49,7 +57,7 @@ view: dim_organization {
 
   dimension: account_id {
     type: number
-    hidden:  yes
+    #hidden:  yes
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 

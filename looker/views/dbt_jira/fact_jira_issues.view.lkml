@@ -1098,13 +1098,27 @@ dimension_group: sla_start_timer{
   }
 
   measure: count_outside_sla {
+    label: "Count Outside Time To Resolution SLA"
+    type: count_distinct
+    sql: case
+          when ${sla_calculation_time_to_resolution} = 'Outside SLA' then ${id}
+    end;;
+    filters: {
+      field: sla_calculation_time_to_resolution
+      value: "Outside SLA"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_outside_sla_frt_ttr {
+    label: "Count Outside SLA"
     type: count_distinct
     sql: case
           when ${sla_calculation} = 'Outside SLA' then ${id}
     end;;
     filters: {
       field: sla_calculation
-      value: "Outside SLA"
+      value: "Outside SLA (Response Time & Time To Resolution)"
     }
     drill_fields: [issue_detail*]
   }
