@@ -846,4 +846,17 @@ explore: fact_invoices {
     sql_on: ${fact_invoices.invoice_id} = ${fact_hourly_report.invoice_id} ;;
     relationship: one_to_many
   }
+
+  join: fact_invoices_payment_cycles {
+    type: left_outer
+    sql_on: ${fact_invoices.invoice_id} = ${fact_invoices_payment_cycles.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_payment_cycle {
+    type: left_outer
+    sql_on: ${fact_invoices_payment_cycles.payment_cycle_id} = ${fact_payment_cycle.payment_cycle_id} ;;
+    relationship: one_to_many
+  }
+
 }

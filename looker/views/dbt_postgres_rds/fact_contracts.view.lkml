@@ -479,6 +479,10 @@ view: fact_contracts {
     sql: ${TABLE}."HAS_END_DATE_ON_CREATION" ;;
   }
 
+  dimension: has_pending_work_statement {
+    type: yesno
+    sql: ${TABLE}."HAS_PENDING_WS" ;;
+  }
 
   ################
   # SETS
