@@ -30,7 +30,7 @@ invoice_data_contractor as (
     -- new logic - using pay-ins from Deel to the contractors account at Deel.
     select
         dp.profile_id as contractor_profile_id,
-        min(ft.created_at)::timestamp_ntz first_paid_invoice_at
+        min(ft.created_at)::timestamp_ntz as first_paid_invoice_at
     from {{ ref('dim_profile') }} dp
     left join {{ ref('fact_transactions') }} ft on ft.profile_id = dp.profile_id
     where dp.profile_type = 'contractor'
