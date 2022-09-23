@@ -9,7 +9,8 @@ with jira_incorrectly_escalated as (
     select
         ji.issue_id,
         iff(corresponding_type_of_this_request = 'Incorrectly Requested', true, false) as incorrectly_escalated,
-        ji.status_category
+        ji.status_category,
+        ji.team_owning_the_request
     from {{ ref('jira_issues') }} as ji
 
 )
@@ -21,7 +22,8 @@ select
     jl.created_at as jira_link_created_at,
     jl.updated_at as jira_link_updated_at,
     ji.incorrectly_escalated as was_incorrectly_escalated,
-    ji.status_category
+    ji.status_category,
+    ji.team_owning_the_request
 
 from
      {{ ref('zd_jira_links_snapshot') }} as jl
