@@ -2,13 +2,12 @@
     materialized = "incremental",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "netsuite",
-    tags = ["netsuite", "hourly"],
-    unique_key = "journal_entry_key",
+    tags = ["never_run"],
     on_schema_change = "sync_all_columns",
 ) }}
 
--- test to compare NS Revenue with Data Team Revenue Calculation
--- entity_name reconciliation from JE is Missing (not necessary for Revenue - Income Accounts)
+-- -- test to compare NS Revenue with Data Team Revenue Calculation
+-- -- entity_name reconciliation from JE is Missing (not necessary for Revenue - Income Accounts)
 
 with parent_invoice_rollup as (
     select
