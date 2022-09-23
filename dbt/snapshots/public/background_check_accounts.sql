@@ -17,7 +17,7 @@ select
     creator_id,
     created_at,
     updated_at,
-    'null' as deleted_at,
+    null as deleted_at,
     status,
     _fivetran_deleted,
     _fivetran_synced
