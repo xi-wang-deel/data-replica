@@ -15,7 +15,7 @@ view: fact_reconciliation_tags {
   }
 
   dimension: tag_name {
-    type: number
+    type: string
     sql: ${TABLE}."TAG_NAME" ;;
   }
 
