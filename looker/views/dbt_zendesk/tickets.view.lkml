@@ -134,6 +134,82 @@ view: tickets{
     sql: ${TABLE}.escalated_side_ticket_status ;;
   }
 
+  dimension: escalated_ticket_assignee {
+    type: string
+    sql: ${TABLE}.escalated_ticket_assignee ;;
+  }
+
+  dimension_group: escalated_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.max_escalated_at ;;
+  }
+
+  dimension_group: claimed_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.claimed_at ;;
+  }
+
+  dimension_group: handoff_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_handoff_at ;;
+  }
+
+  dimension: handoff_destination {
+    type: string
+    sql: ${TABLE}.handoff_destination ;;
+  }
+
+  dimension: is_delayed_handoff {
+    type: yesno
+    sql: ${TABLE}.is_delayed_handoff ;;
+    description: "Is true if a ticket has been escalated and on-hold for more than 24hs"
+  }
+
+  dimension: is_internally_breached {
+    type: yesno
+    sql: ${TABLE}.is_internally_breached ;;
+    description: "Is true if a ticket has been internally breached (1st level)"
+  }
+
+  dimension: is_externally_breached {
+    type: yesno
+    sql: ${TABLE}.is_externally_breached ;;
+    description: "Is true if a ticket has been externally breached (2nd level)"
+  }
+
+  dimension: is_extendedly_breached {
+    type: yesno
+    sql: ${TABLE}.is_extendedly_breached ;;
+    description: "Is true if a ticket has been extendedly breached (3rd level)"
+  }
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;

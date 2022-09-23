@@ -55,6 +55,23 @@ norah_spam_tagged_or_csm as (
     group by 1
 ),
 
+tags_inserted_at as (
+    select tg.ticket_id,
+           max(case when tg.tag in ('sent_to_prm') then tg.updated end) as tag_cx_handoff_to_payroll_at,
+           max(case when tg.tag in ('sent_to_kyc') then tg.updated end) as tag_cx_handoff_to_fincrime_at,
+           max(case when tg.tag in ('sent_to_exp') then tg.updated end) as tag_cx_handoff_to_ex_at,
+           max(case when tg.tag in ('sent_to_prm', 'sent_to_kyc', 'sent_to_exp') then tg.updated end) as tag_last_handoff_at,
+           max(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
+           max(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated') then tg.updated end) as max_escalated_at,
+           max(case when tg.tag in ('support_internal_SLA_breach') then tg.updated end) as tag_internal_breach_at,
+           max(case when tg.tag in ('support_external_SLA_breach') then tg.updated end) as tag_external_breach_at,
+           max(case when tg.tag in ('support_extended_SLA_breach') then tg.updated end) as tag_extended_breach_at
+    from {{ source('zendesk_support', 'ticket_tag_history') }} as tg
+    where tg.tag in ('claim_ticket', 'sent_to_prm','sent_to_kyc', 'sent_to_exp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'escalated_to_payroll', 'jira_escalated', 'support_internal_SLA_breach', 'support_external_SLA_breach', 'support_extended_SLA_breach')
+    and tg.tagged = true
+    group by 1
+),
+
 root_cause_input as (
     select
         tfh.ticket_id,
@@ -516,7 +533,21 @@ base as (
         sft.sf_tier,
         sfz.sf_team_size,
         fet.first_escalated_at,
-        tags.tags
+        tags.tags,
+        tia.max_escalated_at, --This has all Escalations Stamps
+        tia.tag_ticket_claimed_at as claimed_at,
+        tia.tag_last_handoff_at as last_handoff_at,   --- For SOP L2 only
+        case
+            when tia.tag_cx_handoff_to_payroll_at = tia.tag_last_handoff_at then 'Payroll'
+            when tia.tag_cx_handoff_to_fincrime_at = tia.tag_last_handoff_at then 'FinCrime'
+            when tia.tag_cx_handoff_to_ex_at = tia.tag_last_handoff_at then 'EX'
+        end as handoff_destination,
+        case
+            when tsd.hold_status_duration_hours > 25 then true
+        end as is_delayed_handoff,
+        iff(tia.tag_internal_breach_at is not null, true, false) as is_internally_breached,
+        iff(tia.tag_external_breach_at is not null, true, false) as is_externally_breached,
+        iff(tia.tag_extended_breach_at is not null, true, false) as is_extendedly_breached
 
     from {{ source('zendesk_support', 'ticket') }} as tic
         left join {{ ref('zd_users') }} as ur
@@ -567,6 +598,10 @@ base as (
             on fet.ticket_id = tic.id
         left join tags
             on tags.ticket_id = tic.id
+        left join tags_inserted_at as tia
+            on tia.ticket_id = tic.id
+        left join {{ ref('zd_tickets_status_duration') }} as tsd
+            on tsd.ticket_id = tic.id
 )
 
 select
@@ -628,6 +663,7 @@ select
     t.custom_global_payroll_escalated_ticket,
     t.escalated_side_ticket,
     ti2.status as escalated_side_ticket_status,
+    zdu.name as escalated_ticket_assignee,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
     t.escalator_name,
@@ -711,6 +747,14 @@ select
     t.first_escalated_at,
     t.internal_request_original_ticket_id,
     t.tags,
+    t.max_escalated_at,
+    t.claimed_at,
+    t.last_handoff_at,   --- For SOP L2 only
+    t.handoff_destination,
+    t.is_delayed_handoff,
+    t.is_internally_breached,
+    t.is_externally_breached,
+    t.is_extendedly_breached,
     case
         when t.form_name = 'Support Internal requests' and ti.was_incorrectly_escalated = true
         then true
@@ -721,4 +765,6 @@ left join base as ti
     on t.internal_request_original_ticket_id = ti.id
 left join base as ti2
     on t.escalated_side_ticket = ti2.id
+left join {{ ref('zd_users') }} as zdu
+    on ti2.assignee_id = zdu.id
 

@@ -39,5 +39,5 @@ select
 
 from status_history sh
 left join {{ ref('zd_tickets_escalations') }} ze on ze.ticket_id = sh.ticket_id
-left join {{ ref('zd_tickets') }} t on t.id = sh.ticket_id
+left join {{ source('zendesk_support', 'ticket') }} t on t.id = sh.ticket_id
 group by 1
