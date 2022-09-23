@@ -6,39 +6,66 @@
 ) }}
 
 -- Description: ORGANIZATION level aggregate for revenue
+-- This table aggregates from the client table to avoid duplicating the self join logic.
+-- The monthly comparison and running total calculation are the two sections recalculated after transformations.
 
-with monthly_base as (
+with monthly_org_base as ( -- aggregate client table for main data points
     select
-        date_trunc(month, d.date) as month_date,
-        fr.organization_id,
-        round(sum(fr.revenue_in_usd), 2) as revenue_in_usd,
-        round(sum(iff(rs.is_saas = true, fr.revenue_in_usd, 0)), 2) as saas_revenue_in_usd,
-        round(sum(iff(rs.revenue_category = 'EOR', fr.revenue_in_usd, 0)), 2) as eor_revenue_in_usd,
-        round(sum(iff(rs.revenue_category = 'Contractor fees', fr.revenue_in_usd, 0)), 2) as contractor_revenue_in_usd,
-        round(sum(iff(rs.revenue_category = 'Deel shield', fr.revenue_in_usd, 0)), 2) as shield_revenue_in_usd,
-        round(sum(iff(rs.revenue_category not in ('EOR', 'Contractor fees', 'Deel shield'), fr.revenue_in_usd, 0)), 2) as other_revenue_in_usd
-    from {{ ref('dim_date') }} d
-        left join {{ ref('fact_revenues') }} fr
-            on fr.sales_revenue_date::date = d.date
-        join {{ ref('dim_revenue_stream') }} rs
-            on rs.revenue_stream_id = fr.revenue_stream_id
+        month_date,
+        organization_id,
+        sum(revenue_in_usd) as revenue_in_usd,
+        sum(previous_revenue_in_usd) as previous_revenue_in_usd,
+        sum(saas_revenue_in_usd) as saas_revenue_in_usd,
+        sum(previous_saas_revenue_in_usd) as previous_saas_revenue_in_usd,
+        sum(eor_revenue_in_usd) as eor_revenue_in_usd,
+        sum(previous_eor_revenue_in_usd) as previous_eor_revenue_in_usd,
+        sum(contractor_revenue_in_usd) as contractor_revenue_in_usd,
+        sum(previous_contractor_revenue_in_usd) as previous_contractor_revenue_in_usd,
+        sum(shield_revenue_in_usd) as shield_revenue_in_usd,
+        sum(previous_shield_revenue_in_usd) as previous_shield_revenue_in_usd,
+        sum(other_revenue_in_usd) as other_revenue_in_usd,
+        sum(previous_other_revenue_in_usd) as previous_other_revenue_in_usd
+    from {{ ref('client_revenues_monthly') }}
     group by 1, 2
+),
+
+max_month_per_org as ( -- grab first record per organization
+    select
+        organization_id,
+        max(month_date) as max_month_date
+    from monthly_org_base
+    group by 1
 )
 
 select
-    month_date,
-    organization_id,
-    revenue_in_usd,
-    saas_revenue_in_usd,
-    eor_revenue_in_usd,
-    contractor_revenue_in_usd,
-    shield_revenue_in_usd,
-    other_revenue_in_usd,
+    mob.month_date,
+    mob.organization_id,
+    mob.month_date = mmpo.max_month_date as is_latest_month,
+    mob.revenue_in_usd,
+    mob.previous_revenue_in_usd,
+    mob.saas_revenue_in_usd,
+    mob.previous_saas_revenue_in_usd,
+    mob.eor_revenue_in_usd,
+    mob.previous_eor_revenue_in_usd,
+    mob.contractor_revenue_in_usd,
+    mob.previous_contractor_revenue_in_usd,
+    mob.shield_revenue_in_usd,
+    mob.previous_shield_revenue_in_usd,
+    mob.other_revenue_in_usd,
+    mob.previous_other_revenue_in_usd,
 
-    -- lag comparisons for monthly pct change
-    lag(revenue_in_usd, 1, null) over (partition by organization_id order by month_date) as previous_revenue_in_usd,
-    lag(saas_revenue_in_usd, 1, null) over (partition by organization_id order by month_date) as previous_saas_revenue_in_usd,
-    round(coalesce(saas_revenue_in_usd - previous_saas_revenue_in_usd, 0) / nullif(previous_saas_revenue_in_usd,0),2) as latest_saas_revenue_change,
-    round(coalesce(revenue_in_usd - previous_revenue_in_usd, 0) / nullif(previous_revenue_in_usd,0),2) as latest_total_revenue_change
+    -- comparisons for monthly pct change - utilize rounded values to 2 decimals
+    round(coalesce(coalesce(round(mob.saas_revenue_in_usd, 2), 0) - round(mob.previous_saas_revenue_in_usd, 2), 0) / nullif(round(mob.previous_saas_revenue_in_usd, 2), 0), 2) as latest_saas_revenue_change,
+    round(coalesce(coalesce(round(mob.revenue_in_usd, 2), 0) - round(mob.previous_revenue_in_usd, 2), 0) / nullif(round(mob.previous_revenue_in_usd, 2), 0), 2) as latest_revenue_change,
 
-from monthly_base
+    -- running sum revenues
+    sum(coalesce(mob.revenue_in_usd,0)) over (partition by mob.organization_id order by mob.month_date) as total_revenue_in_usd,
+    sum(coalesce(mob.saas_revenue_in_usd,0)) over (partition by mob.organization_id order by mob.month_date) as total_saas_revenue_in_usd,
+    sum(coalesce(mob.eor_revenue_in_usd,0)) over (partition by mob.organization_id order by mob.month_date) as total_eor_revenue_in_usd,
+    sum(coalesce(mob.contractor_revenue_in_usd,0)) over (partition by mob.organization_id order by mob.month_date) as total_contractor_revenue_in_usd,
+    sum(coalesce(mob.shield_revenue_in_usd,0)) over (partition by mob.organization_id order by mob.month_date) as total_shield_revenue_in_usd,
+    sum(coalesce(mob.other_revenue_in_usd,0)) over (partition by mob.organization_id order by mob.month_date) as total_other_revenue_in_usd
+
+from monthly_org_base mob
+    left join max_month_per_org mmpo
+        on mmpo.organization_id = mob.organization_id

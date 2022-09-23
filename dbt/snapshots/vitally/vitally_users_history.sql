@@ -113,20 +113,10 @@ mrr_per_client as (
     group by 1, 2, 3
 ),
 
-reve_stats as (
-    select
-        fr.profile_id,
-        fr.organization_id,
-        round(sum(fr.revenue_in_usd), 2) as total_revenue,
-        round(sum(iff(rs.revenue_category = 'EOR', fr.revenue_in_usd, 0)), 2) as total_eor_revenue,
-        round(sum(iff(rs.revenue_category = 'Contractor fees', fr.revenue_in_usd, 0)), 2) as total_contractor_revenue,
-        round(sum(iff(rs.revenue_category = 'Deel shield', fr.revenue_in_usd, 0)), 2) as total_shield_revenue,
-        round(sum(iff(rs.revenue_category not in ('EOR', 'Contractor fees', 'Deel shield'), fr.revenue_in_usd, 0)), 2) as total_other_revenue
-    from
-        {{ ref('fact_revenues') }} fr
-        join {{ ref('dim_revenue_stream') }} rs
-            on rs.revenue_stream_id = fr.revenue_stream_id
-    group by 1, 2
+current_revenue_stats as ( -- pull in latest month for running total revenues
+    select *
+    from {{ ref('client_revenues_monthly') }}
+    where is_latest_month = true
 ),
 
 invoice_report_profile as (
@@ -265,11 +255,11 @@ select
     coalesce(mrr.shield_mrr, 0) as shield_mrr,
     coalesce(mrr.other_mrr, 0) as other_mrr,
 
-    rs.total_revenue,
-    rs.total_eor_revenue,
-    rs.total_contractor_revenue,
-    rs.total_shield_revenue,
-    rs.total_other_revenue,
+    round(cmrs.total_revenue_in_usd, 2) as total_revenue,
+    round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
+    round(cmrs.total_contractor_revenue_in_usd, 2) as total_contractor_revenue,
+    round(cmrs.total_shield_revenue_in_usd, 2) as total_shield_revenue,
+    round(cmrs.total_other_revenue_in_usd, 2) as total_other_revenue,
 
     -- INVOICES
     irp.count_eor_overdue_invoices as count_eor_outstanding_invoices,
@@ -304,9 +294,9 @@ from
         on ocs.profile_id = u.profile_id
         and ocs.user_type = u.user_type
         and ocs.organization_id = u.organization_id
-    left join reve_stats rs
-        on rs.profile_id = u.profile_id
-        and rs.organization_id = u.organization_id
+    left join current_revenue_stats cmrs
+        on cmrs.profile_id = u.profile_id
+        and cmrs.organization_id = u.organization_id
     left join mrr_per_client mrr
         on mrr.profile_id = u.profile_id
         and mrr.user_type = u.user_type

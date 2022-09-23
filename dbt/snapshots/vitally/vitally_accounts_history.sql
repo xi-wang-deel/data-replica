@@ -83,53 +83,16 @@ mrr as (
     group by 1
 ),
 
-reve_stats as (
-    select
-        fr.organization_id,
-        round(sum(fr.revenue_in_usd), 2) as total_revenue,
-        round(sum(iff(rs.is_saas = true, fr.revenue_in_usd, 0)), 2) as total_saas_revenue,
-        round(sum(iff(rs.revenue_category = 'EOR', fr.revenue_in_usd, 0)), 2) as total_eor_revenue,
-        round(sum(iff(rs.revenue_category = 'Contractor fees', fr.revenue_in_usd, 0)), 2) as total_contractor_revenue,
-        round(sum(iff(rs.revenue_category = 'Deel shield', fr.revenue_in_usd, 0)), 2) as total_shield_revenue,
-        round(sum(iff(rs.revenue_category not in ('EOR', 'Contractor fees', 'Deel shield'), fr.revenue_in_usd, 0)), 2) as total_other_revenue
-    from {{ ref('fact_revenues') }} fr
-    join {{ ref('dim_revenue_stream') }} rs
-        on rs.revenue_stream_id = fr.revenue_stream_id
-    group by 1
+current_revenue_stats as ( -- pull in latest month for running total revenues
+    select *
+    from {{ ref('organization_revenues_monthly') }}
+    where is_latest_month = true
 ),
 
-latest_revenue_input as (
-    select
-        fr.organization_id,
-        iff(rs.is_saas = true, 'saas', 'other') as type, -- separate revenue into two categories, to be summed later for TOTAL
-        type || datediff(month, date_trunc(month, fr.sales_revenue_date), date_trunc(month, current_date)) as month_num,
-            -- concatenate the month with type to create pivot, important to use both fields as you will generate saas and other for month 1 and 2
-        round(sum(fr.revenue_in_usd), 2) as value
-    from
-        {{ ref('fact_revenues') }} fr
-        join {{ ref('dim_revenue_stream') }} rs
-            on rs.revenue_stream_id = fr.revenue_stream_id
-    where
-         datediff(month, date_trunc(month, fr.sales_revenue_date), date_trunc(month, current_date)) in (1,2) -- filters for previous 2 months ONLY
-    group by 1,2,3
-),
-
-latest_revenue_comparison as (
-    select
-        organization_id,
-        coalesce(sum(saas1),0) as sum_saas1, -- saas and other 1,2 fields are pulled from PIVOT table (represent last two completed months)
-        coalesce(sum(other1),0) as sum_other1,
-        coalesce(sum(saas2),0) as sum_saas2,
-        coalesce(sum(other2),0) as sum_other2,
-        sum_saas1 + sum_other1 as sum_total1, -- sum other and saas for TOTAL
-        sum_saas2 + sum_other2 as sum_total2,
-        round(coalesce(sum_saas1 - sum_saas2, 0) / nullif(sum_saas2,0),2) as latest_saas_change,
-        round(coalesce(sum_total1 - sum_total2, 0) / nullif(sum_total2,0),2) as latest_total_rev_change
-    from
-        latest_revenue_input
-        pivot(sum(value) for month_num in ('saas1', 'other1', 'saas2', 'other2')) -- pivot by concatenated field to show all values
-          as p (organization_id, type, saas1, other1, saas2, other2)
-    group by 1
+previous_month_revenue_comparison as ( -- pull in previous month for comparison revenue values
+    select *
+    from {{ ref('organization_revenues_monthly') }}
+    where month_date = date_trunc(month, current_date) - interval '1 Month'
 ),
 
 last_month_active_contracts as ( -- cte for grabbing the contract active from the last day of the previous month / will be used to compare to current value on maind table
@@ -249,8 +212,8 @@ select
            when po.is_churn = true then 'Churned'
            when po.is_churn = false then 'Not churned'
        end as status,
-       lrc.latest_saas_change,
-       lrc.latest_total_rev_change,
+       pmrc.latest_saas_revenue_change as latest_saas_change,
+       pmrc.latest_revenue_change as latest_total_rev_change,
        round((ifnull(cs.count_total_contracts_active,0) - ifnull(lmac.prev_contracts_active,0)) / nullif(lmac.prev_contracts_active,0),2) as latest_active_contracts_change,
        lpcc.latest_paid_contracts_change,
        lpcc.latest_paid_contracts_diff,
@@ -306,22 +269,22 @@ select
        coalesce(mrr.other_mrr, 0) as other_mrr,
 
        -- METRICS FROM REVENUE
-       rs.total_revenue,
-       rs.total_eor_revenue,
-       rs.total_contractor_revenue,
-       rs.total_saas_revenue,
-       rs.total_shield_revenue,
-       rs.total_other_revenue,
+       round(cmrs.total_revenue_in_usd, 2) as total_revenue,
+       round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
+       round(cmrs.total_contractor_revenue_in_usd, 2) as total_contractor_revenue,
+       round(cmrs.total_saas_revenue_in_usd, 2) as total_saas_revenue,
+       round(cmrs.total_shield_revenue_in_usd, 2) as total_shield_revenue,
+       round(cmrs.total_other_revenue_in_usd, 2) as total_other_revenue,
        null::timestamp as deleted_at
 
 from 
     {{ ref('dim_organization') }} po
     left join clients_stats cs
         on cs.vitally_accounts_id = po.organization_id
-    left join reve_stats rs
-        on rs.organization_id = po.organization_id
-    left join latest_revenue_comparison lrc
-        on lrc.organization_id = po.organization_id
+    left join current_revenue_stats cmrs
+        on cmrs.organization_id = po.organization_id
+    left join previous_month_revenue_comparison pmrc
+        on pmrc.organization_id = po.organization_id
     left join last_month_active_contracts lmac
         on lmac.organization_id = po.organization_id
     left join latest_paid_contracts_comparison lpcc
