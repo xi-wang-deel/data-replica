@@ -320,3 +320,14 @@ explore: growth_demos_booked {
   from: growth_demos_booked
   label: "Growth Product - Demos booked"
 }
+
+explore: fact_background_checks {
+  label: "Background checks"
+  from: fact_background_checks
+  join: dim_background_check_accounts {
+    from: dim_background_check_accounts
+    type: full_outer #full outer because we might have accounts which were rejected, so we have them in accounts, but not in backfround checks
+    sql_on: ${fact_background_checks.background_check_account_id} = ${dim_background_check_accounts.background_check_account_id} ;;
+    relationship: many_to_one
+  }
+}
