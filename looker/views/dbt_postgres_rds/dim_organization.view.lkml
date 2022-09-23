@@ -1,6 +1,13 @@
 view: dim_organization {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_ORGANIZATION"
-    ;;
+
+  derived_table: {
+    sql:
+        select *
+        from "DBT_POSTGRES_RDS"."DIM_ORGANIZATION"
+        where total_contracts_ever > 0 or account_id is not null -- in BI show only organizations with at least 1 contract or SF account
+        ;;
+  }
+
   drill_fields: [id]
 
   dimension: id {
@@ -34,6 +41,19 @@ view: dim_organization {
       year
     ]
     sql: CAST(${TABLE}."FIRST_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: crediting_window_start {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREDITING_WINDOW_START" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: last_payment {
@@ -247,6 +267,16 @@ view: dim_organization {
   measure: sum_expected_ftes {
     type: sum
     sql: ${expected_ftes} ;;
+  }
+
+  dimension: total_contracts_ever {
+    type: number
+    sql: ${TABLE}."TOTAL_CONTRACTS_EVER" ;;
+  }
+
+  measure: sum_total_contracts_ever {
+    type: sum
+    sql: ${total_contracts_ever} ;;
   }
 
   measure: count {

@@ -155,15 +155,14 @@ first_and_last_paid_invoice_per_org as (
     group by 1
 ),
 
-active_contracts as (
+contracts_input as (
     select
         organization_id,
-        count_if(contract_type = 'eor') as eor_contracts_count,
-        count_if(contract_type not in ('eor', 'employee')) as noneor_contracts_count
+        count_if(contract_type = 'eor' and status in ('in_progress', 'processing_payment')) as eor_contracts_count,
+        count_if(contract_type not in ('eor', 'employee') and status in ('in_progress', 'processing_payment')) as noneor_contracts_count,
+        count(*) as total_contracts_ever
     from
         {{ ref('fact_contracts') }}
-    where 
-        status in ('in_progress', 'processing_payment')
     group by 1
 ),
 
@@ -205,6 +204,27 @@ pts_opps_fields as (
     from latest_new_business_opps
     where
         type = 'New Business'
+    group by 1
+),
+
+sales_crediting_window_input as ( -- DTSD-282
+    select
+        fc.organization_id,
+        to_date(min(
+            case
+                when fc.contract_type = 'eor' and fec.first_deposit_paid_at is not null and fc.first_payment_at is not null then
+                    least(fec.first_deposit_paid_at,fc.first_payment_at)
+                when fc.contract_type = 'eor' and (fec.first_deposit_paid_at is not null or fc.first_payment_at is not null) then coalesce(fec.first_deposit_paid_at, fec.sow_effective_date)
+                when fc.contract_type = 'eor' and fec.first_deposit_paid_at is null and fc.first_payment_at is null and fc.contractor_signed_at is not null and fc.client_signed_at is not null then fec.sow_effective_date
+                when fc.contract_type != 'eor' then fc.first_payment_at
+              end)) as crediting_window_start_dt
+    from
+        {{ ref('fact_contracts') }} fc
+        left outer join {{ ref('fact_eor_contracts') }} as fec
+        on fc.contract_id = fec.contract_id
+    where
+        fc.organization_id is not null
+        and fc.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll')
     group by 1
 )
 
@@ -254,11 +274,13 @@ select distinct
         when date_trunc('month', falpipo.last_payment_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
         else false
     end as is_churn,
-    ac.eor_contracts_count,
-    ac.noneor_contracts_count,
+    ci.eor_contracts_count,
+    ci.noneor_contracts_count,
+    ci.total_contracts_ever,
     ecfo.sum_expected_contractors,
     ecfo.sum_expected_shield,
     ecfo.sum_expected_ftes,
+    scw.crediting_window_start_dt,
 
     -- TODO: Remove window functions
     first_value(fil.channel_last_touch) over(partition by bo.organization_id order by fil.lead_created_date desc) as marketing_channel,
@@ -293,9 +315,11 @@ from {{ ref('base_organization') }} bo
         on fod.organization_id = bo.organization_id
     left join first_and_last_paid_invoice_per_org falpipo
         on falpipo.organization_id = bo.organization_id
-    left join active_contracts ac
-        on bo.organization_id = ac.organization_id
+    left join contracts_input ci
+        on bo.organization_id = ci.organization_id
     left join expected_contracts_from_opptys ecfo
         on ecfo.account_id = ssa.account_id
     left join pts_opps_fields pof
         on pof.account_id = ssa.account_id
+    left join sales_crediting_window_input scw
+        on scw.organization_id = bo.organization_id
