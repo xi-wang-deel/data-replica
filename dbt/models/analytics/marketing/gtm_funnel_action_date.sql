@@ -67,11 +67,10 @@ unioned as (
      from leads_data
     where demo_converted > 0
     group by 1, 2, 3, 4, 5, 6, 7
-)
+),
 
- -- pivoted
+pivoted as (
  select
-    {{ dbt_utils.surrogate_key(['u.date', 'u.lead_country_code', 'u.no_of_contractors', 'u.channel', 'u.campaign', 'u.ad', 'u.lead_owner']) }} as pk,
     u.date,
     u.lead_country_code,
     u.no_of_contractors,
@@ -84,6 +83,22 @@ unioned as (
     coalesce(sum(case when u.category = 'demo_completed' then u.occurences end),0) as demo_completed,
     coalesce(sum(case when u.category = 'demo_converted' then u.occurences end),0) as demo_converted
 from unioned u
+group by 1,2,3,4,5,6,7
+)
+
+select
+    {{ dbt_utils.surrogate_key(['u.date', 'u.lead_country_code', 'u.no_of_contractors', 'u.channel', 'u.campaign', 'u.ad', 'u.lead_owner']) }} as pk,
+    u.date,
+    u.lead_country_code,
+    u.no_of_contractors,
+    u.channel,
+    u.campaign,
+    u.ad,
+    u.lead_owner,
+    sum(demo_form_submitted) as demo_form_submitted,
+    sum(demo_booked) as demo_booked,
+    sum(demo_completed) as demo_completed,
+    sum(demo_converted) as demo_converted
+from pivoted u
 group by 1,2,3,4,5,6,7,8
-order by 2 desc
 
