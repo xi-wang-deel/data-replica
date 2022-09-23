@@ -124,9 +124,10 @@ view: tickets{
     sql: ${TABLE}.custom_global_payroll_escalated_ticket ;;
   }
 
-  dimension: escalated_side_ticket {
+  dimension: escalated_side_ticket_id {
     type: string
     sql: ${TABLE}.escalated_side_ticket ;;
+    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
   }
 
   dimension: escalated_side_ticket_status {
@@ -192,10 +193,55 @@ view: tickets{
     description: "Is true if a ticket has been escalated and on-hold for more than 24hs"
   }
 
+  dimension: is_handoffed {
+    type: yesno
+    sql: case when ${TABLE}.handoff_destination is not null then true end ;;
+    description: "Is true if a ticket has been escalated internally in ZD"
+  }
+
+  dimension: is_jira_escalated {
+    type: yesno
+    sql: case when ${TABLE}.jira_escalated_at is not null then true end ;;
+    description: "Is true if a ticket has been escalated to JIRA in ZD"
+  }
+
+  dimension_group: jira_escalated_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.jira_escalated_at ;;
+  }
+
+  dimension: jira_escalated_team_owner {
+    type: string
+    sql: ${TABLE}.jira_escalated_team_owner ;;
+  }
+
   dimension: is_internally_breached {
     type: yesno
     sql: ${TABLE}.is_internally_breached ;;
     description: "Is true if a ticket has been internally breached (1st level)"
+  }
+
+  dimension_group: internal_breach_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tag_internal_breach_at ;;
   }
 
   dimension: is_externally_breached {
@@ -204,10 +250,38 @@ view: tickets{
     description: "Is true if a ticket has been externally breached (2nd level)"
   }
 
+  dimension_group: externally_breach_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tag_external_breach_at ;;
+  }
+
   dimension: is_extendedly_breached {
     type: yesno
     sql: ${TABLE}.is_extendedly_breached ;;
     description: "Is true if a ticket has been extendedly breached (3rd level)"
+  }
+
+  dimension_group: extendedly_breach_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tag_extended_breach_at ;;
   }
 
   dimension: last_chat_load_root_cause {
@@ -2044,6 +2118,74 @@ view: tickets{
     sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
     drill_fields: [ticket_escalated_detail*]
   }
+
+  measure: count_delayed_handoff {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_delayed_handoff} = 'Yes' then ${id} end ;;
+    filters: [is_delayed_handoff: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_handoffed {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_handoffed} = 'Yes' then ${id} end ;;
+    filters: [is_handoffed: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: delayed_handoff_percentage {
+    type: number
+    label: " Delayed Handoffed %"
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_delayed_handoff}* 1.0 /NULLIF(${count_handoffed},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_jira_escalated {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_jira_escalated} = 'Yes' then ${id} end ;;
+    filters: [is_jira_escalated: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_jira_escalated_and_internally_breached {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_jira_escalated} = 'Yes' and ${is_internally_breached} = 'Yes' then ${id} end ;;
+    filters: [is_jira_escalated: "Yes",is_internally_breached: "Yes" ]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: jira_escalated_1st_internal_breach_percentage {
+    type: number
+    label: " JIRA Escalated 1st Internal Breach %"
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_jira_escalated_and_internally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_jira_escalated_and_externally_breached {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_jira_escalated} = 'Yes' and ${is_externally_breached} = 'Yes' then ${id} end ;;
+    filters: [is_jira_escalated: "Yes",is_internally_breached: "Yes" ]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: jira_escalated_2ns_external_breach_percentage {
+    type: number
+    label: " JIRA Escalated 2nd External Breach %"
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_jira_escalated_and_externally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
 
   ###################
   #                 #
