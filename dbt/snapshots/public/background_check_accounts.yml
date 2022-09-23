@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+    - name: background_check_accounts_snapshot
+      description: Background check accounts
+
+      columns:
+        - name: background_check_account_id
+          description: Natural ID
+          tests:
+            - unique:
+                where: "dbt_valid_to is null"
