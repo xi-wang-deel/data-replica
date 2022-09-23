@@ -12,7 +12,7 @@ with status_history as (
         updated as status_update,
         lag(value) over (partition by ticket_id order by updated desc) as next_status,
         lag(updated) over (partition by ticket_id order by updated desc) as next_status_update,
-        datediff(minutes, status_update, coalesce(next_status_update, current_timestamp())) / 60 as status_duration_hours
+        datediff(minutes, status_update, coalesce(next_status_update, current_timestamp() - interval '3 hours')) / 60 as status_duration_hours   --adding interval cause current_timestamp is in another TimeZone
     from
         {{ ref('zd_tickets_field_history') }}
     where

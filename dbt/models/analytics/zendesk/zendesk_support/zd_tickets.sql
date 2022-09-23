@@ -57,10 +57,10 @@ norah_spam_tagged_or_csm as (
 
 tags_inserted_at as (
     select tg.ticket_id,
-           max(case when tg.tag in ('sent_to_prm') then tg.updated end) as tag_cx_handoff_to_payroll_at,
+           max(case when tg.tag in ('sent_to_prm', 'sent_to_payroll') then tg.updated end) as tag_cx_handoff_to_payroll_at,
            max(case when tg.tag in ('sent_to_kyc') then tg.updated end) as tag_cx_handoff_to_fincrime_at,
            max(case when tg.tag in ('sent_to_exp') then tg.updated end) as tag_cx_handoff_to_ex_at,
-           max(case when tg.tag in ('sent_to_prm', 'sent_to_kyc', 'sent_to_exp') then tg.updated end) as tag_last_handoff_at,
+           max(case when tg.tag in ('sent_to_prm', 'sent_to_payroll', 'sent_to_kyc', 'sent_to_exp') then tg.updated end) as tag_last_handoff_at,
            max(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
            max(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated') then tg.updated end) as max_escalated_at,
            max(case when tg.tag in ('support_internal_SLA_breach') then tg.updated end) as tag_internal_breach_at,
@@ -543,7 +543,7 @@ base as (
             when tia.tag_cx_handoff_to_ex_at = tia.tag_last_handoff_at then 'EX'
         end as handoff_destination,
         case
-            when tsd.hold_status_duration_hours > 25 then true
+            when handoff_destination is not null and tsd.hold_status_duration_hours > 25 then true
         end as is_delayed_handoff,
         iff(tia.tag_internal_breach_at is not null, true, false) as is_internally_breached,
         iff(tia.tag_external_breach_at is not null, true, false) as is_externally_breached,
