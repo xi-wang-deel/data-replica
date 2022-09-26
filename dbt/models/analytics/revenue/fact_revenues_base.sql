@@ -639,6 +639,31 @@ with revenue_union as (
         null as transaction_id,
         invoice_id,
         invoice_oid,
+        contract_id,
+        40 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        false as is_card_transaction,
+        paid_at::date as revenue_date,
+        issued_at::date as sales_revenue_date,
+        type,
+        currency,
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
+    from {{ ref('rev_hofy_equipment') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+    select
+        null as transaction_id,
+        invoice_id,
+        invoice_oid,
         null as contract_id,
         revenue_stream_id,
         null as payment_method,

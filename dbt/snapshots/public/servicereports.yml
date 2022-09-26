@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: servicereports_snapshot
+    description: Service reports snapshot
+
+    columns:
+      - name: servicereports_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

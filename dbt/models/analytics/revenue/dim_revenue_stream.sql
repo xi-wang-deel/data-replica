@@ -423,6 +423,17 @@ with base_stream_union as (
      1 as migrated,
      '2022-08-01' as valid_from,
      '2999-12-31' as valid_to
+    union all
+    select
+     40 as revenue_stream_id,
+     'hofyEquipment' as revenue_stream,
+     'Equipment rental fee' as revenue_category,
+     'Equipment rental fee' as bod_revenue_category,
+     'Company' as revenue_type,
+     1 as active,
+     1 as migrated,
+     '2022-09-19' as valid_from,
+     '2999-12-31' as valid_to
 )
 
 select
