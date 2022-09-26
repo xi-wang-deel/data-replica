@@ -10,6 +10,8 @@ sources:
       - name: contact
       - name: user
       - name: account_history
+      - name: event
+      - name: task
 
     freshness:
       warn_after: {count: 24, period: hour}

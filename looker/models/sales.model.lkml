@@ -53,6 +53,23 @@ explore: fact_organization_activity {
   }
 }
 
+explore: salesforce_activities {
+  join: activity_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_activities.owner_id} = ${activity_owner.user_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.account_id} = ${salesforce_activities.account_id} ;;
+  }
+
+}
+
 explore: salesforce_model {
   join: opportunity_owner {
     from: dim_salesforce_user
