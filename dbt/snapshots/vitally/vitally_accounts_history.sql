@@ -241,7 +241,10 @@ select
        cs.count_waiting_for_employee_sign_contracts,
 
        -- INVOICES
+       iro.min_eor_overdue_start as min_eor_outstanding_start,
+       datediff(day, iro.min_eor_overdue_start::date, current_date) as count_days_eor_outstanding,
        iro.count_eor_overdue_invoices as count_eor_outstanding_invoices,
+       iro.usd_amount_eor_overdue_invoices as total_invoice_amount_usd_eor_outstanding_invoices,
        iro.min_overdue_start as min_outstanding_start,
        datediff(day, iro.min_overdue_start::date, current_date) as count_days_outstanding,
        iro.count_overdue_invoices as count_outstanding_invoices,

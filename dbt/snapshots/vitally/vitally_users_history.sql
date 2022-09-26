@@ -262,7 +262,10 @@ select
     round(cmrs.total_other_revenue_in_usd, 2) as total_other_revenue,
 
     -- INVOICES
+    irp.min_eor_overdue_start as min_eor_outstanding_start,
+    datediff(day, irp.min_eor_overdue_start::date, current_date) as count_days_eor_outstanding,
     irp.count_eor_overdue_invoices as count_eor_outstanding_invoices,
+    irp.usd_amount_eor_overdue_invoices as total_invoice_amount_usd_eor_outstanding_invoices,
     irp.min_overdue_start as min_outstanding_start,
     datediff(day, irp.min_overdue_start::date, current_date) as count_days_outstanding,
     irp.count_overdue_invoices as count_outstanding_invoices,
