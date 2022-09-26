@@ -63,3 +63,23 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: daily_alerts
+    description: |
+      Owner: Daniel Horvath
+
+      For more information visit the Notion page: {{ doc("alerting_system_notion_link") }}
+
+      The model contains metrics of each root cause tag from Zendesk.
+      For now, it compares yesterday's normalized support ticket rate with the given last 10 weeks' average.
+
+      **Current limitation**: The model doesn't take seasonality into account (apart from weekly fluctuations, e.g. Monday is compared to Mondays),
+      so it doesn't differentiate between an end-of-month Friday and a "regular Friday".
+      Also, it has no knowledge about observed holidays that could vary by region/state/culture/etc...
+
+    columns:
+      - name: daily_alert_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
