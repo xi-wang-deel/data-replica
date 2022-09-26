@@ -4,6 +4,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_alerting_system/*.view.lkml"
 include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
 include: "../views/dbt_zendesk/*.view.lkml"
 
@@ -11,6 +12,7 @@ include: "../views/dbt_zendesk/*.view.lkml"
 #---EXPLORES---#
 ################
 
+explore: daily_alerts {}
 explore: chatloads_30days {}
 explore: chatloads_home_team_percontract {}
 explore: chatloads_monthly {}
