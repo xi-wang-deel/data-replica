@@ -112,6 +112,16 @@ contractor_files_count as (
         count(*) as total_contractor_uploaded_files
     from {{ active_snapshot('contractor_files_snapshot') }} as cf
     group by 1
+),
+
+firstbase_leads as (
+select distinct
+    lead_id,
+    email,
+    partner_lead_source_c
+from from {{ active_snapshot('sf_leads_snapshot') }}
+where partner_lead_source_c = 'firstbaseapi'
+and email not like '%deel%'
 )
 
 select
@@ -200,7 +210,7 @@ select
     cf.total_contractor_uploaded_files,
     case
         when fri.invitee_profile_id is not null then 'referral'
-        when du.email is not null then 'firstbase'
+        when fl.email is not null then 'firstbase'
     end as user_source_type,
     bp.is_hris_beta_flag
 from
@@ -224,8 +234,10 @@ from
         on ci.profile_id = bp.profile_id
     left join {{ ref('fact_referral_invitations') }} fri
         on fri.invitee_profile_id = bp.profile_id
-    left join {{ ref('dim_user') }} du
-        on du.email = bp.email and du.source = 'firstbase'
+--     left join {{ ref('dim_user') }} du
+--         on du.email = bp.email and du.source = 'firstbase'   -- old logic for firstbase leads
+    left join firstbase_leads fl
+        on fl.email = bp.email
     -- Contractors
     left join {{ active_snapshot('card_user_snapshot') }} as cu
         on cu.contractor_id = bp.profile_id
