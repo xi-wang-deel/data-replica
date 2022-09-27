@@ -1017,7 +1017,7 @@ view: fact_invoices {
     type: number
     label: "In hours"
     group_label: "Time to process"
-    sql: datediff(minute, ${paid_time}, ${money_received_time}) / 60 ;;
+    sql: datediff(minute, ${paid_time}, ${payment_processed_time}) / 60 ;;
   }
 
   dimension: first_time_invoice_review {
