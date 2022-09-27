@@ -1,4 +1,4 @@
-view: onboarding_report {
+view: onboarding_report_test {
   sql_table_name: "DBT_SALES"."ONBOARDING_REPORT"
     ;;
 
