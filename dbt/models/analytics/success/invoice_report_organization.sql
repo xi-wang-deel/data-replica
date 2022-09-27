@@ -1,8 +1,9 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "success",
-    tags = ["hourly", "success"]
+    schema = 'success',
+    unique_key = 'organization_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description:

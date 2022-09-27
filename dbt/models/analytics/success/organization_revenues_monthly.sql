@@ -1,8 +1,9 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "success",
-    tags = ["hourly", "success"]
+    schema = 'success',
+    unique_key = 'organization_revenue_monthly_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description: ORGANIZATION level aggregate for revenue
@@ -38,6 +39,7 @@ max_month_per_org as ( -- grab first record per organization
 )
 
 select
+    {{ dbt_utils.surrogate_key(['mob.month_date', 'mob.organization_id']) }} as organization_revenue_monthly_id,
     mob.month_date,
     mob.organization_id,
     mob.month_date = mmpo.max_month_date as is_latest_month,

@@ -1,7 +1,8 @@
 {{ config(
-    materialized = "table",
-    schema = "success",
-    tags = ["hourly", "success"]
+    materialized = 'table',
+    schema = 'success',
+    unique_key = 'unique_record_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description: Base table for survey questions and answers

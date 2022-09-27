@@ -1,7 +1,8 @@
 {{ config(
-    materialized = "table",
-    schema = "vitally",
-    tags = ["hourly", "success"]
+    materialized = 'table',
+    schema = 'vitally',
+    unique_key = 'vitally_churn_monthly_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description:
@@ -22,6 +23,7 @@ with monthly_records as (
 )
 
 select
+    {{ dbt_utils.surrogate_key(['month', 'organization_id']) }} as vitally_churn_monthly_id,
     month,
     organization_id,
     churned_reason,

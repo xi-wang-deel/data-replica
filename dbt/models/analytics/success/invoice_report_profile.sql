@@ -1,8 +1,9 @@
 {{ config(
-    materialized = "view",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "success",
-    tags = ["hourly", "success"]
+    schema = 'success',
+    unique_key = 'invoice_report_profile_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description:
@@ -10,6 +11,7 @@
 -- This will contain any invoice that a profile is eligible to pay by attribution of team_id.
 
 select
+    {{ dbt_utils.surrogate_key(['profile_id', 'organization_id']) }} as invoice_report_profile_id,
     profile_id,
     organization_id,
     min(iff(receivable_status = 'overdue', min_status_change_at, null)) as min_overdue_start,
@@ -25,4 +27,4 @@ select
     count(distinct iff(receivable_status = 'processing', invoice_id, null)) as count_processing_invoices,
     round(sum(iff(receivable_status = 'processing', amount_usd, 0)), 2) as usd_amount_processing_invoices
 from {{ ref('invoice_report_base') }}
-group by 1,2
+group by 1, 2, 3

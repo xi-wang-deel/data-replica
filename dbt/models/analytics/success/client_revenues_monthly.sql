@@ -1,8 +1,9 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "success",
-    tags = ["hourly", "success"]
+    schema = 'success',
+    unique_key = 'client_revenue_monthly_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description: CLIENT level aggregate for revenue
@@ -23,6 +24,8 @@ with main_base as ( -- main table storing the logic to group revenues
     from {{ ref('fact_revenues') }} fr
         join {{ ref('dim_revenue_stream') }} rs
             on rs.revenue_stream_id = fr.revenue_stream_id
+    where (fr.profile_id is not null
+        or fr.organization_id is not null)
     group by 1, 2, 3
 ),
 
@@ -47,8 +50,8 @@ base_with_future_month as ( -- join to self and create artificial future month
         main_base prev
         left join main_base curr
             on curr.month_date = prev.month_date + interval '1 Month'
-            and curr.organization_id = prev.organization_id
-            and curr.profile_id = prev.profile_id
+            and ifnull(curr.organization_id,0) = ifnull(prev.organization_id,0)
+            and ifnull(curr.profile_id,0) = ifnull(prev.profile_id,0)
 ),
 
 base_first_month as ( -- create table storing first record per org
@@ -66,8 +69,8 @@ base_first_month as ( -- create table storing first record per org
         main_base curr
         left join main_base prev
             on prev.month_date = curr.month_date - interval '1 month'
-            and prev.organization_id = curr.organization_id
-            and prev.profile_id = curr.profile_id
+            and ifnull(prev.organization_id,0) = ifnull(curr.organization_id,0)
+            and ifnull(prev.profile_id,0) = ifnull(curr.profile_id,0)
     where
         prev.organization_id is null
         and prev.profile_id is null
@@ -125,6 +128,7 @@ max_month_per_profile as ( -- graph first month per profile and org
 
 
 select
+    {{ dbt_utils.surrogate_key(['mb.month_date', 'mb.profile_id', 'mb.organization_id']) }} as client_revenue_monthly_id,
     mb.month_date,
     mb.organization_id,
     mb.profile_id,

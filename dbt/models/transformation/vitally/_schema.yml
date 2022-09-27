@@ -1,0 +1,41 @@
+version: 2
+
+models:
+
+  # Vitally Objects - tasks and notes for analytics in Looker.
+  - name: vitally_objects
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("vitally_objects_description") }}
+    columns:
+      - name: vitally_object_id
+        description: 'Primary key - task or note unique id.'
+        tests:
+          - unique
+          - not_null
+
+  # Vitally Churn Reason Tracking
+  - name: vitally_churn_daily
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("vitally_churn_description") }}
+    columns:
+      - name: vitally_churn_daily_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+  - name: vitally_churn_monthly
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("vitally_churn_description") }}
+    columns:
+      - name: vitally_churn_monthly_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null

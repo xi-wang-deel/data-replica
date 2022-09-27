@@ -1,7 +1,8 @@
 {{ config(
-    materialized = "table",
-    schema = "success",
-    tags = ["salesforce", "success"]
+    materialized = 'table',
+    schema = 'success',
+    unique_key = 'sf_assignment_monthly_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description:
@@ -43,6 +44,7 @@ first_account_owner as ( -- this CTE will pull the first record we have records 
 )
 
 select
+    {{ dbt_utils.surrogate_key(['mr.month', 'mr.organization_id']) }} as sf_assignment_monthly_id,
     mr.month,
     mr.organization_id,
     mr.account_id,

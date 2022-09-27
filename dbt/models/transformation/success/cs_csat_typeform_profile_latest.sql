@@ -1,12 +1,14 @@
 {{ config(
-    materialized = "table",
-    schema = "success",
-    tags = ["hourly", "success"]
+    materialized = 'table',
+    schema = 'success',
+    unique_key = 'profile_latest_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description: Table for storing latest survey results per user. Joined to vitally user data.
 
 select
+    {{ dbt_utils.surrogate_key(['b.profile_id', 'b.organization_id']) }} as profile_latest_id,
     b.profile_id,
     b.organization_id,
     sum(iff(b.question_id = 'f3VMW8jTgp2X', b.answer_value, null)) as csm_rating,
@@ -21,4 +23,4 @@ from
     {{ ref('cs_csat_typeform_base') }} b
 where
     is_last_submission = true
-group by 1, 2
+group by 1, 2, 3

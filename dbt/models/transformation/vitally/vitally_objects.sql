@@ -1,7 +1,8 @@
 {{ config(
-    materialized = "table",
-    schema = "vitally",
-    tags = ["hourly", "success"]
+    materialized = 'table',
+    schema = 'vitally',
+    unique_key = 'vitally_object_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description:
@@ -9,7 +10,7 @@
 -- The purpose of this source is to provide a base level to build analytical aggregations.
 
 select
-    vt.task_id as object_id,
+    vt.task_id as vitally_object_id,
     vt.account_id,
     va.organization_id,
     vt.category_id,
@@ -36,7 +37,7 @@ from {{ ref('vitally_api_tasks') }} vt
 union all -- union the tasks and notes into a single source
 
 select
-    vn.note_id as object_id,
+    vn.note_id as vitally_object_id,
     vn.accountid as account_id,
     va.organization_id,
     vn.category_id,

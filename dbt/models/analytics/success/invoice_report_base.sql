@@ -1,8 +1,9 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "success",
-    tags = ["hourly", "success"]
+    schema = 'success',
+    unique_key = 'invoice_report_base_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description:
@@ -65,6 +66,7 @@ earliest_processing_status as (
 )
 
 select
+    {{ dbt_utils.surrogate_key(['br.profile_id', 'br.invoice_id']) }} as invoice_report_base_id,
     br.organization_id,
     br.team_id,
     br.eor_team_id,

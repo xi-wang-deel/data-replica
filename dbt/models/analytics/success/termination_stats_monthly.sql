@@ -1,8 +1,9 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "success",
-    tags = ["hourly", "success"]
+    schema = 'success',
+    unique_key = 'termination_stat_monthly_id',
+    tags = ['hourly', 'success']
 ) }}
 
 select
@@ -25,4 +26,3 @@ where fet.status != 'CANCELLED'
 group by
     1, 2
 having total_terminations > 0
-order by 1, 2 desc

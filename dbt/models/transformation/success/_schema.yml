@@ -1,0 +1,53 @@
+version: 2
+
+models:
+
+  # CSAT Typeform Project (Events and Traits in Vitally)
+  - name: cs_csat_typeform_base
+    description:  |
+      Owner: Trevor Pahigian
+      
+      {{ doc("cs_csat_typeform_description") }}
+    columns:
+      - name: unique_record_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+  - name: cs_csat_typeform_surveys
+    description:  |
+      Owner: Trevor Pahigian
+      
+      {{ doc("cs_csat_typeform_description") }}
+    columns:
+      - name: survey_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+  - name: cs_csat_typeform_profile_latest
+    description:  |
+      Owner: Trevor Pahigian
+      
+      {{ doc("cs_csat_typeform_description") }}
+    columns:
+      - name: profile_latest_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+  # SF Assignments by Month - for Churn dataset
+  - name: sf_assignments_monthly
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("sf_assignments_monthly_description") }}
+    columns:
+      - name: sf_assignment_monthly_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null

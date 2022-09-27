@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  # Termination Stats for Churn
+  - name: termination_stats_monthly
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("termination_stats_monthly") }}
+
+  # Invoice Report for Vitally Traits
+  - name: invoice_report_base
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("invoice_report_description") }}
+    columns:
+      - name: invoice_report_base_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+  - name: invoice_report_profile
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("invoice_report_description") }}
+    columns:
+      - name: invoice_report_profile_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+  - name: invoice_report_organization
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("invoice_report_description") }}
+    columns:
+      - name: organization_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+  #  Revenue Tables for Vitally Traits
+  - name: client_revenues_monthly
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("revenues_monthly_description") }}
+    columns:
+      - name: client_revenue_monthly_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+  - name: organization_revenues_monthly
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("revenues_monthly_description") }}
+    columns:
+      - name: organization_revenue_monthly_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null

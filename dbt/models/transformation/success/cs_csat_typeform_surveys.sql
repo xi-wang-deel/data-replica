@@ -1,7 +1,8 @@
 {{ config(
-    materialized = "table",
-    schema = "success",
-    tags = ["hourly", "success"]
+    materialized = 'table',
+    schema = 'success',
+    unique_key = 'survey_id',
+    tags = ['hourly', 'success']
 ) }}
 
 -- Description: Table for aggregating and scoring survey base answers per survey id. Used to power vitally EVENTS for CSAT
