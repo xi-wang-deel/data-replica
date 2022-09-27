@@ -382,9 +382,87 @@ view: growth_tools_events {
               end;;
   }
 
+  dimension: upselling_products_filter {
+    type: string
+    sql: case when ${event_name} in ('App - View - Upselling - Slide visualised','App - Click - Upselling - Show me') then ${parameter_slide_name}
+              end;;
+  }
+
+  dimension: whats_new_products_filter {
+    type: string
+    sql: case when ${event_name} in ('App - View - Whats New - Slide visualised','App - Click - Whats New - Show me') then ${parameter_slide_name}
+      end;;
+  }
+
+  dimension: full_width_banners_products_filter {
+    type: string
+    sql: case when ${event_name} in ('App - View - Banner - Visualised','App - Click - Banner - Learn more') then ${parameter_slide_name}
+      end;;
+  }
+
+
+##### MEASURES #####
+
 
   measure: count {
     type: count
     drill_fields: [event_name]
+  }
+
+  measure: upselling_cards_visualisations {
+    label: "Upselling cards - Visualisations"
+    type: count_distinct
+    sql: case when ${event_name} = 'App - View - Upselling - Slide visualised' then ${heap_event_id} end ;;
+  }
+
+  measure: upselling_cards_clicks {
+    label: "Upselling cards - Show me clicks"
+    type: count_distinct
+    sql: case when ${event_name} = 'App - Click - Upselling - Show me' then ${heap_event_id} end;;
+  }
+
+  measure: upselling_cards_conversions {
+    label: "Upselling cards - Conversions"
+    type: number
+    value_format: "0.00%"
+    sql: ${upselling_cards_clicks} / nullif(${upselling_cards_visualisations},0) ;;
+  }
+
+  measure: whats_new_visualisations {
+    label: "What's new - Visualisations"
+    type: count_distinct
+    sql: case when ${event_name} = 'App - View - Whats New - Slide visualised' then ${heap_event_id} end ;;
+  }
+
+  measure: whats_new_clicks {
+    label: "What's new - Show me clicks"
+    type: count_distinct
+    sql: case when ${event_name} = 'App - Click - Whats New - Show me' then ${heap_event_id} end;;
+  }
+
+  measure: whats_new_conversions {
+    label: "What's new - Conversions"
+    type: number
+    value_format: "0.00%"
+    sql: ${whats_new_clicks} / nullif(${whats_new_visualisations},0) ;;
+  }
+
+  measure: full_width_banners_visualisations {
+    label: "Full Width Banners - Visualisations"
+    type: count_distinct
+    sql: case when ${event_name} = 'App - View - Banner - Visualised' then ${heap_event_id} end ;;
+  }
+
+  measure: full_width_banners_clicks {
+    label: "Full Width Banners - Show me clicks"
+    type: count_distinct
+    sql: case when ${event_name} = 'App - Click - Banner - Learn more' then ${heap_event_id} end;;
+  }
+
+  measure: full_width_banners_conversions {
+    label: "Full Width Banners - Conversions"
+    type: number
+    value_format: "0.00%"
+    sql: ${full_width_banners_clicks} / nullif(${full_width_banners_visualisations},0) ;;
   }
 }
