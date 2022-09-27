@@ -118,8 +118,6 @@ explore: base_sales_reporting {
   }
 }
 
-explore: onboarding_report_test {}
-
 explore: fact_quotas_attainment {
   required_access_grants: [can_access_crediting_data]
 }
