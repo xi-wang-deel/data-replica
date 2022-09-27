@@ -23,7 +23,7 @@ with day_aggregations as (
 
 select *
 from day_aggregations
-where lead_source not in ('Inbound-Event', 'Inbound-Partnerships')
+where lead_source not in ('Inbound-Event', 'Inbound-Partnerships', 'Inbound-Roots-Website')
     and lead_count > 4
     and lead_yesterday > 4
-    and (diff > 0.75 or diff < -0.5)
+    and (diff > 1 or diff < -0.8)

@@ -15,8 +15,8 @@ with daily_ratio as (
     from transformation.dbt_salesforce.active_salesforce_leads l
     left join transformation.dbt_salesforce.active_salesforce_opportunities o
         on l.opportunity_id = o.opportunity_id
-    where l.lead_created_date >= current_date - interval '7 days'
-        and l.lead_created_date < current_date
+    where l.lead_created_date >= current_date - interval '21 days'
+        and l.lead_created_date < current_date - interval '7 days'
     group by 1
 )
 
