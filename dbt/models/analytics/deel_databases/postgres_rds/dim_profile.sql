@@ -234,8 +234,6 @@ from
         on ci.profile_id = bp.profile_id
     left join {{ ref('fact_referral_invitations') }} fri
         on fri.invitee_profile_id = bp.profile_id
---     left join {{ ref('dim_user') }} du
---         on du.email = bp.email and du.source = 'firstbase'   -- old logic for firstbase leads
     left join firstbase_leads fl
         on fl.email = bp.email
     -- Contractors
