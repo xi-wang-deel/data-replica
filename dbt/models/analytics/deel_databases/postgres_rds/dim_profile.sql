@@ -115,13 +115,13 @@ contractor_files_count as (
 ),
 
 firstbase_leads as (
-select distinct
-    lead_id,
-    email,
-    partner_lead_source_c
-from from {{ active_snapshot('sf_leads_snapshot') }}
-where partner_lead_source_c = 'firstbaseapi'
-and email not like '%deel%'
+select
+    sf.lead_id,
+    sf.email,
+    sf.partner_lead_source_c
+from {{ sf_active_snapshot('sf_leads_snapshot') }} as sf
+where sf.partner_lead_source_c = 'firstbaseapi'
+and sf.email not like '%deel%'
 )
 
 select
