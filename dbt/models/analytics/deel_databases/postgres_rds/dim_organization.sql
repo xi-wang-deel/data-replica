@@ -111,7 +111,7 @@ organization_country_from_legal_entity_temp2 as (
     select *
     from
         organization_country_from_legal_entity_temp1
-    qualify rank() over (partition by organization_id order by active_contracts desc) = 1
+    qualify rank() over (partition by organization_id order by active_contracts desc, country_code asc) = 1
 ),
 
 organization_country_from_legal_entity as (
@@ -122,7 +122,7 @@ organization_country_from_legal_entity as (
         city
     from
         organization_country_from_legal_entity_temp2
-    qualify row_number() over (partition by organization_id order by cnt desc) = 1
+    qualify row_number() over (partition by organization_id order by cnt desc, country_code asc) = 1
 ),
 
 --fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
