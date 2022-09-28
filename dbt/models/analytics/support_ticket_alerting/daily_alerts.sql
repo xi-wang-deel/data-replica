@@ -7,7 +7,7 @@
     )
 }}
 
-{% set historical_data_time_window_interval_str = '11 week' %}
+{% set historical_data_time_window_interval_str = '25 week' %}
 
 with
 
@@ -48,17 +48,43 @@ support_ticket_rates_yesterday as (
     group by 1, 2, 3
 ),
 
-historical_average_support_ticket_rates as (
+average_support_ticket_rates_previous_24_weeks as (
     select
         root_cause_team,
         last_chat_load_root_cause,
 
-        sum(tickets) as total_tickets_historical,
-        avg(normalized_support_ticket_rate) as average_support_ticket_rate_historical,
+        sum(tickets) as total_tickets_24_weeks,
+        avg(normalized_support_ticket_rate) as average_support_ticket_rate_24_weeks,
         count(*) as weeks_covered_by_root_cause -- For how many previous weeks has tickets with this root cause
     from previous_weeks_support_ticket_rates_for_same_day
     -- Filter for previous days within the week, like yesterday, except yesterday.
     where date != current_date() - interval '1 day'
+    group by 1, 2
+),
+
+average_support_ticket_rates_previous_4_weeks as (
+    select
+        root_cause_team,
+        last_chat_load_root_cause,
+
+        avg(normalized_support_ticket_rate) as average_support_ticket_rate_4_weeks
+    from previous_weeks_support_ticket_rates_for_same_day
+    -- Filter for previous days within the week, like yesterday, except yesterday.
+    where date != current_date() - interval '1 day'
+    and date >= current_date() - interval '5 week'
+    group by 1, 2
+),
+
+average_support_ticket_rates_previous_12_weeks as (
+    select
+        root_cause_team,
+        last_chat_load_root_cause,
+
+        avg(normalized_support_ticket_rate) as average_support_ticket_rate_12_weeks
+    from previous_weeks_support_ticket_rates_for_same_day
+    -- Filter for previous days within the week, like yesterday, except yesterday.
+    where date != current_date() - interval '1 day'
+    and date >= current_date() - interval '13 week'
     group by 1, 2
 ),
 
@@ -74,14 +100,29 @@ daily_alerts as (
 
         support_ticket_rates_yesterday.total_tickets_yesterday,
         support_ticket_rates_yesterday.support_ticket_rate_yesterday,
-        historical_average_support_ticket_rates.total_tickets_historical,
-        historical_average_support_ticket_rates.average_support_ticket_rate_historical,
-        historical_average_support_ticket_rates.weeks_covered_by_root_cause,
-        (support_ticket_rates_yesterday.support_ticket_rate_yesterday / historical_average_support_ticket_rates.average_support_ticket_rate_historical - 1) as change
+
+        -- Historical numbers
+        -- Previous 4 weeks
+        average_support_ticket_rates_previous_4_weeks.average_support_ticket_rate_4_weeks,
+
+        -- Previous 12 weeks
+        average_support_ticket_rates_previous_12_weeks.average_support_ticket_rate_12_weeks,
+
+        -- Previous 24 weeks
+        average_support_ticket_rates_previous_24_weeks.average_support_ticket_rate_24_weeks,
+        average_support_ticket_rates_previous_24_weeks.total_tickets_24_weeks,
+        average_support_ticket_rates_previous_24_weeks.weeks_covered_by_root_cause
+
     from support_ticket_rates_yesterday
-    join historical_average_support_ticket_rates
-        on support_ticket_rates_yesterday.last_chat_load_root_cause = historical_average_support_ticket_rates.last_chat_load_root_cause
-        and support_ticket_rates_yesterday.root_cause_team = historical_average_support_ticket_rates.root_cause_team
+    join average_support_ticket_rates_previous_24_weeks
+        on support_ticket_rates_yesterday.last_chat_load_root_cause = average_support_ticket_rates_previous_24_weeks.last_chat_load_root_cause
+        and support_ticket_rates_yesterday.root_cause_team = average_support_ticket_rates_previous_24_weeks.root_cause_team
+    left join average_support_ticket_rates_previous_12_weeks
+        on support_ticket_rates_yesterday.last_chat_load_root_cause = average_support_ticket_rates_previous_12_weeks.last_chat_load_root_cause
+        and support_ticket_rates_yesterday.root_cause_team = average_support_ticket_rates_previous_12_weeks.root_cause_team
+    left join average_support_ticket_rates_previous_4_weeks
+        on support_ticket_rates_yesterday.last_chat_load_root_cause = average_support_ticket_rates_previous_4_weeks.last_chat_load_root_cause
+        and support_ticket_rates_yesterday.root_cause_team = average_support_ticket_rates_previous_4_weeks.root_cause_team
 )
 
 select * from daily_alerts
