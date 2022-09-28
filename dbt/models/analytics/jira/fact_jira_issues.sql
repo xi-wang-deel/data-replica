@@ -22,7 +22,7 @@ with oshd_child_tickets as (
         left join {{ ref('jira_changelogs') }} as jcl on ji.issue_id = jcl.issue_id and jcl.field_name = 'Escalated to' and jcl.field_option_name is not null
     where
         ji.epic_issue_id is not null
-        and ji.project_key = 'OSHD'
+        and ji.project_key in ('OSHD', 'COHD')
 ),
 
 oshd_child_tickets_2 as (
