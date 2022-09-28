@@ -29,6 +29,18 @@ view: dim_organization {
     label: "View Org in Admin"
   }
 
+  dimension_group: first_deposit {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_DEPOSIT_DATE" ;;
+  }
 
   dimension_group: first_payment {
     type: time

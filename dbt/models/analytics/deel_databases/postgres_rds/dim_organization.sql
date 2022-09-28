@@ -131,7 +131,7 @@ fake_org_definition as (
         re.organization_id,
         count(distinct to_char(re.revenue_date, 'YYYY-MM')) as unique_revenue_months,
         sum(re.revenue_in_usd) as revenue_in_usd
-    from {{ ref('fact_revenues') }} re
+    from {{ ref('fact_revenues_base') }} re
         left join {{ ref('dim_profile') }} cn
             on cn.profile_id = re.profile_id
             and cn.domain in ('gmail', 'hotmail', 'me', 'yahoo', 'qq', 'outlook', 'live')
@@ -146,8 +146,9 @@ fake_org_definition as (
 first_and_last_paid_invoice_per_org as (
     select
         dt.organization_id,
-        min(ins.paid_at)::date as first_payment_date,
-        max(ins.paid_at)::date as last_payment_date
+        min(iff(ins.type in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'), ins.paid_at, null))::date as first_deposit_date,
+        min(iff(ins.type = 'PAYMENT', ins.paid_at, null))::date as first_payment_date,
+        max(iff(ins.type = 'PAYMENT', ins.paid_at, null))::date as last_payment_date
     from {{ ref('base_invoices') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
@@ -233,9 +234,11 @@ sales_crediting_window_input as ( -- DTSD-282
 select distinct
     bo.organization_id,
     coalesce(fdfo.first_org_date, bo.created_at) as created_date,
+    iff(falpipo.first_deposit_date is null or falpipo.first_payment_date is null, coalesce(falpipo.first_deposit_date, falpipo.first_payment_date), least(falpipo.first_deposit_date, falpipo.first_payment_date)) as first_payment_date_including_deposits,
+    falpipo.first_deposit_date,
     falpipo.first_payment_date,
     falpipo.last_payment_date,
-    datediff('months', falpipo.first_payment_date, current_date()) as org_age_in_months,
+    datediff('months', first_payment_date_including_deposits, current_date()) as org_age_in_months,
     iff(fod.organization_id is not null, true, false) as is_fake_org,
     ssa.account_id,
     ssa.account_type,

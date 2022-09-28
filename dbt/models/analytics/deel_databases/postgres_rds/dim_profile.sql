@@ -82,7 +82,8 @@ churn_input as (
         max(paid_at) as last_paid_invoice
     from {{ ref('base_invoices') }}
     where
-        is_paid = true
+        type = 'PAYMENT'
+        and is_paid = true
     group by 1
 ),
 

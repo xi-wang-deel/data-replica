@@ -1128,11 +1128,17 @@ models:
       - name: created_date
         description: "Timestamp of the creation of the organization in Deel"
 
+      - name: first_payment_date_including_deposits
+        description: "Date of the first payment per organization (including deposits and type PAYMENT)"
+
+      - name: first_deposit_date
+        description: "Date of the first paid deposit per organization"
+
       - name: first_payment_date
-        description: "Date of the first paid invoice per organization"
+        description: "Date of the first paid invoice per organization  (only consider type PAYMENT)"
 
       - name: last_payment_date
-        description: "Date of the last paid invoice per organization"
+        description: "Date of the last paid invoice per organization (only consider type PAYMENT)"
 
       - name: org_age_in_months
         description: "The age of the organization in months"
@@ -1366,7 +1372,7 @@ models:
         description: "True/False - if its a client profile and the last payment was made more than 2 months ago then it is considered churned"
 
       - name: last_paid_invoice
-        description: "Timestamp of the last paid invoice"
+        description: "Timestamp of the last paid invoice (only consider type PAYMENT)"
 
       - name: last_sf_contact_id
         description: "Last salesforce contract id"

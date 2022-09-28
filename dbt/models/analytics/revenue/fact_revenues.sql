@@ -128,15 +128,12 @@ is_coming_from_partnership as (
         sso.shared_partner_ref_code is not null
 ),
 
-first_paid_invoice_per_org as ( -- THIS HAS TO BE REDESIGNED, WE HAVE TO USE DIM_ORGANIZATION.FIRST_PAYMENT_DATE
+first_deposit_or_payment_per_org as (
     select
-        dt.organization_id,
-        min(ins.paid_at)::date as first_payment_date
-    from {{ ref('base_invoices') }} ins
-        join {{ ref('dim_team') }} dt
-            on dt.team_id = ins.team_id
-    where ins.is_paid = true
-    group by 1
+        organization_id,
+        first_payment_date_including_deposits
+    from
+        {{ ref('dim_organization') }}
 )
 
 select
@@ -158,15 +155,15 @@ select
     b.account_id,
     b.account_owner_id,
     fpao.previous_account_owner_id,
-    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '3 months', 'YYYY-MM'), true, false) as is_new_company, -- default Deel standard
-    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM'), true, false) as is_new_company_1mth,
-    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM'), true, false) as is_new_company_2mths,
-    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '4 months', 'YYYY-MM'), true, false) as is_new_company_4mths,
-    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '6 months', 'YYYY-MM'), true, false) as is_new_company_6mths,
-    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fpipo.first_payment_date + interval '12 months', 'YYYY-MM'), true, false) as is_new_company_12mths,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '3 months', 'YYYY-MM'), true, false) as is_new_company, -- default Deel standard
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '1 months', 'YYYY-MM'), true, false) as is_new_company_1mth,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '2 months', 'YYYY-MM'), true, false) as is_new_company_2mths,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '4 months', 'YYYY-MM'), true, false) as is_new_company_4mths,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '6 months', 'YYYY-MM'), true, false) as is_new_company_6mths,
+    iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '12 months', 'YYYY-MM'), true, false) as is_new_company_12mths,
     iff(icfp.organization_id is not null
-        and to_char(b.sales_revenue_date, 'YYYY-MM') in (to_char(fpipo.first_payment_date + interval '1 months', 'YYYY-MM'),
-                                                         to_char(fpipo.first_payment_date + interval '2 months', 'YYYY-MM')),
+        and to_char(b.sales_revenue_date, 'YYYY-MM') in (to_char(fdoppo.first_payment_date_including_deposits + interval '1 months', 'YYYY-MM'),
+                                                         to_char(fdoppo.first_payment_date_including_deposits + interval '2 months', 'YYYY-MM')),
         true, false) as is_new_company_2mths_partnerships, -- DR-3515 for partnerships take into account only first payment cycle
     iff(to_char(b.sales_revenue_date, 'YYYY-MM') = to_char(frdpc.first_revenue_date_per_contract, 'YYYY-MM'), true, false) as is_new_contract,
         case
@@ -197,8 +194,8 @@ from
         and pa.sales_revenue_date = to_char(b.sales_revenue_date - interval '1 month', 'YYYY-MM')
     left join fake_accounts_definition fad
         on fad.profile_id = b.profile_id
-    left join first_paid_invoice_per_org fpipo
-        on fpipo.organization_id = b.organization_id
+    left join first_deposit_or_payment_per_org fdoppo
+        on fdoppo.organization_id = b.organization_id
     left join first_revenue_date_per_contract frdpc
         on frdpc.contract_id = b.contract_id
     left join active_org_input aoi
