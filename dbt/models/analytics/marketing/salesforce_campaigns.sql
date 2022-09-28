@@ -27,7 +27,7 @@ select
     l.created_date as lead_created_date,
     l.first_demo_date_c as first_demo_booked_date,
     1 as sent,
-    iff(cm.lead_id is not null, 1, 0) as lead_created,
+    iff(cm.lead_id is not null, 1, 0) as form_submitted,
     iff(l.is_converted = true or l.first_demo_date_c is not null, 1, 0) as demo_booked,
     iff(l.is_converted = true or (l.first_demo_date_c is not null
             and l.no_show_date_c is null

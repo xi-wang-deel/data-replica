@@ -142,9 +142,9 @@ view: salesforce_campaigns {
       drill_fields: []
     }
 
-    measure: lead_created {
+    measure: form_submitted {
       type: sum
-      sql: ${TABLE}."LEAD_CREATED" ;;
+      sql: ${TABLE}."FORM_SUBMITTED" ;;
       drill_fields: []
     }
 

@@ -23,6 +23,7 @@ select
     case
         when s.utm_campaign is not null then s.utm_campaign
         when s.referrer ilike '%utm_campaign%' then split_part(split_part(s.referrer, 'utm_campaign=', 2), '&', 1)
+        when s.referrer ilike '%blog%' and utm_source is null and utm_medium is null and split_part(s.referrer, '/blog/', 2) = '' then null
         when s.referrer ilike '%blog%' and utm_source is null and utm_medium is null then split_part(split_part(split_part(s.referrer, '/blog/', 2), '?', 1), '&', 1)
     end as utm_campaign,
     --s.utm_content,
