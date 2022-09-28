@@ -12,8 +12,7 @@ with last_30_days as (
         channel,
         campaign,
         sum(spend) as total_spend_last_30_days,
-        sum(demos_booked) as total_demos_last_30_days,
-        sum(sqos) as total_sqos_last_30_days
+        sum(demo_booked) as total_demos_last_30_days
     from analytics.dbt_marketing.paid_performance
     where day >= current_date - interval '30 day'
     group by 1,2
@@ -90,8 +89,8 @@ channel_rules as (
     from analytics.dbt_marketing.paid_performance
     where 
         campaign_group not in ('awareness', 'consideration')
-    qualify lag(cumulative_spend / iff(cumulative_demos_booked = 0, 1, cumulative_demos_booked)) over (partition by channel, campaign order by day) < 8000
-        and cumulative_spend / iff(cumulative_demos_booked = 0, 1, cumulative_demos_booked) >= 8000
+    qualify lag(cumulative_spend / iff(cumulative_demo_booked = 0, 1, cumulative_demo_booked)) over (partition by channel, campaign order by day) < 8000
+        and cumulative_spend / iff(cumulative_demo_booked = 0, 1, cumulative_demo_booked) >= 8000
         and day = current_date - interval '1 day'
     
     union  -- don't keep duplicates
@@ -106,7 +105,7 @@ channel_rules as (
         campaign_group not in ('awareness', 'consideration')
     qualify lag(cumulative_spend) over (partition by channel, campaign order by day) < 8000
         and cumulative_spend >= 8000
-        and cumulative_demos_booked = 0
+        and cumulative_demo_booked = 0
         and day = current_date - interval '1 day'
 )
 
