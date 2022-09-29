@@ -82,6 +82,39 @@ label_search as (
         end as label_was_escalated_to_techops
     from {{ ref('jira_issues') }} as lab
     group by 1,2,3,4
+),
+
+slas as (
+    select
+        sla.issue_id,
+        sla.sla_name,
+        sla.is_sla_breached
+    from
+        {{ ref('fact_jira_slas') }} sla
+),
+
+core_ops_slas as (
+    select
+        issue_id,
+        boolor_agg(case
+                       when sla_name in ('Core Operations - First Response Time',
+                                         'Time to response - Ticket re-opened - SLA restarted') then is_sla_breached
+                   end) as is_coreops_sla_response_breached,
+        boolor_agg(case
+                       when sla_name in ('Core Operations - Total Resolution Time',
+                                         'Time to Resolution - Ticket re-opened - SLA restarted',
+                                         'Core Operations - Operating Resolution Time') then is_sla_breached
+                   end) as is_coreops_sla_resolution_breached,
+        boolor_agg(case
+                       when sla_name in ('Core Operations - First Response Time',
+                                         'Time to response - Ticket re-opened - SLA restarted',
+                                         'Core Operations - Total Resolution Time',
+                                         'Time to Resolution - Ticket re-opened - SLA restarted',
+                                         'Core Operations - Operating Resolution Time') then is_sla_breached
+                   end) as is_any_coreops_sla_breached
+    from
+        slas
+    group by 1
 )
 
 select
@@ -231,7 +264,10 @@ select
     ji.ct_child_issues,
     ji.ct_closed_child_issues,
     ji.all_countries,
-    ji.is_customer_request
+    ji.is_customer_request,
+    core_ops_slas.is_coreops_sla_response_breached,
+    core_ops_slas.is_coreops_sla_resolution_breached,
+    core_ops_slas.is_any_coreops_sla_breached
 
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
@@ -244,4 +280,6 @@ from {{ ref('jira_issues') }} ji
         on cea.epic_key = coalesce(ji.epic_key, ji.issue_key)
     left join label_search as lab
         on lab.issue_id = ji.issue_id
+    left join core_ops_slas
+        on core_ops_slas.issue_id = ji.issue_id and ops_service_help_desk_subgroup = 'Core Operations Service Desk'
 -- test

@@ -779,6 +779,30 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."IS_CUSTOMER_REQUEST";;
   }
 
+  dimension: is_coreops_sla_response_breached {
+    type: yesno
+    label: "SLA CoreOps - Is time to response breached?"
+    group_label: "SLAs - Core OPS"
+    sql: ${TABLE}."IS_COREOPS_SLA_RESPONSE_BREACHED";;
+    description: "Calculate if ticket first response SLA is breached."
+  }
+
+  dimension: is_coreops_sla_resolution_breached {
+    type: yesno
+    label: "SLA CoreOps - Is time to resolution breached?"
+    group_label: "SLAs - Core OPS"
+    sql: ${TABLE}."IS_COREOPS_SLA_RESOLUTION_BREACHED";;
+    description: "Calculate if ticket time to resolution SLA is breached."
+  }
+
+  dimension: is_any_coreops_sla_breached {
+    type: yesno
+    label: "SLA CoreOps - Is any SLA breached?"
+    group_label: "SLAs - Core OPS"
+    sql: ${TABLE}."IS_ANY_COREOPS_SLA_BREACHED";;
+    description: "Calculate if any CoreOps SLA is breached."
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
@@ -1132,6 +1156,48 @@ dimension_group: sla_start_timer{
     filters: {
       field: sla_calculation_temporary
       value: "Outside SLA"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_is_any_coreops_sla_breached {
+    label: "Count any CoreOps SLA breached"
+    group_label: "SLAs - Core OPS"
+    type: count_distinct
+    sql: case
+          when ${is_any_coreops_sla_breached} = 'Yes' then ${id}
+    end;;
+    filters: {
+      field: is_any_coreops_sla_breached
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_is_coreops_sla_response_breached {
+    label: "Count CoreOps response SLA breached"
+    group_label: "SLAs - Core OPS"
+    type: count_distinct
+    sql: case
+          when ${is_coreops_sla_response_breached} = 'Yes' then ${id}
+    end;;
+    filters: {
+      field: is_coreops_sla_response_breached
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_is_coreops_sla_resolution_breached {
+    label: "Count CoreOps resolution SLA breached"
+    group_label: "SLAs - Core OPS"
+    type: count_distinct
+    sql: case
+          when ${is_coreops_sla_resolution_breached} = 'Yes' then ${id}
+    end;;
+    filters: {
+      field: is_coreops_sla_resolution_breached
+      value: "Yes"
     }
     drill_fields: [issue_detail*]
   }
