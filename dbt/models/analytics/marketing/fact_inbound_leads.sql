@@ -203,5 +203,7 @@ from
         on lgf.property_email = sf.lead_email
     left join sfdc_download_campaigns sdc
         on sdc.lead_id = sf.lead_id
-where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2')
+where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom',
+                         'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn',
+                         'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy')
 order by sf.lead_created_date desc
