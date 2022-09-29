@@ -29,7 +29,7 @@ default_args = {
 
 dag = DAG(
     dag_id='customer_support',
-    schedule_interval='*/40 * * * *',
+    schedule_interval='*/10 * * * *',
     tags=['zendesk', 'playvox', 'fivetran', 'api', 'dbt'],
     default_args=default_args,
     description='Fetch zendesk and playvox data and create data models',
