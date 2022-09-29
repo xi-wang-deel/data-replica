@@ -249,28 +249,6 @@ select
     f.flag_currency_changed,
     f.flag_salary_changed_over_50_pct,
 
-    case
-        when (i.status = 'processing' 
-                or (i.status = 'pending'
-                    and i.shield_shielded_status = 'processing'))
-            and i.contract_id > 0
-            and i.amount > 0
-            then 'processing'
-        when i.status = 'pending' 
-            and i.shield_shielded_status = 'pending'
-            and i.contract_id > 0
-            and i.amount > 0
-            and (current_timestamp() <= i.due_date
-                or i.due_date is null)
-            then 'pending'
-        -- overdue if pending and past due date
-        when i.status = 'pending' 
-            and i.shield_shielded_status = 'pending'
-            and i.contract_id > 0
-            and i.amount > 0
-            and current_timestamp() > i.due_date then 'overdue'
-    end as base_receivable_status,
-
     -- invoice can have multiple payment cycles
     -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
     coalesce(pidd.first_due_date, cidd.first_due_date) as first_due_date,

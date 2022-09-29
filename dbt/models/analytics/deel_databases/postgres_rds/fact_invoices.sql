@@ -190,13 +190,37 @@ select
     i.flag_currency_changed,
     i.flag_salary_changed_over_50_pct,
     i.saas_fee_service_report_period,
-
     -- Custom fields
     case
         when datediff('day', i.created_at, current_date()) > 30 then ' 30 days +'
         else to_char(i.created_at, 'yyyy-mm-dd')
     end as created_date_category,
-    iff(cs.contract_type in ('shield_msa', 'gp_client_agreement'), null, i.base_receivable_status) as receivable_status,
+    case
+        when (i.status = 'processing'
+                or (i.status = 'pending'
+                    and i.shield_shielded_status = 'processing'))
+            and i.contract_id > 0
+            and i.amount > 0
+            then 'processing'
+        when i.status = 'pending'
+            and i.shield_shielded_status = 'pending'
+            and i.contract_id > 0
+            and i.amount > 0
+            and (current_timestamp() <= i.due_date
+                or i.due_date is null)
+            then 'pending'
+        -- overdue if pending and past due date
+        when i.status = 'pending'
+            and i.shield_shielded_status = 'pending'
+            and i.contract_id > 0
+            and i.amount > 0
+            and current_timestamp() > i.due_date then 'overdue'
+    end as initial_receivable_status, -- create logic in fact_invoices as this uses a current timestamp (cannot be incremental)
+    case
+        when cs.contract_type in ('shield_msa', 'gp_client_agreement') and initial_receivable_status in ('pending', 'overdue') then null
+        when cs.contract_type = 'gp_client_agreement' and initial_receivable_status = 'processing' then null
+        else initial_receivable_status
+    end as receivable_status,
     iff(receivable_status = 'overdue', true, false) as is_overdue,
     case
          when receivable_status = 'pending' and datediff(hour, i.due_date, current_timestamp()) / 24 <= 0 then '1) current'

@@ -33,6 +33,8 @@ with base_invoice_report as (
             on tp.team_id = inv.team_id
         left join {{ ref('base_team') }} bt
             on bt.team_id = inv.team_id
+        join {{ ref('fact_contracts') }} fc -- remove deleted contracts
+            on fc.contract_id = inv.contract_id
     where inv.receivable_status in ('pending', 'overdue', 'processing')
 ),
 
