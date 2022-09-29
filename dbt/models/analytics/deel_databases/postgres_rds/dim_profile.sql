@@ -125,7 +125,7 @@ where sf.partner_lead_source_c = 'firstbaseapi'
 and sf.email not like '%deel%'
 )
 
-select
+select distinct
     bp.profile_id,
     bp.user_id,
     bp.team_id,
