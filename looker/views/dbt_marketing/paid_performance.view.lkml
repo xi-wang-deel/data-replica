@@ -22,6 +22,11 @@ view: paid_performance {
       sql: ${TABLE}."CHANNEL" ;;
     }
 
+    dimension: has_spending_channel {
+      type: yesno
+      sql: iff(${TABLE}."CHANNEL" in ('facebook_paid_ads', 'google_paid_ads', 'linkedin_paid_ads', 'twitter_paid_ads', 'bing_paid_ads'), true, false);;
+    }
+
     dimension: campaign {
       type: string
       sql: ${TABLE}."CAMPAIGN" ;;
