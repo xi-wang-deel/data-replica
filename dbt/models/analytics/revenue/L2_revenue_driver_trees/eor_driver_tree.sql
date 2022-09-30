@@ -11,8 +11,8 @@ with eor_revenue_input as (
            date_trunc('month', fr.invoice_issued_at) as analysed_mth,
            avg(fr.fx_rate) as fx_rate,
            sum(fr.management_fee) as management_fee,
-           round(sum(fr.amount_usd)) as revenue_in_usd
-    from {{ ref('rev_eor_revenues') }} fr
+           round(sum(fr.revenue_amount_usd_latest_rate)) as revenue_in_usd
+    from {{ ref('fact_eor_revenues') }} fr
     where
         fr.contract_id is not null
         and fr.management_fee > 0
@@ -157,4 +157,4 @@ from final_q fq
         on term.eor_contract_id = ec.eor_contract_id
             and term.status != 'CANCELLED'
 where
-    fq.analysed_mth < date_trunc('month', current_date())
+    fq.analysed_mth <= date_trunc('month', current_date())

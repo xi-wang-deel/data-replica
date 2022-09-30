@@ -182,7 +182,38 @@ view: fact_invoices {
       quarter,
       year
     ]
+    group_label: "Due dates"
     sql: CAST(${TABLE}."FIRST_DUE_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: last_due {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "Due dates"
+    sql: CAST(${TABLE}."LAST_DUE_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: due_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "Due dates"
+    sql: CAST(${TABLE}."DUE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: fx_rate {
@@ -206,11 +237,6 @@ view: fact_invoices {
     sql: ${TABLE}."INVOICE_OID" ;;
   }
 
-  dimension: is_auto {
-    type: yesno
-    sql: ${TABLE}."IS_AUTO" ;;
-  }
-
   dimension: is_early_paid {
     type: yesno
     sql: ${TABLE}."IS_EARLY_PAID" ;;
@@ -224,6 +250,11 @@ view: fact_invoices {
   dimension: is_paid_to_contractor {
     type: yesno
     sql: ${TABLE}."IS_PAID_TO_CONTRACTOR" ;;
+  }
+
+  dimension: is_paid {
+    type: yesno
+    sql: ${TABLE}."IS_PAID" ;;
   }
 
   dimension: is_parent_invoice {
@@ -243,20 +274,6 @@ view: fact_invoices {
       year
     ]
     sql: CAST(${TABLE}."ISSUED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension_group: last_due {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."LAST_DUE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: money_received {
@@ -369,11 +386,6 @@ view: fact_invoices {
     sql: ${TABLE}."PERIOD_START" ;;
   }
 
-  dimension: preserve {
-    type: yesno
-    sql: ${TABLE}."PRESERVE" ;;
-  }
-
   dimension: reactivated_invoice_id {
     type: number
     sql: ${TABLE}."REACTIVATED_INVOICE_ID" ;;
@@ -399,8 +411,15 @@ view: fact_invoices {
   }
 
   dimension: status {
+    description: "Original status of the invoice in deel admin, won't match the client platform, so use receivable status for any reporting"
     type: string
     sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: receivable_status {
+    description: "Real invoice status (pending / processing / overdue) that matches what client sees in the platform"
+    type: string
+    sql: ${TABLE}."RECEIVABLE_STATUS" ;;
   }
 
   dimension: team_id {
@@ -823,9 +842,9 @@ view: fact_invoices {
 
   dimension: days_overdue {
     type: number
-    sql:  case when ${first_due_date} < CURRENT_DATE()
-          then datediff(hour, ${first_due_date}, CURRENT_DATE())/24 end;;
-    description: " Days since due for all Invoices Statuses"
+    sql:  case when ${receivable_status} = 'overdue'
+          then datediff(hour, ${due_date}, CURRENT_DATE())/24 end;;
+    description: "Days since due for all Invoices Statuses"
   }
 
   dimension: early_payout_fee {
@@ -1132,6 +1151,7 @@ view: fact_invoices {
       paid_date,
       type,
       status,
+      receivable_status,
       amount_usd]
   }
 

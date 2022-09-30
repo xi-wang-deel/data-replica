@@ -56,8 +56,7 @@ select
     period_end,
     period_start,
     payment_processed_at,
-    
-    is_auto,
+
     is_early_paid,
     is_paid_to_contractor,
     adjustment,
@@ -66,7 +65,6 @@ select
     
     charge_back,
     terminate_contract_after_payment,
-    preserve,
     description,
     cancellation_reason,
     cancelled_at,

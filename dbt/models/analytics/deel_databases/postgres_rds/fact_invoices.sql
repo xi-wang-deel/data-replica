@@ -161,7 +161,6 @@ select
 
     i.period_end,
     i.period_start,
-    i.is_auto,
     i.is_early_paid,
     i.is_paid_to_contractor,
     i.adjustment,
@@ -169,7 +168,6 @@ select
     i.ref,
     i.charge_back,
     i.terminate_contract_after_payment,
-    i.preserve,
     i.description,
     i.cancellation_reason,
     i.cancelled_at,

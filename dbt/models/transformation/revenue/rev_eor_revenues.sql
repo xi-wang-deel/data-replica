@@ -25,19 +25,7 @@ eor_invoices as (
     inv.amount as invoice_amount,
     inv.currency as invoice_currency,
     inv.transaction_id,
-    case c.timezone
-        when 'Europe/Saratov' then 'Etc/GMT-4'
-        when 'Africa/Casablanca' then 'Etc/GMT-1'
-        when 'Europe/Saratov' then 'Etc/GMT-4'
-        when 'Asia/Atyrau' then 'Etc/GMT-5'
-        when 'Asia/Qostanay' then 'Etc/GMT-6'
-        when 'Asia/Yangon' then 'Asia/Rangoon'
-        when 'Asia/Famagusta' then 'Asia/Nicosia'
-        when 'America/Nuuk' then 'America/Godthab'
-        when 'America/Punta_Arenas' then 'America/Santiago'
-        else c.timezone
-    end as contract_timezone,
-    iff(contract_timezone is null, coalesce(pi.issued_at, inv.issued_at, inv.created_at), convert_timezone(contract_timezone, coalesce(pi.issued_at, inv.issued_at, inv.created_at))) as invoice_issued_at,
+    coalesce(pi.issued_at, inv.issued_at, inv.created_at) as invoice_issued_at,
     object_construct('invoiceId', inv.invoice_id, 'status', inv.status, 'reactivatedInvoiceId', inv.reactivated_invoice_id) as payload,
     inv.currency as contract_currency,
     inv.profile_id,
