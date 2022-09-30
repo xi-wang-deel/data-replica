@@ -32,9 +32,9 @@ select
     datediff(min,dc.event_timestamp,dic.created_at) as mins,
     case when datediff(min,dc.event_timestamp,dic.created_at) > 0 and datediff(min,dc.event_timestamp,dic.created_at) <= 43200 then '30 days' else 'more than 30 days' end as day_diff
 from events_upselling_deel_card dc
-inner join {{ ref('dim_card_user') }} cu on cu.CONTRACTOR_ID = dc.GLOBAL_PARAMETER_PROFILE_ID
-left join {{ ref('dim_card') }} dic on dic.CARD_USER_ID = cu.CARD_USER_ID
-where day_diff = '30 days' -- only the conversions within 30 days after a click
+inner join {{ ref('dim_card_user') }} cu on cu.contractor_id = dc.global_parameter_profile_id
+left join {{ ref('dim_card') }} dic on dic.card_user_id = cu.card_user_id
+    where day_diff = '30 days' -- only the conversions within 30 days after a click
 ),
 
 converted_contractors as (  -- only contractors within 30 days conversion and the minimum date for each contractor as we will attribute all the revenue after the first conversion
