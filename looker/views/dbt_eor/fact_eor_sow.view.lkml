@@ -250,6 +250,11 @@ view: fact_eor_sow {
     sql: ${TABLE}."PROBATION_PERIOD_TYPE" ;;
   }
 
+  dimension: probation_period {
+    type: number
+    sql: ${TABLE}."PROBATION_PERIOD" ;;
+  }
+
   dimension: salary {
     type: number
     sql: ${TABLE}."SALARY" ;;

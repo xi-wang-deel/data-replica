@@ -37,6 +37,7 @@ select
     holidays,
     holidaystype as holidays_type,
     probationperiodtype as probation_period_type,
+    probationperiod as probation_period,
     scope,
     enddate as end_date,
     managementfeeusd as management_fee_usd,

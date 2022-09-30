@@ -37,6 +37,7 @@ select
     holidays,
     holidays_type,
     probation_period_type,
+    probation_period,
     scope,
     end_date,
     management_fee_usd,
