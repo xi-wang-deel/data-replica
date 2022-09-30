@@ -296,6 +296,10 @@ explore: upselling_deel_advance {
   label: "Upselling Deel Advance"
 }
 
+explore: upselling_deel_card {
+  label: "Upselling Deel Card"
+}
+
 explore: fact_emails {
   from: fact_emails
   label: "Emails"
