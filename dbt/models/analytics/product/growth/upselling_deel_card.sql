@@ -18,7 +18,6 @@ select
 from {{ ref('events') }}
 where (event_name = 'App - Click - Upselling - Show me' and parameter_slide_name = 'deel-card')
 and (heap_domain = 'app.deel.com' or heap_domain like '%deel.team%') -- getting only production events
---and GLOBAL_PARAMETER_PROFILE_ID = 527183
 order by global_parameter_user_id
 ),
 
