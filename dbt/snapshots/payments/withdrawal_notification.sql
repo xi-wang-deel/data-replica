@@ -5,7 +5,7 @@
     target_schema = 'deel_payment',
     unique_key = ' withdrawal_notification_id',
     strategy = 'check',
-    check_cols = 'all',
+    check_cols = 'all'
   )
 }}
 
@@ -19,6 +19,7 @@ select
     ops_review_status,
     notes,
     data,
+    rfi_type,
     is_known_error,
     completed_at,
     created_at,

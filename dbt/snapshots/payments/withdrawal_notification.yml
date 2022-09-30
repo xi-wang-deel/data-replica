@@ -8,5 +8,56 @@ snapshots:
       - name: withdrawal_notification_id
         description: ""
         tests:
+          - not_null
           - unique:
               where: "dbt_valid_to is null"
+
+      - name: payment_id
+        description: Integer ID reference for Payment table
+
+      - name: provider
+        description: The provider in which the withdrawal was made.
+
+      - name: external_ref
+        description: |
+          Before the payment is COMPLETED this column references to the an external payment reference.
+
+          After the withdrawal is COMPLETED it references the same payment_id row in Payments table
+        tests:
+          - not_null
+
+      - name: notification_type
+        description: |
+          The withdrawal notification type:
+          * UPDATE - Payment provider submitted a payment update, usually the status.
+          * RFI - Payment provider is requesting additional documents from the recipient to execute the payout.
+        tests:
+          - accepted_values:
+              values: ['UPDATE', 'RFI']
+              config:
+                severity: warn
+
+      - name: ops_review_status
+        description: |
+          The status of the payment:
+          * PENDING - The notification is waiting for fintech ops action.
+          * IN_PROGRESS - The notification being investigated by fintech ops.
+          * COMPLETED - The notification was handled by fintech ops.
+          * SKIPPED - The notification was skipped by fintech ops
+        tests:
+          - accepted_values:
+              values: ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'SKIPPED']
+              config:
+                severity: warn
+
+      - name: notes
+        description: Deprecated column. Was never used
+
+      - name: data
+        description: JSON object with provider withdrawal attempt response data.
+
+      - name: rfi_type
+        description: Used in pair with notification_type = RFI
+
+      - name: is_known_error
+        description: ""

@@ -66,6 +66,7 @@ select
     wns.ops_review_status,
     wns.notes,
     wns.data,
+    wns.rfi_type,
     wns.is_known_error,
     wns.completed_at,
     wns.created_at,
