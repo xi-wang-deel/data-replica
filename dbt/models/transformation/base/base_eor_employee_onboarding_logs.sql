@@ -79,9 +79,9 @@ select
 
         when previous_id = 13 and next_id = 16 then 'EX reviewed and approved Work Eligibility'
         when previous_id = 13 and next_id = 15 then 'EX reviewed and rejected Work Eligibility'
-        when previous_id = 13 and next_id = 14 then 'EX reviewed and approved Work Eligibility after onhold'
+        when previous_id = 13 and next_id = 14 then  'Work Eligibility put on-hold'
 
-        when previous_id = 14 and next_id = 16 then 'Work Eligibility put onhold'
+        when previous_id = 14 and next_id = 16 then 'EX reviewed and approved Work Eligibility after on-hold'
         when previous_id = 13 and next_id = 12 then 'Work eligibility - waiting for another submit'
 
         when previous_id = 18 and next_id = 20 then 'EX reviewed and approved Compliance Docs'
@@ -93,11 +93,11 @@ select
         when previous_id = 32 and next_id = 35 then 'Awaiting to send EA -> Onboarding paused'
         when previous_id = 35 and next_id = 32 then 'Onboarding paused -> Awaiting to send EA'
 
-        when previous_id = 33 and next_id = 27 then 'Employee signed EA - onboarding completed'
+        when previous_id = 33 and next_id = 27 then 'Employee signed EA'
         when previous_id = 33 and next_id = 35 then 'Awaiting employee signature -> Onboarding paused'
         when previous_id = 27 and next_id = 35 then 'Onboarding completed -> Onboarding paused'
         when previous_id = 41 and next_id = 42 then 'Deposit marked as paid'
-        when previous_id = 2 and next_id = 3 then 'Employee signs EA and awaiting EA countersign'
+        when previous_id = 2 and next_id = 3 then 'Employee signed EA / All docs reviewed and approved - Awaiting EA Countersign'
         when previous_id = 3 and next_id = 5 then 'Countersigned -> Onboarded'
         when previous_id = 3 and next_id = 6 then 'Countersigned -> Active'
         when previous_id = 5 and next_id = 6 then 'Onboarded -> Active'

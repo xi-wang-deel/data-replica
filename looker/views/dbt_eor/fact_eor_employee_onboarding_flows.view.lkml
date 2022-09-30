@@ -87,13 +87,151 @@ view: fact_eor_employee_onboarding_flows {
     timeframes: [
       raw,
       time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  # Onboarding Timestamps
+
+  dimension_group: employee_clicked_activation_link_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_CLICKED_ACTIVATION_LINK_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_additional_info_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_ADDITIONAL_INFO_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_payroll_compliance_details_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_PAYROLL_COMPLIANCE_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_work_eligibility_details_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_WORK_ELIGIBILITY_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_compliance_docs_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_COMPLIANCE_DOCS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_bank_details_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_BANK_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ex_approved_additonal_info_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EX_APPROVED_ADDITONAL_INFO_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ex_approved_payroll_compliance_details_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EX_APPROVED_PAYROLL_COMPLIANCE_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ex_approved_work_eligibility_details_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EX_APPROVED_WORK_ELIGIBILITY_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ex_sent_ea_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EX_SENT_EA_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_signed_ea_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_SIGNED_EA_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deposit_marked_as_paid_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."DEPOSIT_MARKED_AS_PAID_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: all_docs_approved_waiting_for_ea_countersign_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."ALL_DOCS_APPROVED_WAITING_FOR_EA_COUNTERSIGN_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_onboarded_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_ONBOARDED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
   measure: count {

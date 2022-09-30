@@ -5,6 +5,28 @@
     tags = ["hourly", "eor"]
 ) }}
 
+with logs as (
+    select
+        onboarding_flow_id,
+        max(case when next_id = 2 then next_status_timestamp end) as employee_clicked_activation_link_timestamp,
+        max(case when next_id = 29 then next_status_timestamp end) as employee_provided_additional_info_timestamp,
+        max(case when next_id = 22 then next_status_timestamp end) as employee_provided_payroll_compliance_details_timestamp,
+        max(case when next_id = 13 then next_status_timestamp end) as employee_provided_work_eligibility_details_timestamp,
+        max(case when next_id = 18 then next_status_timestamp end) as employee_provided_compliance_docs_timestamp,
+        max(case when next_id = 40 then next_status_timestamp end) as employee_provided_bank_details_timestamp,
+        max(case when previous_id = 29 and next_id = 32 then next_status_timestamp end) as ex_approved_additonal_info_timestamp,
+        max(case when previous_id = 22 and next_id = 24 then next_status_timestamp end) as ex_approved_payroll_compliance_details_timestamp,
+        max(case when previous_id = 13 and next_id = 16 then next_status_timestamp end) as ex_approved_work_eligibility_details_timestamp,
+        max(case when next_id = 33 then next_status_timestamp end) as ex_sent_ea_timestamp,
+        coalesce(max(case when previous_id = 33 and next_id = 27 then next_status_timestamp end), max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end)) as employee_signed_ea_timestamp,
+        max(case when next_id = 42 then next_status_timestamp end) as deposit_marked_as_paid_timestamp,
+        max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end) as all_docs_approved_waiting_for_ea_countersign_timestamp,
+        max(case when next_id in (5,6) then next_status_timestamp end) as employee_onboarded_timestamp
+
+    from {{ ref('base_eor_employee_onboarding_logs') }}
+    group by 1
+)
+
 select
     eof.onboarding_id,
     eof.eor_contract_id,
@@ -32,8 +54,26 @@ select
     eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['AffiliateCountersign']::text as awaiting_countersign_affiliate_status,
     eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['BankDetails']::text as awaiting_countersign_bank_details_status,
     eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['Deposit']::text as awaiting_countersign_deposit_status,
-    created_at,
-    updated_at
+    eof.created_at,
+    eof.updated_at,
+
+-- Onboarding logs - timestamps (most recent per event)
+
+    logs.employee_clicked_activation_link_timestamp,
+    logs.employee_provided_additional_info_timestamp,
+    logs.employee_provided_payroll_compliance_details_timestamp,
+    logs.employee_provided_work_eligibility_details_timestamp,
+    logs.employee_provided_compliance_docs_timestamp,
+    logs.employee_provided_bank_details_timestamp,
+    logs.ex_approved_additonal_info_timestamp,
+    logs.ex_approved_payroll_compliance_details_timestamp,
+    logs.ex_approved_work_eligibility_details_timestamp,
+    logs.ex_sent_ea_timestamp,
+    logs.employee_signed_ea_timestamp,
+    logs.deposit_marked_as_paid_timestamp,
+    logs.all_docs_approved_waiting_for_ea_countersign_timestamp,
+    logs.employee_onboarded_timestamp
 
 from
     {{ active_snapshot('eor_employee_onboarding_flows_snapshot') }} eof
+left join logs on logs.onboarding_flow_id = eof.onboarding_id
