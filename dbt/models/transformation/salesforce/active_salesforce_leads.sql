@@ -5,7 +5,7 @@
 ) }}
 
 select
-    l.lead_id,
+    l.id as lead_id,
     l.owner_id as lead_owner,
     l.sdr_owner_user_c as lead_sdr,
     l.email as lead_email,
@@ -34,9 +34,9 @@ select
     l.converted_date as converted_date,
     o.stage_name as opp_stage_name,
     l.converted_opportunity_id as opportunity_id
-from {{ sf_active_snapshot('sf_leads_snapshot') }} as l
-left join {{ sf_active_snapshot('sf_opportunities_snapshot') }} as o
-    on l.converted_opportunity_id = o.opportunity_id
+from {{ source('salesforce','lead') }} as l
+left join {{ source('salesforce','opportunity') }} as o
+    on l.converted_opportunity_id = o.id
 left join {{ ref('input_for_clean_countries') }} ifcc
     on lower(ifcc.map_from) = lower(l.country)
 left join --analytics.dbt.dim_country as c

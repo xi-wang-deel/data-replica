@@ -4,12 +4,12 @@
   }) }}
 
 select
-    a.account_id,
+    a.id as account_id,
     a.deel_company_id_c as deel_organization_id, -- TODO IT NEEDS TO BE DEDUPED HERE
     a.name as account_name,
     a.website,
     a.created_date as created_date,
-    a.owner_id as owner_id,
+    iff(a.owner_id = '0056Q000007YfVzQAK', '0056Q000007YgC0QAK', a.owner_id) as owner_id,
     a.sdr_owner_user_c as sdr_owner,
     a.user_c as csm_id,
     a.onboarding_manager_account_owner_c as sf_onboarding_manager_id, -- OBM field CS
@@ -61,7 +61,7 @@ select
     a.alliance_manager_c as alliance_manager_id,
     a.alliance_account_source_c as alliance_source_account_id
 from
-    {{ sf_active_snapshot('sf_accounts_snapshot') }} as a
+    {{ source('salesforce', 'account') }} as a
     left join {{ ref('input_for_clean_countries') }} as ifcc
         on lower(ifcc.map_from) = lower(a.billing_country)
 order by 1

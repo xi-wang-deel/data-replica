@@ -5,7 +5,7 @@
 ) }}
 
 select
-    o.opportunity_id,
+    o.id as opportunity_id,
     o.created_date as created_date,
     o.owner_id as owner_id,
     o.sdr_owner_user_c as sdr_owner,
@@ -46,7 +46,7 @@ select
 
     o.main_pain_points_c,
     o.main_value_c
-from {{ sf_active_snapshot('sf_opportunities_snapshot') }} o
+from {{ source('salesforce','opportunity') }} o
 order by 1
 
 
