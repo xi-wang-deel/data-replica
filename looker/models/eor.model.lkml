@@ -393,6 +393,12 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_employee_onboarding_flows.eor_contract_id} ;;
   }
+  join: eor_employee_onboarding_logs {
+    from: fact_eor_employee_onboarding_logs
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_employee_onboarding_logs.onboarding_flow_id} = ${eor_employee_onboarding_flows.onboarding_id} ;;
+  }
   join: organization_country {
     from: dim_country
     type: left_outer

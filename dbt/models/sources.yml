@@ -266,3 +266,8 @@ sources:
     tables:
       - name: campaign
       - name: campaign_member
+
+  - name: deel_public
+    database: RAW
+    tables:
+      - name: eor_employee_onboarding_state_logs

@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: eor_employee_onboarding_statuses_snapshot
+    description: eor_employee_onboarding_statuses snapshot
+
+    columns:
+      - name: status_id
+        description: Natural key
+        tests:
+            - unique:
+                where: "dbt_valid_to is null"
