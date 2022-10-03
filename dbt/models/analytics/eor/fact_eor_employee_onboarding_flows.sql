@@ -16,7 +16,7 @@ with logs as (
         max(case when next_id = 40 then next_status_timestamp end) as employee_provided_bank_details_timestamp,
         max(case when previous_id = 29 and next_id = 32 then next_status_timestamp end) as ex_approved_additonal_info_timestamp,
         max(case when previous_id = 22 and next_id = 24 then next_status_timestamp end) as ex_approved_payroll_compliance_details_timestamp,
-        max(case when previous_id = 13 and next_id = 16 then next_status_timestamp end) as ex_approved_work_eligibility_details_timestamp,
+        max(case when next_id = 16 then next_status_timestamp end) as ex_approved_work_eligibility_details_timestamp,
         max(case when next_id = 33 then next_status_timestamp end) as ex_sent_ea_timestamp,
         coalesce(max(case when previous_id = 33 and next_id = 27 then next_status_timestamp end), max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end)) as employee_signed_ea_timestamp,
         max(case when next_id = 42 then next_status_timestamp end) as deposit_marked_as_paid_timestamp,
