@@ -146,16 +146,24 @@ unioned as (
 
 select
     {{ dbt_utils.surrogate_key(['period', 'country', 'channel']) }} as pk,
-    period,
-    country,
-    channel,
-    sum(case when category = 'attribution_uniques' then round(unattributed_and_attributed,1) else 0 end) as uniques,
-    sum(case when category = 'attribution_demo_form_submitted' then round(unattributed_and_attributed,1) else 0 end) as demo_form_submitted,
-    sum(case when category = 'attribution_demo_booked' then round(unattributed_and_attributed,1) else 0 end) as demo_booked,
-    sum(case when category = 'attribution_demo_completed' then round(unattributed_and_attributed,1) else 0 end) as demo_completed,
-    sum(case when category = 'attribution_demo_converted' then round(unattributed_and_attributed,1) else 0 end) as demo_converted,
-    sum(case when category = 'attribution_demo_closed' then round(unattributed_and_attributed,1) else 0 end) as demo_closed,
-    sum(case when category = 'ad_spend' then ad_spend else 0 end) as ad_spend
-from unioned
-group by 1,2,3,4
-order by 2 desc, 3
+    u.period,
+    dc.deel_region as region,
+    rt.tier as tier,
+    u.country,
+    u.channel,
+    sum(case when u.category = 'attribution_uniques' then round(u.unattributed_and_attributed, 1) else 0 end) as uniques,
+    sum(case when u.category = 'attribution_demo_form_submitted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_form_submitted,
+    sum(case when u.category = 'attribution_demo_booked' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_booked,
+    sum(case when u.category = 'attribution_demo_completed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_completed,
+    sum(case when u.category = 'attribution_demo_converted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_converted,
+    sum(case when u.category = 'attribution_demo_closed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_closed,
+    sum(case when u.category = 'ad_spend' then u.ad_spend else 0 end) as ad_spend
+from unioned u
+left join {{ ref('dim_country') }} as dc
+    on u.country = dc.name
+left join --raw.google_sheets.dim_region_tiers rt
+    {{ source('google_sheets','dim_region_tiers') }} as rt
+    on dc.name = rt.country_name
+    and dc.deel_region = rt.region
+group by 1,2,3,4,5,6
+order by 5 desc, 6

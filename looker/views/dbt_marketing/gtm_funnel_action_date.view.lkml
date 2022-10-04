@@ -21,6 +21,16 @@ view: gtm_funnel_action_date {
     sql: ${TABLE}."LEAD_COUNTRY_CODE" ;;
   }
 
+  dimension: campaign_region {
+    type: string
+    sql: ${TABLE}."CAMPAIGN_REGION" ;;
+  }
+
+  dimension: tier {
+    type: string
+    sql: ${TABLE}."TIER" ;;
+  }
+
   dimension: sf_no_of_contractors {
     type: string
     sql: ${TABLE}."NO_OF_CONTRACTORS" ;;

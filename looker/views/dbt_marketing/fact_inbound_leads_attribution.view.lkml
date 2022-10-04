@@ -47,6 +47,11 @@ view: inbound_leads {
     sql: ${TABLE}."COUNTRY_NAME" ;;
   }
 
+  dimension: tier {
+    type: string
+    sql: ${TABLE}."TIER" ;;
+  }
+
   dimension: account_region {
     type: string
     sql: ${TABLE}."ACCOUNT_REGION" ;;

@@ -209,6 +209,7 @@ select
     coalesce(dc.campaign_group, 'not-matched') as campaign_group,
     coalesce(dc.ad_type, 'not-matched') as ad_type,
     coalesce(dc.campaign_region, 'not-matched') as campaign_region,
+    dc.campaign_tier,
     f.campaign_status,
     f.day_of_campaign,
     f.latest_day_of_campaign,
@@ -236,5 +237,5 @@ left join --analytics.dbt_marketing.dim_campaign dc
         {{ ref('dim_campaign') }} as dc
     on dc.campaign_name = f.campaign
     and dc.channel = f.channel
-group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14
+group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
 order by 2,3,1

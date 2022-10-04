@@ -53,6 +53,11 @@ view: paid_performance_with_countries {
     sql: ${TABLE}."CAMPAIGN_REGION" ;;
   }
 
+  dimension: tier {
+    type: string
+    sql: ${TABLE}."TIER" ;;
+  }
+
     ################
     #---MEASURES---#
     ################

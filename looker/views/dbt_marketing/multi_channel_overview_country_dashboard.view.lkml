@@ -21,6 +21,16 @@ view: multi_channel_overview_country_dashboard {
     sql: ${TABLE}."COUNTRY" ;;
   }
 
+  dimension: region {
+    type: string
+    sql: ${TABLE}."REGION" ;;
+  }
+
+  dimension: tier {
+    type: string
+    sql: ${TABLE}."TIER" ;;
+  }
+
   dimension: channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;

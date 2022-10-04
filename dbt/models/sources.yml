@@ -271,3 +271,8 @@ sources:
     database: RAW
     tables:
       - name: eor_employee_onboarding_state_logs
+
+  - name: google_sheets
+    database: RAW
+    tables:
+      - name: dim_region_tiers

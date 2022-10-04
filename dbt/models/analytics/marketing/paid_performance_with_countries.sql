@@ -81,6 +81,7 @@ select
     coalesce(dc.campaign_group, 'not-matched') as campaign_group,
     coalesce(dc.ad_type, 'not-matched') as ad_type,
     coalesce(dc.campaign_region, 'not-matched') as campaign_region,
+    dc.campaign_tier,
     coalesce(a.clicks, b.clicks, 0) as clicks,
     coalesce(a.impressions, b.impressions, 0) as impressions,
     coalesce(a.amount_usd, b.amount_usd, 0) as spend,
@@ -109,22 +110,27 @@ from
 
 select
     {{ dbt_utils.surrogate_key(['day', 'country', 'channel', 'campaign', 'campaign_type', 'campaign_region']) }} as pk,
-    day,
-    country,
-    channel,
-    campaign,
-    campaign_type,
-    ad_type,
-    campaign_group,
-    campaign_region,
-    clicks,
-    impressions,
-    spend,
-    spend_acq,
-    uniques,
-    demo_form_submitted,
-    demo_booked,
-    demo_completed,
-    demo_converted,
-    demo_closed
-from final
+    f.day,
+    f.country,
+    f.channel,
+    f.campaign,
+    f.campaign_type,
+    f.ad_type,
+    f.campaign_group,
+    f.campaign_region,
+    coalesce(f.campaign_tier, rt.tier) as tier,
+    f.clicks,
+    f.impressions,
+    f.spend,
+    f.spend_acq,
+    f.uniques,
+    f.demo_form_submitted,
+    f.demo_booked,
+    f.demo_completed,
+    f.demo_converted,
+    f.demo_closed
+from final f
+left join --raw.google_sheets.dim_region_tiers rt
+    {{ source('google_sheets','dim_region_tiers') }} as rt
+    on f.country = rt.country_name
+    and f.campaign_region = rt.region

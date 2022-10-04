@@ -51,6 +51,7 @@ select
     cp.campaign_region,
     cp.campaign_type,
     cp.campaign_group,
+    cp.campaign_tier,
     cp.ad_type,
     p.channel,
     coalesce(sum(p.impressions), 0) as impressions,
@@ -78,4 +79,4 @@ left join --analytics.dbt_marketing.dim_campaign cp
     {{ ref('dim_campaign') }} cp
     on cp.campaign_name = u.campaign
     and cp.channel = u.channel
-group by 1,2,3,4,5,6,7,8
+group by 1,2,3,4,5,6,7,8,9

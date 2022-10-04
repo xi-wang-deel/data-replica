@@ -173,6 +173,12 @@ platform_camp_type_region as (
                                     'RS_FB_RTG_EngagedPost_AB') then 'Worldwide'
             else 'not_matched'
         end as campaign_region,
+        case when campaign_name like '%T1a%' then 'T1a'
+             when campaign_name like '%T1b%' then 'T1b'
+             when campaign_name like '%T1%' then 'T1'
+             when campaign_name like '%T2%' then 'T2'
+             when campaign_name like '%T3%' then 'T3'
+        end as campaign_tier,
         case
             when channel in ('natural_intelligence', 'peoplemanagingpeople') then 'prospecting'
             when campaign_name ilike '%hrdive%' and campaign_name ilike '%complaince%' then 'prospecting'
@@ -234,6 +240,7 @@ select
     campaign_id,
     channel,
     campaign_region,
+    campaign_tier,
     campaign_type,
     ad_type,
     --paid_performance
