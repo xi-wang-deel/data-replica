@@ -313,6 +313,12 @@ explore: fact_emails {
 explore: growth_tools_events {
   from: growth_tools_events
   label: "Global Hiring Tools events"
+
+  join: profiles {
+    from: dim_profile
+    relationship: many_to_one
+    sql_on: ${growth_tools_events.global_parameter_profile_id} = ${profiles.profile_id} ;;
+  }
 }
 
 explore: growth_tools_pageviews {
