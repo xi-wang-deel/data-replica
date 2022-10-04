@@ -217,7 +217,7 @@ explore: signup_and_onboarding {
   }
 }
 
-explore: dim_signup_and_onboarding_steps_organizations {
+explore: dim_signup_and_onbaording_steps_organizations {
   label: "Signup and Onboarding Organizations"
   from: dim_signup_and_onboarding_steps_organizations
 }
@@ -313,6 +313,12 @@ explore: fact_emails {
 explore: growth_tools_events {
   from: growth_tools_events
   label: "Global Hiring Tools events"
+
+  join: profiles {
+    from: dim_profile
+    relationship: many_to_one
+    sql_on: ${growth_tools_events.global_parameter_profile_id} = ${profiles.profile_id} ;;
+  }
 }
 
 explore: growth_tools_pageviews {
