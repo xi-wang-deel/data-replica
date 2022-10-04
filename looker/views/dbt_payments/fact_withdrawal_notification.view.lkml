@@ -125,6 +125,11 @@ view: fact_withdrawal_notification {
          end ;;
   }
 
+  dimension: rfi_type {
+    type: string
+    sql: ${TABLE}."RFI_TYPE" ;;
+  }
+
   dimension: is_known_error {
     type: yesno
     sql: ${TABLE}."IS_KNOWN_ERROR" ;;

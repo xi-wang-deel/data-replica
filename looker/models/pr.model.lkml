@@ -124,4 +124,17 @@ explore: fact_withdrawal {
     relationship: many_to_one
     sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
   }
+
+  join: fact_payments {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_withdrawal.transaction_id} = ${fact_payments.client_ref};;
+  }
+
+  join: withdrawal_notifications {
+    from: fact_withdrawal_notification
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawal_notifications.payment_id} = ${fact_payments.payment_id};;
+  }
 }

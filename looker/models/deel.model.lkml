@@ -505,11 +505,12 @@ explore: fact_withdrawal {
   }
 }
 
-explore: fact_withdrawal_notification {
+explore: withdrawal_notifications {
+  from: fact_withdrawal_notification
   join: fact_payments {
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_withdrawal_notification.payment_id} = ${fact_payments.payment_id};;
+    sql_on: ${withdrawal_notifications.payment_id} = ${fact_payments.payment_id};;
   }
   join: fact_withdrawal {
     from: fact_withdrawal

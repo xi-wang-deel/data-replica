@@ -221,6 +221,13 @@ view: fact_withdrawal {
           and ${paid_raw} >= date_trunc('month', {% parameter timeframe_end_date %}) - interval '11 month' ;;
   }
 
+  dimension: is_failed_automatically {
+    type: yesno
+    sql: ${status} in ('failed', 'cancelled')
+      and ${withdrawal_notifications.is_known_error}
+      and ${withdrawal_notifications.notification_type} = 'UPDATE';;
+  }
+
   ############
   #---SETS---#
   ############
@@ -301,6 +308,23 @@ view: fact_withdrawal {
     sql: case
           when ${payment_method} = 'instant_card_transfer' then 1
           else 0
+        end;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_failed_automatically {
+    type: sum
+    sql: case
+          when ${is_failed_automatically} = true then 1
+          else 0
+        end;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_rfi {
+    type: count_distinct
+    sql: case
+          when ${withdrawal_notifications.notification_type} = 'RFI' then ${withdrawal_notifications.withdrawal_notification_id}
         end;;
     drill_fields: [detail*]
   }

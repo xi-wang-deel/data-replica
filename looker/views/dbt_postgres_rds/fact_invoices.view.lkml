@@ -843,7 +843,7 @@ view: fact_invoices {
   dimension: days_overdue {
     type: number
     sql:  case when ${receivable_status} = 'overdue'
-          then datediff(hour, ${due_date}, CURRENT_DATE())/24 end;;
+          then datediff(hour, ${due_date_date}, CURRENT_DATE())/24 end;;
     description: "Days since due for all Invoices Statuses"
   }
 
