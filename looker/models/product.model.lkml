@@ -217,7 +217,7 @@ explore: signup_and_onboarding {
   }
 }
 
-explore: dim_signup_and_onboarding_steps_organizations {
+explore: dim_signup_and_onbaording_steps_organizations {
   label: "Signup and Onboarding Organizations"
   from: dim_signup_and_onboarding_steps_organizations
 }
