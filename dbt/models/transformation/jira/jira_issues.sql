@@ -824,22 +824,22 @@ shield_oshd_tier as (
             case
             when team__handling_last_update_at > team_handling_last_update_at then
                 -- TIER 3 definitions:
-                    case when ort2.value = 'Shield Contracts' and th.team_handling in ('Contract Team') then 'Tier 3' end
+                    case when ort2.value = 'IC Contracts (Shield)' and th.team_handling in ('Contract Team') then 'Tier 3' end
             else
              coalesce(
                 -- TIER 2 definitions:
-                    case when ort2.value = 'Shield Contracts' and th.team_handling in ('Technical Operations') then 'Tier 2' end,
+                    case when ort2.value = 'IC Contracts (Shield)' and th.team_handling in ('Technical Operations') then 'Tier 2' end,
                 -- TIER 3 definitions:
-                    case when ort2.value = 'Shield Contracts' and th.team_handling in ('Contract Team') then 'Tier 3' end
+                    case when ort2.value = 'IC Contracts (Shield)' and th.team_handling in ('Contract Team') then 'Tier 3' end
                     )
             end
         -- In any other case, we use the following definition:
         else
             coalesce(
                 -- TIER 3 definitions:
-                case when ort2.value = 'Shield Contracts' and th.team_handling in ('Contract Team') then 'Tier 3' end,
+                case when ort2.value = 'IC Contracts (Shield)' and th.team_handling in ('Contract Team') then 'Tier 3' end,
                 -- TIER 2 definitions:
-                case when ort2.value = 'Shield Contracts' and th.team_handling in ('Technical Operations') then 'Tier 2' end
+                case when ort2.value = 'IC Contracts (Shield)' and th.team_handling in ('Technical Operations') then 'Tier 2' end
                 )
         end as shield_oshd_tier
     from team_handling as th
