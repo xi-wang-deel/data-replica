@@ -121,7 +121,8 @@ select
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source = 'Inbound-G2' then 'g2'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
-        when sf.lead_source = 'Inbound-Deel website' and sf.lead_source_details = 'Gated Content' and sdc.lead_id is not null then 'other_paid_ads'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%linkedin ad%' then 'linkedin_paid_ads'
+        when sdc.lead_id is not null then 'other_paid_ads'
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
     end as channel_first_touch,
@@ -134,21 +135,22 @@ select
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source = 'Inbound-G2' then 'g2'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
-        when sf.lead_source = 'Inbound-Deel website' and sf.lead_source_details = 'Gated Content' and sdc.lead_id is not null then 'other_paid_ads'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%linkedin ad%' then 'linkedin_paid_ads'
+        when sdc.lead_id is not null then 'other_paid_ads'
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch
     end as channel_last_touch,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then lgf.campaign
-        when sf.lead_source = 'Inbound-Deel website' and sf.lead_source_details = 'Gated Content' and sdc.lead_id is not null then sdc.campaign_name
+        when sdc.lead_id is not null then sdc.campaign_name
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.campaign_first_touch
     end as campaign_first_touch,
     case
         when sf.partner_ref_code is not null then null
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then lgf.campaign
-        when sf.lead_source = 'Inbound-Deel website' and sf.lead_source_details = 'Gated Content' and sdc.lead_id is not null then sdc.campaign_name
+        when sdc.lead_id is not null then sdc.campaign_name
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.campaign_last_touch
     end as campaign_last_touch,
