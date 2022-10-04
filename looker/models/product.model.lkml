@@ -217,6 +217,11 @@ explore: signup_and_onboarding {
   }
 }
 
+explore: dim_signup_and_onboarding_steps_organizations {
+  label: "Signup and Onboarding Organizations"
+  from: dim_signup_and_onboarding_steps_organizations
+}
+
 explore: 1099_legal_entities {
   label: "Tax 1099"
   join: 1099_tax_forms {
