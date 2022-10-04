@@ -361,6 +361,16 @@ tags as (
     group by 1
 ),
 
+zd_all_metrics_events as (
+    select
+        ticket_id,
+        count(case when metric = 'agent_work_time' and event_type = 'breach' then ticket_id end) as count_agent_work_time_breach
+    from {{ ref('zd_all_metrics_events') }}
+    where deleted = false
+    and ticket_id is not null
+    group by 1
+),
+
 base as (
 
     select
@@ -563,7 +573,8 @@ base as (
         tag_extended_breach_at,
         iff(tia.tag_internal_breach_at is not null, true, false) as is_internally_breached,
         iff(tia.tag_external_breach_at is not null, true, false) as is_externally_breached,
-        iff(tia.tag_extended_breach_at is not null, true, false) as is_extendedly_breached
+        iff(tia.tag_extended_breach_at is not null, true, false) as is_extendedly_breached,
+        iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached
 
     from {{ source('zendesk_support', 'ticket') }} as tic
         left join {{ ref('zd_users') }} as ur
@@ -620,6 +631,8 @@ base as (
             on tsd.ticket_id = tic.id
         left join zd_jira_team_owner as jto
             on jto.ticket_id = tic.id
+        left join zd_all_metrics_events as ame
+            on ame.ticket_id = tic.id
 )
 
 select
@@ -778,6 +791,7 @@ select
     t.is_internally_breached,
     t.is_externally_breached,
     t.is_extendedly_breached,
+    t.is_resolution_sla_breached,
     case
         when t.form_name = 'Support Internal requests' and ti.was_incorrectly_escalated = true
         then true

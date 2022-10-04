@@ -284,6 +284,12 @@ view: tickets{
     sql: ${TABLE}.tag_extended_breach_at ;;
   }
 
+  dimension: is_resolution_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_resolution_sla_breached ;;
+    description: "Is true if agent work time was breached at least once."
+  }
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
@@ -2844,6 +2850,13 @@ view: tickets{
    type: count
    filters: [is_created_escalated_or_solved_same_day: "Yes"]
    drill_fields: [ticket_detail*]
+ }
+
+ measure: count_resolution_sla_breached {
+    group_label: "CX measures"
+    type: count
+    drill_fields: [ticket_detail*]
+    filters: [is_resolution_sla_breached: "Yes", is_solved: "Yes"]
  }
 
 ###############
