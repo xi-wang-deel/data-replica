@@ -6,7 +6,7 @@ snapshots:
 
     columns:
       - name: request_id
-        description: ""
+        description: Standard auto incrementing ID
         tests:
           - unique:
               where: "dbt_valid_to is null"
