@@ -563,7 +563,9 @@ models:
           tests:
             - not_null
             - accepted_values:
-                values: ['linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads']
+                values: ['linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra',
+                        'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today',
+                        'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated']
 
     - name: paid_performance_with_countries
       description: >
@@ -601,7 +603,9 @@ models:
           tests:
             - not_null
             - accepted_values:
-                values: ['linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads']
+                values: ['linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra',
+                        'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today',
+                        'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated']
 
     - name: resource_downloads_attribution
       description: >

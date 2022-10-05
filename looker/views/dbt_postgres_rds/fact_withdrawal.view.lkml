@@ -312,13 +312,15 @@ view: fact_withdrawal {
     drill_fields: [detail*]
   }
 
-  measure: count_failed_automatically {
+  measure: count_failed_or_cancelled_automatically {
     type: sum
+    sql_distinct_key: ${withdrawal_notifications.withdrawal_notification_id} ;;
     sql: case
-          when ${is_failed_automatically} = true then 1
+          when ${is_failed_automatically} = 'yes' then 1
           else 0
         end;;
     drill_fields: [detail*]
+    description: "Count withdrawals failed or/and cancelled automatically without manual intervention."
   }
 
   measure: count_rfi {
@@ -368,6 +370,14 @@ view: fact_withdrawal {
     value_format: "0.0%"
     sql:  ${sum_failed_withdrawal_amount_usd}* 1.0 /NULLIF(${sum_withdrawal_amount_usd},0) ;;
     drill_fields: [detail*]
+  }
+
+  measure: pct_failed_or_canceled_automatically {
+    type: number
+    value_format: "0.00%"
+    sql: ${count_failed_or_cancelled_automatically} / (${count_cancelled} + ${count_failed}) ;;
+    drill_fields: [detail*]
+    description: "% of failed or/and cancelled withdrawals automatically in total failed or/and cancelled withdrawal volume."
   }
 
 }
