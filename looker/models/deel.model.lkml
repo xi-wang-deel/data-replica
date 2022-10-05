@@ -736,16 +736,22 @@ explore: fact_pro_rata_payments {}
 
 explore: fact_hofy_equipments {
   join: fact_contracts {
-    type: left_outer
+    type: inner
     relationship: many_to_one
     sql_on: ${fact_hofy_equipments.contract_id}=${fact_contracts.contract_id} ;;
   }
 
+  join: dim_team {
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_contracts.team_id} = ${dim_team.team_id} ;;
+  }
+
   join: organizations {
     from:  dim_organization
-    type:  left_outer
+    type:  inner
     relationship: many_to_one
-    sql_on:  ${fact_contracts.organization_id}=${organizations.id};;
+    sql_on:  ${dim_team.organization_id}=${organizations.id};;
   }
 }
 
