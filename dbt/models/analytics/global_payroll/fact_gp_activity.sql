@@ -20,10 +20,10 @@ date_til_today as (
         date,
         case
             when date = last_day(date)
-                then 1
+                then true
             when date = current_date()
-                then 1
-            else 0
+                then true
+            else false
         end as is_month_last_day_or_now
     from dim_date
     where date <= current_date()
@@ -47,7 +47,7 @@ final as (
         date_til_today.is_month_last_day_or_now,
         gb_contracts.contract_id,
         gb_contracts.organization_id,
-        gb_contracts.client_legal_entity_id
+        gb_contracts.client_legal_entity_id as global_payroll_entity_id
     from date_til_today
     join gb_contracts
         on
