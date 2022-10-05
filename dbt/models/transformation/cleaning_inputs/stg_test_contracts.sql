@@ -91,7 +91,7 @@ select
 from
     {{ ref('stg_test_legal_entities') }} le
     join {{ source('deel_public', 'contract') }} c_le
-        on c_le.team_id = le.test_legal_entity_id
+        on c_le.client_legal_entity_id = le.test_legal_entity_id
 {% if is_incremental() %}
     where c_le._fivetran_synced > (select max(updated_at) from {{ this }})
 {% endif %}

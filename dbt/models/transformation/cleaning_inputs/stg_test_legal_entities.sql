@@ -16,7 +16,7 @@ from
     join {{ source('deel_public', 'legalentities') }} le
         on le.creatorid = pr.test_profile_id
 {% if is_incremental() %}
-    where org._fivetran_synced > (select max(updated_at) from {{ this }})
+    where le._fivetran_synced > (select max(updated_at) from {{ this }})
 {% endif %}
 
 union all
