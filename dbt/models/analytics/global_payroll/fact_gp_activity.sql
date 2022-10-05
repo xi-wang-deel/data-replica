@@ -32,13 +32,9 @@ date_til_today as (
 gb_contracts as (
     select
         *,
-        case
-            when status = 'completed'
-                then false
-            else true
-        end as is_active_contract
+        iff(status = 'completed', false, true) as is_active_contract
     from fact_contracts
-    where contract_type in ( 'global_payroll','gp_client_agreement')
+    where contract_type in ('global_payroll', 'gp_client_agreement')
 ),
 
 final as (
