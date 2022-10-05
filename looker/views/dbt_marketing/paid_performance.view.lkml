@@ -22,9 +22,9 @@ view: paid_performance {
       sql: ${TABLE}."CHANNEL" ;;
     }
 
-    dimension: has_spending_channel {
+    dimension: has_spending_campaign {
       type: yesno
-      sql: iff(${TABLE}."CHANNEL" in ('facebook_paid_ads', 'google_paid_ads', 'linkedin_paid_ads', 'twitter_paid_ads', 'bing_paid_ads'), true, false);;
+      sql: iff(${TABLE}."DAYS_SINCE_LATEST_SPEND" is not null, true, false);;
     }
 
     dimension: campaign {
