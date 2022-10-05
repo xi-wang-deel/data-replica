@@ -3180,8 +3180,8 @@ view: tickets{
 
 
   measure: median_hours_to_first_response {
-    type: median
-    sql: ${hours_to_first_response} ;;
+    type: number
+    sql: median(${hours_to_first_response}) ;;
     value_format_name: decimal_2
     drill_fields: [response_detail*]
   }
@@ -3205,10 +3205,10 @@ view: tickets{
   }
 
   measure: minutes_to_first_response_median {
-    type: median
+    type: number
     label: "p50 (median)"
     group_label: "Time to FTR [minutes]"
-    sql: ${minutes_to_first_response};;
+    sql: median(${minutes_to_first_response};;
     drill_fields: [ticket_detail*]
   }
 
