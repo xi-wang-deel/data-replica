@@ -1,6 +1,7 @@
 version: 2
 
 models:
+
   - name: fact_gp_activity
     description: |
       Owner: Yujun Liu
@@ -15,14 +16,14 @@ models:
       - name: contract_id
         description: "Contract ID"
         tests:
-          - not null
+          - not_null
 
       - name: organization_id
         description: "Organization ID of the contract"
         tests:
-          - not null
+          - not_null
 
       - name: global_payroll_entity_id
         description: "Payroll Entity ID"
         tests:
-          - not null
+          - not_null
