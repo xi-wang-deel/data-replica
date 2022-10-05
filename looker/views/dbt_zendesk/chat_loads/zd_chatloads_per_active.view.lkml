@@ -88,6 +88,12 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
   }
 
+  dimension: count_shielded_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_SHIELDED_CONTRACTS_ACTIVE" ;;
+  }
+
   dimension: payments_oshd_tickets {
     type: number
     hidden: yes
@@ -441,6 +447,11 @@ view: zd_chatloads_per_active {
   measure: overall_eor_contracts {
     type: average
     sql: ${count_eor_contracts_active};;
+  }
+
+  measure: overall_shielded_contracts {
+    type: average
+    sql: ${count_shielded_contracts_active};;
   }
 
   measure: overall_contractors_contracts {
