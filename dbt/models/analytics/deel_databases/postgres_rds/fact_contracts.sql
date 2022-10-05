@@ -10,6 +10,10 @@ with contracts_with_last_info as (
         *,
         iff(row_number() over (partition by contractor_profile_id order by created_at desc) = 1, true, false) as is_latest_contract_for_contractor
     from {{ active_snapshot('contract_snapshot') }}
+    where
+        {{ filter_out_test_profile_id('contractor_profile_id') }} -- TODO: this should be only in one place before/after snapshot
+        and {{ filter_out_test_profile_id('client_profile_id') }} -- TODO: this should be only in one place before/after snapshot
+        and {{ filter_out_test_contract_id('contract_id') }} -- TODO: this should be only in one place before/after snapshot
 ),
 
 update_of_contractor_signed_date as (
@@ -285,7 +289,6 @@ select
     iff(cfv.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
     iff(cfv.end_date_on_creation is not null, true, false) as has_end_date_on_creation,
     iff(contract_type_group in ('payg'), pmws.contract_id is not null, null) as has_work_submitted_payg
-
 
 from 
     contracts_with_last_info as cs

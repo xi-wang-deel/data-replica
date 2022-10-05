@@ -44,8 +44,10 @@ with base_contracts as (
         {%- if daily_rollover %}
         or c.dbt_valid_to is null
         {%- endif -%}
-
     {%- endif %}
+        and {{ filter_out_test_profile_id('contractor_profile_id') }} -- TODO: this should be only in one place before/after snapshot
+        and {{ filter_out_test_profile_id('client_profile_id') }} -- TODO: this should be only in one place before/after snapshot
+        and {{ filter_out_test_contract_id('contract_id') }} -- TODO: this should be only in one place before/after snapshot
     qualify row_number() over (partition by c.contract_id, valid_from::date order by valid_from desc) = 1
 ),
 

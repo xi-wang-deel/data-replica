@@ -299,3 +299,7 @@ from
         on eori.invoice_id = i.invoice_id
     left join parent_paid_invoice_number_per_client pinpc
         on pinpc.invoice_id = i.invoice_id
+where
+    {{ filter_out_test_profile_id('i.contractor_profile_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_profile_id('i.client_profile_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_contract_id('i.contract_id') }} -- TODO: this should be only in one place before/after snapshot

@@ -726,4 +726,7 @@ from
         and ru.team_id is null
     left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
         on te.team_id = ifnull(ru.team_id, t.team_id)
-where ifnull(ru.profile_id, 0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815
+where
+    ifnull(ru.profile_id, 0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815
+    and {{ filter_out_test_profile_id('ru.profile_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_contract_id('ru.contract_id') }} -- TODO: this should be only in one place before/after snapshot

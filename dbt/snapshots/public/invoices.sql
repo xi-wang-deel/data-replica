@@ -82,5 +82,10 @@ from
     {{ source('deel_public', 'invoice') }}
 where
     _fivetran_synced > (select max(_fivetran_synced) from {{ this }} where dbt_valid_to is null)
+    and {{ filter_out_test_profile_id('contractor_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_profile_id('user_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_contract_id('contract_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_team_id('team_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_org_id('organization_id') }} -- TODO: this should be only in one place before/after snapshot
 
 {% endsnapshot %}

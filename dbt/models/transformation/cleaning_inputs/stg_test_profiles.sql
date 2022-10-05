@@ -1,0 +1,31 @@
+{{ config(
+    materialized = "incremental",
+    schema = "cleaning_inputs",
+    tags = ["hourly", "test_prod_data"],
+    unique_key = "test_profile_id",
+    on_schema_change = "sync_all_columns"
+) }}
+
+select
+    id::number as test_profile_id,
+    'Test profile provided by QA' as source,
+    _fivetran_synced as updated_at
+from {{ source('google_sheets', 'test_ids_on_production') }}
+where
+    table_name = 'profile'
+{% if is_incremental() %}
+    and _fivetran_synced > (select max(updated_at) from {{ this }})
+{% endif %}
+
+union all
+
+select
+    id as test_profile_id,
+    'Email under deel.wtf' as source,
+    _fivetran_synced as updated_at
+from {{ source('deel_public', 'profile') }}
+where
+    email ilike '%deel.wtf%'
+{% if is_incremental() %}
+    and _fivetran_synced > (select max(updated_at) from {{ this }})
+{% endif %}

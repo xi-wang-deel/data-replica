@@ -72,3 +72,7 @@ select
     last_login
 from
     {{ active_snapshot('profile_snapshot') }}
+where
+    {{ filter_out_test_profile_id('profile_id') }}
+    and {{ filter_out_test_profile_id('user_id') }}
+    and {{ filter_out_test_team_id('team_id') }}

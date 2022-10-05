@@ -20,3 +20,6 @@ select
     has_early_invoice_processing
 from
     {{ active_snapshot('organizations_snapshot') }}
+where
+    {{ filter_out_test_profile_id('creator_profile_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_org_id('organization_id') }} -- TODO: this should be only in one place before/after snapshot

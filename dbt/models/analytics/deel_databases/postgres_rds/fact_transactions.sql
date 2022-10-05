@@ -56,4 +56,8 @@ from
         on pr.profile_id = t.profile_id
     left join conversion fx
         on t.currency = fx.to_currency
-        and t.created_at::date = fx.conversion_date 
+        and t.created_at::date = fx.conversion_date
+where
+    {{ filter_out_test_profile_id('t.profile_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_contract_id('t.contract_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_team_id('t.team_id') }} -- TODO: this should be only in one place before/after snapshot

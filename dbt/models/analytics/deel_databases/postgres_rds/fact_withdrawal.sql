@@ -92,4 +92,5 @@ from
     left join conversion as c
         on t.currency = c.to_currency
         and t.created_at::date = c.conversion_date
-
+where
+    {{ filter_out_test_profile_id('t.profile_id') }} -- TODO: this should be only in one place before/after snapshot

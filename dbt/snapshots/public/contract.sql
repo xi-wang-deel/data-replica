@@ -71,5 +71,11 @@ select
     _fivetran_synced
 from
     {{ source('deel_public', 'contract') }}
+where
+    {{ filter_out_test_profile_id('client_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_profile_id('creator_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_profile_id('contractor_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_contract_id('id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_team_id('team_id') }} -- TODO: this should be only in one place before/after snapshot
 
 {% endsnapshot %}
