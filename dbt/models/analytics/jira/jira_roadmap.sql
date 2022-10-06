@@ -39,7 +39,16 @@ select
     end) as design_system_storybook_first_pass,
     count(case
         when array_to_string(labels_array, ', ') like '%DES-Improvement%' and status_name = 'Done' then 'DONE'
-    end) as design_system_improvement_tickets_solved
+    end) as design_system_improvement_tickets_solved,
+    count(case
+        when array_to_string(labels_array, ', ') like '%DES-Consolidation%' and status_name = 'Done' then 'DONE'
+    end) as design_system_consolidation_tickets_solved,
+    count(case
+        when array_to_string(labels_array, ', ') like '%DES-Alignment%' and status_name = 'Done' then 'DONE'
+    end) as design_system_alignment_tickets_solved,
+    count(case
+        when array_to_string(labels_array, ', ') like '%DES-Refactoring%' and status_name = 'Done' then 'DONE'
+    end) as design_system_refactoring_tickets_solved
 from {{ ref('fact_jira_issues') }}
 group by 1
 )
@@ -102,7 +111,10 @@ select
     pds.design_system_figma_first_pass,
     pds.design_system_documentation_first_pass,
     pds.design_system_storybook_first_pass,
-    pds.design_system_improvement_tickets_solved
+    pds.design_system_improvement_tickets_solved,
+    pds.design_system_consolidation_tickets_solved,
+    pds.design_system_alignment_tickets_solved,
+    pds.design_system_refactoring_tickets_solved
     from
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues
