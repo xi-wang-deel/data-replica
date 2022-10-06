@@ -104,7 +104,7 @@ view: mailing_list {
 
   dimension: unsubscribed {
     type: yesno
-    sql: ${TABLE}."UNSUBSCRIBED" ;;
+    sql: ${TABLE}."IS_UNSUBSCRIBED" ;;
   }
 
   measure: count {

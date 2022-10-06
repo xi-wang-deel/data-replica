@@ -22,7 +22,7 @@ with base as (
         coun.name as country,
         p.company_data['city']::varchar as city,
         coun.deel_region,
-        iff(se.all_events ilike '%unsubscribe%', true, false) as unsubscribed,
+        false as is_unsubscribed,
         p.kyc as current_kyc,
         p.last_login as last_login_date,
         iff(p.last_login >= current_date - interval '1 month', true, false) as logged_in_last_month,
@@ -33,12 +33,6 @@ with base as (
         coalesce(i.flag, false) as ever_paid_invoice
     from
         {{ active_snapshot('profile_snapshot') }} as p
-        left join (select
-                        email,
-                        array_agg(distinct event_name)::text as all_events
-                    from {{ ref('stg_sendgrid_events') }}
-                    group by 1) se
-            on p.email = se.email
         left join (select distinct
                         client_profile_id,
                         true as flag
@@ -132,7 +126,7 @@ leads as (
         coun.name as country,
         null as city,
         coun.deel_region,
-        false as unsubscribed,
+        false as is_unsubscribed,
         null as current_kyc,
         null as last_login_date,
         false as logged_in_last_month,
@@ -160,9 +154,9 @@ final as (
 )
 
 select
-    {{ dbt_utils.surrogate_key(['profile_id', 'email']) }} as pk,
+    {{ dbt_utils.surrogate_key(['f.profile_id', 'f.email']) }} as pk,
     profile_id,
-    email,
+    f.email,
     name,
     first_name,
     profile_type,
@@ -171,7 +165,7 @@ select
     country,
     city,
     deel_region,
-    unsubscribed,
+    iff(ul.email is not null, true, false) as is_unsubscribed,
     current_kyc,
     last_login_date,
     logged_in_last_month,
@@ -180,4 +174,7 @@ select
     has_active_eor,
     ever_had_active_eor,
     ever_paid_invoice
-from final
+from final f
+left join (select distinct email
+            from {{ ref('unsubscribe_list') }}) ul
+    on f.email = ul.email
