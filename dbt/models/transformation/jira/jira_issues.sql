@@ -1317,14 +1317,16 @@ team_owner as (
 employment_country as (
     select
         ifh.issue_id,
-        fo.name as employment_country
+        fo.name as employment_country,
+        row_number() over(partition by ifh.issue_id order by ifh.time) as row_no
     from {{ source('jira','issue_field_history') }} as ifh
         left join {{ source('jira','field_option') }} as fo
             on fo.id = ifh.value
     where
-        lower(ifh.field_id) in ('customfield_10494')
+        lower(ifh.field_id) in ('customfield_10494', 'customfield_10808')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
+    qualify row_number() over(partition by ifh.issue_id order by ifh.time) = 1
 ),
 
 deel_user_profile_id as (
