@@ -42,6 +42,7 @@ final as (
         date_til_today.date,
         date_til_today.is_month_last_day_or_now,
         gb_contracts.contract_id,
+        gb_contracts.contract_type,
         gb_contracts.organization_id,
         gb_contracts.client_legal_entity_id as global_payroll_entity_id
     from date_til_today
