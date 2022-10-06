@@ -18,6 +18,12 @@ models:
         tests:
           - not_null
 
+      - name: contract_type
+        description: "Contract Type"
+        tests:
+          - accepted_values:
+              values: ['global_payroll', 'gp_client_agreement']
+
       - name: organization_id
         description: "Organization ID of the contract"
         tests:
