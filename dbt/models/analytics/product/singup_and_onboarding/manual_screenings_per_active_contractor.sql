@@ -12,7 +12,7 @@ select
 from {{ ref('fact_screenings') }} fs
 inner join {{ ref('dim_profile') }} dp on dp.profile_id = fs.entity_id
 where fs.created_at is not null
-and fs.status in ('passed','failed','pending','approved','rejected')
+and fs.status in ('passed', 'failed', 'pending', 'approved', 'rejected')
 and fs.type = 'customVerification'
 group by 1
 order by 1
