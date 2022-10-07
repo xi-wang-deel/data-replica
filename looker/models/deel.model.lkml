@@ -867,3 +867,22 @@ explore: fact_invoices {
   }
 
 }
+
+
+explore: organization {
+  from: dim_organization
+
+  join: organization_onboarding_info {
+    from: dim_organization_onboarding_info
+    type: left_outer
+    sql_on: ${organization_onboarding_info.organization_id} = ${organization.id} ;;
+    relationship: one_to_one
+  }
+
+  join: contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${contracts.organization_id} ;;
+  }
+}
