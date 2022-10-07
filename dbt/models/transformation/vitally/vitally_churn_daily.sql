@@ -2,7 +2,7 @@
     materialized = 'table',
     schema = 'vitally',
     unique_key = 'vitally_churn_daily_id',
-    tags = ['hourly', 'success']
+    tags = ['daily']
 ) }}
 
 -- Description:

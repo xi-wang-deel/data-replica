@@ -1,7 +1,8 @@
 {{ config(
-    materialized = "table",
-    schema = "salesforce",
-    tags = ["salesforce"]
+    materialized = 'table',
+    schema = 'salesforce',
+    unique_key = 'sf_assignment_daily_id',
+    tags = ['daily']
   )
 }}
 
@@ -10,6 +11,7 @@
 -- The purpose of this table is to attribute account values and assignments to historical dates.
 
 select
+    {{ dbt_utils.surrogate_key(['coalesce(d.date,dd.date)', 'a.account_id']) }} as sf_assignment_daily_id,
     coalesce(d.date,dd.date) as date,
     ao.organization_id,
     a.account_id,
@@ -37,5 +39,5 @@ from
         and dd.date = current_date
 where coalesce(d.date,dd.date) is not null
     and a.is_deleted = false -- remove salesforce records with is_deleted = true
+    and a.account_id is not null
 qualify row_number() over (partition by a.account_id, coalesce(d.date,dd.date) order by a.dbt_valid_to nulls first) = 1 -- use qualify to remove any duplicate for the current date
-
