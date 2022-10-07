@@ -207,7 +207,7 @@ select
     iff(i.currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.currency], c.rate))::numeric(38, 8) as conversion_rate,
     iff(i.currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.payment_currency], c2.rate))::numeric(38, 8) as payment_conversion_rate,
     i.amount / conversion_rate as amount_usd,
-    i.payment_amount / conversion_rate as payment_amount_usd,
+    i.payment_amount / payment_conversion_rate as payment_amount_usd,
     i.payment_amount,
     i.actual_amount_paid,
     i.currency,
