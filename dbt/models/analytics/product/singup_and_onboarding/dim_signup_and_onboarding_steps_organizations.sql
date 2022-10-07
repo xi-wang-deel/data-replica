@@ -8,6 +8,7 @@ tags = ["hourly", "product"]
 with orgs as (
 select
     dp.last_organization_id,
+    do.created_date,
     do.cs_customer_tier,
     os.profile_id,
     os.current_step,
@@ -86,6 +87,7 @@ from orgs
 
 select
     fa.last_organization_id as organization_id,
+    fa.created_date,
     fa.cs_customer_tier,
     fa.profile_id,
     'organization' as profile_type,
