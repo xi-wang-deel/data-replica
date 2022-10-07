@@ -345,4 +345,9 @@ explore: fact_background_checks {
     sql_on: ${fact_background_checks.background_check_account_id} = ${dim_background_check_accounts.background_check_account_id} ;;
     relationship: many_to_one
   }
+
+explore: manual_screenings_per_active_contractor {
+  label: "Manual screenings per active contractor and EOR"
+  }
+
 }
