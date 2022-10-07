@@ -5,102 +5,63 @@
     tags = ["hourly", "transform"]
 ) }}
 
-with active_gp_contracts as (
-    select 
-        d.date,
-        c.country as contract_country,
-        count(distinct c.contract_id) as count_gp_contracts
-    from 
-        {{ ref('dim_date') }} d
-        join {{ ref('fact_contracts') }} c
-            on c.created_at <= d.date
-            and c.created_at is not null
-            and c.contract_id > 0
-            and (
-                (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                    and c.completed_at is null)
-                or (c.status in ('completed', 'cancelled', 'user_cancelled')
-                    and c.completed_at >= d.date)
-                )
-        join {{ ref('dim_legal_entity') }} le
-            on le.legal_entity_id = c.client_legal_entity_id
-    where
-        c.contract_type = 'global_payroll'
-        and d.date <= current_date()
-    group by 1,2
-    order by 1
+with dim_date as (
+    select *
+    from {{ ref('dim_date') }}
 ),
 
-active_gp_legal_entities as (
-    select
-        d.date,
-        le.country_code as legal_entity_country,
-        count(distinct le.legal_entity_id) as count_gp_le
-    from
-        {{ ref('dim_date') }} d
-        join {{ ref('fact_contracts') }} c
-            on c.created_at <= d.date
-            and c.created_at is not null
-            and c.contract_id > 0
-            and (
-                (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                    and c.completed_at is null)
-                or (c.status in ('completed', 'cancelled', 'user_cancelled')
-                    and c.completed_at >= d.date)
-                )
-        join {{ ref('dim_legal_entity') }} le
-            on le.legal_entity_id = c.client_legal_entity_id
-    where
-        c.contract_type = 'global_payroll'
-        and d.date <= current_date()
-    group by 1,2
-    order by 1
+fact_contracts as (
+    select *
+    from {{ ref('fact_contracts') }}
 ),
 
-active_gp_orgs as (
+date_til_today as (
     select
-        d.date,
-        org.legal_entity_country_code as org_country,
-        count(distinct org.organization_id) as count_gp_orgs
-    from
-        {{ ref('dim_date') }} d
-        join {{ ref('fact_contracts') }} c
-            on c.created_at <= d.date
-            and c.created_at is not null
-            and c.contract_id > 0
+        date,
+        case
+            when date = last_day(date)
+                then true
+            when date = current_date()
+                then true
+            else false
+        end as is_month_last_day_or_now
+    from dim_date
+    where date <= current_date()
+),
+
+gb_contracts as (
+    select
+        *,
+        iff(status = 'completed', false, true) as is_active_contract
+    from fact_contracts
+    where contract_type in ('global_payroll', 'gp_client_agreement')
+),
+
+final as (
+    select
+        date_til_today.date,
+        date_til_today.is_month_last_day_or_now,
+        gb_contracts.contract_id,
+        gb_contracts.contract_type,
+        gb_contracts.organization_id,
+        gb_contracts.client_legal_entity_id as global_payroll_entity_id
+    from date_til_today
+    join gb_contracts
+        on
+            --created before the given day
+            date_til_today.date >= gb_contracts.created_at
             and (
-                (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                    and c.completed_at is null)
-                or (c.status in ('completed', 'cancelled', 'user_cancelled')
-                    and c.completed_at >= d.date)
+                    (--currently active
+                        gb_contracts.is_active_contract = true
+                        and gb_contracts.completed_at is null
+                    )
+                    or
+                    (--currently inactive but deactivated before the given day
+                        gb_contracts.is_active_contract = false
+                        and gb_contracts.completed_at >= date_til_today.date
+                    )
                 )
-        join {{ ref('dim_legal_entity') }} le
-            on le.legal_entity_id = c.client_legal_entity_id
-        join {{ ref('dim_organization') }} org
-            on org.organization_id = le.organization_id
-    where
-        c.contract_type = 'global_payroll'
-        and d.date <= current_date()
-    group by 1,2
-    order by 1
 )
 
-select
-    coalesce(c.date, le.date, org.date) as day,
-    case
-        when day = last_day(day) and date_trunc('month', day) != date_trunc('month', current_date()) then 1
-        when day = current_date() then 1
-        else 0
-    end as is_month_last_day_or_now,
-    coalesce(c.contract_country, le.legal_entity_country, org.org_country) as country,
-    c.count_gp_contracts,
-    le.count_gp_le,
-    org.count_gp_orgs
-from active_gp_contracts c
-    full outer join active_gp_legal_entities le
-        on le.date = c.date
-        and le.legal_entity_country = c.contract_country
-    full outer join active_gp_orgs org
-        on org.date = c.date
-        and org.org_country = c.contract_country
-order by 1
+select *
+from final

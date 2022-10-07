@@ -1,8 +1,18 @@
-view: global_payroll_activity {
+view: fact_gp_activity {
   sql_table_name: "DBT_GLOBAL_PAYROLL"."FACT_GP_ACTIVITY"
     ;;
 
-  dimension_group: day {
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE" ;;
+  }
+
+  dimension_group: date {
     type: time
     timeframes: [
       raw,
@@ -14,57 +24,26 @@ view: global_payroll_activity {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."DAY" ;;
+    sql: ${TABLE}."DATE" ;;
   }
 
-  dimension: country {
-    type: string
-    sql: ${TABLE}."COUNTRY" ;;
+  dimension: global_payroll_entity_id {
+    type: number
+    sql: ${TABLE}."GLOBAL_PAYROLL_ENTITY_ID" ;;
   }
 
   dimension: is_month_last_day_or_now {
-    type: number
+    type: yesno
     sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
-    description: "Use this flag if using '_active' fields to prevent duplication over periods greater than a day."
   }
 
-  dimension: count_gp_contracts {
+  dimension: organization_id {
     type: number
-    sql: ${TABLE}."COUNT_GP_CONTRACTS" ;;
-    description: "Active GP contracts on a given day"
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
-  dimension: count_gp_legal_entities {
-    type: number
-    sql: ${TABLE}."COUNT_GP_LE" ;;
-    description: "Active GP Legal entities on a given day"
+  measure: count {
+    type: count
+    drill_fields: []
   }
-
-  dimension: count_gp_orgs {
-    type: number
-    sql: ${TABLE}."COUNT_GP_ORGS" ;;
-    description: "Active GP organisations on a given day"
-  }
-
-  measure: active_gp_contracts {
-    type: sum
-    precision: 2
-    sql: ${count_gp_contracts} ;;
-    description: "Active GP contracts on a given day."
-  }
-
-  measure: active_gp_legal_entities {
-    type: sum
-    precision: 2
-    sql: ${count_gp_legal_entities} ;;
-    description: "Active GP Legal entities on a given day"
-  }
-
-  measure: active_gp_organisations {
-    type: sum
-    precision: 2
-    sql: ${count_gp_orgs} ;;
-    description: "Active GP organisations on a given day."
-  }
-
 }
