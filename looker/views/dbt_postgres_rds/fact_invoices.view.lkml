@@ -1230,6 +1230,15 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
+  measure: count_eor_invoices {
+    type: sum
+    sql: case
+          when ${is_eor_invoice} then 1
+          else 0
+        end;;
+    drill_fields: [detail*]
+  }
+
   measure: count_organizations {
     type: count_distinct
     sql: ${organization_id};;
