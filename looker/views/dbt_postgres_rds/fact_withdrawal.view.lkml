@@ -375,7 +375,7 @@ view: fact_withdrawal {
   measure: pct_failed_or_canceled_automatically {
     type: number
     value_format: "0.00%"
-    sql: ${count_failed_or_cancelled_automatically} / (${count_cancelled} + ${count_failed}) ;;
+    sql: ${count_failed_or_cancelled_automatically}*1.0 / NULLIF(${count_cancelled} + ${count_failed}, 0) ;;
     drill_fields: [detail*]
     description: "% of failed or/and cancelled withdrawals automatically in total failed or/and cancelled withdrawal volume."
   }
