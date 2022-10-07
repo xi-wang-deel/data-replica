@@ -70,6 +70,7 @@ view: fact_csat_ratings {
   measure: total_number_reviews {
     type: count_distinct
     sql: ${review_id};;
+    drill_fields: [rating_details*]
   }
 
   measure: number_of_good_reviews {
@@ -79,6 +80,7 @@ view: fact_csat_ratings {
         when ${rating} = 'good'
           then ${review_id}
       end;;
+    drill_fields: [rating_details*]
   }
 
   measure: number_of_neutral_reviews {
@@ -88,6 +90,7 @@ view: fact_csat_ratings {
         when ${rating} = 'neutral'
           then ${review_id}
       end;;
+    drill_fields: [rating_details*]
   }
 
   measure: number_of_bad_reviews {
@@ -97,11 +100,16 @@ view: fact_csat_ratings {
         when ${rating} = 'bad'
           then ${review_id}
       end;;
+    drill_fields: [rating_details*]
   }
 
   measure: CSAT_score {
     type: number
     value_format_name: percent_0
     sql: ${number_of_good_reviews} / ${total_number_reviews};;
+  }
+
+  set: rating_details {
+    fields: [review_id, product, contract_iod, team_name, profile_id, rating, action, category, message, created_date]
   }
 }
