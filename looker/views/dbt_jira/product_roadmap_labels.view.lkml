@@ -124,6 +124,24 @@ view: product_roadmap_labels {
     sql: ${TABLE}."DESIGN_SYSTEM_IMPROVEMENT_TICKETS_SOLVED" ;;
   }
 
+  dimension: design_system_consolidation_tickets_solved {
+    type: string
+    label: "Consolidation Tickets"
+    sql: ${TABLE}."DESIGN_SYSTEM_CONSOLIDATION_TICKETS_SOLVED" ;;
+  }
+
+  dimension: design_system_alignment_tickets_solved {
+    type: string
+    label: "Alignment Tickets"
+    sql: ${TABLE}."DESIGN_SYSTEM_ALIGNMENT_TICKETS_SOLVED" ;;
+  }
+
+  dimension: design_system_refactoring_tickets_solved {
+    type: string
+    label: "Refactoring Tickets"
+    sql: ${TABLE}."DESIGN_SYSTEM_REFACTORING_TICKETS_SOLVED" ;;
+  }
+
   ########################
   # Dimension Custom #####
   ########################
@@ -407,6 +425,21 @@ view: product_roadmap_labels {
     sql:  case when ${design_system_storybook_first_pass} = 'DONE' then ${epic_summary} end;;
   }
 
+    measure: consolidation_tickets_completed {
+    type: count_distinct
+    sql:  case when ${design_system_consolidation_tickets_solved} = 'DONE' then ${epic_summary} end;;
+  }
+
+  measure: alignment_tickets_completed {
+    type: count_distinct
+    sql:  case when ${design_system_alignment_tickets_solved} = 'DONE' then ${epic_summary} end;;
+  }
+
+  measure: refactoring_tickets_completed {
+    type: count_distinct
+    sql:  case when ${design_system_refactoring_tickets_solved} = 'DONE' then ${epic_summary} end;;
+  }
+
   measure: design_system_figma_first_pass_percent {
     type: number
     value_format_name: percent_2
@@ -427,6 +460,29 @@ view: product_roadmap_labels {
     label: "Storybook First Pass Completion"
     sql: ${storybook_first_pass_completed} / ${distinct_epics} ;;
   }
+
+    measure: design_system_consolidation_percent {
+    type: number
+    value_format_name: percent_2
+    label: "Consolidation ticket Completion"
+    sql: ${consolidation_tickets_completed} / ${distinct_epics};;
+  }
+
+  measure: design_system_alignment_percent {
+    type: number
+    value_format_name: percent_2
+    label: "Alignment ticket Completion"
+    sql: ${alignment_tickets_completed} / ${distinct_epics};;
+  }
+
+  measure: design_system_refactoring_percent {
+    type: number
+    value_format_name: percent_2
+    label: "Refactoring ticket Completion"
+    sql: ${refactoring_tickets_completed} / ${distinct_epics} ;;
+  }
+
+## the following 3 metrics are custom made for Design system team Q3 2021 OKR
 
   measure: design_system_figma_first_pass_percent_hardcoded {
     type: number
