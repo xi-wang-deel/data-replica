@@ -88,7 +88,7 @@ view: dim_organization {
   }
 
   dimension: account_id {
-    type: number
+    type: string
     #hidden:  yes
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
