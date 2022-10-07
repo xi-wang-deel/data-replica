@@ -121,10 +121,8 @@ select
         else h.place_last_touch
     end as place_last_touch,
     1 as demo_form_submitted,
-    iff(sf.is_converted = true or sf.first_demo_date is not null, 1, 0) as demo_booked,
-    iff(sf.is_converted = true or (sf.first_demo_date is not null
-            and sf.no_show_date is null
-            and sf.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
+    iff(sf.first_demo_date is not null, 1, 0) as demo_booked,
+    iff((sf.first_demo_date is not null and sf.no_show_date is null and sf.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
     iff(sf.is_converted = true, 1, 0) as demo_converted,
     iff(sf.stage_name = 'Closed Won', 1, 0) as demo_closed
 from
