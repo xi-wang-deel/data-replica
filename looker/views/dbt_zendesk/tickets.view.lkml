@@ -2859,6 +2859,18 @@ view: tickets{
     filters: [is_resolution_sla_breached: "Yes", is_solved: "Yes"]
  }
 
+  measure: count_inbound {
+    type: count
+    drill_fields: [ticket_detail*]
+    filters: [is_submitter_agent: "No"]
+  }
+
+  measure: count_outbound {
+    type: count
+    drill_fields: [ticket_detail*]
+    filters: [is_submitter_agent: "Yes"]
+  }
+
 ###############
  #measure: escalation_rate {
  #  group_label: "CX measures"
