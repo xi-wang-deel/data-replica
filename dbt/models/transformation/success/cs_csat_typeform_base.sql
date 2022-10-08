@@ -50,8 +50,18 @@ select
     tad.survey_type,
     nullif(tad.hidden_obm_email,'') as obm_email,
     nullif(tad.hidden_csm_email,'') as csm_email,
-    iff(replace(tad.hidden_org_id,',','') = '', null, replace(tad.hidden_org_id,',',''))::numeric as organization_id, -- revise org id to be numeric and no blanks ''
-    iff(replace(tad.hidden_user_id,',','') = '', null, replace(tad.hidden_user_id,',',''))::numeric as profile_id,
+    case
+        when tad.hidden_org_id ilike '%ORGANIZATION%' then null
+        when replace(tad.hidden_org_id,',','') = '' then null
+        else replace(tad.hidden_org_id,',','')
+    end::numeric as organization_id,
+    -- iff(replace(tad.hidden_org_id,',','') = '', null, replace(tad.hidden_org_id,',',''))::numeric as organization_id, -- revise org id to be numeric and no blanks ''
+    case
+        when tad.hidden_user_id ilike '%PROFILE%' then null
+        when replace(tad.hidden_user_id,',','') = '' then null
+        else replace(tad.hidden_user_id,',','')
+    end::numeric as profile_id,
+    -- iff(replace(tad.hidden_user_id,',','') = '', null, replace(tad.hidden_user_id,',',''))::numeric as profile_id,
     coalesce(nullif(tad.hidden_user_email,''),nullif(tad.hidden_email,'')) as profile_email,
     tad.submitted_at,
     tad.submitted_at = max(tad.submitted_at) over (partition by profile_id, tad.survey_type) as is_last_submission, -- last submission per user and survey type
@@ -60,4 +70,5 @@ select
 from {{ ref('typeform_api_data') }} tad
     left join {{ ref('dim_typeform_questions') }} dtq
         on dtq.question_id = tad.answer_field_id
-where tad.hidden_adhoc != '1'
+where tad.hidden_org_id not ilike '%ORGANIZATION%'
+    and tad.hidden_user_id not ilike '%PROFILE%'
