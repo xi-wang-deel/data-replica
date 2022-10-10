@@ -10,7 +10,7 @@
 }}
 
 select
-    id as wework_id,
+    id as wework_access_id,
     jira_ticket_id,
     jira_ticket_key,
     jira_ticket_type,

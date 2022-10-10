@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: wework_access_snapshot
+    description: ""
+
+    columns:
+      - name: wework_access_id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
