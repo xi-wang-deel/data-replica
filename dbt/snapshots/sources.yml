@@ -99,6 +99,7 @@ sources:
       - name: product_review_topics
       - name: background_check_accounts
       - name: background_checks
+      - name: wework_accesses
 
 
   - name: deel_admin
