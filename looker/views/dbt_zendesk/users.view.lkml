@@ -308,6 +308,14 @@ view: users {
     description: "The week the Agent cohort started"
   }
 
+  dimension_group: agent_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${agent_cohort_starting_flag_raw};;
+    sql_end: ${tickets.created_raw};;
+    description: "The week age between the Agent finished Oboarding and the tickets creation"
+  }
+
   dimension_group: agent_cohort_starting_flag {
     type: time
     sql: ${TABLE}.agent_cohort_starting_flag ;;

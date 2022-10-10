@@ -128,6 +128,11 @@ view: tickets{
     type: string
     sql: ${TABLE}.escalated_side_ticket ;;
     html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
   }
 
   dimension: escalated_side_ticket_status {
@@ -535,6 +540,7 @@ view: tickets{
       icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
     }
   }
+
   dimension: type {
     type: string
     sql: ${TABLE}.type ;;
@@ -1977,9 +1983,22 @@ view: tickets{
     sql: ${TABLE}.csat_agent_cohort ;;
   }
 
+  dimension_group: csat_cohort_starting_flag {
+    type: time
+    sql: ${TABLE}.csat_cohort_starting_flag ;;
+  }
+
   dimension: csat_agent_cohort_flag_created {
     type: yesno
     sql: ${TABLE}.csat_agent_cohort_flag ;;
+  }
+
+  dimension_group: csat_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${csat_cohort_starting_flag_raw};;
+    sql_end: ${created_raw};;
+    description: "The week age between the Agent finished Oboarding and the tickets creation"
   }
 
   dimension: csat_agent_cohort_flag_solved {
@@ -2013,6 +2032,19 @@ view: tickets{
   dimension_group: escalator_cohort {
     type: time
     sql: ${TABLE}.escalator_cohort ;;
+  }
+
+  dimension_group: escalator_cohort_starting_flag {
+    type: time
+    sql: ${TABLE}.escalator_cohort_starting_flag ;;
+  }
+
+  dimension_group: escalator_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${escalator_cohort_starting_flag_raw};;
+    sql_end: ${created_raw};;
+    description: "The week age between the Agent finished Oboarding and the tickets creation"
   }
 
   dimension: escalator_cohort_flag {
