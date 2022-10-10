@@ -458,6 +458,7 @@ base as (
         ur4.pod_affiliation as escalator_pod,
         ur4.user_age as escalator_age,
         ur4.agent_cohort as escalator_cohort,
+        ur4.agent_cohort_starting_flag as escalator_cohort_starting_flag,
         iff(tic.created_at > ur4.agent_cohort_starting_flag, true, false) as escalator_cohort_flag,
 
         dar.deel_advance_decision,
@@ -707,6 +708,7 @@ select
     t.escalator_pod,
     t.escalator_age,
     t.escalator_cohort,
+    t.escalator_cohort_starting_flag,
     t.escalator_cohort_flag,
 
     t.deel_advance_decision,
