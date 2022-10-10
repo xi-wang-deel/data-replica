@@ -1,4 +1,3 @@
-
 {% snapshot hofy_equipment_snapshot %}
 
 {{ config(
@@ -16,6 +15,9 @@ select
     variant_id,
     contract_id,
     rental_term,
+    brand,
+    product_name,
+    category,
     created_at,
     updated_at,
     cast(null as timestamptz) as deleted_at,

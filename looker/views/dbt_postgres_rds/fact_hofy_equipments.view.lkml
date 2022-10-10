@@ -43,6 +43,21 @@ view: fact_hofy_equipments {
     sql: ${TABLE}."RENTAL_TERM" ;;
   }
 
+  dimension: brand {
+    type: string
+    sql: ${TABLE}."BRAND" ;;
+  }
+
+  dimension: product_name {
+    type: string
+    sql: ${TABLE}."PRODUCT_NAME" ;;
+  }
+
+  dimension: product_category {
+    type: string
+    sql: ${TABLE}."CATEGORY" ;;
+  }
+
   dimension_group: updated_at {
     type: time
     timeframes: [
