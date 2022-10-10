@@ -1,9 +1,9 @@
-{% snapshot wework_access %}
+{% snapshot wework_access_snapshot %}
 
 {{ config(
     tags = ['hourly', 'wework_access_snapshot', 'snapshot'],
     target_schema = 'deel_public',
-    unique_key = 'hofy_equipment_id',
+    unique_key = 'wework_access_id',
     strategy = 'check',
     check_cols = 'all',
   )
