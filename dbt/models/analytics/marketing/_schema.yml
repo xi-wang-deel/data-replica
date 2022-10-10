@@ -71,14 +71,14 @@ models:
         Owner: Ramazan Basaran. Inbound leads enriched with Heap channel data. It used as base table for many Looker views/dashboards
         for Growth team.
       columns:
-        - name: lead_id
+        - name: id
           description: Primary key. ID of lead
           tests:
             - unique
             - not_null
-        - name: lead_email
+        - name: email
           description: Email address of lead
-        - name: lead_name
+        - name: name
           description: Name of lead. Contains but first and last name.
         - name: first_name
           description: First name of lead
@@ -88,7 +88,7 @@ models:
           description: Industry that lead is working in
         - name: job_title
           description: Job title of lead
-        - name: lead_country_code
+        - name: country_code
           description: Country code of lead. It is registered as alpha2 country code.
         - name: no_of_contractors
           description: Count of contractors.
@@ -98,9 +98,9 @@ models:
           description: Company website of lead.
         - name: company_size
           description: '{{ doc("company_size_segment") }}'
-        - name: lead_phone_number
+        - name: phone_number
           description: Phone number of lead.
-        - name: lead_phone_number_int
+        - name: phone_number_int
           description: Phone number of lead as integer characters.
         - name: status
           description: '{{ doc("lead_status") }}'
@@ -110,13 +110,13 @@ models:
           description: Inbound source of Lead. It is filled by AEs on Salesforce.
         - name: lead_source_details
           description: Details of Inbound source of Lead. It is filled by AEs on Salesforce.
-        - name: lead_owner
+        - name: owner_id
           description: ID of lead owner sales agent.
         - name: partner_ref_code
           description: Code of partnership referral
         - name: inbound_product_interest
           description: Answers of "what do you need help with" question on lead form
-        - name: lead_created_date
+        - name: created_date
           description: Date of lead is created.
         - name: first_demo_date
           description: Date of first demo is booked.
@@ -180,11 +180,11 @@ models:
           description: Primary key.
           tests:
             - not_null
-        - name: lead_id
+        - name: id
           description: Primary key.
-        - name: lead_email
+        - name: email
           description: Email address of lead
-        - name: lead_name
+        - name: name
           description: Name of lead. Contains but first and last name.
         - name: first_name
           description: First name of lead
@@ -194,7 +194,7 @@ models:
           description: Industry that lead is working in
         - name: job_title
           description: Job title of lead
-        - name: lead_country_code
+        - name: country_code
           description: Country code of lead. It is registered as alpha2 country code.
         - name: no_of_contractors
           description: Count of contractors.
@@ -204,9 +204,9 @@ models:
           description: Company website of lead.
         - name: company_size
           description: '{{ doc("company_size_segment") }}'
-        - name: lead_phone_number
+        - name: phone_number
           description: Phone number of lead.
-        - name: lead_phone_number_int
+        - name: phone_number_int
           description: Phone number of lead as integer characters.
         - name: status
           description: '{{ doc("lead_status") }}'
@@ -216,13 +216,13 @@ models:
           description: Inbound source of Lead. It is filled by AEs on Salesforce.
         - name: lead_source_details
           description: Details of Inbound source of Lead. It is filled by AEs on Salesforce.
-        - name: lead_owner
+        - name: owner_id
           description: ID of lead owner sales agent.
         - name: partner_ref_code
           description: Code of partnership referral
         - name: inbound_product_interest
           description: Answers of "what do you need help with" question on lead form
-        - name: lead_created_date
+        - name: created_date
           description: Date of lead is created.
         - name: first_demo_date
           description: Date of first demo is booked.
@@ -271,14 +271,14 @@ models:
       description: >
         Owner: Ramazan Basaran. Outbound leads enriched with Heap channel data
       columns:
-        - name: lead_id
+        - name: id
           description: Primary key.
           tests:
             - unique
             - not_null
-        - name: lead_email
+        - name: email
           description: Email address of lead
-        - name: lead_name
+        - name: name
           description: Name of lead. Contains but first and last name.
         - name: first_name
           description: First name of lead
@@ -288,7 +288,7 @@ models:
           description: Industry that lead is working in
         - name: job_title
           description: Job title of lead
-        - name: lead_country_code
+        - name: country_code
           description: Country code of lead. It is registered as alpha2 country code.
         - name: no_of_contractors
           description: Count of contractors.
@@ -298,9 +298,9 @@ models:
           description: Company website of lead.
         - name: company_size
           description: '{{ doc("company_size_segment") }}'
-        - name: lead_phone_number
+        - name: phone_number
           description: Phone number of lead.
-        - name: lead_phone_number_int
+        - name: phone_number_int
           description: Phone number of lead as integer characters.
         - name: status
           description: '{{ doc("lead_status") }}'
@@ -310,13 +310,13 @@ models:
           description: Inbound source of Lead. It is filled by AEs on Salesforce.
         - name: lead_source_details
           description: Details of Inbound source of Lead. It is filled by AEs on Salesforce.
-        - name: lead_owner
+        - name: owner_id
           description: ID of lead owner sales agent.
         - name: partner_ref_code
           description: Code of partnership referral
         - name: inbound_product_interest
           description: Answers of "what do you need help with" question on lead form
-        - name: lead_created_date
+        - name: created_date
           description: Date of lead is created.
         - name: first_demo_date
           description: Date of first demo is booked.
@@ -381,11 +381,11 @@ models:
           tests:
             - unique
             - not_null
-        - name: lead_id
+        - name: id
           description: Primary key.
-        - name: lead_email
+        - name: email
           description: Email address of lead
-        - name: lead_name
+        - name: name
           description: Name of lead. Contains but first and last name.
         - name: first_name
           description: First name of lead
@@ -395,7 +395,7 @@ models:
           description: Industry that lead is working in
         - name: job_title
           description: Job title of lead
-        - name: lead_country_code
+        - name: country_code
           description: Country code of lead. It is registered as alpha2 country code.
         - name: no_of_contractors
           description: Count of contractors.
@@ -405,9 +405,9 @@ models:
           description: Company website of lead.
         - name: company_size
           description: '{{ doc("company_size_segment") }}'
-        - name: lead_phone_number
+        - name: phone_number
           description: Phone number of lead.
-        - name: lead_phone_number_int
+        - name: phone_number_int
           description: Phone number of lead as integer characters.
         - name: status
           description: '{{ doc("lead_status") }}'
@@ -417,11 +417,11 @@ models:
           description: Inbound source of Lead. It is filled by AEs on Salesforce.
         - name: lead_source_details
           description: Details of Inbound source of Lead. It is filled by AEs on Salesforce.
-        - name: lead_owner
+        - name: owner_id
           description: ID of lead owner sales agent.
         - name: partner_ref_code
           description: Code of partnership referral
-        - name: lead_created_date
+        - name: created_date
           description: Date of lead is created.
         - name: first_demo_date
           description: Date of first demo is booked.
@@ -479,7 +479,7 @@ models:
           description: day of the actions
           tests:
           - not_null
-        - name: lead_country
+        - name: country_code
         - name: no_of_contractors
         - name: channel
           tests:

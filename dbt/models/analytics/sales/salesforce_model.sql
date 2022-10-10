@@ -22,11 +22,9 @@ select
     l.no_show_date,
     l.is_converted,
     l.converted_date,
-    iff(l.lead_id is not null, 1,0) as demo_form_submitted,
-    iff(l.is_converted = true or l.first_demo_date is not null, 1, 0) as demo_booked,
-    iff(l.is_converted = true or (l.first_demo_date is not null
-            and l.no_show_date is null
-            and l.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
+    iff(l.lead_id is not null, 1, 0) as demo_form_submitted,
+    iff(l.first_demo_date is not null, 1, 0) as demo_booked,
+    iff((l.first_demo_date is not null and l.no_show_date is null and l.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
     iff(l.is_converted = true, 1, 0) as demo_converted,
     iff(l.opp_stage_name = 'Closed Won', 1, 0) as demo_closed,
 

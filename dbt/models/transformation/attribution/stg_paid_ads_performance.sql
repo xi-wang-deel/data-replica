@@ -12,7 +12,7 @@ where day >= '2021-06-01'
 
 lead_attribution_data as (
 select
-    date_trunc(day, lead_created_date)::date as day,
+    date_trunc(day, created_date)::date as day,
     channel,
     ad,
     campaign,
@@ -23,7 +23,7 @@ select
     coalesce(sum(demo_closed), 0) as demo_closed
 from --analytics.dbt_marketing.fact_inbound_leads_attribution
     {{ ref('fact_inbound_leads_attribution') }}
-where lead_created_date >= '2021-06-01'
+where created_date >= '2021-06-01'
     and channel in ('facebook_paid_ads', 'linkedin_paid_ads') --as of july22, ad level metrics are only available for fb and li
 group by 1,2,3,4
 ),

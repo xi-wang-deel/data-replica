@@ -2,19 +2,19 @@ view: inbound_leads {
   sql_table_name: "DBT_MARKETING"."FACT_INBOUND_LEADS_ATTRIBUTION"
     ;;
 
-  dimension: lead_id {
+  dimension: id {
     type: string
-    sql: ${TABLE}."LEAD_ID" ;;
+    sql: ${TABLE}."ID" ;;
   }
 
   dimension: email {
     type: string
-    sql: ${TABLE}."LEAD_EMAIL" ;;
+    sql: ${TABLE}."EMAIL" ;;
   }
 
   dimension: name {
     type: string
-    sql: ${TABLE}."LEAD_NAME" ;;
+    sql: ${TABLE}."NAME" ;;
   }
 
   dimension: first_name {
@@ -37,9 +37,9 @@ view: inbound_leads {
     sql: ${TABLE}."JOB_TITLE" ;;
   }
 
-  dimension: country {
+  dimension: country_code {
     type: string
-    sql: ${TABLE}."LEAD_COUNTRY_CODE" ;;
+    sql: ${TABLE}."COUNTRY_CODE" ;;
   }
 
   dimension: country_name {
@@ -79,12 +79,12 @@ view: inbound_leads {
 
   dimension: phone_number {
     type: string
-    sql: ${TABLE}."LEAD_PHONE_NUMBER" ;;
+    sql: ${TABLE}."PHONE_NUMBER" ;;
   }
 
   dimension: phone_number_int {
     type: number
-    sql: ${TABLE}."LEAD_PHONE_NUMBER_INT" ;;
+    sql: ${TABLE}."PHONE_NUMBER_INT" ;;
   }
 
   dimension: status {
@@ -107,9 +107,9 @@ view: inbound_leads {
     sql: ${TABLE}."LEAD_SOURCE_DETAILS" ;;
   }
 
-  dimension: lead_owner {
+  dimension: owner_id {
     type: string
-    sql: ${TABLE}."LEAD_OWNER" ;;
+    sql: ${TABLE}."OWNER_ID" ;;
   }
 
   dimension: partner_ref_code {
@@ -127,7 +127,7 @@ view: inbound_leads {
     sql: ${TABLE}."SFDC_CAMPAIGN" ;;
   }
 
-  dimension_group: lead_created {
+  dimension_group: created_date {
     type: time
     timeframes: [
       raw,
@@ -138,7 +138,7 @@ view: inbound_leads {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."LEAD_CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: first_demo {
@@ -275,10 +275,10 @@ view: inbound_leads {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${lead_created_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${lead_created_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${lead_created_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${lead_created_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_date_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_date_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_date_quarter}
     END ;;
   }
 
@@ -296,7 +296,7 @@ view: inbound_leads {
     type: sum
     sql:
     CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_raw})
     THEN ${TABLE}."DEMO_FORM_SUBMITTED" ELSE NULL END ;;
     drill_fields: []
   }
@@ -311,7 +311,7 @@ view: inbound_leads {
     type: sum
     sql:
     CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_raw})
     THEN ${TABLE}."DEMO_BOOKED" ELSE NULL END ;;
     drill_fields: []
   }
@@ -326,7 +326,7 @@ view: inbound_leads {
     type: sum
     sql:
     CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_raw})
     THEN ${TABLE}."DEMO_COMPLETED" ELSE NULL END ;;
     drill_fields: []
   }
@@ -341,7 +341,7 @@ view: inbound_leads {
     type: sum
     sql:
     CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_raw})
     THEN ${TABLE}."DEMO_CONVERTED" ELSE NULL END ;;
     drill_fields: []
   }
@@ -356,7 +356,7 @@ view: inbound_leads {
     type: sum
     sql:
     CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${lead_created_raw})
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_raw})
     THEN ${TABLE}."DEMO_CLOSED" ELSE NULL END ;;
     drill_fields: []
   }

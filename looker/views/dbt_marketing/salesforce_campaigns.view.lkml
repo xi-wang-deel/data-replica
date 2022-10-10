@@ -102,7 +102,7 @@ view: salesforce_campaigns {
       sql: ${TABLE}."TYPE" ;;
     }
 
-    dimension_group: lead_created_date {
+    dimension_group: form_submitted_date {
       type: time
       timeframes: [
         raw,
@@ -114,10 +114,10 @@ view: salesforce_campaigns {
       ]
       convert_tz: no
       datatype: date
-      sql: ${TABLE}."LEAD_CREATED_DATE" ;;
+      sql: ${TABLE}."FORM_SUBMITTED_DATE" ;;
     }
 
-    dimension_group: first_demo_booked_date {
+    dimension_group: first_demo_date {
       type: time
       timeframes: [
         raw,
@@ -129,7 +129,7 @@ view: salesforce_campaigns {
       ]
       convert_tz: no
       datatype: date
-      sql: ${TABLE}."FIRST_DEMO_BOOKED_DATE" ;;
+      sql: ${TABLE}."FIRST_DEMO_DATE" ;;
     }
 
     ################

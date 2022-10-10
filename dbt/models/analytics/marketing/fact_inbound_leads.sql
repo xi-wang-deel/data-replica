@@ -7,40 +7,88 @@
 
 with active_salesforce_leads as (
     select
-        l.lead_id,
-        l.lead_email,
-        l.lead_name,
+        l.lead_id as id,
+        l.lead_email as email,
+        l.lead_name as name,
         l.industry,
         l.job_title,
-        l.lead_country_code,
+        l.lead_country_code as country_code,
         l.country_name,
         l.account_region,
         l.no_of_contractors,
         l.company_name,
         l.company_website,
         l.company_size,
-        l.lead_phone_number,
-        try_cast(regexp_replace(l.lead_phone_number, '[^[:digit:]]', '') as int) as lead_phone_number_int,
+        l.lead_phone_number as phone_number,
+        try_cast(regexp_replace(l.lead_phone_number, '[^[:digit:]]', '') as int) as phone_number_int,
         l.status,
         l.unqualified_reason,
         l.lead_source,
         l.lead_source_details,
-        l.lead_owner,
+        l.lead_owner as owner_id,
         l.partner_ref_code,
         l.inbound_product_interest,
         l.sfdc_campaign,
-        l.lead_created_date,
+        l.lead_created_date as created_date,
         l.first_demo_date,
         l.no_show_date,
         l.is_converted,
         l.converted_date,
         l.opportunity_id,
-        o.stage_name
+        l.opp_stage_name
     from --transformation.dbt_salesforce.active_salesforce_leads as l
         {{ ref('active_salesforce_leads') }} as l
-        left join --transformation.dbt_salesforce.active_salesforce_opportunities as o
-            {{ ref('active_salesforce_opportunities') }} as o
-            on l.opportunity_id = o.opportunity_id
+),
+
+active_salesforce_contacts as (
+    select
+        c.contact_id as id,
+        c.contact_email as email,
+        c.contact_name as name,
+        null as industry,
+        c.title as job_title,
+        c.country_code,
+        c.country_name,
+        c.account_region,
+        null as no_of_contractors,
+        null as company_name,
+        null as company_website,
+        c.company_size,
+        c.phone_number,
+        try_cast(regexp_replace(c.phone_number, '[^[:digit:]]', '') as int) as phone_number_int,
+        null as status,
+        null as unqualified_reason,
+        c.lead_source,
+        c.lead_source_details,
+        c.owner_id,
+        c.partner_ref_code,
+        c.inbound_product_interest,
+        c.sfdc_campaign,
+        c.created_date,
+        c.first_demo_date,
+        null as no_show_date,
+        0 as is_converted,
+        null as converted_date,
+        opportunity_id,
+        opp_stage_name
+    from --raw.salesforce.contact c
+        {{ ref('active_salesforce_contacts') }} as c
+    where c.contact_email is not null
+        and (c.first_demo_date is not null or c.contact_source is not null)
+),
+
+active_salesforce_lead_contact as (
+    select *
+    from active_salesforce_leads
+    union
+    select *
+    from active_salesforce_contacts
+),
+
+unified_salesforce_lead_contact as (
+    select *
+    from active_salesforce_lead_contact a
+    qualify row_number() over (partition by a.email order by a.created_date) = 1
 ),
 
 channels_before_submission as (
@@ -76,42 +124,42 @@ sfdc_download_campaigns as (
 )
 
 select
-    sf.lead_id,
-    sf.lead_email,
-    sf.lead_name,
-    split_part(sf.lead_name, ' ', 1) as first_name,
-    split_part(sf.lead_name, ' ', -1) as last_name,
+    sf.id,
+    sf.email,
+    sf.name,
+    split_part(sf.name, ' ', 1) as first_name,
+    split_part(sf.name, ' ', -1) as last_name,
     sf.industry,
     sf.job_title,
-    sf.lead_country_code,
+    sf.country_code,
     sf.country_name,
     sf.account_region,
     sf.no_of_contractors,
     sf.company_name,
     sf.company_website,
     sf.company_size,
-    sf.lead_phone_number,
-    sf.lead_phone_number_int,
+    sf.phone_number,
+    sf.phone_number_int,
     sf.status,
     sf.unqualified_reason,
     sf.lead_source,
     sf.lead_source_details,
-    sf.lead_owner,
+    sf.owner_id,
     sf.partner_ref_code,
     sf.inbound_product_interest,
     sf.sfdc_campaign,
-    sf.lead_created_date,
+    sf.created_date,
     sf.first_demo_date,
     sf.no_show_date,
     sf.is_converted,
     sf.converted_date,
     sf.opportunity_id,
-    sf.stage_name,
+    sf.opp_stage_name,
     iff(h.work_email is not null, 1, 0) as is_heap_joined,
     h.device_first_touch,
     h.device_last_touch,
-    h.country_first_touch,
-    h.country_last_touch,
+    coalesce(h.country_first_touch, sf.country_name) as country_first_touch,
+    coalesce(h.country_last_touch, sf.country_name) as country_last_touch,
     case
         when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
@@ -194,16 +242,16 @@ select
     iff(sf.first_demo_date is not null, 1, 0) as demo_booked,
     iff((sf.first_demo_date is not null and sf.no_show_date is null and sf.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
     iff(sf.is_converted = true, 1, 0) as demo_converted,
-    iff(sf.stage_name = 'Closed Won', 1, 0) as demo_closed
+    iff(sf.opp_stage_name = 'Closed Won', 1, 0) as demo_closed
 from
-     active_salesforce_leads as sf
+     unified_salesforce_lead_contact as sf
     left join channels_before_submission as h
-        on sf.lead_email = h.work_email
+        on sf.email = h.work_email
     left join linkedin_lgf_hubspot_campaign lgf
-        on lgf.property_email = sf.lead_email
+        on lgf.property_email = sf.email
     left join sfdc_download_campaigns sdc
-        on sdc.lead_id = sf.lead_id
+        on sdc.lead_id = sf.id
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom',
                          'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn',
                          'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy')
-order by sf.lead_created_date desc
+order by sf.created_date desc

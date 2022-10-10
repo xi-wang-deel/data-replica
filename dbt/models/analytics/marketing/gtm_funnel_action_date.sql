@@ -13,15 +13,15 @@ with leads_data as (
 
 unioned as (
     select
-        date_trunc('day', lead_created_date) as date,
-        lead_country_code,
+        date_trunc('day', created_date) as date,
+        country_code,
         campaign_region,
         tier,
         no_of_contractors,
         channel,
         campaign,
         ad,
-        lead_owner,
+        owner_id,
         'demo_form_submitted' as category,
         sum(demo_form_submitted) as occurences
     from leads_data
@@ -29,15 +29,15 @@ unioned as (
     group by 1,2,3,4,5,6,7,8,9
     union all
     select
-        date_trunc('day', lead_created_date) as date,
-        lead_country_code,
+        date_trunc('day', created_date) as date,
+        country_code,
         campaign_region,
         tier,
         no_of_contractors,
         channel,
         campaign,
         ad,
-        lead_owner,
+        owner_id,
         'demo_booked' as category,
         sum(demo_booked) as demos_booked
     from leads_data
@@ -45,15 +45,15 @@ unioned as (
     group by 1,2,3,4,5,6,7,8,9
     union all
     select
-        date_trunc('day', coalesce(first_demo_date,lead_created_date)) as date,
-        lead_country_code,
+        date_trunc('day', coalesce(first_demo_date, created_date)) as date,
+        country_code,
         campaign_region,
         tier,
         no_of_contractors,
         channel,
         campaign,
         ad,
-        lead_owner,
+        owner_id,
         'demo_completed' as category,
         sum(demo_completed) as demos_completed
     from leads_data
@@ -62,14 +62,14 @@ unioned as (
     union all
     select
         date_trunc('day', converted_date) as date,
-        lead_country_code,
+        country_code,
         campaign_region,
         tier,
         no_of_contractors,
         channel,
         campaign,
         ad,
-        lead_owner,
+        owner_id,
         'demo_converted' as category,
         sum(demo_converted) as demos_converted
      from leads_data
@@ -80,14 +80,14 @@ unioned as (
 pivoted as (
  select
     u.date,
-    u.lead_country_code,
+    u.country_code,
     u.campaign_region,
     u.tier,
     u.no_of_contractors,
     u.channel,
     u.campaign,
     u.ad,
-    u.lead_owner,
+    u.owner_id,
     coalesce(sum(case when u.category = 'demo_form_submitted' then u.occurences end),0) as demo_form_submitted,
     coalesce(sum(case when u.category = 'demo_booked' then u.occurences end),0) as demo_booked,
     coalesce(sum(case when u.category = 'demo_completed' then u.occurences end),0) as demo_completed,
@@ -97,16 +97,16 @@ group by 1,2,3,4,5,6,7,8,9
 )
 
 select
-    {{ dbt_utils.surrogate_key(['u.date', 'u.lead_country_code', 'u.no_of_contractors', 'u.channel', 'u.campaign', 'u.ad', 'u.lead_owner']) }} as pk,
+    {{ dbt_utils.surrogate_key(['u.date', 'u.country_code', 'u.no_of_contractors', 'u.channel', 'u.campaign', 'u.ad', 'u.owner_id']) }} as pk,
     u.date,
-    u.lead_country_code,
+    u.country_code,
     u.campaign_region,
     u.tier,
     u.no_of_contractors,
     u.channel,
     u.campaign,
     u.ad,
-    u.lead_owner,
+    u.owner_id,
     sum(demo_form_submitted) as demo_form_submitted,
     sum(demo_booked) as demo_booked,
     sum(demo_completed) as demo_completed,

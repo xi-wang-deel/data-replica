@@ -17,7 +17,7 @@ explore: inbound_leads {
     type: left_outer
     from:  dim_country
     relationship: many_to_one
-    sql_on: ${inbound_leads.country} = ${lead_country.alpha_2} ;;
+    sql_on: ${inbound_leads.country_code} = ${lead_country.alpha_2} ;;
   }
 
   join: partner_pricebook {
@@ -31,7 +31,7 @@ explore: inbound_leads {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${inbound_leads.lead_owner} = ${lead_owner.user_id} ;;
+    sql_on: ${inbound_leads.owner_id} = ${lead_owner.user_id} ;;
   }
 
   join: aug2022_signup_test_users {
@@ -49,7 +49,7 @@ explore: outbound_leads {
     type: left_outer
     from:  dim_country
     relationship: many_to_one
-    sql_on: ${outbound_leads.country} = ${lead_country.alpha_2} ;;
+    sql_on: ${outbound_leads.country_code} = ${lead_country.alpha_2} ;;
   }
 
   join: partner_pricebook {
@@ -63,7 +63,7 @@ explore: outbound_leads {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${outbound_leads.lead_owner} = ${lead_owner.user_id} ;;
+    sql_on: ${outbound_leads.owner_id} = ${lead_owner.user_id} ;;
   }
 
 }
@@ -73,14 +73,14 @@ explore: gtm_funnel_action_date {
     type: left_outer
     from:  dim_country
     relationship: many_to_one
-    sql_on: ${gtm_funnel_action_date.country} = ${dim_client_country.alpha_2} ;;
+    sql_on: ${gtm_funnel_action_date.country_code} = ${dim_client_country.alpha_2} ;;
   }
 
   join: lead_owner {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${gtm_funnel_action_date.lead_owner} = ${lead_owner.user_id} ;;
+    sql_on: ${gtm_funnel_action_date.owner_id} = ${lead_owner.user_id} ;;
   }
 
 }

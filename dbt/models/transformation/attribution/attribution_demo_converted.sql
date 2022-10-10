@@ -4,8 +4,8 @@
 }) }}
 
 select 
-    lead_email, 
-    lead_created_date as period,
+    email, 
+    created_date as period,
     country_first_touch as country,
     channel_first_touch as channel,
     campaign_first_touch as campaign,
@@ -15,8 +15,8 @@ from {{ ref('fact_inbound_leads') }}
 where demo_converted = 1
 union all
 select
-    lead_email,
-    lead_created_date as period,
+    email,
+    created_date as period,
     country_last_touch as country,
     channel_last_touch as channel,
     campaign_last_touch as campaign,

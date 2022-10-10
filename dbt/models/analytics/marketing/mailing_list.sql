@@ -117,9 +117,9 @@ with base as (
 leads as (
     select
         999999 as profile_id,
-        fil.lead_email as email,
-        fil.lead_name as name,
-        split_part(fil.lead_name, ' ', 1) as first_name,
+        fil.email,
+        fil.name,
+        split_part(fil.name, ' ', 1) as first_name,
         'prospect' as profile_type,
         null as timezone,
         null as all_roles,
@@ -138,11 +138,11 @@ leads as (
     from
         {{ ref('fact_inbound_leads') }} as fil
         left join {{ ref('dim_country') }} coun
-            on fil.lead_country_code = coun.alpha_2
+            on fil.country_code = coun.alpha_2
         left join {{ active_snapshot('profile_snapshot') }} as ps
-            on fil.lead_email = ps.email
+            on fil.email = ps.email
     where ps.email is null
-        and fil.lead_email not ilike '%qq.com%'
+        and fil.email not ilike '%qq.com%'
 ),
 
 final as (

@@ -16,9 +16,9 @@ view: gtm_funnel_action_date {
     sql: CAST(${TABLE}."DATE" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: country {
+  dimension: country_code {
     type: string
-    sql: ${TABLE}."LEAD_COUNTRY_CODE" ;;
+    sql: ${TABLE}."COUNTRY_CODE" ;;
   }
 
   dimension: campaign_region {
@@ -51,9 +51,9 @@ view: gtm_funnel_action_date {
     sql: ${TABLE}."AD" ;;
   }
 
-  dimension: lead_owner {
+  dimension: owner_id {
     type: string
-    sql: ${TABLE}."LEAD_OWNER" ;;
+    sql: ${TABLE}."OWNER_ID" ;;
   }
 
   parameter: timeframe_picker {
