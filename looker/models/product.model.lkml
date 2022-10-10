@@ -220,6 +220,12 @@ explore: signup_and_onboarding {
 explore: dim_signup_and_onbaording_steps_organizations {
   label: "Signup and Onboarding Organizations"
   from: dim_signup_and_onboarding_steps_organizations
+  join: fact_signup_and_onboarding_organizations {
+    from: fact_signup_and_onboarding_organizations
+    type: inner
+    sql_on: ${dim_signup_and_onbaording_steps_organizations.organization_id} = ${fact_signup_and_onboarding_organizations.organization_id} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: 1099_legal_entities {

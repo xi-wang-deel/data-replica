@@ -176,6 +176,39 @@ view: signup_and_onboarding {
     sql: ${TABLE}."ONBOARDING_CSAT_REVIEW_ID" ;;
   }
 
+    dimension: minutes_in_onboarding {
+    type: number
+    sql: ${TABLE}."MINUTES_IN_ONBOARDING" ;;
+  }
+
+  dimension_group: signup_completed_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."SIGNUP_COMPLETED_DATETIME" ;;
+  }
+
+  dimension_group: onboarding_completed_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."ONBOARDING_COMPLETED_DATETIME" ;;
+  }
+
 ######## CUSTOM DIMENSIONS #########
 
 #COUNTERSIGN DIMENSIONS
@@ -419,6 +452,12 @@ view: signup_and_onboarding {
     label: "Count Platform completions"
     type: count_distinct
     sql:  case when ${csat_ratings.product} in ('organization management','organization settings','team management','organization teams') then ${profile_id} end ;;
+  }
+
+  measure: AVG_days_in_onboarding {
+    type: average
+    value_format: "0.00"
+    sql:  ${minutes_in_onboarding}/1440 ;;
   }
 
 }
