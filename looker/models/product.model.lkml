@@ -336,6 +336,10 @@ explore: growth_demos_booked {
   label: "Growth Product - Demos booked"
 }
 
+explore: manual_screenings_per_active_contractor {
+  label: "Manual screenings per active contractor and EOR"
+}
+
 explore: fact_background_checks {
   label: "Background checks"
   from: fact_background_checks
