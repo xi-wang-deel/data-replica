@@ -3,14 +3,14 @@
 {{ config(
     tags = ['hourly', 'wework_access_snapshot', 'snapshot'],
     target_schema = 'deel_public',
-    unique_key = 'wework_access_id',
+    unique_key = 'id',
     strategy = 'check',
     check_cols = 'all',
   )
 }}
 
 select
-    id as wework_access_id,
+    id,
     jira_ticket_id,
     jira_ticket_key,
     jira_ticket_type,
