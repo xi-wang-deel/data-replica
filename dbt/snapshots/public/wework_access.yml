@@ -5,7 +5,7 @@ snapshots:
     description: ""
 
     columns:
-      - name: wework_access_id
+      - name: id
         description: ""
         tests:
           - unique:
