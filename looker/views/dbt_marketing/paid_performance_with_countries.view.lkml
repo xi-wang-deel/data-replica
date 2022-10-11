@@ -23,6 +23,11 @@ view: paid_performance_with_countries {
     sql: ${TABLE}."COUNTRY" ;;
   }
 
+  dimension: company_size {
+    type: string
+    sql: ${TABLE}."COMPANY_SIZE" ;;
+  }
+
   dimension: channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;
@@ -154,6 +159,12 @@ view: paid_performance_with_countries {
   measure: demo_closed {
     type: sum
     sql: ${TABLE}."DEMO_CLOSED" ;;
+    drill_fields: []
+  }
+
+  measure: revenue {
+    type: sum
+    sql: ${TABLE}."REVENUE" ;;
     drill_fields: []
   }
 

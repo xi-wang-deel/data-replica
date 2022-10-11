@@ -33,7 +33,8 @@ select
     l.is_converted as is_converted,
     l.converted_date as converted_date,
     o.stage_name as opp_stage_name,
-    l.converted_opportunity_id as opportunity_id
+    l.converted_opportunity_id as opportunity_id,
+    o.account_id as opp_account_id
 from {{ source('salesforce','lead') }} as l
 left join {{ source('salesforce','opportunity') }} as o
     on l.converted_opportunity_id = o.id

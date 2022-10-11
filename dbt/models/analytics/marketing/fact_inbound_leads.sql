@@ -35,7 +35,8 @@ with active_salesforce_leads as (
         l.is_converted,
         l.converted_date,
         l.opportunity_id,
-        l.opp_stage_name
+        l.opp_stage_name,
+        l.opp_account_id
     from --transformation.dbt_salesforce.active_salesforce_leads as l
         {{ ref('active_salesforce_leads') }} as l
 ),
@@ -70,7 +71,8 @@ active_salesforce_contacts as (
         0 as is_converted,
         null as converted_date,
         opportunity_id,
-        opp_stage_name
+        opp_stage_name,
+        opp_account_id
     from --raw.salesforce.contact c
         {{ ref('active_salesforce_contacts') }} as c
     where c.contact_email is not null
@@ -121,6 +123,26 @@ sfdc_download_campaigns as (
     where cm.lead_id is not null
         and ((c.name ilike '%paid%' and not c.name ilike '%book a demo%') or c.name ilike '%linkedin ad%')
     qualify row_number() over (partition by cm.lead_id order by cm.created_date desc) = 1
+),
+
+first_lead_contact_by_account as (
+    select
+        opp_account_id,
+        id as lead_contact_id
+    from unified_salesforce_lead_contact
+    qualify row_number() over (partition by opp_account_id order by created_date desc) = 1
+),
+
+revenue_by_account as (
+    select
+        lc.lead_contact_id,
+        sum(r.revenue_in_usd) as revenue
+    from analytics.dbt_revenue.fact_revenues r
+    join analytics.dbt_postgres_rds.dim_organization org
+        on org.organization_id = r.organization_id
+    left join first_lead_contact_by_account lc
+        on lc.opp_account_id = org.account_id
+    group by 1
 )
 
 select
@@ -155,6 +177,7 @@ select
     sf.converted_date,
     sf.opportunity_id,
     sf.opp_stage_name,
+    sf.opp_account_id,
     iff(h.work_email is not null, 1, 0) as is_heap_joined,
     h.device_first_touch,
     h.device_last_touch,
@@ -242,7 +265,8 @@ select
     iff(sf.first_demo_date is not null, 1, 0) as demo_booked,
     iff((sf.first_demo_date is not null and sf.no_show_date is null and sf.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
     iff(sf.is_converted = true, 1, 0) as demo_converted,
-    iff(sf.opp_stage_name = 'Closed Won', 1, 0) as demo_closed
+    iff(sf.opp_stage_name = 'Closed Won', 1, 0) as demo_closed,
+    ra.revenue
 from
      unified_salesforce_lead_contact as sf
     left join channels_before_submission as h
@@ -251,6 +275,8 @@ from
         on lgf.property_email = sf.email
     left join sfdc_download_campaigns sdc
         on sdc.lead_id = sf.id
+    left join revenue_by_account ra
+        on ra.lead_contact_id = sf.id
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom',
                          'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn',
                          'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy')

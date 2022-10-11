@@ -27,6 +27,7 @@ attribution_whole_funnel as (
     from --transformation.dbt_attribution.attribution_whole_funnel_countries
         {{ ref('attribution_whole_funnel_countries') }}
     where channel not in ('intercom', 'self_signup', 'event', 'webinar') --, 'partnerships')
+        and category != 'attribution_revenue'
     group by 1,2,3,4
 ),
 

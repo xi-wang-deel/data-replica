@@ -8,7 +8,8 @@ with opportunity as (
     select
         contact_id,
         id as opportunity_id,
-        stage_name
+        stage_name,
+        account_id as opp_account_id
     from --raw.salesforce.opportunity
         {{ source('salesforce','opportunity') }}
     qualify row_number() over (partition by contact_id order by created_date) = 1
@@ -37,7 +38,8 @@ select
     c.first_demo_date_c as first_demo_date,
     c.contact_source_c as contact_source,
     o.stage_name as opp_stage_name,
-    o.opportunity_id
+    o.opportunity_id,
+    o.opp_account_id
 from --raw.salesforce.contact c
     {{ source('salesforce','contact') }} as c
 left join opportunity o
