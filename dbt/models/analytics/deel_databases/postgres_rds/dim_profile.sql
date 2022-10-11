@@ -76,7 +76,7 @@ clean_sf_contact_info as (
         and ssc.contact_id is not null
 ),
 
-churn_input as (
+last_paid_invoice as (
     select
         client_profile_id as profile_id,
         max(paid_at) as last_paid_invoice
@@ -84,6 +84,20 @@ churn_input as (
     where
         type = 'PAYMENT'
         and is_paid = true
+    group by 1
+),
+
+churn_input as (
+    select
+        fr.profile_id,
+        max(fr.sales_revenue_date) as last_saas_revenue_date
+    from
+        {{ ref('fact_revenues_base') }} fr
+        join {{ ref('dim_revenue_stream') }} rs
+            on rs.revenue_stream_id = fr.revenue_stream_id
+    where
+        rs.is_saas = true
+        and fr.revenue_in_usd > 0
     group by 1
 ),
 
@@ -168,12 +182,13 @@ select distinct
     bp.company_timezone,
     bp.company_type,
     -- Clients
+    ci.last_saas_revenue_date,
     case
-        when ci.last_paid_invoice is null then null
-        when date_trunc('month', ci.last_paid_invoice) < date_trunc('month', current_timestamp() - interval '2 months') then true
+        when ci.last_saas_revenue_date is null then null
+        when date_trunc('month', ci.last_saas_revenue_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
         else false
     end as is_churn,
-    ci.last_paid_invoice,
+    lpi.last_paid_invoice,
     csci.last_sf_contact_id,
     case
         when dtp.owner_id is null then 'no_team'
@@ -231,6 +246,8 @@ from
         on lop.profile_id = bp.profile_id
     left join clean_sf_contact_info csci
         on csci.contact_email = bp.email
+    left join last_paid_invoice lpi
+        on lpi.profile_id = bp.profile_id
     left join churn_input ci
         on ci.profile_id = bp.profile_id
     left join {{ ref('fact_referral_invitations') }} fri

@@ -156,6 +156,20 @@ first_and_last_paid_invoice_per_org as (
     group by 1
 ),
 
+churn_input as (
+    select
+        fr.organization_id,
+        max(fr.sales_revenue_date) as last_saas_revenue_date
+    from
+        {{ ref('fact_revenues_base') }} fr
+        join {{ ref('dim_revenue_stream') }} rs
+            on rs.revenue_stream_id = fr.revenue_stream_id
+    where
+        rs.is_saas = true
+        and fr.revenue_in_usd > 0
+    group by 1
+),
+
 contracts_input as (
     select
         organization_id,
@@ -272,9 +286,10 @@ select distinct
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
     ssa.main_poc_territory,
+    chi.last_saas_revenue_date,
     case
-        when falpipo.last_payment_date is null then null
-        when date_trunc('month', falpipo.last_payment_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
+        when chi.last_saas_revenue_date is null then null
+        when date_trunc('month', chi.last_saas_revenue_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
         else false
     end as is_churn,
     ci.eor_contracts_count,
@@ -318,6 +333,8 @@ from {{ ref('base_organization') }} bo
         on fod.organization_id = bo.organization_id
     left join first_and_last_paid_invoice_per_org falpipo
         on falpipo.organization_id = bo.organization_id
+    left join churn_input chi
+        on chi.organization_id = bo.organization_id
     left join contracts_input ci
         on bo.organization_id = ci.organization_id
     left join expected_contracts_from_opptys ecfo

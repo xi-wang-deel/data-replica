@@ -208,6 +208,7 @@ select
        po.csm as sf_csm,
        po.csm_email as sf_csm_email,
        -- CHURN
+       po.last_saas_revenue_date,
        case
            when po.is_churn = true then 'Churned'
            when po.is_churn = false then 'Not churned'

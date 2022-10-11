@@ -16,8 +16,7 @@ with main_data as (
             on dr.revenue_stream_id = fr.revenue_stream_id
     where
         fr.revenue_in_usd > 0
-        and dr.revenue_stream_id in (5,9,10,28,29,34) -- filter accounts for only saas related revenue streams
-        -- and fr.is_org_active_in_revenue_month = true
+        and dr.is_saas = true -- filter accounts for only saas related revenue streams
     group by 1, 2
     order by 1, 2
 ),

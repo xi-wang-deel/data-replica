@@ -142,6 +142,7 @@ users as (
         p.name,
         p.country,
         p.last_paid_invoice,
+        p.last_saas_revenue_date,
         p.is_churn,
         p.last_login,
         true as is_active
@@ -165,6 +166,7 @@ users as (
         p.name,
         p.country,
         null as last_paid_invoice,
+        null as last_saas_revenue_date,
         null as is_churn,
         null as last_login,
         boolor_agg(iff(exists (select 1 from {{ ref('fact_contracts') }} where is_active_now = true and contract_id = m.contract_id),true,false)) as is_active
@@ -177,7 +179,7 @@ users as (
     where
         p.profile_type = 'contractor'
         and not exists (select 1 from {{ ref('fact_eor_contracts') }} fec left join {{ ref('dim_eors') }} eor on fec.eor_id = eor.eor_id where eor.eor_profile_id = p.profile_id)
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 
     union all
     select
@@ -192,6 +194,7 @@ users as (
         cl.name,
         cl.country,
         null as last_paid_invoice,
+        null as last_saas_revenue_date,
         null as is_churn,
         null as last_login,
         boolor_agg(client.is_active_now) as is_active
@@ -202,7 +205,7 @@ users as (
         join {{ ref('dim_profile') }} cl
             on eor.employee_profile_id = cl.profile_id
             and cl.profile_type = 'contractor'
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 )
 
 select
@@ -219,6 +222,7 @@ select
     u.name,
     u.country as country_code,
     u.last_paid_invoice,
+    u.last_saas_revenue_date,
     case
         when u.is_churn = true then 'Churned'
         when u.is_churn = false then 'Not churned'

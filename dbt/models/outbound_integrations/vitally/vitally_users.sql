@@ -21,6 +21,7 @@ select
     domain_type,
     name,
     country_code,
+    last_saas_revenue_date,
     last_paid_invoice,
     status,
     last_login,
