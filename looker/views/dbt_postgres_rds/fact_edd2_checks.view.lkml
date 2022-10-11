@@ -19,7 +19,7 @@ view: fact_edd2_checks {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: screening_id {
@@ -43,7 +43,7 @@ view: fact_edd2_checks {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
 
