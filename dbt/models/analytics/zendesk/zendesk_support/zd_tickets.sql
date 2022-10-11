@@ -68,7 +68,7 @@ tags_inserted_at as (
            max(case when tg.tag in ('support_external_sla_breach') then tg.updated end) as tag_external_breach_at,
            max(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at
     from {{ source('zendesk_support', 'ticket_tag_history') }} as tg
-    where tg.tag in ('claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_SLA_breach', 'support_external_SLA_breach', 'support_extended_SLA_breach')
+    where tg.tag in ('claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach')
     and tg.tagged = true
     and tg.user_id != 387334646758
     group by 1
