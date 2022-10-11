@@ -102,6 +102,36 @@ view: fact_edd1_screenings {
     }
   }
 
+  dimension: screening_number_per_organization {
+    type: number
+    sql: ${TABLE}."SCREENING_NUMBER_PER_ORGANIZATION" ;;
+  }
+
+  dimension_group: date_of_screening {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DATE_OF_SCREENING" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
+  }
+
+
+
+##### MEASURES #####
+
+
+
   measure: count {
     type: count
     drill_fields: [details*]
@@ -162,5 +192,12 @@ view: fact_edd1_screenings {
 
   set: details {
     fields: [screening_id, created_date, profile_id, admin_dash_link, status]
+  }
+
+  measure: count_distinct_organizations {
+    type: count_distinct
+    label: "Count Distinct Organizations"
+    sql: ${organization_id} ;;
+    drill_fields: [details*]
   }
 }
