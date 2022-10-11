@@ -445,7 +445,7 @@ view: signup_and_onboarding {
   measure: count_onboarding_completions {
     label: "Count Onboarding completions"
     type: count_distinct
-    sql:  case when ${current_onboarding_step} = 'ONBOARDING_COMPLETED' then ${profile_id} end ;;
+    sql:  case when ${onboarding_completed_datetime_date} is not null then ${profile_id} end ;;
   }
 
   measure: count_platform_completions {
