@@ -136,8 +136,8 @@ select
     f.campaign_type,
     f.ad_type,
     f.campaign_group,
-    f.campaign_region,
-    coalesce(f.campaign_tier, rt.tier) as tier,
+    ifnull(iff(f.campaign_region = 'not-matched', c.deel_region, f.campaign_region), 'not-matched') as campaign_region,
+    iff(f.campaign_tier is not null, concat(f.campaign_region, '-', f.campaign_tier), rt.region_tier) as tier,
     f.clicks,
     f.impressions,
     f.spend,
@@ -150,7 +150,10 @@ select
     f.demo_closed,
     f.revenue
 from final f
+left join --analytics.dbt.dim_country as c
+    {{ ref('dim_country') }} as c
+    on c.name = f.country
 left join --raw.google_sheets.dim_region_tiers rt
     {{ source('google_sheets','dim_region_tiers') }} as rt
-    on f.country = rt.country_name
-    and f.campaign_region = rt.region
+    on c.name = rt.country_name
+    and c.deel_region = rt.deel_region

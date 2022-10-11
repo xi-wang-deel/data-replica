@@ -10,7 +10,7 @@ select
     ad_name,
     campaign,
     campaign_region,
-    campaign_tier,
+    tier,
     campaign_type,
     campaign_group,
     ad_type,

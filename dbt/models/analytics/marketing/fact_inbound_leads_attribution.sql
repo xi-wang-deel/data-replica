@@ -312,7 +312,7 @@ select
     b.job_title,
     b.country_code,
     b.country_name,
-    coalesce(b.campaign_tier, rt.tier) as tier,
+    iff(b.campaign_tier is not null, concat(b.campaign_region, '-', b.campaign_tier), rt.region_tier) as tier,
     b.account_region,
     b.no_of_contractors,
     b.company_name,
@@ -341,7 +341,7 @@ select
     b.country,
     b.channel,
     b.campaign,
-    b.campaign_region,
+    ifnull(iff(b.campaign_region = 'not-matched', c.deel_region, b.campaign_region), 'not-matched') as campaign_region,
     b.campaign_type,
     b.campaign_group,
     b.ad_type,
@@ -354,7 +354,10 @@ select
     b.demo_converted,
     b.demo_closed
 from base b
+left join --analytics.dbt.dim_country as c
+    {{ ref('dim_country') }} as c
+    on b.country_code = c.alpha_2
 left join --raw.google_sheets.dim_region_tiers rt
     {{ source('google_sheets','dim_region_tiers') }} as rt
-    on b.country_code = rt.country_alpha_2
-    and b.campaign_region = rt.region
+    on c.name = rt.country_name
+    and c.deel_region = rt.deel_region

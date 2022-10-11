@@ -51,7 +51,7 @@ select
     cp.campaign_region,
     cp.campaign_type,
     cp.campaign_group,
-    cp.campaign_tier,
+    concat(cp.campaign_region, '-', cp.campaign_tier) as tier,
     cp.ad_type,
     p.channel,
     coalesce(sum(p.impressions), 0) as impressions,

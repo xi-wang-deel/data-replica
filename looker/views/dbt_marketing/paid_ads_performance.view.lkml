@@ -34,7 +34,7 @@ view: paid_ads_performance {
 
     dimension: tier {
     type: string
-    sql: ${TABLE}."CAMPAIGN_TIER" ;;
+    sql: ${TABLE}."TIER" ;;
     }
 
     dimension: campaign_type {

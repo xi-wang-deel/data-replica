@@ -213,7 +213,7 @@ select
     coalesce(dc.campaign_group, 'not-matched') as campaign_group,
     coalesce(dc.ad_type, 'not-matched') as ad_type,
     coalesce(dc.campaign_region, 'not-matched') as campaign_region,
-    dc.campaign_tier,
+    concat(dc.campaign_region, '-', dc.campaign_tier) as tier,
     f.campaign_status,
     f.day_of_campaign,
     f.latest_day_of_campaign,
