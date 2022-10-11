@@ -16,7 +16,7 @@ select
     es.comment,
     es.created_at,
     es.updated_at,
-    row_number() over (partition by dp.last_organization_id order by es.created_at asc) as screening_number,
+    row_number() over (partition by dp.last_organization_id order by es.created_at asc) as screening_number_per_organization,
     case when screening_number > 1 then date_trunc(day,es.created_at)::date end as date_of_screening
 from 
     {{ ref('edd1_screenings_snapshot') }} es
