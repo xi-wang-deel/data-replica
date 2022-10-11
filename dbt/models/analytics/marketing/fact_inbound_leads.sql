@@ -18,7 +18,7 @@ with active_salesforce_leads as (
         l.no_of_contractors,
         l.company_name,
         l.company_website,
-        l.company_size,
+        l.no_of_contractors as company_size,
         l.lead_phone_number as phone_number,
         try_cast(regexp_replace(l.lead_phone_number, '[^[:digit:]]', '') as int) as phone_number_int,
         l.status,
@@ -73,7 +73,7 @@ active_salesforce_contacts as (
         opportunity_id,
         opp_stage_name,
         opp_account_id
-    from --raw.salesforce.contact c
+    from --transformation.dbt_salesforce.active_salesforce_contacts as c
         {{ ref('active_salesforce_contacts') }} as c
     where c.contact_email is not null
         and (c.first_demo_date is not null or c.contact_source is not null)
@@ -159,7 +159,22 @@ select
     sf.no_of_contractors,
     sf.company_name,
     sf.company_website,
-    sf.company_size,
+    case
+        when replace(sf.company_size, ' ', '') in ('0-1', '1-1', '1-10', '1to10', '2-10', '1-50', '10-15', '1-15', 'SMB') then '1. Lower SMB: 1-50'
+        when replace(sf.company_size, ' ', '') in ('11-50', '11to50', '21-50') then '1. Lower SMB: 1-50'
+        when replace(sf.company_size, ' ', '') in ('51-200', '51to200', '50-100', '51-200employess', '50-200', '100-200', '101-250', '51-100') then '2. Upper SMB: 51-200'
+        when replace(sf.company_size, ' ', '') in ('201-500', '201to500', '200-500', '251-500', '200-500', 'Medium(200-499Employees)', 'MM') then '3. Lower MM: 201-500'
+        when replace(sf.company_size, ' ', '') in ('501-1000', '500-1000', '501-1,000', '501to1000', '201-1000', '200-1000', '>850') then '4. Upper MM: 501-2000'
+        when replace(sf.company_size, ' ', '') in ('1001-5000', '1,001-5,000employees', '1,001-5,000', '1001to5000', '201-2000', '200-2000') then '4. Upper MM: 501-2000'
+        when replace(sf.company_size, ' ', '') in ('5001-10000', '5001-1000', '5,001-10,000', '5001to10000', '5001-10,000', '10,001+', '1K+', '10000+', '31K+', '10001+', '10001to100000000',
+                                 '16K+', '7.5K+', 'Enterprise', '2,000-5,000', '8.5K+', '58K+', '44K+', '34K+') then '5. Ent: 2000+'
+        when try_cast(replace(replace(sf.company_size, '+', ''), ',', '') as int) between 0 and 50 then '1. Lower SMB: 1-50'
+        when try_cast(replace(replace(sf.company_size, '+', ''), ',', '') as int) between 51 and 200 then '2. Upper SMB: 51-200'
+        when try_cast(replace(replace(sf.company_size, '+', ''), ',', '') as int) between 201 and 500 then '3. Lower MM: 201-500'
+        when try_cast(replace(replace(sf.company_size, '+', ''), ',', '') as int) between 501 and 2000 then '4. Upper MM: 501-2000'
+        when try_cast(replace(replace(sf.company_size, '+', ''), ',', '') as int) > 2000 then '5. Ent: 2000+'
+        else 'N/A'
+    end as company_size,
     sf.phone_number,
     sf.phone_number_int,
     sf.status,

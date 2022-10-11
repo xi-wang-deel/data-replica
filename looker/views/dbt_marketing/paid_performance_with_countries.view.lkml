@@ -164,6 +164,7 @@ view: paid_performance_with_countries {
 
   measure: revenue {
     type: sum
+    value_format: "$###,###.00"
     sql: ${TABLE}."REVENUE" ;;
     drill_fields: []
   }
