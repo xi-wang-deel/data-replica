@@ -41,11 +41,11 @@ status_duration as (
     select
         issue_id,
         sum(case when status = 'Backlog' then date_diff_minutes end) / 60 as total_hours_as_backlog,
-        sum(case when status = 'In  Progress' then date_diff_minutes end) / 60 as total_hours_as_in_progress,
+        sum(case when status in ('In  Progress', 'In Progress') then date_diff_minutes end) / 60 as total_hours_as_in_progress,
         sum(case when status = 'Pending External' then date_diff_minutes end) / 60 as total_hours_as_pending_external,
         sum(case when status = 'Awaiting Feedback' then date_diff_minutes end) / 60 as total_hours_as_awaiting_feedback,
         sum(case when status = 'Pending Internal' then date_diff_minutes end) / 60 as total_hours_as_pending_internal,
-        sum(case when status = 'On-Hold' then date_diff_minutes end) / 60 as total_hours_as_onhold,
+        sum(case when status in ('On-Hold', 'Hold') then date_diff_minutes end) / 60 as total_hours_as_onhold,
         sum(case when status = 'Open' then date_diff_minutes end) / 60 as total_hours_as_open,
         sum(case when status = 'Reopened' then date_diff_minutes end) / 60 as total_hours_as_reopened
         -- MORE STATUSES TO ADD HERE
