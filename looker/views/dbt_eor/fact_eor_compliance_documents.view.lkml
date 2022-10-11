@@ -246,4 +246,10 @@ view: fact_eor_compliance_documents {
     sql: ${count_not_delivered_mandatory} / nullif(${count_required_mandatory},0) ;;
     drill_fields: [details*]
   }
+
+  measure: pct_missing_documents {
+    type: number
+    sql: ${count_not_delivered} / nullif(${count_required},0) ;;
+    drill_fields: [details*]
+  }
 }
