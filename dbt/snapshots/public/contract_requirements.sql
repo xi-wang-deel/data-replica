@@ -25,6 +25,7 @@ select
     is_obsolete,
     exclude_for_global_payroll,
     pages,
+    category,
     _fivetran_deleted,
     _fivetran_synced
 from
