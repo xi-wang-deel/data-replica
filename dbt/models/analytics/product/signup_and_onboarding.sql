@@ -162,6 +162,16 @@ change_current_onboarding_step as (
         on dsao.profile_id = sao.profile_id
             and dsao.current_step = 'PROFILE_COMPLETED'
     order by sao.profile_id, dsao.current_step_completed_datetime
+),
+
+signup_and_onboarding_completed_at as (
+select
+    profile_id,
+    max(case when current_step = 'PROFILE_COMPLETED' then current_step_completed_datetime end) as signup_completed_datetime,
+    max(case when current_step = 'ONBOARDING_COMPLETED' then current_step_completed_datetime end) as onboarding_completed_datetime,
+    datediff(minute,signup_completed_datetime, onboarding_completed_datetime) as minutes_in_onboarding
+from {{ ref('dim_signup_and_onboarding_steps') }}
+group by 1
 )
 
 select
@@ -173,6 +183,9 @@ select
     end as profile_type,
     cos.current_onboarding_step,
     cos.current_onboarding_step_date,
+    soc.signup_completed_datetime,
+    soc.onboarding_completed_datetime,
+    soc.minutes_in_onboarding,
     iff(cos.current_onboarding_step = 'PROFILE_COMPLETED', true, false) as is_signup_completed,
     iff((case
             when p.profile_type = 'client' and p.is_employee = 'false' then idp.client_first_paid_invoice_at
@@ -206,6 +219,8 @@ from
         on p.profile_id = idp.profile_id
     left join change_current_onboarding_step cos
         on cos.profile_id = p.profile_id
+    left join signup_and_onboarding_completed_at soc
+        on soc.profile_id = p.profile_id
     left join first_contracts fc
         on fc.profile_id = p.profile_id
     left join zd_tickets zt
