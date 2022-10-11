@@ -104,6 +104,11 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."FIRST_NAME" ;;
   }
 
+  dimension: full_employee_name {
+    type: string
+    sql: ${TABLE}."FULL_EMPLOYEE_NAME" ;;
+  }
+
   dimension: gender {
     type: string
     sql: ${TABLE}."GENDER" ;;
