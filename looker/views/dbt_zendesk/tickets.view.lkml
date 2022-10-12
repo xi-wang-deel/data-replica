@@ -1332,7 +1332,6 @@ view: tickets{
 
   measure: count_cx_escalated_tickets {
     group_label: "CX measures"
-    label: "Count Norah tickets"
     type: count_distinct
     filters: {
       field: is_escalated_by_cx
