@@ -2210,7 +2210,7 @@ view: tickets{
     type: count_distinct
     group_label: "CX measures"
     sql: case when ${is_jira_escalated} = 'Yes' and ${is_externally_breached} = 'Yes' then ${id} end ;;
-    filters: [is_jira_escalated: "Yes",is_internally_breached: "Yes" ]
+    filters: [is_jira_escalated: "Yes",is_externally_breached: "Yes" ]
     drill_fields: [ticket_escalated_detail*]
   }
 
@@ -2220,6 +2220,23 @@ view: tickets{
     group_label: "CX measures"
     value_format: "0.0%"
     sql: ${count_jira_escalated_and_externally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_jira_escalated_and_extendedly_breached {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${is_jira_escalated} = 'Yes' and ${is_extendedly_breached} = 'Yes' then ${id} end ;;
+    filters: [is_jira_escalated: "Yes",is_extendedly_breached: "Yes" ]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: jira_escalated_3rd_extendedly_breach_percentage {
+    type: number
+    label: " JIRA Escalated 3rd Extendedly Breach %"
+    group_label: "CX measures"
+    value_format: "0.0%"
+    sql: ${count_jira_escalated_and_extendedly_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
     drill_fields: [ticket_escalated_detail*]
   }
 
