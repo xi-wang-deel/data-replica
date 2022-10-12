@@ -4,7 +4,7 @@ models:
     - name: attribution_demo_booked
       description: "Attribution of all Leads with demo booked"
       columns:
-        - name: lead_email
+        - name: email
           description: Email of lead
           tests:
             - not_null
@@ -20,7 +20,7 @@ models:
     - name: attribution_demo_completed
       description: "Attribution of all Leads with completed demos"
       columns:
-        - name: lead_email
+        - name: email
           description: Email of lead
           tests:
             - not_null
@@ -36,7 +36,7 @@ models:
     - name: attribution_demo_converted
       description: "Attribution of all Leads converted"
       columns:
-        - name: lead_email
+        - name: email
           description: Email of lead
           tests:
             - not_null
@@ -52,7 +52,7 @@ models:
     - name: attribution_demo_closed
       description: "Attribution of all Leads with demo closed won"
       columns:
-        - name: lead_email
+        - name: email
           description: Email of lead
           tests:
             - not_null

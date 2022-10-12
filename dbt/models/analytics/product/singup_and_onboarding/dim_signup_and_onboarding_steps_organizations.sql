@@ -8,6 +8,7 @@ tags = ["hourly", "product"]
 with orgs as (
 select
     dp.last_organization_id,
+    do.created_date,
     do.cs_customer_tier,
     os.profile_id,
     os.current_step,
@@ -68,19 +69,20 @@ from orgs
 )
 
 select
-    last_organization_id as organization_id,
-    cs_customer_tier,
-    profile_id,
+    fa.last_organization_id as organization_id,
+    fa.created_date,
+    fa.cs_customer_tier,
+    fa.profile_id,
     'organization' as profile_type,
-    current_step,
-    previous_step,
-    current_step_completed_datetime,
-    previous_step_completed_datetime,
-    seconds_spent_at_each_step,
-    minutes_spent_at_each_step,
-    funnel_steps_number,
-    signup_or_onboarding_step,
-    sum(ifnull(minutes_spent_at_each_step,0)) over (partition by organization_id ) as total_time_spent_on_all_steps,
-    groups_minutes_spent_on_each_step,
-    groups_minutes_spent_on_each_step_number
-from final_aggregations
+    fa.current_step,
+    fa.previous_step,
+    fa.current_step_completed_datetime,
+    fa.previous_step_completed_datetime,
+    fa.seconds_spent_at_each_step,
+    fa.minutes_spent_at_each_step,
+    fa.funnel_steps_number,
+    fa.signup_or_onboarding_step,
+    sum(ifnull(fa.minutes_spent_at_each_step,0)) over (partition by organization_id ) as total_time_spent_on_all_steps,
+    fa.groups_minutes_spent_on_each_step,
+    fa.groups_minutes_spent_on_each_step_number
+from final_aggregations fa

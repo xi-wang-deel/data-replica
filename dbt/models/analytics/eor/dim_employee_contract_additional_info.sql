@@ -77,8 +77,8 @@ select
     c.data['additionalInfo']['resumeDegree']::varchar as resume_degree,
     c.data['additionalInfo']['educationArea']::varchar as education_area,
     c.data['additionalInfo']['householdConstitution']::varchar as household_constitution,
-    c.data['additionalInfo']['numberOFChildren']::varchar as number_of_children
-
+    c.data['additionalInfo']['numberOFChildren']::varchar as number_of_children,
+    c.data['additionalInfo']['fullEmployeeName']::varchar as full_employee_name
 from
     {{ active_snapshot('contract_snapshot') }} as c
 where

@@ -68,6 +68,22 @@ eor_revs as (
         {{ active_snapshot('eor_contract_snapshot') }} ec
         left join {{ active_snapshot('eor_snapshot') }} eor
             on ec.eor_id = eor.eor_id
+),
+
+proof_of_work_details as (
+select
+    cf.profile_id,
+    cf.status as pow_status,
+    r.country,
+    p.pow_expiration_date
+from {{ active_snapshot('contractor_files_snapshot') }} cf
+left join {{ ref('base_contract_requirements') }} r on r.contract_requirement_id = cf.requirement_id
+left join {{ ref('base_profile') }} p on p.profile_id = cf.profile_id
+where
+    r.category = 'proof_of_employment_eligibility'
+    and r.is_obsolete = false
+qualify
+    row_number() over(partition by cf.profile_id, r.country order by cf.created_at desc) = 1
 )
 
 select
@@ -164,8 +180,19 @@ select
     ec.health_insurance_last_ingest_at,
     ec.has_work_visa, 
     ec.quote,
-    ec.proof_of_work_status,
-    ec.proof_of_work_expiration_date,
+    coalesce(
+        case
+            when pow.pow_status = 'APPROVED' and pow.pow_expiration_date is not null then 'APPROVED WITH EXPIRATION'
+            when pow.pow_status = 'APPROVED' and pow.pow_expiration_date is null then 'APPROVED WITHOUT EXPIRATION'
+            else pow.pow_status
+        end,
+        case
+            when ec.proof_of_work_status = 'accepted_with_expiration' then 'APPROVED WITH EXPIRATION'
+            when ec.proof_of_work_status = 'accepted_without_expiration' then 'APPROVED WITHOUT EXPIRATION'
+            when ec.proof_of_work_status = 'not_reviewed' then 'AWAITING_EX_REVIEW'
+            else ec.proof_of_work_status
+        end) as proof_of_work_status,
+    coalesce(pow.pow_expiration_date, ec.proof_of_work_expiration_date) as proof_of_work_expiration_date,
     round(coalesce(es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.rate))) as management_fee_usd,
     es.management_fee,
     es.health_benefit,
@@ -216,9 +243,9 @@ from
         on c.contract_id = ec.contract_id 
     left join {{ active_snapshot('contract_snapshot') }} empc
         on empc.contract_id = ec.employee_contract_id 
-    left join {{ active_snapshot('profile_snapshot') }} con
+    left join {{ ref('base_profile') }} con
         on con.profile_id = c.contractor_profile_id
-    left join {{ active_snapshot('profile_snapshot') }} emp
+    left join {{ ref('base_profile') }} emp
         on emp.profile_id = ec.employee_profile_id
     -- Other joins
     left join conversion_for_pricing_amount cfpa
@@ -227,3 +254,5 @@ from
         on ed.eor_contract_id = ec.eor_contract_id
     left join eor_revs erev
         on ec.eor_contract_id = erev.eor_contract_id
+    left join proof_of_work_details pow
+        on pow.profile_id = ec.employee_profile_id and pow.country = ec.employment_country

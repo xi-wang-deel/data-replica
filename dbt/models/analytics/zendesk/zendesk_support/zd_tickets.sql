@@ -68,7 +68,7 @@ tags_inserted_at as (
            max(case when tg.tag in ('support_external_sla_breach') then tg.updated end) as tag_external_breach_at,
            max(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at
     from {{ source('zendesk_support', 'ticket_tag_history') }} as tg
-    where tg.tag in ('claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_SLA_breach', 'support_external_SLA_breach', 'support_extended_SLA_breach')
+    where tg.tag in ('claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach')
     and tg.tagged = true
     and tg.user_id != 387334646758
     group by 1
@@ -147,11 +147,12 @@ root_cause_input as (
                                 'product_general__perks__code_not_working',
                                 'product_general__perks__general_question_on_an_active_perk',
                                 'product_general__perks__other',
-                                'integrations_hofy_equipment_questions',
-                                'integrations_hofy_requesting_equipment',
-                                'integrations_hofy_returning_equipment',
-                                'integrations_hofy_invoices',
-                                'integrations_hofy_hofy_support') then 'Extra'
+                                'integrations__hofy__equipment_questions',
+                                'integrations__hofy__requesting_equipment',
+                                'integrations__hofy__returning_equipment',
+                                'integrations__hofy__invoices',
+                                'integrations__hofy__hofy_support',
+                                'integrations__wework__wework_questions') then 'Extra'
             when tfh.value in ('contractor_contracts__managing__contract_list_buttons_and_ui',
                                 'product_general__reports__general_information',
                                 'product_general__reports__issue_with_an_exisitng_report',
@@ -458,6 +459,7 @@ base as (
         ur4.pod_affiliation as escalator_pod,
         ur4.user_age as escalator_age,
         ur4.agent_cohort as escalator_cohort,
+        ur4.agent_cohort_starting_flag as escalator_cohort_starting_flag,
         iff(tic.created_at > ur4.agent_cohort_starting_flag, true, false) as escalator_cohort_flag,
 
         dar.deel_advance_decision,
@@ -707,6 +709,7 @@ select
     t.escalator_pod,
     t.escalator_age,
     t.escalator_cohort,
+    t.escalator_cohort_starting_flag,
     t.escalator_cohort_flag,
 
     t.deel_advance_decision,

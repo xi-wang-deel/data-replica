@@ -11,7 +11,9 @@ with final_heap_model as (
         {{ ref('attribution_whole_funnel_pivot') }}
     where
         period >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads')
+        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra',
+                        'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today',
+                        'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
     order by 1 desc
 ),
 
@@ -25,7 +27,9 @@ all_platform_data as (
 all_platform_data_channels as (
     select *
     from all_platform_data
-    where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads')
+    where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads',
+                        'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today', 'owler',
+                        'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
 ),
 
 all_platform_data_google as (
@@ -209,7 +213,7 @@ select
     coalesce(dc.campaign_group, 'not-matched') as campaign_group,
     coalesce(dc.ad_type, 'not-matched') as ad_type,
     coalesce(dc.campaign_region, 'not-matched') as campaign_region,
-    dc.campaign_tier,
+    concat(dc.campaign_region, '-', dc.campaign_tier) as tier,
     f.campaign_status,
     f.day_of_campaign,
     f.latest_day_of_campaign,

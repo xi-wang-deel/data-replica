@@ -333,6 +333,12 @@ view: fact_invoices {
     sql: ${TABLE}."PAYMENT_AMOUNT" ;;
   }
 
+  dimension: payment_amount_usd {
+    type: number
+    value_format: "$0.00"
+    sql: ${TABLE}."PAYMENT_AMOUNT_USD" ;;
+  }
+
   dimension: payment_currency {
     type: string
     sql: ${TABLE}."PAYMENT_CURRENCY" ;;
@@ -1224,6 +1230,15 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
+  measure: count_eor_invoices {
+    type: sum
+    sql: case
+          when ${is_eor_invoice} then 1
+          else 0
+        end;;
+    drill_fields: [detail*]
+  }
+
   measure: count_organizations {
     type: count_distinct
     sql: ${organization_id};;
@@ -1344,6 +1359,31 @@ view: fact_invoices {
     drill_fields: [invoice_id, early_payout_fee, early_payout_fee_USD, amount, amount_usd ]
   }
 
+  measure: sum_payment_amount {
+    type: sum
+    sql:  ${payment_amount} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_payment_amount_usd {
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql:  ${payment_amount_usd} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_payment_amount_usd_mtd {
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: case when date_part('day', ${paid_raw}) <= date_part('day', current_date()) then ${payment_amount_usd} end;;
+    drill_fields: [detail*]
+  }
+
+  measure: average_payment_amount_usd{
+    type: average
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql:  ${payment_amount_usd} ;;
+  }
 
 ###############################################
 # Invoice Component Breakdown by Typ Measures #

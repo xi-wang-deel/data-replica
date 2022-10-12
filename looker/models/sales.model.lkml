@@ -141,7 +141,7 @@ explore: RevOp_DP_Leads_model {
     from:  dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${inbound_leads.country} = ${lead_country.alpha_2} ;;
+    sql_on: ${inbound_leads.country_code} = ${lead_country.alpha_2} ;;
   }
 
   join: partner_pricebook {
@@ -155,14 +155,14 @@ explore: RevOp_DP_Leads_model {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${inbound_leads.lead_owner} = ${lead_owner.user_id} ;;
+    sql_on: ${inbound_leads.owner_id} = ${lead_owner.user_id} ;;
   }
 
   join: salesforce_model {
     from: salesforce_model
     type: left_outer
     relationship: many_to_one
-    sql_on: ${inbound_leads.lead_id}=${salesforce_model.lead_id} ;;
+    sql_on: ${inbound_leads.id}=${salesforce_model.lead_id} ;;
   }
 
 }

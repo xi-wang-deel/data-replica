@@ -15,7 +15,6 @@ with eor_revenue_input as (
     from {{ ref('fact_eor_revenues') }} fr
     where
         fr.contract_id is not null
-        and fr.management_fee > 0
     group by 1,2
     order by 1,2
 ),
@@ -136,18 +135,25 @@ select
             then '1.1.3) Contract ended'
         when level_2 = '1.1) No payment'
             and fc.completed_at is not null
-            and fc.status in ('user_cancelled') then '1.1.4) Employee resigned'
+            and fc.status in ('user_cancelled') then '1.1.1) Resignation'
         when level_2 = '1.1) No payment'
             and fc.completed_at is not null
-            and fc.status in ('cancelled') then '1.1.5) Client cancelled a contract'
+            and fc.status in ('cancelled') then '1.1.2) Termination'
         when level_2 = '1.1) No payment'
-            and fc.status in ('in_progress', 'processing_payment') then '1.1.6) Overdue payment'
-        when level_2 = '1.1) No payment' then '1.1.7) Unknown'
+            and fc.status in ('in_progress', 'processing_payment') then '1.1.5) No invoice issued'
+        when level_2 = '1.1) No payment' then '1.1.5) No invoice issued'
     end as level_3,
+
     1 as count_number_of_contracts,
     coalesce(fq.previous_revenue,0) as prev_revenue,
     coalesce(fq.revenue_in_usd,0) as revenue,
-    revenue - prev_revenue as revenue_impact
+    revenue - prev_revenue as revenue_impact,
+
+    fq.management_fee,
+    fq.previous_management_fee,
+
+    fq.fx_rate,
+    fq.previous_fx_rate
 from final_q fq
     left join {{ ref('fact_contracts') }} fc
         on fc.contract_id = fq.contract_id

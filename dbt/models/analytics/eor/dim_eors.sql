@@ -14,7 +14,7 @@ with eor_profile_info as (
         p.legal_company_name as eor_legal_name
     from
         {{ active_snapshot('eor_snapshot') }} eor
-        left join {{ ref('dim_profile') }} p
+        left join {{ ref('base_profile') }} p
             on eor.profile_id = p.profile_id
 ),
 
@@ -28,7 +28,7 @@ additional_info as (
         left join eor_profile_info ep on eor.eor_id = ep.eor_id
         left join {{ active_snapshot('legal_entity_additional_data_snapshot') }} ads on ads.legal_entity_id = eor.legal_entity_id and ads._fivetran_deleted = false
         left join {{ source('deel_public', 'legalentityadditionaldataprofiles') }} pro on pro.additionaldataid = ads.legal_entity_additional_data_id and pro._fivetran_deleted = false and pro.type = 'CORE_OPS'
-        left join {{ ref('dim_profile') }} p on pro.profileid = p.profile_id
+        left join {{ ref('base_profile') }} p on pro.profileid = p.profile_id
     group by 1
 )
 

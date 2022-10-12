@@ -30,6 +30,7 @@ select
     sf_csm_id,
     sf_csm,
     sf_csm_email,
+    last_saas_revenue_date,
     status,
     latest_saas_change,
     latest_total_rev_change,

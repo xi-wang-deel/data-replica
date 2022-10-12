@@ -7,40 +7,90 @@
 
 with active_salesforce_leads as (
     select
-        l.lead_id,
-        l.lead_email,
-        l.lead_name,
+        l.lead_id as id,
+        l.lead_email as email,
+        l.lead_name as name,
         l.industry,
         l.job_title,
-        l.lead_country_code,
+        l.lead_country_code as country_code,
         l.country_name,
         l.account_region,
         l.no_of_contractors,
         l.company_name,
         l.company_website,
-        l.company_size,
-        l.lead_phone_number,
-        try_cast(regexp_replace(l.lead_phone_number, '[^[:digit:]]', '') as int) as lead_phone_number_int,
+        l.no_of_contractors as company_size,
+        l.lead_phone_number as phone_number,
+        try_cast(regexp_replace(l.lead_phone_number, '[^[:digit:]]', '') as int) as phone_number_int,
         l.status,
         l.unqualified_reason,
         l.lead_source,
         l.lead_source_details,
-        l.lead_owner,
+        l.lead_owner as owner_id,
         l.partner_ref_code,
         l.inbound_product_interest,
         l.sfdc_campaign,
-        l.lead_created_date,
+        l.lead_created_date as created_date,
         l.first_demo_date,
         l.no_show_date,
         l.is_converted,
         l.converted_date,
         l.opportunity_id,
-        o.stage_name
+        l.opp_stage_name,
+        l.opp_account_id
     from --transformation.dbt_salesforce.active_salesforce_leads as l
         {{ ref('active_salesforce_leads') }} as l
-        left join --transformation.dbt_salesforce.active_salesforce_opportunities as o
-            {{ ref('active_salesforce_opportunities') }} as o
-            on l.opportunity_id = o.opportunity_id
+),
+
+active_salesforce_contacts as (
+    select
+        c.contact_id as id,
+        c.contact_email as email,
+        c.contact_name as name,
+        null as industry,
+        c.title as job_title,
+        c.country_code,
+        c.country_name,
+        c.account_region,
+        null as no_of_contractors,
+        null as company_name,
+        null as company_website,
+        c.company_size,
+        c.phone_number,
+        try_cast(regexp_replace(c.phone_number, '[^[:digit:]]', '') as int) as phone_number_int,
+        null as status,
+        null as unqualified_reason,
+        c.lead_source,
+        c.lead_source_details,
+        c.owner_id,
+        c.partner_ref_code,
+        c.inbound_product_interest,
+        c.sfdc_campaign,
+        c.created_date,
+        c.first_demo_date,
+        null as no_show_date,
+        0 as is_converted,
+        null as converted_date,
+        opportunity_id,
+        opp_stage_name,
+        opp_account_id
+    from --transformation.dbt_salesforce.active_salesforce_contacts as c
+        {{ ref('active_salesforce_contacts') }} as c
+    where c.contact_email is not null
+        and (c.first_demo_date is not null or c.contact_source is not null)
+),
+
+active_salesforce_lead_contact as (
+    select *
+    from active_salesforce_leads
+    union
+    select *
+    from active_salesforce_contacts
+),
+
+unified_salesforce_lead_contact as (
+    select *
+    from active_salesforce_lead_contact a
+    qualify row_number() over (partition by a.email order by a.created_date) = 1
 ),
 
 channels_before_submission as (
@@ -73,45 +123,81 @@ sfdc_download_campaigns as (
     where cm.lead_id is not null
         and ((c.name ilike '%paid%' and not c.name ilike '%book a demo%') or c.name ilike '%linkedin ad%')
     qualify row_number() over (partition by cm.lead_id order by cm.created_date desc) = 1
+),
+
+first_lead_contact_by_account as (
+    select
+        opp_account_id,
+        id as lead_contact_id
+    from unified_salesforce_lead_contact
+    qualify row_number() over (partition by opp_account_id order by created_date desc) = 1
+),
+
+revenue_by_account as (
+    select
+        lc.lead_contact_id,
+        sum(r.revenue_in_usd) as revenue
+    from analytics.dbt_revenue.fact_revenues r
+    join analytics.dbt_postgres_rds.dim_organization org
+        on org.organization_id = r.organization_id
+    left join first_lead_contact_by_account lc
+        on lc.opp_account_id = org.account_id
+    group by 1
 )
 
 select
-    sf.lead_id,
-    sf.lead_email,
-    sf.lead_name,
-    split_part(sf.lead_name, ' ', 1) as first_name,
-    split_part(sf.lead_name, ' ', -1) as last_name,
+    sf.id,
+    sf.email,
+    sf.name,
+    split_part(sf.name, ' ', 1) as first_name,
+    split_part(sf.name, ' ', -1) as last_name,
     sf.industry,
     sf.job_title,
-    sf.lead_country_code,
+    sf.country_code,
     sf.country_name,
     sf.account_region,
     sf.no_of_contractors,
     sf.company_name,
     sf.company_website,
-    sf.company_size,
-    sf.lead_phone_number,
-    sf.lead_phone_number_int,
+    case
+        when replace(sf.company_size, ' ', '') in ('0-1', '1-1', '1-10', '1to10', '2-10', '1-50', '10-15', '1-15', 'SMB') then '1. Lower SMB: 1-50'
+        when replace(sf.company_size, ' ', '') in ('11-50', '11to50', '21-50') then '1. Lower SMB: 1-50'
+        when replace(sf.company_size, ' ', '') in ('51-200', '51to200', '50-100', '51-200employess', '50-200', '100-200', '101-250', '51-100') then '2. Upper SMB: 51-200'
+        when replace(sf.company_size, ' ', '') in ('201-500', '201to500', '200-500', '251-500', '200-500', 'Medium(200-499Employees)', 'MM') then '3. Lower MM: 201-500'
+        when replace(sf.company_size, ' ', '') in ('501-1000', '500-1000', '501-1,000', '501to1000', '201-1000', '200-1000', '>850') then '4. Upper MM: 501-2000'
+        when replace(sf.company_size, ' ', '') in ('1001-5000', '1,001-5,000employees', '1,001-5,000', '1001to5000', '201-2000', '200-2000') then '4. Upper MM: 501-2000'
+        when replace(sf.company_size, ' ', '') in ('5001-10000', '5001-1000', '5,001-10,000', '5001to10000', '5001-10,000', '10,001+', '1K+', '10000+', '31K+', '10001+', '10001to100000000',
+                                 '16K+', '7.5K+', 'Enterprise', '2,000-5,000', '8.5K+', '58K+', '44K+', '34K+') then '5. Ent: 2000+'
+        when try_cast(replace(replace(sf.company_size, '+', ''), ',', '') as int) between 0 and 50 then '1. Lower SMB: 1-50'
+        when try_cast(replace(replace(sf.company_size, '+', ''), ',', '') as int) between 51 and 200 then '2. Upper SMB: 51-200'
+        when try_cast(replace(replace(sf.company_size, '+', ''), ',', '') as int) between 201 and 500 then '3. Lower MM: 201-500'
+        when try_cast(replace(replace(sf.company_size, '+', ''), ',', '') as int) between 501 and 2000 then '4. Upper MM: 501-2000'
+        when try_cast(replace(replace(sf.company_size, '+', ''), ',', '') as int) > 2000 then '5. Ent: 2000+'
+        else 'N/A'
+    end as company_size,
+    sf.phone_number,
+    sf.phone_number_int,
     sf.status,
     sf.unqualified_reason,
     sf.lead_source,
     sf.lead_source_details,
-    sf.lead_owner,
+    sf.owner_id,
     sf.partner_ref_code,
     sf.inbound_product_interest,
     sf.sfdc_campaign,
-    sf.lead_created_date,
+    sf.created_date,
     sf.first_demo_date,
     sf.no_show_date,
     sf.is_converted,
     sf.converted_date,
     sf.opportunity_id,
-    sf.stage_name,
+    sf.opp_stage_name,
+    sf.opp_account_id,
     iff(h.work_email is not null, 1, 0) as is_heap_joined,
     h.device_first_touch,
     h.device_last_touch,
-    h.country_first_touch,
-    h.country_last_touch,
+    coalesce(h.country_first_touch, sf.country_name) as country_first_touch,
+    coalesce(h.country_last_touch, sf.country_name) as country_last_touch,
     case
         when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
@@ -191,21 +277,22 @@ select
         else h.place_last_touch
     end as place_last_touch,
     1 as demo_form_submitted,
-    iff(sf.is_converted = true or sf.first_demo_date is not null, 1, 0) as demo_booked,
-    iff(sf.is_converted = true or (sf.first_demo_date is not null
-            and sf.no_show_date is null
-            and sf.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
+    iff(sf.first_demo_date is not null, 1, 0) as demo_booked,
+    iff((sf.first_demo_date is not null and sf.no_show_date is null and sf.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
     iff(sf.is_converted = true, 1, 0) as demo_converted,
-    iff(sf.stage_name = 'Closed Won', 1, 0) as demo_closed
+    iff(sf.opp_stage_name = 'Closed Won', 1, 0) as demo_closed,
+    ra.revenue
 from
-     active_salesforce_leads as sf
+     unified_salesforce_lead_contact as sf
     left join channels_before_submission as h
-        on sf.lead_email = h.work_email
+        on sf.email = h.work_email
     left join linkedin_lgf_hubspot_campaign lgf
-        on lgf.property_email = sf.lead_email
+        on lgf.property_email = sf.email
     left join sfdc_download_campaigns sdc
-        on sdc.lead_id = sf.lead_id
+        on sdc.lead_id = sf.id
+    left join revenue_by_account ra
+        on ra.lead_contact_id = sf.id
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom',
                          'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn',
                          'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy')
-order by sf.lead_created_date desc
+order by sf.created_date desc

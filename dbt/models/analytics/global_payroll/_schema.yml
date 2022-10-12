@@ -1,0 +1,35 @@
+version: 2
+
+models:
+
+  - name: fact_gp_activity
+    description: |
+      Owner: Yujun Liu
+      Table storing active global payroll contracts on any given day
+    columns:
+      - name: date
+        description: "Date"
+
+      - name: is_month_last_day_or_now
+        description: "Whether the date is the last day of the month/current date or not"
+
+      - name: contract_id
+        description: "Contract ID"
+        tests:
+          - not_null
+
+      - name: contract_type
+        description: "Contract Type"
+        tests:
+          - accepted_values:
+              values: ['global_payroll', 'gp_client_agreement']
+
+      - name: organization_id
+        description: "Organization ID of the contract"
+        tests:
+          - not_null
+
+      - name: global_payroll_entity_id
+        description: "Payroll Entity ID"
+        tests:
+          - not_null

@@ -75,6 +75,20 @@ view: evaluations {
     sql: ${TABLE}."AGENT_COHORT_FLAG" ;;
   }
 
+  dimension_group: agent_cohort_starting_flag {
+    type: time
+    group_label: "Evaluations"
+    sql: ${TABLE}."agent_cohort_starting_flag" ;;
+  }
+
+  dimension_group: agent_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${agent_cohort_starting_flag_raw};;
+    sql_end: ${evaluated_at_raw};;
+    description: "The week age between the Agent finished Oboarding and the evaluation creation"
+  }
+
   dimension: team_leader_id {
     hidden:  yes
     type: string

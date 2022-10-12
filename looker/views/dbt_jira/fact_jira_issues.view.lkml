@@ -1149,7 +1149,7 @@ dimension_group: sla_start_timer{
 
   measure: count_outside_sla_temporary {
     type: count_distinct
-    label: "Count Ouside SLA OSHD (Questions & Issues/ Customer Requests) "
+    label: "Count Outside SLA OSHD (Questions & Issues/ Customer Requests) "
     sql: case
           when ${sla_calculation_temporary} = 'Outside SLA' then ${id}
     end;;

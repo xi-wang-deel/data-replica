@@ -63,3 +63,12 @@ models:
           tests:
             - unique
             - not_null
+
+    - name: sf_assignments_daily
+      description: "Table designed to organize historical salesforce assignments by day."
+      columns:
+        - name: sf_assignment_daily_id
+          description: 'Primary key'
+          tests:
+            - unique
+            - not_null

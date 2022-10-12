@@ -179,9 +179,22 @@ view: tickets_field_history {
     sql: ${TABLE}.assigned_agent_cohort ;;
   }
 
+  dimension_group: agent_cohort_starting_flag {
+    type: time
+    sql: ${TABLE}.agent_cohort_starting_flag ;;
+  }
+
   dimension: assigned_agent_cohort_flag {
     type: yesno
     sql: ${TABLE}.assigned_agent_cohort_flag ;;
+  }
+
+  dimension_group: agent_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${agent_cohort_starting_flag_raw};;
+    sql_end: ${updated_raw};;
+    description: "The week age between the Agent finished Oboarding and the tickets creation"
   }
 
   dimension: assigned_agent_cohort_flag_created {

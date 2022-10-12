@@ -128,6 +128,11 @@ view: tickets{
     type: string
     sql: ${TABLE}.escalated_side_ticket ;;
     html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
   }
 
   dimension: escalated_side_ticket_status {
@@ -535,6 +540,7 @@ view: tickets{
       icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
     }
   }
+
   dimension: type {
     type: string
     sql: ${TABLE}.type ;;
@@ -1326,7 +1332,6 @@ view: tickets{
 
   measure: count_cx_escalated_tickets {
     group_label: "CX measures"
-    label: "Count Norah tickets"
     type: count_distinct
     filters: {
       field: is_escalated_by_cx
@@ -1977,9 +1982,22 @@ view: tickets{
     sql: ${TABLE}.csat_agent_cohort ;;
   }
 
+  dimension_group: csat_cohort_starting_flag {
+    type: time
+    sql: ${TABLE}.csat_cohort_starting_flag ;;
+  }
+
   dimension: csat_agent_cohort_flag_created {
     type: yesno
     sql: ${TABLE}.csat_agent_cohort_flag ;;
+  }
+
+  dimension_group: csat_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${csat_cohort_starting_flag_raw};;
+    sql_end: ${created_raw};;
+    description: "The week age between the Agent finished Oboarding and the tickets creation"
   }
 
   dimension: csat_agent_cohort_flag_solved {
@@ -2013,6 +2031,19 @@ view: tickets{
   dimension_group: escalator_cohort {
     type: time
     sql: ${TABLE}.escalator_cohort ;;
+  }
+
+  dimension_group: escalator_cohort_starting_flag {
+    type: time
+    sql: ${TABLE}.escalator_cohort_starting_flag ;;
+  }
+
+  dimension_group: escalator_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${escalator_cohort_starting_flag_raw};;
+    sql_end: ${created_raw};;
+    description: "The week age between the Agent finished Oboarding and the tickets creation"
   }
 
   dimension: escalator_cohort_flag {
@@ -2859,6 +2890,18 @@ view: tickets{
     filters: [is_resolution_sla_breached: "Yes", is_solved: "Yes"]
  }
 
+  measure: count_inbound {
+    type: count
+    drill_fields: [ticket_detail*]
+    filters: [is_submitter_agent: "No"]
+  }
+
+  measure: count_outbound {
+    type: count
+    drill_fields: [ticket_detail*]
+    filters: [is_submitter_agent: "Yes"]
+  }
+
 ###############
  #measure: escalation_rate {
  #  group_label: "CX measures"
@@ -3180,8 +3223,8 @@ view: tickets{
 
 
   measure: median_hours_to_first_response {
-    type: median
-    sql: ${hours_to_first_response} ;;
+    type: number
+    sql: median(${hours_to_first_response}) ;;
     value_format_name: decimal_2
     drill_fields: [response_detail*]
   }
@@ -3205,10 +3248,10 @@ view: tickets{
   }
 
   measure: minutes_to_first_response_median {
-    type: median
+    type: number
     label: "p50 (median)"
     group_label: "Time to FTR [minutes]"
-    sql: ${minutes_to_first_response};;
+    sql: median(${minutes_to_first_response};;
     drill_fields: [ticket_detail*]
   }
 

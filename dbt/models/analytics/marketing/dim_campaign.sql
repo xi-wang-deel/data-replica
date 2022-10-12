@@ -25,7 +25,9 @@ with platform_camp_raw as (
         on a.campaign = c.campaign_name
         and a.channel = c.channel
     where c.campaign_name is null
-        and a.channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads')
+        and a.channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra',
+                        'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today',
+                        'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
         and not (a.campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
         and (a.campaign is not null or a.campaign != '')
     )
@@ -175,7 +177,7 @@ platform_camp_type_region as (
         end as campaign_region,
         case when campaign_name like '%T1a%' or campaign_name like '%T1A%' then 'T1a'
              when campaign_name like '%T1b%' or campaign_name like '%T1B%' then 'T1b'
-             when campaign_name like '%T1c%' or campaign_name like '%T1C%' then 'T1c'
+             when campaign_name like '%T1c%' or campaign_name like '%T1C%' then 'T1b'
              when campaign_name like '%T1%' then 'T1'
              when campaign_name like '%T2%' then 'T2'
              when campaign_name like '%T3%' then 'T3'
@@ -213,8 +215,9 @@ platform_camp_type_region as (
             when campaign_name ilike '%webinar%' then 'webinar'
             else 'other'
         end as campaign_type,
-    case when channel in ('natural_intelligence', 'peoplemanagingpeople') then 'paid-listicles'
+    case when channel in ('natural_intelligence', 'peoplemanagingpeople', 'shortlister') then 'paid-listicles'
          when channel in ('capterra', 'g2', 'ssr') then 'review-sites'
+         when channel in ('tlnt', 'personnel-today', 'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated') then 'email-newsletter'
          when campaign_name ilike '%hrdive%' or campaign_name ilike '%hrpronews%' or campaign_name ilike '%ceotrends%' then 'email-newsletter'
          when campaign_name ilike '%^-LGF^_%' escape '^' or campaign_name ilike '%^_LGF^_%' escape '^' then 'LinkedIn Lead Gen Form'
          when campaign_name ilike '%^_SC^_%' escape '^' or campaign_name ilike '%^_SC^-%' escape '^' then 'LinkedIn Image Ad'

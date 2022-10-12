@@ -4,16 +4,59 @@
   })
 }}
 
+with opportunity as (
+    select
+        contact_id,
+        id as opportunity_id,
+        stage_name,
+        account_id as opp_account_id
+    from --raw.salesforce.opportunity
+        {{ source('salesforce','opportunity') }}
+    qualify row_number() over (partition by contact_id order by created_date) = 1
+)
+
 select
     c.id as contact_id,
-    c.account_id as account_id,
-    c.created_date as created_date,
+    c.account_id,
+    c.created_date,
     c.name as contact_name,
     c.email as contact_email,
-    c.title as title, -- 10% null
+    c.title, -- 10% null
     c.mailing_country as contact_country, -- 13% null
-    c.phone as phone_number -- 45% null
-from {{ source('salesforce','contact') }} as c
+    c.phone as phone_number, -- 45% null
+    c.owner_id,
+    c.sdr_owner_c as sdr_owner,
+    coalesce(ifcc.map_to, 'Unknown') as country_code,
+    co.name as country_name,
+    coalesce(cu.region_c, co.deel_region, 'Unknown') as account_region,
+    c.company_size_c as company_size,
+    c.lead_source,
+    iff(c.lead_source_detail_c is null, 'not-set', c.lead_source_detail_c) as lead_source_details,
+    c.partner_lead_source_c as partner_ref_code,
+    c.inbound_product_interest_c as inbound_product_interest,
+    c.utm_campaign_c as sfdc_campaign,
+    c.first_demo_date_c as first_demo_date,
+    c.contact_source_c as contact_source,
+    o.stage_name as opp_stage_name,
+    o.opportunity_id,
+    o.opp_account_id
+from --raw.salesforce.contact c
+    {{ source('salesforce','contact') }} as c
+left join opportunity o
+    on c.id = o.contact_id
+left join --transformation.dbt_cleaning_inputs.input_for_clean_countries ifcc
+    {{ ref('input_for_clean_countries') }} ifcc
+    on lower(ifcc.map_from) = lower(c.mailing_country)
+left join --analytics.dbt.dim_country as co
+        {{ ref('dim_country') }} as co
+    on co.alpha_2 = ifcc.map_to
+left join --raw.salesforce.user as cu
+        {{ source('salesforce','user') }} as cu
+    on cu.id = c.owner_id
+    and cu.region_c in ('LATAM')
+where c.name not ilike '%test%'
+    and c.email not ilike '%test%'
+    and c.email not ilike '%deel%'
 order by 1
 
 

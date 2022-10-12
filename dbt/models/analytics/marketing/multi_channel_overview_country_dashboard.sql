@@ -27,6 +27,7 @@ attribution_whole_funnel as (
     from --transformation.dbt_attribution.attribution_whole_funnel_countries
         {{ ref('attribution_whole_funnel_countries') }}
     where channel not in ('intercom', 'self_signup', 'event', 'webinar') --, 'partnerships')
+        and category != 'attribution_revenue'
     group by 1,2,3,4
 ),
 
@@ -148,7 +149,7 @@ select
     {{ dbt_utils.surrogate_key(['period', 'country', 'channel']) }} as pk,
     u.period,
     dc.deel_region as region,
-    rt.tier as tier,
+    rt.region_tier as tier,
     u.country,
     u.channel,
     sum(case when u.category = 'attribution_uniques' then round(u.unattributed_and_attributed, 1) else 0 end) as uniques,
@@ -164,6 +165,6 @@ left join {{ ref('dim_country') }} as dc
 left join --raw.google_sheets.dim_region_tiers rt
     {{ source('google_sheets','dim_region_tiers') }} as rt
     on dc.name = rt.country_name
-    and dc.deel_region = rt.region
+    and dc.deel_region = rt.deel_region
 group by 1,2,3,4,5,6
 order by 5 desc, 6

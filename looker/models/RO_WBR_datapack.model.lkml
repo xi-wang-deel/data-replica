@@ -27,7 +27,7 @@ explore: leads_inbound_weekly {
     type: left_outer
     from:  dim_country
     relationship: many_to_one
-    sql_on: ${inbound_leads.country} = ${lead_country.alpha_2} ;;
+    sql_on: ${inbound_leads.country_code} = ${lead_country.alpha_2} ;;
   }
 
   join: partner_pricebook {
@@ -41,7 +41,7 @@ explore: leads_inbound_weekly {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${inbound_leads.lead_owner} = ${lead_owner.user_id} ;;
+    sql_on: ${inbound_leads.owner_id} = ${lead_owner.user_id} ;;
   }
 }
 

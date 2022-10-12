@@ -220,6 +220,12 @@ explore: signup_and_onboarding {
 explore: dim_signup_and_onbaording_steps_organizations {
   label: "Signup and Onboarding Organizations"
   from: dim_signup_and_onboarding_steps_organizations
+  join: fact_signup_and_onboarding_organizations {
+    from: fact_signup_and_onboarding_organizations
+    type: inner
+    sql_on: ${dim_signup_and_onbaording_steps_organizations.organization_id} = ${fact_signup_and_onboarding_organizations.organization_id} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: 1099_legal_entities {
@@ -334,6 +340,10 @@ explore: onboarding_kyc_status {
 explore: growth_demos_booked {
   from: growth_demos_booked
   label: "Growth Product - Demos booked"
+}
+
+explore: manual_screenings_per_active_contractor {
+  label: "Manual screenings per active contractor and EOR"
 }
 
 explore: fact_background_checks {

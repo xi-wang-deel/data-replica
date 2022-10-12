@@ -40,7 +40,14 @@ class PlayvoxOperator(BaseOperator):
             return
 
         s3 = S3Interface()
-        csv_files = [write_dict_csv(f'{name}.csv', data) for name, data in self.tables.items()]
+        csv_files = []
+        for name, data in self.tables.items():
+            if len(data['rows']) > 0 and data['rows'][0]:
+                csv_files.append(write_dict_csv(f'{name}.csv', data))
+        
+        logging.info(csv_files)
+
+        # csv_files = [write_dict_csv(f'{name}.csv', data) for name, data in self.tables.items()]
         Variable.set('playvox_reload_tables', '')
         
         return prep_copy_file(s3, csv_files, 'playvox')
