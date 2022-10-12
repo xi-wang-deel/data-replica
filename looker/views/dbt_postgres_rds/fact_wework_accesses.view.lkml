@@ -14,6 +14,11 @@ view: fact_wework_accesses {
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
