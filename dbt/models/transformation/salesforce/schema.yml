@@ -55,6 +55,15 @@ models:
           tests:
             - not_null
 
+    - name: stg_salesforce__accounts
+      description: "This table will store active records from the salesforce_account_snapshot."
+      columns:
+        - name: salesforce_accounts_id
+          description: 'Primary key'
+          tests:
+            - unique
+            - not_null
+
     - name: active_salesforce_users
       description: "Base table for Salesforce User Object"
       columns:

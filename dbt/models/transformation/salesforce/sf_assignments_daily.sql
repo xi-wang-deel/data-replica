@@ -1,18 +1,14 @@
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
     schema = 'salesforce',
     unique_key = 'sf_assignment_daily_id',
-    tags = ['daily']
+    tags = ['daily', 'adhoc']
   )
 }}
 
--- Description:
--- This table is designed to track changes in the salesforce accounts snapshot by day.
--- The purpose of this table is to attribute account values and assignments to historical dates.
-
 select
-    {{ dbt_utils.surrogate_key(['coalesce(d.date,dd.date)', 'a.account_id']) }} as sf_assignment_daily_id,
-    coalesce(d.date,dd.date) as date,
+    {{ dbt_utils.surrogate_key(['d.date', 'a.account_id']) }} as sf_assignment_daily_id,
+    d.date as date,
     ao.organization_id,
     a.account_id,
     a.owner_id as account_owner_id,
@@ -29,15 +25,18 @@ select
     a.dbt_valid_to
 from
     {{ ref('sf_accounts_snapshot') }} a
-    left join {{ active_snapshot('salesforce_accounts_snapshot') }} ao
+    left join {{ ref('stg_salesforce__accounts') }} ao
         on a.account_id = ao.sf_account_id
     left join {{ ref('dim_date') }} d
         on d.date >= a.dbt_valid_from
-        and d.date < a.dbt_valid_to -- this will not include any null dbt_valid_to
-    left join {{ ref('dim_date') }} dd -- create a second join solely for the current date
-        on a.dbt_valid_to is null
-        and dd.date = current_date
-where coalesce(d.date,dd.date) is not null
-    and a.is_deleted = false -- remove salesforce records with is_deleted = true
+        and d.date <= coalesce(a.dbt_valid_to, current_date)
+where
+    d.date is not null
+    and a.is_deleted = false
     and a.account_id is not null
-qualify row_number() over (partition by a.account_id, coalesce(d.date,dd.date) order by a.dbt_valid_to nulls first) = 1 -- use qualify to remove any duplicate for the current date
+
+    {% if is_incremental() %}
+      and d.date >= (select max(date) from {{ this }})
+    {% endif %}
+
+qualify row_number() over (partition by a.account_id, d.date order by a.dbt_valid_to nulls first) = 1 -- use qualify to remove any duplicates in a given day
