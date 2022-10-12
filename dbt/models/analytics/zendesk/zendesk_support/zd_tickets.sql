@@ -151,7 +151,8 @@ root_cause_input as (
                                 'integrations__hofy__requesting_equipment',
                                 'integrations__hofy__returning_equipment',
                                 'integrations__hofy__invoices',
-                                'integrations__hofy__hofy_support') then 'Extra'
+                                'integrations__hofy__hofy_support',
+                                'integrations__wework__wework_questions') then 'Extra'
             when tfh.value in ('contractor_contracts__managing__contract_list_buttons_and_ui',
                                 'product_general__reports__general_information',
                                 'product_general__reports__issue_with_an_exisitng_report',
