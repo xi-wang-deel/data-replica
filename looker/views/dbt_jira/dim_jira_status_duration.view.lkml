@@ -58,6 +58,21 @@ view: dim_jira_status_duration {
     sql: ${total_hours_as_awaiting_feedback} + ${total_hours_as_onhold} + ${total_hours_as_pending_external} + ${total_hours_as_pending_internal} ;;
   }
 
+  dimension: hours_to_resolve_from_new {
+    type: number
+    label: "Hours to resolve"
+    value_format: "0.0"
+    sql: datediff('minute', ${fact_jira_issues.sla_start_timer_raw}, ${fact_jira_issues.resolution_day_raw}) / 60;;
+    drill_fields: [details*]
+  }
+
+  dimension: hours_to_resolve_from_new_excl_onhold {
+    type: number
+    label: "Hours to resolve excluding onhold"
+    value_format: "0.0"
+    sql: datediff('minute', ${fact_jira_issues.sla_start_timer_raw}, ${fact_jira_issues.resolution_day_raw}) / 60 - ${total_hours_as_onhold} ;;
+    drill_fields: [details*]
+  }
 
   #####################################
   #             MEASURES              #
@@ -134,7 +149,7 @@ view: dim_jira_status_duration {
     type: average
     label: "Avg hours to resolve - onhold status excluded"
     value_format: "0.0"
-    sql: datediff('minute', ${fact_jira_issues.sla_start_timer_raw}, ${fact_jira_issues.resolution_day_raw}) / 60 - ${total_hours_as_onhold} ;;
+    sql: ${hours_to_resolve_from_new_excl_onhold};;
     drill_fields: [details*]
   }
 
@@ -144,6 +159,13 @@ view: dim_jira_status_duration {
 
   set: details {
     fields: [issue_id,
+      fact_jira_issues.issue_key,
+      fact_jira_issues.jira_issue_link,
+      fact_jira_issues.sla_start_timer_raw,
+      fact_jira_issues.resolution_day_raw,
+      fact_jira_issues.sla_start_timer_raw,
+      hours_to_resolve_from_new,
+      hours_to_resolve_from_new_excl_onhold,
       total_hours_as_open,
       total_hours_as_reopened,
       total_hours_as_backlog,
