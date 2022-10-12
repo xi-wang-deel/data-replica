@@ -130,6 +130,13 @@ view: dim_jira_status_duration {
     description: "Total time in hours on statuses being not actionable by EX"
     drill_fields: [details*]
   }
+  measure: avg_hours_to_resolve_from_new_excl_onhold {
+    type: average
+    label: "Avg hours to resolve - onhold status excluded"
+    value_format: "0.0"
+    sql: datediff('minute', ${fact_jira_issues.sla_start_timer_raw}, ${fact_jira_issues.resolution_day_raw}) / 60 - ${total_hours_as_onhold} ;;
+    drill_fields: [details*]
+  }
 
   #####################################
   #             SETS                  #
