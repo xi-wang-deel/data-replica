@@ -755,6 +755,21 @@ explore: fact_hofy_equipments {
   }
 }
 
+explore: fact_wework_accesses {
+  join: fact_contracts {
+    type: inner
+    relationship: one_to_one
+    sql_on: ${fact_contracts.contract_id} = ${fact_wework_accesses.contract_id};;
+  }
+
+  join: organizations {
+    from: dim_organization
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
+  }
+}
+
 explore: fact_payment_transactions {
   label: "Direct Transactions"
 }
