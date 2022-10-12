@@ -11,6 +11,7 @@
 
 select
     id,
+    status,
     jira_ticket_id,
     jira_ticket_key,
     jira_ticket_type,
