@@ -147,11 +147,11 @@ root_cause_input as (
                                 'product_general__perks__code_not_working',
                                 'product_general__perks__general_question_on_an_active_perk',
                                 'product_general__perks__other',
-                                'integrations_hofy_equipment_questions',
-                                'integrations_hofy_requesting_equipment',
-                                'integrations_hofy_returning_equipment',
-                                'integrations_hofy_invoices',
-                                'integrations_hofy_hofy_support') then 'Extra'
+                                'integrations__hofy__equipment_questions',
+                                'integrations__hofy__requesting_equipment',
+                                'integrations__hofy__returning_equipment',
+                                'integrations__hofy__invoices',
+                                'integrations__hofy__hofy_support') then 'Extra'
             when tfh.value in ('contractor_contracts__managing__contract_list_buttons_and_ui',
                                 'product_general__reports__general_information',
                                 'product_general__reports__issue_with_an_exisitng_report',
