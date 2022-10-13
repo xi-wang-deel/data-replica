@@ -161,6 +161,9 @@ dbt/logs/
 dbt/target/
 dbt/packages/
 
+# git 
+.gitkeep
+
 # looker
 looker/queries/
 

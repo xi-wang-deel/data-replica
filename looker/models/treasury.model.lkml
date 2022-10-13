@@ -4,7 +4,8 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
-include: "../views/dbt_treasury/*.view.lkml"
+include: "../views/dbt_treasury/*.view.lkml"  #to delete once every file is split into base/refined subfolders
+include: "../views/dbt_treasury/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
