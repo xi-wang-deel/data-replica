@@ -10,6 +10,8 @@ with stg_paid_campaign_day_aggr_country as (
         day,
         country,
         channel,
+        sum(impressions) as impressions,
+        sum(clicks) as clicks,
         sum(spend) as ad_spend_usd
     from --analytics.dbt_marketing.paid_performance_with_countries
         {{ ref('paid_performance_with_countries') }}
@@ -26,8 +28,7 @@ attribution_whole_funnel as (
         sum(occurences) as occurences
     from --transformation.dbt_attribution.attribution_whole_funnel_countries
         {{ ref('attribution_whole_funnel_countries') }}
-    where channel not in ('intercom', 'self_signup', 'event', 'webinar') --, 'partnerships')
-        and category != 'attribution_revenue'
+    where category != 'attribution_revenue'
     group by 1,2,3,4
 ),
 
@@ -120,7 +121,9 @@ unioned as (
         channel,
         category,
         sum(unattributed_and_attributed) as unattributed_and_attributed,
-        null as ad_spend
+        null as ad_spend,
+        null as impressions,
+        null as clicks
     from other_split_logic_applied
     group by 1,2,3,4
     union
@@ -130,7 +133,9 @@ unioned as (
         channel,
         category,
         sum(attributed) as unattributed_and_attributed,
-        null as ad_spend
+        null as ad_spend,
+        null as impressions,
+        null as clicks
     from other_only_attributed
     group by 1,2,3,4
     union
@@ -138,9 +143,11 @@ unioned as (
         day as period,
         country,
         channel,
-        'ad_spend' as category,
+        'platform_data' as category,
         null as unattributed_and_attributed,
-        sum(ad_spend_usd) as ad_spend
+        sum(ad_spend_usd) as ad_spend,
+        sum(impressions) as impressions,
+        sum(clicks) as clicks
     from stg_paid_campaign_day_aggr_country
     group by 1,2,3
 )
@@ -158,7 +165,9 @@ select
     sum(case when u.category = 'attribution_demo_completed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_completed,
     sum(case when u.category = 'attribution_demo_converted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_converted,
     sum(case when u.category = 'attribution_demo_closed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_closed,
-    sum(case when u.category = 'ad_spend' then u.ad_spend else 0 end) as ad_spend
+    sum(case when u.category = 'platform_data' then u.ad_spend else 0 end) as ad_spend,
+    sum(case when u.category = 'platform_data' then u.impressions else 0 end) as impressions,
+    sum(case when u.category = 'platform_data' then u.clicks else 0 end) as clicks
 from unioned u
 left join {{ ref('dim_country') }} as dc
     on u.country = dc.name

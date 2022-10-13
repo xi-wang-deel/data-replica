@@ -80,6 +80,23 @@ view: multi_channel_overview_country_dashboard {
     drill_fields: []
   }
 
+  measure: demo_form_submitted {
+    type: sum
+    value_format: "#########"
+    sql:${TABLE}."DEMO_FORM_SUBMITTED" ;;
+    drill_fields: []
+  }
+
+  measure: demo_form_submitted_MTD {
+    type: sum
+    value_format: "#########"
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
+    THEN ${TABLE}."DEMO_FORM_SUBMITTED" ELSE NULL END ;;
+    drill_fields: []
+  }
+
   measure: demo_booked {
     type: sum
     value_format: "#########"
@@ -162,10 +179,51 @@ view: multi_channel_overview_country_dashboard {
     drill_fields: []
   }
 
+  measure: impressions {
+    type: sum
+    value_format: "#########"
+    sql: ${TABLE}."IMPRESSIONS" ;;
+    drill_fields: []
+  }
+
+  measure: clicks {
+    type: sum
+    value_format: "#########"
+    sql: ${TABLE}."CLICKS" ;;
+    drill_fields: []
+  }
+
+  measure: CTR {
+      type:  number
+      value_format_name: percent_2
+      sql: ${clicks}/NULLIF(${impressions},0) ;;
+      drill_fields: []
+    }
+
+  #---COSTS---#
+
+  measure: cost_per_unique {
+    type:  number
+    value_format_name: usd
+    sql: ${ad_spend}/NULLIF(${uniques},0) ;;
+  }
+
+  measure: cost_per_demo_form_submitted {
+    type:  number
+    value_format_name: usd
+    sql: ${ad_spend}/NULLIF(${demo_form_submitted},0) ;;
+  }
+
   measure: cost_per_demo_booked {
     type:  number
     value_format_name: usd
     sql: ${ad_spend}/NULLIF(${demo_booked},0) ;;
+  }
+
+  measure: cost_per_demo_completed {
+    type:  number
+    value_format_name: usd
+    sql: ${ad_spend}/NULLIF(${demo_completed},0) ;;
   }
 
   measure: cost_per_demo_converted {
@@ -178,6 +236,28 @@ view: multi_channel_overview_country_dashboard {
     type:  number
     value_format_name: usd
     sql: ${ad_spend}/NULLIF(${demo_closed},0) ;;
+  }
+
+  measure: CPC {
+      type:  number
+      value_format_name: usd
+      sql: ${ad_spend}/NULLIF(${clicks},0) ;;
+      drill_fields: []
+    }
+
+    measure: CPM {
+      type:  number
+      value_format_name: usd
+      sql: ${ad_spend}/NULLIF((${impressions}/1000),0) ;;
+      drill_fields: []
+    }
+
+  #---RATIOS---#
+
+  measure: ratio_demo_form_submitted_to_booked {
+    type:  number
+    value_format_name: percent_2
+    sql: ${demo_booked}/NULLIF(${demo_form_submitted},0) ;;
   }
 
   measure: ratio_demo_booked_to_converted {
@@ -203,5 +283,4 @@ view: multi_channel_overview_country_dashboard {
     value_format_name: percent_2
     sql: ${demo_booked}/NULLIF(${uniques},0) ;;
   }
-
 }
