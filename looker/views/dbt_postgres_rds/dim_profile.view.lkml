@@ -439,6 +439,12 @@ view: dim_profile {
     sql: ${TABLE}."IS_HRIS_BETA_FLAG" ;;
   }
 
+  dimension: is_unsubscribed {
+    type: yesno
+    description: "Flags (yes/no) if a given email unsubscribed from one of platforms (sendgrid/outreach/hubspot)"
+    sql: ${TABLE}."IS_UNSUBSCRIBED" ;;
+  }
+
   ######################
   # CUSTOM DIMENSIONS
   ######################
