@@ -30,7 +30,7 @@ view: fact_wework_accesses {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_AT";;
   }
 
   dimension: jira_ticket_id {
@@ -59,7 +59,7 @@ view: fact_wework_accesses {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."UPDATED_AT";;
   }
 
   measure: count_wework_passes {
