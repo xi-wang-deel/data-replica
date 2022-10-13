@@ -1649,8 +1649,10 @@ combine as (
                 then 'TechOps - Product Bug Reporting & Technical Operations Request'
             when ilsp.project_key in ('OSHD', 'COHD') and (coalesce(ilsp.issue_type, ort2.value) ilike '%EX%')
                 then 'Employee Experience Service Desk'
-            when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, ort2.value) ilike '%Fintech%'
+            when ilsp.project_key in ('OSHD', 'COHD') and (coalesce(ilsp.issue_type, ort2.value) ilike '%Fintech%' and coalesce(ilsp.issue_type, ort2.value) not ilike '%FinTech - FinCrime%')
                 then 'Fintech Service Desk'
+            when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, ort2.value) ilike '%FinTech - FinCrime%'
+                then 'FinCrime Service Desk'
             when ilsp.project_key in ('OSHD', 'COHD') and (coalesce(ilsp.issue_type, ort2.value) ilike '%Core Operations%' or ilsp.issue_type in ('TechOps - Deposit Refunds'))
                 then 'Core Operations Service Desk'
             when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, ort2.value) ilike '%Expansion Operations%'
