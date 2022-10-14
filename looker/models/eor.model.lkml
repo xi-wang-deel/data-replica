@@ -516,3 +516,15 @@ explore: eor_payslip_approvals {
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
+
+named_value_format: duration_minutes {
+  value_format: "0.0 \" min\""
+}
+
+named_value_format: duration_hours {
+  value_format: "0.0 \" h\""
+}
+
+named_value_format: duration_days {
+  value_format: "0.0 \" d\""
+}

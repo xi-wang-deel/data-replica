@@ -167,6 +167,7 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Processing times"
     label: "AVG duration - EX checks [hours]"
     sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
     filters: [event_name: "EX reviewed and approved Work Eligibility,
       EX reviewed and rejected Work Eligibility,
       EX reviewed and approved Work Eligibility after on-hold,
@@ -205,6 +206,7 @@ view: fact_eor_employee_onboarding_logs {
       'EX reviewed and approved additional details',
       'EX reviewed and rejected additional details',
       'EX Sends EA') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
       EX reviewed and approved Work Eligibility,
@@ -226,6 +228,7 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Processing times"
     label: "AVG duration - EA sent [hours]"
     sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
     filters: [event_name: "EX Sends EA"]
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
@@ -237,6 +240,7 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Processing times"
     label: "MEDIAN duration - EA sent [hours]"
     sql: median(case when ${event_name} in ('EX Sends EA') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
       EX Sends EA"
@@ -248,6 +252,7 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Processing times"
     label: "AVG duration - Additional Details check [hours]"
     sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
     filters: [event_name: "EX reviewed and approved additional details,
       EX reviewed and rejected additional details"]
     drill_fields: [detail*]
@@ -261,6 +266,7 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Processing times"
     label: "MEDIAN duration - Additional Details check [hours]"
     sql: median(case when ${event_name} in ('EX reviewed and approved additional details', 'EX reviewed and rejected additional details') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
       EX reviewed and approved additional details,
@@ -273,6 +279,7 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Processing times"
     label: "AVG duration - Work Eligibility check [hours]"
     sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
     filters: [event_name: "EX reviewed and approved Work Eligibility,
       EX reviewed and rejected Work Eligibility,
       EX reviewed and approved Work Eligibility after on-hold"]
@@ -290,6 +297,7 @@ view: fact_eor_employee_onboarding_logs {
     sql: median(case when ${event_name} in ('EX reviewed and approved Work Eligibility',
       'EX reviewed and rejected Work Eligibility',
       'EX reviewed and approved Work Eligibility after on-hold') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
       EX reviewed and approved Work Eligibility,
@@ -303,6 +311,7 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Processing times"
     label: "AVG duration - Compliance Docs check [hours]"
     sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
     filters: [event_name: "EX reviewed and approved Compliance Docs,
       EX reviewed and rejected Compliance Docs,
       EX reviewed Compliance Docs and needs additional employee submit"]
@@ -320,6 +329,7 @@ view: fact_eor_employee_onboarding_logs {
     sql: median(case when ${event_name} in ('EX reviewed and approved Compliance Docs',
       'EX reviewed and rejected Compliance Docs',
       'EX reviewed Compliance Docs and needs additional employee submit') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
       EX reviewed and approved Compliance Docs,
@@ -333,6 +343,7 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Processing times"
     label: "AVG duration - Payroll check [hours]"
     sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
     filters: [event_name: "EX reviewed and approved Payroll and compliance details"]
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
@@ -344,6 +355,7 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Processing times"
     label: "MEDIAN duration - Payroll check [hours]"
     sql: median(case when ${event_name} in ('EX reviewed and approved Payroll and compliance details') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
       EX reviewed and approved Payroll and compliance details"
