@@ -45,8 +45,110 @@ select
     o.shield_first_pay_cycle_c as shield_first_pay_cycle,
 
     o.main_pain_points_c,
-    o.main_value_c
+    o.main_value_c,
+    case
+        when h_stages.stage_name = 'Evaluation'
+            then days_in_stage
+        else null
+    end as days_in_Evaluation,
+    case
+        when h_stages.stage_name = 'Interest'
+            then days_in_stage
+        else null
+    end as days_in_Interest,
+    case
+        when h_stages.stage_name = 'Onboarding'
+            then days_in_stage
+        else null
+    end as days_in_Onboarding,
+    case
+        when h_stages.stage_name = 'Mutual Agreement'
+            then days_in_stage
+        else null
+    end as days_in_MutualAgreement,
+    case
+        when h_stages.stage_name = 'Pre-Qualification'
+            then days_in_stage
+        else null
+    end as days_in_PreQualification,
+    case
+        when h_stages.stage_name = 'Sales Qualified'
+            then days_in_stage
+        else null
+    end as days_in_SalesQualified,
+        case
+        when h_stages.stage_name = 'Unqualified'
+            then days_in_stage
+        else null
+    end as days_in_Unqualified,
+    case
+        when h_stages.stage_name = 'Demo Set'
+            then days_in_stage
+        else null
+    end as days_in_DemoSet,
+        case
+        when h_stages.stage_name = '1st Demo Follow up'
+            then days_in_stage
+        else null
+    end as days_in_1stDemoFollowup,
+    case
+        when h_stages.stage_name = 'Interested'
+            then days_in_stage
+        else null
+    end as days_in_Interested,
+    case
+        when h_stages.stage_name = 'Agreement'
+            then days_in_stage
+        else null
+    end as days_in_Agreement,
+    case
+        when h_stages.stage_name = 'First Client to Deel'
+            then days_in_stage
+        else null
+    end as days_in_FirstClienttoDeel,
+    case
+        when h_stages.stage_name in ('Proposal / Negotiation','Proposal/Negotiation')
+            then days_in_stage
+        else null
+    end as days_in_ProposalNegotiation,
+    case
+        when h_stages.stage_name = 'Onboarding Scheduled'
+            then days_in_stage
+        else null
+    end as days_in_OnboardingScheduled,
+    case
+        when h_stages.stage_name = 'Proposal'
+            then days_in_stage
+        else null
+    end as days_in_Proposal,
+    case
+        when h_stages.stage_name = 'Onboarding Complete'
+            then days_in_stage
+        else null
+    end as days_in_OnboardingComplete,
+    case
+        when h_stages.stage_name = 'Vendor of Choice'
+            then days_in_stage
+        else null
+    end as days_in_VendorofChoice,
+    case
+        when h_stages.stage_name = 'Future'
+            then days_in_stage
+        else null
+    end as days_in_Future,
+    case
+        when h_stages.stage_name = 'Closed'
+            then days_in_stage
+        else null
+    end as days_in_Closed,
+    case
+        when h_stages.stage_name = 'Self-onboarding'
+            then days_in_stage
+        else null
+    end as days_in_SelfOnboarding
+
+
 from {{ source('salesforce','opportunity') }} o
+left join {{ ref('active_salesforce_historic_stages') }} as h_stages
+on h_stages.opportunity_id = o.id
 order by 1
-
-
