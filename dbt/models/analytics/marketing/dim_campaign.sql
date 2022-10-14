@@ -15,6 +15,15 @@ with platform_camp_raw as (
     )
     union
     (select distinct
+        campaign_name,
+        campaign_id,
+        channel
+    from
+        {{ ref('stg_paid_campaign_day_country_aggr') }}
+        --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
+    )
+    union
+    (select distinct
         a.campaign as campaign_name,
         0::text as campaign_id,
         a.channel
@@ -31,6 +40,14 @@ with platform_camp_raw as (
         and not (a.campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
         and (a.campaign is not null or a.campaign != '')
     )
+),
+
+platform_camp_raw_unique as (
+    select distinct
+        campaign_name,
+        channel,
+        last_value(campaign_id) over (partition by campaign_name, channel order by campaign_id) as campaign_id
+    from platform_camp_raw
 ),
 
 platform_camp_type_region as (
@@ -235,11 +252,11 @@ platform_camp_type_region as (
          else 'other'
     end as ad_type
     from
-        platform_camp_raw
+        platform_camp_raw_unique
 )
 
 select
-    {{ dbt_utils.surrogate_key(['campaign_name', 'campaign_id', 'channel']) }} as pk,
+    {{ dbt_utils.surrogate_key(['campaign_name', 'channel']) }} as pk,
     campaign_name,
     campaign_id,
     channel,
