@@ -187,6 +187,11 @@ view: tickets{
     sql: ${TABLE}.last_handoff_at ;;
   }
 
+  dimension: hs_since_handoff{
+    type: number
+    sql: datediff(hour, ${handoff_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
   dimension: handoff_destination {
     type: string
     sql: ${TABLE}.handoff_destination ;;
@@ -249,6 +254,11 @@ view: tickets{
     sql: ${TABLE}.tag_internal_breach_at ;;
   }
 
+  dimension: hs_since_internal_breach{
+    type: number
+    sql: datediff(hour, ${internal_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
   dimension: is_externally_breached {
     type: yesno
     sql: ${TABLE}.is_externally_breached ;;
@@ -269,6 +279,11 @@ view: tickets{
     sql: ${TABLE}.tag_external_breach_at ;;
   }
 
+  dimension: hs_since_external_breach{
+    type: number
+    sql: datediff(hour, ${externally_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
   dimension: is_extendedly_breached {
     type: yesno
     sql: ${TABLE}.is_extendedly_breached ;;
@@ -287,6 +302,11 @@ view: tickets{
       year
     ]
     sql: ${TABLE}.tag_extended_breach_at ;;
+  }
+
+  dimension: hs_since_extended_breach{
+    type: number
+    sql: datediff(hour, ${extendedly_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
   dimension: is_resolution_sla_breached {
