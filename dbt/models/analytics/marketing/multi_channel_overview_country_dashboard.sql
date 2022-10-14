@@ -150,30 +150,97 @@ unioned as (
         sum(clicks) as clicks
     from stg_paid_campaign_day_aggr_country
     group by 1,2,3
+),
+
+final_metrics as (
+    select
+        u.period,
+        dc.deel_region as region,
+        rt.region_tier as tier,
+        u.country,
+        u.channel,
+        sum(case when u.category = 'attribution_uniques' then round(u.unattributed_and_attributed, 1) else 0 end) as uniques,
+        sum(case when u.category = 'attribution_demo_form_submitted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_form_submitted,
+        sum(case when u.category = 'attribution_demo_booked' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_booked,
+        sum(case when u.category = 'attribution_demo_completed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_completed,
+        sum(case when u.category = 'attribution_demo_converted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_converted,
+        sum(case when u.category = 'attribution_demo_closed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_closed,
+        sum(case when u.category = 'platform_data' then u.ad_spend else 0 end) as ad_spend,
+        sum(case when u.category = 'platform_data' then u.impressions else 0 end) as impressions,
+        sum(case when u.category = 'platform_data' then u.clicks else 0 end) as clicks
+    from unioned u
+    left join --analytics.dbt.dim_country as dc
+        {{ ref('dim_country') }} as dc
+        on u.country = dc.name
+    left join --raw.google_sheets.dim_region_tiers rt
+        {{ source('google_sheets','dim_region_tiers') }} as rt
+        on dc.name = rt.country_name
+        and dc.deel_region = rt.deel_region
+    group by 1,2,3,4,5
+),
+
+expected_rate_calculation_channel_base as (
+    select
+        date_trunc(month, period) as period_month,
+        region,
+        country,
+        channel,
+        sum(demo_converted) as converted_sum,
+        sum(demo_closed) as closed_sum
+    from final_metrics
+    group by 1,2,3,4
+),
+
+expected_rate_calculation_channel as (
+    select
+        period_month,
+        region,
+        country,
+        channel,
+        converted_sum,
+        closed_sum,
+        --country
+        sum(converted_sum) over (partition by country, channel order by period_month rows between 9 preceding and 4 preceding) as converted_base_country,
+        sum(closed_sum) over (partition by country, channel order by period_month rows between 9 preceding and 4 preceding) as closed_won_base_country,
+        iff(sum(converted_sum) over (partition by country, channel order by period_month rows between 9 preceding and 4 preceding) > 0,
+            sum(closed_sum) over (partition by country, channel order by period_month rows between 9 preceding and 4 preceding) * 1.0 /
+                sum(converted_sum) over (partition by country, channel order by period_month rows between 9 preceding and 4 preceding), 0) as conv_closed_ratio_country,
+        --region
+        sum(converted_sum) over (partition by region, channel order by period_month rows between 9 preceding and 4 preceding) as converted_base_region,
+        sum(closed_sum) over (partition by region, channel order by period_month rows between 9 preceding and 4 preceding) as closed_won_base_region,
+        iff(sum(converted_sum) over (partition by region, channel order by period_month rows between 9 preceding and 4 preceding) > 0,
+            sum(closed_sum) over (partition by region, channel order by period_month rows between 9 preceding and 4 preceding) * 1.0 /
+                sum(converted_sum) over (partition by region, channel order by period_month rows between 9 preceding and 4 preceding), 0) as conv_closed_ratio_region
+    from expected_rate_calculation_channel_base
 )
 
 select
-    {{ dbt_utils.surrogate_key(['period', 'country', 'channel']) }} as pk,
-    u.period,
-    dc.deel_region as region,
-    rt.region_tier as tier,
-    u.country,
-    u.channel,
-    sum(case when u.category = 'attribution_uniques' then round(u.unattributed_and_attributed, 1) else 0 end) as uniques,
-    sum(case when u.category = 'attribution_demo_form_submitted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_form_submitted,
-    sum(case when u.category = 'attribution_demo_booked' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_booked,
-    sum(case when u.category = 'attribution_demo_completed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_completed,
-    sum(case when u.category = 'attribution_demo_converted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_converted,
-    sum(case when u.category = 'attribution_demo_closed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_closed,
-    sum(case when u.category = 'platform_data' then u.ad_spend else 0 end) as ad_spend,
-    sum(case when u.category = 'platform_data' then u.impressions else 0 end) as impressions,
-    sum(case when u.category = 'platform_data' then u.clicks else 0 end) as clicks
-from unioned u
-left join {{ ref('dim_country') }} as dc
-    on u.country = dc.name
-left join --raw.google_sheets.dim_region_tiers rt
-    {{ source('google_sheets','dim_region_tiers') }} as rt
-    on dc.name = rt.country_name
-    and dc.deel_region = rt.deel_region
-group by 1,2,3,4,5,6
-order by 5 desc, 6
+    {{ dbt_utils.surrogate_key(['f.period', 'f.country', 'f.channel']) }} as pk,
+    f.period,
+    f.region,
+    f.tier,
+    f.country,
+    f.channel,
+    e.conv_closed_ratio_country,
+    e.conv_closed_ratio_region,
+    e.converted_base_country,
+    e.closed_won_base_country,
+    e.converted_base_region,
+    e.closed_won_base_region,
+    sum(f.uniques) as uniques,
+    sum(f.demo_form_submitted) as demo_form_submitted,
+    sum(f.demo_booked) as demo_booked,
+    sum(f.demo_completed) as demo_completed,
+    sum(f.demo_converted) as demo_converted,
+    ceil(sum(f.demo_converted) * e.conv_closed_ratio_country, 1) as expected_demo_closed_country,
+    ceil(sum(f.demo_converted) * e.conv_closed_ratio_region, 1) as expected_demo_closed_region,
+    sum(f.demo_closed) as demo_closed,
+    sum(f.ad_spend) as ad_spend,
+    sum(f.impressions) as impressions,
+    sum(f.clicks) as clicks
+from final_metrics f
+left join expected_rate_calculation_channel e
+    on e.period_month = date_trunc(month, f.period)
+    and e.country = f.country
+    and e.channel = f.channel
+group by 1,2,3,4,5,6,7,8,9,10,11,12

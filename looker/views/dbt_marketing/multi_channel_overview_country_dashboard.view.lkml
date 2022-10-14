@@ -59,6 +59,37 @@ view: multi_channel_overview_country_dashboard {
           ;;
   }
 
+  dimension: conv_closed_ratio_country {
+    type: number
+    sql: ${TABLE}."CONV_CLOSED_RATIO_COUNTRY" ;;
+  }
+
+  dimension: conv_closed_ratio_region {
+    type: number
+    sql: ${TABLE}."CONV_CLOSED_RATIO_REGION" ;;
+  }
+
+  dimension: converted_base_country {
+    type: number
+    sql: ${TABLE}."CONVERTED_BASE_COUNTRY" ;;
+  }
+
+  dimension: closed_won_base_country {
+    type: number
+    sql: ${TABLE}."CLOSED_WON_BASE_COUNTRY" ;;
+  }
+
+  dimension: converted_base_region {
+    type: number
+    sql: ${TABLE}."CONVERTED_BASE_REGION" ;;
+  }
+
+  dimension: closed_won_base_region {
+    type: number
+    sql: ${TABLE}."CLOSED_WON_BASE_REGION" ;;
+  }
+
+
   ################
   #---MEASURES---#
   ################
@@ -145,6 +176,40 @@ view: multi_channel_overview_country_dashboard {
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
     THEN ${TABLE}."DEMO_CONVERTED" ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: expected_demo_closed_country {
+    type: sum
+    value_format: "#########"
+    sql: ${TABLE}."EXPECTED_DEMO_CLOSED_COUNTRY" ;;
+    drill_fields: []
+  }
+
+  measure: expected_demo_closed_country_MTD {
+    type: sum
+    value_format: "#########"
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
+    THEN ${TABLE}."EXPECTED_DEMO_CLOSED_COUNTRY" ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: expected_demo_closed_region {
+    type: sum
+    value_format: "#########"
+    sql: ${TABLE}."EXPECTED_DEMO_CLOSED_REGION" ;;
+    drill_fields: []
+  }
+
+  measure: expected_demo_closed_region_MTD {
+    type: sum
+    value_format: "#########"
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
+    THEN ${TABLE}."EXPECTED_DEMO_CLOSED_REGION" ELSE NULL END ;;
     drill_fields: []
   }
 
