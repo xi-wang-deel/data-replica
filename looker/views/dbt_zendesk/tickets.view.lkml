@@ -838,6 +838,13 @@ view: tickets{
     group_label: "Processing times"
   }
 
+  dimension: hours_to_solve_excluding_onhold_and_pending {
+    type: number
+    sql: 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) ;;
+    group_label: "Processing times"
+  }
+
+
 
 ### proxy calculation for chats 1st assigment (temporary)
 
@@ -3039,6 +3046,20 @@ view: tickets{
   measure: avg_hours_to_solve_excluding_onhold {
     type: average
     sql:  1.00 * ${hours_to_solve_excluding_onhold} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: avg_hours_to_solve_excluding_onhold_and_pending {
+    type: average
+    sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_hours_to_solve_excluding_onhold_and_pending {
+    type: median
+    sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
     value_format_name: decimal_2
     drill_fields: [response_detail*]
   }
