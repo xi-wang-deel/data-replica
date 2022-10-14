@@ -27,6 +27,13 @@ view: fact_eor_employee_onboarding_logs {
     sql: ${TABLE}."EVENT_NAME" ;;
   }
 
+
+  dimension: is_most_recent_event_type  {
+    type: yesno
+    sql: ${TABLE}."IS_MOST_RECENT_EVENT_TYPE" ;;
+    description: "Flag indicating if each event type is most recent one per onboarding."
+  }
+
   dimension: next_id {
     type: number
     sql: ${TABLE}."NEXT_ID" ;;
