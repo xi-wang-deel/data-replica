@@ -677,6 +677,15 @@ view: churn_and_retention_2mth {
     drill_fields: [main_meta_drill*, current_revenue]
   }
 
+  measure: avg_current_revenue {
+    label: "Avg Current Revenue"
+    type: average
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."CURRENT_REVENUE" ;;
+    drill_fields: [main_meta_drill*, avg_current_revenue]
+  }
+
   measure: active_org {
     label: "Count Active Orgs"
     type: sum
