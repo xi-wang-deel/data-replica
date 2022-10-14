@@ -39,6 +39,7 @@ view: fact_eor_employee_onboarding_logs {
 
   dimension: unique_key {
     type: string
+    primary_key: yes
     sql: ${TABLE}."UNIQUE_KEY" ;;
   }
 
@@ -85,8 +86,128 @@ view: fact_eor_employee_onboarding_logs {
     sql: CAST(${TABLE}."PREVIOUS_STATUS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: is_actioner_deel_agent {
+    type: yesno
+    sql: case when ${TABLE}."ACTIONER_EMAIL" ilike any('%@deel.%', '%@letsdeel.%') then true else false end;;
+  }
+
   measure: count {
     type: count
-    drill_fields: [event_name]
+    drill_fields: [detail*]
+  }
+
+  measure: count_ea_sent {
+    type: count
+    label: "Count actions - EA sent"
+    filters: [event_name: "EX Sends EA"]
+    drill_fields: [detail*]
+    description: "Count following events:
+                  EX Sends EA"
+  }
+
+  measure: count_additional_info_approved {
+    type: count
+    label: "Count actions - Additional info approved"
+    filters: [event_name: "EX reviewed and approved additional details"]
+    drill_fields: [detail*]
+    description: "Count following events:
+                  EX reviewed and approved additional details"
+  }
+
+  measure: count_ex_checks {
+    type: count
+    label: "Count actions - EX compliance checks"
+    filters: [event_name: "EX reviewed and approved Work Eligibility,
+            EX reviewed and approved Compliance Docs,
+            EX reviewed and approved Payroll and compliance details,
+            EX reviewed and rejected Compliance Docs,
+            EX reviewed and rejected Work Eligibility,
+            EX reviewed and approved Work Eligibility after on-hold,
+            EX reviewed and rejected additional details,
+            EX reviewed Compliance Docs and needs additional employee submit"]
+    drill_fields: [detail*]
+    description: "Count following events:
+            EX reviewed and approved Work Eligibility,
+            EX reviewed and approved Compliance Docs,
+            EX reviewed and approved Payroll and compliance details,
+            EX reviewed and rejected Compliance Docs,
+            EX reviewed and rejected Work Eligibility,
+            EX reviewed and approved Work Eligibility after on-hold,
+            EX reviewed and rejected additional details,
+            EX reviewed Compliance Docs and needs additional employee submit"
+  }
+
+  measure: avg_processing_time_ex_checks_hours {
+    type: average
+    label: "AVG EX turnaround time [hours]"
+    sql: ${duration_in_hours} ;;
+    filters: [event_name: "EX reviewed and approved Work Eligibility,
+            EX reviewed and approved Compliance Docs,
+            EX reviewed and approved Payroll and compliance details,
+            EX reviewed and rejected Compliance Docs,
+            EX reviewed and rejected Work Eligibility,
+            EX reviewed and approved Work Eligibility after on-hold,
+            EX reviewed and rejected additional details,
+            EX reviewed Compliance Docs and needs additional employee submit,
+            EX reviewed and approved additional details,
+            EX Sends EA"]
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+            EX reviewed and approved Work Eligibility,
+            EX reviewed and approved Compliance Docs,
+            EX reviewed and approved Payroll and compliance details,
+            EX reviewed and rejected Compliance Docs,
+            EX reviewed and rejected Work Eligibility,
+            EX reviewed and approved Work Eligibility after on-hold,
+            EX reviewed and rejected additional details,
+            EX reviewed Compliance Docs and needs additional employee submit,
+            EX reviewed and approved additional details,
+            EX Sends EA"
+  }
+
+  measure: median_processing_time_ex_checks_hours {
+    type: number
+    label: "MEDIAN EX turnaround time [hours]"
+    sql: median(case when ${event_name} in ('EX reviewed and approved Work Eligibility',
+            'EX reviewed and approved Compliance Docs',
+            'EX reviewed and approved Payroll and compliance details',
+            'EX reviewed and rejected Compliance Docs',
+            'EX reviewed and rejected Work Eligibility',
+            'EX reviewed and approved Work Eligibility after on-hold',
+            'EX reviewed and rejected additional details',
+            'EX reviewed Compliance Docs and needs additional employee submit',
+            'EX reviewed and approved additional details',
+            'EX Sends EA') then ${duration_in_hours} end) ;;
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+              EX reviewed and approved Work Eligibility,
+              EX reviewed and approved Compliance Docs,
+              EX reviewed and approved Payroll and compliance details,
+              EX reviewed and rejected Compliance Docs,
+              EX reviewed and rejected Work Eligibility,
+              EX reviewed and approved Work Eligibility after on-hold,
+              EX reviewed and rejected additional details,
+              EX reviewed Compliance Docs and needs additional employee submit,
+              EX reviewed and approved additional details,
+              EX Sends EA"
+  }
+
+################
+#     SETS     #
+################
+
+  set: detail {
+    fields: [
+    onboarding_flow_id,
+    event_name,
+    previous_status,
+    previous_status_timestamp_time,
+    next_status,
+    next_status_timestamp_time,
+    duration_in_hours,
+    duration_in_minutes,
+    actioner_email,
+    is_actioner_deel_agent
+    ]
   }
 }
