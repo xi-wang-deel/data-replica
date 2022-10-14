@@ -57,20 +57,20 @@ norah_spam_tagged_or_csm as (
 
 tags_inserted_at as (
     select tg.ticket_id,
-           max(case when tg.tag in ('escalated_to_payroll') then tg.updated end) as tag_cx_handoff_to_payroll_at,
-           max(case when tg.tag in ('escalate_to_kyc') then tg.updated end) as tag_cx_handoff_to_fincrime_at,
-           max(case when tg.tag in ('escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then tg.updated end) as tag_cx_handoff_to_ex_at,
-           max(case when tg.tag in ('escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then tg.updated end) as tag_last_handoff_at,
-           max(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
-           max(case when tg.tag in ('jira_escalated') then tg.updated end) as tag_jira_escalated_at,
-           max(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'jira_escalated') then tg.updated end) as max_escalated_at,
-           max(case when tg.tag in ('support_internal_sla_breach') then tg.updated end) as tag_internal_breach_at,
-           max(case when tg.tag in ('support_external_sla_breach') then tg.updated end) as tag_external_breach_at,
-           max(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at
+           min(case when tg.tag in ('escalated_to_payroll') then tg.updated end) as tag_cx_handoff_to_payroll_at,
+           min(case when tg.tag in ('escalate_to_kyc') then tg.updated end) as tag_cx_handoff_to_fincrime_at,
+           min(case when tg.tag in ('escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then tg.updated end) as tag_cx_handoff_to_ex_at,
+           min(case when tg.tag in ('escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'escalate_to_kyc') then tg.updated end) as tag_last_handoff_at,
+           min(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
+           min(case when tg.tag in ('jira_escalated') then tg.updated end) as tag_jira_escalated_at,
+           min(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'jira_escalated') then tg.updated end) as max_escalated_at,
+           min(case when tg.tag in ('support_internal_sla_breach') then tg.updated end) as tag_internal_breach_at,
+           min(case when tg.tag in ('support_external_sla_breach') then tg.updated end) as tag_external_breach_at,
+           min(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at
     from {{ source('zendesk_support', 'ticket_tag_history') }} as tg
-    where tg.tag in ('claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach')
+    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach')
     and tg.tagged = true
-    and tg.user_id != 387334646758
+    and tg.user_id not in (387334646758, 9673283190289)
     group by 1
 ),
 
@@ -573,8 +573,9 @@ base as (
             when tia.tag_cx_handoff_to_ex_at = tia.tag_last_handoff_at then 'EX'
         end as handoff_destination,
         case
-            when handoff_destination is not null and last_handoff_at < (current_timestamp() - interval '25 hours') and tsd.hold_status_duration_hours > 25 then true
+            when handoff_destination is not null and last_handoff_at < (current_timestamp() - interval '27 hours') and tsd.hold_status_duration_hours > 24 then true   --27hs cause of GMT time
         end as is_delayed_handoff,
+        tsd.hold_status_duration_hours,
         tag_internal_breach_at,
         tag_external_breach_at,
         tag_extended_breach_at,
@@ -793,6 +794,7 @@ select
     t.last_handoff_at,   --- For SOP L2 only
     t.handoff_destination,
     t.is_delayed_handoff,
+    t.hold_status_duration_hours,
     t.tag_internal_breach_at,
     t.tag_external_breach_at,
     t.tag_extended_breach_at,
