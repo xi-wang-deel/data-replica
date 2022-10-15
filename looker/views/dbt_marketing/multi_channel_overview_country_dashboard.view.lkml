@@ -59,40 +59,23 @@ view: multi_channel_overview_country_dashboard {
           ;;
   }
 
-  dimension: conv_closed_ratio_country {
-    type: number
-    sql: ${TABLE}."CONV_CLOSED_RATIO_COUNTRY" ;;
-  }
-
-  dimension: conv_closed_ratio_region {
-    type: number
-    sql: ${TABLE}."CONV_CLOSED_RATIO_REGION" ;;
-  }
-
-  dimension: converted_base_country {
-    type: number
-    sql: ${TABLE}."CONVERTED_BASE_COUNTRY" ;;
-  }
-
-  dimension: closed_won_base_country {
-    type: number
-    sql: ${TABLE}."CLOSED_WON_BASE_COUNTRY" ;;
-  }
-
-  dimension: converted_base_region {
-    type: number
-    sql: ${TABLE}."CONVERTED_BASE_REGION" ;;
-  }
-
-  dimension: closed_won_base_region {
-    type: number
-    sql: ${TABLE}."CLOSED_WON_BASE_REGION" ;;
-  }
-
-
   ################
   #---MEASURES---#
   ################
+
+  measure: converted_base_region {
+    type: sum
+    value_format: "#########"
+    sql: ${TABLE}."CONVERTED_BASE_REGION" ;;
+    drill_fields: []
+  }
+
+  measure: closed_won_base_region {
+    type: sum
+    value_format: "#########"
+    sql: ${TABLE}."CLOSED_WON_BASE_REGION" ;;
+    drill_fields: []
+  }
 
   measure: uniques {
     type: sum
@@ -179,27 +162,10 @@ view: multi_channel_overview_country_dashboard {
     drill_fields: []
   }
 
-  measure: expected_demo_closed_country {
-    type: sum
-    value_format: "#########"
-    sql: ${TABLE}."EXPECTED_DEMO_CLOSED_COUNTRY" ;;
-    drill_fields: []
-  }
-
-  measure: expected_demo_closed_country_MTD {
-    type: sum
-    value_format: "#########"
-    sql:
-    CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
-    THEN ${TABLE}."EXPECTED_DEMO_CLOSED_COUNTRY" ELSE NULL END ;;
-    drill_fields: []
-  }
-
   measure: expected_demo_closed_region {
     type: sum
     value_format: "#########"
-    sql: ${TABLE}."EXPECTED_DEMO_CLOSED_REGION" ;;
+    sql: ${demo_converted} * NULLIF(${ratio_demo_converted_to_closed_expected},0) ;;
     drill_fields: []
   }
 
@@ -209,7 +175,7 @@ view: multi_channel_overview_country_dashboard {
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
-    THEN ${TABLE}."EXPECTED_DEMO_CLOSED_REGION" ELSE NULL END ;;
+    THEN ${demo_converted} * NULLIF(${ratio_demo_converted_to_closed_expected},0) ELSE NULL END ;;
     drill_fields: []
   }
 
@@ -318,6 +284,12 @@ view: multi_channel_overview_country_dashboard {
     }
 
   #---RATIOS---#
+
+  measure: ratio_demo_converted_to_closed_expected {
+    type:  number
+    value_format_name: percent_2
+    sql: ${closed_won_base_region}/NULLIF(${converted_base_region},0) ;;
+  }
 
   measure: ratio_demo_form_submitted_to_booked {
     type:  number
