@@ -163,14 +163,14 @@ view: multi_channel_overview_country_dashboard {
   }
 
   measure: expected_demo_closed_region {
-    type: sum
+    type: number
     value_format: "#########"
     sql: ${demo_converted} * NULLIF(${ratio_demo_converted_to_closed_expected},0) ;;
     drill_fields: []
   }
 
   measure: expected_demo_closed_region_MTD {
-    type: sum
+    type: number
     value_format: "#########"
     sql:
     CASE WHEN
