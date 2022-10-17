@@ -72,7 +72,7 @@ explore: financial_account {
     type: left_outer
     relationship: many_to_one
     sql_on: ${forecasts.financial_account_id} = ${financial_account.financial_account_id}
-            and ${forecasts.forecast_date_month} = ${last_balance_per_day.created_month};;
+            and ${forecasts.forecast_date_month} = ${last_balance_per_day.date_month};;
   }
 
   join: forecast_facts {
