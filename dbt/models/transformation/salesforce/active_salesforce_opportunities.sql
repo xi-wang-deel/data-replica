@@ -4,7 +4,7 @@
     }
 ) }}
 
-select
+select distinct
     o.id as opportunity_id,
     o.created_date as created_date,
     o.owner_id as owner_id,
@@ -47,83 +47,27 @@ select
     o.main_pain_points_c,
     o.main_value_c,
 
-    --days in each stage
+        --days in each stage
 
-    case
-        when h_stages.stage_name = 'Pre-Qualification'
-            then days_in_stage
-        else null
-    end as days_in_PreQualification,
+   h_stages.days_in_PreQualification,
+   h_stages.days_in_SalesQualified,
+   h_stages.days_in_Evaluation,
+   h_stages.days_in_ProposalNegotiation,
+   h_stages.days_in_MutualAgreement,
+   h_stages.days_in_Onboarding,
 
-    case
-        when h_stages.stage_name = 'Sales Qualified'
-            then days_in_stage
-        else null
-    end as days_in_SalesQualified,
+   --first date in each stage
 
-    case
-        when h_stages.stage_name = 'Evaluation'
-            then days_in_stage
-        else null
-    end as days_in_Evaluation,
-
-        case
-        when h_stages.stage_name in ('Proposal / Negotiation','Proposal/Negotiation')
-            then days_in_stage
-        else null
-    end as days_in_ProposalNegotiation,
-
-        case
-        when h_stages.stage_name = 'Mutual Agreement'
-            then days_in_stage
-        else null
-    end as days_in_MutualAgreement,
-
-    case
-        when h_stages.stage_name = 'Onboarding'
-            then days_in_stage
-        else null
-    end as days_in_Onboarding ,
-
-    -- date of stages
-
-   case
-        when h_stages.stage_name = 'Pre-Qualification'
-            then first_stage_date
-        else null
-    end as date_PreQualification,
-
-    case
-        when h_stages.stage_name = 'Sales Qualified'
-            then first_stage_date
-        else null
-    end as date_SalesQualified,
-
-    case
-        when h_stages.stage_name = 'Evaluation'
-            then first_stage_date
-        else null
-    end as date_Evaluation,
-
-        case
-        when h_stages.stage_name in ('Proposal / Negotiation','Proposal/Negotiation')
-            then first_stage_date
-        else null
-    end as date_ProposalNegotiation,
-
-        case
-        when h_stages.stage_name = 'Mutual Agreement'
-            then first_stage_date
-        else null
-    end as date_MutualAgreement,
-
-    case
-        when h_stages.stage_name = 'Onboarding'
-            then first_stage_date
-        else null
-    end as date_Onboarding
+   h_stages.date_PreQualification,
+   h_stages.date_SalesQualified,
+   h_stages.date_Evaluation,
+   h_stages.date_ProposalNegotiation,
+   h_stages.date_MutualAgreement,
+   h_stages.date_Onboarding
 
 from {{ source('salesforce','opportunity') }} o
+
 left join {{ ref('sf_stage_processing_time') }} as h_stages
 on h_stages.opportunity_id = o.id
-order by 1
+
+order by opportunity_id
