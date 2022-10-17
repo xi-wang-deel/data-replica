@@ -4,103 +4,43 @@
   })
 }}
 
-with inp_per_opp as (
+with stage_dates as (
+select opportunity_id,
+       min(iff(STAGE_NAME = 'Pre-Qualification', DBT_VALID_FROM, null)) first_prequalification_date,
+       max(iff(STAGE_NAME = 'Pre-Qualification', DBT_VALID_TO, null)) last_prequalification_date,
+       min(iff(STAGE_NAME = 'Sales Qualified', DBT_VALID_FROM, null)) first_salesqualified_date,
+       max(iff(STAGE_NAME = 'Sales Qualified', DBT_VALID_TO, null)) last_salesqualified_date,
+       min(iff(STAGE_NAME = 'Evaluation', DBT_VALID_FROM, null)) first_evaluation_date,
+       max(iff(STAGE_NAME = 'Evaluation', DBT_VALID_TO, null)) last_evaluation_date,
+       min(iff(STAGE_NAME in ('Proposal / Negotiation','Proposal/Negotiation'), DBT_VALID_FROM, null)) first_proposalnegotiation_date,
+       max(iff(STAGE_NAME in ('Proposal / Negotiation','Proposal/Negotiation'), DBT_VALID_TO, null)) last_proposalnegotiation_date,
+       min(iff(STAGE_NAME = 'Mutual Agreement', DBT_VALID_FROM, null)) first_mutualagreement_date,
+       max(iff(STAGE_NAME = 'Mutual Agreement', DBT_VALID_TO, null)) last_mutualagreement_date,
+       min(iff(STAGE_NAME = 'Onboarding', DBT_VALID_FROM, null)) first_onboarding_date,
+       max(iff(STAGE_NAME = 'Onboarding', DBT_VALID_TO, null)) last_onboarding_date
 
-    select OPPORTUNITY_ID,
-           STAGE_NAME,
-           DBT_VALID_FROM,
-           DBT_VALID_TO,
-           datediff('days', DBT_VALID_FROM, DBT_VALID_TO) as days_in_stage
-    from   TRANSFORMATION.DBT_SALESFORCE.SF_OPPORTUNITIES_SNAPSHOT
---stages flow informed by RevOps
-    where  STAGE_NAME in ('Pre-Qualification',
-                         'Sales Qualified',
-                         'Evaluation',
-                         'Proposal / Negotiation',
-                         'Proposal/Negotiation',
-                         'Mutual Agreement',
-                         'Onboarding'
-                         )
-    order by OPPORTUNITY_ID, DBT_VALID_FROM
+from TRANSFORMATION.DBT_SALESFORCE.SF_OPPORTUNITIES_SNAPSHOT
+group by 1
 )
 
-select distinct
-    OPPORTUNITY_ID,
-    --case whens to define to total days in each stage
-    case
-        when stage_name = 'Pre-Qualification'
-            then sum(days_in_stage)
-        else null
-    end as days_in_PreQualification,
 
-    case
-        when stage_name = 'Sales Qualified'
-            then sum(days_in_stage)
-        else null
-    end as days_in_SalesQualified,
+select
+    opportunity_id,
+    --days counting in each state
+       datediff('days', first_prequalification_date, last_prequalification_date) days_in_prequalification,
+       datediff('days', first_salesqualified_date, last_salesqualified_date) days_in_salesqualified,
+       datediff('days', first_evaluation_date, last_evaluation_date) days_in_evaluation,
+       datediff('days', first_proposalnegotiation_date, last_proposalnegotiation_date) days_in_proposalnegotiation,
+       datediff('days', first_mutualagreement_date, last_mutualagreement_date) days_in_mutualagreement,
+       datediff('days', first_onboarding_date, last_onboarding_date) days_in_onboarding,
 
-    case
-        when stage_name = 'Evaluation'
-            then sum(days_in_stage)
-        else null
-    end as days_in_Evaluation,
+       first_prequalification_date,
+       first_salesqualified_date,
+       first_evaluation_date,
+       first_proposalnegotiation_date,
+       first_mutualagreement_date,
+       first_onboarding_date
 
-        case
-        when stage_name in ('Proposal / Negotiation','Proposal/Negotiation')
-            then sum(days_in_stage)
-        else null
-    end as days_in_ProposalNegotiation,
+from stage_dates
 
-        case
-        when stage_name = 'Mutual Agreement'
-            then sum(days_in_stage)
-        else null
-    end as days_in_MutualAgreement,
-
-    case
-        when stage_name = 'Onboarding'
-            then sum(days_in_stage)
-        else null
-    end as days_in_Onboarding ,
-
-    --case whens to define the first date in each stage
-
-   case
-        when stage_name = 'Pre-Qualification'
-            then min(DBT_VALID_FROM)
-        else null
-    end as date_PreQualification,
-
-    case
-        when stage_name = 'Sales Qualified'
-            then min(DBT_VALID_FROM)
-        else null
-    end as date_SalesQualified,
-
-    case
-        when stage_name = 'Evaluation'
-            then min(DBT_VALID_FROM)
-        else null
-    end as date_Evaluation,
-
-    case
-        when stage_name in ('Proposal / Negotiation','Proposal/Negotiation')
-            then min(DBT_VALID_FROM)
-        else null
-    end as date_ProposalNegotiation,
-
-    case
-        when stage_name = 'Mutual Agreement'
-            then min(DBT_VALID_FROM)
-        else null
-    end as date_MutualAgreement,
-
-    case
-        when stage_name = 'Onboarding'
-            then min(DBT_VALID_FROM)
-        else null
-    end as date_Onboarding
-
-from inp_per_opp
-group by opportunity_id, stage_name
-
+order by OPPORTUNITY_ID asc

@@ -49,25 +49,25 @@ select distinct
 
         --days in each stage
 
-   h_stages.days_in_PreQualification,
-   h_stages.days_in_SalesQualified,
-   h_stages.days_in_Evaluation,
-   h_stages.days_in_ProposalNegotiation,
-   h_stages.days_in_MutualAgreement,
-   h_stages.days_in_Onboarding,
+   period_stages.days_in_prequalification,
+   period_stages.days_in_salesqualified,
+   period_stages.days_in_evaluation,
+   period_stages.days_in_proposalnegotiation,
+   period_stages.days_in_mutualagreement,
+   period_stages.days_in_onboarding,
 
    --first date in each stage
 
-   h_stages.date_PreQualification,
-   h_stages.date_SalesQualified,
-   h_stages.date_Evaluation,
-   h_stages.date_ProposalNegotiation,
-   h_stages.date_MutualAgreement,
-   h_stages.date_Onboarding
+   period_stages.first_prequalification_date,
+   period_stages.first_salesqualified_date,
+   period_stages.first_evaluation_date,
+   period_stages.first_proposalnegotiation_date,
+   period_stages.first_mutualagreement_date,
+   period_stages.first_onboarding_date
 
 from {{ source('salesforce','opportunity') }} o
 
-left join {{ ref('sf_stage_processing_time') }} as h_stages
-on h_stages.opportunity_id = o.id
+left join {{ ref('sf_stage_processing_time') }} as period_stages
+on period_stages.opportunity_id = o.id
 
 order by opportunity_id
