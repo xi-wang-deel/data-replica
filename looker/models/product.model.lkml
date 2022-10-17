@@ -10,6 +10,7 @@ include: "../views/dbt_product/tax_forms/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
+include: "../views/dbt_emails/*.view.lkml"
 
 ################
 #---EXPLORES---#
