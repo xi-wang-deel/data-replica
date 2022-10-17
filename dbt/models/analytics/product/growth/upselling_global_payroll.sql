@@ -33,7 +33,7 @@ select
     case when datediff(min,gp.event_timestamp,contract_created_at) >= 0 and datediff(min,gp.event_timestamp,contract_created_at) <= 43200 then '30 days' else 'more than 30 days' end as day_diff
 from events_banner_global_payroll gp
 left join {{ ref('fact_contracts') }} fc
-    on fc.client_profile_id = gp.global_parameter_profile_id and fc.contract_type in ('global_payroll','gp_client_agreement')
+    on fc.client_profile_id = gp.global_parameter_profile_id and fc.contract_type in ('global_payroll', 'gp_client_agreement')
 where day_diff = '30 days' -- only the conversions within 30 days after a click
 ),
 
