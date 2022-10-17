@@ -82,7 +82,7 @@ models:
             - unique
             - not_null
 
-    - name: active_salesforce_historic_stages
+    - name: sf_stage_processing_time
       description: "Table responsible for bringing the total days in each stage by opportunity_ID."
       columns:
         - name: opportunity_id
