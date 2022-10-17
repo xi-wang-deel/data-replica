@@ -311,6 +311,10 @@ explore: upselling_deel_card {
   label: "Upselling Deel Card"
 }
 
+explore: upselling_global_payroll {
+  label: "Upselling Global Payroll"
+}
+
 explore: fact_emails {
   from: fact_emails
   label: "Emails"
