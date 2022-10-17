@@ -64,16 +64,16 @@ view: multi_channel_overview_country_dashboard {
   ################
 
   measure: converted_base_region {
-    type: sum
+    type: number
     value_format: "#########"
-    sql: ${TABLE}."CONVERTED_BASE_REGION" ;;
+    sql: sum(${TABLE}."CONVERTED_BASE_REGION")/count(${TABLE}."CONVERTED_BASE_REGION") ;;
     drill_fields: []
   }
 
   measure: closed_won_base_region {
-    type: sum
+    type: number
     value_format: "#########"
-    sql: ${TABLE}."CLOSED_WON_BASE_REGION" ;;
+    sql: sum(${TABLE}."CLOSED_WON_BASE_REGION")/count(${TABLE}."CLOSED_WON_BASE_REGION") ;;
     drill_fields: []
   }
 
@@ -165,7 +165,7 @@ view: multi_channel_overview_country_dashboard {
   measure: expected_demo_closed_region {
     type: number
     value_format: "#########"
-    sql: ${demo_converted} * NULLIF(${ratio_demo_converted_to_closed_expected},0) ;;
+    sql: ${demo_converted} * NULLIF(${ratio_demo_converted_to_closed_expected_region},0) ;;
     drill_fields: []
   }
 
@@ -175,7 +175,7 @@ view: multi_channel_overview_country_dashboard {
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
-    THEN ${demo_converted} * NULLIF(${ratio_demo_converted_to_closed_expected},0) ELSE NULL END ;;
+    THEN ${demo_converted} * NULLIF(${ratio_demo_converted_to_closed_expected_region},0) ELSE NULL END ;;
     drill_fields: []
   }
 
@@ -263,6 +263,12 @@ view: multi_channel_overview_country_dashboard {
     sql: ${ad_spend}/NULLIF(${demo_converted},0) ;;
   }
 
+  measure: cost_per_expected_demo_closed_region {
+    type:  number
+    value_format_name: usd
+    sql: ${ad_spend}/NULLIF(${expected_demo_closed_region},0) ;;
+  }
+
   measure: cost_per_demo_closed {
     type:  number
     value_format_name: usd
@@ -285,7 +291,7 @@ view: multi_channel_overview_country_dashboard {
 
   #---RATIOS---#
 
-  measure: ratio_demo_converted_to_closed_expected {
+  measure: ratio_demo_converted_to_closed_expected_region {
     type:  number
     value_format_name: percent_2
     sql: ${closed_won_base_region}/NULLIF(${converted_base_region},0) ;;
