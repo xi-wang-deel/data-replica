@@ -1,10 +1,30 @@
 view: fact_emails {
-  sql_table_name: "DBT_PRODUCT"."FACT_EMAILS"
+  sql_table_name: "DBT_EMAILS"."FACT_EMAILS"
     ;;
 
   dimension: email_address {
     type: string
     sql: ${TABLE}."EMAIL_ADDRESS" ;;
+  }
+
+  dimension: email_source {
+    type: string
+    sql: ${TABLE}."EMAIL_SOURCE" ;;
+  }
+
+  dimension: email_domain {
+    type: string
+    sql: ${TABLE}."EMAIL_DOMAIN" ;;
+  }
+
+  dimension: profile_type {
+    type: string
+    sql: ${TABLE}."PROFILE_TYPE" ;;
+  }
+
+  dimension: is_transactional {
+    type: yesno
+    sql: ${TABLE}."IS_TRANSACTIONAL" ;;
   }
 
   dimension_group: email_bounced {
@@ -49,11 +69,6 @@ view: fact_emails {
     sql: ${TABLE}."EMAIL_COMPLAINT_AT" ;;
   }
 
-  dimension: email_data {
-    type: string
-    sql: ${TABLE}."EMAIL_DATA" ;;
-  }
-
   dimension_group: email_delivered {
     type: time
     timeframes: [
@@ -69,9 +84,14 @@ view: fact_emails {
   }
 
   dimension: email_id {
-    type: number
+    type: string
     primary_key: yes
     sql: ${TABLE}."EMAIL_ID" ;;
+  }
+
+  dimension: last_organization_id {
+    type: number
+    sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
   }
 
   dimension_group: email_opened {

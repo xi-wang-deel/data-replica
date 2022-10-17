@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
-    schema = "base",
-    tags = ["hourly"]
+    schema = "emails",
+    tags = ["daily", "emails"]
 ) }}
 
 select
