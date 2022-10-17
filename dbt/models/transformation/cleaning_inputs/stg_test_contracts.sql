@@ -13,8 +13,7 @@ select
     test_contract_id || '-' || source as composite_key,
     updated_at
 from(
-    select
-        distinct
+    select distinct
         gs.id as test_contract_oid,
         cn.id as test_contract_id,
         'Contract OID provided by QA' as source,
@@ -31,8 +30,7 @@ from(
 
     union all
 
-    select
-        distinct
+    select distinct
         c_cl.oid as test_contract_oid,
         c_cl.id as test_contract_id,
         'Contract tied to test client profile' as source,
@@ -47,8 +45,7 @@ from(
 
     union all
 
-    select
-        distinct
+    select distinct
         c_cr.oid as test_contract_oid,
         c_cr.id as test_contract_id,
         'Contracts tied to test creator profile' as source,
@@ -63,8 +60,7 @@ from(
 
     union all
 
-    select
-        distinct
+    select distinct
         c_con.oid as test_contract_oid,
         c_con.id as test_contract_id,
         'Contracts tied to test contractor profile' as source,
@@ -79,8 +75,7 @@ from(
 
     union all
 
-    select
-        distinct
+    select distinct
         c_t.oid as test_contract_oid,
         c_t.id as test_contract_id,
         'Contracts tied to test teams' as source,
@@ -95,8 +90,7 @@ from(
 
     union all
 
-    select
-        distinct
+    select distinct
         c_le.oid as test_contract_oid,
         c_le.id as test_contract_id,
         'Contracts tied to test legal entity' as source,

@@ -6,7 +6,7 @@
     on_schema_change = "sync_all_columns"
 ) }}
 
-select
+select distinct
     org.id as test_org_id,
     org.name as test_org_name,
     'Organization created by test profile ID' as source,
