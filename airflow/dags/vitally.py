@@ -64,12 +64,12 @@ class VitallyOpperator(BaseOperator):
         else:
             last_updated_at = get_last_updated_at(os.getenv('SNOWFLAKE_TRANSFORMATION_DB'), 'dbt_vitally', table_name)
             
-
+        request_timeout = 180 if endpoint == 'users' else 60
         while cursor is not None:
             endpoint_url = f'{self.base_url}/{endpoint}?limit=100{cursor}'
             logging.info(f'Calling URL {endpoint_url}')
 
-            r: Dict[str, Any] = make_request(endpoint_url, headers=headers).json()
+            r: Dict[str, Any] = make_request(endpoint_url, headers=headers,req_timeout=request_timeout).json()
             cursor = r.get('next')
             cursor = f'&from={cursor}' if cursor is not None else None
 
