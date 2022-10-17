@@ -67,7 +67,7 @@ for source, conn_id in fivetran_ids.items():
     snr = FivetranSensor(
         task_id=f'{source}_sensor',
         fivetran_conn_id='fivetran_conn',
-        execution_timeout=timedelta(minutes=90),
+        execution_timeout=timedelta(minutes=240),
         connector_id=conn_id,
         poke_interval=5,
         dag=dag
