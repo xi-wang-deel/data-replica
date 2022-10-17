@@ -28,8 +28,9 @@ class VitallyOpperator(BaseOperator):
     def execute(self, context: dict):
         self.raw_db = os.getenv('SNOWFLAKE_RAW_DB')
         self.missing_cols: Dict[str, set] = {}
-        # [self._fetch_records(endpoint) for endpoint in ['conversations', 'notes', 'tasks', 'accounts']], 
-        [self._fetch_records(endpoint) for endpoint in ['conversations', 'tasks', 'accounts']], 
+        [self._fetch_records(endpoint) for endpoint in 
+            ['conversations', 'tasks', 'accounts', 'users']]
+        #    ['conversations', 'notes', 'tasks', 'accounts', 'users']]
 
         if not self.tables:
             logging.info('There is no new data to process')
@@ -45,7 +46,7 @@ class VitallyOpperator(BaseOperator):
         query = prep_copy_file(s3, csv_files, 'vitally')
 
         # Add api notes if not in the list - (This is needed to avoid sending repeted termination ontes notifications)
-        return query if 'vitally_api_notes' not in query else query + f'truncate table {self.raw_db}.api.vitally_api_notes;'
+        return query.replace(f'use schema RAW.api;', f'use schema {self.raw_db}.api; truncate table {self.raw_db}.api.vitally_api_notes;')
 
 
     def _fetch_records(self, endpoint: str):

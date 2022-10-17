@@ -30,7 +30,7 @@ def make_request(url: str, headers: dict=None, **kwargs) -> requests.models.Resp
     session.mount('https://', adapter)
 
     session.auth = kwargs.get('auth')
-    response = session.get(url, timeout=60)
+    response = session.get(url, timeout=100)
 
     return response
 
