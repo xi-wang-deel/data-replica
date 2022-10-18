@@ -48,7 +48,7 @@ select
     oe.email_id::varchar as email_id,
     'outreach' as email_source,
     oe.created_at as email_created_at,
-    oe.mailbox_address as email_address,
+    oe.email as email_address,
     oe.template_name as email_template_name,
     oe.subject as email_subject,
     null as other_recipients,
