@@ -44,36 +44,71 @@ left join {{ ref('fact_contracts') }} fc
     on fc.client_profile_id = dp.profile_id
 left join {{ ref('deel_premium') }} dep
     on dep.contract_id = fc.contract_id
+where premium_contract_after_click is not null
 ),
 
-revenue_attribution as (
--- we will a new row for each new revenue transaction, with duplicated data for everything else despite revenue
-    --in Looker we will be counting distinct values
+converted_contracts as (  -- only contracts within 30 days conversion
 select
+    contract_id,
+    min(deel_premium_activated_at)::date as conversion_date
+from premium_contracts
+group by 1
+
+),
+
+total_events as (
+select
+    date_trunc(day,event_timestamp)::date as event_date,
+    count(distinct heap_event_id) as total_events
+from events_premium
+group by 1
+order by 1
+),
+
+final_converted_contracts as ( -- the date is the minimum date of each converted contract - so we can count each contract only once, nevertheless how many clicks it had on the banner
+select
+    conversion_date,
+    count(distinct contract_id) as converted_contracts
+from converted_contracts
+group by 1
+),
+
+revenue_attribution_pre as (
+select
+    distinct
     pc.contract_id,
+    transaction_id,
     fr.revenue_date,
     fr.revenue_in_usd
 from premium_contracts pc
 left join {{ ref('fact_revenues') }} fr on fr.contract_id = pc.contract_id and pc.premium_contract_after_click is not null
 left join {{ ref('dim_revenue_stream') }} drs on drs.revenue_stream_id = fr.revenue_stream_id
 where drs.revenue_stream = 'deelPremium'
+),
+
+attributed_revenue as (
+select
+    revenue_date,
+    sum(revenue_in_usd) as revenue_in_usd
+from revenue_attribution_pre
+group by 1
+),
+
+getting_all_dates as ( -- getting all dates available for the 3 metrics, as if we get only one of them, one date might be missing for the other 2 and all the data for this day will be missed
+select distinct coalesce(te.event_date,cc.conversion_date,ar.revenue_date) as date
+from total_events te
+full outer join final_converted_contracts cc on cc.conversion_date = te.event_date
+full outer join attributed_revenue ar on ar.revenue_date = te.event_date
 )
 
-select
-    pc.event_name,
-    pc.heap_event_id,
-    pc.event_timestamp,
-    pc.parameter_slide_name,
-    pc.global_parameter_user_id,
-    pc.global_parameter_profile_id,
-    pc.global_parameter_account,
-    pc.heap_domain,
-    pc.contract_id,
-    pc.assessment,
-    pc.plan,
-    pc.deel_premium_activated_at,
-    pc.premium_contract_after_click,
-    ra.revenue_date,
-    ra.revenue_in_usd
-from premium_contracts pc
-left join revenue_attribution ra on ra.contract_id = pc.contract_id
+select -- for each available date we get events, converted contractors, deel advance revenue from the converted contractors
+    gad.date,
+    te.total_events,
+    cc.converted_contracts,
+    ar.revenue_in_usd
+from getting_all_dates gad
+left join total_events te on te.event_date = gad.date
+left join final_converted_contracts cc on cc.conversion_date = gad.date
+left join attributed_revenue ar on ar.revenue_date = gad.date
+where gad.date is not null
+order by 1
