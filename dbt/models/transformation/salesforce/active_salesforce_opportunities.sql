@@ -4,7 +4,7 @@
     }
 ) }}
 
-select
+select distinct
     o.id as opportunity_id,
     o.created_date as created_date,
     o.owner_id as owner_id,
@@ -45,8 +45,29 @@ select
     o.shield_first_pay_cycle_c as shield_first_pay_cycle,
 
     o.main_pain_points_c,
-    o.main_value_c
+    o.main_value_c,
+
+        --days in each stage
+
+    period_stages.days_in_prequalification,
+    period_stages.days_in_salesqualified,
+    period_stages.days_in_evaluation,
+    period_stages.days_in_proposalnegotiation,
+    period_stages.days_in_mutualagreement,
+    period_stages.days_in_onboarding,
+
+   --first date in each stage
+
+    period_stages.first_prequalification_date,
+    period_stages.first_salesqualified_date,
+    period_stages.first_evaluation_date,
+    period_stages.first_proposalnegotiation_date,
+    period_stages.first_mutualagreement_date,
+    period_stages.first_onboarding_date
+
 from {{ source('salesforce','opportunity') }} o
+
+left join {{ ref('sf_stage_processing_time') }} as period_stages
+on period_stages.opportunity_id = o.id
+
 order by 1
-
-
