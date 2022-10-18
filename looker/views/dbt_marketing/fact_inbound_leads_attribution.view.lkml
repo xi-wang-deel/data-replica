@@ -361,6 +361,12 @@ view: inbound_leads {
     drill_fields: []
   }
 
+  measure: revenue  {
+    type: sum
+    sql: ${TABLE}."REVENUE" ;;
+    drill_fields: []
+  }
+
   measure: ratio_demo_form_submitted_to_booked {
     type: number
     value_format_name: percent_2
