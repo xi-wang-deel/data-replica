@@ -315,6 +315,32 @@ explore: upselling_global_payroll {
   label: "Upselling Global Payroll"
 }
 
+explore: upselling_deel_premium_new {
+  from: upselling_deel_premium
+  label: "Growth Upselling Tools"
+
+  join: upselling_deel_advance {
+    from: upselling_deel_advance
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${upselling_deel_premium_new.date_date} = ${upselling_deel_advance.date_date};;
+  }
+
+  join: upselling_deel_card {
+    from: upselling_deel_card
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${upselling_deel_premium_new.date_date} = ${upselling_deel_card.date_date};;
+  }
+
+  join: upselling_global_payroll {
+    from: upselling_global_payroll
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${upselling_deel_premium_new.date_date} = ${upselling_global_payroll.date_date};;
+  }
+}
+
 explore: fact_emails {
   from: fact_emails
   label: "Emails"
