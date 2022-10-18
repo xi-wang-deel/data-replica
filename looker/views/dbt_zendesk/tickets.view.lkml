@@ -935,6 +935,12 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
+  dimension: is_closed {
+    type: yesno
+    sql: ${status} = 'closed' ;;
+    drill_fields: [ticket_detail*]
+  }
+
   dimension: is_deleted {
     type: yesno
     sql: ${status} = 'deleted' ;;
@@ -2859,7 +2865,7 @@ view: tickets{
     drill_fields: [ticket_detail*]
     label: "Hold"
     filters: {
-      field: is_new
+      field: is_hold
       value: "Yes"
     }
   }
@@ -2880,6 +2886,16 @@ view: tickets{
     label: "Solved"
     filters: {
       field: tickets.is_solved
+      value: "Yes"
+    }
+  }
+
+  measure: count_closed_tickets {
+    type: count
+    drill_fields: [ticket_detail*]
+    label: "Closed"
+    filters: {
+      field: tickets.is_closed
       value: "Yes"
     }
   }
