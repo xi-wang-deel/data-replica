@@ -70,4 +70,4 @@ from {{ source('salesforce','opportunity') }} o
 left join {{ ref('sf_stage_processing_time') }} as period_stages
 on period_stages.opportunity_id = o.id
 
-order by opportunity_id
+order by 1
