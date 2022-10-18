@@ -79,7 +79,7 @@ select
 
         when previous_id = 13 and next_id = 16 then 'EX reviewed and approved Work Eligibility'
         when previous_id = 13 and next_id = 15 then 'EX reviewed and rejected Work Eligibility'
-        when previous_id = 13 and next_id = 14 then  'Work Eligibility put on-hold'
+        when previous_id = 13 and next_id = 14 then 'Work Eligibility put on-hold'
 
         when previous_id = 14 and next_id = 16 then 'EX reviewed and approved Work Eligibility after on-hold'
         when previous_id = 13 and next_id = 12 then 'Work eligibility - waiting for another submit'
