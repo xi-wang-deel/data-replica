@@ -74,10 +74,9 @@ group by 1
 ),
 
 revenue_attribution_pre as (
-select
-    distinct
+select distinct
     pc.contract_id,
-    transaction_id,
+    fr.transaction_id,
     fr.revenue_date,
     fr.revenue_in_usd
 from premium_contracts pc
