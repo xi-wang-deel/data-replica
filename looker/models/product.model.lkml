@@ -339,6 +339,13 @@ explore: upselling_deel_premium_new {
     relationship: one_to_one
     sql_on: ${upselling_deel_premium_new.date_date} = ${upselling_global_payroll.date_date};;
   }
+
+  join: upselling_roots {
+    from: upselling_roots
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${upselling_deel_premium_new.date_date} = ${upselling_roots.date_date};;
+  }
 }
 
 explore: fact_emails {
