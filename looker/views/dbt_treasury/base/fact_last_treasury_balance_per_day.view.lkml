@@ -33,7 +33,7 @@ view: fact_last_treasury_balance_per_day {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: creator_email {
