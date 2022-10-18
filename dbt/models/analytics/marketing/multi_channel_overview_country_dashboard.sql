@@ -28,7 +28,8 @@ attribution_whole_funnel as (
         sum(occurences) as occurences
     from --transformation.dbt_attribution.attribution_whole_funnel_countries
         {{ ref('attribution_whole_funnel_countries') }}
-    where category != 'attribution_revenue'
+    where category in ('attribution_uniques', 'attribution_demo_form_submitted', 'attribution_demo_booked', 'attribution_demo_completed', 'attribution_demo_converted', 'attribution_demo_closed')
+        or (category = 'attribution_revenue' and occurences > 0)
     group by 1,2,3,4
 ),
 
@@ -165,6 +166,7 @@ final_metrics as (
         sum(case when u.category = 'attribution_demo_completed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_completed,
         sum(case when u.category = 'attribution_demo_converted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_converted,
         sum(case when u.category = 'attribution_demo_closed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_closed,
+        sum(case when u.category = 'attribution_revenue' then round(u.unattributed_and_attributed, 1) else 0 end) as revenue,
         sum(case when u.category = 'platform_data' then u.ad_spend else 0 end) as ad_spend,
         sum(case when u.category = 'platform_data' then u.impressions else 0 end) as impressions,
         sum(case when u.category = 'platform_data' then u.clicks else 0 end) as clicks
@@ -229,6 +231,7 @@ select
     sum(f.demo_completed) as demo_completed,
     sum(f.demo_converted) as demo_converted,
     sum(f.demo_closed) as demo_closed,
+    sum(f.revenue) as revenue,
     sum(f.ad_spend) as ad_spend,
     sum(f.impressions) as impressions,
     sum(f.clicks) as clicks

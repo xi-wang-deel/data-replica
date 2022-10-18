@@ -196,6 +196,23 @@ view: multi_channel_overview_country_dashboard {
     drill_fields: []
   }
 
+  measure: revenue {
+    type: sum
+    value_format_name: usd
+    sql: ${TABLE}."REVENUE" ;;
+    drill_fields: []
+  }
+
+  measure: revenue_MTD {
+    type: sum
+    value_format_name: usd
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
+    THEN ${TABLE}."REVENUE" ELSE NULL END ;;
+    drill_fields: []
+  }
+
   measure: ad_spend {
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
