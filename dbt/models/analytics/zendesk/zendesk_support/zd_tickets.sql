@@ -706,6 +706,7 @@ select
     t.custom_global_payroll_escalated_ticket,
     t.escalated_side_ticket,
     ti2.status as escalated_side_ticket_status,
+    ti2.priority as escalated_side_ticket_priority,
     zdu.name as escalated_ticket_assignee,
     t.custom_escalator_id,
     t.custom_side_ticket_id,

@@ -140,6 +140,11 @@ view: tickets{
     sql: ${TABLE}.escalated_side_ticket_status ;;
   }
 
+  dimension: escalated_side_ticket_priority {
+    type: string
+    sql: ${TABLE}.escalated_side_ticket_priority ;;
+  }
+
   dimension: escalated_ticket_assignee {
     type: string
     sql: ${TABLE}.escalated_ticket_assignee ;;
