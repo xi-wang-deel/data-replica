@@ -6,6 +6,8 @@
 }}
 
 select
+    opportunity_id,
+
     days_in_prequalification,
     days_in_salesqualified,
     days_in_evaluation,
