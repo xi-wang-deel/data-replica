@@ -8,6 +8,7 @@
 with stg_paid_campaign_day_aggr_country as (
     select
         day,
+        campaign_region as region,
         country,
         channel,
         sum(impressions) as impressions,
@@ -16,7 +17,7 @@ with stg_paid_campaign_day_aggr_country as (
     from --analytics.dbt_marketing.paid_performance_with_countries
         {{ ref('paid_performance_with_countries') }}
     where campaign_group in ('acquisition', 'other')
-    group by 1,2,3
+    group by 1,2,3,4
 ),
 
 attribution_whole_funnel as (
@@ -118,6 +119,7 @@ other_only_attributed as (
 unioned as (
     select
         period,
+        null as region,
         country,
         channel,
         category,
@@ -126,10 +128,11 @@ unioned as (
         null as impressions,
         null as clicks
     from other_split_logic_applied
-    group by 1,2,3,4
+    group by 1,2,3,4,5
     union
     select
         period,
+        null as region,
         country,
         channel,
         category,
@@ -138,10 +141,11 @@ unioned as (
         null as impressions,
         null as clicks
     from other_only_attributed
-    group by 1,2,3,4
+    group by 1,2,3,4,5
     union
     select
         day as period,
+        region,
         country,
         channel,
         'platform_data' as category,
@@ -150,13 +154,13 @@ unioned as (
         sum(impressions) as impressions,
         sum(clicks) as clicks
     from stg_paid_campaign_day_aggr_country
-    group by 1,2,3
+    group by 1,2,3,4
 ),
 
 final_metrics as (
     select
         u.period,
-        dc.deel_region as region,
+        coalesce(u.region, dc.deel_region) as region,
         rt.region_tier as tier,
         u.country,
         u.channel,
