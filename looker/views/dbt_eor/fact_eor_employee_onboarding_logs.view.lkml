@@ -158,6 +158,259 @@ view: fact_eor_employee_onboarding_logs {
       EX reviewed and approved Payroll and compliance details"
   }
 
+# First and last timestamps
+
+  measure: employee_provided_additional_info_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - employee provided additional info timestamp"
+    sql: min(case when ${event_name} in ('Employee provided additional details - 1st attempt', 'Employee provided additional details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided additional details - 1st attempt, Employee provided additional details - next attempts, EX reviewed and approved additional details, EX reviewed and rejected additional details&"
+    }
+    description: "First timestamp out of following events:
+      Employee provided additional details - 1st attempt,
+      Employee provided additional details - next attempts"
+
+  }
+
+  measure: employee_provided_additional_info_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - employee provided additional info timestamp"
+    sql: max(case when ${event_name} in ('Employee provided additional details - 1st attempt', 'Employee provided additional details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided additional details - 1st attempt, Employee provided additional details - next attempts, EX reviewed and approved additional details, EX reviewed and rejected additional details&"
+    }
+    description: "Last timestamp out of following events:
+      Employee provided additional details - 1st attempt,
+      Employee provided additional details - next attempts"
+  }
+
+  measure: employee_provided_payroll_compliance_details_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - employee provided payroll compliance details timestamp"
+    sql: min(case when ${event_name} in ('Employee provided payroll compliance details - 1st attempt', 'Employee provided payroll compliance details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided payroll compliance details - 1st attempt, Employee provided payroll compliance details - next attempts, EX reviewed and approved Payroll and compliance details&"
+    }
+    description: "First timestamp out of following events:
+      Employee provided payroll compliance details - 1st attempt,
+      Employee provided payroll compliance details - next attempts"
+  }
+
+  measure: employee_provided_payroll_compliance_details_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - employee provided payroll compliance details timestamp"
+    sql: max(case when ${event_name} in ('Employee provided payroll compliance details - 1st attempt', 'Employee provided payroll compliance details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided payroll compliance details - 1st attempt, Employee provided payroll compliance details - next attempts, EX reviewed and approved Payroll and compliance details&"
+    }
+    description: "Last timestamp out of following events:
+    Employee provided payroll compliance details - 1st attempt,
+    Employee provided payroll compliance details - next attempts"
+  }
+
+  measure: employee_provided_work_eligibility_details_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - employee provided work eligibility details timestamp"
+    sql: min(case when ${event_name} in ('Employee provided work eligibility details - 1st attempt', 'Employee provided work eligibility details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided work eligibility details - 1st attempt, Employee provided work eligibility details - next attempts, EX reviewed and approved Work Eligibility, EX reviewed and rejected Work Eligibility, Work Eligibility put on-hold, EX reviewed and approved Work Eligibility after on-hold&"
+    }
+    description: "First timestamp out of following events:
+      Employee provided work eligibility details - 1st attempt,
+      Employee provided work eligibility details - next attempts"
+  }
+
+  measure: employee_provided_work_eligibility_details_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - employee provided work eligibility details timestamp"
+    sql: max(case when ${event_name} in ('Employee provided work eligibility details - 1st attempt', 'Employee provided work eligibility details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided work eligibility details - 1st attempt, Employee provided work eligibility details - next attempts, EX reviewed and approved Work Eligibility, EX reviewed and rejected Work Eligibility, Work Eligibility put on-hold, EX reviewed and approved Work Eligibility after on-hold&"
+    }
+    description: "Last timestamp out of following events:
+    Employee provided work eligibility details - 1st attempt,
+    Employee provided work eligibility details - next attempts"
+  }
+
+  measure: employee_provided_compliance_docs_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - employee provided compliance docs timestamp"
+    sql: min(case when ${event_name} in ('Employee provided compliance docs details - 1st attempt', 'Employee provided compliance docs details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided compliance docs details - 1st attempt, Employee provided compliance docs details - next attempts, EX reviewed and approved Compliance Docs, EX reviewed and rejected Compliance Docs, EX reviewed Compliance Docs and needs additional employee submit&"
+    }
+    description: "First timestamp out of following events:
+      Employee provided compliance docs details - 1st attempt,
+      Employee provided compliance docs details - next attempts"
+  }
+
+  measure: employee_provided_compliance_docs_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - employee provided compliance docs timestamp"
+    sql: max(case when ${event_name} in ('Employee provided compliance docs details - 1st attempt', 'Employee provided compliance docs details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided compliance docs details - 1st attempt, Employee provided compliance docs details - next attempts, EX reviewed and approved Compliance Docs, EX reviewed and rejected Compliance Docs, EX reviewed Compliance Docs and needs additional employee submit&"
+    }
+    description: "Last timestamp out of following events:
+    Employee provided compliance docs details - 1st attempt,
+    Employee provided compliance docs details - next attempts"
+  }
+
+  measure: employee_provided_bank_details_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - employee provided bank details timestamp"
+    sql: min(case when ${event_name} in ('Employee provided bank details') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided bank details&"
+    }
+    description: "First timestamp out of following events:
+      Employee provided bank details"
+  }
+
+  measure: employee_provided_bank_details_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - employee provided bank details timestamp"
+    sql: max(case when ${event_name} in ('Employee provided bank details') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided bank details&"
+    }
+    description: "Last timestamp out of following events:
+    Employee provided bank details"
+  }
+
+  measure: ex_sent_ea_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - EX sent EA timestamp"
+    sql: min(case when ${event_name} in ('EX Sends EA') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=EX Sends EA&"
+    }
+    description: "First timestamp out of following events:
+    EX Sends EA"
+  }
+
+  measure: ex_sent_ea_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - EX sent EA timestamp"
+    sql: max(case when ${event_name} in ('EX Sends EA') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=EX Sends EA&"
+    }
+    description: "Last timestamp out of following events:
+    EX Sends EA"
+  }
+
+  measure: ex_approved_additonal_info_timestamp {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - EX reviewed and approved additional details"
+    sql: max(case when ${event_name} in ('EX reviewed and approved additional details') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided additional details - 1st attempt, Employee provided additional details - next attempts, EX reviewed and approved additional details, EX reviewed and rejected additional details&"
+    }
+    description: "Last timestamp out of following events:
+    EX reviewed and approved additional details"
+  }
+
+  measure: ex_approved_payroll_compliance_details_timestamp {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - EX reviewed and approved Payroll and compliance details"
+    sql: max(case when ${event_name} in ('EX reviewed and approved Payroll and compliance details') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided payroll compliance details - 1st attempt, Employee provided payroll compliance details - next attempts, EX reviewed and approved Payroll and compliance details&"
+    }
+    description: "Last timestamp out of following events:
+    EX reviewed and approved Payroll and compliance details"
+  }
+
+  measure: ex_approved_compliance_docs_timestamp {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - EX reviewed and approved Compliance Docs"
+    sql: max(case when ${event_name} in ('EX reviewed and approved Compliance Docs') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided compliance docs details - 1st attempt, Employee provided compliance docs details - next attempts, EX reviewed and approved Compliance Docs, EX reviewed and rejected Compliance Docs, EX reviewed Compliance Docs and needs additional employee submit&"
+    }
+    description: "Last timestamp out of following events:
+    EX reviewed and approved Compliance Docs"
+  }
+
+  measure: ex_approved_work_eligibility_details_timestamp {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - EX reviewed and approved Work Eligibility"
+    sql: max(case when ${event_name} in ('EX reviewed and approved Work Eligibility') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided work eligibility details - 1st attempt, Employee provided work eligibility details - next attempts, EX reviewed and approved Work Eligibility, EX reviewed and rejected Work Eligibility, Work Eligibility put on-hold, EX reviewed and approved Work Eligibility after on-hold&"
+    }
+    description: "Last timestamp out of following events:
+    EX reviewed and approved Work Eligibility"
+  }
+
+
+
 # Processing times
 
   #General processing time (all EX actions)
