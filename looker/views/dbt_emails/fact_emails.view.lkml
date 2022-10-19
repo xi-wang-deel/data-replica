@@ -200,7 +200,11 @@ view: fact_emails {
 
   dimension: is_employee {
     type: string
-    sql: case when ${TABLE}."IS_EMPLOYEE" is not null then 'Yes' else 'No' end;;
+    sql: case
+        when ${profile_type} is not null and ${TABLE}."IS_EMPLOYEE" = true then 'Yes'
+        when ${profile_type} is not null and ${TABLE}."IS_EMPLOYEE" = false then 'No'
+        else null
+      end;;
   }
 
   measure: count {
