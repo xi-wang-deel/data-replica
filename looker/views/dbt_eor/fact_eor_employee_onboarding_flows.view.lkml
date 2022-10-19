@@ -262,6 +262,15 @@ view: fact_eor_employee_onboarding_flows {
     sql: CAST(${TABLE}."EX_APPROVED_WORK_ELIGIBILITY_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: ex_approved_compliance_docs_timestamp {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EX_APPROVED_COMPLIANCE_DOCS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: ex_sent_ea_timestamp_first_attempt {
     type: time
     timeframes: [
