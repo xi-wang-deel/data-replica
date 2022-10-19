@@ -1,6 +1,6 @@
 {{ config(
     materialized = 'view',
-    schema = 'salesforce',
+    schema = 'sales',
     tags = ['salesforce']
   )
 }}
