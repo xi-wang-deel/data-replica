@@ -1,6 +1,7 @@
 {{ config(
     materialized = 'view',
-    schema = 'salesforce',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'sales',
     tags = ['salesforce']
   )
 }}
