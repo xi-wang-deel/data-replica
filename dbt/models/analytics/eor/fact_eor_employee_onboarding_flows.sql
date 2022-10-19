@@ -41,6 +41,7 @@ select
     employee_provided_bank_details_timestamp_last_attempt,
     ex_approved_additonal_info_timestamp,
     ex_approved_payroll_compliance_details_timestamp,
+    ex_approved_compliance_docs_timestamp,
     ex_approved_work_eligibility_details_timestamp,
     ex_sent_ea_timestamp_first_attempt,
     ex_sent_ea_timestamp_last_attempt,
