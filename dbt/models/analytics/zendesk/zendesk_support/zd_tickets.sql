@@ -370,7 +370,9 @@ tags as (
 zd_all_metrics_events as (
     select
         ticket_id,
-        count(case when metric = 'agent_work_time' and event_type = 'breach' then ticket_id end) as count_agent_work_time_breach
+        count(case when metric = 'agent_work_time' and event_type = 'breach' then ticket_id end) as count_agent_work_time_breach,
+        count(case when metric = 'reply_time' and event_type = 'breach' and instance_id = 1 then ticket_id end) as count_first_reply_time_breach,
+        count(case when metric = 'reply_time' and event_type = 'breach' and instance_id != 1 then ticket_id end) as count_next_reply_time_breach
     from {{ ref('zd_all_metrics_events') }}
     where deleted = false
     and ticket_id is not null
@@ -582,7 +584,9 @@ base as (
         iff(tia.tag_internal_breach_at is not null, true, false) as is_internally_breached,
         iff(tia.tag_external_breach_at is not null, true, false) as is_externally_breached,
         iff(tia.tag_extended_breach_at is not null, true, false) as is_extendedly_breached,
-        iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached
+        iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
+        iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
+        iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached
 
     from {{ source('zendesk_support', 'ticket') }} as tic
         left join {{ ref('zd_users') }} as ur
@@ -802,6 +806,8 @@ select
     t.is_externally_breached,
     t.is_extendedly_breached,
     t.is_resolution_sla_breached,
+    t.is_first_reply_sla_breached,
+    t.is_next_reply_sla_breached,
     case
         when t.form_name = 'Support Internal requests' and ti.was_incorrectly_escalated = true
         then true

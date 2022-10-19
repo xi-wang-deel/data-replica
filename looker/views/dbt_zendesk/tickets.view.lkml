@@ -315,6 +315,18 @@ view: tickets{
     description: "Is true if agent work time was breached at least once."
   }
 
+  dimension: is_first_reply_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_first_reply_sla_breached ;;
+    description: "Is true if First Reply Time was breached at least once."
+  }
+
+  dimension: is_next_reply_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_next_reply_sla_breached ;;
+    description: "Is true if Next Reply Time was breached at least once."
+  }
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
@@ -2948,6 +2960,20 @@ view: tickets{
     type: count
     drill_fields: [ticket_detail*]
     filters: [is_resolution_sla_breached: "Yes", is_solved: "Yes"]
+ }
+
+ measure: count_first_reply_sla_breached {
+    group_label: "CX measures"
+    type: count
+    drill_fields: [ticket_detail*]
+    filters: [is_first_reply_sla_breached: "Yes"]
+ }
+
+ measure: count_next_reply_sla_breached {
+    group_label: "CX measures"
+    type: count
+    drill_fields: [ticket_detail*]
+    filters: [is_next_reply_sla_breached: "Yes"]
  }
 
   measure: count_inbound {
