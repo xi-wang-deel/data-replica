@@ -6,15 +6,6 @@
     tags = ['hourly', 'success']
 ) }}
 
--- Description:
--- Base table that holds logic around how team assignment for invoices
-    -- For overdue and pending invoices, only show invoices where profile is role ADMIN or CONTROLLER
-    -- For processing show invoices to all team members
--- Logic for status types located in base_invoices and fact_invoices
-
--- Notes:
--- With respect to the above description, this table contains a record per invoice, profile, and team that the profile belongs to.
-
 with base_invoice_report as (
     select
         bt.organization_id,
@@ -25,10 +16,16 @@ with base_invoice_report as (
         inv.contract_id,
         inv.invoice_id,
         inv.invoice_oid,
+        inv.parent_invoice_id,
         inv.receivable_status,
         inv.due_date,
-        inv.amount_usd
+        inv.paid_at,
+        inv.amount_usd,
+        parent_inv.payment_amount_usd as parent_payment_amount_usd,
+        parent_inv.payment_method as parent_payment_method
     from {{ ref('fact_invoices') }} inv
+        left join {{ ref('fact_invoices') }} parent_inv
+            on parent_inv.invoice_id = inv.parent_invoice_id
         join {{ active_snapshot('team_profile_snapshot') }} tp
             on tp.team_id = inv.team_id
         left join {{ ref('base_team') }} bt
@@ -52,18 +49,12 @@ earliest_pending_status as (
     group by 1
 ),
 
-earliest_processing_status as (
+count_processing_per_parent as (
     select
-        invoice_id,
-        min(dbt_valid_from) as min_processing_start
-    from {{ ref('invoices_snapshot') }}
-    where (status = 'processing'
-        or (status = 'pending'
-            and shield_shielded_status = 'processing'))
-        and contract_id > 0
-        and amount > 0
-        and deleted_at is null
-        and _fivetran_deleted = false
+        parent_invoice_id,
+        count(distinct invoice_oid) as count_per_parent
+    from {{ ref('fact_invoices') }}
+    where receivable_status = 'processing'
     group by 1
 )
 
@@ -77,18 +68,25 @@ select
     br.contract_id,
     br.invoice_id,
     br.invoice_oid,
+    br.parent_invoice_id,
+    cpp.count_per_parent,
     br.receivable_status,
     br.due_date,
     br.amount_usd,
+    br.parent_payment_amount_usd,
+    br.parent_payment_method,
     case
-        when br.receivable_status = 'overdue' then br.due_date -- use due date as min date for overdue invoices
+        when br.receivable_status = 'overdue' then br.due_date
         when br.receivable_status = 'pending' then eps.min_pending_start
-        when br.receivable_status = 'processing' then eprs.min_processing_start
+        when br.receivable_status = 'processing' then br.paid_at
     end as min_status_change_at
 from base_invoice_report br
     left join earliest_pending_status eps
         on eps.invoice_id = br.invoice_id
-    left join earliest_processing_status eprs
-        on eprs.invoice_id = br.invoice_id
-where (br.receivable_status in ('pending', 'overdue')
-   and br.role not in ('ADMIN', 'CONTROLLER')) = false
+    left join count_processing_per_parent cpp
+        on cpp.parent_invoice_id = coalesce(br.parent_invoice_id, br.invoice_id)
+where
+    (br.receivable_status in ('pending', 'overdue')
+        and br.role not in ('ADMIN', 'CONTROLLER')) = false
+    and (br.receivable_status in ('processing')
+        and br.parent_payment_method not in ('bank_transfer', 'transferwise', 'coinbase', 'mercury_wire')) = false
