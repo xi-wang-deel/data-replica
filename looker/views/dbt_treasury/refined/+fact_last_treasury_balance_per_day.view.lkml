@@ -18,6 +18,7 @@ view: +fact_last_treasury_balance_per_day {
   dimension: primary_key {
     description: "surrogate primary key"
     sql: concat(${date_raw}, ${balance_id}) ;;
+    primary_key: yes
     hidden: yes
   }
 

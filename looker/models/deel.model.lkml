@@ -11,6 +11,7 @@ include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
+include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_zendesk/*.view.lkml"
 
 ################

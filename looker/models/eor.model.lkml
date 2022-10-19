@@ -9,6 +9,7 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../models/eor.model.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
+include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 

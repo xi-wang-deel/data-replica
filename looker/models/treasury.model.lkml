@@ -40,18 +40,27 @@ explore: financial_account {
     sql_on: ${financial_account.financial_account_id} = ${last_balance_per_day.financial_account_id} ;;
   }
 
-  join: transactions {
+  join: all_transactions {
     from: fact_treasury_transactions
     relationship: one_to_many
     type: full_outer
-    sql_on: ${financial_account.financial_account_id} = ${transactions.financial_account_id} ;;
+    sql_on: ${financial_account.financial_account_id} = ${all_transactions.financial_account_id} ;;
+  }
+
+  join: monthly_transactions {
+    from: fact_treasury_transactions
+    relationship: one_to_many
+    type: full_outer
+    sql_on: ${last_balance_per_day.financial_account_id} = ${monthly_transactions.financial_account_id}
+            and ${last_balance_per_day.date_month} = ${monthly_transactions.created_month};;
+    fields: [monthly_transactions.financial_account_id, monthly_transactions.created_month, monthly_transactions.direction, monthly_transactions.sum_amount, monthly_transactions.sum_amount_usd]
   }
 
   join: reconciliations {
     from: fact_treasury_reconciliations
     type: left_outer
     relationship: many_to_one
-    sql_on:  ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
+    sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
   }
 
   join: external_financial_account {
