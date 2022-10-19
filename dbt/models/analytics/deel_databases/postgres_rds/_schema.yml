@@ -1263,14 +1263,23 @@ models:
       - name: sum_expected_ftes
         description: "Expected FTEs based on Salesforce data for opportunities for this organization"
 
-      - name: marketing_channel
-        description: "From which Marketing channel we acquired the organization"
+      - name: marketing_channel_first
+        description: "From which Marketing channel we touched the organization first"
 
-      - name: marketing_campaign
-        description: "Id/Name of the Marketing campaign which was responsible for acquiring the organization"
+      - name: marketing_channel_last
+        description: "From which Marketing channel we touched the organization last"
 
-      - name: marketing_ad
-        description: "Id/Name of the Marketing ad which was responsible for acquiring the organization"
+      - name: marketing_campaign_first
+        description: "Id/Name of the first Marketing campaign which was responsible for acquiring the organization"
+
+      - name: marketing_campaign_last
+        description: "Id/Name of the last Marketing campaign which was responsible for acquiring the organization"
+
+      - name: marketing_ad_first
+        description: "Id/Name of the first Marketing ad which was responsible for acquiring the organization"
+
+      - name: marketing_ad_last
+        description: "Id/Name of the last Marketing ad which was responsible for acquiring the organization"
 
       - name: partner_ref_code
         description: "Code/Name of the partner referral"
