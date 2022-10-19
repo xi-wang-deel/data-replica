@@ -270,18 +270,24 @@ models:
       columns:
         - name: date
           description: Every calendar day to show the historical balance per day
+          tests:
+            - not_null
 
         - name: created_at
-          description: Timestamp for financial account creation
+          description: Timestamp for balance creation
+          tests:
+            - not_null
 
         - name: balance_id
           description: Unique identifier of each TMS balance
-
-        - name: creator_email
-          description: Shows the balance creator email
+          tests:
+            - not_null
 
         - name: creator_type
           description: Describes if the balance was created by system or manually
+          tests:
+            - accepted_values:
+                values: ['Admin', 'System']
 
         - name: financial_account_key
           description: Key identifier of each TMS financial account
@@ -291,6 +297,8 @@ models:
 
         - name: balance
           description: Shows the Account Balance in LC
+          tests:
+            - not_null
 
         - name: provider
           description: Shows the Account Provider
@@ -300,12 +308,22 @@ models:
 
         - name: currency
           description: Shows the Account Currency
+          tests:
+            - not_null
 
         - name: balance_usd
           description: Shows the historical balance in USD for that account
+          tests:
+            - not_null
 
         - name: fx_rate
-          description: Shows the  fx exchange rate for that given day and currencies combination
+          description: Shows the fx exchange rate for that given day and currencies combination
+
+        - name: balance_monthly_phase
+          description: Whether the balance is the first or last one for this account this month
+          tests:
+            - accepted_values:
+                values: [ 'First', 'Last', 'null' ]
 
     - name: fact_reconciliation_transaction_tags
       description: "Table with tag associated to each TMS reconciliation transaction"
