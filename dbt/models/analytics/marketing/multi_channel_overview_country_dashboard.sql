@@ -185,39 +185,23 @@ final_metrics as (
     group by 1,2,3,4,5
 ),
 
-expected_rate_calculation_region_base as (
-    select
-        date_trunc(month, period)::date as period_month,
-        dateadd(month, -9, date_trunc(month, period))::date as start_month,
-        dateadd(month, -3, date_trunc(month, period))::date as end_month,
-        region,
-        channel,
-        sum(demo_converted) as converted_sum,
-        sum(demo_closed) as closed_sum
-    from final_metrics
-    where region is not null
-        and channel is not null
-    group by 1,2,3,4,5
-),
-
 expected_rate_calculation_region as (
     select
-        e1.period_month,
-        e1.start_month,
-        e1.end_month,
-        e1.region,
-        e1.channel,
-        e1.converted_sum,
-        e1.closed_sum,
-        sum(e2.converted_sum) as converted_base_region,
-        sum(e2.closed_sum) as closed_won_base_region
-        --iff(sum(e2.converted_sum) > 0, sum(e2.closed_sum) * 1.0 / sum(e2.converted_sum), 0) as conv_closed_ratio_region
-    from expected_rate_calculation_region_base e1
-    left join expected_rate_calculation_region_base e2
-        on e1.region = e2.region
-        and e1.channel = e2.channel
-        and e2.period_month between e1.start_month and e1.end_month
-    group by 1,2,3,4,5,6,7
+        --f1.period,
+        --dateadd(month, -9, f1.period) as starting_date,
+        --dateadd(month, -3, f1.period) as end_date,
+        f1.region,
+        f1.channel,
+        sum(f2.demo_converted) as converted_base_region,
+        sum(f2.demo_closed) as closed_won_base_region
+    from final_metrics f1
+    left join final_metrics f2
+        on f1.region = f2.region
+        and f1.country = f2.country
+        and f1.channel = f2.channel
+        and f2.period between dateadd(month, -9, f1.period) and dateadd(month, -3, f1.period)
+    where f1.period = current_date
+    group by 1,2--,3,4,5
 )
 
 select
@@ -241,7 +225,6 @@ select
     sum(f.clicks) as clicks
 from final_metrics f
 left join expected_rate_calculation_region e
-    on e.period_month = date_trunc(month, f.period)
-    and e.region = f.region
+    on e.region = f.region
     and e.channel = f.channel
 group by 1,2,3,4,5,6
