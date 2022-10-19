@@ -81,7 +81,9 @@ select
     plugin as parameter_plugin,
     skill_level as parameter_skill_level,
     social as parameter_social,
-    perk_company_name as parameter_perk_company_name
+    perk_company_name as parameter_perk_company_name,
+    variant as parameter_variant,
+    experiment as parameter_experiment
 from
     {{ source('heap', 'interaction') }}
 {% if is_incremental() %}
