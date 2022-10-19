@@ -67,8 +67,7 @@ group by 1
 ),
 
 attributed_revenue_1 as ( -- getting the distinct transactions so we dont have duplicates
-select
-    distinct
+select distinct
     r.contractor_id,
     fr.transaction_id,
     fr.revenue_date,
