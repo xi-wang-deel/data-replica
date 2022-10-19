@@ -4,6 +4,7 @@
     schema = "product",
     tags = ["hourly", "product", "tags"]
 ) }}
+
 --getting all deel advance events
 with events_upselling_deel_advance as (
 select
@@ -65,15 +66,25 @@ where day_diff = '30 days'
 group by 1
 ),
 
-attributed_revenue as (
+attributed_revenue_1 as ( -- getting the distinct transactions so we dont have duplicates
 select
-    date_trunc(day,fr.revenue_date) as revenue_date,
-    sum(fr.revenue_in_usd) as revenue_in_usd
+    distinct
+    r.contractor_id,
+    fr.transaction_id,
+    fr.revenue_date,
+    fr.revenue_in_usd
 from converted_contractors r
 left join {{ ref('fact_revenues') }} fr
     on fr.profile_id = r.contractor_id
            and fr.revenue_stream_id in (1,12)
-            and fr.revenue_date::date >= r.converted_date::date
+            and fr.revenue_date::date >= r.converted_date::date -- revenue only after the conversion date
+),
+
+attributed_revenue as ( -- total revenue for the converted transactions after the conversion date
+select
+    date_trunc(day,revenue_date) as revenue_date,
+    sum(revenue_in_usd) as revenue_in_usd
+from attributed_revenue_1
 group by 1
 ),
 
