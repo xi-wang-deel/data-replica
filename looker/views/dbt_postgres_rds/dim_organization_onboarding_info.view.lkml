@@ -2,9 +2,9 @@ view: dim_organization_onboarding_info {
   sql_table_name: "DBT_POSTGRES_RDS"."DIM_ORGANIZATION_ONBOARDING_INFO"
     ;;
 
-  dimension: account_id {
+  dimension: sf_account_id {
     type: string
-    sql: ${TABLE}."ACCOUNT_ID" ;;
+    sql: ${TABLE}."SF_ACCOUNT_ID" ;;
   }
 
   dimension: admin_org_link {
@@ -26,7 +26,7 @@ view: dim_organization_onboarding_info {
     sql: CAST(${TABLE}."COMPANY_DETAILS_PROVIDED_DATETIME" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: created {
+  dimension_group: admin_created {
     type: time
     timeframes: [
       raw,
@@ -37,12 +37,17 @@ view: dim_organization_onboarding_info {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."ADMIN_CREATED_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: cs_customer_tier {
+  dimension: admin_customer_tier {
     type: string
-    sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
+    sql: ${TABLE}."ADMIN_CUSTOMER_TIER" ;;
+  }
+
+  dimension: sf_customer_tier {
+    type: string
+    sql: ${TABLE}."SF_CUSTOMER_TIER" ;;
   }
 
   dimension_group: first_contract_created_datetime {
@@ -98,9 +103,9 @@ view: dim_organization_onboarding_info {
     sql: CAST(${TABLE}."LATEST_STEP_COMPLETED_DATETIME" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: name {
+  dimension: organization_name {
     type: string
-    sql: ${TABLE}."NAME" ;;
+    sql: ${TABLE}."ORGANIZATION_NAME" ;;
   }
 
   dimension: onboarding_duration_hours {
@@ -127,9 +132,14 @@ view: dim_organization_onboarding_info {
     sql: CAST(${TABLE}."ONBOARDING_STARTED_DATETIME" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: onboarding_status_c {
+  dimension: sf_onboarding_status {
     type: string
-    sql: ${TABLE}."ONBOARDING_STATUS_C" ;;
+    sql: ${TABLE}."SF_ONBOARDING_STATUS" ;;
+  }
+
+  dimension: sf_stage {
+    type: string
+    sql: ${TABLE}."SF_STAGE" ;;
   }
 
   dimension: organization_id {

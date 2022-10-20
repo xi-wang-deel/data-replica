@@ -1,0 +1,20 @@
+{{ config(
+    materialized = "table",
+    schema = "emails",
+    tags = ["daily", "emails"]
+) }}
+
+select
+    ev.sg_message_id as email_id,
+    ev.email as email_address,
+    cp.campaign_title,
+    cp.subject as email_subject,
+    cp.plain_content as email_data,
+    max(iff(ev.pool_name = 'Transactional', true, false)) as is_transactional, -- max just in case there will be few events with diff pool_name per sg_message_id
+    min(ev.timestamp) as email_created_at
+
+from {{ source('sendgrid', 'event') }} ev
+left join {{ ref('stg_sendgrid_campaigns') }} cp
+    on cp.campaign_id = ev.campaign_id
+where ev.sg_message_id is not null
+group by 1,2,3,4,5

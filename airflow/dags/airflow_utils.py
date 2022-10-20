@@ -13,7 +13,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname
 log = logging.getLogger(__name__)
 
 
-def make_request(url: str, headers: dict=None, **kwargs) -> requests.models.Response:
+def make_request(url: str, headers: dict=None,req_timeout = 60, **kwargs) -> requests.models.Response:
     """Helper function for HTTP requests"""
     session = requests.Session()
     retry = Retry(
@@ -30,7 +30,7 @@ def make_request(url: str, headers: dict=None, **kwargs) -> requests.models.Resp
     session.mount('https://', adapter)
 
     session.auth = kwargs.get('auth')
-    response = session.get(url, timeout=60)
+    response = session.get(url, timeout=req_timeout)
 
     return response
 

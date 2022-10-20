@@ -4,7 +4,8 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
-include: "../views/dbt_treasury/*.view.lkml"
+include: "../views/dbt_treasury/*.view.lkml"  #to delete once every file is split into base/refined subfolders
+include: "../views/dbt_treasury/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -39,18 +40,27 @@ explore: financial_account {
     sql_on: ${financial_account.financial_account_id} = ${last_balance_per_day.financial_account_id} ;;
   }
 
-  join: transactions {
+  join: all_transactions {
     from: fact_treasury_transactions
     relationship: one_to_many
     type: full_outer
-    sql_on: ${financial_account.financial_account_id} = ${transactions.financial_account_id} ;;
+    sql_on: ${financial_account.financial_account_id} = ${all_transactions.financial_account_id} ;;
+  }
+
+  join: monthly_transactions {
+    from: fact_treasury_transactions
+    relationship: one_to_many
+    type: full_outer
+    sql_on: ${last_balance_per_day.financial_account_id} = ${monthly_transactions.financial_account_id}
+            and ${last_balance_per_day.date_month} = ${monthly_transactions.created_month};;
+    fields: [monthly_transactions.financial_account_id, monthly_transactions.created_month, monthly_transactions.direction, monthly_transactions.sum_amount, monthly_transactions.sum_amount_usd]
   }
 
   join: reconciliations {
     from: fact_treasury_reconciliations
     type: left_outer
     relationship: many_to_one
-    sql_on:  ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
+    sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
   }
 
   join: external_financial_account {
@@ -71,7 +81,7 @@ explore: financial_account {
     type: left_outer
     relationship: many_to_one
     sql_on: ${forecasts.financial_account_id} = ${financial_account.financial_account_id}
-            and ${forecasts.forecast_date_month} = ${last_balance_per_day.created_month};;
+            and ${forecasts.forecast_date_month} = ${last_balance_per_day.date_month};;
   }
 
   join: forecast_facts {

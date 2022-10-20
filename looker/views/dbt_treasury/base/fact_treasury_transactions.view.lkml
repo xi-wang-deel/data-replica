@@ -5,7 +5,6 @@ view: fact_treasury_transactions {
 
   dimension: financial_transaction_id {
     type: number
-    primary_key: yes
     sql: ${TABLE}."FINANCIAL_TRANSACTION_ID" ;;
   }
 
@@ -133,53 +132,10 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."DATA" ;;
   }
 
-
-  ###### CUSTOM DIMENSIONS ##########
-
-
-  dimension: reconciliations_mismatch {
-    type: number
-    sql:
-        case
-            when ${reconciliations.attachment_counter_party_currency} = ${counter_party_currency}
-            then
-            round(${counter_party_amount} - ${reconciliations.attachment_counter_party_amount},3)
-            else 0
-            end;;
-  }
-
-
-
-  ####### MEASURES ##########
-
   measure: count {
     type: count
     drill_fields: [detail*]
   }
-
-  measure: mismatches_sum {
-    type: sum
-    precision: 2
-    sql: ${reconciliations_mismatch} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: sum_amount {
-    type: sum
-    value_format:"#,##0.00"
-    sql: ${TABLE}."AMOUNT" ;;
-  }
-
-  measure: sum_usd_amount {
-    type: sum
-    value_format:"#,##0.00"
-    sql: ${TABLE}."USD_AMOUNT" ;;
-  }
-
-
-  ##############
-  #---SET DETAIL---#
-  ##############
 
   set: detail {
     fields: [creator_type, provider, creator_type, creator_email]

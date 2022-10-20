@@ -590,16 +590,3 @@ models:
 
       - name: deleted_at
         description: "Shield contract deletion date"
-
-  - name: fact_emails
-    description:  |      
-      Owner: Daniel Horvath
-      Some emails before 7th July 2022 have no corresponding email events, therefore, there is no other event type is present for them, just "Send".
-      For these events a different template ID is used (i.e. Sendgrid)
-      The model will not adjust itself dynamically for new event types!
-    columns:
-      - name: email_id
-        description: "Primary key - the unique identifier for every email"
-        tests:
-          - unique
-          - not_null

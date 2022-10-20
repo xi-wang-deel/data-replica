@@ -68,9 +68,10 @@ with fact_inbound_leads as (
         demo_booked,
         demo_completed,
         demo_converted,
-        demo_closed
-    --from DEV_ANALYTICS.DBT_MARKETING.FACT_INBOUND_LEADS fil
-    from {{ ref('fact_inbound_leads') }}
+        demo_closed,
+        revenue
+    from --analytics.dbt_marketing.fact_inbound_leads
+        {{ ref('fact_inbound_leads') }}
 ),
 
 combined as (
@@ -118,7 +119,8 @@ combined as (
         demo_booked,
         demo_completed,
         demo_converted,
-        demo_closed
+        demo_closed,
+        revenue
     from fact_inbound_leads
     where to_split = 0
     union all
@@ -166,7 +168,8 @@ combined as (
         demo_booked * 0.5 as demo_booked,
         demo_completed * 0.5 as demo_completed,
         demo_converted * 0.5 as demo_converted,
-        demo_closed * 0.5 as demo_closed
+        demo_closed * 0.5 as demo_closed,
+        revenue * 0.5 as revenue
     from fact_inbound_leads
     where to_split = 1
     union all
@@ -214,7 +217,8 @@ combined as (
         demo_booked * 0.5 as demo_booked,
         demo_completed * 0.5 as demo_completed,
         demo_converted * 0.5 as demo_converted,
-        demo_closed * 0.5 as demo_closed
+        demo_closed * 0.5 as demo_closed,
+        revenue * 0.5 as revenue
     from fact_inbound_leads
     where to_split = 1
 ),
@@ -287,7 +291,8 @@ select
     com.demo_booked,
     com.demo_completed,
     com.demo_converted,
-    com.demo_closed
+    com.demo_closed,
+    com.revenue
 from
     combined com
     left join {{ ref('salesforce_model') }} sml
@@ -352,7 +357,8 @@ select
     b.demo_booked,
     b.demo_completed,
     b.demo_converted,
-    b.demo_closed
+    b.demo_closed,
+    b.revenue
 from base b
 left join --analytics.dbt.dim_country as c
     {{ ref('dim_country') }} as c

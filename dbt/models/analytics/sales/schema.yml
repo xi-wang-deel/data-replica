@@ -9,3 +9,12 @@ models:
           tests:
             - not_null
             - unique
+
+    - name: salesforce_stage_processing_time
+      description: "Table responsible for bringing the total days in each stage by opportunity_ID."
+      columns:
+        - name: opportunity_id
+          description: 'Primary key'
+          tests:
+            - unique
+            - not_null

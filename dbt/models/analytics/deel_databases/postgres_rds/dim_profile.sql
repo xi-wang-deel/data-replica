@@ -137,6 +137,11 @@ select
 from {{ sf_active_snapshot('sf_leads_snapshot') }} as sf
 where sf.partner_lead_source_c = 'firstbaseapi'
 and sf.email not like '%deel%'
+),
+
+unsubscribe_info as (
+    select distinct email
+    from {{ ref('unsubscribe_list') }}
 )
 
 select distinct
@@ -228,7 +233,8 @@ select distinct
         when fri.invitee_profile_id is not null then 'referral'
         when fl.email is not null then 'firstbase'
     end as user_source_type,
-    bp.is_hris_beta_flag
+    bp.is_hris_beta_flag,
+    iff(ui.email is not null, true, false) as is_unsubscribed
 from
     {{ ref('base_profile') }} bp
     -- Clients
@@ -263,3 +269,5 @@ from
         on cwm.profile_id = bp.profile_id
     left join contractor_files_count as cf
         on cf.profile_id = bp.profile_id
+    left join unsubscribe_info ui
+        on ui.email = bp.email

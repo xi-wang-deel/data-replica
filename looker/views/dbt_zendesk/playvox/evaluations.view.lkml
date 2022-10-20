@@ -78,7 +78,7 @@ view: evaluations {
   dimension_group: agent_cohort_starting_flag {
     type: time
     group_label: "Evaluations"
-    sql: ${TABLE}."agent_cohort_starting_flag" ;;
+    sql: ${TABLE}."AGENT_COHORT_STARTING_FLAG" ;;
   }
 
   dimension_group: agent_cohort_week_number {

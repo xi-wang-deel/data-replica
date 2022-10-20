@@ -79,7 +79,7 @@ select
 
         when previous_id = 13 and next_id = 16 then 'EX reviewed and approved Work Eligibility'
         when previous_id = 13 and next_id = 15 then 'EX reviewed and rejected Work Eligibility'
-        when previous_id = 13 and next_id = 14 then  'Work Eligibility put on-hold'
+        when previous_id = 13 and next_id = 14 then 'Work Eligibility put on-hold'
 
         when previous_id = 14 and next_id = 16 then 'EX reviewed and approved Work Eligibility after on-hold'
         when previous_id = 13 and next_id = 12 then 'Work eligibility - waiting for another submit'
@@ -98,13 +98,14 @@ select
         when previous_id = 27 and next_id = 35 then 'Onboarding completed -> Onboarding paused'
         when previous_id = 41 and next_id = 42 then 'Deposit marked as paid'
         when previous_id = 2 and next_id = 3 then 'Employee signed EA / All docs reviewed and approved - Awaiting EA Countersign'
-        when previous_id = 3 and next_id = 5 then 'Countersigned -> Onboarded'
-        when previous_id = 3 and next_id = 6 then 'Countersigned -> Active'
+        when previous_id = 3 and next_id = 5 then 'Countersigned - Onboarded'
+        when previous_id = 3 and next_id = 6 then 'Countersigned - Active'
         when previous_id = 5 and next_id = 6 then 'Onboarded -> Active'
         when previous_id = 3 and next_id = 35 then 'Awaiting EA countersign -> Onboarding paused'
-        when previous_id = 3 and next_id = 4 then 'Onboarding paused -> Post Onboarding Started'
+        when previous_id = 3 and next_id = 4 then 'Countersigned - Post Onboarding Started'
         when previous_id = 4 and next_id = 5 then 'Post Onboarding Started -> Employee is onboarded'
-    end as event_name
+    end as event_name,
+    iff(row_number() over(partition by onboarding_flow_id, event_name order by next_status_timestamp desc) = 1, true, false) as is_most_recent_event_type
 
 from
     logs

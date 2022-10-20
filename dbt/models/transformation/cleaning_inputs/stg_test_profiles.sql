@@ -6,7 +6,7 @@
     on_schema_change = "sync_all_columns"
 ) }}
 
-select
+select distinct
     id::number as test_profile_id,
     'Test profile provided by QA' as source,
     _fivetran_synced as updated_at
@@ -19,7 +19,7 @@ where
 
 union all
 
-select
+select distinct
     id as test_profile_id,
     'Email under deel.wtf' as source,
     _fivetran_synced as updated_at

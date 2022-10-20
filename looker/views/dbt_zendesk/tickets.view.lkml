@@ -140,6 +140,11 @@ view: tickets{
     sql: ${TABLE}.escalated_side_ticket_status ;;
   }
 
+  dimension: escalated_side_ticket_priority {
+    type: string
+    sql: ${TABLE}.escalated_side_ticket_priority ;;
+  }
+
   dimension: escalated_ticket_assignee {
     type: string
     sql: ${TABLE}.escalated_ticket_assignee ;;
@@ -185,6 +190,11 @@ view: tickets{
       year
     ]
     sql: ${TABLE}.last_handoff_at ;;
+  }
+
+  dimension: hs_since_handoff{
+    type: number
+    sql: datediff(hour, ${handoff_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
   dimension: handoff_destination {
@@ -249,6 +259,11 @@ view: tickets{
     sql: ${TABLE}.tag_internal_breach_at ;;
   }
 
+  dimension: hs_since_internal_breach{
+    type: number
+    sql: datediff(hour, ${internal_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
   dimension: is_externally_breached {
     type: yesno
     sql: ${TABLE}.is_externally_breached ;;
@@ -267,6 +282,11 @@ view: tickets{
       year
     ]
     sql: ${TABLE}.tag_external_breach_at ;;
+  }
+
+  dimension: hs_since_external_breach{
+    type: number
+    sql: datediff(hour, ${externally_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
   dimension: is_extendedly_breached {
@@ -289,10 +309,27 @@ view: tickets{
     sql: ${TABLE}.tag_extended_breach_at ;;
   }
 
+  dimension: hs_since_extended_breach{
+    type: number
+    sql: datediff(hour, ${extendedly_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
   dimension: is_resolution_sla_breached {
     type: yesno
     sql: ${TABLE}.is_resolution_sla_breached ;;
     description: "Is true if agent work time was breached at least once."
+  }
+
+  dimension: is_first_reply_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_first_reply_sla_breached ;;
+    description: "Is true if First Reply Time was breached at least once."
+  }
+
+  dimension: is_next_reply_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_next_reply_sla_breached ;;
+    description: "Is true if Next Reply Time was breached at least once."
   }
 
   dimension: last_chat_load_root_cause {
@@ -838,6 +875,13 @@ view: tickets{
     group_label: "Processing times"
   }
 
+  dimension: hours_to_solve_excluding_onhold_and_pending {
+    type: number
+    sql: 1.00 * DATEDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.last_solved_by_cx_raw},${tickets_history_fact.solved_raw})) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) ;;
+    group_label: "Processing times"
+  }
+
+
 
 ### proxy calculation for chats 1st assigment (temporary)
 
@@ -905,6 +949,12 @@ view: tickets{
   dimension: is_open {
     type: yesno
     sql: ${status} = 'open' ;;
+    drill_fields: [ticket_detail*]
+  }
+
+  dimension: is_closed {
+    type: yesno
+    sql: ${status} = 'closed' ;;
     drill_fields: [ticket_detail*]
   }
 
@@ -2832,7 +2882,7 @@ view: tickets{
     drill_fields: [ticket_detail*]
     label: "Hold"
     filters: {
-      field: is_new
+      field: is_hold
       value: "Yes"
     }
   }
@@ -2853,6 +2903,16 @@ view: tickets{
     label: "Solved"
     filters: {
       field: tickets.is_solved
+      value: "Yes"
+    }
+  }
+
+  measure: count_closed_tickets {
+    type: count
+    drill_fields: [ticket_detail*]
+    label: "Closed"
+    filters: {
+      field: tickets.is_closed
       value: "Yes"
     }
   }
@@ -2905,6 +2965,20 @@ view: tickets{
     type: count
     drill_fields: [ticket_detail*]
     filters: [is_resolution_sla_breached: "Yes", is_solved: "Yes"]
+ }
+
+ measure: count_first_reply_sla_breached {
+    group_label: "CX measures"
+    type: count
+    drill_fields: [ticket_detail*]
+    filters: [is_first_reply_sla_breached: "Yes"]
+ }
+
+ measure: count_next_reply_sla_breached {
+    group_label: "CX measures"
+    type: count
+    drill_fields: [ticket_detail*]
+    filters: [is_next_reply_sla_breached: "Yes"]
  }
 
   measure: count_inbound {
@@ -3039,6 +3113,20 @@ view: tickets{
   measure: avg_hours_to_solve_excluding_onhold {
     type: average
     sql:  1.00 * ${hours_to_solve_excluding_onhold} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: avg_hours_to_solve_excluding_onhold_and_pending {
+    type: average
+    sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_hours_to_solve_excluding_onhold_and_pending {
+    type: median
+    sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
     value_format_name: decimal_2
     drill_fields: [response_detail*]
   }

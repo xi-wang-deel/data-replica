@@ -1,0 +1,95 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "eor",
+    tags = ["hourly", "eor"]
+) }}
+
+with logs as (
+    select
+        onboarding_flow_id,
+        max(case when next_id = 2 then next_status_timestamp end) as employee_clicked_activation_link_timestamp,
+        min(case when next_id = 29 then next_status_timestamp end) as employee_provided_additional_info_timestamp_first_attempt,
+        max(case when next_id = 29 then next_status_timestamp end) as employee_provided_additional_info_timestamp_last_attempt,
+        min(case when next_id = 22 then next_status_timestamp end) as employee_provided_payroll_compliance_details_timestamp_first_attempt,
+        max(case when next_id = 22 then next_status_timestamp end) as employee_provided_payroll_compliance_details_timestamp_last_attempt,
+        min(case when next_id = 13 then next_status_timestamp end) as employee_provided_work_eligibility_details_timestamp_first_attempt,
+        max(case when next_id = 13 then next_status_timestamp end) as employee_provided_work_eligibility_details_timestamp_last_attempt,
+        min(case when next_id = 18 then next_status_timestamp end) as employee_provided_compliance_docs_timestamp_first_attempt,
+        max(case when next_id = 18 then next_status_timestamp end) as employee_provided_compliance_docs_timestamp_last_attempt,
+        min(case when next_id = 40 then next_status_timestamp end) as employee_provided_bank_details_timestamp_first_attempt,
+        max(case when next_id = 40 then next_status_timestamp end) as employee_provided_bank_details_timestamp_last_attempt,
+        max(case when previous_id = 29 and next_id = 32 then next_status_timestamp end) as ex_approved_additonal_info_timestamp,
+        max(case when previous_id = 22 and next_id = 24 then next_status_timestamp end) as ex_approved_payroll_compliance_details_timestamp,
+        max(case when previous_id = 18 and next_id = 20 then next_status_timestamp end) as ex_approved_compliance_docs_timestamp,
+        max(case when next_id = 16 then next_status_timestamp end) as ex_approved_work_eligibility_details_timestamp,
+        min(case when next_id = 33 then next_status_timestamp end) as ex_sent_ea_timestamp_first_attempt,
+        max(case when next_id = 33 then next_status_timestamp end) as ex_sent_ea_timestamp_last_attempt,
+        coalesce(max(case when previous_id = 33 and next_id = 27 then next_status_timestamp end), max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end)) as employee_signed_ea_timestamp,
+        max(case when next_id = 42 then next_status_timestamp end) as deposit_marked_as_paid_timestamp,
+        max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end) as all_docs_approved_waiting_for_ea_countersign_timestamp,
+        max(case when next_id in (5,6) then next_status_timestamp end) as employee_onboarded_timestamp,
+        max(case when previous_id = 3 and next_id in (4,5,6) then next_status_timestamp end) as deel_countersigned_ea_timestamp
+
+    from {{ ref('base_eor_employee_onboarding_logs') }}
+    group by 1
+)
+
+select
+    eof.onboarding_id,
+    eof.eor_contract_id,
+    case
+        when eof.state_machine_instance['value'] = 'Active' then 'Active'
+        when eof.state_machine_instance['value'] = 'NotStarted' then 'NotStarted'
+        when eof.state_machine_instance['value'] = 'Cancelled' then 'Cancelled'
+        when eof.state_machine_instance['value'] = 'PostOnboarding' then 'PostOnboarding'
+        when eof.state_machine_instance['value'] = 'Onboarded' then 'Onboarded'
+        when eof.state_machine_instance['value']['Onboarding'] is not null then 'Onboarding'
+        when eof.state_machine_instance['value']['AwaitingCountersign'] is not null then 'AwaitingCountersign'
+        else 'Other'
+    end as current_step,
+
+--Onboarding step
+    eof.state_machine_instance['done'] as is_completed,
+    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['ComplianceDocs']['current']::text as onboarding_compliance_docs_status,
+    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['PayrollComplianceDetails']['current']::text as onboarding_payroll_and_compliance_details_status,
+    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['WorkEligibility']['current']::text as onboarding_work_eligibility_status,
+    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['EA']['current']::text as onboarding_ea_general_status,
+    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['EA']['states']['EAAdditionalDetails']['current']::text as onboarding_ea_additional_details_status,
+    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['EA']['states']['EASigning']['current']::text as onboarding_ea_signing_status,
+
+--Awaiting Countersign step
+    eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['AffiliateCountersign']::text as awaiting_countersign_affiliate_status,
+    eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['BankDetails']::text as awaiting_countersign_bank_details_status,
+    eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['Deposit']::text as awaiting_countersign_deposit_status,
+    eof.created_at,
+    eof.updated_at,
+
+-- Onboarding logs - timestamps (most recent per event)
+
+    logs.employee_clicked_activation_link_timestamp,
+    logs.employee_provided_additional_info_timestamp_first_attempt,
+    logs.employee_provided_additional_info_timestamp_last_attempt,
+    logs.employee_provided_payroll_compliance_details_timestamp_first_attempt,
+    logs.employee_provided_payroll_compliance_details_timestamp_last_attempt,
+    logs.employee_provided_work_eligibility_details_timestamp_first_attempt,
+    logs.employee_provided_work_eligibility_details_timestamp_last_attempt,
+    logs.employee_provided_compliance_docs_timestamp_first_attempt,
+    logs.employee_provided_compliance_docs_timestamp_last_attempt,
+    logs.employee_provided_bank_details_timestamp_first_attempt,
+    logs.employee_provided_bank_details_timestamp_last_attempt,
+    logs.ex_approved_additonal_info_timestamp,
+    logs.ex_approved_payroll_compliance_details_timestamp,
+    logs.ex_approved_compliance_docs_timestamp,
+    logs.ex_approved_work_eligibility_details_timestamp,
+    logs.ex_sent_ea_timestamp_first_attempt,
+    logs.ex_sent_ea_timestamp_last_attempt,
+    logs.employee_signed_ea_timestamp,
+    logs.deposit_marked_as_paid_timestamp,
+    logs.all_docs_approved_waiting_for_ea_countersign_timestamp,
+    logs.employee_onboarded_timestamp,
+    logs.deel_countersigned_ea_timestamp
+
+from
+    {{ active_snapshot('eor_employee_onboarding_flows_snapshot') }} eof
+left join logs on logs.onboarding_flow_id = eof.onboarding_id

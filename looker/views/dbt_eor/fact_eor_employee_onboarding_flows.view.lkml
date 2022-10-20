@@ -87,77 +87,157 @@ view: fact_eor_employee_onboarding_flows {
     timeframes: [
       raw,
       time,
-      date
+      date,
+      week,
+      month,
+      quarter,
+      year
     ]
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  # Onboarding Timestamps
+#####################################
+#    ONBOARDING STEPS - TIMESTAMPS  #
+#####################################
+
+  dimension_group: all_docs_approved_waiting_for_ea_countersign_timestamp {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."ALL_DOCS_APPROVED_WAITING_FOR_EA_COUNTERSIGN_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deposit_marked_as_paid_timestamp {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."DEPOSIT_MARKED_AS_PAID_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
 
   dimension_group: employee_clicked_activation_link_timestamp {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
     sql: CAST(${TABLE}."EMPLOYEE_CLICKED_ACTIVATION_LINK_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: employee_provided_additional_info_timestamp {
+  dimension_group: employee_onboarded_timestamp {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
-    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_ADDITIONAL_INFO_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."EMPLOYEE_ONBOARDED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: employee_provided_payroll_compliance_details_timestamp {
+  dimension_group: employee_provided_additional_info_timestamp_first_attempt {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
-    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_PAYROLL_COMPLIANCE_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_ADDITIONAL_INFO_TIMESTAMP_FIRST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: employee_provided_work_eligibility_details_timestamp {
+  dimension_group: employee_provided_additional_info_timestamp_last_attempt {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
-    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_WORK_ELIGIBILITY_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_ADDITIONAL_INFO_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: employee_provided_compliance_docs_timestamp {
+  dimension_group: employee_provided_bank_details_timestamp_first_attempt {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
-    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_COMPLIANCE_DOCS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_BANK_DETAILS_TIMESTAMP_FIRST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: employee_provided_bank_details_timestamp {
+  dimension_group: employee_provided_bank_details_timestamp_last_attempt {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
-    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_BANK_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_BANK_DETAILS_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_compliance_docs_timestamp_first_attempt {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_COMPLIANCE_DOCS_TIMESTAMP_FIRST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_compliance_docs_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_COMPLIANCE_DOCS_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_payroll_compliance_details_timestamp_first_attempt {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_PAYROLL_COMPLIANCE_DETAILS_TIMESTAMP_FIRST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_payroll_compliance_details_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_PAYROLL_COMPLIANCE_DETAILS_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_work_eligibility_details_timestamp_first_attempt {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_WORK_ELIGIBILITY_DETAILS_TIMESTAMP_FIRST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_provided_work_eligibility_details_timestamp_last_attempt {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_PROVIDED_WORK_ELIGIBILITY_DETAILS_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: employee_signed_ea_timestamp {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EMPLOYEE_SIGNED_EA_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: ex_approved_additonal_info_timestamp {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
@@ -167,7 +247,6 @@ view: fact_eor_employee_onboarding_flows {
   dimension_group: ex_approved_payroll_compliance_details_timestamp {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
@@ -177,65 +256,89 @@ view: fact_eor_employee_onboarding_flows {
   dimension_group: ex_approved_work_eligibility_details_timestamp {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
     sql: CAST(${TABLE}."EX_APPROVED_WORK_ELIGIBILITY_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: ex_sent_ea_timestamp {
+  dimension_group: ex_approved_compliance_docs_timestamp {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
-    sql: CAST(${TABLE}."EX_SENT_EA_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."EX_APPROVED_COMPLIANCE_DOCS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: employee_signed_ea_timestamp {
+  dimension_group: ex_sent_ea_timestamp_first_attempt {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
-    sql: CAST(${TABLE}."EMPLOYEE_SIGNED_EA_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."EX_SENT_EA_TIMESTAMP_FIRST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: deposit_marked_as_paid_timestamp {
+  dimension_group: ex_sent_ea_timestamp_last_attempt {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
-    sql: CAST(${TABLE}."DEPOSIT_MARKED_AS_PAID_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."EX_SENT_EA_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: all_docs_approved_waiting_for_ea_countersign_timestamp {
+  dimension_group: deel_countersigned_ea_timestamp {
     type: time
     timeframes: [
-      raw,
       time,
       date
     ]
-    sql: CAST(${TABLE}."ALL_DOCS_APPROVED_WAITING_FOR_EA_COUNTERSIGN_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."DEEL_COUNTERSIGNED_EA_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: employee_onboarded_timestamp {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date
-    ]
-    sql: CAST(${TABLE}."EMPLOYEE_ONBOARDED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+#########################
+#   CUSTOM DIMENSIONS   #
+#########################
+
+  dimension: duration_hour_additional_info_submitted_to_approved {
+    type: number
+    sql: datediff(minute, ${employee_provided_additional_info_timestamp_first_attempt_time}, ${ex_approved_additonal_info_timestamp_time}) / 60 ;;
+    value_format_name: duration_hours
   }
+
+
+################
+#    MEASURES  #
+################
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [detail*]
+  }
+
+
+################
+#     SETS     #
+################
+
+  set: detail {
+    fields: [
+      contracts.admin_dash_link,
+      onboarding_id,
+      created_time,
+      current_step,
+      is_completed,
+      awaiting_countersign_affiliate_status,
+      awaiting_countersign_bank_details_status,
+      awaiting_countersign_deposit_status,
+      onboarding_compliance_docs_status,
+      onboarding_ea_additional_details_status,
+      onboarding_work_eligibility_status,
+      onboarding_payroll_and_compliance_details_status,
+      onboarding_ea_signing_status,
+      onboarding_ea_general_status
+    ]
   }
 }

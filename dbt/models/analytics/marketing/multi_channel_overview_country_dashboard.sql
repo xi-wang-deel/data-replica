@@ -8,13 +8,16 @@
 with stg_paid_campaign_day_aggr_country as (
     select
         day,
+        campaign_region as region,
         country,
         channel,
+        sum(impressions) as impressions,
+        sum(clicks) as clicks,
         sum(spend) as ad_spend_usd
     from --analytics.dbt_marketing.paid_performance_with_countries
         {{ ref('paid_performance_with_countries') }}
     where campaign_group in ('acquisition', 'other')
-    group by 1,2,3
+    group by 1,2,3,4
 ),
 
 attribution_whole_funnel as (
@@ -26,11 +29,12 @@ attribution_whole_funnel as (
         sum(occurences) as occurences
     from --transformation.dbt_attribution.attribution_whole_funnel_countries
         {{ ref('attribution_whole_funnel_countries') }}
-    where channel not in ('intercom', 'self_signup', 'event', 'webinar') --, 'partnerships')
-        and category != 'attribution_revenue'
+    where category in ('attribution_uniques', 'attribution_demo_form_submitted', 'attribution_demo_booked', 'attribution_demo_completed', 'attribution_demo_converted', 'attribution_demo_closed')
+        or (category = 'attribution_revenue' and occurences > 0)
     group by 1,2,3,4
 ),
 
+--applying country and channel level other allocation logic
 other_only as (
     select
         period,
@@ -116,55 +120,207 @@ other_only_attributed as (
 unioned as (
     select
         period,
+        null as region,
         country,
         channel,
         category,
         sum(unattributed_and_attributed) as unattributed_and_attributed,
-        null as ad_spend
+        null as ad_spend,
+        null as impressions,
+        null as clicks
     from other_split_logic_applied
-    group by 1,2,3,4
+    group by 1,2,3,4,5
     union
     select
         period,
+        null as region,
         country,
         channel,
         category,
         sum(attributed) as unattributed_and_attributed,
-        null as ad_spend
+        null as ad_spend,
+        null as impressions,
+        null as clicks
     from other_only_attributed
-    group by 1,2,3,4
+    group by 1,2,3,4,5
     union
     select
         day as period,
+        region,
         country,
         channel,
-        'ad_spend' as category,
+        'platform_data' as category,
         null as unattributed_and_attributed,
-        sum(ad_spend_usd) as ad_spend
+        sum(ad_spend_usd) as ad_spend,
+        sum(impressions) as impressions,
+        sum(clicks) as clicks
     from stg_paid_campaign_day_aggr_country
-    group by 1,2,3
+    group by 1,2,3,4
+),
+
+final_metrics as (
+    select
+        u.period,
+        coalesce(u.region, dc.deel_region) as region,
+        rt.region_tier as tier,
+        u.country,
+        u.channel,
+        sum(case when u.category = 'attribution_uniques' then round(u.unattributed_and_attributed, 1) else 0 end) as uniques,
+        sum(case when u.category = 'attribution_demo_form_submitted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_form_submitted,
+        sum(case when u.category = 'attribution_demo_booked' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_booked,
+        sum(case when u.category = 'attribution_demo_completed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_completed,
+        sum(case when u.category = 'attribution_demo_converted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_converted,
+        sum(case when u.category = 'attribution_demo_closed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_closed,
+        sum(case when u.category = 'attribution_revenue' then round(u.unattributed_and_attributed, 1) else 0 end) as revenue,
+        sum(case when u.category = 'platform_data' then u.ad_spend else 0 end) as ad_spend,
+        sum(case when u.category = 'platform_data' then u.impressions else 0 end) as impressions,
+        sum(case when u.category = 'platform_data' then u.clicks else 0 end) as clicks
+    from unioned u
+    left join --analytics.dbt.dim_country as dc
+        {{ ref('dim_country') }} as dc
+        on u.country = dc.name
+    left join --raw.google_sheets.dim_region_tiers rt
+        {{ source('google_sheets','dim_region_tiers') }} as rt
+        on dc.name = rt.country_name
+        and dc.deel_region = rt.deel_region
+    group by 1,2,3,4,5
+),
+
+--calculating expected closed/converted rate for each channel
+expected_rate_calculation_region as (
+    select
+        --f1.period,
+        --dateadd(month, -9, f1.period) as starting_date,
+        --dateadd(month, -3, f1.period) as end_date,
+        f1.region,
+        f1.channel,
+        sum(f2.demo_converted) as converted_base_region,
+        sum(f2.demo_closed) as closed_won_base_region
+    from final_metrics f1
+    left join final_metrics f2
+        on f1.region = f2.region
+        and f1.country = f2.country
+        and f1.channel = f2.channel
+        and f2.period between dateadd(month, -9, f1.period) and dateadd(month, -3, f1.period)
+    where f1.period = current_date
+    group by 1,2--,3,4,5
+),
+
+--fetching revenue per organization of last month for each channel
+last_month_revenue_per_org_base as (
+    select
+        org.organization_id,
+        concat(org.marketing_channel_first, '-', org.marketing_channel_last) as channel,
+        sum(fr.revenue_in_usd) as total_rev
+    from --analytics.dbt_revenue.fact_revenues fr
+        {{ ref('fact_revenues') }} as fr
+    join --analytics.dbt_postgres_rds.dim_organization org
+        {{ ref('dim_organization') }} as org
+        on org.organization_id = fr.organization_id
+    where date_trunc(month, fr.revenue_date)::date = dateadd(month, -1, date_trunc(month, current_date))
+    group by 1,2
+),
+
+last_month_revenue_per_org_marketing as (
+    select
+        --total
+        round(sum(total_rev)) as total_rev,
+        count(distinct case when total_rev > 0 then organization_id end) as total_paid_org,
+        sum(total_rev) / count(distinct case when total_rev > 0 then organization_id end) as rev_per_org,
+        --facebook
+        round(sum(case when channel ilike '%facebook_paid_ads%' then total_rev end)) as fb_touched_rev,
+        count(distinct case when total_rev > 0 and channel ilike '%facebook_paid_ads%' then organization_id end) as total_paid_fb_org,
+        sum(case when channel ilike '%facebook_paid_ads%' then total_rev end) /
+        count(distinct case when total_rev > 0 and channel ilike '%facebook_paid_ads%' then organization_id end) as rev_per_fb_org,
+        --google
+        round(sum(case when channel ilike '%google_paid_ads%' then total_rev end)) as google_touched_rev,
+        count(distinct case when total_rev > 0 and channel ilike '%google_paid_ads%' then organization_id end) as total_paid_google_org,
+        sum(case when channel ilike '%google_paid_ads%' then total_rev end) /
+        count(distinct case when total_rev > 0 and channel ilike '%google_paid_ads%' then organization_id end) as rev_per_google_org,
+        --linkedin
+        round(sum(case when channel ilike '%linkedin_paid_ads%' then total_rev end)) as li_touched_rev,
+        count(distinct case when total_rev > 0 and channel ilike '%linkedin_paid_ads%' then organization_id end) as total_paid_li_org,
+        sum(case when channel ilike '%linkedin_paid_ads%' then total_rev end) /
+        count(distinct case when total_rev > 0 and channel ilike '%linkedin_paid_ads%' then organization_id end) as rev_per_li_org,
+        --bing
+        round(sum(case when channel ilike '%bing_paid_ads%' then total_rev end)) as bing_touched_rev,
+        count(distinct case when total_rev > 0 and channel ilike '%bing_paid_ads%' then organization_id end) as total_paid_bing_org,
+        sum(case when channel ilike '%bing_paid_ads%' then total_rev end) /
+        count(distinct case when total_rev > 0 and channel ilike '%bing_paid_ads%' then organization_id end) as rev_per_bing_org,
+        --twitter
+        round(sum(case when channel ilike '%twitter_paid_ads%' then total_rev end)) as tw_touched_rev,
+        count(distinct case when total_rev > 0 and channel ilike '%twitter_paid_ads%' then organization_id end) as total_paid_tw_org,
+        sum(case when channel ilike '%twitter_paid_ads%' then total_rev end) /
+        count(distinct case when total_rev > 0 and channel ilike '%twitter_paid_ads%' then organization_id end) as rev_per_tw_org
+    from last_month_revenue_per_org_base
+),
+
+last_month_revenue_per_org as (
+    select
+        'facebook_paid_ads' as channel,
+        sum(fb_touched_rev) as total_rev,
+        sum(total_paid_fb_org) as total_paid_org,
+        sum(rev_per_fb_org) as revenue_per_org
+    from last_month_revenue_per_org_marketing
+    union
+    select
+        'google_paid_ads' as channel,
+        sum(google_touched_rev) as total_rev,
+        sum(total_paid_google_org) as total_paid_org,
+        sum(rev_per_google_org) as revenue_per_org
+    from last_month_revenue_per_org_marketing
+    union
+    select
+        'linkedin_paid_ads' as channel,
+        sum(li_touched_rev) as total_rev,
+        sum(total_paid_li_org) as total_paid_org,
+        sum(rev_per_li_org) as revenue_per_org
+    from last_month_revenue_per_org_marketing
+    union
+    select
+        'bing_paid_ads' as channel,
+        sum(bing_touched_rev) as total_rev,
+        sum(total_paid_bing_org) as total_paid_org,
+        sum(rev_per_bing_org) as revenue_per_org
+    from last_month_revenue_per_org_marketing
+    union
+    select
+        'twitter_paid_ads' as channel,
+        sum(tw_touched_rev) as total_rev,
+        sum(total_paid_tw_org) as total_paid_org,
+        sum(rev_per_tw_org) as revenue_per_org
+    from last_month_revenue_per_org_marketing
 )
 
 select
-    {{ dbt_utils.surrogate_key(['period', 'country', 'channel']) }} as pk,
-    u.period,
-    dc.deel_region as region,
-    rt.region_tier as tier,
-    u.country,
-    u.channel,
-    sum(case when u.category = 'attribution_uniques' then round(u.unattributed_and_attributed, 1) else 0 end) as uniques,
-    sum(case when u.category = 'attribution_demo_form_submitted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_form_submitted,
-    sum(case when u.category = 'attribution_demo_booked' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_booked,
-    sum(case when u.category = 'attribution_demo_completed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_completed,
-    sum(case when u.category = 'attribution_demo_converted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_converted,
-    sum(case when u.category = 'attribution_demo_closed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_closed,
-    sum(case when u.category = 'ad_spend' then u.ad_spend else 0 end) as ad_spend
-from unioned u
-left join {{ ref('dim_country') }} as dc
-    on u.country = dc.name
-left join --raw.google_sheets.dim_region_tiers rt
-    {{ source('google_sheets','dim_region_tiers') }} as rt
-    on dc.name = rt.country_name
-    and dc.deel_region = rt.deel_region
+    {{ dbt_utils.surrogate_key(['f.period', 'f.country', 'f.channel']) }} as pk,
+    f.period,
+    f.region,
+    f.tier,
+    f.country,
+    f.channel,
+    --base metrics
+    sum(f.uniques) as uniques,
+    sum(f.demo_form_submitted) as demo_form_submitted,
+    sum(f.demo_booked) as demo_booked,
+    sum(f.demo_completed) as demo_completed,
+    sum(f.demo_converted) as demo_converted,
+    sum(f.demo_closed) as demo_closed,
+    sum(f.revenue) as revenue,
+    sum(f.ad_spend) as ad_spend,
+    sum(f.impressions) as impressions,
+    sum(f.clicks) as clicks,
+    --expected ratio metrics
+    sum(e.converted_base_region) as converted_base_region,
+    sum(e.closed_won_base_region) as closed_won_base_region,
+    --revenue per org metric
+    sum(rpo.total_rev) as total_rev,
+    sum(rpo.total_paid_org) as total_paid_org,
+    sum(rpo.revenue_per_org) as revenue_per_org
+from final_metrics f
+left join expected_rate_calculation_region e
+    on e.region = f.region
+    and e.channel = f.channel
+left join last_month_revenue_per_org rpo
+    on rpo.channel = f.channel
 group by 1,2,3,4,5,6
-order by 5 desc, 6

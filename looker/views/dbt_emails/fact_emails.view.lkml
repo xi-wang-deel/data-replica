@@ -1,10 +1,30 @@
 view: fact_emails {
-  sql_table_name: "DBT_PRODUCT"."FACT_EMAILS"
+  sql_table_name: "DBT_EMAILS"."FACT_EMAILS"
     ;;
 
   dimension: email_address {
     type: string
     sql: ${TABLE}."EMAIL_ADDRESS" ;;
+  }
+
+  dimension: email_source {
+    type: string
+    sql: ${TABLE}."EMAIL_SOURCE" ;;
+  }
+
+  dimension: email_domain {
+    type: string
+    sql: ${TABLE}."EMAIL_DOMAIN" ;;
+  }
+
+  dimension: profile_type {
+    type: string
+    sql: ${TABLE}."PROFILE_TYPE" ;;
+  }
+
+  dimension: is_transactional {
+    type: yesno
+    sql: ${TABLE}."IS_TRANSACTIONAL" ;;
   }
 
   dimension_group: email_bounced {
@@ -49,11 +69,6 @@ view: fact_emails {
     sql: ${TABLE}."EMAIL_COMPLAINT_AT" ;;
   }
 
-  dimension: email_data {
-    type: string
-    sql: ${TABLE}."EMAIL_DATA" ;;
-  }
-
   dimension_group: email_delivered {
     type: time
     timeframes: [
@@ -69,9 +84,14 @@ view: fact_emails {
   }
 
   dimension: email_id {
-    type: number
+    type: string
     primary_key: yes
     sql: ${TABLE}."EMAIL_ID" ;;
+  }
+
+  dimension: last_organization_id {
+    type: number
+    sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
   }
 
   dimension_group: email_opened {
@@ -180,12 +200,15 @@ view: fact_emails {
 
   dimension: is_employee {
     type: string
-    sql: case when ${TABLE}."IS_EMPLOYEE" is not null then 'Yes' else 'No' end;;
+    sql: case when ${profile_type} is not null and ${TABLE}."IS_EMPLOYEE" = true then 'Yes'
+              when ${profile_type} is not null and ${TABLE}."IS_EMPLOYEE" = false then 'No'
+              else null
+              end;;
   }
 
   measure: count {
     type: count
-    drill_fields: [email_template_name]
+    drill_fields: [email_template_name, email_address, email_id, email_delivered_date]
   }
 
   measure: count_distinct {
@@ -193,29 +216,50 @@ view: fact_emails {
     sql: ${email_id} ;;
   }
 
+  measure: count_email_address {
+    type: count_distinct
+    sql: ${email_address} ;;
+  }
+
+  measure: count_month_sent {
+    type: count_distinct
+    sql: ${email_sent_month} ;;
+  }
+
+  measure: count_week_sent {
+    type: count_distinct
+    sql: ${email_sent_week} ;;
+  }
+
+
   measure: emails_sent {
     type: count_distinct
     sql: case when ${has_sent} = 'Yes' then ${email_id} end;;
+    drill_fields: [email_template_name, email_address, email_id, email_delivered_date, count_distinct, has_delivered, has_sent, has_opened, has_clicked, has_bounced]
   }
 
   measure: emails_delivered {
     type: count_distinct
     sql: case when ${has_delivered} = 'Yes' then ${email_id} end;;
+    drill_fields: [email_template_name, email_source, emails_delivered, count_email_address, open_rate]
   }
 
   measure: emails_bounced {
     type: count_distinct
     sql: case when ${has_bounced} = 'Yes' then ${email_id} end;;
+    drill_fields: [email_template_name, email_address, email_id, email_delivered_date, count_distinct, has_delivered, has_sent, has_opened, has_clicked, has_bounced]
   }
 
   measure: emails_clicked {
     type: count_distinct
     sql: case when ${has_clicked} = 'Yes' then ${email_id} end;;
+    drill_fields: [email_template_name, email_address, email_id, email_delivered_date, count_distinct, has_delivered, has_sent, has_opened, has_clicked, has_bounced]
   }
 
   measure: emails_opened {
     type: count_distinct
     sql: case when ${has_opened} = 'Yes' then ${email_id} end;;
+    drill_fields: [email_template_name, email_address, email_id, email_delivered_date, count_distinct, has_delivered, has_sent, has_opened, has_clicked, has_bounced]
   }
 
   measure: emails_rendering_failure {
@@ -227,6 +271,8 @@ view: fact_emails {
     type: number
     value_format: "0.0%"
     sql: ${emails_opened}/NULLIF(${emails_delivered},0);;
+    drill_fields: [email_template_name, open_rate]
+
   }
 
   measure: click_through_rate{
@@ -252,4 +298,53 @@ view: fact_emails {
     value_format: "0.0%"
     sql: ${emails_clicked}/NULLIF(${emails_opened},0);;
   }
+
+  measure: avg_emails_received{
+    type: number
+    value_format: "0.0"
+    sql: ${emails_delivered}/NULLIF(${count_email_address},0);;
+    drill_fields: [email_template_name, email_subject, email_source, is_transactional, emails_delivered, open_rate, count_email_address]
+    group_label: "AVG Emails Received"
+  }
+
+  measure: avg_emails_received_per_month{
+    type: number
+    value_format: "0.0"
+    sql: (${emails_delivered}/NULLIF(${count_email_address},0))/NULLIF(${count_month_sent},0);;
+    drill_fields: [email_delivered_month, emails_delivered]
+    group_label: "AVG Emails Received"
+  }
+
+  measure: avg_emails_received_per_week{
+    type: number
+    value_format: "0.0"
+    sql: (${emails_delivered}/NULLIF(${count_email_address},0))/NULLIF(${count_week_sent},0);;
+    drill_fields: [email_delivered_week, emails_delivered]
+    group_label: "AVG Emails Received"
+  }
+
+  measure: avg_emails_sent{
+    type: number
+    value_format: "0.0"
+    sql: ${emails_sent}/NULLIF(${count_email_address},0);;
+    drill_fields: [email_template_name, email_subject, email_source, is_transactional, emails_delivered, open_rate, count_email_address]
+    group_label: "AVG Emails Sent"
+  }
+
+  measure: avg_emails_sent_per_month{
+    type: number
+    value_format: "0.0"
+    sql: (${emails_sent}/NULLIF(${count_email_address},0))/NULLIF(${count_month_sent},0);;
+    drill_fields: [email_sent_month, emails_sent]
+    group_label: "AVG Emails Sent"
+  }
+
+  measure: avg_emails_sent_per_week{
+    type: number
+    value_format: "0.0"
+    sql: (${emails_sent}/NULLIF(${count_email_address},0))/NULLIF(${count_week_sent},0);;
+    drill_fields: [email_sent_week, emails_sent]
+    group_label: "AVG Emails Sent"
+  }
+
 }

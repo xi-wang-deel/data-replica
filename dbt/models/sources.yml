@@ -25,6 +25,7 @@ sources:
       - name: playvox_assignments_interactions
       - name: vitally_api_accounts
       - name: vitally_api_user
+      - name: vitally_api_users
       - name: vitally_api_category
       - name: vitally_api_notes
       - name: vitally_api_conversations
@@ -163,14 +164,17 @@ sources:
     database: RAW
     tables:
       - name: event
+      - name: campaign
     freshness:
       warn_after: { count: 24, period: hour }
 
   - name: outreach
     database: RAW
     tables:
+      - name: mailing
       - name: prospect
       - name: prospect_email
+      - name: template
     freshness:
       warn_after: { count: 24, period: hour }
 

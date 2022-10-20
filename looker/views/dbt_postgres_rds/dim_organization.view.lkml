@@ -231,19 +231,34 @@ view: dim_organization {
     sql: ${TABLE}."ACCOUNT_NAME" ;;
   }
 
-  dimension: marketing_channel {
+  dimension: marketing_channel_first {
     type: string
-    sql: ${TABLE}."MARKETING_CHANNEL" ;;
+    sql: ${TABLE}."MARKETING_CHANNEL_FIRST" ;;
   }
 
-  dimension: marketing_campaign {
+  dimension: marketing_channel_last {
     type: string
-    sql: ${TABLE}."MARKETING_CAMPAIGN" ;;
+    sql: ${TABLE}."MARKETING_CHANNEL_LAST" ;;
   }
 
-  dimension: marketing_ad {
+  dimension: marketing_campaign_first {
     type: string
-    sql: ${TABLE}."MARKETING_AD" ;;
+    sql: ${TABLE}."MARKETING_CAMPAIGN_FIRST" ;;
+  }
+
+  dimension: marketing_campaign_last {
+    type: string
+    sql: ${TABLE}."MARKETING_CAMPAIGN_LAST" ;;
+  }
+
+  dimension: marketing_ad_first {
+    type: string
+    sql: ${TABLE}."MARKETING_AD_FIRST" ;;
+  }
+
+  dimension: marketing_ad_last {
+    type: string
+    sql: ${TABLE}."MARKETING_AD_LAST" ;;
   }
 
   dimension: partner_ref_code {

@@ -28,8 +28,9 @@ class VitallyOpperator(BaseOperator):
     def execute(self, context: dict):
         self.raw_db = os.getenv('SNOWFLAKE_RAW_DB')
         self.missing_cols: Dict[str, set] = {}
-        # [self._fetch_records(endpoint) for endpoint in ['conversations', 'notes', 'tasks', 'accounts']], 
-        [self._fetch_records(endpoint) for endpoint in ['conversations', 'tasks', 'accounts']], 
+        [self._fetch_records(endpoint) for endpoint in 
+            ['conversations', 'tasks', 'accounts', 'users']]
+        #    ['conversations', 'notes', 'tasks', 'accounts', 'users']]
 
         if not self.tables:
             logging.info('There is no new data to process')
@@ -45,7 +46,7 @@ class VitallyOpperator(BaseOperator):
         query = prep_copy_file(s3, csv_files, 'vitally')
 
         # Add api notes if not in the list - (This is needed to avoid sending repeted termination ontes notifications)
-        return query if 'vitally_api_notes' not in query else query + f'truncate table {self.raw_db}.api.vitally_api_notes;'
+        return query.replace(f'use schema RAW.api;', f'use schema {self.raw_db}.api; truncate table {self.raw_db}.api.vitally_api_notes;')
 
 
     def _fetch_records(self, endpoint: str):
@@ -63,12 +64,16 @@ class VitallyOpperator(BaseOperator):
         else:
             last_updated_at = get_last_updated_at(os.getenv('SNOWFLAKE_TRANSFORMATION_DB'), 'dbt_vitally', table_name)
             
-
+        request_timeout = 180 if endpoint == 'users' else 60
+        req_count = 0
         while cursor is not None:
+            if endpoint == 'users' and req_count > 1000:
+                break
+            req_count += 1
             endpoint_url = f'{self.base_url}/{endpoint}?limit=100{cursor}'
             logging.info(f'Calling URL {endpoint_url}')
 
-            r: Dict[str, Any] = make_request(endpoint_url, headers=headers).json()
+            r: Dict[str, Any] = make_request(endpoint_url, headers=headers,req_timeout=request_timeout).json()
             cursor = r.get('next')
             cursor = f'&from={cursor}' if cursor is not None else None
 

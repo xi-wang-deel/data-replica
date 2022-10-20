@@ -18,6 +18,7 @@ select
     actioner_email,
     duration_in_minutes,
     duration_in_hours,
-    event_name
+    event_name,
+    is_most_recent_event_type
 from
     {{ ref('base_eor_employee_onboarding_logs') }}

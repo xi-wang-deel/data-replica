@@ -881,13 +881,34 @@ dimension_group: sla_start_timer{
                 then 'Outside SLA'
           when  (${issue_project_key} = 'CD' AND ${priority} = 'Low' AND ${issue_category} <> 'Mass Update' AND ${days_time_since_created} > 7)
                 then 'Outside SLA'
-           when  (${issue_project_key} in ('OSHD') AND ${priority} = 'Urgent' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+           when  (${issue_project_key} in ('OSHD', 'COHD') AND ${priority} = 'Urgent' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
-          when  (${issue_project_key} in ('OSHD') AND ${priority} = 'High' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD', 'COHD') AND ${priority} = 'High' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
-          when  (${issue_project_key} in ('OSHD') AND ${priority} = 'Medium' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD', 'COHD') AND ${priority} = 'Medium' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
-          when  (${issue_project_key} in ('OSHD') AND ${priority} = 'Low' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD', 'COHD') AND ${priority} = 'Low' AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+                then 'Outside SLA'
+          else 'Inside SLA'
+          end;;
+    description: "Calculate if ticket resolution is inside/outside SLA"
+  }
+
+  dimension: sla_calculation_frt {
+    type: string
+    label: "SLA First Response"
+    sql: case
+          when  (${issue_project_key} = 'CD' AND ${issue_category} = 'Mass Update' and ${days_time_since_created} > 4)
+                then 'Outside SLA'
+          when  (${issue_project_key} = 'CD' AND ${priority} = 'Urgent' AND ${issue_category} <> 'Mass Update' AND ${hours_time_since_created} > 4)
+                then 'Outside SLA'
+          when  (${issue_project_key} = 'CD' AND ${priority} = 'High' AND ${issue_category} <> 'Mass Update' AND ${hours_time_since_created} > 12)
+                then 'Outside SLA'
+          when  (${issue_project_key} = 'CD' AND ${priority} = 'Medium' AND ${issue_category} <> 'Mass Update' AND ${hours_time_since_created} > 60)
+                then 'Outside SLA'
+          when  (${issue_project_key} = 'CD' AND ${priority} = 'Low' AND ${issue_category} <> 'Mass Update' AND ${days_time_since_created} > 7)
+                then 'Outside SLA'
+          when  (${issue_project_key} in ('OSHD', 'COHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to first response','Time to response - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
           else 'Inside SLA'
           end;;
@@ -908,9 +929,9 @@ dimension_group: sla_start_timer{
                 then 'Outside SLA'
           when  (${issue_project_key} = 'CD' AND ${priority} = 'Low' AND ${issue_category} <> 'Mass Update' AND ${days_time_since_created} > 7)
                 then 'Outside SLA'
-           when  (${issue_project_key} in ('OSHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+           when  (${issue_project_key} in ('OSHD', 'COHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
-          when  (${issue_project_key} in ('OSHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to first response','Time to response - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD', 'COHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to first response','Time to response - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
           else 'Inside SLA'
           end;;
@@ -1134,6 +1155,19 @@ dimension_group: sla_start_timer{
     drill_fields: [issue_detail*]
   }
 
+  measure: count_outside_sla_frt {
+    label: "Count Outside First Response SLA"
+    type: count_distinct
+    sql: case
+          when ${sla_calculation_frt} = 'Outside SLA' then ${id}
+    end;;
+    filters: {
+      field: sla_calculation_frt
+      value: "Outside SLA"
+    }
+    drill_fields: [issue_detail*]
+  }
+
   measure: count_outside_sla_frt_ttr {
     label: "Count Outside SLA"
     type: count_distinct
@@ -1142,7 +1176,7 @@ dimension_group: sla_start_timer{
     end;;
     filters: {
       field: sla_calculation
-      value: "Outside SLA (Response Time & Time To Resolution)"
+      value: "Outside SLA"
     }
     drill_fields: [issue_detail*]
   }

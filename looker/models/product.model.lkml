@@ -10,6 +10,7 @@ include: "../views/dbt_product/tax_forms/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
+include: "../views/dbt_emails/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -32,8 +33,6 @@ explore: clients {
   sql_always_where: ${clients.profile_type} = 'client' ;;
   label: "Product Clients"
 }
-
-explore: heap_contracts_funnel {}
 
 explore: heap_events_monitor_test {}
 
@@ -318,9 +317,54 @@ explore: upselling_deel_card {
   label: "Upselling Deel Card"
 }
 
+explore: upselling_global_payroll {
+  label: "Upselling Global Payroll"
+}
+
+explore: upselling_deel_premium_new {
+  from: upselling_deel_premium
+  label: "Growth Upselling Tools"
+
+  join: upselling_deel_advance {
+    from: upselling_deel_advance
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${upselling_deel_premium_new.date_date} = ${upselling_deel_advance.date_date};;
+  }
+
+  join: upselling_deel_card {
+    from: upselling_deel_card
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${upselling_deel_premium_new.date_date} = ${upselling_deel_card.date_date};;
+  }
+
+  join: upselling_global_payroll {
+    from: upselling_global_payroll
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${upselling_deel_premium_new.date_date} = ${upselling_global_payroll.date_date};;
+  }
+
+  join: upselling_roots {
+    from: upselling_roots
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${upselling_deel_premium_new.date_date} = ${upselling_roots.date_date};;
+  }
+}
+
 explore: fact_emails {
   from: fact_emails
   label: "Emails"
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.organization_id} = ${fact_emails.last_organization_id};;
+  }
+
 }
 
 explore: growth_tools_events {

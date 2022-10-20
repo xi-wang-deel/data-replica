@@ -120,7 +120,7 @@ class SQLTestOperator(BaseOperator):
             if self.msg_header else f':broken_heart: *Data integrity test _{filename}_ failed*'
 
         msg += '\nThe test returned {} record'.format(len(rows)) + ('s\n' if len(rows) > 1 else '\n')
-        msg += f'```{sql}```'
+        # msg += f'```{sql}```'
         return send_slack(msg, context, self.slack_conn)
 
 

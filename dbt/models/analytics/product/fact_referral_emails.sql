@@ -15,9 +15,9 @@ select
     min(case when e.event_type = 'Delivery' then e.event_created_at end) as delivery_timestamp,
     min(case when e.event_type = 'Open' then e.event_created_at end) as open_timestamp,
     min(case when e.event_type = 'Click' and e.event_data like '%referral%' then e.event_created_at end) as click_timestamp
-from {{ ref('aws_emails') }} sm
-    left join {{ ref('aws_email_events') }} e on e.email_id = sm.email_id
-    left join {{ ref('aws_email_templates') }} t on t.template_name = sm.email_template_name
+from {{ ref('stg_aws_emails') }} sm
+    left join {{ ref('stg_aws_email_events') }} e on e.email_id = sm.email_id
+    left join {{ ref('stg_aws_email_templates') }} t on t.template_name = sm.email_template_name
 where t.sendgrid_template_id in
       ('d-1f0996a5f9d4493ab69815b97c4f224d', -- CSAT
         'd-14b07db795a24aeb840d54f981d2a59e', -- First Payment

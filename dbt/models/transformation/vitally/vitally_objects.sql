@@ -29,7 +29,7 @@ select
 from {{ ref('vitally_api_tasks') }} vt
     left join {{ ref('vitally_api_category') }} vcat
         on vcat.categoryid = vt.category_id
-    left join {{ ref('vitally_api_user') }} vu
+    left join {{ ref('vitally_api_admins') }} vu
         on vu.user_id = vt.assigned_to
     left join {{ ref('vitally_api_accounts') }} va
         on va.account_id = vt.account_id
@@ -56,7 +56,7 @@ select
 from {{ ref('vitally_api_notes') }} vn
     left join {{ ref('vitally_api_category') }} vcat
         on vcat.categoryid = vn.category_id
-    left join {{ ref('vitally_api_user') }} vu
+    left join {{ ref('vitally_api_admins') }} vu
         on vu.user_id = vn.author_id
     left join {{ ref('vitally_api_accounts') }} va
         on va.account_id = vn.accountid

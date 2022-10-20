@@ -27,6 +27,13 @@ view: fact_eor_employee_onboarding_logs {
     sql: ${TABLE}."EVENT_NAME" ;;
   }
 
+
+  dimension: is_most_recent_event_type  {
+    type: yesno
+    sql: ${TABLE}."IS_MOST_RECENT_EVENT_TYPE" ;;
+    description: "Flag indicating if each event type is most recent one per onboarding."
+  }
+
   dimension: next_id {
     type: number
     sql: ${TABLE}."NEXT_ID" ;;
@@ -39,6 +46,7 @@ view: fact_eor_employee_onboarding_logs {
 
   dimension: unique_key {
     type: string
+    primary_key: yes
     sql: ${TABLE}."UNIQUE_KEY" ;;
   }
 
@@ -85,8 +93,543 @@ view: fact_eor_employee_onboarding_logs {
     sql: CAST(${TABLE}."PREVIOUS_STATUS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: is_actioner_deel_agent {
+    type: yesno
+    sql: case when ${TABLE}."ACTIONER_EMAIL" ilike any('%@deel.%', '%@letsdeel.%') then true else false end;;
+  }
+
   measure: count {
     type: count
-    drill_fields: [event_name]
+    drill_fields: [detail*]
+  }
+
+  measure: count_ea_sent {
+    type: count
+    label: "Count actions - EA sent"
+    filters: [event_name: "EX Sends EA"]
+    drill_fields: [detail*]
+    description: "Count following events:
+      EX Sends EA"
+  }
+
+  measure: count_additional_details_checks {
+    type: count
+    label: "Count actions - Additional info checks"
+    filters: [event_name: "EX reviewed and approved additional details,
+      EX reviewed and rejected additional details"]
+    drill_fields: [detail*]
+    description: "Count following events:
+      EX reviewed and approved additional details,
+      EX reviewed and rejected additional details"
+  }
+
+  measure: count_work_eligibility_checks {
+    type: count
+    label: "Count actions - Work Eligibility checks"
+    filters: [event_name: "EX reviewed and approved Work Eligibility,
+      EX reviewed and rejected Work Eligibility,
+      EX reviewed and approved Work Eligibility after on-hold"]
+    drill_fields: [detail*]
+    description: "Count following events:
+      EX reviewed and approved Work Eligibility,
+      EX reviewed and rejected Work Eligibility,
+      EX reviewed and approved Work Eligibility after on-hold"
+  }
+
+  measure: count_compliance_docs_checks {
+    type: count
+    label: "Count actions - Compliance Docs checks"
+    filters: [event_name: "EX reviewed and approved Compliance Docs,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed Compliance Docs and needs additional employee submit"]
+    drill_fields: [detail*]
+    description: "Count following events:
+      EX reviewed and approved Compliance Docs,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed Compliance Docs and needs additional employee submit"
+  }
+
+  measure: count_payroll_checks {
+    type: count
+    label: "Count actions - Payroll checks"
+    filters: [event_name: "EX reviewed and approved Payroll and compliance details"]
+    drill_fields: [detail*]
+    description: "Count following events:
+      EX reviewed and approved Payroll and compliance details"
+  }
+
+# First and last timestamps
+
+  measure: employee_provided_additional_info_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - employee provided additional info timestamp"
+    sql: min(case when ${event_name} in ('Employee provided additional details - 1st attempt', 'Employee provided additional details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided additional details - 1st attempt, Employee provided additional details - next attempts, EX reviewed and approved additional details, EX reviewed and rejected additional details&"
+    }
+    description: "First timestamp out of following events:
+      Employee provided additional details - 1st attempt,
+      Employee provided additional details - next attempts"
+
+  }
+
+  measure: employee_provided_additional_info_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - employee provided additional info timestamp"
+    sql: max(case when ${event_name} in ('Employee provided additional details - 1st attempt', 'Employee provided additional details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided additional details - 1st attempt, Employee provided additional details - next attempts, EX reviewed and approved additional details, EX reviewed and rejected additional details&"
+    }
+    description: "Last timestamp out of following events:
+      Employee provided additional details - 1st attempt,
+      Employee provided additional details - next attempts"
+  }
+
+  measure: employee_provided_payroll_compliance_details_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - employee provided payroll compliance details timestamp"
+    sql: min(case when ${event_name} in ('Employee provided payroll compliance details - 1st attempt', 'Employee provided payroll compliance details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided payroll compliance details - 1st attempt, Employee provided payroll compliance details - next attempts, EX reviewed and approved Payroll and compliance details&"
+    }
+    description: "First timestamp out of following events:
+      Employee provided payroll compliance details - 1st attempt,
+      Employee provided payroll compliance details - next attempts"
+  }
+
+  measure: employee_provided_payroll_compliance_details_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - employee provided payroll compliance details timestamp"
+    sql: max(case when ${event_name} in ('Employee provided payroll compliance details - 1st attempt', 'Employee provided payroll compliance details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided payroll compliance details - 1st attempt, Employee provided payroll compliance details - next attempts, EX reviewed and approved Payroll and compliance details&"
+    }
+    description: "Last timestamp out of following events:
+    Employee provided payroll compliance details - 1st attempt,
+    Employee provided payroll compliance details - next attempts"
+  }
+
+  measure: employee_provided_work_eligibility_details_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - employee provided work eligibility details timestamp"
+    sql: min(case when ${event_name} in ('Employee provided work eligibility details - 1st attempt', 'Employee provided work eligibility details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided work eligibility details - 1st attempt, Employee provided work eligibility details - next attempts, EX reviewed and approved Work Eligibility, EX reviewed and rejected Work Eligibility, Work Eligibility put on-hold, EX reviewed and approved Work Eligibility after on-hold&"
+    }
+    description: "First timestamp out of following events:
+      Employee provided work eligibility details - 1st attempt,
+      Employee provided work eligibility details - next attempts"
+  }
+
+  measure: employee_provided_work_eligibility_details_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - employee provided work eligibility details timestamp"
+    sql: max(case when ${event_name} in ('Employee provided work eligibility details - 1st attempt', 'Employee provided work eligibility details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided work eligibility details - 1st attempt, Employee provided work eligibility details - next attempts, EX reviewed and approved Work Eligibility, EX reviewed and rejected Work Eligibility, Work Eligibility put on-hold, EX reviewed and approved Work Eligibility after on-hold&"
+    }
+    description: "Last timestamp out of following events:
+    Employee provided work eligibility details - 1st attempt,
+    Employee provided work eligibility details - next attempts"
+  }
+
+  measure: employee_provided_compliance_docs_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - employee provided compliance docs timestamp"
+    sql: min(case when ${event_name} in ('Employee provided compliance docs details - 1st attempt', 'Employee provided compliance docs details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided compliance docs details - 1st attempt, Employee provided compliance docs details - next attempts, EX reviewed and approved Compliance Docs, EX reviewed and rejected Compliance Docs, EX reviewed Compliance Docs and needs additional employee submit&"
+    }
+    description: "First timestamp out of following events:
+      Employee provided compliance docs details - 1st attempt,
+      Employee provided compliance docs details - next attempts"
+  }
+
+  measure: employee_provided_compliance_docs_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - employee provided compliance docs timestamp"
+    sql: max(case when ${event_name} in ('Employee provided compliance docs details - 1st attempt', 'Employee provided compliance docs details - next attempts') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided compliance docs details - 1st attempt, Employee provided compliance docs details - next attempts, EX reviewed and approved Compliance Docs, EX reviewed and rejected Compliance Docs, EX reviewed Compliance Docs and needs additional employee submit&"
+    }
+    description: "Last timestamp out of following events:
+    Employee provided compliance docs details - 1st attempt,
+    Employee provided compliance docs details - next attempts"
+  }
+
+  measure: employee_provided_bank_details_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - employee provided bank details timestamp"
+    sql: min(case when ${event_name} in ('Employee provided bank details') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided bank details&"
+    }
+    description: "First timestamp out of following events:
+      Employee provided bank details"
+  }
+
+  measure: employee_provided_bank_details_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - employee provided bank details timestamp"
+    sql: max(case when ${event_name} in ('Employee provided bank details') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided bank details&"
+    }
+    description: "Last timestamp out of following events:
+    Employee provided bank details"
+  }
+
+  measure: ex_sent_ea_timestamp_first_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Min - EX sent EA timestamp"
+    sql: min(case when ${event_name} in ('EX Sends EA') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=EX Sends EA&"
+    }
+    description: "First timestamp out of following events:
+    EX Sends EA"
+  }
+
+  measure: ex_sent_ea_timestamp_last_attempt {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - EX sent EA timestamp"
+    sql: max(case when ${event_name} in ('EX Sends EA') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=EX Sends EA&"
+    }
+    description: "Last timestamp out of following events:
+    EX Sends EA"
+  }
+
+  measure: ex_approved_additonal_info_timestamp {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - EX reviewed and approved additional details"
+    sql: max(case when ${event_name} in ('EX reviewed and approved additional details') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided additional details - 1st attempt, Employee provided additional details - next attempts, EX reviewed and approved additional details, EX reviewed and rejected additional details&"
+    }
+    description: "Last timestamp out of following events:
+    EX reviewed and approved additional details"
+  }
+
+  measure: ex_approved_payroll_compliance_details_timestamp {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - EX reviewed and approved Payroll and compliance details"
+    sql: max(case when ${event_name} in ('EX reviewed and approved Payroll and compliance details') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided payroll compliance details - 1st attempt, Employee provided payroll compliance details - next attempts, EX reviewed and approved Payroll and compliance details&"
+    }
+    description: "Last timestamp out of following events:
+    EX reviewed and approved Payroll and compliance details"
+  }
+
+  measure: ex_approved_compliance_docs_timestamp {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - EX reviewed and approved Compliance Docs"
+    sql: max(case when ${event_name} in ('EX reviewed and approved Compliance Docs') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided compliance docs details - 1st attempt, Employee provided compliance docs details - next attempts, EX reviewed and approved Compliance Docs, EX reviewed and rejected Compliance Docs, EX reviewed Compliance Docs and needs additional employee submit&"
+    }
+    description: "Last timestamp out of following events:
+    EX reviewed and approved Compliance Docs"
+  }
+
+  measure: ex_approved_work_eligibility_details_timestamp {
+    type: string
+    group_label: "First and last timestamps"
+    label: "Max - EX reviewed and approved Work Eligibility"
+    sql: max(case when ${event_name} in ('EX reviewed and approved Work Eligibility') then ${next_status_timestamp_time} end) ;;
+    drill_fields: [detail*]
+    link: {
+      label: "Drill-down into steps involved"
+      url: "{{ link }}&sorts=eor_employee_onboarding_logs.next_status_timestamp_time+asc
+      &f[eor_employee_onboarding_logs.event_name]=Employee provided work eligibility details - 1st attempt, Employee provided work eligibility details - next attempts, EX reviewed and approved Work Eligibility, EX reviewed and rejected Work Eligibility, Work Eligibility put on-hold, EX reviewed and approved Work Eligibility after on-hold&"
+    }
+    description: "Last timestamp out of following events:
+    EX reviewed and approved Work Eligibility"
+  }
+
+
+
+# Processing times
+
+  #General processing time (all EX actions)
+
+  measure: avg_duration_ex_checks_hours {
+    type: average
+    group_label: "Processing times"
+    label: "AVG duration - EX checks [hours]"
+    sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
+    filters: [event_name: "EX reviewed and approved Work Eligibility,
+      EX reviewed and rejected Work Eligibility,
+      EX reviewed and approved Work Eligibility after on-hold,
+      EX reviewed and approved Compliance Docs,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed Compliance Docs and needs additional employee submit,
+      EX reviewed and approved Payroll and compliance details,
+      EX reviewed and approved additional details,
+      EX reviewed and rejected additional details,
+      EX Sends EA"]
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX reviewed and approved Work Eligibility,
+      EX reviewed and rejected Work Eligibility,
+      EX reviewed and approved Work Eligibility after on-hold,
+      EX reviewed and approved Compliance Docs,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed Compliance Docs and needs additional employee submit,
+      EX reviewed and approved Payroll and compliance details,
+      EX reviewed and approved additional details,
+      EX reviewed and rejected additional details,
+      EX Sends EA"
+  }
+
+  measure: median_duration_ex_checks_hours {
+    type: number
+    group_label: "Processing times"
+    label: "MEDIAN duration - EX checks [hours]"
+    sql: median(case when ${event_name} in ('EX reviewed and approved Work Eligibility',
+      'EX reviewed and rejected Work Eligibility',
+      'EX reviewed and approved Work Eligibility after on-hold',
+      'EX reviewed and approved Compliance Docs',
+      'EX reviewed and rejected Compliance Docs',
+      'EX reviewed Compliance Docs and needs additional employee submit',
+      'EX reviewed and approved Payroll and compliance details',
+      'EX reviewed and approved additional details',
+      'EX reviewed and rejected additional details',
+      'EX Sends EA') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX reviewed and approved Work Eligibility,
+      EX reviewed and rejected Work Eligibility,
+      EX reviewed and approved Work Eligibility after on-hold,
+      EX reviewed and approved Compliance Docs,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed Compliance Docs and needs additional employee submit,
+      EX reviewed and approved Payroll and compliance details,
+      EX reviewed and approved additional details,
+      EX reviewed and rejected additional details,
+      EX Sends EA"
+  }
+
+
+  # EX sent EA - processing time
+  measure: avg_duration_ea_sent_hours {
+    type: average
+    group_label: "Processing times"
+    label: "AVG duration - EA sent [hours]"
+    sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
+    filters: [event_name: "EX Sends EA"]
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX Sends EA"
+  }
+
+  measure: median_duration_ea_sent_hours {
+    type: number
+    group_label: "Processing times"
+    label: "MEDIAN duration - EA sent [hours]"
+    sql: median(case when ${event_name} in ('EX Sends EA') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX Sends EA"
+  }
+
+  # Additional details check - processing time
+  measure: avg_duration_additional_details_check_hours {
+    type: average
+    group_label: "Processing times"
+    label: "AVG duration - Additional Details check [hours]"
+    sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
+    filters: [event_name: "EX reviewed and approved additional details,
+      EX reviewed and rejected additional details"]
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX reviewed and approved additional details,
+      EX reviewed and rejected additional details"
+  }
+
+  measure: median_duration_additional_details_check_hours {
+    type: number
+    group_label: "Processing times"
+    label: "MEDIAN duration - Additional Details check [hours]"
+    sql: median(case when ${event_name} in ('EX reviewed and approved additional details', 'EX reviewed and rejected additional details') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX reviewed and approved additional details,
+      EX reviewed and rejected additional details"
+  }
+
+  # Work eligibility check - processing time
+  measure: avg_duration_work_eligibility_check_hours {
+    type: average
+    group_label: "Processing times"
+    label: "AVG duration - Work Eligibility check [hours]"
+    sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
+    filters: [event_name: "EX reviewed and approved Work Eligibility,
+      EX reviewed and rejected Work Eligibility,
+      EX reviewed and approved Work Eligibility after on-hold"]
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX reviewed and approved Work Eligibility,
+      EX reviewed and rejected Work Eligibility,
+      EX reviewed and approved Work Eligibility after on-hold"
+  }
+
+  measure: median_duration_work_eligibility_check_hours {
+    type: number
+    group_label: "Processing times"
+    label: "MEDIAN duration - Work Eligibility check [hours]"
+    sql: median(case when ${event_name} in ('EX reviewed and approved Work Eligibility',
+      'EX reviewed and rejected Work Eligibility',
+      'EX reviewed and approved Work Eligibility after on-hold') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX reviewed and approved Work Eligibility,
+      EX reviewed and rejected Work Eligibility,
+      EX reviewed and approved Work Eligibility after on-hold"
+  }
+
+  # Compliance docs check - processing time
+  measure: avg_duration_compliance_docs_check_hours {
+    type: average
+    group_label: "Processing times"
+    label: "AVG duration - Compliance Docs check [hours]"
+    sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
+    filters: [event_name: "EX reviewed and approved Compliance Docs,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed Compliance Docs and needs additional employee submit"]
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX reviewed and approved Compliance Docs,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed Compliance Docs and needs additional employee submit"
+  }
+
+  measure: median_duration_compliance_docs_check_hours {
+    type: number
+    group_label: "Processing times"
+    label: "MEDIAN duration - Compliance Docs check [hours]"
+    sql: median(case when ${event_name} in ('EX reviewed and approved Compliance Docs',
+      'EX reviewed and rejected Compliance Docs',
+      'EX reviewed Compliance Docs and needs additional employee submit') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX reviewed and approved Compliance Docs,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed Compliance Docs and needs additional employee submit"
+  }
+
+  # Payroll check - processing time
+  measure: avg_duration_payroll_check_hours {
+    type: average
+    group_label: "Processing times"
+    label: "AVG duration - Payroll check [hours]"
+    sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
+    filters: [event_name: "EX reviewed and approved Payroll and compliance details"]
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX reviewed and approved Payroll and compliance details"
+  }
+
+  measure: median_duration_payroll_check_hours {
+    type: number
+    group_label: "Processing times"
+    label: "MEDIAN duration - Payroll check [hours]"
+    sql: median(case when ${event_name} in ('EX reviewed and approved Payroll and compliance details') then ${duration_in_hours} end) ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "Average processing time in hours based on following events:
+      EX reviewed and approved Payroll and compliance details"
+  }
+
+################
+#     SETS     #
+################
+
+  set: detail {
+    fields: [
+      onboarding_flow_id,
+      event_name,
+      previous_status,
+      previous_status_timestamp_time,
+      next_status,
+      next_status_timestamp_time,
+      duration_in_hours,
+      duration_in_minutes,
+      actioner_email,
+      is_actioner_deel_agent
+    ]
   }
 }

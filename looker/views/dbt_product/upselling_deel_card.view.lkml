@@ -38,7 +38,7 @@ view: upselling_deel_card {
 
   measure: revenue_in_usd {
     type: sum
-    value_format: "$0.00"
+    value_format: "$#,##0.00"
     sql: ${TABLE}."REVENUE_IN_USD" ;;
   }
 
