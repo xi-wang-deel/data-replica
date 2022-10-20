@@ -71,6 +71,7 @@ class SimplesatApiOperator(BaseOperator):
         data_list = []
         cnt = 1
         while 1 == 1:
+            logging.info('URL -> ' + self.base_url.format(page=page_num))
             logging.info('getting Page ' + str(cnt))
             cnt += 1
             data_list = data_list + results.get('answers')
