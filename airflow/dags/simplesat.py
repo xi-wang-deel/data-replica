@@ -69,11 +69,10 @@ class SimplesatApiOperator(BaseOperator):
             page=page_num), headers=headers).json()
 
         data_list = results.get('answers')
-        cnt = 1
+        cnt = 2
         while 1 == 1:
             logging.info('URL -> ' + self.base_url.format(page=page_num))
             logging.info('getting Page ' + str(cnt))
-            cnt += 1
             
             try:
                 page_num = page_num + self.SIMPLESET_WORKERS
@@ -82,6 +81,7 @@ class SimplesatApiOperator(BaseOperator):
                 if not results.get('answers'):
                     continue
                 data_list = data_list + results.get('answers')
+                cnt += 1
                 if results.get('next') == 'null':
                     break
             except:
