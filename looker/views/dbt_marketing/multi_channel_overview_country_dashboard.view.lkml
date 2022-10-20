@@ -77,6 +77,27 @@ view: multi_channel_overview_country_dashboard {
     drill_fields: []
   }
 
+  measure: total_rev {
+    type: number
+    value_format_name: usd
+    sql: sum(${TABLE}."TOTAL_REV")/count(${TABLE}."TOTAL_REV") ;;
+    drill_fields: []
+  }
+
+  measure: total_paid_org {
+    type: number
+    value_format: "#########"
+    sql: sum(${TABLE}."TOTAL_PAID_ORG")/count(${TABLE}."TOTAL_PAID_ORG") ;;
+    drill_fields: []
+  }
+
+  measure: revenue_per_org {
+    type: number
+    value_format_name: usd
+    sql: sum(${TABLE}."REVENUE_PER_ORG")/count(${TABLE}."REVENUE_PER_ORG") ;;
+    drill_fields: []
+  }
+
   measure: uniques {
     type: sum
     value_format: "#########"
