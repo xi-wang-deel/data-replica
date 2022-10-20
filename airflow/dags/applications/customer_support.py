@@ -16,7 +16,7 @@ from dbt_utils import DBT_CONFIG
 """
 To rerun a given ticket set var zendesk_api_rerun_ticket_id.
 The ZendeskApiOperator sets an env variable with the copy query.
-The variable name is: "zd_copy_{dataset}"
+The variable name is: "zd_copy_{dataset}" .
 """
 
 default_args = {
