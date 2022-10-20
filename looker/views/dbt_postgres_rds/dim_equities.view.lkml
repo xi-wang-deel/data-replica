@@ -139,5 +139,15 @@ view: dim_equities {
     drill_fields: [id, client_id,client.name,contractor_id,status,amount,stocks_number, organization.company_name]
   }
 
+  measure: sum_equity {
+    type: sum
+    sql: ${stocks_number} ;;
+  }
+
+  measure: sum_equity_value {
+    type: sum
+    sql: ${amount} ;;
+  }
+
 
 }
