@@ -309,7 +309,10 @@ models:
         - name: currency
           description: Shows the Account Currency
           tests:
-            - not_null
+            - not_null:
+                config:
+                  severity: warn
+
 
         - name: balance_usd
           description: Shows the historical balance in USD for that account
