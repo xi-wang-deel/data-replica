@@ -287,6 +287,13 @@ explore: dim_equities {
     relationship: many_to_one
     sql_on: ${organization.legal_entity_country_code} = ${client_country.alpha_2} ;;
   }
+
+  join: fact_contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_equities.contract_id} = ${fact_contracts.contract_id} ;;
+  }
 }
 
 explore: fact_admin_tags {
