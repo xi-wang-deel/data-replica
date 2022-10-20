@@ -28,7 +28,8 @@ with logs as (
         coalesce(max(case when previous_id = 33 and next_id = 27 then next_status_timestamp end), max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end)) as employee_signed_ea_timestamp,
         max(case when next_id = 42 then next_status_timestamp end) as deposit_marked_as_paid_timestamp,
         max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end) as all_docs_approved_waiting_for_ea_countersign_timestamp,
-        max(case when next_id in (5,6) then next_status_timestamp end) as employee_onboarded_timestamp
+        max(case when next_id in (5,6) then next_status_timestamp end) as employee_onboarded_timestamp,
+        max(case when previous_id = 3 and next_id in (4,5,6) then next_status_timestamp end) as deel_countersigned_ea_timestamp
 
     from {{ ref('base_eor_employee_onboarding_logs') }}
     group by 1
@@ -86,7 +87,8 @@ select
     logs.employee_signed_ea_timestamp,
     logs.deposit_marked_as_paid_timestamp,
     logs.all_docs_approved_waiting_for_ea_countersign_timestamp,
-    logs.employee_onboarded_timestamp
+    logs.employee_onboarded_timestamp,
+    logs.deel_countersigned_ea_timestamp
 
 from
     {{ active_snapshot('eor_employee_onboarding_flows_snapshot') }} eof

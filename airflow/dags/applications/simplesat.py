@@ -91,10 +91,11 @@ remove_dups = PythonOperator(
     )
 
 for i in range(1, SIMPLESET_WORKERS+1):
+    t_num = i if i == 1 else i - 1
     task_name = 'fetch_endpoints_' + str(i)
     api_task = SimplesatApiOperator(
         task_id=task_name,
-        task_num=i,
+        task_num=t_num,
         dag=dag)
 
     stage_task = PythonOperator(
@@ -103,7 +104,8 @@ for i in range(1, SIMPLESET_WORKERS+1):
         python_callable=stage_data,
         op_kwargs={'task_name':task_name}
     )
-    truncate_raw >> api_task >> stage_task >> remove_dups
+    truncate_raw >> api_task >> stage_task 
+    # >> dbt_build
 
-remove_dups >> dbt_build
+# remove_dups >> dbt_build
 
