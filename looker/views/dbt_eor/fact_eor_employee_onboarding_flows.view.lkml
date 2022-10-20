@@ -36,6 +36,11 @@ view: fact_eor_employee_onboarding_flows {
     sql: ${TABLE}."CURRENT_STEP" ;;
   }
 
+  dimension: employee_manager_link {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_MANAGER_LINK" ;;
+  }
+
   dimension: eor_contract_id {
     type: number
     sql: ${TABLE}."EOR_CONTRACT_ID" ;;

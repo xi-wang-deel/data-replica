@@ -9,6 +9,7 @@ select
     onboarding_id,
     eor_contract_id,
     current_step,
+    employee_manager_link,
 
 --Onboarding step
     is_completed,
