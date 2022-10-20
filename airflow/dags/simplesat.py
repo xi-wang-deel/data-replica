@@ -78,7 +78,10 @@ class SimplesatApiOperator(BaseOperator):
                 page_num = page_num + self.SIMPLESET_WORKERS
                 results = make_request(self.base_url.format(
                     page=page_num), headers=headers).json()
-                if not results.get('answers'):
+                
+                if 'detail' in results:
+                    break
+                if not results.get('answers') and 'detail' not in results:
                     continue
                 data_list = data_list + results.get('answers')
                 cnt += 1
