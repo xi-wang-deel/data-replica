@@ -289,6 +289,15 @@ view: fact_eor_employee_onboarding_flows {
     sql: CAST(${TABLE}."EX_SENT_EA_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: deel_countersigned_ea_timestamp {
+    type: time
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."DEEL_COUNTERSIGNED_EA_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
 #########################
 #   CUSTOM DIMENSIONS   #
 #########################

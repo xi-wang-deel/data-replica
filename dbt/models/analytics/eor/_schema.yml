@@ -1960,6 +1960,11 @@ models:
       - name: employee_onboarded_timestamp
         description: "Timestamp from onboarding logs - employee was successfully onboarded."
 
+      - name: deel_countersigned_ea_timestamp
+        description: "Timestamp from onboarding logs - Deel countersigned EA."
+
+
+
 
   - name: fact_eor_employee_onboarding_logs
     description: |

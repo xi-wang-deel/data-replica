@@ -48,6 +48,7 @@ select
     employee_signed_ea_timestamp,
     deposit_marked_as_paid_timestamp,
     all_docs_approved_waiting_for_ea_countersign_timestamp,
-    employee_onboarded_timestamp
+    employee_onboarded_timestamp,
+    deel_countersigned_ea_timestamp
 
 from {{ ref('base_eor_employee_onboarding_flows') }}
