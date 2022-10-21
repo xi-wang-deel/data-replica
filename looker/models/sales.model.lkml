@@ -51,6 +51,7 @@ explore: fact_organization_activity {
     relationship: many_to_one
     sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
   }
+
 }
 
 explore: salesforce_activities {
@@ -67,6 +68,7 @@ explore: salesforce_activities {
     relationship: many_to_one
     sql_on: ${organization.account_id} = ${salesforce_activities.account_id} ;;
   }
+
 
 }
 
@@ -106,6 +108,13 @@ explore: salesforce_model {
     sql_on: ${salesforce_model.lead_owner_id} = ${lead_owner.user_id} ;;
   }
 
+  join: salesforce_stage_processing_time {
+    from: salesforce_stage_processing_time
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_stage_processing_time.opportunity_id} = ${salesforce_model.opportunity_id} ;;
+  }
+
 }
 
 explore: base_sales_reporting {
@@ -117,6 +126,7 @@ explore: base_sales_reporting {
     sql_on: ${base_sales_reporting.team_id} = ${saas_fees_details.team_id} ;;
   }
 }
+
 
 explore: fact_quotas_attainment {
   required_access_grants: [can_access_crediting_data]
@@ -163,6 +173,13 @@ explore: RevOp_DP_Leads_model {
     type: left_outer
     relationship: many_to_one
     sql_on: ${inbound_leads.id}=${salesforce_model.lead_id} ;;
+  }
+
+  join: salesforce_stage_processing_time {
+    from: salesforce_stage_processing_time
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_stage_processing_time.opportunity_id} = ${salesforce_model.opportunity_id} ;;
   }
 
 }
