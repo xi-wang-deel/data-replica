@@ -13,7 +13,7 @@ select
     id as currency_id,
     code,
     comment as name,
-
+    type,
     createdat as created_at,
     deletedat as deleted_at,
     _fivetran_deleted,

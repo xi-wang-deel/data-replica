@@ -12,6 +12,7 @@ select
     tfa.treasury_legal_entity_id,
     tc.code as currency_code,
     tc.name as currency_name,
+    tc.type as currency_type,
     tfa.iban,
     tfa.account_use,
     tfa.account_type,
