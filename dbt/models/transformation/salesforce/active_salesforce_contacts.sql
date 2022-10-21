@@ -32,6 +32,7 @@ select
     c.company_size_c as company_size,
     c.lead_source,
     iff(c.lead_source_detail_c is null, 'not-set', c.lead_source_detail_c) as lead_source_details,
+    iff(c.lead_source_asset_c is null, 'not-set', c.lead_source_asset_c) as lead_source_asset,
     c.partner_lead_source_c as partner_ref_code,
     c.inbound_product_interest_c as inbound_product_interest,
     c.utm_campaign_c as sfdc_campaign,
