@@ -98,7 +98,7 @@ view: dim_signup_and_onboarding_steps {
   measure: avg_minutes_spent_at_each_step {
     type: average
     value_format: "0"
-    sql: ${TABLE}."SECONDS_SPENT_AT_EACH_STEP" / 60;;
+    sql: ifnull(${TABLE}."SECONDS_SPENT_AT_EACH_STEP" / 60,0);;
   }
 
   measure: total_minutes_spent_in_the_funnel {
@@ -110,7 +110,7 @@ view: dim_signup_and_onboarding_steps {
   measure: avg_minutes_spent_in_the_funnel {
     type: number
     value_format: "0"
-    sql: (sum(${TABLE}."SECONDS_SPENT_AT_EACH_STEP")/count(distinct ${profile_id}))/60;;
+    sql: ifnull((sum(${TABLE}."SECONDS_SPENT_AT_EACH_STEP")/count(distinct ${profile_id}))/60,0);;
   }
 
   measure: Total_profiles{
