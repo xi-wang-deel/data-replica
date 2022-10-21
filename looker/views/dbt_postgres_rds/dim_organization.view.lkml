@@ -94,6 +94,15 @@ view: dim_organization {
     sql: CAST(${TABLE}."LAST_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: last_saas_revenue {
+    type: time
+    timeframes: [
+      date,
+      month
+    ]
+    sql: CAST(${TABLE}."LAST_SAAS_REVENUE_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: age_in_months {
     type: number
     sql: ${TABLE}."ORG_AGE_IN_MONTHS" ;;
