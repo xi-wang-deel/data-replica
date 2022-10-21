@@ -16,9 +16,11 @@ select
     u.department as department,
     u.segment_c as segment,
     u.region_c as region,
+    u.sub_region_c as sub_region,
     u.sales_lead_c as sales_lead,
     u.time_zone_sid_key as user_timezone,
     u.is_active as is_active
+
 from 
     {{ source('salesforce','user') }} as u
 order by 1

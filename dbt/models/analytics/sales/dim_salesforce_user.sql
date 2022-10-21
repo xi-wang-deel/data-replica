@@ -17,6 +17,7 @@ select
     u.department,
     u.segment,
     u.region,
+    u.sub_region,
     u.sales_lead,
     u.user_timezone,
     u.is_active
