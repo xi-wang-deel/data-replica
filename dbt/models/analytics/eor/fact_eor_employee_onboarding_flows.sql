@@ -50,6 +50,10 @@ select
     deposit_marked_as_paid_timestamp,
     all_docs_approved_waiting_for_ea_countersign_timestamp,
     employee_onboarded_timestamp,
-    deel_countersigned_ea_timestamp
+    deel_countersigned_ea_timestamp,
+    number_of_employee_agreements_sent,
+    has_more_than_one_employee_agreement_sent,
+    onboarding_checklist_items_done,
+    invited_employee_email
 
 from {{ ref('base_eor_employee_onboarding_flows') }}

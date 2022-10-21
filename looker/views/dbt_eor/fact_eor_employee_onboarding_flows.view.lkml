@@ -39,6 +39,7 @@ view: fact_eor_employee_onboarding_flows {
   dimension: employee_manager_link {
     type: string
     sql: ${TABLE}."EMPLOYEE_MANAGER_LINK" ;;
+    html: <a href={{ value }} target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.deel.com" height=16 width=16>Go to Employee Manager</a> ;;
   }
 
   dimension: eor_contract_id {
@@ -75,6 +76,26 @@ view: fact_eor_employee_onboarding_flows {
     primary_key: yes
     type: number
     sql: ${TABLE}."ONBOARDING_ID" ;;
+  }
+
+  dimension: number_of_employee_agreements_sent {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_EMPLOYEE_AGREEMENTS_SENT" ;;
+  }
+
+  dimension: has_more_than_one_employee_agreement_sent {
+    type: yesno
+    sql: ${TABLE}."HAS_MORE_THAN_ONE_EMPLOYEE_AGREEMENT_SENT" ;;
+  }
+
+  dimension: onboarding_checklist_items_done {
+    type: string
+    sql: ${TABLE}."ONBOARDING_CHECKLIST_ITEMS_DONE" ;;
+  }
+
+  dimension: invited_employee_email {
+    type: string
+    sql: ${TABLE}."INVITED_EMPLOYEE_EMAIL" ;;
   }
 
   dimension: onboarding_payroll_and_compliance_details_status {
@@ -330,7 +351,7 @@ view: fact_eor_employee_onboarding_flows {
 
   set: detail {
     fields: [
-      contracts.admin_dash_link,
+      employee_manager_link,
       onboarding_id,
       created_time,
       current_step,

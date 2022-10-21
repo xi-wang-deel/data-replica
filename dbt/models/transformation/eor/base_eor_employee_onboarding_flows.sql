@@ -29,7 +29,8 @@ with logs as (
         max(case when next_id = 42 then next_status_timestamp end) as deposit_marked_as_paid_timestamp,
         max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end) as all_docs_approved_waiting_for_ea_countersign_timestamp,
         max(case when next_id in (5,6) then next_status_timestamp end) as employee_onboarded_timestamp,
-        max(case when previous_id = 3 and next_id in (4,5,6) then next_status_timestamp end) as deel_countersigned_ea_timestamp
+        max(case when previous_id = 3 and next_id in (4,5,6) then next_status_timestamp end) as deel_countersigned_ea_timestamp,
+        count(case when next_id = 33 then 1 end) as count_ea_sent
 
     from {{ ref('base_eor_employee_onboarding_logs') }}
     group by 1
@@ -105,7 +106,15 @@ select
     logs.deposit_marked_as_paid_timestamp,
     logs.all_docs_approved_waiting_for_ea_countersign_timestamp,
     logs.employee_onboarded_timestamp,
-    logs.deel_countersigned_ea_timestamp
+    logs.deel_countersigned_ea_timestamp,
+    logs.count_ea_sent as number_of_employee_agreements_sent,
+    iff(logs.count_ea_sent > 1, true, false) as has_more_than_one_employee_agreement_sent,
+    iff(current_step != 'NotStarted', 1, 0)
+        + iff(onboarding_ea_additional_details_status in ('EAAdditionalDetailsApproved'), 1, 0)
+        + iff(onboarding_payroll_and_compliance_details_status in ('PayrollComplianceDetailsApproved'), 1, 0)
+        + iff(onboarding_compliance_docs_status in ('ComplianceDocsApproved'), 1, 0)
+        + iff(onboarding_ea_signing_status in ('EASigned'), 1, 0) || '/5' as onboarding_checklist_items_done,
+    efc.invited_contractor_email as invited_employee_email
 
 from
     {{ active_snapshot('eor_employee_onboarding_flows_snapshot') }} eof
@@ -113,3 +122,4 @@ left join logs on logs.onboarding_flow_id = eof.onboarding_id
 left join current_general_status cgs on cgs.eor_employee_onboarding_flow_id = eof.onboarding_id
 left join {{ ref('base_eor_contracts') }} eor on eor.eor_contract_id = eof.eor_contract_id
 left join {{ active_snapshot('contract_snapshot') }} fc on fc.contract_id = eor.contract_id
+left join {{ active_snapshot('contract_snapshot') }} efc on efc.contract_id = eor.employee_contract_id
