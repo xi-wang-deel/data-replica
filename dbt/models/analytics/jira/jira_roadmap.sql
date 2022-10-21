@@ -48,7 +48,13 @@ select
     end) as design_system_alignment_tickets_solved,
     max(case
         when array_to_string(labels_array, ', ') like '%DES-Refactoring%' and status_name = 'Done' then 'DONE'
-    end) as design_system_refactoring_tickets_solved
+    end) as design_system_refactoring_tickets_solved,
+    max(case
+        when array_to_string(labels_array, ', ') like '%DES-Redesign%' and status_name = 'Done' then 'DONE'
+    end) as design_system_redesign_tickets_solved,
+    count(case
+        when array_to_string(labels_array, ', ') like '%DES-Refactoring%' then issue_key
+    end) as total_design_system_refactoring_tickets_per_epic
 from {{ ref('fact_jira_issues') }}
 group by 1
 )
@@ -114,7 +120,9 @@ select
     pds.design_system_improvement_tickets_solved,
     pds.design_system_consolidation_tickets_solved,
     pds.design_system_alignment_tickets_solved,
-    pds.design_system_refactoring_tickets_solved
+    pds.design_system_refactoring_tickets_solved,
+    pds.design_system_redesign_tickets_solved,
+    pds.total_design_system_refactoring_tickets_per_epic
     from
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues
