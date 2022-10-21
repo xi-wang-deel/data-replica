@@ -194,6 +194,7 @@ expected_rate_calculation_region as (
         --dateadd(month, -3, f1.period) as end_date,
         f1.region,
         f1.channel,
+        sum(f2.demo_booked) as booked_base_region,
         sum(f2.demo_converted) as converted_base_region,
         sum(f2.demo_closed) as closed_won_base_region
     from final_metrics f1
@@ -311,6 +312,7 @@ select
     sum(f.impressions) as impressions,
     sum(f.clicks) as clicks,
     --expected ratio metrics
+    sum(e.booked_base_region) as booked_base_region,
     sum(e.converted_base_region) as converted_base_region,
     sum(e.closed_won_base_region) as closed_won_base_region,
     --revenue per org metric
