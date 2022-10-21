@@ -32,34 +32,46 @@ additional_aggregations as (
         datediff(second, previous_step_completed_datetime, rd.current_step_completed_datetime) / 60 as minutes_spent_at_each_step,
         case
             --contractor steps
-            when rd.current_step = 'USER_REGISTERED' and profile_type = 'contractor' then 1
-            when rd.current_step = 'PROFILE_TYPE_CHOSEN' and profile_type = 'contractor' then 2
-            when rd.current_step = 'USER_VERIFIED' and profile_type = 'contractor' then 3
-            when rd.current_step = 'COMPANY_CREATED' and profile_type = 'contractor' then 4
-            when rd.current_step = 'COMPANY_ADDRESS_UPDATED' and profile_type = 'contractor' then 5
-            when rd.current_step = 'PROFILE_COMPLETED' and profile_type = 'contractor' then 6
-            when rd.current_step = 'SIGN_YOUR_CONTRACT' and profile_type = 'contractor' then 7
-            when rd.current_step = 'CREATE_A_CONTRACT' and profile_type = 'contractor' then 8
-            when rd.current_step = 'VERIFY_YOUR_IDENTITY' and profile_type = 'contractor' then 9
-            when rd.current_step = 'VERIFY_YOUR_SHAREHOLDERS' and profile_type = 'contractor' then 10
-            when rd.current_step = 'UPLOAD_COMPLIANCE_DOCUMENTS' and profile_type = 'contractor' then 11
-            when rd.current_step = 'SET_A_WITHDRAWAL_METHOD' and profile_type = 'contractor' then 12
-            when rd.current_step = 'ONBOARDING_COMPLETED' and profile_type = 'contractor' then 13
+           when rd.current_step = 'USER_REGISTERED' and dp.profile_type = 'contractor' and dp.is_employee = false then 1
+            when rd.current_step = 'PROFILE_TYPE_CHOSEN' and dp.profile_type = 'contractor' and dp.is_employee = false then 2
+            when rd.current_step = 'USER_VERIFIED' and dp.profile_type = 'contractor' and dp.is_employee = false then 3
+            when rd.current_step = 'COMPANY_CREATED' and dp.profile_type = 'contractor' and dp.is_employee = false then 4
+            when rd.current_step = 'COMPANY_ADDRESS_UPDATED' and dp.profile_type = 'contractor' and dp.is_employee = false then 5
+            when rd.current_step = 'PROFILE_COMPLETED' and dp.profile_type = 'contractor' and dp.is_employee = false then 6
+            when rd.current_step = 'SIGN_YOUR_CONTRACT' and dp.profile_type = 'contractor' and dp.is_employee = false then 7
+            when rd.current_step = 'CREATE_A_CONTRACT' and dp.profile_type = 'contractor' and dp.is_employee = false then 8
+            when rd.current_step = 'VERIFY_YOUR_IDENTITY' and dp.profile_type = 'contractor' and dp.is_employee = false then 9
+            when rd.current_step = 'VERIFY_YOUR_SHAREHOLDERS' and dp.profile_type = 'contractor' and dp.is_employee = false then 10
+            when rd.current_step = 'UPLOAD_COMPLIANCE_DOCUMENTS' and dp.profile_type = 'contractor' and dp.is_employee = false then 11
+            when rd.current_step = 'SET_A_WITHDRAWAL_METHOD' and dp.profile_type = 'contractor' and dp.is_employee = false then 12
+            when rd.current_step = 'ONBOARDING_COMPLETED' and dp.profile_type = 'contractor' and dp.is_employee = false then 13
             -- client steps
-            when rd.current_step = 'USER_REGISTERED' and profile_type = 'client' then 1
-            when rd.current_step = 'FIRST_TEAM_CREATED' and profile_type = 'client' then 2
-            when rd.current_step = 'USER_VERIFIED' and profile_type = 'client' then 3
-            when rd.current_step = 'FIRST_LEGAL_ENTITY_CREATED' and profile_type = 'client' then 4
-            when rd.current_step = 'FIRST_LEGAL_ENTITY_ADDRESS_UPDATED' and profile_type = 'client' then 5
-            when rd.current_step = 'PROFILE_COMPLETED' and profile_type = 'client' then 6
-            when rd.current_step = 'PROVIDE_YOUR_COMPANY_DETAILS' and profile_type = 'client' then 7
-            when rd.current_step = 'CREATE_A_CONTRACT' and profile_type = 'client' then 8
-            when rd.current_step = 'SET_UP_A_PAYMENT_METHOD' and profile_type = 'client' then 9
-            when rd.current_step = 'ONBOARDING_COMPLETED' and profile_type = 'client' then 10
+            when rd.current_step = 'USER_REGISTERED' and dp.profile_type = 'client' then 1
+            when rd.current_step = 'FIRST_TEAM_CREATED' and dp.profile_type = 'client' then 2
+            when rd.current_step = 'USER_VERIFIED' and dp.profile_type = 'client' then 3
+            when rd.current_step = 'FIRST_LEGAL_ENTITY_CREATED' and dp.profile_type = 'client' then 4
+            when rd.current_step = 'FIRST_LEGAL_ENTITY_ADDRESS_UPDATED' and dp.profile_type = 'client' then 5
+            when rd.current_step = 'PROFILE_COMPLETED' and dp.profile_type = 'client' then 6
+            when rd.current_step = 'PROVIDE_YOUR_COMPANY_DETAILS' and dp.profile_type = 'client' then 7
+            when rd.current_step = 'CREATE_A_CONTRACT' and dp.profile_type = 'client' then 8
+            when rd.current_step = 'SET_UP_A_PAYMENT_METHOD' and dp.profile_type = 'client' then 9
+            when rd.current_step = 'ONBOARDING_COMPLETED' and dp.profile_type = 'client' then 10
+            -- eor steps
+            when rd.current_step = 'USER_REGISTERED' and dp.profile_type = 'contractor' and dp.is_employee = true then 1
+            when rd.current_step = 'USER_VERIFIED' and dp.profile_type = 'contractor' and dp.is_employee = true then 2
+            when rd.current_step = 'PERSONAL_GENERAL_UPDATED' and dp.profile_type = 'contractor' and dp.is_employee = true then 3
+            when rd.current_step = 'PERSONAL_ADDRESS_UPDATED' and dp.profile_type = 'contractor' and dp.is_employee = true then 4
+            when rd.current_step = 'PROFILE_COMPLETED' and dp.profile_type = 'contractor' and dp.is_employee = true then 5
+            when rd.current_step = 'ADDITIONAL_DETAILS' and dp.profile_type = 'contractor' and dp.is_employee = true then 6
+            when rd.current_step = 'PAYROLL_AND_COMPLIANCE_INFO' and dp.profile_type = 'contractor' and dp.is_employee = true then 7
+            when rd.current_step = 'COMPLIANCE_DOCS' and dp.profile_type = 'contractor' and dp.is_employee = true then 8
+            when rd.current_step = 'SIGN_YOUR_CONTRACT' and dp.profile_type = 'contractor' and dp.is_employee = true then 9
+            when rd.current_step = 'SEXUAL_HARASSMENT_TRAINING' and dp.profile_type = 'contractor' and dp.is_employee = true then 10
+            when rd.current_step = 'ONBOARDING_COMPLETED' and dp.profile_type = 'contractor' and dp.is_employee = true then 11
         end as funnel_steps_number,  -- will add all other profile types steps gradually
         case
-            when rd.current_step in ('USER_REGISTERED', 'PROFILE_TYPE_CHOSEN', 'USER_VERIFIED', 'COMPANY_CREATED', 'COMPANY_ADDRESS_UPDATED', 'PROFILE_COMPLETED', 'FIRST_TEAM_CREATED', 'FIRST_LEGAL_ENTITY_CREATED', 'FIRST_LEGAL_ENTITY_ADDRESS_UPDATED') then 'signup_step'
-            when rd.current_step in ('SIGN_YOUR_CONTRACT', 'CREATE_A_CONTRACT', 'VERIFY_YOUR_IDENTITY', 'VERIFY_YOUR_SHAREHOLDERS', 'UPLOAD_COMPLIANCE_DOCUMENTS', 'UPLOAD_COMPLIANCE_DOCUMENTS', 'SET_A_WITHDRAWAL_METHOD', 'ONBOARDING_COMPLETED', 'PROVIDE_YOUR_COMPANY_DETAILS', 'SET_UP_A_PAYMENT_METHOD') then 'onboarding_step'
+            when rd.current_step in ('USER_REGISTERED', 'PROFILE_TYPE_CHOSEN', 'USER_VERIFIED', 'COMPANY_CREATED', 'COMPANY_ADDRESS_UPDATED', 'PROFILE_COMPLETED', 'FIRST_TEAM_CREATED', 'FIRST_LEGAL_ENTITY_CREATED', 'FIRST_LEGAL_ENTITY_ADDRESS_UPDATED', 'PERSONAL_GENERAL_UPDATED', 'PERSONAL_ADDRESS_UPDATED') then 'signup_step'
+            when rd.current_step in ('SIGN_YOUR_CONTRACT', 'CREATE_A_CONTRACT', 'VERIFY_YOUR_IDENTITY', 'VERIFY_YOUR_SHAREHOLDERS', 'UPLOAD_COMPLIANCE_DOCUMENTS', 'UPLOAD_COMPLIANCE_DOCUMENTS', 'SET_A_WITHDRAWAL_METHOD', 'ONBOARDING_COMPLETED', 'PROVIDE_YOUR_COMPANY_DETAILS', 'SET_UP_A_PAYMENT_METHOD', 'COMPLIANCE_DOCS', 'ADDITIONAL_DETAILS', 'PAYROLL_AND_COMPLIANCE_INFO', 'SEXUAL_HARASSMENT_TRAINING') then 'onboarding_step'
         end as signup_or_onboarding_step, -- will add all other profile types steps gradually
         case
             when minutes_spent_at_each_step >= 0 and minutes_spent_at_each_step <= 10 then '<10m'
