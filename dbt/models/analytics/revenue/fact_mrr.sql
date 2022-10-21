@@ -233,17 +233,14 @@ select
     coalesce(iff(s.fee_type = 'eor', e.management_fee_usd, s.amount), 0) as pricing_amount,
     coalesce(f.service_fee, 0) as service_fee,
     coalesce(sh.shield_fee, 0) as shield_fee,
-    round(ifnull(service_fee, 0) + ifnull(pricing_amount, 0) + ifnull(sh.shield_fee, 0) + ifnull(team_service_fee, 0), 2) as mrr,
+    ifnull(service_fee, 0) + ifnull(pricing_amount, 0) + ifnull(sh.shield_fee, 0) + ifnull(team_service_fee, 0) as mrr,
     ifnull(c.is_shielded, t.is_deel_shield) as is_shielded,
     s.reason_for_trial,
     s.trial_end_at,
     case -- *********** What if more than one case? ***********
-        when c.contract_type in ('eor', 'employee') then 'eor'
+        when c.contract_type = 'eor' then 'eor'
         when ifnull(c.is_shielded, t.is_deel_shield) = true then 'shield'
-        when c.contract_type in ('payg_milestones') then 'milestone'
-        when c.contract_type in ('ongoing_time_based') then 'fixed'
-        when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
-        when c.contract_type in ('global_payroll', 'gp_client_agreement') then 'gp'
+        when c.contract_type in ('ongoing_time_based', 'payg_milestones', 'pay_as_you_go_time_based', 'payg_tasks') then 'contractor'
         else 'other'
     end as pricing_group,
     case

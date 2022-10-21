@@ -146,13 +146,13 @@ fake_org_definition as (
 first_and_last_paid_invoice_per_org as (
     select
         dt.organization_id,
-        min(iff(ins.is_paid = true and ins.type in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'), ins.paid_at, null))::date as first_deposit_date,
-        min(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as first_payment_date,
-        max(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as last_payment_date,
-        min(ins.first_due_date) as first_due_date
+        min(iff(ins.type in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'), ins.paid_at, null))::date as first_deposit_date,
+        min(iff(ins.type = 'PAYMENT', ins.paid_at, null))::date as first_payment_date,
+        max(iff(ins.type = 'PAYMENT', ins.paid_at, null))::date as last_payment_date
     from {{ ref('base_invoices') }} ins
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
+    where ins.is_paid = true
     group by 1
 ),
 
@@ -241,56 +241,14 @@ sales_crediting_window_input as ( -- DTSD-282
         fc.organization_id is not null
         and fc.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll')
     group by 1
-),
-
-active_contract_stats as (
-    select
-        ca.organization_id,
-        sum(ca.count_total_contracts_active) as count_total_contracts_active,
-        sum(ca.count_eor_contracts_active) as count_eor_contracts_active,
-        sum(ca.count_milestone_contracts_active) as count_milestone_contracts_active,
-        sum(ca.count_fixed_contracts_active) as count_fixed_contracts_active,
-        sum(ca.count_payg_contracts_active) as count_payg_contracts_active,
-        sum(ca.count_active_shielded_contracts) as count_shielded_contracts_active
-    from {{ ref('fact_client_activity') }} ca
-    where
-        to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and ca.is_month_last_day_or_now = 1
-    group by 1
-),
-
-active_gp_contract_stats as (
-    select
-        gp.organization_id,
-        count(distinct gp.contract_id) as count_gp_contracts_active
-    from {{ ref('fact_gp_activity') }} gp
-    where
-        to_char(gp.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and gp.is_month_last_day_or_now = 1
-    group by 1
-),
-
-mrr as (
-    select
-        organization_id,
-        round(sum(mrr)) as sum_mrr,
-        sum(iff(pricing_group = 'eor', mrr, 0)) as sum_eor_mrr,
-        sum(iff(pricing_group = 'milestone', mrr, 0)) as sum_milestone_mrr,
-        sum(iff(pricing_group = 'fixed', mrr, 0)) as sum_fixed_mrr,
-        sum(iff(pricing_group = 'payg', mrr, 0)) as sum_payg_mrr,
-        sum(iff(pricing_group = 'shield', mrr, 0)) as sum_shield_mrr,
-        sum(iff(pricing_group = 'gp', mrr, 0)) as sum_gp_mrr
-    from {{ ref('fact_mrr') }}
-    where month = date_trunc(month, current_date)
-    group by 1
 )
 
+--------
 
 select distinct
     bo.organization_id,
     coalesce(fdfo.first_org_date, bo.created_at) as created_date,
     iff(falpipo.first_deposit_date is null or falpipo.first_payment_date is null, coalesce(falpipo.first_deposit_date, falpipo.first_payment_date), least(falpipo.first_deposit_date, falpipo.first_payment_date)) as first_payment_date_including_deposits,
-    falpipo.first_due_date,
     falpipo.first_deposit_date,
     falpipo.first_payment_date,
     falpipo.last_payment_date,
@@ -321,8 +279,6 @@ select distinct
     ssa_all.account_name as alliance_account_name,
     ssa.csm_id,
     ssa.sf_onboarding_manager_id, -- OBM field CS
-    ssa.sf_onboarding_status,
-    ssa.sf_stage,
     ssu_obm.user_name as sf_onboarding_manager_name,
     ssa.target_first_payment_date as pts_target_first_payment_date,
     case when ssa.target_first_payment_date is not null then pof.target_active_contracts end as pts_target_active_contracts,
@@ -343,24 +299,6 @@ select distinct
     ecfo.sum_expected_shield,
     ecfo.sum_expected_ftes,
     scw.crediting_window_start_dt,
-
-    -- Active contracts info
-    acs.count_total_contracts_active,
-    acs.count_eor_contracts_active,
-    acs.count_milestone_contracts_active,
-    acs.count_fixed_contracts_active,
-    acs.count_payg_contracts_active,
-    acs.count_shielded_contracts_active,
-    gpc.count_gp_contracts_active,
-
-    -- Current MRR
-    mrr.sum_mrr,
-    mrr.sum_eor_mrr,
-    mrr.sum_milestone_mrr,
-    mrr.sum_fixed_mrr,
-    mrr.sum_payg_mrr,
-    mrr.sum_shield_mrr,
-    -- mrr.gp_mrr -- TODO to be added later once invoices for GP are there, or after revising MRR
 
     -- TODO: Remove window functions
     first_value(fil.channel_first_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_channel_first,
@@ -408,9 +346,3 @@ from {{ ref('base_organization') }} bo
         on pof.account_id = ssa.account_id
     left join sales_crediting_window_input scw
         on scw.organization_id = bo.organization_id
-    left join active_contract_stats acs
-        on acs.organization_id = bo.organization_id
-    left join active_gp_contract_stats gpc
-        on gpc.organization_id = bo.organization_id
-    left join mrr
-        on mrr.organization_id = bo.organization_id

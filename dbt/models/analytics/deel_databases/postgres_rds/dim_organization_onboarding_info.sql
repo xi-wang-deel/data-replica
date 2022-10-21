@@ -20,52 +20,55 @@ with onboarding_steps as (
         min(case
                 when current_step = 'SET_UP_A_PAYMENT_METHOD' then current_step_completed_datetime
             end) as payment_method_setup_datetime,
+        min(current_step_completed_datetime) as onboarding_started_datetime,
+        max(current_step_completed_datetime) as latest_step_completed_datetime,
+        datediff(hours, onboarding_started_datetime, latest_step_completed_datetime) as onboarding_duration_hours,
+        datediff(hours, onboarding_started_datetime, current_timestamp()) as time_from_onboaring_started_till_now_hours,
         iff(signed_up_to_deel_datetime is null, false, true) as is_signed_up_to_deel,
         iff(company_details_provided_datetime is null, false, true) as has_company_details_provided,
         iff(first_contract_created_datetime is null, false, true) as is_first_contract_created,
         iff(payment_method_setup_datetime is null, false, true) as is_payment_method_setup,
-        iff(is_signed_up_to_deel = true
+        case
+            when is_signed_up_to_deel = true
                 and has_company_details_provided = true
                 and is_first_contract_created = true
-                and is_payment_method_setup = true, true, false) as has_all_onboarding_steps_completed
+                and is_payment_method_setup = true then true
+            else false
+        end as has_all_onboarding_steps_completed
     from
         {{ ref('dim_signup_and_onboarding_steps_organizations') }}
     where profile_type = 'organization'
-    group by 1
-),
-
-stage_dates_per_account as (
-    select
-        account_id,
-        min(iff(stage_c = 'Onboarding', dbt_valid_from, null)) as first_onboarding_date,
-        max(iff(stage_c = 'Onboarding', dbt_valid_to, null)) as last_onboarding_date
-
-    from {{ ref('sf_accounts_snapshot') }}
-    where stage_c in ('Onboarding')
     group by 1
 )
 
 select
     org.organization_id,
-    sd.first_onboarding_date as onboarding_started_datetime,
-    iff(org.sf_stage = 'Onboarding', datediff('days', sd.first_onboarding_date, current_date()), null) as days_in_onboarding,
-
-    os.is_signed_up_to_deel,
+    'https://admin.deel.network/organizations/' || org.organization_id || '/overview' as admin_org_link,
+    org.account_id as sf_account_id,
+    org.name as organization_name,
+    org.cs_customer_tier as admin_customer_tier,
+    org.created_date as admin_created_date,
+    asa.onboarding_status_c as sf_onboarding_status,
+    asa.cs_customer_tier_c as sf_customer_tier,
+    asa.stage_c as sf_stage,
+    asa.onboarding_manager_account_owner_c,
     os.signed_up_to_deel_datetime,
-
-    os.has_company_details_provided,
     os.company_details_provided_datetime,
-
-    os.is_first_contract_created,
     os.first_contract_created_datetime,
-
-    os.is_payment_method_setup,
     os.payment_method_setup_datetime,
-
+    os.onboarding_started_datetime,
+    os.latest_step_completed_datetime,
+    os.onboarding_duration_hours,
+    os.time_from_onboaring_started_till_now_hours,
+    os.is_signed_up_to_deel,
+    os.has_company_details_provided,
+    os.is_first_contract_created,
+    os.is_payment_method_setup,
     os.has_all_onboarding_steps_completed
+
+
 from
     {{ ref('dim_organization') }} org
-left join stage_dates_per_account sd
-    on sd.account_id = org.account_id
-left join onboarding_steps os
-    on os.organization_id = org.organization_id
+left join {{ ref('sf_accounts_snapshot') }} asa on asa.account_id = org.account_id and asa.dbt_valid_to is null
+left join onboarding_steps os on os.organization_id = org.organization_id
+where org.created_date >= '2022-09-22' -- Onboarding steps are available starting 22 Sept 2022
