@@ -224,7 +224,7 @@ select
         when extract('minute', t.updated) >= 30 then time(date_trunc('hour', t.updated)) + interval '30 minute'
         else time(date_trunc('hour', t.updated))
     end as updated_half_interval,
-    coalesce(tfo.name, t.value)::string as value,
+    coalesce(t.value, tfo.name)::string as value,
     iff(t.field_name = '360026775198', t.value, null) as root_cause,
     iff(t.field_name = '1900004961013', t.value, null) as deel_advance_root_cause,
     case
