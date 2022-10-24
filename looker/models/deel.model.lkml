@@ -622,31 +622,6 @@ explore: fact_edd1_screenings {
     sql_where:  ;;
     relationship: many_to_one
   }
-
-  join: groups_members {
-    from: groups_members
-    fields: []
-    type: left_outer
-    sql_on: ${groups_members.user_id} = ${users.id} ;;
-    sql_where: ${groups_members.group_id} = 1900001077433 or ${groups_members.group_id} is null ;;
-    relationship: many_to_one
-  }
-
-  join: groups {
-    from: groups
-    fields: [name]
-    type: left_outer
-    sql_on: ${groups.id} = ${groups_members.group_id} ;;
-    relationship: many_to_one
-  }
-
-  join: fact_edd1_checks {
-    from: fact_edd1_checks
-    type: left_outer
-    sql_on: ${fact_edd1_checks.screening_id} = ${fact_edd1_screenings.screening_id} ;;
-    relationship: many_to_one
-  }
-
 }
 
 explore: fact_edd2_screenings {
