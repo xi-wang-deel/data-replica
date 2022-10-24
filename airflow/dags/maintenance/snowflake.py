@@ -155,7 +155,7 @@ grant_sql = """
     grant usage on database dev_{db} to developer;
 
     grant ownership on all schemas in database dev_{db} to role ACCOUNTADMIN revoke current grants;
-    grant usage on future schemas in database dev_{db} to role ACCOUNTADMIN revoke current grants;
+    grant ownership on future schemas in database dev_{db} to role ACCOUNTADMIN revoke current grants;
 
     grant usage on all schemas in database dev_{db} to role developer revoke current grants;
     grant usage on future schemas in database dev_{db} to role developer revoke current grants;
