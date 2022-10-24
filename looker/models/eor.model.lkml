@@ -514,6 +514,8 @@ explore: eor_payslip_approvals {
   }
 }
 
+# VALUE FORMATS
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }

@@ -158,6 +158,8 @@ view: fact_eor_employee_onboarding_logs {
       EX reviewed and approved Payroll and compliance details"
   }
 
+
+
 # First and last timestamps
 
   measure: employee_provided_additional_info_timestamp_first_attempt {
@@ -413,6 +415,29 @@ view: fact_eor_employee_onboarding_logs {
 
 # Processing times
 
+  # General processing time
+
+  measure: avg_duration_hours {
+    type: average
+    group_label: "Processing times"
+    label: "AVG duration - all events [hours]"
+    sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "Average processing time of all events"
+  }
+
+  measure: median_duration_hours {
+    type: number
+    group_label: "Processing times"
+    label: "MEDIAN duration - all events [hours]"
+    sql: median(${duration_in_hours}) ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "Median processing time of all events"
+  }
+
+
   #General processing time (all EX actions)
 
   measure: avg_duration_ex_checks_hours {
@@ -461,7 +486,7 @@ view: fact_eor_employee_onboarding_logs {
       'EX Sends EA') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX reviewed and approved Work Eligibility,
       EX reviewed and rejected Work Eligibility,
       EX reviewed and approved Work Eligibility after on-hold,
@@ -495,7 +520,7 @@ view: fact_eor_employee_onboarding_logs {
     sql: median(case when ${event_name} in ('EX Sends EA') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX Sends EA"
   }
 
@@ -521,7 +546,7 @@ view: fact_eor_employee_onboarding_logs {
     sql: median(case when ${event_name} in ('EX reviewed and approved additional details', 'EX reviewed and rejected additional details') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX reviewed and approved additional details,
       EX reviewed and rejected additional details"
   }
@@ -552,7 +577,7 @@ view: fact_eor_employee_onboarding_logs {
       'EX reviewed and approved Work Eligibility after on-hold') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX reviewed and approved Work Eligibility,
       EX reviewed and rejected Work Eligibility,
       EX reviewed and approved Work Eligibility after on-hold"
@@ -584,7 +609,7 @@ view: fact_eor_employee_onboarding_logs {
       'EX reviewed Compliance Docs and needs additional employee submit') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX reviewed and approved Compliance Docs,
       EX reviewed and rejected Compliance Docs,
       EX reviewed Compliance Docs and needs additional employee submit"
@@ -610,7 +635,7 @@ view: fact_eor_employee_onboarding_logs {
     sql: median(case when ${event_name} in ('EX reviewed and approved Payroll and compliance details') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX reviewed and approved Payroll and compliance details"
   }
 
