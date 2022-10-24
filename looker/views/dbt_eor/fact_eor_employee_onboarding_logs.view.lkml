@@ -79,6 +79,16 @@ view: fact_eor_employee_onboarding_logs {
     sql: ${TABLE}."PREVIOUS_STATUS" ;;
   }
 
+  dimension: profile_events_category {
+    type: string
+    sql: ${TABLE}."PROFILE_EVENTS_CATEGORY" ;;
+  }
+
+  dimension: onboarding_checklist_category {
+    type: string
+    sql: ${TABLE}."ONBOARDING_CHECKLIST_CATEGORY" ;;
+  }
+
   dimension_group: previous_status_timestamp {
     type: time
     timeframes: [
