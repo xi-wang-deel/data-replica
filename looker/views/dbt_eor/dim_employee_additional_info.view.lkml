@@ -89,6 +89,11 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."EMERGENCY_CONTACT_RELATIONSHIP" ;;
   }
 
+  dimension: employee_address {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_ADDRESS" ;;
+  }
+
   dimension: employee_tier {
     type: string
     sql: ${TABLE}."EMPLOYEE_TIER" ;;
