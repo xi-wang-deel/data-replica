@@ -85,22 +85,16 @@ all_platform_data_other as (
                         'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
 ),
 
-final as (
+final_table_base as (
 select
     coalesce(a.day, b.day, fhm.period)::date as day,
     coalesce(a.country, b.country, fhm.country) as country,
     coalesce(fhm.company_size, a.company_size, b.company_size) as company_size,
     coalesce(a.channel, b.channel, fhm.channel) as channel,
     coalesce(a.campaign_name, b.campaign_name, fhm.campaign,'campaign_not_available') as campaign,
-    coalesce(dc.campaign_type, 'not-matched') as campaign_type,
-    coalesce(dc.campaign_group, 'not-matched') as campaign_group,
-    coalesce(dc.ad_type, 'not-matched') as ad_type,
-    coalesce(dc.campaign_region, 'not-matched') as campaign_region,
-    dc.campaign_tier,
     coalesce(a.clicks, b.clicks, 0) as clicks,
     coalesce(a.impressions, b.impressions, 0) as impressions,
     coalesce(a.amount_usd, b.amount_usd, 0) as spend,
-    case when dc.campaign_group = 'acquisition' then coalesce(a.amount_usd, b.amount_usd, 0) end as spend_acq,
     coalesce(fhm.attribution_uniques, 0) as uniques,
     coalesce(fhm.attribution_demo_form_submitted, 0) as demo_form_submitted,
     coalesce(fhm.attribution_demo_booked, 0) as demo_booked,
@@ -120,28 +114,29 @@ from
         and b.campaign_id::text = fhm.campaign::text
         and b.country = fhm.country
         and b.company_size = fhm.company_size
-    left join --analytics.dbt_marketing.dim_campaign as dc
-            {{ ref('dim_campaign') }} as dc
-        on dc.campaign_name = coalesce(a.campaign_name, b.campaign_name, fhm.campaign)
-        and dc.channel = coalesce(a.channel, b.channel, fhm.channel)
-)
+),
 
+google_id_overwrite as (
+    select distinct
+        campaign_id,
+        last_value(campaign_name) over (partition by campaign_id order by campaign_id) as campaign_name
+    from all_platform_data_google
+    where campaign_id in (select distinct campaign
+                        from final_table_base
+                        where channel = 'google_paid_ads'
+                            and campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
+),
+
+final_table as (
 select
-    {{ dbt_utils.surrogate_key(['day', 'country', 'company_size', 'channel', 'campaign', 'campaign_type', 'campaign_region']) }} as pk,
     f.day,
     f.country,
     f.company_size,
     f.channel,
-    f.campaign,
-    f.campaign_type,
-    f.ad_type,
-    f.campaign_group,
-    ifnull(iff(f.campaign_region = 'not-matched', c.deel_region, f.campaign_region), 'not-matched') as campaign_region,
-    iff(f.campaign_tier is not null, concat(f.campaign_region, '-', f.campaign_tier), rt.region_tier) as tier,
+    coalesce(o.campaign_name, f.campaign) as campaign,
     f.clicks,
     f.impressions,
     f.spend,
-    f.spend_acq,
     f.uniques,
     f.demo_form_submitted,
     f.demo_booked,
@@ -149,7 +144,39 @@ select
     f.demo_converted,
     f.demo_closed,
     f.revenue
-from final f
+from final_table_base f
+left join google_id_overwrite o
+    on f.campaign = o.campaign_id::text
+)
+
+select
+    {{ dbt_utils.surrogate_key(['f.day', 'f.country', 'f.company_size', 'f.channel', 'f.campaign', 'campaign_type', 'campaign_region']) }} as pk,
+    f.day,
+    f.country,
+    f.company_size,
+    f.channel,
+    f.campaign,
+    coalesce(dc.campaign_type, 'not-matched') as campaign_type,
+    coalesce(dc.campaign_group, 'not-matched') as campaign_group,
+    coalesce(dc.ad_type, 'not-matched') as ad_type,
+    ifnull(iff(dc.campaign_region is null, c.deel_region, dc.campaign_region), 'not-matched') as campaign_region,
+    iff(dc.campaign_tier is not null, concat(dc.campaign_region, '-', dc.campaign_tier), rt.region_tier) as tier,
+    f.clicks,
+    f.impressions,
+    f.spend,
+    case when dc.campaign_group = 'acquisition' then coalesce(f.spend, 0) end as spend_acq,
+    f.uniques,
+    f.demo_form_submitted,
+    f.demo_booked,
+    f.demo_completed,
+    f.demo_converted,
+    f.demo_closed,
+    f.revenue
+from final_table f
+left join --analytics.dbt_marketing.dim_campaign dc
+        {{ ref('dim_campaign') }} as dc
+    on dc.campaign_name = f.campaign
+    and dc.channel = f.channel
 left join --analytics.dbt.dim_country as c
     {{ ref('dim_country') }} as c
     on c.name = f.country
