@@ -18,6 +18,7 @@ select
     brand,
     product_name,
     category,
+    status,
     created_at,
     updated_at,
     cast(null as timestamptz) as deleted_at,
