@@ -25,7 +25,6 @@ view: dim_organization_onboarding_info {
 
   dimension: days_in_onboarding {
     type: number
-    hidden: yes
     sql: ${TABLE}."DAYS_IN_ONBOARDING" ;;
   }
 
