@@ -36,6 +36,7 @@ select
     c.partner_lead_source_c as partner_ref_code,
     c.inbound_product_interest_c as inbound_product_interest,
     c.utm_campaign_c as sfdc_campaign,
+    c.hubspot_id_c as hubspot_id,
     c.first_demo_date_c as first_demo_date,
     c.contact_source_c as contact_source,
     o.stage_name as opp_stage_name,

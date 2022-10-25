@@ -25,6 +25,7 @@ select
     cm.company_or_account,
     cm.type as recipient_type,
     c.type as campaign_type,
+    coalesce(li.hubspot_id, lo.hubspot_id) as hubspot_id,
     coalesce(li.created_date, lo.created_date) as form_submitted_date,
     coalesce(li.first_demo_date, lo.first_demo_date) as first_demo_date,
     1 as sent,
