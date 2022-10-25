@@ -150,6 +150,13 @@ view: tickets{
     sql: ${TABLE}.escalated_ticket_assignee ;;
   }
 
+
+### this dimension is to know the group the escalated ticket was assigned to and calculate measures
+  dimension: escalated_ticket_handoffed_to {
+    type: string
+    sql: ${TABLE}.escalated_ticket_handoffed_to ;;
+  }
+
   dimension_group: escalated_at {
     type: time
     datatype: timestamp
@@ -237,6 +244,37 @@ view: tickets{
   dimension: jira_escalated_team_owner {
     type: string
     sql: ${TABLE}.jira_escalated_team_owner ;;
+  }
+
+  dimension: is_l2_handoff_confirmed {
+    type: yesno
+    sql: ${TABLE}.is_l2_handoff_confirmed ;;
+    description: "Is true if a handoff ticket has been confirmed by L2"
+  }
+
+  dimension: is_handoff_breached {
+    type: yesno
+    sql: ${TABLE}.is_handoff_breached ;;
+    description: "Is true if a handoff ticket has been breached"
+  }
+
+  dimension_group: handoff_breach_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tag_handoff_breach_at ;;
+  }
+
+  dimension: hs_since_handoff_breach{
+    type: number
+    sql: datediff(hour, ${handoff_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
   dimension: is_internally_breached {

@@ -64,11 +64,14 @@ tags_inserted_at as (
            min(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
            min(case when tg.tag in ('jira_escalated') then tg.updated end) as tag_jira_escalated_at,
            min(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'jira_escalated') then tg.updated end) as max_escalated_at,
+           min(case when tg.tag in ('support_handoff_breach') then tg.updated end) as tag_handoff_breach_at,
            min(case when tg.tag in ('support_internal_sla_breach') then tg.updated end) as tag_internal_breach_at,
            min(case when tg.tag in ('support_external_sla_breach') then tg.updated end) as tag_external_breach_at,
-           min(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at
+           min(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at,
+           min(case when tg.tag in ('l2_confirmed') then tg.updated end) as tag_l2_confirmed_at
+
     from {{ source('zendesk_support', 'ticket_tag_history') }} as tg
-    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach')
+    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed')
     and tg.tagged = true
     and tg.user_id not in (387334646758, 9673283190289)
     group by 1
@@ -578,12 +581,16 @@ base as (
             when handoff_destination is not null and last_handoff_at < (current_timestamp() - interval '27 hours') and tsd.hold_status_duration_hours > 24 then true   --27hs cause of GMT time
         end as is_delayed_handoff,
         tsd.hold_status_duration_hours,
+        tag_handoff_breach_at,
         tag_internal_breach_at,
         tag_external_breach_at,
         tag_extended_breach_at,
+        tag_l2_confirmed_at,
+        iff(tia.tag_handoff_breach_at is not null, true, false) as is_handoff_breached,
         iff(tia.tag_internal_breach_at is not null, true, false) as is_internally_breached,
         iff(tia.tag_external_breach_at is not null, true, false) as is_externally_breached,
         iff(tia.tag_extended_breach_at is not null, true, false) as is_extendedly_breached,
+        iff(tia.tag_l2_confirmed_at is not null, true, false) as is_l2_handoff_confirmed,
         iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
         iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
         iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached
@@ -798,14 +805,18 @@ select
     t.jira_escalated_team_owner,
     t.last_handoff_at,   --- For SOP L2 only
     t.handoff_destination,
+    ti3.handoff_destination as escalated_ticket_handoffed_to,
     t.is_delayed_handoff,
     t.hold_status_duration_hours,
+    t.tag_handoff_breach_at,
     t.tag_internal_breach_at,
     t.tag_external_breach_at,
     t.tag_extended_breach_at,
+    t.is_handoff_breached,
     t.is_internally_breached,
     t.is_externally_breached,
     t.is_extendedly_breached,
+    t.is_l2_handoff_confirmed,
     t.is_resolution_sla_breached,
     t.is_first_reply_sla_breached,
     t.is_next_reply_sla_breached,
@@ -821,4 +832,6 @@ left join base as ti2
     on t.escalated_side_ticket = ti2.id
 left join {{ ref('zd_users') }} as zdu
     on ti2.assignee_id = zdu.id
+left join base as ti3
+    on t.custom_ticket_escalated_from = ti3.id
 
