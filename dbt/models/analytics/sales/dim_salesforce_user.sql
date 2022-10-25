@@ -9,6 +9,7 @@ select
     u.user_id,
     u.created_date,
     u.manager_id,
+    u.manager_name,
     u.user_role_id,
     u.user_name,
     u.user_email,

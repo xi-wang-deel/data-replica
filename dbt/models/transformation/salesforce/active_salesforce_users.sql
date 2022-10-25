@@ -8,6 +8,7 @@ select
     u.id as user_id,
     u.created_date as created_date,
     u.manager_id as manager_id,
+    manager.name as manager_name,
     u.user_role_id as user_role_id,
     u.name as user_name,
     u.email as user_email,
@@ -23,6 +24,9 @@ select
 
 from 
     {{ source('salesforce','user') }} as u
+left join {{ source('salesforce','user') }} as manager
+on manager.id = u.manager_id
+
 order by 1
 
 
