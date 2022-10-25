@@ -187,24 +187,29 @@ final_metrics as (
 ),
 
 --calculating expected closed/converted rate for each channel
+expected_rate_calculation_base as (
+    select distinct
+        channel,
+        region
+    from final_metrics
+    where period between dateadd(month, -9, current_date) and dateadd(month, -3, current_date)
+        and channel is not null
+        and region is not null
+),
+
 expected_rate_calculation_region as (
     select
-        --f1.period,
-        --dateadd(month, -9, f1.period) as starting_date,
-        --dateadd(month, -3, f1.period) as end_date,
-        f1.region,
-        f1.channel,
-        sum(f2.demo_booked) as booked_base_region,
-        sum(f2.demo_converted) as converted_base_region,
-        sum(f2.demo_closed) as closed_won_base_region
-    from final_metrics f1
-    left join final_metrics f2
-        on f1.region = f2.region
-        and f1.country = f2.country
-        and f1.channel = f2.channel
-        and f2.period between dateadd(month, -9, f1.period) and dateadd(month, -3, f1.period)
-    where f1.period = current_date
-    group by 1,2--,3,4,5
+        b.region,
+        b.channel,
+        sum(f.demo_booked) as booked_base_region,
+        sum(f.demo_converted) as converted_base_region,
+        sum(f.demo_closed) as closed_won_base_region
+    from expected_rate_calculation_base b
+    left join final_metrics f
+        on b.region = f.region
+        and b.channel = f.channel
+        and f.period between dateadd(month, -9, current_date) and dateadd(month, -3, current_date)
+    group by 1,2
 ),
 
 --fetching revenue per organization of last month for each channel

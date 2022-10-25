@@ -348,6 +348,12 @@ view: multi_channel_overview_country_dashboard {
     sql: ${closed_won_base_region}/NULLIF(${converted_base_region},0) ;;
   }
 
+  measure: ratio_unique_to_demo_form_submitted {
+    type:  number
+    value_format_name: percent_2
+    sql: ${demo_form_submitted}/NULLIF(${uniques},0) ;;
+  }
+
   measure: ratio_demo_form_submitted_to_booked {
     type:  number
     value_format_name: percent_2
