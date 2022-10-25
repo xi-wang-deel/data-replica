@@ -42,6 +42,19 @@ view: dim_organization {
     sql: ${TABLE}."FIRST_DEPOSIT_DATE" ;;
   }
 
+  dimension_group: first_payment_due {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_DUE_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: first_payment {
     type: time
     timeframes: [
@@ -210,7 +223,19 @@ view: dim_organization {
 
   dimension: sf_onboarding_manager_name {
     type: string
+    group_label: "Onboarding details"
     sql: ${TABLE}."SF_ONBOARDING_MANAGER_NAME" ;;
+  }
+
+  dimension: sf_onboarding_status {
+    type: string
+    group_label: "Onboarding details"
+    sql: ${TABLE}."SF_ONBOARDING_STATUS" ;;
+  }
+
+  dimension: sf_stage {
+    type: string
+    sql: ${TABLE}."SF_STAGE" ;;
   }
 
   dimension: csm_tier {
@@ -242,31 +267,37 @@ view: dim_organization {
 
   dimension: marketing_channel_first {
     type: string
+    group_label: "Marketing details"
     sql: ${TABLE}."MARKETING_CHANNEL_FIRST" ;;
   }
 
   dimension: marketing_channel_last {
     type: string
+    group_label: "Marketing details"
     sql: ${TABLE}."MARKETING_CHANNEL_LAST" ;;
   }
 
   dimension: marketing_campaign_first {
     type: string
+    group_label: "Marketing details"
     sql: ${TABLE}."MARKETING_CAMPAIGN_FIRST" ;;
   }
 
   dimension: marketing_campaign_last {
     type: string
+    group_label: "Marketing details"
     sql: ${TABLE}."MARKETING_CAMPAIGN_LAST" ;;
   }
 
   dimension: marketing_ad_first {
     type: string
+    group_label: "Marketing details"
     sql: ${TABLE}."MARKETING_AD_FIRST" ;;
   }
 
   dimension: marketing_ad_last {
     type: string
+    group_label: "Marketing details"
     sql: ${TABLE}."MARKETING_AD_LAST" ;;
   }
 
@@ -275,33 +306,195 @@ view: dim_organization {
     sql: ${TABLE}."PARTNER_REF_CODE" ;;
   }
 
+  dimension: total_contracts_active {
+    type: number
+     group_label: "Active contracts - dimension"
+    sql: ${TABLE}."COUNT_TOTAL_CONTRACTS_ACTIVE" ;;
+  }
+
+  measure: count_total_contracts_active {
+    type: sum
+    group_label: "Active contracts metrics"
+    sql: ${total_contracts_active} ;;
+  }
+
+  dimension: eor_contracts_active {
+    type: number
+     group_label: "Active contracts - dimension"
+    sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  measure: count_eor_contracts_active {
+    type: sum
+    group_label: "Active contracts metrics"
+    sql: ${eor_contracts_active} ;;
+  }
+
+  dimension: milestone_contracts_active {
+    type: number
+     group_label: "Active contracts - dimension"
+    sql: ${TABLE}."COUNT_MILESTONE_CONTRACTS_ACTIVE" ;;
+  }
+
+  measure: count_milestone_contracts_active {
+    type: sum
+    group_label: "Active contracts metrics"
+    sql: ${milestone_contracts_active} ;;
+  }
+
+  dimension: fixed_contracts_active {
+    type: number
+     group_label: "Active contracts - dimension"
+    sql: ${TABLE}."COUNT_FIXED_CONTRACTS_ACTIVE" ;;
+  }
+
+  measure: count_fixed_contracts_active {
+    type: sum
+    group_label: "Active contracts metrics"
+    sql: ${fixed_contracts_active} ;;
+  }
+
+  dimension: payg_contracts_active {
+    type: number
+     group_label: "Active contracts - dimension"
+    sql: ${TABLE}."COUNT_PAYG_CONTRACTS_ACTIVE" ;;
+  }
+
+  measure: count_payg_contracts_active {
+    type: sum
+    group_label: "Active contracts metrics"
+    sql: ${payg_contracts_active} ;;
+  }
+
+  dimension: shielded_contracts_active {
+    type: number
+     group_label: "Active contracts - dimension"
+    sql: ${TABLE}."COUNT_SHIELDED_CONTRACTS_ACTIVE" ;;
+  }
+
+  measure: count_shielded_contracts_active {
+    type: sum
+    group_label: "Active contracts metrics"
+    sql: ${shielded_contracts_active} ;;
+  }
+
+  dimension: gp_contracts_active {
+    type: number
+     group_label: "Active contracts - dimension"
+    sql: ${TABLE}."COUNT_GP_CONTRACTS_ACTIVE" ;;
+  }
+
+  measure: count_gp_contracts_active {
+    type: sum
+    group_label: "Active contracts metrics"
+    sql: ${gp_contracts_active} ;;
+  }
+
+  dimension: mrr {
+    type: number
+    group_label: "MRR - dimension"
+    sql: ${TABLE}."SUM_MRR" ;;
+  }
+
+  measure: sum_mrr {
+    type: sum
+    group_label: "MRR"
+    sql: ${mrr} ;;
+  }
+
+  dimension: eor_mrr {
+    type: number
+     group_label: "MRR - dimension"
+    sql: ${TABLE}."SUM_EOR_MRR" ;;
+  }
+
+  measure: sum_eor_mrr {
+    type: sum
+    group_label: "MRR"
+    sql: ${eor_mrr} ;;
+  }
+
+  dimension: milestone_mrr {
+    type: number
+     group_label: "MRR - dimension"
+    sql: ${TABLE}."SUM_MILESTONE_MRR" ;;
+  }
+
+  measure: sum_milestone_mrr {
+    type: sum
+    group_label: "MRR"
+    sql: ${milestone_mrr} ;;
+  }
+
+  dimension: fixed_mrr {
+    type: number
+     group_label: "MRR - dimension"
+    sql: ${TABLE}."SUM_FIXED_MRR" ;;
+  }
+
+  measure: sum_fixed_mrr {
+    type: sum
+    group_label: "MRR"
+    sql: ${fixed_mrr} ;;
+  }
+
+  dimension: payg_mrr {
+    type: number
+     group_label: "MRR - dimension"
+    sql: ${TABLE}."SUM_PAYG_MRR" ;;
+  }
+
+  measure: sum_payg_mrr {
+    type: sum
+    group_label: "MRR"
+    sql: ${payg_mrr} ;;
+  }
+
+  dimension: shield_mrr {
+    type: number
+     group_label: "MRR - dimension"
+    sql: ${TABLE}."SUM_SHIELD_MRR" ;;
+  }
+
+  measure: sum_shield_mrr {
+    type: sum
+    group_label: "MRR"
+    sql: ${shield_mrr} ;;
+  }
+
   dimension: expected_contractors {
     type: number
+    group_label: "Expected contracts from SF"
     sql: ${TABLE}."SUM_EXPECTED_CONTRACTORS" ;;
   }
 
   measure: sum_expected_contractors {
     type: sum
+    group_label: "Expected contracts from SF"
     sql: ${expected_contractors} ;;
   }
 
   dimension: expected_shield {
     type: number
+    group_label: "Expected contracts from SF"
     sql: ${TABLE}."SUM_EXPECTED_SHIELD" ;;
   }
 
   measure: sum_expected_shield {
     type: sum
+    group_label: "Expected contracts from SF"
     sql: ${expected_shield} ;;
   }
 
   dimension: expected_ftes {
     type: number
+    group_label: "Expected contracts from SF"
     sql: ${TABLE}."SUM_EXPECTED_FTES" ;;
   }
 
   measure: sum_expected_ftes {
     type: sum
+    group_label: "Expected contracts from SF"
     sql: ${expected_ftes} ;;
   }
 
