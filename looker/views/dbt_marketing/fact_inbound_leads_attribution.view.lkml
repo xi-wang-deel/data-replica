@@ -296,7 +296,7 @@ view: inbound_leads {
     type: sum
     sql:
     CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_time})
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_date})
     THEN ${TABLE}."DEMO_FORM_SUBMITTED" ELSE NULL END ;;
     drill_fields: []
   }
@@ -311,7 +311,7 @@ view: inbound_leads {
     type: sum
     sql:
     CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_time})
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_date})
     THEN ${TABLE}."DEMO_BOOKED" ELSE NULL END ;;
     drill_fields: []
   }
@@ -326,7 +326,7 @@ view: inbound_leads {
     type: sum
     sql:
     CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_time})
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_date})
     THEN ${TABLE}."DEMO_COMPLETED" ELSE NULL END ;;
     drill_fields: []
   }
@@ -341,7 +341,7 @@ view: inbound_leads {
     type: sum
     sql:
     CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_time})
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_date})
     THEN ${TABLE}."DEMO_CONVERTED" ELSE NULL END ;;
     drill_fields: []
   }
@@ -356,7 +356,7 @@ view: inbound_leads {
     type: sum
     sql:
     CASE WHEN
-    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_time})
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_date_date})
     THEN ${TABLE}."DEMO_CLOSED" ELSE NULL END ;;
     drill_fields: []
   }
