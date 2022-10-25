@@ -267,6 +267,16 @@ view: fact_contracts {
     sql: ${TABLE}."INVITED_CONTRACTOR_EMAIL" ;;
   }
 
+  dimension: invited_employee_or_contractor_email {
+    type: string
+    sql: ${TABLE}."INVITED_EMPLOYEE_OR_CONTRACTOR_EMAIL" ;;
+  }
+
+  dimension: employee_or_contractor_name {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_OR_CONTRACTOR_NAME" ;;
+  }
+
   dimension: is_contractor_invited {
     type: number
     sql: ${TABLE}."IS_CONTRACTOR_INVITED" ;;

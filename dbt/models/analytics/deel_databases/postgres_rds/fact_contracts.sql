@@ -189,6 +189,8 @@ select
     cs.approves,
     
     cs.invited_contractor_email,
+    coalesce(cs_employee.invited_contractor_email, cs.invited_contractor_email) as invited_employee_or_contractor_email, -- For EOR type take this info from employee contract
+    coalesce(cs_employee.name, cs.name) as employee_or_contractor_name, -- For EOR type take this info from employee contract
     case
         when cs.invited_contractor_email is not null then 1
         else 0
@@ -296,6 +298,8 @@ from
         on cs.team_id = bt.team_id
     left join {{ ref('base_eor_contracts') }} as bec
         on bec.contract_id = cs.contract_id
+    left join contracts_with_last_info as cs_employee
+        on bec.employee_contract_id = cs_employee.contract_id
     left join inv_first_last as i
         on cs.contract_id = i.contract_id
     left join payment_cycle_status as pc
