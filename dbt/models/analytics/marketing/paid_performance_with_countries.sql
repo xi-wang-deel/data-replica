@@ -160,7 +160,7 @@ select
     coalesce(dc.campaign_group, 'not-matched') as campaign_group,
     coalesce(dc.ad_type, 'not-matched') as ad_type,
     ifnull(iff(dc.campaign_region is null, c.deel_region, dc.campaign_region), 'not-matched') as campaign_region,
-    iff(dc.campaign_tier is not null, concat(dc.campaign_region, '-', dc.campaign_tier), rt.region_tier) as tier,
+    iff(rt.region_tier is not null, rt.region_tier, concat(dc.campaign_region, '-', dc.campaign_tier)) as tier,
     f.clicks,
     f.impressions,
     f.spend,
