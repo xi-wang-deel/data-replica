@@ -531,3 +531,7 @@ named_value_format: duration_hours {
 named_value_format: duration_days {
   value_format: "0.0 \" d\""
 }
+
+named_value_format: percent_with_one_decimal {
+  value_format: "0.0%"
+}
