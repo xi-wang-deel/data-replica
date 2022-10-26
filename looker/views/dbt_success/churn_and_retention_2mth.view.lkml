@@ -138,6 +138,14 @@ view: churn_and_retention_2mth {
     sql: datediff(month, ${subscription_start_date}, ${final_2mth_churn_date});;
   }
 
+  measure: sum_mrr_start{
+    group_label: "Cohort Measures"
+    type: sum
+    precision: 2
+    value_format_name: currency_value_format
+    sql: ${TABLE}."MRR_START";;
+  }
+
   # --------------------------------------
 
   measure: count {
@@ -990,7 +998,7 @@ view: churn_and_retention_2mth {
 
   measure: cohort_field_numer {
     group_label: "Cohort Measures"
-    label: "Parameter - Cohort Field Denom"
+    label: "Parameter - Cohort Field Numer"
     label_from_parameter: parameters_cs.cohort_value_type
     type: sum
     sql:  {% if parameters_cs.cohort_value_type._parameter_value == 'Logo_Retention' %}
