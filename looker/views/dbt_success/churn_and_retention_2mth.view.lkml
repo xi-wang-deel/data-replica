@@ -890,6 +890,10 @@ view: churn_and_retention_2mth {
             ${organization.company_size}
           {% elsif parameters_cs.kpi_grouping_option._parameter_value == 'CS_Tier' %}
             ${organization.csm_tier}
+          {% elsif parameters_cs.kpi_grouping_option._parameter_value == 'Region' %}
+            ${org_country.deel_region}
+          {% elsif parameters_cs.kpi_grouping_option._parameter_value == 'Sub_Region' %}
+            ${org_country.subregion}
           {% elsif parameters_cs.kpi_grouping_option._parameter_value == 'None' %}
             'Aggregate'
           {% else %}

@@ -8,6 +8,8 @@ view: parameters_cs {
     allowed_value: {label: "Company Segment" value: "Company_Segment"}
     allowed_value: {label: "Company Size" value: "Company_Size"}
     allowed_value: {label: "CSM" value: "CSM"}
+    allowed_value: {label: "Company Region" value: "Region"}
+    allowed_value: {label: "Company Sub Region" value: "Sub_Region"}
   }
 
   parameter: kpi_graph_type {
