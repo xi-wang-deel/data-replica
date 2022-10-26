@@ -32,9 +32,19 @@ view: dim_salesforce_user {
     sql: ${TABLE}."MANAGER_ID" ;;
   }
 
+  dimension: manager_name {
+    type: string
+    sql: ${TABLE}."MANAGER_NAME" ;;
+  }
+
   dimension: region {
     type: string
     sql: ${TABLE}."REGION" ;;
+  }
+
+  dimension: sub_region {
+    type: string
+    sql: ${TABLE}."SUB_REGION" ;;
   }
 
   dimension: sales_lead {
