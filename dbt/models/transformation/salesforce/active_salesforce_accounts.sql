@@ -61,7 +61,8 @@ select
     a.industry as industry, -- TO DISCUSS
     a.specialties_c as specialities, -- TO DISCUSS
     a.alliance_manager_c as alliance_manager_id,
-    a.alliance_account_source_c as alliance_source_account_id
+    a.alliance_account_source_c as alliance_source_account_id,
+    a.initial_mrr_c as initial_mrr
 from {{ source('salesforce', 'account') }} as a
     left join {{ ref('input_for_clean_countries') }} as ifcc
         on lower(ifcc.map_from) = lower(a.billing_country)
