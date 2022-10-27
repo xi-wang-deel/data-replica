@@ -661,6 +661,7 @@ view: fact_eor_contracts {
     precision: 2
     sql: ${management_fee_usd} ;;
     drill_fields: [detail*, management_fee_usd]
+    value_format_name: currency_value_format
   }
 
   measure: sum_revenue_usd {

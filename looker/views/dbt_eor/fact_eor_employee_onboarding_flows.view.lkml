@@ -416,6 +416,18 @@ view: fact_eor_employee_onboarding_flows {
     END ;;
   }
 
+  dimension: dynamic_timeframe_updated {
+    type: string
+    group_label: "Dynamic timeframes"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    END ;;
+  }
+
 
 ################
 #    MEASURES  #
@@ -435,7 +447,14 @@ view: fact_eor_employee_onboarding_flows {
   measure: count_onboardings_above_x_days {
     type: count
     label: "Count onboardings completed exceeding 10d"
-    filters: [is_duration_above_x_days: "Yes"]
+    filters: [is_duration_above_x_days: "Yes", is_ea_countersigned: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_onboardings_with_delayed_start_date {
+    type: count
+    label: "Count onboardings with delayed start date"
+    filters: [eor_sow.is_start_date_delayed_without_amendment: "Yes", is_ea_countersigned: "Yes"]
     drill_fields: [detail*]
   }
 
@@ -468,6 +487,15 @@ view: fact_eor_employee_onboarding_flows {
     description: "Percantage of onboardings with countersigned EA that were processed above 10 days in total."
   }
 
+  measure: pct_onboaring_with_delayed_start_date {
+    type: number
+    label: "% onboarded with delayed start date"
+    sql: ${count_onboardings_with_delayed_start_date} / nullif(${count_countersigned}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    description: "Percantage of onboardings with delayed start date that wasn't requested by a client via amnedment."
+  }
+
 
 ################
 #     SETS     #
@@ -478,6 +506,8 @@ view: fact_eor_employee_onboarding_flows {
       employee_manager_link,
       onboarding_id,
       created_time,
+      deel_countersigned_ea_timestamp_time,
+      onboarding_duration_days,
       current_step,
       is_completed,
       awaiting_countersign_affiliate_status,
