@@ -2,6 +2,7 @@ import logging
 import os
 import csv
 import ftplib
+import io
 import paramiko
 from typing import Any, Dict, List
 from datetime import datetime, timedelta
@@ -142,7 +143,7 @@ with DAG(
             raise AirflowSkipException('There are no files to send')
 
         # No changelog for (S)FTP providers
-        if provider.get('method') in ('FTP', 'SFTP'):
+        if provider.get('method') in ('FTP', 'SFTP', 'SSH'):
             path = provider.get('filepath')
             host = aws_secret(f'{provider_name}_HOST'.upper())
             username = aws_secret(f'{provider_name}_USERNAME'.upper())
@@ -151,9 +152,12 @@ with DAG(
             if provider.get('method') == 'SFTP':
                 logging.info(f'SFTP file: {file_paths[0]}')
                 sftp_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password, path)
-            else:
+            elif provider.get('method') == 'FTP':
                 logging.info(f'FTP file: {file_paths[0]}')
                 ftp_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password, path)
+            else:  # SSH
+                logging.info(f'SSH file: {file_paths[0]}')
+                ssh_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password, path)
 
         elif provider.get('method') == 'email':
             logging.info('Emailing files: {}'.format(' - '.join(file_paths)))
@@ -185,8 +189,22 @@ with DAG(
                 sftp.put(target_file, f'{path}/{filename}')
         finally:
             transport.close()
-        return 
+        return
+    
 
+    def ssh_file(target_file:str, filename:str, host:str, username:str, key:str, path:str='/incoming') -> None:
+        """SSH to folder in SFTP."""
+        private_key_file = io.StringIO()
+        private_key_file.write(key)
+        private_key_file.seek(0)
+        key = paramiko.RSAKey.from_private_key(private_key_file)
+        ssh = paramiko.SSHClient()
+
+        ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())  # don't validate hostkey
+        ssh.connect(host, username=username, pkey=key)
+        ssh.put(target_file, f'{path}/{filename}')
+        ssh.close()
+        return
 
     dbt_build = BashOperator(
         dag=dag,
