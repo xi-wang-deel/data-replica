@@ -46,6 +46,7 @@ select distinct
 
     o.main_pain_points_c,
     o.main_value_c,
+    o.amount,
 
         --days in each stage
 

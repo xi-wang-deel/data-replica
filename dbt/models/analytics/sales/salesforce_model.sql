@@ -105,6 +105,7 @@ select
     o.onboarding_start_date,
     o.onboarding_completed_date,
     o.client_first_payment_date,
+    o.amount,
 
     -- ACCOUNTS SECTION
     a.account_id,
@@ -124,7 +125,8 @@ select
     a.company_segment,
     a.billing_country_code,
     a.industry as account_industry,
-    a.specialities
+    a.specialities,
+    a.initial_mrr
 from
     {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
     left join {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
