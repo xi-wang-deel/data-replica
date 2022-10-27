@@ -97,6 +97,37 @@ view: tickets{
   dimension: ticket_escalated_from {
     type: string
     sql: ${TABLE}.custom_ticket_escalated_from ;;
+    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
+  }
+
+  dimension: ticket_escalated_from_priority {
+    type: string
+    sql: ${TABLE}.ticket_escalated_from_priority ;;
+  }
+
+  dimension_group: ticket_escalated_from_created {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.ticket_escalated_from_created_at ;;
   }
 
   dimension: fin_crime_escalated_ticket {
