@@ -157,8 +157,7 @@ with DAG(
                 ftp_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password, path)
             else:  # SSH
                 logging.info(f'SSH file: {file_paths[0]}')
-                logging.info(password)
-                ssh_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password, path)
+                ssh_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password.replace('\\n', '\n'), path)
 
         elif provider.get('method') == 'email':
             logging.info('Emailing files: {}'.format(' - '.join(file_paths)))
