@@ -317,7 +317,7 @@ select
     b.job_title,
     b.country_code,
     b.country_name,
-    iff(rt.region_tier is not null, rt.region_tier, concat(b.campaign_region, '-', b.campaign_tier)) as tier,
+    rt.region_tier as tier,
     b.account_region,
     b.no_of_contractors,
     b.company_name,
