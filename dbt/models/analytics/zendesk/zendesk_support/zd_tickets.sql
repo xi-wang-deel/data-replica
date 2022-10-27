@@ -722,6 +722,8 @@ select
     t.custom_why_did_the_user_reach_out,
     t.custom_ex_escalated_ticket,
     t.custom_ticket_escalated_from,
+    ti3.created_at as ticket_escalated_from_created_at,
+    ti3.priority as ticket_escalated_from_priority,
     t.custom_fin_crime_escalated_ticket,
     t.custom_payroll_escalated_ticket,
     t.custom_legal_escalated_ticket,
