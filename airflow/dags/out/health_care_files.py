@@ -157,6 +157,7 @@ with DAG(
                 ftp_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password, path)
             else:  # SSH
                 logging.info(f'SSH file: {file_paths[0]}')
+                logging.info(password)
                 ssh_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password, path)
 
         elif provider.get('method') == 'email':
@@ -202,9 +203,13 @@ with DAG(
 
         ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())  # don't validate hostkey
         ssh.connect(host, username=username, pkey=key)
-        ssh.put(target_file, f'{path}/{filename}')
-        ssh.close()
+        try:
+            with ssh.open_sftp() as sftp:
+                sftp.put(target_file, f'{path}/{filename}')
+        finally:
+            ssh.close()
         return
+
 
     dbt_build = BashOperator(
         dag=dag,
