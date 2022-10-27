@@ -382,6 +382,17 @@ zd_all_metrics_events as (
     group by 1
 ),
 
+eor_onboarding_dimensions as (
+    select
+        fl.invited_employee_email,
+        fl.created_at,
+        fl.deel_countersigned_ea_timestamp,
+        fl.updated_at
+    from {{ ref('base_eor_employee_onboarding_flows') }} fl
+    qualify
+        row_number() over(partition by fl.invited_employee_email order by fl.created_at desc) = 1
+),
+
 base as (
 
     select
@@ -413,6 +424,7 @@ base as (
         tic.submitter_id,
         ur.name as submitter_name,
         ur.role as submitter_role,
+        ur.email as submitter_email,
         case
             when tf.form_name = 'Support Internal requests' and ur.role = 'agent'
             then ur.support_team_lead
@@ -593,7 +605,8 @@ base as (
         iff(tia.tag_l2_confirmed_at is not null, true, false) as is_l2_handoff_confirmed,
         iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
         iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
-        iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached
+        iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
+        iff(tic.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false) as is_submitted_during_employee_onboarding
 
     from {{ source('zendesk_support', 'ticket') }} as tic
         left join {{ ref('zd_users') }} as ur
@@ -652,6 +665,8 @@ base as (
             on jto.ticket_id = tic.id
         left join zd_all_metrics_events as ame
             on ame.ticket_id = tic.id
+        left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
+            on eodi.invited_employee_email = ur.email and du.id is null
 )
 
 select
@@ -679,6 +694,7 @@ select
     t.submitter_id,
     t.submitter_name,
     t.submitter_role,
+    t.submitter_email,
     t.internal_help_requester_team_lead,
     t.internal_help_requester_pod,
     t.ticket_form_id,
@@ -820,6 +836,7 @@ select
     t.is_resolution_sla_breached,
     t.is_first_reply_sla_breached,
     t.is_next_reply_sla_breached,
+    t.is_submitted_during_employee_onboarding,
     case
         when t.form_name = 'Support Internal requests' and ti.was_incorrectly_escalated = true
         then true

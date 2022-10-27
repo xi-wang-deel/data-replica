@@ -227,6 +227,12 @@ view: tickets{
     description: "Is true if a ticket has been escalated to JIRA in ZD"
   }
 
+  dimension: is_submitted_during_employee_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_submitted_during_employee_onboarding ;;
+    description: "Ticket was created between starting employee onboarding and last update of onboarding or onbording completion."
+  }
+
   dimension_group: jira_escalated_at {
     type: time
     datatype: timestamp
