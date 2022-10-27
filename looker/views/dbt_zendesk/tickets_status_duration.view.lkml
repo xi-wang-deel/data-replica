@@ -93,6 +93,12 @@ view: tickets_status_duration {
     sql: ${TABLE}."OPEN_STATUS_DURATION_HOURS" + ${TABLE}."NEW_STATUS_DURATION_HOURS";;
   }
 
+  dimension: actionable_duration_hours {
+    group_label: "General dimensions"
+    type: number
+    sql: ifnull(${TABLE}."OPEN_STATUS_DURATION_HOURS",0) + ifnull(${TABLE}."NEW_STATUS_DURATION_HOURS",0) + ifnull(${TABLE}."PENDING_STATUS_DURATION_HOURS",0) + ifnull(${TABLE}."HOLD_STATUS_DURATION_HOURS",0) ;;
+  }
+
   ### MEASURES ###
 
   measure: avg_closed_status_duration_hours {
@@ -147,6 +153,18 @@ view: tickets_status_duration {
     group_label: "Employee experience measures"
     type: number
     sql: median(${ex_actionable_duration_hours}) ;;
+  }
+
+  measure: avg_actionable_duration_hours {
+    group_label: "General measures"
+    type: average
+    sql: ${actionable_duration_hours} ;;
+  }
+
+  measure: median_actionable_duration_hours {
+    group_label: "General measures"
+    type: number
+    sql: median(${actionable_duration_hours}) ;;
   }
 
   measure: avg_hold_status_duration_hours {
