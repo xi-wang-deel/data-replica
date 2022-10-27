@@ -1192,6 +1192,23 @@ view: fact_eor_termination_steps {
     sql: iff(${TABLE}."STEP_0_REQUEST_DATA_REASON" = 'NO_LONGER_WISH_TO_WORK_WITH_DEEL', true, false) ;;
   }
 
+  dimension: is_general_duration_sla_breached {
+    type: yesno
+    group_label: "EX dimensions"
+    label: "Is total offboarding duration SLA breached (10d)?"
+    sql: case when ${hours_to_unenrollment_confirmed} > 10 * 24 then true else false end ;;
+    description: "Dimension created for EX purposes (EX Performance dashboard). Flag indicates which offboardings breached resolution SLA (10d)."
+  }
+
+  dimension: is_ex_duration_sla_breached {
+    type: yesno
+    group_label: "EX dimensions"
+    label: "Is offboarding EX processing time SLA breached (48h)?"
+    sql: case when ${employee_experience_processing_time_hours} > 48 then true else false end ;;
+    description: "Dimension created for EX purposes (EX Performance dashboard). Flag indicates which offboardings breached EX processing time SLA (48h)."
+  }
+
+
 # SETS
 
   set: detail {
@@ -1220,10 +1237,53 @@ view: fact_eor_termination_steps {
 
 # MEASURES
 
+  measure: count_general_duration_sla_breached {
+    type: count_distinct
+    label: "Count offboardings with general SLA breached (10d)"
+    sql: ${eor_termination_id} ;;
+    filters: [is_general_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_ex_duration_sla_breached {
+    type: count_distinct
+    label: "Count offboardings with EX processing time SLA breached (48h)"
+    sql: ${eor_termination_id} ;;
+    filters: [is_ex_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count {
+    type: count_distinct
+    sql: ${eor_termination_id} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: pct_general_duration_sla_breached {
+    type: number
+    group_label: "EX measures"
+    label: "% offboardings with general SLA breached (10d)"
+    sql: ${count_general_duration_sla_breached} / ${count} ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+    description: "Measure created for EX purposes (EX Performance dashboard). Percentage of offboardings with general SLA breached (10d)."
+  }
+
+  measure: pct_ex_duration_sla_breached {
+    type: number
+    group_label: "EX measures"
+    label: "% offboardings with EX processing time SLA breached (48h)"
+    sql: ${count_ex_duration_sla_breached} / ${count} ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+    description: "Measure created for EX purposes (EX Performance dashboard). Percentage of offboardings with EX processing time SLA breached (48h)."
+  }
+
+
   measure: avg_days_to_unenrollment_confirmed {
     type: average
     label: "Avg days to unenrollment is completed."
-    value_format: "0.00"
+    value_format_name: duration_days
     sql: ${hours_to_unenrollment_confirmed} / 24 ;;
     drill_fields: [detail*]
   }
@@ -1231,7 +1291,7 @@ view: fact_eor_termination_steps {
   measure: median_days_to_unenrollment_confirmed {
     type: number
     label: "Median days to unenrollment is completed."
-    value_format: "0.00"
+    value_format_name: duration_days
     sql: median(${hours_to_unenrollment_confirmed} / 24) ;;
     drill_fields: [detail*]
   }
@@ -1239,15 +1299,15 @@ view: fact_eor_termination_steps {
   measure: avg_employee_experience_processing_time_hours {
     type: average
     label: "Avg days of termination processing by EX team"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: ${employee_experience_processing_time_hours} / 24 ;;
     drill_fields: [detail*]
   }
 
-  measure: median_employee_experience_processing_time_hours {
+  measure: median_employee_experience_processing_time_days {
     type: number
     label: "Median days of termination processing by EX team"
-    value_format: "0.00"
+    value_format_name: duration_days
     sql: median(${employee_experience_processing_time_hours} / 24);;
     drill_fields: [detail*]
   }
@@ -1258,7 +1318,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours to step 1 EX review is completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_1" end ;;
     drill_fields: [detail*]
   }
@@ -1267,7 +1327,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours to step 2 CSM review is completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_2" end ;;
     drill_fields: [detail*]
   }
@@ -1276,7 +1336,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours to step 3 legal review is completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_3" end ;;
     drill_fields: [detail*]
   }
@@ -1285,7 +1345,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours to step 5 legal review is completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_5" end ;;
     drill_fields: [detail*]
   }
@@ -1294,7 +1354,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours to step 6 offboarding payments is completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_6" end ;;
     drill_fields: [detail*]
   }
@@ -1303,7 +1363,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours to step 7 documents is completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_7" end ;;
     drill_fields: [detail*]
   }
@@ -1312,7 +1372,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours to step 8 unenrollment is completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_8" end ;;
     drill_fields: [detail*]
   }
@@ -1321,7 +1381,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours to step 9 offcycle invoice is completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_9" end ;;
     drill_fields: [detail*]
   }
@@ -1330,7 +1390,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours to step 10 fee and adjustments is completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_10" end ;;
     drill_fields: [detail*]
   }
@@ -1339,7 +1399,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours to step 11 deposit refund is completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_11" end ;;
     drill_fields: [detail*]
   }
@@ -1348,7 +1408,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg hours of offboarding process - ongoing or completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then
             coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_1", 0)
           + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_2", 0)
@@ -1367,7 +1427,7 @@ view: fact_eor_termination_steps {
     type: average
     label: "Avg days of offboarding process - ongoing or completed"
     group_label: "Processing times"
-    value_format: "0.00"
+    value_format_name: duration_days
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then
             (coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_1", 0)
           + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_2", 0)
