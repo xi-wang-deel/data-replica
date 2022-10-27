@@ -637,6 +637,13 @@ explore: fact_edd1_screenings {
     sql_where:  ;;
     relationship: many_to_one
   }
+
+  join: fact_edd1_checks {
+    from: fact_edd1_checks
+    type: left_outer
+    sql_on: ${fact_edd1_checks.screening_id} = ${fact_edd1_screenings.screening_id} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: fact_edd2_screenings {
