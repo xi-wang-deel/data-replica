@@ -108,9 +108,33 @@ view: fact_eor_employee_onboarding_logs {
     sql: case when ${TABLE}."ACTIONER_EMAIL" ilike any('%@deel.%', '%@letsdeel.%') then true else false end;;
   }
 
+  dimension: dynamic_timeframe_next_status {
+    type: string
+    group_label: "Dynamic timeframes"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${next_status_timestamp_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${next_status_timestamp_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${next_status_timestamp_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${next_status_timestamp_quarter}
+    END ;;
+  }
+
+
+  # MEASURES
+
   measure: count {
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: pct_event_duration_above_x_hours {
+    type: number
+    label: "% actions breaching SLA (24h)"
+    sql: count(case when ${duration_in_hours} > 24 then 1 end) / nullif(${count}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    description: "Percantage of actions processed above 24 hours."
   }
 
   measure: count_ea_sent {
@@ -666,5 +690,19 @@ view: fact_eor_employee_onboarding_logs {
       actioner_email,
       is_actioner_deel_agent
     ]
+  }
+
+################
+#  PARAMETERS  #
+################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Month"
   }
 }

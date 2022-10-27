@@ -4,21 +4,25 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension: awaiting_countersign_affiliate_status {
     type: string
+    group_label: "Current statuses"
     sql: ${TABLE}."AWAITING_COUNTERSIGN_AFFILIATE_STATUS" ;;
   }
 
   dimension: awaiting_countersign_bank_details_status {
     type: string
+    group_label: "Current statuses"
     sql: ${TABLE}."AWAITING_COUNTERSIGN_BANK_DETAILS_STATUS" ;;
   }
 
   dimension: awaiting_countersign_deposit_status {
     type: string
+    group_label: "Current statuses"
     sql: ${TABLE}."AWAITING_COUNTERSIGN_DEPOSIT_STATUS" ;;
   }
 
   dimension_group: created {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       raw,
       time,
@@ -33,6 +37,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension: current_step {
     type: string
+    group_label: "Current statuses"
     sql: ${TABLE}."CURRENT_STEP" ;;
   }
 
@@ -54,21 +59,25 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension: onboarding_compliance_docs_status {
     type: string
+    group_label: "Current statuses"
     sql: ${TABLE}."ONBOARDING_COMPLIANCE_DOCS_STATUS" ;;
   }
 
   dimension: onboarding_ea_additional_details_status {
     type: string
+    group_label: "Current statuses"
     sql: ${TABLE}."ONBOARDING_EA_ADDITIONAL_DETAILS_STATUS" ;;
   }
 
   dimension: onboarding_ea_general_status {
     type: string
+    group_label: "Current statuses"
     sql: ${TABLE}."ONBOARDING_EA_GENERAL_STATUS" ;;
   }
 
   dimension: onboarding_ea_signing_status {
     type: string
+    group_label: "Current statuses"
     sql: ${TABLE}."ONBOARDING_EA_SIGNING_STATUS" ;;
   }
 
@@ -100,16 +109,19 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension: onboarding_payroll_and_compliance_details_status {
     type: string
+    group_label: "Current statuses"
     sql: ${TABLE}."ONBOARDING_PAYROLL_AND_COMPLIANCE_DETAILS_STATUS" ;;
   }
 
   dimension: onboarding_work_eligibility_status {
     type: string
+    group_label: "Current statuses"
     sql: ${TABLE}."ONBOARDING_WORK_ELIGIBILITY_STATUS" ;;
   }
 
   dimension_group: updated {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       raw,
       time,
@@ -128,6 +140,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: all_docs_approved_waiting_for_ea_countersign_timestamp {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -137,6 +150,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: deposit_marked_as_paid_timestamp {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -146,6 +160,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_clicked_activation_link_timestamp {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -155,6 +170,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_onboarded_timestamp {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -164,6 +180,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_provided_additional_info_timestamp_first_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -173,6 +190,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_provided_additional_info_timestamp_last_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -182,6 +200,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_provided_bank_details_timestamp_first_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -191,6 +210,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_provided_bank_details_timestamp_last_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -200,6 +220,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_provided_compliance_docs_timestamp_first_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -209,6 +230,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_provided_compliance_docs_timestamp_last_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -218,6 +240,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_provided_payroll_compliance_details_timestamp_first_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -227,6 +250,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_provided_payroll_compliance_details_timestamp_last_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -236,6 +260,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_provided_work_eligibility_details_timestamp_first_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -245,6 +270,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_provided_work_eligibility_details_timestamp_last_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -254,6 +280,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: employee_signed_ea_timestamp {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -263,6 +290,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: ex_approved_additonal_info_timestamp {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -272,6 +300,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: ex_approved_payroll_compliance_details_timestamp {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -281,6 +310,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: ex_approved_work_eligibility_details_timestamp {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -290,6 +320,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: ex_approved_compliance_docs_timestamp {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -299,6 +330,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: ex_sent_ea_timestamp_first_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -308,6 +340,7 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: ex_sent_ea_timestamp_last_attempt {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
       date
@@ -317,9 +350,14 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension_group: deel_countersigned_ea_timestamp {
     type: time
+    group_label: "Timestamps"
     timeframes: [
       time,
-      date
+      date,
+      week,
+      month,
+      quarter,
+      year
     ]
     sql: CAST(${TABLE}."DEEL_COUNTERSIGNED_EA_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
@@ -334,6 +372,50 @@ view: fact_eor_employee_onboarding_flows {
     value_format_name: duration_hours
   }
 
+  dimension: onboarding_duration_days {
+    type: number
+    label: "Onboarding duration [days]"
+    sql: datediff('hour', ${created_time},  ${deel_countersigned_ea_timestamp_time}) / 24 ;;
+    value_format_name: duration_days
+    description: "Duration of employee onboarding in days. Calculated as a difference between SOW signed date and EA countersigned by Deel. Only for completed onboardings."
+  }
+
+  dimension: is_duration_above_x_days {
+    type: yesno
+    hidden: yes
+    sql: case  when ${onboarding_duration_days} > 10 then true else false end;;
+  }
+
+  dimension: is_ea_countersigned {
+    type: yesno
+    label: "Is EA countersigned?"
+    sql: case when ${deel_countersigned_ea_timestamp_time} is not null then true else false end;;
+  }
+
+  dimension: dynamic_timeframe_deel_countersigned_ea {
+    type: string
+    group_label: "Dynamic timeframes"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${deel_countersigned_ea_timestamp_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${deel_countersigned_ea_timestamp_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${deel_countersigned_ea_timestamp_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${deel_countersigned_ea_timestamp_quarter}
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    group_label: "Dynamic timeframes"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    END ;;
+  }
+
 
 ################
 #    MEASURES  #
@@ -342,6 +424,48 @@ view: fact_eor_employee_onboarding_flows {
   measure: count {
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: count_countersigned {
+    type: count
+    filters: [is_ea_countersigned: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_onboardings_above_x_days {
+    type: count
+    label: "Count onboardings completed exceeding 10d"
+    filters: [is_duration_above_x_days: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: median_onboaring_duration_days {
+    type: number
+    label: "Median onboarding duration [days]."
+    group_label: "Processing times"
+    sql: median(${onboarding_duration_days}) ;;
+    value_format_name: duration_days
+    drill_fields: [detail*]
+    description: "Median duration of employee onboarding in days. Calculated as a difference between SOW signed date and EA countersigned by Deel. Only for completed onboardings."
+  }
+
+  measure: avg_onboaring_duration_days {
+    type: average
+    label: "AVG onboarding duration [days]."
+    group_label: "Processing times"
+    sql: ${onboarding_duration_days} ;;
+    value_format_name: duration_days
+    drill_fields: [detail*]
+    description: "AVG duration of employee onboarding in days. Calculated as a difference between SOW signed date and EA countersigned by Deel. Only for completed onboardings."
+  }
+
+  measure: pct_onboaring_duration_above_x_days {
+    type: number
+    label: "% onboarded in above 10 days"
+    sql: ${count_onboardings_above_x_days} / nullif(${count_countersigned}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    description: "Percantage of onboardings with countersigned EA that were processed above 10 days in total."
   }
 
 
@@ -366,5 +490,20 @@ view: fact_eor_employee_onboarding_flows {
       onboarding_ea_signing_status,
       onboarding_ea_general_status
     ]
+  }
+
+
+################
+#  PARAMETERS  #
+################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Month"
   }
 }
