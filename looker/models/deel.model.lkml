@@ -370,6 +370,21 @@ explore: parent_invoices {
     sql_on: ${child_invoices.contract_id} = ${fact_contracts.contract_id} ;;
   }
 
+  join: eor_contracts {
+    from: fact_eor_contracts
+    fields: [eor_contracts.eor_id]
+    type: left_outer
+    relationship: one_to_one
+    sql_on:  ${eor_contracts.contract_id} = ${fact_contracts.contract_id};;
+  }
+
+  join: eor {
+    from: dim_eors
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_contracts.eor_id} = ${eor.eor_id} ;;
+  }
+
   join: organization {
     from: dim_organization
     type: left_outer
