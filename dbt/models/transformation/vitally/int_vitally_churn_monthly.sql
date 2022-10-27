@@ -12,7 +12,7 @@ with monthly_records as ( -- group data by month and utilize count_rows field to
         churned_reason,
         churned_sub_reason,
         count(*) as count_rows
-    from {{ ref('vitally_churn_daily') }}
+    from {{ ref('int_vitally_churn_daily') }}
 
     {% if is_incremental() %}
       where month >= (select max(month) from {{ this }})
