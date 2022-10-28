@@ -29,28 +29,28 @@ platform_design_system_tickets as (
 select
     epic_key,
     max(case
-        when array_to_string(labels_array, ', ') like '%DES-Figma%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Done' then 'DONE'
+        when array_to_string(labels_array, ', ') like '%DES-Figma%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Resolved' then 'DONE'
     end) as design_system_figma_first_pass,
     max(case
-        when array_to_string(labels_array, ', ') like '%DES-Documentation%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Done' then 'DONE'
+        when array_to_string(labels_array, ', ') like '%DES-Documentation%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Resolved' then 'DONE'
     end) as design_system_documentation_first_pass,
     max(case
-        when array_to_string(labels_array, ', ') like '%DES-Storybook%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Done' then 'DONE'
+        when array_to_string(labels_array, ', ') like '%DES-Storybook%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Resolved' then 'DONE'
     end) as design_system_storybook_first_pass,
     count(case
-        when array_to_string(labels_array, ', ') like '%DES-Improvement%' and status_name = 'Done' then 'DONE'
+        when array_to_string(labels_array, ', ') like '%DES-Improvement%' and status_name = 'Resolved' then 'DONE'
     end) as design_system_improvement_tickets_solved,
     max(case
-        when array_to_string(labels_array, ', ') like '%DES-Consolidation%' and status_name = 'Done' then 'DONE'
+        when array_to_string(labels_array, ', ') like '%DES-Consolidation%' and status_name = 'Resolved' then 'DONE'
     end) as design_system_consolidation_tickets_solved,
     max(case
-        when array_to_string(labels_array, ', ') like '%DES-Alignment%' and status_name = 'Done' then 'DONE'
+        when array_to_string(labels_array, ', ') like '%DES-Alignment%' and status_name = 'Resolved' then 'DONE'
     end) as design_system_alignment_tickets_solved,
     max(case
-        when array_to_string(labels_array, ', ') like '%DES-Refactoring%' and status_name = 'Done' then 'DONE'
+        when array_to_string(labels_array, ', ') like '%DES-Refactoring%' and status_name = 'Resolved' then 'DONE'
     end) as design_system_refactoring_tickets_solved,
     max(case
-        when array_to_string(labels_array, ', ') like '%DES-Redesign%' and status_name = 'Done' then 'DONE'
+        when array_to_string(labels_array, ', ') like '%DES-Redesign%' and status_name = 'Resolved' then 'DONE'
     end) as design_system_redesign_tickets_solved,
     count(case
         when array_to_string(labels_array, ', ') like '%DES-Refactoring%' then issue_key
