@@ -448,6 +448,11 @@ view: fact_eor_contracts {
     sql: ${TABLE}."HAS_ADJS_TO_APPROVE" ;;
   }
 
+  dimension: is_employment_country_different_from_nationality {
+    type: yesno
+    sql: case when ${employee_nationality} != ${employment_country} then true else false end;;
+  }
+
   # Dimension is_during_onboarding is required for EOR funnel in order to exclude all contracts that are during onboarding process and it's hard to indicate their final outcome.
   dimension: is_during_onboarding {
     type: yesno

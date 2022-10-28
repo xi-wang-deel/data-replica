@@ -134,6 +134,22 @@ view: fact_eor_employee_onboarding_flows {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: cancelled {
+    type: time
+    group_label: "Timestamps"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: case when ${TABLE}."CURRENT_STEP" = 'Cancelled' then CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) end;;
+  }
+
+
 #####################################
 #    ONBOARDING STEPS - TIMESTAMPS  #
 #####################################
@@ -428,6 +444,90 @@ view: fact_eor_employee_onboarding_flows {
     END ;;
   }
 
+  # How much time onboarding waits on current status?
+
+    # Actionable by Deel
+
+  dimension: duration_hours_since_employee_provided_additional_info_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: iff(${onboarding_ea_additional_details_status} = 'AwaitingReview' and ${current_step} = 'Onboarding', datediff(minute, ${employee_provided_additional_info_timestamp_last_attempt_time}, current_timestamp()) / 60, null);;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_employee_provided_compliance_docs_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: iff(${onboarding_compliance_docs_status} = 'AwaitingReview' and ${current_step} = 'Onboarding', datediff(minute, ${employee_provided_compliance_docs_timestamp_last_attempt_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_employee_provided_payroll_compliance_details_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: iff(${onboarding_payroll_and_compliance_details_status} = 'AwaitingReview' and ${current_step} = 'Onboarding', datediff(minute, ${employee_provided_payroll_compliance_details_timestamp_last_attempt_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_employee_provided_work_eligibility_details_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: iff(${onboarding_work_eligibility_status} = 'AwaitingReview' and ${current_step} = 'Onboarding', datediff(minute, ${employee_provided_work_eligibility_details_timestamp_last_attempt_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_awaiting_to_send_employee_agreement_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: iff(${onboarding_ea_general_status} = '{"EASigning":"AwaitingToSendEA"}' and ${current_step} = 'Onboarding', datediff(minute, ${updated_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+
+    #Actionable by employee
+
+  dimension: duration_hours_since_welcome_email_sent {
+    type: number
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: iff(${current_step} = 'NotStarted', datediff(minute, ${created_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_ex_sent_ea_last_attempt {
+    type: number
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: iff(${onboarding_ea_signing_status} = 'AwaitingEmployeeSignature', datediff(minute, ${ex_sent_ea_timestamp_last_attempt_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_awaiting_additional_info_submit {
+    type: number
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: iff(${onboarding_ea_additional_details_status} = 'AwaitingEmployeeSubmit', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_awaiting_compliance_docs_submit {
+    type: number
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: iff(${onboarding_compliance_docs_status} = 'AwaitingEmployeeSubmit', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_awaiting_payroll_and_compliance_details_submit {
+    type: number
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: iff(${onboarding_payroll_and_compliance_details_status} = 'AwaitingEmployeeSubmit', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_awaiting_work_eligibility_submit {
+    type: number
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: iff(${onboarding_work_eligibility_status} = 'AwaitingEmployeeSubmit', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
 
 ################
 #    MEASURES  #
@@ -497,16 +597,202 @@ view: fact_eor_employee_onboarding_flows {
   }
 
 
+  # How much time onboarding waits on current status?
+
+    # Actionable by Deel
+
+
+  measure: avg_hours_since_employee_provided_additional_info_last_attempt {
+    type: average
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${duration_hours_since_employee_provided_additional_info_last_attempt}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_employee_provided_additional_info_last_attempt]
+    description: "AVG duration in hours between employee provided additional info and current timestamp."
+  }
+
+  measure: avg_hours_since_employee_provided_employee_provided_compliance_docs_last_attempt {
+    type: average
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${duration_hours_since_employee_provided_compliance_docs_last_attempt}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_employee_provided_compliance_docs_last_attempt]
+    description: "AVG duration in hours between employee provided compliance docs and current timestamp."
+  }
+
+  measure: avg_hours_since_employee_provided_employee_provided_payroll_compliance_details_last_attempt {
+    type: average
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${duration_hours_since_employee_provided_payroll_compliance_details_last_attempt}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_employee_provided_payroll_compliance_details_last_attempt]
+    description: "AVG duration in hours between employee provided payroll compliance details and current timestamp."
+  }
+
+  measure: avg_hours_since_employee_provided_employee_provided_work_eligibility_details_last_attempt {
+    type: average
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${duration_hours_since_employee_provided_work_eligibility_details_last_attempt}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_employee_provided_work_eligibility_details_last_attempt]
+    description: "AVG duration in hours between employee provided work eligibility details and current timestamp."
+  }
+
+  measure: avg_hours_since_awaiting_to_send_employee_agreement_last_attempt {
+    type: average
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${duration_hours_since_awaiting_to_send_employee_agreement_last_attempt}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_awaiting_to_send_employee_agreement_last_attempt]
+    description: "AVG duration in hours between EA is ready to be sent and current timestamp."
+  }
+
+  # Actionable by Deel - Count SLA at risk
+
+  measure: count_sla_at_risk_duration_hours_since_employee_provided_additional_info {
+    type: count
+    group_label: "SLA as risk"
+    filters: [duration_hours_since_employee_provided_additional_info_last_attempt: ">=22 and <24"]
+    drill_fields: [detail*, duration_hours_since_employee_provided_additional_info_last_attempt]
+  }
+
+  measure: count_sla_at_risk_duration_hours_since_employee_provided_compliance_docs {
+    type: count
+    group_label: "SLA as risk"
+    filters: [duration_hours_since_employee_provided_compliance_docs_last_attempt: ">=22 and <24"]
+    drill_fields: [detail*, duration_hours_since_employee_provided_compliance_docs_last_attempt]
+  }
+
+  measure: count_sla_at_risk_duration_hours_since_employee_provided_payroll_compliance_details {
+    type: count
+    group_label: "SLA as risk"
+    filters: [duration_hours_since_employee_provided_payroll_compliance_details_last_attempt: ">=22 and <24"]
+    drill_fields: [detail*, duration_hours_since_employee_provided_payroll_compliance_details_last_attempt]
+  }
+
+  measure: count_sla_at_risk_duration_hours_since_employee_provided_work_eligibility_details {
+    type: count
+    group_label: "SLA as risk"
+    filters: [duration_hours_since_employee_provided_work_eligibility_details_last_attempt: ">=22 and <24"]
+    drill_fields: [detail*, duration_hours_since_employee_provided_work_eligibility_details_last_attempt]
+  }
+
+  measure: count_sla_at_risk_duration_hours_since_awaiting_to_send_employee_agreement {
+    type: count
+    group_label: "SLA as risk"
+    filters: [duration_hours_since_awaiting_to_send_employee_agreement_last_attempt: ">=22 and <24"]
+    drill_fields: [detail*, duration_hours_since_awaiting_to_send_employee_agreement_last_attempt]
+  }
+
+
+  # Actionable by Deel -Count SLAs missed
+
+  measure: count_sla_missed_duration_hours_since_employee_provided_additional_info {
+    type: count
+    group_label: "SLA missed"
+    filters: [duration_hours_since_employee_provided_additional_info_last_attempt: ">=24"]
+    drill_fields: [detail*, duration_hours_since_employee_provided_additional_info_last_attempt]
+  }
+
+  measure: count_sla_missed_duration_hours_since_employee_provided_compliance_docs {
+    type: count
+    group_label: "SLA missed"
+    filters: [duration_hours_since_employee_provided_compliance_docs_last_attempt: ">=24"]
+    drill_fields: [detail*, duration_hours_since_employee_provided_compliance_docs_last_attempt]
+  }
+
+  measure: count_sla_missed_duration_hours_since_employee_provided_payroll_compliance_details {
+    type: count
+    group_label: "SLA missed"
+    filters: [duration_hours_since_employee_provided_payroll_compliance_details_last_attempt: ">=24"]
+    drill_fields: [detail*, duration_hours_since_employee_provided_payroll_compliance_details_last_attempt]
+  }
+
+  measure: count_sla_missed_duration_hours_since_employee_provided_work_eligibility_details {
+    type: count
+    group_label: "SLA missed"
+    filters: [duration_hours_since_employee_provided_work_eligibility_details_last_attempt: ">=24"]
+    drill_fields: [detail*, duration_hours_since_employee_provided_work_eligibility_details_last_attempt]
+  }
+
+  measure: count_sla_missed_duration_hours_since_awaiting_to_send_employee_agreement {
+    type: count
+    group_label: "SLA missed"
+    filters: [duration_hours_since_awaiting_to_send_employee_agreement_last_attempt: ">=24"]
+    drill_fields: [detail*, duration_hours_since_awaiting_to_send_employee_agreement_last_attempt]
+  }
+
+
+  #Actionable by employee
+
+  measure: avg_hours_since_welcome_email_sent {
+    type: average
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: ${duration_hours_since_welcome_email_sent}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "AVG duration in hours between welcome email sent and current timestamp."
+  }
+
+  measure: avg_hours_since_ex_sent_ea_last_attempt {
+    type: average
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: ${duration_hours_since_ex_sent_ea_last_attempt}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "AVG duration in hours between EA sent and current timestamp."
+  }
+
+  measure: avg_hours_since_awaiting_additional_info_submit {
+    type: average
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: ${duration_hours_since_awaiting_additional_info_submit}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "AVG duration in hours between awaiting additional info submit and current timestamp."
+  }
+
+  measure: avg_hours_since_awaiting_compliance_docs_submit {
+    type: average
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: ${duration_hours_since_awaiting_compliance_docs_submit}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "AVG duration in hours between awaiting compliance docs submit and current timestamp."
+  }
+
+  measure: avg_hours_since_awaiting_payroll_and_compliance_details_submit{
+    type: average
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: ${duration_hours_since_awaiting_payroll_and_compliance_details_submit}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "AVG duration in hours between awaiting payroll compliance details submit and current timestamp."
+  }
+
+  measure: avg_hours_since_awaiting_work_eligibility_submit {
+    type: average
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: ${duration_hours_since_awaiting_work_eligibility_submit}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "AVG duration in hours between awaiting work eligibility submit and current timestamp."
+  }
+
+
+
 ################
 #     SETS     #
 ################
 
   set: detail {
     fields: [
+      contract.admin_dash_link,
       employee_manager_link,
       onboarding_id,
       created_time,
       deel_countersigned_ea_timestamp_time,
+      cancelled_time,
       onboarding_duration_days,
       current_step,
       is_completed,
