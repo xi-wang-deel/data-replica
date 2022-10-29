@@ -17,7 +17,7 @@
 
 
 with entry_types as (
-    select
+    select distinct
         result:providerId::int as ns_transaction_id,
         type,
         lower(split(entity, '_')[0]::string) as entity_name
@@ -102,7 +102,7 @@ select
     iff(lower(ac.type_name) = 'income' or lower(ac.type_name) = 'other income', -tl.amount_foreign, tl.amount_foreign) as transaction_amount_foreign,
     t.exchange_rate,
     {{ dbt_greatest(['t._fivetran_synced', 'tl._fivetran_synced']) }} as updated_at,
-    {{ dbt_utils.surrogate_key(['t.transaction_id', 'tl.transaction_line_id']) }} as journal_entry_key,
+    {{ dbt_utils.surrogate_key(['t.transaction_id', 'tl.transaction_line_id', 'je.type']) }} as journal_entry_key,
 
   -- Adding Mapping to Revenue Streams
 
