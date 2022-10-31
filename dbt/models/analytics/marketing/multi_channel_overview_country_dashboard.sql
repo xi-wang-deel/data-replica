@@ -187,29 +187,36 @@ final_metrics as (
 ),
 
 --calculating expected closed/converted rate for each channel
+expected_rate_calculation_base as (
+    select distinct
+        channel,
+        region
+    from final_metrics
+    where period between dateadd(month, -9, current_date) and dateadd(month, -3, current_date)
+        and channel is not null
+        and region is not null
+),
+
 expected_rate_calculation_region as (
     select
-        --f1.period,
-        --dateadd(month, -9, f1.period) as starting_date,
-        --dateadd(month, -3, f1.period) as end_date,
-        f1.region,
-        f1.channel,
-        sum(f2.demo_converted) as converted_base_region,
-        sum(f2.demo_closed) as closed_won_base_region
-    from final_metrics f1
-    left join final_metrics f2
-        on f1.region = f2.region
-        and f1.country = f2.country
-        and f1.channel = f2.channel
-        and f2.period between dateadd(month, -9, f1.period) and dateadd(month, -3, f1.period)
-    where f1.period = current_date
-    group by 1,2--,3,4,5
+        b.region,
+        b.channel,
+        sum(f.demo_booked) as booked_base_region,
+        sum(f.demo_converted) as converted_base_region,
+        sum(f.demo_closed) as closed_won_base_region
+    from expected_rate_calculation_base b
+    left join final_metrics f
+        on b.region = f.region
+        and b.channel = f.channel
+        and f.period between dateadd(month, -9, current_date) and dateadd(month, -3, current_date)
+    group by 1,2
 ),
 
 --fetching revenue per organization of last month for each channel
 last_month_revenue_per_org_base as (
     select
         org.organization_id,
+        dc.deel_region as region,
         concat(org.marketing_channel_first, '-', org.marketing_channel_last) as channel,
         sum(fr.revenue_in_usd) as total_rev
     from --analytics.dbt_revenue.fact_revenues fr
@@ -217,12 +224,17 @@ last_month_revenue_per_org_base as (
     join --analytics.dbt_postgres_rds.dim_organization org
         {{ ref('dim_organization') }} as org
         on org.organization_id = fr.organization_id
+    left join --analytics.dbt.dim_country dc
+        {{ ref('dim_country') }} as dc
+        on dc.alpha_2 = org.legal_entity_country_code
     where date_trunc(month, fr.revenue_date)::date = dateadd(month, -1, date_trunc(month, current_date))
-    group by 1,2
+        and (org.sf_stage != 'Onboarding' or org.sf_stage is null) --onboarding excluded
+    group by 1,2,3
 ),
 
 last_month_revenue_per_org_marketing as (
     select
+        region,
         --total
         round(sum(total_rev)) as total_rev,
         count(distinct case when total_rev > 0 then organization_id end) as total_paid_org,
@@ -253,43 +265,54 @@ last_month_revenue_per_org_marketing as (
         sum(case when channel ilike '%twitter_paid_ads%' then total_rev end) /
         count(distinct case when total_rev > 0 and channel ilike '%twitter_paid_ads%' then organization_id end) as rev_per_tw_org
     from last_month_revenue_per_org_base
+    group by 1
 ),
 
 last_month_revenue_per_org as (
     select
+        region,
         'facebook_paid_ads' as channel,
         sum(fb_touched_rev) as total_rev,
         sum(total_paid_fb_org) as total_paid_org,
         sum(rev_per_fb_org) as revenue_per_org
     from last_month_revenue_per_org_marketing
+    group by 1
     union
     select
+        region,
         'google_paid_ads' as channel,
         sum(google_touched_rev) as total_rev,
         sum(total_paid_google_org) as total_paid_org,
         sum(rev_per_google_org) as revenue_per_org
     from last_month_revenue_per_org_marketing
+    group by 1
     union
     select
+        region,
         'linkedin_paid_ads' as channel,
         sum(li_touched_rev) as total_rev,
         sum(total_paid_li_org) as total_paid_org,
         sum(rev_per_li_org) as revenue_per_org
     from last_month_revenue_per_org_marketing
+    group by 1
     union
     select
+        region,
         'bing_paid_ads' as channel,
         sum(bing_touched_rev) as total_rev,
         sum(total_paid_bing_org) as total_paid_org,
         sum(rev_per_bing_org) as revenue_per_org
     from last_month_revenue_per_org_marketing
+    group by 1
     union
     select
+        region,
         'twitter_paid_ads' as channel,
         sum(tw_touched_rev) as total_rev,
         sum(total_paid_tw_org) as total_paid_org,
         sum(rev_per_tw_org) as revenue_per_org
     from last_month_revenue_per_org_marketing
+    group by 1
 )
 
 select
@@ -311,6 +334,7 @@ select
     sum(f.impressions) as impressions,
     sum(f.clicks) as clicks,
     --expected ratio metrics
+    sum(e.booked_base_region) as booked_base_region,
     sum(e.converted_base_region) as converted_base_region,
     sum(e.closed_won_base_region) as closed_won_base_region,
     --revenue per org metric
@@ -323,4 +347,5 @@ left join expected_rate_calculation_region e
     and e.channel = f.channel
 left join last_month_revenue_per_org rpo
     on rpo.channel = f.channel
+    and rpo.region = f.region
 group by 1,2,3,4,5,6

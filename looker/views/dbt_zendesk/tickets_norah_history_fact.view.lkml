@@ -5,7 +5,7 @@ view: tickets_norah_history_fact {
       with base as (
       SELECT
         tfh.ticket_id,
-        MIN(case when field_name = 'group_id' and value = 4758284541329  then updated else null end)AS first_sent_to_norah
+        MIN(case when field_name = 'group_id' and value = '4758284541329'  then updated else null end)AS first_sent_to_norah
       FROM
         dbt_zendesk_support.zd_tickets_field_history as tfh
       group by 1)

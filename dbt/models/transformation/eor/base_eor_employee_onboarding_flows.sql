@@ -29,10 +29,23 @@ with logs as (
         max(case when next_id = 42 then next_status_timestamp end) as deposit_marked_as_paid_timestamp,
         max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end) as all_docs_approved_waiting_for_ea_countersign_timestamp,
         max(case when next_id in (5,6) then next_status_timestamp end) as employee_onboarded_timestamp,
-        max(case when previous_id = 3 and next_id in (4,5,6) then next_status_timestamp end) as deel_countersigned_ea_timestamp
+        max(case when previous_id = 3 and next_id in (4,5,6) then next_status_timestamp end) as deel_countersigned_ea_timestamp,
+        count(case when next_id = 33 then 1 end) as count_ea_sent
 
     from {{ ref('base_eor_employee_onboarding_logs') }}
     group by 1
+),
+
+current_general_status as (
+    select
+        fs.eor_employee_onboarding_flow_id,
+        s.name as status_name
+
+    from {{ ref('stg_eor_employee_flow_statuses') }} fs
+    left join {{ ref('stg_eor_employee_onboarding_statuses') }} s on fs.eor_employee_onboarding_status_id = s.status_id
+    where s.parent_id is null
+    qualify
+        row_number() over(partition by fs.eor_employee_onboarding_flow_id order by status_name) = 1
 )
 
 select
@@ -44,10 +57,15 @@ select
         when eof.state_machine_instance['value'] = 'Cancelled' then 'Cancelled'
         when eof.state_machine_instance['value'] = 'PostOnboarding' then 'PostOnboarding'
         when eof.state_machine_instance['value'] = 'Onboarded' then 'Onboarded'
+        when eof.state_machine_instance['value']['PostOnboarding'] is not null then 'PostOnboarding'
         when eof.state_machine_instance['value']['Onboarding'] is not null then 'Onboarding'
-        when eof.state_machine_instance['value']['AwaitingCountersign'] is not null then 'AwaitingCountersign'
+        when eof.state_machine_instance['value']['AwaitingEACounterSign'] is not null then 'AwaitingEACounterSign'
         else 'Other'
     end as current_step,
+    case
+        when cgs.status_name = 'PostOnboarding' then 'https://admin.deel.network/dashboards/employees/' || eor.employment_country || '/status/' || cgs.status_name || '.PENSION_BENEFITS/contract/' || fc.contract_oid
+        else 'https://admin.deel.network/dashboards/employees/' || eor.employment_country || '/status/' || cgs.status_name || '/contract/' || fc.contract_oid
+    end as employee_manager_link,
 
 --Onboarding step
     eof.state_machine_instance['done'] as is_completed,
@@ -88,8 +106,20 @@ select
     logs.deposit_marked_as_paid_timestamp,
     logs.all_docs_approved_waiting_for_ea_countersign_timestamp,
     logs.employee_onboarded_timestamp,
-    logs.deel_countersigned_ea_timestamp
+    logs.deel_countersigned_ea_timestamp,
+    logs.count_ea_sent as number_of_employee_agreements_sent,
+    iff(logs.count_ea_sent > 1, true, false) as has_more_than_one_employee_agreement_sent,
+    iff(current_step != 'NotStarted', 1, 0)
+        + iff(onboarding_ea_additional_details_status in ('EAAdditionalDetailsApproved'), 1, 0)
+        + iff(onboarding_payroll_and_compliance_details_status in ('PayrollComplianceDetailsApproved'), 1, 0)
+        + iff(onboarding_compliance_docs_status in ('ComplianceDocsApproved'), 1, 0)
+        + iff(onboarding_ea_signing_status in ('EASigned'), 1, 0) || '/5' as onboarding_checklist_items_done,
+    efc.invited_contractor_email as invited_employee_email
 
 from
     {{ active_snapshot('eor_employee_onboarding_flows_snapshot') }} eof
 left join logs on logs.onboarding_flow_id = eof.onboarding_id
+left join current_general_status cgs on cgs.eor_employee_onboarding_flow_id = eof.onboarding_id
+left join {{ ref('base_eor_contracts') }} eor on eor.eor_contract_id = eof.eor_contract_id
+left join {{ active_snapshot('contract_snapshot') }} fc on fc.contract_id = eor.contract_id
+left join {{ active_snapshot('contract_snapshot') }} efc on efc.contract_id = eor.employee_contract_id

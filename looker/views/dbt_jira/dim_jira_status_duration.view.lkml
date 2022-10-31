@@ -50,108 +50,192 @@ view: dim_jira_status_duration {
 
   dimension: total_hours_processing_by_ex {
     type: number
+    group_label: "EX dimensions"
     sql:  ${total_hours_as_backlog} + ${total_hours_as_in_progress} + ${total_hours_as_open} + ${total_hours_as_reopened} ;;
   }
 
   dimension: total_hours_processing_by_non_ex {
     type: number
+    group_label: "EX dimensions"
     sql: ${total_hours_as_awaiting_feedback} + ${total_hours_as_onhold} + ${total_hours_as_pending_external} + ${total_hours_as_pending_internal} ;;
   }
 
   dimension: hours_to_resolve_from_new {
     type: number
-    label: "Hours to resolve"
+    label: "Hours to resolve from reopened"
     value_format: "0.0"
-    sql: datediff('minute', ${fact_jira_issues.sla_start_timer_raw}, ${fact_jira_issues.resolution_day_raw}) / 60;;
+    sql: datediff('minute', ${fact_jira_issues.created_day_time}, ${fact_jira_issues.resolution_day_raw}) / 60;;
     drill_fields: [details*]
   }
+
 
   dimension: hours_to_resolve_from_new_excl_onhold {
     type: number
     label: "Hours to resolve excluding onhold"
     value_format: "0.0"
-    sql: datediff('minute', ${fact_jira_issues.sla_start_timer_raw}, ${fact_jira_issues.resolution_day_raw}) / 60 - ${total_hours_as_onhold} ;;
+    sql: datediff('minute', ${fact_jira_issues.created_day_time}, ${fact_jira_issues.resolution_day_raw}) / 60 - ${total_hours_as_onhold} ;;
     drill_fields: [details*]
   }
+
+  dimension: is_general_duration_sla_breached {
+    type: yesno
+    group_label: "EX dimensions"
+    label: "Is general duration SLA breached (5d)?"
+    sql: case when ${hours_to_resolve_from_new} > 5 * 24 then true else false end ;;
+    drill_fields: [details*]
+    description: "Dimension created for EX purposes (EX Performance dashboard). Flag indicates which issues breached resolution SLA (5d)."
+  }
+
+  dimension: is_ex_duration_sla_breached {
+    type: yesno
+    group_label: "EX dimensions"
+    label: "Is EX duration SLA breached (48h)?"
+    sql: case when ${total_hours_processing_by_ex} > 48 then true else false end ;;
+    drill_fields: [details*]
+    description: "Dimension created for EX purposes (EX Performance dashboard). Flag indicates which issues breached EX processing time SLA (48h)."
+  }
+
 
   #####################################
   #             MEASURES              #
   #####################################
+  measure: count_general_duration_sla_breached {
+    type: count_distinct
+    group_label: "EX measures"
+    label: "Count issues with general SLA breached (5d)"
+    sql: case when ${is_general_duration_sla_breached} = 'Yes' then ${issue_id} end ;;
+    drill_fields: [details*]
+    description: "Measure created for EX purposes (EX Performance dashboard). Count issues with general SLA breached (5d)."
+  }
 
+  measure: count_ex_duration_sla_breached {
+    type: count_distinct
+    group_label: "EX measures"
+    label: "Count issues with EX processing time SLA breached (48h)"
+    sql: case when ${is_ex_duration_sla_breached} = 'Yes' then ${issue_id} end ;;
+    drill_fields: [details*]
+    description: "Measure created for EX purposes (EX Performance dashboard). Count issues with EX processing time SLA breached (48h)."
+  }
+
+  measure: count {
+    type: count_distinct
+    sql: ${issue_id} ;;
+    drill_fields: [details*]
+  }
+
+  measure: pct_general_duration_sla_breached {
+    type: number
+    group_label: "EX measures"
+    label: "% issues with general SLA breached (5d)"
+    sql: ${count_general_duration_sla_breached} / ${count} ;;
+    drill_fields: [details*]
+    value_format: "0.0%"
+    description: "Measure created for EX purposes (EX Performance dashboard). Percentage of issues with general SLA breached (5d)."
+  }
+
+  measure: pct_ex_duration_sla_breached {
+    type: number
+    group_label: "EX measures"
+    label: "% issues with EX processing time SLA breached (48h)"
+    sql: ${count_ex_duration_sla_breached} / ${count} ;;
+    drill_fields: [details*]
+    value_format: "0.0%"
+    description: "Measure created for EX purposes (EX Performance dashboard). Percentage of issues with EX processing time SLA breached (48h)."
+  }
 
   measure: avg_total_hours_as_awaiting_feedback {
     type: average
     sql: ${total_hours_as_awaiting_feedback} ;;
     description: "Total time in hours on status awaiting feedback"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: avg_total_hours_as_backlog {
     type: average
     sql: ${total_hours_as_backlog} ;;
     description: "Total time in hours on status backlog"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: avg_total_hours_as_in_progress {
     type: average
     sql: ${total_hours_as_in_progress} ;;
     description: "Total time in hours on status in progress"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: avg_total_hours_as_onhold {
     type: average
     sql: ${total_hours_as_onhold} ;;
     description: "Total time in hours on status onhold"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: avg_total_hours_as_open {
     type: average
     sql: ${total_hours_as_open} ;;
     description: "Total time in hours on status open"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: avg_total_hours_as_pending_external {
     type: average
     sql: ${total_hours_as_pending_external} ;;
     description: "Total time in hours on status pending external"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: avg_total_hours_as_pending_internal {
     type: average
     sql: ${total_hours_as_pending_internal} ;;
     description: "Total time in hours on status pending internal"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: avg_total_hours_as_reopened {
     type: average
     sql: ${total_hours_as_reopened} ;;
     description: "Total time in hours on status reopened"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: avg_total_hours_processing_by_ex {
     type: average
     sql: ${total_hours_processing_by_ex} ;;
     description: "Total AVG time in hours on statuses being actionable by EX"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: median_total_hours_processing_by_ex {
     type: number
     sql: median(${total_hours_processing_by_ex}) ;;
     description: "Total median time in hours on statuses being actionable by EX"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: avg_total_hours_processing_by_non_ex {
     type: average
     sql: ${total_hours_processing_by_non_ex} ;;
     description: "Total time in hours on statuses being not actionable by EX"
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
   measure: avg_hours_to_resolve_from_new_excl_onhold {
     type: average
     label: "Avg hours to resolve - onhold status excluded"
-    value_format: "0.0"
     sql: ${hours_to_resolve_from_new_excl_onhold};;
     drill_fields: [details*]
+    value_format_name: duration_hours
   }
+  measure: median_total_hours_to_resolve_from_new {
+    type: number
+    sql: median(${hours_to_resolve_from_new}) ;;
+    description: "Total median time in hours to solve the ticket"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+
 
   #####################################
   #             SETS                  #
@@ -166,6 +250,7 @@ view: dim_jira_status_duration {
       fact_jira_issues.sla_start_timer_raw,
       hours_to_resolve_from_new,
       hours_to_resolve_from_new_excl_onhold,
+      total_hours_processing_by_ex,
       total_hours_as_open,
       total_hours_as_reopened,
       total_hours_as_backlog,

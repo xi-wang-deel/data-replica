@@ -1,10 +1,13 @@
-{{ config(
-    materialized = "incremental",
+{{
+  config(
+    materialized = 'incremental',
     schema = 'vitally',
     tags = ['vitally', 'vitally_api'],
     unique_key = 'note_id',
     on_schema_change = 'append_new_columns'
-) }}
+  )
+}}
+
 
 -- noqa: disable=L057
 select distinct

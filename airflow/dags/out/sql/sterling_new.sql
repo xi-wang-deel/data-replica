@@ -46,7 +46,6 @@ select
     status,
     confirmed_benefit_end_date as termination_date,
     replace(replace(round(salary, 2)::text, '.', ''), ',', '') as annual_salary,
-    
     company_name as benefit_class,
     health_plan as plan_name,
     benefit_start_date as benefit_effective_date,

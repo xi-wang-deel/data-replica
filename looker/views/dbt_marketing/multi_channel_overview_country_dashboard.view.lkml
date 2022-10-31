@@ -63,6 +63,13 @@ view: multi_channel_overview_country_dashboard {
   #---MEASURES---#
   ################
 
+  measure: booked_base_region {
+    type: number
+    value_format: "#########"
+    sql: sum(${TABLE}."BOOKED_BASE_REGION")/count(${TABLE}."BOOKED_BASE_REGION") ;;
+    drill_fields: []
+  }
+
   measure: converted_base_region {
     type: number
     value_format: "#########"
@@ -329,10 +336,22 @@ view: multi_channel_overview_country_dashboard {
 
   #---RATIOS---#
 
+  measure: ratio_demo_booked_to_closed_expected_region {
+    type:  number
+    value_format_name: percent_2
+    sql: ${closed_won_base_region}/NULLIF(${booked_base_region},0) ;;
+  }
+
   measure: ratio_demo_converted_to_closed_expected_region {
     type:  number
     value_format_name: percent_2
     sql: ${closed_won_base_region}/NULLIF(${converted_base_region},0) ;;
+  }
+
+  measure: ratio_unique_to_demo_form_submitted {
+    type:  number
+    value_format_name: percent_2
+    sql: ${demo_form_submitted}/NULLIF(${uniques},0) ;;
   }
 
   measure: ratio_demo_form_submitted_to_booked {

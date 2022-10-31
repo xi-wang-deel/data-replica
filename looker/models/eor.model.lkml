@@ -106,7 +106,7 @@ explore: eor_contracts_base {
   }
   join: eor_time_offs {
     from: fact_eor_time_offs
-    type: inner
+    type: left_outer
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_time_offs.eor_contract_id} ;;
   }
@@ -513,6 +513,8 @@ explore: eor_payslip_approvals {
     sql_on: ${eor_contracts.eor_id} = ${eor.eor_id} ;;
   }
 }
+
+# VALUE FORMATS
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"

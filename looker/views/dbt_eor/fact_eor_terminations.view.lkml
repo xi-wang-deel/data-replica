@@ -244,6 +244,18 @@ view: fact_eor_terminations {
     drill_fields: [detail*]
   }
 
+  measure: count_resignations {
+    type: count
+    filters: [termination_type: "RESIGNATION"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_terminations {
+    type: count
+    filters: [termination_type: "TERMINATION"]
+    drill_fields: [detail*]
+  }
+
   measure: avg_days_since_last_termination_update {
     type: average
     label: "Avg days since the last termination update"

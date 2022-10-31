@@ -18,6 +18,7 @@ select
     payroll_id,
     beneficiary_id,
     beneficiary_profile_id,
+    payout_package_id,
     psp_request_payload,
     psp_response_payload,
     payment_request_payload,

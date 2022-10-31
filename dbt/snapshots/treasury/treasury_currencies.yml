@@ -10,3 +10,9 @@ snapshots:
         tests:
           - unique:
               where: "dbt_valid_to is null"
+      - name: type
+        description: "currency type: fiat or crypto"
+        tests:
+            - accepted_values:
+                values: [ 'Fiat', 'Crypto' ]
+

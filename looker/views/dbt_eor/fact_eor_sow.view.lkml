@@ -381,6 +381,12 @@ view: fact_eor_sow {
     description: "Days since the last SOW update."
   }
 
+  dimension: is_start_date_delayed_without_amendment {
+    type: yesno
+    label: "Is start date delayed?"
+    sql: case when ${late_start_date} is not null and ${is_initial} = 'Yes' then true else false end;;
+  }
+
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string

@@ -79,6 +79,16 @@ view: fact_eor_employee_onboarding_logs {
     sql: ${TABLE}."PREVIOUS_STATUS" ;;
   }
 
+  dimension: profile_events_category {
+    type: string
+    sql: ${TABLE}."PROFILE_EVENTS_CATEGORY" ;;
+  }
+
+  dimension: onboarding_checklist_category {
+    type: string
+    sql: ${TABLE}."ONBOARDING_CHECKLIST_CATEGORY" ;;
+  }
+
   dimension_group: previous_status_timestamp {
     type: time
     timeframes: [
@@ -98,9 +108,33 @@ view: fact_eor_employee_onboarding_logs {
     sql: case when ${TABLE}."ACTIONER_EMAIL" ilike any('%@deel.%', '%@letsdeel.%') then true else false end;;
   }
 
+  dimension: dynamic_timeframe_next_status {
+    type: string
+    group_label: "Dynamic timeframes"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${next_status_timestamp_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${next_status_timestamp_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${next_status_timestamp_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${next_status_timestamp_quarter}
+    END ;;
+  }
+
+
+  # MEASURES
+
   measure: count {
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: pct_event_duration_above_x_hours {
+    type: number
+    label: "% actions breaching SLA (24h)"
+    sql: count(case when ${duration_in_hours} > 24 then 1 end) / nullif(${count}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    description: "Percantage of actions processed above 24 hours."
   }
 
   measure: count_ea_sent {
@@ -157,6 +191,8 @@ view: fact_eor_employee_onboarding_logs {
     description: "Count following events:
       EX reviewed and approved Payroll and compliance details"
   }
+
+
 
 # First and last timestamps
 
@@ -413,6 +449,29 @@ view: fact_eor_employee_onboarding_logs {
 
 # Processing times
 
+  # General processing time
+
+  measure: avg_duration_hours {
+    type: average
+    group_label: "Processing times"
+    label: "AVG duration - all events [hours]"
+    sql: ${duration_in_hours} ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "Average processing time of all events"
+  }
+
+  measure: median_duration_hours {
+    type: number
+    group_label: "Processing times"
+    label: "MEDIAN duration - all events [hours]"
+    sql: median(${duration_in_hours}) ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+    description: "Median processing time of all events"
+  }
+
+
   #General processing time (all EX actions)
 
   measure: avg_duration_ex_checks_hours {
@@ -461,7 +520,7 @@ view: fact_eor_employee_onboarding_logs {
       'EX Sends EA') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX reviewed and approved Work Eligibility,
       EX reviewed and rejected Work Eligibility,
       EX reviewed and approved Work Eligibility after on-hold,
@@ -495,7 +554,7 @@ view: fact_eor_employee_onboarding_logs {
     sql: median(case when ${event_name} in ('EX Sends EA') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX Sends EA"
   }
 
@@ -521,7 +580,7 @@ view: fact_eor_employee_onboarding_logs {
     sql: median(case when ${event_name} in ('EX reviewed and approved additional details', 'EX reviewed and rejected additional details') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX reviewed and approved additional details,
       EX reviewed and rejected additional details"
   }
@@ -552,7 +611,7 @@ view: fact_eor_employee_onboarding_logs {
       'EX reviewed and approved Work Eligibility after on-hold') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX reviewed and approved Work Eligibility,
       EX reviewed and rejected Work Eligibility,
       EX reviewed and approved Work Eligibility after on-hold"
@@ -584,7 +643,7 @@ view: fact_eor_employee_onboarding_logs {
       'EX reviewed Compliance Docs and needs additional employee submit') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX reviewed and approved Compliance Docs,
       EX reviewed and rejected Compliance Docs,
       EX reviewed Compliance Docs and needs additional employee submit"
@@ -610,7 +669,7 @@ view: fact_eor_employee_onboarding_logs {
     sql: median(case when ${event_name} in ('EX reviewed and approved Payroll and compliance details') then ${duration_in_hours} end) ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
-    description: "Average processing time in hours based on following events:
+    description: "Median processing time in hours based on following events:
       EX reviewed and approved Payroll and compliance details"
   }
 
@@ -631,5 +690,19 @@ view: fact_eor_employee_onboarding_logs {
       actioner_email,
       is_actioner_deel_agent
     ]
+  }
+
+################
+#  PARAMETERS  #
+################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Month"
   }
 }

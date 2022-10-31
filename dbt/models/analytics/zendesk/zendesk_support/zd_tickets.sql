@@ -64,11 +64,14 @@ tags_inserted_at as (
            min(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
            min(case when tg.tag in ('jira_escalated') then tg.updated end) as tag_jira_escalated_at,
            min(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'jira_escalated') then tg.updated end) as max_escalated_at,
+           min(case when tg.tag in ('support_handoff_breach') then tg.updated end) as tag_handoff_breach_at,
            min(case when tg.tag in ('support_internal_sla_breach') then tg.updated end) as tag_internal_breach_at,
            min(case when tg.tag in ('support_external_sla_breach') then tg.updated end) as tag_external_breach_at,
-           min(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at
+           min(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at,
+           min(case when tg.tag in ('l2_confirmed') then tg.updated end) as tag_l2_confirmed_at
+
     from {{ source('zendesk_support', 'ticket_tag_history') }} as tg
-    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach')
+    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed')
     and tg.tagged = true
     and tg.user_id not in (387334646758, 9673283190289)
     group by 1
@@ -379,6 +382,17 @@ zd_all_metrics_events as (
     group by 1
 ),
 
+eor_onboarding_dimensions as (
+    select
+        fl.invited_employee_email,
+        fl.created_at,
+        fl.deel_countersigned_ea_timestamp,
+        fl.updated_at
+    from {{ ref('base_eor_employee_onboarding_flows') }} fl
+    qualify
+        row_number() over(partition by fl.invited_employee_email order by fl.created_at desc) = 1
+),
+
 base as (
 
     select
@@ -410,6 +424,7 @@ base as (
         tic.submitter_id,
         ur.name as submitter_name,
         ur.role as submitter_role,
+        ur.email as submitter_email,
         case
             when tf.form_name = 'Support Internal requests' and ur.role = 'agent'
             then ur.support_team_lead
@@ -578,15 +593,70 @@ base as (
             when handoff_destination is not null and last_handoff_at < (current_timestamp() - interval '27 hours') and tsd.hold_status_duration_hours > 24 then true   --27hs cause of GMT time
         end as is_delayed_handoff,
         tsd.hold_status_duration_hours,
+        tag_handoff_breach_at,
         tag_internal_breach_at,
         tag_external_breach_at,
         tag_extended_breach_at,
+        tag_l2_confirmed_at,
+        iff(tia.tag_handoff_breach_at is not null, true, false) as is_handoff_breached,
         iff(tia.tag_internal_breach_at is not null, true, false) as is_internally_breached,
         iff(tia.tag_external_breach_at is not null, true, false) as is_externally_breached,
         iff(tia.tag_extended_breach_at is not null, true, false) as is_extendedly_breached,
+        iff(tia.tag_l2_confirmed_at is not null, true, false) as is_l2_handoff_confirmed,
         iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
         iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
-        iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached
+        iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
+        case
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__eor_invoices__incorrect_amount',
+                    'eor__managing_existing_contract__eor_invoices__incorrect_deposit_amount',
+                    'eor__managing_existing_contract__eor_invoices__invoice_detail_request',
+                    'eor__managing_existing_contract__eor_invoices__missing_items_from_invoice')
+            then 'Invoice'
+            when tic.custom_root_cause_support ilike 'eor__managing_existing_contract__health_benefits__payout' then 'Healthcare'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__payroll_taxes__employee_tax_document__year_end_tax_documents',
+                    'eor__managing_existing_contract__payroll_taxes__employee_tax_document__tax_declarations',
+                    'eor__managing_existing_contract__payroll_taxes__general_country_taxation_question',
+                    'eor__managing_existing_contract__payroll_taxes__tax_breakdown')
+            then 'Tax'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_net_salary',
+                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_gross_salary',
+                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_prorata_salary',
+                    'eor__managing_existing_contract__terminations__final_payout__incorrect_prorata_salary_calculation')
+            then 'QA and Automation'
+            when tic.custom_root_cause_support
+                     in ('eor__managing_existing_contract__payroll__incorrect_payouts__incorrectly_taxed_adjustments',
+                         'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_allowance',
+                         'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_bonus',
+                        'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_expense')
+            then 'Adjustment'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_salary_payment',
+                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_taxation')
+            then 'Payroll Processing'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__terminations__final_payout__missing_13th/14th_salary',
+                    'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_13th/14th_salary')
+            then '13th/14th paycheck'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__payroll__one-off_payment_request' then 'Off cycle payroll'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__payroll__overtime_payment_request' then 'Overtime'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__payslip__incorrect_employee_details' then 'Employee Details'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__payslip__payslip_availability/missing_payslip',
+                    'eor__managing_existing_contract__payslip__unknown/dipsuted_deductions') then 'Payslips'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__pension__contribution_changes' then 'Pension'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__terminations__deposit_refund' then 'Deposit'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__terminations__final_payout__severance_payout',
+                    'eor__managing_existing_contract__terminations__final_payout__vacation_accrual_payout')
+            then 'Offboarding Payments'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__time-off__time-off_payment_calculation' then 'Time Off'
+            when tic.custom_root_cause_support = 'eor__setup_stage__quote__deposit_-_common_questions/issues' then 'Quotes'
+            when tic.custom_root_cause_support ilike 'gp__%' then 'Global Payroll'
+        end as core_ops_program,
+        iff(tic.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false) as is_submitted_during_employee_onboarding
 
     from {{ source('zendesk_support', 'ticket') }} as tic
         left join {{ ref('zd_users') }} as ur
@@ -645,6 +715,8 @@ base as (
             on jto.ticket_id = tic.id
         left join zd_all_metrics_events as ame
             on ame.ticket_id = tic.id
+        left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
+            on eodi.invited_employee_email = ur.email and du.id is null
 )
 
 select
@@ -672,6 +744,7 @@ select
     t.submitter_id,
     t.submitter_name,
     t.submitter_role,
+    t.submitter_email,
     t.internal_help_requester_team_lead,
     t.internal_help_requester_pod,
     t.ticket_form_id,
@@ -699,6 +772,8 @@ select
     t.custom_why_did_the_user_reach_out,
     t.custom_ex_escalated_ticket,
     t.custom_ticket_escalated_from,
+    ti3.created_at as ticket_escalated_from_created_at,
+    ti3.priority as ticket_escalated_from_priority,
     t.custom_fin_crime_escalated_ticket,
     t.custom_payroll_escalated_ticket,
     t.custom_legal_escalated_ticket,
@@ -798,17 +873,23 @@ select
     t.jira_escalated_team_owner,
     t.last_handoff_at,   --- For SOP L2 only
     t.handoff_destination,
+    ti3.handoff_destination as escalated_ticket_handoffed_to,
     t.is_delayed_handoff,
     t.hold_status_duration_hours,
+    t.tag_handoff_breach_at,
     t.tag_internal_breach_at,
     t.tag_external_breach_at,
     t.tag_extended_breach_at,
+    t.is_handoff_breached,
     t.is_internally_breached,
     t.is_externally_breached,
     t.is_extendedly_breached,
+    t.is_l2_handoff_confirmed,
     t.is_resolution_sla_breached,
     t.is_first_reply_sla_breached,
     t.is_next_reply_sla_breached,
+    t.core_ops_program,
+    t.is_submitted_during_employee_onboarding,
     case
         when t.form_name = 'Support Internal requests' and ti.was_incorrectly_escalated = true
         then true
@@ -821,4 +902,6 @@ left join base as ti2
     on t.escalated_side_ticket = ti2.id
 left join {{ ref('zd_users') }} as zdu
     on ti2.assignee_id = zdu.id
+left join base as ti3
+    on t.custom_ticket_escalated_from = ti3.id
 

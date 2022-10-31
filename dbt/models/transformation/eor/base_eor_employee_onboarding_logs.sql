@@ -105,6 +105,20 @@ select
         when previous_id = 3 and next_id = 4 then 'Countersigned - Post Onboarding Started'
         when previous_id = 4 and next_id = 5 then 'Post Onboarding Started -> Employee is onboarded'
     end as event_name,
+    case
+        when event_name in ('Employee provided payroll compliance details - 1st attempt', 'Employee provided payroll compliance details - next attempts', 'EX reviewed and approved Payroll and compliance details') then 'PAYROLL_AND_COMPLIANCE_INFO'
+        when event_name in ('Employee provided compliance docs details - 1st attempt', 'Employee provided compliance docs details - next attempts', 'EX reviewed and approved Compliance Docs, EX reviewed and rejected Compliance Docs', 'EX reviewed Compliance Docs and needs additional employee submit') then 'COMPLIANCE_DOCS'
+        when event_name in ('Employee provided additional details - 1st attempt', 'Employee provided additional details - next attempts', 'EX reviewed and approved additional details', 'EX reviewed and rejected additional details') then ''
+        when event_name in ('EX Sends EA') then 'SIGN_YOUR_CONTRACT'
+        when event_name in ('Countersigned - Onboarded', 'Countersigned - Active', 'Countersigned - Post Onboarding Started') then 'ONBOARDING_COMPLETED'
+    end as profile_events_category,
+    case
+        when event_name in ('Employee provided payroll compliance details - 1st attempt', 'Employee provided payroll compliance details - next attempts', 'EX reviewed and approved Payroll and compliance details') then 'Add banking details for payroll'
+        when event_name in ('Employee provided compliance docs details - 1st attempt', 'Employee provided compliance docs details - next attempts', 'EX reviewed and approved Compliance Docs, EX reviewed and rejected Compliance Docs', 'EX reviewed Compliance Docs and needs additional employee submit') then 'Upload required compliance documents'
+        when event_name in ('Employee provided additional details - 1st attempt', 'Employee provided additional details - next attempts', 'EX reviewed and approved additional details', 'EX reviewed and rejected additional details') then 'Submit additional details for employee agreement'
+        when event_name in ('EX Sends EA') then 'Sign your employment agreement'
+        when event_name in ('Countersigned - Onboarded', 'Countersigned - Active', 'Countersigned - Post Onboarding Started') then 'Employee agreement countersigned - employee onboarded'
+    end as onboarding_checklist_category,
     iff(row_number() over(partition by onboarding_flow_id, event_name order by next_status_timestamp desc) = 1, true, false) as is_most_recent_event_type
 
 from

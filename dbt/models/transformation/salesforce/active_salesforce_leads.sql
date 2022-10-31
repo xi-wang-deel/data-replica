@@ -24,9 +24,11 @@ select
     l.unqualified_sub_reason_c as unqualified_reason, -- TO DISCUSS // looks cleaned
     l.lead_source as lead_source, -- TO DISCUSS
     iff(l.lead_source_detail_c is null, 'not-set',l.lead_source_detail_c) as lead_source_details,
+    iff(l.lead_source_asset_c is null, 'not-set',l.lead_source_asset_c) as lead_source_asset,
     l.partner_lead_source_c as partner_ref_code,
     l.inbound_product_interest_c as inbound_product_interest,
     l.utm_campaign_c as sfdc_campaign,
+    l.hubspot_id_c as hubspot_id,
     l.created_date as lead_created_date,
     l.first_demo_date_c as first_demo_date,
     l.no_show_date_c as no_show_date, -- TO DISCUSS

@@ -31,6 +31,12 @@ models:
         - name: currency_name
           description: Describes the currency name
 
+        - name: currency_type
+          description: Currency type, can be fiat or crypto
+          tests:
+            - accepted_values:
+                values: [ 'Fiat', 'Crypto' ]
+
         - name: iban
           description: Unique identifier for the International Bank Account Number of the account
 

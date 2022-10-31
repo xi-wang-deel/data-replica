@@ -9,6 +9,7 @@ select
     u.user_id,
     u.created_date,
     u.manager_id,
+    u.manager_name,
     u.user_role_id,
     u.user_name,
     u.user_email,
@@ -17,6 +18,7 @@ select
     u.department,
     u.segment,
     u.region,
+    u.sub_region,
     u.sales_lead,
     u.user_timezone,
     u.is_active

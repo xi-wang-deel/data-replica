@@ -5,37 +5,67 @@
     tags = ["payments", "hourly", "transform"]
 ) }}
 
+with conversion as (
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('fact_forex') }}
+)
+
 select
-    request_id,
-    external_id,
-    legal_entity_id,
-    payroll_id,
-    beneficiary_id,
-    beneficiary_profile_id,
-    psp_request_payload,
-    psp_response_payload,
-    payment_request_payload,
-    manual_psp,
-    debtor_details,
-    legal_entity_name,
-    beneficiary_details,
-    beneficiary_name,
-    beneficiary_type,
-    purpose_code,
-    product,
-    currency,
-    amount,
-    status,
-    employment_country,
-    initiated_via,
-    payroll_is_offcycle,
-    payment_reference,
-    max_arrival_time,
-    payroll_cycle_start,
-    payroll_cycle_end,
-    initiated_at as request_initiated_at,
-    created_at as request_created_at,
-    updated_at as request_updated_at,
-    deleted_at as request_deleted_at
-from
-    {{ active_snapshot('payment_request_snapshot') }}
+    -- IDs
+    prs.request_id,
+    prs.external_id,
+    prs.legal_entity_id,
+    prs.payroll_id,
+    prs.beneficiary_id,
+    prs.beneficiary_profile_id,
+    prs.payout_package_id,
+
+    -- Strings
+    prs.manual_psp,
+    prs.legal_entity_name,
+    prs.beneficiary_name,
+    prs.beneficiary_type,
+    prs.purpose_code,
+    prs.product,
+    prs.status,
+    prs.employment_country,
+    prs.initiated_via,
+    prs.beneficiary_bank_name,
+    prs.beneficiary_account_number,
+    prs.debtor_provider,
+    prs.payment_reference,
+    prs.currency,
+
+    -- Numerics
+    prs.amount,
+    prs.amount / c.fx_rate as amount_usd,
+
+    -- Booleans
+    prs.payroll_is_offcycle,
+
+    -- Dates
+    prs.payroll_cycle_start,
+    prs.payroll_cycle_end,
+
+    -- Timestamps
+    prs.max_arrival_time,
+    prs.request_initiated_at,
+    prs.request_created_at,
+    prs.request_updated_at,
+    prs.request_deleted_at,
+
+    -- JSON
+    prs.psp_request_payload,
+    prs.psp_response_payload,
+    prs.payment_request_payload,
+    prs.beneficiary_details,
+    prs.debtor_details
+from {{ ref('stg_payments_admin__payment_requests') }} as prs
+left join conversion as c
+    on prs.currency = c.to_currency
+    and prs.request_created_at::date = c.conversion_date
+

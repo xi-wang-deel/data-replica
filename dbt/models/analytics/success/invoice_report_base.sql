@@ -16,6 +16,7 @@ with base_invoice_report as (
         inv.contract_id,
         inv.invoice_id,
         inv.invoice_oid,
+        inv.type,
         inv.parent_invoice_id,
         inv.receivable_status,
         inv.due_date,
@@ -32,7 +33,8 @@ with base_invoice_report as (
             on bt.team_id = inv.team_id
         join {{ ref('fact_contracts') }} fc -- remove deleted contracts
             on fc.contract_id = inv.contract_id
-    where inv.receivable_status in ('pending', 'overdue', 'processing')
+    where
+        inv.receivable_status in ('pending', 'overdue', 'processing')
 ),
 
 earliest_pending_status as (
@@ -90,3 +92,5 @@ where
         and br.role not in ('ADMIN', 'CONTROLLER')) = false
     and (br.receivable_status in ('processing')
         and br.parent_payment_method not in ('bank_transfer', 'transferwise', 'coinbase', 'mercury_wire')) = false
+    and (br.receivable_status in ('overdue')
+        and br.type in ('EOR_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'SHIELD_DEPOSIT')) = false

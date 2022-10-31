@@ -152,10 +152,13 @@ drop_obsolete_databases = PythonOperator(
 dev_sql = "create or replace database dev_{db} clone {db};"
 
 grant_sql = """
-    grant usage on database dev_{db} to developer;
+    grant all on database dev_{db} to developer;
 
-    grant ownership on all schemas in database dev_{db} to role developer revoke current grants;
-    grant ownership on future schemas in database dev_{db} to role developer revoke current grants;
+    grant ownership on all schemas in database dev_{db} to role ACCOUNTADMIN revoke current grants;
+    grant ownership on future schemas in database dev_{db} to role ACCOUNTADMIN revoke current grants;
+
+    grant all on all schemas in database dev_{db} to role developer;
+    grant all on future schemas in database dev_{db} to role developer;
 
     grant ownership on all tables in database dev_{db} to role developer revoke current grants;
     grant ownership on future tables in database dev_{db} to role developer revoke current grants;
@@ -178,7 +181,7 @@ grant_sql = """
 """
 
 dev_stage = """
-    create database if not exists dev_{db};
+    create database if not exists dev_{db}; 
     create or replace schema dev_{db}.api clone {db}.api;
     create stage if not exists dev_{db}.api.dev_s3_stage clone {db}.api.s3_stage;
     alter stage dev_{db}.api.dev_s3_stage set url = 's3://deel-data-dev/staging';

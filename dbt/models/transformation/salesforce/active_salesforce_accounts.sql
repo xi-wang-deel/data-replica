@@ -13,6 +13,8 @@ select
     a.sdr_owner_user_c as sdr_owner,
     a.user_c as csm_id,
     a.onboarding_manager_account_owner_c as sf_onboarding_manager_id, -- OBM field CS
+    a.onboarding_status_c as sf_onboarding_status,
+    a.stage_c as sf_stage,
     a.vitally_target_first_payment_date_c as target_first_payment_date,
     a.cs_customer_tier_c as cs_customer_tier,
     a.main_poc_territory_c as main_poc_territory,
@@ -59,9 +61,9 @@ select
     a.industry as industry, -- TO DISCUSS
     a.specialties_c as specialities, -- TO DISCUSS
     a.alliance_manager_c as alliance_manager_id,
-    a.alliance_account_source_c as alliance_source_account_id
-from
-    {{ source('salesforce', 'account') }} as a
+    a.alliance_account_source_c as alliance_source_account_id,
+    a.initial_mrr_c as initial_mrr
+from {{ source('salesforce', 'account') }} as a
     left join {{ ref('input_for_clean_countries') }} as ifcc
         on lower(ifcc.map_from) = lower(a.billing_country)
 order by 1

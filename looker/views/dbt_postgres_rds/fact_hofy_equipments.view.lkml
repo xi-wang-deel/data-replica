@@ -58,6 +58,11 @@ view: fact_hofy_equipments {
     sql: ${TABLE}."CATEGORY" ;;
   }
 
+  dimension: order_status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
   dimension_group: updated_at {
     type: time
     timeframes: [

@@ -97,9 +97,19 @@ view: salesforce_campaigns {
       sql: ${TABLE}."COMPANY_OR_ACCOUNT" ;;
     }
 
-    dimension: type {
+    dimension: recipient_type {
       type: string
-      sql: ${TABLE}."TYPE" ;;
+      sql: ${TABLE}."RECIPIENT_TYPE" ;;
+    }
+
+    dimension: campaign_type {
+      type: string
+      sql: ${TABLE}."CAMPAIGN_TYPE" ;;
+    }
+
+    dimension: hubspot_id {
+      type: string
+      sql: ${TABLE}."HUBSPOT_ID" ;;
     }
 
     dimension_group: form_submitted_date {

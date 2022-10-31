@@ -370,6 +370,21 @@ explore: parent_invoices {
     sql_on: ${child_invoices.contract_id} = ${fact_contracts.contract_id} ;;
   }
 
+  join: eor_contracts {
+    from: fact_eor_contracts
+    fields: [eor_contracts.eor_id]
+    type: left_outer
+    relationship: one_to_one
+    sql_on:  ${eor_contracts.contract_id} = ${fact_contracts.contract_id};;
+  }
+
+  join: eor {
+    from: dim_eors
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${eor_contracts.eor_id} = ${eor.eor_id} ;;
+  }
+
   join: organization {
     from: dim_organization
     type: left_outer
@@ -623,30 +638,12 @@ explore: fact_edd1_screenings {
     relationship: many_to_one
   }
 
-  join: groups_members {
-    from: groups_members
-    fields: []
-    type: left_outer
-    sql_on: ${groups_members.user_id} = ${users.id} ;;
-    sql_where: ${groups_members.group_id} = 1900001077433 or ${groups_members.group_id} is null ;;
-    relationship: many_to_one
-  }
-
-  join: groups {
-    from: groups
-    fields: [name]
-    type: left_outer
-    sql_on: ${groups.id} = ${groups_members.group_id} ;;
-    relationship: many_to_one
-  }
-
   join: fact_edd1_checks {
     from: fact_edd1_checks
     type: left_outer
     sql_on: ${fact_edd1_checks.screening_id} = ${fact_edd1_screenings.screening_id} ;;
     relationship: many_to_one
   }
-
 }
 
 explore: fact_edd2_screenings {

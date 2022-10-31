@@ -19,6 +19,8 @@ select
     duration_in_minutes,
     duration_in_hours,
     event_name,
-    is_most_recent_event_type
+    is_most_recent_event_type,
+    profile_events_category,
+    onboarding_checklist_category
 from
     {{ ref('base_eor_employee_onboarding_logs') }}

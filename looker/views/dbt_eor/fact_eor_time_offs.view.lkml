@@ -164,4 +164,16 @@ view: fact_eor_time_offs {
     type: count
     drill_fields: []
   }
+
+  measure: total_days_used {
+    type: sum
+    sql: ${days_used} ;;
+    drill_fields: [eor_time_off_id, eor_contract_id, requested_date, type, description, reason, total_number_of_requests, days_used, total_days_used]
+  }
+
+  measure: total_number_of_requests {
+    type: count_distinct
+    sql: ${eor_time_off_id} ;;
+    drill_fields: [eor_time_off_id, eor_contract_id, requested_date, type, description, reason, status, days_used, total_days_used]
+  }
 }

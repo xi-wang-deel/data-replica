@@ -47,6 +47,7 @@ view: fact_edd1_screenings {
   }
 
   dimension: screening_id {
+    primary_key: yes
     type: number
     sql: ${TABLE}."SCREENING_ID" ;;
   }
@@ -54,6 +55,16 @@ view: fact_edd1_screenings {
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: reviewer_team_name {
+    type: string
+    sql: ${TABLE}."REVIEWER_TEAM_NAME" ;;
+  }
+
+  dimension: reviewer_email {
+    type: string
+    sql: ${TABLE}."REVIEWER_EMAIL" ;;
   }
 
   dimension_group: updated {

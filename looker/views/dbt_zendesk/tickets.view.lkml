@@ -89,6 +89,11 @@ view: tickets{
     sql: ${TABLE}.custom_root_cause_employee_experience_ ;;
   }
 
+  dimension: core_ops_program {
+    type: string
+    sql: ${TABLE}.core_ops_program ;;
+  }
+
   dimension: ex_escalated_ticket {
     type: string
     sql: ${TABLE}.custom_ex_escalated_ticket ;;
@@ -97,6 +102,37 @@ view: tickets{
   dimension: ticket_escalated_from {
     type: string
     sql: ${TABLE}.custom_ticket_escalated_from ;;
+    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
+  }
+
+  dimension: ticket_escalated_from_priority {
+    type: string
+    sql: ${TABLE}.ticket_escalated_from_priority ;;
+  }
+
+  dimension_group: ticket_escalated_from_created {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.ticket_escalated_from_created_at ;;
   }
 
   dimension: fin_crime_escalated_ticket {
@@ -148,6 +184,13 @@ view: tickets{
   dimension: escalated_ticket_assignee {
     type: string
     sql: ${TABLE}.escalated_ticket_assignee ;;
+  }
+
+
+### this dimension is to know the group the escalated ticket was assigned to and calculate measures
+  dimension: escalated_ticket_handoffed_to {
+    type: string
+    sql: ${TABLE}.escalated_ticket_handoffed_to ;;
   }
 
   dimension_group: escalated_at {
@@ -220,6 +263,12 @@ view: tickets{
     description: "Is true if a ticket has been escalated to JIRA in ZD"
   }
 
+  dimension: is_submitted_during_employee_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_submitted_during_employee_onboarding ;;
+    description: "Ticket was created between starting employee onboarding and last update of onboarding or onbording completion."
+  }
+
   dimension_group: jira_escalated_at {
     type: time
     datatype: timestamp
@@ -237,6 +286,37 @@ view: tickets{
   dimension: jira_escalated_team_owner {
     type: string
     sql: ${TABLE}.jira_escalated_team_owner ;;
+  }
+
+  dimension: is_l2_handoff_confirmed {
+    type: yesno
+    sql: ${TABLE}.is_l2_handoff_confirmed ;;
+    description: "Is true if a handoff ticket has been confirmed by L2"
+  }
+
+  dimension: is_handoff_breached {
+    type: yesno
+    sql: ${TABLE}.is_handoff_breached ;;
+    description: "Is true if a handoff ticket has been breached"
+  }
+
+  dimension_group: handoff_breach_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tag_handoff_breach_at ;;
+  }
+
+  dimension: hs_since_handoff_breach{
+    type: number
+    sql: datediff(hour, ${handoff_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
   dimension: is_internally_breached {
@@ -3061,6 +3141,33 @@ view: tickets{
       field: tickets.is_solved
       value: "Yes"
     }
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_hs_to_solve {
+    type: median
+    sql:${hours_to_solve};;
+    value_format_name: decimal_2
+    filters: {
+      field: tickets.is_solved
+      value: "Yes"
+    }
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_minutes_to_solve_number {
+    type: number
+    label: "Median Minutes to Solve (Technical)"
+    sql:median(${minutes_to_solve});;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_hs_to_solve_number {
+    type: number
+    label: "Median Hs to Solve (Technical)"
+    sql:median(${hours_to_solve});;
+    value_format_name: decimal_2
     drill_fields: [response_detail*]
   }
 

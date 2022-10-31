@@ -312,4 +312,30 @@ explore: tickets {
     relationship: one_to_many
   }
 
+  # join: eor_employee_onboarding_flows {
+  #   from: fact_eor_employee_onboarding_flows
+  #   type: left_outer
+  #   sql_on: lower(${requester.email}::text) = lower(${eor_employee_onboarding_flows.invited_employee_email}) and ${tickets.created_time} >= ${eor_employee_onboarding_flows.created_time} and ${tickets.created_time} <= ${eor_employee_onboarding_flows.deel_countersigned_ea_timestamp_time};;
+  #   relationship: many_to_one
+  # }
+
+}
+
+
+# VALUE FORMATS
+
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+
+named_value_format: duration_minutes {
+  value_format: "0.0 \" min\""
+}
+
+named_value_format: duration_hours {
+  value_format: "0.0 \" h\""
+}
+
+named_value_format: duration_days {
+  value_format: "0.0 \" d\""
 }

@@ -5,6 +5,16 @@
     tags = ["hourly", "transform"]
 ) }}
 
+with fincrime_group_members as (
+    select
+        users.email,
+        zd_groups.name
+    from {{ ref('zd_users') }} as users
+    left join {{ ref('zd_groups_members') }} as groups_members on groups_members.user_id = users.id
+    left join {{ ref('zd_groups') }} as zd_groups on zd_groups.id = groups_members.group_id
+    where zd_groups.name = 'FinCrime Operations'
+)
+
 select
     es.screening_id,
     es.profile_id,
@@ -18,9 +28,13 @@ select
     es.created_at,
     es.updated_at,
     row_number() over (partition by dp.last_organization_id order by es.created_at asc) as screening_number_per_organization,
-    case when screening_number_per_organization > 1 then date_trunc(day,es.created_at)::date end as date_of_screening
-from 
+    case when screening_number_per_organization > 1 then date_trunc(day,es.created_at)::date end as date_of_screening,
+    du.email as reviewer_email,
+    iff(fincrime_group_members.name is null, 'Other team', fincrime_group_members.name) as reviewer_team_name
+from
     {{ ref('edd1_screenings_snapshot') }} es
 left join {{ ref('dim_profile') }} dp on dp.profile_id = es.profile_id
+left join {{ ref('dim_user') }} du on du.user_id = es.creator_id
+left join fincrime_group_members on fincrime_group_members.email = du.email
 where es.dbt_valid_to is null
     and es._fivetran_deleted = false

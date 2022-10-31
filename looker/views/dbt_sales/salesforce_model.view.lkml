@@ -137,6 +137,18 @@ view: salesforce_model {
     sql: ${TABLE}."DEMO_CLOSED" ;;
   }
 
+  dimension: dim_amount  {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."AMOUNT" ;;
+  }
+
+  dimension: dim_initial_mrr  {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."INITIAL_MRR" ;;
+  }
+
   dimension: lead_source {
     group_label: "Leads"
     type: string
@@ -665,6 +677,24 @@ view: salesforce_model {
             then 1 else 0 end ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
   }
+
+  measure: amount  {
+    group_label: "Opportunities"
+    type: sum
+    sql: ${dim_amount} ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+
+  measure: initial_MRR  {
+    group_label: "Opportunities"
+    type: sum
+    sql: ${dim_initial_mrr} ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
 
   measure: outbound_closed_won_rate {
     group_label: "Ratios"

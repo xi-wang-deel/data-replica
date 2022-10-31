@@ -1,10 +1,13 @@
-{{ config(
-    materialized = "incremental",
+{{
+  config(
+    materialized = 'incremental',
     schema = 'vitally',
     tags = ['vitally', 'vitally_api'],
     unique_key = 'account_id',
     on_schema_change = 'append_new_columns'
-) }}
+  )
+}}
+
 
 select
     nullif(externalid, '') as organization_id,

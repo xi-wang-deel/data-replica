@@ -12,8 +12,8 @@ with cte as (select
                 question_id,
                 comment,
                 ticket_team_member_email
-            from {{ source('api','simplesat_api_data') }}
-                where nullif(survey_id, '') = '21295'
+            from {{ ref('simplesat_raw_snapshot') }}
+                where nullif(survey_id, '') = '21295' and dbt_valid_to is null
         )
 
 select 

@@ -4,10 +4,41 @@
     tags = ["hourly", "eor"]
 )
 }}
+with termination_steps as (
+    select
+        eor_termination_id,
+        label,
+        owner,
+        step_order,
+        created_at,
+        deleted_at,
+        updated_at,
+        status,
+        confirmed_at,
+        data,
+        lag(step_order) over(partition by eor_termination_id order by confirmed_at) as previous_confirmed_step_number,
+        lag(label) over(partition by eor_termination_id order by confirmed_at) as previous_confirmed_label,
+        lag(confirmed_at) over(partition by eor_termination_id order by confirmed_at) as previoys_step_confirmed_at,
+        datediff(minutes, lag(confirmed_at) over(partition by eor_termination_id order by confirmed_at), confirmed_at) / 60 as step_duration_hours_to_confirmed
+    from {{ active_snapshot('eor_termination_steps_snapshot') }}
+),
 
-with termination_steps_pivot as (
+termination_steps_pivot as (
 select
         eor_termination_id,
+        max(case when label = 'REQUEST' then step_duration_hours_to_confirmed end) as request_hours_to_confirmed,
+        max(case when label = 'EX_REVIEW' then step_duration_hours_to_confirmed end) as ex_review_hours_to_confirmed,
+        max(case when label = 'CSM_REVIEW' then step_duration_hours_to_confirmed end) as csm_review_hours_to_confirmed,
+        max(case when label = 'LEGAL_REVIEW' then step_duration_hours_to_confirmed end) as legal_review_hours_to_confirmed,
+        max(case when label = 'RESIGNATION' then step_duration_hours_to_confirmed end) as resignation_hours_to_confirmed,
+        max(case when label = 'END_DETAILS' then step_duration_hours_to_confirmed end) as end_details_hours_to_confirmed,
+        max(case when label = 'OFFBOARDING_PAYMENTS' then step_duration_hours_to_confirmed end) as offboarding_payments_hours_to_confirmed,
+        max(case when label = 'DOCUMENTS' then step_duration_hours_to_confirmed end) as documents_hours_to_confirmed,
+        max(case when label = 'UNENROLLMENT' then step_duration_hours_to_confirmed end) as unenrollment_hours_to_confirmed,
+        max(case when label = 'OFFCYCLE_INVOICE' then step_duration_hours_to_confirmed end) as offcycle_invoice_hours_to_confirmed,
+        max(case when label = 'FEE_AND_ADJUSTMENTS' then step_duration_hours_to_confirmed end) as fee_and_adjustments_hours_to_confirmed,
+        max(case when label = 'DEPOSIT_REFUND' then step_duration_hours_to_confirmed end) as deposit_hours_to_confirmed,
+
         max(case when label = 'REQUEST' then owner end) as step_0_request_owner,
         max(case when label = 'EX_REVIEW' then owner end) as step_1_ex_review_owner,
         max(case when label = 'CSM_REVIEW' then owner end) as step_2_csm_review_owner,
@@ -20,6 +51,7 @@ select
         max(case when label = 'OFFCYCLE_INVOICE' then owner end) as step_9_offcycle_invoice_owner,
         max(case when label = 'FEE_AND_ADJUSTMENTS' then owner end) as step_10_fee_and_adjustments_owner,
         max(case when label = 'DEPOSIT_REFUND' then owner end) as step_11_deposit_refund_owner,
+
         max(case when label = 'REQUEST' then created_at end) as step_0_request_created_at,
         max(case when label = 'EX_REVIEW' then created_at end) as step_1_ex_review_created_at,
         max(case when label = 'CSM_REVIEW' then created_at end) as step_2_csm_review_created_at,
@@ -99,7 +131,7 @@ select
         max(case when label = 'DOCUMENTS' then data['isEmployeeInformed'] end)::varchar as step_7_documents_data_isemployeeinformed,
         max(case when label = 'REQUEST' then data['reasonDetail'] end)::varchar as step_0_request_data_reasondetail,
         max(case when label = 'REQUEST' then data['reason'] end)::varchar as step_0_request_data_reason
-from {{ active_snapshot('eor_termination_steps_snapshot') }}
+from termination_steps
 group by 1
 ),
 
@@ -214,43 +246,67 @@ select
     n2.termination_notes,
     coalesce(tsp.step_11_deposit_refund_confirmed_at, tsp.step_10_fee_and_adjustments_confirmed_at, tsp.step_9_offcycle_invoice_confirmed_at, tsp.step_8_unenrollment_confirmed_at, tsp.step_7_documents_confirmed_at, tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at) as last_confirmed_step_confirmed_at,
     case
-        when tsp.step_11_deposit_refund_confirmed_at is not null then 'step_11_deposit_refund'
-        when tsp.step_10_fee_and_adjustments_confirmed_at is not null then 'step_10_fee_and_adjustments'
-        when tsp.step_9_offcycle_invoice_confirmed_at is not null then 'step_9_offcycle_invoice'
-        when tsp.step_8_unenrollment_confirmed_at is not null then 'step_8_unenrollment'
-        when tsp.step_7_documents_confirmed_at is not null then 'step_7_documents'
-        when tsp.step_6_offboarding_payments_confirmed_at is not null then 'step_6_offboarding_payments'
-        when tsp.step_5_end_details_confirmed_at is not null then 'step_5_end_details'
-        when tsp.step_3_legal_review_confirmed_at is not null then 'step_3_legal_review'
-        when tsp.step_2_csm_review_confirmed_at is not null then 'step_2_csm_review'
-        when tsp.step_1_ex_review_confirmed_at is not null then 'step_1_ex_review'
-        when tsp.step_0_request_confirmed_at is not null then 'step_0_request'
+        when tsp.step_11_deposit_refund_confirmed_at is not null then 'deposit_refund'
+        when tsp.step_10_fee_and_adjustments_confirmed_at is not null then 'fee_and_adjustments'
+        when tsp.step_9_offcycle_invoice_confirmed_at is not null then 'offcycle_invoice'
+        when tsp.step_8_unenrollment_confirmed_at is not null then 'unenrollment'
+        when tsp.step_7_documents_confirmed_at is not null then 'documents'
+        when tsp.step_6_offboarding_payments_confirmed_at is not null then 'offboarding_payments'
+        when tsp.step_5_end_details_confirmed_at is not null then 'end_details'
+        when tsp.step_3_legal_review_confirmed_at is not null then 'legal_review'
+        when tsp.step_2_csm_review_confirmed_at is not null then 'csm_review'
+        when tsp.step_1_ex_review_confirmed_at is not null then 'ex_review'
+        when tsp.step_0_request_confirmed_at is not null then 'request'
     end as last_confirmed_step,
     case
-        when tsp.step_11_deposit_refund_status = 'ACTIVE' then 'step_11_deposit_refund'
-        when tsp.step_10_fee_and_adjustments_status = 'ACTIVE' then 'step_10_fee_and_adjustments'
-        when tsp.step_9_offcycle_invoice_status = 'ACTIVE' then 'step_9_offcycle_invoice'
-        when tsp.step_8_unenrollment_status = 'ACTIVE' then 'step_8_unenrollment'
-        when tsp.step_7_documents_status = 'ACTIVE' then 'step_7_documents'
-        when tsp.step_6_offboarding_payments_status = 'ACTIVE' then 'step_6_offboarding_payments'
-        when tsp.step_5_end_details_status = 'ACTIVE' then 'step_5_end_details'
-        when tsp.step_3_legal_review_status = 'ACTIVE' then 'step_3_legal_review'
-        when tsp.step_2_csm_review_status = 'ACTIVE' then 'step_2_csm_review'
-        when tsp.step_1_ex_review_status = 'ACTIVE' then 'step_1_ex_review'
-        when tsp.step_0_request_status = 'ACTIVE' then 'step_0_request'
+        when tsp.step_11_deposit_refund_status = 'ACTIVE' then 'deposit_refund'
+        when tsp.step_10_fee_and_adjustments_status = 'ACTIVE' then 'fee_and_adjustments'
+        when tsp.step_9_offcycle_invoice_status = 'ACTIVE' then 'offcycle_invoice'
+        when tsp.step_8_unenrollment_status = 'ACTIVE' then 'unenrollment'
+        when tsp.step_7_documents_status = 'ACTIVE' then 'documents'
+        when tsp.step_6_offboarding_payments_status = 'ACTIVE' then 'offboarding_payments'
+        when tsp.step_5_end_details_status = 'ACTIVE' then 'end_details'
+        when tsp.step_3_legal_review_status = 'ACTIVE' then 'legal_review'
+        when tsp.step_2_csm_review_status = 'ACTIVE' then 'csm_review'
+        when tsp.step_1_ex_review_status = 'ACTIVE' then 'ex_review'
+        when tsp.step_0_request_status = 'ACTIVE' then 'request'
     end as current_active_step,
-    datediff(minutes, tsp.step_0_request_confirmed_at, tsp.step_1_ex_review_confirmed_at) / 60 as hours_to_complete_step_1,
-    datediff(minutes, coalesce(tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_2_csm_review_confirmed_at) / 60 as hours_to_complete_step_2,
-    datediff(minutes, coalesce(tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_3_legal_review_confirmed_at) / 60 as hours_to_complete_step_3,
-    datediff(minutes, tsp.step_0_request_confirmed_at, tsp.step_4_resignation_confirmed_at) / 60 as hours_to_complete_step_4,
-    datediff(minutes, coalesce(tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_5_end_details_confirmed_at) / 60 as hours_to_complete_step_5,
-    datediff(minutes, coalesce(tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_6_offboarding_payments_confirmed_at) / 60 as hours_to_complete_step_6,
-    datediff(minutes, coalesce(tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_7_documents_confirmed_at) / 60 as hours_to_complete_step_7,
-    datediff(minutes, coalesce(tsp.step_7_documents_confirmed_at, tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_8_unenrollment_confirmed_at) / 60 as hours_to_complete_step_8,
-    datediff(minutes, coalesce(tsp.step_8_unenrollment_confirmed_at, tsp.step_7_documents_confirmed_at, tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_9_offcycle_invoice_confirmed_at) / 60 as hours_to_complete_step_9,
-    datediff(minutes, coalesce(tsp.step_9_offcycle_invoice_confirmed_at, tsp.step_8_unenrollment_confirmed_at, tsp.step_7_documents_confirmed_at, tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_10_fee_and_adjustments_confirmed_at) / 60 as hours_to_complete_step_10,
-    datediff(minutes, coalesce(tsp.step_10_fee_and_adjustments_confirmed_at, tsp.step_9_offcycle_invoice_confirmed_at, tsp.step_8_unenrollment_confirmed_at, tsp.step_7_documents_confirmed_at, tsp.step_6_offboarding_payments_confirmed_at, tsp.step_5_end_details_confirmed_at, tsp.step_3_legal_review_confirmed_at, tsp.step_2_csm_review_confirmed_at, tsp.step_1_ex_review_confirmed_at, tsp.step_0_request_confirmed_at), tsp.step_11_deposit_refund_confirmed_at) / 60 as hours_to_complete_step_11,
+    ex_review_hours_to_confirmed as hours_to_complete_step_1,
+    csm_review_hours_to_confirmed as hours_to_complete_step_2,
+    legal_review_hours_to_confirmed as hours_to_complete_step_3,
+    resignation_hours_to_confirmed as hours_to_complete_step_4,
+    case
+        when tsp.step_0_request_created_at < '2022-09-21' then end_details_hours_to_confirmed
+        when tsp.step_0_request_created_at >= '2022-09-21' then documents_hours_to_confirmed
+    end as hours_to_complete_step_5,
+    case
+        when tsp.step_0_request_created_at < '2022-09-21' then offboarding_payments_hours_to_confirmed
+        when tsp.step_0_request_created_at >= '2022-09-21' then end_details_hours_to_confirmed
+    end as hours_to_complete_step_6,
+    case
+        when tsp.step_0_request_created_at < '2022-09-21' then documents_hours_to_confirmed
+        when tsp.step_0_request_created_at >= '2022-09-21' then offboarding_payments_hours_to_confirmed
+    end as hours_to_complete_step_7,
+    unenrollment_hours_to_confirmed as hours_to_complete_step_8,
+    offcycle_invoice_hours_to_confirmed as hours_to_complete_step_9,
+    fee_and_adjustments_hours_to_confirmed as hours_to_complete_step_10,
+    deposit_hours_to_confirmed as hours_to_complete_step_11,
+
+    request_hours_to_confirmed,
+    ex_review_hours_to_confirmed,
+    csm_review_hours_to_confirmed,
+    legal_review_hours_to_confirmed,
+    resignation_hours_to_confirmed,
+    end_details_hours_to_confirmed,
+    offboarding_payments_hours_to_confirmed,
+    documents_hours_to_confirmed,
+    unenrollment_hours_to_confirmed,
+    offcycle_invoice_hours_to_confirmed,
+    fee_and_adjustments_hours_to_confirmed,
+    deposit_hours_to_confirmed,
+
     datediff(minutes, tsp.step_0_request_confirmed_at, tsp.step_8_unenrollment_confirmed_at) / 60 as hours_to_unenrollment_confirmed,
-    hours_to_complete_step_1 + hours_to_complete_step_5 + hours_to_complete_step_6 + hours_to_complete_step_7 + hours_to_complete_step_8 as employee_experience_processing_time_hours
+    ex_review_hours_to_confirmed + end_details_hours_to_confirmed + offboarding_payments_hours_to_confirmed + documents_hours_to_confirmed + unenrollment_hours_to_confirmed as employee_experience_processing_time_hours
+
 from termination_steps_pivot tsp
 left join notes_2 n2 on n2.eor_termination_id = tsp.eor_termination_id

@@ -6,7 +6,88 @@ snapshots:
 
     columns:
       - name: request_id
-        description: Standard auto incrementing ID
+        description: Standard auto incrementing ID (actually a realiased version of `PaymentRequests.id` and is not `PaymentRequests.request_id`)
         tests:
           - unique:
               where: "dbt_valid_to is null"
+
+      - name: beneficiary_type
+        description: "Classification of the beneficiary"
+
+      - name: product
+        description: "Deel product identifier related to the payment request"
+
+      - name: purpose_code
+        description: "Identifier denoting the purpose of the payment request"
+
+      - name: beneficiary_id
+        description: "External beneficiary identifier, it's upto the API user to set this field, however it often references public.Contract.oid column"
+
+      - name: beneficiary_name
+        description: "The name associated to the beneficiary"
+
+      - name: beneficiary_details
+        description: "JSON with all the requirements related to the beneficiary destination account that will be passed to the payment provider, the requirements can vary depending on the provider"
+
+      - name: employment_country
+        description: "Country associated to the beneficiary"
+
+      - name: amount
+        description: "The amount of money to be transferred in the currency specified by the currency column. This amount is guaranteed to be received by the beneficiary"
+
+      - name: currency
+        description: "Currency of the amount to send"
+
+      - name: debtor_details
+        description: "JSON with the debtor account details (Usually a deel account) where the money will be deducted, the format is defined by the payment provider"
+
+      - name: payment_reference
+        description: "The payment reference that will be sent to the payment provider, if the final psp supports setting the reference, it will show up in the beneficiary bank statement"
+
+      - name: payroll_is_offcycle
+        description: "Filtering column to denote if the payment request is related to an offcycle"
+
+      - name: payroll_id
+        description: "Filtering column to denote payroll id related to the payment request, references public.Payrolls.id column"
+
+      - name: payroll_cycle_start
+        description: "Filtering column to denote payroll start cycle"
+
+      - name: payroll_cycle_end
+        description: "Filtering column to denote payroll end cycle"
+
+      - name: legal_entity_name
+        description: "Filtering column to denote the legal entity name, references public.LegalEntities.name"
+
+      - name: legal_entity_id
+        description: "Filtering column to denote the legal entity id, references public.LegalEntities.id"
+
+      - name: status
+        description: "Status of the payment request"
+
+      - name: initiated_at
+        description: "Timestamp to denote when the payment request was accepted by the payment provider"
+
+      - name: initiated_via
+        description: "Type of payment requests initiation, if manual it means an admin user initiated the payment, if API it means the payment was initiated programmatically"
+
+      - name: manual_psp
+        description: "Payment provider identifier that was used to send the money for this payment request manually in the psp portal"
+
+      - name: payment_request_payload
+        description: "JSON containing the details of the data used to create the payment request"
+
+      - name: psp_response_payload
+        description: "JSON with the payment provider response after the payment request was initiated"
+
+      - name: max_arrival_time
+        description: "Timestamp to specify max date when the money for this payment request is supposed to reach the beneficiary's bank account. This is used mostly for filtering and running payroll however it's NOT used for the actual payment process, so it is NOT guaranteed in any how that the money will actually arrive by this date"
+
+      - name: external_id
+        description: "Reference id passed to the final payment provider (example: JPMORGAN), if the provider is bts it references bts.PaymentRequests.uuid, it also represents the final payment provider idempotency key"
+
+      - name: psp_request_payload
+        description: "JSON with the payment request details sent to the payment provider. The content depends on the provider"
+
+      - name: beneficiary_profile_id
+        description: "The profile id of the beneficiary, referring public.profile.id"
