@@ -70,8 +70,8 @@ view: fact_wework_accesses {
 
   measure: count_distinct_contracts {
     type: count_distinct
-    sql: ${TABLE}."CONTRACT_ID"
-    drill_fields: [contract_id];;
+    sql: ${TABLE}."CONTRACT_ID";;
+    drill_fields: [contract_id]
   }
 
 
