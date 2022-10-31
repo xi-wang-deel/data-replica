@@ -17,8 +17,7 @@ order by 1,3
 ),
 
 initial_session_per_user as (
-select
-    heap_user_id
+select heap_user_id
 from first_sessions
 where landing_page like '%www.deel.com/%'
 and landing_page not like '%blog%'
@@ -28,7 +27,7 @@ and landing_page not like '%partners%'
 
 sessions_per_initial_landing_page as (
     select
-    date_trunc(month, bs.heap_session_time)::date session_date,
+    date_trunc(month, bs.heap_session_time)::date as session_date,
     count(distinct bs.heap_session_id) as total_sessions
 from initial_session_per_user ses
 left join {{ ref('base_sessions') }} bs
@@ -40,7 +39,7 @@ order by 1
 
 demo_events_per_initial_landing_page as (
 select
-    date_trunc(month, e.heap_session_timestamp)::date event_date,
+    date_trunc(month, e.heap_session_timestamp)::date as event_date,
     count(distinct e.heap_event_id) as total_events
 from initial_session_per_user ses
 left join {{ ref('events') }} e
@@ -73,8 +72,7 @@ group by 1
 order by 1
 )
 
-select
-    distinct
+select distinct
     date_trunc(month,dd.date) as date,
     de.total_events as initial_landing_page_demos,
     ss.total_sessions as initial_landing_page_sessions,
