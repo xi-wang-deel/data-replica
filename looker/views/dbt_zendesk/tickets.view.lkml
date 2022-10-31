@@ -3150,6 +3150,22 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: median_minutes_to_solve_number {
+    type: number
+    label: "Median Minutes to Solve (Technical)"
+    sql:median(${minutes_to_solve});;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
+  measure: median_hs_to_solve_number {
+    type: number
+    label: "Median Hs to Solve (Technical)"
+    sql:median(${hours_to_solve});;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+  }
+
   measure: median_minutes_to_solve_escalated {
     type: median
     sql:  ${minutes_to_solve} ;;
