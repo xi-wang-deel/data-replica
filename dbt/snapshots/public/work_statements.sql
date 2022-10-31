@@ -48,6 +48,7 @@ select
     paybeforeweekends as is_pay_before_weekends,
 
     signedat as signed_at,
+    amended_fields,
 
     createdat as created_at,
     updatedat as updated_at,
