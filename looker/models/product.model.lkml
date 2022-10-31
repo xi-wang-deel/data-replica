@@ -406,4 +406,11 @@ explore: fact_background_checks {
     sql_on: ${fact_background_checks.background_check_account_id} = ${dim_background_check_accounts.background_check_account_id} ;;
     relationship: many_to_one
   }
+
+  join: dim_organization {
+    from: dim_organization
+    type: left_outer #full outer because we might have accounts which were rejected, so we have them in accounts, but not in backfround checks
+    sql_on: ${fact_background_checks.organization_id} = ${dim_organization.organization_id} ;;
+    relationship: many_to_one
+  }
 }
