@@ -13,7 +13,7 @@ select
     type as event_type,
     nullif(time,'')::timestamp_tz as event_time,
     nullif(deleted,'')::boolean as deleted,
-    nullif(status,'') as status,
-    nullif(sla,'') as sla
+    nullif(status,'')::variant as status,
+    nullif(sla,'')::variant as sla
 from
     {{ source('api', 'zd_metric_events') }}
