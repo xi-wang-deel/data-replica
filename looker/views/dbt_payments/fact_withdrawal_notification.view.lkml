@@ -205,7 +205,7 @@ view: fact_withdrawal_notification {
     value_format: "0.0%"
   }
 
-  measure: count_rfis {
+  measure: count_rfi_notifications {
     type: sum
     sql:  case when ${notification_type} = 'RFI' then 1 else 0 end ;;
     drill_fields: [detail*]

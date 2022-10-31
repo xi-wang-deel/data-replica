@@ -251,73 +251,72 @@ view: fact_withdrawal {
     drill_fields: [detail*]
   }
 
+  measure: count_distinct_withdrawals {
+    type: count_distinct
+    sql: ${withdrawal_id};;
+    drill_fields: [detail*]
+  }
+
   measure: percent_crypto {
     type: number
     value_format: "0.00%"
-    sql: sum(case when ${payment_method} = 'coinbase' then 1 else 0 end) / ${count};;
+    sql: count(distinct case when ${payment_method} = 'coinbase' then ${withdrawal_id} end) / ${count};;
     drill_fields: [detail*]
   }
 
   measure: count_paid {
-    type: sum
+    type: count_distinct
     sql: case
-          when ${status} = 'paid'  then 1
-          else 0
+          when ${status} = 'paid' then ${withdrawal_id}
         end;;
     drill_fields: [detail*]
   }
 
   measure: count_cancelled {
-    type: sum
+    type: count_distinct
     sql: case
-            when ${status} = 'cancelled' then 1
-            else 0
+            when ${status} = 'cancelled' then ${withdrawal_id}
           end;;
     drill_fields: [detail*]
   }
 
   measure: count_failed {
-    type: sum
+    type: count_distinct
     sql: case
-            when ${status} = 'failed' then 1
-            else 0
+            when ${status} = 'failed' then ${withdrawal_id}
           end;;
     drill_fields: [detail*]
   }
 
   measure: count_automated {
-    type: sum
+    type: count_distinct
     sql: case
-          when ${automation_rule_id} > 0 or ${automation_rule_id} = -202 then 1
-          else 0
+          when ${automation_rule_id} > 0 or ${automation_rule_id} = -202 then ${withdrawal_id}
         end;;
     drill_fields: [detail*]
   }
 
   measure: count_swift {
-    type: sum
+    type: count_distinct
     sql: case
-          when ${type} = 'swift_code' then 1
-          else 0
+          when ${type} = 'swift_code' then ${withdrawal_id}
         end;;
     drill_fields: [detail*]
   }
 
   measure: count_paysend {
-    type: sum
+    type: count_distinct
     sql: case
-          when ${payment_method} = 'instant_card_transfer' then 1
-          else 0
+          when ${payment_method} = 'instant_card_transfer' then ${withdrawal_id}
         end;;
     drill_fields: [detail*]
   }
 
   measure: count_failed_or_cancelled_automatically {
-    type: sum
+    type: count_distinct
     sql_distinct_key: ${withdrawal_notifications.withdrawal_notification_id} ;;
     sql: case
-          when ${is_failed_automatically} = 'yes' then 1
-          else 0
+          when ${is_failed_automatically} = 'yes' then ${withdrawal_id}
         end;;
     drill_fields: [detail*]
     description: "Count withdrawals failed or/and cancelled automatically without manual intervention."
@@ -326,7 +325,7 @@ view: fact_withdrawal {
   measure: count_rfi {
     type: count_distinct
     sql: case
-          when ${withdrawal_notifications.notification_type} = 'RFI' then ${withdrawal_notifications.withdrawal_notification_id}
+          when ${withdrawal_notifications.notification_type} = 'RFI' then ${withdrawal_id}
         end;;
     drill_fields: [detail*]
   }
@@ -380,4 +379,10 @@ view: fact_withdrawal {
     description: "% of failed or/and cancelled withdrawals automatically in total failed or/and cancelled withdrawal volume."
   }
 
+  measure: pct_unique_withdrawal_on_rfi {
+    type: number
+    value_format: "0.00%"
+    sql: ${count_rfi}*1.0 / NULLIF(${count_distinct_withdrawals}, 0) ;;
+    drill_fields: [detail*]
+  }
 }
