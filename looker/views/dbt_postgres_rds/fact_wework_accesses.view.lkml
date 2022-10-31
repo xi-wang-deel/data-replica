@@ -67,4 +67,12 @@ view: fact_wework_accesses {
     sql: ${TABLE}."ID" ;;
     drill_fields: [id]
   }
+
+  measure: count_distinct_contracts {
+    type: count_distinct
+    sql: ${TABLE}."CONTRACT_ID"
+    drill_fields: [contract_id];;
+  }
+
+
 }
