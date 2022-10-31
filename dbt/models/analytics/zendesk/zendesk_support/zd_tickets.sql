@@ -606,6 +606,56 @@ base as (
         iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
         iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
         iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
+        case
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__eor_invoices__incorrect_amount',
+                    'eor__managing_existing_contract__eor_invoices__incorrect_deposit_amount',
+                    'eor__managing_existing_contract__eor_invoices__invoice_detail_request',
+                    'eor__managing_existing_contract__eor_invoices__missing_items_from_invoice')
+            then 'Invoice'
+            when tic.custom_root_cause_support ilike 'eor__managing_existing_contract__health_benefits__payout' then 'Healthcare'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__payroll_taxes__employee_tax_document__year_end_tax_documents',
+                    'eor__managing_existing_contract__payroll_taxes__employee_tax_document__tax_declarations',
+                    'eor__managing_existing_contract__payroll_taxes__general_country_taxation_question',
+                    'eor__managing_existing_contract__payroll_taxes__tax_breakdown')
+            then 'Tax'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_net_salary',
+                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_gross_salary',
+                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_prorata_salary',
+                    'eor__managing_existing_contract__terminations__final_payout__incorrect_prorata_salary_calculation')
+            then 'QA and Automation'
+            when tic.custom_root_cause_support
+                     in ('eor__managing_existing_contract__payroll__incorrect_payouts__incorrectly_taxed_adjustments',
+                         'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_allowance',
+                         'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_bonus',
+                        'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_expense')
+            then 'Adjustment'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_salary_payment',
+                    'eor__managing_existing_contract__payroll__incorrect_payouts__incorrect_taxation')
+            then 'Payroll Processing'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__terminations__final_payout__missing_13th/14th_salary',
+                    'eor__managing_existing_contract__payroll__missing_items_in_payroll__missing_13th/14th_salary')
+            then '13th/14th paycheck'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__payroll__one-off_payment_request' then 'Off cycle payroll'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__payroll__overtime_payment_request' then 'Overtime'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__payslip__incorrect_employee_details' then 'Employee Details'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__payslip__payslip_availability/missing_payslip',
+                    'eor__managing_existing_contract__payslip__unknown/dipsuted_deductions') then 'Payslips'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__pension__contribution_changes' then 'Pension'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__terminations__deposit_refund' then 'Deposit'
+            when tic.custom_root_cause_support
+                    in ('eor__managing_existing_contract__terminations__final_payout__severance_payout',
+                    'eor__managing_existing_contract__terminations__final_payout__vacation_accrual_payout')
+            then 'Offboarding Payments'
+            when tic.custom_root_cause_support = 'eor__managing_existing_contract__time-off__time-off_payment_calculation' then 'Time Off'
+            when tic.custom_root_cause_support = 'eor__setup_stage__quote__deposit_-_common_questions/issues' then 'Quotes'
+            when tic.custom_root_cause_support ilike 'gp__%' then 'Global Payroll'
+        end as core_ops_program,
         iff(tic.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false) as is_submitted_during_employee_onboarding
 
     from {{ source('zendesk_support', 'ticket') }} as tic
@@ -838,6 +888,7 @@ select
     t.is_resolution_sla_breached,
     t.is_first_reply_sla_breached,
     t.is_next_reply_sla_breached,
+    t.core_ops_program,
     t.is_submitted_during_employee_onboarding,
     case
         when t.form_name = 'Support Internal requests' and ti.was_incorrectly_escalated = true

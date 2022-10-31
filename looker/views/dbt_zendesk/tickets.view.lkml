@@ -89,6 +89,11 @@ view: tickets{
     sql: ${TABLE}.custom_root_cause_employee_experience_ ;;
   }
 
+  dimension: core_ops_program {
+    type: string
+    sql: ${TABLE}.core_ops_program ;;
+  }
+
   dimension: ex_escalated_ticket {
     type: string
     sql: ${TABLE}.custom_ex_escalated_ticket ;;
