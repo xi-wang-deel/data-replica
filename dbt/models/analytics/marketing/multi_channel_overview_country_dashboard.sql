@@ -69,52 +69,60 @@ other_split_logic_applied as (
 
 other_only_countries as (
     select
-        period,
-        country,
-        category,
-        sum(total) as total
-    from other_only
-    where total = other_total
-    group by 1,2,3
-),
-
-monthly_chan_share_base as (
-    select
-        date_trunc(month, period) as month,
-        country,
-        channel,
-        category,
-        sum(unattributed_and_attributed) as unattributed_and_attributed
-    from other_split_logic_applied
+        oo.period,
+        dc.deel_region as region,
+        oo.country,
+        oo.category,
+        sum(oo.total) as total
+    from other_only oo
+    left join --analytics.dbt.dim_country dc
+        {{ ref('dim_country') }} as dc
+        on dc.name = oo.country
+    where oo.total = oo.other_total
     group by 1,2,3,4
 ),
 
-monthly_chan_share as (
+monthly_chan_share_base_region as (
+    select
+        date_trunc(month, osla.period) as month,
+        dc.deel_region as region,
+        osla.channel,
+        osla.category,
+        sum(osla.unattributed_and_attributed) as unattributed_and_attributed
+    from other_split_logic_applied osla
+    left join --analytics.dbt.dim_country dc
+        {{ ref('dim_country') }} as dc
+        on dc.name = osla.country
+    group by 1,2,3,4
+),
+
+monthly_chan_share_region as (
     select
         month,
-        country,
+        region,
         channel,
         category,
         unattributed_and_attributed,
-        sum(unattributed_and_attributed) over (partition by month, country, category) as total_attributed,
-        (unattributed_and_attributed * 1.0 / sum(unattributed_and_attributed) over (partition by month, country, category)) as chan_share
-    from monthly_chan_share_base
+        sum(unattributed_and_attributed) over (partition by month, region, category) as total_attributed,
+        (unattributed_and_attributed * 1.0 / sum(unattributed_and_attributed) over (partition by month, region, category)) as chan_share
+    from monthly_chan_share_base_region
 ),
 
 other_only_attributed as (
     select
         oc.period,
         oc.country,
+        oc.region,
         mcs.channel,
         oc.category,
         mcs.chan_share,
         sum(oc.total) * mcs.chan_share as attributed
     from other_only_countries oc
-    left join monthly_chan_share mcs
+    left join monthly_chan_share_region mcs
         on date_trunc(month, oc.period) = mcs.month
-        and oc.country = mcs.country
+        and oc.region = mcs.region
         and oc.category = mcs.category
-    group by 1,2,3,4,5
+    group by 1,2,3,4,5,6
 ),
 
 unioned as (
@@ -133,7 +141,7 @@ unioned as (
     union
     select
         period,
-        null as region,
+        region,
         country,
         channel,
         category,
@@ -165,13 +173,13 @@ final_metrics as (
         rt.region_tier as tier,
         u.country,
         u.channel,
-        sum(case when u.category = 'attribution_uniques' then round(u.unattributed_and_attributed, 1) else 0 end) as uniques,
-        sum(case when u.category = 'attribution_demo_form_submitted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_form_submitted,
-        sum(case when u.category = 'attribution_demo_booked' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_booked,
-        sum(case when u.category = 'attribution_demo_completed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_completed,
-        sum(case when u.category = 'attribution_demo_converted' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_converted,
-        sum(case when u.category = 'attribution_demo_closed' then round(u.unattributed_and_attributed, 1) else 0 end) as demo_closed,
-        sum(case when u.category = 'attribution_revenue' then round(u.unattributed_and_attributed, 1) else 0 end) as revenue,
+        sum(case when u.category = 'attribution_uniques' then u.unattributed_and_attributed else 0 end) as uniques,
+        sum(case when u.category = 'attribution_demo_form_submitted' then u.unattributed_and_attributed else 0 end) as demo_form_submitted,
+        sum(case when u.category = 'attribution_demo_booked' then u.unattributed_and_attributed else 0 end) as demo_booked,
+        sum(case when u.category = 'attribution_demo_completed' then u.unattributed_and_attributed else 0 end) as demo_completed,
+        sum(case when u.category = 'attribution_demo_converted' then u.unattributed_and_attributed else 0 end) as demo_converted,
+        sum(case when u.category = 'attribution_demo_closed' then u.unattributed_and_attributed else 0 end) as demo_closed,
+        sum(case when u.category = 'attribution_revenue' then u.unattributed_and_attributed else 0 end) as revenue,
         sum(case when u.category = 'platform_data' then u.ad_spend else 0 end) as ad_spend,
         sum(case when u.category = 'platform_data' then u.impressions else 0 end) as impressions,
         sum(case when u.category = 'platform_data' then u.clicks else 0 end) as clicks

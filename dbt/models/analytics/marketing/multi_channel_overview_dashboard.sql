@@ -24,7 +24,6 @@ attribution_whole_funnel as (
         category,
         sum(occurences) as occurences
     from {{ ref('attribution_whole_funnel') }}
-    where channel not in ('intercom', 'self_signup', 'event', 'webinar') --, 'partnerships')
     group by 1,2,3
     order by 1 desc,3,2,4 desc
 ),
