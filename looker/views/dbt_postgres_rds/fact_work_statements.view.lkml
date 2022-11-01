@@ -33,7 +33,7 @@ view: fact_work_statements {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CLIENT_SIGNED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CLIENT_SIGNED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: completion {
@@ -66,7 +66,7 @@ view: fact_work_statements {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CONTRACTOR_SIGNED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CONTRACTOR_SIGNED_AT" AS TIMESTAMP_NTZ)  ;;
   }
 
   dimension_group: created {
@@ -80,7 +80,7 @@ view: fact_work_statements {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: currency {
