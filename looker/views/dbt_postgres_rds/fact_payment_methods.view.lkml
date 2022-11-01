@@ -91,6 +91,6 @@ view: fact_payment_methods {
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [profile_id]
   }
 }
