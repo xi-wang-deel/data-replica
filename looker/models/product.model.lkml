@@ -397,6 +397,10 @@ explore: manual_screenings_per_active_contractor {
   label: "Manual screenings per active contractor and EOR"
 }
 
+explore : website_metrics {
+  label: "Growth Product - Website metrics"
+}
+
 explore: fact_background_checks {
   label: "Background checks"
   from: fact_background_checks
