@@ -2,6 +2,12 @@ view: fact_work_statements {
   sql_table_name: "DBT_POSTGRES_RDS"."FACT_WORK_STATEMENTS"
     ;;
 
+  dimension: work_statement_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}."WORK_STATEMENT_ID" ;;
+  }
+
   dimension: amended_fields {
     type: string
     sql: ${TABLE}."AMENDED_FIELDS" ;;
@@ -250,28 +256,30 @@ view: fact_work_statements {
     sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: work_statement_id {
-    type: number
-    sql: ${TABLE}."WORK_STATEMENT_ID" ;;
-  }
+
+  #####################
+  # CUSTOM DIMENSIONS
+  #####################
 
   dimension: time_for_client_to_sign_amendment {
     type: number
-    sql: case when datediff(millisecond, ${created_date}, ${client_signed_at_date}) > 0 then
-                   datediff(minute, ${created_date}, ${client_signed_at_date}) / 60
-              end;;
+    sql: datediff(minute, ${created_date}, ${client_signed_at_date}) / 60;;
   }
 
   dimension: time_for_contractor_to_sign_amendment {
     type: number
-    sql: case when datediff(millisecond, ${client_signed_at_date}, ${contractor_signed_at_date}) > 0 then
-                   datediff(minute, ${client_signed_at_date}, ${contractor_signed_at_date}) / 60
-              end;;
+    sql: datediff(minute, ${client_signed_at_date}, ${contractor_signed_at_date}) / 60;;
   }
+
+
+
+  ###############
+  # MEASURES
+  ###############
 
   measure: count {
     type: count
-    drill_fields: [custom_name, job_title_name]
+    drill_fields: [work_statement_id]
   }
 
   measure: count_distinct_ws {
@@ -282,7 +290,6 @@ view: fact_work_statements {
 
   measure: avg_time_amendment_signed_by_client {
     type: average
-    value_format: "0.00"
     label: "Avg. Time for client to sign amendment."
     sql: ${time_for_client_to_sign_amendment} ;;
   }
