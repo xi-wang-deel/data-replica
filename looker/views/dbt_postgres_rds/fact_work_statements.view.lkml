@@ -282,6 +282,7 @@ view: fact_work_statements {
 
   measure: avg_time_amendment_signed_by_client {
     type: average
+    value_format: "0.00"
     label: "Avg. Time for client to sign amendment."
     sql: ${time_for_client_to_sign_amendment} ;;
   }
@@ -294,6 +295,7 @@ view: fact_work_statements {
 
   measure: avg_time_amendment_signed_by_contractor {
     type: average
+    value_format: "0.00"
     label: "Avg. Time for contractor to sign amendment."
     sql: ${time_for_contractor_to_sign_amendment} ;;
   }
