@@ -74,14 +74,14 @@ view: website_metrics {
     label: "Core Website - Conversion Rate"
     type: max
     value_format: "0.00\%"
-    sql: (${initial_landing_page_demos} / ${initial_landing_page_sessions})*100 ;;
+    sql: (${initial_landing_page_demos} / NULLIF(${initial_landing_page_sessions},0))*100 ;;
   }
 
   measure: pageviews_per_session {
     label: "Page views pers session"
     type: max
     value_format: "0.00"
-    sql: ${total_core_pageviews} / ${total_core_sessions} ;;
+    sql: ${total_core_pageviews} / NULLIF(${total_core_sessions},0) ;;
   }
 
 }

@@ -5,6 +5,8 @@
     tags = ["hourly", "product", "tags"]
 ) }}
 
+{% set website_events_session_date_since = '2022-07-01' %} -- the date we have in Heap for the demos is from 07.2022, so all we are adjusting all the other data to it
+
 with first_sessions as (
 select
     heap_user_id,
@@ -19,10 +21,10 @@ order by 1,3
 initial_session_per_user as (
 select heap_user_id
 from first_sessions
-where landing_page like '%www.deel.com/%'
-and landing_page not like '%blog%'
-and landing_page not like '%www.deel.com/inbound-general%'
-and landing_page not like '%partners%'
+where landing_page ilike '%www.deel.com/%'
+and landing_page not ilike '%blog%'
+and landing_page not ilike '%www.deel.com/inbound-general%'
+and landing_page not ilike '%partners%'
 ),
 
 sessions_per_initial_landing_page as (
@@ -32,7 +34,7 @@ sessions_per_initial_landing_page as (
 from initial_session_per_user ses
 left join {{ ref('base_sessions') }} bs
     on bs.heap_user_id = ses.heap_user_id
-where session_date >= '2022-07-01'
+where session_date >= '{{ website_events_session_date_since }}'
 group by 1
 order by 1
 ),
@@ -44,7 +46,7 @@ select
 from initial_session_per_user ses
 left join {{ ref('events') }} e
 on e.heap_user_id = ses.heap_user_id
-where event_date >= '2022-07-01'
+where event_date >= '{{ website_events_session_date_since }}'
    and e.event_name = 'Web - Submit - Request a demo - Book a call'
 group by 1
 order by 1
@@ -55,7 +57,7 @@ select
     date_trunc(month,heap_session_timestamp)::date as session_date,
     count(distinct heap_session_id) as count_sessions
 from {{ ref('pageviews') }}
-where session_date >= '2022-07-01'
+where session_date >= '{{ website_events_session_date_since }}'
     and (heap_landing_page like '%www.deel.com/%' or heap_landing_page like '%www.letsdeel.com/%')
 group by 1
 order by 1
@@ -66,7 +68,7 @@ select
     date_trunc(month,pageview_timestamp)::date as pageview_date,
     count(distinct heap_event_id) as count_pageviews
 from {{ ref('pageviews') }}
-where pageview_date >= '2022-07-01'
+where pageview_date >= '{{ website_events_session_date_since }}'
     and (heap_domain like '%www.deel.com%' or heap_domain like '%www.letsdeel.com%')
 group by 1
 order by 1
