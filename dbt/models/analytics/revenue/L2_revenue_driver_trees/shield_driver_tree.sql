@@ -8,12 +8,12 @@
 with shield_revenue_input as (
     select
            fr.contract_id,
-           date_trunc('month', fr.revenue_date) as analysed_mth,
+               date_trunc('month', fr.revenue_date) as analysed_mth,
            avg(fr.fx_rate) as fx_rate,
            round(sum(fr.revenue_in_usd)) as revenue_in_usd
     from {{ ref('fact_revenues') }} fr
     where
-        fr.revenue_stream_id in (5) -- deel shield revenue strem
+        fr.revenue_stream_id in (5) -- deel shield revenue stream
         and fr.contract_id is not null
     group by 1,2
 ),
@@ -118,11 +118,10 @@ select
     end as level_2,
     case
         when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('completed') then '1.1.1) Contract ended'
-        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('user_cancelled') then '1.1.2) Client or contractor cancelled contract'
-        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('cancelled') then '1.1.2) Client or contractor cancelled contract'
-        when level_2 = '1.1) No payment' and fc.completed_at is null and pci.contract_id is null and oci.contract_id is null then '1.1.4) No work submitted'
-        when level_2 = '1.1) No payment' and fc.completed_at is null and fc.status in ('cancelled', 'user_cancelled') then '1.1.5) Contract ended before start'
-        when level_2 = '1.1) No payment' then '1.1.6) Unknown'
+        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('user_cancelled', 'cancelled') then '1.1.2) Client or contractor cancelled contract'
+        when level_2 = '1.1) No payment' and fc.completed_at is null and pci.contract_id is null and oci.contract_id is null then '1.1.3) No work submitted'
+        when level_2 = '1.1) No payment' and fc.completed_at is null and fc.status in ('cancelled', 'user_cancelled') then '1.1.4) Contract ended before start'
+        when level_2 = '1.1) No payment' then '1.1.5) Unknown'
     end as level_3,
     1 as count_number_of_contracts,
     coalesce(fq.previous_revenue,0) as prev_revenue,
