@@ -16,7 +16,7 @@ view: fact_payments {
     type: string
     sql: ${TABLE}."BENEFICIARY_SWIFT" ;;
   }
-  
+
   dimension: client_ref {
     type: string
     sql: ${TABLE}."TRANSACTION_ID" ;;
@@ -104,6 +104,11 @@ view: fact_payments {
   dimension: provider_ref {
     type: string
     sql: ${TABLE}."PROVIDER_REF" ;;
+  }
+
+  dimension: legal_type {
+    type: string
+    sql: ${TABLE}."LEGAL_TYPE" ;;
   }
 
   dimension: result {
