@@ -70,7 +70,7 @@ other_split_logic_applied as (
 other_only_countries as (
     select
         oo.period,
-        dc.deel_region as region,
+        coalesce(dc.deel_region, 'NAM') as region,
         oo.country,
         oo.category,
         sum(oo.total) as total
