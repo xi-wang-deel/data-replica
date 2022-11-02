@@ -20,6 +20,7 @@ explore: chatloads_payments_peruser {}
 explore: chatloads_per_active_contract {}
 explore: zd_chatloads_per_active {}
 explore: zd_cx_root_cause_aggregation {}
+explore: help_support_fast_lane {}
 
 include: "../views/dbt_zendesk/agent.explore"
 include: "../views/dbt_zendesk/agents_activity.explore"

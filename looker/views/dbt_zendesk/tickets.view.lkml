@@ -412,6 +412,66 @@ view: tickets{
     description: "Is true if Next Reply Time was breached at least once."
   }
 
+  dimension_group: resolution_time_breached_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.agent_work_time_breached_at ;;
+  }
+
+  dimension: hs_since_resolution_time_breach{
+    type: number
+    sql: datediff(hour, ${resolution_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
+  dimension_group: first_reply_time_breached_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_reply_time_breached_at ;;
+  }
+
+  dimension: hs_since_first_reply_time_breach{
+    type: number
+    sql: datediff(hour, ${first_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
+  dimension_group: next_reply_time_breached_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.next_reply_time_breached_at ;;
+  }
+
+  dimension: hs_since_next_reply_time_breach{
+    type: number
+    sql: datediff(hour, ${next_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;

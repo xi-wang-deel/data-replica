@@ -514,6 +514,9 @@ explore: eor_payslip_approvals {
   }
 }
 
+explore: pit_operational_tracking {
+  from: dim_pit_operational_tracking}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
