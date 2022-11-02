@@ -17,7 +17,7 @@ with zd_solved_at as (
 select
    fl._row as id_row,
    fl.requester,
-   fl.time as created_time,
+   fl.time::timestamp as created_time,
    fl.department as requester_department,
    fl.reason_for_fast_lane,
    fl.zendesk_link,
@@ -29,7 +29,7 @@ select
    fl.contract_link as admin_contract_link,
    fl.issue_description,
    fl.approver,
-   nullif(fl.approval_time, 'NA') as approval_time,
+   nullif(fl.approval_time, 'NA')::timestamp as approval_time,
    t.status as zd_status,
    t.custom_root_cause_support as zd_root_cause,
    t.custom_country as zd_country,
