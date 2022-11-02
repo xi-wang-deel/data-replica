@@ -262,6 +262,7 @@ view: fact_payment_requests {
 
   measure: amount_usd_paid {
     type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: case when ${status} = 'COMPLETED' then ${amount_usd} end ;;
     description: "Total amount paid in USD (where status was completed)"
   }
