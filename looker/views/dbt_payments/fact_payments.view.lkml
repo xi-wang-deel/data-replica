@@ -108,6 +108,7 @@ view: fact_payments {
 
   dimension: legal_type {
     type: string
+    description: "Uses saved withdrawal method settings: PRIVATE - withdrawals to own account, BUSINESS - to someone else’s account"
     sql: ${TABLE}."LEGAL_TYPE" ;;
   }
 
