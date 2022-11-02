@@ -30,6 +30,7 @@ select
    fl.issue_description,
    fl.approver,
    nullif(fl.approval_time, 'NA')::timestamp as approval_time,
+   zdu.name as zd_ticket_assignee,
    t.status as zd_status,
    t.custom_root_cause_support as zd_root_cause,
    t.custom_country as zd_country,
@@ -45,3 +46,5 @@ left join {{ ref('fact_jira_issues') }} as ji
     on ji.issue_key = jira_issue_link
 left join zd_solved_at as zt
     on zendesk_ticket_link::number = zt.ticket_id
+left join {{ ref('zd_users') }} as zdu
+    on t.assignee_id = zdu.id

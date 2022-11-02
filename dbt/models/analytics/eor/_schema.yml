@@ -2174,3 +2174,13 @@ models:
 
       - name: event_timestamp
         description: "Date when event occurred."
+
+  - name: dim_pit_operational_tracking
+    description: |
+
+      Owner: Javier Gamboa
+
+      Table contains Core Ops KPI events related to EOR Payroll. Log is based on gsheet data ingest.
+    columns:
+      - name: row_id
+        description: "Unique key - technical."
