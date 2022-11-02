@@ -122,7 +122,8 @@ select
     pds.design_system_alignment_tickets_solved,
     pds.design_system_refactoring_tickets_solved,
     pds.design_system_redesign_tickets_solved,
-    pds.total_design_system_refactoring_tickets_per_epic
+    pds.total_design_system_refactoring_tickets_per_epic,
+    case when array_to_string(issues.labels_array, ', ') like '%DES-Refactoring%' then 1 end as design_system_refactoring_ticket
     from
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues

@@ -153,6 +153,13 @@ view: product_roadmap_labels {
     label: "Total Refactoring Tickets"
     sql: ${TABLE}."TOTAL_DESIGN_SYSTEM_REFACTORING_TICKETS_PER_EPIC" ;;
   }
+
+    dimension: design_system_refactoring_ticket {
+    type: number
+    label: "Refactoring Ticket"
+    sql: ${TABLE}."DESIGN_SYSTEM_REFACTORING_TICKET" ;;
+  }
+
   ########################
   # Dimension Custom #####
   ########################
@@ -509,6 +516,25 @@ view: product_roadmap_labels {
     value_format_name: percent_2
     label: "Redesign ticket Completion"
     sql: ${redesign_tickets_completed} / nullif(${distinct_epics},0);;
+  }
+
+  measure: design_system_refactoring_ticket_number {
+    type: sum
+    label: "Refactoring tickets Per Epic"
+    sql: ${design_system_refactoring_ticket};;
+  }
+
+  measure: design_system_refactoring_tickets_resolved {
+    type: count_distinct
+    label: "Refactoring tickets Resolved Per Epic"
+    sql: case when ${design_system_refactoring_ticket} is not null and ${status_name} = 'Resolved' then ${issue_id} end;;
+  }
+
+  measure: design_system_refactoring_percent_2 {
+    type: number
+    value_format_name: percent_2
+    label: "Refactoring ticket Completion"
+    sql: ${design_system_refactoring_tickets_resolved} / nullif(${design_system_refactoring_ticket_number},0);;
   }
 
 ## the following 3 metrics are custom made for Design system team Q3 2021 OKR
