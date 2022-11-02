@@ -22,6 +22,7 @@ select
     ev.system_modstamp,
     ev.is_recurrence,
     ev.duration_in_minutes,
+    ev.designated_assignee_cp_c as assigned,
 
     ev.type,
     ev.event_subtype,
