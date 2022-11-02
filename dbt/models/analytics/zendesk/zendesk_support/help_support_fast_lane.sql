@@ -1,0 +1,47 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "zendesk_support",
+    tags = ["zendesk_support"]
+) }}
+
+with zd_solved_at as (
+    select
+        t.ticket_id,
+        max(case when t.field_name = 'status' and t.value = 'solved' then t.updated end) as solved_at
+    from
+        {{ ref('zd_tickets_field_history') }} as t
+    group by 1
+)
+
+select
+   fl._row as id_row,
+   fl.requester,
+   fl.time as created_time,
+   fl.department as requester_department,
+   fl.reason_for_fast_lane,
+   fl.zendesk_link,
+   nullif(split_part(fl.zendesk_link, '/tickets/', 2),'') as zendesk_ticket_link,
+   fl.jira_link,
+   split_part(fl.jira_link, '/browse/', 2) as jira_issue_link,
+   fl.jira_assignee,
+   fl.customer_s_email as customer_email,
+   fl.contract_link as admin_contract_link,
+   fl.issue_description,
+   fl.approver,
+   nullif(fl.approval_time, 'NA') as approval_time,
+   t.status as zd_status,
+   t.custom_root_cause_support as zd_root_cause,
+   t.custom_country as zd_country,
+   t.sf_tier as zd_customer_tier,
+   t.tags as zd_admin_tags,
+   zt.solved_at as zd_solved_at,
+   ji.status_category as ji_status_category,
+   ji.resolved_at as ji_resolved_at
+from {{ source('zendesk_support', 'help_support_fast_lane') }} as fl
+left join {{ ref('zd_tickets') }} as t
+    on zendesk_ticket_link::number = t.id
+left join {{ ref('fact_jira_issues') }} as ji
+    on ji.issue_key = jira_issue_link
+left join zd_solved_at as zt
+    on zendesk_ticket_link::number = zt.ticket_id

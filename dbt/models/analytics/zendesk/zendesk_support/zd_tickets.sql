@@ -375,7 +375,10 @@ zd_all_metrics_events as (
         ticket_id,
         count(case when metric = 'agent_work_time' and event_type = 'breach' then ticket_id end) as count_agent_work_time_breach,
         count(case when metric = 'reply_time' and event_type = 'breach' and instance_id = 1 then ticket_id end) as count_first_reply_time_breach,
-        count(case when metric = 'reply_time' and event_type = 'breach' and instance_id != 1 then ticket_id end) as count_next_reply_time_breach
+        count(case when metric = 'reply_time' and event_type = 'breach' and instance_id != 1 then ticket_id end) as count_next_reply_time_breach,
+        max(case when metric = 'agent_work_time' and event_type = 'breach' then event_time  end) as agent_work_time_breached_at,
+        max(case when metric = 'reply_time' and event_type = 'breach' and instance_id = 1 then event_time  end) as first_reply_time_breached_at,
+        max(case when metric = 'reply_time' and event_type = 'breach' and instance_id != 1 then event_time  end) as next_reply_time_breached_at
     from {{ ref('zd_all_metrics_events') }}
     where deleted = false
     and ticket_id is not null
@@ -606,6 +609,9 @@ base as (
         iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
         iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
         iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
+        ame.agent_work_time_breached_at,
+        ame.first_reply_time_breached_at,
+        ame.next_reply_time_breached_at,
         case
             when tic.custom_root_cause_support
                     in ('eor__managing_existing_contract__eor_invoices__incorrect_amount',
@@ -888,6 +894,9 @@ select
     t.is_resolution_sla_breached,
     t.is_first_reply_sla_breached,
     t.is_next_reply_sla_breached,
+    t.agent_work_time_breached_at,
+    t.first_reply_time_breached_at,
+    t.next_reply_time_breached_at,
     t.core_ops_program,
     t.is_submitted_during_employee_onboarding,
     case
