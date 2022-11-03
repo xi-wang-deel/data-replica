@@ -31,8 +31,8 @@ hofy_fees as (
         inv.issued_at,
         c.currency,
         abs(hr.total) as rev_amount,
-        coalesce(inv.currency_rates['rates'][hr.currency],1)::numeric(38,8) as rate,
-        inv.currency_rates['risks'][hr.currency]::numeric(38,8) as fx_risks,
+        coalesce(inv.currency_rates['rates'][c.currency],1)::numeric(38,8) as rate,
+        inv.currency_rates['risks'][c.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
     from
