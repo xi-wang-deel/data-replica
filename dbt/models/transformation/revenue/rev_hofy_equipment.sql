@@ -67,7 +67,7 @@ select
     hf.real_contract_oid,
     hf.invoice_description,
     hf.profile_id,
-    hf.team_id
+    hf.team_id,
     hf.paid_at,
     hf.issued_at,
     hf.currency,
