@@ -363,12 +363,18 @@ select distinct
     -- mrr.gp_mrr -- TODO to be added later once invoices for GP are there, or after revising MRR
 
     -- TODO: Remove window functions
-    first_value(fil.channel_first_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_channel_first,
-    first_value(fil.channel_last_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_channel_last,
-    first_value(fil.campaign_first_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_campaign_first,
-    first_value(fil.campaign_last_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_campaign_last,
-    first_value(fil.ad_first_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_ad_first,
-    first_value(fil.ad_last_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_ad_last,
+    coalesce(first_value(fil.channel_first_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.channel_first_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_channel_first,
+    coalesce(first_value(fil.channel_last_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.channel_last_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_channel_last,
+    coalesce(first_value(fil.campaign_first_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.campaign_first_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_campaign_first,
+    coalesce(first_value(fil.campaign_last_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.campaign_last_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_campaign_last,
+    coalesce(first_value(fil.ad_first_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.ad_first_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_ad_first,
+    coalesce(first_value(fil.ad_last_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.ad_last_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_ad_last,
     first_value(sso.shared_partner_ref_code) ignore nulls over(partition by bo.organization_id order by sso.opportunity_created_date asc) as partner_ref_code
 from {{ ref('base_organization') }} bo
     left join {{ active_snapshot('salesforce_accounts_snapshot') }} psa
@@ -389,6 +395,8 @@ from {{ ref('base_organization') }} bo
         on sso.account_id = ssa.account_id
     left join {{ ref('fact_inbound_leads') }} fil
         on fil.opportunity_id = sso.opportunity_id
+    left join {{ ref('fact_outbound_leads') }} fol
+        on fol.opportunity_id = sso.opportunity_id
     left join first_date_for_organization fdfo
         on fdfo.organization_id = bo.organization_id
         and fdfo.first_org_date is not null
