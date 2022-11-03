@@ -297,5 +297,5 @@ from
         on ra.lead_contact_id = sf.id
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom',
                          'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn',
-                         'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy')
+                         'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy', 'Inbound-Tradeshow')
 order by sf.created_date desc
