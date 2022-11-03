@@ -5,30 +5,29 @@
     tags = ["payments", "hourly", "transform"]
 ) }}
 
-with conversion as (
-    select
-        fxt.conversion_date::date as fx_date,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
-)
-
 select
-    t.payment_transaction_id,
-    t.provider,
-    t.provider_ref,
-    t.type,
-    t.account,
-    (t.amount * -1) as amount,
-    t.currency,
-    t.description,
-    t.data,
-    t.created_at,
-    cs.rate as fixerio_rate
+    payment_transaction_id,
+    provider,
+    provider_ref,
+    type,
+    account,
+    amount,
+    currency,
+    description,
+    data,
+    created_at,
+    fixerio_rate,
+    payment_type,
+    review_status,
+    first_status_change_by_agent_timestamp,
+    status_changed_by_agent_to_completed_timestamp,
+    status_changed_by_agent_to_in_progress_timestamp,
+    status_changed_by_agent_to_skipped_timestamp,
+    status_changed_by_agent_to_pending_timestamp,
+    hours_to_first_status_change_by_agent,
+    is_first_status_change_duration_sla_breached,
+    hours_to_completed_by_agent,
+    is_completed_duration_sla_breached
 from
-    {{ active_snapshot('payment_transactions_snapshot') }} as t
-    left join conversion as cs
-        on t.created_at::date = cs.fx_date
-        and t.currency = cs.to_currency
+    {{ ref('base_payment_transactions') }}
+

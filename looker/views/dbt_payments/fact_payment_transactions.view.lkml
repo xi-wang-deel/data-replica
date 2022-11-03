@@ -72,24 +72,124 @@ view: fact_payment_transactions {
     sql: ${TABLE}."FIXERIO_RATE" ;;
   }
 
-   #######################
-  # CUSTOM DIMENSIONS
+  dimension: payment_type {
+    type: string
+    sql: ${TABLE}."PAYMENT_TYPE" ;;
+  }
+
+  dimension: review_status {
+    type: string
+    sql: ${TABLE}."REVIEW_STATUS" ;;
+  }
+
+  dimension: is_first_status_change_duration_sla_breached {
+    type: string
+    sql: ${TABLE}."IS_FIRST_STATUS_CHANGE_DURATION_SLA_BREACHED" ;;
+  }
+
+  dimension: is_completed_duration_sla_breached {
+    type: string
+    sql: ${TABLE}."IS_COMPLETED_DURATION_SLA_BREACHED" ;;
+  }
+
+  dimension: hours_to_first_status_change_by_agent {
+    type: number
+    sql: ${TABLE}."HOURS_TO_FIRST_STATUS_CHANGE_BY_AGENT" ;;
+  }
+
+  dimension: hours_to_completed_by_agent {
+    type: number
+    sql: ${TABLE}."HOURS_TO_COMPLETED_BY_AGENT" ;;
+  }
+
+  dimension_group: first_status_change_by_agent {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_STATUS_CHANGE_BY_AGENT_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: status_changed_by_agent_to_completed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."STATUS_CHANGED_BY_AGENT_TO_COMPLETED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: status_changed_by_agent_to_in_progress {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."STATUS_CHANGED_BY_AGENT_TO_IN_PROGRESS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: status_changed_by_agent_to_skipped {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."STATUS_CHANGED_BY_AGENT_TO_SKIPPED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: status_changed_by_agent_to_pending {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."STATUS_CHANGED_BY_AGENT_TO_PENDING_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  #######################
+  #  CUSTOM DIMENSIONS  #
   #######################
 
   #######################
-  # MEASURES
+  #      MEASURES       #
   #######################
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [detail*]
   }
 
   measure: sum_transactions_amount {
     type: sum
     precision: 2
     sql: ${amount};;
-    drill_fields: []
+    drill_fields: [detail*]
   }
 
   measure: count_distinct_accounts {
@@ -100,6 +200,77 @@ view: fact_payment_transactions {
   measure: count_distinct_currency {
     type: count_distinct
     sql:  ${currency} ;;
+  }
+
+  measure: count_completed_by_agent {
+    type: count
+    filters: [hours_to_completed_by_agent: ">=0"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_completed_by_agent_sla_breached {
+    type: count
+    filters: [is_completed_duration_sla_breached: "true"]
+    drill_fields: [detail*]
+  }
+
+  measure: pct_completed_by_agent_sla_breached {
+    type: number
+    sql: ${count_completed_by_agent_sla_breached} / nullif(${count_completed_by_agent}, 0) ;;
+    value_format: "0.00%"
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_completed_by_agent {
+    type: average
+    sql: ${hours_to_completed_by_agent} ;;
+    filters: [hours_to_completed_by_agent: ">=0"]
+    value_format: "0.0"
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_first_status_change_by_agent {
+    type: average
+    sql: ${hours_to_first_status_change_by_agent} ;;
+    filters: [hours_to_first_status_change_by_agent: ">=0"]
+    value_format: "0.0"
+    drill_fields: [detail*]
+  }
+
+  measure: median_hours_to_completed_by_agent {
+    type: number
+    sql: median(${hours_to_completed_by_agent}) ;;
+    value_format: "0.0"
+    drill_fields: [detail*]
+  }
+
+  measure: median_hours_to_first_status_change_by_agent {
+    type: number
+    sql: median(${hours_to_first_status_change_by_agent}) ;;
+    value_format: "0.0"
+    drill_fields: [detail*]
+  }
+
+################
+#     SETS     #
+################
+
+  set: detail {
+    fields: [
+      payment_transaction_id,
+      provider,
+      type,
+      payment_type,
+      amount,
+      currency,
+      fx_rate,
+      review_status,
+      created_time,
+      first_status_change_by_agent_time,
+      status_changed_by_agent_to_completed_time,
+      hours_to_first_status_change_by_agent,
+      hours_to_completed_by_agent
+    ]
   }
 
 }
