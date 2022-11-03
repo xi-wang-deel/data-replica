@@ -532,6 +532,7 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Other' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Growth' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'HRIS' THEN ${ticket_counts}/NULLIF(${total_active_clients}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Extra' THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0)
         END ;;
     drill_fields: [issue_details*]
   }
