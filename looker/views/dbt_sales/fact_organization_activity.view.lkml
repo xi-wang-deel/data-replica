@@ -10,20 +10,20 @@ view: fact_organization_activity {
     sql: CONCAT(${TABLE}."DATE", ${TABLE}."ORGANIZATION_ID") ;;
   }
 
-  dimension: h_contractor_contracts_active {
+  dimension: h_contractor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."CONTRACTOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."CONTRACTOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: ever_had_eor_contracts_active {
+  dimension: ever_had_eor_contracts_payable {
     type: yesno
-    sql: ${TABLE}."EVER_HAD_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."EVER_HAD_EOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: ever_had_contractor_contracts_active {
+  dimension: ever_had_contractor_contracts_payable {
     type: yesno
-    sql: ${TABLE}."EVER_HAD_CONTRACTOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."EVER_HAD_CONTRACTOR_CONTRACTS_PAYABLE" ;;
   }
 
   dimension: new_or_existing_company {
@@ -31,10 +31,10 @@ view: fact_organization_activity {
     sql: ${TABLE}."NEW_OR_EXISTING_COMPANY" ;;
   }
 
-  dimension: h_new_contractor_contracts_active {
+  dimension: h_new_contractor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_CONTRACTOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."NEW_CONTRACTOR_CONTRACTS_PAYABLE" ;;
   }
 
 
@@ -74,64 +74,64 @@ view: fact_organization_activity {
     sql: ${TABLE}."DPA_REVENUE_MTD" ;;
   }
 
-  dimension: h_eor_contracts_active {
+  dimension: h_eor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."TOTAL_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."TOTAL_EOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_deel_eor_contracts_active {
+  dimension: h_deel_eor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."DEEL_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."DEEL_EOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_partner_eor_contracts_active {
+  dimension: h_partner_eor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."PARTNER_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."PARTNER_EOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_affiliate_eor_contracts_active {
+  dimension: h_affiliate_eor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."AFFILIATE_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."AFFILIATE_EOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_free_eor_contracts_active {
+  dimension: h_free_eor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."FREE_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."FREE_EOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_new_eor_contracts_active {
+  dimension: h_new_eor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_TOTAL_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."NEW_TOTAL_EOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_new_deel_eor_contracts_active {
+  dimension: h_new_deel_eor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_DEEL_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."NEW_DEEL_EOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_new_partner_eor_contracts_active {
+  dimension: h_new_partner_eor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_PARTNER_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."NEW_PARTNER_EOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_new_affiliate_eor_contracts_active {
+  dimension: h_new_affiliate_eor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_AFFILIATE_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."NEW_AFFILIATE_EOR_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_new_free_eor_contracts_active {
+  dimension: h_new_free_eor_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_FREE_EOR_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."NEW_FREE_EOR_CONTRACTS_PAYABLE" ;;
   }
 
   dimension: h_eor_revenue {
@@ -194,16 +194,16 @@ view: fact_organization_activity {
     sql: ${TABLE}."OTHER_REVENUE_MTD" ;;
   }
 
-  dimension: h_shield_contracts_active {
+  dimension: h_shield_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."SHIELD_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."SHIELD_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_new_shield_contracts_active {
+  dimension: h_new_shield_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_SHIELD_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."NEW_SHIELD_CONTRACTS_PAYABLE" ;;
   }
 
   dimension: h_shield_revenue {
@@ -218,17 +218,17 @@ view: fact_organization_activity {
     sql: ${TABLE}."SHIELD_REVENUE_MTD" ;;
   }
 
-  dimension: h_total_contracts_active {
+  dimension: h_total_contracts_payable {
     type: number
     group_label: "Technical - Don't Use In Explore"
-    label: "total_contracts_active_for_org"
-    sql: ${TABLE}."TOTAL_CONTRACTS_ACTIVE" ;;
+    label: "total_contracts_payable_for_org"
+    sql: ${TABLE}."TOTAL_CONTRACTS_PAYABLE" ;;
   }
 
-  dimension: h_new_total_contracts_active {
+  dimension: h_new_total_contracts_payable {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_TOTAL_CONTRACTS_ACTIVE" ;;
+    sql: ${TABLE}."NEW_TOTAL_CONTRACTS_PAYABLE" ;;
   }
 
   dimension: h_total_revenue {
@@ -342,100 +342,100 @@ view: fact_organization_activity {
   }
 
   ### MTD part for contracts
-  dimension: h_total_contracts_active_mtd {
+  dimension: h_total_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."TOTAL_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."TOTAL_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_total_eor_contracts_active_mtd {
+  dimension: h_total_eor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."TOTAL_EOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."TOTAL_EOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_deel_eor_contracts_active_mtd {
+  dimension: h_deel_eor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."DEEL_EOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."DEEL_EOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_partner_eor_contracts_active_mtd {
+  dimension: h_partner_eor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."PARTNER_EOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."PARTNER_EOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_affiliate_eor_contracts_active_mtd {
+  dimension: h_affiliate_eor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."AFFILIATE_EOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."AFFILIATE_EOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_free_eor_contracts_active_mtd {
+  dimension: h_free_eor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."FREE_EOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."FREE_EOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_contractor_contracts_active_mtd {
+  dimension: h_contractor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."CONTRACTOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."CONTRACTOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_shield_contracts_active_mtd {
+  dimension: h_shield_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."SHIELD_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."SHIELD_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_new_total_contracts_active_mtd {
+  dimension: h_new_total_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_TOTAL_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."NEW_TOTAL_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_new_total_eor_contracts_active_mtd {
+  dimension: h_new_total_eor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_TOTAL_EOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."NEW_TOTAL_EOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_new_deel_eor_contracts_active_mtd {
+  dimension: h_new_deel_eor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_DEEL_EOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."NEW_DEEL_EOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_new_partner_eor_contracts_active_mtd {
+  dimension: h_new_partner_eor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_PARTNER_EOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."NEW_PARTNER_EOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_new_affiliate_eor_contracts_active_mtd {
+  dimension: h_new_affiliate_eor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_AFFILIATE_EOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."NEW_AFFILIATE_EOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_new_free_eor_contracts_active_mtd {
+  dimension: h_new_free_eor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_FREE_EOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."NEW_FREE_EOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_new_contractor_contracts_active_mtd {
+  dimension: h_new_contractor_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_CONTRACTOR_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."NEW_CONTRACTOR_CONTRACTS_PAYABLE_MTD" ;;
   }
 
-  dimension: h_new_shield_contracts_active_mtd {
+  dimension: h_new_shield_contracts_payable_mtd {
     type: number
     hidden:  yes
-    sql: ${TABLE}."NEW_SHIELD_CONTRACTS_ACTIVE_MTD" ;;
+    sql: ${TABLE}."NEW_SHIELD_CONTRACTS_PAYABLE_MTD" ;;
   }
 
   ########INVOICES
@@ -675,265 +675,428 @@ view: fact_organization_activity {
   }
 
 ###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
-########CONTRACTS
+########CONTRACTS PAYABLE
+
+  measure: total_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - Totals"
+    sql: ${h_total_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: eor_contracts_payable {
+    label: "Total Eor Contracts payable"
+    type: sum
+    group_label: "Contracts payable - Totals"
+    sql: ${h_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: deel_eor_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - Totals"
+    sql: ${h_deel_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: partner_eor_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - Totals"
+    sql: ${h_partner_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: affiliate_eor_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - Totals"
+    sql: ${h_affiliate_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: free_eor_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - Totals"
+    sql: ${h_free_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: contractor_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - Totals"
+    sql: ${h_contractor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: shield_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - Totals"
+    sql: ${h_shield_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: new_total_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - New"
+    sql: ${h_new_total_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: new_eor_contracts_payable {
+    label: "New Total Eor Contracts Payable"
+    type: sum
+    group_label: "Contracts payable - New"
+    sql: ${h_new_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: new_deel_eor_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - New"
+    sql: ${h_new_deel_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: new_partner_eor_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - New"
+    sql: ${h_new_partner_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: new_affiliate_eor_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - New"
+    sql: ${h_new_affiliate_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: new_free_eor_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - New"
+    sql: ${h_new_free_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+
+  measure: new_contractor_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - New"
+    sql: ${h_new_contractor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: new_shield_contracts_payable {
+    type: sum
+    group_label: "Contracts payable - New"
+    sql: ${h_new_shield_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: total_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - Totals MTD"
+    sql: ${h_total_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: total_eor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - Totals MTD"
+    sql: ${h_total_eor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: deel_eor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - Totals MTD"
+    sql: ${h_deel_eor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: partner_eor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - Totals MTD"
+    sql: ${h_partner_eor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: affiliate_eor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - Totals MTD"
+    sql: ${h_affiliate_eor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: free_eor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - Totals MTD"
+    sql: ${h_free_eor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: contractor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - Totals MTD"
+    sql: ${h_contractor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: shield_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - Totals MTD"
+    sql: ${h_shield_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_total_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - New MTD"
+    sql: ${h_new_total_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_total_eor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - New MTD"
+    sql: ${h_new_total_eor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_deel_eor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - New MTD"
+    sql: ${h_new_deel_eor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_partner_eor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - New MTD"
+    sql: ${h_new_partner_eor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_affiliate_eor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - New MTD"
+    sql: ${h_new_affiliate_eor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_free_eor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - New MTD"
+    sql: ${h_new_free_eor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+
+  measure: new_contractor_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - New MTD"
+    sql: ${h_new_contractor_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+  measure: new_shield_contracts_payable_mtd {
+    type: sum
+    group_label: "Contracts payable - New MTD"
+    sql: ${h_new_shield_contracts_payable_mtd} ;;
+    drill_fields: []
+  }
+
+## ACTIVE CONTRACTS
+
+  dimension: h_total_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."TOTAL_CONTRACTS_ACTIVE" ;;
+  }
 
   measure: total_contracts_active {
     type: sum
-    group_label: "Contracts - Totals"
+    group_label: "Contracts active"
     sql: ${h_total_contracts_active} ;;
     drill_fields: []
   }
 
-  measure: eor_contracts_active {
-    label: "Total Eor Contracts Active"
+  dimension: h_total_eor_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."TOTAL_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
+  measure: total_eor_contracts_active {
     type: sum
-    group_label: "Contracts - Totals"
-    sql: ${h_eor_contracts_active} ;;
+    group_label: "Contracts active"
+    sql: ${h_total_eor_contracts_active} ;;
     drill_fields: []
+  }
+
+  dimension: h_deel_eor_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."DEEL_EOR_CONTRACTS_ACTIVE" ;;
   }
 
   measure: deel_eor_contracts_active {
     type: sum
-    group_label: "Contracts - Totals"
+    group_label: "Contracts active"
     sql: ${h_deel_eor_contracts_active} ;;
     drill_fields: []
   }
 
+  dimension: h_partner_eor_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."PARTNER_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
   measure: partner_eor_contracts_active {
     type: sum
-    group_label: "Contracts - Totals"
+    group_label: "Contracts active"
     sql: ${h_partner_eor_contracts_active} ;;
     drill_fields: []
   }
 
+  dimension: h_affiliate_eor_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."AFFILIATE_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
   measure: affiliate_eor_contracts_active {
     type: sum
-    group_label: "Contracts - Totals"
+    group_label: "Contracts active"
     sql: ${h_affiliate_eor_contracts_active} ;;
     drill_fields: []
   }
 
+  dimension: h_free_eor_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."FREE_EOR_CONTRACTS_ACTIVE" ;;
+  }
+
   measure: free_eor_contracts_active {
     type: sum
-    group_label: "Contracts - Totals"
+    group_label: "Contracts active"
     sql: ${h_free_eor_contracts_active} ;;
     drill_fields: []
   }
 
+  dimension: h_contractor_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."CONTRACTOR_CONTRACTS_ACTIVE" ;;
+  }
+
   measure: contractor_contracts_active {
     type: sum
-    group_label: "Contracts - Totals"
+    group_label: "Contracts active"
     sql: ${h_contractor_contracts_active} ;;
     drill_fields: []
   }
 
+  dimension: h_shield_msas_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."SHIELD_MSAS_ACTIVE" ;;
+  }
+
+  measure: shield_msas_active {
+    type: sum
+    group_label: "Contracts active"
+    sql: ${h_shield_msas_active} ;;
+    drill_fields: []
+  }
+
+  dimension: h_shield_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."SHIELD_CONTRACTS_ACTIVE" ;;
+  }
+
   measure: shield_contracts_active {
     type: sum
-    group_label: "Contracts - Totals"
+    group_label: "Contracts active"
     sql: ${h_shield_contracts_active} ;;
     drill_fields: []
   }
 
-  measure: new_total_contracts_active {
-    type: sum
-    group_label: "Contracts - New"
-    sql: ${h_new_total_contracts_active} ;;
-    drill_fields: []
-  }
-
-  measure: new_eor_contracts_active {
-    label: "New Total Eor Contracts Active"
-    type: sum
-    group_label: "Contracts - New"
-    sql: ${h_new_eor_contracts_active} ;;
-    drill_fields: []
-  }
-
-  measure: new_deel_eor_contracts_active {
-    type: sum
-    group_label: "Contracts - New"
-    sql: ${h_new_deel_eor_contracts_active} ;;
-    drill_fields: []
-  }
-
-  measure: new_partner_eor_contracts_active {
-    type: sum
-    group_label: "Contracts - New"
-    sql: ${h_new_partner_eor_contracts_active} ;;
-    drill_fields: []
-  }
-
-  measure: new_affiliate_eor_contracts_active {
-    type: sum
-    group_label: "Contracts - New"
-    sql: ${h_new_affiliate_eor_contracts_active} ;;
-    drill_fields: []
-  }
-
-  measure: new_free_eor_contracts_active {
-    type: sum
-    group_label: "Contracts - New"
-    sql: ${h_new_free_eor_contracts_active} ;;
-    drill_fields: []
-  }
-
-
-  measure: new_contractor_contracts_active {
-    type: sum
-    group_label: "Contracts - New"
-    sql: ${h_new_contractor_contracts_active} ;;
-    drill_fields: []
-  }
-
-  measure: new_shield_contracts_active {
-    type: sum
-    group_label: "Contracts - New"
-    sql: ${h_new_shield_contracts_active} ;;
-    drill_fields: []
-  }
-
-  measure: total_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - Totals MTD"
-    sql: ${h_total_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: total_eor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - Totals MTD"
-    sql: ${h_total_eor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: deel_eor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - Totals MTD"
-    sql: ${h_deel_eor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: partner_eor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - Totals MTD"
-    sql: ${h_partner_eor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: affiliate_eor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - Totals MTD"
-    sql: ${h_affiliate_eor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: free_eor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - Totals MTD"
-    sql: ${h_free_eor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: contractor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - Totals MTD"
-    sql: ${h_contractor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: shield_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - Totals MTD"
-    sql: ${h_shield_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: new_total_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - New MTD"
-    sql: ${h_new_total_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: new_total_eor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - New MTD"
-    sql: ${h_new_total_eor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: new_deel_eor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - New MTD"
-    sql: ${h_new_deel_eor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: new_partner_eor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - New MTD"
-    sql: ${h_new_partner_eor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: new_affiliate_eor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - New MTD"
-    sql: ${h_new_affiliate_eor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: new_free_eor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - New MTD"
-    sql: ${h_new_free_eor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-
-  measure: new_contractor_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - New MTD"
-    sql: ${h_new_contractor_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
-  measure: new_shield_contracts_active_mtd {
-    type: sum
-    group_label: "Contracts - New MTD"
-    sql: ${h_new_shield_contracts_active_mtd} ;;
-    drill_fields: []
-  }
-
 ###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
-########ORGANIZATIONS
+########ORGANIZATIONS PAYABLE
 ##TOTAL
+  measure: total_orgs_payable {
+    type: sum
+    group_label: "Organizations payable - Totals"
+    sql:
+      CASE WHEN
+                  ${h_total_contracts_payable} > 0
+                  OR ${h_eor_contracts_payable} > 0
+                  OR ${h_contractor_contracts_payable} > 0
+                  OR ${h_shield_contracts_payable} >0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: [invoices_detail*]
+  }
+
+  measure: eor_orgs_payable {
+    type: sum
+    group_label: "Organizations payable - Totals"
+    sql:
+      CASE WHEN
+                  ${h_eor_contracts_payable} > 0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: [invoices_detail*]
+  }
+
+  measure: contractor_orgs_payable {
+    type: sum
+    group_label: "Organizations payable - Totals"
+    sql:
+      CASE WHEN
+                  ${h_contractor_contracts_payable} > 0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: [invoices_detail*]
+  }
+
+  measure: shield_orgs_payable {
+    type: sum
+    group_label: "Organizations payable - Totals"
+    sql:
+      CASE WHEN
+                  ${h_shield_contracts_payable} >0
+          THEN 1 ELSE 0 END ;;
+    drill_fields: [invoices_detail*]
+  }
+
+  ## ORGANIZATIONS WITH CONTRACTS ACTIVE
   measure: total_orgs_active {
     type: sum
-    group_label: "Organizations - Totals"
+    group_label: "Organizations active - Totals"
     sql:
       CASE WHEN
                   ${h_total_contracts_active} > 0
-                  OR ${h_eor_contracts_active} > 0
+                  OR ${h_total_eor_contracts_active} > 0
                   OR ${h_contractor_contracts_active} > 0
                   OR ${h_shield_contracts_active} >0
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
-  measure:eor_orgs_active {
+  measure: eor_orgs_active {
     type: sum
-    group_label: "Organizations - Totals"
+    group_label: "Organizations active - Totals"
     sql:
       CASE WHEN
-                  ${h_eor_contracts_active} > 0
+                  ${h_total_eor_contracts_active} > 0
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
   measure: contractor_orgs_active {
     type: sum
-    group_label: "Organizations - Totals"
+    group_label: "Organizations active - Totals"
     sql:
       CASE WHEN
                   ${h_contractor_contracts_active} > 0
@@ -943,146 +1106,147 @@ view: fact_organization_activity {
 
   measure: shield_orgs_active {
     type: sum
-    group_label: "Organizations - Totals"
+    group_label: "Organizations active - Totals"
     sql:
       CASE WHEN
                   ${h_shield_contracts_active} >0
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
+
   ##NEW
-  measure: new_total_orgs_active {
+  measure: new_total_orgs_payable {
     type: sum
-    group_label: "Organizations - New"
+    group_label: "Organizations payable - New"
     sql:
       CASE WHEN
-                  (${h_total_contracts_active} > 0
-                  OR ${h_eor_contracts_active} > 0
-                  OR ${h_contractor_contracts_active} > 0
-                  OR ${h_shield_contracts_active} >0)
+                  (${h_total_contracts_payable} > 0
+                  OR ${h_eor_contracts_payable} > 0
+                  OR ${h_contractor_contracts_payable} > 0
+                  OR ${h_shield_contracts_payable} >0)
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
-  measure:new_eor_orgs_active {
+  measure:new_eor_orgs_payable {
     type: sum
-    group_label: "Organizations - New"
+    group_label: "Organizations payable - New"
     sql:
       CASE WHEN
-                  ${h_eor_contracts_active} > 0
+                  ${h_eor_contracts_payable} > 0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
-  measure: new_contractor_orgs_active {
+  measure: new_contractor_orgs_payable {
     type: sum
-    group_label: "Organizations - New"
+    group_label: "Organizations payable - New"
     sql:
       CASE WHEN
-                  ${h_contractor_contracts_active} > 0
+                  ${h_contractor_contracts_payable} > 0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
-  measure: new_shield_orgs_active {
+  measure: new_shield_orgs_payable {
     type: sum
-    group_label: "Organizations - New"
+    group_label: "Organizations payable - New"
     sql:
       CASE WHEN
-                  ${h_shield_contracts_active} >0
+                  ${h_shield_contracts_payable} >0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 ## TOTAL MTD
-  measure: total_orgs_active_mtd {
+  measure: total_orgs_payable_mtd {
     type: sum
-    group_label: "Organizations - Totals MTD"
+    group_label: "Organizations payable - Totals MTD"
     sql:
       CASE WHEN
-                  ${h_total_contracts_active_mtd} > 0
-                  OR ${h_total_eor_contracts_active_mtd} > 0
-                  OR ${h_contractor_contracts_active_mtd} > 0
-                  OR ${h_shield_contracts_active_mtd} >0
+                  ${h_total_contracts_payable_mtd} > 0
+                  OR ${h_total_eor_contracts_payable_mtd} > 0
+                  OR ${h_contractor_contracts_payable_mtd} > 0
+                  OR ${h_shield_contracts_payable_mtd} >0
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
-  measure:eor_orgs_active_mtd {
+  measure:eor_orgs_payable_mtd {
     type: sum
-    group_label: "Organizations - Totals MTD"
+    group_label: "Organizations payable - Totals MTD"
     sql:
       CASE WHEN
-                  ${h_total_eor_contracts_active_mtd} > 0
+                  ${h_total_eor_contracts_payable_mtd} > 0
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
-  measure: contractor_orgs_active_mtd {
+  measure: contractor_orgs_payable_mtd {
     type: sum
-    group_label: "Organizations - Totals MTD"
+    group_label: "Organizations payable - Totals MTD"
     sql:
       CASE WHEN
-                  ${h_contractor_contracts_active_mtd} > 0
+                  ${h_contractor_contracts_payable_mtd} > 0
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
-  measure: shield_orgs_active_mtd {
+  measure: shield_orgs_payable_mtd {
     type: sum
-    group_label: "Organizations - Totals MTD"
+    group_label: "Organizations payable - Totals MTD"
     sql:
       CASE WHEN
-                  ${h_shield_contracts_active_mtd} >0
+                  ${h_shield_contracts_payable_mtd} >0
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
   ##NEW MTD
-  measure: new_total_orgs_active_mtd {
+  measure: new_total_orgs_payable_mtd {
     type: sum
-    group_label: "Organizations - New MTD"
+    group_label: "Organizations payable - New MTD"
     sql:
       CASE WHEN
-                  (${h_total_contracts_active_mtd} > 0
-                  OR ${h_total_eor_contracts_active_mtd} > 0
-                  OR ${h_contractor_contracts_active_mtd} > 0
-                  OR ${h_shield_contracts_active_mtd} >0)
+                  (${h_total_contracts_payable_mtd} > 0
+                  OR ${h_total_eor_contracts_payable_mtd} > 0
+                  OR ${h_contractor_contracts_payable_mtd} > 0
+                  OR ${h_shield_contracts_payable_mtd} >0)
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
-  measure:new_eor_orgs_active_mtd {
+  measure:new_eor_orgs_payable_mtd {
     type: sum
-    group_label: "Organizations - New MTD"
+    group_label: "Organizations payable - New MTD"
     sql:
       CASE WHEN
-                  ${h_total_eor_contracts_active_mtd} > 0
+                  ${h_total_eor_contracts_payable_mtd} > 0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
-  measure: new_contractor_orgs_active_mtd {
+  measure: new_contractor_orgs_payable_mtd {
     type: sum
-    group_label: "Organizations - New MTD"
+    group_label: "Organizations payable - New MTD"
     sql:
       CASE WHEN
-                  ${h_contractor_contracts_active_mtd} > 0
+                  ${h_contractor_contracts_payable_mtd} > 0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
-  measure: new_shield_orgs_active_mtd {
+  measure: new_shield_orgs_payable_mtd {
     type: sum
-    group_label: "Organizations - New MTD"
+    group_label: "Organizations payable - New MTD"
     sql:
       CASE WHEN
-                  ${h_shield_contracts_active_mtd} >0
+                  ${h_shield_contracts_payable_mtd} >0
                   AND ${new_or_existing_company} = 'New_Company'
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
@@ -1096,7 +1260,7 @@ view: fact_organization_activity {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${total_revenue}/NULLIF(${total_orgs_active},0) ;;
+    sql: ${total_revenue}/NULLIF(${total_orgs_payable},0) ;;
     drill_fields: []
   }
 
@@ -1104,7 +1268,7 @@ view: fact_organization_activity {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${eor_revenue}/NULLIF(${eor_orgs_active},0) ;;
+    sql: ${eor_revenue}/NULLIF(${eor_orgs_payable},0) ;;
     drill_fields: []
   }
 
@@ -1112,7 +1276,7 @@ view: fact_organization_activity {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${contractor_revenue}/NULLIF(${contractor_orgs_active},0) ;;
+    sql: ${contractor_revenue}/NULLIF(${contractor_orgs_payable},0) ;;
     drill_fields: []
   }
 
@@ -1120,7 +1284,7 @@ view: fact_organization_activity {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${shield_revenue}/NULLIF(${shield_orgs_active},0) ;;
+    sql: ${shield_revenue}/NULLIF(${shield_orgs_payable},0) ;;
     drill_fields: []
   }
 
@@ -1128,7 +1292,7 @@ view: fact_organization_activity {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${total_revenue}/NULLIF(${total_contracts_active},0) ;;
+    sql: ${total_revenue}/NULLIF(${total_contracts_payable},0) ;;
     drill_fields: []
   }
 
@@ -1136,7 +1300,7 @@ view: fact_organization_activity {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${eor_revenue}/NULLIF(${eor_contracts_active},0) ;;
+    sql: ${eor_revenue}/NULLIF(${eor_contracts_payable},0) ;;
     drill_fields: []
   }
 
@@ -1144,7 +1308,7 @@ view: fact_organization_activity {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${contractor_revenue}/NULLIF(${contractor_contracts_active},0) ;;
+    sql: ${contractor_revenue}/NULLIF(${contractor_contracts_payable},0) ;;
     drill_fields: []
   }
 
@@ -1152,7 +1316,7 @@ view: fact_organization_activity {
     type: number
     group_label: "Averages"
     value_format: "$###,###.00"
-    sql: ${shield_revenue}/NULLIF(${shield_contracts_active},0) ;;
+    sql: ${shield_revenue}/NULLIF(${shield_contracts_payable},0) ;;
     drill_fields: []
   }
 

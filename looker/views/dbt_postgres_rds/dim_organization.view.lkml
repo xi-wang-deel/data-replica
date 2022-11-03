@@ -13,7 +13,7 @@ view: dim_organization {
   dimension: id {
     primary_key: yes
     type: number
-    hidden:  yes
+    hidden: yes
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
@@ -509,11 +509,6 @@ view: dim_organization {
   }
 
   measure: count {
-    type: count
-    drill_fields: [id, legal_company_name, company_name, csm]
-  }
-
-  measure: Active_Organizations {
     type: count_distinct
     sql: ${id} ;;
     drill_fields: [id, legal_company_name, company_name, csm]

@@ -20,6 +20,12 @@ with active_client_contracts as (
         sum(case when c.contract_type = 'eor' 
             and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
             then 1 else 0 end) as count_nonexclusive_eor_contracts_active,
+
+        sum(case when c.contract_type = 'eor' and eor.eor_type = 'deel' then 1 else 0 end) as count_deel_eor_contracts_active,
+        sum(case when c.contract_type = 'eor' and eor.eor_type = 'partner' then 1 else 0 end) as count_partner_eor_contracts_active,
+        sum(case when c.contract_type = 'eor' and eor.eor_type = 'affiliate' then 1 else 0 end) as count_affiliate_eor_contracts_active,
+        sum(case when c.contract_type = 'eor' and ec.exclusivity_end > d.date then 1 else 0 end) as count_free_eor_contracts_active,
+
         sum(case when c.contract_type = 'payg_milestones' then 1 else 0 end) as count_milestone_contracts_active,
         sum(case when c.contract_type = 'ongoing_time_based' then 1 else 0 end) as count_fixed_contracts_active,
         sum(case when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active,
@@ -46,6 +52,8 @@ with active_client_contracts as (
                 )
         left join {{ active_snapshot('eor_contract_snapshot') }} ec 
             on c.contract_id = ec.contract_id
+        left join {{ ref('dim_eors') }} eor
+            on eor.eor_id = ec.eor_id
     where 
         d.date <= current_date()
     group by 1,2,3
@@ -170,9 +178,16 @@ first_full_outer as (
         coalesce(acc.count_total_contracts_active, 0) as count_total_contracts_active,
         coalesce(acc.count_contractor_contracts_active, 0) as count_contractor_contracts_active,
         coalesce(acc.count_unique_contracts_active, 0) as count_unique_contracts_active,
+
         coalesce(acc.count_eor_contracts_active, 0) as count_eor_contracts_active,
+        coalesce(acc.count_deel_eor_contracts_active, 0) as count_deel_eor_contracts_active,
+        coalesce(acc.count_partner_eor_contracts_active, 0) as count_partner_eor_contracts_active,
+        coalesce(acc.count_affiliate_eor_contracts_active, 0) as count_affiliate_eor_contracts_active,
+        coalesce(acc.count_free_eor_contracts_active, 0) as count_free_eor_contracts_active,
+
         coalesce(acc.count_exclusive_eor_contracts_active, 0) as count_exclusive_eor_contracts_active,
         coalesce(acc.count_nonexclusive_eor_contracts_active, 0) as count_nonexclusive_eor_contracts_active,
+
         coalesce(acc.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
         coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
         coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
@@ -202,9 +217,13 @@ select
     -- Contracts
     ffo.client_buckets,
     ffo.count_total_contracts_active,
+    ffo.count_eor_contracts_active,
+    ffo.count_deel_eor_contracts_active,
+    ffo.count_partner_eor_contracts_active,
+    ffo.count_affiliate_eor_contracts_active,
+    ffo.count_free_eor_contracts_active,
     ffo.count_contractor_contracts_active,
     ffo.count_unique_contracts_active,
-    ffo.count_eor_contracts_active,
     ffo.count_exclusive_eor_contracts_active,
     ffo.count_nonexclusive_eor_contracts_active,
     ffo.count_milestone_contracts_active,
