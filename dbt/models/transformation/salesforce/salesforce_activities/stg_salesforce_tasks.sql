@@ -22,8 +22,6 @@ select
     tt.system_modstamp,
     tt.is_recurrence,
     tt.call_duration_in_seconds,
-    tt.designated_assignee_cp_c,
-
 
     tt.type,
     tt.task_subtype,
