@@ -684,11 +684,29 @@ view: fact_organization_activity {
     drill_fields: []
   }
 
+  measure: pct_contracts_payable {
+    label: "% total contracts payable"
+    type: number
+    value_format_name: percent_2
+    group_label: "Contracts payable - Totals"
+    sql: ${total_contracts_payable} / ${total_contracts_active} ;;
+    drill_fields: []
+  }
+
   measure: eor_contracts_payable {
     label: "Total Eor Contracts payable"
     type: sum
     group_label: "Contracts payable - Totals"
     sql: ${h_eor_contracts_payable} ;;
+    drill_fields: []
+  }
+
+  measure: pct_eor_contracts_payable {
+    label: "% eor contracts payable"
+    type: number
+    value_format_name: percent_2
+    group_label: "Contracts payable - Totals"
+    sql: ${eor_contracts_payable} / ${total_eor_contracts_active} ;;
     drill_fields: []
   }
 
@@ -1038,6 +1056,15 @@ view: fact_organization_activity {
                   OR ${h_shield_contracts_payable} >0
           THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
+  }
+
+  measure: pct_orgs_payable {
+    label: "% orgs payable"
+    type: number
+    value_format_name: percent_2
+    group_label: "Organizations payable - Totals"
+    sql: ${total_orgs_payable} / ${total_orgs_active} ;;
+    drill_fields: []
   }
 
   measure: eor_orgs_payable {
