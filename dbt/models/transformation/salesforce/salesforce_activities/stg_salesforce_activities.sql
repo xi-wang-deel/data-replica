@@ -14,14 +14,12 @@ with events_input as (
         ev.created_date,
         ev.last_modified_by_id,
         ev.last_modified_date,
-        ev.designated_assignee_cp_c as assigned,
 
         ev.who_id,
         ev.what_id,
         ev.who_count,
         ev.what_count,
         ev.owner_id,
-        ev.assigned,
         ev.account_id,
         ev.gong_gong_selected_process_c,
         ev.system_modstamp,
@@ -54,14 +52,12 @@ tasks_input as (
         tt.created_date,
         tt.last_modified_by_id,
         tt.last_modified_date,
-        tt.designated_assignee_cp_c as assigned,
 
         tt.who_id,
         tt.what_id,
         tt.who_count,
         tt.what_count,
         tt.owner_id,
-        tt.assigned,
         tt.account_id,
         tt.gong_gong_selected_process_c,
         tt.system_modstamp,
@@ -96,35 +92,38 @@ merged_data as (
 )
 
 select
-    activity_category,
-    activity_id,
-    unique_activity_key,
-    created_by_id,
-    created_date,
-    dateadd(minute, coalesce(duration_in_minutes, 0), created_date) as end_date,
-    lag(end_date) over(partition by owner_id, what_id order by created_date) as prev_end_date_for_owner_and_what,
-    timestampdiff(minute, prev_end_date_for_owner_and_what, created_date) as gap_in_minutes_between_activities,
-    last_modified_by_id,
-    last_modified_date,
-    assigned,
+    md.activity_category,
+    md.activity_id,
+    md.unique_activity_key,
+    md.created_by_id,
+    md.created_date,
+    dateadd(minute, coalesce(md.duration_in_minutes, 0), md.created_date) as end_date,
+    lag(end_date) over(partition by md.owner_id, md.what_id order by md.created_date) as prev_end_date_for_owner_and_what,
+    timestampdiff(minute, prev_end_date_for_owner_and_what, md.created_date) as gap_in_minutes_between_activities,
+    md.last_modified_by_id,
+    md.last_modified_date,
 
-    who_id,
-    what_id,
-    who_count,
-    what_count,
-    owner_id,
-    assigned,
-    account_id,
-    gong_gong_selected_process_c,
-    system_modstamp,
-    is_recurrence,
-    duration_in_minutes,
+    md.who_id,
+    md.what_id,
+    md.who_count,
+    md.what_count,
+    md.owner_id,
+    assigned.name as assigned,
+    md.account_id,
+    md.gong_gong_selected_process_c,
+    md.system_modstamp,
+    md.is_recurrence,
+    md.duration_in_minutes,
 
-    activity_type,
-    activity_subtype,
-    subject,
-    description,
-    activity_date,
+    md.activity_type,
+    md.activity_subtype,
+    md.subject,
+    md.description,
+    md.activity_date,
 
-    _fivetran_synced
-from merged_data
+    md._fivetran_synced
+
+from merged_data md
+
+left join {{ source('salesforce','user') }} as assigned
+    on md.owner_id = assigned.id

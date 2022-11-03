@@ -17,7 +17,6 @@ select
     tt.who_count,
     tt.what_count,
     tt.owner_id,
-    assigned.user_name as assigned,
     tt.account_id,
     tt.gong_gong_selected_process_c,
     tt.system_modstamp,
@@ -36,8 +35,6 @@ select
     tt.is_deleted
 from 
     {{ source('salesforce','task') }} as tt
-    left join {{ source('salesforce','user') }} as assigned
-    on tt.owner_id = assigned.USER_ID
 
 {% if is_incremental() %}
     where last_modified_date > (select max(last_modified_date) from {{ this }})

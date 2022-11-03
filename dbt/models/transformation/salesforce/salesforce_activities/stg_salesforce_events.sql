@@ -17,7 +17,6 @@ select
     ev.who_count,
     ev.what_count,
     ev.owner_id,
-    assigned.user_name as assigned,
     ev.account_id,
     ev.gong_gong_selected_process_c,
     ev.system_modstamp,
@@ -34,8 +33,6 @@ select
     ev.is_deleted
 from 
     {{ source('salesforce','event') }} as ev
-    left join {{ source('salesforce','user') }} as assigned
-    on ev.owner_id = assigned.USER_ID
 
 {% if is_incremental() %}
     where last_modified_date > (select max(last_modified_date) from {{ this }})
