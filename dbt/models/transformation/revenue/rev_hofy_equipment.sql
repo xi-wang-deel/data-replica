@@ -27,7 +27,7 @@ hofy_fees as (
         c.contract_id as real_contract_id,
         c.contract_type,
         inv.profile_id,
-        te.team_id
+        te.team_id,
         inv.paid_at,
         inv.issued_at,
         c.currency,
