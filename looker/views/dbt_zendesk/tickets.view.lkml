@@ -406,6 +406,15 @@ view: tickets{
     description: "Is true if First Reply Time was breached at least once."
   }
 
+  dimension: is_resolution_or_frt_breached {
+    type: yesno
+    sql: case
+            when ${is_resolution_sla_breached} = 'Yes' or ${is_first_reply_sla_breached} = 'Yes'
+            then true
+          end;;
+    description: "Is true if First Reply Time or Resolution Time was breached at least once."
+  }
+
   dimension: is_next_reply_sla_breached {
     type: yesno
     sql: ${TABLE}.is_next_reply_sla_breached ;;
@@ -432,6 +441,11 @@ view: tickets{
     sql: datediff(hour, ${resolution_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
+  dimension: days_since_resolution_time_breach{
+    type: number
+    sql: datediff(day, ${resolution_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
   dimension_group: first_reply_time_breached_at {
     type: time
     datatype: timestamp
@@ -450,6 +464,11 @@ view: tickets{
   dimension: hs_since_first_reply_time_breach{
     type: number
     sql: datediff(hour, ${first_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
+  dimension: days_since_first_reply_time_breach{
+    type: number
+    sql: datediff(day, ${first_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
   dimension_group: next_reply_time_breached_at {
