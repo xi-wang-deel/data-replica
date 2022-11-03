@@ -649,7 +649,7 @@ from
         on bipa.date = ffo.date
         and bipa.organization_id = ffo.organization_id
         and bipa.account_owner_id = ffo.account_owner_id
-    left join active_contracts_input aci
+    full outer join active_contracts_input aci
         on aci.date = ffo.date
         and aci.organization_id = ffo.organization_id
         and aci.account_owner_id = ffo.account_owner_id
