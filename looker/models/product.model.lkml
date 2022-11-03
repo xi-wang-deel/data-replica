@@ -191,6 +191,21 @@ explore: fact_csat_ratings {
     relationship: one_to_one
     sql_on: ${dim_csat_sub_flows.product_review_id} = ${fact_csat_ratings.review_id} ;;
   }
+
+  join: profiles {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_csat_ratings.profile_id} = ${profiles.profile_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${profiles.last_organization_id} = ${organization.id} ;;
+  }
+
 }
 
 explore: signup_and_onboarding {
