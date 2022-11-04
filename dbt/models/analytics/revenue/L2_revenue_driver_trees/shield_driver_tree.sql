@@ -99,14 +99,16 @@ select
     to_char(fq.analysed_mth, 'YYYY-MM') as mth_to_analyse,
     fc.contract_id,
     case
-        when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1) Negative'
+        when fq.revenue_in_usd is null and fq.previous_revenue is not null and fq.previous_revenue > 0 then '1) Negative'
         when fq.revenue_in_usd < fq.previous_revenue then '1) Negative'
-        when fq.revenue_in_usd is not null and fq.previous_revenue is null then '2) Positive'
+        when fq.revenue_in_usd is not null and fq.revenue_in_usd < 0 and fq.previous_revenue is null then '2) Positive'
         when fq.revenue_in_usd > fq.previous_revenue then '2) Positive'
         when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
     end as level_1,
     case
         when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1.1) No payment'
+        when fq.revenue_in_usd = 0 and fq.previous_revenue is not null then '1.2) No payment'
+
         when fq.revenue_in_usd < fq.previous_revenue
             and fq.fx_rate > fq.previous_fx_rate then '1.2) The same pricing - FX down'
         when fq.revenue_in_usd < fq.previous_revenue then '1.3) Pricing down'
