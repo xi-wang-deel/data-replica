@@ -18,7 +18,11 @@ select
    fl._row as id_row,
    fl.requester,
    fl.time::timestamp as created_time,
-   fl.department as requester_department,
+   case
+       when fl.department = 'N/A - from Zendesk' then 'Support'
+       when fl.department = 'N/A - from JIRA' then 'L2 Ops'
+       else fl.department
+   end as requester_department,
    fl.reason_for_fast_lane,
    fl.zendesk_link,
    nullif(split_part(fl.zendesk_link, '/tickets/', 2),'') as zendesk_ticket_link,
@@ -41,10 +45,10 @@ select
    ji.resolved_at as ji_resolved_at
 from {{ source('zendesk_support', 'help_support_fast_lane') }} as fl
 left join {{ ref('zd_tickets') }} as t
-    on zendesk_ticket_link::number = t.id
+    on zendesk_ticket_link::string = t.id::string
 left join {{ ref('fact_jira_issues') }} as ji
     on ji.issue_key = jira_issue_link
 left join zd_solved_at as zt
-    on zendesk_ticket_link::number = zt.ticket_id
+    on zendesk_ticket_link::string = zt.ticket_id::string
 left join {{ ref('zd_users') }} as zdu
     on t.assignee_id = zdu.id
