@@ -34,9 +34,9 @@ view: dim_revenue_stream {
     sql: ${TABLE}."ACTIVE" ;;
   }
 
-  dimension: migrated {
-    type: number
-    sql: ${TABLE}."MIGRATED" ;;
+  dimension: is_saas {
+    type: yesno
+    sql: ${TABLE}."IS_SAAS" ;;
   }
 
   dimension: revenue_stream_type {
@@ -48,17 +48,5 @@ view: dim_revenue_stream {
     type: count_distinct
     sql: ${revenue_stream} ;;
     drill_fields: []
-  }
-
-  measure: count_migrated {
-    type: count_distinct
-    sql: case when ${migrated} = 1 then ${revenue_stream} end ;;
-    drill_fields: []
-  }
-
-  measure: percentage_migrated {
-    type:  number
-    value_format_name: percent_2
-    sql: ${count_migrated} * 1.0 / nullif(${count},0)   ;;
   }
 }

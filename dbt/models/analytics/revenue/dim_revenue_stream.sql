@@ -445,6 +445,17 @@ with base_stream_union as (
      1 as migrated,
      '2022-06-01' as valid_from,
      '2999-12-31' as valid_to
+    union all
+    select
+     42 as revenue_stream_id,
+     'equity' as revenue_stream,
+     'Equity' as revenue_category,
+     'equity' as bod_revenue_category,
+     'Company' as revenue_type,
+     1 as active,
+     1 as migrated,
+     '2022-06-01' as valid_from,
+     '2999-12-31' as valid_to
 )
 
 select
