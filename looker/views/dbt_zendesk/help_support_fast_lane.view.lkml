@@ -166,6 +166,13 @@ view: help_support_fast_lane {
     description: "ZD Ticket Admin Tags"
   }
 
+
+  dimension: zd_group_name {
+    type: string
+    sql: ${TABLE}.zd_group_name  ;;
+    description: "ZD Ticket Group Assigned"
+  }
+
   dimension_group: zd_ticket_solved_at{
     type: time
     timeframes: [
@@ -233,8 +240,8 @@ view: help_support_fast_lane {
     type: number
     sql:
         case
-          when ${request_approved_at_raw} <  coalesce(${zd_ticket_solved_at_raw}, ${jira_issue_solved_at_raw})
-          then 1.00 * TIMESTAMPDIFF(minute, ${request_approved_at_raw}, coalesce(${zd_ticket_solved_at_raw}, ${jira_issue_solved_at_raw}))
+          when ${request_approved_at_raw} <   ${jira_issue_solved_at_raw}
+          then 1.00 * TIMESTAMPDIFF(minute, ${request_approved_at_raw}, ${jira_issue_solved_at_raw})
         end;;
     description: "Time in minutes from escalation approved to resolution."
   }
@@ -243,8 +250,8 @@ view: help_support_fast_lane {
     type: number
     value_format: "[hh]:mm:ss"
     sql: case
-            when ${request_approved_at_raw} <  coalesce(${zd_ticket_solved_at_raw}, ${jira_issue_solved_at_raw})
-            then 1.00 * TIMESTAMPDIFF(minute, ${request_approved_at_raw}, coalesce(${zd_ticket_solved_at_raw}, ${jira_issue_solved_at_raw}))/ 86400.0
+            when ${request_approved_at_raw} <   ${jira_issue_solved_at_raw}
+            then 1.00 * TIMESTAMPDIFF(minute, ${request_approved_at_raw},  ${jira_issue_solved_at_raw})/ 86400.0
           end;;
   }
 
@@ -255,6 +262,7 @@ view: help_support_fast_lane {
       type: count
       drill_fields: [request_detail*]
     }
+
 
     measure: count_approved {
       type: count_distinct

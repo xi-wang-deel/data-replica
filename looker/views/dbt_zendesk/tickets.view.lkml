@@ -1290,6 +1290,12 @@ view: tickets{
     sql: ${TABLE}.original_ticket_was_incorrectly_escalated ;;
   }
 
+  dimension: pod_priority_case {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.pod_priority_case ;;
+  }
+
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
   ##############################################################
