@@ -2,7 +2,8 @@
     materialized = 'incremental',
     schema = 'salesforce',
     tags = ['salesforce'],
-    unique_key = 'unique_activity_key'
+    unique_key = 'unique_activity_key',
+    on_schema_change='append_new_columns'
 ) }}
 
 with events_input as (
