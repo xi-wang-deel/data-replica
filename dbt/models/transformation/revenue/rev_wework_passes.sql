@@ -1,0 +1,86 @@
+{{ config(
+    materialized = "view",
+    schema = "revenue",
+    tags = ["hourly", "revenue"]
+) }}
+
+-- 40
+with conversion as (
+    select
+        fxt.conversion_date::date as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as conv_rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
+),
+
+wework_fees as (
+    select
+        tr.transaction_id,
+        inv.invoice_id,
+        inv.invoice_oid,
+        inv.root_invoice_id,
+        inv.description as invoice_description,
+        inv.contract_id,
+        trim(split_part(inv.description, 'for contract ', 2)) as real_contract_oid,
+        c.contract_id as real_contract_id,
+        c.contract_type,
+        inv.profile_id,
+        te.team_id,
+        inv.paid_at,
+        inv.issued_at,
+        c.currency,
+        abs(hr.total) as rev_amount,
+        coalesce(inv.currency_rates['rates'][c.currency],1)::numeric(38,8) as rate,
+        inv.currency_rates['risks'][c.currency]::numeric(38,8) as fx_risks,
+        inv.currency_rates['risk']::numeric(38,8) as fx_risk,
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
+    from
+           {{ date_snapshot('wework_access_snapshot' ,'id') }} ww
+            join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
+                on ww.contract_id = c.contract_id
+            join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
+                on c.contract_id = inv.contract_id
+                and inv.status = 'paid'
+            join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+                on tr.invoice_id = inv.invoice_id
+                and tr.transaction_type = 'pay_out'
+            join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
+                on inv.invoice_id = hr.invoice_id
+                and hr.type = 'wework_access'
+                and hr.status = 'paid'
+            join {{ date_snapshot('teams_snapshot', 'team_id') }} te
+                on inv.team_id = te.team_id
+                and te.organization_id != 34305
+    group by
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
+)
+
+select
+    wf.transaction_id,
+    wf.invoice_id,
+    wf.invoice_oid,
+    wf.root_invoice_id,
+    wf.contract_id,
+    wf.contract_type,
+    wf.real_contract_oid,
+    wf.invoice_description,
+    wf.profile_id,
+    wf.team_id,
+    wf.paid_at,
+    wf.issued_at,
+    wf.currency,
+    'wework' as type,
+    wf.rev_amount,
+    wf.rate,
+    wf.fx_risks,
+    wf.fx_risk,
+    wf._fx_rate,
+    iff(wf.currency not like 'USD%' and wf.rate = 1, c.conv_rate, wf._fx_rate) as fx_rate,
+    wf.rev_amount / iff(wf.currency not like 'USD%' and wf.rate = 1, c.conv_rate, wf._fx_rate) as amount_usd
+from
+    wework_fees wf
+    left join conversion c
+        on wf.currency = c.to_currency
+        and wf.paid_at::date = c.created_at_fx
