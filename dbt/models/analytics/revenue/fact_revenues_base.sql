@@ -636,7 +636,7 @@ with revenue_union as (
 
     union all
     select
-        null as transaction_id,
+        transaction_id,
         invoice_id,
         invoice_oid,
         contract_id,
