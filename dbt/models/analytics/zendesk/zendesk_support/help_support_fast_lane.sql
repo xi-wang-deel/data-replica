@@ -41,6 +41,7 @@ select
    t.sf_tier as zd_customer_tier,
    t.tags as zd_admin_tags,
    zt.solved_at as zd_solved_at,
+   gr.name as zd_group_name,
    ji.status_category as ji_status_category,
    ji.resolved_at as ji_resolved_at
 from {{ source('zendesk_support', 'help_support_fast_lane') }} as fl
@@ -52,3 +53,5 @@ left join zd_solved_at as zt
     on zendesk_ticket_link::string = zt.ticket_id::string
 left join {{ ref('zd_users') }} as zdu
     on t.assignee_id = zdu.id
+left join {{ ref('zd_groups') }} as gr
+    on t.group_id = gr.id
