@@ -4,7 +4,6 @@
     tags = ["hourly", "revenue"]
 ) }}
 
--- 40
 with conversion as (
     select
         fxt.conversion_date::date as created_at_fx,
