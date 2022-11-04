@@ -137,16 +137,16 @@ select
              fq.fx_rate <= fq.previous_fx_rate then '1.3) Work submitted amount decreased'
 
         when fq.revenue_in_usd < fq.previous_revenue
-            and fq.fx_rate > fq.previous_fx_rate then '1.4) Work submitted amount decreased and FX down'
+            and fq.fx_rate < fq.previous_fx_rate then '1.4) Work submitted amount decreased and FX down'
 
         when fq.revenue_in_usd is not null and
              fq.previous_revenue is null then '2.1) New contracts'
 
         when fq.revenue_in_usd > fq.previous_revenue and
-             fq.fx_rate >= fq.previous_fx_rate then '2.2) Work submitted amount increased'
+             fq.fx_rate <= fq.previous_fx_rate then '2.2) Work submitted amount increased'
 
         when fq.revenue_in_usd > fq.previous_revenue and
-             fq.fx_rate < fq.previous_fx_rate then '2.3) Work submitted amount increased and FX up'
+             fq.fx_rate > fq.previous_fx_rate then '2.3) Work submitted amount increased and FX up'
 
         when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
     end as level_2,
