@@ -154,7 +154,7 @@ models:
           - 2.2) Work submitted amount increased
           - 2.3) Work submitted amount increased and FX up
           - 3) The same
-          Please notice that different from SAAS and EOR, Shield revenue is affected directly also by the amount of 
+          Please notice that different from SAAS and EOR, Shield revenue is affected directly also by the total amount of 
           of work in terms of payment that the contractor receives once we generate revenue by a % of contractor 
           salary or a flat fee. So if the contractor receives a higher salary in one month, we'll consequently receive a better revenue for shield.
           Also if the contractor is PAYG - Pay as you go and don't have any work submitted in one month, we'll have invoices with 0 amount for shield.
