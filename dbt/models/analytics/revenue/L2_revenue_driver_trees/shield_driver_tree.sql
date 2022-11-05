@@ -119,7 +119,9 @@ select
              fq.previous_revenue is null then '2) Positive'
 
         when fq.revenue_in_usd > fq.previous_revenue then '2) Positive'
+
         when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
+
         when fq.revenue_in_usd is null or
              fq.revenue_in_usd = 0 and
              fq.previous_revenue = 0 or
