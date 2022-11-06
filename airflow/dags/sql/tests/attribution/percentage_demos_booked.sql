@@ -1,9 +1,9 @@
 with main as (
     select
         date_trunc('day', created_date) as day,
-        sum(demo_form_submitted) as object_created,
+        sum(object_created) as object_created,
         sum(demo_booked) as demo_booked,
-        sum(demo_booked) * 1.0 / sum(demo_form_submitted) as diff
+        sum(demo_booked) * 1.0 / sum(object_created) as diff
     from analytics.dbt_marketing.fact_inbound_leads
     where lead_source = 'Inbound-Deel website'
     group by 1
