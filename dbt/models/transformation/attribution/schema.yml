@@ -1,6 +1,22 @@
 version: 2
 
 models:
+    - name: attribution_object_created
+      description: "Attribution of all Leads and Contact objects"
+      columns:
+        - name: email
+          description: Email of lead
+          tests:
+            - not_null
+        - name: period
+          description: Day of the occurence
+          tests:
+            - not_null
+        - name: channel
+          description: Channel dimension for occurences
+          tests:
+            - not_null
+
     - name: attribution_demo_booked
       description: "Attribution of all Leads with demo booked"
       columns:
@@ -33,7 +49,7 @@ models:
           tests:
             - not_null
 
-    - name: attribution_demo_converted
+    - name: attribution_converted_to_opp
       description: "Attribution of all Leads converted"
       columns:
         - name: email
@@ -49,7 +65,7 @@ models:
           tests:
             - not_null
 
-    - name: attribution_demo_closed
+    - name: attribution_opp_closed_won
       description: "Attribution of all Leads with demo closed won"
       columns:
         - name: email
@@ -80,7 +96,7 @@ models:
           description: Categories of all occurences
           tests:
             - accepted_values:
-                values: ['attribution_uniques','attribution_demo_form_submitted','attribution_demo_booked','attribution_demo_completed','attribution_demo_converted','attribution_demo_closed']
+                values: ['attribution_uniques','attribution_object_created','attribution_demo_booked','attribution_demo_completed','attribution_converted_to_opp','attribution_opp_closed_won']
 
     - name: attribution_whole_funnel_pivot
       description: "attribution for each step of the GTM funnel pivoted"

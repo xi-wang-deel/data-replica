@@ -1,34 +1,34 @@
-WITH stg_paid_campaign_day_aggr AS (
-    SELECT DAY,
-           CHANNEL,
-           SUM(AMOUNT_USD) as spend
-    FROM TRANSFORMATION.DBT_ATTRIBUTION.STG_PAID_CAMPAIGN_DAY_AGGR
-    WHERE
-        DAY > current_date - interval '3 days'
-    GROUP BY 1, 2
-    ORDER BY 1 DESC
+with stg_paid_campaign_day_aggr as (
+    select day,
+           channel,
+           sum(amount_usd) as spend
+    from transformation.dbt_attribution.stg_paid_campaign_day_aggr
+    where
+        day > current_date - interval '3 days'
+    group by 1, 2
+    order by 1 desc
 ),
 
-lag_added AS(
-    SELECT
-        DAY,
-        CHANNEL,
+lag_added as(
+    select
+        day,
+        channel,
         spend,
-        LAG(spend,1) OVER (PARTITION BY CHANNEL ORDER BY DAY) AS spend_yesterday,
-        spend * 1.0 / NULLIF(LAG(spend,1) OVER (PARTITION BY CHANNEL ORDER BY DAY),0) AS diff
-    FROM stg_paid_campaign_day_aggr
-    WHERE
-        DAY > current_date - interval '3 days'
-    ORDER BY 1 DESC
+        lag(spend,1) over (partition by channel order by day) as spend_yesterday,
+        spend * 1.0 / nullif(lag(spend,1) over (partition by channel order by day),0) as diff
+    from stg_paid_campaign_day_aggr
+    where
+        day > current_date - interval '3 days'
+    order by 1 desc
 )
 
-SELECT
-    DAY,
-    CHANNEL,
+select
+    day,
+    channel,
     spend,
     spend_yesterday,
     diff
-FROM lag_added
+from lag_added
 where
     day = current_date - interval '1 days'
-    and (diff > 3 OR diff < 0.2)
+    and (diff > 3 or diff < 0.2)

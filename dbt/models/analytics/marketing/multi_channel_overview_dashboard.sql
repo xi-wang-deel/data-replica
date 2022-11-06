@@ -71,8 +71,8 @@ select
     sum(case when category = 'attribution_uniques' then unattributed_and_attributed else 0 end) as uniques,
     sum(case when category = 'attribution_demo_booked' then unattributed_and_attributed else 0 end) as demo_booked,
     sum(case when category = 'attribution_demo_completed' then unattributed_and_attributed else 0 end) as demo_completed,
-    sum(case when category = 'attribution_demo_converted' then unattributed_and_attributed else 0 end) as demo_converted,
-    sum(case when category = 'attribution_demo_closed' then unattributed_and_attributed else 0 end) as demo_closed,
+    sum(case when category = 'attribution_converted_to_opp' then unattributed_and_attributed else 0 end) as converted_to_opp,
+    sum(case when category = 'attribution_opp_closed_won' then unattributed_and_attributed else 0 end) as opp_closed_won,
     sum(case when category = 'attribution_uniques' then ad_spend else 0 end) as ad_spend
 from other_split_logic_applied
 group by 1,2,3

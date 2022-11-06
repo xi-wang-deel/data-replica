@@ -99,37 +99,37 @@ view: multi_channel_overview_dashboard {
     drill_fields: []
   }
 
-  measure: demo_converted {
+  measure: converted_to_opp {
     type: sum
     value_format: "#########"
-    sql: ${TABLE}."DEMO_CONVERTED" ;;
+    sql: ${TABLE}."CONVERTED_TO_OPP" ;;
     drill_fields: []
   }
 
-  measure: demo_converted_MTD {
+  measure: converted_to_opp_MTD {
     type: sum
     value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
-    THEN ${TABLE}."DEMO_CONVERTED" ELSE NULL END ;;
+    THEN ${TABLE}."CONVERTED_TO_OPP" ELSE NULL END ;;
     drill_fields: []
   }
 
-  measure: demo_closed {
+  measure: opp_closed_won {
     type: sum
     value_format: "#########"
-    sql: ${TABLE}."DEMO_CLOSED" ;;
+    sql: ${TABLE}."OPP_CLOSED_WON" ;;
     drill_fields: []
   }
 
-  measure: demo_closed_MTD {
+  measure: opp_closed_won_MTD {
     type: sum
     value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
-    THEN ${TABLE}."DEMO_CLOSED" ELSE NULL END ;;
+    THEN ${TABLE}."OPP_CLOSED_WON" ELSE NULL END ;;
     drill_fields: []
   }
 
@@ -153,34 +153,34 @@ view: multi_channel_overview_dashboard {
     sql: ${ad_spend}/NULLIF(${demo_booked},0) ;;
   }
 
-  measure: cost_per_demo_converted {
+  measure: cost_per_converted_to_opp {
     type:  number
     value_format_name: usd
-    sql: ${ad_spend}/NULLIF(${demo_converted},0) ;;
+    sql: ${ad_spend}/NULLIF(${converted_to_opp},0) ;;
   }
 
-  measure: cost_per_demo_closed {
+  measure: cost_per_opp_closed_won {
     type:  number
     value_format_name: usd
-    sql: ${ad_spend}/NULLIF(${demo_closed},0) ;;
+    sql: ${ad_spend}/NULLIF(${opp_closed_won},0) ;;
   }
 
-  measure: ratio_demo_booked_to_converted {
+  measure: ratio_demo_booked_to_converted_to_opp {
     type:  number
     value_format_name: percent_2
-    sql: ${demo_converted}/NULLIF(${demo_booked},0) ;;
+    sql: ${converted_to_opp}/NULLIF(${demo_booked},0) ;;
   }
 
-  measure: ratio_demo_converted_to_closed {
+  measure: ratio_converted_to_opp_to_opp_closed_won {
     type:  number
     value_format_name: percent_2
-    sql: ${demo_closed}/NULLIF(${demo_converted},0) ;;
+    sql: ${opp_closed_won}/NULLIF(${converted_to_opp},0) ;;
   }
 
-  measure: ratio_demo_booked_to_closed {
+  measure: ratio_demo_booked_to_opp_closed_won {
     type:  number
     value_format_name: percent_2
-    sql: ${demo_closed}/NULLIF(${demo_booked},0) ;;
+    sql: ${opp_closed_won}/NULLIF(${demo_booked},0) ;;
   }
 
   measure: ratio_unique_to_demo_booked {

@@ -81,18 +81,18 @@ view: gtm_funnel_action_date {
   #---MEASURES---#
   ################
 
-  measure: demo_form_submitted  {
+  measure: object_created  {
     type: sum
-    sql: ${TABLE}."DEMO_FORM_SUBMITTED" ;;
+    sql: ${TABLE}."OBJECT_CREATED" ;;
     drill_fields: []
   }
 
-  measure: demo_form_submitted_MTD  {
+  measure: object_created_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${date_raw})
-    THEN ${TABLE}."DEMO_FORM_SUBMITTED" ELSE NULL END ;;
+    THEN ${TABLE}."OBJECT_CREATED" ELSE NULL END ;;
     drill_fields: []
   }
 
@@ -126,30 +126,30 @@ view: gtm_funnel_action_date {
     drill_fields: []
   }
 
-  measure: demo_converted  {
+  measure: converted_to_opp  {
     type: sum
-    sql: ${TABLE}."DEMO_CONVERTED" ;;
+    sql: ${TABLE}."CONVERTED_TO_OPP" ;;
     drill_fields: []
   }
 
-  measure: demo_converted_MTD  {
+  measure: converted_to_opp_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${date_raw})
-    THEN ${TABLE}."DEMO_CONVERTED" ELSE NULL END ;;
+    THEN ${TABLE}."CONVERTED_TO_OPP" ELSE NULL END ;;
     drill_fields: []
   }
 
-  measure: ratio_demo_form_submitted_to_booked {
+  measure: ratio_object_created_to_demo_booked {
     type: number
     value_format_name: percent_2
-    sql: ${demo_booked}/NULLIF(${demo_form_submitted},0) ;;
+    sql: ${demo_booked}/NULLIF(${object_created},0) ;;
   }
 
-  measure: ratio_demo_booked_to_converted {
+  measure: ratio_demo_booked_to_converted_to_opp {
     type: number
     value_format_name: percent_2
-    sql: ${demo_converted}/NULLIF(${demo_booked},0) ;;
+    sql: ${converted_to_opp}/NULLIF(${demo_booked},0) ;;
   }
 }

@@ -63,24 +63,24 @@ view: multi_channel_overview_country_dashboard {
   #---MEASURES---#
   ################
 
-  measure: booked_base_region {
+  measure: demo_booked_base_region {
     type: number
     value_format: "#########"
-    sql: sum(${TABLE}."BOOKED_BASE_REGION")/count(${TABLE}."BOOKED_BASE_REGION") ;;
+    sql: sum(${TABLE}."DEMO_BOOKED_BASE_REGION")/count(${TABLE}."DEMO_BOOKED_BASE_REGION") ;;
     drill_fields: []
   }
 
-  measure: converted_base_region {
+  measure: converted_to_opp_base_region {
     type: number
     value_format: "#########"
-    sql: sum(${TABLE}."CONVERTED_BASE_REGION")/count(${TABLE}."CONVERTED_BASE_REGION") ;;
+    sql: sum(${TABLE}."CONVERTED_TO_OPP_BASE_REGION")/count(${TABLE}."CONVERTED_TO_OPP_BASE_REGION") ;;
     drill_fields: []
   }
 
-  measure: closed_won_base_region {
+  measure: opp_closed_won_base_region {
     type: number
     value_format: "#########"
-    sql: sum(${TABLE}."CLOSED_WON_BASE_REGION")/count(${TABLE}."CLOSED_WON_BASE_REGION") ;;
+    sql: sum(${TABLE}."OPP_CLOSED_WON_BASE_REGION")/count(${TABLE}."OPP_CLOSED_WON_BASE_REGION") ;;
     drill_fields: []
   }
 
@@ -122,20 +122,20 @@ view: multi_channel_overview_country_dashboard {
     drill_fields: []
   }
 
-  measure: demo_form_submitted {
+  measure: object_created {
     type: sum
     value_format: "#########"
-    sql:${TABLE}."DEMO_FORM_SUBMITTED" ;;
+    sql:${TABLE}."OBJECT_CREATED" ;;
     drill_fields: []
   }
 
-  measure: demo_form_submitted_MTD {
+  measure: object_created_MTD {
     type: sum
     value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
-    THEN ${TABLE}."DEMO_FORM_SUBMITTED" ELSE NULL END ;;
+    THEN ${TABLE}."OBJECT_CREATED" ELSE NULL END ;;
     drill_fields: []
   }
 
@@ -173,54 +173,54 @@ view: multi_channel_overview_country_dashboard {
     drill_fields: []
   }
 
-  measure: demo_converted {
+  measure: converted_to_opp {
     type: sum
     value_format: "#########"
-    sql: ${TABLE}."DEMO_CONVERTED" ;;
+    sql: ${TABLE}."CONVERTED_TO_OPP" ;;
     drill_fields: []
   }
 
-  measure: demo_converted_MTD {
+  measure: converted_to_opp_MTD {
     type: sum
     value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
-    THEN ${TABLE}."DEMO_CONVERTED" ELSE NULL END ;;
+    THEN ${TABLE}."CONVERTED_TO_OPP" ELSE NULL END ;;
     drill_fields: []
   }
 
-  measure: expected_demo_closed_region {
+  measure: expected_opp_closed_won_region {
     type: number
     value_format: "#########"
-    sql: ${demo_converted} * NULLIF(${ratio_demo_converted_to_closed_expected_region},0) ;;
+    sql: ${converted_to_opp} * NULLIF(${ratio_converted_to_opp_to_opp_closed_won_expected_region},0) ;;
     drill_fields: []
   }
 
-  measure: expected_demo_closed_region_MTD {
+  measure: expected_opp_closed_won_region_MTD {
     type: number
     value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
-    THEN ${demo_converted} * NULLIF(${ratio_demo_converted_to_closed_expected_region},0) ELSE NULL END ;;
+    THEN ${converted_to_opp} * NULLIF(${ratio_converted_to_opp_to_opp_closed_won_expected_region},0) ELSE NULL END ;;
     drill_fields: []
   }
 
-  measure: demo_closed {
+  measure: opp_closed_won {
     type: sum
     value_format: "#########"
-    sql: ${TABLE}."DEMO_CLOSED" ;;
+    sql: ${TABLE}."OPP_CLOSED_WON" ;;
     drill_fields: []
   }
 
-  measure: demo_closed_MTD {
+  measure: opp_closed_won_MTD {
     type: sum
     value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
-    THEN ${TABLE}."DEMO_CLOSED" ELSE NULL END ;;
+    THEN ${TABLE}."OPP_CLOSED_WON" ELSE NULL END ;;
     drill_fields: []
   }
 
@@ -284,10 +284,10 @@ view: multi_channel_overview_country_dashboard {
     sql: ${ad_spend}/NULLIF(${uniques},0) ;;
   }
 
-  measure: cost_per_demo_form_submitted {
+  measure: cost_per_object_created {
     type:  number
     value_format_name: usd
-    sql: ${ad_spend}/NULLIF(${demo_form_submitted},0) ;;
+    sql: ${ad_spend}/NULLIF(${object_created},0) ;;
   }
 
   measure: cost_per_demo_booked {
@@ -302,22 +302,22 @@ view: multi_channel_overview_country_dashboard {
     sql: ${ad_spend}/NULLIF(${demo_completed},0) ;;
   }
 
-  measure: cost_per_demo_converted {
+  measure: cost_per_converted_to_opp {
     type:  number
     value_format_name: usd
-    sql: ${ad_spend}/NULLIF(${demo_converted},0) ;;
+    sql: ${ad_spend}/NULLIF(${converted_to_opp},0) ;;
   }
 
-  measure: cost_per_expected_demo_closed_region {
+  measure: cost_per_expected_opp_closed_won_region {
     type:  number
     value_format_name: usd
-    sql: ${ad_spend}/NULLIF(${expected_demo_closed_region},0) ;;
+    sql: ${ad_spend}/NULLIF(${expected_opp_closed_won_region},0) ;;
   }
 
-  measure: cost_per_demo_closed {
+  measure: cost_per_opp_closed_won {
     type:  number
     value_format_name: usd
-    sql: ${ad_spend}/NULLIF(${demo_closed},0) ;;
+    sql: ${ad_spend}/NULLIF(${opp_closed_won},0) ;;
   }
 
   measure: CPC {
@@ -336,46 +336,46 @@ view: multi_channel_overview_country_dashboard {
 
   #---RATIOS---#
 
-  measure: ratio_demo_booked_to_closed_expected_region {
+  measure: ratio_demo_booked_to_opp_closed_won_expected_region {
     type:  number
     value_format_name: percent_2
-    sql: ${closed_won_base_region}/NULLIF(${booked_base_region},0) ;;
+    sql: ${opp_closed_won_base_region}/NULLIF(${demo_booked_base_region},0) ;;
   }
 
-  measure: ratio_demo_converted_to_closed_expected_region {
+  measure: ratio_converted_to_opp_to_opp_closed_won_expected_region {
     type:  number
     value_format_name: percent_2
-    sql: ${closed_won_base_region}/NULLIF(${converted_base_region},0) ;;
+    sql: ${opp_closed_won_base_region}/NULLIF(${converted_to_opp_base_region},0) ;;
   }
 
-  measure: ratio_unique_to_demo_form_submitted {
+  measure: ratio_unique_to_object_created {
     type:  number
     value_format_name: percent_2
-    sql: ${demo_form_submitted}/NULLIF(${uniques},0) ;;
+    sql: ${object_created}/NULLIF(${uniques},0) ;;
   }
 
-  measure: ratio_demo_form_submitted_to_booked {
+  measure: ratio_object_created_to_demo_booked {
     type:  number
     value_format_name: percent_2
-    sql: ${demo_booked}/NULLIF(${demo_form_submitted},0) ;;
+    sql: ${demo_booked}/NULLIF(${object_created},0) ;;
   }
 
-  measure: ratio_demo_booked_to_converted {
+  measure: ratio_demo_booked_to_converted_to_opp {
     type:  number
     value_format_name: percent_2
-    sql: ${demo_converted}/NULLIF(${demo_booked},0) ;;
+    sql: ${converted_to_opp}/NULLIF(${demo_booked},0) ;;
   }
 
-  measure: ratio_demo_converted_to_closed {
+  measure: ratio_converted_to_opp_to_opp_closed_won {
     type:  number
     value_format_name: percent_2
-    sql: ${demo_closed}/NULLIF(${demo_converted},0) ;;
+    sql: ${opp_closed_won}/NULLIF(${converted_to_opp},0) ;;
   }
 
-  measure: ratio_demo_booked_to_closed {
+  measure: ratio_demo_booked_to_opp_closed_won {
     type:  number
     value_format_name: percent_2
-    sql: ${demo_closed}/NULLIF(${demo_booked},0) ;;
+    sql: ${opp_closed_won}/NULLIF(${demo_booked},0) ;;
   }
 
   measure: ratio_unique_to_demo_booked {

@@ -175,11 +175,11 @@ select
         when sf.partner_ref_code is not null then null
         else h.place_last_touch
     end as place_last_touch,
-    1 as demo_form_submitted,
+    1 as object_created,
     iff(sf.first_demo_date is not null, 1, 0) as demo_booked,
     iff((sf.first_demo_date is not null and sf.no_show_date is null and sf.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
-    iff(sf.is_converted = true, 1, 0) as demo_converted,
-    iff(sf.opp_stage_name = 'Closed Won', 1, 0) as demo_closed
+    iff(sf.is_converted = true, 1, 0) as converted_to_opp,
+    iff(sf.opp_stage_name = 'Closed Won', 1, 0) as opp_closed_won
 from
      unified_salesforce_lead_contact as sf
     left join channels_before_submission as h

@@ -1,7 +1,7 @@
 with main as (
     select
         date_trunc('day', created_date) as day,
-        sum(demo_form_submitted) as demo_form_submitted,
+        sum(demo_form_submitted) as object_created,
         sum(demo_booked) as demo_booked,
         sum(demo_booked) * 1.0 / sum(demo_form_submitted) as diff
     from analytics.dbt_marketing.fact_inbound_leads

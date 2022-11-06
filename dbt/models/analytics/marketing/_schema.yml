@@ -160,15 +160,15 @@ models:
           description: marketing ad place of lead in the first session on Deel website.
         - name: place_last_touch
           description: marketing ad place of lead in the last session on Deel website.
-        - name: demo_form_submitted
-          description: Count of demo form submitted. Always 1 because lead id is only created if demo form is submitted.
+        - name: object_created
+          description: Count of object created. Always 1 if there is lead id or contact id
         - name: demo_booked
           description: Count of demo booked.
         - name: demo_completed
           description: Count of demo completed.
-        - name: demo_converted
+        - name: converted_to_opp
           description: Count of demo converted to opportunity.
-        - name: demo_closed
+        - name: opp_closed_won
           description: Count of demo closed as won.
 
     - name: fact_inbound_leads_attribution
@@ -256,15 +256,15 @@ models:
           description: marketing keyword of lead in the session on Deel website.
         - name: place
           description: marketing ad place of lead in the session on Deel website.
-        - name: demo_form_submitted
-          description: Count of demo form submitted. Always 1 because lead id is only created if demo form is submitted.
+        - name: object_created
+          description: Count of object created. Always 1 if there is lead id or contact id
         - name: demo_booked
           description: Count of demo booked.
         - name: demo_completed
           description: Count of demo completed.
-        - name: demo_converted
+        - name: converted_to_opp
           description: Count of demo converted to opportunity.
-        - name: demo_closed
+        - name: opp_closed_won
           description: Count of demo closed as won.
 
     - name: fact_outbound_leads
@@ -360,15 +360,15 @@ models:
           description: marketing ad place of lead in the first session on Deel website.
         - name: place_last_touch
           description: marketing ad place of lead in the last session on Deel website.
-        - name: demo_form_submitted
-          description: Count of demo form submitted. Always 1 because lead id is only created if demo form is submitted.
+        - name: object_created
+          description: Count of object created. Always 1 if there is lead id or contact id
         - name: demo_booked
           description: Count of demo booked.
         - name: demo_completed
           description: Count of demo completed.
-        - name: demo_converted
+        - name: converted_to_opp
           description: Count of demo converted to opportunity.
-        - name: demo_closed
+        - name: opp_closed_won
           description: Count of demo closed as won.
 
     - name: fact_outbound_leads_attribution
@@ -455,15 +455,15 @@ models:
           description: marketing keyword of lead in the session on Deel website.
         - name: place
           description: marketing ad place of lead in the session on Deel website.
-        - name: demo_form_submitted
-          description: Count of demo form submitted. Always 1 because lead id is only created if demo form is submitted.
+        - name: object_created
+          description: Count of object created. Always 1 if there is lead id or contact id
         - name: demo_booked
           description: Count of demo booked.
         - name: demo_completed
           description: Count of demo completed.
-        - name: demo_converted
+        - name: converted_to_opp
           description: Count of demo converted to opportunity.
-        - name: demo_closed
+        - name: opp_closed_won
           description: Count of demo closed as won.
 
     - name: gtm_funnel_action_date

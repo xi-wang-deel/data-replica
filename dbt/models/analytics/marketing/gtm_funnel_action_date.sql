@@ -22,10 +22,10 @@ unioned as (
         campaign,
         ad,
         owner_id,
-        'demo_form_submitted' as category,
-        sum(demo_form_submitted) as occurences
+        'object_created' as category,
+        sum(object_created) as occurences
     from leads_data
-    where demo_form_submitted > 0
+    where object_created > 0
     group by 1,2,3,4,5,6,7,8,9
     union all
     select
@@ -39,7 +39,7 @@ unioned as (
         ad,
         owner_id,
         'demo_booked' as category,
-        sum(demo_booked) as demos_booked
+        sum(demo_booked) as occurences
     from leads_data
     where demo_booked > 0
     group by 1,2,3,4,5,6,7,8,9
@@ -55,7 +55,7 @@ unioned as (
         ad,
         owner_id,
         'demo_completed' as category,
-        sum(demo_completed) as demos_completed
+        sum(demo_completed) as occurences
     from leads_data
     where demo_completed > 0
     group by 1,2,3,4,5,6,7,8,9
@@ -70,10 +70,10 @@ unioned as (
         campaign,
         ad,
         owner_id,
-        'demo_converted' as category,
-        sum(demo_converted) as demos_converted
+        'converted_to_opp' as category,
+        sum(converted_to_opp) as occurences
      from leads_data
-    where demo_converted > 0
+    where converted_to_opp > 0
     group by 1,2,3,4,5,6,7,8,9
 ),
 
@@ -88,10 +88,10 @@ pivoted as (
     u.campaign,
     u.ad,
     u.owner_id,
-    coalesce(sum(case when u.category = 'demo_form_submitted' then u.occurences end),0) as demo_form_submitted,
+    coalesce(sum(case when u.category = 'object_created' then u.occurences end),0) as object_created,
     coalesce(sum(case when u.category = 'demo_booked' then u.occurences end),0) as demo_booked,
     coalesce(sum(case when u.category = 'demo_completed' then u.occurences end),0) as demo_completed,
-    coalesce(sum(case when u.category = 'demo_converted' then u.occurences end),0) as demo_converted
+    coalesce(sum(case when u.category = 'converted_to_opp' then u.occurences end),0) as converted_to_opp
 from unioned u
 group by 1,2,3,4,5,6,7,8,9
 )
@@ -107,10 +107,10 @@ select
     u.campaign,
     u.ad,
     u.owner_id,
-    sum(demo_form_submitted) as demo_form_submitted,
+    sum(object_created) as object_created,
     sum(demo_booked) as demo_booked,
     sum(demo_completed) as demo_completed,
-    sum(demo_converted) as demo_converted
+    sum(converted_to_opp) as converted_to_opp
 from pivoted u
 group by 1,2,3,4,5,6,7,8,9,10
 

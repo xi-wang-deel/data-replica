@@ -20,10 +20,10 @@ select
     engagements,
     conversions,
     spend,
-    demo_form_submitted,
+    object_created,
     demo_booked,
     demo_completed,
-    demo_converted,
-    demo_closed
+    converted_to_opp,
+    opp_closed_won
 --from transformation.dbt_attribution.stg_paid_ads_performance
 from {{ ref('stg_paid_ads_performance') }}
