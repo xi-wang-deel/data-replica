@@ -20,7 +20,7 @@ default_args = {
 
 dag = DAG(
     dag_id='read_vitally_api',
-    schedule_interval='30 * * * *',
+    schedule_interval='@hourly',
     tags=['vitally', 'api', 'dbt'],
     default_args=default_args,
     description='Fetch Vitall data and create data models',
