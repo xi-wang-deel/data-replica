@@ -456,6 +456,17 @@ with base_stream_union as (
      1 as migrated,
      '2022-06-01' as valid_from,
      '2999-12-31' as valid_to
+    union all
+    select
+     43 as revenue_stream_id,
+     'weworkAccess' as revenue_stream,
+     'WeWork Access Fee' as revenue_category,
+     'WeWork Access Fee' as bod_revenue_category,
+     'Company' as revenue_type,
+     1 as active,
+     1 as migrated,
+     '2022-10-06' as valid_from,
+     '2999-12-31' as valid_to
 )
 
 select
