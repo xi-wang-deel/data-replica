@@ -172,12 +172,16 @@ churn_input as (
 
 contracts_input as (
     select
-        organization_id,
-        count_if(contract_type = 'eor' and status in ('in_progress', 'processing_payment')) as eor_contracts_count,
-        count_if(contract_type not in ('eor', 'employee') and status in ('in_progress', 'processing_payment')) as noneor_contracts_count,
+        fc.organization_id,
+        count_if(fc.contract_type = 'eor' and fc.status in ('in_progress', 'processing_payment')) as eor_contracts_count,
+        count_if(fc.contract_type = 'eor' and fec.was_healthcare_ever_offered = true) as eor_contracts_healthcare_offered_count,
+        count_if(fc.contract_type not in ('eor', 'employee') and fc.status in ('in_progress', 'processing_payment')) as noneor_contracts_count,
+        count_if(fc.contract_type = 'eor') as total_eor_contracts_ever,
         count(*) as total_contracts_ever
     from
-        {{ ref('fact_contracts') }}
+        {{ ref('fact_contracts') }} fc
+    left join {{ ref('fact_eor_contracts') }} as fec
+        on fc.contract_id = fec.contract_id
     group by 1
 ),
 
@@ -339,6 +343,8 @@ select distinct
     ci.eor_contracts_count,
     ci.noneor_contracts_count,
     ci.total_contracts_ever,
+    ci.total_eor_contracts_ever,
+    iff(ci.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
     ecfo.sum_expected_contractors,
     ecfo.sum_expected_shield,
     ecfo.sum_expected_ftes,
