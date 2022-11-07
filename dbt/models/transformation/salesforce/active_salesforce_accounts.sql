@@ -24,6 +24,7 @@ select
     a.partner_lead_source_c as partner_ref_code,
     a.partner_channel_c_c as partner_channel,
     a.partner_type_c_c as partner_type,
+    a.is_reseller_c as is_reseller,
     coalesce(a.company_size_c::text, a.company_size_number_c::text) as company_size,
     case
         when replace(company_size, ' ', '') in ('0-1', '1-1', '1-10', '1to10', '2-10', '1-50', '10-15', '1-15', 'SMB') then '1. Lower SMB: 1-50'
