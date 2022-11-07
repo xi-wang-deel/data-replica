@@ -218,7 +218,7 @@ select
        pts.pts_target_active_contracts_complete_milestone,
        pts.pts_target_active_contracts_complete_fixed,
        pts.pts_target_active_contracts_complete_other,
-       round(coalesce(pts.pts_target_active_contracts_complete_total, 0) / nullif(pts.pts_target_active_contracts,0),2) as pts_percent_achieved,
+       round(coalesce(pts.pts_target_active_contracts_complete_total, 0) / nullif(pts.pts_target_active_contracts,0),2) as pts_pct_achieved,
 
        -- CONTRACT STATS
        nws.count_payg_contracts_no_work,

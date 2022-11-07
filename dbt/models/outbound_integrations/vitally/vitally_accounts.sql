@@ -47,7 +47,7 @@ select
     pts_target_active_contracts_complete_milestone,
     pts_target_active_contracts_complete_fixed,
     pts_target_active_contracts_complete_other,
-    pts_percent_achieved,
+    pts_pct_achieved as pts_percent_achieved,
     count_payg_contracts_no_work,
     count_total_contracts_active,
     count_eor_contracts_active,
