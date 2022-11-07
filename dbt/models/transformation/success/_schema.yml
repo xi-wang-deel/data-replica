@@ -51,3 +51,37 @@ models:
         tests:
           - unique
           - not_null
+
+  # PTS contract base - used for vitally accounts level
+  - name: int_pts_contracts
+    description: |
+      Owner: Trevor Pahigian
+
+      {{ doc("pts_contracts_descriptions") }}
+    columns:
+      - name: pts_contracts_id
+        description: 'Primary key - created using surrogate key'
+        tests:
+          - unique
+          - not_null
+      - name: organization_id
+        description: 'Technical ID from organization table'
+      - name: contract_id
+        description: 'Technical ID from contract table'
+      - name: contract_type
+        description: "Type of contract (payg tasks, time based, etc.)"
+      - name: contract_type_group
+        description: '{{ doc("contract_type_group") }}'
+      - name: pts_target_active_contracts
+        description: 'Number of contracts to have onboarded by pts_target_first_payment_date'
+      - name: is_shielded
+        description: "Boolean flag to identify if contract is shielded"
+      - name: is_active_on_target_date
+        description: 'Boolean, showing TRUE if contract was active on pts_target_first_payment_date'
+      - name: is_pts_complete
+        description: |
+          Boolean, displays TRUE if the following conditions are met:
+          * Contract is active on pts_target_first_payment_date 
+          * Contract has a PAYMENT invoice paid on/before pts_target_first_payment_date'
+      - name: pts_target_first_payment_date
+        description: 'Target date to have a specified number of contracts onboarded.'

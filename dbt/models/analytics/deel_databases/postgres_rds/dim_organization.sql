@@ -200,32 +200,6 @@ expected_contracts_from_opptys as (
     order by 1
 ),
 
-latest_new_business_opps as (
-    -- returns latest opportunity created per account on salesforce
-    -- use this latest opp to count the target active contracts in CTE - pts_opps_fields
-    select *
-    from
-        {{ ref('active_salesforce_opportunities') }}
-    where type = 'New Business'
-    qualify row_number() over (partition by account_id order by created_date desc) = 1 -- only taking the latest record per account
-),
-
-pts_opps_fields as (
-    -- pts - performance to schedule - metric around product adoption
-    -- this sums the target contracts from the salesforce opportunity (latest records, new business type)
-    select
-        account_id,
-        sum(
-            coalesce(eors_first_pay_cycle, 0) +
-            coalesce(ics_first_pay_cycle, 0) +
-            coalesce(shield_first_pay_cycle, 0)
-        )as target_active_contracts
-    from latest_new_business_opps
-    where
-        type = 'New Business'
-    group by 1
-),
-
 sales_crediting_window_input as ( -- DTSD-282
     select
         fc.organization_id,
@@ -329,7 +303,6 @@ select distinct
     ssa.sf_stage,
     ssu_obm.user_name as sf_onboarding_manager_name,
     ssa.target_first_payment_date as pts_target_first_payment_date,
-    case when ssa.target_first_payment_date is not null then pof.target_active_contracts end as pts_target_active_contracts,
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
@@ -418,8 +391,6 @@ from {{ ref('base_organization') }} bo
         on bo.organization_id = ci.organization_id
     left join expected_contracts_from_opptys ecfo
         on ecfo.account_id = ssa.account_id
-    left join pts_opps_fields pof
-        on pof.account_id = ssa.account_id
     left join sales_crediting_window_input scw
         on scw.organization_id = bo.organization_id
     left join active_contract_stats acs
