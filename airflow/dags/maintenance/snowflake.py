@@ -187,16 +187,16 @@ dev_stage = """
     alter stage dev_{db}.api.dev_s3_stage set url = 's3://deel-data-dev/staging';
 """
 
-for db in DBS.split(','):
-    if db.lower() != 'raw': sql = dev_sql + grant_sql
-    else: sql = dev_stage + grant_sql
+# for db in DBS.split(','):
+#     if db.lower() != 'raw': sql = dev_sql + grant_sql
+#     else: sql = dev_stage + grant_sql
 
-    drop_obsolete_tables >> SnowflakeOperator(
-        task_id='refresh_dev_' + db, 
-        dag=dag, 
-        snowflake_conn_id='snowflake_conn', 
-        sql=sql.format(db=db)
-    )
+#     drop_obsolete_tables >> SnowflakeOperator(
+#         task_id='refresh_dev_' + db, 
+#         dag=dag, 
+#         snowflake_conn_id='snowflake_conn', 
+#         sql=sql.format(db=db)
+#     )
 
 SQLTestOperator(
     dag=dag, 
