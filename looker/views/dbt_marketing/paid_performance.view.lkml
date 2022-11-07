@@ -139,14 +139,14 @@ view: paid_performance {
       allowed_value: { label: "Spend MTD" value: "spend_mtd" }
       allowed_value: { label: "Spend Acq" value: "spend_acq" }
       allowed_value: { label: "Spend Acq MTD" value: "spend_acq_mtd" }
-      allowed_value: { label: "Demo Form Submitted" value: "object_created" }
+      allowed_value: { label: "Object Created" value: "object_created" }
       allowed_value: { label: "Demo Booked" value: "demo_booked" }
       allowed_value: { label: "Demo Booked MTD" value: "demo_booked_mtd" }
-      allowed_value: { label: "Demo Converted" value: "converted_to_opp" }
-      allowed_value: { label: "Demo Converted MTD" value: "converted_to_opp_mtd" }
+      allowed_value: { label: "Converted to Opp" value: "converted_to_opp" }
+      allowed_value: { label: "Converted to Opp MTD" value: "converted_to_opp_mtd" }
       allowed_value: { label: "Cost per Demo Booked Acq" value: "cost_per_demo_booked_acq" }
-      allowed_value: { label: "Cost per Demo Converted Acq" value: "cost_per_converted_to_opp_acq" }
-      allowed_value: { label: "Ratio Demo Booked to Converted" value: "ratio_demo_booked_to_converted_to_opp" }
+      allowed_value: { label: "Cost per Converted to Opp Acq" value: "cost_per_converted_to_opp_acq" }
+      allowed_value: { label: "Ratio Demo Booked to Converted to Opp" value: "ratio_demo_booked_to_converted_to_opp" }
     }
 
     measure: metric {
