@@ -74,11 +74,11 @@ view: multi_channel_overview_country_dashboard {
     type: number
     value_format: "#########"
     sql:
-    CASE WHEN ${TABLE}."CHANNEL" = 'linkedin_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN 'Overwritten'
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN 'Overwritten'
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'EMEA' THEN 'Overwritten'
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'APAC' THEN 'N/A'
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'LATAM' THEN 'N/A'
+    CASE WHEN ${TABLE}."CHANNEL" = 'linkedin_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN null
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN null
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'EMEA' THEN null
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'APAC' THEN null
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'LATAM' THEN null
          ELSE sum(${TABLE}."CONVERTED_TO_OPP_BASE_REGION")/count(${TABLE}."CONVERTED_TO_OPP_BASE_REGION")
     END ;;
     drill_fields: []
@@ -355,9 +355,9 @@ view: multi_channel_overview_country_dashboard {
     sql:
     CASE WHEN ${TABLE}."CHANNEL" = 'linkedin_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN 0.18
          WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN 0.28
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'EMEA' THEN 0.3
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'APAC' THEN 'N/A'
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'LATAM' THEN 'N/A'
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'EMEA' THEN 0.30
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'APAC' THEN null
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'LATAM' THEN null
          ELSE ${opp_closed_won_base_region}/NULLIF(${converted_to_opp_base_region},0)
     END ;;
   }
