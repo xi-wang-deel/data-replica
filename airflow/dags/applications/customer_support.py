@@ -18,7 +18,6 @@ To rerun a given ticket set var zendesk_api_rerun_ticket_id.
 The ZendeskApiOperator sets an env variable with the copy query.
 The variable name is: "zd_copy_{dataset}" .
 """
-
 default_args = {
     'depends_on_past': False,
     'start_date': datetime(2021, 9, 21),
