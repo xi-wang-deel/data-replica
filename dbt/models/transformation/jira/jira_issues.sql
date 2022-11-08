@@ -1427,6 +1427,23 @@ what_type_of_access_is_required as (
          fo.name is not null
 ),
 
+reasons_for_handover as (
+    select
+        ifh.issue_id,
+        fo.name as reasons_for_handover,
+        u.name as reasons_for_handover_author_name
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+        left join {{ source('jira','user') }} as u
+            on ifh.author_id = u.id
+    where
+        lower(ifh.field_id) in ('customfield_10910')
+        and ifh.is_active ilike '%true%'
+        and fo.name is not null
+),
+
 contractor_name as (
     select
         ifh.issue_id,
@@ -1704,6 +1721,8 @@ combine as (
         wil.what_is_lacking_author_name,
         wto.what_type_of_access_is_required,
         wto.what_type_of_access_is_required_author_name,
+        rho.reasons_for_handover,
+        rho.reasons_for_handover_author_name,
         laba.labels_array,
         cn.contractor_name,
         atbr.amount_to_be_refunded,
@@ -1846,6 +1865,8 @@ combine as (
             on wil.issue_id = ilsp.issue_id
         left join what_type_of_access_is_required as wto
             on wto.issue_id = ilsp.issue_id
+        left join reasons_for_handover as rho
+            on rho.issue_id = ilsp.issue_id
         left join labels_array as laba
             on laba.issue_id = ilsp.issue_id
         left join contractor_name as cn
@@ -1997,6 +2018,8 @@ select
     what_is_lacking_author_name,
     what_type_of_access_is_required,
     what_type_of_access_is_required_author_name,
+    reasons_for_handover,
+    reasons_for_handover_author_name,
     labels_array,
     contractor_name,
     amount_to_be_refunded,

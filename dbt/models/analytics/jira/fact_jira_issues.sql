@@ -234,6 +234,8 @@ select
     ji.what_is_lacking_author_name,
     ji.what_type_of_access_is_required,
     ji.what_type_of_access_is_required_author_name,
+    ji.reasons_for_handover,
+    ji.reasons_for_handover_author_name,
     lab.label_was_escalated_to_engineering,
     lab.label_was_escalated_to_fintechops,
     lab.label_was_escalated_to_techops,
