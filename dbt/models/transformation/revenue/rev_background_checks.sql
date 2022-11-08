@@ -44,7 +44,6 @@ where
   tr.transaction_type = 'pay_out'
   and inv.is_paid = true
   and inv.contract_id in (-230)
-order by issued_at
 )
 
 select
