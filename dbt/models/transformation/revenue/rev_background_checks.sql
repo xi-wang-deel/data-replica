@@ -1,0 +1,76 @@
+{{ config(
+    materialized = "view",
+    schema = "revenue",
+    tags = ["hourly", "revenue"]
+) }}
+
+with conversion as (
+    select
+        fxt.conversion_date::date as created_at_fx,
+        fxt.from_currency,
+        fxt.to_currency,
+        avg(fxt.rate) as conv_rate
+    from {{ ref('forex') }} fxt
+    group by 1, 2, 3
+),
+
+background_checks_revenue as (
+select
+    tr.transaction_id,
+    inv.invoice_id,
+    inv.invoice_oid,
+    inv.root_invoice_id,
+    inv.contract_id,
+    inv.description,
+    trim(split_part(inv.description, 'for contract ', 2)) as real_contract_oid,
+    cs.contract_id as real_contract_id,
+    inv.profile_id,
+    tr.team_id,
+    coalesce(inv.paid_at, inv.money_received_at) as paid_at,
+    inv.issued_at,
+    tr.currency,
+    abs(tr.amount) as rev_amount,
+    coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric (38, 8) as rate,
+    inv.currency_rates['risks'][tr.currency]::numeric (38, 8) as fx_risks,
+    inv.currency_rates['risk']::numeric (38, 8) as fx_risk,
+    rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
+from
+   {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+    join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
+        on inv.invoice_id = tr.invoice_id
+    left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
+        on cs.contract_oid = trim(split_part(inv.description, 'for contract ', 2))
+where
+  tr.transaction_type = 'pay_out'
+  and inv.is_paid = true
+  and inv.contract_id in (-230)
+order by issued_at
+)
+
+select
+    bc.transaction_id,
+    bc.invoice_id,
+    bc.invoice_oid,
+    bc.root_invoice_id,
+    bc.contract_id,
+    bc.real_contract_oid,
+    bc.description,
+    bc.profile_id,
+    bc.team_id,
+    bc.paid_at,
+    bc.issued_at,
+    bc.currency,
+    'background checks' as type,
+    bc.rev_amount,
+    bc.rate,
+    bc.fx_risks,
+    bc.fx_risk,
+    bc._fx_rate,
+    iff(bc.currency not like 'USD%' and bc.rate = 1, c.conv_rate, bc._fx_rate) as fx_rate,
+    bc.rev_amount / iff(bc.currency not like 'USD%' and bc.rate = 1, c.conv_rate, bc._fx_rate) as amount_usd
+from
+    background_checks_revenue bc
+    left join conversion c
+        on bc.currency = c.to_currency
+        and bc.paid_at::date = c.created_at_fx
+order by 1
