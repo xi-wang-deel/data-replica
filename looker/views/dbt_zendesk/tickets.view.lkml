@@ -491,6 +491,12 @@ view: tickets{
     sql: datediff(hour, ${next_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
+  dimension: unreplied_tickets{
+    type: yesno
+    sql: case when ${tickets_history_fact.first_response_raw} is null then true end  ;;
+  }
+
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
@@ -3128,14 +3134,14 @@ view: tickets{
  measure: count_resolution_sla_breached {
     group_label: "CX measures"
     type: count
-    drill_fields: [ticket_detail*]
+    drill_fields: [breached_at_detail*]
     filters: [is_resolution_sla_breached: "Yes", is_solved: "Yes"]
  }
 
  measure: count_first_reply_sla_breached {
     group_label: "CX measures"
     type: count
-    drill_fields: [ticket_detail*]
+    drill_fields: [breached_at_detail*]
     filters: [is_first_reply_sla_breached: "Yes"]
  }
 
@@ -4311,6 +4317,10 @@ view: tickets{
       groups.name,
       csm_minutes_seconds_to_first_response
     ]
+  }
+
+  set: breached_at_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time ]
   }
 
   # Customize: Configure your ticket priority settings
