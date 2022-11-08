@@ -257,7 +257,7 @@ gtm_financial_implications as (
         left join {{ source('jira','field_option') }} as fo
                 on fo.id = ifh.value
     where
-        lower(ifh.field_id) in ('customfield_10924')
+        lower(ifh.field_id) in ('customfield_11181')
         and ifh.is_active
 ),
 
