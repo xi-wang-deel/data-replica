@@ -73,7 +73,14 @@ view: multi_channel_overview_country_dashboard {
   measure: converted_to_opp_base_region {
     type: number
     value_format: "#########"
-    sql: sum(${TABLE}."CONVERTED_TO_OPP_BASE_REGION")/count(${TABLE}."CONVERTED_TO_OPP_BASE_REGION") ;;
+    sql:
+    CASE WHEN ${TABLE}."CHANNEL" = 'linkedin_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN null
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN null
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'EMEA' THEN null
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'APAC' THEN null
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'LATAM' THEN null
+         ELSE sum(${TABLE}."CONVERTED_TO_OPP_BASE_REGION")/count(${TABLE}."CONVERTED_TO_OPP_BASE_REGION")
+    END ;;
     drill_fields: []
   }
 
@@ -345,7 +352,14 @@ view: multi_channel_overview_country_dashboard {
   measure: ratio_converted_to_opp_to_opp_closed_won_expected_region {
     type:  number
     value_format_name: percent_2
-    sql: ${opp_closed_won_base_region}/NULLIF(${converted_to_opp_base_region},0) ;;
+    sql:
+    CASE WHEN ${TABLE}."CHANNEL" = 'linkedin_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN 0.18
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN 0.28
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'EMEA' THEN 0.30
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'APAC' THEN null
+         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'LATAM' THEN null
+         ELSE ${opp_closed_won_base_region}/NULLIF(${converted_to_opp_base_region},0)
+    END ;;
   }
 
   measure: ratio_unique_to_object_created {
