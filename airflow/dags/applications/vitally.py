@@ -8,7 +8,6 @@ from sql_test import SQLTestOperator
 from slack_utils import slack_alert
 from dbt_utils import DBT_CONFIG
 
-
 default_args = {
     'depends_on_past': False,
     'start_date': datetime(2021, 9, 21),
