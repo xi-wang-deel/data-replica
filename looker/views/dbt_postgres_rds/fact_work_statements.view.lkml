@@ -13,6 +13,11 @@ view: fact_work_statements {
     sql: ${TABLE}."AMENDED_FIELDS" ;;
   }
 
+  dimension: number_of_fields_amended {
+    type: number
+    sql: array_size(${amended_fields}) ;;
+  }
+
   dimension: attachment {
     type: string
     sql: ${TABLE}."ATTACHMENT" ;;
