@@ -23,7 +23,8 @@ with base_invoice_report as (
         inv.paid_at,
         inv.amount_usd,
         parent_inv.payment_amount_usd as parent_payment_amount_usd,
-        parent_inv.payment_method as parent_payment_method
+        parent_inv.payment_method as parent_payment_method,
+        parent_inv.status as parent_status
     from {{ ref('fact_invoices') }} inv
         left join {{ ref('fact_invoices') }} parent_inv
             on parent_inv.invoice_id = inv.parent_invoice_id
@@ -92,5 +93,7 @@ where
         and br.role not in ('ADMIN', 'CONTROLLER')) = false
     and (br.receivable_status in ('processing')
         and br.parent_payment_method not in ('bank_transfer', 'transferwise', 'coinbase', 'mercury_wire')) = false
+    and (br.receivable_status in ('processing')
+        and br.parent_status not in ('processing')) = false
     and (br.receivable_status in ('overdue')
         and br.type in ('EOR_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'SHIELD_DEPOSIT')) = false
