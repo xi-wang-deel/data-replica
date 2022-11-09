@@ -65,6 +65,11 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."TEAM_NAME" ;;
   }
 
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
   dimension: group_name {
     type: string
     sql: ${TABLE}."GROUP_NAME" ;;
