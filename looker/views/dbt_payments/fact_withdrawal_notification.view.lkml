@@ -198,6 +198,12 @@ view: fact_withdrawal_notification {
     drill_fields: [detail*]
   }
 
+  measure: count_known_errors {
+    type: sum
+    sql: case when ${is_known_error} and ${notification_type} = 'UPDATE' and ${ops_review_status} = 'COMPLETED' then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+
   measure: pct_completed {
     type: number
     sql: ${count_completed} / nullif(${count}, 0) ;;
