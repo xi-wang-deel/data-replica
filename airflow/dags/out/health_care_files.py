@@ -46,12 +46,13 @@ with DAG(
         today = datetime.utcnow()
         tomorrow = today + timedelta(days=1)
         monday = (today - timedelta(days = today.weekday())).day
-        # Comvert timestamp to day of month
-        today = today.day if tomorrow.day != 1 else -1
+        # Convert timestamp to day of month
+        today_is_monday = today.day == monday
+        today_day = today.day if tomorrow.day != 1 else -1
         return [provider.get('name').replace(' ', '_') for provider in PROVIDERS 
             if provider.get('frequency') == 'daily' 
-            or (provider.get('frequency') == 'weekly' and today == monday)
-            or (type(provider.get('frequency')) == list and today in provider.get('frequency'))
+            or (provider.get('frequency') == 'weekly' and today_is_monday)
+            or (type(provider.get('frequency')) == list and today_day in provider.get('frequency'))
             ]
 
 

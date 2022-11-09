@@ -112,7 +112,7 @@ view: salesforce_campaigns {
       sql: ${TABLE}."HUBSPOT_ID" ;;
     }
 
-    dimension_group: form_submitted_date {
+    dimension_group: object_created_date {
       type: time
       timeframes: [
         raw,
@@ -124,7 +124,7 @@ view: salesforce_campaigns {
       ]
       convert_tz: no
       datatype: date
-      sql: ${TABLE}."FORM_SUBMITTED_DATE" ;;
+      sql: ${TABLE}."object_created_DATE" ;;
     }
 
     dimension_group: first_demo_date {
@@ -152,9 +152,9 @@ view: salesforce_campaigns {
       drill_fields: []
     }
 
-    measure: form_submitted {
+    measure: object_created {
       type: sum
-      sql: ${TABLE}."FORM_SUBMITTED" ;;
+      sql: ${TABLE}."OBJECT_CREATED" ;;
       drill_fields: []
     }
 
@@ -170,15 +170,15 @@ view: salesforce_campaigns {
       drill_fields: []
     }
 
-    measure: demo_converted {
+    measure: converted_to_opp {
       type: sum
-      sql: ${TABLE}."DEMO_CONVERTED" ;;
+      sql: ${TABLE}."CONVERTED_TO_OPP" ;;
       drill_fields: []
     }
 
-    measure: demo_closed {
+    measure: opp_closed_won {
       type: sum
-      sql: ${TABLE}."DEMO_CLOSED" ;;
+      sql: ${TABLE}."OPP_CLOSED_WON" ;;
       drill_fields: []
     }
   }

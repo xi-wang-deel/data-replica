@@ -279,11 +279,11 @@ select
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         else h.place_last_touch
     end as place_last_touch,
-    1 as demo_form_submitted,
+    1 as object_created,
     iff(sf.first_demo_date is not null, 1, 0) as demo_booked,
     iff((sf.first_demo_date is not null and sf.no_show_date is null and sf.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
-    iff(sf.is_converted = true, 1, 0) as demo_converted,
-    iff(sf.opp_stage_name = 'Closed Won', 1, 0) as demo_closed,
+    iff(sf.is_converted = true, 1, 0) as converted_to_opp,
+    iff(sf.opp_stage_name = 'Closed Won', 1, 0) as opp_closed_won,
     ra.revenue
 from
      unified_salesforce_lead_contact as sf
@@ -297,5 +297,5 @@ from
         on ra.lead_contact_id = sf.id
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom',
                          'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn',
-                         'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy')
+                         'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy', 'Inbound-Tradeshow')
 order by sf.created_date desc

@@ -374,6 +374,36 @@ steps:
     LOOKERSDK_CLIENT_SECRET_2:
       from_secret: DRONE_LOOKER_CLIENT_SECRET_2
 
+# - name: db clean
+#   image: python:3.7.10-slim
+#   depends_on:
+#     - looker user release
+#   when:
+#     event:
+#       - pull_request
+#     status:
+#       - success
+#       - failure
+#   commands:
+#     - |
+#       export PYTHONPATH=/drone/src/orchestration
+#       touch "$PRIVATE_KEY_PATH"
+#       chmod 777 "$PRIVATE_KEY_PATH"
+#       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
+#       pip3 install -r orchestration/dbt_cd/clean_dbt_test/requirements.txt
+#       python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
+#   environment:
+#     &ci-common
+#     <<: *common
+#     SNOWFLAKE_ACCOUNT:
+#       from_secret: SNOWFLAKE_ACCOUNT
+#     SNOWFLAKE_DRONE_USER:
+#       from_secret: SNOWFLAKE_DRONE_USER
+#     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE:
+#       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+#     SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
+#       from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
+#     PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
 ---
 kind: secret

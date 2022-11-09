@@ -46,12 +46,21 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('account__log_in__2fa_reset') then 1 else 0 end) as tags_to_exclude_for_cx,
         sum(case when tg.tag in ('other__user_is_non-responsive_from_the_initial_message') then 1 else 0 end) as tags_non_responsive,
         sum(case when tg.tag in ('escalated_from_support') then 1 else 0 end) as tags_escalated_from_support,
-        sum(case when tg.tag in ('deescalate_to_support') then 1 else 0 end) as tags_deescalate_to_support
+        sum(case when tg.tag in ('deescalate_to_support') then 1 else 0 end) as tags_deescalate_to_support,
+
+        sum(case when tg.tag in ('tier_1') then 1 else 0 end) as tags_tier_1,
+        sum(case when tg.tag in ('tier_2') then 1 else 0 end) as tags_tier_2,
+        sum(case when tg.tag in ('strategic') then 1 else 0 end) as tags_strategic,
+        sum(case when tg.tag in ('admin_vip') then 1 else 0 end) as tags_admin_vip,
+        sum(case when tg.tag in ('admin_reduced_trust') then 1 else 0 end) as tags_admin_reduced_trust,
+        sum(case when tg.tag in ('client_profiletype') then 1 else 0 end) as tags_client_profiletype,
+        sum(case when tg.tag in ('employee_profiletype') then 1 else 0 end) as tags_employee_profiletype,
+        sum(case when tg.tag in ('contractor_profiletype') then 1 else 0 end) as tags_contractor_profiletype
 
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
-    where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update',
-                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket', 'escalated_from_support', 'deescalate_to_support')
+    where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update',
+                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket', 'escalated_from_support', 'deescalate_to_support', 'tier_1', 'tier_2', 'strategic', 'admin_vip', 'admin_reduced_trust', 'client_profiletype', 'employee_profiletype', 'contractor_profiletype')
     group by 1
 ),
 
@@ -549,6 +558,35 @@ base as (
         tg.tags_non_responsive,
         tg.tags_escalated_from_support,
         tg.tags_deescalate_to_support,
+        tg.tags_tier_1,
+        tg.tags_tier_2,
+        tg.tags_strategic,
+        tg.tags_admin_vip,
+        tg.tags_admin_reduced_trust,
+        tg.tags_client_profiletype,
+        tg.tags_employee_profiletype,
+        tg.tags_contractor_profiletype,
+
+        case
+            when tg.tag_isaac = 1 and tg.tags_client_profiletype = 1 and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            then 'Payments PC1'
+            when tg.tag_layla = 1 and tg.tags_client_profiletype = 1 and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            then 'People PC1'
+            when tg.tag_isaac = 0 and tg.tag_layla = 0 and tg.tags_client_profiletype = 1 and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            then 'Platform PC1'
+            when tg.tag_isaac = 1 and (tg.tags_employee_profiletype = 1 or tg.tags_contractor_profiletype = 1) and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            then 'Payments PC2'
+            when tg.tag_layla = 1 and (tg.tags_employee_profiletype = 1 or tg.tags_contractor_profiletype = 1) and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            then 'People PC2'
+            when tg.tag_isaac = 0 and tg.tag_layla = 0 and (tg.tags_employee_profiletype = 1 or tg.tags_contractor_profiletype = 1) and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+            then 'Platform PC2'
+            when tg.tag_isaac = 1 and tg.tags_tier_1 = 0 and tg.tags_tier_2 = 0 and tg.tags_strategic = 0 and tg.tags_admin_vip = 0 and tg.tags_admin_reduced_trust = 0
+            then 'Payments PC3'
+            when tg.tag_layla = 1 and tg.tags_tier_1 = 0 and tg.tags_tier_2 = 0 and tg.tags_strategic = 0 and tg.tags_admin_vip = 0 and tg.tags_admin_reduced_trust = 0
+            then 'People PC3'
+            when tg.tag_isaac = 0 and tg.tag_layla = 0  and tg.tags_tier_1 = 0 and tg.tags_tier_2 = 0 and tg.tags_strategic = 0 and tg.tags_admin_vip = 0 and tg.tags_admin_reduced_trust = 0
+            then 'Platform PC3'
+        end as pod_priority_case,
 
         iff(tg.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
 
@@ -848,6 +886,15 @@ select
     t.tags_non_responsive,
     t.tags_escalated_from_support,
     t.tags_deescalate_to_support,
+    t.tags_tier_1,
+    t.tags_tier_2,
+    t.tags_strategic,
+    t.tags_admin_vip,
+    t.tags_admin_reduced_trust,
+    t.tags_client_profiletype,
+    t.tags_employee_profiletype,
+    t.tags_contractor_profiletype,
+    t.pod_priority_case,
     t.was_incorrectly_escalated,
     t.zd_on_hold_with_jira_escalated_already_closed,
     t.advance_amount,

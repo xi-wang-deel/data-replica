@@ -406,6 +406,15 @@ view: tickets{
     description: "Is true if First Reply Time was breached at least once."
   }
 
+  dimension: is_resolution_or_frt_breached {
+    type: yesno
+    sql: case
+            when ${is_resolution_sla_breached} = 'Yes' or ${is_first_reply_sla_breached} = 'Yes'
+            then true
+          end;;
+    description: "Is true if First Reply Time or Resolution Time was breached at least once."
+  }
+
   dimension: is_next_reply_sla_breached {
     type: yesno
     sql: ${TABLE}.is_next_reply_sla_breached ;;
@@ -432,6 +441,11 @@ view: tickets{
     sql: datediff(hour, ${resolution_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
+  dimension: days_since_resolution_time_breach{
+    type: number
+    sql: datediff(day, ${resolution_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
   dimension_group: first_reply_time_breached_at {
     type: time
     datatype: timestamp
@@ -450,6 +464,11 @@ view: tickets{
   dimension: hs_since_first_reply_time_breach{
     type: number
     sql: datediff(hour, ${first_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
+  }
+
+  dimension: days_since_first_reply_time_breach{
+    type: number
+    sql: datediff(day, ${first_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
   dimension_group: next_reply_time_breached_at {
@@ -471,6 +490,12 @@ view: tickets{
     type: number
     sql: datediff(hour, ${next_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
+
+  dimension: unreplied_tickets{
+    type: yesno
+    sql: case when ${tickets_history_fact.first_response_raw} is null then true end  ;;
+  }
+
 
   dimension: last_chat_load_root_cause {
     type: string
@@ -1269,6 +1294,12 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}.original_ticket_was_incorrectly_escalated ;;
+  }
+
+  dimension: pod_priority_case {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.pod_priority_case ;;
   }
 
   ##############################################################
@@ -3103,14 +3134,14 @@ view: tickets{
  measure: count_resolution_sla_breached {
     group_label: "CX measures"
     type: count
-    drill_fields: [ticket_detail*]
+    drill_fields: [breached_at_detail*]
     filters: [is_resolution_sla_breached: "Yes", is_solved: "Yes"]
  }
 
  measure: count_first_reply_sla_breached {
     group_label: "CX measures"
     type: count
-    drill_fields: [ticket_detail*]
+    drill_fields: [breached_at_detail*]
     filters: [is_first_reply_sla_breached: "Yes"]
  }
 
@@ -4286,6 +4317,10 @@ view: tickets{
       groups.name,
       csm_minutes_seconds_to_first_response
     ]
+  }
+
+  set: breached_at_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time ]
   }
 
   # Customize: Configure your ticket priority settings

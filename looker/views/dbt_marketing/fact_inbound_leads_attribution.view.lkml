@@ -286,18 +286,18 @@ view: inbound_leads {
     #---MEASURES---#
     ################
 
-  measure: demo_form_submitted  {
+  measure: object_created  {
     type: sum
-    sql: ${TABLE}."DEMO_FORM_SUBMITTED" ;;
+    sql: ${TABLE}."OBJECT_CREATED" ;;
     drill_fields: []
   }
 
-  measure: demo_form_submitted_MTD  {
+  measure: object_created_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ))
-    THEN ${TABLE}."DEMO_FORM_SUBMITTED" ELSE NULL END ;;
+    THEN ${TABLE}."OBJECT_CREATED" ELSE NULL END ;;
     drill_fields: []
   }
 
@@ -331,33 +331,33 @@ view: inbound_leads {
     drill_fields: []
   }
 
-  measure: demo_converted  {
+  measure: converted_to_opp  {
     type: sum
-    sql: ${TABLE}."DEMO_CONVERTED" ;;
+    sql: ${TABLE}."CONVERTED_TO_OPP" ;;
     drill_fields: []
   }
 
-  measure: demo_converted_MTD  {
+  measure: converted_to_opp_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ))
-    THEN ${TABLE}."DEMO_CONVERTED" ELSE NULL END ;;
+    THEN ${TABLE}."CONVERTED_TO_OPP" ELSE NULL END ;;
     drill_fields: []
   }
 
-  measure: demo_closed  {
+  measure: opp_closed_won  {
     type: sum
-    sql: ${TABLE}."DEMO_CLOSED" ;;
+    sql: ${TABLE}."OPP_CLOSED_WON" ;;
     drill_fields: []
   }
 
-  measure: demo_closed_MTD  {
+  measure: opp_closed_won_MTD  {
     type: sum
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ))
-    THEN ${TABLE}."DEMO_CLOSED" ELSE NULL END ;;
+    THEN ${TABLE}."OPP_CLOSED_WON" ELSE NULL END ;;
     drill_fields: []
   }
 
@@ -367,27 +367,27 @@ view: inbound_leads {
     drill_fields: []
   }
 
-  measure: ratio_demo_form_submitted_to_booked {
+  measure: ratio_object_created_to_demo_booked {
     type: number
     value_format_name: percent_2
-    sql: ${demo_booked}/NULLIF(${demo_form_submitted},0) ;;
+    sql: ${demo_booked}/NULLIF(${object_created},0) ;;
   }
 
-  measure: ratio_demo_booked_to_converted {
+  measure: ratio_demo_booked_to_converted_to_opp {
     type: number
     value_format_name: percent_2
-    sql: ${demo_converted}/NULLIF(${demo_booked},0) ;;
+    sql: ${converted_to_opp}/NULLIF(${demo_booked},0) ;;
   }
 
-  measure: ratio_demo_converted_to_closed {
+  measure: ratio_converted_to_opp_to_opp_closed_won {
     type: number
     value_format_name: percent_2
-    sql: ${demo_closed}/NULLIF(${demo_converted},0) ;;
+    sql: ${opp_closed_won}/NULLIF(${converted_to_opp},0) ;;
   }
 
-  measure: ratio_demo_booked_to_closed {
+  measure: ratio_demo_booked_to_opp_closed_won {
     type: number
     value_format_name: percent_2
-    sql: ${demo_closed}/NULLIF(${demo_booked},0) ;;
+    sql: ${opp_closed_won}/NULLIF(${demo_booked},0) ;;
   }
 }

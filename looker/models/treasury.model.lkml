@@ -119,6 +119,18 @@ explore: financial_account {
     sql_on: ${fx_rates.to_currency} = ${fx_rates_comparison.to_currency} ;;
   }
 
+  join: fact_invoices {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${reconciliations.deel_platform_id} = ${fact_invoices.invoice_id};;
+  }
+
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
 
 
 }

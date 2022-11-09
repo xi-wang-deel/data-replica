@@ -146,37 +146,21 @@ current_payg_no_work_submitted as (
     group by 1
 ),
 
--- Section for PTS metric - time to adoption.
-active_contract_history as (
-    select distinct
-        fch.contract_id,
-        fch.contract_type
-    from {{ ref('fact_contract_history') }} fch-- using fact_contract_history as this is currently used in MRR calc
-        left join {{ ref('dim_organization') }} o
-            on o.organization_id = fch.organization_id
-    where fch.is_active = true
-        and fch.date = o.pts_target_first_payment_date::date
-),
-
-active_contracts_with_service_payment as (
-    -- This cte joins on the active contract history to return the count of active contracts with a service payment
-    -- We check if the service payment is prior to the pts target date (pulled from salesforce input)
+pts_contracts as ( -- pull in pts table and aggregate per org by contract type
     select
-        dt.organization_id,
-        count(distinct ins.contract_id) as count_active_contracts_pts
-    from {{ ref('base_invoices') }} ins
-        join active_contract_history ach
-            on ach.contract_id = ins.contract_id
-        join {{ ref('dim_team') }} dt
-            on dt.team_id = ins.team_id
-        join {{ ref('dim_organization') }} o
-            on o.organization_id = dt.organization_id
-    where ins.is_paid = true
-        and ins.type = 'PAYMENT'
-        and ins.paid_at::date <= o.pts_target_first_payment_date::date
-    group by 1
+        organization_id,
+        pts_target_first_payment_date,
+        avg(pts_target_active_contracts) as pts_target_active_contracts,
+        count(iff(is_pts_complete = true, contract_id, null)) as pts_target_active_contracts_complete_total,
+        sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'eor', 1, 0)) as pts_target_active_contracts_complete_eor,
+        sum(iff(is_pts_complete = true and is_shielded = true, 1, 0)) as pts_target_active_contracts_complete_shield,
+        sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'payg', 1, 0)) as pts_target_active_contracts_complete_payg,
+        sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'milestone', 1, 0)) as pts_target_active_contracts_complete_milestone,
+        sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'fixed', 1, 0)) as pts_target_active_contracts_complete_fixed,
+        sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group not in ('fixed', 'milestone', 'payg', 'eor'), 1, 0)) as pts_target_active_contracts_complete_other
+    from {{ ref('int_pts_contracts') }}
+    group by 1, 2
 ),
--- END pts section
 
 integrations_list as (
     select
@@ -207,6 +191,7 @@ select
        po.csm_id as sf_csm_id,
        po.csm as sf_csm,
        po.csm_email as sf_csm_email,
+
        -- CHURN
        po.last_saas_revenue_date,
        case
@@ -218,16 +203,23 @@ select
        round((ifnull(cs.count_total_contracts_active,0) - ifnull(lmac.prev_contracts_active,0)) / nullif(lmac.prev_contracts_active,0),2) as latest_active_contracts_change,
        lpcc.latest_paid_contracts_change,
        lpcc.latest_paid_contracts_diff,
-       -- PTS Dimensions
-       po.pts_target_first_payment_date,
+
+       -- PTS Sections
+       pts.pts_target_first_payment_date,
        case
-           when coalesce(acwsp.count_active_contracts_pts, 0) >= po.pts_target_active_contracts then true
-           when coalesce(acwsp.count_active_contracts_pts, 0) < po.pts_target_active_contracts then false
+           when coalesce(pts.pts_target_active_contracts_complete_total, 0) >= pts.pts_target_active_contracts then true
+           when coalesce(pts.pts_target_active_contracts_complete_total, 0) < pts.pts_target_active_contracts then false
        end as pts_target_achieved,
-       -- PTS STATS
-       po.pts_target_active_contracts,
-       case when po.pts_target_first_payment_date is not null then coalesce(acwsp.count_active_contracts_pts, 0) end as pts_target_active_contracts_complete,
-       round((coalesce(acwsp.count_active_contracts_pts, 0) / nullif(po.pts_target_active_contracts,0) * 100),0) || '%' as pts_percent_achieved, -- no ability to present percent in vitally frontend
+       pts.pts_target_active_contracts,
+       pts.pts_target_active_contracts_complete_total,
+       pts.pts_target_active_contracts_complete_eor,
+       pts.pts_target_active_contracts_complete_shield,
+       pts.pts_target_active_contracts_complete_payg,
+       pts.pts_target_active_contracts_complete_milestone,
+       pts.pts_target_active_contracts_complete_fixed,
+       pts.pts_target_active_contracts_complete_other,
+       round(coalesce(pts.pts_target_active_contracts_complete_total, 0) / nullif(pts.pts_target_active_contracts,0),2) as pts_pct_achieved,
+
        -- CONTRACT STATS
        nws.count_payg_contracts_no_work,
        cs.count_total_contracts_active,
@@ -301,8 +293,8 @@ from
         on ars.organization_id = po.organization_id
     left join mrr
         on mrr.organization_id = po.organization_id
-    left join active_contracts_with_service_payment acwsp
-        on acwsp.organization_id = po.organization_id
+    left join pts_contracts pts
+        on pts.organization_id = po.organization_id
     left join integrations_list il
         on il.organization_id = po.organization_id
     left join current_payg_no_work_submitted nws

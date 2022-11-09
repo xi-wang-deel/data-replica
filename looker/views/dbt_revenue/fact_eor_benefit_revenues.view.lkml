@@ -20,50 +20,83 @@ view: fact_eor_benefit_revenues {
   dimension: health_fee_usd {
     type: number
     sql: ${TABLE}."HEALTH_FEE_USD" ;;
+    value_format_name: currency_value_format
   }
 
   dimension: pension_fee_usd {
     type: number
     sql: ${TABLE}."PENSION_FEE_USD" ;;
+    value_format_name: currency_value_format
   }
 
   dimension: revenue_premium_share_usd {
     type: number
     sql: ${TABLE}."REVENUE_PREMIUM_SHARE_USD" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension: premium_usd {
+    type: number
+    sql: ${TABLE}."PREMIUM_USD" ;;
+    value_format_name: currency_value_format
   }
 
   dimension: total_benefits_revenue_usd {
     type: number
     sql: ${TABLE}."TOTAL_BENEFITS_REVENUE_USD" ;;
+    value_format_name: currency_value_format
   }
 
   measure: sum_health_fee_usd {
     type: sum
     sql: ${health_fee_usd} ;;
-    value_format_name:: currency_value_format
+    value_format_name: currency_value_format
+    drill_fields: [detail*]
   }
 
   measure: sum_pension_fee_usd {
     type: sum
     sql: ${pension_fee_usd} ;;
-    value_format_name:: currency_value_format
+    value_format_name: currency_value_format
+    drill_fields: [detail*]
   }
 
   measure: sum_revenue_premium_share_usd {
     type: sum
     sql: ${revenue_premium_share_usd} ;;
-    value_format_name:: currency_value_format
+    value_format_name: currency_value_format
+    drill_fields: [detail*]
   }
 
   measure: sum_total_benefits_revenue_usd {
     type: sum
     sql: ${total_benefits_revenue_usd} ;;
-    value_format_name:: currency_value_format
+    value_format_name: currency_value_format
+    drill_fields: [detail*]
   }
 
   measure: avg_total_benefits_revenue_usd {
     type: average
     sql: case when ${total_benefits_revenue_usd} > 0 then ${total_benefits_revenue_usd} end ;;
-    value_format_name:: currency_value_format
+    value_format_name: currency_value_format
+    drill_fields: [detail*]
+  }
+
+  set: detail {
+    fields: [
+      eor_contracts.eor_contract_id,
+      contract.contract_oid,
+      contract.admin_dash_link,
+      contract.status,
+      eor_contracts.employment_country,
+      organization.company_name,
+      eor_contracts.actual_start_date,
+      date_month_month,
+      health_fee_usd,
+      pension_fee_usd,
+      revenue_premium_share_usd,
+      premium_usd,
+      sum_total_benefits_revenue_usd
+    ]
   }
 }

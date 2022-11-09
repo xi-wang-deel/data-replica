@@ -36,11 +36,6 @@ view: fact_last_treasury_balance_per_day {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: creator_email {
-    type: string
-    sql: ${TABLE}."CREATOR_EMAIL" ;;
-  }
-
   dimension: creator_type {
     type: string
     sql: ${TABLE}."CREATOR_TYPE" ;;
@@ -79,16 +74,6 @@ view: fact_last_treasury_balance_per_day {
   dimension: fx_rate {
     type: number
     sql: ${TABLE}."FX_RATE" ;;
-  }
-
-  dimension: max_month_balance {
-    type: yesno
-    sql: ${TABLE}."MAX_MONTH_BALANCE" ;;
-  }
-
-  dimension: min_month_balance {
-    type: yesno
-    sql: ${TABLE}."MIN_MONTH_BALANCE" ;;
   }
 
   dimension: name {

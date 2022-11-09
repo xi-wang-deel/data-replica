@@ -67,12 +67,14 @@ view: fact_eor_healthcare_events {
   measure: premium_paid_usd {
     type: sum
     sql: ${TABLE}."PREMIUM_PAID_USD" ;;
+    value_format_name: currency_value_format
     drill_fields: [detail*]
   }
 
   measure: revenue_premium_share_usd {
     type: sum
     sql: ${TABLE}."REVENUE_PREMIUM_SHARE_USD" ;;
+    value_format_name: currency_value_format
     drill_fields: [detail*]
   }
 
@@ -83,14 +85,16 @@ view: fact_eor_healthcare_events {
   set: detail {
     fields: [
       eor_contract_id,
+      contract.contract_oid,
       contract.admin_dash_link,
       contract.status,
-      contract.contract_oid,
+      eor_contracts.employment_country,
       organization.company_name,
       eor_contracts.actual_start_date,
       employee_selected_health_plan_id,
       event_type,
-      event_timestamp_month
+      event_timestamp_month,
+      premium_paid_usd
     ]
   }
 

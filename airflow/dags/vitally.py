@@ -29,7 +29,7 @@ class VitallyOpperator(BaseOperator):
         self.raw_db = os.getenv('SNOWFLAKE_RAW_DB')
         self.missing_cols: Dict[str, set] = {}
         [self._fetch_records(endpoint) for endpoint in 
-            ['conversations', 'tasks', 'accounts', 'users']]
+            ['conversations', 'tasks', 'accounts']]
         #    ['conversations', 'notes', 'tasks', 'accounts', 'users']]
 
         if not self.tables:
@@ -64,7 +64,7 @@ class VitallyOpperator(BaseOperator):
         else:
             last_updated_at = get_last_updated_at(os.getenv('SNOWFLAKE_TRANSFORMATION_DB'), 'dbt_vitally', table_name)
             
-        request_timeout = 180 if endpoint == 'users' else 60
+        request_timeout = 300 if endpoint == 'users' else 60
         req_count = 0
         while cursor is not None:
             if endpoint == 'users' and req_count > 1000:

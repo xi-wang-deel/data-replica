@@ -13,7 +13,7 @@ select
     ad_first_touch as ad,
     0.5 as weight
 from {{ ref('fact_inbound_leads') }}
-where demo_closed = 1
+where opp_closed_won = 1
 union all
 select
     email,
@@ -25,4 +25,4 @@ select
     ad_last_touch as ad,
     0.5 as weight
 from {{ ref('fact_inbound_leads') }}
-where demo_closed = 1
+where opp_closed_won = 1

@@ -23,8 +23,8 @@ with unioned as (
         campaign,
         coalesce(company_size, 'not-available') as company_size,
         sum(weight) as occurences,
-        'attribution_demo_form_submitted' as category
-    from {{ ref('attribution_demo_form_submitted') }}
+        'attribution_object_created' as category
+    from {{ ref('attribution_object_created') }}
     group by 1,2,3,4,5
     union all
     select
@@ -56,8 +56,8 @@ with unioned as (
         campaign,
         coalesce(company_size, 'not-available') as company_size,
         sum(weight) as occurences,
-        'attribution_demo_converted' as category
-    from {{ ref('attribution_demo_converted') }}
+        'attribution_converted_to_opp' as category
+    from {{ ref('attribution_converted_to_opp') }}
     group by 1,2,3,4,5
     union all
     select
@@ -67,8 +67,8 @@ with unioned as (
         campaign,
         coalesce(company_size, 'not-available') as company_size,
         sum(weight) as occurences,
-        'attribution_demo_closed' as category
-    from {{ ref('attribution_demo_closed') }}
+        'attribution_opp_closed_won' as category
+    from {{ ref('attribution_opp_closed_won') }}
     group by 1,2,3,4,5
     union all
     select

@@ -456,8 +456,35 @@ view: signup_and_onboarding {
 
   measure: AVG_days_in_onboarding {
     type: average
-    value_format: "0.00"
+    value_format: "0.0"
     sql:  ${minutes_in_onboarding}/1440 ;;
+  }
+
+  measure: onboarded_in_30_days {
+    label: "Onboarded in 30 days"
+    type: count_distinct
+    sql:  case when ${onboarding_completed_datetime_date} is not null and ${minutes_in_onboarding} <=43200 then ${profile_id} end ;;
+  }
+
+  measure: onboarded_in_30_days_avg_days {
+    label: "Onboarded in 30 days - AVG Onboarding Days"
+    type: average
+    value_format: "0.0"
+    sql:  (case when ${onboarding_completed_datetime_date} is not null and ${minutes_in_onboarding} <=43200 then ${minutes_in_onboarding} end)/1440 ;;
+  }
+
+  measure: onboarded_in_30_days_out_total_signed_up {
+    label: "Onboarded in 30 days over Total Signed up"
+    type: number
+    value_format_name: percent_0
+    sql:  ${onboarded_in_30_days} / ${total_profiles};;
+  }
+
+  measure: total_onboarded_out_of_total_signed_up {
+    label: "Total Onboarded over Total Signed up"
+    type: number
+    value_format_name: percent_0
+    sql:  ${count_onboarding_completions} / ${total_profiles};;
   }
 
 }

@@ -26,11 +26,25 @@ from {{ ref('fact_contractor_activity') }}
 where day <= current_date
 and count_total_invoices_paid_at > 0
 group by 1
+),
+
+new_contractors_and_eor as ( -- we define the new ones as who finished the sign up process
+select
+    date_trunc(month, current_step_completed_datetime) as signup_completed_at,
+    count(distinct profile_id) as new_contractors_and_eor
+from {{ ref('dim_signup_and_onboarding_steps') }}
+where current_step = 'PROFILE_COMPLETED'
+and profile_type in ('contractor', 'eor')
+group by 1
+order by 1
 )
 
 select
-    coalesce(sc.month, ac.month) as month,
+    coalesce(sc.month, ac.month, nce.signup_completed_at) as month,
     sc.total_screenings,
-    ac.total_active_contractors
+    ac.total_active_contractors,
+    nce.new_contractors_and_eor
 from active_contractors_and_eor ac
 full outer join screenings sc on sc.month = ac.month
+full outer join new_contractors_and_eor nce on nce.signup_completed_at = ac.month
+order by 1

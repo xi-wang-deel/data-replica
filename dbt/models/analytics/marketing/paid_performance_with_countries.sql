@@ -13,11 +13,11 @@ with final_heap_model as (
         campaign,
         company_size,
         sum(case when category = 'attribution_uniques' then occurences end) as attribution_uniques,
-        sum(case when category = 'attribution_demo_form_submitted' then occurences end) as attribution_demo_form_submitted,
+        sum(case when category = 'attribution_object_created' then occurences end) as attribution_object_created,
         sum(case when category = 'attribution_demo_booked' then occurences end) as attribution_demo_booked,
         sum(case when category = 'attribution_demo_completed' then occurences end) as attribution_demo_completed,
-        sum(case when category = 'attribution_demo_converted' then occurences end) as attribution_demo_converted,
-        sum(case when category = 'attribution_demo_closed' then occurences end) as attribution_demo_closed,
+        sum(case when category = 'attribution_converted_to_opp' then occurences end) as attribution_converted_to_opp,
+        sum(case when category = 'attribution_opp_closed_won' then occurences end) as attribution_opp_closed_won,
         sum(case when category = 'attribution_revenue' then occurences end) as attribution_revenue
     from --transformation.dbt_attribution.attribution_whole_funnel_countries
         {{ ref('attribution_whole_funnel_countries') }}
@@ -35,11 +35,11 @@ with final_heap_model as (
         campaign_name as campaign,
         null as company_size,
         0 as attribution_uniques,
-        0 as attribution_demo_form_submitted,
+        0 as attribution_object_created,
         0 as attribution_demo_booked,
         0 as attribution_demo_completed,
-        0 as attribution_demo_converted,
-        0 as attribution_demo_closed,
+        0 as attribution_converted_to_opp,
+        0 as attribution_opp_closed_won,
         0 as attribution_revenue
     from --transformation.dbt_attribution.stg_linkedin_campaign_day_country_aggr l
         {{ ref('stg_linkedin_campaign_day_country_aggr') }}
@@ -52,11 +52,11 @@ with final_heap_model as (
         campaign_name as campaign,
         null as company_size,
         0 as attribution_uniques,
-        0 as attribution_demo_form_submitted,
+        0 as attribution_object_created,
         0 as attribution_demo_booked,
         0 as attribution_demo_completed,
-        0 as attribution_demo_converted,
-        0 as attribution_demo_closed,
+        0 as attribution_converted_to_opp,
+        0 as attribution_opp_closed_won,
         0 as attribution_revenue
     from --transformation.dbt_attribution.stg_twitter_campaign_day_country_aggr t
         {{ ref('stg_twitter_campaign_day_country_aggr') }}
@@ -96,11 +96,11 @@ select
     coalesce(a.impressions, b.impressions, 0) as impressions,
     coalesce(a.amount_usd, b.amount_usd, 0) as spend,
     coalesce(fhm.attribution_uniques, 0) as uniques,
-    coalesce(fhm.attribution_demo_form_submitted, 0) as demo_form_submitted,
+    coalesce(fhm.attribution_object_created, 0) as object_created,
     coalesce(fhm.attribution_demo_booked, 0) as demo_booked,
     coalesce(fhm.attribution_demo_completed, 0) as demo_completed,
-    coalesce(fhm.attribution_demo_converted, 0) as demo_converted,
-    coalesce(fhm.attribution_demo_closed, 0) as demo_closed,
+    coalesce(fhm.attribution_converted_to_opp, 0) as converted_to_opp,
+    coalesce(fhm.attribution_opp_closed_won, 0) as opp_closed_won,
     coalesce(fhm.attribution_revenue, 0) as revenue
 from
     final_heap_model as fhm
@@ -138,11 +138,11 @@ select
     f.impressions,
     f.spend,
     f.uniques,
-    f.demo_form_submitted,
+    f.object_created,
     f.demo_booked,
     f.demo_completed,
-    f.demo_converted,
-    f.demo_closed,
+    f.converted_to_opp,
+    f.opp_closed_won,
     f.revenue
 from final_table_base f
 left join google_id_overwrite o
@@ -166,11 +166,11 @@ select
     f.spend,
     case when dc.campaign_group = 'acquisition' then coalesce(f.spend, 0) end as spend_acq,
     f.uniques,
-    f.demo_form_submitted,
+    f.object_created,
     f.demo_booked,
     f.demo_completed,
-    f.demo_converted,
-    f.demo_closed,
+    f.converted_to_opp,
+    f.opp_closed_won,
     f.revenue
 from final_table f
 left join --analytics.dbt_marketing.dim_campaign dc

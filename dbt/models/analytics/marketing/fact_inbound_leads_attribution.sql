@@ -64,11 +64,11 @@ with fact_inbound_leads as (
             then 0
             else 1
         end as to_split,
-        demo_form_submitted,
+        object_created,
         demo_booked,
         demo_completed,
-        demo_converted,
-        demo_closed,
+        converted_to_opp,
+        opp_closed_won,
         revenue
     from --analytics.dbt_marketing.fact_inbound_leads
         {{ ref('fact_inbound_leads') }}
@@ -115,11 +115,11 @@ combined as (
         ad_first_touch as ad,
         keyword_first_touch as keyword,
         place_first_touch as place,
-        demo_form_submitted,
+        object_created,
         demo_booked,
         demo_completed,
-        demo_converted,
-        demo_closed,
+        converted_to_opp,
+        opp_closed_won,
         revenue
     from fact_inbound_leads
     where to_split = 0
@@ -164,11 +164,11 @@ combined as (
         ad_first_touch as ad,
         keyword_first_touch as keyword,
         place_first_touch as place,
-        demo_form_submitted * 0.5 as demo_form_submitted,
+        object_created * 0.5 as object_created,
         demo_booked * 0.5 as demo_booked,
         demo_completed * 0.5 as demo_completed,
-        demo_converted * 0.5 as demo_converted,
-        demo_closed * 0.5 as demo_closed,
+        converted_to_opp * 0.5 as converted_to_opp,
+        opp_closed_won * 0.5 as opp_closed_won,
         revenue * 0.5 as revenue
     from fact_inbound_leads
     where to_split = 1
@@ -213,11 +213,11 @@ combined as (
         ad_last_touch as ad,
         keyword_last_touch as keyword,
         place_last_touch as place,
-        demo_form_submitted * 0.5 as demo_form_submitted,
+        object_created * 0.5 as object_created,
         demo_booked * 0.5 as demo_booked,
         demo_completed * 0.5 as demo_completed,
-        demo_converted * 0.5 as demo_converted,
-        demo_closed * 0.5 as demo_closed,
+        converted_to_opp * 0.5 as converted_to_opp,
+        opp_closed_won * 0.5 as opp_closed_won,
         revenue * 0.5 as revenue
     from fact_inbound_leads
     where to_split = 1
@@ -287,11 +287,11 @@ select
     com.ad,
     com.keyword,
     com.place,
-    com.demo_form_submitted,
+    com.object_created,
     com.demo_booked,
     com.demo_completed,
-    com.demo_converted,
-    com.demo_closed,
+    com.converted_to_opp,
+    com.opp_closed_won,
     com.revenue
 from
     combined com
@@ -353,11 +353,11 @@ select
     b.ad,
     b.keyword,
     b.place,
-    b.demo_form_submitted,
+    b.object_created,
     b.demo_booked,
     b.demo_completed,
-    b.demo_converted,
-    b.demo_closed,
+    b.converted_to_opp,
+    b.opp_closed_won,
     b.revenue
 from base b
 left join --analytics.dbt.dim_country as c

@@ -29,7 +29,7 @@ attribution_whole_funnel as (
         sum(occurences) as occurences
     from --transformation.dbt_attribution.attribution_whole_funnel_countries
         {{ ref('attribution_whole_funnel_countries') }}
-    where category in ('attribution_uniques', 'attribution_demo_form_submitted', 'attribution_demo_booked', 'attribution_demo_completed', 'attribution_demo_converted', 'attribution_demo_closed')
+    where category in ('attribution_uniques', 'attribution_object_created', 'attribution_demo_booked', 'attribution_demo_completed', 'attribution_converted_to_opp', 'attribution_opp_closed_won')
         or (category = 'attribution_revenue' and occurences > 0)
     group by 1,2,3,4
 ),
@@ -174,11 +174,11 @@ final_metrics as (
         u.country,
         u.channel,
         sum(case when u.category = 'attribution_uniques' then u.unattributed_and_attributed else 0 end) as uniques,
-        sum(case when u.category = 'attribution_demo_form_submitted' then u.unattributed_and_attributed else 0 end) as demo_form_submitted,
+        sum(case when u.category = 'attribution_object_created' then u.unattributed_and_attributed else 0 end) as object_created,
         sum(case when u.category = 'attribution_demo_booked' then u.unattributed_and_attributed else 0 end) as demo_booked,
         sum(case when u.category = 'attribution_demo_completed' then u.unattributed_and_attributed else 0 end) as demo_completed,
-        sum(case when u.category = 'attribution_demo_converted' then u.unattributed_and_attributed else 0 end) as demo_converted,
-        sum(case when u.category = 'attribution_demo_closed' then u.unattributed_and_attributed else 0 end) as demo_closed,
+        sum(case when u.category = 'attribution_converted_to_opp' then u.unattributed_and_attributed else 0 end) as converted_to_opp,
+        sum(case when u.category = 'attribution_opp_closed_won' then u.unattributed_and_attributed else 0 end) as opp_closed_won,
         sum(case when u.category = 'attribution_revenue' then u.unattributed_and_attributed else 0 end) as revenue,
         sum(case when u.category = 'platform_data' then u.ad_spend else 0 end) as ad_spend,
         sum(case when u.category = 'platform_data' then u.impressions else 0 end) as impressions,
@@ -209,9 +209,9 @@ expected_rate_calculation_region as (
     select
         b.region,
         b.channel,
-        sum(f.demo_booked) as booked_base_region,
-        sum(f.demo_converted) as converted_base_region,
-        sum(f.demo_closed) as closed_won_base_region
+        sum(f.demo_booked) as demo_booked_base_region,
+        sum(f.converted_to_opp) as converted_to_opp_base_region,
+        sum(f.opp_closed_won) as opp_closed_won_base_region
     from expected_rate_calculation_base b
     left join final_metrics f
         on b.region = f.region
@@ -332,19 +332,19 @@ select
     f.channel,
     --base metrics
     sum(f.uniques) as uniques,
-    sum(f.demo_form_submitted) as demo_form_submitted,
+    sum(f.object_created) as object_created,
     sum(f.demo_booked) as demo_booked,
     sum(f.demo_completed) as demo_completed,
-    sum(f.demo_converted) as demo_converted,
-    sum(f.demo_closed) as demo_closed,
+    sum(f.converted_to_opp) as converted_to_opp,
+    sum(f.opp_closed_won) as opp_closed_won,
     sum(f.revenue) as revenue,
     sum(f.ad_spend) as ad_spend,
     sum(f.impressions) as impressions,
     sum(f.clicks) as clicks,
     --expected ratio metrics
-    sum(e.booked_base_region) as booked_base_region,
-    sum(e.converted_base_region) as converted_base_region,
-    sum(e.closed_won_base_region) as closed_won_base_region,
+    sum(e.demo_booked_base_region) as demo_booked_base_region,
+    sum(e.converted_to_opp_base_region) as converted_to_opp_base_region,
+    sum(e.opp_closed_won_base_region) as opp_closed_won_base_region,
     --revenue per org metric
     sum(rpo.total_rev) as total_rev,
     sum(rpo.total_paid_org) as total_paid_org,

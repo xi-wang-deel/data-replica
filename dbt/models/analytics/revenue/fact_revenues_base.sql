@@ -636,7 +636,7 @@ with revenue_union as (
 
     union all
     select
-        null as transaction_id,
+        transaction_id,
         invoice_id,
         invoice_oid,
         contract_id,
@@ -653,6 +653,31 @@ with revenue_union as (
         rev_amount as amount_in_local_currency,
         fx_rate
     from {{ ref('rev_hofy_equipment') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+    select
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        43 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        false as is_card_transaction,
+        paid_at::date as revenue_date,
+        issued_at::date as sales_revenue_date,
+        type,
+        currency,
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
+    from {{ ref('rev_wework_passes') }}
     where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
@@ -678,6 +703,31 @@ with revenue_union as (
         amount_in_local_currency,
         1 as fx_rate
     from {{ source('google_sheets', 'revenues_manual_input') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+    select
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        44 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        false as is_card_transaction,
+        paid_at::date as revenue_date,
+        issued_at::date as sales_revenue_date,
+        type,
+        currency,
+        amount_usd,
+        rev_amount as amount_in_local_currency,
+        fx_rate
+    from {{ ref('rev_background_checks') }}
     where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}

@@ -172,12 +172,16 @@ churn_input as (
 
 contracts_input as (
     select
-        organization_id,
-        count_if(contract_type = 'eor' and status in ('in_progress', 'processing_payment')) as eor_contracts_count,
-        count_if(contract_type not in ('eor', 'employee') and status in ('in_progress', 'processing_payment')) as noneor_contracts_count,
+        fc.organization_id,
+        count_if(fc.contract_type = 'eor' and fc.status in ('in_progress', 'processing_payment')) as eor_contracts_count,
+        count_if(fc.contract_type = 'eor' and fec.was_healthcare_ever_offered = true) as eor_contracts_healthcare_offered_count,
+        count_if(fc.contract_type not in ('eor', 'employee') and fc.status in ('in_progress', 'processing_payment')) as noneor_contracts_count,
+        count_if(fc.contract_type = 'eor') as total_eor_contracts_ever,
         count(*) as total_contracts_ever
     from
-        {{ ref('fact_contracts') }}
+        {{ ref('fact_contracts') }} fc
+    left join {{ ref('fact_eor_contracts') }} as fec
+        on fc.contract_id = fec.contract_id
     group by 1
 ),
 
@@ -194,32 +198,6 @@ expected_contracts_from_opptys as (
         or expected_ftes > 0
     group by 1
     order by 1
-),
-
-latest_new_business_opps as (
-    -- returns latest opportunity created per account on salesforce
-    -- use this latest opp to count the target active contracts in CTE - pts_opps_fields
-    select *
-    from
-        {{ ref('active_salesforce_opportunities') }}
-    where type = 'New Business'
-    qualify row_number() over (partition by account_id order by created_date desc) = 1 -- only taking the latest record per account
-),
-
-pts_opps_fields as (
-    -- pts - performance to schedule - metric around product adoption
-    -- this sums the target contracts from the salesforce opportunity (latest records, new business type)
-    select
-        account_id,
-        sum(
-            coalesce(eors_first_pay_cycle, 0) +
-            coalesce(ics_first_pay_cycle, 0) +
-            coalesce(shield_first_pay_cycle, 0)
-        )as target_active_contracts
-    from latest_new_business_opps
-    where
-        type = 'New Business'
-    group by 1
 ),
 
 sales_crediting_window_input as ( -- DTSD-282
@@ -325,7 +303,6 @@ select distinct
     ssa.sf_stage,
     ssu_obm.user_name as sf_onboarding_manager_name,
     ssa.target_first_payment_date as pts_target_first_payment_date,
-    case when ssa.target_first_payment_date is not null then pof.target_active_contracts end as pts_target_active_contracts,
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
@@ -339,6 +316,8 @@ select distinct
     ci.eor_contracts_count,
     ci.noneor_contracts_count,
     ci.total_contracts_ever,
+    ci.total_eor_contracts_ever,
+    iff(ci.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
     ecfo.sum_expected_contractors,
     ecfo.sum_expected_shield,
     ecfo.sum_expected_ftes,
@@ -363,12 +342,18 @@ select distinct
     -- mrr.gp_mrr -- TODO to be added later once invoices for GP are there, or after revising MRR
 
     -- TODO: Remove window functions
-    first_value(fil.channel_first_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_channel_first,
-    first_value(fil.channel_last_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_channel_last,
-    first_value(fil.campaign_first_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_campaign_first,
-    first_value(fil.campaign_last_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_campaign_last,
-    first_value(fil.ad_first_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_ad_first,
-    first_value(fil.ad_last_touch) over(partition by bo.organization_id order by fil.created_date desc) as marketing_ad_last,
+    coalesce(first_value(fil.channel_first_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.channel_first_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_channel_first,
+    coalesce(first_value(fil.channel_last_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.channel_last_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_channel_last,
+    coalesce(first_value(fil.campaign_first_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.campaign_first_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_campaign_first,
+    coalesce(first_value(fil.campaign_last_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.campaign_last_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_campaign_last,
+    coalesce(first_value(fil.ad_first_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.ad_first_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_ad_first,
+    coalesce(first_value(fil.ad_last_touch) over(partition by bo.organization_id order by fil.created_date desc),
+        first_value(fol.ad_last_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_ad_last,
     first_value(sso.shared_partner_ref_code) ignore nulls over(partition by bo.organization_id order by sso.opportunity_created_date asc) as partner_ref_code
 from {{ ref('base_organization') }} bo
     left join {{ active_snapshot('salesforce_accounts_snapshot') }} psa
@@ -389,6 +374,8 @@ from {{ ref('base_organization') }} bo
         on sso.account_id = ssa.account_id
     left join {{ ref('fact_inbound_leads') }} fil
         on fil.opportunity_id = sso.opportunity_id
+    left join {{ ref('fact_outbound_leads') }} fol
+        on fol.opportunity_id = sso.opportunity_id
     left join first_date_for_organization fdfo
         on fdfo.organization_id = bo.organization_id
         and fdfo.first_org_date is not null
@@ -404,8 +391,6 @@ from {{ ref('base_organization') }} bo
         on bo.organization_id = ci.organization_id
     left join expected_contracts_from_opptys ecfo
         on ecfo.account_id = ssa.account_id
-    left join pts_opps_fields pof
-        on pof.account_id = ssa.account_id
     left join sales_crediting_window_input scw
         on scw.organization_id = bo.organization_id
     left join active_contract_stats acs

@@ -602,6 +602,16 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."WHAT_TYPE_OF_ACCESS_IS_REQUIRED_AUTHOR_NAME" ;;
   }
 
+  dimension: reasons_for_handover {
+    type: string
+    sql: ${TABLE}."REASONS_FOR_HANDOVER" ;;
+  }
+
+  dimension: reasons_for_handover_author_name {
+    type: string
+    sql: ${TABLE}."REASONS_FOR_HANDOVER_AUTHOR_NAME" ;;
+  }
+
   dimension: was_escalated_to_enginnering {
     label: "Was Escalated to Engineering"
     type: yesno

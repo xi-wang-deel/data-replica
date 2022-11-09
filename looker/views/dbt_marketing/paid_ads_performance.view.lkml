@@ -94,9 +94,9 @@ view: paid_ads_performance {
       drill_fields: []
     }
 
-    measure: demo_form_submitted {
+    measure: object_created {
       type: sum
-      sql: ${TABLE}."DEMO_FORM_SUBMITTED" ;;
+      sql: ${TABLE}."OBJECT_CREATED" ;;
       drill_fields: []
     }
 
@@ -112,15 +112,15 @@ view: paid_ads_performance {
       drill_fields: []
     }
 
-    measure: demo_converted {
+    measure: converted_to_opp {
       type: sum
-      sql: ${TABLE}."DEMO_CONVERTED" ;;
+      sql: ${TABLE}."CONVERTED_TO_OPP" ;;
       drill_fields: []
     }
 
-    measure: demo_closed {
+    measure: opp_closed_won {
       type: sum
-      sql: ${TABLE}."DEMO_CLOSED" ;;
+      sql: ${TABLE}."OPP_CLOSED_WON" ;;
       drill_fields: []
     }
 
@@ -145,10 +145,10 @@ view: paid_ads_performance {
       drill_fields: []
     }
 
-    measure: cost_per_demo_form_submitted {
+    measure: cost_per_object_created {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demo_form_submitted},0) ;;
+      sql: ${spend}/NULLIF(${object_created},0) ;;
       drill_fields: []
     }
 
@@ -166,17 +166,17 @@ view: paid_ads_performance {
       drill_fields: []
     }
 
-    measure: cost_per_demo_converted {
+    measure: cost_per_converted_to_opp {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demo_converted},0) ;;
+      sql: ${spend}/NULLIF(${converted_to_opp},0) ;;
       drill_fields: []
     }
 
-    measure: cost_per_demo_closed {
+    measure: cost_per_opp_closed_won {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demo_closed},0) ;;
+      sql: ${spend}/NULLIF(${opp_closed_won},0) ;;
       drill_fields: []
     }
 
@@ -187,24 +187,24 @@ view: paid_ads_performance {
       drill_fields: []
     }
 
-    measure: ratio_demo_form_submitted_to_booked {
+    measure: ratio_object_created_to_demo_booked {
       type:  number
       value_format_name: percent_2
-      sql: ${demo_booked}/NULLIF(${demo_form_submitted},0) ;;
+      sql: ${demo_booked}/NULLIF(${object_created},0) ;;
       drill_fields: []
     }
 
-    measure: ratio_demo_booked_to_converted {
+    measure: ratio_demo_booked_to_converted_to_opp {
       type:  number
       value_format_name: percent_2
-      sql: ${demo_converted}/NULLIF(${demo_booked},0) ;;
+      sql: ${converted_to_opp}/NULLIF(${demo_booked},0) ;;
       drill_fields: []
     }
 
-    measure: ratio_demo_booked_to_closed {
+    measure: ratio_demo_booked_to_opp_closed_won {
       type:  number
       value_format_name: percent_2
-      sql: ${demo_closed}/NULLIF(${demo_booked},0) ;;
+      sql: ${opp_closed_won}/NULLIF(${demo_booked},0) ;;
       drill_fields: []
     }
 

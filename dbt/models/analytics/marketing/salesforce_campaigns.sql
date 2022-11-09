@@ -26,14 +26,14 @@ select
     cm.type as recipient_type,
     c.type as campaign_type,
     coalesce(li.hubspot_id, lo.hubspot_id) as hubspot_id,
-    coalesce(li.created_date, lo.created_date) as form_submitted_date,
+    coalesce(li.created_date, lo.created_date) as object_created_date,
     coalesce(li.first_demo_date, lo.first_demo_date) as first_demo_date,
     1 as sent,
-    iff(li.id is not null or lo.id is not null, 1, 0) as form_submitted,
+    iff(li.id is not null or lo.id is not null, 1, 0) as object_created,
     iff(li.demo_booked = 1 or lo.demo_booked = 1, 1, 0) as demo_booked,
     iff(li.demo_completed = 1 or lo.demo_completed = 1, 1, 0) as demo_completed,
-    iff(li.demo_converted = 1 or lo.demo_converted = 1, 1, 0) as demo_converted,
-    iff(li.demo_closed = 1 or lo.demo_closed = 1, 1, 0) as demo_closed
+    iff(li.converted_to_opp = 1 or lo.converted_to_opp = 1, 1, 0) as converted_to_opp,
+    iff(li.opp_closed_won = 1 or lo.opp_closed_won = 1, 1, 0) as opp_closed_won
 from --raw.salesforce.campaign_member cm
     {{ source('salesforce', 'campaign_member') }} cm
 left join --raw.salesforce.campaign c

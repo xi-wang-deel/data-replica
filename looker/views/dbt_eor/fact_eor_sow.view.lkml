@@ -506,6 +506,22 @@ view: fact_eor_sow {
     sql: ${total_processing_time} - ${time_amendment_sent_to_client_to_signed_by_client} - ${time_amendment_sent_to_employee_to_signed_by_employee};;
   }
 
+  dimension: is_general_duration_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is total amendment duration SLA breached (5d)?"
+    sql: case when ${total_processing_time} > 5 * 24 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which amendment breached resolution SLA (5d)."
+  }
+
+  dimension: is_deel_duration_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is amendment HRX processing time SLA breached (48h)?"
+    sql: case when ${deel_processing_time} > 48 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which amendment breached HRX processing time SLA (48h)."
+  }
+
 
 
 ############
@@ -514,11 +530,14 @@ view: fact_eor_sow {
 
   set: detail {
     fields: [
+      fact_contracts.admin_dash_link,
       eor_contract_id,
       status,
+      amendment_type,
       days_since_last_sow_update,
       updated_time,
-      fact_contracts.admin_dash_link
+      median_deel_processing_time,
+      median_total_processing_time
     ]
   }
 
@@ -528,8 +547,45 @@ view: fact_eor_sow {
 
   measure: count {
     type: count
-    drill_fields: [employee_legal_name]
+    drill_fields: [detail*]
   }
+
+  measure: count_general_duration_sla_breached {
+    type: count_distinct
+    label: "Count amendments with general SLA breached (5d)"
+    sql: ${eor_sow_id} ;;
+    filters: [is_general_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_deel_duration_sla_breached {
+    type: count_distinct
+    label: "Count amendments with HRX processing time SLA breached (48h)"
+    sql: ${eor_sow_id} ;;
+    filters: [is_deel_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: pct_general_duration_sla_breached {
+    type: number
+    group_label: "HRX measures"
+    label: "% offboardings with general SLA breached (5d)"
+    sql: ${count_general_duration_sla_breached} / ${count} ;;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of amendments with general SLA breached (5d)."
+  }
+
+  measure: pct_ex_duration_sla_breached {
+    type: number
+    group_label: "HRX measures"
+    label: "% offboardings with EX processing time SLA breached (48h)"
+    sql: ${count_deel_duration_sla_breached} / ${count} ;;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of amendments with HRX processing time SLA breached (48h)."
+  }
+
 
 # 1) EOR EX DASHBOARD: TIME FROM AMENDMENT REQUESTED TO AMENDMENT RESPONDED [MINUTES]
 
@@ -538,6 +594,8 @@ view: fact_eor_sow {
     label: "1) AVG time to amendment review [hours]"
     group_label: "Processing times"
     sql: ${time_to_amendment_review} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: time_to_amendment_review_p10 {
@@ -546,6 +604,8 @@ view: fact_eor_sow {
     label: "p10"
     group_label: "1) Time to amendment review [minutes]"
     sql: ${time_to_amendment_review} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: time_to_amendment_review_p25 {
@@ -554,6 +614,8 @@ view: fact_eor_sow {
     label: "p25"
     group_label: "1) Time to amendment review [minutes]"
     sql: ${time_to_amendment_review} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: time_to_amendment_review_median {
@@ -561,6 +623,8 @@ view: fact_eor_sow {
     label: "p50 (median)"
     group_label: "1) Time to amendment review [minutes]"
     sql: ${time_to_amendment_review} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: time_to_amendment_review_p75 {
@@ -569,6 +633,8 @@ view: fact_eor_sow {
     label: "p75"
     group_label: "1) Time to amendment review [minutes]"
     sql: ${time_to_amendment_review} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: time_to_amendment_review_p90 {
@@ -576,8 +642,10 @@ view: fact_eor_sow {
     percentile: 90
     label: "p90"
     group_label: "1) Time to amendment review [minutes]"
-    sql: case when datediff(millisecond, ${created_time}, ${sent_to_client_time}) > 0 then
     sql: ${time_to_amendment_review} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
+
   }
 
 
@@ -588,6 +656,8 @@ view: fact_eor_sow {
     label: "2) AVG Time from amendment sent to client to signed by client [hours]"
     group_label: "Processing times"
     sql: ${time_amendment_sent_to_client_to_signed_by_client} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
 # 3) EOR EX DASHBOARD: TIME FROM AMENDMENT SIGNED BY CLIENT TO SENT TO EMPLOYEE [MINUTES]
@@ -597,6 +667,8 @@ view: fact_eor_sow {
     label: "3) AVG Time from amendment signed by client to sent to employee [hours]"
     group_label: "Processing times"
     sql: ${time_amendment_signed_by_client_to_sent_to_employee} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
 # 4) EOR EX DASHBOARD: TIME FROM AMENDMENT SENT TO EMPLOYEE TO SIGNED BY EMPLOYEE [MINUTES]
@@ -606,6 +678,8 @@ view: fact_eor_sow {
     label: "4) AVG Time from amendment sent to employee to signed by employee [hours]"
     group_label: "Processing times"
     sql: ${time_amendment_sent_to_employee_to_signed_by_employee} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
 # 5) EOR EX DASHBOARD: TIME FROM AMENDMENT SIGNED BY EMPLOYEE TO SIGNED BY EOR CLIENT [MINUTES]
@@ -615,6 +689,8 @@ view: fact_eor_sow {
     label: "5) AVG Time from amendment signed by employee to signed by EOR client [hours]"
     group_label: "Processing times"
     sql:  ${time_amendment_signed_by_employee_to_signed_by_eor_client};;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
 # 6) EOR EX DASHBOARD: TIME FROM AMENDMENT SIGNED BY EOR CLIENT TO SIGNED BY EOR EMPLOYEE [MINUTES]
@@ -624,6 +700,8 @@ view: fact_eor_sow {
     label: "6) AVG Time from amendment signed by EOR client to signed by EOR employee [hours]"
     group_label: "Processing times"
     sql: ${time_amendment_signed_by_eor_client_to_signed_by_eor_employee};;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
 # 0) EOR EX DASHBOARD: TIME FROM AMENDMENT REQUESTED TO SIGNED BY ALL PARTIES [HOURS]
@@ -633,6 +711,17 @@ view: fact_eor_sow {
     label: "AVG Total processing time [hours]"
     group_label: "Processing times"
     sql: ${total_processing_time} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
+  }
+
+  measure: median_total_processing_time {
+    type: number
+    label: "Median Total processing time [hours]"
+    group_label: "Processing times"
+    sql: median(${total_processing_time});;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: time_amendment_requested_to_signed_by_all_parties_p10 {
@@ -643,6 +732,8 @@ view: fact_eor_sow {
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
                    datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: time_amendment_requested_to_signed_by_all_parties_p25 {
@@ -653,6 +744,8 @@ view: fact_eor_sow {
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
                    datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: time_amendment_requested_to_signed_by_all_parties_median {
@@ -662,6 +755,8 @@ view: fact_eor_sow {
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
                    datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: time_amendment_requested_to_signed_by_all_parties_p75 {
@@ -672,6 +767,8 @@ view: fact_eor_sow {
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
                    datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: time_amendment_requested_to_signed_by_all_parties_p90 {
@@ -682,6 +779,8 @@ view: fact_eor_sow {
     sql: case when datediff(millisecond, ${created_time}, ${employee_signed_time}) > 0 then
                    datediff(hour, ${created_time}, ${employee_signed_time})
               end;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
 
@@ -692,6 +791,8 @@ view: fact_eor_sow {
     label: "AVG Deel processing time [hours]"
     group_label: "Processing times"
     sql: ${deel_processing_time};;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: median_deel_processing_time {
@@ -699,13 +800,15 @@ view: fact_eor_sow {
     label: "Median Deel processing time [hours]"
     group_label: "Processing times"
     sql: median(${deel_processing_time});;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
   }
 
   measure: avg_days_since_last_sow_update {
     type: average
     label: "Avg days since the last SOW update"
-    value_format: "0.00"
     sql: ${days_since_last_sow_update} ;;
+    value_format_name: decimal_1
     drill_fields: [detail*]
   }
 

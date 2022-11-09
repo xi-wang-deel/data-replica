@@ -94,10 +94,10 @@ view: paid_performance {
       sql: ${TABLE}."CUMULATIVE_DEMO_BOOKED" ;;
     }
 
-    dimension: cumulative_demo_converted {
+    dimension: cumulative_converted_to_opp {
       group_label: "Cumulative metrics"
       type: number
-      sql: ${TABLE}."CUMULATIVE_DEMO_CONVERTED" ;;
+      sql: ${TABLE}."CUMULATIVE_CONVERTED_TO_OPP" ;;
     }
 
     dimension: spend_since_latest_conversion {
@@ -126,11 +126,11 @@ view: paid_performance {
       sql: ${cumulative_spend} / iff(${cumulative_demo_booked} = 0, null, ${cumulative_demo_booked}) ;;
     }
 
-    dimension: cumulative_cost_per_demo_converted {
+    dimension: cumulative_cost_per_converted_to_opp {
       group_label: "Cumulative metrics"
       type: number
       value_format: "$###,###.00"
-      sql: ${cumulative_spend} / iff(${cumulative_demo_converted} = 0, null, ${cumulative_demo_converted}) ;;
+      sql: ${cumulative_spend} / iff(${cumulative_converted_to_opp} = 0, null, ${cumulative_converted_to_opp}) ;;
     }
 
     parameter: measure_selector {
@@ -139,14 +139,14 @@ view: paid_performance {
       allowed_value: { label: "Spend MTD" value: "spend_mtd" }
       allowed_value: { label: "Spend Acq" value: "spend_acq" }
       allowed_value: { label: "Spend Acq MTD" value: "spend_acq_mtd" }
-      allowed_value: { label: "Demo Form Submitted" value: "demo_form_submitted" }
+      allowed_value: { label: "Object Created" value: "object_created" }
       allowed_value: { label: "Demo Booked" value: "demo_booked" }
       allowed_value: { label: "Demo Booked MTD" value: "demo_booked_mtd" }
-      allowed_value: { label: "Demo Converted" value: "demo_converted" }
-      allowed_value: { label: "Demo Converted MTD" value: "demo_converted_mtd" }
+      allowed_value: { label: "Converted to Opp" value: "converted_to_opp" }
+      allowed_value: { label: "Converted to Opp MTD" value: "converted_to_opp_mtd" }
       allowed_value: { label: "Cost per Demo Booked Acq" value: "cost_per_demo_booked_acq" }
-      allowed_value: { label: "Cost per Demo Converted Acq" value: "cost_per_demo_converted_acq" }
-      allowed_value: { label: "Ratio Demo Booked to Converted" value: "ratio_demo_booked_to_converted" }
+      allowed_value: { label: "Cost per Converted to Opp Acq" value: "cost_per_converted_to_opp_acq" }
+      allowed_value: { label: "Ratio Demo Booked to Converted to Opp" value: "ratio_demo_booked_to_converted_to_opp" }
     }
 
     measure: metric {
@@ -158,14 +158,14 @@ view: paid_performance {
         WHEN {% parameter measure_selector %} = 'spend_mtd' THEN ${spend_MTD}
         WHEN {% parameter measure_selector %} = 'spend_acq' THEN ${spend_acq}
         WHEN {% parameter measure_selector %} = 'spend_acq_mtd' THEN ${spend_acq_MTD}
-        WHEN {% parameter measure_selector %} = 'demo_form_submitted' THEN ${demo_form_submitted}
+        WHEN {% parameter measure_selector %} = 'object_created' THEN ${object_created}
         WHEN {% parameter measure_selector %} = 'demo_booked' THEN ${demo_booked}
         WHEN {% parameter measure_selector %} = 'demo_booked_mtd' THEN ${demo_booked_MTD}
-        WHEN {% parameter measure_selector %} = 'demo_converted' THEN ${demo_converted}
-        WHEN {% parameter measure_selector %} = 'demo_converted_mtd' THEN ${demo_converted_MTD}
+        WHEN {% parameter measure_selector %} = 'converted_to_opp' THEN ${converted_to_opp}
+        WHEN {% parameter measure_selector %} = 'converted_to_opp_mtd' THEN ${converted_to_opp_MTD}
         WHEN {% parameter measure_selector %} = 'cost_per_demo_booked_acq' THEN ${cost_per_demo_booked_acq}
-        WHEN {% parameter measure_selector %} = 'cost_per_demo_converted_acq' THEN ${cost_per_demo_converted_acq}
-        WHEN {% parameter measure_selector %} = 'ratio_demo_booked_to_converted' THEN ${ratio_demo_booked_to_converted}
+        WHEN {% parameter measure_selector %} = 'cost_per_converted_to_opp_acq' THEN ${cost_per_converted_to_opp_acq}
+        WHEN {% parameter measure_selector %} = 'ratio_demo_booked_to_converted_to_opp' THEN ${ratio_demo_booked_to_converted_to_opp}
         ELSE NULL
       END ;;
     }
@@ -254,9 +254,9 @@ view: paid_performance {
       drill_fields: []
     }
 
-    measure: demo_form_submitted {
+    measure: object_created {
       type: sum
-      sql: ${TABLE}."DEMO_FORM_SUBMITTED" ;;
+      sql: ${TABLE}."OBJECT_CREATED" ;;
       drill_fields: []
     }
 
@@ -281,24 +281,24 @@ view: paid_performance {
       drill_fields: []
     }
 
-    measure: demo_converted {
+    measure: converted_to_opp {
       type: sum
-      sql: ${TABLE}."DEMO_CONVERTED" ;;
+      sql: ${TABLE}."CONVERTED_TO_OPP" ;;
       drill_fields: []
     }
 
-    measure: demo_converted_MTD {
+    measure: converted_to_opp_MTD {
       type: sum
       sql:
           CASE WHEN
           date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
-          THEN ${TABLE}."DEMO_CONVERTED" ELSE NULL END ;;
+          THEN ${TABLE}."CONVERTED_TO_OPP" ELSE NULL END ;;
       drill_fields: []
     }
 
-    measure: demo_closed {
+    measure: opp_closed_won {
       type: sum
-      sql: ${TABLE}."DEMO_CLOSED" ;;
+      sql: ${TABLE}."OPP_CLOSED_WON" ;;
       drill_fields: []
     }
 
@@ -343,10 +343,10 @@ view: paid_performance {
       drill_fields: []
     }
 
-    measure: cost_per_demo_form_submitted {
+    measure: cost_per_object_created {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demo_form_submitted},0) ;;
+      sql: ${spend}/NULLIF(${object_created},0) ;;
       drill_fields: []
     }
 
@@ -378,31 +378,31 @@ view: paid_performance {
       drill_fields: []
     }
 
-    measure: cost_per_demo_converted {
+    measure: cost_per_converted_to_opp {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demo_converted},0) ;;
+      sql: ${spend}/NULLIF(${converted_to_opp},0) ;;
       drill_fields: []
     }
 
-    measure: cost_per_demo_converted_acq {
+    measure: cost_per_converted_to_opp_acq {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend_acq}/NULLIF(${demo_converted},0) ;;
+      sql: ${spend_acq}/NULLIF(${converted_to_opp},0) ;;
       drill_fields: []
     }
 
-    measure: cost_per_demo_closed {
+    measure: cost_per_opp_closed_won {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend}/NULLIF(${demo_closed},0) ;;
+      sql: ${spend}/NULLIF(${opp_closed_won},0) ;;
       drill_fields: []
     }
 
-    measure: cost_per_demo_closed_acq {
+    measure: cost_per_opp_closed_won_acq {
       type:  number
       value_format: "$###,###.00"
-      sql: ${spend_acq}/NULLIF(${demo_closed},0) ;;
+      sql: ${spend_acq}/NULLIF(${opp_closed_won},0) ;;
       drill_fields: []
     }
 
@@ -413,17 +413,17 @@ view: paid_performance {
       drill_fields: []
     }
 
-    measure: ratio_demo_form_submitted_to_booked {
+    measure: ratio_object_created_to_demo_booked {
       type:  number
       value_format_name: percent_2
-      sql: ${demo_booked}/NULLIF(${demo_form_submitted},0) ;;
+      sql: ${demo_booked}/NULLIF(${object_created},0) ;;
       drill_fields: []
     }
 
-    measure: ratio_demo_booked_to_converted {
+    measure: ratio_demo_booked_to_converted_to_opp {
       type:  number
       value_format_name: percent_2
-      sql: ${demo_converted}/NULLIF(${demo_booked},0) ;;
+      sql: ${converted_to_opp}/NULLIF(${demo_booked},0) ;;
       drill_fields: []
     }
 
@@ -440,9 +440,9 @@ view: paid_performance {
       drill_fields: []
     }
 
-    measure: total_cumulative_demo_converted {
+    measure: total_cumulative_converted_to_opp {
       type: sum
-      sql: ${cumulative_demo_converted} ;;
+      sql: ${cumulative_converted_to_opp} ;;
       drill_fields: []
     }
 

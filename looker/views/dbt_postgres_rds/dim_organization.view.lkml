@@ -221,6 +221,11 @@ view: dim_organization {
     sql: ${TABLE}."CSM" ;;
   }
 
+  dimension: was_eor_healthcare_ever_offered {
+    type: yesno
+    sql: ${TABLE}."WAS_EOR_HEALTHCARE_EVER_OFFERED" ;;
+  }
+
   dimension: sf_onboarding_manager_name {
     type: string
     group_label: "Onboarding details"
@@ -503,9 +508,19 @@ view: dim_organization {
     sql: ${TABLE}."TOTAL_CONTRACTS_EVER" ;;
   }
 
+  dimension: total_eor_contracts_ever {
+    type: number
+    sql: ${TABLE}."TOTAL_EOR_CONTRACTS_EVER" ;;
+  }
+
   measure: sum_total_contracts_ever {
     type: sum
     sql: ${total_contracts_ever} ;;
+  }
+
+  measure: sum_total_eor_contracts_ever {
+    type: sum
+    sql: ${total_eor_contracts_ever} ;;
   }
 
   measure: count {

@@ -60,11 +60,11 @@ with fact_outbound_leads as (
             then 0
             else 1
         end as to_split,
-        demo_form_submitted,
+        object_created,
         demo_booked,
         demo_completed,
-        demo_converted,
-        demo_closed
+        converted_to_opp,
+        opp_closed_won
     from --analytics.dbt_marketing.fact_outbound_leads
         {{ ref('fact_outbound_leads') }}
 ),
@@ -106,11 +106,11 @@ combined as (
         ad_first_touch as ad,
         keyword_first_touch as keyword,
         place_first_touch as place,
-        demo_form_submitted,
+        object_created,
         demo_booked,
         demo_completed,
-        demo_converted,
-        demo_closed
+        converted_to_opp,
+        opp_closed_won
     from fact_outbound_leads
     where to_split = 0
     union all
@@ -150,11 +150,11 @@ combined as (
         ad_first_touch as ad,
         keyword_first_touch as keyword,
         place_first_touch as place,
-        demo_form_submitted * 0.5 as demo_form_submitted,
+        object_created * 0.5 as object_created,
         demo_booked * 0.5 as demo_booked,
         demo_completed * 0.5 as demo_completed,
-        demo_converted * 0.5 as demo_converted,
-        demo_closed * 0.5 as demo_closed
+        converted_to_opp * 0.5 as converted_to_opp,
+        opp_closed_won * 0.5 as opp_closed_won
     from fact_outbound_leads
     where to_split = 1
     union all
@@ -194,11 +194,11 @@ combined as (
         ad_last_touch as ad,
         keyword_last_touch as keyword,
         place_last_touch as place,
-        demo_form_submitted * 0.5 as demo_form_submitted,
+        object_created * 0.5 as object_created,
         demo_booked * 0.5 as demo_booked,
         demo_completed * 0.5 as demo_completed,
-        demo_converted * 0.5 as demo_converted,
-        demo_closed * 0.5 as demo_closed
+        converted_to_opp * 0.5 as converted_to_opp,
+        opp_closed_won * 0.5 as opp_closed_won
     from fact_outbound_leads
     where to_split = 1
 ),
@@ -262,11 +262,11 @@ select
     com.ad,
     com.keyword,
     com.place,
-    com.demo_form_submitted,
+    com.object_created,
     com.demo_booked,
     com.demo_completed,
-    com.demo_converted,
-    com.demo_closed
+    com.converted_to_opp,
+    com.opp_closed_won
 from
     combined com
     left join {{ ref('salesforce_model') }} sml
@@ -322,9 +322,9 @@ select
     ad,
     keyword,
     place,
-    demo_form_submitted,
+    object_created,
     demo_booked,
     demo_completed,
-    demo_converted,
-    demo_closed
+    converted_to_opp,
+    opp_closed_won
 from base
