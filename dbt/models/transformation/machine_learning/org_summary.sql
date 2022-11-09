@@ -4,36 +4,23 @@
     tags = ["ml"]
 ) }}
 
-
 with last_invoice_paid as (
     select
-        te.organization_id,
+        i.organization_id,
         min(i.paid_at) as first_invoice_paid_at,
-        max(i.paid_at) as last_invoice_paid_at
+        max(i.paid_at) as last_invoice_paid_at,
+        date_trunc('month', current_date()) - interval '2 month' as churn_cutoff_at,
+        last_day(last_invoice_paid_at) + interval '1 day' as invoice_cutoff_at,
+        iff(invoice_cutoff_at < churn_cutoff_at, invoice_cutoff_at, churn_cutoff_at) as data_cutoff_at
     from 
         {{ ref('base_invoices') }} i
-        left join {{ active_snapshot('teams_snapshot') }} te 
-            on i.team_id = te.team_id
-    where i.is_paid = true
-    and i.paid_at < date_trunc('month', current_date())
-    group by 1
-),
-
-window_last_invoice_paid as (
-    select
-        te.organization_id,
-        max(last_day(i.paid_at) + interval '1 day') as window_last_invoice_paid_at
-    from 
-        {{ ref('base_invoices') }} i
-        left join {{ active_snapshot('teams_snapshot') }} te 
-            on i.team_id = te.team_id
     where 
         i.is_paid = true
-        and i.paid_at < date_trunc('month', current_date() - interval '2 month')
+        and i.paid_at < churn_cutoff_at
     group by 1
 ),
 
--- Get the last day + 1 from last invoice paid before window (2 months)
+-- Get the last day + 1 from last invoice paid before window (current month - don't need window cte)
 -- last_invoice_paid_at only used to check churn status
 
 -- Apply month groupings
@@ -48,71 +35,71 @@ legal_entities as (
         sum(case when le.registration_number is not null then 1 else 0 end) as total_entities_with_registration
     from 
         {{ active_snapshot('legal_entities_snapshot') }} le
-        left join window_last_invoice_paid wlip
-            on le.organization_id = wlip.organization_id
-    where le.created_at < coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
+        left join last_invoice_paid lip 
+            on le.organization_id = lip.organization_id
+    where le.created_at < lip.data_cutoff_at
     group by 1
 ),
 
 invoice_metrics as (
     select
-        te.organization_id,
+        i.organization_id,
         count(*) as total_invoices,
         sum(case 
-                when i.paid_at >= wlip.window_last_invoice_paid_at - interval '3 months'
+                when i.paid_at >= (lip.data_cutoff_at - interval '3 months') 
                     and i.is_parent_invoice = false
                     then 1 
                 else 0 
             end) as invoices_paid_3_months,
         sum(case 
-                when i.paid_at >= wlip.window_last_invoice_paid_at - interval '6 months'
+                when i.paid_at >= lip.data_cutoff_at - interval '6 months'
                     and i.is_parent_invoice = false
                     then 1 
                 else 0
             end) as invoices_paid_6_months,
         sum(case 
-                when i.paid_at >= wlip.window_last_invoice_paid_at - interval '12 months'
+                when i.paid_at >= lip.data_cutoff_at - interval '12 months'
                     and i.is_parent_invoice = false
                     then 1 
                 else 0 
             end) as invoices_paid_12_months,
         sum(case 
-                when i.paid_at >= wlip.window_last_invoice_paid_at - interval '3 months'
+                when i.paid_at >= lip.data_cutoff_at - interval '3 months'
                     and i.contract_id > 0 
                     and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as real_invoices_amount_3_months,
         sum(case 
-                when i.paid_at >= wlip.window_last_invoice_paid_at - interval '6 months'
+                when i.paid_at >= lip.data_cutoff_at - interval '6 months'
                     and i.contract_id > 0 
                     and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as real_invoices_amount_6_months,
         sum(case 
-                when i.paid_at >= wlip.window_last_invoice_paid_at - interval '12 months'
+                when i.paid_at >= lip.data_cutoff_at - interval '12 months'
                     and i.contract_id > 0 
                     and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as real_invoices_amount_12_months,
         sum(case 
-                when i.paid_at >= wlip.window_last_invoice_paid_at - interval '3 months'
+                when i.paid_at >= lip.data_cutoff_at - interval '3 months'
                     and i.contract_id < 0 
                     and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as deel_invoices_amount_3_months,
         sum(case 
-                when i.paid_at >= wlip.window_last_invoice_paid_at - interval '6 months'
+                when i.paid_at >= lip.data_cutoff_at - interval '6 months'
                     and i.contract_id < 0 
                     and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
                 else 0 
             end) as deel_invoices_amount_6_months,
         sum(case 
-                when i.paid_at >= wlip.window_last_invoice_paid_at - interval '12 months'
+                when i.paid_at >= lip.data_cutoff_at - interval '12 months'
                     and i.contract_id < 0 
                     and i.is_parent_invoice = false
                     then i.amount / coalesce(i.currency_rates['rates'][i.currency], 1)::numeric(38,8)
@@ -120,13 +107,11 @@ invoice_metrics as (
             end) as deel_invoices_amount_12_months
     from 
         {{ ref('base_invoices') }} i
-        left join {{ active_snapshot('teams_snapshot') }} te 
-            on i.team_id = te.team_id
-        left join window_last_invoice_paid wlip
-            on te.organization_id = wlip.organization_id
+        left join last_invoice_paid lip 
+            on i.organization_id = lip.organization_id
     where 
         i.is_paid = true
-        and i.paid_at < coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
+        and i.paid_at < lip.data_cutoff_at
     group by 1
 ),
 
@@ -135,18 +120,16 @@ last_contract_created as (
         te.organization_id,
         max(c.created_at) as last_contract_created_at,
         count(*) as total_contracts,
-        sum(case when c.created_at >= wlip.window_last_invoice_paid_at - interval '3 months' then 1 else 0 end) as contracts_created_3_months,
-        sum(case when c.created_at >= wlip.window_last_invoice_paid_at - interval '6 months' then 1 else 0 end) as contracts_created_6_months,
-        sum(case when c.created_at >= wlip.window_last_invoice_paid_at - interval '12 months' then 1 else 0 end) as contracts_created_12_months
+        sum(case when c.created_at >= (lip.data_cutoff_at - interval '3 months') then 1 else 0 end) as contracts_created_3_months,
+        sum(case when c.created_at >= (lip.data_cutoff_at - interval '6 months') then 1 else 0 end) as contracts_created_6_months,
+        sum(case when c.created_at >= (lip.data_cutoff_at - interval '12 months') then 1 else 0 end) as contracts_created_12_months
     from 
         {{ active_snapshot('contract_snapshot') }} c
-        left join {{ active_snapshot('teams_snapshot') }}te 
+        left join {{ active_snapshot('teams_snapshot') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
-        left join window_last_invoice_paid wlip
-            on te.organization_id = wlip.organization_id
-    where c.created_at < coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
+    where c.created_at < lip.data_cutoff_at
     group by 1
 ),
 
@@ -158,9 +141,9 @@ last_team_created as (
         array_agg(te.company['country']) as team_countries_array
     from 
         {{ active_snapshot('teams_snapshot') }} te
-        left join window_last_invoice_paid wlip
-            on te.organization_id = wlip.organization_id
-    where te.created_at < coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
+        left join last_invoice_paid lip 
+            on te.organization_id = lip.organization_id
+    where te.created_at < lip.data_cutoff_at
     group by 1
 ),
 
@@ -179,9 +162,9 @@ last_profile_created as (
             on tp.profile_id = p.profile_id
         left join {{ active_snapshot('user_snapshot') }} u 
             on p.user_id = u.user_id
-        left join window_last_invoice_paid wlip
-            on te.organization_id = wlip.organization_id
-    where p.created_at < coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
+        left join last_invoice_paid lip 
+            on te.organization_id = lip.organization_id
+    where p.created_at < lip.data_cutoff_at
     group by 1
 ),
 
@@ -197,9 +180,9 @@ accounting_integrations_synced as (
         left join {{ active_snapshot('accounting_integrations_snapshot') }} acci
             on acci.accounting_integration_id = accv.accounting_integration_id
             and acci.status != 'failed'
-        left join window_last_invoice_paid wlip
-            on te.organization_id = wlip.organization_id
-    where acci.created_at < coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
+        left join last_invoice_paid lip 
+            on te.organization_id = lip.organization_id
+    where acci.created_at < lip.data_cutoff_at
     group by 1
 ),
 
@@ -215,41 +198,32 @@ hr_integrations_synced as (
         left join {{ active_snapshot('hr_integrations_snapshot') }} hri
             on hri.hr_integration_id = hrem.hr_integration_id
             and hri.status != 'failed'
-        left join window_last_invoice_paid wlip
-            on te.organization_id = wlip.organization_id
-    where hri.created_at < coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
+        left join last_invoice_paid lip 
+            on te.organization_id = lip.organization_id
+    where hri.created_at < lip.data_cutoff_at
     group by 1
 )
 
 select 
     org.organization_id,
-    org.created_at as org_deel_created_at,
-    case 
-        when lip.last_invoice_paid_at >= date_trunc('month', current_date() - interval '2 month') then 0
-        else 1
-    end as churned,
+    org.created_date as org_deel_created_at,
+    iff(lip.last_invoice_paid_at >= date_trunc('month', current_date()) - interval '2 month', 0, 1) as churned,
     coalesce(org.name, '') as org_name,
-    coalesce(org.extracted_domain, '') as org_domain,
+    coalesce(org.domain, '') as org_domain,
     coalesce(org.type, '') as org_type,
     coalesce(sfacc.company_size_segment, '') as org_size_segment,
     coalesce(sfacc.industry, '') as org_industry,
     coalesce(sfacc.billing_country_code, '') as billing_country_code,
     coalesce(sfacc.specialities, '') as org_specialties,
-    case when sfacc.account_id is not null then 1 else 0 end as has_sf_data,
-    datediff('month', 
-            lip.first_invoice_paid_at, 
-            coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
-    ) as month_tenure,
+    iff(sfacc.account_id is null, 0, 1) as has_sf_data,
+    datediff('month', lip.first_invoice_paid_at, lip.data_cutoff_at) as month_tenure,
     ltc.team_countries_array,
     lip.last_invoice_paid_at,
-    wlip.window_last_invoice_paid_at,
+    lip.data_cutoff_at,
     coalesce(le.total_entities, 0) as total_entities,
     coalesce(le.total_company_entities, 0) as total_company_entities,
     coalesce(le.total_entities_with_registration, 0) as total_entities_with_registration,
-    datediff('day', 
-            wlip.window_last_invoice_paid_at, 
-            coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
-    ) as days_since_last_invoice_paid,
+    datediff('day', lip.last_invoice_paid_at, lip.data_cutoff_at) as days_since_last_invoice_paid,
     coalesce(invm.total_invoices, 0) as total_invoices,
     coalesce(invm.invoices_paid_3_months, 0) as invoice_paid_3_months,
     coalesce(invm.invoices_paid_6_months, 0) as invoices_paid_6_months,
@@ -260,23 +234,14 @@ select
     coalesce(invm.deel_invoices_amount_3_months, 0) as deel_invoices_amount_3_months,
     coalesce(invm.deel_invoices_amount_6_months, 0) as deel_invoices_amount_6_months,
     coalesce(invm.deel_invoices_amount_12_months, 0) as deel_invoices_amount_12_months,
-    datediff('day', 
-            lcc.last_contract_created_at, 
-            coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
-    ) as days_since_last_contract_created,
+    datediff('day', lcc.last_contract_created_at, lip.data_cutoff_at) as days_since_last_contract_created,
     coalesce(lcc.total_contracts, 0) as total_contracts,
     coalesce(lcc.contracts_created_3_months, 0) as contracts_created_3_months,
     coalesce(lcc.contracts_created_6_months, 0) as contracts_created_6_months,
     coalesce(lcc.contracts_created_12_months, 0) as contracts_created_12_months,
-    datediff('day', 
-            ltc.last_team_created_at, 
-            coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
-    ) as days_since_last_team_created,
+    datediff('day', ltc.last_team_created_at, lip.data_cutoff_at) as days_since_last_team_created,
     coalesce(ltc.total_teams, 0) as total_teams,
-    datediff('day', 
-            lpc.last_profile_created_at, 
-            coalesce(wlip.window_last_invoice_paid_at, date_trunc('month', current_date() - interval '2 month'))
-    ) as days_since_last_profile_created,
+    datediff('day', lpc.last_profile_created_at, lip.data_cutoff_at) as days_since_last_profile_created,
     coalesce(lpc.total_profiles, 0) as total_profiles,
     coalesce(lpc.total_kyc_profiles, 0) as total_kyc_profiles,
     coalesce(lpc.total_blocked_profiles, 0) as total_blocked_profiles,
@@ -286,15 +251,11 @@ select
     coalesce(his.total_synced_contractors, 0) as total_synced_hr_contractors
 
 from 
-    {{ active_snapshot('organizations_snapshot') }} org
-    left join {{ ref('dim_organization') }} dimorg
-        on dimorg.organization_id = org.organization_id
+    {{ ref('dim_organization') }} org
     left join {{ ref('active_salesforce_accounts') }} sfacc
-        on sfacc.account_id = dimorg.account_id
+        on sfacc.account_id = org.account_id
     left join last_invoice_paid lip
         on lip.organization_id = org.organization_id
-    left join window_last_invoice_paid wlip
-        on wlip.organization_id = org.organization_id
     left join legal_entities le 
         on le.organization_id = org.organization_id
     left join invoice_metrics invm
@@ -312,8 +273,8 @@ from
 
 where 
     lip.last_invoice_paid_at is not null  -- has paid at least 1 invoice
-    and wlip.window_last_invoice_paid_at is not null  -- has paid at least 1 invoice in the churn prediction data timeframe
-
+    -- The window for 'test' means they need to have an invoice 2 months ago
+    and month_tenure > 2  -- so we need at least 2 months tenure
 
 -- QA
 -- Fails if window not correctly formed
