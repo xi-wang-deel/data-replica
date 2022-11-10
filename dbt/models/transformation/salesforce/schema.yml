@@ -90,3 +90,21 @@ models:
           tests:
             - unique
             - not_null
+
+    - name: sf_account_team_member
+      description: "Base table for Salesforce Account Team Member."
+      columns:
+        - name: account_id
+          description: 'Primary key'
+          tests:
+          - unique
+          - not_null
+
+    - name: sf_opportunity_team_member
+      description: "Base table for Salesforce Opportunity Team Member."
+      columns:
+        - name: opportunity_id
+          description: 'Primary key'
+          tests:
+            - unique
+            - not_null
