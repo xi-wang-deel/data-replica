@@ -15,7 +15,7 @@ view: fact_work_statements {
 
   dimension: number_of_fields_amended {
     type: number
-    sql: array_size(${amended_fields}) ;;
+    sql: array_size(${TABLE}."AMENDED_FIELDS") ;;
   }
 
   dimension: attachment {
