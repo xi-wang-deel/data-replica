@@ -182,7 +182,7 @@ select
     ji.number_of_assignees,
     ji.number_of_comments,
     case
-        when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Employee Experience' then 'Employee Experience Service Desk'
+        when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ct2.escalated_to in ('Employee Experience', 'HR Experience') then 'Employee Experience Service Desk'
         when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Engineering' then 'TechOps - Product Bug Reporting & Technical Operations Request'
         when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Core Operations' then 'Core Operations Service Desk'
         when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Legal' then 'Legal Service Desk'

@@ -28,6 +28,7 @@ with user_group_array as (
         'Core Ops',
         'Global Mobility',
         'Employee Experience',
+        'HR Experience',
         'Revenue Operations',
         'Technical Operations')
     group by 1
@@ -61,7 +62,7 @@ issues as (
         u3.email as reporter_email,
         u2.name as lead_name,
         gr.group_name as user_group_dev,
-        iff(gr3.group_name = 'Employee Experience', true, false) as is_reporter_employee_experience,
+        iff(gr3.group_name in ('Employee Experience', 'HR Experience'), true, false) as is_reporter_employee_experience,
         coalesce(prio.name, 'No priority') as priority,
         case
             when prio.name = 'Urgent' then '1) Urgent'
@@ -116,7 +117,7 @@ issues as (
             and lower(gr.group_name) = 'dev'
         left join {{ source('jira','user_group') }} as gr3
             on gr3.user_id = u3.id
-            and gr3.group_name = 'Employee Experience'
+            and gr3.group_name in ('Employee Experience', 'HR Experience')
         left join user_group_array as uga_rep
             on uga_rep.user_id = ji.reporter
     where ji._fivetran_deleted = false
