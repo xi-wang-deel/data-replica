@@ -893,13 +893,15 @@ view: fact_eor_termination_steps {
   dimension: hours_to_unenrollment_confirmed {
     type: number
     sql: ${TABLE}."HOURS_TO_UNENROLLMENT_CONFIRMED" ;;
+    value_format_name: duration_hours
     description: "Total time from request to unenrollment being confirmed (from step 0 to 8)."
   }
 
   dimension: employee_experience_processing_time_hours {
     type: number
     sql: ${TABLE}."EMPLOYEE_EXPERIENCE_PROCESSING_TIME_HOURS" ;;
-    description: "Time in hours of processing time by EX team. It includes steps: 1,5,6,7,8."
+    value_format_name: duration_hours
+    description: "Time in hours of processing time by HRX team. It includes steps: 1,5,6,7,8."
   }
 
   dimension: last_confirmed_step {
@@ -1192,66 +1194,41 @@ view: fact_eor_termination_steps {
     sql: iff(${TABLE}."STEP_0_REQUEST_DATA_REASON" = 'NO_LONGER_WISH_TO_WORK_WITH_DEEL', true, false) ;;
   }
 
-  dimension: is_general_duration_sla_breached {
+  dimension: is_termination_general_duration_sla_breached {
     type: yesno
-    group_label: "EX dimensions"
-    label: "Is total offboarding duration SLA breached (10d)?"
-    sql: case when ${hours_to_unenrollment_confirmed} > 10 * 24 then true else false end ;;
-    description: "Dimension created for EX purposes (EX Performance dashboard). Flag indicates which offboardings breached resolution SLA (10d)."
+    group_label: "HRX dimensions"
+    label: "Is total termination duration SLA breached (10d)?"
+    sql: case when ${eor_terminations.termination_type} = 'TERMINATION' and ${hours_to_unenrollment_confirmed} > 10 * 24 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which termination breached resolution SLA (10d)."
   }
 
-  dimension: is_ex_duration_sla_breached {
+  dimension: is_termination_ex_duration_sla_breached {
     type: yesno
-    group_label: "EX dimensions"
-    label: "Is offboarding EX processing time SLA breached (48h)?"
-    sql: case when ${employee_experience_processing_time_hours} > 48 then true else false end ;;
-    description: "Dimension created for EX purposes (EX Performance dashboard). Flag indicates which offboardings breached EX processing time SLA (48h)."
+    group_label: "HRX dimensions"
+    label: "Is termination HRX processing time SLA breached (72h)?"
+    sql: case when ${eor_terminations.termination_type} = 'TERMINATION' and ${employee_experience_processing_time_hours} > 72 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which termination breached HRX processing time SLA (72h)."
+  }
+
+  dimension: is_resignation_general_duration_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is total resignation duration SLA breached (5d)?"
+    sql: case when ${eor_terminations.termination_type} = 'RESIGNATION' and ${hours_to_unenrollment_confirmed} > 5 * 24 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which resignation breached resolution SLA (5d)."
+  }
+
+  dimension: is_resignation_ex_duration_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is resignation HRX processing time SLA breached (48h)?"
+    sql: case when ${eor_terminations.termination_type} = 'RESIGNATION' and ${employee_experience_processing_time_hours} > 48 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which resignation breached HRX processing time SLA (48h)."
   }
 
 
-# SETS
-
-  set: detail {
-    fields: [
-      contract.admin_dash_link,
-      eor_terminations.status,
-      eor_terminations.termination_type,
-      eor_termination_steps.step_0_request_data_reason,
-      country.country,
-      organization.company_name,
-      organization.csm,
-      eor_terminations.updated_time,
-      step_0_request_confirmed_time,
-      step_1_ex_review_confirmed_time,
-      step_2_csm_review_confirmed_time,
-      step_3_legal_review_confirmed_time,
-      step_5_end_details_confirmed_time,
-      step_6_offboarding_payments_confirmed_time,
-      step_7_documents_confirmed_time,
-      step_8_unenrollment_confirmed_time,
-      step_9_offcycle_invoice_confirmed_time,
-      step_10_fee_and_adjustments_confirmed_time,
-      step_11_deposit_refund_confirmed_time
-    ]
-  }
 
 # MEASURES
-
-  measure: count_general_duration_sla_breached {
-    type: count_distinct
-    label: "Count offboardings with general SLA breached (10d)"
-    sql: ${eor_termination_id} ;;
-    filters: [is_general_duration_sla_breached: "Yes"]
-    drill_fields: [detail*]
-  }
-
-  measure: count_ex_duration_sla_breached {
-    type: count_distinct
-    label: "Count offboardings with EX processing time SLA breached (48h)"
-    sql: ${eor_termination_id} ;;
-    filters: [is_ex_duration_sla_breached: "Yes"]
-    drill_fields: [detail*]
-  }
 
   measure: count {
     type: count_distinct
@@ -1259,26 +1236,100 @@ view: fact_eor_termination_steps {
     drill_fields: [detail*]
   }
 
-  measure: pct_general_duration_sla_breached {
-    type: number
-    group_label: "EX measures"
-    label: "% offboardings with general SLA breached (10d)"
-    sql: ${count_general_duration_sla_breached} / ${count} ;;
+  measure: count_terminations {
+    type: count_distinct
+    sql: ${eor_termination_id} ;;
+    filters: [eor_terminations.termination_type: "TERMINATION"]
     drill_fields: [detail*]
-    value_format: "0.0%"
-    description: "Measure created for EX purposes (EX Performance dashboard). Percentage of offboardings with general SLA breached (10d)."
   }
 
-  measure: pct_ex_duration_sla_breached {
-    type: number
-    group_label: "EX measures"
-    label: "% offboardings with EX processing time SLA breached (48h)"
-    sql: ${count_ex_duration_sla_breached} / ${count} ;;
+  measure: count_resignations {
+    type: count_distinct
+    sql: ${eor_termination_id} ;;
+    filters: [eor_terminations.termination_type: "RESIGNATION"]
     drill_fields: [detail*]
-    value_format: "0.0%"
-    description: "Measure created for EX purposes (EX Performance dashboard). Percentage of offboardings with EX processing time SLA breached (48h)."
   }
 
+
+#HRX SLA measures
+
+  measure: count_termination_general_duration_sla_breached {
+    type: count_distinct
+    group_label: "HRX measures"
+    label: "Count terminations with general SLA breached (10d)"
+    sql: ${eor_termination_id} ;;
+    filters: [is_termination_general_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_termination_ex_duration_sla_breached {
+    type: count_distinct
+    group_label: "HRX measures"
+    label: "Count terminations with HRX processing time SLA breached (72h)"
+    sql: ${eor_termination_id} ;;
+    filters: [is_termination_ex_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_resignation_general_duration_sla_breached {
+    type: count_distinct
+    group_label: "HRX measures"
+    label: "Count resignations with general SLA breached (5d)"
+    sql: ${eor_termination_id} ;;
+    filters: [is_resignation_general_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_resignation_ex_duration_sla_breached {
+    type: count_distinct
+    group_label: "HRX measures"
+    label: "Count resignations with HRX processing time SLA breached (48h)"
+    sql: ${eor_termination_id} ;;
+    filters: [is_resignation_ex_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: pct_termination_general_duration_sla_breached {
+    type: number
+    group_label: "HRX measures"
+    label: "% terminations with general SLA breached (10d)"
+    sql: ${count_termination_general_duration_sla_breached} / nullif(${count_terminations}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of terminations with general SLA breached (10d)."
+  }
+
+  measure: pct_termination_ex_duration_sla_breached {
+    type: number
+    group_label: "HRX measures"
+    label: "% terminations with HRX processing time SLA breached (72h)"
+    sql: ${count_termination_ex_duration_sla_breached} / nullif(${count_terminations}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of terminations with HRX processing time SLA breached (72h)."
+  }
+
+  measure: pct_resignation_general_duration_sla_breached {
+    type: number
+    group_label: "HRX measures"
+    label: "% resignations with general SLA breached (5d)"
+    sql: ${count_resignation_general_duration_sla_breached} / nullif(${count_resignations}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of resignations with general SLA breached (5d)."
+  }
+
+  measure: pct_resignation_ex_duration_sla_breached {
+    type: number
+    group_label: "HRX measures"
+    label: "% resignations with HRX processing time SLA breached (48h)"
+    sql: ${count_resignation_ex_duration_sla_breached} / nullif(${count_resignations}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of resignations with HRX processing time SLA breached (48h)."
+  }
+
+#PROCESSING TIME MEASURES - GENERAL
 
   measure: avg_days_to_unenrollment_confirmed {
     type: average
@@ -1296,9 +1347,25 @@ view: fact_eor_termination_steps {
     drill_fields: [detail*]
   }
 
+  measure: median_days_to_unenrollment_confirmed_terminations {
+    type: number
+    label: "Median days to termination (unenrollment) is completed."
+    value_format_name: duration_days
+    sql: median(case when ${eor_terminations.termination_type} = 'TERMINATION' then ${hours_to_unenrollment_confirmed} end / 24) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_days_to_unenrollment_confirmed_resignations {
+    type: number
+    label: "Median days to resignation (unenrollment) is completed."
+    value_format_name: duration_days
+    sql: median(case when ${eor_terminations.termination_type} = 'RESIGNATION' then ${hours_to_unenrollment_confirmed} end / 24) ;;
+    drill_fields: [detail*]
+  }
+
   measure: avg_employee_experience_processing_time_hours {
     type: average
-    label: "Avg days of termination processing by EX team"
+    label: "Avg days of unenrollment processing by HRX team"
     value_format_name: duration_hours
     sql: ${employee_experience_processing_time_hours} / 24 ;;
     drill_fields: [detail*]
@@ -1306,17 +1373,33 @@ view: fact_eor_termination_steps {
 
   measure: median_employee_experience_processing_time_days {
     type: number
-    label: "Median days of termination processing by EX team"
+    label: "Median days of unenrollment processing by HRX team"
     value_format_name: duration_days
     sql: median(${employee_experience_processing_time_hours} / 24);;
     drill_fields: [detail*]
   }
 
-  #PROCESSING TIME MEASURES
+  measure: median_employee_experience_processing_time_days_terminations {
+    type: number
+    label: "Median days of termination (unenrollment) processing by HRX team"
+    value_format_name: duration_days
+    sql: median(case when ${eor_terminations.termination_type} = 'TERMINATION' then ${employee_experience_processing_time_hours} end / 24);;
+    drill_fields: [detail*]
+  }
+
+  measure: median_employee_experience_processing_time_days_resignations {
+    type: number
+    label: "Median days of resignation (unenrollment) processing by HRX team"
+    value_format_name: duration_days
+    sql: median(case when ${eor_terminations.termination_type} = 'RESIGNATION' then ${employee_experience_processing_time_hours} end / 24);;
+    drill_fields: [detail*]
+  }
+
+#PROCESSING TIME MEASURES - STEPS
 
   measure: avg_hours_to_complete_step_1_ex_review {
     type: average
-    label: "Avg hours to step 1 EX review is completed"
+    label: "Avg hours to step 1 HRX review is completed"
     group_label: "Processing times"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_1" end ;;
@@ -1440,5 +1523,33 @@ view: fact_eor_termination_steps {
           + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_10", 0)
           + coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_11", 0)) / 24 end;;
     drill_fields: [detail*]
+  }
+
+# SETS
+
+  set: detail {
+    fields: [
+      contract.admin_dash_link,
+      eor_terminations.status,
+      eor_terminations.termination_type,
+      eor_termination_steps.step_0_request_data_reason,
+      country.country,
+      organization.company_name,
+      organization.csm,
+      eor_terminations.updated_time,
+      step_0_request_confirmed_time,
+      step_1_ex_review_confirmed_time,
+      step_2_csm_review_confirmed_time,
+      step_3_legal_review_confirmed_time,
+      step_5_end_details_confirmed_time,
+      step_6_offboarding_payments_confirmed_time,
+      step_7_documents_confirmed_time,
+      step_8_unenrollment_confirmed_time,
+      step_9_offcycle_invoice_confirmed_time,
+      step_10_fee_and_adjustments_confirmed_time,
+      step_11_deposit_refund_confirmed_time,
+      employee_experience_processing_time_hours,
+      hours_to_unenrollment_confirmed
+    ]
   }
 }
