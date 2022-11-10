@@ -90,6 +90,22 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."RESOLVED_AT" ;;
   }
 
+  dimension_group: due_date{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    #convert_tz: no
+    #datatype: date
+    sql: ${TABLE}."DUE_DATE" ;;
+  }
+
     dimension: id {
       type: number
       primary_key: yes
@@ -1042,6 +1058,20 @@ dimension_group: sla_start_timer{
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_day_quarter}
     END ;;
   }
+
+  dimension: is_resolved_before_due_date  {
+    type: yesno
+    sql:  case
+              when ${resolution_day_raw} < ${due_date_raw} then true end;;
+  }
+
+
+  dimension: is_resolved_before_due_date_minus_1_day  {
+    type: yesno
+    sql:  case
+      when ${resolution_day_raw} < (${due_date_raw} - interval '1 day') then true end;;
+  }
+
 #######################
 #      MEASURES       #
 #######################
