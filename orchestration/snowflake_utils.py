@@ -47,7 +47,7 @@ def clone_db_for_pull_request() -> str:
 
     grant ownership on database {prefix}{db} to role cloner revoke current grants;
     create or replace database {prefix}{db} clone {db};
-    grant ownership database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
+    grant ownership on database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
     grant ownership on all schemas in database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
     grant all on all schemas in database {prefix}{db} to role cloner;
     grant ownership on all tables in database {prefix}{db} to role cloner revoke current grants;
