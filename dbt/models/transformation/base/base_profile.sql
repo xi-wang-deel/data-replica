@@ -26,6 +26,7 @@ select
     kyc,
     job_title,
     is_compliance_review_confirmed,
+    first_time_invoice_review_status,
     last_organization_id,
     data,
     company_data,

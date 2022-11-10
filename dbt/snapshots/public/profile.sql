@@ -51,6 +51,7 @@ select
     employee as is_employee,
     auto_approve_withdrawal as has_auto_approve_withdrawal,
     compliance_review_confirmed as is_compliance_review_confirmed,
+    compliance_review as first_time_invoice_review_status,
     company as company_data,
     data,
     dashboard,

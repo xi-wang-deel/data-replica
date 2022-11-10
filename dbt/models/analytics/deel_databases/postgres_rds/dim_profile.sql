@@ -159,6 +159,7 @@ select distinct
     bp.kyc,
     bp.job_title,
     bp.is_compliance_review_confirmed,
+    bp.first_time_invoice_review_status,
     case
         when bp.profile_id = 270222 then 9644 -- ciklum -- TODO to be removed after shield release + comp. strucutre review https://letsdeel.atlassian.net/browse/DR-1864
         when bp.profile_id = 100996 then 3884 -- bitpanda

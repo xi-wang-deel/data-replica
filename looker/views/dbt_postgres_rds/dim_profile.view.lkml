@@ -424,6 +424,12 @@ view: dim_profile {
     group_label: "Client dimensions"
   }
 
+  dimension: first_time_invoice_review_status {
+    type: string
+    sql: ${TABLE}."FIRST_TIME_INVOICE_REVIEW_STATUS" ;;
+    group_label: "Client dimensions"
+  }
+
   dimension: user_source_type{
     type: string
     sql: ${TABLE}."USER_SOURCE_TYPE" ;;
