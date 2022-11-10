@@ -268,17 +268,20 @@ gtm_caused_by_issue_financial_implications as (
         fo.name as caused_by_issue_financial_implications
     from
         {{source('jira','issue_link') }} as il
-        left join {{ source('jira','issue') }} as ji
+        join {{ source('jira','issue') }} as ji
                 on ji.id = il.issue_id
-        left join {{ source('jira','issue') }} as ji2
+                and ji._fivetran_deleted = false
+        join {{ source('jira','issue') }} as ji2
                 on ji2.id = il.related_issue_id
-        left join {{ source('jira','issue_field_history') }} as ifh
+                and ji._fivetran_deleted = false
+        join {{ source('jira','issue_field_history') }} as ifh
                 on ji2.id = ifh.issue_id
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
+        join {{ source('jira','field_option') }} as fo
+                on fo.id::text = ifh.value::text
     where
-        lower(ifh.field_id) in ('customfield_10924')
+        lower(ifh.field_id) in ('customfield_11181')
         and ifh.is_active
+        and fo.name is not null
 ),
 
 gtm_stakeholders as (
