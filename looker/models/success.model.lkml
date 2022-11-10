@@ -155,9 +155,30 @@ explore: churn_and_retention_2mth {
 
 }
 
+explore: churn_contracts {
+  label: "Churn - DO NOT USE"
+  view_label: "Churn Metrics"
+  join: churn_organizations {
+    view_label: "Churn Metrics"
+    from: churn_organizations
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${churn_contracts.organization_id} = ${churn_organizations.organization_id} and ${churn_contracts.analysed_month_date} = ${churn_organizations.analysed_month_date} ;;
+  }
+  join: churn_organizations_fixed {
+    view_label: "Churn Metrics"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${churn_contracts.organization_id} = ${churn_organizations_fixed.organization_id} ;;
+  }
+}
+
 explore: client_onboarding_and_feature_usage_funnel {}
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+named_value_format: currency_value_format_2dec {
+    value_format: "$0.00"
   # strict_value_format: yes
 }

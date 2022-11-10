@@ -1,0 +1,291 @@
+view: churn_organizations {
+  derived_table: {
+    explore_source: churn_contracts {
+      column: organization_id {}
+      column: analysed_month_date {}
+      column: sum_mrr_at_risk {}
+      column: sum_mrr_at_risk_lag {}
+      column: sum_mrr_expected {}
+      column: sum_mrr_expected_lag {}
+      column: sum_mrr_diff {}
+      column: sum_mrr_realized {}
+      column: sum_mrr_realized_lag {}
+      column: count {}
+      bind_filters: {
+        to_field: churn_contracts.contract_type_group
+        from_field: churn_organizations_fixed.contract_type_group_filter
+        # bind_all_filters: yes
+      }
+    }
+  }
+
+
+# =====================================================
+# # filter for binding to contract source
+#   dimension: contract_type_group_filter {
+#     hidden: no
+#     type: string
+#     sql: ${churn_contracts.contract_type_group} ;;
+#   }
+
+
+# ============================================
+# Hidden fields
+  dimension: primary_key {
+    primary_key: yes
+    hidden: yes
+    type: string
+    sql: ${organization_id} || ${analysed_month_date} ;;
+  }
+
+  dimension: analysed_month_date {
+    label: "Analyzed Month"
+    hidden: yes
+    description: ""
+    type: date
+  }
+
+
+# ============================================
+# Organization Dimensions
+  dimension: organization_id {
+    label: "Organization ID"
+    group_label: "Organization Dimensions"
+    description: ""
+    type: number
+  }
+
+  dimension: activity_type {
+    label: "Organization Activity Type"
+    group_label: "Organization Dimensions"
+    type: string
+    hidden: no
+    sql:
+      case
+        when ${is_org_first_month} = 'yes' then 'new'
+        when ${sum_mrr_realized} = 0 and abs(${sum_mrr_at_risk}) > 0 and abs(${sum_mrr_diff}) = ${sum_mrr_expected} then 'at risk'
+        when ${sum_mrr_realized} = 0 and abs(${sum_mrr_at_risk}) = 0 and abs(${sum_mrr_diff}) = ${sum_mrr_expected} and ${sum_mrr_expected} > 0 then 'churn'
+        when ${sum_mrr_realized} > 0 and abs(${sum_mrr_at_risk_lag}) > 0 and ${sum_mrr_realized_lag} = 0 then 'return after risk'
+        when ${sum_mrr_expected} = 0 and ${sum_mrr_expected_lag} != 0 and ${sum_mrr_realized_lag} = 0 then 'return after churn'
+        when ${sum_mrr_realized} = ${sum_mrr_expected} then 'flat'
+        when ${sum_mrr_realized} > ${sum_mrr_expected} then 'growth'
+        when ${sum_mrr_realized} < ${sum_mrr_expected} then 'contraction'
+      end
+    ;;
+  }
+
+  dimension: is_org_first_month {
+    group_label: "Organization Dimensions"
+    type: yesno
+    sql: ${churn_organizations_fixed.org_first_month} = ${analysed_month_date} ;;
+  }
+
+
+# ============================================
+# Organization Measures
+  measure: count {
+    label: "Count Organizations"
+    group_label: "Organization Measures"
+    description: ""
+    type: count
+    drill_fields: [organization_MRR_details*]
+  }
+
+  measure: count_orgs_new {
+    label: "Count Orgs New"
+    group_label: "Organization Measures"
+    type: count
+    filters: {
+      field: activity_type
+      value: "new, return after churn"
+    }
+    drill_fields: [organization_MRR_details*]
+  }
+
+  measure: count_orgs_active {
+    label: "Count Orgs Active"
+    group_label: "Organization Measures"
+    type: count
+    filters: {
+      field: activity_type
+      value: "new, flat, growth, contraction, at risk, return after risk"
+    }
+    drill_fields: [organization_MRR_details*]
+  }
+
+  measure: count_orgs_flat {
+    label: "Count Orgs Flat"
+    group_label: "Organization Measures"
+    type: count
+    filters: {
+      field: activity_type
+      value: "flat"
+    }
+    drill_fields: [organization_MRR_details*]
+  }
+
+  measure: count_orgs_growth {
+    label: "Count Orgs Growth"
+    group_label: "Organization Measures"
+    type: count
+    filters: {
+      field: activity_type
+      value: "growth"
+    }
+    drill_fields: [organization_MRR_details*]
+  }
+
+  measure: count_orgs_contraction {
+    label: "Count Orgs Contraction"
+    group_label: "Organization Measures"
+    type: count
+    filters: {
+      field: activity_type
+      value: "contraction"
+    }
+    drill_fields: [organization_MRR_details*]
+  }
+
+  measure: count_orgs_at_risk {
+    label: "Count Orgs At Risk"
+    group_label: "Organization Measures"
+    type: count
+    filters: {
+      field: activity_type
+      value: "at risk"
+    }
+    drill_fields: [organization_MRR_details*]
+  }
+
+  measure: count_orgs_churn {
+    label: "Count Orgs Churn"
+    group_label: "Organization Measures"
+    type: count
+    filters: {
+      field: activity_type
+      value: "churn"
+    }
+    drill_fields: [organization_MRR_details*]
+  }
+
+  measure: count_orgs_retained {
+    label: "Count Orgs Retained"
+    group_label: "Organization Measures"
+    type: count
+    filters: {
+      field: activity_type
+      value: "flat, growth, contraction, at risk, return after risk"
+    }
+    drill_fields: [organization_MRR_details*]
+  }
+
+  measure: count_orgs_expected {
+    label: "Count Orgs Expected"
+    group_label: "Organization Measures"
+    type: count
+    filters: {
+      field: activity_type
+      value: "flat, growth, contraction, at risk, return after risk, churn"
+    }
+    drill_fields: [organization_MRR_details*]
+  }
+
+
+# ============================================
+# Organization Level Churn and Retention Measures
+  measure: logo_retention {
+    label: "% Logo Retention"
+    type:  number
+    value_format_name: percent_2
+    sql: ${count_orgs_retained} / nullif(${count_orgs_expected},0)   ;;
+  }
+
+  measure: logo_churn {
+    label: "% Logo Churn"
+    type:  number
+    value_format_name: percent_2
+    sql: ${count_orgs_churn} / nullif(${count_orgs_expected},0)   ;;
+  }
+
+
+# ============================================
+# Source Table, Derived Dimensions
+  dimension: sum_mrr_at_risk {
+    description: ""
+    hidden: yes
+    type: number
+  }
+
+  dimension: sum_mrr_at_risk_lag {
+    description: ""
+    hidden: yes
+    type: number
+  }
+
+  dimension: sum_mrr_expected {
+    description: ""
+    hidden: yes
+    type: number
+  }
+
+  dimension: sum_mrr_expected_lag {
+    description: ""
+    hidden: yes
+    type: number
+  }
+
+  dimension: sum_mrr_diff {
+    description: ""
+    hidden: yes
+    type: number
+  }
+
+  dimension: sum_mrr_realized {
+    description: ""
+    hidden: yes
+    type: number
+  }
+
+  dimension: sum_mrr_realized_lag {
+    description: ""
+    hidden: yes
+    type: number
+  }
+
+
+# ============================================
+# Drill Sets
+  # set: contract_details {
+  #   fields: [
+  #     churn_contracts.contract_id,
+  #     churn_contracts.contract_type_group,
+  #     churn_contracts.organization_id,
+  #     churn_contracts.is_contract_first_month,
+  #     churn_contracts.is_contract_completed_month,
+  #     churn_contracts.activity_type,
+  #     churn_contracts.analysed_month_date,
+  #     churn_contracts.mrr_expected,
+  #     churn_contracts.mrr,
+  #     churn_contracts.mrr_diff,
+  #   ]
+  # }
+
+  set: organization_MRR_details {
+    fields: [
+      organization_id,
+      activity_type,
+      analysed_month_date,
+      churn_contracts.sum_mrr_new,
+      churn_contracts.sum_mrr_expected,
+      churn_contracts.sum_mrr_upsell,
+      churn_contracts.sum_mrr_price_up,
+      churn_contracts.sum_mrr_flat,
+      churn_contracts.sum_mrr_price_down,
+      churn_contracts.sum_mrr_at_risk,
+      churn_contracts.sum_mrr_no_payment,
+      churn_contracts.sum_mrr_retained,
+      churn_contracts.sum_mrr_realized
+    ]
+  }
+
+  }
