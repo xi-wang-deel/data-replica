@@ -275,7 +275,10 @@ second_ever_group as (
 ticket_form as (
     select
         tf.id as form_id,
-        tf.name as form_name
+        case
+            when tf.name in ('Employee Experience', 'HR Experience') then 'HR Experience'
+            else tf.name
+        end as form_name
     from {{ source('zendesk_support', 'ticket_form_history') }} as tf
 group by 1, 2
 ),
