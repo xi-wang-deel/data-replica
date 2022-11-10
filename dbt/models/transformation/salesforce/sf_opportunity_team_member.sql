@@ -22,6 +22,6 @@
         otm._fivetran_synced
 
 
-    from  {{ source('salesforce','opportunity_team_member') }} otm
+from {{ source('salesforce','opportunity_team_member') }} otm
 
-    order by 1
+order by 1
