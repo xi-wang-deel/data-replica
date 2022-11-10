@@ -122,6 +122,8 @@ select
     a.experience_owner,
     a.account_type,
     a.is_reseller,
+    a.partner_type,
+    a.record_type_id,
     a.company_size_segment,
     a.company_segment,
     a.billing_country_code,
