@@ -164,6 +164,8 @@ view: fact_eor_terminations {
   set: detail {
     fields: [
       contract.admin_dash_link,
+      eor_contracts_base.employee_legal_name,
+      eor_contracts_base.employee_email,
       status,
       termination_type,
       eor_termination_steps.step_0_request_data_reason,
