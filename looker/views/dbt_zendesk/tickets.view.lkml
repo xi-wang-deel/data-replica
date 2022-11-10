@@ -2242,6 +2242,38 @@ view: tickets{
           end;;
   }
 
+  ###### HRX CSAT ########
+
+  dimension: hrx_csat_score {
+    group_label: "HRX dimensions"
+    type: number
+    sql: ${TABLE}.hrx_csat_score ;;
+  }
+
+  dimension: hrx_agent_csat_score_categories {
+    group_label: "HRX dimensions"
+    type: number
+    sql: case
+            when ${hrx_csat_score} in ('1','2') then 'Negative'
+            when ${hrx_csat_score}. in ('3') then 'Neutral'
+            when ${hrx_csat_score} in ('4','5') then 'Positive'
+            end;;
+  }
+
+  dimension: hrx_csat_agent_name {
+    group_label: "HRX dimensions"
+    type: string
+    sql: ${TABLE}.hrx_csat_agent_name ;;
+  }
+
+  dimension: hrx_csat_follow_up_answer {
+    group_label: "HRX dimensions"
+    type: string
+    sql: ${TABLE}.hrx_csat_follow_up_answer ;;
+  }
+
+  ##############
+
   dimension: escalator_name {
     group_label: "CX dimensions"
     type: string

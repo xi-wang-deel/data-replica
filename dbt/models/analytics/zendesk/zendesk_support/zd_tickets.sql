@@ -500,7 +500,7 @@ base as (
         iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
         dar.product_area,
 
-        ---Simplesat & ZD integration
+        ---Simplesat CX & ZD integration
         coalesce(ur3.name, ur2.name, tic.custom_agent_owning_csat) as custom_agent_owning_csat,
         coalesce(ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
         coalesce(ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
@@ -533,6 +533,12 @@ base as (
                     iff(tic.custom_agent_empathy_score = 'agent_csat_4',4,null),
                     iff(tic.custom_agent_empathy_score = 'agent_csat_5',5,null)
                 )::int as custom_agent_empathy_score,
+
+      ---Simplesat HRX & ZD integration
+        sshrx.agent_csat_score as hrx_csat_score,
+        sshrx.follow_up_answer as hrx_csat_follow_up_answer,
+        sshrx.ticket_team_member_name as hrx_csat_agent_name,
+        sshrx.ticket_team_member_email as hrx_csat_agent_email,
 
         --Tickets tagging for different flows
         tg.tag_norah as is_norah,
@@ -729,8 +735,10 @@ base as (
             on tf.form_id = tic.ticket_form_id
         left join deel_users as du
             on du.id = tic.submitter_id
-        left join "TRANSFORMATION"."DBT_SIMPLESAT"."SIMPLESAT" as ss
+        left join {{ ref('simplesat_cx') }} as ss
             on ss.external_id = tic.id
+        left join {{ ref('simplesat_hrx') }} as sshrx
+            on sshrx.external_id = tic.id
         left join {{ ref('zd_users') }} as ur2
             on tic.custom_agent_owning_csat_id = ur2.id
         left join {{ ref('zd_users') }} as ur3
@@ -849,7 +857,7 @@ select
     t.is_eor_quote_approved,
     t.product_area,
 
-    ---Simplesat & ZD integration
+    ---Simplesat CX & ZD integration
     t.custom_agent_owning_csat,
     t.csat_agent_team_lead,
     t.csat_agent_pod,
@@ -864,6 +872,12 @@ select
     t.custom_agent_csat_score,
     t.custom_deel_cs_csat_score,
     t.custom_agent_empathy_score,
+
+    ---Simplesat HRX & ZD integration
+    t.hrx_csat_score,
+    t.hrx_csat_follow_up_answer,
+    t.hrx_csat_agent_name,
+    t.hrx_csat_agent_email,
 
     --Tickets tagging for different flows
     t.is_norah,

@@ -3,8 +3,8 @@
     schema = "simplesat",
     tags = ["simplesat"]
 ) }}
-
-with cte as (select 
+--- This is for Customer Support CSATs Survey - has multiple questions per Survey consolidated here
+with cte as (select
                 nullif(ticket_external_id::varchar, '') as ticket_external_id,
                 nullif(rating, '') as rating,
                 follow_up_answer_comment,
@@ -16,7 +16,7 @@ with cte as (select
                 where nullif(survey_id, '') = '21295' and dbt_valid_to is null
         )
 
-select 
+select
     a.ticket_external_id as external_id,
     a.ticket_team_member_email as ticket_team_member_email,
     a.rating as agent_csat_score,
