@@ -491,11 +491,25 @@ view: tickets{
     sql: datediff(hour, ${next_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
   }
 
+  dimension: agent_work_time_sla_name {
+    type: string
+    sql: ${TABLE}.agent_work_time_sla_name ;;
+  }
+
+  dimension: first_reply_time_sla_name {
+    type: string
+    sql: ${TABLE}.first_reply_time_sla_name ;;
+  }
+
+  dimension: next_reply_time_sla_name {
+    type: string
+    sql: ${TABLE}.next_reply_time_sla_name ;;
+  }
+
   dimension: unreplied_tickets{
     type: yesno
     sql: case when ${tickets_history_fact.first_response_raw} is null then true end  ;;
   }
-
 
   dimension: last_chat_load_root_cause {
     type: string

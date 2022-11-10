@@ -382,15 +382,16 @@ tags as (
 zd_all_metrics_events as (
     select
         ticket_id,
-        count(case when metric = 'agent_work_time' and event_type = 'breach' then ticket_id end) as count_agent_work_time_breach,
-        count(case when metric = 'reply_time' and event_type = 'breach' and instance_id = 1 then ticket_id end) as count_first_reply_time_breach,
-        count(case when metric = 'reply_time' and event_type = 'breach' and instance_id != 1 then ticket_id end) as count_next_reply_time_breach,
-        max(case when metric = 'agent_work_time' and event_type = 'breach' then event_time  end) as agent_work_time_breached_at,
-        max(case when metric = 'reply_time' and event_type = 'breach' and instance_id = 1 then event_time  end) as first_reply_time_breached_at,
-        max(case when metric = 'reply_time' and event_type = 'breach' and instance_id != 1 then event_time  end) as next_reply_time_breached_at
-    from {{ ref('zd_all_metrics_events') }}
-    where deleted = false
-    and ticket_id is not null
+        count(case when metric = 'agent_work_time' and sla_breached_at is not null then ticket_id end) as count_agent_work_time_breach,
+        count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then ticket_id end) as count_first_reply_time_breach,
+        count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then ticket_id end) as count_next_reply_time_breach,
+        max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_breached_at end) as agent_work_time_breached_at,
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_breached_at end) as first_reply_time_breached_at,
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_breached_at end) as next_reply_time_breached_at,
+        max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_name end) as agent_work_time_sla_name,
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_name end) as next_reply_time_sla_name
+    from {{ ref('zd_slas') }}
     group by 1
 ),
 
@@ -650,6 +651,9 @@ base as (
         ame.agent_work_time_breached_at,
         ame.first_reply_time_breached_at,
         ame.next_reply_time_breached_at,
+        ame.agent_work_time_sla_name,
+        ame.first_reply_time_sla_name,
+        ame.next_reply_time_sla_name,
         case
             when tic.custom_root_cause_support
                     in ('eor__managing_existing_contract__eor_invoices__incorrect_amount',
@@ -944,6 +948,9 @@ select
     t.agent_work_time_breached_at,
     t.first_reply_time_breached_at,
     t.next_reply_time_breached_at,
+    t.agent_work_time_sla_name,
+    t.first_reply_time_sla_name,
+    t.next_reply_time_sla_name,
     t.core_ops_program,
     t.is_submitted_during_employee_onboarding,
     case
