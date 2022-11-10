@@ -1,9 +1,10 @@
-{{ config(
-    materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "revenue",
-    tags = ["hourly", "revenue"]
-) }}
+{{
+  config(
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['hourly']
+  )
+}}
 
 -- TODO:
 -- Make model incremental
