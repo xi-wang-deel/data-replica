@@ -367,6 +367,13 @@ explore: upselling_deel_premium_new {
     relationship: one_to_one
     sql_on: ${upselling_deel_premium_new.date_date} = ${upselling_roots.date_date};;
   }
+
+  join: upselling_background_checks {
+    from: upselling_background_checks
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${upselling_background_checks.date_date} = ${upselling_roots.date_date};;
+  }
 }
 
 explore: fact_emails {
