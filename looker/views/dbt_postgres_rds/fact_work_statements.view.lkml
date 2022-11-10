@@ -58,7 +58,7 @@ view: fact_work_statements {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."COMPLETION_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."COMPLETION_DATE" AS TIMESTAMP_NTZ);;
   }
 
   dimension: contract_id {
@@ -141,7 +141,7 @@ view: fact_work_statements {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: effective {
@@ -155,7 +155,7 @@ view: fact_work_statements {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."EFFECTIVE_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."EFFECTIVE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: first_cycle_day {
@@ -174,7 +174,7 @@ view: fact_work_statements {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."FIRST_PAY_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."FIRST_PAY_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: first_payment {
@@ -258,7 +258,7 @@ view: fact_work_statements {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
 
