@@ -12,6 +12,8 @@ sources:
       - name: account_history
       - name: event
       - name: task
+      - name: opportunity_team_member
+      - name: account_team_member
 
     freshness:
       warn_after: {count: 24, period: hour}
