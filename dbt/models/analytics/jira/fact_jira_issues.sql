@@ -267,6 +267,7 @@ select
     ji.ct_closed_child_issues,
     ji.all_countries,
     ji.is_customer_request,
+    ji.payroll_product_area,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached

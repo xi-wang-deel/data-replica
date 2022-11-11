@@ -628,6 +628,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."REASONS_FOR_HANDOVER_AUTHOR_NAME" ;;
   }
 
+  dimension: payroll_product_area {
+    type: string
+    sql: ${TABLE}."PAYROLL_PRODUCT_AREA" ;;
+  }
+
   dimension: was_escalated_to_enginnering {
     label: "Was Escalated to Engineering"
     type: yesno

@@ -1554,6 +1554,19 @@ zd_escalator as (
         and ifh.value is not null
 ),
 
+payroll_product_area as (
+    select
+        ifh.issue_id,
+        fo.name as payroll_product_area
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10938')
+        and ifh.is_active
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -1755,7 +1768,8 @@ combine as (
         cbci.ct_child_issues,
         cbci.ct_closed_child_issues,
         alc.all_countries,
-        isr.is_customer_request
+        isr.is_customer_request,
+        ppa.payroll_product_area
 
     from
         issues as ilsp
@@ -1917,6 +1931,8 @@ combine as (
             on alc.issue_id = ilsp.issue_id
         left join is_customer_request as isr
             on isr.issue_id = ilsp.issue_id
+        left join payroll_product_area as ppa
+            on ppa.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -2052,7 +2068,8 @@ select
     ct_child_issues,
     ct_closed_child_issues,
     all_countries,
-    is_customer_request
+    is_customer_request,
+    payroll_product_area
 
 from combine
 
