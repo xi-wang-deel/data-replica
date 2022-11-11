@@ -1,7 +1,7 @@
 version: 2
 
 snapshots:
-  - name: integration_survey_answers_snapshot
+  - name: integration_survey_answer_items_snapshot
     description: "All the additional information/items from each answer from the Supercharge integration survey. At this stage we have 4 options for each answer. 
     Product description : All new clients will be asked what their tech stack is during onboarding so we can gather more information and recommend relevant features. 
     All existing clients will also have a task created for them on the dashboard to complete. 
