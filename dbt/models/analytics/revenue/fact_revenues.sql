@@ -33,7 +33,7 @@ with base as (
         i.pro_rata_percentage
     from
         {{ ref('fact_revenues_base') }} r
-        join {{ ref('dim_revenue_stream') }} rs
+        left join {{ ref('dim_revenue_stream') }} rs
             on rs.revenue_stream_id = r.revenue_stream_id
         left join {{ ref('sf_account_owner_history') }} a
             on r.organization_id = a.organization_id

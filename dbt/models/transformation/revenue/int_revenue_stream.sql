@@ -1,7 +1,7 @@
 {{ config(
     materialized = 'table',
     schema = 'revenue',
-    tags = ['daily', 'adhoc']
+    tags = ['hourly', 'revenue', 'adhoc']
 ) }}
 
 -- does this need to run hourly? it seems like a manual update to perform, so could we just full refresh the table when needed?
@@ -498,6 +498,71 @@ with base_stream_union as (
         1 as migrated,
         '2022-08-01' as valid_from,
         '2999-12-31' as valid_to
+
+    union all
+
+    select
+         40 as revenue_stream_id,
+         'hofyEquipment' as revenue_stream,
+         'Equipment rental fee' as revenue_category,
+         'Equipment rental fee' as bod_revenue_category,
+         'Company' as revenue_type,
+         1 as active,
+         1 as migrated,
+         '2022-09-19' as valid_from,
+         '2999-12-31' as valid_to
+
+    union all
+
+    select
+         41 as revenue_stream_id,
+         'benefitsShare' as revenue_stream,
+         'EOR' as revenue_category,
+         'saas_eor' as bod_revenue_category,
+         'Company' as revenue_type,
+         1 as active,
+         1 as migrated,
+         '2022-06-01' as valid_from,
+         '2999-12-31' as valid_to
+
+    union all
+
+    select
+         42 as revenue_stream_id,
+         'equity' as revenue_stream,
+         'Equity' as revenue_category,
+         'equity' as bod_revenue_category,
+         'Company' as revenue_type,
+         1 as active,
+         1 as migrated,
+         '2022-06-01' as valid_from,
+         '2999-12-31' as valid_to
+
+    union all
+
+    select
+         43 as revenue_stream_id,
+         'weworkAccess' as revenue_stream,
+         'WeWork Access Fee' as revenue_category,
+         'WeWork Access Fee' as bod_revenue_category,
+         'Company' as revenue_type,
+         1 as active,
+         1 as migrated,
+         '2022-10-06' as valid_from,
+         '2999-12-31' as valid_to
+
+    union all
+
+    select
+         44 as revenue_stream_id,
+         'backgroundChecks' as revenue_stream,
+         'Background Checks Fee' as revenue_category,
+         'Background Checks Fee' as bod_revenue_category,
+         'Company' as revenue_type,
+         1 as active,
+         1 as migrated,
+         '2022-10-06' as valid_from,
+         '2999-12-31' as valid_to
 )
 
 select
