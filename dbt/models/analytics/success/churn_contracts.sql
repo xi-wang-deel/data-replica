@@ -9,7 +9,7 @@
 
 with churn_contracts as (
     select *
-    from {{ ref('int_churn_contracts') }}
+    from {{ ref('fact_churn_contracts') }}
 ),
 
 eor_terminations as (
@@ -47,6 +47,8 @@ final as (
         lower(coalesce(c.contract_end_type, et.eor_termination_type)) as contract_end_type,
         c.is_contract_saved,
         c.organization_id,
+        c.churned_reason,
+        c.churned_sub_reason,
         c.revenue_stream,
         c.local_currency,
         c.contracts_expected,
@@ -55,10 +57,7 @@ final as (
         c.mrr_retained,
         c.mrr_realized,
         c.mrr_diff,
-        c.contracts_active,
-        c.mrr_expected_lag,
-        c.mrr_at_risk_lag,
-        c.mrr_realized_lag
+        c.contracts_active
     from
         churn_contracts c
         left join eor_terminations et

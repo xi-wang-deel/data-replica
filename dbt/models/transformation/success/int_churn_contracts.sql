@@ -230,10 +230,7 @@ final as (
         iff(contract_activity_type in ('new', 'upsell', 'no payment', 'saved flat', 'saved price up', 'saved price down'), 0, coalesce(prev_revenue, prev_revenue_2mth, 0)) as mrr_retained,
         coalesce(current_revenue, 0) as mrr_realized,
         revenue_diff as mrr_diff,
-        iff(contract_activity_type not in ('no payment'), 1, 0) as contracts_active,
-        lag(mrr_expected) over (partition by contract_id order by analysed_month) as mrr_expected_lag,
-        lag(mrr_realized) over (partition by contract_id order by analysed_month) as mrr_realized_lag,
-        lag(mrr_at_risk) over (partition by contract_id order by analysed_month) as mrr_at_risk_lag
+        iff(contract_activity_type not in ('no payment'), 1, 0) as contracts_active
 
     from initial_activity_with_stats
     where
