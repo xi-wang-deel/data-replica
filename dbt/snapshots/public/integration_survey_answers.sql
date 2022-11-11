@@ -16,6 +16,7 @@ select
     skipped,
     created_at,
     updated_at,
+    null as deleted_at,
     _fivetran_deleted,
     _fivetran_synced
 from {{ source('deel_public', 'integration_survey_answers') }}

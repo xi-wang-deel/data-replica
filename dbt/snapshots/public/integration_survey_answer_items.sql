@@ -16,6 +16,7 @@ select
     selected_option_value,
     selected_option_free_text,
     created_at,
+    null as deleted_at,
     _fivetran_deleted,
     _fivetran_synced
 from {{ source('deel_public', 'integration_survey_answer_items') }}
