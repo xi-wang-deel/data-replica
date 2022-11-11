@@ -100,6 +100,8 @@ sources:
       - name: background_check_accounts
       - name: background_checks
       - name: wework_accesses
+      - name: integration_survey_answers
+      - name: integration_survey_answer_items
 
 
   - name: deel_admin
