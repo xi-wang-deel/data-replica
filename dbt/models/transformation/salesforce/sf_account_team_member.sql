@@ -4,7 +4,7 @@
     tags = ['salesforce']
   )
 }}
-    select
+select
         atm.id as account_team_member_id,
         atm.account_id,
         atm.user_id,
@@ -25,9 +25,9 @@
         atm._fivetran_synced
 
 
-    from  {{ source('salesforce','account_team_member') }} atm
+from {{ source('salesforce','account_team_member') }} atm
 
-    left join transformation.dbt_salesforce.active_salesforce_users as users
-    on users.user_id = atm.user_id
+left join transformation.dbt_salesforce.active_salesforce_users as users
+on users.user_id = atm.user_id
 
-    order by 1
+order by 1
