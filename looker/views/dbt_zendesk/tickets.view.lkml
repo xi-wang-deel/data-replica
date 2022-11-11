@@ -2252,10 +2252,10 @@ view: tickets{
 
   dimension: hrx_agent_csat_score_categories {
     group_label: "HRX dimensions"
-    type: number
+    type: string
     sql: case
             when ${hrx_csat_score} in ('1','2') then 'Negative'
-            when ${hrx_csat_score}. in ('3') then 'Neutral'
+            when ${hrx_csat_score} in ('3') then 'Neutral'
             when ${hrx_csat_score} in ('4','5') then 'Positive'
             end;;
   }
