@@ -8,7 +8,7 @@ snapshots:
     Once completed, if we have integrations for their tech stack, we’ll tell them and direct them to the integrations store."
 
     columns:
-      - name: answer_id
+      - name: answer_item_id
         description: "Every unique item for every unique answer for the Supercharge product (integration_survey)"
         tests:
           - unique:
