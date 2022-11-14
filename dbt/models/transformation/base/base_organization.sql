@@ -8,18 +8,41 @@
 -- Description:
 -- Base table for pulling fields from the organization snapshot.
 
+with first_and_last_paid_invoice_per_org as (
+    select
+        dt.organization_id,
+        min(iff(ins.is_paid = true and ins.type in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'), ins.paid_at, null))::date as first_deposit_date,
+        min(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as first_payment_date,
+        max(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as last_payment_date,
+        min(ins.first_due_date) as first_due_date
+    from {{ ref('base_invoices') }} ins
+        join {{ ref('dim_team') }} dt
+            on dt.team_id = ins.team_id
+    group by 1
+)
+
 select
-    organization_id,
-    created_at,
-    creator_profile_id,
-    name,
-    extracted_legal_company_name as legal_company_name,
-    replace(replace(coalesce(extracted_legal_company_name, name), ',', ''), '.', '') as legal_company_name_clean,
-    extracted_domain as domain,
-    type,
-    has_early_invoice_processing
+    org.organization_id,
+    org.created_at,
+    org.creator_profile_id,
+    org.name,
+    org.extracted_legal_company_name as legal_company_name,
+    replace(replace(coalesce(org.extracted_legal_company_name, org.name), ',', ''), '.', '') as legal_company_name_clean,
+    org.extracted_domain as domain,
+    org.type,
+    org.has_early_invoice_processing,
+    iff(falpipo.first_deposit_date is null or falpipo.first_payment_date is null,
+        coalesce(falpipo.first_deposit_date, falpipo.first_payment_date),
+        least(falpipo.first_deposit_date, falpipo.first_payment_date)
+        ) as first_payment_date_including_deposits,
+    falpipo.first_due_date,
+    falpipo.first_deposit_date,
+    falpipo.first_payment_date,
+    falpipo.last_payment_date
 from
-    {{ active_snapshot('organizations_snapshot') }}
+    {{ active_snapshot('organizations_snapshot') }} org
+    left join first_and_last_paid_invoice_per_org falpipo
+        on falpipo.organization_id = org.organization_id
 where
-    {{ filter_out_test_profile_id('creator_profile_id') }} -- TODO: this should be only in one place before/after snapshot
-    and {{ filter_out_test_org_id('organization_id') }} -- TODO: this should be only in one place before/after snapshot
+    {{ filter_out_test_profile_id('org.creator_profile_id') }} -- TODO: this should be only in one place before/after snapshot
+    and {{ filter_out_test_org_id('org.organization_id') }} -- TODO: this should be only in one place before/after snapshot

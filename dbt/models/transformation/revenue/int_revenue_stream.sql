@@ -14,9 +14,10 @@ with base_stream_union as (
         'advance' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
-    '2999-12-31' as valid_to
+        '2999-12-31' as valid_to
 
     union all
 
@@ -27,7 +28,8 @@ with base_stream_union as (
         'card' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        false as is_mrr,
+        false as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -40,7 +42,8 @@ with base_stream_union as (
         'card' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -53,7 +56,8 @@ with base_stream_union as (
         'card' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        false as is_mrr,
+        false as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -66,7 +70,8 @@ with base_stream_union as (
         'saas_contractor' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -79,7 +84,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         0 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2021-04-06 10:33:14' as valid_to
 
@@ -92,7 +98,8 @@ with base_stream_union as (
         'saas_contractor' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -105,7 +112,8 @@ with base_stream_union as (
         'advance' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -118,7 +126,8 @@ with base_stream_union as (
         'saas_eor' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -131,7 +140,8 @@ with base_stream_union as (
         'saas_eor' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -144,7 +154,8 @@ with base_stream_union as (
         'saas_contractor' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -157,7 +168,8 @@ with base_stream_union as (
         'advance' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -170,7 +182,8 @@ with base_stream_union as (
         'card' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -183,7 +196,8 @@ with base_stream_union as (
         'card' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -196,7 +210,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -209,7 +224,8 @@ with base_stream_union as (
         'fx' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -222,7 +238,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -235,7 +252,8 @@ with base_stream_union as (
         'fx' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -248,7 +266,8 @@ with base_stream_union as (
         'fx' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -261,7 +280,8 @@ with base_stream_union as (
         'fx' as bod_revenue_category,
         'Company' as revenue_type,
         0 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2021-04-29 11:38:43' as valid_to
 
@@ -274,7 +294,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         0 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2021-04-22 10:31:25' as valid_to
 
@@ -287,7 +308,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         0 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2021-04-20 22:18:18' as valid_to
 
@@ -300,7 +322,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -313,7 +336,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -326,7 +350,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -339,7 +364,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -352,7 +378,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         0 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2021-04-22 07:35:44' as valid_to
 
@@ -365,7 +392,8 @@ with base_stream_union as (
         'saas_contractor' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -378,7 +406,8 @@ with base_stream_union as (
         'saas_contractor' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -391,7 +420,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         0 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2021-04-30 08:16:10' as valid_to
 
@@ -404,7 +434,8 @@ with base_stream_union as (
         'payments' as bod_revenue_category,
         'Individual' as revenue_type,
         0 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2021-04-30 08:15:33' as valid_to
 
@@ -417,7 +448,8 @@ with base_stream_union as (
         'zeitgold' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        0 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2021-08-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -430,7 +462,8 @@ with base_stream_union as (
         'zeitgold' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        0 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2000-08-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -443,7 +476,8 @@ with base_stream_union as (
         'saas_contractor' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2021-10-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -456,7 +490,8 @@ with base_stream_union as (
         'global_payroll' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2021-10-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -469,7 +504,8 @@ with base_stream_union as (
         'roots' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2021-10-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -482,7 +518,8 @@ with base_stream_union as (
         'saas_eor' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        true as is_mrr,
+        true as is_arr,
         '2021-10-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -495,48 +532,52 @@ with base_stream_union as (
         'Legalpad' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        1 as migrated,
+        false as is_mrr,
+        false as is_arr,
         '2022-08-01' as valid_from,
         '2999-12-31' as valid_to
 
     union all
 
     select
-         40 as revenue_stream_id,
-         'hofyEquipment' as revenue_stream,
-         'Equipment rental fee' as revenue_category,
-         'Equipment rental fee' as bod_revenue_category,
-         'Company' as revenue_type,
-         1 as active,
-         1 as migrated,
-         '2022-09-19' as valid_from,
-         '2999-12-31' as valid_to
+        40 as revenue_stream_id,
+        'hofyEquipment' as revenue_stream,
+        'Equipment rental fee' as revenue_category,
+        'Equipment rental fee' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-09-19' as valid_from,
+        '2999-12-31' as valid_to
 
     union all
 
     select
-         41 as revenue_stream_id,
-         'benefitsShare' as revenue_stream,
-         'EOR' as revenue_category,
-         'saas_eor' as bod_revenue_category,
-         'Company' as revenue_type,
-         1 as active,
-         1 as migrated,
-         '2022-06-01' as valid_from,
-         '2999-12-31' as valid_to
+        41 as revenue_stream_id,
+        'benefitsShare' as revenue_stream,
+        'EOR' as revenue_category,
+        'saas_eor' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-06-01' as valid_from,
+        '2999-12-31' as valid_to
 
     union all
 
     select
-         42 as revenue_stream_id,
-         'equity' as revenue_stream,
-         'Equity' as revenue_category,
-         'equity' as bod_revenue_category,
-         'Company' as revenue_type,
-         1 as active,
-         1 as migrated,
-         '2022-06-01' as valid_from,
-         '2999-12-31' as valid_to
+        42 as revenue_stream_id,
+        'equity' as revenue_stream,
+        'Equity' as revenue_category,
+        'equity' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-06-01' as valid_from,
+        '2999-12-31' as valid_to
 
     union all
 
@@ -547,22 +588,38 @@ with base_stream_union as (
          'WeWork Access Fee' as bod_revenue_category,
          'Company' as revenue_type,
          1 as active,
-         1 as migrated,
+         true as is_mrr,
+         true as is_arr,
          '2022-10-06' as valid_from,
          '2999-12-31' as valid_to
 
     union all
 
     select
-         44 as revenue_stream_id,
-         'backgroundChecks' as revenue_stream,
-         'Background Checks Fee' as revenue_category,
-         'Background Checks Fee' as bod_revenue_category,
-         'Company' as revenue_type,
-         1 as active,
-         1 as migrated,
-         '2022-10-06' as valid_from,
-         '2999-12-31' as valid_to
+        44 as revenue_stream_id,
+        'backgroundChecks' as revenue_stream,
+        'Background Checks Fee' as revenue_category,
+        'Background Checks Fee' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2022-10-06' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        45 as revenue_stream_id,
+        'onBoardingOffBoardingFee' as revenue_stream,
+        'Global payroll' as revenue_category,
+        'global_payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2021-10-01' as valid_from,
+        '2999-12-31' as valid_to
 )
 
 select
@@ -573,7 +630,8 @@ select
     revenue_type,
     iff(revenue_stream_id in (5, 9, 10, 28, 29, 34), true, false) as is_saas,
     active,
-    migrated,
+    is_mrr,
+    is_arr,
     valid_from,
     valid_to
 from base_stream_union

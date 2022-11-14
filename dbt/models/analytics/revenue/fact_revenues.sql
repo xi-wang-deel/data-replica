@@ -30,7 +30,9 @@ with base as (
         round(r.revenue_in_usd, 8) as revenue_in_usd,
         r.revenue_key,
         iff(i.pro_rata is not null, true, false) as is_pro_rata,
-        i.pro_rata_percentage
+        i.pro_rata_percentage,
+        rs.is_mrr,
+        rs.is_arr
     from
         {{ ref('fact_revenues_base') }} r
         left join {{ ref('dim_revenue_stream') }} rs
@@ -133,7 +135,7 @@ first_deposit_or_payment_per_org as (
         organization_id,
         first_payment_date_including_deposits
     from
-        {{ ref('dim_organization') }}
+        {{ ref('base_organization') }}
 )
 
 select
@@ -179,12 +181,14 @@ select
     iff(aoi.activity_month is not null, true, false) as is_org_active_in_revenue_month,
     b.payment_method,
     b.invoice_amount_usd,
+    b.is_pro_rata,
+    b.pro_rata_percentage,
     b.revenue_in_local_currency,
     b.currency,
     b.fx_rate,
     round(b.revenue_in_usd, 8) as revenue_in_usd,
-    b.is_pro_rata,
-    b.pro_rata_percentage,
+    round(iff(b.is_mrr = true, b.revenue_in_usd, 0), 8) as mrr_in_usd,
+    round(iff(b.is_arr = true, b.revenue_in_usd * 12, 0), 8) as arr_in_usd,
     b.revenue_key
 from
     base b

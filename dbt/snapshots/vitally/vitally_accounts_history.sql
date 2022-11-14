@@ -72,14 +72,23 @@ amends_req_sign as (
 
 mrr as (
     select
-        m.organization_id,
-        sum(m.mrr) as mrr,
-        sum(iff(m.pricing_group = 'eor', m.mrr, 0)) as eor_mrr,
-        sum(iff(m.pricing_group = 'contractor', m.mrr, 0)) as contractor_mrr,
-        sum(iff(m.pricing_group = 'shield', m.mrr, 0)) as shield_mrr,
-        sum(iff(m.pricing_group = 'other', m.mrr, 0)) as other_mrr
-    from {{ ref('fact_mrr') }} m
-    where m.month = date_trunc(month, current_date)
+        fr.organization_id,
+        sum(fr.mrr_in_usd) as mrr,
+        sum(iff(fc.contract_type in ('eor', 'employee'), fr.mrr_in_usd, 0)) as eor_mrr,
+        sum(iff(fc.contract_type in ('payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks'), fr.mrr_in_usd, 0)) as contractor_mrr,
+        sum(iff(fc.contract_type not in ('eor', 'employee',
+                                         'payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks',
+                                         'global_payroll', 'gp_client_agreement')
+                and fc.is_shielded = false and fr.revenue_stream_id != 5, fr.mrr_in_usd, 0)) as other_mrr,
+        sum(iff(fc.contract_type not in ('eor', 'employee',
+                                         'payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks',
+                                         'global_payroll', 'gp_client_agreement')
+                and (fc.is_shielded = false or fr.revenue_stream_id = 5), fr.mrr_in_usd, 0)) as shield_mrr
+
+    from {{ ref('fact_revenues') }} fr
+    join {{ ref('fact_contracts') }} fc
+        on fc.contract_id = fr.contract_id
+    where to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_date() - interval '1 month', 'YYYY-MM') -- MRR for the last completed month
     group by 1
 ),
 

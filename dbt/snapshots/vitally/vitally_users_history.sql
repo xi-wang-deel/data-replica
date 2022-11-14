@@ -78,25 +78,25 @@ other_contract_statuses as (
 
 profile_mrr as (
     select
-        client_profile_id as profile_id,
-        pricing_group,
-        organization_id,
+        fr.profile_id,
+        case
+            when fc.contract_type in ('eor', 'employee') then 'eor'
+            when fc.is_shielded or fr.revenue_stream_id = 5 then 'shield'
+            when fc.contract_type in ('payg_milestones') then 'milestone'
+            when fc.contract_type in ('ongoing_time_based') then 'fixed'
+            when fc.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
+            when fc.contract_type in ('global_payroll', 'gp_client_agreement') then 'gp'
+            else 'other'
+        end as pricing_group,
+        fr.organization_id,
         'client' as user_type,
-        sum(mrr) as mrr
-    from {{ ref('fact_mrr') }}
-    where month = date_trunc(month, current_date)
+        sum(fr.mrr_in_usd) as mrr
+    from {{ ref('fact_revenues') }} fr
+    join {{ ref('fact_contracts') }} fc
+        on fc.contract_id = fr.contract_id
+    where to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_date() - interval '1 month', 'YYYY-MM') -- MRR for the last completed month
     group by 1, 2, 3
 
-    union all
-    select
-        contractor_profile_id as profile_id,
-        pricing_group,
-        organization_id,
-        'contractor' as user_type,
-        sum(mrr) as mrr
-    from {{ ref('fact_mrr') }}
-    where month = date_trunc(month, current_date)
-    group by 1, 2, 3
 ),
 
 mrr_per_client as (

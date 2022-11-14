@@ -248,8 +248,7 @@ view: revenues {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${revenue_usd} ;;
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
-      organization.company_name, organization.company_size,
-      revenue_in_usd]
+      organization.company_name, organization.company_size, revenue_in_usd]
   }
 
   measure: revenue_in_local_currency {
@@ -258,8 +257,7 @@ view: revenues {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${revenue_local_currency} ;;
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
-      organization.company_name, organization.company_size,
-      revenue_in_local_currency]
+      organization.company_name, organization.company_size, revenue_in_local_currency]
   }
 
   measure: revenue_mtd_in_usd {
@@ -270,15 +268,13 @@ view: revenues {
       date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${revenue_raw})
       THEN ${revenue_usd} ELSE NULL END ;;
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
-      organization.company_name, organization.company_size,
-      revenue_mtd_in_usd]
+      organization.company_name, organization.company_size, revenue_mtd_in_usd]
   }
 
   measure: count {
     type: count
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
-      organization.company_name, organization.company_size,
-      revenue_mtd_in_usd]
+      organization.company_name, organization.company_size, revenue_mtd_in_usd]
   }
 
   measure: count_distinct_organizations {
@@ -286,12 +282,20 @@ view: revenues {
     sql: ${organization_id} ;;
   }
 
-
-  measure: arr {
+  measure: arr_in_usd {
     type: sum
     precision: 2
+    label: "ARR in USD"
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${revenue_usd}*12 ;;
+    sql: ${TABLE}."ARR_IN_USD" ;;
+  }
+
+  measure: mrr_in_usd {
+    type: sum
+    precision: 2
+    label: "MRR in USD"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${TABLE}."MRR_IN_USD" ;;
   }
 
   measure: eor_revenue_in_usd {
@@ -307,11 +311,11 @@ view: revenues {
   measure: avg_revenue_in_usd {
     type: average
     precision: 2
+    label: "AVG revenue in USD"
     # value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: case when ${revenue_usd} > 0 then ${revenue_usd} end ;;
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
-      organization.company_name, organization.company_size,
-      revenue_in_usd]
+      organization.company_name, organization.company_size, revenue_in_usd]
   }
 
 

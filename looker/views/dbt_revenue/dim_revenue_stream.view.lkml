@@ -34,6 +34,16 @@ view: dim_revenue_stream {
     sql: ${TABLE}."ACTIVE" ;;
   }
 
+  dimension: is_mrr {
+    type: yesno
+    sql: ${TABLE}."IS_MRR" ;;
+  }
+
+  dimension: is_arr {
+    type: yesno
+    sql: ${TABLE}."IS_ARR" ;;
+  }
+
   dimension: is_saas {
     type: yesno
     sql: ${TABLE}."IS_SAAS" ;;

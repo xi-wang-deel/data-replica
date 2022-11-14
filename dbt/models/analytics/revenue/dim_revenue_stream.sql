@@ -13,7 +13,8 @@ select
     revenue_type,
     is_saas,
     active,
-    migrated,
+    is_mrr,
+    is_arr,
     valid_from,
     valid_to
 from {{ ref('int_revenue_stream') }}

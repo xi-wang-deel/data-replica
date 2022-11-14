@@ -106,8 +106,11 @@ models:
         - name: active
           description: "Flag if a given revenue stream is still active and generating revenue"
 
-        - name: migrated
-          description: "Flag if a given revenue stream has been migrated to Looker"
+        - name: is_mrr
+          description: "Flag if a given revenue stream should be recognised as recurring"
+
+        - name: is_arr
+          description: "Flag if a given revenue stream should be recognised as recurring annually"
 
         - name: valid_from
           description: "Date from when a given revenue stream is valid"
@@ -341,69 +344,3 @@ models:
           tests:
             - unique
             - not_null
-
-    - name: fact_mrr
-      description: Monthly Recurring Revenue for each contract for each month
-      columns:
-        - name: mrr_key
-          description: MRR surrogate key
-          tests:
-            - unique
-
-        - name: month
-          description: ""
-
-        - name: fee_type
-          description: '{{ doc("fee_type") }}'
-
-        - name: contract_id
-          description: '{{ doc("contract_id") }}'
-
-        - name: eor_contract_id
-          description: '{{ doc("eor_contract_id") }}'
-
-        - name: team_id
-          description: '{{ doc("team_id") }}'
-
-        - name: organization_id
-          description: '{{ doc("organization_id") }}'
-
-        - name: client_profile_id
-          description: '{{ doc("client_profile_id") }}'
-
-        - name: contractor_profile_id
-          description: '{{ doc("contractor_profile_id") }}'
-
-        - name: pricing_amount
-          description: '{{ doc("pricing_amount") }}'
-
-        - name: service_fee
-          description: '{{ doc("service_fee") }}'
-
-        - name: revenue_amount
-          description: '{{ doc("revenue_amount") }}'
-
-        - name: team_fee_percent
-          description: '{{ doc("team_fee_percent") }}'
-
-        - name: is_shielded
-          description: '{{ doc("is_shielded") }}'
-
-        - name: reason_for_trial
-          description: '{{ doc("reason_for_trial") }}'
-
-        - name: trial_end_at
-          description: '{{ doc("trial_end_at") }}'
-
-        - name: pricing_group
-          description: '{{ doc("pricing_group") }}'
-
-        - name: pricing_type
-          description: '{{ doc("pricing_type") }}'
-
-        - name: valid_from
-          description: '{{ doc("valid_from") }}'
-
-
-
-

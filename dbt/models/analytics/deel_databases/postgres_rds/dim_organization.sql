@@ -143,19 +143,6 @@ fake_org_definition as (
         and count(distinct to_char(re.revenue_date, 'YYYY-MM')) = 1
 ),
 
-first_and_last_paid_invoice_per_org as (
-    select
-        dt.organization_id,
-        min(iff(ins.is_paid = true and ins.type in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'), ins.paid_at, null))::date as first_deposit_date,
-        min(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as first_payment_date,
-        max(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as last_payment_date,
-        min(ins.first_due_date) as first_due_date
-    from {{ ref('base_invoices') }} ins
-        join {{ ref('dim_team') }} dt
-            on dt.team_id = ins.team_id
-    group by 1
-),
-
 churn_input as (
     select
         fr.organization_id,
@@ -250,16 +237,21 @@ active_gp_contract_stats as (
 
 mrr as (
     select
-        organization_id,
-        round(sum(mrr)) as sum_mrr,
-        sum(iff(pricing_group = 'eor', mrr, 0)) as sum_eor_mrr,
-        sum(iff(pricing_group = 'milestone', mrr, 0)) as sum_milestone_mrr,
-        sum(iff(pricing_group = 'fixed', mrr, 0)) as sum_fixed_mrr,
-        sum(iff(pricing_group = 'payg', mrr, 0)) as sum_payg_mrr,
-        sum(iff(pricing_group = 'shield', mrr, 0)) as sum_shield_mrr,
-        sum(iff(pricing_group = 'gp', mrr, 0)) as sum_gp_mrr
-    from {{ ref('fact_mrr') }}
-    where month = date_trunc(month, current_date)
+        fr.organization_id,
+        round(sum(fr.mrr_in_usd)) as sum_mrr,
+        sum(iff(fc.contract_type in ('eor', 'employee'), fr.mrr_in_usd, 0)) as sum_eor_mrr,
+        sum(iff(fc.contract_type in ('payg_milestones'), fr.mrr_in_usd, 0)) as sum_milestone_mrr,
+        sum(iff(fc.contract_type in ('ongoing_time_based'), fr.mrr_in_usd, 0)) as sum_fixed_mrr,
+        sum(iff(fc.contract_type in ('pay_as_you_go_time_based', 'payg_tasks'), fr.mrr_in_usd, 0)) as sum_payg_mrr,
+        sum(iff(fc.contract_type not in ('eor', 'employee',
+                                         'payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks',
+                                         'global_payroll', 'gp_client_agreement')
+                and (fc.is_shielded = false or fr.revenue_stream_id = 5), fr.mrr_in_usd, 0)) as sum_shield_mrr,
+        sum(iff(fc.contract_type in ('global_payroll', 'gp_client_agreement'), fr.mrr_in_usd, 0)) as sum_gp_mrr
+    from {{ ref('fact_revenues') }} fr
+    join {{ ref('fact_contracts') }} fc
+        on fc.contract_id = fr.contract_id
+    where to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_date() - interval '1 month', 'YYYY-MM') -- MRR for the last completed month
     group by 1
 )
 
@@ -267,12 +259,12 @@ mrr as (
 select distinct
     bo.organization_id,
     coalesce(fdfo.first_org_date, bo.created_at) as created_date,
-    iff(falpipo.first_deposit_date is null or falpipo.first_payment_date is null, coalesce(falpipo.first_deposit_date, falpipo.first_payment_date), least(falpipo.first_deposit_date, falpipo.first_payment_date)) as first_payment_date_including_deposits,
-    falpipo.first_due_date,
-    falpipo.first_deposit_date,
-    falpipo.first_payment_date,
-    falpipo.last_payment_date,
-    datediff('months', first_payment_date_including_deposits, current_date()) as org_age_in_months,
+    bo.first_payment_date_including_deposits,
+    bo.first_due_date,
+    bo.first_deposit_date,
+    bo.first_payment_date,
+    bo.last_payment_date,
+    datediff('months', bo.first_payment_date_including_deposits, current_date()) as org_age_in_months,
     iff(fod.organization_id is not null, true, false) as is_fake_org,
     ssa.account_id,
     ssa.account_type,
@@ -383,8 +375,6 @@ from {{ ref('base_organization') }} bo
         on bo.organization_id = ocfle.organization_id
     left join fake_org_definition fod
         on fod.organization_id = bo.organization_id
-    left join first_and_last_paid_invoice_per_org falpipo
-        on falpipo.organization_id = bo.organization_id
     left join churn_input chi
         on chi.organization_id = bo.organization_id
     left join contracts_input ci
