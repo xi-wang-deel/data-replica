@@ -1194,6 +1194,16 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
+  # AutomationRules.type = 'INVOICE_AI'
+  measure: count_automated_ai {
+    type: sum
+    sql: case
+          when ${automation_rule_id} in (5, 9) then 1
+          else 0
+        end;;
+    drill_fields: [detail*]
+  }
+
   measure: count_automated {
     type: sum
     sql: case
