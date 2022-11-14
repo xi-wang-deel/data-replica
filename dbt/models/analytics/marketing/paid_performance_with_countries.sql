@@ -7,7 +7,7 @@
 
 with final_heap_model as (
     (select
-        period,
+        period::date as period,
         country,
         channel_group,
         channel,
@@ -43,6 +43,7 @@ with final_heap_model as (
         0 as attribution_revenue
     from --transformation.dbt_attribution.stg_linkedin_campaign_day_country_aggr l
         {{ ref('stg_linkedin_campaign_day_country_aggr') }}
+     where country = 'linkedin'
     ) --added to have linkedin country for join later
     union
     (select distinct
@@ -151,7 +152,7 @@ left join google_id_overwrite o
 )
 
 select
-    {{ dbt_utils.surrogate_key(['f.day', 'f.country', 'f.company_size', 'f.channel', 'f.campaign', 'campaign_type', 'campaign_region']) }} as pk,
+    {{ dbt_utils.surrogate_key(['f.day', 'f.country', 'f.company_size', 'f.channel', 'f.campaign', 'campaign_type', 'ad_type', 'campaign_region', 'tier']) }} as pk,
     f.day,
     f.country,
     f.company_size,
@@ -163,17 +164,17 @@ select
     coalesce(dc.ad_type, 'not-matched') as ad_type,
     ifnull(iff(dc.campaign_region is null, c.deel_region, dc.campaign_region), 'not-matched') as campaign_region,
     rt.region_tier as tier,
-    f.clicks,
-    f.impressions,
-    f.spend,
-    case when dc.campaign_group = 'acquisition' then coalesce(f.spend, 0) end as spend_acq,
-    f.uniques,
-    f.object_created,
-    f.demo_booked,
-    f.demo_completed,
-    f.converted_to_opp,
-    f.opp_closed_won,
-    f.revenue
+    sum(f.clicks) as clicks,
+    sum(f.impressions) as impressions,
+    sum(f.spend) as spend,
+    sum(case when dc.campaign_group = 'acquisition' then coalesce(f.spend, 0) end) as spend_acq,
+    sum(f.uniques) as uniques,
+    sum(f.object_created) as object_created,
+    sum(f.demo_booked) as demo_booked,
+    sum(f.demo_completed) as demo_completed,
+    sum(f.converted_to_opp) as converted_to_opp,
+    sum(f.opp_closed_won) as opp_closed_won,
+    sum(f.revenue) as revenue
 from final_table f
 left join --analytics.dbt_marketing.dim_campaign dc
         {{ ref('dim_campaign') }} as dc
@@ -186,3 +187,4 @@ left join --raw.google_sheets.dim_region_tiers rt
     {{ source('google_sheets','dim_region_tiers') }} as rt
     on c.name = rt.country_name
     and c.deel_region = rt.deel_region
+group by 1,2,3,4,5,6,7,8,9,10,11,12

@@ -8,6 +8,8 @@ sources:
       - name: ad_analytics_by_campaign
       - name: ad_analytics_by_creative
       - name: creative_history
+      - name: ad_analytics_by_member_country
+      - name: geo
 
   - name: google_sheets
     database: RAW
