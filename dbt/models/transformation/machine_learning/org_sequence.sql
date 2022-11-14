@@ -24,14 +24,14 @@ last_invoice_paid as (
         min(i.paid_at) as first_invoice_paid_at,
         max(i.paid_at) as last_invoice_paid_at,
         date_trunc('month', current_date()) - interval '2 month' as churn_cutoff_at,
-        last_day(last_invoice_paid_at) + interval '1 day' as invoice_cutoff_at,
-        iff(invoice_cutoff_at < churn_cutoff_at, invoice_cutoff_at, churn_cutoff_at) as data_cutoff_at,
-        max(case when i.paid_at < churn_cutoff_at then i.paid_at end) as window_last_invoice_paid_at
+        max(case when i.paid_at < churn_cutoff_at then i.paid_at end) as window_last_invoice_paid_at,
+        last_day(window_last_invoice_paid_at) + interval '1 day' as invoice_cutoff_at,
+        iff(invoice_cutoff_at < churn_cutoff_at, invoice_cutoff_at, churn_cutoff_at) as data_cutoff_at
     from 
         {{ ref('base_invoices') }} i
     where 
         i.is_paid = true
-        and i.paid_at < date_trunc('month', current_date())
+        and i.paid_at < date_trunc('month', current_date()) 
     group by 1
 ),
 
