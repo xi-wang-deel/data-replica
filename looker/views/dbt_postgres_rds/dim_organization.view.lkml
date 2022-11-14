@@ -120,6 +120,18 @@ view: dim_organization {
     sql: ${TABLE}."ACCOUNT_TYPE" ;;
   }
 
+  dimension: account_owner {
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}."ACCOUNT_OWNER" ;;
+  }
+
+  dimension: account_owner_email {
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}."ACCOUNT_OWNER_EMAIL" ;;
+  }
+
   dimension: company_name {
     type: string
     sql: ${TABLE}."NAME" ;;

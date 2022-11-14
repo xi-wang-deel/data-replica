@@ -440,3 +440,34 @@ explore: fact_background_checks {
     relationship: many_to_one
   }
 }
+
+explore : fact_integration_survey_answers {
+label: "SuperCharge - Integration survey"
+   join: dim_integration_survey_answer_items {
+      from: dim_integration_survey_answer_items
+      type: left_outer #full outer because we might have accounts which were rejected, so we have them in accounts, but not in backfround checks
+      sql_on: ${fact_integration_survey_answers.answer_id} = ${dim_integration_survey_answer_items.answer_id} ;;
+      relationship: one_to_one
+    }
+
+   join: organization {
+      from: dim_organization
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${organization.id} = ${fact_integration_survey_answers.organization_id};; ### use ifnull for the full outer join
+    }
+
+   join: profiles {
+      from: dim_profile
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${profiles.profile_id} = ${fact_integration_survey_answers.answered_by_id};; ### use ifnull for the full outer join
+    }
+
+   join: users {
+      from: dim_user
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${profiles.users_id} = ${users.user_id};; ### use ifnull for the full outer join
+    }
+}
