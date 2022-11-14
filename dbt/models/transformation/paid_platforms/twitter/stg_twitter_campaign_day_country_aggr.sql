@@ -1,6 +1,6 @@
 {{ config({
     "schema": "attribution",
-    "tags": ["linkedin", "att_model"]
+    "tags": ["twitter"]
   })
 }}
 
@@ -14,5 +14,5 @@ select
     clicks,
     impressions,
     amount_usd
-from --transformation.dbt_attribution.stg_linkedin_campaign_day_aggr
+from --transformation.dbt_attribution.stg_twitter_campaign_day_aggr
      {{ ref('stg_twitter_campaign_day_aggr') }}

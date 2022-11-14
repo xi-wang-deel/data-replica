@@ -1,6 +1,6 @@
 {{ config({
     "schema": "attribution",
-    "tags": ["twitter", "att_model"]
+    "tags": ["twitter"]
   })
 }}
 

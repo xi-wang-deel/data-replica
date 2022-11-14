@@ -1,6 +1,6 @@
 {{ config({
     "schema": "attribution",
-    "tags": ["facebook", "att_model"]
+    "tags": ["facebook"]
   })
 }}
 

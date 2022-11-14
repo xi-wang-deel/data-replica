@@ -1,6 +1,6 @@
 {{ config({
     "schema": "attribution",
-    "tags": ["bing", "att_model"]
+    "tags": ["bing"]
   }) }}
 
 with campaign_history as (
