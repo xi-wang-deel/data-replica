@@ -37,8 +37,7 @@ with platform_camp_raw as (
         on a.campaign = c.campaign_name
         and a.channel = c.channel
     where c.campaign_name is null
-        and a.channel_group in ('paid-content-syndication', 'google', 'facebook', 'twitter', 'linkedin', 'bing', 'reddit', 'quora', 'review-sites',
-                                'podcast', 'tiktok', 'paid-listicles', 'email-newsletter', 'native', 'display')
+        and a.channel_group not in ('other', 'internal_deel_testing', 'organic')
         and not (a.campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
         and (a.campaign is not null or a.campaign != '')
     )
@@ -61,6 +60,16 @@ platform_camp_type_region as (
         channel,
         --paid_performance
         case
+            when (campaign_name ilike '%nam%' and campaign_name ilike '%emea%')
+                    or (campaign_name ilike '%nam%' and campaign_name ilike '%apac%')
+                    or (campaign_name ilike '%nam%' and campaign_name ilike '%latam%')
+                    or (campaign_name ilike '%nam%' and campaign_name ilike '%africa%')
+                    or (campaign_name ilike '%emea%' and campaign_name ilike '%apac%')
+                    or (campaign_name ilike '%emea%' and campaign_name ilike '%latam%')
+                    or (campaign_name ilike '%emea%' and campaign_name ilike '%africa%')
+                    or (campaign_name ilike '%apac%' and campaign_name ilike '%latam%')
+                    or (campaign_name ilike '%apac%' and campaign_name ilike '%africa%')
+                    or (campaign_name ilike '%latam%' and campaign_name ilike '%africa%') then 'Worldwide'
             when campaign_name = 'no_name_provided' then 'not_matched'
             when (campaign_name ilike '%nam%' or campaign_name like '%NA%' or campaign_name like 'US%'
                     or campaign_name in ('RS_Prosp_FB_LAL1')) and campaign_name not ilike '%name%' then 'NAM'
@@ -413,10 +422,10 @@ platform_camp_type_region as (
             when campaign_name ilike '%webinar%' then 'webinar'
             else 'other'
         end as campaign_type,
-    case when channel in ('natural_intelligence', 'peoplemanagingpeople', 'shortlister') then 'paid-listicles'
-         when channel in ('capterra', 'g2', 'ssr') then 'review-sites'
-         when campaign_name ilike '%email-newsletter%' then 'email-newsletter'
-         when campaign_name ilike '%hrdive%' or campaign_name ilike '%hrpronews%' or campaign_name ilike '%ceotrends%' then 'email-newsletter'
+    case when channel_group = 'paid-listicles' then 'paid-listicles'
+         when channel_group = 'review-sites' then 'review-sites'
+         when channel_group = 'email-newsletter' then 'email-newsletter'
+         when campaign_name ilike '%FB^-LGF%' escape '^' then 'Facebook Lead Gen Form'
          when campaign_name ilike '%^-LGF^_%' escape '^' or campaign_name ilike '%^_LGF^_%' escape '^' then 'LinkedIn Lead Gen Form'
          when campaign_name ilike '%^_SC^_%' escape '^' or campaign_name ilike '%^_SC^-%' escape '^' then 'LinkedIn Image Ad'
          when campaign_name ilike '%^_SV^_%' escape '^' then 'LinkedIn Video Ad'
@@ -425,10 +434,12 @@ platform_camp_type_region as (
          when campaign_name ilike '%^_TXT^_%' escape '^' then 'LinkedIn Text Ad'
          when campaign_name ilike '%^_Carousel^_%' escape '^' or campaign_name ilike '%^-Carousel^_%' escape '^' then 'LinkedIn Carousel Ad'
          when campaign_name ilike '%^_FB^_%' escape '^' then 'Facebook Image & Video Ads'
+         when campaign_name ilike '%^_TT^_%' escape '^' then 'Tiktok'
          when channel = 'facebook_paid_ads' then 'Facebook Image & Video Ads'
-         when campaign_name ilike '%^_brand^_%' escape '^' then 'brand'
-         when campaign_name ilike '%^_nonbranded^_%' escape '^' or campaign_name ilike '%^_competitors^_%' escape '^' or campaign_name ilike '%^_nonbranded^-%' escape '^' then 'nonbranded'
-         when campaign_name ilike '%^_display^_%' escape '^' or campaign_name ilike '%^-display^_%' escape '^' or campaign_name ilike '%^_display^-%' escape '^' or campaign_name ilike '%^-display^-%' escape '^' then 'Display'
+         when campaign_name ilike '%nat%' and not (campaign_name ilike '%international%' or campaign_name ilike '%combinator%') then 'Native Ad'
+         when campaign_name ilike '%^_brand^_%' escape '^' then 'Brand'
+         when campaign_name ilike '%^_nonbranded^_%' escape '^' or campaign_name ilike '%^_competitors^_%' escape '^' or campaign_name ilike '%^_nonbranded^-%' escape '^' then 'Nonbranded'
+         when campaign_name ilike '%dis%' or campaign_name ilike '%^_display^_%' escape '^' or campaign_name ilike '%^-display^_%' escape '^' or campaign_name ilike '%^_display^-%' escape '^' or campaign_name ilike '%^-display^-%' escape '^' then 'Display'
          when campaign_name ilike '%^_TW^_%' escape '^' then 'Twitter Ads'
          else 'other'
     end as ad_type
@@ -444,11 +455,11 @@ select
     channel,
     campaign_region,
     iff(campaign_region = 'Worldwide', null, campaign_tier) as campaign_tier,
-    campaign_type,
+    iff(ad_type = 'paid-listicles', 'prospecting', campaign_type) as campaign_type,
     ad_type,
     --paid_performance
     case
-        when campaign_type in ('prospecting', 'search-brand', 'search-nonbrand', 'retargeting') then 'acquisition'
+        when ad_type = 'paid-listicles' or campaign_type in ('prospecting', 'search-brand', 'search-nonbrand', 'retargeting') then 'acquisition'
         when campaign_type in ('branding', 'events', 'jobs') then 'awareness'
         when campaign_type in ('download', 'calculate', 'traffic', 'webinar') then 'consideration'
         else 'other'
