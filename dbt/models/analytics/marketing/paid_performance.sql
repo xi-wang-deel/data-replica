@@ -11,10 +11,7 @@ with final_heap_model as (
         {{ ref('attribution_whole_funnel_pivot') }}
     where
         period >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra',
-                        'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today',
-                        'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
-    order by 1 desc
+        and channel_group not in ('other', 'internal_deel_testing', 'organic')
 ),
 
 all_platform_data as (
@@ -27,9 +24,7 @@ all_platform_data as (
 all_platform_data_channels as (
     select *
     from all_platform_data
-    where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads',
-                        'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today', 'owler',
-                        'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
+    where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads')
 ),
 
 all_platform_data_google as (
@@ -41,17 +36,19 @@ all_platform_data_google as (
 resources_downloaded as (
     select
         date_trunc(day, submitted_at)::date as day,
+        channel_group,
         channel,
         campaign,
         sum(resource_downloaded) as resources_downloaded
     from --analytics.dbt_marketing.resource_downloads_attribution
         {{ ref('resource_downloads_attribution') }}
-    group by 1,2,3
+    group by 1,2,3,4
 ),
 
 final as (
 select
     coalesce(a.day, b.day, fhm.period)::date as day,
+    coalesce(a.channel_group, b.channel_group, fhm.channel_group) as channel_group,
     coalesce(a.channel, b.channel, fhm.channel) as channel,
     coalesce(a.campaign_name, b.campaign_name, fhm.campaign, 'campaign_not_available') as campaign,
     coalesce(a.clicks, b.clicks, 0) as clicks,
@@ -116,6 +113,7 @@ last_day_with_conversion as (
 final_table_base as (
 select
     f.day,
+    f.channel_group,
     f.channel,
     f.campaign,
     case
@@ -176,6 +174,7 @@ google_id_overwrite as (
 final_table as (
 select
     f.day,
+    f.channel_group,
     f.channel,
     coalesce(o.campaign_name, f.campaign) as campaign,
     f.campaign_status,
@@ -207,6 +206,7 @@ left join google_id_overwrite o
 select
     {{ dbt_utils.surrogate_key(['f.day', 'f.channel', 'f.campaign']) }} as pk,
     f.day,
+    f.channel_group,
     f.channel,
     f.campaign,
     coalesce(dc.campaign_type, 'not-matched') as campaign_type,
@@ -241,5 +241,4 @@ left join --analytics.dbt_marketing.dim_campaign dc
         {{ ref('dim_campaign') }} as dc
     on dc.campaign_name = f.campaign
     and dc.channel = f.channel
-group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
-order by 2,3,1
+group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16

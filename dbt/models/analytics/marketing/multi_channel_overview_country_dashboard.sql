@@ -10,6 +10,7 @@ with stg_paid_campaign_day_aggr_country as (
         day,
         campaign_region as region,
         country,
+        channel_group,
         channel,
         sum(impressions) as impressions,
         sum(clicks) as clicks,
@@ -17,13 +18,14 @@ with stg_paid_campaign_day_aggr_country as (
     from --analytics.dbt_marketing.paid_performance_with_countries
         {{ ref('paid_performance_with_countries') }}
     where campaign_group in ('acquisition', 'other')
-    group by 1,2,3,4
+    group by 1,2,3,4,5
 ),
 
 attribution_whole_funnel as (
     select
         period,
         coalesce(country, 'not-available') as country,
+        channel_group,
         channel,
         category,
         sum(occurences) as occurences
@@ -31,7 +33,7 @@ attribution_whole_funnel as (
         {{ ref('attribution_whole_funnel_countries') }}
     where category in ('attribution_uniques', 'attribution_object_created', 'attribution_demo_booked', 'attribution_demo_completed', 'attribution_converted_to_opp', 'attribution_opp_closed_won')
         or (category = 'attribution_revenue' and occurences > 0)
-    group by 1,2,3,4
+    group by 1,2,3,4,5
 ),
 
 --applying country and channel level other allocation logic
@@ -50,6 +52,7 @@ other_split_logic_applied as (
     select
         a.period,
         a.country,
+        a.channel_group,
         a.channel,
         a.occurences as attributed,
         coalesce(o.other_total, 0) * (a.occurences * 1.0 / sum(a.occurences) over (partition by a.category, a.country, a.period)) as unattributed,
@@ -86,6 +89,7 @@ monthly_chan_share_base_region as (
     select
         date_trunc(month, osla.period) as month,
         dc.deel_region as region,
+        osla.channel_group,
         osla.channel,
         osla.category,
         sum(osla.unattributed_and_attributed) as unattributed_and_attributed
@@ -93,13 +97,14 @@ monthly_chan_share_base_region as (
     left join --analytics.dbt.dim_country dc
         {{ ref('dim_country') }} as dc
         on dc.name = osla.country
-    group by 1,2,3,4
+    group by 1,2,3,4,5
 ),
 
 monthly_chan_share_region as (
     select
         month,
         region,
+        channel_group,
         channel,
         category,
         unattributed_and_attributed,
@@ -113,6 +118,7 @@ other_only_attributed as (
         oc.period,
         oc.country,
         oc.region,
+        mcs.channel_group,
         mcs.channel,
         oc.category,
         mcs.chan_share,
@@ -122,7 +128,7 @@ other_only_attributed as (
         on date_trunc(month, oc.period) = mcs.month
         and oc.region = mcs.region
         and oc.category = mcs.category
-    group by 1,2,3,4,5,6
+    group by 1,2,3,4,5,6,7
 ),
 
 unioned as (
@@ -130,6 +136,7 @@ unioned as (
         period,
         null as region,
         country,
+        channel_group,
         channel,
         category,
         sum(unattributed_and_attributed) as unattributed_and_attributed,
@@ -137,12 +144,13 @@ unioned as (
         null as impressions,
         null as clicks
     from other_split_logic_applied
-    group by 1,2,3,4,5
+    group by 1,2,3,4,5,6
     union
     select
         period,
         region,
         country,
+        channel_group,
         channel,
         category,
         sum(attributed) as unattributed_and_attributed,
@@ -150,12 +158,13 @@ unioned as (
         null as impressions,
         null as clicks
     from other_only_attributed
-    group by 1,2,3,4,5
+    group by 1,2,3,4,5,6
     union
     select
         day as period,
         region,
         country,
+        channel_group,
         channel,
         'platform_data' as category,
         null as unattributed_and_attributed,
@@ -163,7 +172,7 @@ unioned as (
         sum(impressions) as impressions,
         sum(clicks) as clicks
     from stg_paid_campaign_day_aggr_country
-    group by 1,2,3,4
+    group by 1,2,3,4,5
 ),
 
 final_metrics as (
@@ -172,6 +181,7 @@ final_metrics as (
         coalesce(u.region, dc.deel_region) as region,
         rt.region_tier as tier,
         u.country,
+        u.channel_group,
         u.channel,
         sum(case when u.category = 'attribution_uniques' then u.unattributed_and_attributed else 0 end) as uniques,
         sum(case when u.category = 'attribution_object_created' then u.unattributed_and_attributed else 0 end) as object_created,
@@ -191,7 +201,7 @@ final_metrics as (
         {{ source('google_sheets','dim_region_tiers') }} as rt
         on dc.name = rt.country_name
         and dc.deel_region = rt.deel_region
-    group by 1,2,3,4,5
+    group by 1,2,3,4,5,6
 ),
 
 --calculating expected closed/converted rate for each channel
@@ -329,6 +339,7 @@ select
     f.region,
     f.tier,
     f.country,
+    f.channel_group,
     f.channel,
     --base metrics
     sum(f.uniques) as uniques,
@@ -356,4 +367,4 @@ left join expected_rate_calculation_region e
 left join last_month_revenue_per_org rpo
     on rpo.channel = f.channel
     and rpo.region = f.region
-group by 1,2,3,4,5,6
+group by 1,2,3,4,5,6,7

@@ -14,6 +14,7 @@ select
     campaign_type,
     campaign_group,
     ad_type,
+    channel_group,
     channel,
     impressions,
     clicks,

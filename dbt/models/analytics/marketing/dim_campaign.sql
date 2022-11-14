@@ -8,6 +8,7 @@ with platform_camp_raw as (
     (select distinct
         campaign_name,
         campaign_id,
+        channel_group,
         channel
     from
         {{ ref('stg_paid_campaign_day_aggr') }}
@@ -17,6 +18,7 @@ with platform_camp_raw as (
     (select distinct
         campaign_name,
         campaign_id,
+        channel_group,
         channel
     from
         {{ ref('stg_paid_campaign_day_country_aggr') }}
@@ -26,6 +28,7 @@ with platform_camp_raw as (
     (select distinct
         a.campaign as campaign_name,
         0::text as campaign_id,
+        a.channel_group,
         a.channel
     from --transformation.dbt_attribution.attribution_whole_funnel_pivot as a
         {{ ref('attribution_whole_funnel_pivot') }} as a
@@ -34,9 +37,8 @@ with platform_camp_raw as (
         on a.campaign = c.campaign_name
         and a.channel = c.channel
     where c.campaign_name is null
-        and a.channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra',
-                        'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today',
-                        'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
+        and a.channel_group in ('paid-content-syndication', 'google', 'facebook', 'twitter', 'linkedin', 'bing', 'reddit', 'quora', 'review-sites',
+                                'podcast', 'tiktok', 'paid-listicles', 'email-newsletter', 'native', 'display')
         and not (a.campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
         and (a.campaign is not null or a.campaign != '')
     )
@@ -45,6 +47,7 @@ with platform_camp_raw as (
 platform_camp_raw_unique as (
     select distinct
         campaign_name,
+        channel_group,
         channel,
         last_value(campaign_id) over (partition by campaign_name, channel order by campaign_id) as campaign_id
     from platform_camp_raw
@@ -54,6 +57,7 @@ platform_camp_type_region as (
     select
         campaign_name,
         campaign_id,
+        channel_group,
         channel,
         --paid_performance
         case
@@ -436,6 +440,7 @@ select
     {{ dbt_utils.surrogate_key(['campaign_name', 'channel']) }} as pk,
     campaign_name,
     campaign_id,
+    channel_group,
     channel,
     campaign_region,
     iff(campaign_region = 'Worldwide', null, campaign_tier) as campaign_tier,

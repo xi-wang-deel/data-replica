@@ -95,6 +95,11 @@ view: resource_downloads {
     sql: ${TABLE}."IS_HEAP_JOINED" ;;
   }
 
+  dimension: channel_group {
+    type: string
+    sql: ${TABLE}."CHANNEL_GROUP" ;;
+  }
+
   dimension: channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;

@@ -216,6 +216,11 @@ view: inbound_leads {
     sql: ${TABLE}."COUNTRY" ;;
   }
 
+  dimension: channel_group {
+    type: string
+    sql: ${TABLE}."CHANNEL_GROUP" ;;
+  }
+
   dimension: channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;

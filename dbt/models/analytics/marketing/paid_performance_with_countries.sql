@@ -9,6 +9,7 @@ with final_heap_model as (
     (select
         period,
         country,
+        channel_group,
         channel,
         campaign,
         company_size,
@@ -23,14 +24,13 @@ with final_heap_model as (
         {{ ref('attribution_whole_funnel_countries') }}
     where
         period >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra',
-                        'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today',
-                        'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
-    group by 1,2,3,4,5)
+        and channel_group not in ('other', 'internal_deel_testing', 'organic')
+    group by 1,2,3,4,5,6)
     union
     (select distinct
         day as period,
         country,
+        channel_group,
         channel,
         campaign_name as campaign,
         null as company_size,
@@ -48,6 +48,7 @@ with final_heap_model as (
     (select distinct
         day as period,
         country,
+        channel_group,
         channel,
         campaign_name as campaign,
         null as company_size,
@@ -80,9 +81,7 @@ all_platform_data_other as (
     from --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
         {{ ref('stg_paid_campaign_day_country_aggr') }}
     where day >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads',
-                        'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today', 'owler',
-                        'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
+        and channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads')
 ),
 
 final_table_base as (
@@ -90,6 +89,7 @@ select
     coalesce(a.day, b.day, fhm.period)::date as day,
     coalesce(a.country, b.country, fhm.country) as country,
     coalesce(fhm.company_size, a.company_size, b.company_size) as company_size,
+    coalesce(a.channel_group, b.channel_group, fhm.channel_group) as channel_group,
     coalesce(a.channel, b.channel, fhm.channel) as channel,
     coalesce(a.campaign_name, b.campaign_name, fhm.campaign,'campaign_not_available') as campaign,
     coalesce(a.clicks, b.clicks, 0) as clicks,
@@ -132,6 +132,7 @@ select
     f.day,
     f.country,
     f.company_size,
+    f.channel_group,
     f.channel,
     coalesce(o.campaign_name, f.campaign) as campaign,
     f.clicks,
@@ -154,6 +155,7 @@ select
     f.day,
     f.country,
     f.company_size,
+    f.channel_group,
     f.channel,
     f.campaign,
     coalesce(dc.campaign_type, 'not-matched') as campaign_type,

@@ -181,6 +181,11 @@ view: outbound_leads {
     sql: ${TABLE}."DEVICE" ;;
   }
 
+  dimension: channel_group {
+    type: string
+    sql: ${TABLE}."CHANNEL_GROUP" ;;
+  }
+
   dimension: channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;

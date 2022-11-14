@@ -13,6 +13,7 @@ where day >= '2021-06-01'
 lead_attribution_data as (
 select
     date_trunc(day, created_date)::date as day,
+    channel_group,
     channel,
     ad,
     campaign,
@@ -25,12 +26,13 @@ from --analytics.dbt_marketing.fact_inbound_leads_attribution
     {{ ref('fact_inbound_leads_attribution') }}
 where created_date >= '2021-06-01'
     and channel in ('facebook_paid_ads', 'linkedin_paid_ads') --as of july22, ad level metrics are only available for fb and li
-group by 1,2,3,4
+group by 1,2,3,4,5
 ),
 
 unioned as (
     select distinct
         day,
+        channel_group,
         channel,
         ad_name as ad,
         campaign_name as campaign
@@ -38,6 +40,7 @@ unioned as (
     union
     select distinct
         day,
+        channel_group,
         channel,
         ad,
         campaign
@@ -53,6 +56,7 @@ select
     cp.campaign_group,
     concat(cp.campaign_region, '-', cp.campaign_tier) as tier,
     cp.ad_type,
+    p.channel_group,
     p.channel,
     coalesce(sum(p.impressions), 0) as impressions,
     coalesce(sum(p.clicks), 0) as clicks,
@@ -79,4 +83,4 @@ left join --analytics.dbt_marketing.dim_campaign cp
     {{ ref('dim_campaign') }} cp
     on cp.campaign_name = u.campaign
     and cp.channel = u.channel
-group by 1,2,3,4,5,6,7,8,9
+group by 1,2,3,4,5,6,7,8,9,10

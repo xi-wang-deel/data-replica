@@ -9,6 +9,7 @@ select
     'linkedin' as country,
     campaign_id::varchar(256) as campaign_id,
     campaign_name,
+    'linkedin' as channel_group,
     channel,
     clicks,
     impressions,

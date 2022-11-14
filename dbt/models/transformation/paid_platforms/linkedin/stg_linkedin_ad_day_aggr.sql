@@ -73,6 +73,7 @@ select
     date_trunc('day', abc.day)::date as day,
     ain.ad_name,
     cn.campaign_name,
+    'linkedin' as channel_group,
     'linkedin_paid_ads' as channel,
     sum(coalesce(abc.impressions, 0)) as impressions,
     sum(coalesce(abc.clicks, 0)) as clicks,

@@ -16,6 +16,7 @@ select
     date_trunc('day', cs.date) as day,
     cs.id as campaign_id,
     coalesce(ch.campaign_name, 'no_name_provided') as campaign_name,
+    'google' as channel_group,
     'google_paid_ads' as channel,
     sum(coalesce(cs.clicks, 0)) as clicks,
     sum(coalesce(cs.impressions, 0)) as impressions,
@@ -25,5 +26,4 @@ from
     {{ source('google_ads_new_api','campaign_stats') }} cs
     left join campaign_history ch
         on cs.id = ch.campaign_id
-group by 1, 2, 3
-order by 1 desc
+group by 1,2,3

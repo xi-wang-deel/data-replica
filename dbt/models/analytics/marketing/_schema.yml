@@ -57,6 +57,8 @@ models:
             Adset name is used as campaign name for facebook paid ads.
         - name: campaign_id
           description: ID of the campaign. It is automatically assigned by marketing platforms.
+        - name: channel_group
+          description: group of channels
         - name: channel
           description: '{{ doc("channel") }}'
         - name: campaign_region
@@ -562,10 +564,6 @@ models:
           description: Platform the metrics are from
           tests:
             - not_null
-            - accepted_values:
-                values: ['linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra',
-                        'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today',
-                        'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated']
 
     - name: paid_performance_with_countries
       description: >
@@ -602,10 +600,6 @@ models:
           description: Platform the metrics are from
           tests:
             - not_null
-            - accepted_values:
-                values: ['linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra',
-                        'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today',
-                        'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated']
 
     - name: resource_downloads_attribution
       description: >
@@ -631,6 +625,10 @@ models:
             - not_null
         - name: gated_asset
           description: Title of asset which was downloaded
+          tests:
+            - not_null
+        - name: channel_group
+          description: Group of channel of origin for user who downlaoded the gated asset
           tests:
             - not_null
         - name: channel

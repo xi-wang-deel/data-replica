@@ -9,6 +9,7 @@ select
     'twitter' as country,
     campaign_id::varchar(256) as campaign_id,
     campaign_name,
+    'twitter' as channel_group,
     channel,
     clicks,
     impressions,

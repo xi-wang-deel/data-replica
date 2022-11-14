@@ -32,6 +32,11 @@ view: heap_website_sessions {
       sql: ${TABLE}."DESTINATION_URL" ;;
     }
 
+    dimension: channel_group {
+      type: string
+      sql: ${TABLE}."CHANNEL_GROUP" ;;
+    }
+
     dimension: channel {
       type: string
       sql: ${TABLE}."CHANNEL" ;;

@@ -8,79 +8,86 @@ with unioned as (
     select
         date_trunc('day',period::timestamp) as period,
         country,
+        channel_group,
         channel,
         campaign,
         'not-available' as company_size,
         sum(weight) as occurences,
         'attribution_uniques' as category
     from {{ ref('attribution_uniques') }}
-    group by 1,2,3,4
+    group by 1,2,3,4,5
     union all
     select
         date_trunc('day',period::timestamp) as period,
         country,
+        channel_group,
         channel,
         campaign,
         coalesce(company_size, 'not-available') as company_size,
         sum(weight) as occurences,
         'attribution_object_created' as category
     from {{ ref('attribution_object_created') }}
-    group by 1,2,3,4,5
+    group by 1,2,3,4,5,6
     union all
     select
         date_trunc('day',period::timestamp) as period,
         country,
+        channel_group,
         channel,
         campaign,
         coalesce(company_size, 'not-available') as company_size,
         sum(weight) as occurences,
         'attribution_demo_booked' as category
     from {{ ref('attribution_demo_booked') }}
-    group by 1,2,3,4,5
+    group by 1,2,3,4,5,6
     union all
     select
         date_trunc('day',period::timestamp) as period,
         country,
+        channel_group,
         channel,
         campaign,
         coalesce(company_size, 'not-available') as company_size,
         sum(weight) as occurences,
         'attribution_demo_completed' as category
     from {{ ref('attribution_demo_completed') }}
-    group by 1,2,3,4,5
+    group by 1,2,3,4,5,6
     union all
     select
         date_trunc('day',period::timestamp) as period,
         country,
+        channel_group,
         channel,
         campaign,
         coalesce(company_size, 'not-available') as company_size,
         sum(weight) as occurences,
         'attribution_converted_to_opp' as category
     from {{ ref('attribution_converted_to_opp') }}
-    group by 1,2,3,4,5
+    group by 1,2,3,4,5,6
     union all
     select
         date_trunc('day',period::timestamp) as period,
         country,
+        channel_group,
         channel,
         campaign,
         coalesce(company_size, 'not-available') as company_size,
         sum(weight) as occurences,
         'attribution_opp_closed_won' as category
     from {{ ref('attribution_opp_closed_won') }}
-    group by 1,2,3,4,5
+    group by 1,2,3,4,5,6
     union all
     select
         date_trunc('day',period::timestamp) as period,
         country,
+        channel_group,
         channel,
         campaign,
         coalesce(company_size, 'not-available') as company_size,
         sum(weight) as occurences,
         'attribution_revenue' as category
     from {{ ref('attribution_revenue') }}
-    group by 1,2,3,4,5
+    group by 1,2,3,4,5,6
 )
 
 select
@@ -106,6 +113,7 @@ select
         when country = 'Syria' then 'Syrian Arab Republic'
         when country = 'Federated States of Micronesia' then 'Micronesia, Federated States of'
         else country end as country,
+    channel_group,
     channel,
     campaign,
     company_size,
