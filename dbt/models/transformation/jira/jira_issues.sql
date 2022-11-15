@@ -1478,6 +1478,7 @@ labels_array as (
         array_agg(multi2.value) as labels_array
     from {{ source('jira','issue_multiselect_history') }} as multi2
     where multi2.is_active ilike '%true%'
+    and multi2.field_id = 'labels'
     group by 1
 ),
 
