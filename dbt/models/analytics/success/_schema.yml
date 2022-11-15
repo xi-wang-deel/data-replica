@@ -46,6 +46,18 @@ models:
           - not_null
 
   #  Revenue Tables for Vitally Traits
+  - name: contract_revenues_monthly
+    description: |
+      Owner: Trevor Pahigian
+      
+      {{ doc("revenues_monthly_description") }}
+    columns:
+      - name: contract_revenue_monthly_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
   - name: client_revenues_monthly
     description: |
       Owner: Trevor Pahigian

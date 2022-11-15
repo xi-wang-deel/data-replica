@@ -76,47 +76,16 @@ other_contract_statuses as (
     group by 1, 2
 ),
 
-profile_mrr as (
-    select
-        fr.profile_id,
-        case
-            when fc.contract_type in ('eor', 'employee') then 'eor'
-            when fc.is_shielded or fr.revenue_stream_id = 5 then 'shield'
-            when fc.contract_type in ('payg_milestones') then 'milestone'
-            when fc.contract_type in ('ongoing_time_based') then 'fixed'
-            when fc.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
-            when fc.contract_type in ('global_payroll', 'gp_client_agreement') then 'gp'
-            else 'other'
-        end as pricing_group,
-        fr.organization_id,
-        'client' as user_type,
-        sum(fr.mrr_in_usd) as mrr
-    from {{ ref('fact_revenues') }} fr
-    join {{ ref('fact_contracts') }} fc
-        on fc.contract_id = fr.contract_id
-    where to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_date() - interval '1 month', 'YYYY-MM') -- MRR for the last completed month
-    group by 1, 2, 3
-
-),
-
-mrr_per_client as (
-    select
-        profile_id,
-        user_type,
-        organization_id,
-        sum(mrr) as mrr,
-        sum(iff(pricing_group = 'eor', mrr, 0)) as eor_mrr,
-        sum(iff(pricing_group = 'contractor', mrr, 0)) as contractor_mrr,
-        sum(iff(pricing_group = 'shield', mrr, 0)) as shield_mrr,
-        sum(iff(pricing_group = 'other', mrr, 0)) as other_mrr
-    from profile_mrr
-    group by 1, 2, 3
-),
-
 current_revenue_stats as ( -- pull in latest month for running total revenues
     select *
     from {{ ref('client_revenues_monthly') }}
     where is_latest_month = true
+),
+
+previous_month_revenue_comparison as ( -- pull in previous month for comparison revenue values
+    select *
+    from {{ ref('client_revenues_monthly') }}
+    where month_date = date_trunc(month, current_date) - interval '1 Month'
 ),
 
 invoice_report_profile as (
@@ -253,11 +222,11 @@ select
     ocs.count_waiting_for_employee_sign_contracts,
 
     -- METRICS FROM REVENUE
-    coalesce(mrr.mrr, 0) as mrr,
-    coalesce(mrr.eor_mrr, 0) as eor_mrr,
-    coalesce(mrr.contractor_mrr, 0) as contractor_mrr,
-    coalesce(mrr.shield_mrr, 0) as shield_mrr,
-    coalesce(mrr.other_mrr, 0) as other_mrr,
+    coalesce(pmrc.mrr_in_usd, 0) as mrr,
+    coalesce(pmrc.eor_mrr_in_usd, 0) as eor_mrr,
+    coalesce(pmrc.fixed_mrr_in_usd + pmrc.milestone_mrr_in_usd + pmrc.payg_mrr_in_usd, 0) as contractor_mrr,
+    coalesce(pmrc.shield_mrr_in_usd, 0) as shield_mrr,
+    coalesce(pmrc.other_mrr_in_usd, 0) as other_mrr,
 
     round(cmrs.total_revenue_in_usd, 2) as total_revenue,
     round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
@@ -304,10 +273,9 @@ from
     left join current_revenue_stats cmrs
         on cmrs.profile_id = u.profile_id
         and cmrs.organization_id = u.organization_id
-    left join mrr_per_client mrr
-        on mrr.profile_id = u.profile_id
-        and mrr.user_type = u.user_type
-        and mrr.organization_id = u.organization_id
+    left join previous_month_revenue_comparison pmrc
+        on pmrc.profile_id = u.profile_id
+        and pmrc.organization_id = u.organization_id
     left join invoice_report_profile irp
         on irp.profile_id = u.profile_id
         and irp.organization_id = u.organization_id

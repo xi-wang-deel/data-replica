@@ -70,28 +70,6 @@ amends_req_sign as (
     group by 1
 ),
 
-mrr as (
-    select
-        fr.organization_id,
-        sum(fr.mrr_in_usd) as mrr,
-        sum(iff(fc.contract_type in ('eor', 'employee'), fr.mrr_in_usd, 0)) as eor_mrr,
-        sum(iff(fc.contract_type in ('payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks'), fr.mrr_in_usd, 0)) as contractor_mrr,
-        sum(iff(fc.contract_type not in ('eor', 'employee',
-                                         'payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks',
-                                         'global_payroll', 'gp_client_agreement')
-                and fc.is_shielded = false and fr.revenue_stream_id != 5, fr.mrr_in_usd, 0)) as other_mrr,
-        sum(iff(fc.contract_type not in ('eor', 'employee',
-                                         'payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks',
-                                         'global_payroll', 'gp_client_agreement')
-                and (fc.is_shielded = false or fr.revenue_stream_id = 5), fr.mrr_in_usd, 0)) as shield_mrr
-
-    from {{ ref('fact_revenues') }} fr
-    join {{ ref('fact_contracts') }} fc
-        on fc.contract_id = fr.contract_id
-    where to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_date() - interval '1 month', 'YYYY-MM') -- MRR for the last completed month
-    group by 1
-),
-
 current_revenue_stats as ( -- pull in latest month for running total revenues
     select *
     from {{ ref('organization_revenues_monthly') }}
@@ -267,19 +245,28 @@ select
        crs.contracts_req_sign,
 
        -- MRR
-       coalesce(mrr.mrr, 0) as mrr,
-       coalesce(mrr.eor_mrr, 0) as eor_mrr,
-       coalesce(mrr.contractor_mrr, 0) as contractor_mrr,
-       coalesce(mrr.shield_mrr, 0) as shield_mrr,
-       coalesce(mrr.other_mrr, 0) as other_mrr,
+       coalesce(round(pmrc.mrr_in_usd, 2), 0) as mrr,
+       coalesce(round(pmrc.eor_mrr_in_usd, 2), 0) as eor_mrr,
+       coalesce(round(pmrc.fixed_mrr_in_usd + pmrc.milestone_mrr_in_usd + pmrc.payg_mrr_in_usd, 2), 0) as contractor_mrr,
+       coalesce(round(pmrc.shield_mrr_in_usd, 2), 0) as shield_mrr,
+       coalesce(round(pmrc.other_mrr_in_usd, 2), 0) as other_mrr,
 
        -- METRICS FROM REVENUE
+       round(pmrc.revenue_in_usd, 2) as last_month_revenue,
+       round(pmrc.saas_revenue_in_usd, 2) as last_month_saas_revenue,
+       round(pmrc.non_saas_revenue_in_usd, 2) as last_month_non_saas_revenue,
+
        round(cmrs.total_revenue_in_usd, 2) as total_revenue,
        round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
        round(cmrs.total_contractor_revenue_in_usd, 2) as total_contractor_revenue,
        round(cmrs.total_saas_revenue_in_usd, 2) as total_saas_revenue,
        round(cmrs.total_shield_revenue_in_usd, 2) as total_shield_revenue,
        round(cmrs.total_other_revenue_in_usd, 2) as total_other_revenue,
+
+       round(pmrc.arr_in_usd, 2) as total_arr,
+       round(pmrc.saas_arr_in_usd, 2) as total_saas_arr,
+       round(pmrc.non_saas_arr_in_usd, 2) as total_non_saas_arr,
+
        null::timestamp as deleted_at
 
 from 
@@ -300,8 +287,6 @@ from
         on crs.organization_id = po.organization_id
     left join amends_req_sign ars
         on ars.organization_id = po.organization_id
-    left join mrr
-        on mrr.organization_id = po.organization_id
     left join pts_contracts pts
         on pts.organization_id = po.organization_id
     left join integrations_list il

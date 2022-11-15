@@ -84,12 +84,18 @@ select
     contractor_mrr,
     shield_mrr,
     other_mrr,
+    last_month_revenue,
+    last_month_saas_revenue,
+    last_month_non_saas_revenue,
     total_revenue,
     total_eor_revenue,
     total_contractor_revenue,
     total_saas_revenue,
     total_shield_revenue,
     total_other_revenue,
+    total_arr,
+    total_saas_arr,
+    total_non_saas_arr,
     dbt_updated_at as updated_at
 from
     {{ ref('vitally_accounts_history') }}

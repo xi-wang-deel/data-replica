@@ -235,24 +235,10 @@ active_gp_contract_stats as (
     group by 1
 ),
 
-mrr as (
-    select
-        fr.organization_id,
-        round(sum(fr.mrr_in_usd)) as sum_mrr,
-        sum(iff(fc.contract_type in ('eor', 'employee'), fr.mrr_in_usd, 0)) as sum_eor_mrr,
-        sum(iff(fc.contract_type in ('payg_milestones'), fr.mrr_in_usd, 0)) as sum_milestone_mrr,
-        sum(iff(fc.contract_type in ('ongoing_time_based'), fr.mrr_in_usd, 0)) as sum_fixed_mrr,
-        sum(iff(fc.contract_type in ('pay_as_you_go_time_based', 'payg_tasks'), fr.mrr_in_usd, 0)) as sum_payg_mrr,
-        sum(iff(fc.contract_type not in ('eor', 'employee',
-                                         'payg_milestones', 'ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks',
-                                         'global_payroll', 'gp_client_agreement')
-                and (fc.is_shielded = false or fr.revenue_stream_id = 5), fr.mrr_in_usd, 0)) as sum_shield_mrr,
-        sum(iff(fc.contract_type in ('global_payroll', 'gp_client_agreement'), fr.mrr_in_usd, 0)) as sum_gp_mrr
-    from {{ ref('fact_revenues') }} fr
-    join {{ ref('fact_contracts') }} fc
-        on fc.contract_id = fr.contract_id
-    where to_char(fr.revenue_date, 'YYYY-MM') = to_char(current_date() - interval '1 month', 'YYYY-MM') -- MRR for the last completed month
-    group by 1
+previous_month_mrr as ( -- pull in previous month for comparison revenue values
+    select *
+    from {{ ref('organization_revenues_monthly') }}
+    where month_date = date_trunc(month, current_date) - interval '1 Month'
 )
 
 
@@ -325,12 +311,13 @@ select distinct
     gpc.count_gp_contracts_active,
 
     -- Current MRR
-    mrr.sum_mrr,
-    mrr.sum_eor_mrr,
-    mrr.sum_milestone_mrr,
-    mrr.sum_fixed_mrr,
-    mrr.sum_payg_mrr,
-    mrr.sum_shield_mrr,
+    mrr.mrr_in_usd as sum_mrr,
+    mrr.eor_mrr_in_usd as sum_eor_mrr,
+    mrr.milestone_mrr_in_usd as sum_milestone_mrr,
+    mrr.fixed_mrr_in_usd as sum_fixed_mrr,
+    mrr.payg_mrr_in_usd as sum_payg_mrr,
+    mrr.shield_mrr_in_usd as sum_shield_mrr,
+    mrr.other_mrr_in_usd as sum_other_mrr,
     -- mrr.gp_mrr -- TODO to be added later once invoices for GP are there, or after revising MRR
 
     -- TODO: Remove window functions
@@ -387,5 +374,5 @@ from {{ ref('base_organization') }} bo
         on acs.organization_id = bo.organization_id
     left join active_gp_contract_stats gpc
         on gpc.organization_id = bo.organization_id
-    left join mrr
+    left join previous_month_mrr mrr
         on mrr.organization_id = bo.organization_id
