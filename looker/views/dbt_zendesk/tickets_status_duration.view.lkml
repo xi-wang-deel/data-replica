@@ -90,7 +90,7 @@ view: tickets_status_duration {
   dimension: ex_actionable_duration_hours {
     group_label: "Employee experience dimensions"
     type: number
-    sql: ${TABLE}."OPEN_STATUS_DURATION_HOURS" + ${TABLE}."NEW_STATUS_DURATION_HOURS";;
+    sql: coalesce(${TABLE}."EX_OPEN_STATUS_DURATION_HOURS",0) + coalesce(${TABLE}."EX_NEW_STATUS_DURATION_HOURS",0);;
   }
 
   dimension: actionable_duration_hours {

@@ -2275,7 +2275,7 @@ view: tickets{
   measure: count_hrx_csat_responses {
     group_label: "HRX measures"
     type: number
-    sql: count_if(${hrx_csat_score} is not null, ${id}) ;;
+    sql: count_if(${hrx_csat_score} is not null) ;;
   }
 
   measure: avg_hrx_csat_score {
@@ -2283,13 +2283,16 @@ view: tickets{
     type: average
     sql: ${hrx_csat_score} ;;
     value_format_name: decimal_1
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
   }
 
   measure: pct_hrx_csat_responses {
     group_label: "HRX measures"
+    label: "% HRX CSAT response rate"
     type: number
     sql: ${count_hrx_csat_responses} / nullif(${count}, 0) ;;
     value_format_name: percent_1
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
   }
 
   ##############
@@ -2654,8 +2657,8 @@ view: tickets{
       month_name
     ]
     sql: case
-            when ${tickets_escalations_to_emp_exp.escalated_at_raw} is not null then ${tickets_escalations_to_emp_exp.first_ex_comment_created_raw}
-            else ${tickets_history_fact.first_response_raw}
+            when ${tickets_escalations_to_emp_exp.escalated_at_raw} < ${tickets_escalations_to_emp_exp.first_ex_comment_created_raw} then ${tickets_escalations_to_emp_exp.first_ex_comment_created_raw}
+            --else ${tickets_history_fact.first_response_raw}
           end ;;
     description: "Date of first response from EX specialist."
   }
