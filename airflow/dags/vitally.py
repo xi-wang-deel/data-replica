@@ -29,7 +29,7 @@ class VitallyOpperator(BaseOperator):
         self.raw_db = os.getenv('SNOWFLAKE_RAW_DB')
         self.missing_cols: Dict[str, set] = {}
         [self._fetch_records(endpoint) for endpoint in 
-            ['conversations', 'tasks', 'accounts']]
+            ['conversations', 'tasks', 'accounts', 'notes']]
         #    ['conversations', 'notes', 'tasks', 'accounts', 'users']]
 
         if not self.tables:
