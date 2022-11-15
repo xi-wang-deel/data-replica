@@ -2272,6 +2272,26 @@ view: tickets{
     sql: ${TABLE}.hrx_csat_follow_up_answer ;;
   }
 
+  measure: count_hrx_csat_responses {
+    group_label: "HRX measures"
+    type: number
+    sql: count_if(${hrx_csat_score} is not null, ${id}) ;;
+  }
+
+  measure: avg_hrx_csat_score {
+    group_label: "HRX measures"
+    type: average
+    sql: ${hrx_csat_score} ;;
+    value_format_name: decimal_1
+  }
+
+  measure: pct_hrx_csat_responses {
+    group_label: "HRX measures"
+    type: number
+    sql: ${count_hrx_csat_responses} / nullif(${count}, 0) ;;
+    value_format_name: percent_1
+  }
+
   ##############
 
   dimension: escalator_name {
@@ -2554,7 +2574,7 @@ view: tickets{
 ##############################################################
 
   dimension_group: ex_created_or_escalated {
-    group_label: "EX dimensions"
+    group_label: "HRX dimensions"
     type: time
     datatype: timestamp
     timeframes: [
@@ -2575,7 +2595,7 @@ view: tickets{
   }
 
   dimension_group: ex_resolution {
-    group_label: "EX dimensions"
+    group_label: "HRX dimensions"
     type: time
     datatype: timestamp
     timeframes: [
@@ -2596,7 +2616,7 @@ view: tickets{
   }
 
   dimension_group: ex_first_resolution {
-    group_label: "EX dimensions"
+    group_label: "HRX dimensions"
     type: time
     datatype: timestamp
     timeframes: [
@@ -2617,7 +2637,7 @@ view: tickets{
   }
 
   dimension_group: ex_first_response {
-    group_label: "EX dimensions"
+    group_label: "HRX dimensions"
     type: time
     datatype: timestamp
     timeframes: [
@@ -2638,6 +2658,22 @@ view: tickets{
             else ${tickets_history_fact.first_response_raw}
           end ;;
     description: "Date of first response from EX specialist."
+  }
+
+  dimension_group: ex_first_assigned {
+    group_label: "HRX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${tickets_history_fact.initially_assigned_to_ex_raw} ;;
+    description: "Date of ticket being assigned for the first time to EX agent."
   }
 
   parameter: timeframe_picker {
@@ -2663,7 +2699,178 @@ view: tickets{
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
   }
 
-    ############################### CX Reporting Filters for Specific Dashes #######################################################
+
+  dimension: dynamic_timeframe_created {
+    group_label: "HRX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_created_or_escalated_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_created_or_escalated_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_created_or_escalated_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_created_or_escalated_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - ex_created_or_escalated."
+  }
+
+  dimension: dynamic_timeframe_updated {
+    group_label: "HRX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - updated date."
+  }
+
+  dimension: dynamic_timeframe_resolved {
+    group_label: "HRX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_resolution_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_resolution_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_resolution_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_resolution_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - resolution date."
+  }
+
+  dimension: ex_minutes_to_first_assignment {
+    type: number
+    sql: TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${ex_first_assigned_time}) ;;
+    group_label: "HRX dimensions"
+    value_format_name: duration_minutes
+  }
+
+  dimension: ex_hours_to_first_assignment {
+    type: number
+    sql: TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${ex_first_assigned_time}) / 60 ;;
+    group_label: "HRX dimensions"
+    value_format_name: duration_hours
+  }
+
+  dimension: ex_minutes_to_first_response {
+    group_label: "HRX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${ex_first_response_raw}) ;;
+    description: "Time in minutes from ticket being created for EX to first response from EX."
+    value_format_name: duration_minutes
+  }
+
+  dimension: ex_hours_to_first_response {
+    group_label: "HRX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${ex_first_response_raw})/60 ;;
+    description: "Time in hours from ticket being created for EX to first response from EX."
+    value_format_name: duration_hours
+  }
+
+  dimension: ex_minutes_to_solve {
+    group_label: "HRX dimensions"
+    type: number
+    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) end) ;;
+    description: "Time in minutes from first response from EX to ticket being solved."
+    value_format_name: duration_minutes
+  }
+
+  dimension: ex_hours_to_solve {
+    group_label: "HRX dimensions"
+    type: number
+    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) end) / 60 ;;
+    description: "Time in hours from first response from EX to ticket being solved."
+    value_format_name: duration_hours
+  }
+
+  dimension: ex_hours_to_first_solve {
+    group_label: "HRX dimensions"
+    type: number
+    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_first_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_first_resolution_raw}) end) / 60  ;;
+    description: "Time in hours from first response from EX to ticket being solved for the first time."
+    value_format_name: duration_hours
+  }
+
+  dimension: ex_is_one_touch_solved {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: case when coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets_number_comments.number_of_ex_comments}, 0) = 1 and ${is_solved} = true then true else false end;;
+    description: "Ticket is solved after only one response from EX specialist."
+  }
+
+  dimension: ex_is_first_assignment_inside_sla {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: case when ${ex_hours_to_first_assignment} <= 3 then true else false end;;
+    description: "EX first response within SLA (3h)."
+  }
+
+  dimension: ex_is_first_response_inside_sla {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: case when ${ex_hours_to_first_response} <= 24 then true else false end;;
+    description: "EX first response took place within SLA (24h)."
+  }
+
+  dimension: ex_is_solved_inside_sla {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: case when ${ex_hours_to_solve} <= 24 * 5 and ${is_solved} = true then true else false end;;
+    description: "EX ticket is solved within SLA (5d)."
+  }
+
+  dimension: ex_is_first_solved_inside_sla {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: case when ${ex_hours_to_first_solve} <= 48 then true else false end;;
+    description: "EX ticket is solved for the first time within SLA (48h)."
+  }
+
+  dimension: ex_hours_from_created_or_escalated_to_now {
+    group_label: "HRX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, current_timestamp())/60 ;;
+    description: "Time in hours from ticket being created for EX to now."
+    value_format_name: duration_hours
+  }
+
+  dimension: ex_hours_from_last_update_to_now {
+    group_label: "HRX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${updated_raw}, current_timestamp())/60 ;;
+    description: "Time in hours from ticket last update to now."
+    value_format_name: duration_hours
+  }
+
+    dimension: ex_hours_from_last_comment_to_now {
+    group_label: "HRX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, ${tickets_escalations_to_emp_exp.last_comment_created_raw}, current_timestamp())/60 ;;
+    description: "Time in hours from last comment to now."
+    value_format_name: duration_hours
+  }
+
+  dimension: ex_hours_from_last_comment_or_update_to_now {
+    group_label: "HRX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(minute, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/60 ;;
+    description: "Time in hours from last EX comment or update to now."
+    value_format_name: duration_hours
+  }
+
+  dimension: ex_days_from_last_comment_or_update_to_now {
+    group_label: "HRX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(hour, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/24 ;;
+    description: "Time in days from last EX comment or update to now."
+    value_format_name: duration_days
+  }
+
+
+
+  ############################### CX Reporting Filters for Specific Dashes #######################################################
 
   parameter: date_selector {
     type: date_time
@@ -2674,11 +2881,11 @@ view: tickets{
     type: yesno
     group_label: "CX report filters"
     sql: case
-    when ${created_raw} is not null
-      and ${created_raw} between date_trunc('day', {% parameter date_selector %}) - interval '1 day'
-      and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
-      else 'false'
-    end;;
+          when ${created_raw} is not null
+            and ${created_raw} between date_trunc('day', {% parameter date_selector %}) - interval '1 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
   }
 
   dimension: is_created_last_7_days {
@@ -2907,143 +3114,6 @@ view: tickets{
 
 
   ################################################################################################
-
-  dimension: dynamic_timeframe_created {
-    group_label: "EX dimensions"
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_created_or_escalated_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_created_or_escalated_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_created_or_escalated_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_created_or_escalated_quarter}
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - ex_created_or_escalated."
-  }
-
-  dimension: dynamic_timeframe_updated {
-    group_label: "EX dimensions"
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - updated date."
-  }
-
-  dimension: dynamic_timeframe_resolved {
-    group_label: "EX dimensions"
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_resolution_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_resolution_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_resolution_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_resolution_quarter}
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - resolution date."
-  }
-
-  dimension: ex_minutes_to_first_response {
-    group_label: "EX dimensions"
-    type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${ex_first_response_raw}) ;;
-    description: "Time in minutes from ticket being created for EX to first response from EX."
-  }
-
-  dimension: ex_hours_to_first_response {
-    group_label: "EX dimensions"
-    type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, ${ex_first_response_raw})/60 ;;
-    description: "Time in hours from ticket being created for EX to first response from EX."
-  }
-
-  dimension: ex_minutes_to_solve {
-    group_label: "EX dimensions"
-    type: number
-    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) end) ;;
-    description: "Time in minutes from first response from EX to ticket being solved."
-  }
-
-  dimension: ex_hours_to_solve {
-    group_label: "EX dimensions"
-    type: number
-    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_resolution_raw}) end) / 60 ;;
-    description: "Time in hours from first response from EX to ticket being solved."
-  }
-
-  dimension: ex_hours_to_first_solve {
-    group_label: "EX dimensions"
-    type: number
-    sql: 1.00 * (case when TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_first_resolution_raw}) < 0 then 0 else TIMESTAMPDIFF(minute, ${ex_first_response_raw}, ${ex_first_resolution_raw}) end) / 60  ;;
-    description: "Time in hours from first response from EX to ticket being solved for the first time."
-  }
-
-  dimension: ex_is_one_touch_solved {
-    group_label: "EX dimensions"
-    type: yesno
-    sql: case when coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets_number_comments.number_of_ex_comments}, 0) = 1 and ${is_solved} = true then true else false end;;
-    description: "Ticket is solved after only one response from EX specialist."
-  }
-
-  dimension: ex_is_first_response_inside_sla {
-    group_label: "EX dimensions"
-    type: yesno
-    sql: case when ${ex_hours_to_first_response} <= 24 then true else false end;;
-    description: "EX first response took place within SLA (24h)."
-  }
-
-  dimension: ex_is_solved_inside_sla {
-    group_label: "EX dimensions"
-    type: yesno
-    sql: case when ${ex_hours_to_solve} <= 48 and ${is_solved} = true then true else false end;;
-    description: "EX ticket is solved within SLA (48h)."
-  }
-
-  dimension: ex_is_first_solved_inside_sla {
-    group_label: "EX dimensions"
-    type: yesno
-    sql: case when ${ex_hours_to_first_solve} <= 48 then true else false end;;
-    description: "EX ticket is solved for the first time within SLA (48h)."
-  }
-
-  dimension: ex_hours_from_created_or_escalated_to_now {
-    group_label: "EX dimensions"
-    type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${ex_created_or_escalated_raw}, current_timestamp())/60 ;;
-    description: "Time in hours from ticket being created for EX to now."
-  }
-
-  dimension: ex_hours_from_last_update_to_now {
-    group_label: "EX dimensions"
-    type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${updated_raw}, current_timestamp())/60 ;;
-    description: "Time in hours from ticket last update to now."
-  }
-
-    dimension: ex_hours_from_last_comment_to_now {
-    group_label: "EX dimensions"
-    type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${tickets_escalations_to_emp_exp.last_comment_created_raw}, current_timestamp())/60 ;;
-    description: "Time in hours from last comment to now."
-  }
-
-  dimension: ex_hours_from_last_comment_or_update_to_now {
-    group_label: "EX dimensions"
-    type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/60 ;;
-    description: "Time in hours from last EX comment or update to now."
-  }
-
-  dimension: ex_days_from_last_comment_or_update_to_now {
-    group_label: "EX dimensions"
-    type: number
-    sql: 1.00 * TIMESTAMPDIFF(hour, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/24 ;;
-    description: "Time in days from last EX comment or update to now."
-  }
 
 
 ##############################################################
@@ -3926,152 +3996,188 @@ view: tickets{
 #          MEASURES FOR EMPLOYEE EXPERIENCE DASHBOARD        #
 ##############################################################
 
+  measure: ex_avg_minutes_to_first_assignment {
+    group_label: "HRX measures"
+    type: average
+    sql: ${ex_minutes_to_first_assignment} ;;
+    value_format_name: duration_minutes
+    drill_fields: [response_detail*]
+    description: "AVG Time in minutes from ticket being created for EX to first assignment."
+  }
+
+  measure: ex_median_minutes_to_first_assignment {
+    group_label: "HRX measures"
+    type: number
+    sql: median(${ex_minutes_to_first_assignment}) ;;
+    value_format_name: duration_minutes
+    drill_fields: [response_detail*]
+    description: "Median Time in minutes from ticket being created for EX to first assignment."
+  }
+
+  measure: ex_avg_hours_to_first_assignment {
+    group_label: "HRX measures"
+    type: average
+    sql: ${ex_hours_to_first_assignment} ;;
+    value_format_name: duration_hours
+    drill_fields: [response_detail*]
+    description: "AVG Time in hours from ticket being created for EX to first assignment."
+  }
+
+  measure: ex_median_hours_to_first_assignment {
+    group_label: "HRX measures"
+    type: number
+    sql: median(${ex_hours_to_first_assignment}) ;;
+    value_format_name: duration_hours
+    drill_fields: [response_detail*]
+    description: "Median Time in hours from ticket being created for EX to first assignment."
+  }
+
   measure: ex_avg_minutes_to_first_response {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     type: average
     sql: ${ex_minutes_to_first_response} ;;
-    value_format_name: decimal_2
+    value_format_name: duration_minutes
     drill_fields: [response_detail*]
     description: "AVG Time in minutes from ticket being created for EX to first response from EX."
   }
 
   measure: ex_median_minutes_to_first_response {
-    group_label: "EX measures"
-    type: median
-    sql: ${ex_minutes_to_first_response} ;;
-    value_format_name: decimal_2
+    group_label: "HRX measures"
+    type: number
+    sql: median(${ex_minutes_to_first_response}) ;;
+    value_format_name: duration_minutes
     drill_fields: [response_detail*]
     description: "Median Time in minutes from ticket being created for EX to first response from EX."
   }
 
   measure: ex_avg_hours_to_first_response {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     type: average
     sql: ${ex_hours_to_first_response} ;;
-    value_format_name: decimal_2
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "AVG Time in hours from ticket being created for EX to first response from EX."
   }
 
   measure: ex_median_hours_to_first_response {
-    group_label: "EX measures"
-    type: median
-    sql: ${ex_hours_to_first_response} ;;
-    value_format_name: decimal_2
+    group_label: "HRX measures"
+    type: number
+    sql: median(${ex_hours_to_first_response}) ;;
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "Median Time in hours from ticket being created for EX to first response from EX."
   }
 
   measure: ex_avg_minutes_to_solve {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     type: average
     sql: ${ex_minutes_to_solve} ;;
-    value_format_name: decimal_2
+    value_format_name: duration_minutes
     drill_fields: [response_detail*]
     description: "AVG Time in minutes from first response from EX to ticket being solved."
   }
 
   measure: ex_median_minutes_to_solve {
-    group_label: "EX measures"
-    type: median
-    sql: ${ex_minutes_to_solve} ;;
-    value_format_name: decimal_2
+    group_label: "HRX measures"
+    type: number
+    sql: median(${ex_minutes_to_solve}) ;;
+    value_format_name: duration_minutes
     drill_fields: [response_detail*]
     description: "Median Time in minutes from first response from EX to ticket being solved."
   }
 
   measure: ex_avg_hours_to_solve {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     type: average
     sql: ${ex_hours_to_solve} ;;
-    value_format_name: decimal_2
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "AVG Time in hours from first response from EX to ticket being solved."
   }
 
   measure: ex_avg_hours_to_first_solve {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     type: average
     sql: ${ex_hours_to_first_solve} ;;
-    value_format_name: decimal_2
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "AVG Time in hours from first response from EX to ticket being solved for the first time."
   }
 
   measure: ex_median_hours_to_first_solve {
-    group_label: "EX measures"
-    type: median
-    sql: ${ex_hours_to_first_solve} ;;
-    value_format_name: decimal_2
+    group_label: "HRX measures"
+    type: number
+    sql: median(${ex_hours_to_first_solve}) ;;
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "Median Time in hours from first response from EX to ticket being solved for the first time."
   }
 
   measure: ex_median_hours_to_solve {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     type: number
     sql: median(${ex_hours_to_solve}) ;;
-    value_format_name: decimal_2
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "Median Time in hours from first response from EX to ticket being solved."
   }
 
   measure: ex_avg_hours_from_created_to_now {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     type: average
     sql: ${ex_hours_from_created_or_escalated_to_now} ;;
-    value_format_name: decimal_2
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "AVG Time in hours from ticket being created for EX to now."
   }
 
   measure: ex_median_hours_from_created_to_now {
-    group_label: "EX measures"
-    type: median
-    sql: ${ex_hours_from_created_or_escalated_to_now} ;;
-    value_format_name: decimal_2
+    group_label: "HRX measures"
+    type: number
+    sql: median(${ex_hours_from_created_or_escalated_to_now}) ;;
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "Median Time in hours from ticket being created for EX to now."
   }
 
   measure: ex_avg_hours_from_last_update_to_now {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     type: average
     sql: ${ex_hours_from_last_update_to_now} ;;
-    value_format_name: decimal_2
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "AVG Time in hours from last update to now."
   }
 
   measure: ex_avg_hours_from_last_comment_to_now {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     type: average
     sql: ${ex_hours_from_last_comment_to_now} ;;
-    value_format_name: decimal_2
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "AVG Time in hours from last comment to now."
   }
 
   measure: ex_avg_days_from_last_comment_or_update_to_now {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     type: average
     sql: ${ex_days_from_last_comment_or_update_to_now} ;;
-    value_format_name: decimal_2
+    value_format_name: duration_days
     drill_fields: [response_detail*]
     description: "AVG Time in hours from last comment or update to now."
   }
 
   measure: ex_median_hours_from_last_update_to_now {
-    group_label: "EX measures"
-    type: median
-    sql: ${ex_hours_from_last_update_to_now} ;;
-    value_format_name: decimal_2
+    group_label: "HRX measures"
+    type: number
+    sql: median(${ex_hours_from_last_update_to_now}) ;;
+    value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "Median Time in hours from last update to now."
   }
 
   measure: ex_count_distinct_one_touch_solved {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "Count Distinct one touch solved"
     type: count_distinct
     filters: {
@@ -4084,7 +4190,7 @@ view: tickets{
   }
 
   measure: ex_pct_one_touch_solved {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "% one touch solved"
     type: number
     sql: 1.00 * ${ex_count_distinct_one_touch_solved}/nullif(${count_solved_tickets},0) ;;
@@ -4092,9 +4198,54 @@ view: tickets{
     description: "Percentage of tickets solved after only one response from EX specialist."
   }
 
+  #measures first assignement inside/outside SLA
+  measure: ex_count_first_assignment_inside_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct first assignment inside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_first_assignment_inside_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with first EX assignment inside SLA (3h)."
+  }
+
+  measure: ex_count_first_assignment_outside_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct first assignment outside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_first_assignment_inside_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with first EX assignment outside SLA (3h)."
+  }
+
+  measure: ex_pct_first_assignment_inside_sla {
+    group_label: "HRX measures"
+    label: "% first assignment inside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_first_assignment_inside_sla}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  measure: ex_pct_first_assignment_outside_sla {
+    group_label: "HRX measures"
+    label: "% first assignment outside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_first_assignment_outside_sla}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
   #measures first response inside/outside SLA
   measure: ex_count_first_response_inside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "Count Distinct first response inside SLA"
     type: count_distinct
     filters: {
@@ -4107,7 +4258,7 @@ view: tickets{
   }
 
   measure: ex_count_first_response_outside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "Count Distinct first response outside SLA"
     type: count_distinct
     filters: {
@@ -4120,25 +4271,27 @@ view: tickets{
   }
 
   measure: ex_pct_first_response_inside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "% first response inside SLA"
     type: number
     sql: 1.00 * ${ex_count_first_response_inside_sla}/nullif(${count},0) ;;
     drill_fields: [ticket_detail*]
+    value_format_name: percent_1
   }
 
   measure: ex_pct_first_response_outside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "% first response outside SLA"
     type: number
     sql: 1.00 * ${ex_count_first_response_outside_sla}/nullif(${count},0) ;;
     drill_fields: [ticket_detail*]
+    value_format_name: percent_1
   }
 
 
   # measures - solved inside/outside SLA
   measure: ex_count_solved_inside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "Count Distinct solved inside SLA"
     type: count_distinct
     filters: {
@@ -4147,11 +4300,11 @@ view: tickets{
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count tickets solved inside SLA (48h)."
+    description: "Count tickets solved inside SLA (5d)."
   }
 
   measure: ex_count_solved_outside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "Count Distinct solved outside SLA"
     type: count_distinct
     filters: {
@@ -4160,28 +4313,30 @@ view: tickets{
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count tickets solved outside SLA (48h)."
+    description: "Count tickets solved outside SLA (5d)."
   }
 
   measure: ex_pct_solved_inside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "% solved inside SLA"
     type: number
     sql: 1.00 * ${ex_count_solved_inside_sla}/nullif(${count_solved_tickets},0) ;;
     drill_fields: [ticket_detail*]
+    value_format_name: percent_1
   }
 
   measure: ex_pct_solved_outside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "% solved outside SLA"
     type: number
     sql: 1.00 * ${ex_count_solved_outside_sla}/nullif(${count_solved_tickets},0) ;;
     drill_fields: [ticket_detail*]
+    value_format_name: percent_1
   }
 
 # measures - first solved inside/outside SLA
   measure: ex_count_first_solved_inside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "Count Distinct first solved inside SLA"
     type: count_distinct
     filters: {
@@ -4194,7 +4349,7 @@ view: tickets{
   }
 
   measure: ex_count_first_solved_outside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "Count Distinct first solved outside SLA"
     type: count_distinct
     filters: {
@@ -4207,19 +4362,21 @@ view: tickets{
   }
 
   measure: ex_pct_first_solved_inside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "% first solved inside SLA"
     type: number
     sql: 1.00 * ${ex_count_first_solved_inside_sla}/nullif(${ex_count_first_solved_inside_sla}+${ex_count_first_solved_outside_sla},0) ;;
     drill_fields: [ticket_detail*]
+    value_format_name: percent_1
   }
 
   measure: ex_pct_first_solved_outside_sla {
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "% first solved outside SLA"
     type: number
     sql: 1.00 * ${ex_count_first_solved_outside_sla}/nullif(${ex_count_first_solved_inside_sla}+${ex_count_first_solved_outside_sla},0) ;;
     drill_fields: [ticket_detail*]
+    value_format_name: percent_1
   }
 
 

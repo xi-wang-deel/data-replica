@@ -27,6 +27,7 @@ view: tickets_history_fact {
           ,MIN(case when field_name = 'status' and value = 'closed' and (tfh.updated > te.escalated_at or te.escalated_at is null) then updated else null end) AS first_closed_by_ex
           ,MAX(updated) AS updated
           ,MIN(case when field_name = 'assignee_id' then updated else null end) AS initially_assigned
+          ,MIN(case when field_name = 'assignee_id' and (tfh.updated > te.escalated_at or te.escalated_at is null) then updated else null end) AS initially_assigned_to_ex
           ,SUM(case when field_name = 'assignee_id' then 1 else 0 end) as number_of_assignee_changes
           ,count(distinct case when field_name = 'assignee_id' then value else null end) as number_of_distinct_assignees
           ,count(distinct case when field_name = 'group_id' then value else null end) as number_of_distinct_groups
@@ -288,6 +289,20 @@ view: tickets_history_fact {
       year
     ]
     sql: ${TABLE}.initially_assigned ;;
+  }
+
+  dimension_group: initially_assigned_to_ex {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.initially_assigned_to_ex ;;
   }
 
   dimension: number_of_assignee_changes {
