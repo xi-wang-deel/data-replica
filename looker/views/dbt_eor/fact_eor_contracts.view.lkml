@@ -623,6 +623,36 @@ view: fact_eor_contracts {
     drill_fields: [detail*]
   }
 
+  measure: accrual_deposit_total {
+    type: sum
+    precision: 2
+    sql: ${eor_contracts_base.total_acrrual_deposit_paid} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: accrual_deposit_total_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${eor_contracts_base.total_acrrual_deposit_paid_usd} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: deposit_total_with_accruals {
+    type: sum
+    precision: 2
+    sql: coalesce(${total_deposit_paid},0) + coalesce(${eor_contracts_base.total_acrrual_deposit_paid},0) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: deposit_total_with_accruals_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: coalesce(${total_deposit_paid_usd},0) + coalesce(${eor_contracts_base.total_acrrual_deposit_paid_usd},0) ;;
+    drill_fields: [detail*]
+  }
+
   measure: total_invoices_after_15th {
     type: sum
     sql: CASE
