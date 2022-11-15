@@ -154,7 +154,7 @@ merged_base as ( -- create union for data with future month, and first month per
     from base_with_future_month
     where
         month_date <= date_trunc(month, current_date) -- remove future dates
-        and organization_id is not null or profile_id is not null or contract_id is not null -- removes duplicates for revenue with all nulls
+        and (organization_id is not null or profile_id is not null or contract_id is not null) -- removes duplicates for revenue with all nulls
 
 
     union all
