@@ -32,7 +32,8 @@ with base as (
         iff(i.pro_rata is not null, true, false) as is_pro_rata,
         i.pro_rata_percentage,
         rs.is_mrr,
-        rs.is_arr
+        rs.is_arr,
+        count(*) over(partition by r.revenue_stream_id, to_char(r.revenue_date, 'YYYY-MM')) as rows_in_mth_per_rev_stream
     from
         {{ ref('fact_revenues_base') }} r
         left join {{ ref('dim_revenue_stream') }} rs
@@ -186,9 +187,27 @@ select
     b.revenue_in_local_currency,
     b.currency,
     b.fx_rate,
-    round(b.revenue_in_usd, 8) as revenue_in_usd,
-    round(iff(b.is_mrr = true, b.revenue_in_usd, 0), 8) as mrr_in_usd,
-    round(iff(b.is_arr = true, b.revenue_in_usd * 12, 0), 8) as arr_in_usd,
+    -- We didn't charge 294k on time, so finance decided to recognise the whole 294k amount in October, but split this based on benefit revenues in MRR
+    round(case
+            when b.revenue_stream_id = 41 and b.revenue_date < '2022-10-01' then 0
+            when b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-10' then 294235 / b.rows_in_mth_per_rev_stream -- split the whole amount so the sum makes sense
+            when b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = to_char(current_date(), 'YYYY-MM') then 0 -- don't recognise any benefits revenue in month in progress
+            else b.revenue_in_usd
+        end, 8) as revenue_in_usd,
+    round(case
+            when b.is_mrr = true and b.revenue_stream_id = 41 and b.revenue_date < '2022-10-01' then b.revenue_in_usd
+            when b.is_mrr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-10' then b.revenue_in_usd
+            when b.is_mrr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = to_char(current_date(), 'YYYY-MM') then 0 -- don't recognise any benefits revenue in month in progress
+            when b.is_mrr = true then b.revenue_in_usd
+            else 0
+        end, 8) as mrr_in_usd,
+    round(case
+            when b.is_arr = true and b.revenue_stream_id = 41 and b.revenue_date < '2022-10-01' then b.revenue_in_usd
+            when b.is_arr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-10' then b.revenue_in_usd
+            when b.is_arr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = to_char(current_date(), 'YYYY-MM') then 0 -- don't recognise any benefits revenue in month in progress
+            when b.is_arr = true then b.revenue_in_usd
+            else 0
+        end * 12, 8) as arr_in_usd,
     b.revenue_key
 from
     base b
