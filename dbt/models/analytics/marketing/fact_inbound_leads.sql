@@ -202,7 +202,7 @@ select
     coalesce(h.country_first_touch, sf.country_name) as country_first_touch,
     coalesce(h.country_last_touch, sf.country_name) as country_last_touch,
     case
-        when sf.lead_source = 'Inbound-Lead Buy' then 'paid-content-syndication'
+        when h.channel_group_first_touch is null and sf.lead_source = 'Inbound-Lead Buy' then 'paid-content-syndication'
         when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'other'
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Event', 'Inbound - Event', 'Inbound-In-App') then 'other'
         when sf.lead_source = 'Inbound-G2' then 'review-sites'
@@ -213,7 +213,7 @@ select
         else h.channel_group_first_touch
     end as channel_group_first_touch,
     case
-        when sf.lead_source = 'Inbound-Lead Buy' then 'paid-content-syndication'
+        when h.channel_group_last_touch is null and sf.lead_source = 'Inbound-Lead Buy' then 'paid-content-syndication'
         when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'other'
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Event', 'Inbound - Event', 'Inbound-In-App') then 'other'
         when sf.lead_source = 'Inbound-G2' then 'review-sites'
@@ -224,6 +224,7 @@ select
         else h.channel_group_last_touch
     end as channel_group_last_touch,
     case
+        when h.channel_first_touch is null and sf.lead_source = 'Inbound-Lead Buy' then 'paid-content-syndication'
         when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
@@ -238,6 +239,7 @@ select
         else h.channel_first_touch
     end as channel_first_touch,
     case
+        when h.channel_last_touch is null and sf.lead_source = 'Inbound-Lead Buy' then 'paid-content-syndication'
         when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
