@@ -59,7 +59,7 @@ class VitallyOpperator(BaseOperator):
         self.existing_columns = get_table_column_names(self.raw_db, 'api', table_name)
         cursor = ''
 
-        if Variable.get('vitally_api_refresh', 'false').lower() == 'true' or (endpoint == 'notes' and Variable.get('vitally_api_refresh', 'false').lower() == 'true'):
+        if Variable.get('vitally_api_refresh', 'false').lower() == 'true' or (endpoint == 'notes' and Variable.get('vitally_api_refresh_notes', 'false').lower() == 'true'):
             logging.info(f'Getting the full dataset for enpont {endpoint}')
             last_updated_at = datetime.strptime('2000-01-01T00:00:00.000Z', '%Y-%m-%dT%H:%M:%S.%fZ').replace(tzinfo=timezone.utc)
         else:
