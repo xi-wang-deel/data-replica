@@ -23,6 +23,12 @@ explore: fact_jira_issues {
     relationship: one_to_many
   }
 
+  join: dim_jira_issue_labels {
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${dim_jira_issue_labels.issue_id} ;;
+    relationship: one_to_many
+  }
+
   join: dim_jira_boards {
     from: dim_jira_boards
     type: left_outer
