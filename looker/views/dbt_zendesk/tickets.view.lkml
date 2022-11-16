@@ -2372,6 +2372,18 @@ view: tickets{
     sql: ${TABLE}.tags ;;
   }
 
+  dimension: temp_coreops_exclude_certain_root_causes_prior_14th_november {
+    type: yesno
+    sql: case
+          when ${TABLE}.custom_root_cause_support in ('eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance', 'eor__managing_existing_contract__eor_invoices__off-cycle_invoice', 'eor__managing_existing_contract__payslip__item_clarification') and ${created_date} < '2022-11-14' then false
+          else true
+          end ;;
+    description: "Requestor: Anilcan, exclude following custom root causes prior 14th November 2022:
+      eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance,
+      eor__managing_existing_contract__eor_invoices__off-cycle_invoice,
+      eor__managing_existing_contract__payslip__item_clarification"
+  }
+
   dimension: sf_tier {
     type: string
     sql: ${TABLE}.sf_tier ;;
