@@ -534,6 +534,12 @@ view: fact_eor_sow {
     description: "Indicates whether the first amendment was made within 30 days of client SOW signature"
   }
 
+  dimension: months_between_contract_start_and_amendment{
+    type: number
+    sql: datediff(month, ${start_date}, ${created_date});;
+    description: "Difference in months between amendment date and contract start date"
+  }
+
 ############
 #---SETS---#
 ############
