@@ -43,6 +43,7 @@ class VitallyOpperator(BaseOperator):
             format(table, '\n'.join(missing))) for table, missing in self.missing_cols.items()]
         
         Variable.set('vitally_api_refresh', 'false', 'Set to "true" to fully refresh the vitally api dataset')
+        Variable.set('vitally_api_refresh_notes', 'false', 'Set to "true" to fully refresh the vitally api dataset')
         query = prep_copy_file(s3, csv_files, 'vitally')
 
         # Add api notes if not in the list - (This is needed to avoid sending repeted termination ontes notifications)
@@ -58,7 +59,7 @@ class VitallyOpperator(BaseOperator):
         self.existing_columns = get_table_column_names(self.raw_db, 'api', table_name)
         cursor = ''
 
-        if Variable.get('vitally_api_refresh', 'false').lower() == 'true':
+        if Variable.get('vitally_api_refresh', 'false').lower() == 'true' or (endpoint == 'notes' and Variable.get('vitally_api_refresh', 'false').lower() == 'true'):
             logging.info(f'Getting the full dataset for enpont {endpoint}')
             last_updated_at = datetime.strptime('2000-01-01T00:00:00.000Z', '%Y-%m-%dT%H:%M:%S.%fZ').replace(tzinfo=timezone.utc)
         else:

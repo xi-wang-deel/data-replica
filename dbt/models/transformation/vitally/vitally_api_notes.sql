@@ -21,6 +21,7 @@ select distinct
     nullif(subject, '') as subject,
     nullif(note, '') as note,
     parse_json(nullif(tags, '')) as tags,
+    parse_json(replace(nullif(traits, ''), 'None', 'null')) as traits,
     nullif("VITALLY.CUSTOM.INTERNALPARTICIPANTS", '') as internal_participants,
     nullif("VITALLY.CUSTOM.OFEORSMOVINGTOENTITY", '')::int as ofeors_moving_to_entity,
     nullif(createdat, '')::timestamp_tz as created_at,
