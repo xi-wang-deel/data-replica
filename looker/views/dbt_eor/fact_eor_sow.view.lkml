@@ -522,7 +522,17 @@ view: fact_eor_sow {
     description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which amendment breached HRX processing time SLA (48h)."
   }
 
+  dimension: days_between_amendment_and_client_sow_signature {
+    type: number
+    sql: datediff(days, ${contract.client_signed_time}, ${created_time});;
+    description: "Difference in days between first amendment date and date of client SOW signature"
+  }
 
+  dimension: amendment_within_30_days_of_client_sign {
+    type: yesno
+    sql: case when ${days_between_amendment_and_client_sow_signature}<=30 then true else false end;;
+    description: "Indicates whether the first amendment was made within 30 days of client SOW signature"
+  }
 
 ############
 #---SETS---#
