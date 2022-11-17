@@ -42,10 +42,10 @@ select
     o.stage_name as opp_stage_name,
     o.opportunity_id,
     o.opp_account_id,
-    date(get(u.lastlogindata, 'google')) as last_login_google,
-    date(get(u.lastlogindata, 'password')) as last_login_password,
-    date(get(u.lastlogindata, 'totp')) as last_login_totp,
-    date(greatest(
+    max(date(get(u.lastlogindata, 'google'))) as last_login_google,
+    max(date(get(u.lastlogindata, 'password'))) as last_login_password,
+    max(date(get(u.lastlogindata, 'totp'))) as last_login_totp,
+    max(date(greatest(
     coalesce(get(u.lastlogindata, 'google'),
     get(u.lastlogindata, 'password'),
     get(u.lastlogindata, 'totp')),
@@ -55,7 +55,7 @@ select
     coalesce(get(u.lastlogindata, 'totp'),
         get(u.lastlogindata, 'google'),
         get(u.lastlogindata, 'password'))
-        )) as last_login
+        ))) as last_login
 from --raw.salesforce.contact c
     {{ source('salesforce','contact') }} as c
 left join opportunity o
@@ -77,7 +77,7 @@ left join --raw.deel_public.users as u
     where c.name not ilike '%test%'
     and c.email not ilike '%test%'
     and c.email not ilike '%deel%'
-
+group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26
 order by 1
 
 
