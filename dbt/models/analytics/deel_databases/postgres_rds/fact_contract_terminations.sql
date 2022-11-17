@@ -5,8 +5,7 @@
     tags = ["hofy", "hourly", "transform"]
 ) }}
 
-select
-       contract_termination_id,
+select contract_termination_id,
        description,
        initiated_by_side,
        termination_reason,
