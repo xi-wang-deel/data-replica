@@ -129,7 +129,7 @@ select
     a.billing_country_code,
     a.industry as account_industry,
     a.specialities,
-    a.initial_mrr
+    a.initial_mrr,
 
     -- CONTACTS SECTION
     c.contact_email,
@@ -138,7 +138,7 @@ select
     c.last_login,
     c.last_login_google,
     c.last_login_password,
-    c.last_login_totp,
+    c.last_login_totp
 
 from
     {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
