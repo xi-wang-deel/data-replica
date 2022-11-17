@@ -435,8 +435,8 @@ explore: fact_background_checks {
 
   join: dim_organization {
     from: dim_organization
-    type: left_outer #full outer because we might have accounts which were rejected, so we have them in accounts, but not in backfround checks
-    sql_on: ${fact_background_checks.organization_id} = ${dim_organization.organization_id} ;;
+    type: left_outer
+    sql_on: ${dim_background_check_accounts.organization_id} = ${dim_organization.organization_id} ;;
     relationship: many_to_one
   }
 }

@@ -61,7 +61,7 @@ view: fact_background_checks {
   }
 
   dimension: organization_id {
-    type: string
+    type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
