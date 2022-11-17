@@ -11,7 +11,7 @@ with final_heap_model as (
         {{ ref('attribution_whole_funnel_pivot') }}
     where
         period >= '2021-06-01'
-        and channel_group not in ('nonpaid', 'internal_deel_testing', 'organic')
+        and channel_group not in ('other', 'nonpaid', 'internal_deel_testing', 'organic')
 ),
 
 all_platform_data as (
@@ -204,7 +204,7 @@ left join google_id_overwrite o
 )
 
 select
-    {{ dbt_utils.surrogate_key(['f.day', 'f.channel', 'f.campaign']) }} as pk,
+    {{ dbt_utils.surrogate_key(['f.day', 'f.channel_group', 'f.channel', 'f.campaign']) }} as pk,
     f.day,
     f.channel_group,
     f.channel,

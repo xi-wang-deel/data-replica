@@ -24,7 +24,7 @@ with final_heap_model as (
         {{ ref('attribution_whole_funnel_countries') }}
     where
         period >= '2021-06-01'
-        and channel_group not in ('nonpaid', 'internal_deel_testing', 'organic')
+        and channel_group not in ('other', 'nonpaid', 'internal_deel_testing', 'organic')
     group by 1,2,3,4,5,6)
     union
     (select distinct

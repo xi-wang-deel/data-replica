@@ -123,7 +123,7 @@ sfdc_download_campaigns as (
         {{ source('salesforce','campaign') }} c
         on cm.campaign_id = c.id
     where cm.lead_id is not null
-        and ((c.name ilike '%paid%' and not c.name ilike '%book a demo%') or c.name ilike '%linkedin ad%')
+        and (c.name ilike '%paid%' or c.name ilike '%linkedin ad%' or c.name ilike '%facebook ad%' or c.name ilike '%email-newsletter%')
     qualify row_number() over (partition by cm.lead_id order by cm.created_date desc) = 1
 ),
 

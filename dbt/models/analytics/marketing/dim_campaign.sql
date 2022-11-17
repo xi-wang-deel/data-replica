@@ -37,7 +37,7 @@ with platform_camp_raw as (
         on a.campaign = c.campaign_name
         and a.channel = c.channel
     where c.campaign_name is null
-        and a.channel_group not in ('nonpaid', 'internal_deel_testing', 'organic')
+        and a.channel_group not in ('other', 'nonpaid', 'internal_deel_testing', 'organic')
         and not (a.campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
         and (a.campaign is not null or a.campaign != '')
     )
