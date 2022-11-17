@@ -41,8 +41,8 @@ other_only as (
 other_split_logic_applied as (
     select
         a.period,
-        a.channel,
         a.channel_group,
+        a.channel,
         a.occurences as attributed,
         coalesce(o.other_total,0) * (a.occurences * 1.0 / sum(a.occurences) over (partition by a.category, a.period)) as unattributed,
         (a.occurences + ((coalesce(o.other_total,0)) * (a.occurences * 1.0 / sum(a.occurences) over (partition by a.category, a.period)))) as unattributed_and_attributed,
@@ -65,7 +65,7 @@ other_split_logic_applied as (
 
 --pivot
 select
-    {{ dbt_utils.surrogate_key(['period', 'channel']) }} as pk,
+    {{ dbt_utils.surrogate_key(['period', 'channel_group', 'channel']) }} as pk,
     period,
     channel_group,
     channel,

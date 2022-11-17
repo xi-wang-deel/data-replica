@@ -11,7 +11,7 @@ with final_heap_model as (
         {{ ref('attribution_whole_funnel_pivot') }}
     where
         period >= '2021-06-01'
-        and channel_group not in ('other', 'internal_deel_testing', 'organic')
+        and channel_group not in ('nonpaid', 'internal_deel_testing', 'organic')
 ),
 
 all_platform_data as (
