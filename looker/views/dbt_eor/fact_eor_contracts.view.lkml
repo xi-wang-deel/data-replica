@@ -461,6 +461,19 @@ view: fact_eor_contracts {
          end ;;
   }
 
+  dimension: days_between_requested_termination_and_contract_end_date {
+    type: number
+    sql: datediff(days, ${eor_end_date_date}, ${requested_termination_date_date});;
+    description: "Difference in days between requested termination date and contract end date"
+  }
+
+  dimension: premature_termination {
+    type: string
+    sql: case when ${days_between_requested_termination_and_contract_end_date}<0 then 'Yes'
+              when ${days_between_requested_termination_and_contract_end_date} is null then 'n/a' else 'No' end;;
+    description: "Indicates whether contract was terminated before contract end date. If no contract end date has been specified, results will show as n/a"
+  }
+
   ################
   #---  SETS  ---#
   ################
