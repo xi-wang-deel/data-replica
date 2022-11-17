@@ -248,7 +248,7 @@ contract_churn as (
         iff(contract_activity_type in ('price down', 'return price down'), 1, 0) as contracts_price_down,
         iff(contract_activity_type in ('at risk'), 1, 0) as contracts_at_risk,
         iff(contract_activity_type in ('no payment'), 1, 0) as contracts_no_payment,
-        iff(contract_activity_type in ('new', 'saved flat', 'saved price up', 'saved price down'), 1, null) as contracts_new_inclusive,
+        iff(contract_activity_type in ('new', 'upsell', 'saved flat', 'saved price up', 'saved price down'), 1, null) as contracts_new_inclusive,
         iff(contract_activity_type in ('return flat', 'return price up', 'return price down'), 1, null) as contracts_returning,
         iff(contract_activity_type not in ('at risk', 'no payment'), 1, 0) as contracts_realized,
         iff(contract_activity_type not in ('new', 'upsell', 'no payment', 'saved flat', 'saved price up', 'saved price down'), 1, 0) as contracts_retained,
@@ -289,6 +289,7 @@ organization_aggregate_main as (
         sum(contracts_realized) as contracts_realized,
         sum(contracts_at_risk) as contracts_at_risk,
         sum(contracts_new_inclusive) as contracts_new_inclusive,
+        sum(contracts_upsell) as contracts_upsell,
         sum(contracts_returning) as contracts_returning
     from contract_churn
     group by 1, 2, 3
@@ -303,13 +304,15 @@ organization_churn as (
             when is_org_first_month = true then 'new'
             when contracts_realized = 0 and abs(contracts_at_risk) > 0 then 'at risk'
             when contracts_realized = 0 and abs(contracts_at_risk) = 0 then 'churn'
-            when contracts_realized > 0 and contracts_expected > 0 and contracts_at_risk = 0 and (contracts_returning = contracts_expected or contracts_returning = contracts_realized) then 'return after risk'
+            when contracts_realized > 0
+                and contracts_expected > 0
+                and ((ifnull(contracts_new_inclusive, 0) + ifnull(contracts_returning, 0)) = contracts_realized)
+                and lag(contracts_realized) over (partition by organization_id order by analysed_month) = 0 then 'return after risk'
             when is_org_first_month = false and contracts_expected = 0 and ifnull(contracts_new_inclusive, 0) = contracts_realized then 'return after churn'
             when mrr_realized = mrr_expected then 'flat'
             when mrr_realized > mrr_expected then 'growth'
             when mrr_realized < mrr_expected then 'contraction'
         end as organization_activity_type,
-
         iff(organization_activity_type not in ('new', 'return after churn'), 1, 0) as orgs_expected,
         iff(organization_activity_type in ('new', 'return after churn'), 1, 0) as orgs_new,
         iff(organization_activity_type in ('growth'), 1, 0) as orgs_growth,
