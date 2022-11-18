@@ -228,6 +228,11 @@ explore: fact_contracts {
     sql_on: ${fact_contracts.contract_id} = ${work_statements.contract_id} ;;
     relationship: one_to_many
   }
+  join: contract_terminations {
+    from: fact_contract_terminations
+    sql_on: ${fact_contracts.contract_id} =  ${contract_terminations.contract_id};;
+    relationship: one_to_many
+  }
 }
 
 explore: child_invoices {
