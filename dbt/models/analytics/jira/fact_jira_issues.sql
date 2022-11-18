@@ -268,6 +268,8 @@ select
     ji.all_countries,
     ji.is_customer_request,
     ji.payroll_product_area,
+    ji.main_category_global_payroll,
+    ji.does_the_fix_require_deployment,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached

@@ -633,6 +633,16 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."PAYROLL_PRODUCT_AREA" ;;
   }
 
+  dimension: main_category_global_payroll {
+    type: string
+    sql: ${TABLE}."MAIN_CATEGORY_GLOBAL_PAYROLL" ;;
+  }
+
+  dimension: does_the_fix_require_deployment {
+    type: string
+    sql: ${TABLE}."DOES_THE_FIX_REQUIRE_DEPLOYMENT" ;;
+  }
+
   dimension: was_escalated_to_enginnering {
     label: "Was Escalated to Engineering"
     type: yesno

@@ -1568,6 +1568,34 @@ payroll_product_area as (
         and ifh.is_active
 ),
 
+gp_category as (
+    select
+        ifh.issue_id,
+        fo.name as main_category_global_payroll
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10777')
+        and ifh.is_active
+        and ifh.value is not null
+),
+
+gp_require_deployement as (
+    select
+        ifh.issue_id,
+        fo.name as does_the_fix_require_deployment
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_11226')
+        and ifh.is_active
+        and ifh.value is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -1770,7 +1798,9 @@ combine as (
         cbci.ct_closed_child_issues,
         alc.all_countries,
         isr.is_customer_request,
-        ppa.payroll_product_area
+        ppa.payroll_product_area,
+        gpc.main_category_global_payroll,
+        gprd.does_the_fix_require_deployment
 
     from
         issues as ilsp
@@ -1934,6 +1964,10 @@ combine as (
             on isr.issue_id = ilsp.issue_id
         left join payroll_product_area as ppa
             on ppa.issue_id = ilsp.issue_id
+        left join gp_category as gpc
+            on ilsp.issue_id = gpc.issue_id
+        left join gp_require_deployement as gprd
+            on ilsp.issue_id = gprd.issue_id
         order by 1
 )
 
@@ -2070,7 +2104,9 @@ select
     ct_closed_child_issues,
     all_countries,
     is_customer_request,
-    payroll_product_area
+    payroll_product_area,
+    main_category_global_payroll,
+    does_the_fix_require_deployment
 
 from combine
 
