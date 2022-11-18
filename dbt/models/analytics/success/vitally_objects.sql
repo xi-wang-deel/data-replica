@@ -19,9 +19,9 @@ select
     vitally_link,
     title,
     description,
-    due_date,
-    completed_at,
-    created_at,
     tags,
-    projects
+    project_name,
+    due_date,
+    completed_date,
+    created_at
 from {{ ref('fact_vitally_objects') }}

@@ -39,11 +39,11 @@ select
     vo.vitally_link,
     vo.title,
     vo.description,
-    vo.due_date,
-    vo.completed_at,
-    vo.created_at,
     vo.tags,
-    vo.projects
+    vo.project_name,
+    vo.due_date,
+    vo.completed_date,
+    vo.created_at
 from vitally_objects vo
     left join vitally_categories vcat
         on vcat.category_id = vo.category_id

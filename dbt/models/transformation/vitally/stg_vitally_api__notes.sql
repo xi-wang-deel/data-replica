@@ -17,7 +17,7 @@ select
     'https://deel.vitally.io/work/team/notes/' || note_id as vitally_link,
 
     -- Strings
-    subject as title,
+    trim(regexp_replace(subject, '[^[:ascii:]]')) as title, -- remove emojis
     note as description,
     internal_participants,
     ofeors_moving_to_entity,
@@ -28,7 +28,7 @@ select
 
     -- Dates
     note_date as due_date,
-    iff(note_date <= current_date, note_date, null) as completed_at,
+    iff(note_date <= current_date, note_date, null) as completed_date,
 
     -- Timestamps
     created_at,
@@ -36,5 +36,5 @@ select
     dbt_updated_at,
 
     -- JSON
-    trim(regexp_replace(tags, '[^[:ascii:]]')) as tags
+    trim(trim(replace(trim(regexp_replace(tags, '[^[:ascii:]]')), '","', ', '),'"[]')) as tags -- remove emojis and quotations to create a list of strings by comma
 from {{ ref('vitally_api_notes') }}

@@ -18,8 +18,9 @@ select
     'https://deel.vitally.io/work/team/tasks/' || task_id as vitally_link,
 
     -- Strings
-    name as title,
+    trim(regexp_replace(name, '[^[:ascii:]]')) as title, -- remove emojis
     description,
+    trim(replace(get_path(projects, '[0]:name'),'"')) as project_name, -- pull out project name from variant - projects
 
     -- Numerics
 
@@ -27,6 +28,7 @@ select
 
     -- Dates
     due_date,
+    completed_at::date as completed_date,
 
     -- Timestamps
     completed_at,
@@ -35,7 +37,7 @@ select
     dbt_updated_at,
 
     -- JSON
-    trim(regexp_replace(tags, '[^[:ascii:]]')) as tags,
+    trim(trim(replace(trim(regexp_replace(tags, '[^[:ascii:]]')), '","', ', '),'"[]')) as tags, -- remove emojis and quotations to create a list of strings by comma
     traits,
     projects
 from {{ ref('vitally_api_tasks') }}
