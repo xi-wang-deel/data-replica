@@ -18,3 +18,6 @@ models:
           tests:
             - unique
             - not_null
+
+    - name: salesforce_contacts
+    description: "Brings information regarding last use of Deel from each contact inside of an account_id."
