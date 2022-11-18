@@ -3268,13 +3268,13 @@ view: tickets{
   measure: count_inbound {
     type: count
     drill_fields: [ticket_detail*]
-    filters: [is_submitter_agent: "No"]
+    filters: [inbound_or_outbound: "inbound"]
   }
 
   measure: count_outbound {
     type: count
     drill_fields: [ticket_detail*]
-    filters: [is_submitter_agent: "Yes"]
+    filters: [inbound_or_outbound: "outbound"]
   }
 
 ###############

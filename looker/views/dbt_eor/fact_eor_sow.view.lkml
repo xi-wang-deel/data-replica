@@ -503,7 +503,7 @@ view: fact_eor_sow {
     type: number
     label: "Deel processing time [hours]"
     group_label: "Processing times"
-    sql: ${total_processing_time} - ${time_amendment_sent_to_client_to_signed_by_client} - ${time_amendment_sent_to_employee_to_signed_by_employee};;
+    sql: coalesce(${total_processing_time}, 0) - coalesce(${time_amendment_sent_to_client_to_signed_by_client},0) - coalesce(${time_amendment_sent_to_employee_to_signed_by_employee},0);;
   }
 
   dimension: is_general_duration_sla_breached {
@@ -517,9 +517,9 @@ view: fact_eor_sow {
   dimension: is_deel_duration_sla_breached {
     type: yesno
     group_label: "HRX dimensions"
-    label: "Is amendment HRX processing time SLA breached (48h)?"
-    sql: case when ${deel_processing_time} > 48 then true else false end ;;
-    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which amendment breached HRX processing time SLA (48h)."
+    label: "Is amendment HRX processing time SLA breached (24h)?"
+    sql: case when ${deel_processing_time} > 24 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which amendment breached HRX processing time SLA (24h)."
   }
 
   dimension: days_between_amendment_and_client_sow_signature {
@@ -540,22 +540,6 @@ view: fact_eor_sow {
     description: "Difference in months between amendment date and contract start date"
   }
 
-############
-#---SETS---#
-############
-
-  set: detail {
-    fields: [
-      fact_contracts.admin_dash_link,
-      eor_contract_id,
-      status,
-      amendment_type,
-      days_since_last_sow_update,
-      updated_time,
-      median_deel_processing_time,
-      median_total_processing_time
-    ]
-  }
 
 ##################
 #    MEASURES    #
@@ -576,7 +560,7 @@ view: fact_eor_sow {
 
   measure: count_deel_duration_sla_breached {
     type: count_distinct
-    label: "Count amendments with HRX processing time SLA breached (48h)"
+    label: "Count amendments with HRX processing time SLA breached (24h)"
     sql: ${eor_sow_id} ;;
     filters: [is_deel_duration_sla_breached: "Yes"]
     drill_fields: [detail*]
@@ -595,11 +579,11 @@ view: fact_eor_sow {
   measure: pct_ex_duration_sla_breached {
     type: number
     group_label: "HRX measures"
-    label: "% offboardings with EX processing time SLA breached (48h)"
+    label: "% offboardings with EX processing time SLA breached (24h)"
     sql: ${count_deel_duration_sla_breached} / ${count} ;;
     drill_fields: [detail*]
     value_format_name: percent_1
-    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of amendments with HRX processing time SLA breached (48h)."
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of amendments with HRX processing time SLA breached (24h)."
   }
 
 
@@ -826,6 +810,24 @@ view: fact_eor_sow {
     sql: ${days_since_last_sow_update} ;;
     value_format_name: decimal_1
     drill_fields: [detail*]
+  }
+
+
+############
+#---SETS---#
+############
+
+  set: detail {
+    fields: [
+      contract.admin_dash_link,
+      eor_contract_id,
+      status,
+      amendment_type,
+      days_since_last_sow_update,
+      updated_time,
+      median_deel_processing_time,
+      median_total_processing_time
+    ]
   }
 
 }
