@@ -129,23 +129,12 @@ select
     a.billing_country_code,
     a.industry as account_industry,
     a.specialities,
-    a.initial_mrr,
-
-    -- CONTACTS SECTION
-    c.contact_email,
-    c.owner_id,
-    c.contact_name,
-    c.last_login,
-    c.last_login_google,
-    c.last_login_password,
-    c.last_login_totp
+    a.initial_mrr
 
 from
     {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
     left join {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
         on o.account_id = a.account_id
-    left join {{ ref('active_salesforce_contacts') }} as c --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_contacts as o
-        on c.account_id = a.account_id
     left join {{ ref('active_salesforce_users') }} ssu_all
         on ssu_all.user_id = a.alliance_manager_id
     left join {{ ref('active_salesforce_accounts') }} ssa_all
