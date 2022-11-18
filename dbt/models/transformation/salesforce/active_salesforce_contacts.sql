@@ -72,7 +72,7 @@ left join --raw.salesforce.user as cu
     and cu.region_c in ('LATAM')
 left join --raw.deel_public.users as u
         {{ source('deel_public','users') }} as u
-    on c.email=u.normalizedemail
+    on c.email = u.normalizedemail
 
     where c.name not ilike '%test%'
     and c.email not ilike '%test%'
