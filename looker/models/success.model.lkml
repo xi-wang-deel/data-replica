@@ -190,6 +190,15 @@ explore: churn_contracts {
 #   join: parameters_cs {view_label: "Parameters"}
 # }
 
+explore: vitally_objects {
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${vitally_objects.organization_id} ;;
+  }
+}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }

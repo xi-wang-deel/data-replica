@@ -3,7 +3,8 @@ view: customer_success_manager {
     sql:
       select
         user_id,
-        user_name
+        user_name,
+        user_email
       from analytics.dbt_sales.dim_salesforce_user
       where team ilike '%success%' or department ilike '%success%';;
   }
@@ -15,5 +16,9 @@ view: customer_success_manager {
   dimension: user_name {
     type: string
     sql: ${TABLE}.user_name ;;
+  }
+  dimension: user_email {
+    type: string
+    sql: ${TABLE}.user_email ;;
   }
 }
