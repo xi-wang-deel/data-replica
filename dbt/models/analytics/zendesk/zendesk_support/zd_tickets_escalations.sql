@@ -30,4 +30,4 @@ left join {{ source('zendesk_support', 'ticket_comment') }} comm on e.ticket_id 
 left join {{ source('zendesk_support', 'user') }} u on u.id = comm.user_id
 left join {{ source('zendesk_support', 'group_member') }} grm on u.id = grm.user_id
 left join raw.zendesk_support."GROUP" g on g.id = grm.group_id
-where (g.name in ('Employee Experience L1', 'Employee Experience L2') or comm.id is null)
+where (g.name in ('Employee Experience L1', 'Employee Experience L2', 'Employee Experience', 'HR Experience') or comm.id is null)

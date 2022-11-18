@@ -8,24 +8,24 @@
 with stg_paid_campaign_day_aggr as (
     select
         day,
+        channel_group,
         channel,
         sum(spend) as ad_spend_usd
     from
         {{ ref('paid_performance') }}
     where campaign_group in ('acquisition', 'other')
-    group by 1, 2
-    order by 1 desc
+    group by 1,2,3
 ),
 
 attribution_whole_funnel as (
     select
         period,
+        channel_group,
         channel,
         category,
         sum(occurences) as occurences
     from {{ ref('attribution_whole_funnel') }}
-    group by 1,2,3
-    order by 1 desc,3,2,4 desc
+    group by 1,2,3,4
 ),
 
 other_only as (
@@ -36,37 +36,38 @@ other_only as (
         coalesce(sum(case when channel = 'other' then occurences end),0) as other_total
     from attribution_whole_funnel
     group by 1,2
-    order by 1 desc
 ),
 
 other_split_logic_applied as (
     select
-        attribution_whole_funnel.period,
-        attribution_whole_funnel.channel,
-        attribution_whole_funnel.occurences as attributed,
-        coalesce(other_only.other_total,0) * (attribution_whole_funnel.occurences * 1.0 / sum(attribution_whole_funnel.occurences) over (partition by attribution_whole_funnel.category, attribution_whole_funnel.period)) as unattributed,
-        (attribution_whole_funnel.occurences + ((coalesce(other_only.other_total,0)) * (attribution_whole_funnel.occurences * 1.0 / sum(attribution_whole_funnel.occurences) over (partition by attribution_whole_funnel.category, attribution_whole_funnel.period)))) as unattributed_and_attributed,
-        attribution_whole_funnel.category,
-        coalesce(stg_paid_campaign_day_aggr.ad_spend_usd,0) as ad_spend,
-        attribution_whole_funnel.occurences * 1.0 / sum(attribution_whole_funnel.occurences) over (partition by attribution_whole_funnel.category, attribution_whole_funnel.period) as share_chan_day,
-        coalesce(other_only.total,0) as heap_total,
-        coalesce(other_only.other_total,0) as other_total
+        a.period,
+        a.channel_group,
+        a.channel,
+        a.occurences as attributed,
+        coalesce(o.other_total,0) * (a.occurences * 1.0 / sum(a.occurences) over (partition by a.category, a.period)) as unattributed,
+        (a.occurences + ((coalesce(o.other_total,0)) * (a.occurences * 1.0 / sum(a.occurences) over (partition by a.category, a.period)))) as unattributed_and_attributed,
+        a.category,
+        coalesce(p.ad_spend_usd,0) as ad_spend,
+        a.occurences * 1.0 / sum(a.occurences) over (partition by a.category, a.period) as share_chan_day,
+        coalesce(o.total,0) as heap_total,
+        coalesce(o.other_total,0) as other_total
     from
-        attribution_whole_funnel
-        join other_only
-            on other_only.period = attribution_whole_funnel.period
-            and other_only.category = attribution_whole_funnel.category
-        left join stg_paid_campaign_day_aggr
-            on stg_paid_campaign_day_aggr.day = attribution_whole_funnel.period
-            and stg_paid_campaign_day_aggr.channel = attribution_whole_funnel.channel
-            and other_only.category = 'attribution_uniques'
-    where attribution_whole_funnel.channel != 'other'
+        attribution_whole_funnel as a
+        join other_only as o
+            on o.period = a.period
+            and o.category = a.category
+        left join stg_paid_campaign_day_aggr as p
+            on p.day = a.period
+            and p.channel = a.channel
+            and o.category = 'attribution_uniques'
+    where a.channel != 'other'
 )
 
 --pivot
 select
-    {{ dbt_utils.surrogate_key(['period', 'channel']) }} as pk,
+    {{ dbt_utils.surrogate_key(['period', 'channel_group', 'channel']) }} as pk,
     period,
+    channel_group,
     channel,
     sum(case when category = 'attribution_uniques' then unattributed_and_attributed else 0 end) as uniques,
     sum(case when category = 'attribution_demo_booked' then unattributed_and_attributed else 0 end) as demo_booked,
@@ -75,5 +76,5 @@ select
     sum(case when category = 'attribution_opp_closed_won' then unattributed_and_attributed else 0 end) as opp_closed_won,
     sum(case when category = 'attribution_uniques' then ad_spend else 0 end) as ad_spend
 from other_split_logic_applied
-group by 1,2,3
+group by 1,2,3,4
 order by 2 desc, 3

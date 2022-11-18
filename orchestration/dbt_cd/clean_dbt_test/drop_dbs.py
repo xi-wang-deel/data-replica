@@ -22,8 +22,14 @@ def drop_pr_dbs(pr_number):
     Drop databases related with the PR
     """
     con = snowflake_connection()
-    [con.cursor().execute(f'drop database if exists PR{pr_number}_{db}') for db in PROD_DBS]  
-    con.close()      
+    for db in PROD_DBS:
+        try:
+            con.cursor().execute(f'grant ownership on database PR{pr_number}_{db} to role cloner revoke current grants ')
+        except:
+            continue
+
+    [con.cursor().execute(f'drop database if exists PR{pr_number}_{db}') for db in PROD_DBS]
+    con.close()
     return
 
 

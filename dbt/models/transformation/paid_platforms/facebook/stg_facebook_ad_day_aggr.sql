@@ -1,6 +1,6 @@
 {{ config({
     "schema": "attribution",
-    "tags": ["facebook", "att_model"]
+    "tags": ["facebook"]
   })
 }}
 
@@ -21,6 +21,7 @@ select
     ai.ad_name,
     ai.adset_name as campaign_name,
     --ai.campaign_name,
+    'facebook' as channel_group,
     'facebook_paid_ads' as channel,
     coalesce(sum(ai.impressions), 0) as impressions,
     coalesce(sum(ai.inline_link_clicks), 0) as clicks,

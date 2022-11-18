@@ -10,13 +10,14 @@ with last_invoice_paid as (
         min(i.paid_at) as first_invoice_paid_at,
         max(i.paid_at) as last_invoice_paid_at,
         date_trunc('month', current_date()) - interval '2 month' as churn_cutoff_at,
-        last_day(last_invoice_paid_at) + interval '1 day' as invoice_cutoff_at,
+        max(case when i.paid_at < churn_cutoff_at then i.paid_at end) as window_last_invoice_paid_at,
+        last_day(window_last_invoice_paid_at) + interval '1 day' as invoice_cutoff_at,
         iff(invoice_cutoff_at < churn_cutoff_at, invoice_cutoff_at, churn_cutoff_at) as data_cutoff_at
     from 
         {{ ref('base_invoices') }} i
     where 
         i.is_paid = true
-        and i.paid_at < churn_cutoff_at
+        and i.paid_at < date_trunc('month', current_date()) 
     group by 1
 ),
 
@@ -207,7 +208,10 @@ hr_integrations_synced as (
 select 
     org.organization_id,
     org.created_date as org_deel_created_at,
-    iff(lip.last_invoice_paid_at >= date_trunc('month', current_date()) - interval '2 month', 0, 1) as churned,
+    iff(
+        lip.last_invoice_paid_at < date_trunc('month', current_date()) - interval '2 month'
+        or lip.data_cutoff_at < lip.churn_cutoff_at - interval '1 month'  -- returning customer in last 2 months, but not enough data
+        , 1, 0) as churned,
     coalesce(org.name, '') as org_name,
     coalesce(org.domain, '') as org_domain,
     coalesce(org.type, '') as org_type,
@@ -220,10 +224,11 @@ select
     ltc.team_countries_array,
     lip.last_invoice_paid_at,
     lip.data_cutoff_at,
+    lip.window_last_invoice_paid_at,
     coalesce(le.total_entities, 0) as total_entities,
     coalesce(le.total_company_entities, 0) as total_company_entities,
     coalesce(le.total_entities_with_registration, 0) as total_entities_with_registration,
-    datediff('day', lip.last_invoice_paid_at, lip.data_cutoff_at) as days_since_last_invoice_paid,
+    datediff('day', lip.window_last_invoice_paid_at, lip.data_cutoff_at) as days_since_last_invoice_paid,
     coalesce(invm.total_invoices, 0) as total_invoices,
     coalesce(invm.invoices_paid_3_months, 0) as invoice_paid_3_months,
     coalesce(invm.invoices_paid_6_months, 0) as invoices_paid_6_months,
@@ -272,8 +277,7 @@ from
         on his.organization_id = org.organization_id
 
 where 
-    lip.last_invoice_paid_at is not null  -- has paid at least 1 invoice
-    -- The window for 'test' means they need to have an invoice 2 months ago
+    lip.window_last_invoice_paid_at is not null  -- has paid at least 1 invoice in the churn window
     and month_tenure > 2  -- so we need at least 2 months tenure
 
 -- QA

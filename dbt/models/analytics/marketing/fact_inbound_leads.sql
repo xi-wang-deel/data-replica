@@ -123,7 +123,7 @@ sfdc_download_campaigns as (
         {{ source('salesforce','campaign') }} c
         on cm.campaign_id = c.id
     where cm.lead_id is not null
-        and ((c.name ilike '%paid%' and not c.name ilike '%book a demo%') or c.name ilike '%linkedin ad%')
+        and (c.name ilike '%paid%' or c.name ilike '%linkedin ad%' or c.name ilike '%facebook ad%' or c.name ilike '%email-newsletter%')
     qualify row_number() over (partition by cm.lead_id order by cm.created_date desc) = 1
 ),
 
@@ -202,6 +202,31 @@ select
     coalesce(h.country_first_touch, sf.country_name) as country_first_touch,
     coalesce(h.country_last_touch, sf.country_name) as country_last_touch,
     case
+        when h.channel_group_first_touch is null and sf.lead_source = 'Inbound-Lead Buy' then 'paid-content-syndication'
+        when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'nonpaid'
+        when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Event', 'Inbound - Event', 'Inbound-In-App') then 'nonpaid'
+        when sf.lead_source = 'Inbound-G2' then 'review-sites'
+        when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%linkedin ad%' then 'linkedin'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%facebook ad%' then 'facebook'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%email-newsletter%' then 'email-newsletter'
+        when h.channel_group_first_touch is null then 'other'
+        else h.channel_group_first_touch
+    end as channel_group_first_touch,
+    case
+        when h.channel_group_last_touch is null and sf.lead_source = 'Inbound-Lead Buy' then 'paid-content-syndication'
+        when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'nonpaid'
+        when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Event', 'Inbound - Event', 'Inbound-In-App') then 'nonpaid'
+        when sf.lead_source = 'Inbound-G2' then 'review-sites'
+        when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%linkedin ad%' then 'linkedin'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%facebook ad%' then 'facebook'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%email-newsletter%' then 'email-newsletter'
+        when h.channel_group_last_touch is null then 'other'
+        else h.channel_group_last_touch
+    end as channel_group_last_touch,
+    case
+        when h.channel_first_touch is null and sf.lead_source = 'Inbound-Lead Buy' then 'paid-content-syndication'
         when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
@@ -211,11 +236,13 @@ select
         when sf.lead_source = 'Inbound-G2' then 'g2'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
         when sdc.lead_id is not null and sdc.campaign_name ilike '%linkedin ad%' then 'linkedin_paid_ads'
-        when sdc.lead_id is not null then 'other_paid_ads'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%facebook ad%' then 'facebook_paid_ads'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%email-newsletter%' then 'email-newsletter'
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
     end as channel_first_touch,
     case
+        when h.channel_last_touch is null and sf.lead_source = 'Inbound-Lead Buy' then 'paid-content-syndication'
         when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'partnerships'
         when sf.lead_source = 'Inbound-Self Signup' then 'self_signup'
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
@@ -225,7 +252,8 @@ select
         when sf.lead_source = 'Inbound-G2' then 'g2'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
         when sdc.lead_id is not null and sdc.campaign_name ilike '%linkedin ad%' then 'linkedin_paid_ads'
-        when sdc.lead_id is not null then 'other_paid_ads'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%facebook ad%' then 'facebook_paid_ads'
+        when sdc.lead_id is not null and sdc.campaign_name ilike '%email-newsletter%' then 'email-newsletter'
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch
     end as channel_last_touch,

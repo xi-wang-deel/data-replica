@@ -70,19 +70,6 @@ amends_req_sign as (
     group by 1
 ),
 
-mrr as (
-    select
-        m.organization_id,
-        sum(m.mrr) as mrr,
-        sum(iff(m.pricing_group = 'eor', m.mrr, 0)) as eor_mrr,
-        sum(iff(m.pricing_group = 'contractor', m.mrr, 0)) as contractor_mrr,
-        sum(iff(m.pricing_group = 'shield', m.mrr, 0)) as shield_mrr,
-        sum(iff(m.pricing_group = 'other', m.mrr, 0)) as other_mrr
-    from {{ ref('fact_mrr') }} m
-    where m.month = date_trunc(month, current_date)
-    group by 1
-),
-
 current_revenue_stats as ( -- pull in latest month for running total revenues
     select *
     from {{ ref('organization_revenues_monthly') }}
@@ -258,19 +245,28 @@ select
        crs.contracts_req_sign,
 
        -- MRR
-       coalesce(mrr.mrr, 0) as mrr,
-       coalesce(mrr.eor_mrr, 0) as eor_mrr,
-       coalesce(mrr.contractor_mrr, 0) as contractor_mrr,
-       coalesce(mrr.shield_mrr, 0) as shield_mrr,
-       coalesce(mrr.other_mrr, 0) as other_mrr,
+       coalesce(round(pmrc.mrr_in_usd, 2), 0) as mrr,
+       coalesce(round(pmrc.eor_mrr_in_usd, 2), 0) as eor_mrr,
+       coalesce(round(pmrc.fixed_mrr_in_usd + pmrc.milestone_mrr_in_usd + pmrc.payg_mrr_in_usd, 2), 0) as contractor_mrr,
+       coalesce(round(pmrc.shield_mrr_in_usd, 2), 0) as shield_mrr,
+       coalesce(round(pmrc.other_mrr_in_usd, 2), 0) as other_mrr,
 
        -- METRICS FROM REVENUE
+       round(pmrc.revenue_in_usd, 2) as last_month_revenue,
+       round(pmrc.saas_revenue_in_usd, 2) as last_month_saas_revenue,
+       round(pmrc.non_saas_revenue_in_usd, 2) as last_month_non_saas_revenue,
+
        round(cmrs.total_revenue_in_usd, 2) as total_revenue,
        round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
        round(cmrs.total_contractor_revenue_in_usd, 2) as total_contractor_revenue,
        round(cmrs.total_saas_revenue_in_usd, 2) as total_saas_revenue,
        round(cmrs.total_shield_revenue_in_usd, 2) as total_shield_revenue,
        round(cmrs.total_other_revenue_in_usd, 2) as total_other_revenue,
+
+       round(pmrc.arr_in_usd, 2) as total_arr,
+       round(pmrc.saas_arr_in_usd, 2) as total_saas_arr,
+       round(pmrc.non_saas_arr_in_usd, 2) as total_non_saas_arr,
+
        null::timestamp as deleted_at
 
 from 
@@ -291,8 +287,6 @@ from
         on crs.organization_id = po.organization_id
     left join amends_req_sign ars
         on ars.organization_id = po.organization_id
-    left join mrr
-        on mrr.organization_id = po.organization_id
     left join pts_contracts pts
         on pts.organization_id = po.organization_id
     left join integrations_list il

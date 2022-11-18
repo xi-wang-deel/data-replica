@@ -13,6 +13,7 @@ select
     end as domain,
     country,
     split_part(landing_page, '/', 2) as destination_url,
+    channel_group,
     channel,
     utm_source as source, --utm_source = 'gated_assets' for DR-2859
     utm_medium as medium, --utm_medium = 'pdf' for DR-2859
@@ -23,7 +24,7 @@ select
 from
     {{ ref('base_sessions') }}
 where channel != 'internal_deel_testing'
-group by 1,2,3,4,5,6,7,8
+group by 1,2,3,4,5,6,7,8,9
 )
 
 select
@@ -33,6 +34,7 @@ select
     b.domain,
     b.country,
     b.destination_url,
+    b.channel_group,
     b.channel,
     b.source,
     b.medium,
@@ -40,4 +42,4 @@ select
     sum(b.session) as session,
     sum(b.visitor) as visitor
 from base b
-group by 1,2,3,4,5,6,7,8,9
+group by 1,2,3,4,5,6,7,8,9,10

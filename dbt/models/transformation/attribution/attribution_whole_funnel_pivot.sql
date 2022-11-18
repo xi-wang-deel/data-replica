@@ -6,6 +6,7 @@
 
 select
     period,
+    channel_group,
     channel,
     case
         when campaign = 'APAC-T1_Prosp_SC_GRP-FNC_Sml' then 'APAC-T1_Prosp_SC_HR-GRP-FNC_Sml'
@@ -45,5 +46,4 @@ select
     sum(case when category = 'attribution_converted_to_opp' then occurences else 0 end) as attribution_converted_to_opp,
     sum(case when category = 'attribution_opp_closed_won' then occurences else 0 end) as attribution_opp_closed_won
 from {{ ref('attribution_whole_funnel') }}
-group by 1,2,3
-order by 1 desc, 2,3
+group by 1,2,3,4

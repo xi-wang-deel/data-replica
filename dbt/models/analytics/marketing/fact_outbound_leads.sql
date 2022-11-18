@@ -134,6 +134,16 @@ select
     coalesce(h.country_first_touch, sf.country_name) as country_first_touch,
     coalesce(h.country_last_touch, sf.country_name) as country_last_touch,
     case
+        when sf.partner_ref_code is not null then 'other'
+        when h.channel_first_touch is null then 'other'
+        else h.channel_group_first_touch
+    end as channel_group_first_touch,
+    case
+        when sf.partner_ref_code is not null then 'partnerships'
+        when h.channel_last_touch is null then 'other'
+        else h.channel_group_last_touch
+    end as channel_group_last_touch,
+    case
         when sf.partner_ref_code is not null then 'partnerships'
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch

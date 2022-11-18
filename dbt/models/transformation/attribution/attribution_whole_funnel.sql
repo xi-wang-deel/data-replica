@@ -7,57 +7,63 @@
 with unioned as (
     select
         date_trunc('day', period::timestamp) as period,
+        channel_group,
         channel,
         campaign,
         sum(weight) as occurences,
         'attribution_uniques' as category
     from {{ ref('attribution_uniques') }}
-    group by 1,2,3
+    group by 1,2,3,4
     union all
     select
         date_trunc('day', period::timestamp) as period,
+        channel_group,
         channel,
         campaign,
         sum(weight) as occurences,
         'attribution_object_created' as category
     from {{ ref('attribution_object_created') }}
-    group by 1,2,3
+    group by 1,2,3,4
     union all
     select
         date_trunc('day', period::timestamp) as period,
+        channel_group,
         channel,
         campaign,
         sum(weight) as occurences,
         'attribution_demo_booked' as category
     from {{ ref('attribution_demo_booked') }}
-    group by 1,2,3
+    group by 1,2,3,4
     union all
     select
         date_trunc('day', period::timestamp) as period,
+        channel_group,
         channel,
         campaign,
         sum(weight) as occurences,
         'attribution_demo_completed' as category
     from {{ ref('attribution_demo_completed') }}
-    group by 1,2,3
+    group by 1,2,3,4
     union all
     select
         date_trunc('day', period::timestamp) as period,
+        channel_group,
         channel,
         campaign,
         sum(weight) as occurences,
         'attribution_converted_to_opp' as category
     from {{ ref('attribution_converted_to_opp') }}
-    group by 1,2,3
+    group by 1,2,3,4
     union all
     select
         date_trunc('day', period::timestamp) as period,
+        channel_group,
         channel,
         campaign,
         sum(weight) as occurences,
         'attribution_opp_closed_won' as category
     from {{ ref('attribution_opp_closed_won') }}
-    group by 1,2,3
+    group by 1,2,3,4
 )
 
 select *

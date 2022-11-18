@@ -35,6 +35,7 @@ dag = DAG(
     tags=["marketing", "fivetran"],
     description='Push SendGrid data to Snowflake and build mailing list for marketing',
     sla_miss_callback=slack_miss_sla,
+    max_active_runs = 1,
     catchup=False
 )
 
@@ -42,6 +43,7 @@ stage_sendgrid = FivetranOperator(
     task_id='Stage_Sendgid',
     fivetran_conn_id='fivetran_conn',
     connector_id=sendgrid_id,
+    execution_timeout=timedelta(minutes=60),
     dag=dag
 )
 
@@ -49,6 +51,7 @@ sendgrid_sensor = FivetranSensor(
     task_id='Sendgrid_Sensor',
     fivetran_conn_id='fivetran_conn',
     connector_id=sendgrid_id,
+    execution_timeout=timedelta(minutes=60),
     poke_interval=5,
     dag=dag
 )

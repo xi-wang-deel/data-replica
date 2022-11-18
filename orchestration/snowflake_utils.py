@@ -42,11 +42,15 @@ def clone_db_for_pull_request() -> str:
     con = snowflake_connection()
     prefix = f'PR{PR_NUMBER}_'
     base_qry = """
-    create or replace database {prefix}{db} clone {db};
+    create database if not exists {prefix}{db};
     
 
-    grant ownership on database {prefix}{db} to role cloner;
-    grant ownership on all schemas in database {prefix}{db} to role cloner revoke current grants;
+    grant ownership on database {prefix}{db} to role cloner revoke current grants;
+    create or replace database {prefix}{db} clone {db};
+    grant ownership on database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
+    grant ownership on all schemas in database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
+    grant all on database {prefix}{db} to role cloner; 
+    grant all on all schemas in database {prefix}{db} to role cloner;
     grant ownership on all tables in database {prefix}{db} to role cloner revoke current grants;
     grant ownership on all views in database {prefix}{db} to role cloner revoke current grants;
     grant ownership on all functions in database {prefix}{db} to role cloner revoke current grants;

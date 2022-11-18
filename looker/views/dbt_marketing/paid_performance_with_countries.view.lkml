@@ -28,6 +28,11 @@ view: paid_performance_with_countries {
     sql: ${TABLE}."COMPANY_SIZE" ;;
   }
 
+  dimension: channel_group {
+    type: string
+    sql: ${TABLE}."CHANNEL_GROUP" ;;
+  }
+
   dimension: channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;

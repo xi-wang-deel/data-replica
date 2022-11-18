@@ -1,9 +1,10 @@
-{{ config(
-    materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "revenue",
-    tags = ["hourly", "revenue"]
-) }}
+{{
+  config(
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['hourly', 'revenue']
+  )
+}}
 
 -- TODO:
 -- Make model incremental
@@ -661,6 +662,32 @@ with revenue_union as (
 
     union all
     select
+        null as transaction_id,
+        null as invoice_id,
+        null as invoice_oid,
+        contract_id,
+        41 as revenue_stream_id,
+        null as payment_method,
+        null as profile_id,
+        null as team_id,
+        false as is_card_transaction,
+        event_timestamp::date as revenue_date,
+        event_timestamp::date as sales_revenue_date,
+        'premium_share_revenue' as type,
+        'USD',
+        revenue_premium_share_usd,
+        revenue_premium_share_usd,
+        1 as fx_rate
+    from {{ ref('base_eor_healthcare_events') }}
+    where
+        revenue_premium_share_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+    select
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -705,6 +732,7 @@ with revenue_union as (
     from {{ source('google_sheets', 'revenues_manual_input') }}
     where
         revenue_date <= '{{ max_date }}'
+        and revenue_stream_id not in (41)
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
@@ -733,6 +761,17 @@ with revenue_union as (
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
+),
+
+profiles_to_split_input as ( -- prevention in case base_profile_team_mapping will have refresh issues
+    select
+        profile_id,
+        date,
+        profile_type,
+        team_id,
+        sum(count(1)) over(partition by profile_id, date, profile_type) as team_count
+    from {{ ref('base_profile_team_mapping') }}
+    group by 1,2,3,4
 )
 
 select
@@ -743,39 +782,39 @@ select
     ru.invoice_id,
     ru.invoice_oid,
     ru.contract_id,
-    ifnull(ru.team_id, t.team_id) as team_id,
+    ifnull(ru.team_id, ptsi.team_id) as team_id,
     ru.is_card_transaction,
     ru.profile_id::int as profile_id,
     case
-        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, t.team_id) = 28804 then 7594
-        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, t.team_id) = 110111 then 25710
-        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, t.team_id) = 110113 then 25022
-        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, t.team_id) = 110116 then 3562
-        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, t.team_id) = 110293 then 9644
-        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, t.team_id) = 110447 then 28893
-        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, t.team_id) = 112149 then 5123
-        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, t.team_id) = 112592 then 26627
+        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 28804 then 7594
+        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110111 then 25710
+        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110113 then 25022
+        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110116 then 3562
+        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110293 then 9644
+        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110447 then 28893
+        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 112149 then 5123
+        when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 112592 then 26627
         else te.organization_id
     end as organization_id,
     ru.type as revenue_stream_type,
     ru.payment_method,
     p.created_at as profile_created_date,
-    ru.revenue_in_usd / ifnull(t.team_count, 1) as revenue_in_usd,
-    ru.amount_in_local_currency / ifnull(t.team_count, 1) as revenue_in_local_currency,
+    ru.revenue_in_usd / ifnull(ptsi.team_count, 1) as revenue_in_usd,
+    ru.amount_in_local_currency / ifnull(ptsi.team_count, 1) as revenue_in_local_currency,
     ru.currency,
     ru.fx_rate,
-    {{ dbt_utils.surrogate_key(['ru.transaction_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_stream_id', 'ifnull(ru.team_id, t.team_id)', 'ru.type']) }} as revenue_key
+    {{ dbt_utils.surrogate_key(['ru.transaction_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_date', 'ru.revenue_stream_id', 'ifnull(ru.team_id, ptsi.team_id)', 'ru.type']) }} as revenue_key
 from
     revenue_union ru
     left join {{ date_snapshot('profile_snapshot', 'profile_id') }} p
         on p.profile_id = ru.profile_id
-    left join {{ ref('base_profile_team_mapping') }} t
-        on ru.profile_id = t.profile_id
-        and ru.revenue_date = t.date
-        and t.profile_type = p.profile_type
+    left join profiles_to_split_input ptsi
+        on ru.profile_id = ptsi.profile_id
+        and ru.revenue_date = ptsi.date
+        and p.profile_type = ptsi.profile_type
         and ru.team_id is null
     left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
-        on te.team_id = ifnull(ru.team_id, t.team_id)
+        on te.team_id = ifnull(ru.team_id, ptsi.team_id)
 where
     ifnull(ru.profile_id, 0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815
     and {{ filter_out_test_profile_id('ru.profile_id') }} -- TODO: this should be only in one place before/after snapshot

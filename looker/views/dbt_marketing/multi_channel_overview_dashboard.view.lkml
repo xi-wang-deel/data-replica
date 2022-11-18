@@ -16,6 +16,11 @@ view: multi_channel_overview_dashboard {
     sql: CAST(${TABLE}."PERIOD" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: channel_group {
+    type: string
+    sql: ${TABLE}."CHANNEL_GROUP" ;;
+  }
+
   dimension: channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;

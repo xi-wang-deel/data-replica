@@ -90,13 +90,15 @@ view: tickets_status_duration {
   dimension: ex_actionable_duration_hours {
     group_label: "Employee experience dimensions"
     type: number
-    sql: ${TABLE}."OPEN_STATUS_DURATION_HOURS" + ${TABLE}."NEW_STATUS_DURATION_HOURS";;
+    sql: coalesce(${TABLE}."OPEN_STATUS_DURATION_HOURS",0) + coalesce(${TABLE}."NEW_STATUS_DURATION_HOURS",0);;
+    value_format_name: duration_hours
   }
 
   dimension: actionable_duration_hours {
     group_label: "General dimensions"
     type: number
     sql: ifnull(${TABLE}."OPEN_STATUS_DURATION_HOURS",0) + ifnull(${TABLE}."NEW_STATUS_DURATION_HOURS",0) + ifnull(${TABLE}."PENDING_STATUS_DURATION_HOURS",0) + ifnull(${TABLE}."HOLD_STATUS_DURATION_HOURS",0) ;;
+    value_format_name: duration_hours
   }
 
   ### MEASURES ###
@@ -105,95 +107,111 @@ view: tickets_status_duration {
     group_label: "General measures"
     type: average
     sql: ${closed_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_ex_closed_status_duration_hours {
     group_label: "Employee experience measures"
     type: average
     sql: ${ex_closed_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_ex_hold_status_duration_hours {
     group_label: "Employee experience measures"
     type: average
     sql: ${ex_hold_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_ex_new_status_duration_hours {
     group_label: "Employee experience measures"
     type: average
     sql: ${ex_new_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_ex_open_status_duration_hours {
     group_label: "Employee experience measures"
     type: average
     sql: ${ex_open_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_ex_pending_status_duration_hours {
     group_label: "Employee experience measures"
     type: average
     sql: ${ex_pending_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_ex_solved_status_duration_hours {
     group_label: "Employee experience measures"
     type: average
     sql: ${ex_solved_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_ex_actionable_duration_hours {
     group_label: "Employee experience measures"
     type: average
     sql: ${ex_actionable_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: median_ex_actionable_duration_hours {
     group_label: "Employee experience measures"
     type: number
     sql: median(${ex_actionable_duration_hours}) ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_actionable_duration_hours {
     group_label: "General measures"
     type: average
     sql: ${actionable_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: median_actionable_duration_hours {
     group_label: "General measures"
     type: number
     sql: median(${actionable_duration_hours}) ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_hold_status_duration_hours {
     group_label: "General measures"
     type: average
     sql: ${hold_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_new_status_duration_hours {
     group_label: "General measures"
     type: average
     sql: ${new_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_open_status_duration_hours {
     group_label: "General measures"
     type: average
     sql: ${open_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_pending_status_duration_hours {
     group_label: "General measures"
     type: average
     sql: ${pending_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 
   measure: avg_solved_status_duration_hours {
     group_label: "General measures"
     type: average
     sql: ${solved_status_duration_hours} ;;
+    value_format_name: duration_hours
   }
 }

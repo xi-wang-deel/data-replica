@@ -90,6 +90,22 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."RESOLVED_AT" ;;
   }
 
+  dimension_group: due_date{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    #convert_tz: no
+    #datatype: date
+    sql: ${TABLE}."DUE_DATE" ;;
+  }
+
     dimension: id {
       type: number
       primary_key: yes
@@ -612,6 +628,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."REASONS_FOR_HANDOVER_AUTHOR_NAME" ;;
   }
 
+  dimension: payroll_product_area {
+    type: string
+    sql: ${TABLE}."PAYROLL_PRODUCT_AREA" ;;
+  }
+
   dimension: was_escalated_to_enginnering {
     label: "Was Escalated to Engineering"
     type: yesno
@@ -1042,6 +1063,22 @@ dimension_group: sla_start_timer{
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_day_quarter}
     END ;;
   }
+
+  dimension: is_resolved_before_due_date  {
+    type: yesno
+    sql:  case
+              when ${resolution_day_raw} < ${due_date_raw} then true end;;
+  }
+
+
+  dimension: is_resolved_before_due_date_minus_1_day  {
+    type: yesno
+    sql:  case
+      when (${created_day_date} = ${due_date_date} and ${created_day_date} = (${resolution_day_date})) then true
+      when ${resolution_day_raw} < (${due_date_raw} - interval '1 day') then true end;;
+  description: "True if Resolved -1 day before due_date. If tickets creation date equals due_date is True"
+  }
+
 #######################
 #      MEASURES       #
 #######################

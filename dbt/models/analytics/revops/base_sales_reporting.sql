@@ -16,9 +16,9 @@
 with mrr as (
     select
         contract_id,
-        sum(mrr) as mrr
-    from {{ ref('fact_mrr') }}
-    where month = date_trunc(month, current_date)
+        sum(mrr_in_usd) as mrr
+    from {{ ref('fact_revenues') }}
+    where to_char(revenue_date, 'YYYY-MM') = to_char(current_date() - interval '1 month', 'YYYY-MM')
     group by 1
 ),
 

@@ -7,8 +7,9 @@
 
 with final_heap_model as (
     (select
-        period,
+        period::date as period,
         country,
+        channel_group,
         channel,
         campaign,
         company_size,
@@ -23,14 +24,13 @@ with final_heap_model as (
         {{ ref('attribution_whole_funnel_countries') }}
     where
         period >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'google_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra',
-                        'reddit_paid_ads', 'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today',
-                        'owler', 'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
-    group by 1,2,3,4,5)
+        and channel_group not in ('other', 'nonpaid', 'internal_deel_testing', 'organic')
+    group by 1,2,3,4,5,6)
     union
     (select distinct
         day as period,
         country,
+        channel_group,
         channel,
         campaign_name as campaign,
         null as company_size,
@@ -43,11 +43,13 @@ with final_heap_model as (
         0 as attribution_revenue
     from --transformation.dbt_attribution.stg_linkedin_campaign_day_country_aggr l
         {{ ref('stg_linkedin_campaign_day_country_aggr') }}
+     where country = 'linkedin'
     ) --added to have linkedin country for join later
     union
     (select distinct
         day as period,
         country,
+        channel_group,
         channel,
         campaign_name as campaign,
         null as company_size,
@@ -80,9 +82,7 @@ all_platform_data_other as (
     from --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
         {{ ref('stg_paid_campaign_day_country_aggr') }}
     where day >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads', 'quora_paid_ads', 'capterra', 'reddit_paid_ads',
-                        'natural_intelligence', 'peoplemanagingpeople', 'other_paid_ads', 'shortlister', 'tlnt', 'personnel-today', 'owler',
-                        'fast-company-compass', 'financial-blind-spot', 'top-business-tech', 'startup-curated')
+        and channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads')
 ),
 
 final_table_base as (
@@ -90,6 +90,7 @@ select
     coalesce(a.day, b.day, fhm.period)::date as day,
     coalesce(a.country, b.country, fhm.country) as country,
     coalesce(fhm.company_size, a.company_size, b.company_size) as company_size,
+    coalesce(a.channel_group, b.channel_group, fhm.channel_group) as channel_group,
     coalesce(a.channel, b.channel, fhm.channel) as channel,
     coalesce(a.campaign_name, b.campaign_name, fhm.campaign,'campaign_not_available') as campaign,
     coalesce(a.clicks, b.clicks, 0) as clicks,
@@ -132,6 +133,7 @@ select
     f.day,
     f.country,
     f.company_size,
+    f.channel_group,
     f.channel,
     coalesce(o.campaign_name, f.campaign) as campaign,
     f.clicks,
@@ -150,10 +152,11 @@ left join google_id_overwrite o
 )
 
 select
-    {{ dbt_utils.surrogate_key(['f.day', 'f.country', 'f.company_size', 'f.channel', 'f.campaign', 'campaign_type', 'campaign_region']) }} as pk,
+    {{ dbt_utils.surrogate_key(['f.day', 'f.country', 'f.company_size', 'f.channel', 'f.campaign', 'campaign_type', 'ad_type', 'campaign_region', 'tier']) }} as pk,
     f.day,
     f.country,
     f.company_size,
+    f.channel_group,
     f.channel,
     f.campaign,
     coalesce(dc.campaign_type, 'not-matched') as campaign_type,
@@ -161,17 +164,17 @@ select
     coalesce(dc.ad_type, 'not-matched') as ad_type,
     ifnull(iff(dc.campaign_region is null, c.deel_region, dc.campaign_region), 'not-matched') as campaign_region,
     rt.region_tier as tier,
-    f.clicks,
-    f.impressions,
-    f.spend,
-    case when dc.campaign_group = 'acquisition' then coalesce(f.spend, 0) end as spend_acq,
-    f.uniques,
-    f.object_created,
-    f.demo_booked,
-    f.demo_completed,
-    f.converted_to_opp,
-    f.opp_closed_won,
-    f.revenue
+    sum(f.clicks) as clicks,
+    sum(f.impressions) as impressions,
+    sum(f.spend) as spend,
+    sum(case when dc.campaign_group = 'acquisition' then coalesce(f.spend, 0) end) as spend_acq,
+    sum(f.uniques) as uniques,
+    sum(f.object_created) as object_created,
+    sum(f.demo_booked) as demo_booked,
+    sum(f.demo_completed) as demo_completed,
+    sum(f.converted_to_opp) as converted_to_opp,
+    sum(f.opp_closed_won) as opp_closed_won,
+    sum(f.revenue) as revenue
 from final_table f
 left join --analytics.dbt_marketing.dim_campaign dc
         {{ ref('dim_campaign') }} as dc
@@ -184,3 +187,4 @@ left join --raw.google_sheets.dim_region_tiers rt
     {{ source('google_sheets','dim_region_tiers') }} as rt
     on c.name = rt.country_name
     and c.deel_region = rt.deel_region
+group by 1,2,3,4,5,6,7,8,9,10,11,12

@@ -1,6 +1,6 @@
 {{ config({
     "schema": "attribution",
-    "tags": ["bing", "att_model"]
+    "tags": ["bing"]
   }) }}
 
 with campaign_history as (
@@ -16,6 +16,7 @@ select
     abc.country,
     abc.campaign_id::varchar(256) as campaign_id,
     ch.campaign_name,
+    'bing' as channel_group,
     'bing_paid_ads' as channel,
     sum(coalesce(abc.clicks,0)) as clicks,
     sum(coalesce(abc.impressions,0)) as impressions,
@@ -24,5 +25,5 @@ select
 from {{ source('bing_ads','user_location_performance_daily_report') }} abc
 left join campaign_history ch
     on abc.campaign_id = ch.campaign_id
-group by 1,2,3,4,5
+group by 1,2,3,4
 order by 1 desc

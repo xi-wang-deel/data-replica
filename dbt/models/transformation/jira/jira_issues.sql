@@ -28,6 +28,7 @@ with user_group_array as (
         'Core Ops',
         'Global Mobility',
         'Employee Experience',
+        'HR Experience',
         'Revenue Operations',
         'Technical Operations')
     group by 1
@@ -61,7 +62,7 @@ issues as (
         u3.email as reporter_email,
         u2.name as lead_name,
         gr.group_name as user_group_dev,
-        iff(gr3.group_name = 'Employee Experience', true, false) as is_reporter_employee_experience,
+        iff(gr3.group_name in ('Employee Experience', 'HR Experience'), true, false) as is_reporter_employee_experience,
         coalesce(prio.name, 'No priority') as priority,
         case
             when prio.name = 'Urgent' then '1) Urgent'
@@ -116,7 +117,7 @@ issues as (
             and lower(gr.group_name) = 'dev'
         left join {{ source('jira','user_group') }} as gr3
             on gr3.user_id = u3.id
-            and gr3.group_name = 'Employee Experience'
+            and gr3.group_name in ('Employee Experience', 'HR Experience')
         left join user_group_array as uga_rep
             on uga_rep.user_id = ji.reporter
     where ji._fivetran_deleted = false
@@ -268,17 +269,20 @@ gtm_caused_by_issue_financial_implications as (
         fo.name as caused_by_issue_financial_implications
     from
         {{source('jira','issue_link') }} as il
-        left join {{ source('jira','issue') }} as ji
+        join {{ source('jira','issue') }} as ji
                 on ji.id = il.issue_id
-        left join {{ source('jira','issue') }} as ji2
+                and ji._fivetran_deleted = false
+        join {{ source('jira','issue') }} as ji2
                 on ji2.id = il.related_issue_id
-        left join {{ source('jira','issue_field_history') }} as ifh
+                and ji._fivetran_deleted = false
+        join {{ source('jira','issue_field_history') }} as ifh
                 on ji2.id = ifh.issue_id
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
+        join {{ source('jira','field_option') }} as fo
+                on fo.id::text = ifh.value::text
     where
-        lower(ifh.field_id) in ('customfield_10924')
+        lower(ifh.field_id) in ('customfield_11181')
         and ifh.is_active
+        and fo.name is not null
 ),
 
 gtm_stakeholders as (
@@ -1474,6 +1478,7 @@ labels_array as (
         array_agg(multi2.value) as labels_array
     from {{ source('jira','issue_multiselect_history') }} as multi2
     where multi2.is_active ilike '%true%'
+    and multi2.field_id = 'labels'
     group by 1
 ),
 
@@ -1548,6 +1553,19 @@ zd_escalator as (
         lower(ifh.field_id) in ('customfield_10879')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
+),
+
+payroll_product_area as (
+    select
+        ifh.issue_id,
+        fo.name as payroll_product_area
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_10938')
+        and ifh.is_active
 ),
 
 combine as (
@@ -1751,7 +1769,8 @@ combine as (
         cbci.ct_child_issues,
         cbci.ct_closed_child_issues,
         alc.all_countries,
-        isr.is_customer_request
+        isr.is_customer_request,
+        ppa.payroll_product_area
 
     from
         issues as ilsp
@@ -1913,6 +1932,8 @@ combine as (
             on alc.issue_id = ilsp.issue_id
         left join is_customer_request as isr
             on isr.issue_id = ilsp.issue_id
+        left join payroll_product_area as ppa
+            on ppa.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -2048,7 +2069,8 @@ select
     ct_child_issues,
     ct_closed_child_issues,
     all_countries,
-    is_customer_request
+    is_customer_request,
+    payroll_product_area
 
 from combine
 

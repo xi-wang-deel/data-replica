@@ -32,6 +32,7 @@ joined as (
     usdf.time_of_submission,
     bs.heap_session_time,
     bs.country,
+    bs.channel_group,
     bs.channel,
     bs.device_type,
     bs.utm_campaign,
@@ -74,6 +75,7 @@ other_cleaned as (
         jo.time_of_submission,
         jo.heap_session_time,
         jo.country,
+        jo.channel_group,
         jo.channel,
         jo.device_type,
         jo.utm_campaign,
@@ -98,6 +100,8 @@ attribution_added as (
         last_value(country respect nulls) over (partition by work_email order by heap_session_time asc) as country_last_touch,
         first_value(device_type respect nulls) over (partition by work_email order by heap_session_time asc) as device_first_touch,
         last_value(device_type respect nulls) over (partition by work_email order by heap_session_time asc) as device_last_touch,
+        first_value(channel_group respect nulls) over (partition by work_email order by heap_session_time asc) as channel_group_first_touch,
+        last_value(channel_group respect nulls) over (partition by work_email order by heap_session_time asc) as channel_group_last_touch,
         first_value(channel respect nulls) over (partition by work_email order by heap_session_time asc) as channel_first_touch,
         last_value(channel respect nulls) over (partition by work_email order by heap_session_time asc) as channel_last_touch,
         first_value(utm_campaign respect nulls) over (partition by work_email order by heap_session_time asc) as campaign_first_touch,
@@ -119,6 +123,20 @@ backfill as (
         null as country_last_touch,
         null as device_first_touch,
         null as device_last_touch,
+        case
+            when lb.utm_source = 'google' then 'google'
+            when lb.utm_source = 'bing' then 'bing'
+            when lb.utm_source = 'facebook' then 'facebook'
+            when lb.utm_source = 'linkedin' then 'linkedin'
+            when lb.utm_source = 'capterra' then 'review-sites'
+        end as channel_group_first_touch,
+        case
+            when lb.utm_source = 'google' then 'google'
+            when lb.utm_source = 'bing' then 'bing'
+            when lb.utm_source = 'facebook' then 'facebook'
+            when lb.utm_source = 'linkedin' then 'linkedin'
+            when lb.utm_source = 'capterra' then 'review-sites'
+        end as channel_group_last_touch,
         case
             when lb.utm_source = 'google' then 'google_paid_ads'
             when lb.utm_source = 'bing' then 'bing_paid_ads'
@@ -154,6 +172,8 @@ select distinct
     country_last_touch,
     device_first_touch,
     device_last_touch,
+    channel_group_first_touch,
+    channel_group_last_touch,
     channel_first_touch,
     channel_last_touch,
     campaign_first_touch,

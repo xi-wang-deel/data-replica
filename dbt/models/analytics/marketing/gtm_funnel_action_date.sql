@@ -18,6 +18,7 @@ unioned as (
         campaign_region,
         tier,
         no_of_contractors,
+        channel_group,
         channel,
         campaign,
         ad,
@@ -26,7 +27,7 @@ unioned as (
         sum(object_created) as occurences
     from leads_data
     where object_created > 0
-    group by 1,2,3,4,5,6,7,8,9
+    group by 1,2,3,4,5,6,7,8,9,10
     union all
     select
         date_trunc('day', created_date) as date,
@@ -34,6 +35,7 @@ unioned as (
         campaign_region,
         tier,
         no_of_contractors,
+        channel_group,
         channel,
         campaign,
         ad,
@@ -42,7 +44,7 @@ unioned as (
         sum(demo_booked) as occurences
     from leads_data
     where demo_booked > 0
-    group by 1,2,3,4,5,6,7,8,9
+    group by 1,2,3,4,5,6,7,8,9,10
     union all
     select
         date_trunc('day', coalesce(first_demo_date, created_date)) as date,
@@ -50,6 +52,7 @@ unioned as (
         campaign_region,
         tier,
         no_of_contractors,
+        channel_group,
         channel,
         campaign,
         ad,
@@ -58,7 +61,7 @@ unioned as (
         sum(demo_completed) as occurences
     from leads_data
     where demo_completed > 0
-    group by 1,2,3,4,5,6,7,8,9
+    group by 1,2,3,4,5,6,7,8,9,10
     union all
     select
         date_trunc('day', converted_date) as date,
@@ -66,6 +69,7 @@ unioned as (
         campaign_region,
         tier,
         no_of_contractors,
+        channel_group,
         channel,
         campaign,
         ad,
@@ -74,7 +78,7 @@ unioned as (
         sum(converted_to_opp) as occurences
      from leads_data
     where converted_to_opp > 0
-    group by 1,2,3,4,5,6,7,8,9
+    group by 1,2,3,4,5,6,7,8,9,10
 ),
 
 pivoted as (
@@ -84,6 +88,7 @@ pivoted as (
     u.campaign_region,
     u.tier,
     u.no_of_contractors,
+    u.channel_group,
     u.channel,
     u.campaign,
     u.ad,
@@ -93,7 +98,7 @@ pivoted as (
     coalesce(sum(case when u.category = 'demo_completed' then u.occurences end),0) as demo_completed,
     coalesce(sum(case when u.category = 'converted_to_opp' then u.occurences end),0) as converted_to_opp
 from unioned u
-group by 1,2,3,4,5,6,7,8,9
+group by 1,2,3,4,5,6,7,8,9,10
 )
 
 select
@@ -103,6 +108,7 @@ select
     u.campaign_region,
     u.tier,
     u.no_of_contractors,
+    u.channel_group,
     u.channel,
     u.campaign,
     u.ad,
@@ -112,5 +118,5 @@ select
     sum(demo_completed) as demo_completed,
     sum(converted_to_opp) as converted_to_opp
 from pivoted u
-group by 1,2,3,4,5,6,7,8,9,10
+group by 1,2,3,4,5,6,7,8,9,10,11
 

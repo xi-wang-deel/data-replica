@@ -395,6 +395,7 @@ view: salesforce_model {
     sql: ${TABLE}."EXPECTED_SHIELD" ;;
   }
 
+
   dimension: ready_for_onboarding {
     group_label: "Opportunities"
     type: string
@@ -531,6 +532,27 @@ view: salesforce_model {
     group_label: "Accounts"
     type: string
     sql: ${TABLE}."SPECIALITIES" ;;
+  }
+
+
+  dimension: is_reseller {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."IS_RESELLER" ;;
+  }
+
+
+  dimension: partner_type {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."PARTNER_TYPE" ;;
+  }
+
+
+  dimension: record_type_id {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."RECORD_TYPE_ID" ;;
   }
 
 ############

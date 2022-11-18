@@ -1,6 +1,6 @@
 {{ config({
     "schema": "attribution",
-    "tags": ["google", "att_model"]
+    "tags": ["google"]
   }) }}
 
 select
@@ -8,6 +8,7 @@ select
     iff(cou.name is null, 'restricted_country_' || cmp.country_criterion_id, cou.name) as country,
     cmp.campaign_id::varchar(256) as campaign_id,
     cmp.campaign_name,
+    'google' as channel_group,
     'google_paid_ads' as channel,
     sum(coalesce(cmp.clicks,0)) as clicks,
     sum(coalesce(cmp.impressions,0)) as impressions,
@@ -15,5 +16,4 @@ select
 from {{ source('google_ads_new_api','user_location_campaign_view') }} as cmp
 left join {{ source('google_ads_new_api','geo_target') }} as cou
     on cmp.country_criterion_id = cou.id
-group by 1,2,3,4,5
-order by 1 desc
+group by 1,2,3,4

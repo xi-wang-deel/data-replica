@@ -1,6 +1,6 @@
 {{ config({
     "schema": "hubspot",
-    "tags": ["hubspot", "att_model"]
+    "tags": ["hubspot"]
   })
  }}
 /*

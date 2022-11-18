@@ -182,7 +182,7 @@ select
     ji.number_of_assignees,
     ji.number_of_comments,
     case
-        when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Employee Experience' then 'Employee Experience Service Desk'
+        when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ct2.escalated_to in ('Employee Experience', 'HR Experience') then 'Employee Experience Service Desk'
         when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Engineering' then 'TechOps - Product Bug Reporting & Technical Operations Request'
         when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Core Operations' then 'Core Operations Service Desk'
         when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ct2.escalated_to = 'Legal' then 'Legal Service Desk'
@@ -267,6 +267,7 @@ select
     ji.ct_closed_child_issues,
     ji.all_countries,
     ji.is_customer_request,
+    ji.payroll_product_area,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached

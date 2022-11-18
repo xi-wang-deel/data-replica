@@ -43,7 +43,7 @@ view: fact_eor_benefit_revenues {
 
   dimension: total_benefits_revenue_usd {
     type: number
-    sql: ${TABLE}."TOTAL_BENEFITS_REVENUE_USD" ;;
+    sql: coalesce(${pension_fee_usd}, 0) + coalesce(${health_fee_usd}, 0) + coalesce(${revenue_premium_share_usd}, 0) ;;
     value_format_name: currency_value_format
   }
 

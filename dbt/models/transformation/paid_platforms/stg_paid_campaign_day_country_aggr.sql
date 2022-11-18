@@ -60,6 +60,7 @@ select
     end as country,
     campaign_id,
     campaign_name,
+    channel_group,
     channel,
     clicks,
     impressions,

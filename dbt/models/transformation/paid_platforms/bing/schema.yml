@@ -16,12 +16,14 @@ models:
           description: Name of campaign specified in campaign platform
           tests:
             - not_null
+        - name: channel_group
+          description: Group of platform the metrics are from
+          tests:
+            - not_null
         - name: channel
           description: Platform the metrics are from
           tests:
             - not_null
-            - accepted_values:
-                values: ['bing_paid_ads']
 
     - name: stg_bing_campaign_day_country_aggr
       description: "Aggregated daily data from paid platform with campaigns performance, split by country"
@@ -38,10 +40,12 @@ models:
           description: Name of campaign specified in campaign platform
           tests:
             - not_null
+        - name: channel_group
+          description: Group of platform the metrics are from
+          tests:
+            - not_null
         - name: channel
           description: Platform the metrics are from
           tests:
             - not_null
-            - accepted_values:
-                values: [ 'bing_paid_ads' ]
 

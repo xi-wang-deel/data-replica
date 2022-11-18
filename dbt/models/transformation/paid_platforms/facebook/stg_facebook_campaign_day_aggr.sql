@@ -1,6 +1,6 @@
 {{ config({
     "schema": "attribution",
-    "tags": ["facebook", "att_model"]
+    "tags": ["facebook"]
   })
 }}
 
@@ -29,6 +29,7 @@ select
     date_trunc('day',ai.date) as day,
     c.campaign_id,
     ai.adset_name as campaign_name,
+    'facebook' as channel_group,
     'facebook_paid_ads' as channel,
     sum(coalesce(ai.inline_link_clicks,0)) as clicks,
     sum(coalesce(ai.impressions,0)) as impressions,
@@ -42,5 +43,5 @@ left join adset_insights_actions aia
     and ai.date = aia.date
 left join campaign_history c
     on ai.adset_name = c.campaign_name
-group by 1,2,3,4
+group by 1,2,3
 order by 1 desc

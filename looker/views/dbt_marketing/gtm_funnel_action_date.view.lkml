@@ -36,6 +36,11 @@ view: gtm_funnel_action_date {
     sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
   }
 
+  dimension: channel_group {
+    type: string
+    sql: ${TABLE}."CHANNEL_GROUP" ;;
+  }
+
   dimension: channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;

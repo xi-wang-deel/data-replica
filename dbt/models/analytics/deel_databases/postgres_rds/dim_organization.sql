@@ -143,19 +143,6 @@ fake_org_definition as (
         and count(distinct to_char(re.revenue_date, 'YYYY-MM')) = 1
 ),
 
-first_and_last_paid_invoice_per_org as (
-    select
-        dt.organization_id,
-        min(iff(ins.is_paid = true and ins.type in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'), ins.paid_at, null))::date as first_deposit_date,
-        min(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as first_payment_date,
-        max(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as last_payment_date,
-        min(ins.first_due_date) as first_due_date
-    from {{ ref('base_invoices') }} ins
-        join {{ ref('dim_team') }} dt
-            on dt.team_id = ins.team_id
-    group by 1
-),
-
 churn_input as (
     select
         fr.organization_id,
@@ -248,31 +235,22 @@ active_gp_contract_stats as (
     group by 1
 ),
 
-mrr as (
-    select
-        organization_id,
-        round(sum(mrr)) as sum_mrr,
-        sum(iff(pricing_group = 'eor', mrr, 0)) as sum_eor_mrr,
-        sum(iff(pricing_group = 'milestone', mrr, 0)) as sum_milestone_mrr,
-        sum(iff(pricing_group = 'fixed', mrr, 0)) as sum_fixed_mrr,
-        sum(iff(pricing_group = 'payg', mrr, 0)) as sum_payg_mrr,
-        sum(iff(pricing_group = 'shield', mrr, 0)) as sum_shield_mrr,
-        sum(iff(pricing_group = 'gp', mrr, 0)) as sum_gp_mrr
-    from {{ ref('fact_mrr') }}
-    where month = date_trunc(month, current_date)
-    group by 1
+previous_month_mrr as ( -- pull in previous month for comparison revenue values
+    select *
+    from {{ ref('organization_revenues_monthly') }}
+    where month_date = date_trunc(month, current_date) - interval '1 Month'
 )
 
 
 select distinct
     bo.organization_id,
     coalesce(fdfo.first_org_date, bo.created_at) as created_date,
-    iff(falpipo.first_deposit_date is null or falpipo.first_payment_date is null, coalesce(falpipo.first_deposit_date, falpipo.first_payment_date), least(falpipo.first_deposit_date, falpipo.first_payment_date)) as first_payment_date_including_deposits,
-    falpipo.first_due_date,
-    falpipo.first_deposit_date,
-    falpipo.first_payment_date,
-    falpipo.last_payment_date,
-    datediff('months', first_payment_date_including_deposits, current_date()) as org_age_in_months,
+    bo.first_payment_date_including_deposits,
+    bo.first_due_date,
+    bo.first_deposit_date,
+    bo.first_payment_date,
+    bo.last_payment_date,
+    datediff('months', bo.first_payment_date_including_deposits, current_date()) as org_age_in_months,
     iff(fod.organization_id is not null, true, false) as is_fake_org,
     ssa.account_id,
     ssa.account_type,
@@ -333,12 +311,13 @@ select distinct
     gpc.count_gp_contracts_active,
 
     -- Current MRR
-    mrr.sum_mrr,
-    mrr.sum_eor_mrr,
-    mrr.sum_milestone_mrr,
-    mrr.sum_fixed_mrr,
-    mrr.sum_payg_mrr,
-    mrr.sum_shield_mrr,
+    mrr.mrr_in_usd as sum_mrr,
+    mrr.eor_mrr_in_usd as sum_eor_mrr,
+    mrr.milestone_mrr_in_usd as sum_milestone_mrr,
+    mrr.fixed_mrr_in_usd as sum_fixed_mrr,
+    mrr.payg_mrr_in_usd as sum_payg_mrr,
+    mrr.shield_mrr_in_usd as sum_shield_mrr,
+    mrr.other_mrr_in_usd as sum_other_mrr,
     -- mrr.gp_mrr -- TODO to be added later once invoices for GP are there, or after revising MRR
 
     -- TODO: Remove window functions
@@ -383,8 +362,6 @@ from {{ ref('base_organization') }} bo
         on bo.organization_id = ocfle.organization_id
     left join fake_org_definition fod
         on fod.organization_id = bo.organization_id
-    left join first_and_last_paid_invoice_per_org falpipo
-        on falpipo.organization_id = bo.organization_id
     left join churn_input chi
         on chi.organization_id = bo.organization_id
     left join contracts_input ci
@@ -397,5 +374,5 @@ from {{ ref('base_organization') }} bo
         on acs.organization_id = bo.organization_id
     left join active_gp_contract_stats gpc
         on gpc.organization_id = bo.organization_id
-    left join mrr
+    left join previous_month_mrr mrr
         on mrr.organization_id = bo.organization_id

@@ -1,6 +1,6 @@
 {{ config({
     "schema": "attribution",
-    "tags": ["facebook", "att_model"]
+    "tags": ["facebook"]
   }) }}
 
 with campaign_history as (
@@ -17,6 +17,7 @@ select
     coalesce(iff(aci.country = 'XK', 'Kosovo', dc.name),'unknown') as country,
     c.campaign_id::varchar(256) as campaign_id,
     aci.adset_name as campaign_name,
+    'facebook' as channel_group,
     'facebook_paid_ads' as channel,
     sum(coalesce(aci.inline_link_clicks,0)) as clicks,
     sum(coalesce(aci.impressions,0)) as impressions,
@@ -26,5 +27,5 @@ left join {{ ref('dim_country') }} dc
     on aci.country = dc.alpha_2
 left join campaign_history c
     on aci.adset_name = c.campaign_name
-group by 1,2,3,4,5
+group by 1,2,3,4
 order by 1 desc

@@ -136,7 +136,7 @@ select
              fq.previous_revenue is not null then '1.2) PAYG contractors with no work submitted'
 
         when fq.revenue_in_usd < fq.previous_revenue and
-             fq.fx_rate <= fq.previous_fx_rate then '1.3) Work submitted amount decreased'
+             fq.fx_rate >= fq.previous_fx_rate then '1.3) Work submitted amount decreased'
 
         when fq.revenue_in_usd < fq.previous_revenue
             and fq.fx_rate < fq.previous_fx_rate then '1.4) Work submitted amount decreased and FX down'

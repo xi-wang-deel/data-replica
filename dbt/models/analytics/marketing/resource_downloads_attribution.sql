@@ -24,6 +24,8 @@ with hubspot_with_heap as (
         dfs.language_variant,
         iff(cbd.email is not null, 1, 0) as is_heap_joined,
         cbd.time_of_submission,
+        coalesce(cbd.channel_group_first_touch, 'other') as channel_group_first_touch,
+        coalesce(cbd.channel_group_last_touch, 'other') as channel_group_last_touch,
         case when dfs.linkedin_download_camp is not null then 'linkedin_paid_ads'
             else iff(cbd.channel_first_touch is null,
                 iff(dfs.gated_asset in ('State Of Global Hiring 2021', 'Estado Contratacion Global 2021'),
@@ -74,6 +76,7 @@ select
     hubspot_with_heap.gated_asset,
     hubspot_with_heap.language_variant,
     hubspot_with_heap.is_heap_joined,
+    hubspot_with_heap.channel_group_first_touch as channel_group,
     hubspot_with_heap.channel_first_touch as channel,
     hubspot_with_heap.campaign_first_touch as campaign,
     hubspot_with_heap.ad_first_touch as ad,
@@ -100,6 +103,7 @@ select
     hubspot_with_heap.gated_asset,
     hubspot_with_heap.language_variant,
     hubspot_with_heap.is_heap_joined,
+    hubspot_with_heap.channel_group_first_touch as channel_group,
     hubspot_with_heap.channel_first_touch as channel,
     hubspot_with_heap.campaign_first_touch as campaign,
     hubspot_with_heap.ad_first_touch as ad,
@@ -126,6 +130,7 @@ select
     hubspot_with_heap.gated_asset,
     hubspot_with_heap.language_variant,
     hubspot_with_heap.is_heap_joined,
+    hubspot_with_heap.channel_group_last_touch as channel_group,
     hubspot_with_heap.channel_last_touch as channel,
     hubspot_with_heap.campaign_last_touch as campaign,
     hubspot_with_heap.ad_last_touch as ad,
@@ -154,6 +159,7 @@ select
     u.gated_asset,
     u.language_variant,
     u.is_heap_joined,
+    u.channel_group,
     u.channel,
     u.campaign,
     u.ad,
@@ -161,4 +167,4 @@ select
     u.country_heap,
     sum(u.resource_downloaded) as resource_downloaded
 from unioned u
-group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22
+group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23

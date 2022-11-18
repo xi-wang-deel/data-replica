@@ -145,19 +145,55 @@ explore: churn_and_retention_2mth {
       and ${csm_subscription_stats.analysed_month_month} = ${churn_and_retention_2mth.analysed_month_month};;
   }
 
-  join: parameters {
-    view_label: "Parameters"
-  }
-  join: parameters_cs {
-    view_label: "Parameters"
-
-  }
-
+  join: parameters {view_label: "Parameters"}
+  join: parameters_cs {view_label: "Parameters"}
 }
 
 explore: client_onboarding_and_feature_usage_funnel {}
 
+explore: churn_contracts {
+  label: "Churn - DO NOT USE"
+  view_label: "Churn Metrics"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${churn_contracts.organization_id} = ${dim_organization.organization_id} ;;
+  }
+  join: parameters {view_label: "Parameters"}
+  join: parameters_cs {view_label: "Parameters"}
+}
+
+# explore: churn_contracts {
+#   label: "Churn - DO NOT USE"
+#   view_label: "Churn Metrics"
+#   join: churn_organizations {
+#     view_label: "Churn Metrics"
+#     from: churn_organizations
+#     type: left_outer
+#     relationship: many_to_one
+#     sql_on: ${churn_contracts.organization_id} = ${churn_organizations.organization_id} and ${churn_contracts.analysed_month_date} = ${churn_organizations.analysed_month_date} ;;
+#   }
+#   join: churn_organizations_fixed {
+#     view_label: "Churn Metrics"
+#     type: left_outer
+#     relationship: many_to_one
+#     sql_on: ${churn_contracts.organization_id} = ${churn_organizations_fixed.organization_id} ;;
+#   }
+#   join: dim_organization {
+#     view_label: "Organization"
+#     type: left_outer
+#     relationship: many_to_one
+#     sql_on: ${churn_contracts.organization_id} = ${dim_organization.organization_id} ;;
+#   }
+#   join: parameters {view_label: "Parameters"}
+#   join: parameters_cs {view_label: "Parameters"}
+# }
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+named_value_format: currency_value_format_2dec {
+    value_format: "$0.00"
   # strict_value_format: yes
 }

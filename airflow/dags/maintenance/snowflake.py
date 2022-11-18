@@ -63,7 +63,7 @@ def db_generator(cur):
         from
             util_db.information_schema.databases
         where
-            database_owner = 'CLONER'
+            database_owner = 'CLONER' OR database_owner = 'ACCOUNTADMIN'
             and database_name like 'PR%'
     """
     cur.execute(sql)
@@ -129,6 +129,10 @@ def drop_obsolete_pr_dbs() -> str:
                 
             db_pr = db.split('_')[0]
             if int(db_pr.replace('PR','')) not in open_prs:
+                try:
+                    con.cursor().execute(f'grant ownership on database {db} to role cloner revoke current grants ')
+                except:
+                    continue
                 cur.execute(f'drop database {db};')
                 dropped.append(db)
     finally:
@@ -149,25 +153,29 @@ drop_obsolete_databases = PythonOperator(
     python_callable=drop_obsolete_pr_dbs
 )
 
-dev_sql = "create or replace database dev_{db} clone {db};"
+dev_sql = """
+
+create database if not exists dev_{db};
+
+grant ownership on database dev_{db} to role cloner revoke current grants;
+
+create or replace database dev_{db} clone {db};
+
+"""
 
 grant_sql = """
     grant all on database dev_{db} to developer;
+    grant ownership on database dev_{db} to role ACCOUNTADMIN revoke current grants;
 
     grant ownership on all schemas in database dev_{db} to role ACCOUNTADMIN revoke current grants;
-    grant ownership on future schemas in database dev_{db} to role ACCOUNTADMIN revoke current grants;
 
     grant all on all schemas in database dev_{db} to role developer;
-    grant all on future schemas in database dev_{db} to role developer;
 
     grant ownership on all tables in database dev_{db} to role developer revoke current grants;
-    grant ownership on future tables in database dev_{db} to role developer revoke current grants;
 
     grant ownership on all views in database dev_{db} to role developer revoke current grants;
-    grant ownership on future views in database dev_{db} to role developer revoke current grants;
     
     grant ownership on all functions in database dev_{db} to role developer revoke current grants;
-    grant ownership on future functions in database dev_{db} to role developer revoke current grants;
 
     grant usage on database dev_{db} to role reporter;
 
@@ -182,21 +190,22 @@ grant_sql = """
 
 dev_stage = """
     create database if not exists dev_{db}; 
+    grant ownership on database dev_{db} to role cloner revoke current grants;
     create or replace schema dev_{db}.api clone {db}.api;
     create stage if not exists dev_{db}.api.dev_s3_stage clone {db}.api.s3_stage;
     alter stage dev_{db}.api.dev_s3_stage set url = 's3://deel-data-dev/staging';
 """
 
-# for db in DBS.split(','):
-#     if db.lower() != 'raw': sql = dev_sql + grant_sql
-#     else: sql = dev_stage + grant_sql
+for db in DBS.split(','):
+    if db.lower() != 'raw': sql = dev_sql + grant_sql
+    else: sql = dev_stage + grant_sql
 
-#     drop_obsolete_tables >> SnowflakeOperator(
-#         task_id='refresh_dev_' + db, 
-#         dag=dag, 
-#         snowflake_conn_id='snowflake_conn', 
-#         sql=sql.format(db=db)
-#     )
+    drop_obsolete_tables >> SnowflakeOperator(
+        task_id='refresh_dev_' + db, 
+        dag=dag, 
+        snowflake_conn_id='snowflake_conn', 
+        sql=sql.format(db=db)
+    )
 
 SQLTestOperator(
     dag=dag, 

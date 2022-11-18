@@ -29,7 +29,7 @@ class VitallyOpperator(BaseOperator):
         self.raw_db = os.getenv('SNOWFLAKE_RAW_DB')
         self.missing_cols: Dict[str, set] = {}
         [self._fetch_records(endpoint) for endpoint in 
-            ['conversations', 'tasks', 'accounts']]
+            ['conversations', 'tasks', 'accounts', 'notes']]
         #    ['conversations', 'notes', 'tasks', 'accounts', 'users']]
 
         if not self.tables:
@@ -43,6 +43,7 @@ class VitallyOpperator(BaseOperator):
             format(table, '\n'.join(missing))) for table, missing in self.missing_cols.items()]
         
         Variable.set('vitally_api_refresh', 'false', 'Set to "true" to fully refresh the vitally api dataset')
+        Variable.set('vitally_api_refresh_notes', 'false', 'Set to "true" to fully refresh the vitally api dataset')
         query = prep_copy_file(s3, csv_files, 'vitally')
 
         # Add api notes if not in the list - (This is needed to avoid sending repeted termination ontes notifications)
@@ -58,16 +59,18 @@ class VitallyOpperator(BaseOperator):
         self.existing_columns = get_table_column_names(self.raw_db, 'api', table_name)
         cursor = ''
 
-        if Variable.get('vitally_api_refresh', 'false').lower() == 'true':
+        if Variable.get('vitally_api_refresh', 'false').lower() == 'true' or (endpoint == 'notes' and Variable.get('vitally_api_refresh_notes', 'false').lower() == 'true'):
             logging.info(f'Getting the full dataset for enpont {endpoint}')
             last_updated_at = datetime.strptime('2000-01-01T00:00:00.000Z', '%Y-%m-%dT%H:%M:%S.%fZ').replace(tzinfo=timezone.utc)
         else:
             last_updated_at = get_last_updated_at(os.getenv('SNOWFLAKE_TRANSFORMATION_DB'), 'dbt_vitally', table_name)
             
-        request_timeout = 300 if endpoint == 'users' else 60
+        request_timeout = 100 if endpoint == 'users' else 60
+        req_limit = int(Variable.get('vitally_api_request_limit','100'))
         req_count = 0
         while cursor is not None:
-            if endpoint == 'users' and req_count > 1000:
+            # if endpoint == 'users' and req_count > 1000:
+            if req_count > req_limit:
                 break
             req_count += 1
             endpoint_url = f'{self.base_url}/{endpoint}?limit=100{cursor}'

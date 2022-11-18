@@ -8,7 +8,7 @@
 with assignee_group as (
     select
         gm.user_id,
-        count(distinct case when g.name in ('Employee Experience L1', 'Employee Experience L2') then gm.user_id end) as is_employee_experience,
+        count(distinct case when g.name in ('Employee Experience', 'Employee Experience L2', 'HR Experience') then gm.user_id end) as is_employee_experience,
         count(distinct case when g.name in ('Support L1', 'Support L1') then gm.user_id end) as is_customer_support,
         count(distinct case when g.name in ('Payroll') then gm.user_id end) as is_payroll
     from {{ source('zendesk_support', 'group_member') }} gm

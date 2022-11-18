@@ -12,6 +12,10 @@ models:
           description: Day of the occurence
           tests:
             - not_null
+        - name: channel_group
+          description: Group of channel dimension for occurences
+          tests:
+            - not_null
         - name: channel
           description: Channel dimension for occurences
           tests:
@@ -26,6 +30,10 @@ models:
             - not_null
         - name: period
           description: Day of the occurence
+          tests:
+            - not_null
+        - name: channel_group
+          description: Group of channel dimension for occurences
           tests:
             - not_null
         - name: channel
@@ -44,6 +52,10 @@ models:
           description: Day of the occurence
           tests:
             - not_null
+        - name: channel_group
+          description: Group of channel dimension for occurences
+          tests:
+            - not_null
         - name: channel
           description: Channel dimension for occurences
           tests:
@@ -58,6 +70,10 @@ models:
             - not_null
         - name: period
           description: Day of the occurence
+          tests:
+            - not_null
+        - name: channel_group
+          description: Group of channel dimension for occurences
           tests:
             - not_null
         - name: channel
@@ -76,6 +92,10 @@ models:
           description: Day of the occurence
           tests:
             - not_null
+        - name: channel_group
+          description: Group of channel dimension for occurences
+          tests:
+            - not_null
         - name: channel
           description: Channel dimension for occurences
           tests:
@@ -88,15 +108,18 @@ models:
           description: Day of the occurences
           tests:
             - not_null
+        - name: channel_group
+          description: Group of channel dimension for occurences
+          tests:
+            - not_null
         - name: channel
           description: Channel dimension for occurences
           tests:
             - not_null
+        - name: campaign
+          description: Campaigns for occurences
         - name: category
           description: Categories of all occurences
-          tests:
-            - accepted_values:
-                values: ['attribution_uniques','attribution_object_created','attribution_demo_booked','attribution_demo_completed','attribution_converted_to_opp','attribution_opp_closed_won']
 
     - name: attribution_whole_funnel_pivot
       description: "attribution for each step of the GTM funnel pivoted"
@@ -105,10 +128,16 @@ models:
           description: Day of the occurences
           tests:
             - not_null
+        - name: channel_group
+          description: Group of channel dimension for occurences
+          tests:
+            - not_null
         - name: channel
           description: Channel dimension for occurences
           tests:
             - not_null
+        - name: campaign
+          description: Campaigns for occurences
 
     - name: attribution_whole_funnel_countries
       description: "attribution for each step of the GTM funnel pivoted, with countries"
@@ -119,9 +148,19 @@ models:
             - not_null
         - name: country
           description: Country for occurences
+        - name: channel_group
+          description: Group of channel dimension for occurences
+          tests:
+            - not_null
         - name: channel
           description: Channel dimension for occurences
           tests:
             - not_null
+        - name: campaign
+          description: Campaigns for occurences
+        - name: campaign_size
+          description: Company size indicator for occurences
+        - name: category
+          description: Categories of all occurences
 
 

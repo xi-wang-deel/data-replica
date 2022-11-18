@@ -14,7 +14,7 @@ select
     profileid as profile_id,
     organizationid as organization_id,
     role,
-
+    department,
     createdat as created_at,
     updatedat as updated_at,
     _fivetran_deleted,

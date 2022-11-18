@@ -29,7 +29,7 @@ fivetran_ids = {
     'linkedin': 'sandworm_swab',
     'facebook': 'accompaniment_reversible',
     'bing': 'unsoiled_luckily',
-    # 'twitter': 'helper_humorous',
+    'twitter': 'helper_humorous',
     'hubspot': 'wildcard_worshipping'
 }
 

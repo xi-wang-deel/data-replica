@@ -30,10 +30,13 @@ with base as (
         round(r.revenue_in_usd, 8) as revenue_in_usd,
         r.revenue_key,
         iff(i.pro_rata is not null, true, false) as is_pro_rata,
-        i.pro_rata_percentage
+        i.pro_rata_percentage,
+        rs.is_mrr,
+        rs.is_arr,
+        count(*) over(partition by r.revenue_stream_id, to_char(r.revenue_date, 'YYYY-MM')) as rows_in_mth_per_rev_stream
     from
         {{ ref('fact_revenues_base') }} r
-        join {{ ref('dim_revenue_stream') }} rs
+        left join {{ ref('dim_revenue_stream') }} rs
             on rs.revenue_stream_id = r.revenue_stream_id
         left join {{ ref('sf_account_owner_history') }} a
             on r.organization_id = a.organization_id
@@ -41,8 +44,8 @@ with base as (
         left join {{ ref('fact_invoices') }} i
             on r.invoice_id = i.invoice_id
     where
-        (r.revenue_stream_id = 16 and ifnull(r.organization_id, 0) in (3536, 18019, 24217)) = false
-        and (r.invoice_id != 3705248 or r.invoice_id is null) -- TODO change using refunds in the future
+       (r.revenue_stream_id = 16 and ifnull(r.organization_id, 0) in (3536, 18019, 24217)) = false
+       and (r.invoice_id != 3705248 or r.invoice_id is null) -- TODO change using refunds in the future
 ),
 
 previous_account_owner_input as (
@@ -133,7 +136,7 @@ first_deposit_or_payment_per_org as (
         organization_id,
         first_payment_date_including_deposits
     from
-        {{ ref('dim_organization') }}
+        {{ ref('base_organization') }}
 )
 
 select
@@ -179,12 +182,32 @@ select
     iff(aoi.activity_month is not null, true, false) as is_org_active_in_revenue_month,
     b.payment_method,
     b.invoice_amount_usd,
+    b.is_pro_rata,
+    b.pro_rata_percentage,
     b.revenue_in_local_currency,
     b.currency,
     b.fx_rate,
-    round(b.revenue_in_usd, 8) as revenue_in_usd,
-    b.is_pro_rata,
-    b.pro_rata_percentage,
+    -- We didn't charge 294k on time, so finance decided to recognise the whole 294k amount in October, but split this based on benefit revenues in MRR
+    round(case
+            when b.revenue_stream_id = 41 and b.revenue_date < '2022-10-01' then 0
+            when b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-10' then 294235 / b.rows_in_mth_per_rev_stream -- split the whole amount so the sum makes sense
+            when b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = to_char(current_date(), 'YYYY-MM') then 0 -- don't recognise any benefits revenue in month in progress
+            else b.revenue_in_usd
+        end, 8) as revenue_in_usd,
+    round(case
+            when b.is_mrr = true and b.revenue_stream_id = 41 and b.revenue_date < '2022-10-01' then b.revenue_in_usd
+            when b.is_mrr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-10' then b.revenue_in_usd
+            when b.is_mrr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = to_char(current_date(), 'YYYY-MM') then 0 -- don't recognise any benefits revenue in month in progress
+            when b.is_mrr = true then b.revenue_in_usd
+            else 0
+        end, 8) as mrr_in_usd,
+    round(case
+            when b.is_arr = true and b.revenue_stream_id = 41 and b.revenue_date < '2022-10-01' then b.revenue_in_usd
+            when b.is_arr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-10' then b.revenue_in_usd
+            when b.is_arr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = to_char(current_date(), 'YYYY-MM') then 0 -- don't recognise any benefits revenue in month in progress
+            when b.is_arr = true then b.revenue_in_usd
+            else 0
+        end * 12, 8) as arr_in_usd,
     b.revenue_key
 from
     base b
