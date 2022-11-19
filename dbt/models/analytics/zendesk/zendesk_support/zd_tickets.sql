@@ -484,7 +484,7 @@ base as (
         tic.custom_side_ticket_id,
         case
             when tf.form_name = 'Support Internal requests' and tic.external_id is not null
-            then substring(tic.external_id, position('ticket:', tic.external_id) + 7)
+            then nullif(substring(tic.external_id, position('ticket:', tic.external_id) + 7),'')
         end as internal_request_original_ticket_id,
 
         ur4.name as escalator_name,
