@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
+include: "../views/dbt_success/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -160,8 +161,6 @@ explore: churn_contracts {
     relationship: many_to_one
     sql_on: ${churn_contracts.organization_id} = ${dim_organization.organization_id} ;;
   }
-  join: parameters {view_label: "Parameters"}
-  join: parameters_cs {view_label: "Parameters"}
 }
 
 # explore: churn_contracts {

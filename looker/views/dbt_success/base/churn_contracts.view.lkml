@@ -101,72 +101,87 @@ view: churn_contracts {
     group_label: "Contract Measures"
     type: sum
     sql: ${TABLE}."CONTRACTS_REALIZED" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_contract_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}"}
   }
 
   measure: count_contracts_at_risk {
     group_label: "Contract Measures"
     type: sum
     sql: ${TABLE}."CONTRACTS_AT_RISK" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_contract_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"at risk\""}
   }
 
   measure: count_contracts_expected {
     group_label: "Contract Measures"
     type: sum
     sql: ${TABLE}."CONTRACTS_EXPECTED" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_contract_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}"}
   }
 
   measure: count_contracts_flat {
     group_label: "Contract Measures"
     type: sum
     sql: ${TABLE}."CONTRACTS_FLAT" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_contract_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"flat\""}
   }
 
   measure: count_contracts_new {
     group_label: "Contract Measures"
     type: sum
     sql: ${TABLE}."CONTRACTS_NEW" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_contract_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"new\""}
   }
 
   measure: count_contracts_no_payment {
     group_label: "Contract Measures"
     type: sum
     sql: ${TABLE}."CONTRACTS_NO_PAYMENT" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_contract_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\""}
   }
 
   measure: count_contracts_price_down {
     group_label: "Contract Measures"
     type: sum
     sql: ${TABLE}."CONTRACTS_PRICE_DOWN" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_contract_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"price down\""}
   }
 
   measure: count_contracts_price_up {
     group_label: "Contract Measures"
     type: sum
     sql: ${TABLE}."CONTRACTS_PRICE_UP" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_contract_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"price up\""}
   }
 
   measure: count_contracts_retained {
     group_label: "Contract Measures"
     type: sum
     sql: ${TABLE}."CONTRACTS_RETAINED" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_contract_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}"}
   }
 
   measure: count_contracts_upsell {
     group_label: "Contract Measures"
     type: sum
     sql: ${TABLE}."CONTRACTS_UPSELL" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_contract_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"upsell\""}
   }
 
-  # measure: contracts_new_inclusive {
-  #   group_label: "Contract Measures"
-  #   type: sum
-  #   sql: ${TABLE}."CONTRACTS_NEW_INCLUSIVE" ;;
-  # }
-  # measure: contracts_returning {
-  #   group_label: "Contract Measures"
-  #   type: sum
-  #   sql: ${TABLE}."CONTRACTS_RETURNING" ;;
-  # }
+  measure: count_contracts_negative {
+    group_label: "Contract Measures"
+    type: number
+    sql: ${count_contracts_at_risk} + ${count_contracts_price_down} + ${count_contracts_no_payment} ;;
+  }
 
   dimension: is_contract_completed {
     group_label: "Contract Dimensions"
@@ -221,6 +236,8 @@ view: churn_contracts {
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_AT_RISK" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"at risk\""}
   }
 
   measure: sum_mrr_diff {
@@ -228,6 +245,8 @@ view: churn_contracts {
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_DIFF" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}"}
   }
 
   measure: sum_mrr_expected {
@@ -235,6 +254,8 @@ view: churn_contracts {
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_EXPECTED" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}"}
   }
 
   measure: sum_mrr_flat {
@@ -242,6 +263,8 @@ view: churn_contracts {
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_FLAT" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"flat\""}
   }
 
   measure: sum_mrr_new {
@@ -249,22 +272,17 @@ view: churn_contracts {
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_NEW" ;;
-    drill_fields: []
-
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"new\""}
   }
-
-  # measure: sum_mrr_new_inclusive {
-  #   group_label: "MRR Measures"
-  #   type: sum
-  #   value_format_name: currency_value_format_2dec
-  #   sql: ${TABLE}."MRR_NEW_INCLUSIVE" ;;
-  # }
 
   measure: sum_mrr_no_payment {
     group_label: "MRR Measures"
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_NO_PAYMENT" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\""}
   }
 
   measure: sum_mrr_price_down {
@@ -272,6 +290,8 @@ view: churn_contracts {
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_PRICE_DOWN" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"price down\""}
   }
 
   measure: sum_mrr_price_up {
@@ -279,6 +299,8 @@ view: churn_contracts {
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_PRICE_UP" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"price up\""}
   }
 
   measure: sum_mrr_realized {
@@ -286,6 +308,8 @@ view: churn_contracts {
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_REALIZED" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}"}
   }
 
   measure: sum_mrr_retained {
@@ -293,20 +317,24 @@ view: churn_contracts {
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_RETAINED" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}"}
   }
 
-  # measure: sum_mrr_returning {
-  #   group_label: "MRR Measures"
-  #   type: sum
-  #   value_format_name: currency_value_format_2dec
-  #   sql: ${TABLE}."MRR_RETURNING" ;;
-  # }
+  measure: sum_mrr_negative {
+    group_label: "MRR Measures"
+    type: number
+    value_format_name: currency_value_format_2dec
+    sql: ${sum_mrr_no_payment} + ${sum_mrr_price_down} + ${sum_mrr_at_risk} ;;
+    }
 
   measure: sum_mrr_upsell {
     group_label: "MRR Measures"
     type: sum
     value_format_name: currency_value_format_2dec
     sql: ${TABLE}."MRR_UPSELL" ;;
+    link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
+    link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}"}
   }
 
   dimension: organization_activity_type {
@@ -319,6 +347,12 @@ view: churn_contracts {
     group_label: "Organization Dimensions"
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
+    link: {
+      label: "Organization Churn Summary"
+      url: "https://deel.cloud.looker.com/dashboards/1009?Grouping={{ _filters['churn_contracts.grouping'] | url_encode }}&Organization+ID={{ value }}&Analysed+Month={{ _filters['churn_contracts.analysed_month_month'] | url_encode }}&Grouping={{ _filters['churn_contracts.grouping'] | url_encode }}"
+      # url: "https://deel.cloud.looker.com/dashboards/1009?Organization+ID={{ value }}"
+
+      }
   }
 
   dimension_group: org_first_month {
@@ -335,7 +369,7 @@ view: churn_contracts {
 
   dimension: org_key  {
     type: string
-    hidden: no
+    hidden: yes
     sql: ${analysed_month_month} || ${organization_id}  ;;
   }
 
@@ -344,20 +378,23 @@ view: churn_contracts {
     type: sum_distinct
     sql: ${TABLE}."ORGS_ACTIVE" ;;
     sql_distinct_key: ${org_key} ;;
-  }
+    link: {label: "Organization Details"      url: "{{ organization_MRR_details._link }}"}
+    }
 
   measure: count_orgs_at_risk {
     group_label: "Organization Measures"
     type: sum_distinct
     sql: ${TABLE}."ORGS_AT_RISK" ;;
     sql_distinct_key: ${org_key} ;;
-  }
+    link: {label: "Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"at risk\""}
+    }
 
   measure: count_orgs_churned {
     group_label: "Organization Measures"
     type: sum_distinct
     sql: ${TABLE}."ORGS_CHURNED" ;;
     sql_distinct_key: ${org_key} ;;
+    link: {label: "Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]=\"churn\""}
   }
 
   measure: count_orgs_contraction {
@@ -365,41 +402,47 @@ view: churn_contracts {
     type: sum_distinct
     sql_distinct_key: ${org_key} ;;
     sql: ${TABLE}."ORGS_CONTRACTION" ;;
-  }
+    link: {label: "Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]=\"contraction\""}
+    }
 
   measure: count_orgs_expected {
     group_label: "Organization Measures"
     type: sum_distinct
     sql_distinct_key: ${org_key} ;;
     sql: ${TABLE}."ORGS_EXPECTED" ;;
-  }
+    link: {label: "Organization Details"      url: "{{ organization_MRR_details._link }}"}
+    }
 
   measure: count_orgs_flat {
     group_label: "Organization Measures"
     type: sum_distinct
     sql_distinct_key: ${org_key} ;;
     sql: ${TABLE}."ORGS_FLAT" ;;
-  }
+    link: {label: "Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]=\"flat\""}
+    }
 
   measure: count_orgs_growth {
     group_label: "Organization Measures"
     type: sum_distinct
     sql_distinct_key: ${org_key} ;;
     sql: ${TABLE}."ORGS_GROWTH" ;;
-  }
+    link: {label: "Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]=\"growth\""}
+    }
 
   measure: count_orgs_new {
     group_label: "Organization Measures"
     type: sum_distinct
     sql_distinct_key: ${org_key} ;;
     sql: ${TABLE}."ORGS_NEW" ;;
-  }
+    link: {label: "Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]=\"new\""}
+    }
 
   measure: count_orgs_retained {
     group_label: "Organization Measures"
     type: sum_distinct
     sql_distinct_key: ${org_key} ;;
     sql: ${TABLE}."ORGS_RETAINED" ;;
+    link: {label: "Organization Details"      url: "{{ organization_MRR_details._link }}"}
     drill_fields: []
 
   }
@@ -409,7 +452,7 @@ view: churn_contracts {
     type: sum_distinct
     sql_distinct_key: ${org_key} ;;
     sql: ${TABLE}."ORGS_RETURN" ;;
-
+    link: {label: "Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]=\"return after risk\""}
   }
 
   dimension: revenue_stream {
@@ -423,121 +466,6 @@ view: churn_contracts {
     drill_fields: []
   }
 
-# Contract Level Churn and Retention Measures
-  measure: contracts_retention {
-    label: "% Contracts Retention"
-    type:  number
-    value_format_name: percent_2
-    sql: ${count_contracts_retained} / nullif(${count_contracts_expected},0)   ;;
-    # drill_fields: [organization_monthly_MRR_details*]
-    link: {label: "Retained Organization Details"  url: "{{ organization_contract_details._link }}&f[churn_contracts.contract_activity_type]<>\"no payment\""}
-    link: {label: "Retained Contract Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]<>\"no payment\""}
-  }
-
-  measure: contracts_churn {
-    label: "% Contracts Churn"
-    type:  number
-    value_format_name: percent_2
-    sql: ${count_contracts_no_payment} / nullif(${count_contracts_expected},0)   ;;
-    # drill_fields: [organization_monthly_MRR_details*]
-    link: {label: "Churn Organization Details"  url: "{{ organization_contract_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\""}
-    link: {label: "Churn Contract Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\""}
-    link: {
-      label: "Churn by Contract Type Group"
-      url: "
-      {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\"}' %}
-      {{ contracts_no_payment_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_contracts.contract_type_group+desc&pivots=churn_contracts.is_contract_completed&toggle=dat,pik,vis&limit=20"
-    }
-  }
-
-  measure: contracts_no_payment_by_contract_type_group {
-    drill_fields: [contract_type_group, is_contract_completed, count_contracts_no_payment]
-    hidden:yes
-    sql: 1=1 ;;
-  }
-
-  measure: mrr_retention {
-    label: "% MRR Retention"
-    type:  number
-    value_format_name: percent_2
-    sql: ${sum_mrr_retained} / nullif(${sum_mrr_expected},0)   ;;
-    # drill_fields: [organization_monthly_MRR_details*]
-    link: {label: "Retained Organization Details"  url: "{{ organization_MRR_details._link }}&f[churn_contracts.contract_activity_type]<>\"no payment\""}
-    link: {label: "Retained Contract Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]<>\"no payment\""}
-  }
-
-  measure: mrr_churn {
-    label: "% MRR Churn"
-    type:  number
-    value_format_name: percent_2
-    sql: -1 * ${sum_mrr_no_payment} / nullif(${sum_mrr_expected},0)   ;;
-    link: {label: "Churn Organization Details"  url: "{{ organization_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\""}
-    link: {label: "Churn Contract Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\""}
-    link: {
-      label: "Churn by Contract Type Group"
-      url: "
-      {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\"}' %}
-    {{ mrr_no_payment_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_contracts.contract_type_group+desc&pivots=churn_contracts.is_contract_completed&toggle=dat,pik,vis&limit=20"
-    }
-  }
-
-  measure: mrr_no_payment_by_contract_type_group {
-    drill_fields: [contract_type_group, is_contract_completed, sum_mrr_no_payment]
-    hidden:yes
-    sql: 1=1 ;;
-  }
-
-  measure: net_revenue_retention {
-    label: "% Net Revenue Retention"
-    type:  number
-    value_format_name: percent_2
-    sql:
-    (${sum_mrr_expected} + ${sum_mrr_upsell} + ${sum_mrr_price_up} + ${sum_mrr_price_down} + ${sum_mrr_flat} + ${sum_mrr_no_payment} + ${sum_mrr_at_risk})
-    / nullif(${sum_mrr_expected},0);;
-    link: {label: "Organization Details"  url: "{{ organization_MRR_details._link }}"}
-    link: {label: "Contract Details"      url: "{{ contract_MRR_details._link }}"}
-    link: {
-      label: "NRR by Contract Type Group"
-      url: "
-      {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\", \"show_value_labels\" : true}' %}
-      {{ nrr_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_contracts.contract_type_group+desc&toggle=dat,pik,vis&limit=20"
-    }
-  }
-
-  measure: nrr_by_contract_type_group {
-    drill_fields: [contract_type_group, sum_mrr_upsell, sum_mrr_price_up, sum_mrr_flat, sum_mrr_price_down, sum_mrr_at_risk, sum_mrr_no_payment]
-    hidden:yes
-    sql: 1=1 ;;
-  }
-
-  # Organization Level Churn and Retention Measures
-  measure: logo_retention {
-    label: "% Logo Retention"
-    type:  number
-    value_format_name: percent_2
-    sql: ${count_orgs_retained} / nullif(${count_orgs_expected},0)   ;;
-    link: {label: "Churn Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_organizations.activity_type]<>\"churn\""}
-  }
-
-  measure: logo_churn {
-    label: "% Logo Churn"
-    type:  number
-    value_format_name: percent_2
-    sql: ${count_orgs_churned} / nullif(${count_orgs_expected},0)   ;;
-    link: {label: "Churn Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_organizations.activity_type]=\"churn\""}
-    link: {
-      label: "Churn by CS Tier"
-      url: "
-      {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\"}' %}
-      {{ orgs_churn_by_cs_tier._link }}&vis_config={{ vis_config | encode_uri }}&sorts=dim_organization.csm_tier+desc&toggle=dat,pik,vis&limit=20"
-    }
-  }
-
-  measure: orgs_churn_by_cs_tier {
-    drill_fields: [dim_organization.csm_tier, count_orgs_churned]
-    hidden:yes
-    sql: 1=1 ;;
-  }
 
 
 
@@ -630,7 +558,7 @@ view: churn_contracts {
   set: organization_monthly_MRR_details {
     fields: [
       organization_id,
-      churn_organizations.activity_type,
+      organization_activity_type,
       analysed_month_date,
       sum_mrr_new,
       sum_mrr_expected,
@@ -664,7 +592,7 @@ view: churn_contracts {
   set: organization_monthly_contract_details {
     fields: [
       organization_id,
-      churn_organizations.activity_type,
+      organization_activity_type,
       analysed_month_date,
       count_contracts_new,
       count_contracts_expected,
