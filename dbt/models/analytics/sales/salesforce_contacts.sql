@@ -1,0 +1,30 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "sales",
+    tags = ["salesforce"]
+) }}
+
+    select
+--OPPORTUNITY
+    o.opportunity_id,
+    o.stage_name,
+    o.created_date as opportunity_created_date,
+    o.type,
+--CONTACTS
+    c.account_id,
+    c.contact_id,
+    c.contact_email,
+    c.owner_id,
+    c.contact_name,
+    c.last_login,
+    c.last_login_google,
+    c.last_login_password,
+    c.last_login_totp
+
+    from {{ ref('active_salesforce_contacts') }} as c
+
+    left join {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
+    on o.account_id = c.account_id
+
+    order by 1

@@ -41,7 +41,21 @@ select
     c.contact_source_c as contact_source,
     o.stage_name as opp_stage_name,
     o.opportunity_id,
-    o.opp_account_id
+    o.opp_account_id,
+    max(date(get(u.lastlogindata, 'google'))) as last_login_google,
+    max(date(get(u.lastlogindata, 'password'))) as last_login_password,
+    max(date(get(u.lastlogindata, 'totp'))) as last_login_totp,
+    max(date(greatest(
+    coalesce(get(u.lastlogindata, 'google'),
+    get(u.lastlogindata, 'password'),
+    get(u.lastlogindata, 'totp')),
+    coalesce(get(u.lastlogindata, 'password'),
+    get(u.lastlogindata, 'totp'),
+    get(u.lastlogindata, 'google')),
+    coalesce(get(u.lastlogindata, 'totp'),
+        get(u.lastlogindata, 'google'),
+        get(u.lastlogindata, 'password'))
+        ))) as last_login
 from --raw.salesforce.contact c
     {{ source('salesforce','contact') }} as c
 left join opportunity o
@@ -56,9 +70,14 @@ left join --raw.salesforce.user as cu
         {{ source('salesforce','user') }} as cu
     on cu.id = c.owner_id
     and cu.region_c in ('LATAM')
-where c.name not ilike '%test%'
+left join --raw.deel_public.users as u
+        {{ source('deel_public','users') }} as u
+    on c.email = u.normalizedemail
+
+    where c.name not ilike '%test%'
     and c.email not ilike '%test%'
     and c.email not ilike '%deel%'
+group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26
 order by 1
 
 
