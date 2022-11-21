@@ -803,6 +803,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."CAUSED_BY_ISSUE_STATUS";;
   }
 
+  dimension: ea_redlines {
+    type: string
+    sql: ${TABLE}."EA_REDLINES";;
+  }
+
   dimension: gtm_issue_link {
     type: string
     sql: ${TABLE}."CAUSED_BY_ISSUE_KEY"  ;;

@@ -358,6 +358,19 @@ is_customer_request as (
         and ifh.is_active = true
 ),
 
+ea_redlines as (
+    select
+        ifh.issue_id,
+        fo.name as ea_redlines
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_11154')
+        and ifh.is_active = true
+),
+
 epic as (
     select
         ji.id as issue_id,
@@ -1800,7 +1813,8 @@ combine as (
         isr.is_customer_request,
         ppa.payroll_product_area,
         gpc.main_category_global_payroll,
-        gprd.does_the_fix_require_deployment
+        gprd.does_the_fix_require_deployment,
+        ear.ea_redlines
 
     from
         issues as ilsp
@@ -1968,6 +1982,8 @@ combine as (
             on ilsp.issue_id = gpc.issue_id
         left join gp_require_deployement as gprd
             on ilsp.issue_id = gprd.issue_id
+        left join ea_redlines ear
+            on ilsp.issue_id = ear.issue_id
         order by 1
 )
 
@@ -2106,7 +2122,8 @@ select
     is_customer_request,
     payroll_product_area,
     main_category_global_payroll,
-    does_the_fix_require_deployment
+    does_the_fix_require_deployment,
+    ea_redlines
 
 from combine
 
