@@ -151,6 +151,48 @@ view: fact_eor_revenues {
     group_label: "Revenue - Immigration and mobility"
   }
 
+  measure: government_fees {
+    type: sum
+    sql: ${TABLE}."GOVERNMENT_FEES" ;;
+    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+    group_label: "Revenue - Immigration and mobility"
+  }
+
+  measure: government_fees_usd {
+    type: sum
+    sql: ${TABLE}."GOVERNMENT_FEES_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    group_label: "Revenue - Immigration and mobility"
+  }
+
+  measure: documentation_fee {
+    type: sum
+    sql: ${TABLE}."DOCUMENTATION_FEE" ;;
+    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+    group_label: "Revenue - Immigration and mobility"
+  }
+
+  measure: documentation_fee_usd {
+    type: sum
+    sql: ${TABLE}."DOCUMENTATION_FEE_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    group_label: "Revenue - Immigration and mobility"
+  }
+
+  measure: immigration_fees {
+    type: sum
+    sql: ${TABLE}."IMMIGRATION_FEES" ;;
+    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+    group_label: "Revenue - Immigration and mobility"
+  }
+
+  measure: immigration_fees_usd {
+    type: sum
+    sql: ${TABLE}."IMMIGRATION_FEES_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    group_label: "Revenue - Immigration and mobility"
+  }
+
   measure: revenue_amount {
     type: sum
     sql: ${TABLE}."REVENUE_AMOUNT" ;;

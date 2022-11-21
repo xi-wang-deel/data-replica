@@ -46,14 +46,21 @@ select
     r.eor_management_commission,
     r.adjustments,
     r.adjustments_usd,
-    r.mobility_revenue,
-    r.mobility_revenue_usd,
     r.fx_rate,
     r.amount as revenue_amount,
     r.amount_usd as revenue_amount_usd,
     fxt.created_at_fx as latest_fx_date,
     iff(r.contract_currency in ('USD', 'USDC'), 1, coalesce(r.fx_rate, fxt.rate)) as latest_fx_rate,
-    coalesce(r.amount_usd, r.amount / latest_fx_rate) as revenue_amount_usd_latest_rate
+    coalesce(r.amount_usd, r.amount / latest_fx_rate) as revenue_amount_usd_latest_rate,
+    -- mobility revenues
+    r.government_fees,
+    r.government_fees_usd,
+    r.documentation_fee,
+    r.documentation_fee_usd,
+    r.immigration_fees,
+    r.immigration_fees_usd,
+    r.mobility_revenue,
+    r.mobility_revenue_usd
 from
     {{ ref('rev_eor_revenues') }} r
     left join max_conversion_date fxt
