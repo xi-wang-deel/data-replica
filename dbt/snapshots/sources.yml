@@ -156,6 +156,7 @@ sources:
     tables:
       - name: integrations
       - name: employeemappings
+      - name: resources
 
   - name: deel_treasury
     database: RAW

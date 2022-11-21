@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: hr__resources_snapshot
+    description: "Clean hr.resources table on transformation DB"
+
+    columns:
+      - name: id
+        description: Technical id for the hr resources
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

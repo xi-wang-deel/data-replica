@@ -128,6 +128,14 @@ explore: integrations_invoices {
   }
 }
 
+explore: integrations_usage_expense_management {
+  from: fact_resources_expense
+}
+
+explore: integrations_expense_hourly_report {
+  from: fact_hourly_report_expense
+}
+
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
   }
