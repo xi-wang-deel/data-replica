@@ -26,7 +26,7 @@ select
 from
     {{ source('deel_hr', 'employeemappings') }} e
 where
-    exists (select 1 as v from {{ ref('hr_integrations_snapshot') }} i where i.hr_integration_id = e.integrationid)
+    exists (select 1 as v from {{ ref('deel_hr__integrations_snapshot') }} i where i.hr_integration_id = e.integrationid)
 
 {% endsnapshot %}
 

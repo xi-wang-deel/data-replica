@@ -178,7 +178,7 @@ accounting_integrations_synced as (
         {{ active_snapshot('teams_snapshot') }} te
         left join {{ active_snapshot('accounting_vendors_snapshot') }} accv
             on accv.team_id = te.team_id::varchar
-        left join {{ active_snapshot('accounting_integrations_snapshot') }} acci
+        left join {{ active_snapshot('deel_accounting__integrations_snapshot') }} acci
             on acci.accounting_integration_id = accv.accounting_integration_id
             and acci.status != 'failed'
         left join last_invoice_paid lip 
@@ -196,7 +196,7 @@ hr_integrations_synced as (
         {{ active_snapshot('teams_snapshot') }} te
         left join {{ active_snapshot('hr_employee_mappings_snapshot') }} hrem
             on hrem.team_id = te.team_id::varchar
-        left join {{ active_snapshot('hr_integrations_snapshot') }} hri
+        left join {{ active_snapshot('deel_hr__integrations_snapshot') }} hri
             on hri.hr_integration_id = hrem.hr_integration_id
             and hri.status != 'failed'
         left join last_invoice_paid lip 
@@ -210,8 +210,8 @@ select
     org.created_date as org_deel_created_at,
     iff(
         lip.last_invoice_paid_at < date_trunc('month', current_date()) - interval '2 month'
-        or lip.data_cutoff_at < lip.churn_cutoff_at - interval '1 month'  -- returning customer in last 2 months, but not enough data
-        , 1, 0) as churned,
+        or lip.data_cutoff_at < lip.churn_cutoff_at - interval '1 month',  -- returning customer in last 2 months, but not enough data
+        1, 0) as churned,
     coalesce(org.name, '') as org_name,
     coalesce(org.domain, '') as org_domain,
     coalesce(org.type, '') as org_type,

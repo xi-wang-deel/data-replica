@@ -15,7 +15,8 @@ select
     organization_id,
     organization_name,
     accounting_integration_id as integration_id,
-    service_id,
+    --deprecated
+    --service_id,
     'accounting' as category,
     type,
     status,
@@ -43,7 +44,8 @@ select
     organization_id,
     organization_name,
     onboarding_integration_id as integration_id,
-    service_id,
+    --deprecated
+    --service_id,
     'onboarding' as category,
     type,
     status,
@@ -71,7 +73,8 @@ select
     organization_id,
     organization_name,
     hr_integration_id as integration_id,
-    service_id,
+    --deprecated
+    --service_id,
     'hr' as category,
     type,
     status,

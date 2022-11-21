@@ -1,7 +1,7 @@
 version: 2
 
 snapshots:
-  - name: accounting_integrations_snapshot
+  - name: deel_accounting__integrations_snapshot
     description: "Clean accounting.integrations table on transformation DB"
 
     columns:

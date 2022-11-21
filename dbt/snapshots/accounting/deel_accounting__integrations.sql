@@ -1,4 +1,4 @@
-{% snapshot accounting_integrations_snapshot %}
+{% snapshot deel_accounting__integrations_snapshot %}
 
 {{ config(
     tags = ['hourly', 'accounting_snapshot', 'snapshot'],
@@ -15,6 +15,9 @@ select
     lower(type) as type,
     lower(status) as status,
     reference,
+    legalentityreference,
+    organizationreference,
+    creatorreference,
     accesstoken as access_token,
     expiredat as expired_at,
     refreshtoken as refresh_token,

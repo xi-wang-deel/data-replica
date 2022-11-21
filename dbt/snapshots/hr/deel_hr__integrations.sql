@@ -1,4 +1,4 @@
-{% snapshot hr_integrations_snapshot %}
+{% snapshot deel_hr__integrations_snapshot %}
 
 {{ config(
     tags = ['hourly', 'hr_snapshot', 'snapshot'],
@@ -8,15 +8,14 @@
     check_cols = 'all',
   )
 }}
-
 -- TODO: Change bck to timestamp strategy
-
 select
     id as hr_integration_id,
-    -- serviceid as service_id, -- Removed from PG 
+    -- serviceid as service_id, -- Removed from PG
     lower(type) as type,
     lower(status) as status,
     creatorreference as creator_reference,
+    organizationreference,
     auth,
     settings,
     createdat as created_at,

@@ -17,17 +17,18 @@ select
     org.organization_id,
     org.name as organization_name,
     i.hr_integration_id as onboarding_integration_id,
-    i.service_id,
+    --deprecated
+    --i.service_id,
     i.type,
     i.status,
-    i.reference,
+    i.creator_reference as reference,
     i.auth,
     i.settings,
     i.created_at,
     i.updated_at,
     i.deleted_at
 from
-    {{ active_snapshot('hr_integrations_snapshot') }} as i
+    {{ active_snapshot('deel_hr__integrations_snapshot') }} as i
     left join hr_int_distinct_id as v
           on v.hr_integration_id = i.hr_integration_id
     left join {{ active_snapshot('profile_snapshot') }} as p

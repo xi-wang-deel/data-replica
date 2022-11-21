@@ -23,6 +23,6 @@ select
 from
     {{ source('deel_accounting', 'vendors') }} v
 where 
-    exists (select 1 as v from {{ ref('accounting_integrations_snapshot') }} i where i.accounting_integration_id = v.integrationid)
+    exists (select 1 as v from {{ ref('deel_accounting__integrations_snapshot') }} i where i.accounting_integration_id = v.integrationid)
 
 {% endsnapshot %}
