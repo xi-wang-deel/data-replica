@@ -78,7 +78,7 @@ explore: revenues {
     from: fact_eor_revenues
     type: full_outer
     relationship: many_to_one
-    sql_on: ${revenues.invoice_id} = ${eor_revenue_details.invoice_id} AND ${revenue_stream.revenue_stream_id} = 9;;
+    sql_on: ${revenues.invoice_id} = ${eor_revenue_details.invoice_id} AND ${revenue_stream.revenue_stream_id} in (9, 38);;
   }
 
   join: eor_grid_revenue_details {
