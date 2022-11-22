@@ -75,6 +75,11 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."GROUP_NAME" ;;
   }
 
+  dimension: via_channel {
+    type: string
+    sql: ${TABLE}."CHANNEL" ;;
+  }
+
   dimension: count_total_contracts_active {
     type: number
     hidden: yes
