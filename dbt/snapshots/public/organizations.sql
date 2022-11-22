@@ -19,6 +19,7 @@ select
     extractedname as extracted_name,
     canskipdeposit as can_skip_deposit,
     earlyinvoiceprocessing as has_early_invoice_processing,
+    ea_redlining_allowed as is_ea_redlining_allowed,
     createdat as created_at,
     updatedat as updated_at,
     deletedat as deleted_at,

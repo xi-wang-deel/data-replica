@@ -172,6 +172,11 @@ view: dim_organization {
     sql: ${TABLE}."HAS_EARLY_INVOICE_PROCESSING" ;;
   }
 
+  dimension: is_ea_redlining_allowed {
+    type: yesno
+    sql: ${TABLE}."IS_EA_REDLINING_ALLOWED" ;;
+  }
+
   dimension: billing_country_code {
     type: string
     sql: ${TABLE}."BILLING_COUNTRY_CODE" ;;
@@ -539,6 +544,16 @@ view: dim_organization {
     type: count_distinct
     sql: ${id} ;;
     drill_fields: [id, legal_company_name, company_name, csm]
+  }
+
+  measure: count_ea_redlining_allowed {
+    type: count_distinct
+    sql: ${id} ;;
+    filters: {
+      field: is_ea_redlining_allowed
+      value: "yes"
+    }
+    drill_fields: [id, legal_company_name, company_name, csm, csm_tier, is_ea_redlining_allowed]
   }
 }
 
