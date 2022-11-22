@@ -50,7 +50,7 @@ wework_fees as (
                 and hr.type = 'wework_access'
                 and hr.status = 'paid'
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
-                on inv.team_id = te.team_id
+                on coalesce(tr.team_id, inv.team_id) = te.team_id
                 and te.organization_id != 34305
     group by
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18

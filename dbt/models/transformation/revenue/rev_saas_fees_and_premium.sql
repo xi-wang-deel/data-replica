@@ -59,7 +59,7 @@ fees as (
         cs.contract_oid as real_contract_oid,
         cs.contract_id as real_contract_id,
         inv.profile_id,
-        tr.team_id,
+        coalesce(tr.team_id, inv.team_id) as team_id,
         'v2' as version,
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
         inv.issued_at,
@@ -106,7 +106,7 @@ fees as (
         end as real_contract_oid,
         cs.contract_id as real_contract_id,
         inv.profile_id,
-        tr.team_id,
+        coalesce(tr.team_id, inv.team_id) as team_id,
         'v2' as version,
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
         inv.issued_at,
@@ -123,7 +123,7 @@ fees as (
         join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
             on inv.invoice_id = tr.invoice_id
         left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
-            on inv.team_id = te.team_id
+            on coalesce(tr.team_id, inv.team_id) = te.team_id
         left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
             on cs.contract_oid = case
                                     when inv.contract_id = -208 then trim(split_part(inv.description, 'for contract ', 2))

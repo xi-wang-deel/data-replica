@@ -25,7 +25,7 @@ select
     trim(split_part(inv.description, 'for contract ', 2)) as real_contract_oid,
     cs.contract_id as real_contract_id,
     inv.profile_id,
-    tr.team_id,
+    coalesce(tr.team_id, inv.team_id) as team_id,
     coalesce(inv.paid_at, inv.money_received_at) as paid_at,
     inv.issued_at,
     tr.currency,

@@ -22,7 +22,7 @@ providers as (
         inv.invoice_oid,
         tr.created_at, 
         tr.profile_id, 
-        tr.team_id,
+        coalesce(tr.team_id, inv.team_id) as team_id,
         inv.paid_at,
         inv.payment_currency as currency,
         abs(tr.amount) as amount,

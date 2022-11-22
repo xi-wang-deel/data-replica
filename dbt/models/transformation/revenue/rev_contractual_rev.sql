@@ -10,7 +10,7 @@ select
     tr.transaction_id, 
     tr.created_at, 
     inv.profile_id,
-    tr.team_id, 
+    coalesce(tr.team_id, inv.team_id) as team_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.paid_at, 

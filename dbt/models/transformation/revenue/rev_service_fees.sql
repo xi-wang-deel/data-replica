@@ -42,7 +42,7 @@ from
     join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
         on tr.transaction_id = inv.transaction_id   -- TODO: #617 Should it be invoice_id?
     left join {{ date_snapshot('teams_snapshot', 'team_id') }} te 
-        on tr.team_id = te.team_id
+        on ifnull(tr.team_id, inv.team_id) = te.team_id
     left join conversion c
         on tr.currency = c.to_currency
         and inv.paid_at::date = c.created_at_fx
