@@ -18,6 +18,7 @@ expense_integration as (
 integration_activity as (
     select *
     from {{ ref('fact_integrations_activity') }}
+    where category = 'expense management'
 ),
 
 fact_contracts as (

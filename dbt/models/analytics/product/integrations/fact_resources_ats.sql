@@ -46,9 +46,16 @@ final as (
         integration_snapshot.organization_id,
 
         -- Strings
-        resource_snapshot.type,
-        fact_contracts.contract_type_group,
-        fact_contracts.status as contract_status,
+        resource_snapshot.type as resource_type,
+        integration_snapshot.type as integration_type,
+        fact_draft_contracts.contract_type as draft_contract_type,
+        case
+            when fact_contracts.is_active_now = true
+                then 'active'
+            when fact_contracts.is_active_now = false
+                then 'inactive'
+            else 'draft'
+        end as draft_contract_status,
         -- Numerics
         -- Booleans
         resource_snapshot.is_synced as is_synced_now,

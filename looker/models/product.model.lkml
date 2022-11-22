@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/integrations/*.view.lkml"
+include: "../views/dbt_product/integrations/*/*.view.lkml"
 include: "../views/dbt_product/tax_forms/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
@@ -41,6 +42,49 @@ explore: approvals {
     from: fact_contracts
     relationship: many_to_one
     sql_on: ${approvals.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
+
+explore: monthly_integration_activity {
+  from: fact_integrations_activity
+  sql_always_where: ${is_month_last_day_or_now} = true and ${is_org_active_eom} = true;;
+  join: revenues {
+    from: revenues
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${monthly_integration_activity.organization_id} = ${revenues.organization_id}
+      and ${monthly_integration_activity.date_month} = ${revenues.revenue_month}
+      and ${revenues.is_org_active_in_revenue_month} = true;;
+  }
+
+  join: revenue_stream {
+    from: dim_revenue_stream
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+  }
+
+  join: invoices {
+    from: fact_invoices
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${monthly_integration_activity.organization_id} = ${invoices.organization_id}
+      and ${monthly_integration_activity.date_month} = ${invoices.paid_month};;
+    fields: [invoices.organization_id, invoices.paid_month, invoices.sum_amount_usd]
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${monthly_integration_activity.organization_id};;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
 }
 
@@ -87,8 +131,6 @@ explore: integrations {
     relationship: many_to_one
     sql_on: ${organization.id} = ${churn_and_retention.organization_id} ;;
   }
-
-
 }
 
 
@@ -130,6 +172,20 @@ explore: integrations_invoices {
 
 explore: integrations_usage_expense_management {
   from: fact_resources_expense
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${integrations_usage_expense_management.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
+explore: integrations_usage_ats {
+  from: fact_resources_ats
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${integrations_usage_ats.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 explore: integrations_expense_hourly_report {

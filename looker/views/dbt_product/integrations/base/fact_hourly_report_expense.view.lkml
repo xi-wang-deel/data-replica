@@ -21,6 +21,11 @@ view: fact_hourly_report_expense {
     sql: ${TABLE}."DELETED_AT" ;;
   }
 
+  dimension: has_active_expense_integration {
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_EXPENSE_INTEGRATION" ;;
+  }
+
   dimension: hourly_report_id {
     type: string
     sql: ${TABLE}."HOURLY_REPORT_ID" ;;
