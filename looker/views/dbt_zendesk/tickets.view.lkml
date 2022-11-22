@@ -715,7 +715,7 @@ view: tickets{
 
   dimension: is_submitter_agent {
     type: yesno
-    sql: ${TABLE}.submitter_role = 'agent' ;;
+    sql: ${TABLE}.is_submitter_agent ;;
     description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
   }
 

@@ -440,6 +440,7 @@ base as (
         tic.submitter_id,
         ur.name as submitter_name,
         ur.role as submitter_role,
+        iff(ur.role = 'agent', true, false) as is_submitter_agent,
         ur.email as submitter_email,
         case
             when tf.form_name = 'Support Internal requests' and ur.role = 'agent'
@@ -623,7 +624,7 @@ base as (
         lc.last_payroll_comment_created_at,
         lc.last_customer_support_comment_created_at,
         dar.request_type,
-        iff(du.id is null, 'inbound', 'outbound') as inbound_or_outbound,
+        iff(is_submitter_agent = true, 'outbound', 'inbound') as inbound_or_outbound,
         pt.zd_profile_type,
         atg.admin_tag,
         sft.sf_tier,
@@ -736,8 +737,6 @@ base as (
             on lc.ticket_id = tic.id
         left join ticket_form as tf
             on tf.form_id = tic.ticket_form_id
-        left join deel_users as du
-            on du.id = tic.submitter_id
         left join {{ ref('simplesat_cx') }} as ss
             on ss.external_id = tic.id
         left join {{ ref('simplesat_hrx') }} as sshrx
@@ -775,7 +774,7 @@ base as (
         left join zd_all_metrics_events as ame
             on ame.ticket_id = tic.id
         left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
-            on eodi.invited_employee_email = ur.email and du.id is null
+            on eodi.invited_employee_email = ur.email and inbound_or_outbound = 'inbound'
 )
 
 select
@@ -803,6 +802,7 @@ select
     t.submitter_id,
     t.submitter_name,
     t.submitter_role,
+    t.is_submitter_agent,
     t.submitter_email,
     t.internal_help_requester_team_lead,
     t.internal_help_requester_pod,
