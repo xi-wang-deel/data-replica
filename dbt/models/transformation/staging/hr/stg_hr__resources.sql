@@ -1,6 +1,6 @@
 {{ config(
     materialized = "view",
-    schema = "stg_hr",
+    schema = "hr",
     tags = ["hourly", "transform"]
 ) }}
 
@@ -8,12 +8,16 @@ select
     -- IDs
     id as resource_id,
     integration_id,
-    reference as expensify_expense_id,
+    reference::string as reference,
     data:hourlyReportId::string as hourly_report_id,
     data:employeeId::string as employee_resource_id,
     -- Strings
-    type,
-    data:error:sync:message::string as error_message,
+    lower(type) as type,
+    coalesce(
+        data:error:sync:message,
+        data:message,
+        data:msg
+    )::string as message,
     -- Numerics
     -- Booleans
     is_synced,
@@ -27,5 +31,4 @@ select
     dbt_valid_from,
     dbt_valid_to
     -- Semi-structured data
-from {{ ref('hr__resources_snapshot') }}
-where type = 'EXPENSE' and created_at > '2022-08-01'
+from {{ ref('deel_hr__resources_snapshot') }}

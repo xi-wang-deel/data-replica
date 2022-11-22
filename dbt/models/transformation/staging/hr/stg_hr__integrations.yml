@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_hr__integrations
+    description: |
+      Owner: Yujun Liu
+      Table storing current snapshots of hr.integrations
+    columns:
+      - name: integration_id
+        tests:
+          - unique
+
+      - name: category
+        tests:
+          - accepted_values:
+              values: [ 'hris', 'ats', 'expense management', 'company communications', 'roots' ]

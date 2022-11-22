@@ -15,6 +15,11 @@ expense_integration as (
     from {{ ref('fact_resources_expense') }}
 ),
 
+integration_activity as (
+    select *
+    from {{ ref('fact_integrations_activity') }}
+),
+
 fact_contracts as (
     select *
     from {{ ref('fact_contracts') }}
@@ -34,6 +39,7 @@ final as (
         -- Numerics
         -- Booleans
         iff(expense_integration.hourly_report_id is null, false, true) as is_via_integration,
+        iff(integration_activity.organization_id is null, false, true) as has_active_expense_integration,
         -- Dates
         -- Timestamps
         expense_report.reported_at,
@@ -44,6 +50,9 @@ final as (
         on expense_report.contract_id = fact_contracts.contract_id
     left join expense_integration
         on expense_report.hourly_report_id = expense_integration.hourly_report_id
+    left join integration_activity
+        on date_trunc('day', expense_report.reported_at) = date_trunc('day', integration_activity.date)
+            and fact_contracts.organization_id = integration_activity.organization_id
 )
 
 select *

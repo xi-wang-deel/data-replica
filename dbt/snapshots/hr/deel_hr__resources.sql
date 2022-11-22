@@ -1,4 +1,4 @@
-{% snapshot hr__resources_snapshot %}
+{% snapshot deel_hr__resources_snapshot %}
 
 {{ config(
     tags = ['hourly', 'hr_snapshot', 'snapshot'],

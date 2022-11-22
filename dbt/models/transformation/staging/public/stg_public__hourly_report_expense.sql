@@ -1,6 +1,6 @@
 {{ config(
     materialized = "view",
-    schema = "stg_public",
+    schema = "public",
     tags = ["hourly", "transform"]
 ) }}
 

@@ -66,6 +66,48 @@ models:
       - name: has_onboarding_integration
         description: "Flags if the organization has an onboarding integration"
 
+  - name: fact_integrations_activity
+    description: |
+      Owner: Yujun Liu
+      On a given day which organization has which integration active.
+      Links integrations to days in a many-to-many relationship and therefore has no primary key.
+    columns:
+      - name: integration_surrogate_key
+        description: "The surrogate key for integration connection, NOT for the table"
+
+      - name: integration_id
+        description: "Id for integration connection"
+
+      - name: creator_profile_id
+        description: "Integration connection creator's profile id"
+
+      - name: organization_id
+        description: "Organization id of the integration connection"
+
+      - name: type
+        description: "Integration type"
+
+      - name: status
+        description: "Integration connection status"
+
+      - name: category
+        description: "Integration category"
+
+      - name: is_org_active_eom
+        description: "If the organization has any active contract last day of the month"
+
+      - name: date
+        description: "Calendar date for observation"
+
+      - name: is_month_last_day_or_now
+        description: "If the calendar day is the last day of the month or current day, used for monthly aggregation"
+
+      - name: created_at
+        description: "When the integration connection was created"
+
+      - name: deleted_at
+        description: "When the integration connection was deleted"
+
   - name: fact_tax_1099_forms
     description: |
       Owner: Javier Gamboa
