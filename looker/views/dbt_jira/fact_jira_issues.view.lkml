@@ -1086,12 +1086,15 @@ dimension_group: sla_start_timer{
   }
 
 
-  dimension: is_resolved_before_due_date_minus_1_day  {
+  dimension: is_resolved_before_or_on_due_date  {
     type: yesno
     sql:  case
-      when (${created_day_date} = ${due_date_date} and ${created_day_date} = (${resolution_day_date})) then true
-      when ${resolution_day_raw} < (${due_date_raw} - interval '1 day') then true end;;
-  description: "True if Resolved -1 day before due_date. If tickets creation date equals due_date is True"
+            when ${created_day_date} = ${due_date_date} and ${resolution_day_date} = ${due_date_date}
+              then true
+            when ${resolution_day_date} < ${due_date_date}
+              then true
+          end;;
+  description: "Custom definition for PSD. True if resolved before due date, or resolved on due date when created on due date"
   }
 
 #######################
