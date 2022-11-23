@@ -283,6 +283,7 @@ organization_aggregate_main as (
         sum(mrr_diff) as mrr_diff,
         sum(mrr_realized) as mrr_realized,
         sum(mrr_no_payment) as mrr_no_payment,
+        sum(mrr_flat) as mrr_flat,
         sum(mrr_new_inclusive) as mrr_new_inclusive,
         sum(mrr_returning) as mrr_returning,
         sum(contracts_expected) as contracts_expected,
@@ -309,7 +310,7 @@ organization_churn as (
                 and ((ifnull(contracts_new_inclusive, 0) + ifnull(contracts_returning, 0)) = contracts_realized)
                 and lag(contracts_realized) over (partition by organization_id order by analysed_month) = 0 then 'return after risk'
             when is_org_first_month = false and contracts_expected = 0 and ifnull(contracts_new_inclusive, 0) = contracts_realized then 'return after churn'
-            when mrr_realized = mrr_expected then 'flat'
+            when (mrr_realized + (ifnull(mrr_flat, 0) * -1)) - mrr_expected between -1 and 1 then 'flat' -- use between boundary due to rounding
             when mrr_realized > mrr_expected then 'growth'
             when mrr_realized < mrr_expected then 'contraction'
         end as organization_activity_type,
@@ -322,8 +323,28 @@ organization_churn as (
         iff(organization_activity_type in ('return after risk'), 1, 0) as orgs_return,
         iff(organization_activity_type in ('churn'), 1, 0) as orgs_churned,
         iff(organization_activity_type not in ('new', 'return after churn', 'churn'), 1, 0) as orgs_retained,
-        iff(organization_activity_type not in ('churn'), 1, 0) as orgs_active
+        iff(organization_activity_type not in ('churn'), 1, 0) as orgs_active,
+        case when organization_activity_type = 'return after churn' then lag(analysed_month) over (partition by organization_id order by analysed_month asc) end as prev_org_churn_month
     from organization_aggregate_main
+),
+
+organization_latest_months as (
+    select
+        organization_id,
+        max(analysed_month) as latest_org_month,
+        max(iff(organization_activity_type = 'churn', analysed_month, null)) as latest_org_churn_month
+    from organization_churn
+    group by 1
+),
+
+organization_is_latest_churn as (
+    select
+        organization_id,
+        organization_activity_type = 'churn' as is_org_latest_churn
+    from
+        organization_churn
+    where analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
+    qualify row_number() over(partition by organization_id order by analysed_month desc) = 1
 ),
 
 final as (
@@ -332,6 +353,10 @@ final as (
         c.contract_id,
         c.contract_activity_type,
         o.organization_activity_type,
+        case
+            when o.organization_activity_type = 'churn' and ((olm.latest_org_churn_month != c.analysed_month) or olc.is_org_latest_churn = false) then false
+            when o.organization_activity_type = 'churn' and olm.latest_org_churn_month = c.analysed_month and olc.is_org_latest_churn = true then true
+        end as is_org_churn_final,
         c.contract_type,
         c.contract_type_group,
         c.contract_country,
@@ -348,6 +373,7 @@ final as (
         c.organization_id,
         c.org_first_month,
         c.is_org_first_month,
+        o.prev_org_churn_month,
         c.revenue_stream,
         c.local_currency,
         c.contracts_expected,
@@ -386,6 +412,10 @@ final as (
         left join organization_churn as o
             on c.organization_id = o.organization_id
             and c.analysed_month = o.analysed_month
+        left join organization_latest_months as olm
+            on c.organization_id = olm.organization_id
+        left join organization_is_latest_churn as olc
+            on c.organization_id = olc.organization_id
 )
 
 select *

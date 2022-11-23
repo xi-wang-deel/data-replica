@@ -2,6 +2,7 @@
     materialized = 'incremental',
     schema = 'vitally',
     unique_key = 'vitally_churn_monthly_id',
+    on_schema_change = 'append_new_columns',
     tags = ['daily', 'adhoc']
 ) }}
 
@@ -11,6 +12,7 @@ with monthly_records as ( -- group data by month and utilize count_rows field to
         organization_id,
         churned_reason,
         churned_sub_reason,
+        churned_addressable,
         count(*) as count_rows
     from {{ ref('int_vitally_churn_daily') }}
 
@@ -18,7 +20,7 @@ with monthly_records as ( -- group data by month and utilize count_rows field to
       where month >= (select max(month) from {{ this }})
     {% endif %}
 
-    group by 1,2,3,4
+    group by 1, 2, 3, 4, 5
     qualify row_number() over (partition by month,organization_id order by count_rows desc) = 1
 )
 
@@ -27,6 +29,7 @@ select
     month,
     organization_id,
     churned_reason,
-    churned_sub_reason
+    churned_sub_reason,
+    churned_addressable
 from
     monthly_records
