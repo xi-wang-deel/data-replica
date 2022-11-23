@@ -18,15 +18,15 @@ with conversion as (
 agent_profile_events as (
     select
         pe.payload['paymentsTransactionId']::number as payments_transaction_id,
-        min(case when pe.payload['present'] in ('completed', 'in_progress', 'skipped', 'pending') then pe.created_at end) as first_status_change_by_agent_timestamp,
-        max(case when pe.payload['present'] = 'completed' then pe.created_at end) as status_changed_by_agent_to_completed_timestamp,
+        min(case when pe.payload['present'] in ('completed', 'in_progress', 'skipped', 'pending') or pe.type = 'payments.transaction.linked' then pe.created_at end) as first_status_change_by_agent_timestamp,
+        max(case when pe.payload['present'] = 'completed' or pe.type = 'payments.transaction.linked' then pe.created_at end) as status_changed_by_agent_to_completed_timestamp,
         max(case when pe.payload['present'] = 'in_progress' then pe.created_at end) as status_changed_by_agent_to_in_progress_timestamp,
         max(case when pe.payload['present'] = 'skipped' then pe.created_at end) as status_changed_by_agent_to_skipped_timestamp,
         max(case when pe.payload['present'] = 'pending' then pe.created_at end) as status_changed_by_agent_to_pending_timestamp
     from {{ active_snapshot('profile_events_snapshot') }} pe
     where pe.payload['paymentsTransactionId'] is not null
     and pe.actor_type = 'AdminAgent'
-    and pe.type = 'payments.transaction.review_status_changed'
+    and pe.type in ('payments.transaction.linked', 'payments.transaction.review_status_changed')
     group by 1
 )
 
