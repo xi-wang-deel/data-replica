@@ -808,6 +808,16 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."EA_REDLINES";;
   }
 
+  dimension: ea_redlining_organization_id {
+    type: string
+    sql: ${TABLE}."EA_REDLINING_ORGANIZATION_ID";;
+  }
+
+  dimension: ea_redlining_contract_oid {
+    type: string
+    sql: ${TABLE}."EA_REDLINING_CONTRACT_OID";;
+  }
+
   dimension: gtm_issue_link {
     type: string
     sql: ${TABLE}."CAUSED_BY_ISSUE_KEY"  ;;

@@ -1814,7 +1814,15 @@ combine as (
         ppa.payroll_product_area,
         gpc.main_category_global_payroll,
         gprd.does_the_fix_require_deployment,
-        ear.ea_redlines
+        ear.ea_redlines,
+        case
+            when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
+                then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/organizations\\W+\\w+'), len('https://admin.deel.network/organizations/')+1)
+        end as ea_redlining_organization_id,
+        case
+            when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
+                then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1)
+        end as ea_redlining_contract_oid
 
     from
         issues as ilsp
@@ -2123,7 +2131,9 @@ select
     payroll_product_area,
     main_category_global_payroll,
     does_the_fix_require_deployment,
-    ea_redlines
+    ea_redlines,
+    ea_redlining_organization_id,
+    ea_redlining_contract_oid
 
 from combine
 

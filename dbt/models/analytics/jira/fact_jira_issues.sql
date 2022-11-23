@@ -271,6 +271,8 @@ select
     ji.main_category_global_payroll,
     ji.does_the_fix_require_deployment,
     ji.ea_redlines,
+    ji.ea_redlining_organization_id,
+    ji.ea_redlining_contract_oid,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached
