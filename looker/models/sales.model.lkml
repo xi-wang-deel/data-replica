@@ -115,6 +115,14 @@ explore: salesforce_model {
     sql_on: ${salesforce_stage_processing_time.opportunity_id} = ${salesforce_model.opportunity_id} ;;
   }
 
+join: salesforce_contacts {
+  from: salesforce_contacts
+  type: left_outer
+  relationship: many_to_one
+  sql_on: ${salesforce_model.opportunity_id} = ${salesforce_contacts.opportunity_id} ;;
+
+}
+
 }
 
 explore: base_sales_reporting {
