@@ -192,6 +192,10 @@ explore: integrations_expense_hourly_report {
   from: fact_hourly_report_expense
 }
 
+explore: integrations_ats_draft_contracts {
+  from: fact_draft_contracts_ats
+}
+
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
   }

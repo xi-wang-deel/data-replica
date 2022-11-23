@@ -7,16 +7,6 @@ view: fact_resources_ats {
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
-  dimension: contract_status {
-    type: string
-    sql: ${TABLE}."CONTRACT_STATUS" ;;
-  }
-
-  dimension: contract_type_group {
-    type: string
-    sql: ${TABLE}."CONTRACT_TYPE_GROUP" ;;
-  }
-
   dimension_group: created {
     type: time
     timeframes: [
@@ -34,6 +24,21 @@ view: fact_resources_ats {
   dimension: draft_contract_id {
     type: string
     sql: ${TABLE}."DRAFT_CONTRACT_ID" ;;
+  }
+
+  dimension: draft_contract_status {
+    type: string
+    sql: ${TABLE}."DRAFT_CONTRACT_STATUS" ;;
+  }
+
+  dimension: draft_contract_type {
+    type: string
+    sql: ${TABLE}."DRAFT_CONTRACT_TYPE" ;;
+  }
+
+  dimension: integration_type {
+    type: string
+    sql: ${TABLE}."INTEGRATION_TYPE" ;;
   }
 
   dimension: is_deleted {
@@ -61,6 +66,11 @@ view: fact_resources_ats {
     sql: ${TABLE}."RESOURCE_ID" ;;
   }
 
+  dimension: resource_type {
+    type: string
+    sql: ${TABLE}."RESOURCE_TYPE" ;;
+  }
+
   dimension_group: synced {
     type: time
     timeframes: [
@@ -73,11 +83,6 @@ view: fact_resources_ats {
       year
     ]
     sql: CAST(${TABLE}."SYNCED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension: type {
-    type: string
-    sql: ${TABLE}."TYPE" ;;
   }
 
   measure: count {
