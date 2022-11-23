@@ -1,6 +1,6 @@
 {{ config(
     materialized = 'incremental',
-    schema = 'salesforce',
+    schema = 'dbt_salesforce',
     tags = ['salesforce'],
     unique_key = 'task_id'
 ) }}
@@ -31,7 +31,7 @@ select
 
     tt._fivetran_synced,
     tt.is_deleted
-from 
+from
     {{ source('salesforce','task') }} as tt
 
 {% if is_incremental() %}

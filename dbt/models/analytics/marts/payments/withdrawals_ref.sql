@@ -1,0 +1,57 @@
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'withdrawal_id',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'payments',
+    tags = ['hourly']
+  )
+}}
+
+select
+    -- IDs
+    withdrawal_id,
+    automation_rule_id,
+    transaction_id,
+    external_transaction_id,
+    withdrawer_profile_id,
+    account_number,
+    withdrawal_method,
+    client_method,
+
+    -- Strings
+    status,
+    reference,
+    payment_method,
+    type,
+    city,
+    state,
+    post_code,
+    country,
+    currency,
+    conversion_rate,
+    settlement_currency,
+    transaction_currency,
+    transaction_currency_with_crypto,
+    used_psp,
+    purpose,
+    approval_required_reason,
+
+    -- Numerics
+    settlement_amount,
+    revenue,
+    transaction_amount,
+    withdrawal_amount_usd,
+
+    -- Booleans
+    skip_fees,
+
+    -- Dates
+
+    -- Timestamps
+    paid_at,
+    created_at,
+    updated_at
+
+    -- Semi-structured data
+from {{ ref('fact_withdrawals_ref') }}

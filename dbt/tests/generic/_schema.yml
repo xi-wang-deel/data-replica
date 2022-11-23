@@ -1,0 +1,10 @@
+version: 2
+
+macros:
+  - name: test_warn_if_date_has_gaps
+    description: "A macro that returns the gaps (in days) of the date field when partitioned by the specified argument columns."
+    arguments:
+      - name: column_name
+        description: "The name of the date field column you want to test for gaps"
+      - name: partitioning_columns
+        description: "A list of columns to partition by"

@@ -1,0 +1,89 @@
+version: 2
+
+models:
+
+  - name: stg_deel_payments__withdrawal_notification_ref
+    description: |
+      Data Owner: Anthony Li
+
+      DEV Owner: Pay-out
+
+      This model is for storing the active records for the deel_payments__withdrawal_notification_snapshot. Light transformations are performed here to make the withdrawal notification data ready for further data modeling.
+
+    columns:
+      - name: withdrawal_notification_id
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: notification_type
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__notification_type") }}
+        tests:
+          - accepted_values:
+              values: ['UPDATE', 'RFI']
+              config:
+                severity: warn
+
+      - name: notes
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__notes") }}
+
+      - name: data
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__data") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__deleted_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__completed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__updated_at") }}
+
+      - name: ops_review_status
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__ops_review_status") }}
+        tests:
+          - accepted_values:
+              values: ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'SKIPPED']
+              config:
+                severity: warn
+
+      - name: provider
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__provider") }}
+
+      - name: payment_id
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__payment_id") }}
+        tests:
+          - relationships:
+              to: ref('stg_deel_payments__payment_ref')
+              field: payment_id
+              config:
+                severity: warn
+                where: "data['desc'] != 'Cashout not found with this ID'"
+                store_failures: true
+
+      - name: external_ref
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__external_ref") }}
+
+      - name: is_known_error
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__is_known_error") }}
+
+      - name: rfi_type
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__rfi_type") }}

@@ -1,18 +1,12 @@
 {{ config(
     materialized = "incremental",
-    schema = "cleaning_inputs",
+    schema = "dbt_cleaning_inputs",
     tags = ["hourly", "test_prod_data"],
     unique_key = "composite_key",
     on_schema_change = "sync_all_columns"
 ) }}
 
-select 
-    test_legal_entity_id,
-    test_legal_entity_name,
-    source,
-    updated_at,
-    test_legal_entity_id || '-' || source as composite_key
-from (
+with main as (
     select distinct
         le.id as test_legal_entity_id,
         le.name as test_legal_entity_name,
@@ -41,3 +35,11 @@ from (
         where le._fivetran_synced > (select max(updated_at) from {{ this }})
     {% endif %}
 )
+
+select
+    test_legal_entity_id,
+    test_legal_entity_name,
+    source,
+    updated_at,
+    test_legal_entity_id || '-' || source as composite_key
+from main

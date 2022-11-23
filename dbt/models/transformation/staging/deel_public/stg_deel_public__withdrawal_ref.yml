@@ -1,0 +1,37 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__withdrawal_ref
+    description: |
+      Data Owner: Anthony Li
+
+      DEV Owner: Pay-out
+
+      This model is for storing the active records for the deel_public__withdrawal_ref_snapshot. Light transformations are performed here to make the withdrawal data ready for further data modeling.
+
+    columns:
+      - name: withdrawal_id
+        tests:
+          - unique
+          - not_null
+
+      - name: settlement_amount
+        description: |
+          {{ doc("deel_public_withdrawal__settlement_amount") }}
+
+      - name: settlement_currency
+        description: |
+          {{ doc("deel_public_withdrawal__settlement_currency") }}
+
+      - name: revenue
+        description: |
+          {{ doc("deel_public_withdrawal__revenue") }}
+
+      - name: used_psp
+        description: |
+          {{ doc("deel_public_withdrawal__used_psp") }}
+
+      - name: skip_fees
+        description: |
+          {{ doc("deel_public_withdrawal__skip_fees") }}

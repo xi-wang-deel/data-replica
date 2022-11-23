@@ -1,6 +1,6 @@
 {{ config(
     materialized = "incremental",
-    schema = "cleaning_inputs",
+    schema = "dbt_cleaning_inputs",
     tags = ["hourly", "test_prod_data"],
     unique_key = "test_profile_id",
     on_schema_change = "sync_all_columns"

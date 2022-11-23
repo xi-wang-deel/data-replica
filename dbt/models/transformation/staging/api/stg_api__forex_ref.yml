@@ -1,0 +1,35 @@
+version: 2
+
+models:
+
+  - name: stg_api__forex_ref
+    description: |
+      Data Owner: Bilal Muhammad
+
+      Storing exchange rate data directly from the source on a timestamp-level.
+
+    columns:
+      - name: effective_at
+        description: |
+          {{ doc("api_forex__effective_at") }}
+
+      - name: from_currency
+        description: |
+          {{ doc("api_forex__from_currency") }}
+        tests:
+          - accepted_values:
+              values: ['USD']
+
+      - name: to_currency
+        description: |
+          {{ doc("api_forex__to_currency") }}
+
+      - name: rate
+        description: |
+          {{ doc("api_forex__rate") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: inserted_at
+        description: |
+          {{ doc("api_forex__inserted_at") }}

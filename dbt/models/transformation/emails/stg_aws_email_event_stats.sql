@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "base",
+    schema = "dbt_base",
     tags = ["daily", "emails"]
 ) }}
 

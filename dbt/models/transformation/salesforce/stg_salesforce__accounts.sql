@@ -1,6 +1,6 @@
 {{ config(
     materialized = 'view',
-    schema = 'salesforce',
+    schema = 'dbt_salesforce',
     tags = ['salesforce']
   )
 }}

@@ -1,6 +1,6 @@
 {{ config(
     materialized = "view",
-    schema = "stg_payments_admin",
+    schema = "dbt_stg_payments_admin",
     tags = ["hourly", "transform"]
 ) }}
 

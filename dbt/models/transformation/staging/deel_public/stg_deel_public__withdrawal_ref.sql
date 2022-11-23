@@ -1,0 +1,85 @@
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+  )
+}}
+
+select
+    -- IDs
+    id as withdrawal_id,
+    automation_rule_id,
+    internal_tx_id as transaction_id,
+    tx_id as external_transaction_id,
+    withdrawal_method,
+    client_method,
+    coalesce(
+        payload['A/C'],
+        payload['Account numbe'],
+        payload['Account number'],
+        payload['Account Number'],
+        payload['account number'],
+        payload['account_number'],
+        payload['accountNumber'],
+        payload['AccountNumber'],
+        payload['accountNumberPhpAccountsOnly'],
+        payload['accountNumberRib'],
+        payload['bank account'],
+        payload['bank account number'],
+        payload['bank_account'],
+        payload['bankAccount'],
+        payload['bankaccountNumber'],
+        payload['bankAccountNumber'],
+        payload['bsb'],
+        payload['BSB'],
+        payload['bsbCode'],
+        payload['clabe'],
+        payload['Clabe'],
+        payload['CLABE'],
+        payload['CPF'],
+        payload['cpfCnpj'],
+        payload['Elektronisk IBAN-kontonummer'],
+        payload['iban'],
+        payload['Iban'],
+        payload['IBAN'],
+        payload['ibanAccountNumber'],
+        payload['Norwegian account number'],
+        payload['Numer IBAN BNP Paribas:'],
+        payload['Papirformatert IBAN-kontonummer:'],
+        payload['recipientsIban']
+    )::text as account_number,
+
+    -- Strings
+    status,
+    reference,
+    payment_method,
+    used_psp,
+    purpose,
+    approval_required_reason,
+    payload['type']::string as type,
+    payload['address']['city']::string as city,
+    payload['address']['state']::string as state,
+    payload['address']['postCode']::string as post_code,
+    payload['address']['country']::varchar as country,
+    ifnull(payload['currency'], payload['withdrawalCurrency'])::varchar as currency,
+    settlement_currency,
+
+    -- Numerics
+    settlement_amount,
+    revenue,
+
+    -- Booleans
+    skip_fees,
+
+    -- Dates
+
+    -- Timestamps
+    paid_at,
+    created_at,
+    updated_at,
+
+    -- Semi-structured data
+    payload,
+    rates
+from {{ active_snapshot('deel_public__withdrawal_ref_snapshot') }}

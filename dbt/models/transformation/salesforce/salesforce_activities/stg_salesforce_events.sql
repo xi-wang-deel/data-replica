@@ -1,6 +1,6 @@
 {{ config(
     materialized = 'incremental',
-    schema = 'salesforce',
+    schema = 'dbt_salesforce',
     tags = ['salesforce'],
     unique_key = 'event_id'
 ) }}
@@ -31,7 +31,7 @@ select
 
     ev._fivetran_synced,
     ev.is_deleted
-from 
+from
     {{ source('salesforce','event') }} as ev
 
 {% if is_incremental() %}

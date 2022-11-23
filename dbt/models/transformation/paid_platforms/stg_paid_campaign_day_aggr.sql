@@ -1,5 +1,5 @@
 {{ config({
-    "schema": "attribution",
+    "schema": "dbt_attribution",
     "tags": ["attribution_model"]
   })
 }}

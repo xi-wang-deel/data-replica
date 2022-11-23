@@ -1,0 +1,59 @@
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_payments',
+    tags = ['hourly']
+  )
+}}
+
+select
+    -- IDs
+    id as payment_id,
+    client_ref::int as transaction_id,
+    provider_ref,
+    coalesce(data['method']['data']['bic'], data['bic'])::varchar as beneficiary_swift,
+    data['method']['data']['intermediary']['bic']::varchar as intermediary_swift,
+
+    -- Strings
+    status,
+    provider,
+    currency,
+    fees:currency::text as to_currency,
+    fees:exchangeRate::float as fx_rate_currency,
+    settlement_currency,
+    data['method']['data']['currency']:varchar as bank_data_currency,
+    data['address']['country']::varchar as country,
+    coalesce(
+        data['method']['data']['legalType'],
+        data['method']['data']['details']['legalType'],
+        data['method']['data']['bank']['legalType'],
+        data['legalType'],
+        data['data']['legalType']
+    )::text as legal_type,
+
+    -- Numerics
+    amount,
+    settlement_amount,
+
+    -- Booleans
+    iff(result['error'] is not null, 1, 0) as is_error,
+    coalesce(
+        result['rejection_reason_message'],
+        result['error'],
+        result['exceptions'][0]['addlInf'],
+        result['baiType']['description'],
+        result['status_reason'],
+        result['items'][0]['errors']['message'])::varchar
+    as error_message,
+    -- Dates
+
+    -- Timestamps
+    created_at,
+    updated_at,
+
+    -- Semi-structured data
+    result,
+    fees,
+    data
+from {{ active_snapshot('deel_payments__payment_ref_snapshot') }}

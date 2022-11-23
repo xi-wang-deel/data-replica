@@ -1,0 +1,103 @@
+version: 2
+
+snapshots:
+  - name: deel_public__withdrawal_ref_snapshot
+    description: |
+      Data Owner: Anthony Li
+
+      DEV Owner: Pay-out
+
+      This snapshot is for tracking historical logs from our deel_public.withdrawal data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public_withdrawal__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: settlement_amount
+        description: |
+          {{ doc("deel_public_withdrawal__settlement_amount") }}
+
+      - name: settlement_currency
+        description: |
+          {{ doc("deel_public_withdrawal__settlement_currency") }}
+
+      - name: revenue
+        description: |
+          {{ doc("deel_public_withdrawal__revenue") }}
+
+      - name: used_psp
+        description: |
+          {{ doc("deel_public_withdrawal__used_psp") }}
+
+      - name: skip_fees
+        description: |
+          {{ doc("deel_public_withdrawal__skip_fees") }}
+
+      - name: withdrawal_method
+        description: |
+          {{ doc("deel_public_withdrawal__withdrawal_method") }}
+
+      - name: purpose
+        description: |
+          {{ doc("deel_public_withdrawal__purpose") }}
+
+      - name: rates
+        description: |
+          {{ doc("deel_public_withdrawal__rates") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_withdrawal__created_at") }}
+
+      - name: tx_id
+        description: |
+          {{ doc("deel_public_withdrawal__tx_id") }}
+
+      - name: internal_tx_id
+        description: |
+          {{ doc("deel_public_withdrawal__internal_tx_id") }}
+
+      - name: approval_required_reason
+        description: |
+          {{ doc("deel_public_withdrawal__approval_required_reason") }}
+
+      - name: reference
+        description: |
+          {{ doc("deel_public_withdrawal__reference") }}
+
+      - name: payload
+        description: |
+          {{ doc("deel_public_withdrawal__payload") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_withdrawal__updated_at") }}
+
+      - name: automation_rule_id
+        description: |
+          {{ doc("deel_public_withdrawal__automation_rule_id") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("deel_public_withdrawal__paid_at") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("deel_public_withdrawal__payment_method") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_withdrawal__status") }}
+
+      - name: client_method
+        description: |
+          {{ doc("deel_public_withdrawal__client_method") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public_withdrawal__deleted_at") }}
