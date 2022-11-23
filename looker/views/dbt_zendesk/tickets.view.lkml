@@ -2296,6 +2296,94 @@ view: tickets{
     drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
   }
 
+  dimension: is_hrx_csat_score_1_or_2 {
+    group_label: "HRX measures"
+    type: yesno
+    hidden: yes
+    sql: case when  ${hrx_csat_score} in ('1','2')   then true else false end;;
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
+  }
+
+  dimension: is_hrx_csat_score_3 {
+    group_label: "HRX measures"
+    type: yesno
+    hidden: yes
+    sql: case when  ${hrx_csat_score} in ('3')   then true else false end;;
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
+  }
+
+
+  dimension: is_hrx_csat_score_4_or_5 {
+    group_label: "HRX measures"
+    type: yesno
+    hidden: yes
+    sql: case when  ${hrx_csat_score} in ('4','5')   then true else false end;;
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
+  }
+
+  measure: count_hrx_csat_score_1_or_2  {
+    group_label: "HRX measures"
+    label: "Count Distinct HRX Csat 1 or 2"
+    type: count_distinct
+    filters: {
+      field: is_hrx_csat_score_1_or_2
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
+  }
+
+  measure: count_hrx_csat_score_3  {
+    group_label: "HRX measures"
+    label: "Count Distinct HRX Csat 3"
+    type: count_distinct
+    filters: {
+      field: is_hrx_csat_score_3
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
+  }
+
+  measure: count_hrx_csat_score_4_or_5  {
+    group_label: "HRX measures"
+    label: "Count Distinct HRX Csat 4 or 5"
+    type: count_distinct
+    filters: {
+      field: is_hrx_csat_score_4_or_5
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
+  }
+
+  measure: avg_hrx_csat_score_negative {
+    group_label: "HRX measures"
+    label: "Avg % HRX Csat 1 or 2"
+    value_format_name: percent_1
+    type: number
+    sql: ${count_hrx_csat_score_1_or_2}/nullif(${count_hrx_csat_responses},0) ;;
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
+  }
+
+  measure: avg_hrx_csat_score_neutral {
+    group_label: "HRX measures"
+    label: "Avg % HRX Csat 3"
+    value_format_name: percent_1
+    type: number
+    sql: ${count_hrx_csat_score_3}/nullif(${count_hrx_csat_responses},0) ;;
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
+  }
+
+  measure: avg_hrx_csat_score_positive {
+    group_label: "HRX measures"
+    label: "Avg % HRX Csat 4 or 5"
+    value_format_name: percent_1
+    type: number
+    sql: ${count_hrx_csat_score_4_or_5}/nullif(${count_hrx_csat_responses},0) ;;
+    drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
+  }
+
   ##############
 
   dimension: escalator_name {
