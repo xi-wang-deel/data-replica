@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: salesforce_lp
+    schema: salesforce_lp
+    database: RAW
+    tables:
+        - name: account
+          identifier: account
+        - name: campaign
+          identifier: campaign
+        - name: case
+          identifier: case
+        - name: casehistory
+          identifier: casehistory
+        - name: contact
+          identifier: contact
+        - name: event
+          identifier: event
+        - name: lead
+          identifier: lead
+        - name: opportunityhistory
+          identifier: opportunityhistory
+        - name: opportunity
+          identifier: opportunity
+        - name: opportunitylineitem
+          identifier: opportunitylineitem
+        - name: recordtype
+          identifier: recordtype
+        - name: submission_c
+          identifier: submission_c
+        - name: time_entry_c
+          identifier: time_entry_c
+        - name: user
+          identifier: user
+        - name: pricebookentry
+          identifier: pricebookentry
+        - name: pricebook2
+          identifier: pricebook2
+        - name: product2
+          identifier: product2
+        - name: opportunitycontactrole
+          identifier: opportunitycontactrole
+        - name: casecontactrole
+          identifier: casecontactrole
