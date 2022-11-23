@@ -303,8 +303,7 @@ view: fact_eor_contracts {
     group_label: "EOR Insurer fields"
     sql:  (${contract.status} in ('in_progress', 'processing_payment'))
           or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
-            and ${eor_end_date_date} >= current_date() - interval '2 week'
-            and ${eor_end_date_date} <= current_date())
+            and ${eor_end_date_date} >= current_date())
           and ${contract.client_signed_raw} is not null
           and ${contract.contractor_signed_raw} is not null
           and ${employee_contract.client_signed_raw} is not null
