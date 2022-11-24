@@ -127,9 +127,9 @@ view: fact_treasury_transactions {
     sql: round(${TABLE}."USD_AMOUNT",2) ;;
   }
 
-  dimension: data {
-    type: string
-    sql: ${TABLE}."DATA" ;;
+  dimension: provider_fx_rate {
+    type: number
+    sql: ${TABLE}."PROVIDER_FX_RATE" ;;
   }
 
   measure: count {

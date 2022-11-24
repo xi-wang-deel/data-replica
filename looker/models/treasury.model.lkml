@@ -4,6 +4,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"  #to delete once every file is split into base/refined subfolders
 include: "../views/dbt_treasury/*/*.view.lkml"
 
@@ -122,7 +123,28 @@ explore: financial_account {
   join: fact_invoices {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${reconciliations.deel_platform_id} = ${fact_invoices.invoice_id};;
+    sql_on: lower(${reconciliations.deel_platform_type}) = 'invoice'
+    and ${reconciliations.deel_platform_id} = ${fact_invoices.invoice_id};;
+  }
+
+  join: fact_withdrawal {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: lower(${reconciliations.deel_platform_type}) = 'withdrawal'
+      and ${reconciliations.deel_platform_id} = ${fact_withdrawal.withdrawal_id};;
+  }
+
+  join: withdrawal_notifications {
+    from: fact_withdrawal_notification
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawal_notifications.payment_id} = ${fact_payments.payment_id};;
+  }
+
+  join: fact_payments {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_withdrawal.transaction_id} = ${fact_payments.client_ref};;
   }
 
   join: team {

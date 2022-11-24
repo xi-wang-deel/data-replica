@@ -2,11 +2,6 @@ view: fact_treasury_reconciliations {
   sql_table_name: "DBT_TREASURY"."FACT_TREASURY_RECONCILIATIONS"
     ;;
 
-  dimension: attachments {
-    type: string
-    sql: ${TABLE}."ATTACHMENTS" ;;
-  }
-
   dimension_group: created {
     type: time
     timeframes: [
@@ -70,6 +65,21 @@ view: fact_treasury_reconciliations {
   dimension: attachment_counter_party_currency {
     type: string
     sql: ${TABLE}."ATTACHMENT_COUNTER_PARTY_CURRENCY" ;;
+  }
+
+  dimension: attachment_currency {
+    type: string
+    sql: ${TABLE}."ATTACHMENT_CURRENCY" ;;
+  }
+
+  dimension: attachment_fx_rate {
+    type: number
+    sql: ${TABLE}."ATTACHMENT_FX_RATE" ;;
+  }
+
+  dimension: attachment_amount {
+    type: number
+    sql: ${TABLE}."ATTACHMENT_AMOUNT" ;;
   }
 
   dimension: netsuite_journal_entry_id {
