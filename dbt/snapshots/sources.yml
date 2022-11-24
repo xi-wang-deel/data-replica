@@ -40,6 +40,7 @@ sources:
       - name: legalentities
       - name: off_cycles
       - name: organizations
+      - name: organizationcustomdomains
       - name: organizationprofiles
       - name: payment_cycle
       - name: payrollhourlyreport
@@ -137,6 +138,7 @@ sources:
     tables:
       - name: bills
       - name: integrations
+      - name: resources
       - name: vendors
 
   - name: deel_employment

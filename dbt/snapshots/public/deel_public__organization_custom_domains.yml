@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: deel_public__organization_custom_domains_snapshot
+    description: "Snapshot of postgres table that stores custom domains of orgs"
+
+    columns:
+      - name: id
+        description: Technical id for the table
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: deel_accounting__resources_snapshot
+    description: "Clean accounting.resources table on postgres DB"
+
+    columns:
+      - name: id
+        description: Technical id for the accounting resources
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
