@@ -35,7 +35,11 @@ sources:
       - name: slack_users
       - name: typeform_api_data
       - name: zd_metric_events
-      
+
+  - name: email_ingestor
+    database: RAW
+    tables:
+      - name: time_to_reply_emails
 
   - name: heap
     database: HEAP_RAW
