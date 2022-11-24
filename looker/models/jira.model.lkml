@@ -58,6 +58,13 @@ explore: fact_jira_issues {
     relationship: one_to_one
   }
 
+  join: ea_redline_organization {
+    from: dim_organization
+    view_label: "Organization requesting EA Redline"
+    type: left_outer
+    sql_on: ${fact_jira_issues.ea_redlining_organization_id} = ${ea_redline_organization.organization_id} ;;
+    relationship: many_to_one
+  }
 
   join: zd_jira_links {
     view_label: "Ι Linked ZD Tickets"
