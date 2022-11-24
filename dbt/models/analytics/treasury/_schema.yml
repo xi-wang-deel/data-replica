@@ -418,14 +418,20 @@ models:
             7.Transaction Fee
             8.Undefined
 
-        - name: attachments
-          description: List with the transaction documents attached
-
         - name: attachment_counter_party_amount
           description: Shows the counter party amount displayed in the document attached
 
         - name: attachment_counter_party_currency
           description: Shows the counter party currency displayed in the document attached
+
+        - name: attachment_amount
+          description: Shows the amount displayed in the document attached
+
+        - name: attachment_currency
+          description: Shows the counter party currency displayed in the document attached
+
+        - name: attachment_fx_rate
+          description: Shows the fx rate displayed in the document attached
 
         - name: is_reconciled
           description: Flags if the Reconciliation is True/False
@@ -514,8 +520,8 @@ models:
         - name: fee
           description: Shows the transaction fee
 
-        - name: data
-          description: JSON with the transaction metadata
+        - name: provider_fx_rate
+          description: Exchange rate of the transaction from provider
 
     - name: treasury_forecast_facts
       description: "Table with Historical TMS Forecasts"

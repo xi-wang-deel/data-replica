@@ -27,7 +27,7 @@ select
     tft.counter_party_currency,
     tft.counter_party_amount,
     tft.fee,
-    tft.data
+    tft.data:exchange_rate::float as provider_fx_rate
 
 from {{ active_snapshot('treasury_financial_transactions_snapshot') }} tft
     left join {{ active_snapshot('treasury_users_snapshot') }} tu
