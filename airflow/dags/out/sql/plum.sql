@@ -18,4 +18,5 @@ where
     and employment_country = 'IN'
     and eor_type in ('deel', 'affiliate')
     and health_provider ilike '%plum%'
+    and status = 'Active'
 order by first_name, last_name
