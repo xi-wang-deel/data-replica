@@ -149,6 +149,42 @@ view: fact_eor_employee_onboarding_flows {
     sql: case when ${TABLE}."CURRENT_STEP" = 'Cancelled' then CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) end;;
   }
 
+  dimension: work_eligibility_data_issue_url {
+    type: string
+    group_label: "Work eligibility onhold details"
+    sql: ${TABLE}."WORK_ELIGIBILITY_DATA_ISSUE_URL" ;;
+  }
+
+  dimension: work_eligibility_data_issue_key {
+    type: string
+    group_label: "Work eligibility onhold details"
+    sql: ${TABLE}."WORK_ELIGIBILITY_DATA_ISSUE_KEY" ;;
+  }
+
+  dimension: work_eligibility_data_onhold_description {
+    type: string
+    group_label: "Work eligibility onhold details"
+    sql: ${TABLE}."WORK_ELIGIBILITY_DATA_ONHOLD_DESCRIPTION" ;;
+  }
+
+  dimension: work_eligibility_data_onhold_eta_resume_date {
+    type: string
+    group_label: "Work eligibility onhold details"
+    sql: ${TABLE}."WORK_ELIGIBILITY_DATA_ONHOLD_ETA_RESUME_DATE" ;;
+  }
+
+  dimension: work_eligibility_data_onhold_reason {
+    type: string
+    group_label: "Work eligibility onhold details"
+    sql: ${TABLE}."WORK_ELIGIBILITY_DATA_ONHOLD_REASON" ;;
+  }
+
+  dimension: ea_signing_paused_reason {
+    type: string
+    group_label: "EA signing paused details"
+    sql: ${TABLE}."EA_SIGNING_PAUSED_REASON" ;;
+  }
+
 
 #####################################
 #    ONBOARDING STEPS - TIMESTAMPS  #
@@ -378,6 +414,35 @@ view: fact_eor_employee_onboarding_flows {
     sql: CAST(${TABLE}."DEEL_COUNTERSIGNED_EA_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: work_eligibility_put_onhold_timestamp {
+    type: time
+    group_label: "Timestamps"
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."WORK_ELIGIBILITY_PUT_ONHOLD_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ea_signing_paused_timestamp {
+    type: time
+    group_label: "Timestamps"
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."EA_SIGNING_PAUSED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+
 #########################
 #   CUSTOM DIMENSIONS   #
 #########################
@@ -444,6 +509,28 @@ view: fact_eor_employee_onboarding_flows {
     END ;;
   }
 
+  # Filter by status
+
+  dimension: has_additional_info_provided {
+    type: yesno
+    sql: case when ${onboarding_ea_additional_details_status} in ('AwaitingReview', 'EAAdditionalDetailsApproved') then true else false end;;
+  }
+
+  dimension: has_compliance_docs_provided {
+    type: yesno
+    sql: case when ${onboarding_compliance_docs_status} in ('AwaitingReview', 'ComplianceDocsApproved') then true else false end;;
+  }
+
+  dimension: has_payroll_and_compliance_details_provided {
+    type: yesno
+    sql: case when ${onboarding_payroll_and_compliance_details_status} in ('AwaitingReview', 'PayrollComplianceDetailsApproved') then true else false end;;
+  }
+
+  dimension: has_work_eligibility_provided {
+    type: yesno
+    sql: case when ${onboarding_work_eligibility_status} in ('AwaitingReview', 'WorkEligibilityApproved') then true else false end;;
+  }
+
   # How much time onboarding waits on current status?
 
     # Actionable by Deel
@@ -496,35 +583,51 @@ view: fact_eor_employee_onboarding_flows {
   dimension: duration_hours_since_ex_sent_ea_last_attempt {
     type: number
     group_label: "Duration since last Deel action - actionable by employee"
-    sql: iff(${onboarding_ea_signing_status} = 'AwaitingEmployeeSignature', datediff(minute, ${ex_sent_ea_timestamp_last_attempt_time}, current_timestamp()) / 60, null) ;;
+    sql: iff(${onboarding_ea_signing_status} = 'AwaitingEmployeeSignature' and ${current_step} = 'Onboarding', datediff(minute, ${ex_sent_ea_timestamp_last_attempt_time}, current_timestamp()) / 60, null) ;;
     value_format_name: duration_hours
   }
 
   dimension: duration_hours_since_awaiting_additional_info_submit {
     type: number
     group_label: "Duration since last Deel action - actionable by employee"
-    sql: iff(${onboarding_ea_additional_details_status} = 'AwaitingEmployeeSubmit', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
+    sql: iff(${onboarding_ea_additional_details_status} = 'AwaitingEmployeeSubmit' and ${current_step} = 'Onboarding', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
     value_format_name: duration_hours
   }
 
   dimension: duration_hours_since_awaiting_compliance_docs_submit {
     type: number
     group_label: "Duration since last Deel action - actionable by employee"
-    sql: iff(${onboarding_compliance_docs_status} = 'AwaitingEmployeeSubmit', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
+    sql: iff(${onboarding_compliance_docs_status} = 'AwaitingEmployeeSubmit' and ${current_step} = 'Onboarding', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
     value_format_name: duration_hours
   }
 
   dimension: duration_hours_since_awaiting_payroll_and_compliance_details_submit {
     type: number
     group_label: "Duration since last Deel action - actionable by employee"
-    sql: iff(${onboarding_payroll_and_compliance_details_status} = 'AwaitingEmployeeSubmit', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
+    sql: iff(${onboarding_payroll_and_compliance_details_status} = 'AwaitingEmployeeSubmit' and ${current_step} = 'Onboarding', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
     value_format_name: duration_hours
   }
 
   dimension: duration_hours_since_awaiting_work_eligibility_submit {
     type: number
     group_label: "Duration since last Deel action - actionable by employee"
-    sql: iff(${onboarding_work_eligibility_status} = 'AwaitingEmployeeSubmit', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
+    sql: iff(${onboarding_work_eligibility_status} = 'AwaitingEmployeeSubmit' and ${current_step} = 'Onboarding', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  #Onhold or paused
+
+  dimension: duration_hours_since_work_eligibility_put_onhold {
+    type: number
+    group_label: "Work eligibility onhold details"
+    sql: iff(${onboarding_work_eligibility_status} = 'OnHold' and ${current_step} = 'Onboarding', datediff(minute, ${work_eligibility_put_onhold_timestamp_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_ea_signing_paused {
+    type: number
+    group_label: "EA signing paused details"
+    sql: iff(${onboarding_ea_signing_status} = 'Paused' and ${current_step} = 'Onboarding', datediff(minute, ${ea_signing_paused_timestamp_time}, current_timestamp()) / 60, null) ;;
     value_format_name: duration_hours
   }
 
@@ -730,7 +833,7 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last Deel action - actionable by employee"
     sql: ${duration_hours_since_welcome_email_sent}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*]
+    drill_fields: [detail*, duration_hours_since_welcome_email_sent]
     description: "AVG duration in hours between welcome email sent and current timestamp."
   }
 
@@ -739,7 +842,7 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last Deel action - actionable by employee"
     sql: ${duration_hours_since_ex_sent_ea_last_attempt}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*]
+    drill_fields: [detail*, duration_hours_since_ex_sent_ea_last_attempt]
     description: "AVG duration in hours between EA sent and current timestamp."
   }
 
@@ -748,7 +851,7 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last Deel action - actionable by employee"
     sql: ${duration_hours_since_awaiting_additional_info_submit}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*]
+    drill_fields: [detail*, duration_hours_since_awaiting_additional_info_submit]
     description: "AVG duration in hours between awaiting additional info submit and current timestamp."
   }
 
@@ -757,7 +860,7 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last Deel action - actionable by employee"
     sql: ${duration_hours_since_awaiting_compliance_docs_submit}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*]
+    drill_fields: [detail*, duration_hours_since_awaiting_compliance_docs_submit]
     description: "AVG duration in hours between awaiting compliance docs submit and current timestamp."
   }
 
@@ -766,7 +869,7 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last Deel action - actionable by employee"
     sql: ${duration_hours_since_awaiting_payroll_and_compliance_details_submit}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*]
+    drill_fields: [detail*, duration_hours_since_awaiting_payroll_and_compliance_details_submit]
     description: "AVG duration in hours between awaiting payroll compliance details submit and current timestamp."
   }
 
@@ -775,10 +878,29 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last Deel action - actionable by employee"
     sql: ${duration_hours_since_awaiting_work_eligibility_submit}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*]
+    drill_fields: [detail*, duration_hours_since_awaiting_work_eligibility_submit]
     description: "AVG duration in hours between awaiting work eligibility submit and current timestamp."
   }
 
+  #Onhold or paused
+
+  measure: avg_hours_since_hours_since_work_eligibility_put_onhold {
+    type: average
+    group_label: "Duration since last Deel action - onhold or paused"
+    sql: ${duration_hours_since_work_eligibility_put_onhold}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_work_eligibility_put_onhold, work_eligibility_data_onhold_reason, work_eligibility_data_onhold_description, work_eligibility_data_onhold_eta_resume_date, work_eligibility_data_issue_url, work_eligibility_data_issue_key]
+    description: "AVG duration in hours between work eligibility put onhold and current timestamp."
+  }
+
+  measure: avg_hours_since_ea_signing_paused {
+    type: average
+    group_label: "Duration since last Deel action - onhold or paused"
+    sql: ${duration_hours_since_ea_signing_paused}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_ea_signing_paused, ea_signing_paused_reason]
+    description: "AVG duration in hours between EA signing paused and current timestamp."
+  }
 
 
 ################

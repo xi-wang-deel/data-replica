@@ -30,6 +30,8 @@ with logs as (
         max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end) as all_docs_approved_waiting_for_ea_countersign_timestamp,
         max(case when next_id in (5,6) then next_status_timestamp end) as employee_onboarded_timestamp,
         max(case when previous_id = 3 and next_id in (4,5,6) then next_status_timestamp end) as deel_countersigned_ea_timestamp,
+        max(case when previous_id = 13 and next_id = 14 then next_status_timestamp end) as work_eligibility_put_onhold_timestamp,
+        max(case when next_id = 35 then next_status_timestamp end) as ea_signing_paused_timestamp,
         count(case when next_id = 33 then 1 end) as count_ea_sent
 
     from {{ ref('base_eor_employee_onboarding_logs') }}
@@ -83,6 +85,19 @@ select
     eof.created_at,
     eof.updated_at,
 
+-- Work Eligibility data
+    eof.work_eligibility_data['mobilityReviewIssue']['url']::text as work_eligibility_data_issue_url,
+    eof.work_eligibility_data['mobilityReviewIssue']['key']::text as work_eligibility_data_issue_key,
+    eof.work_eligibility_data['onHoldDescription']::text as work_eligibility_data_onhold_description,
+    eof.work_eligibility_data['onHoldEtaResumeDate']::text as work_eligibility_data_onhold_eta_resume_date,
+    eof.work_eligibility_data['onHoldReason']::text as work_eligibility_data_onhold_reason,
+
+-- EA signing paused
+    case when
+        eof.ea_signing_data['pausedReason']::text is null and eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['WorkEligibility']['current']::text = 'OnHold'
+        then 'REDLINED - WORK ELIGIBILITY ONHOLD' else eof.ea_signing_data['pausedReason']::text
+    end as ea_signing_paused_reason,
+
 -- Onboarding logs - timestamps (most recent per event)
 
     logs.employee_clicked_activation_link_timestamp,
@@ -108,6 +123,8 @@ select
     logs.employee_onboarded_timestamp,
     logs.deel_countersigned_ea_timestamp,
     logs.count_ea_sent as number_of_employee_agreements_sent,
+    logs.work_eligibility_put_onhold_timestamp,
+    logs.ea_signing_paused_timestamp,
     iff(logs.count_ea_sent > 1, true, false) as has_more_than_one_employee_agreement_sent,
     iff(current_step != 'NotStarted', 1, 0)
         + iff(onboarding_ea_additional_details_status in ('EAAdditionalDetailsApproved'), 1, 0)

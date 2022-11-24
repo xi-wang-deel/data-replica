@@ -27,6 +27,16 @@ select
     created_at,
     updated_at,
 
+-- Work Eligibility data
+    work_eligibility_data_issue_url,
+    work_eligibility_data_issue_key,
+    work_eligibility_data_onhold_description,
+    work_eligibility_data_onhold_eta_resume_date,
+    work_eligibility_data_onhold_reason,
+
+-- EA signing paused
+    ea_signing_paused_reason,
+
 -- Onboarding logs - timestamps (most recent per event)
 
     employee_clicked_activation_link_timestamp,
@@ -53,6 +63,8 @@ select
     deel_countersigned_ea_timestamp,
     number_of_employee_agreements_sent,
     has_more_than_one_employee_agreement_sent,
+    work_eligibility_put_onhold_timestamp,
+    ea_signing_paused_timestamp,
     onboarding_checklist_items_done,
     invited_employee_email
 
