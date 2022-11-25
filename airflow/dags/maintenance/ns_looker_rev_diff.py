@@ -18,7 +18,7 @@ default_args = {
 
 dag = DAG(
     dag_id='ns_looker_diff_weekly',
-    schedule_interval='@weekly',
+    schedule_interval='0 0 * * 1',
     tags=['Weekly','DBT'],
     default_args=default_args,
     description='Ingest rev difference for netsuite with looker',
