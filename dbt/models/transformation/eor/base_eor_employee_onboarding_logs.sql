@@ -76,6 +76,7 @@ select
         when previous_id = 29 and next_id = 30 then 'EX reviewed and rejected additional details'
 
         when previous_id = 22 and next_id = 24 then 'EX reviewed and approved Payroll and compliance details'
+        when previous_id = 22 and next_id = 23 then 'EX reviewed and rejected Payroll and compliance details'
 
         when previous_id = 13 and next_id = 16 then 'EX reviewed and approved Work Eligibility'
         when previous_id = 13 and next_id = 15 then 'EX reviewed and rejected Work Eligibility'

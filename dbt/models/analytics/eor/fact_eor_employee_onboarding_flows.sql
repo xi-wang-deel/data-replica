@@ -65,6 +65,10 @@ select
     has_more_than_one_employee_agreement_sent,
     work_eligibility_put_onhold_timestamp,
     ea_signing_paused_timestamp,
+    ex_rejected_additonal_info_timestamp,
+    ex_rejected_payroll_compliance_details_timestamp,
+    ex_rejected_compliance_docs_timestamp,
+    ex_rejected_work_eligibility_details_timestamp,
     onboarding_checklist_items_done,
     invited_employee_email
 

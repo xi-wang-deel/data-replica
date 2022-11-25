@@ -9,6 +9,7 @@ with logs as (
     select
         onboarding_flow_id,
         max(case when next_id = 2 then next_status_timestamp end) as employee_clicked_activation_link_timestamp,
+        -- Employee submitted details
         min(case when next_id = 29 then next_status_timestamp end) as employee_provided_additional_info_timestamp_first_attempt,
         max(case when next_id = 29 then next_status_timestamp end) as employee_provided_additional_info_timestamp_last_attempt,
         min(case when next_id = 22 then next_status_timestamp end) as employee_provided_payroll_compliance_details_timestamp_first_attempt,
@@ -19,10 +20,17 @@ with logs as (
         max(case when next_id = 18 then next_status_timestamp end) as employee_provided_compliance_docs_timestamp_last_attempt,
         min(case when next_id = 40 then next_status_timestamp end) as employee_provided_bank_details_timestamp_first_attempt,
         max(case when next_id = 40 then next_status_timestamp end) as employee_provided_bank_details_timestamp_last_attempt,
+        -- Submitted details approved by Deel
         max(case when previous_id = 29 and next_id = 32 then next_status_timestamp end) as ex_approved_additonal_info_timestamp,
         max(case when previous_id = 22 and next_id = 24 then next_status_timestamp end) as ex_approved_payroll_compliance_details_timestamp,
         max(case when previous_id = 18 and next_id = 20 then next_status_timestamp end) as ex_approved_compliance_docs_timestamp,
         max(case when next_id = 16 then next_status_timestamp end) as ex_approved_work_eligibility_details_timestamp,
+        -- Submitted details rejected by Deel
+        max(case when previous_id = 29 and next_id = 30 then next_status_timestamp end) as ex_rejected_additonal_info_timestamp,
+        max(case when previous_id = 22 and next_id = 23 then next_status_timestamp end) as ex_rejected_payroll_compliance_details_timestamp,
+        max(case when previous_id = 18 and next_id = 19 then next_status_timestamp end) as ex_rejected_compliance_docs_timestamp,
+        max(case when previous_id = 13 and next_id = 15 then next_status_timestamp end) as ex_rejected_work_eligibility_details_timestamp,
+        -- Other timestamps
         min(case when next_id = 33 then next_status_timestamp end) as ex_sent_ea_timestamp_first_attempt,
         max(case when next_id = 33 then next_status_timestamp end) as ex_sent_ea_timestamp_last_attempt,
         coalesce(max(case when previous_id = 33 and next_id = 27 then next_status_timestamp end), max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end)) as employee_signed_ea_timestamp,
@@ -125,6 +133,10 @@ select
     logs.count_ea_sent as number_of_employee_agreements_sent,
     logs.work_eligibility_put_onhold_timestamp,
     logs.ea_signing_paused_timestamp,
+    logs.ex_rejected_additonal_info_timestamp,
+    logs.ex_rejected_payroll_compliance_details_timestamp,
+    logs.ex_rejected_compliance_docs_timestamp,
+    logs.ex_rejected_work_eligibility_details_timestamp,
     iff(logs.count_ea_sent > 1, true, false) as has_more_than_one_employee_agreement_sent,
     iff(current_step != 'NotStarted', 1, 0)
         + iff(onboarding_ea_additional_details_status in ('EAAdditionalDetailsApproved'), 1, 0)
