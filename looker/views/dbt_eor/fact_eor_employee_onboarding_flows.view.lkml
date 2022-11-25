@@ -380,6 +380,46 @@ view: fact_eor_employee_onboarding_flows {
     sql: CAST(${TABLE}."EX_APPROVED_COMPLIANCE_DOCS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: ex_rejected_additonal_info_timestamp {
+    type: time
+    group_label: "Timestamps"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EX_REJECTED_ADDITONAL_INFO_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ex_rejected_payroll_compliance_details_timestamp {
+    type: time
+    group_label: "Timestamps"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EX_REJECTED_PAYROLL_COMPLIANCE_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ex_rejected_compliance_docs_timestamp {
+    type: time
+    group_label: "Timestamps"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EX_REJECTED_COMPLIANCE_DOCS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ex_rejected_work_eligibility_details_timestamp {
+    type: time
+    group_label: "Timestamps"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."EX_REJECTED_WORK_ELIGIBILITY_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: ex_sent_ea_timestamp_first_attempt {
     type: time
     group_label: "Timestamps"
@@ -612,6 +652,34 @@ view: fact_eor_employee_onboarding_flows {
     type: number
     group_label: "Duration since last Deel action - actionable by employee"
     sql: iff(${onboarding_work_eligibility_status} = 'AwaitingEmployeeSubmit' and ${current_step} = 'Onboarding', datediff(minute, ${employee_clicked_activation_link_timestamp_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_additional_info_rejected {
+    type: number
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: iff(${onboarding_ea_additional_details_status} = 'EAAdditionalDetailsRejected' and ${current_step} = 'Onboarding', datediff(minute, ${ex_rejected_additonal_info_timestamp_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_compliance_docs_rejected {
+    type: number
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: iff(${onboarding_compliance_docs_status} = 'ComplianceDocsRejected' and ${current_step} = 'Onboarding', datediff(minute, ${ex_rejected_compliance_docs_timestamp_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_payroll_and_compliance_details_rejected {
+    type: number
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: iff(${onboarding_payroll_and_compliance_details_status} = 'PayrollComplianceDetailsRejected' and ${current_step} = 'Onboarding', datediff(minute, ${ex_rejected_payroll_compliance_details_timestamp_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: duration_hours_since_work_eligibility_rejected {
+    type: number
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: iff(${onboarding_work_eligibility_status} = 'WorkEligibilityRejected' and ${current_step} = 'Onboarding', datediff(minute, ${ex_rejected_work_eligibility_details_timestamp_time}, current_timestamp()) / 60, null) ;;
     value_format_name: duration_hours
   }
 
@@ -881,6 +949,47 @@ view: fact_eor_employee_onboarding_flows {
     drill_fields: [detail*, duration_hours_since_awaiting_work_eligibility_submit]
     description: "AVG duration in hours between awaiting work eligibility submit and current timestamp."
   }
+
+
+
+
+
+  measure: avg_hours_since_additional_info_rejected {
+    type: average
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: ${duration_hours_since_additional_info_rejected}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_additional_info_rejected]
+    description: "AVG duration in hours between additional info rejected and current timestamp."
+  }
+
+  measure: avg_hours_since_compliance_docs_rejected {
+    type: average
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: ${duration_hours_since_compliance_docs_rejected}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_compliance_docs_rejected]
+    description: "AVG duration in hours between compliance docs rejected and current timestamp."
+  }
+
+  measure: avg_hours_since_payroll_and_compliance_details_rejected {
+    type: average
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: ${duration_hours_since_payroll_and_compliance_details_rejected}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_payroll_and_compliance_details_rejected]
+    description: "AVG duration in hours between payroll and compliance details rejected and current timestamp."
+  }
+
+  measure: avg_hours_since_work_eligibility_rejected {
+    type: average
+    group_label: "Duration since last Deel action - actionable by employee"
+    sql: ${duration_hours_since_work_eligibility_rejected}  ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*, duration_hours_since_work_eligibility_rejected]
+    description: "AVG duration in hours between work eligibility rejected and current timestamp."
+  }
+
 
   #Onhold or paused
 
