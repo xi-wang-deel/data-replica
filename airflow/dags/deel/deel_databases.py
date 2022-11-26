@@ -121,7 +121,7 @@ group by CONTRACTID
 having COUNT(1) > 1) T on A.CONTRACTID = T.CONTRACTID and A._FIVETRAN_SYNCED = T._FIVETRAN_SYNCED
 ;
 
-delete from DEEL_PUBLIC.shieldagreementdatumcontractconnections where _FIVETRAN_SYNCED in (select * 
+delete from RAW.DEEL_PUBLIC.shieldagreementdatumcontractconnections where _FIVETRAN_SYNCED in (select * 
 from raw.DEEL_PUBLIC.shieldagreementdatumcontractconnections_temp);
 
 """
