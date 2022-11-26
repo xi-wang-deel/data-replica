@@ -110,7 +110,30 @@ delete_dups = SnowflakeOperator(
 
 contract_changes = PythonOperator(dag=dag, task_id='contract_changes', python_callable=insert_contract_data_changes)
 
+fivetran_dup_sql = """
+
+create or replace temp table raw.DEEL_PUBLIC.shieldagreementdatumcontractconnections_temp as
+select A._FIVETRAN_SYNCED
+from raw.DEEL_PUBLIC.shieldagreementdatumcontractconnections A
+join (select CONTRACTID, MIN(_FIVETRAN_SYNCED) as _FIVETRAN_SYNCED
+from RAW.DEEL_PUBLIC.shieldagreementdatumcontractconnections
+group by CONTRACTID
+having COUNT(1) > 1) T on A.CONTRACTID = T.CONTRACTID and A._FIVETRAN_SYNCED = T._FIVETRAN_SYNCED
+;
+
+delete from DEEL_PUBLIC.shieldagreementdatumcontractconnections where _FIVETRAN_SYNCED in (select * 
+from raw.DEEL_PUBLIC.shieldagreementdatumcontractconnections_temp);
+
+"""
+
+delete_fivetran_dups = SnowflakeOperator(
+    task_id='delete_fivetran_dups', 
+    dag=dag, 
+    snowflake_conn_id='snowflake_conn', 
+    sql=fivetran_dup_sql
+)
+
 deel_trigger >> \
 deel_sensor >> \
-load_check >> \
+load_check >> delete_fivetran_dups >> \
 dbt_build >> [contract_changes, delete_dups]
