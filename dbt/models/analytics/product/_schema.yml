@@ -271,10 +271,6 @@ models:
 
         - name: team_name
           description: "The assigned team name based on the product."
-          tests:
-            - not_null:
-                config:
-                  severity: warn
 
   - name: signup_and_onboarding
     description: |
