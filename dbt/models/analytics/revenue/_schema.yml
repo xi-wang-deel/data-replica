@@ -342,5 +342,7 @@ models:
         - name: revenue_key
           description: Revenue surrogate key
           tests:
-            - unique
             - not_null
+            - unique:
+              config:
+                severity: warn #TODO
