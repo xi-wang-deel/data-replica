@@ -127,6 +127,12 @@ explore: financial_account {
     and ${reconciliations.deel_platform_id} = ${fact_invoices.invoice_id};;
   }
 
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+
   join: fact_withdrawal {
     type: left_outer
     relationship: many_to_one
