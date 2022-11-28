@@ -323,7 +323,9 @@ models:
         - name: balance_usd
           description: Shows the historical balance in USD for that account
           tests:
-            - not_null
+            - not_null:
+                config:
+                  severity: warn #TODO: https://letsdeel.atlassian.net/browse/DR-5898
 
         - name: fx_rate
           description: Shows the fx exchange rate for that given day and currencies combination
