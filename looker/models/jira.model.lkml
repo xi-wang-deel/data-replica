@@ -43,6 +43,22 @@ explore: fact_jira_issues {
     relationship: one_to_many
     }
 
+  join: jira_slas_frt {
+    from: fact_jira_slas
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_slas_frt.issue_id}
+            and ${jira_slas_frt.sla_name} in ('Time to first response', 'FRT - Payroll Bugs');;
+    relationship: one_to_one
+  }
+
+  join: jira_slas_ttr {
+    from: fact_jira_slas
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_slas_ttr.issue_id}
+      and ${jira_slas_ttr.sla_name} in ('Resolution time', 'TTR - Payroll Bugs');;
+    relationship: one_to_one
+  }
+
   join: jira_status_duration {
     from: dim_jira_status_duration
     type: left_outer

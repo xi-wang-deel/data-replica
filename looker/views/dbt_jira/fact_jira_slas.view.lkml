@@ -40,7 +40,6 @@ view: fact_jira_slas {
 
     dimension: issue_id {
       type: number
-      primary_key: yes
       sql: ${TABLE}."ISSUE_ID" ;;
     }
 
@@ -108,6 +107,14 @@ view: fact_jira_slas {
     sql: ${TABLE}."ELAPSED_TIME_CALENDAR_HS_OPEN" ;;
   }
 
+
+### custom dimensions ###
+  dimension: surrogate_key {
+    type: string
+    sql: concat(${issue_id}, ${sla_name});;
+    primary_key: yes
+    hidden: yes
+  }
 
 
 }

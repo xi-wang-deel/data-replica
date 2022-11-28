@@ -985,7 +985,7 @@ dimension_group: sla_start_timer{
                 then 'Outside SLA'
           when  (${issue_project_key} = 'CD' AND ${priority} = 'Low' AND ${issue_category} <> 'Mass Update' AND ${days_time_since_created} > 7)
                 then 'Outside SLA'
-           when  (${issue_project_key} in ('OSHD', 'COHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD', 'COHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
           when  (${issue_project_key} in ('OSHD', 'COHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to first response','Time to response - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
@@ -1006,9 +1006,6 @@ dimension_group: sla_start_timer{
           end;;
     description: "Calculate if ticket resolution is inside/outside SLA for OSHD (Questions & Issues/ Customer Requests)"
   }
-
-
-
 
 # dimension: sla_frt {
 #   type: string
