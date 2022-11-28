@@ -344,5 +344,5 @@ models:
           tests:
             - not_null
             - unique:
-              config:
-                severity: warn #TODO
+                config:
+                  severity: warn #TODO
