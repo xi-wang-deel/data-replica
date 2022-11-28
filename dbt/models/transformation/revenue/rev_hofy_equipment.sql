@@ -31,7 +31,7 @@ hofy_fees as (
         inv.paid_at,
         inv.issued_at,
         c.currency,
-        abs(hr.total) as rev_amount,
+        sum(abs(hr.total)) as rev_amount,
         coalesce(inv.currency_rates['rates'][c.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][c.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
@@ -54,7 +54,7 @@ hofy_fees as (
                 on inv.team_id = te.team_id
                 and te.organization_id != 34305
     group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18
 )
 
 select
