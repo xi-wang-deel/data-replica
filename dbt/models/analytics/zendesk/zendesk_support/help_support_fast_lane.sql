@@ -24,6 +24,10 @@ select
        else fl.department
    end as requester_department,
    fl.reason_for_fast_lane,
+   case
+       when fl.reason_for_fast_lane = 'Company Trust' then 'Company Trust'
+       else 'Fast Lane'
+   end as support_category,
    fl.zendesk_link,
    nullif(split_part(fl.zendesk_link, '/tickets/', 2),'') as zendesk_ticket_link,
    fl.jira_link,
@@ -40,10 +44,16 @@ select
    t.custom_country as zd_country,
    t.sf_tier as zd_customer_tier,
    t.tags as zd_admin_tags,
+   t.priority as zd_priority,
    zt.solved_at as zd_solved_at,
    gr.name as zd_group_name,
    ji.status_category as ji_status_category,
-   ji.resolved_at as ji_resolved_at
+   ji.resolved_at as ji_resolved_at,
+
+   ---COMPANY TRUST Cols ----
+   fl.company_trust_source,
+   fl.company_trust_main_issue_driver
+
 from {{ source('zendesk_support', 'help_support_fast_lane') }} as fl
 left join {{ ref('zd_tickets') }} as t
     on zendesk_ticket_link::string = t.id::string

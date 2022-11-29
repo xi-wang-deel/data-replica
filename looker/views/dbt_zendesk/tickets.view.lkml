@@ -1376,6 +1376,12 @@ view: tickets{
     description: "Norah Tickets Escalated by CX to any team."
   }
 
+  dimension: is_cx_escalated_l1_to_l2 {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_CX_ESCALATED_L1_TO_L2" = 1 then true else false end;;
+    description: "Tickets Escalated by CX to Payroll Managers."
+  }
 
   dimension: is_norah {
     group_label: "CX dimensions"
@@ -1577,6 +1583,18 @@ view: tickets{
     description: "Count  tickets with Norah tag in ZD"
   }
 
+  measure: count_cx_escalated_l1_to_l2 {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_l1_to_l2
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag escalated_to_payroll and escalated_to_employee_exp"
+  }
+
   measure: count_norah_tickets {
     group_label: "CX measures"
     label: "Count Norah tickets"
@@ -1705,8 +1723,14 @@ view: tickets{
     drill_fields: [ticket_escalated_detail*]
   }
 
-
-
+  measure: cx_l1_to_l2_escalation_rate {
+    group_label: "CX measures"
+    label: "% Tickets Escalated from L1 to L2"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_cx_escalated_l1_to_l2} /nullif(${count},0) * 100 ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
 
   measure: count_zd_norah_resolved {
     group_label: "CX measures"

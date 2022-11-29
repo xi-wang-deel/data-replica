@@ -255,6 +255,30 @@ view: help_support_fast_lane {
           end;;
   }
 
+  dimension: zd_priority {
+    type: string
+    sql: ${TABLE}.zd_priority  ;;
+    description: "ZD Ticket Priority"
+  }
+
+  dimension: support_category {
+    type: string
+    sql: ${TABLE}.support_category  ;;
+    description: "Indicates if its Fastlane or Company Trust Category"
+  }
+
+  dimension: company_trust_source {
+    type: string
+    sql: ${TABLE}.company_trust_source  ;;
+    description: "Indicates Company trust Review Source"
+  }
+
+  dimension: company_trust_main_issue_driver {
+    type: string
+    sql: ${TABLE}.company_trust_main_issue_driver  ;;
+    description: "Indicates Company Trust Issue driver"
+  }
+
 
 #############   MEASURES ##########
 
