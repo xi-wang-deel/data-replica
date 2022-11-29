@@ -45,13 +45,13 @@ transform = BashOperator(
     bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:vitally_api {DBT_CONFIG}'
 )
 
-alter = SQLTestOperator(
-    dag=dag,
-    task_id='termination_alert',
-    slack_conn='slack_termination_notes',
-    test_folders='vitally',
-    message_type='text',
-    msg_header='New termination found',
-)
+# alter = SQLTestOperator(
+#     dag=dag,
+#     task_id='termination_alert',
+#     slack_conn='slack_termination_notes',
+#     test_folders='vitally',
+#     message_type='text',
+#     msg_header='New termination found',
+# )
 
-extract >> load >> [transform, alter]
+extract >> load >> transform

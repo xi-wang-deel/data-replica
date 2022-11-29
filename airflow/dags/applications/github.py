@@ -18,7 +18,7 @@ default_args = {
 
 dag = DAG(
     dag_id='github',
-    schedule_interval='0 */1 * * *',
+    schedule_interval='@daily',
     tags=['github'],
     default_args=default_args,
     description='Extract, load & Transform for github databases',
