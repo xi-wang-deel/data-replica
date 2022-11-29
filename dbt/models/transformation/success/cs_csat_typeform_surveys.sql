@@ -10,11 +10,10 @@
 with base as ( -- create manual labeling of order - TEMP solution - need column in source table.
     select
         *,
-        'q' || num_order as question_order, -- create questions to PIVOT by
-        'a' || num_order as answer_order -- create answers to PIVOT by
+        'q' || question_order_numeric as question_order, -- create questions to PIVOT by
+        'a' || question_order_numeric as answer_order -- create answers to PIVOT by
     from
         {{ ref('cs_csat_typeform_base') }}
-    where endpoint in ('dMKUxHlw', 'fiTacGjM', 'mgUwvsKu')
 ),
 
 transformed_base as ( -- remove the custom order column - ONLY keep question and answer orders
@@ -105,6 +104,7 @@ select
     rp.profile_id,
     rp.profile_email,
     rla.survey_score,
+    iff(rla.survey_score like '%+%', 1, 0) as survey_score_numeric,
     rp.question1,
     rp.answer1,
     rp.question2,
