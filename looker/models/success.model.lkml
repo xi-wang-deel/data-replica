@@ -198,6 +198,17 @@ explore: vitally_objects {
   }
 }
 
+explore: csat_typeform {
+  label: "CSAT Typeform"
+  view_label: "CSAT Typeform"
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${csat_typeform.organization_id} ;;
+  }
+}
+
 explore: time_to_reply {}
 
 named_value_format: currency_value_format {
