@@ -73,7 +73,7 @@ select
         when utm_source = 'matchr' then 'matchr'
         when utm_source = 'consumervoice' then 'consumervoice'
         when utm_source in ('selectsoftwarereviews', 'selectsoftwarereviews.com') or split_part(split_part(s.referrer, 'utm_source=', 2), '&', 1) = 'selectsoftwarereviews' then 'selectsoftwarereviews'
-        when utm_medium = 'email-newsletter' then 'email-newsletter'
+        when utm_medium = 'email-newsletter' or utm_source = 'startupbuffer.com' then 'email-newsletter'
         when utm_source = 'yahoo-ads' then 'yahoo'
         when utm_source = 'taboola' then 'taboola'
         when utm_source = 'outbrain' then 'outbrain'
