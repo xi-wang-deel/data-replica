@@ -7,14 +7,14 @@ sources:
     tables:
         - name: account
           identifier: account
+        - name: contact
+          identifier: contact
         - name: campaign
           identifier: campaign
         - name: case
           identifier: case
         - name: casehistory
           identifier: casehistory
-        - name: contact
-          identifier: contact
         - name: event
           identifier: event
         - name: lead

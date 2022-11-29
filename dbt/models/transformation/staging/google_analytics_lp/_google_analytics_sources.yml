@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: google_analytics_lp
+    schema: google_analytics_lp
+    database: raw
+    tables:
+      - name: pages_scd
+        identifier: pages_scd
+      - name: traffic_sources_scd
+        identifier: traffic_sources_scd
+      - name: product_analytics_events_by_user
+        identifier: product_analytics_events_by_user

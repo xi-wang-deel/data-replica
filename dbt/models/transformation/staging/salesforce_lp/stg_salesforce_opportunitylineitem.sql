@@ -3,7 +3,7 @@
 {{ config(materialized='view') }}
 
 with source as (
-    select * from {{ source('salesforce', 'opportunitylineitem') }}
+    select * from {{ source('salesforce_lp', 'opportunitylineitem') }}
     )
 select
     *
