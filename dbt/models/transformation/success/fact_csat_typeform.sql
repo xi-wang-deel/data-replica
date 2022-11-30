@@ -27,6 +27,8 @@ final as (
         b.question_order_numeric,
         b.obm_email,
         b.csm_email,
+        b.assignee_email,
+        b.assignee_type,
         b.profile_email,
         b.survey_type,
         s.survey_score,
