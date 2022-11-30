@@ -142,6 +142,37 @@ view: vitally_objects {
 
   measure: count {
     type: count
-    drill_fields: [vitally_object_id, type, vitally_link, assignee_name, category_name, title, tags, project_name, created_date, due_date, completed_date]
+    drill_fields: [vitally_object_id, organization.company_name, type, vitally_link, assignee_name, category_name, title, tags, project_name, created_date, due_date, completed_date]
   }
+
+  measure: countd_orgs_meetings {
+    group_label: "Leaderboard Measures"
+    type: count_distinct
+    filters: [category_id: "8470bd7e-e1f6-4aba-96ab-c1d6cfb60eef"]
+    sql: ${organization_id} ;;
+    drill_fields: [organization_id, organization.company_name, assignee_name, category_name, count]
+  }
+
+  measure: count_meetings {
+    group_label: "Leaderboard Measures"
+    type: count
+    filters: [category_id: "8470bd7e-e1f6-4aba-96ab-c1d6cfb60eef"]
+    drill_fields: [vitally_object_id, organization.company_name, type, vitally_link, assignee_name, category_name, title, tags, project_name, created_date, due_date, completed_date]
+  }
+
+  measure: countd_orgs_qbrs {
+    group_label: "Leaderboard Measures"
+    type: count_distinct
+    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be"]
+    sql: ${organization_id} ;;
+    drill_fields: [organization_id, organization.company_name, assignee_name, category_name, count]
+  }
+
+  measure: count_qbrs {
+    group_label: "Leaderboard Measures"
+    type: count
+    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be"]
+    drill_fields: [vitally_object_id, organization.company_name, type, vitally_link, assignee_name, category_name, title, tags, project_name, created_date, due_date, completed_date]
+  }
+
 }
