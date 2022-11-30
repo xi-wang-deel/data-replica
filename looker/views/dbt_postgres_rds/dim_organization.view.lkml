@@ -249,6 +249,13 @@ view: dim_organization {
     sql: ${TABLE}."SF_ONBOARDING_MANAGER_NAME" ;;
   }
 
+  dimension: sf_onboarding_manager_id {
+    hidden: yes
+    type: string
+    group_label: "Onboarding details"
+    sql: ${TABLE}."SF_ONBOARDING_MANAGER_ID" ;;
+  }
+
   dimension: sf_onboarding_status {
     type: string
     group_label: "Onboarding details"
@@ -274,12 +281,6 @@ view: dim_organization {
     type: string
     hidden:  yes
     sql: ${TABLE}."CSM_ID" ;;
-  }
-
-  dimension: sf_onboarding_manager_id {
-    type: string
-    hidden:  yes
-    sql: ${TABLE}."SF_ONBOARDING_MANAGER_ID" ;;
   }
 
   dimension: account_name {

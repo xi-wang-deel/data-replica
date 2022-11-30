@@ -215,6 +215,29 @@ explore: csat_typeform {
   }
 }
 
+explore: pts_contracts {
+  label: "PTS Contracts"
+  view_label: "PTS Contracts"
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${pts_contracts.organization_id} ;;
+  }
+  join: salesforce_users {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.sf_onboarding_manager_id} = ${salesforce_users.user_id} ;;
+  }
+  join: org_country {
+    from:  dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
+  }
+}
+
 explore: time_to_reply {}
 
 named_value_format: currency_value_format {
