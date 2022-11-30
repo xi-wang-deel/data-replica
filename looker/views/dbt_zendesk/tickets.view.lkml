@@ -4049,7 +4049,7 @@ view: tickets{
     label: "Count Breach FRT in Chats (More than 2m) "
     group_label: "CX Breach measures"
     value_format: "0"
-    filters: [is_chats_breach_higher_1m: "Yes"]
+    filters: [is_chats_frt_breach_higher_2m: "Yes"]
     sql:case when ${is_chats_frt_breach_higher_2m} = 'Yes' then ${id} end;;
     drill_fields: [response_detail2*]
   }
