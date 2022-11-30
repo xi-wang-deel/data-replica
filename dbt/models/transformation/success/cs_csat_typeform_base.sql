@@ -52,11 +52,11 @@ select
     tad.survey_type,
     nullif(tad.hidden_obm_email,'') as obm_email,
     nullif(tad.hidden_csm_email,'') as csm_email,
-    coalesce(csm_email, obm_email) as assignee_email,
+    coalesce(csm_email, obm_email) as manager_email,
     case
         when csm_email is not null then 'csm'
         when obm_email is not null then 'obm'
-    end as assignee_type,
+    end as manager_type,
     case
         when tad.hidden_org_id ilike '%ORGANIZATION%' then null
         when replace(tad.hidden_org_id,',','') = '' then null
