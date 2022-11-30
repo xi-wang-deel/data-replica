@@ -71,7 +71,7 @@ other_check as (
 
 other_cleaned as (
     select
-        --jo.user_id,
+        jo.user_id,
         jo.work_email,
         jo.time_of_submission,
         jo.heap_session_time,
@@ -118,7 +118,7 @@ attribution_added as (
 
 backfill as (
     select
-        --null as user_id,
+        000 as user_id,
         lower(lb.work_email) as work_email,
         lb.date::timestamp as time_of_submission,
         null as country_first_touch,
@@ -168,7 +168,7 @@ backfill as (
 )
 
 select distinct
-    --user_id,
+    user_id,
     work_email,
     time_of_submission,
     country_first_touch,
