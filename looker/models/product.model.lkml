@@ -45,18 +45,83 @@ explore: approvals {
   }
 }
 
-explore: monthly_integration_activity {
+explore: integrations_activity {
   from: fact_integrations_activity
-  sql_always_where: ${is_month_last_day_or_now} = true and ${is_org_active_eom} = true;;
-  join: revenues {
-    from: revenues
+  join: organization {
+    from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${monthly_integration_activity.organization_id} = ${revenues.organization_id}
-      and ${monthly_integration_activity.date_month} = ${revenues.revenue_month}
-      and ${revenues.is_org_active_in_revenue_month} = true;;
+    sql_on: ${organization.id} = ${integrations_activity.organization_id};;
   }
 
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+}
+
+explore: fact_organization_activity {
+  label: "Integrations Contracts"
+  join: fact_integrations_activity {
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_organization_activity.activity_month} = ${fact_integrations_activity.date_month}
+        and ${fact_organization_activity.organization_id} = ${fact_integrations_activity.organization_id}
+        and ${fact_integrations_activity.is_month_last_day_or_now} = true;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_integrations_activity.organization_id};;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+}
+
+explore: fact_invoices {
+  label: "Integrations GMV"
+  sql_always_where: ${is_parent_invoice} = true and ${status} = 'paid' and ${type} not in ('REFUND_STATEMENT', 'CREDIT_NOTE') ;;
+  join: fact_integrations_activity {
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_invoices.organization_id} = ${fact_integrations_activity.organization_id}
+      and ${fact_invoices.paid_month} = ${fact_integrations_activity.date_month};;
+  }
+
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_integrations_activity.organization_id};;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+}
+
+
+explore: revenues {
+  label: "Integrations Revenue"
   join: revenue_stream {
     from: dim_revenue_stream
     type: full_outer
@@ -64,30 +129,29 @@ explore: monthly_integration_activity {
     sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
   }
 
-  join: invoices {
-    from: fact_invoices
+  join: fact_integrations_activity {
     type: left_outer
-    relationship: many_to_many
-    sql_on: ${monthly_integration_activity.organization_id} = ${invoices.organization_id}
-      and ${monthly_integration_activity.date_month} = ${invoices.paid_month};;
-    fields: [invoices.organization_id, invoices.paid_month, invoices.sum_amount_usd]
+    relationship: one_to_many
+    sql_on: ${fact_integrations_activity.organization_id} = ${revenues.organization_id}
+      and ${fact_integrations_activity.date_month} = ${revenues.revenue_month} ;;
   }
 
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${monthly_integration_activity.organization_id};;
+    sql_on: ${organization.id} = ${fact_integrations_activity.organization_id};;
   }
 
   join: account_owner {
     from: dim_salesforce_user
-    type: full_outer
+    type: left_outer
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
 }
 
+## deprecated, to delete
 explore: integrations {
   label: "Integrations"
   join: fact_organization_activity {
@@ -133,7 +197,7 @@ explore: integrations {
   }
 }
 
-
+## deprecated, to delete
 explore: integrations_revenues {
   label: "Integrations Revenues"
   from: integrations
@@ -158,6 +222,7 @@ explore: integrations_revenues {
   }
 }
 
+## deprecated, to delete
 explore: integrations_invoices {
   label: "Integrations Invoices"
   from: derived_monthly_integrations_count
