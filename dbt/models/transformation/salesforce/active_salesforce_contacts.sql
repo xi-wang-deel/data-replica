@@ -21,9 +21,9 @@ select
     c.created_date,
     c.name as contact_name,
     c.email as contact_email,
-    c.title, -- 10% null
-    c.mailing_country as contact_country, -- 13% null
-    c.phone as phone_number, -- 45% null
+    c.title,
+    c.mailing_country as contact_country,
+    c.phone as phone_number,
     c.owner_id,
     c.sdr_owner_c as sdr_owner,
     coalesce(ifcc.map_to, 'Unknown') as country_code,
@@ -39,6 +39,9 @@ select
     c.hubspot_id_c as hubspot_id,
     c.first_demo_date_c as first_demo_date,
     c.contact_source_c as contact_source,
+    c.of_scheduled_demos_c as of_scheduled_demos,
+    c.of_completed_demos_c as of_completed_demos,
+    c.heap_id_c as heap_user_id,
     o.stage_name as opp_stage_name,
     o.opportunity_id,
     o.opp_account_id,
@@ -73,12 +76,10 @@ left join --raw.salesforce.user as cu
 left join --raw.deel_public.users as u
         {{ source('deel_public','users') }} as u
     on c.email = u.normalizedemail
-
-    where c.name not ilike '%test%'
+where c.name not ilike '%test%'
     and c.email not ilike '%test%'
     and c.email not ilike '%deel%'
-group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26
-order by 1
+group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29
 
 
 

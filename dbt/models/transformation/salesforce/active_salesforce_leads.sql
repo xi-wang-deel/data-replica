@@ -12,17 +12,17 @@ select
     l.name as lead_name,
     l.industry as industry,
     l.title as job_title,
-    coalesce(ifcc.map_to, 'Unknown') as lead_country_code, --l.COUNTRY as country, -- TO DISCUSS
+    coalesce(ifcc.map_to, 'Unknown') as lead_country_code,
     c.name as country_name,
     coalesce(cu.region_c, c.deel_region, 'Unknown') as account_region,
-    l.no_of_contractors_c as no_of_contractors, -- TO DISCUSS // AFAIK Kevin to clean
+    l.no_of_contractors_c as no_of_contractors,
     l.company as company_name,
     l.website as company_website,
     l.company_size_c as company_size,
     l.phone as lead_phone_number,
-    l.status as status, -- TO DISCUSS // looks cleaned
-    l.unqualified_sub_reason_c as unqualified_reason, -- TO DISCUSS // looks cleaned
-    l.lead_source as lead_source, -- TO DISCUSS
+    l.status as status,
+    l.unqualified_sub_reason_c as unqualified_reason,
+    l.lead_source as lead_source,
     iff(l.lead_source_detail_c is null, 'not-set',l.lead_source_detail_c) as lead_source_details,
     iff(l.lead_source_asset_c is null, 'not-set',l.lead_source_asset_c) as lead_source_asset,
     l.partner_lead_source_c as partner_ref_code,
@@ -31,9 +31,12 @@ select
     l.hubspot_id_c as hubspot_id,
     l.created_date as lead_created_date,
     l.first_demo_date_c as first_demo_date,
-    l.no_show_date_c as no_show_date, -- TO DISCUSS
+    l.of_scheduled_demos_c as of_scheduled_demos,
+    l.of_completed_demos_c as of_completed_demos,
+    l.no_show_date_c as no_show_date,
     l.is_converted as is_converted,
     l.converted_date as converted_date,
+    l.heap_id_c as heap_user_id,
     o.stage_name as opp_stage_name,
     l.converted_opportunity_id as opportunity_id,
     o.account_id as opp_account_id
@@ -54,5 +57,4 @@ where l.name not ilike '%test%'
     and l.email not ilike '%test%'
     and l.email not ilike '%deel%'
     and l.lead_source != 'EOR - CSM Assignment'
-    --AND l.FIRST_DEMO_DATE_C IS NOT NULL
 qualify row_number() over (partition by l.email order by l.created_date desc) = 1
