@@ -1,6 +1,6 @@
 {{ config(
     materialized = "view",
-    schema = "public",
+    schema = "deel_public",
     tags = ["hourly", "transform"]
 ) }}
 

@@ -19,14 +19,7 @@ final as (
         weekofyear(my_date) as week_of_year,
         day(my_date) as day,
         dayofweek(my_date) as day_of_week,
-        dayofyear(my_date) as day_of_year,
-        case
-            when my_date = last_day(my_date)
-                then true
-            when my_date = current_date()
-                then true
-            else false
-        end as is_month_last_day_or_now
+        dayofyear(my_date) as day_of_year
     from cte_my_date
     order by 1 asc
 )

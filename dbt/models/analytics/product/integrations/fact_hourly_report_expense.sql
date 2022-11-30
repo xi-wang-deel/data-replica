@@ -7,7 +7,7 @@
 
 with expense_report as (
     select *
-    from {{ ref('stg_public__hourly_report_expense') }}
+    from {{ ref('stg_deel_public__hourly_report_expense') }}
 ),
 
 expense_integration as (

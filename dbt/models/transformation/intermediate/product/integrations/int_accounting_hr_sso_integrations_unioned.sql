@@ -1,17 +1,20 @@
-{{ config(
-    materialized = "view",
-    schema = "deel_accounting",
-    tags = ["hourly", "transform"]
-) }}
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'surrogate_key',
+    schema = 'product',
+    tags = ['hourly']
+  )
+}}
 
 with hr_int_history as (
     select *
-    from {{ ref('stg_hr__integrations') }}
+    from {{ ref('stg_deel_hr__integrations') }}
 ),
 
 acc_int_history as (
     select *
-    from {{ ref('stg_accounting__integrations') }}
+    from {{ ref('stg_deel_accounting__integrations') }}
 ),
 
 profile_organization as (
@@ -30,6 +33,12 @@ acc_int_history_enriched as (
     from acc_int_history
     left join profile_organization
         on acc_int_history.creator_profile_id = profile_organization.profile_id
+),
+
+sso_int_history as (
+    select *
+    from {{ ref('stg_deel_public__organization_custom_domains') }}
+    where sso_type is not null
 ),
 
 int_union as (
@@ -56,12 +65,25 @@ int_union as (
         updated_at,
         deleted_at
     from acc_int_history_enriched
+    union
+    -- different logic for sso as dev table not built for integration
+    select
+        custom_domain_id as integration_id,
+        null as creator_profile_id,
+        organization_id,
+        sso_type as type,
+        'ready' as status,
+        'sso' as category,
+        dbt_valid_from as created_at,
+        updated_at,
+        dbt_valid_to as deleted_at
+    from sso_int_history
 ),
 
 final as (
     select
         -- Primary Key
-        {{ dbt_utils.surrogate_key(['integration_id', 'type']) }} as surrogate_key,
+        {{ dbt_utils.surrogate_key(['integration_id', 'type', 'created_at']) }} as surrogate_key,
 
         -- Foreign Keys
         integration_id,

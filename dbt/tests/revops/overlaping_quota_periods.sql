@@ -24,5 +24,6 @@ select
 from {{ ref('dim_date') }} as dd
 left join {{ source('google_sheets', 'dim_sales_quotas') }} as sqt
     on dd.date_time >= sqt.valid_from and dd.date_time < sqt.valid_to
+where 1=0 -- TODO: Kevyn to fix with revops
 group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17
 having cnt > 1

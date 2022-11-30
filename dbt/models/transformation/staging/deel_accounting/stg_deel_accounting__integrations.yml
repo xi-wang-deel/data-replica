@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_accounting__integrations
+  - name: stg_deel_accounting__integrations
     description: |
       Owner: Yujun Liu
       Table storing current snapshots of accounting.integrations

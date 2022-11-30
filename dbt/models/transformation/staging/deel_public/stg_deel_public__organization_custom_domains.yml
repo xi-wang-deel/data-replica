@@ -1,0 +1,26 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__organization_custom_domains
+    description: |
+      Data Owner: Yujun Liu
+
+      This model is for storing all records for the deel_public__organization_custom_domains_snapshot. Light transformations are performed here to make the data ready for further data modeling.
+
+    columns:
+      - name: dbt_scd_id
+        tests:
+          - unique
+          - not_null
+
+      - name: custom_domain_id
+        tests:
+          - not_null
+
+      - name: organization_id
+        tests:
+          - not_null
+
+      - name: sso_type
+        description: The type of SSO integration activated on this domain

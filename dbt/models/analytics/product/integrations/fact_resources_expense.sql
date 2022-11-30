@@ -5,15 +5,15 @@
     tags = ["hourly", "product"]
 ) }}
 
-with expense_snapshot as (
+with expense_resources as (
     select *
-    from {{ ref('stg_hr__resources') }}
+    from {{ ref('stg_deel_hr__resources') }}
     where type = 'expense'
 ),
 
-integration_snapshot as (
+expense_integrations as (
     select *
-    from {{ ref('stg_hr__integrations') }}
+    from {{ ref('stg_deel_hr__integrations') }}
 ),
 
 failed_sync as (
@@ -21,45 +21,45 @@ failed_sync as (
         resource_id,
         false as is_synced_first,
         message as error_message
-    from expense_snapshot
+    from expense_resources
     where is_synced = false
 ),
 
 final as (
     select distinct
         -- Primary key
-        expense_snapshot.resource_id,
+        expense_resources.resource_id,
 
         -- Foreign keys
-        expense_snapshot.reference as expensify_expense_id,
-        expense_snapshot.hourly_report_id,
-        expense_snapshot.employee_resource_id,
-        integration_snapshot.organization_id,
+        expense_resources.reference as expensify_expense_id,
+        expense_resources.hourly_report_id,
+        expense_resources.employee_resource_id,
+        expense_integrations.organization_id,
 
         -- Strings
         failed_sync.error_message,
-        expense_snapshot.type,
+        expense_resources.type,
         -- Numerics
         -- Booleans
-        expense_snapshot.is_synced as is_synced_now,
-        coalesce(failed_sync.is_synced_first, expense_snapshot.is_synced) as is_synced_first,
-        expense_snapshot._fivetran_deleted as is_deleted,
+        expense_resources.is_synced as is_synced_now,
+        coalesce(failed_sync.is_synced_first, expense_resources.is_synced) as is_synced_first,
+        expense_resources._fivetran_deleted as is_deleted,
 
         -- Dates
         -- Timestamps
-        expense_snapshot.created_at,
+        expense_resources.created_at,
         case
-            when expense_snapshot.is_synced = true and failed_sync.resource_id is null
-                then expense_snapshot.created_at
-            when expense_snapshot.is_synced = true and failed_sync.resource_id is not null
-                then expense_snapshot.updated_at
+            when expense_resources.is_synced = true and failed_sync.resource_id is null
+                then expense_resources.created_at
+            when expense_resources.is_synced = true and failed_sync.resource_id is not null
+                then expense_resources.updated_at
         end as synced_at
-    from expense_snapshot
+    from expense_resources
     left join failed_sync
-        on expense_snapshot.resource_id = failed_sync.resource_id
-    left join integration_snapshot
-        on expense_snapshot.integration_id = integration_snapshot.integration_id
-    where expense_snapshot.dbt_valid_to is null
+        on expense_resources.resource_id = failed_sync.resource_id
+    left join expense_integrations
+        on expense_resources.integration_id = expense_integrations.integration_id
+    where expense_resources.dbt_valid_to is null
 )
 
 select *

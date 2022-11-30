@@ -7,11 +7,19 @@
 
 with integrations as (
     select *
-    from {{ ref('int_accounting_hr_integrations_unioned') }}
+    from {{ ref('int_accounting_hr_sso_integrations_unioned') }}
 ),
 
 calendar as (
-    select *
+    select
+        *,
+        case
+            when date = last_day(date)
+                then true
+            when date = current_date()
+                then true
+            else false
+        end as is_month_last_day_or_now
     from {{ ref('dim_date') }}
     where
         date between '2021-06-07' and current_date()
