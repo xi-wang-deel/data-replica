@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_app2_users
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual user records in the Legalpad product. 
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("user_id_lp") }}
+        tests:
+          - unique
+          - not_null

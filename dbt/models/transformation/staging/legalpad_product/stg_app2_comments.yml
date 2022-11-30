@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_app2_comments
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual comment records from the product. 
+
+    columns:
+      - name: comment_id
+        description: |
+          {{ doc("comment_id_lp") }}
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: |
+          {{ doc("user_id_lp") }}
+        tests:
+          - not_null

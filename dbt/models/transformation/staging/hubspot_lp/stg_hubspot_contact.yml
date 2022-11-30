@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_hubspot_contact
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual contact records from Hubspot and the information about each contact.
+
+    columns:
+      - name: hs_contact_id
+        description: |
+          {{ doc("hs_contact_id_lp") }}
+        tests:
+          - unique
+          - not_null
+      - name: hs_salesforceleadid
+        description: |
+          {{ doc("hs_salesforceleadid_lp") }}
+        tests:
+          - unique:
+              config:
+                severity: warn

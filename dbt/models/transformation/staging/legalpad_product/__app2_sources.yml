@@ -11,8 +11,6 @@ sources:
         identifier: questionnaire_customerform
       - name: questionnaire_form
         identifier: questionnaire_form
-      - name: questionnaire_form
-        identifier: questionnaire_form
       - name: questionnaire_petitioner
         identifier: questionnaire_petitioner
       - name: questionnaire_petitionsections

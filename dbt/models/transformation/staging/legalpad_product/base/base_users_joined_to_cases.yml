@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: base_users_joined_to_cases
+    description: |
+      Owner: Elijah Evans
+      
+      Table that joins Legalpad product users to cases for both beneficiaries and case owners.
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("user_id_lp") }}
+        tests:
+          - not_null
+      - name: case_id
+        description: |
+          {{ doc("case_id_lp") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn

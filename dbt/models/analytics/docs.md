@@ -269,3 +269,36 @@ Employee email address
 
 {% docs valid_from %}
 {% enddocs %}
+
+{% docs lp_user_id %}
+{% enddocs %}
+
+{% docs lp_product_event_id %}
+{% enddocs %}
+
+{% docs hs_contact_id_lp %}
+{% enddocs %}
+
+{% docs hs_salesforceleadid_lp %}
+{% enddocs %}
+
+{% docs comment_id_lp %}
+{% enddocs %}
+
+{% docs user_id_lp %}
+{% enddocs %}
+
+{% docs questionnaire_id_lp %}
+{% enddocs %}
+
+{% docs case_id_lp %}
+{% enddocs %}
+
+{% docs gdrive_url_id_lp %}
+{% enddocs %}
+
+{% docs question_id_lp %}
+{% enddocs %}
+
+{% docs answer_id_lp %}
+{% enddocs %}

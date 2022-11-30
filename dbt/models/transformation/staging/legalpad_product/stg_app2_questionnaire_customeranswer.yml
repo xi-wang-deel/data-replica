@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_app2_questionnaire_customeranswer
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual answer records for individual questions on legalpad product questionnaires. 
+
+    columns:
+      - name: answer_id
+        description: |
+          {{ doc("answer_id_lp") }}
+        tests:
+          - unique
+          - not_null
+      - name: case_id
+        description: |
+          {{ doc("case_id_lp") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: user_id
+        description: |
+          {{ doc("user_id_lp") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: question_id
+        description: |
+          {{ doc("question_id_lp") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn

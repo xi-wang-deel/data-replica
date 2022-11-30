@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_ga_lp_product_events
+    description: |
+      Owner: Elijah Evans
+      Table storing Google Analytics events from the Legalpad product
+
+    columns:
+       - name: lp_product_event_id
+         description: |
+           {{ doc("lp_product_event_id") }}
+         tests:
+           - unique
+           - not_null
+       - name: lp_user_id
+         description: |
+           {{ doc("lp_user_id") }}
