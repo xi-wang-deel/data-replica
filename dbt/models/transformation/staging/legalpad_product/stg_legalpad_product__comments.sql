@@ -1,10 +1,10 @@
--- stg_app2_comments.sql
+-- stg_legalpad_product__comments.sql
 
 {{
   config(
     materialized = 'view',
     schema = 'legalpad_product',
-    tags = ['hourly']
+    tags = ['hourly', 'legalpad']
   )
 }}
 

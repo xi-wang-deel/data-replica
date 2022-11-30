@@ -1,10 +1,10 @@
---stg_app2_customer_case.sql
+--stg_legalpad_product__case.sql
 
 {{
   config(
     materialized = 'view',
     schema = 'legalpad_product',
-    tags = ['hourly']
+    tags = ['hourly', 'legalpad']
   )
 }}
 

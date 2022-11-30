@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_app2_comments
+  - name: stg_legalpad_product__comments
     description: |
       Owner: Elijah Evans
       

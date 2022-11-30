@@ -1,10 +1,10 @@
---stg_app2_gdrive_urls.sql
+--stg_legalpad_product__gdrive_urls.sql
 
 {{
   config(
     materialized = 'view',
     schema = 'legalpad_product',
-    tags = ['hourly']
+    tags = ['hourly', 'legalpad']
   )
 }}
 

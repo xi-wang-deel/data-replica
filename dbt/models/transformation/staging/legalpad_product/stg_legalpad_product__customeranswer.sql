@@ -1,10 +1,10 @@
---stg_app2_questionnaire_customeranswer.sql
+--stg_legalpad_product__customeranswer.sql
 
 {{
   config(
     materialized = 'view',
     schema = 'legalpad_product',
-    tags = ['hourly']
+    tags = ['hourly', 'legalpad']
   )
 }}
 

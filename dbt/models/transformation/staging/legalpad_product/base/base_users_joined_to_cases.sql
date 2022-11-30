@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'legalpad_product',
-    tags = ['hourly']
+    tags = ['hourly', 'legalpad']
   )
 }}
 
@@ -17,14 +17,14 @@ with
             user_first_name,
             user_last_name,
             concat(
-                stg_app2_users.user_first_name, ' ', stg_app2_users.user_last_name
+                stg_legalpad_product__users.user_first_name, ' ', stg_legalpad_product__users.user_last_name
             ) as user_full_name,
             email,
             date_joined,
             phone_number,
             last_updated_at,
             last_login
-        from {{ ref("stg_app2_users") }}
+        from {{ ref("stg_legalpad_product__users") }}
         where
             user_type in ('Verified', 'Invited')
             and is_staff = false
@@ -34,15 +34,15 @@ with
 
     case_owners as (
         select
-            stg_app2_users.user_id,
+            stg_legalpad_product__users.user_id,
             concat(
-                stg_app2_users.user_first_name, ' ', stg_app2_users.user_last_name
+                stg_legalpad_product__users.user_first_name, ' ', stg_legalpad_product__users.user_last_name
             ) as case_owner_name
-        from {{ ref("stg_app2_users") }}
+        from {{ ref("stg_legalpad_product__users") }}
     ),
 
     stg_app2_customer_case as (
-        select * from {{ ref("stg_app2_customer_case") }}
+        select * from {{ ref("stg_legalpad_product__case") }}
     ),
 
     join_cases_to_owners as (

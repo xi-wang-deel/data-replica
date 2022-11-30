@@ -1,10 +1,10 @@
---stg_hubspot_contact.sql
+-- stg_legalpad_hubspot__contact.sql
 
 {{
   config(
     materialized = 'view',
-    schema = 'hubspot_lp',
-    tags = ['hourly']
+    schema = 'hubspot_legalpad',
+    tags = ['hourly', 'legalpad']
   )
 }}
 
@@ -47,7 +47,7 @@ with source as (
         -- Dates
         PROPERTY_createdate as hs_createdate,
         _FIVETRAN_SYNCED as fivetran_synced
-    from {{ source('hubspot_lp', 'contact') }}
+    from {{ source('hubspot_legalpad', 'contact') }}
     where _FIVETRAN_DELETED = false
     )
 select *

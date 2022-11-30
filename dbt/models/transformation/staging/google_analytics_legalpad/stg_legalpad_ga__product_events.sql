@@ -1,10 +1,10 @@
---stg_ga_lp_product_events.sql
+--stg_legalpad_ga__product_events.sql
 
 {{
   config(
     materialized = 'view',
-    schema = 'google_analytics_lp',
-    tags = ['hourly']
+    schema = 'google_analytics_legalpad',
+    tags = ['hourly', 'legalpad']
   )
 }}
 
@@ -29,6 +29,6 @@ with source as (
     -- Dates / Timestamps
         date as event_date,
         _fivetran_synced as fivetran_sync_timestamp
-    from {{ source('google_analytics_lp', 'product_analytics_events_by_user') }}
+    from {{ source('google_analytics_legalpad', 'product_analytics_events_by_user') }}
     )
 select * from source
