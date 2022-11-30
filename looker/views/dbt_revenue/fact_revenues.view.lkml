@@ -298,6 +298,16 @@ view: revenues {
     sql: ${TABLE}."MRR_IN_USD" ;;
   }
 
+  measure: mrr_mtd_in_usd {
+    type: sum
+    precision: 2
+    label: "MRR Mtd in USD"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${revenue_raw})
+      THEN ${TABLE}."MRR_IN_USD" ELSE NULL END;;
+  }
+
   measure: eor_revenue_in_usd {
     type: sum
     precision: 2
