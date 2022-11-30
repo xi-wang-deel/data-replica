@@ -13,6 +13,7 @@ select
     payment_method,
     is_active,
     is_default,
+    is_cross_border,
     payload,
     payload['status']::varchar as verification_status,
     refreshed_at,

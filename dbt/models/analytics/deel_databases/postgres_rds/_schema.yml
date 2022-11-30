@@ -756,6 +756,9 @@ models:
       - name: is_default
         description: "True/False"
 
+      - name: is_cross_border
+        description: "True if the payment method is a cross border method"
+
       - name: payload
         description: "json of payment method info"
 

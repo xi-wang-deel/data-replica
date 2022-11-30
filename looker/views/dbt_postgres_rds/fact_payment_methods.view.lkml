@@ -26,6 +26,11 @@ view: fact_payment_methods {
     sql: ${TABLE}."IS_DEFAULT" ;;
   }
 
+  dimension: is_cross_border {
+    type: yesno
+    sql: ${TABLE}."IS_CROSS_BORDER" ;;
+  }
+
   dimension: method_id {
     type: number
     sql: ${TABLE}."METHOD_ID" ;;

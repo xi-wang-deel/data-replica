@@ -17,6 +17,7 @@ select
     payment_method,
     is_active,
     is_default,
+    is_cross_border,
     payload,
     refreshed_at,
     created_at,
