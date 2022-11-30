@@ -107,6 +107,9 @@ select
     o.client_first_payment_date,
     o.amount,
 
+    -- OPPORTUNITY TEAM MEMBER SECTION
+        otm.opportunity_partnership_manager
+
     -- ACCOUNTS SECTION
     a.account_id,
     a.deel_organization_id,
@@ -129,7 +132,10 @@ select
     a.billing_country_code,
     a.industry as account_industry,
     a.specialities,
-    a.initial_mrr
+    a.initial_mrr,
+
+    --ACCOUNT TEAM MEMBER SECTION
+    atm.account_partnership_manager
 
 from
     {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
@@ -141,3 +147,9 @@ from
         on a.alliance_source_account_id = ssa_all.account_id
     full outer join {{ ref('active_salesforce_leads') }} as l --TRANSFORMATION.DBT_SALESFORCE.active_salesforce_leads as l
         on l.opportunity_id = o.opportunity_id
+    left join {{ ref('sf_opportunity_team_member') }} otm
+        on o.opportunity_id = otm.opportunity_id
+        and otm.title = 'Partnerships Manager'
+    left join {{ ref('sf_account_team_member') }} atm
+        on a.account_id = atm.opportunity_id
+        and atm.title = 'Partnerships Manager'
