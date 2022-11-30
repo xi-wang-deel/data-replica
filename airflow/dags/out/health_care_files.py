@@ -108,8 +108,8 @@ with DAG(
 
             logging.info(sql)
             cur.execute(sql)
-            header = [str(col[0]).title() for col in cur.description]
-            rows = [[str(val) for val in row] for row in cur.fetchall()]
+            header = [str(col[0]).lower() for col in cur.description]
+            rows = [[None if str(val) == 'None' else str(val) for val in row] for row in cur.fetchall()]
 
         # Done in file_paths.append below
         # if content == 'delta':
