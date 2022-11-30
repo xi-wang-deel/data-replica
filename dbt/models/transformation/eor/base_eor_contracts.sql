@@ -26,9 +26,10 @@ grouped_deposits as (
         round(sum(i.amount_usd),2) as total_deposit_paid_usd
     from 
         {{ active_snapshot('eor_deposits_snapshot') }} ed
-        left join {{ ref('base_invoices') }} i
+        join {{ ref('base_invoices') }} i
             on i.invoice_id = ed.invoice_id
             and i.is_paid = true
+            and i.type = 'EOR_DEPOSIT'
     group by 1
 ),
 

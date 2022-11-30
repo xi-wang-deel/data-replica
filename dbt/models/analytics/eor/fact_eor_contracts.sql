@@ -93,6 +93,7 @@ eor_contract_accruing_deposits as (
             and (hr.type = 'deposit' or hr.description ilike '%Accrued Severance Deposit%')
         join {{ ref('base_invoices') }} i
             on i.invoice_id = hr.invoice_id
+            and i.type in ('EOR_FIRST_PAYMENT', 'PAYMENT', 'EOR_MANAGEMENT_FEE')
     group by 1
 ),
 
