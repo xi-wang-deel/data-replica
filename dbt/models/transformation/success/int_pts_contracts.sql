@@ -8,6 +8,9 @@
 with latest_new_salesforce_opportunity as ( -- pull in the latest new business opp per account
     select
         account_id,
+        eors_first_pay_cycle,
+        ics_first_pay_cycle,
+        shield_first_pay_cycle,
         (coalesce(eors_first_pay_cycle, 0) + coalesce(ics_first_pay_cycle, 0) + coalesce(shield_first_pay_cycle, 0)) as pts_target_active_contracts
     from
         {{ ref('active_salesforce_opportunities') }}
@@ -69,6 +72,9 @@ final as ( -- join org, opp, and contract data into final table - at contract le
         c.contract_type_group,
 
         -- Numerics
+        opp.eors_first_pay_cycle,
+        opp.ics_first_pay_cycle,
+        opp.shield_first_pay_cycle,
         opp.pts_target_active_contracts,
 
         -- Booleans
