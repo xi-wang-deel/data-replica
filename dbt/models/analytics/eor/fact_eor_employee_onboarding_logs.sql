@@ -19,6 +19,7 @@ select
     duration_in_minutes,
     duration_in_hours,
     event_name,
+    hrx_actionable_event_name,
     is_most_recent_event_type,
     profile_events_category,
     onboarding_checklist_category

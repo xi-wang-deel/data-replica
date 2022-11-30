@@ -27,6 +27,10 @@ view: fact_eor_employee_onboarding_logs {
     sql: ${TABLE}."EVENT_NAME" ;;
   }
 
+  dimension: hrx_actionable_event_name {
+    type: string
+    sql: ${TABLE}."HRX_ACTIONABLE_EVENT_NAME" ;;
+  }
 
   dimension: is_most_recent_event_type  {
     type: yesno
@@ -59,7 +63,9 @@ view: fact_eor_employee_onboarding_logs {
       week,
       month,
       quarter,
-      year
+      year,
+      hour_of_day,
+      day_of_week
     ]
     sql: CAST(${TABLE}."NEXT_STATUS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
@@ -98,7 +104,9 @@ view: fact_eor_employee_onboarding_logs {
       week,
       month,
       quarter,
-      year
+      year,
+      hour_of_day,
+      day_of_week
     ]
     sql: CAST(${TABLE}."PREVIOUS_STATUS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }

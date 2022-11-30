@@ -107,6 +107,13 @@ select
         when previous_id = 4 and next_id = 5 then 'Post Onboarding Started -> Employee is onboarded'
     end as event_name,
     case
+        when event_name in ('Employee provided additional details - 1st attempt', 'Employee provided additional details - next attempts') then 'Employee provided additional details'
+        when event_name in ('Employee provided payroll compliance details - 1st attempt', 'Employee provided payroll compliance details - next attempts') then 'Employee provided payroll compliance details'
+        when event_name in ('Employee provided work eligibility details - 1st attempt', 'Employee provided work eligibility details - next attempts') then 'Employee provided work eligibility details'
+        when event_name in ('Employee provided compliance docs details - 1st attempt', 'Employee provided compliance docs details - next attempts') then 'Employee provided compliance docs details'
+        when event_name in ('EX reviewed and approved additional details') then 'EX reviewed and approved additional details - awaiting to send EA'
+    end as hrx_actionable_event_name,
+    case
         when event_name in ('Employee provided payroll compliance details - 1st attempt', 'Employee provided payroll compliance details - next attempts', 'EX reviewed and approved Payroll and compliance details') then 'PAYROLL_AND_COMPLIANCE_INFO'
         when event_name in ('Employee provided compliance docs details - 1st attempt', 'Employee provided compliance docs details - next attempts', 'EX reviewed and approved Compliance Docs, EX reviewed and rejected Compliance Docs', 'EX reviewed Compliance Docs and needs additional employee submit') then 'COMPLIANCE_DOCS'
         when event_name in ('Employee provided additional details - 1st attempt', 'Employee provided additional details - next attempts', 'EX reviewed and approved additional details', 'EX reviewed and rejected additional details') then ''
