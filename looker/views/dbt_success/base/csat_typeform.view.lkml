@@ -43,6 +43,16 @@ view: csat_typeform {
     sql: ${TABLE}."CSM_EMAIL" ;;
   }
 
+  dimension: manager_email {
+    type: string
+    sql: ${TABLE}."MANAGER_EMAIL" ;;
+  }
+
+  dimension: manager_type {
+    type: string
+    sql: ${TABLE}."MANAGER_TYPE" ;;
+  }
+
   dimension: endpoint {
     group_label: "Survey Dimensions"
     type: string
@@ -155,27 +165,61 @@ view: csat_typeform {
 
   measure: count_answers {
     type: count
-    drill_fields: [survey_id, organization_id, profile_id, obm_email, csm_email, question_category, answer_value, submitted_at_raw]
+    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_raw]
   }
 
   measure: count_surveys {
     type: count_distinct
     sql_distinct_key: ${survey_id} ;;
     sql: ${survey_id} ;;
-    drill_fields: [survey_id, survey_score, survey_score_numeric, organization_id, profile_id, obm_email, csm_email, submitted_at_raw]
+    drill_fields: [survey_id, survey_score, survey_score_numeric, organization_id, profile_id, manager_email, manager_type, submitted_at_raw]
   }
 
   measure: avg_answer_value_numeric {
     type: average
+    value_format: "0.00"
     sql: ${answer_value_numeric} ;;
-    drill_fields: [survey_id, organization_id, profile_id, obm_email, csm_email, question_category, answer_value, submitted_at_raw]
+    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_raw]
+  }
+
+  measure: avg_manager_rating {
+    type: average
+    value_format: "0.00"
+    filters: [question_id: "vqwz8NfBUhnE, f3VMW8jTgp2X"]
+    sql: ${answer_value_numeric} ;;
+    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_raw]
+  }
+
+  measure: avg_csm_rating {
+    type: average
+    value_format: "0.00"
+    filters: [question_id: "f3VMW8jTgp2X"]
+    sql: ${answer_value_numeric} ;;
+    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_raw]
+  }
+
+  measure: avg_obm_rating {
+    type: average
+    value_format: "0.00"
+    filters: [question_id: "vqwz8NfBUhnE"]
+    sql: ${answer_value_numeric} ;;
+    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_raw]
+  }
+
+  measure: avg_platform_rating {
+    type: average
+    value_format: "0.00"
+    filters: [question_id: "ChPgBYzfv8gO, ACAO5L92cTA8, BdoL19Dq0oYr"]
+    sql: ${answer_value_numeric} ;;
+    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_raw]
   }
 
   measure: avg_survey_score_numeric {
     type: average_distinct
+    value_format: "0.00"
     sql_distinct_key: ${survey_id} ;;
     sql: ${survey_score_numeric} ;;
-    drill_fields: [survey_id, survey_score, survey_score_numeric, organization_id, profile_id, obm_email, csm_email, submitted_at_raw]
+    drill_fields: [survey_id, survey_score, survey_score_numeric, organization_id, profile_id, manager_email, manager_type, submitted_at_raw]
   }
 
 }

@@ -207,6 +207,12 @@ explore: csat_typeform {
     relationship: many_to_one
     sql_on: ${organization.id} = ${csat_typeform.organization_id} ;;
   }
+  join: dim_salesforce_user {
+    view_label: "Salesforce User (Manager Details)"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_salesforce_user.user_email} = ${csat_typeform.manager_email} ;;
+  }
 }
 
 explore: time_to_reply {}
