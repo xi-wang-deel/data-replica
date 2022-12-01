@@ -1,4 +1,5 @@
 import re
+import logging
 import datetime
 from airflow import DAG
 from airflow.models import Variable
@@ -136,7 +137,8 @@ def drop_obsolete_pr_dbs() -> str:
             if int(db_pr.replace('PR','')) not in open_prs:
                 try:
                     con.cursor().execute(f'grant ownership on database {db} to role cloner revoke current grants ')
-                except:
+                except Exception as e: 
+                    logging.info(e)
                     continue
                 cur.execute(f'drop database {db};')
                 dropped.append(db)
@@ -200,17 +202,17 @@ dev_stage = """
     create stage if not exists dev_{db}.api.dev_s3_stage clone {db}.api.s3_stage;
     alter stage dev_{db}.api.dev_s3_stage set url = 's3://deel-data-dev/staging';
 """
+drop_obsolete_tables
+# for db in DBS.split(','):
+#     if db.lower() != 'raw': sql = dev_sql + grant_sql
+#     else: sql = dev_stage + grant_sql
 
-for db in DBS.split(','):
-    if db.lower() != 'raw': sql = dev_sql + grant_sql
-    else: sql = dev_stage + grant_sql
-
-    drop_obsolete_tables >> SnowflakeOperator(
-        task_id='refresh_dev_' + db, 
-        dag=dag, 
-        snowflake_conn_id='snowflake_conn', 
-        sql=sql.format(db=db)
-    )
+#     drop_obsolete_tables >> SnowflakeOperator(
+#         task_id='refresh_dev_' + db, 
+#         dag=dag, 
+#         snowflake_conn_id='snowflake_conn', 
+#         sql=sql.format(db=db)
+#     )
 
 SQLTestOperator(
     dag=dag, 
