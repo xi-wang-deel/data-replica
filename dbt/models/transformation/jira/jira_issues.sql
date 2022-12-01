@@ -493,6 +493,65 @@ team_handling as (
     group by 1
 ),
 
+new_oshd_tier as (
+    select
+        ifh.issue_id,
+        fo.name as oshd_tier
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_11048')
+        and ifh.is_active
+),
+
+new_oshd_product_team_owning_issue as (
+    select
+        ifh.issue_id,
+        fo.name as product_team_owning_oshd_issue
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+        left join {{ source('jira','field_option') }} as fo
+                on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_11049')
+        and ifh.is_active
+),
+
+new_oshd_gap_cause as (
+    select
+        issue_id,
+        value as oshd_cause
+    from
+        {{ source('jira','issue_field_history') }}
+    where
+        field_id = 'customfield_10672'
+        and is_active
+),
+
+new_oshd_issue_sub_category as (
+    select
+        issue_id,
+        value as oshd_issue_sub_category
+    from
+        {{ source('jira','issue_field_history') }}
+    where
+        field_id = 'customfield_11136'
+        and is_active
+),
+
+new_oshd_notes as (
+    select
+        issue_id,
+        value as oshd_notes
+    from
+        {{ source('jira','issue_field_history') }}
+    where
+        field_id = 'customfield_11053'
+        and is_active
+),
+
 payments_oshd_tier as (
     select
         th.issue_id,
@@ -1748,6 +1807,11 @@ combine as (
         coalesce(frt.number_of_comments,0) as number_of_comments,
         lc.last_comment_date,
         lfu.last_field_update_date,
+        neot.oshd_tier,
+        noto.product_team_owning_oshd_issue,
+        nogc.oshd_cause,
+        non.oshd_notes,
+        noisc.oshd_issue_sub_category,
         pot.payments_oshd_tier,
         piot.payin_oshd_tier,
         poot.payout_oshd_tier,
@@ -1838,6 +1902,16 @@ combine as (
             on ilsp.issue_id = com.issue_id
         left join team_handling as th
             on ilsp.issue_id = th.issue_id
+        left join new_oshd_tier as neot
+            on ilsp.issue_id = neot.issue_id
+        left join new_oshd_product_team_owning_issue as noto
+            on ilsp.issue_id = noto.issue_id
+        left join new_oshd_gap_cause as nogc
+            on ilsp.issue_id = nogc.issue_id
+        left join new_oshd_notes as non
+            on ilsp.issue_id = non.issue_id
+        left join new_oshd_issue_sub_category as noisc
+            on ilsp.issue_id = noisc.issue_id
         left join payments_oshd_tier as pot
             on ilsp.issue_id = pot.issue_id
         left join payin_oshd_tier as piot
@@ -2069,6 +2143,11 @@ select
     number_of_comments,
     last_comment_date,
     last_field_update_date,
+    oshd_tier,
+    product_team_owning_oshd_issue,
+    oshd_cause,
+    oshd_notes,
+    oshd_issue_sub_category,
     payments_oshd_tier,
     payin_oshd_tier,
     payout_oshd_tier,
