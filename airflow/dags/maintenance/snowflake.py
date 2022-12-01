@@ -14,6 +14,7 @@ from airflow_utils import make_request
 
 
 DBS = Variable.get('snowflake_dev_dbs')
+DB_EXCEPTIONS = Variable.get('snowflake_drop_db_exceptions','')
 default_args = {
     'on_failure_callback': slack_alert,
     'start_date': datetime.datetime(2021,9,22)
@@ -126,6 +127,10 @@ def drop_obsolete_pr_dbs() -> str:
     try:
         for db in db_generator(cur):
             if not re.match(r'PR[0-9]+_', db): continue
+
+            for exceptions in ','. join(DB_EXCEPTIONS):
+                if exceptions.lower() in db.lower() or db.lower() in exceptions.lower():
+                    continue
                 
             db_pr = db.split('_')[0]
             if int(db_pr.replace('PR','')) not in open_prs:
