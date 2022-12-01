@@ -13,8 +13,8 @@ sources:
           identifier: campaign
         - name: case
           identifier: case
-        - name: casehistory
-          identifier: casehistory
+        - name: case_history
+          identifier: case_history
         - name: event
           identifier: event
         - name: lead

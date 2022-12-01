@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_hubspot_contact
+  - name: stg_legalpad_hubspot__contact
     description: |
       Owner: Elijah Evans
       

@@ -2,12 +2,12 @@
 {{ config(materialized="view") }}
 
 with
-    stg_salesforce_account as (select * from {{ ref("stg_salesforce_account") }}),
-    stg_salesforce_contact as (select * from {{ ref("stg_salesforce_contact") }}),
+    stg_salesforce_account as (select * from {{ ref("stg_legalpad_salesforce__account") }}),
+    stg_salesforce_contact as (select * from {{ ref("stg_legalpad_salesforce__contact") }}),
     beneficiary_list as (
         select distinct
             stg_salesforce_case.beneficiary_applicant_id__c as beneficiary_id
-        from {{ ref("stg_salesforce_case") }}
+        from {{ ref("stg_legalpad_salesforce__case") }}
     ),
     customers as (
         select

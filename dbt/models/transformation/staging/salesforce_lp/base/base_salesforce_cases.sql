@@ -2,7 +2,7 @@
 {{ config(materialized="view") }}
 
 with
-    stg_salesforce_case as (select * from {{ ref("stg_salesforce_case") }}),
+    stg_salesforce_case as (select * from {{ ref("stg_legalpad_salesforce__case") }}),
     stg_salesforce_user_owner as (
         select
             stg_salesforce_user.id as u_id,
@@ -36,7 +36,7 @@ with
             stg_salesforce_contact.lastname,
             stg_salesforce_contact.email as beneficiary_email,
             stg_salesforce_contact.phone
-        from {{ ref("stg_salesforce_contact") }}
+        from {{ ref("stg_legalpad_salesforce__contact") }}
     ),
     stg_salesforce_contact_company_contact as (
         select
@@ -44,7 +44,7 @@ with
             stg_salesforce_contact.name as company_contact_name,
             stg_salesforce_contact.firstname as company_contact_firstname,
             stg_salesforce_contact.lastname as company_contact_lastname
-        from {{ ref("stg_salesforce_contact") }}
+        from {{ ref("stg_legalpad_salesforce__contact") }}
     ),
     stg_salesforce_contact_els as (
         select
@@ -53,13 +53,13 @@ with
             stg_salesforce_contact.firstname as els_firstname,
             stg_salesforce_contact.lastname as els_lastname,
             stg_salesforce_contact.email as els_email
-        from {{ ref("stg_salesforce_contact") }}
+        from {{ ref("stg_legalpad_salesforce__contact") }}
     ),
     stg_salesforce_account as (
         select
-            stg_salesforce_account.id as acct_id,
-            stg_salesforce_account.name as account_name
-        from {{ ref("stg_salesforce_account") }}
+            stg_salesforce_account.account_id,
+            stg_salesforce_account.account_name
+        from {{ ref("stg_legalpad_salesforce__account") }}
     ),
     join_all_objects as (
         select
@@ -128,7 +128,7 @@ with
             = stg_salesforce_case.engagement_letter_signatory_case__c
         left join
             stg_salesforce_account
-            on stg_salesforce_account.acct_id = stg_salesforce_case.accountid
+            on stg_salesforce_account.account_id = stg_salesforce_case.accountid
     ),
     column_renaming as (
         select
