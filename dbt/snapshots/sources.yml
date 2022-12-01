@@ -207,3 +207,8 @@ sources:
     database: heap_raw
     tables:
       - name: interaction
+
+  - name: machine_learning_deel
+    database: TRANSFORMATION
+    tables:
+      - name: org_churn_prediction

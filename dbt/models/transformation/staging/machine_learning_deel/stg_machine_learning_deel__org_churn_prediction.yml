@@ -1,0 +1,24 @@
+version: 2
+
+models:
+
+  - name: stg_machine_learning_deel__org_churn_prediction
+    description: |
+      Data Owner: Trevor Pahigian
+
+      DEV Owner: Anthony Li
+
+      This model is for storing the active records for the machine_learning_deel__org_churn_prediction_snapshot.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("machine_learning_deel__org_churn_prediction_organization_id") }}
+
+      - name: predicted_churn_probability
+        description: |
+          {{ doc("machine_learning_deel__org_churn_prediction_predicted_churn_probability") }}
+
+      - name: predicted_at
+        description: |
+          {{ doc("machine_learning_deel__org_churn_prediction_predicted_at") }}
