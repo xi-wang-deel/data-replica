@@ -96,6 +96,7 @@ view: pts_contracts {
   }
 
   measure: count_pts_contracts_complete {
+    description: "Count of contracts that were both active on and paid for by the organizations target first payment date."
     type: count
     value_format: "0"
     filters: [is_pts_complete: "Yes"]
@@ -104,6 +105,7 @@ view: pts_contracts {
   }
 
   measure: sum_pts_target_active_contracts {
+    description: "Sum of PTS Target Active Contracts per organization."
     type: sum_distinct
     value_format: "0"
     sql_distinct_key: ${organization_id} ;;
@@ -113,6 +115,7 @@ view: pts_contracts {
   }
 
   measure: pct_pts_complete {
+    description: "Percent of completion for PTS target. [Count PTS Contracts Complete / Sum PTS Target Active Contracts]"
     type: number
     value_format: "00.0%"
     sql: ${count_pts_contracts_complete} / nullif(${sum_pts_target_active_contracts}, 0) ;;
