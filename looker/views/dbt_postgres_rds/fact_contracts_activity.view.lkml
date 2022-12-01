@@ -92,6 +92,11 @@
       sql: ${TABLE}."COUNTRY" ;;
     }
 
+    dimension: currency {
+      type: string
+      sql: ${TABLE}."CURRENCY" ;;
+    }
+
     dimension_group: date {
       type: time
       timeframes: [
@@ -332,6 +337,11 @@
   dimension: is_new {
     type: yesno
     sql: ${start_date} = ${date_date} ;;
+  }
+
+  dimension: is_ending {
+    type: yesno
+    sql: ${completed_date} = ${date_date} ;;
   }
 
   ############
