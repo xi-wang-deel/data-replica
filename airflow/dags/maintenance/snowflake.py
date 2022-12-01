@@ -129,7 +129,7 @@ def drop_obsolete_pr_dbs() -> str:
         for db in db_generator(cur):
             if not re.match(r'PR[0-9]+_', db): continue
 
-            for exceptions in ','. join(DB_EXCEPTIONS):
+            for exceptions in DB_EXCEPTIONS.split(','):
                 if exceptions.lower() in db.lower() or db.lower() in exceptions.lower():
                     continue
                 
