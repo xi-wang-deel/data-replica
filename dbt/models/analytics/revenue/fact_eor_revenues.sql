@@ -59,6 +59,8 @@ select
     r.documentation_fee_usd,
     r.immigration_fees,
     r.immigration_fees_usd,
+    r.immigration_fees_split,
+    r.immigration_fees_usd_split,
     r.mobility_revenue,
     r.mobility_revenue_usd
 from

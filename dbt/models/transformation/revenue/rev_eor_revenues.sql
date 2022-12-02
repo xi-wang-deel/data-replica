@@ -166,6 +166,8 @@ select
     adjustments_usd,
     imm_fees + iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as immigration_fees,
     imm_fees_usd + iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as immigration_fees_usd,
+    imm_fees as immigration_fees_split,
+    imm_fees_usd as immigration_fees_usd_split,
     government_fees,
     government_fees_usd,
     documentation_fee,
