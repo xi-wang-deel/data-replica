@@ -8,7 +8,10 @@
 }}
 
 select
-    to_date(left(_file, 8), 'YYYYMMDD') as dt,
+    case
+        when len(_file) = 12 then to_date(left(_file, 8), 'YYYYMMDD')
+        else to_date(replace(right(_file, 14), '.csv', ''))
+    end as dt,
     _line,
     {{ dbt_utils.surrogate_key(['dt', '_line']) }} as timetoreply_id,
     _modified,
