@@ -1,6 +1,12 @@
 --base_salesforce_products_pricebook.sql
 
-{{ config(materialized='view') }}
+{{
+  config(
+    materialized = 'view',
+    schema = 'salesforce_legalpad',
+    tags = ['hourly', 'legalpad']
+  )
+}}
 
 with
     pricebookentry as (
@@ -10,7 +16,7 @@ with
         select * from {{ ref('stg_legalpad_salesforce__pricebook2') }}
     ),
     products as (
-        select * from {{ ref('stg_salesforce_product2') }}
+        select * from {{ ref('stg_legalpad_salesforce__product2') }}
     ),
     joins_t as (
         select

@@ -9,7 +9,10 @@
 }}
 
 with source as (
-    select * from {{ source('salesforce_lp', 'case') }}
+    select
+    id as sf_case_id,
+    *
+    from {{ source('salesforce_lp', 'case') }}
     )
 select
     *

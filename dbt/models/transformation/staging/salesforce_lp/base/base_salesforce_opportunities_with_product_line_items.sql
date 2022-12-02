@@ -1,5 +1,12 @@
 -- base_salesforce_opportunities_with_product_line_items.sql
-{{ config(materialized="view") }}
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'salesforce_legalpad',
+    tags = ['hourly', 'legalpad']
+  )
+}}
 
 with
     stg_salesforce_opportunitylineitem as (
@@ -13,7 +20,7 @@ with
         from {{ ref("base_salesforce_products_pricebook") }}
         where base_salesforce_products_pricebook.isactive = true
     ),
-    stg_salesforce_user as (select * from {{ ref("stg_salesforce_user") }}),
+    stg_salesforce_user as (select * from {{ ref("stg_legalpad_salesforce__user") }}),
     join_opplineitems_with_opps_and_opp_owner as (
         select
             stg_salesforce_opportunitylineitem.id,
@@ -46,7 +53,7 @@ with
             = stg_salesforce_opportunitylineitem.opportunityid
         left join
             stg_salesforce_user
-            on stg_salesforce_user.id = stg_salesforce_opportunity.ownerid
+            on stg_salesforce_user.user_id = stg_salesforce_opportunity.ownerid
     ),
     join_products_to_previous_cte as (
         select

@@ -63,6 +63,10 @@ with source as (
     MOST_RECENT_LP_AN_TYPE_NIV_C,
     OWNS_MORE_THAN_50_OF_SHARES_C,
     HOW_DID_YOU_DISCOVER_LEGALPAD_C,
+    mailing_street,
+    mailing_city,
+    mailing_state,
+    mailing_country,
 
     -- Booleans
     HAS_I_485_C,

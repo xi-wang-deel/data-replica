@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: base_salesforce_beneficiaries
+    description: |
+      Owner: Elijah Evans
+      
+      Base view for transformed beneficiary data flowing from Salesforce
+
+    columns:
+      - name: beneficiary_id
+        description: |
+          {{ doc("beneficiary_id_lp") }}
+        tests:
+          - unique
+          - not_null:
+              config:
+                severity: warn

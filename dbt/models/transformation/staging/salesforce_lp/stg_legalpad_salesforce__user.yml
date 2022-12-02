@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_legalpad_salesforce__user
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual user records from Salesforce.
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("sf_user_id_lp") }}
+        tests:
+          - not_null
+          - unique

@@ -25,8 +25,8 @@ sources:
           identifier: opportunity
         - name: opportunity_line_item
           identifier: opportunity_line_item
-        - name: recordtype
-          identifier: recordtype
+        - name: record_type
+          identifier: record_type
         - name: submission_c
           identifier: submission_c
         - name: time_entry_c
@@ -37,9 +37,5 @@ sources:
           identifier: pricebook_entry
         - name: pricebook_2
           identifier: pricebook_2
-        - name: product2
-          identifier: product2
-        - name: opportunitycontactrole
-          identifier: opportunitycontactrole
-        - name: casecontactrole
-          identifier: casecontactrole
+        - name: product_2
+          identifier: product_2

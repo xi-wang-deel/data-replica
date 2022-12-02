@@ -34,3 +34,21 @@
 
 {% docs pricebook_entry_id_lp %}
 {% enddocs %}
+
+{% docs product_id_lp %}
+{% enddocs %}
+
+{% docs record_type_id_lp %}
+{% enddocs %}
+
+{% docs time_entry_id_lp %}
+{% enddocs %}
+
+{% docs sf_user_id_lp %}
+{% enddocs %}
+
+{% docs submission_id_lp %}
+{% enddocs %}
+
+{% docs beneficiary_id_lp %}
+{% enddocs %}

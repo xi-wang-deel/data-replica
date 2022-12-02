@@ -1,32 +1,39 @@
 -- base_salesforce_cases.sql
-{{ config(materialized="view") }}
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'salesforce_legalpad',
+    tags = ['hourly', 'legalpad']
+  )
+}}
 
 with
     stg_salesforce_case as (select * from {{ ref("stg_legalpad_salesforce__case") }}),
     stg_salesforce_user_owner as (
         select
-            stg_salesforce_user.id as u_id,
+            stg_salesforce_user.user_id as u_id,
             stg_salesforce_user.name as case_owner,
-            stg_salesforce_user.immigration_specialist__c as is_imm_spec
-        from {{ ref("stg_salesforce_user") }}
+            stg_salesforce_user.is_imm_spec
+        from {{ ref("stg_legalpad_salesforce__user") }}
     ),
     stg_salesforce_user_ea as (
         select
-            stg_salesforce_user.id as u_ea_id,
+            stg_salesforce_user.user_id as u_ea_id,
             stg_salesforce_user.name as engaged_attorney_name
-        from {{ ref("stg_salesforce_user") }}
+        from {{ ref("stg_legalpad_salesforce__user") }}
     ),
     stg_salesforce_user_ism as (
         select
-            stg_salesforce_user.id as u_ism_id,
+            stg_salesforce_user.user_id as u_ism_id,
             stg_salesforce_user.name as ism_name
-        from {{ ref("stg_salesforce_user") }}
+        from {{ ref("stg_legalpad_salesforce__user") }}
     ),
     stg_salesforce_recordtype as (
         select
-            stg_salesforce_recordtype.id as rt_id,
+            stg_salesforce_recordtype.record_type_id as rt_id,
             stg_salesforce_recordtype.name as record_type
-        from {{ ref("stg_salesforce_recordtype") }}
+        from {{ ref("stg_legalpad_salesforce__recordtype") }}
     ),
     stg_salesforce_contact_ben as (
         select
