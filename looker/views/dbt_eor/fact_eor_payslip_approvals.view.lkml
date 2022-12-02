@@ -44,4 +44,10 @@ view: fact_eor_payslip_approvals {
     sql: case when ${approver_user_id} = -123 then 1 else 0 end ;;
     drill_fields: []
   }
+
+  measure: count_manual_approvals {
+    type: sum
+    sql: case when ${approver_user_id} != -123 then 1 else 0 end ;;
+    drill_fields: []
+  }
 }

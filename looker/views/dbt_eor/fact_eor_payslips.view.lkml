@@ -153,12 +153,72 @@ view: fact_eor_payslips {
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+  dimension: payslip_type {
+    type: string
+    sql: ${TABLE}."PAYSLIP_TYPE" ;;
+  }
+
+  dimension: published_by {
+    type: number
+    sql: ${TABLE}."PUBLISHED_BY" ;;
+  }
+
+  dimension: global_payroll_details_id {
+    type: number
+    sql: ${TABLE}."GLOBAL_PAYROLL_DETAILS_ID" ;;
+  }
+
+  dimension: global_payroll_contract_id {
+    type: number
+    sql: ${TABLE}."GLOBAL_PAYROLL_CONTRACT_ID" ;;
+  }
+
+  dimension_group: last_published_payslip_uploaded_date {
+    type: time
+    timeframes: [
+      date
+    ]
+    sql: CAST(${TABLE}."LAST_PUBLISHED_PAYSLIP_UPLOADED_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: published {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."PUBLISHED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: is_uploaded_5_days_before_cycle_end {
+    type: yesno
+    sql: datediff(days, ${uploaded_time}, ${cycle_end_date}) >= 5 ;;
+  }
+
   #####################
   #       MEASURES    #
   #####################
 
   measure: count {
     type: count
+    drill_fields: [contract.admin_dash_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
+  }
+
+  measure: count_uploaded_5_days_before_cycle_end {
+    type: count
+    filters: [is_uploaded_5_days_before_cycle_end: "yes"]
+    drill_fields: [contract.admin_dash_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
+  }
+
+  measure: pct_uploaded_5_days_before_cycle_end {
+    type: number
+    sql: ${count_uploaded_5_days_before_cycle_end} /  ${count};;
+    value_format_name: percent_1
     drill_fields: [contract.admin_dash_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
   }
 }
