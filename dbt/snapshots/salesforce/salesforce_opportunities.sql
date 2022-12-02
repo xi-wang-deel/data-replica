@@ -133,7 +133,7 @@ select
     eors_first_pay_cycle_c,
     ics_first_pay_cycle_c,
     shield_first_pay_cycle_c,
-
+    shield_first_pay_cycle_old_c,
     is_deleted,
     created_date,
     last_modified_date,

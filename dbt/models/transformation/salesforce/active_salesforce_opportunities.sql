@@ -42,7 +42,7 @@ select distinct
 
     o.eors_first_pay_cycle_c as eors_first_pay_cycle,
     o.ics_first_pay_cycle_c as ics_first_pay_cycle,
-    o.shield_first_pay_cycle_c as shield_first_pay_cycle,
+    coalesce(o.shield_first_pay_cycle_c, o.shield_first_pay_cycle_old_c) as shield_first_pay_cycle,
 
     o.main_pain_points_c,
     o.main_value_c,
