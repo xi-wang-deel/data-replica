@@ -125,13 +125,15 @@ sources:
   - name: deel_cards
     database: RAW
     tables:
-      - name: users
-      - name: transactions
-      - name: fees
-      - name: cards
-      - name: balances
       - name: addresses
+      - name: balances
+      - name: cards
+      - name: deliveries
+      - name: fees
+      - name: replacement_cards
       - name: requestforinformations
+      - name: transactions
+      - name: users
 
   - name: deel_accounting
     database: RAW
@@ -143,7 +145,7 @@ sources:
 
   - name: deel_employment
     database: RAW
-    tables:      
+    tables:
       - name: employments
       - name: employment_payroll_events
       - name: payroll_events

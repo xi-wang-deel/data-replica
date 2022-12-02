@@ -1,0 +1,47 @@
+version: 2
+
+snapshots:
+  - name: deel_cards__replacement_cards_snapshot
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Deel Cards
+
+      This snapshot is for tracking historical logs from our deel_cards.replacement_cards data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_cards_replacement_cards__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: original_card_id
+        description: |
+          {{ doc("deel_cards_replacement_cards__original_card_id") }}
+
+      - name: virtual_replacement_card_id
+        description: |
+          {{ doc("deel_cards_replacement_cards__virtual_replacement_card_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_cards_replacement_cards__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_cards_replacement_cards__updated_at") }}
+
+      - name: physical_replacement_card_offer_rejected_at
+        description: |
+          {{ doc("deel_cards_replacement_cards__physical_replacement_card_offer_rejected_at") }}
+
+      - name: physical_replacement_card_id
+        description: |
+          {{ doc("deel_cards_replacement_cards__physical_replacement_card_id") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_cards_replacement_cards__deleted_at") }}

@@ -1,0 +1,69 @@
+version: 2
+
+snapshots:
+  - name: deel_cards__deliveries_snapshot
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Deel Cards
+
+      Deliveries are not managed in the database currently and ops team organizes it in a Google Docs spreadsheet.
+
+      This snapshot is for tracking historical logs from our deel_cards.deliveries data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_cards_deliveries__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: orderdate
+        description: |
+          {{ doc("deel_cards_deliveries__order_date") }}
+
+      - name: sent
+        description: |
+          {{ doc("deel_cards_deliveries__sent") }}
+
+      - name: delivered
+        description: |
+          {{ doc("deel_cards_deliveries__delivered") }}
+
+      - name: recipientid
+        description: |
+          {{ doc("deel_cards_deliveries__recipient_id") }}
+
+      - name: deliveryaddressid
+        description: |
+          {{ doc("deel_cards_deliveries__delivery_address_id") }}
+
+      - name: cardid
+        description: |
+          {{ doc("deel_cards_deliveries__card_id") }}
+
+      - name: createdat
+        description: |
+          {{ doc("deel_cards_deliveries__created_at") }}
+
+      - name: updatedat
+        description: |
+          {{ doc("deel_cards_deliveries__updated_at") }}
+
+      - name: deletedat
+        description: |
+          {{ doc("deel_cards_deliveries__deleted_at") }}
+
+      - name: sentat
+        description: |
+          {{ doc("deel_cards_deliveries__sent_at") }}
+
+      - name: carrier
+        description: |
+          {{ doc("deel_cards_deliveries__carrier") }}
+
+      - name: tracking_number
+        description: |
+          {{ doc("deel_cards_deliveries__tracking_number") }}

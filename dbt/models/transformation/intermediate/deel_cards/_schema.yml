@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: int_deel_card_deliveries
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Deel Cards
+
+      Deliveries are not managed in the database currently and ops team organizes it in a Google Docs spreadsheet.
+
+    columns:
+      - name: delivery_id
+        description: |
+          {{ doc("deel_cards_deliveries__id") }}
+
+      - name: card_id
+        description: |
+          {{ doc("deel_cards_deliveries__card_id") }}
+
+      - name: recipient_id
+        description: |
+          {{ doc("deel_cards_deliveries__recipient_id") }}
+
+      - name: delivery_address_id
+        description: |
+          {{ doc("deel_cards_deliveries__delivery_address_id") }}
+
+      - name: carrier
+        description: |
+          {{ doc("deel_cards_deliveries__carrier") }}
+
+      - name: tracking_number
+        description: |
+          {{ doc("deel_cards_deliveries__tracking_number") }}
+
+      - name: is_sent
+        description: |
+          {{ doc("deel_cards_deliveries__sent") }}
+
+      - name: is_delivered
+        description: |
+          {{ doc("deel_cards_deliveries__delivered") }}
+
+      - name: order_date
+        description: |
+          {{ doc("deel_cards_deliveries__order_date") }}
+
+      - name: sent_at
+        description: |
+          {{ doc("deel_cards_deliveries__sent_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_cards_deliveries__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_cards_deliveries__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_cards_deliveries__deleted_at") }}
+
+  - name: int_deel_card_replacement_cards
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Deel Cards
+
+      Deel Card replacements.
+
+    columns:
+      - name: replacement_card_id
+        description: |
+          {{ doc("deel_cards_replacement_cards__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: original_card_id
+        description: |
+          {{ doc("deel_cards_replacement_cards__original_card_id") }}
+
+      - name: virtual_replacement_card_id
+        description: |
+          {{ doc("deel_cards_replacement_cards__virtual_replacement_card_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_cards_replacement_cards__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_cards_replacement_cards__updated_at") }}
+
+      - name: physical_replacement_card_offer_rejected_at
+        description: |
+          {{ doc("deel_cards_replacement_cards__physical_replacement_card_offer_rejected_at") }}
+
+      - name: physical_replacement_card_id
+        description: |
+          {{ doc("deel_cards_replacement_cards__physical_replacement_card_id") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_cards_replacement_cards__deleted_at") }}
