@@ -108,7 +108,7 @@ select
     o.amount,
 
     -- OPPORTUNITY TEAM MEMBER SECTION
-        otm.team_member_name as opportunity_partner_manager,
+        otm.team_member_name as opportunity_partnership_manager,
 
     -- ACCOUNTS SECTION
     a.account_id,
@@ -135,7 +135,7 @@ select
     a.initial_mrr,
 
     --ACCOUNT TEAM MEMBER SECTION
-    atm.team_member_name as account_partner_manager
+    atm.team_member_name as account_partnership_manager
 
 from
     {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
