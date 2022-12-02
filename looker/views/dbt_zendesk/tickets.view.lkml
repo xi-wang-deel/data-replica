@@ -3360,7 +3360,7 @@ view: tickets{
     group_label: "CX measures"
     type: count
     drill_fields: [breached_at_detail*]
-    filters: [is_resolution_sla_breached: "Yes", is_solved: "Yes"]
+    filters: [is_resolution_sla_breached: "Yes"]
  }
 
  measure: count_first_reply_sla_breached {
