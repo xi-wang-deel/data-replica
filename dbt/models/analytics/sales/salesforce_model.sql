@@ -150,6 +150,8 @@ from
     left join {{ ref('sf_opportunity_team_member') }} otm
         on o.opportunity_id = otm.opportunity_id
         and otm.title = 'Partnerships Manager'
+        and otm.is_deleted = false
     left join {{ ref('sf_account_team_member') }} atm
         on a.account_id = atm.account_id
-        and atm.title = 'Partnerships Manager'
+        and atm.department = 'Partnerships'
+        and atm.is_deleted = false
