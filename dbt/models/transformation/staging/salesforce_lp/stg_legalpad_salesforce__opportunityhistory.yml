@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_legalpad_salesforce__opportunityhistory
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual opportunity field history records from Salesforce.
+
+    columns:
+      - name: opportunity_id
+        description: |
+          {{ doc("opportunity_id_lp") }}
+        tests:
+          - not_null
+      - name: opportunity_history_id
+        description: |
+          {{ doc("opportunity_history_id_lp") }}
+        tests:
+          - not_null
+          - unique

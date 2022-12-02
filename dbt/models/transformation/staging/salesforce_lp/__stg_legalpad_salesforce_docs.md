@@ -16,3 +16,21 @@
 
 {% docs event_id_lp %}
 {% enddocs %}
+
+{% docs lead_id_lp %}
+{% enddocs %}
+
+{% docs opportunity_id_lp %}
+{% enddocs %}
+
+{% docs opportunity_history_id_lp %}
+{% enddocs %}
+
+{% docs opportunity_line_item_id_lp %}
+{% enddocs %}
+
+{% docs pricebook_id_lp %}
+{% enddocs %}
+
+{% docs pricebook_entry_id_lp %}
+{% enddocs %}

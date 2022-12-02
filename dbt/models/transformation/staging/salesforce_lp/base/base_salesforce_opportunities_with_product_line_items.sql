@@ -3,10 +3,10 @@
 
 with
     stg_salesforce_opportunitylineitem as (
-        select * from {{ ref("stg_salesforce_opportunitylineitem") }}
+        select * from {{ ref("stg_legalpad_salesforce__opportunitylineitem") }}
     ),
     stg_salesforce_opportunity as (
-        select * from {{ ref("stg_salesforce_opportunity") }}
+        select * from {{ ref("stg_legalpad_salesforce__opportunity") }}
     ),
     base_salesforce_products_pricebook as (
         select *

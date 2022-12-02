@@ -19,12 +19,12 @@ sources:
           identifier: event
         - name: lead
           identifier: lead
-        - name: opportunityhistory
-          identifier: opportunityhistory
+        - name: opportunity_history
+          identifier: opportunity_history
         - name: opportunity
           identifier: opportunity
-        - name: opportunitylineitem
-          identifier: opportunitylineitem
+        - name: opportunity_line_item
+          identifier: opportunity_line_item
         - name: recordtype
           identifier: recordtype
         - name: submission_c
@@ -33,10 +33,10 @@ sources:
           identifier: time_entry_c
         - name: user
           identifier: user
-        - name: pricebookentry
-          identifier: pricebookentry
-        - name: pricebook2
-          identifier: pricebook2
+        - name: pricebook_entry
+          identifier: pricebook_entry
+        - name: pricebook_2
+          identifier: pricebook_2
         - name: product2
           identifier: product2
         - name: opportunitycontactrole

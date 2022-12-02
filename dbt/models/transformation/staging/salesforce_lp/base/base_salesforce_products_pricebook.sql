@@ -4,10 +4,10 @@
 
 with
     pricebookentry as (
-        select * from {{ ref('stg_salesforce_pricebookentry') }}
+        select * from {{ ref('stg_legalpad_salesforce__pricebookentry') }}
     ),
     pricebook as (
-        select * from {{ ref('stg_salesforce_pricebook2') }}
+        select * from {{ ref('stg_legalpad_salesforce__pricebook2') }}
     ),
     products as (
         select * from {{ ref('stg_salesforce_product2') }}
