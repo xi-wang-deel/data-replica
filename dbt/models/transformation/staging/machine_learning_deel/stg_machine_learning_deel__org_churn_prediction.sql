@@ -13,12 +13,12 @@ select
 
     -- Strings
     -- Numerics
-    predicted_churn_probability,
+    round(predicted_churn_probability, 2) as churn_predicted_probability,
 
     -- Booleans
     -- Dates
     -- Timestamps
-    predicted_at
+    predicted_at as churn_predicted_at
 
     -- Semi-structured data
 

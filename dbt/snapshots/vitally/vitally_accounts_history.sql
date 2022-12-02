@@ -155,6 +155,11 @@ integrations_list as (
         listagg(distinct type || '-' || status,', ') as integrations
     from {{ ref('base_integrations') }}
     group by 1
+),
+
+org_churn_prediction as (
+    select *
+    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
 )
 
 select
@@ -190,6 +195,8 @@ select
        round((ifnull(cs.count_total_contracts_active,0) - ifnull(lmac.prev_contracts_active,0)) / nullif(lmac.prev_contracts_active,0),2) as latest_active_contracts_change,
        lpcc.latest_paid_contracts_change,
        lpcc.latest_paid_contracts_diff,
+       ocp.churn_predicted_probability,
+       ocp.churn_predicted_at,
 
        -- PTS Sections
        pts.pts_target_first_payment_date,
@@ -269,30 +276,33 @@ select
 
        null::timestamp as deleted_at
 
-from 
-    {{ ref('dim_organization') }} po
-    left join clients_stats cs
+from
+    {{ ref('dim_organization') }} as po
+    left join clients_stats as cs
         on cs.vitally_accounts_id = po.organization_id
-    left join current_revenue_stats cmrs
+    left join current_revenue_stats as cmrs
         on cmrs.organization_id = po.organization_id
-    left join previous_month_revenue_comparison pmrc
+    left join previous_month_revenue_comparison as pmrc
         on pmrc.organization_id = po.organization_id
-    left join last_month_active_contracts lmac
+    left join last_month_active_contracts as lmac
         on lmac.organization_id = po.organization_id
-    left join latest_paid_contracts_comparison lpcc
+    left join latest_paid_contracts_comparison as lpcc
         on lpcc.organization_id = po.organization_id
-    left join invoice_report_organization iro
+    left join invoice_report_organization as iro
         on iro.organization_id = po.organization_id
-    left join contracts_req_sign crs
+    left join contracts_req_sign as crs
         on crs.organization_id = po.organization_id
-    left join amends_req_sign ars
+    left join amends_req_sign as ars
         on ars.organization_id = po.organization_id
-    left join pts_contracts pts
+    left join pts_contracts as pts
         on pts.organization_id = po.organization_id
-    left join integrations_list il
+    left join integrations_list as il
         on il.organization_id = po.organization_id
-    left join current_payg_no_work_submitted nws
+    left join current_payg_no_work_submitted as nws
         on nws.organization_id = po.organization_id
+    left join org_churn_prediction as ocp
+        on ocp.organization_id = po.organization_id
+
 
 
 {% endsnapshot %}
