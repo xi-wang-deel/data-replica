@@ -168,3 +168,7 @@ explore: withdrawal_notifications {
 }
 
 explore: payment_classifier_automation_rate {}
+
+explore: deel_card_deliveries {}
+
+explore: deel_card_replacement_cards {}
