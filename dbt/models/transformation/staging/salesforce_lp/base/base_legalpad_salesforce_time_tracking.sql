@@ -1,4 +1,4 @@
--- base_salesforce_time_tracking.sql
+-- base_legalpad_salesforce_time_tracking.sql
 
 {{
   config(

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: base_salesforce_beneficiaries
+  - name: base_legalpad_salesforce_beneficiaries
     description: |
       Owner: Elijah Evans
       

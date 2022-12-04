@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: base_salesforce_time_tracking
+  - name: base_legalpad_salesforce_time_tracking
     description: |
       Owner: Elijah Evans
       

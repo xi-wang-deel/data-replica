@@ -1,4 +1,4 @@
--- base_salesforce_beneficiaries.sql
+-- base_legalpad_salesforce_beneficiaries.sql
 
 {{
   config(
