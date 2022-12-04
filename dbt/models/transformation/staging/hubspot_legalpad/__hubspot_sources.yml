@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: hubspot_legalpad
-    schema: hubspot_legalpad
+    schema: hubspot_lp
     database: RAW
     tables:
         - name: contact
