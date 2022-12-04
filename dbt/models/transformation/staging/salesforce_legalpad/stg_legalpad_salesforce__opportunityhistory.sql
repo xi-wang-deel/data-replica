@@ -30,7 +30,7 @@ with source as (
         prev_close_date,
         created_date,
         system_modstamp
-    from {{ source('salesforce_lp', 'opportunity_history') }}
+    from {{ source('salesforce_legalpad', 'opportunity_history') }}
     where is_deleted = false
     )
 select

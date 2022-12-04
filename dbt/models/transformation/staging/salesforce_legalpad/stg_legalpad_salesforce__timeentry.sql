@@ -29,7 +29,7 @@ with source as (
     -- Dates
     task_date_c,
     created_date
-    from {{ source('salesforce_lp', 'time_entry_c') }}
+    from {{ source('salesforce_legalpad', 'time_entry_c') }}
     where is_deleted = false
     )
 select

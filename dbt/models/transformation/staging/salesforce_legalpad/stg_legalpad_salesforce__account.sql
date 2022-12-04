@@ -54,7 +54,7 @@ with source as (
         LAST_MODIFIED_DATE as lastmodifieddate,
         _FIVETRAN_SYNCED as fivetran_synced
 
-    from {{ source('salesforce_lp', 'account') }}
+    from {{ source('salesforce_legalpad', 'account') }}
     where IS_DELETED = false
     )
 select

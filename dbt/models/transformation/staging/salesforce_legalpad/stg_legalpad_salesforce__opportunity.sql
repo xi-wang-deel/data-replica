@@ -56,7 +56,7 @@ with source as (
         mr_entered_stage_date_agreement_sent_c,
         mr_entered_stage_date_new_opportunity_c,
         mr_entered_stage_date_introduced_to_ae_c
-    from {{ source('salesforce_lp', 'opportunity') }}
+    from {{ source('salesforce_legalpad', 'opportunity') }}
     where is_deleted = false
     )
 select

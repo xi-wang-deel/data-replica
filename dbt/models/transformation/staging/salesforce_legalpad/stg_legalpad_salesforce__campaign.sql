@@ -57,7 +57,7 @@ with source as (
         SYSTEM_MODSTAMP as system_modstamp,
         LAST_ACTIVITY_DATE as last_activity_date,
         LAST_MODIFIED_DATE as last_modified_date
-    from {{ source('salesforce_lp', 'campaign') }}
+    from {{ source('salesforce_legalpad', 'campaign') }}
     where
         is_deleted = false
     )

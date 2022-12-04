@@ -55,7 +55,7 @@ with source as (
         SYSTEM_MODSTAMP,
         ACTIVITY_DATE_TIME,
         REMINDER_DATE_TIME
-    from {{ source('salesforce_lp', 'event') }}
+    from {{ source('salesforce_legalpad', 'event') }}
     where is_deleted = false
     )
 select

@@ -23,7 +23,7 @@ with source as (
         -- Dates
         created_date,
         _fivetran_synced
-    from {{ source('salesforce_lp', 'case_history') }}
+    from {{ source('salesforce_legalpad', 'case_history') }}
     where
         is_deleted = FALSE
     )

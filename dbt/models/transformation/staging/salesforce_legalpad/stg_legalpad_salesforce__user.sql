@@ -35,7 +35,7 @@ with source as (
         -- Dates
         last_login_date,
         created_date
-    from {{ source('salesforce_lp', 'user') }}
+    from {{ source('salesforce_legalpad', 'user') }}
     where _fivetran_deleted = false
     )
 select

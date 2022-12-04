@@ -36,7 +36,7 @@ with source as (
         created_date,
         result_date_c as sub_result_date,
         rfe_due_date_c
-    from {{ source('salesforce_lp', 'submission_c') }}
+    from {{ source('salesforce_legalpad', 'submission_c') }}
     where is_deleted = false
     )
 select

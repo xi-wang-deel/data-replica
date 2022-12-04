@@ -1,8 +1,8 @@
 version: 2
 
 sources:
-  - name: salesforce_lp
-    schema: salesforce_lp
+  - name: salesforce_legalpad
+    schema: salesforce_legalpad
     database: RAW
     tables:
         - name: account

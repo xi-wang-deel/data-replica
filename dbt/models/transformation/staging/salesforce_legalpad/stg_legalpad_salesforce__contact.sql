@@ -95,7 +95,7 @@ with source as (
     SELF_REPORTED_VISA_EXPIRY_DATE_C,
     MOST_RECENT_LP_AN_EXPIRY_DATE_NIV_C
 
-    from {{ source('salesforce_lp', 'contact') }}
+    from {{ source('salesforce_legalpad', 'contact') }}
     where
         is_deleted = FALSE
     )

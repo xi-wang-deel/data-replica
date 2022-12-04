@@ -31,7 +31,7 @@ with source as (
         system_modstamp,
         last_modified_date,
         created_date
-    from {{ source('salesforce_lp', 'product_2') }}
+    from {{ source('salesforce_legalpad', 'product_2') }}
     where is_deleted = false
     )
 select

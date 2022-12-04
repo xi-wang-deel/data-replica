@@ -35,7 +35,7 @@ with source as (
         last_modified_date,
         system_modstamp,
         pcmp_service_start_date_c
-    from {{ source('salesforce_lp', 'opportunity_line_item') }}
+    from {{ source('salesforce_legalpad', 'opportunity_line_item') }}
     where is_deleted = false
     )
 select

@@ -12,7 +12,7 @@ with source as (
     select
     id as sf_case_id,
     *
-    from {{ source('salesforce_lp', 'case') }}
+    from {{ source('salesforce_legalpad', 'case') }}
     )
 select
     *

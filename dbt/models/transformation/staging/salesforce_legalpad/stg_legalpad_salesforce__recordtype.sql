@@ -25,7 +25,7 @@ with source as (
     -- Dates
     created_date,
     last_modified_date
-    from {{ source('salesforce_lp', 'record_type') }}
+    from {{ source('salesforce_legalpad', 'record_type') }}
     where _fivetran_deleted = false
     )
 select

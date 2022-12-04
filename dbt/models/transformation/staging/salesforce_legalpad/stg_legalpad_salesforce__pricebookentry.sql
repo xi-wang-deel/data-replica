@@ -33,7 +33,7 @@ with source as (
     created_date,
     last_modified_date,
     system_modstamp
-    from {{ source('salesforce_lp', 'pricebook_entry') }}
+    from {{ source('salesforce_legalpad', 'pricebook_entry') }}
     where is_deleted = false
     )
 select
