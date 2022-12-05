@@ -26,9 +26,9 @@ select
         atm._fivetran_synced
 
 
-from {{ source('salesforce','account_team_member') }} atm
-
-left join {{ ref('active_salesforce_users') }} as asu
-on atm.user_id = asu.user_id
+from
+    {{ source('salesforce','account_team_member') }} as atm
+    left join {{ ref('active_salesforce_users') }} as asu
+        on atm.user_id = asu.user_id
 
 order by 1
