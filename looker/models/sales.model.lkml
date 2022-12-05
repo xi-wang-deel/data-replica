@@ -212,6 +212,13 @@ explore: RevOps_DP_rev {
     sql_on: ${organization.id} = ${revenues.organization_id} ;;
   }
 
+  join: salesforce_model {
+    from: salesforce_model
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_model.account_id} = ${organization.account_id} ;;
+  }
+
   join: partner_pricebook {
     from: dim_partnerships_manager
     type: left_outer

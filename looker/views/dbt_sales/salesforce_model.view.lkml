@@ -278,6 +278,12 @@ view: salesforce_model {
     sql: ${TABLE}."OPPORTUNITY_NAME" ;;
   }
 
+  dimension: opportunity_partner_manager {
+    group_label: "Opportunities"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_PARTNERSHIP_MANAGER" ;;
+  }
+
   dimension: stage_name {
     group_label: "Opportunities"
     type: string
@@ -444,6 +450,7 @@ view: salesforce_model {
     sql: ${TABLE}."WEBSITE" ;;
   }
 
+
   dimension_group: account_created_date {
     group_label: "Accounts"
     type: time
@@ -460,6 +467,12 @@ view: salesforce_model {
     group_label: "Accounts"
     type: string
     sql: ${TABLE}."ACCOUNT_SDR_OWNER" ;;
+  }
+
+  dimension: account_partner_manager {
+    group_label: "Opportunities"
+    type: string
+    sql: ${TABLE}."ACCOUNT_PARTNERSHIP_MANAGER" ;;
   }
 
   dimension: alliance_manager {
