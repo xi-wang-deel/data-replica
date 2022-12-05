@@ -24,8 +24,9 @@
 
 
 
-from {{ source('salesforce','opportunity_team_member') }} otm
-left join {{ ref('active_salesforce_users') }} as asu
-on otm.user_id = asu.user_id
+from
+    {{ source('salesforce','opportunity_team_member') }} as otm
+    left join {{ ref('active_salesforce_users') }} as asu
+        on otm.user_id = asu.user_id
 
 order by 1
