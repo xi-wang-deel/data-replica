@@ -165,6 +165,7 @@ select
     alliance_account_source_c,
     account_domain_c,
     is_reseller_c,
+    initial_mrr_c,
     list_assignment_c,
     rem_flag_c,
     partner_offer_amount_c,
