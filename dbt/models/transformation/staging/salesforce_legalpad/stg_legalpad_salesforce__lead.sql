@@ -122,7 +122,7 @@ with
             last_modified_date,
             last_referenced_date
 
-        from {{ source("salesforce_lp", "lead") }}
+        from {{ source("salesforce_legalpad", "lead") }}
         where is_deleted = false
     )
 select *

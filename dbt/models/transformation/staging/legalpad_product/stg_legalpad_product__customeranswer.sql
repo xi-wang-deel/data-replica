@@ -38,6 +38,7 @@ with source as (
     from {{ source('app2', 'questionnaire_customeranswer') }}
     where
         _fivetran_deleted = false AND question_id not in ('25', '6', '7')
+    -- Excluding these questions and answers per product team request
     )
 select
     *
