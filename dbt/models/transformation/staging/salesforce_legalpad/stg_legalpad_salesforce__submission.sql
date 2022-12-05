@@ -25,20 +25,17 @@ with source as (
         big_ticket_amount_c,
 
         -- booleans
-        case
-            when result_c = 'Approval' then true
-            else false
-        end as is_approved,
+        coalesce(result_c = 'Approval', false) as is_approved
         data_collected_c as is_data_collected,
+        submission_date_c as sub_date,
 
         -- dates
-        submission_date_c as sub_date,
         created_date,
         result_date_c as sub_result_date,
         rfe_due_date_c
     from {{ source('salesforce_legalpad', 'submission_c') }}
     where is_deleted = false
-    )
+)
 
 select *
 from source
