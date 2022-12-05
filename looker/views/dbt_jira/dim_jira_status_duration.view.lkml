@@ -48,6 +48,12 @@ view: dim_jira_status_duration {
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_REOPENED",0) ;;
   }
 
+  dimension: total_hours_until_solved {
+    label: "Total hs since created until solved (Excludes the time spent in inbetween Solved) "
+    type: number
+    sql: coalesce(${TABLE}."TOTAL_HOURS_UNTIL_FINAL_SOLVED_WITHOUT_INBETWEEN_TEMPORARY_SOLVED",0) ;;
+  }
+
   dimension: total_hours_processing_by_ex {
     type: number
     group_label: "EX dimensions"
@@ -199,6 +205,22 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
+  measure: avg_total_hours_until_solved {
+    type: average
+    sql: ${total_hours_until_solved} ;;
+    description: "Total AVG time in hours on statuses being actionable"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+  measure: median_total_hours_until_solved {
+    type: number
+    sql: median(${total_hours_until_solved}) ;;
+    description: "Total median time in hours on statuses being actionable"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
   measure: avg_total_hours_processing_by_ex {
     type: average
     sql: ${total_hours_processing_by_ex} ;;

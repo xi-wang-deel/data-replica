@@ -1,14 +1,6 @@
 view: tickets_number_comments {
   view_label: "Tickets Number of Comments"
-  derived_table: {
-    sql: select ticket_id,
-                count(created) as number_of_comments,
-                count(case when public = true and body ilike any('%employee%','%experience%') then 1 end) as number_of_ex_comments
-      from "ANALYTICS"."DBT_ZENDESK_SUPPORT"."ZD_TICKETS_COMMENT"
-      group by 1
-      order by 2 asc
-       ;;
-  }
+  sql_table_name: dbt_zendesk_support.zd_tickets_number_comment ;;
 
   measure: count {
     type: count

@@ -1,14 +1,6 @@
 view: tickets_reopened{
   view_label: "Tickets Reopened"
-  derived_table: {
-    sql: select ticket_id, count(*) as reopened
-      from "ANALYTICS"."DBT_ZENDESK_SUPPORT"."ZD_TICKETS_FIELD_HISTORY"
-      where was_reopened = true
-      group by 1
-      having reopened > 0
-      order by 2 desc
-       ;;
-  }
+  sql_table_name: dbt_zendesk_support.zd_tickets_reopened ;;
 
   measure: count {
     type: count

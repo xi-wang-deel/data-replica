@@ -47,10 +47,12 @@ status_duration as (
         sum(case when status = 'Pending Internal' then date_diff_minutes end) / 60 as total_hours_as_pending_internal,
         sum(case when status in ('On-Hold', 'Hold') then date_diff_minutes end) / 60 as total_hours_as_onhold,
         sum(case when status = 'Open' then date_diff_minutes end) / 60 as total_hours_as_open,
-        sum(case when status = 'Reopened' then date_diff_minutes end) / 60 as total_hours_as_reopened
+        sum(case when status = 'Reopened' then date_diff_minutes end) / 60 as total_hours_as_reopened,
+        sum(case when status not in ('Resolved', 'Solved') then date_diff_minutes end) / 60 as total_hours_until_final_solved_without_inbetween_temporary_solved
         -- MORE STATUSES TO ADD HERE
     from date_diff_calculation
     group by 1
 )
 
 select * from status_duration
+

@@ -1,13 +1,8 @@
 include: "tickets.explore.lkml"
 
 view: requester_facts {
-  derived_table: {
-    explore_source: tickets {
-      column: id { field: requester.id }
-      column: count_open_tickets {}
-      column: count_solved_tickets {}
-    }
-  }
+  sql_table_name: dbt_zendesk_support.zd_requester_facts ;;
+
   dimension: id {
     type: number
     primary_key: yes

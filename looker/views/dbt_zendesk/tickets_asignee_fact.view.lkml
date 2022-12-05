@@ -1,17 +1,7 @@
 # Quick facts about each ticket assignee/support agent
 view: tickets_assignee_fact {
   view_label: "Assignee"
-  derived_table: {
-    sql: SELECT
-        assignee_id
-        , count(*) as lifetime_tickets
-        , min(created_at) as first_ticket
-        , max(created_at) as latest_ticket
-        , 1.0 * COUNT(*) / nullif(datediff(day, min(created_at), current_date), 0) AS avg_tickets_per_day --
-      FROM ${tickets.SQL_TABLE_NAME}
-      GROUP BY 1
-       ;;
-  }
+  sql_table_name: dbt_zendesk_support.zd_tickets_assignee_fact ;;
 
   dimension: assignee_id {
     primary_key: yes
