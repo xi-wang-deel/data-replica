@@ -70,8 +70,8 @@ account_join as (
     left join
         stg_salesforce_account on
             stg_salesforce_account.account_id = customers.account_id
-    order by beneficiary_created_date desc
 )
 
 select distinct *
 from account_join
+order by beneficiary_created_date desc
