@@ -484,6 +484,7 @@ base as (
         coalesce(tic.custom_ex_escalated_ticket, tic.custom_fin_crime_escalated_ticket, tic.custom_payroll_escalated_ticket, tic.custom_payroll_escalated_ticket, tic.custom_legal_escalated_ticket, tic.custom_mobility_escalated_ticket, custom_ticket_escalated_from ) as escalated_side_ticket,
         tic.custom_escalator_id,
         tic.custom_side_ticket_id,
+        tic.custom_domain,
         case
             when tf.form_name = 'Support Internal requests' and tic.external_id is not null
             then nullif(substring(tic.external_id, position('ticket:', tic.external_id) + 7),'')
@@ -846,6 +847,7 @@ select
     zdu.name as escalated_ticket_assignee,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
+    t.custom_domain,
     t.escalator_name,
     t.escalator_team_lead,
     t.escalator_pod,

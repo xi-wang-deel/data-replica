@@ -535,6 +535,12 @@ view: tickets{
     sql: ${TABLE}.last_root_cause_date ;;
   }
 
+  dimension: domain {
+    type: string
+    group_label: "CX dimensions"
+    sql: ${TABLE}.custom_domain ;;
+  }
+
   dimension: custom_employee_country {
     type: string
     sql: ${TABLE}.custom_employee_country ;;
