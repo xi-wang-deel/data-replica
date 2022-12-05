@@ -19,9 +19,14 @@
         otm.last_modified_by_id,
         otm.system_modstamp,
         otm.is_deleted,
+        asu.department,
         otm._fivetran_synced
 
 
-from {{ source('salesforce','opportunity_team_member') }} otm
+
+from
+    {{ source('salesforce','opportunity_team_member') }} as otm
+    left join {{ ref('active_salesforce_users') }} as asu
+        on otm.user_id = asu.user_id
 
 order by 1

@@ -141,15 +141,17 @@ from
     {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
     left join {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
         on o.account_id = a.account_id
-    left join {{ ref('active_salesforce_users') }} ssu_all
+    left join {{ ref('active_salesforce_users') }} as ssu_all
         on ssu_all.user_id = a.alliance_manager_id
-    left join {{ ref('active_salesforce_accounts') }} ssa_all
+    left join {{ ref('active_salesforce_accounts') }} as ssa_all
         on a.alliance_source_account_id = ssa_all.account_id
     full outer join {{ ref('active_salesforce_leads') }} as l --TRANSFORMATION.DBT_SALESFORCE.active_salesforce_leads as l
         on l.opportunity_id = o.opportunity_id
-    left join {{ ref('sf_opportunity_team_member') }} otm
+    left join {{ ref('sf_opportunity_team_member') }} as otm
         on o.opportunity_id = otm.opportunity_id
-        and otm.title = 'Partnerships Manager'
-    left join {{ ref('sf_account_team_member') }} atm
+        and otm.team_member_role = 'Partner Manager'
+        and otm.is_deleted = false
+    left join {{ ref('sf_account_team_member') }} as atm
         on a.account_id = atm.account_id
-        and atm.title = 'Partnerships Manager'
+        and atm.team_member_role = 'Partner Manager'
+        and atm.is_deleted = false
