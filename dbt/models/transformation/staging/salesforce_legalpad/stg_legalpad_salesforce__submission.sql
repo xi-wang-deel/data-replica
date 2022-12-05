@@ -25,7 +25,7 @@ with source as (
         big_ticket_amount_c,
 
         -- booleans
-        coalesce(result_c = 'Approval', false) as is_approved
+        coalesce(result_c = 'Approval', false) as is_approved,
         data_collected_c as is_data_collected,
         submission_date_c as sub_date,
 

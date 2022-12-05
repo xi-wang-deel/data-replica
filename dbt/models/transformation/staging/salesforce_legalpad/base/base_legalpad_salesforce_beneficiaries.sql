@@ -38,7 +38,7 @@ customers as (
         stg_salesforce_contact.mailing_state,
         stg_salesforce_contact.mailing_country,
         to_date(
-            stg_salesforce_contact.created_date, 'MM/DD/YYYY'
+            stg_salesforce_contact.created_date
         ) as beneficiary_created_date
     from beneficiary_list
     left join

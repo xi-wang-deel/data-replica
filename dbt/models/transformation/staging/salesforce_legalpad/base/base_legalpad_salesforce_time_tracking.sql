@@ -146,5 +146,5 @@ transformed_ttt_table as (
 select *
 from transformed_ttt_table
 order by
-    stg_salesforce_timeentry.case_id_c asc,
-    transformed_ttt_table.task_date_c asc
+    transformed_ttt_table.case_id asc,
+    transformed_ttt_table.ttt_date asc
