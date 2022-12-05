@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'google_analytics_legalpad',
-    tags = ['hourly', 'legalpad']
+    tags = ['legalpad']
   )
 }}
 
