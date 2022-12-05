@@ -1,7 +1,6 @@
 view: vitally_objects {
   sql_table_name: "DBT_SUCCESS"."VITALLY_OBJECTS"
     ;;
-  drill_fields: [vitally_object_id]
 
   dimension: vitally_object_id {
     label: "Object ID"
@@ -100,6 +99,13 @@ view: vitally_objects {
     sql: ${TABLE}."DUE_DATE" ;;
   }
 
+  dimension: is_overdue {
+    group_label: "Object Dimensions"
+    description: "Shows TRUE if due date is prior to current date and object is not completed."
+    type: yesno
+    sql:  ${due_date} < current_date() and ${is_completed} = 'No';;
+  }
+
   dimension: organization_id {
     type: string
     sql: ${TABLE}."ORGANIZATION_ID" ;;
@@ -145,40 +151,6 @@ view: vitally_objects {
   measure: count {
     description: "Count of individual vitally objects (notes and tasks)."
     type: count
-    drill_fields: [vitally_object_id, organization.company_name, type, vitally_link, assignee_name, category_name, title, tags, project_name, created_date, due_date, completed_date]
-  }
-
-  measure: count_unique_orgs_meetings {
-    group_label: "Leaderboard Measures"
-    description: "Count of unique organizations with a meeting type note."
-    type: count_distinct
-    filters: [category_id: "8470bd7e-e1f6-4aba-96ab-c1d6cfb60eef"]
-    sql: ${organization_id} ;;
-    drill_fields: [organization_id, organization.company_name, assignee_name, category_name, count]
-  }
-
-  measure: count_meetings {
-    group_label: "Leaderboard Measures"
-    description: "Count of meetings type note."
-    type: count
-    filters: [category_id: "8470bd7e-e1f6-4aba-96ab-c1d6cfb60eef"]
-    drill_fields: [vitally_object_id, organization.company_name, type, vitally_link, assignee_name, category_name, title, tags, project_name, created_date, due_date, completed_date]
-  }
-
-  measure: count_unique_orgs_business_reviews {
-    group_label: "Leaderboard Measures"
-    description: "Count of unique organizations with a business review type note."
-    type: count_distinct
-    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be"]
-    sql: ${organization_id} ;;
-    drill_fields: [organization_id, organization.company_name, assignee_name, category_name, count]
-  }
-
-  measure: count_business_reviews {
-    group_label: "Leaderboard Measures"
-    description: "Count of business reviews type note."
-    type: count
-    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be"]
     drill_fields: [vitally_object_id, organization.company_name, type, vitally_link, assignee_name, category_name, title, tags, project_name, created_date, due_date, completed_date]
   }
 
