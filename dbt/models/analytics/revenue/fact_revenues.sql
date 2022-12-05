@@ -191,6 +191,7 @@ select
     round(case
             when b.revenue_stream_id = 41 and b.revenue_date < '2022-10-01' then 0
             when b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-10' then 294235 / b.rows_in_mth_per_rev_stream -- split the whole amount so the sum makes sense
+            when b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-11' then 222432 / b.rows_in_mth_per_rev_stream
             when b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = to_char(current_date(), 'YYYY-MM') then 0 -- don't recognise any benefits revenue in month in progress
             else b.revenue_in_usd
         end, 8) as revenue_in_usd,
