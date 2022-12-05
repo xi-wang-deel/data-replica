@@ -31,4 +31,5 @@ with source as (
         _fivetran_synced as fivetran_sync_timestamp
     from {{ source('google_analytics_legalpad', 'product_analytics_events_by_user') }}
     )
+
 select * from source

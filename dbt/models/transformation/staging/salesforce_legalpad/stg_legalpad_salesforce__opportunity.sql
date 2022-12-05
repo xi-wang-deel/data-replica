@@ -10,7 +10,7 @@
 
 with source as (
     select
-        -- IDs
+        -- ids
         id as opportunity_id,
         owner_id,
         account_executive_c,
@@ -24,7 +24,7 @@ with source as (
         contract_id,
         record_type_id,
 
-        -- Strings
+        -- strings
         name,
         type,
         closed_lost_reason_c,
@@ -36,14 +36,14 @@ with source as (
         forecast_category_name,
         type_of_visas_c,
 
-        -- Booleans
+        -- booleans
         is_won,
         is_closed,
 
-        -- Numerics
+        -- numerics
         amount,
 
-        -- Dates
+        -- dates
         close_date,
         fiscal,
         fiscal_year,
@@ -59,7 +59,6 @@ with source as (
     from {{ source('salesforce_legalpad', 'opportunity') }}
     where is_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

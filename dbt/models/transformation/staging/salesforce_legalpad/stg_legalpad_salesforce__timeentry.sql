@@ -10,29 +10,28 @@
 
 with source as (
     select
-    -- Ids
+    -- ids
     id as time_entry_id,
     owner_id,
     created_by_id,
     case_id_c,
 
-    -- Strings
+    -- strings
     name,
     details_c,
     stage_name_c,
     status_c,
     task_type_c,
 
-    -- Numerics
+    -- numerics
     hours_c,
 
-    -- Dates
+    -- dates
     task_date_c,
     created_date
     from {{ source('salesforce_legalpad', 'time_entry_c') }}
     where is_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

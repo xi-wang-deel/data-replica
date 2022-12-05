@@ -10,37 +10,36 @@
 
 with source as (
     select
-        -- IDs
-        ID as answer_id,
-        CASE_ID as case_id,
-        FORM_ID as form_id,
-        USER_ID as user_id,
-        PARENT_ID as parent_id,
-        QUESTION_ID as question_id,
-        SECTION_ID as section_id,
+        -- ids
+        id as answer_id,
+        case_id as case_id,
+        form_id as form_id,
+        user_id as user_id,
+        parent_id as parent_id,
+        question_id as question_id,
+        section_id as section_id,
 
-        -- Strings
-        GROUP_NAME as group_name,
-        FIELD_NAME as field_name,
-        FIELD_TYPE as field_type,
-        FIELD_VALUE as field_value,
-        ITERATION_KEY as iteration_key,
-        FIELD_PLACEHOLDER as field_placeholder,
+        -- strings
+        group_name as group_name,
+        field_name as field_name,
+        field_type as field_type,
+        field_value as field_value,
+        iteration_key as iteration_key,
+        field_placeholder as field_placeholder,
 
-        -- Boolean
-        IS_REQUIRED as is_required,
+        -- boolean
+        is_required as is_required,
 
-        -- Dates
-        CREATED_AT as created_at,
-        DELETED_AT as deleted_at,
-        UPDATED_AT as updated_at,
+        -- dates
+        created_at as created_at,
+        deleted_at as deleted_at,
+        updated_at as updated_at,
         _fivetran_synced
     from {{ source('app2', 'questionnaire_customeranswer') }}
     where
-        _fivetran_deleted = false AND question_id not in ('25', '6', '7')
-    -- Excluding these questions and answers per product team request
+        _fivetran_deleted = false and question_id not in ('25', '6', '7')
+    -- excluding these questions and answers per product team request
     )
-select
-    *
-from
-    source
+
+select *
+from source

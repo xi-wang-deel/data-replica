@@ -9,7 +9,9 @@
 }}
 
 with
-    stg_salesforce_case as (select * from {{ ref("stg_legalpad_salesforce__case") }}),
+    stg_salesforce_case as (select * from {{ ref("stg_legalpad_salesforce__case") }}
+    ),
+
     stg_salesforce_user_owner as (
         select
             stg_legalpad_salesforce__user.user_id as u_id,
@@ -17,24 +19,28 @@ with
             stg_legalpad_salesforce__user.is_imm_spec
         from {{ ref("stg_legalpad_salesforce__user") }}
     ),
+
     stg_salesforce_user_ea as (
         select
             stg_legalpad_salesforce__user.user_id as u_ea_id,
             stg_legalpad_salesforce__user.name as engaged_attorney_name
         from {{ ref("stg_legalpad_salesforce__user") }}
     ),
+
     stg_salesforce_user_ism as (
         select
             stg_legalpad_salesforce__user.user_id as u_ism_id,
             stg_legalpad_salesforce__user.name as ism_name
         from {{ ref("stg_legalpad_salesforce__user") }}
     ),
+
     stg_salesforce_recordtype as (
         select
             stg_legalpad_salesforce__recordtype.record_type_id as rt_id,
             stg_legalpad_salesforce__recordtype.name as record_type
         from {{ ref("stg_legalpad_salesforce__recordtype") }}
     ),
+
     stg_salesforce_contact_ben as (
         select
             stg_legalpad_salesforce__contact.contact_id as c_id,
@@ -45,6 +51,7 @@ with
             stg_legalpad_salesforce__contact.phone
         from {{ ref("stg_legalpad_salesforce__contact") }}
     ),
+
     stg_salesforce_contact_company_contact as (
         select
             stg_legalpad_salesforce__contact.contact_id as cc_id,
@@ -53,6 +60,7 @@ with
             stg_legalpad_salesforce__contact.last_name as company_contact_last_name
         from {{ ref("stg_legalpad_salesforce__contact") }}
     ),
+
     stg_salesforce_contact_els as (
         select
             stg_legalpad_salesforce__contact.contact_id as c_els_id,
@@ -62,12 +70,14 @@ with
             stg_legalpad_salesforce__contact.email as els_email
         from {{ ref("stg_legalpad_salesforce__contact") }}
     ),
+
     stg_salesforce_account as (
         select
             stg_legalpad_salesforce__account.account_id,
             stg_legalpad_salesforce__account.account_name
         from {{ ref("stg_legalpad_salesforce__account") }}
     ),
+
     join_all_objects as (
         select
             *,
@@ -137,6 +147,7 @@ with
             stg_salesforce_account
             on stg_salesforce_account.account_id = stg_salesforce_case.account_id
     ),
+
     column_renaming as (
         select
             sf_case_id,
@@ -200,5 +211,6 @@ with
         from
             join_all_objects
     )
+
 select distinct *
 from column_renaming

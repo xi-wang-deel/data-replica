@@ -11,7 +11,7 @@
 with
     source as (
         select
-            -- IDs
+            -- ids
             id as lead_id,
             owner_id,
             created_by_id,
@@ -23,7 +23,7 @@ with
             converted_opportunity_id,
             recommended_by_c,
 
-            -- Strings
+            -- strings
             city,
             name,
             email,
@@ -97,12 +97,12 @@ with
             venture_backed_c,
             email_bounced_reason,
 
-            -- Booleans
+            -- booleans
             student_c as is_student,
             is_converted,
             has_opted_out_of_email as is_opted_out_of_email,
 
-            -- Numerics
+            -- numerics
             annual_revenue,
             lead_score_c as lead_score,
             lead_number_c,
@@ -112,7 +112,7 @@ with
             lead_score_for_eb_2_c,
             sdr_lead_score_c,
 
-            -- Dates
+            -- dates
             created_date,
             converted_date,
             system_modstamp,
@@ -125,5 +125,6 @@ with
         from {{ source("salesforce_legalpad", "lead") }}
         where is_deleted = false
     )
+
 select *
 from source

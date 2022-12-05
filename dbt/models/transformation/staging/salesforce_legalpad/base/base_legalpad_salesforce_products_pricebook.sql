@@ -13,51 +13,52 @@ with
         select * from {{ ref('stg_legalpad_salesforce__pricebookentry') }}
         where is_active = true
     ),
+
     pricebook as (
         select * from {{ ref('stg_legalpad_salesforce__pricebook2') }}
         where is_active = true
     ),
+
     products as (
         select * from {{ ref('stg_legalpad_salesforce__product2') }}
         where is_active = true
     ),
+
     joins_t as (
         select
-            -- IDs
+            -- ids
             products.product_id,
             pricebookentry.pricebook_entry_id,
-            pricebookentry.PRODUCT_2_ID,
+            pricebookentry.product_2_id,
             pricebookentry.pricebook_2_id,
             pricebook.pricebook_id,
 
-            -- Strings
-            pricebookentry.NAME,
-            products.NAME as PRODUCT_NAME,
-            products.product_type_c as PRODUCT_TYPE,
-            pricebook.name as PRICEBOOK_2_name,
+            -- strings
+            pricebookentry.name,
+            products.name as product_name,
+            products.product_type_c as product_type,
+            pricebook.name as pricebook_2_name,
 
-            -- Booleans
-            pricebookentry.IS_ACTIVE,
-            pricebook.is_active as PRICEBOOK_IS_ACTIVE,
+            -- booleans
+            pricebookentry.is_active,
+            pricebook.is_active as pricebook_is_active,
 
-            -- Numerics
-            pricebookentry.UNIT_PRICE,
+            -- numerics
+            pricebookentry.unit_price,
 
-            -- Dates
+            -- dates
             pricebookentry.last_modified_date
         from
             pricebookentry
-        LEFT JOIN
-        pricebook ON
+        left join
+        pricebook on
         pricebook.pricebook_id = pricebookentry.pricebook_2_id
-        LEFT JOIN
-        products ON
+        left join
+        products on
         products.product_id = pricebookentry.product_2_id
     )
-    select
-        *
-    from
-        joins_t
-    where pricebook_is_active IS NOT NULL and product_id IS NOT NULL
-    ORDER BY
-        product_id
+
+    select *
+    from joins_t
+    where pricebook_is_active is not null and product_id is not null
+    order by product_id

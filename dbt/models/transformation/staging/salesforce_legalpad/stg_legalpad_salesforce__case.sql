@@ -14,7 +14,6 @@ with source as (
     *
     from {{ source('salesforce_legalpad', 'case') }}
     )
-select
-    *
-from
-    source
+
+select *
+from source

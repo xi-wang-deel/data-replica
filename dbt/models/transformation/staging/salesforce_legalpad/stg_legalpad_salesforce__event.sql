@@ -10,55 +10,54 @@
 
 with source as (
     select
-        -- IDs
-        ID as event_id,
-        WHO_ID,
-        WHAT_ID,
-        ACCOUNT_ID,
-        OWNER_ID,
-        CREATED_BY_ID,
-        BOOKED_BY_C,
+        -- ids
+        id as event_id,
+        who_id,
+        what_id,
+        account_id,
+        owner_id,
+        created_by_id,
+        booked_by_c,
 
-        -- Strings
-        SUBJECT,
-        TYPE,
-        LOCATION,
-        DESCRIPTION,
-        EVENT_SUBTYPE,
-        NO_SHOW_CP_C,
-        CANCELED_CP_C,
-        EMAIL_CHECK_C,
-        CONFIRMED_CP_C,
-        QUEUE_NAME_CP_C,
-        RESCHEDULED_CP_C,
-        ROUTER_NAME_CP_C,
-        MEETING_TYPE_CP_C,
-        SMS_RESPONSE_CP_C,
-        MEETING_SERIES_CP_C,
-        ADDITIONAL_DETAILS_C,
-        RESPONSE_STATUS_CP_C,
-        PETITION_FOLDER_URL_C,
-        BOOKED_BY_PROSPECT_CP_C,
-        DESIGNATED_ASSIGNEE_CP_C,
+        -- strings
+        subject,
+        type,
+        location,
+        description,
+        event_subtype,
+        no_show_cp_c,
+        canceled_cp_c,
+        email_check_c,
+        confirmed_cp_c,
+        queue_name_cp_c,
+        rescheduled_cp_c,
+        router_name_cp_c,
+        meeting_type_cp_c,
+        sms_response_cp_c,
+        meeting_series_cp_c,
+        additional_details_c,
+        response_status_cp_c,
+        petition_folder_url_c,
+        booked_by_prospect_cp_c,
+        designated_assignee_cp_c,
 
-        -- Numerics
-        DURATION_IN_MINUTES,
+        -- numerics
+        duration_in_minutes,
 
-        -- Booleans
+        -- booleans
 
-        -- Dates
-        END_DATE,
-        CREATED_DATE,
-        END_DATE_TIME,
-        ACTIVITY_DATE,
-        START_DATE_TIME,
-        SYSTEM_MODSTAMP,
-        ACTIVITY_DATE_TIME,
-        REMINDER_DATE_TIME
+        -- dates
+        end_date,
+        created_date,
+        end_date_time,
+        activity_date,
+        start_date_time,
+        system_modstamp,
+        activity_date_time,
+        reminder_date_time
     from {{ source('salesforce_legalpad', 'event') }}
     where is_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

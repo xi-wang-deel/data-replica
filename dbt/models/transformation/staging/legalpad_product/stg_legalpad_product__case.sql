@@ -10,41 +10,40 @@
 
 with source as (
     select
-        -- IDs
-        ID as questionnaire_id,
-        SF_ID as case_sf_id,
-        CASE_ID as case_id,
-        FORM_ID as form_id,
-        USER_ID as user_id,
-        IM_SPEC_ID as im_spec_id,
-        ATTORNEY_ID as attorney_id,
-        PETITIONER_ID as petitioner_id,
-        PARENT_CASE_ID as parent_case_id,
-        MIGRATED_CASE_ID as migrated_case_id,
+        -- ids
+        id as questionnaire_id,
+        sf_id as case_sf_id,
+        case_id as case_id,
+        form_id as form_id,
+        user_id as user_id,
+        im_spec_id as im_spec_id,
+        attorney_id as attorney_id,
+        petitioner_id as petitioner_id,
+        parent_case_id as parent_case_id,
+        migrated_case_id as migrated_case_id,
         migrated_token as migrated_case_token,
 
-        -- Strings
-        STATE as questionnaire_state,
-        STATUS as questionnaire_status,
-        VISA_NAME as visa_type,
+        -- strings
+        state as questionnaire_state,
+        status as questionnaire_status,
+        visa_name as visa_type,
 
-        -- Boolean
-        IS_TEST as is_test_case,
-        IS_MIGRATED as is_migrated,
-        IS_DEPENDENT as is_dependent,
+        -- boolean
+        is_test as is_test_case,
+        is_migrated as is_migrated,
+        is_dependent as is_dependent,
 
-        -- Dates
-        CREATED_AT as created_at,
-        DELETED_AT as deleted_at,
-        UPDATED_AT as updated_at,
-        LAST_UPDATED_AT as last_updated_at,
-        STATE_LAST_UPDATED_AT as state_last_updated_at,
+        -- dates
+        created_at as created_at,
+        deleted_at as deleted_at,
+        updated_at as updated_at,
+        last_updated_at as last_updated_at,
+        state_last_updated_at as state_last_updated_at,
         _fivetran_synced
     from {{ source('app2', 'questionnaire_customerform') }}
     where
         _fivetran_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

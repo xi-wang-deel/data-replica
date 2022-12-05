@@ -10,24 +10,23 @@
 
 with source as (
     select
-        ID as case_history_record_id,
+        id as case_history_record_id,
         case_id as sf_case_id,
         created_by_id,
 
-        -- Strings
+        -- strings
         field,
         data_type,
         old_value,
         new_value,
 
-        -- Dates
+        -- dates
         created_date,
         _fivetran_synced
     from {{ source('salesforce_legalpad', 'case_history') }}
     where
-        is_deleted = FALSE
+        is_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

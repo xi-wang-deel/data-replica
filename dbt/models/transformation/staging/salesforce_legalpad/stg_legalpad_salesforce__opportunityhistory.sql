@@ -10,22 +10,22 @@
 
 with source as (
     select
-    -- IDs
-        ID as opportunity_history_id,
+    -- ids
+        id as opportunity_history_id,
         opportunity_id,
         created_by_id,
 
-        -- Strings
+        -- strings
         stage_name,
         forecast_category,
 
-        -- Numerics
+        -- numerics
         amount,
         prev_amount,
         expected_revenue,
         probability,
 
-        -- Dates
+        -- dates
         close_date,
         prev_close_date,
         created_date,
@@ -33,7 +33,6 @@ with source as (
     from {{ source('salesforce_legalpad', 'opportunity_history') }}
     where is_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

@@ -9,9 +9,11 @@
 }}
 
 with
-    stg_salesforce_user as (select * from {{ ref("stg_legalpad_salesforce__user") }}),
+    stg_salesforce_user as (select * from {{ ref("stg_legalpad_salesforce__user") }}
+    ),
 
-    stg_salesforce_timeentry as (select * from {{ ref("stg_legalpad_salesforce__timeentry") }}),
+    stg_salesforce_timeentry as (select * from {{ ref("stg_legalpad_salesforce__timeentry") }}
+    ),
 
     transformed_ttt_table as (
         select
@@ -136,6 +138,5 @@ with
         order by stg_salesforce_timeentry.case_id_c, task_date_c asc
     )
 
-select
-    *
+select *
 from transformed_ttt_table

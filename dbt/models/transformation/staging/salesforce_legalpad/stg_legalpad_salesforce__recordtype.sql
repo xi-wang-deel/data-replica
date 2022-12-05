@@ -10,25 +10,24 @@
 
 with source as (
     select
-    -- IDs
-    ID as record_type_id,
+    -- ids
+    id as record_type_id,
 
-    -- Strings
+    -- strings
     name,
     developer_name,
     description,
     sobject_type,
 
-    -- Booleans
+    -- booleans
     is_active,
 
-    -- Dates
+    -- dates
     created_date,
     last_modified_date
     from {{ source('salesforce_legalpad', 'record_type') }}
     where _fivetran_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

@@ -10,11 +10,11 @@
 
 with source as (
     select
-    -- IDs
+    -- ids
         id as user_id,
         profile_id,
 
-        -- Strings
+        -- strings
         first_name,
         last_name,
         name,
@@ -28,17 +28,16 @@ with source as (
         account_executive_c,
         deel_email_c,
 
-        -- Booleans
+        -- booleans
         immigration_attorney_c as is_imm_att,
         immigration_specialist_c as is_imm_spec,
 
-        -- Dates
+        -- dates
         last_login_date,
         created_date
     from {{ source('salesforce_legalpad', 'user') }}
     where _fivetran_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

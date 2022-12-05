@@ -10,33 +10,32 @@
 
 with source as (
     select
-    -- IDs
+    -- ids
     id as pricebook_entry_id,
     pricebook_2_id,
     product_2_id,
     created_by_id,
     last_modified_by_id,
 
-    -- Strings
+    -- strings
     name,
     product_code,
 
-    -- Numerics
+    -- numerics
     unit_price,
 
-    -- Booleans
+    -- booleans
     is_active,
     use_standard_price,
     is_archived
 
-    -- Dates
+    -- dates
     created_date,
     last_modified_date,
     system_modstamp
     from {{ source('salesforce_legalpad', 'pricebook_entry') }}
     where is_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

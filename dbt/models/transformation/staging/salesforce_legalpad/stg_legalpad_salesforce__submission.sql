@@ -10,28 +10,28 @@
 
 with source as (
     select
-        -- IDs
+        -- ids
         id as submission_id,
         case_c as case_id,
         submission_owner_c as sub_owner_id,
 
-        -- Strings
+        -- strings
         name as sub_name,
         submission_type_c as sub_type,
         result_c as sub_result,
         rfe_resub_type_c,
 
-        -- Numerics
+        -- numerics
         big_ticket_amount_c,
 
-        -- Booleans
+        -- booleans
         case
             when result_c = 'Approval' then true
             else false
         end as is_approved,
         data_collected_c as is_data_collected,
 
-        -- Dates
+        -- dates
         submission_date_c as sub_date,
         created_date,
         result_date_c as sub_result_date,
@@ -39,7 +39,6 @@ with source as (
     from {{ source('salesforce_legalpad', 'submission_c') }}
     where is_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

@@ -10,8 +10,8 @@
 
 with source as (
     select
-        -- IDs
-        ID as opportunity_line_item_id,
+        -- ids
+        id as opportunity_line_item_id,
         opportunity_id,
         pricebook_entry_id,
         product_2_id,
@@ -19,18 +19,18 @@ with source as (
         created_by_id,
         last_modified_by_id,
 
-        -- Strings
+        -- strings
         name,
         description,
         product_family_c,
 
-        -- Numerics
+        -- numerics
         quantity,
         total_price,
         unit_price,
         list_price,
 
-        -- Dates
+        -- dates
         created_date,
         last_modified_date,
         system_modstamp,
@@ -38,7 +38,6 @@ with source as (
     from {{ source('salesforce_legalpad', 'opportunity_line_item') }}
     where is_deleted = false
     )
-select
-    *
-from
-    source
+
+select *
+from source

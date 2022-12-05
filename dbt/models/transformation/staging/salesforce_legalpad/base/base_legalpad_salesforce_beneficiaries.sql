@@ -9,13 +9,17 @@
 }}
 
 with
-    stg_salesforce_account as (select * from {{ ref("stg_legalpad_salesforce__account") }}),
-    stg_salesforce_contact as (select * from {{ ref("stg_legalpad_salesforce__contact") }}),
+    stg_salesforce_account as (select * from {{ ref("stg_legalpad_salesforce__account") }}
+    ),
+
+    stg_salesforce_contact as (select * from {{ ref("stg_legalpad_salesforce__contact") }}
+    ),
+
     beneficiary_list as (
-        select distinct
-            BENEFICIARY_APPLICANT_C as beneficiary_id
+        select distinct beneficiary_applicant_c as beneficiary_id
         from {{ ref("stg_legalpad_salesforce__case") }}
     ),
+
     customers as (
         select
             beneficiary_list.beneficiary_id,
@@ -37,6 +41,7 @@ with
             stg_salesforce_contact
             on stg_salesforce_contact.contact_id = beneficiary_list.beneficiary_id
     ),
+
     account_join as (
         select
             customers.beneficiary_id,
@@ -62,5 +67,6 @@ with
             stg_salesforce_account on stg_salesforce_account.account_id = customers.account_id
         order by beneficiary_created_date desc
     )
+
 select distinct *
 from account_join

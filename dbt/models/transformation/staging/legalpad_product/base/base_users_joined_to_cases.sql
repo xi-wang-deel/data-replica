@@ -110,5 +110,6 @@ with
         left join join_cases_to_owners on join_cases_to_owners.user_id = users_clean.user_id
         order by users_clean.user_id asc
     )
+
 select *
 from join_customers_to_cases

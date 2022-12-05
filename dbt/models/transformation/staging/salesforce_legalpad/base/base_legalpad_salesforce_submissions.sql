@@ -15,6 +15,7 @@ with
             stg_legalpad_salesforce__user.name as sub_owner_name
         from {{ ref("stg_legalpad_salesforce__user") }}
     ),
+
     stg_legalpad_salesforce__submission as (
         select
             stg_legalpad_salesforce__submission.submission_id,
@@ -29,6 +30,7 @@ with
             stg_legalpad_salesforce__submission.sub_owner_id
         from {{ ref("stg_legalpad_salesforce__submission") }}
     ),
+
     join_all_objects as (
         select *
         from stg_legalpad_salesforce__submission
@@ -36,5 +38,6 @@ with
             stg_legalpad_salesforce__user
             on stg_legalpad_salesforce__user.user_id = stg_legalpad_salesforce__submission.sub_owner_id
     )
+
 select *
 from join_all_objects
