@@ -100,65 +100,6 @@ view: product_roadmap_labels {
     sql: ${TABLE}."ISSUE_TYPE" ;;
   }
 
-    dimension: design_system_figma_first_pass {
-    type: string
-    label: "Figma First Pass"
-    sql: ${TABLE}."DESIGN_SYSTEM_FIGMA_FIRST_PASS" ;;
-  }
-
-  dimension: design_system_documentation_first_pass {
-    type: string
-    label: "Documentation First Pass"
-    sql: ${TABLE}."DESIGN_SYSTEM_DOCUMENTATION_FIRST_PASS" ;;
-  }
-
-  dimension: design_system_storybook_first_pass {
-    type: string
-    label: "Storybook First Pass"
-    sql: ${TABLE}."DESIGN_SYSTEM_STORYBOOK_FIRST_PASS" ;;
-  }
-
-  dimension: design_system_improvement_tickets_solved {
-    type: number
-    label: "Improvements Tickets"
-    sql: ${TABLE}."DESIGN_SYSTEM_IMPROVEMENT_TICKETS_SOLVED" ;;
-  }
-
-  dimension: design_system_consolidation_tickets_solved {
-    type: string
-    label: "Consolidation Tickets"
-    sql: ${TABLE}."DESIGN_SYSTEM_CONSOLIDATION_TICKETS_SOLVED" ;;
-  }
-
-  dimension: design_system_alignment_tickets_solved {
-    type: string
-    label: "Alignment Tickets"
-    sql: ${TABLE}."DESIGN_SYSTEM_ALIGNMENT_TICKETS_SOLVED" ;;
-  }
-
-  dimension: design_system_refactoring_tickets_solved {
-    type: string
-    label: "Refactoring Tickets"
-    sql: ${TABLE}."DESIGN_SYSTEM_REFACTORING_TICKETS_SOLVED" ;;
-  }
-
-  dimension: design_system_redesign_tickets_solved {
-    type: string
-    label: "Redesign Tickets"
-    sql: ${TABLE}."DESIGN_SYSTEM_REDESIGN_TICKETS_SOLVED" ;;
-  }
-
-  dimension: total_design_system_refactoring_tickets_per_epic {
-    type: string
-    label: "Total Refactoring Tickets"
-    sql: ${TABLE}."TOTAL_DESIGN_SYSTEM_REFACTORING_TICKETS_PER_EPIC" ;;
-  }
-
-    dimension: design_system_refactoring_ticket {
-    type: number
-    label: "Refactoring Ticket"
-    sql: ${TABLE}."DESIGN_SYSTEM_REFACTORING_TICKET" ;;
-  }
 
   ########################
   # Dimension Custom #####
@@ -289,6 +230,16 @@ view: product_roadmap_labels {
   dimension: epic_issues_closed {
     type: string
     sql: ${TABLE}."EPIC_ARE_ISSUES_CLOSED" ;;
+  }
+
+  dimension: epic_label {
+    type: string
+    sql: ${TABLE}."EPIC_LABEL" ;;
+  }
+
+  dimension: issues_label {
+    type: string
+    sql: ${TABLE}."ISSUES_LABEL" ;;
   }
 
   set: issue_detail {
@@ -428,135 +379,240 @@ view: product_roadmap_labels {
     drill_fields: [issue_detail*]
   }
 
-  measure: figma_first_pass_completed {
+
+
+## custom metrics for Design system dashboard
+
+## FIGMA tickets
+  measure: figma_first_pass_tickets {
     type: count_distinct
-    sql:  case when ${design_system_figma_first_pass} = 'DONE' then ${epic_summary} end;;
+    label: "Figma First Pass - Total tickets"
+    sql: case when ${issues_label} like '%DES-Figma%' and ${issues_label} like '%DES-First_Pass%' then ${issue_id} end;;
   }
 
-  measure: documentation_first_pass_completed {
+  measure: figma_first_pass_completed_tickets {
     type: count_distinct
-    sql:  case when ${design_system_documentation_first_pass} = 'DONE' then ${epic_summary} end;;
+    label: "Figma First Pass - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Figma%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${issue_id} end;;
   }
 
-  measure: storybook_first_pass_completed {
-    type: count_distinct
-    sql:  case when ${design_system_storybook_first_pass} = 'DONE' then ${epic_summary} end;;
-  }
-
-    measure: consolidation_tickets_completed {
-    type: count_distinct
-    sql:  case when ${design_system_consolidation_tickets_solved} = 'DONE' then ${epic_summary} end;;
-  }
-
-  measure: alignment_tickets_completed {
-    type: count_distinct
-    sql:  case when ${design_system_alignment_tickets_solved} = 'DONE' then ${epic_summary} end;;
-  }
-
-  measure: refactoring_tickets_completed {
-    type: count_distinct
-    sql:  case when ${design_system_refactoring_tickets_solved} = 'DONE' then ${epic_summary} end;;
-  }
-
-  measure: redesign_tickets_completed {
-    type: count_distinct
-    sql:  case when ${design_system_redesign_tickets_solved} = 'DONE' then ${epic_summary} end;;
-  }
-
-  measure: sum_refactoring_tickets_per_epic {
-    type: sum
-    label: "Sum Total Refactoring Tickets"
-    sql: ${total_design_system_refactoring_tickets_per_epic} ;;
-  }
-
-  measure: design_system_figma_first_pass_percent {
+  measure: figma_first_pass_completion {
     type: number
     value_format_name: percent_2
     label: "Figma First Pass Completion"
-    sql: ${figma_first_pass_completed} / nullif(${distinct_epics},0);;
+    sql: ifnull(${figma_first_pass_completed_tickets} / nullif(${figma_first_pass_tickets},0),0) ;;
   }
 
-  measure: design_system_documentation_first_pass_percent {
+## FIGMA epics
+  measure: figma_first_pass_epics {
+    type: count_distinct
+    label: "Figma First Pass Epics - Total"
+    sql: case when ${issues_label} like '%DES-Figma%' and ${issues_label} like '%DES-First_Pass%' then ${epic_issue_id} end;;
+  }
+
+  measure: figma_first_pass_completed_epics {
+    type: count_distinct
+    label: "Figma First Pass Epics - Completed"
+    sql: case when ${issues_label} like '%DES-Figma%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${epic_issue_id} end;;
+  }
+
+  measure: figma_first_pass_completion_epics {
     type: number
     value_format_name: percent_2
-    label: "Documentation First Pass Completion"
-    sql: ${documentation_first_pass_completed} / nullif(${distinct_epics},0);;
+    label: "Figma First Pass Epics - Completion"
+    sql: ifnull(${figma_first_pass_completed_epics} / nullif(${figma_first_pass_epics},0),0) ;;
   }
 
-  measure: design_system_storybook_first_pass_percent {
+
+### STORYBOOK
+  measure: storybook_first_pass_tickets {
+    type: count_distinct
+    label: "Storybook First Pass - Total tickets"
+    sql: case when ${issues_label} like '%DES-Storybook%' and ${issues_label} like '%DES-First_Pass%' then ${issue_id} end;;
+  }
+
+  measure: storybook_first_pass_completed_tickets {
+    type: count_distinct
+    label: "Storybook First Pass - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Storybook%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+  }
+
+  measure: storybook_first_pass_completion {
     type: number
     value_format_name: percent_2
     label: "Storybook First Pass Completion"
-    sql: ${storybook_first_pass_completed} / nullif(${distinct_epics},0);;
+    sql: ifnull(${storybook_first_pass_completed_tickets} / nullif(${storybook_first_pass_tickets},0),0) ;;
   }
 
-    measure: design_system_consolidation_percent {
-    type: number
-    value_format_name: percent_2
-    label: "Consolidation ticket Completion"
-    sql: ${consolidation_tickets_completed} / nullif(${distinct_epics},0);;
-  }
-
-  measure: design_system_alignment_percent {
-    type: number
-    value_format_name: percent_2
-    label: "Alignment ticket Completion"
-    sql: ${alignment_tickets_completed} / nullif(${distinct_epics},0);;
-  }
-
-  measure: design_system_refactoring_percent {
-    type: number
-    value_format_name: percent_2
-    label: "Refactoring ticket Completion"
-    sql: ${refactoring_tickets_completed} / nullif(${sum_refactoring_tickets_per_epic},0);;
-  }
-
-  measure: design_system_redesign_percent {
-    type: number
-    value_format_name: percent_2
-    label: "Redesign ticket Completion"
-    sql: ${redesign_tickets_completed} / nullif(${distinct_epics},0);;
-  }
-
-  measure: design_system_refactoring_ticket_number {
-    type: sum
-    label: "Refactoring tickets Per Epic"
-    sql: ${design_system_refactoring_ticket};;
-  }
-
-  measure: design_system_refactoring_tickets_resolved {
+### STORYBOOK Epics
+  measure: storybook_first_pass_epics {
     type: count_distinct
-    label: "Refactoring tickets Resolved Per Epic"
-    sql: case when ${design_system_refactoring_ticket} is not null and ${status_name} = 'Resolved' then ${issue_id} end;;
+    label: "Storybook First Pass Epics - Total"
+    sql: case when ${issues_label} like '%DES-Storybook%' and ${issues_label} like '%DES-First_Pass%' then ${epic_issue_id} end;;
   }
 
-  measure: design_system_refactoring_percent_2 {
+  measure: storybook_first_pass_completed_epics {
+    type: count_distinct
+    label: "Storybook First Pass Epics - Completed"
+    sql: case when ${issues_label} like '%DES-Storybook%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${epic_issue_id} end;;
+  }
+
+  measure: storybook_first_pass_completion_epics {
     type: number
     value_format_name: percent_2
-    label: "Refactoring ticket Completion"
-    sql: ${design_system_refactoring_tickets_resolved} / nullif(${design_system_refactoring_ticket_number},0);;
+    label: "Storybook First Pass Epics - Completion"
+    sql: ifnull(${storybook_first_pass_completed_epics} / nullif(${storybook_first_pass_epics},0),0) ;;
   }
 
-## the following 3 metrics are custom made for Design system team Q3 2021 OKR
+### DOCUMENTATION
+  measure: documentation_first_pass_tickets {
+    type: count_distinct
+    label: "Documentation First Pass - Total tickets"
+    sql: case when ${issues_label} like '%DES-Documentation%' and ${issues_label} like '%DES-First_Pass%' then ${issue_id} end;;
+  }
 
-  measure: design_system_figma_first_pass_percent_hardcoded {
+  measure: documentation_first_pass_completed_tickets {
+    type: count_distinct
+    label: "Documentation First Pass - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Documentation%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+  }
+
+  measure: documentation_first_pass_completion {
     type: number
     value_format_name: percent_2
-    label: "Figma First Pass Completion Hardcoded"
-    sql: ${figma_first_pass_completed} / 43;;
+    label: "Documentation First Pass Completion"
+    sql: ifnull(${documentation_first_pass_completed_tickets} / nullif(${documentation_first_pass_tickets},0),0) ;;
   }
 
-  measure: design_system_documentation_first_pass_percent_hardcoded {
-    type: number
-    value_format_name: percent_2
-    label: "Documentation First Pass Completion Hardcoded"
-    sql: ${documentation_first_pass_completed} / 33;;
+### DOCUMENTATION Epics
+  measure: documentation_first_pass_epics {
+    type: count_distinct
+    label: "Documentation First Pass Epics - Total"
+    sql: case when ${issues_label} like '%DES-Documentation%' and ${issues_label} like '%DES-First_Pass%' then ${epic_issue_id} end;;
   }
 
-  measure: design_system_storybook_first_pass_percent_hardcoded {
+  measure: documentation_first_pass_completed_epics {
+    type: count_distinct
+    label: "Documentation First Pass Epics - Completed"
+    sql: case when ${issues_label} like '%DES-Documentation%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${epic_issue_id} end;;
+  }
+
+  measure: documentation_first_pass_completion_epics {
     type: number
     value_format_name: percent_2
-    label: "Storybook First Pass Completion Hardcoded"
-    sql: ${storybook_first_pass_completed} / 33 ;;
+    label: "Documentation First Pass Epics - Completion"
+    sql: ifnull(${documentation_first_pass_completed_epics} / nullif(${documentation_first_pass_epics},0),0) ;;
   }
+
+### REFACTORING
+  measure: refactoring_first_pass_tickets {
+    type: count_distinct
+    label: "Refactoring - Total tickets"
+    sql: case when ${issues_label} like '%DES-Refactoring%' then ${issue_id} end;;
+  }
+
+  measure: refactoring_first_pass_completed_tickets {
+    type: count_distinct
+    label: "Refactoring - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Refactoring%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+  }
+
+  measure: refactoring_first_pass_completion {
+    type: number
+    value_format_name: percent_2
+    label: "Refactoring tickets Completion"
+    sql: ifnull(${refactoring_first_pass_completed_tickets} / nullif(${refactoring_first_pass_tickets},0),0) ;;
+  }
+
+### REFACTORING Epics
+  measure: refactoring_first_pass_epics {
+    type: count_distinct
+    label: "Refactoring Epics - Total "
+    sql: case when ${issues_label} like '%DES-Refactoring%' then ${epic_issue_id} end;;
+  }
+
+  measure: refactoring_first_pass_completed_epics {
+    type: count_distinct
+    label: "Refactoring Epics - Completed"
+    sql: case when ${issues_label} like '%DES-Refactoring%' and ${status_name} = 'Resolved' then ${epic_issue_id} end;;
+  }
+
+  measure: refactoring_first_pass_completion_epics {
+    type: number
+    value_format_name: percent_2
+    label: "Refactoring Epics - Completion"
+    sql: ifnull(${refactoring_first_pass_completed_epics} / nullif(${refactoring_first_pass_epics},0),0) ;;
+  }
+
+### CONSOLIDATION
+  measure: consolidation_tickets {
+    type: count_distinct
+    label: "Consolidation - Total tickets"
+    sql: case when ${issues_label} like '%DES-Consolidation%' then ${issue_id} end;;
+  }
+
+  measure: consolidation_completed_tickets {
+    type: count_distinct
+    label: "Consolidation - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Consolidation%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+  }
+
+  measure: consolidation_completion {
+    type: number
+    value_format_name: percent_2
+    label: "Consolidation tickets Completion"
+    sql: ifnull(${consolidation_completed_tickets} / nullif(${consolidation_tickets},0),0) ;;
+  }
+
+### CONSOLIDATION Epics
+  measure: consolidation_epics {
+    type: count_distinct
+    label: "Consolidation Epics - Total"
+    sql: case when ${issues_label} like '%DES-Consolidation%' then ${epic_issue_id} end;;
+  }
+
+  measure: consolidation_completed_epics {
+    type: count_distinct
+    label: "Consolidation Epics - Completed"
+    sql: case when ${issues_label} like '%DES-Consolidation%' and ${status_name} = 'Resolved' then ${epic_issue_id} end;;
+  }
+
+  measure: consolidation_completion_epics {
+    type: number
+    value_format_name: percent_2
+    label: "Consolidation Epics - Completion"
+    sql: ifnull(${consolidation_completed_epics} / nullif(${consolidation_epics},0),0) ;;
+  }
+
+### Implementation
+  measure: implementation_tickets {
+    type: count_distinct
+    label: "Implementation - Total tickets"
+    sql: case when ${issues_label} like '%DES-Implementation%' then ${issue_id} end;;
+  }
+
+  measure: implementation_completed_tickets {
+    type: count_distinct
+    label: "Implementation - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Implementation%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+  }
+
+  measure: implementation_completion {
+    type: number
+    value_format_name: percent_2
+    label: "Implementation tickets Completion"
+    sql: ifnull(${implementation_completed_tickets} / nullif(${implementation_tickets},0),0) ;;
+  }
+
+
+  ### TOTAL DESIGN SYSTEM METRICS
+
+  measure: total_completions {
+    type: number
+    value_format_name: percent_2
+    label: "Total Completion"
+    sql: (${figma_first_pass_completion} + ${storybook_first_pass_completion} + ${documentation_first_pass_completion} + ${consolidation_completion} + ${implementation_completion} + ${refactoring_first_pass_completion})/6 ;;
+  }
+
+
 }
