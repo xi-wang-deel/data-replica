@@ -97,3 +97,67 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from {{ source('mail_db_public', 'sent_mails_p2022_11') }}
+
+union all
+
+select
+    id as email_id,
+    created_at as email_created_at,
+    to_address as email_address,
+    template_id as email_template_name,
+    subject as email_subject,
+    data as email_data,
+    other_recipients,
+    updated_at as email_updated_at,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'sent_mails_p2022_12') }}
+
+union all
+
+select
+    id as email_id,
+    created_at as email_created_at,
+    to_address as email_address,
+    template_id as email_template_name,
+    subject as email_subject,
+    data as email_data,
+    other_recipients,
+    updated_at as email_updated_at,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'sent_mails_p2023_01') }}
+
+union all
+
+select
+    id as email_id,
+    created_at as email_created_at,
+    to_address as email_address,
+    template_id as email_template_name,
+    subject as email_subject,
+    data as email_data,
+    other_recipients,
+    updated_at as email_updated_at,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'sent_mails_p2023_02') }}
+
+union all
+
+select
+    id as email_id,
+    created_at as email_created_at,
+    to_address as email_address,
+    template_id as email_template_name,
+    subject as email_subject,
+    data as email_data,
+    other_recipients,
+    updated_at as email_updated_at,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'sent_mails_p2023_03') }}
