@@ -1,3 +1,8 @@
+{{ config({
+    "schema": "dbt_attribution",
+    "tags": ["google"]
+  }) }}
+
 select
     date as day,
     0 as campaign_id,

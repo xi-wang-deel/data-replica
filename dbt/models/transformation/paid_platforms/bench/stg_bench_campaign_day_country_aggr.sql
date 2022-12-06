@@ -1,3 +1,8 @@
+{{ config({
+    "schema": "dbt_attribution",
+    "tags": ["google"]
+  }) }}
+
 select
     date as day,
     case when message = 'HR Professionals HK' then 'Hong Kong'
