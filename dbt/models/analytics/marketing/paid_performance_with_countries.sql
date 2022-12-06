@@ -72,7 +72,7 @@ all_platform_data_google as (
     from --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
         {{ ref('stg_paid_campaign_day_country_aggr') }}
     where day >= '2021-06-01'
-        and channel in ('google_paid_ads')
+        and channel = 'google_paid_ads'
 ),
 
 all_platform_data_other as (
@@ -82,7 +82,7 @@ all_platform_data_other as (
     from --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
         {{ ref('stg_paid_campaign_day_country_aggr') }}
     where day >= '2021-06-01'
-        and channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads')
+        and channel != 'google_paid_ads'
 ),
 
 final_table_base as (

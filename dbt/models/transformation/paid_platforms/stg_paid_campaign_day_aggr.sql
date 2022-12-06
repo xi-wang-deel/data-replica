@@ -73,6 +73,19 @@ with unioned as (
         and impressions = 0
         and conversions = 0
         and amount_usd = 0)
+    union all
+    select
+        day,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        engagements,
+        conversions,
+        amount_usd
+    from {{ ref('stg_bench_campaign_day_aggr') }}
 )
 
 select

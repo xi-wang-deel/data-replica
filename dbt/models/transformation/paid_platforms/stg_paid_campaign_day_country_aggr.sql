@@ -13,6 +13,8 @@ with unioned as (
     select * from {{ ref('stg_linkedin_campaign_day_country_aggr') }}
     union all
     select * from {{ ref('stg_twitter_campaign_day_country_aggr') }}
+    union all
+    select * from {{ ref('stg_bench_campaign_day_country_aggr') }}
 )
 
 select

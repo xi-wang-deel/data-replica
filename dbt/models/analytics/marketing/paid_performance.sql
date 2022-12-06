@@ -24,13 +24,13 @@ all_platform_data as (
 all_platform_data_channels as (
     select *
     from all_platform_data
-    where channel in ('linkedin_paid_ads', 'facebook_paid_ads', 'bing_paid_ads', 'twitter_paid_ads')
+    where channel != 'google_paid_ads'
 ),
 
 all_platform_data_google as (
     select *
     from all_platform_data
-    where channel in ('google_paid_ads')
+    where channel = 'google_paid_ads'
 ),
 
 resources_downloaded as (
