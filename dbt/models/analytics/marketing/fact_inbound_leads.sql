@@ -8,6 +8,7 @@
 with active_salesforce_leads as (
     select
         l.lead_id as id,
+        'lead' as lead_or_contact,
         l.lead_email as email,
         l.lead_name as name,
         l.industry,
@@ -15,12 +16,10 @@ with active_salesforce_leads as (
         l.lead_country_code as country_code,
         l.country_name,
         l.account_region,
-        l.no_of_contractors,
         l.company_name,
         l.company_website,
         l.no_of_contractors as company_size,
         l.lead_phone_number as phone_number,
-        try_cast(regexp_replace(l.lead_phone_number, '[^[:digit:]]', '') as int) as phone_number_int,
         l.status,
         l.unqualified_reason,
         l.lead_source,
@@ -32,12 +31,15 @@ with active_salesforce_leads as (
         l.hubspot_id,
         l.lead_created_date as created_date,
         l.first_demo_date,
+        l.of_scheduled_demos,
+        l.of_completed_demos,
         l.no_show_date,
         l.is_converted,
         l.converted_date,
         l.opportunity_id,
         l.opp_stage_name,
-        l.opp_account_id
+        l.opp_account_id,
+        l.opp_created_date
     from --transformation.dbt_salesforce.active_salesforce_leads as l
         {{ ref('active_salesforce_leads') }} as l
 ),
@@ -45,6 +47,7 @@ with active_salesforce_leads as (
 active_salesforce_contacts as (
     select
         c.contact_id as id,
+        'contact' as lead_or_contact,
         c.contact_email as email,
         c.contact_name as name,
         null as industry,
@@ -52,12 +55,10 @@ active_salesforce_contacts as (
         c.country_code,
         c.country_name,
         c.account_region,
-        null as no_of_contractors,
         null as company_name,
         null as company_website,
         c.company_size,
         c.phone_number,
-        try_cast(regexp_replace(c.phone_number, '[^[:digit:]]', '') as int) as phone_number_int,
         null as status,
         null as unqualified_reason,
         c.lead_source,
@@ -69,12 +70,15 @@ active_salesforce_contacts as (
         c.hubspot_id,
         c.created_date,
         c.first_demo_date,
+        c.of_scheduled_demos,
+        c.of_completed_demos,
         null as no_show_date,
         0 as is_converted,
         null as converted_date,
         opportunity_id,
         opp_stage_name,
-        opp_account_id
+        opp_account_id,
+        opp_created_date
     from --transformation.dbt_salesforce.active_salesforce_contacts as c
         {{ ref('active_salesforce_contacts') }} as c
     where c.contact_email is not null
@@ -149,6 +153,7 @@ revenue_by_account as (
 
 select
     sf.id,
+    sf.lead_or_contact,
     sf.email,
     sf.name,
     split_part(sf.name, ' ', 1) as first_name,
@@ -158,7 +163,6 @@ select
     sf.country_code,
     sf.country_name,
     sf.account_region,
-    sf.no_of_contractors,
     sf.company_name,
     sf.company_website,
     case
@@ -178,7 +182,6 @@ select
         else 'N/A'
     end as company_size,
     sf.phone_number,
-    sf.phone_number_int,
     sf.status,
     sf.unqualified_reason,
     sf.lead_source,
@@ -190,12 +193,15 @@ select
     sf.hubspot_id,
     sf.created_date,
     sf.first_demo_date,
+    sf.of_scheduled_demos,
+    sf.of_completed_demos,
     sf.no_show_date,
     sf.is_converted,
     sf.converted_date,
     sf.opportunity_id,
     sf.opp_stage_name,
     sf.opp_account_id,
+    sf.opp_created_date,
     iff(h.work_email is not null, 1, 0) as is_heap_joined,
     h.device_first_touch,
     h.device_last_touch,
@@ -308,9 +314,10 @@ select
         else h.place_last_touch
     end as place_last_touch,
     1 as object_created,
-    iff(sf.first_demo_date is not null, 1, 0) as demo_booked,
-    iff((sf.first_demo_date is not null and sf.no_show_date is null and sf.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
-    iff(sf.is_converted = true, 1, 0) as converted_to_opp,
+    iff(sf.first_demo_date is not null or sf.of_scheduled_demos > 0, 1, 0) as demo_booked,
+    iff((sf.first_demo_date is not null and sf.no_show_date is null and sf.first_demo_date::timestamp <= current_timestamp) or sf.of_completed_demos > 0, 1, 0) as demo_completed,
+    iff(sf.is_converted = true, 1, 0) as converted_to_contact,
+    iff(sf.opportunity_id is not null, 1, 0) as converted_to_opp,
     iff(sf.opp_stage_name = 'Closed Won', 1, 0) as opp_closed_won,
     ra.revenue
 from

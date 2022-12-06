@@ -33,7 +33,7 @@ view: gtm_funnel_action_date {
 
   dimension: sf_no_of_contractors {
     type: string
-    sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
+    sql: ${TABLE}."COMPANY_SIZE" ;;
   }
 
   dimension: channel_group {

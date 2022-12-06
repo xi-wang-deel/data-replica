@@ -2,6 +2,16 @@ view: outbound_leads {
   sql_table_name: "DBT_MARKETING"."FACT_OUTBOUND_LEADS_ATTRIBUTION"
     ;;
 
+  dimension: id {
+    type: string
+    sql: ${TABLE}."ID" ;;
+  }
+
+  dimension: lead_or_contact {
+    type: string
+    sql: ${TABLE}."LEAD_OR_CONTACT" ;;
+  }
+
   dimension: email {
     type: string
     sql: ${TABLE}."EMAIL" ;;
@@ -37,11 +47,6 @@ view: outbound_leads {
     sql: ${TABLE}."COUNTRY_CODE" ;;
   }
 
-  dimension: no_of_contractors {
-    type: string
-    sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
-  }
-
   dimension: company_name {
     type: string
     sql: ${TABLE}."COMPANY_NAME" ;;
@@ -54,17 +59,12 @@ view: outbound_leads {
 
   dimension: company_size {
     type: string
-    sql: ${TABLE}."NO_OF_CONTRACTORS" ;;
+    sql: ${TABLE}."COMPANY_SIZE" ;;
   }
 
   dimension: phone_number {
     type: string
     sql: ${TABLE}."PHONE_NUMBER" ;;
-  }
-
-  dimension: phone_number_int {
-    type: number
-    sql: ${TABLE}."PHONE_NUMBER_INT" ;;
   }
 
   dimension: status {
@@ -126,6 +126,16 @@ view: outbound_leads {
     sql: ${TABLE}."FIRST_DEMO_DATE" ;;
   }
 
+  dimension: of_scheduled_demos {
+    type: number
+    sql: ${TABLE}."OF_SCHEDULED_DEMOS" ;;
+  }
+
+  dimension: of_completed_demos {
+    type: number
+    sql: ${TABLE}."OF_COMPLETED_DEMOS" ;;
+  }
+
   dimension_group: no_show_date {
     type: time
     timeframes: [
@@ -158,7 +168,7 @@ view: outbound_leads {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."CONVERTED_DATE" ;;
+    sql: ${TABLE}."OPP_CREATED_DATE" ;;
   }
 
   dimension: opportunity_id {
@@ -298,6 +308,21 @@ view: outbound_leads {
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ))
     THEN ${TABLE}."DEMO_COMPLETED" ELSE NULL END ;;
+    drill_fields: []
+  }
+
+  measure: converted_to_contact  {
+    type: sum
+    sql: ${TABLE}."CONVERTED_TO_CONTACT" ;;
+    drill_fields: []
+  }
+
+  measure: converted_to_contact_MTD  {
+    type: sum
+    sql:
+    CASE WHEN
+    date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ))
+    THEN ${TABLE}."CONVERTED_TO_CONTACT" ELSE NULL END ;;
     drill_fields: []
   }
 
