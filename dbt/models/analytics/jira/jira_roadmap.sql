@@ -23,40 +23,6 @@ completed_epics as (
         case when ct_issues = ct_closed_issues then 'Closed' else 'Not Closed' end as epic_are_issues_closed
     from epics_issues_completed eic
     where ct_issues > 0
-),
-
-platform_design_system_tickets as (
-select
-    epic_key,
-    max(case
-        when array_to_string(labels_array, ', ') like '%DES-Figma%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Resolved' then 'DONE'
-    end) as design_system_figma_first_pass,
-    max(case
-        when array_to_string(labels_array, ', ') like '%DES-Documentation%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Resolved' then 'DONE'
-    end) as design_system_documentation_first_pass,
-    max(case
-        when array_to_string(labels_array, ', ') like '%DES-Storybook%' and array_to_string(labels_array, ', ') like '%DES-First_Pass%' and status_name = 'Resolved' then 'DONE'
-    end) as design_system_storybook_first_pass,
-    count(case
-        when array_to_string(labels_array, ', ') like '%DES-Improvement%' and status_name = 'Resolved' then 'DONE'
-    end) as design_system_improvement_tickets_solved,
-    max(case
-        when array_to_string(labels_array, ', ') like '%DES-Consolidation%' and status_name = 'Resolved' then 'DONE'
-    end) as design_system_consolidation_tickets_solved,
-    max(case
-        when array_to_string(labels_array, ', ') like '%DES-Alignment%' and status_name = 'Resolved' then 'DONE'
-    end) as design_system_alignment_tickets_solved,
-    max(case
-        when array_to_string(labels_array, ', ') like '%DES-Refactoring%' and status_name = 'Resolved' then 'DONE'
-    end) as design_system_refactoring_tickets_solved,
-    max(case
-        when array_to_string(labels_array, ', ') like '%DES-Redesign%' and status_name = 'Resolved' then 'DONE'
-    end) as design_system_redesign_tickets_solved,
-    count(case
-        when array_to_string(labels_array, ', ') like '%DES-Refactoring%' then issue_key
-    end) as total_design_system_refactoring_tickets_per_epic
-from {{ ref('fact_jira_issues') }}
-group by 1
 )
 
 select
@@ -114,16 +80,6 @@ select
     epics.ticket_size as epic_ticket_size,
     epics.target_kpi as epic_target_kpi,
     ce.epic_are_issues_closed,
-    pds.design_system_figma_first_pass,
-    pds.design_system_documentation_first_pass,
-    pds.design_system_storybook_first_pass,
-    pds.design_system_improvement_tickets_solved,
-    pds.design_system_consolidation_tickets_solved,
-    pds.design_system_alignment_tickets_solved,
-    pds.design_system_refactoring_tickets_solved,
-    pds.design_system_redesign_tickets_solved,
-    pds.total_design_system_refactoring_tickets_per_epic,
-    case when array_to_string(issues.labels_array, ', ') like '%DES-Refactoring%' then 1 end as design_system_refactoring_ticket,
     array_to_string(epics.labels_array, ', ') as epic_label,
     array_to_string(issues.labels_array, ', ') as issues_label
     from
@@ -150,8 +106,6 @@ select
             and multi_issue.is_active ilike '%true%'
         left join completed_epics ce
             on epics.epic_name = ce.epic_name
-        left join platform_design_system_tickets pds
-            on pds.epic_key = epics.issue_key
     where
         epics.issue_type = 'Epic'
 --         and (lower(epics.label_tag) like '%q4_2021%'
