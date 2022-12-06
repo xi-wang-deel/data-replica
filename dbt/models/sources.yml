@@ -261,12 +261,20 @@ sources:
       - name: events_p2022_09
       - name: events_p2022_10
       - name: events_p2022_11
+      - name: events_p2022_12
+      - name: events_p2023_01
+      - name: events_p2023_02
+      - name: events_p2023_03
       - name: sent_mails_p2022_06
       - name: sent_mails_p2022_07
       - name: sent_mails_p2022_08
       - name: sent_mails_p2022_09
       - name: sent_mails_p2022_10
       - name: sent_mails_p2022_11
+      - name: sent_mails_p2022_12
+      - name: sent_mails_p2023_01
+      - name: sent_mails_p2023_02
+      - name: sent_mails_p2023_03
       - name: template
 
   - name: salesforce
