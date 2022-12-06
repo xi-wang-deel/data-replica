@@ -5,6 +5,7 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_product/*.view.lkml"
+include: "../views/dbt_product/api/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
 include: "../views/dbt_product/tax_forms/*.view.lkml"
@@ -45,6 +46,35 @@ explore: approvals {
   }
 }
 
+explore: fact_external_api_logs {
+  label: "API Usage"
+  join: fact_organization_activity {
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${fact_external_api_logs.response_month} = ${fact_organization_activity.activity_month}
+      and ${fact_external_api_logs.organization_id} = ${fact_organization_activity.organization_id};;
+  }
+
+  join: dim_organization {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_external_api_logs.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: account_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.owner_id} = ${account_owner.user_id} ;;
+  }
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_external_api_logs.contract_oid} = ${fact_contracts.contract_oid} ;;
+  }
+}
+
 explore: integrations_activity {
   from: fact_integrations_activity
   join: organization {
@@ -72,11 +102,18 @@ explore: fact_organization_activity {
         and ${fact_integrations_activity.is_month_last_day_or_now} = true;;
   }
 
+  join: fact_external_api_org_activity {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_organization_activity.activity_month} = ${fact_external_api_org_activity.activity_month_month}
+        and ${fact_organization_activity.organization_id} = ${fact_external_api_org_activity.organization_id} ;;
+  }
+
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_integrations_activity.organization_id};;
+    sql_on: ${organization.id} = ${fact_organization_activity.organization_id};;
   }
 
   join: account_owner {
@@ -97,6 +134,13 @@ explore: fact_invoices {
       and ${fact_invoices.paid_month} = ${fact_integrations_activity.date_month};;
   }
 
+  join: fact_external_api_org_activity {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_invoices.organization_id} = ${fact_external_api_org_activity.organization_id}
+      and ${fact_invoices.paid_month} = ${fact_external_api_org_activity.activity_month_month};;
+  }
+
   join: team {
     from: dim_team
     type: left_outer
@@ -108,7 +152,7 @@ explore: fact_invoices {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_integrations_activity.organization_id};;
+    sql_on: ${organization.id} = ${fact_invoices.organization_id};;
   }
 
   join: account_owner {
@@ -136,11 +180,18 @@ explore: revenues {
       and ${fact_integrations_activity.date_month} = ${revenues.revenue_month} ;;
   }
 
+  join: fact_external_api_org_activity {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_external_api_org_activity.organization_id} = ${revenues.organization_id}
+      and ${fact_external_api_org_activity.activity_month_month} = ${revenues.revenue_month} ;;
+  }
+
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_integrations_activity.organization_id};;
+    sql_on: ${organization.id} = ${revenues.organization_id};;
   }
 
   join: account_owner {

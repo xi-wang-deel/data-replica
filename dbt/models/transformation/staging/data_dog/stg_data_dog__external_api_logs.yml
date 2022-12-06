@@ -1,0 +1,69 @@
+version: 2
+
+models:
+
+  - name: stg_data_dog__external_api_logs
+    description: |
+      Data Owner: Yujun Liu
+
+      Storing deel public api logs from the data dog on a timestamp-level.
+
+    columns:
+      - name: surrogate_key
+        description: surrogate primary key based on request_id and response_at combination
+        tests:
+          - unique
+          - not_null
+
+      - name: client_request_id
+        description: request_id from client, not unique
+        tests:
+          - not_null
+
+      - name: user_id
+        description: id of the user who sent the request
+        tests:
+          - not_null
+
+      - name: organization_id
+        description: org id of the user who sent the request
+        tests:
+          - not_null
+
+      - name: profile_id
+        description: id of the profile who sent the request
+        tests:
+          - not_null
+
+      - name: oauth_client_id
+        description: id of the oauth client
+
+      - name: contract_oid
+        description: oid of the contract user created using API
+
+      - name: organization_name
+        description: org name of the user who sent the request
+
+      - name: base_url
+        description: base url of the request
+
+      - name: raw_endpoint
+        description: raw endpoint of the request
+
+      - name: method
+        description: request method
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['delete', 'get', 'patch', 'post']
+
+      - name: resource
+        description: platform resource the request is using
+
+      - name: status
+        description: status of the request
+
+      - name: response_at
+        description: timestamp of the api response
+        tests:
+          - not_null

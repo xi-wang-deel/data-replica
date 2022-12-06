@@ -36,6 +36,11 @@ sources:
       - name: typeform_api_data
       - name: zd_metric_events
 
+  - name: data_dog
+    database: RAW
+    tables:
+      - name: external_apis_logs
+
   - name: email_ingestor
     database: RAW
     tables:
