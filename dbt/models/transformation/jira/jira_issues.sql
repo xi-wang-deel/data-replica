@@ -1668,6 +1668,20 @@ gp_require_deployement as (
         and ifh.value is not null
 ),
 
+issue_domain as (
+    select
+        ifh.issue_id,
+        fo.name as issue_domain
+    from
+         {{ source('jira','issue_field_history') }} as ifh
+    left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_11252')
+        and ifh.is_active
+        and ifh.value is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -1886,7 +1900,8 @@ combine as (
         case
             when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1)
-        end as ea_redlining_contract_oid
+        end as ea_redlining_contract_oid,
+        ido.issue_domain
 
     from
         issues as ilsp
@@ -2066,6 +2081,8 @@ combine as (
             on ilsp.issue_id = gprd.issue_id
         left join ea_redlines ear
             on ilsp.issue_id = ear.issue_id
+        left join issue_domain as ido
+            on ilsp.issue_id = ido.issue_id
         order by 1
 )
 
@@ -2212,7 +2229,8 @@ select
     does_the_fix_require_deployment,
     ea_redlines,
     ea_redlining_organization_id,
-    ea_redlining_contract_oid
+    ea_redlining_contract_oid,
+    issue_domain
 
 from combine
 

@@ -818,6 +818,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."EA_REDLINING_CONTRACT_OID";;
   }
 
+  dimension: issue_domain {
+    type: string
+    sql: ${TABLE}."ISSUE_DOMAIN";;
+  }
+
   dimension: gtm_issue_link {
     type: string
     sql: ${TABLE}."CAUSED_BY_ISSUE_KEY"  ;;

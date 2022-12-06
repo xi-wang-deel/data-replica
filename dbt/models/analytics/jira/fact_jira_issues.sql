@@ -278,6 +278,7 @@ select
     ji.ea_redlines,
     ji.ea_redlining_organization_id,
     ji.ea_redlining_contract_oid,
+    ji.issue_domain,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached
