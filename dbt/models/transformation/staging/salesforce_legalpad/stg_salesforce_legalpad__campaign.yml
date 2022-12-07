@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_salesforce_legalpad__campaign
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual campaign records from Salesforce and the information about the campaign.
+
+    columns:
+      - name: campaign_id
+        description: |
+          {{ doc("campaign_id_lp") }}
+        tests:
+          - unique
+          - not_null

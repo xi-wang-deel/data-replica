@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: base_legalpad_salesforce_cases
+    description: |
+      Owner: Elijah Evans
+      
+      Base view for transformed case data flowing from Salesforce
+
+    columns:
+      - name: sf_case_id
+        description: |
+          {{ doc("sf_case_id_lp") }}
+        tests:
+          - unique
+          - not_null:
+              config:
+                severity: warn

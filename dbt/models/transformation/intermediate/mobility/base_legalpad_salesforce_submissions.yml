@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: base_legalpad_salesforce_submissions
+    description: |
+      Owner: Elijah Evans
+      
+      Base view for transformed submission data flowing from Salesforce
+
+    columns:
+      - name: submission_id
+        description: |
+          {{ doc("submission_id_lp") }}
+        tests:
+          - unique
+          - not_null

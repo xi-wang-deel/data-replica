@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_salesforce_legalpad__case
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual case records from Salesforce and the information about the case.
+
+    columns:
+      - name: sf_case_id
+        description: |
+          {{ doc("sf_case_id_lp") }}
+        tests:
+          - unique
+          - not_null

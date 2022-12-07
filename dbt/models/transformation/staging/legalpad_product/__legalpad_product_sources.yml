@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: app2
+    schema: product_postgres_lp_public
+    database: raw
+    tables:
+      - name: comments_comment
+        identifier: comments_comment
+      - name: questionnaire_customerform
+        identifier: questionnaire_customerform
+      - name: questionnaire_form
+        identifier: questionnaire_form
+      - name: questionnaire_petitioner
+        identifier: questionnaire_petitioner
+      - name: questionnaire_petitionsections
+        identifier: questionnaire_petitionsections
+      - name: google_drive_googledrivedirectories
+        identifier: google_drive_googledrivedirectories
+      - name: questionnaire_customeranswer
+        identifier: questionnaire_customeranswer
+      - name: user_userprofile
+        identifier: user_userprofile

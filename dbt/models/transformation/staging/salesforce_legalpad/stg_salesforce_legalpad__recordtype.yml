@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_salesforce_legalpad__recordtype
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual record type records from Salesforce.
+
+    columns:
+      - name: record_type_id
+        description: |
+          {{ doc("record_type_id_lp") }}
+        tests:
+          - not_null
+          - unique

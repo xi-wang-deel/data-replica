@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: base_legalpad_salesforce_products_pricebook
+    description: |
+      Owner: Elijah Evans
+      
+      Base view for transformed product with price data flowing from Salesforce
+
+    columns:
+      - name: product_id
+        description: |
+          {{ doc("product_id_lp") }}
+        tests:
+          - unique
+          - not_null

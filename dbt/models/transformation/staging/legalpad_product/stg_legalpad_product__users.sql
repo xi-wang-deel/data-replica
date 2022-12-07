@@ -1,0 +1,48 @@
+--stg_legalpad_product__users.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'legalpad_product',
+    tags = ['legalpad']
+  )
+}}
+
+with source as (
+    select
+        -- ids
+        id as user_id,
+        role_id as user_role_id,
+
+        -- strings
+        type as user_type,
+        first_name as user_first_name,
+        last_name as user_last_name,
+        email as email,
+        state as state,
+        old_email as old_email,
+
+        -- booleans
+        is_active as is_active,
+        is_verified as is_verified,
+        is_superuser as is_superuser,
+        is_test as is_test,
+        is_staff as is_staff,
+
+        -- numerics
+        phone_number as phone_number,
+        login_attempts as login_attempts,
+
+        -- dates
+        date_joined as date_joined,
+        last_login as last_login,
+        last_log_in as last_log_in,
+        last_updated_at as last_updated_at,
+        _fivetran_synced
+    from {{ source('app2', 'user_userprofile') }}
+    where
+        _fivetran_deleted = false
+    )
+
+select *
+from source
