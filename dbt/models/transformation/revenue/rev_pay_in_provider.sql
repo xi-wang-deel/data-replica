@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "view",
-    schema = "revenue",
-    tags = ["hourly", "revenue"]
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['hourly', 'revenue']
 ) }}
 
 -- noqa: disable=L014
@@ -68,7 +68,7 @@ providers as (
         {{ type }} / fx_rate as amount_usd
     from providers
     where
-        {{ type }} is not null
+        {{ type }} != 0
 
     {% if type != types[-1] %}
         union all

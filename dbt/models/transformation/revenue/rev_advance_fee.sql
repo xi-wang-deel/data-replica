@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "view",
-    schema = "revenue",
-    tags = ["hourly", "revenue"]
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['hourly', 'revenue']
 ) }}
 
 
@@ -24,3 +24,4 @@ from
 where 
     tr.contract_id = -210
     and tr.transaction_type = 'pay_in'
+    and (a.advance_amount != 0 or a.discount_amount != 0)

@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "view",
-    schema = "revenue",
-    tags = ["hourly", "revenue"]
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['hourly', 'revenue']
 ) }}
 
 -- 29
@@ -47,11 +47,12 @@ from
         on tr.currency = c.to_currency
         and inv.paid_at::date = c.created_at_fx
     left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
-    on cs.team_id = te.team_id
-    and cs.contract_type not in ('eor', 'employee')
-    and ifnull(inv.issued_at, inv.created_at) between cs.effective_date and ifnull(cs.completed_at, '2999-12-12')
+        on cs.team_id = te.team_id
+        and cs.contract_type not in ('eor', 'employee')
+        and ifnull(inv.issued_at, inv.created_at) between cs.effective_date and ifnull(cs.completed_at, '2999-12-12')
 where 
     inv.is_paid = true
     and tr.transaction_type = 'pay_in'
     and inv.root_invoice_id is null
     and inv.payment_method is not null
+    and inv.deel_fee != 0

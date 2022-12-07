@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "view",
-    schema = "revenue",
-    tags = ["hourly", "revenue"]
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['hourly', 'revenue']
 ) }}
 
 -- TODO move 0.006 do a separate table with historical values

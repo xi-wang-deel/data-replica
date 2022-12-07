@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "view",
-    schema = "revenue",
-    tags = ["hourly", "revenue"]
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['hourly', 'revenue']
 ) }}
 
 -- 20
@@ -41,3 +41,4 @@ where
       and tr.created_at between '2000-01-01' and '2021-04-22'
       and inv.root_invoice_id is null
       and inv.payment_method is not null
+      and inv.fee != 0

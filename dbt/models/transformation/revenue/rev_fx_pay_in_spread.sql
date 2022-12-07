@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "view",
-    schema = "revenue",
-    tags = ["hourly", "revenue"]
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['hourly', 'revenue']
 ) }}
 
 -- 16
@@ -79,4 +79,6 @@ select
     end as rev_amount,
     rev_amount / fx_rate as amount_usd
 from spread
-where version is not null
+where
+    version is not null
+    and (amount != 0 or exchange_fee != 0)

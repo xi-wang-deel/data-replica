@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "table",
-    schema = "revenue",
-    tags = ["hourly", "revenue"],
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['hourly', 'revenue']
 ) }}
 
 with health_fee_revenue as (

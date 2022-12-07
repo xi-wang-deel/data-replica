@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "view",
-    schema = "revenue",
-    tags = ["hourly", "revenue"]
+    materialized = 'table',
+    schema = 'revenue',
+    tags = ['hourly', 'revenue']
 ) }}
 
 
@@ -91,6 +91,8 @@ base as (
         left join {{ ref('forex') }} fx
             on d.conversion_date = fx.conversion_date
             and t.transaction_currency = fx.to_currency
+    where
+        t.transaction_amount != 0
 )
 
 
