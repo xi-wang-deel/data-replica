@@ -1,5 +1,5 @@
-view: fact_contract_terminations {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_CONTRACT_TERMINATIONS"
+view: contract_terminations {
+  sql_table_name: "DBT_CONTRACTS"."CONTRACT_TERMINATIONS"
     ;;
 
   dimension: contract_id {

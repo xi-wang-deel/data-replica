@@ -229,7 +229,7 @@ explore: fact_contracts {
     relationship: one_to_many
   }
   join: contract_terminations {
-    from: fact_contract_terminations
+    from: contract_terminations
     sql_on: ${fact_contracts.contract_id} =  ${contract_terminations.contract_id};;
     relationship: one_to_many
   }
