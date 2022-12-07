@@ -1,0 +1,39 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__contract_terminations
+    description: |
+      Data Owner: 
+
+      DEV Owner: 
+
+      This model is for storing the active records for the deel_public__contract_terminations_snapshot.
+
+    columns:
+      - name: contract_termination_id
+        description: |
+          {{ doc("deel_public_contract_terminations__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: description
+        description: |
+          {{ doc("deel_public_contract_terminations__description") }}
+
+      - name: initiated_by_side
+        description: |
+          {{ doc("deel_public_contract_terminations__initiated_by_side") }}
+
+      - name: termination_reason_id
+        description: |
+          {{ doc("deel_public_contract_terminations__termination_reason_id") }}
+
+      - name: initiated_by_profile_id
+        description: |
+          {{ doc("deel_public_contract_terminations__initiated_by_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_terminations__contract_id") }}          

@@ -1,0 +1,60 @@
+version: 2
+
+models:
+
+  - name: contract_terminations
+    description: |
+      Data Owner: 
+
+      DEV Owner: 
+
+      This model is for surfacing the contract termination data in analytics. This source is used to power the Looker analytics.
+
+    columns:
+      - name: contract_termination_id
+        description: |
+          {{ doc("deel_public_contract_terminations__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: termination_reason_id
+        description: |
+          {{ doc("deel_public_termination_reasons__id") }}
+
+      - name: organization_id
+        description: |
+
+      - name: initiated_by_profile_id
+        description: |
+          {{ doc("deel_public_contract_terminations__initiated_by_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_terminations__contract_id") }}
+
+      - name: contract_type
+        description: |
+
+      - name: contract_type_group
+        description: |
+
+      - name: termination_reason
+        description: |
+          {{ doc("deel_public_termination_reasons__name") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("deel_public_termination_reasons__type") }}
+
+      - name: frequency
+        description: |
+          {{ doc("deel_public_termination_reasons__frequency") }}
+
+      - name: initiated_by_side
+        description: |
+          {{ doc("deel_public_contract_terminations__initiated_by_side") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_contract_terminations__description") }}

@@ -5,6 +5,8 @@
     tags = ["hofy", "hourly", "transform"]
 ) }}
 
+-- ToDo: Remove this analytics version - introduce mart if needed that surface transformation layer
+
 select
        cts.contract_termination_id,
        cts.description,

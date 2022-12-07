@@ -1,0 +1,31 @@
+version: 2
+
+snapshots:
+  - name: deel_public__termination_reasons_snapshot
+    description: |
+      Data Owner: 
+
+      DEV Owner: 
+
+      This snapshot is for tracking historical logs from our deel_public.termination_reasons data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public_termination_reasons__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: name
+        description: |
+          {{ doc("deel_public_termination_reasons__name") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_termination_reasons__type") }}
+
+      - name: frequency
+        description: |
+          {{ doc("deel_public_termination_reasons__frequency") }}                

@@ -1,0 +1,31 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__termination_reasons
+    description: |
+      Data Owner: 
+
+      DEV Owner: 
+
+      This model is for storing the active records for the deel_public__termination_reasons_snapshot.
+
+    columns:
+      - name: termination_reason_id
+        description: |
+          {{ doc("deel_public_termination_reasons__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: termination_reason
+        description: |
+          {{ doc("deel_public_termination_reasons__name") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("deel_public_termination_reasons__type") }}
+
+      - name: frequency
+        description: |
+          {{ doc("deel_public_termination_reasons__frequency") }}                
