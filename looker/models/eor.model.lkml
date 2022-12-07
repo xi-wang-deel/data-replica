@@ -512,6 +512,19 @@ explore: eor_payslip_approvals {
     relationship: many_to_one
     sql_on: ${eor_contracts.eor_id} = ${eor.eor_id} ;;
   }
+  join: gp_contracts {
+    from: fact_contracts
+    fields: [gp_contracts.country, gp_contracts.contract_id]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payslips.global_payroll_contract_id} = ${gp_contracts.contract_id} ;;
+  }
+  join: gp_legal_entity {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gp_contracts.client_legal_entity_id} = ${gp_legal_entity.legal_entity_id} ;;
+  }
 }
 
 explore: pit_operational_tracking {
