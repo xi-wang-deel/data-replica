@@ -10,11 +10,14 @@
 }}
 
 with
-stg_salesforce_user as (select * from {{ ref("stg_legalpad_salesforce__user") }}
+stg_salesforce_user as (
+    select *
+    from {{ ref("stg_salesforce_legalpad__user") }}
 ),
 
 stg_salesforce_timeentry as (
-    select * from {{ ref("stg_legalpad_salesforce__timeentry") }}
+    select *
+    from {{ ref("stg_salesforce_legalpad__timeentry") }}
 ),
 
 transformed_ttt_table as (
@@ -138,10 +141,10 @@ transformed_ttt_table as (
             when stg_salesforce_timeentry.task_type_c = 'IA-Time Entry Review'
                 then 'IA-Time Entry Review'
         end as ttt_type_clean
-    from stg_salesforce_timeentry
-    left join
-        stg_salesforce_user
-        on stg_salesforce_user.user_id = stg_salesforce_timeentry.owner_id
+    from
+        stg_salesforce_timeentry
+        left join stg_salesforce_user
+            on stg_salesforce_user.user_id = stg_salesforce_timeentry.owner_id
 )
 
 select *

@@ -11,16 +11,18 @@
 
 with
 stg_salesforce_account as (
-    select * from {{ ref("stg_legalpad_salesforce__account") }}
+    select *
+    from {{ ref("stg_salesforce_legalpad__account") }}
 ),
 
 stg_salesforce_contact as (
-    select * from {{ ref("stg_legalpad_salesforce__contact") }}
+    select *
+    from {{ ref("stg_salesforce_legalpad__contact") }}
 ),
 
 beneficiary_list as (
     select distinct beneficiary_applicant_c as beneficiary_id
-    from {{ ref("stg_legalpad_salesforce__case") }}
+    from {{ ref("stg_salesforce_legalpad__case") }}
 ),
 
 customers as (
@@ -41,10 +43,10 @@ customers as (
         to_date(
             stg_salesforce_contact.created_date
         ) as beneficiary_created_date
-    from beneficiary_list
-    left join
-        stg_salesforce_contact
-        on stg_salesforce_contact.contact_id = beneficiary_list.beneficiary_id
+    from
+        beneficiary_list
+        left join stg_salesforce_contact
+            on stg_salesforce_contact.contact_id = beneficiary_list.beneficiary_id
 ),
 
 account_join as (
@@ -67,10 +69,10 @@ account_join as (
         stg_salesforce_account.billing_state,
         stg_salesforce_account.billing_country,
         customers.beneficiary_created_date
-    from customers
-    left join
-        stg_salesforce_account on
-            stg_salesforce_account.account_id = customers.account_id
+    from
+        customers
+        left join stg_salesforce_account
+            on stg_salesforce_account.account_id = customers.account_id
 )
 
 select distinct *

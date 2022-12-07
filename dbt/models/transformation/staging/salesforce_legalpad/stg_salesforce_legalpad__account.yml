@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_salesforce_legalpad__account
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual account records from Salesforce and the information about the account.
+
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("account_id_lp") }}
+        tests:
+          - unique
+          - not_null

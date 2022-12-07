@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_salesforce_legalpad__pricebookentry
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual pricebook entry records from Salesforce.
+
+    columns:
+      - name: pricebook_entry_id
+        description: |
+          {{ doc("pricebook_entry_id_lp") }}
+        tests:
+          - not_null
+          - unique

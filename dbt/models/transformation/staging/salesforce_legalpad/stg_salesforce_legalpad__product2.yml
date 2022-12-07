@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_salesforce_legalpad__product2
+    description: |
+      Owner: Elijah Evans
+      
+      Table storing individual product entry records from Salesforce.
+
+    columns:
+      - name: product_id
+        description: |
+          {{ doc("product_id_lp") }}
+        tests:
+          - not_null
+          - unique

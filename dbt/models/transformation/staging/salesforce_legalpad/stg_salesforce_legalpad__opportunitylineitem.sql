@@ -1,0 +1,43 @@
+--stg_salesforce_legalpad__opportunitylineitem.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'salesforce_legalpad',
+    tags = ['legalpad']
+  )
+}}
+
+with source as (
+    select
+        -- ids
+        id as opportunity_line_item_id,
+        opportunity_id,
+        pricebook_entry_id,
+        product_2_id,
+        beneficiary_applicant_c,
+        created_by_id,
+        last_modified_by_id,
+
+        -- strings
+        name,
+        description,
+        product_family_c,
+
+        -- numerics
+        quantity,
+        total_price,
+        unit_price,
+        list_price,
+
+        -- dates
+        created_date,
+        last_modified_date,
+        system_modstamp,
+        pcmp_service_start_date_c
+    from {{ source('salesforce_legalpad', 'opportunity_line_item') }}
+    where is_deleted = false
+    )
+
+select *
+from source

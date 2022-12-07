@@ -10,73 +10,75 @@
 }}
 
 with
-stg_salesforce_case as (select * from {{ ref("stg_legalpad_salesforce__case") }}
+stg_salesforce_case as (
+    select *
+    from {{ ref("stg_salesforce_legalpad__case") }}
 ),
 
 stg_salesforce_user_owner as (
     select
-        stg_legalpad_salesforce__user.user_id as u_id,
-        stg_legalpad_salesforce__user.name as case_owner,
-        stg_legalpad_salesforce__user.is_imm_spec
-    from {{ ref("stg_legalpad_salesforce__user") }}
+        stg_salesforce_legalpad__user.user_id as u_id,
+        stg_salesforce_legalpad__user.name as case_owner,
+        stg_salesforce_legalpad__user.is_imm_spec
+    from {{ ref("stg_salesforce_legalpad__user") }}
 ),
 
 stg_salesforce_user_ea as (
     select
-        stg_legalpad_salesforce__user.user_id as u_ea_id,
-        stg_legalpad_salesforce__user.name as engaged_attorney_name
-    from {{ ref("stg_legalpad_salesforce__user") }}
+        stg_salesforce_legalpad__user.user_id as u_ea_id,
+        stg_salesforce_legalpad__user.name as engaged_attorney_name
+    from {{ ref("stg_salesforce_legalpad__user") }}
 ),
 
 stg_salesforce_user_ism as (
     select
-        stg_legalpad_salesforce__user.user_id as u_ism_id,
-        stg_legalpad_salesforce__user.name as ism_name
-    from {{ ref("stg_legalpad_salesforce__user") }}
+        stg_salesforce_legalpad__user.user_id as u_ism_id,
+        stg_salesforce_legalpad__user.name as ism_name
+    from {{ ref("stg_salesforce_legalpad__user") }}
 ),
 
 stg_salesforce_recordtype as (
     select
-        stg_legalpad_salesforce__recordtype.record_type_id as rt_id,
-        stg_legalpad_salesforce__recordtype.name as record_type
-    from {{ ref("stg_legalpad_salesforce__recordtype") }}
+        stg_salesforce_legalpad__recordtype.record_type_id as rt_id,
+        stg_salesforce_legalpad__recordtype.name as record_type
+    from {{ ref("stg_salesforce_legalpad__recordtype") }}
 ),
 
 stg_salesforce_contact_ben as (
     select
-        stg_legalpad_salesforce__contact.contact_id as c_id,
-        stg_legalpad_salesforce__contact.name as beneficiary_name,
-        stg_legalpad_salesforce__contact.first_name,
-        stg_legalpad_salesforce__contact.last_name,
-        stg_legalpad_salesforce__contact.email as beneficiary_email,
-        stg_legalpad_salesforce__contact.phone
-    from {{ ref("stg_legalpad_salesforce__contact") }}
+        stg_salesforce_legalpad__contact.contact_id as c_id,
+        stg_salesforce_legalpad__contact.name as beneficiary_name,
+        stg_salesforce_legalpad__contact.first_name,
+        stg_salesforce_legalpad__contact.last_name,
+        stg_salesforce_legalpad__contact.email as beneficiary_email,
+        stg_salesforce_legalpad__contact.phone
+    from {{ ref("stg_salesforce_legalpad__contact") }}
 ),
 
 stg_salesforce_contact_company_contact as (
     select
-        stg_legalpad_salesforce__contact.contact_id as cc_id,
-        stg_legalpad_salesforce__contact.name as company_contact_name,
-        stg_legalpad_salesforce__contact.first_name as company_contact_first_name,
-        stg_legalpad_salesforce__contact.last_name as company_contact_last_name
-    from {{ ref("stg_legalpad_salesforce__contact") }}
+        stg_salesforce_legalpad__contact.contact_id as cc_id,
+        stg_salesforce_legalpad__contact.name as company_contact_name,
+        stg_salesforce_legalpad__contact.first_name as company_contact_first_name,
+        stg_salesforce_legalpad__contact.last_name as company_contact_last_name
+    from {{ ref("stg_salesforce_legalpad__contact") }}
 ),
 
 stg_salesforce_contact_els as (
     select
-        stg_legalpad_salesforce__contact.contact_id as c_els_id,
-        stg_legalpad_salesforce__contact.name as els_name,
-        stg_legalpad_salesforce__contact.first_name as els_firstname,
-        stg_legalpad_salesforce__contact.last_name as els_lastname,
-        stg_legalpad_salesforce__contact.email as els_email
-    from {{ ref("stg_legalpad_salesforce__contact") }}
+        stg_salesforce_legalpad__contact.contact_id as c_els_id,
+        stg_salesforce_legalpad__contact.name as els_name,
+        stg_salesforce_legalpad__contact.first_name as els_firstname,
+        stg_salesforce_legalpad__contact.last_name as els_lastname,
+        stg_salesforce_legalpad__contact.email as els_email
+    from {{ ref("stg_salesforce_legalpad__contact") }}
 ),
 
 stg_salesforce_account as (
     select
-        stg_legalpad_salesforce__account.account_id,
-        stg_legalpad_salesforce__account.account_name
-    from {{ ref("stg_legalpad_salesforce__account") }}
+        stg_salesforce_legalpad__account.account_id,
+        stg_salesforce_legalpad__account.account_name
+    from {{ ref("stg_salesforce_legalpad__account") }}
 ),
 
 join_all_objects as (
@@ -169,35 +171,24 @@ join_all_objects as (
         date(stg_salesforce_case.closed_date)
         - date(stg_salesforce_case.created_date) as case_age_days
 
-    from stg_salesforce_case
-    left join
-        stg_salesforce_recordtype
-        on stg_salesforce_recordtype.rt_id = stg_salesforce_case.record_type_id
-    left join
-        stg_salesforce_user_owner
-        on stg_salesforce_user_owner.u_id = stg_salesforce_case.owner_id
-    left join
-        stg_salesforce_user_ea
-        on
-            stg_salesforce_user_ea.u_ea_id = stg_salesforce_case.engaged_attorney_c
-    left join
-        stg_salesforce_user_ism
-        on stg_salesforce_user_ism.u_ism_id = stg_salesforce_case.ism_c
-    left join
-        stg_salesforce_contact_ben
-        on stg_salesforce_contact_ben.c_id
-            = stg_salesforce_case.beneficiary_applicant_c
-    left join
-        stg_salesforce_contact_company_contact
-        on stg_salesforce_contact_company_contact.cc_id
-            = stg_salesforce_case.contact_id
-    left join
-        stg_salesforce_contact_els
-        on stg_salesforce_contact_els.c_els_id
-            = stg_salesforce_case.engagement_letter_signatory_case_c
-    left join
-        stg_salesforce_account
-        on stg_salesforce_account.account_id = stg_salesforce_case.account_id
+    from
+        stg_salesforce_case
+        left join stg_salesforce_recordtype
+            on stg_salesforce_recordtype.rt_id = stg_salesforce_case.record_type_id
+        left join stg_salesforce_user_owner
+            on stg_salesforce_user_owner.u_id = stg_salesforce_case.owner_id
+        left join stg_salesforce_user_ea
+            on stg_salesforce_user_ea.u_ea_id = stg_salesforce_case.engaged_attorney_c
+        left join stg_salesforce_user_ism
+            on stg_salesforce_user_ism.u_ism_id = stg_salesforce_case.ism_c
+        left join stg_salesforce_contact_ben
+            on stg_salesforce_contact_ben.c_id = stg_salesforce_case.beneficiary_applicant_c
+        left join stg_salesforce_contact_company_contact
+            on stg_salesforce_contact_company_contact.cc_id = stg_salesforce_case.contact_id
+        left join stg_salesforce_contact_els
+            on stg_salesforce_contact_els.c_els_id = stg_salesforce_case.engagement_letter_signatory_case_c
+        left join stg_salesforce_account
+            on stg_salesforce_account.account_id = stg_salesforce_case.account_id
 )
 
 select distinct *
