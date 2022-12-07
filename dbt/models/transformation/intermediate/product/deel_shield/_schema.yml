@@ -36,8 +36,10 @@ models:
       - name: shield_msa_datum_id
         description: |
 
+
       - name: platform_fee_type
         description: |
+
 
       - name: delete_reason
         description: |
@@ -64,13 +66,13 @@ models:
         description: |
 
       - name: deposit_fee
-          description: |
+        description: |
 
       - name: platform_fee
-          description: |
+        description: |
 
       - name: additional_fee
-          description: |
+        description: |
 
       - name: setup_fee
         description: |
@@ -85,10 +87,10 @@ models:
         description: |
 
       - name: sow_created_at
-          description: |
+        description: |
 
       - name: sow_effective_date
-          description: |
+        description: |
 
       - name: deleted_at
-          description: | 
+        description: | 

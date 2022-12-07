@@ -67,10 +67,10 @@ models:
           description: |
 
       - name: platform_fee
-          description: |
+        description: |
 
       - name: additional_fee
-          description: |
+        description: |
 
       - name: setup_fee
         description: |
@@ -85,10 +85,10 @@ models:
         description: |
 
       - name: sow_created_at
-          description: |
+        description: |
 
       - name: sow_effective_date
-          description: |
+        description: |
 
       - name: deleted_at
-          description: | 
+        description: | 
