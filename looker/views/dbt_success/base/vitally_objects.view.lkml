@@ -107,13 +107,45 @@ view: vitally_objects {
   }
 
   dimension: organization_id {
+    group_label: "Organization Dimensions"
     type: string
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: last_inbound_message_date {
+    group_label: "Organization Dimensions"
+    type: date
+    sql: ${TABLE}."LAST_INBOUND_MESSAGE_AT" ;;
+  }
+
+  dimension: has_responded_in_last_30d {
+    group_label: "Organization Dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_RESPONDED_IN_LAST_30D" ;;
+  }
+
+  dimension: last_outbound_message_date {
+    group_label: "Organization Dimensions"
+    type: date
+    sql: ${TABLE}."LAST_OUTBOUND_MESSAGE_AT" ;;
+  }
+
+  dimension: is_contacted_in_last_30d {
+    group_label: "Organization Dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CONTACTED_IN_LAST_30D" ;;
+  }
+
   dimension: project_name {
+    group_label: "Object Dimensions"
     type: string
     sql: ${TABLE}."PROJECT_NAME" ;;
+  }
+
+  dimension: health_score {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}."HEALTH_SCORE" ;;
   }
 
   dimension: tags {
@@ -148,9 +180,10 @@ view: vitally_objects {
     html: <a href="{{value}}"><button style="border: none; background-color: transparent;">Vitally Details</button></a> ;;
   }
 
-  measure: count {
-    description: "Count of individual vitally objects (notes and tasks)."
-    type: count
+  measure: count_vitally_objects {
+    description: "Count of unique vitally_objects."
+    type: count_distinct
+    sql: ${vitally_object_id} ;;
     drill_fields: [vitally_object_id, organization.company_name, type, vitally_link, assignee_name, category_name, title, tags, project_name, created_date, due_date, completed_date]
   }
 
