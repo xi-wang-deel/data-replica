@@ -1544,6 +1544,18 @@ amount_to_be_refunded as (
         and ifh.value is not null
 ),
 
+admin_contract_link as (
+    select
+        ifh.issue_id,
+        ifh.value as admin_contract_link
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10678')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 labels_array as (
     select
         multi2.issue_id,
@@ -1893,6 +1905,8 @@ combine as (
         gpc.main_category_global_payroll,
         gprd.does_the_fix_require_deployment,
         ear.ea_redlines,
+        acl.admin_contract_link,
+        substring(regexp_substr(acl.admin_contract_link, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1) as contract_oid,
         case
             when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/organizations\\W+\\w+'), len('https://admin.deel.network/organizations/')+1)
@@ -2083,6 +2097,8 @@ combine as (
             on ilsp.issue_id = ear.issue_id
         left join issue_domain as ido
             on ilsp.issue_id = ido.issue_id
+        left join admin_contract_link as acl
+            on ilsp.issue_id = acl.issue_id
         order by 1
 )
 
@@ -2228,6 +2244,8 @@ select
     main_category_global_payroll,
     does_the_fix_require_deployment,
     ea_redlines,
+    admin_contract_link,
+    contract_oid,
     ea_redlining_organization_id,
     ea_redlining_contract_oid,
     issue_domain

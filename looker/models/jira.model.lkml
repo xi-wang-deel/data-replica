@@ -82,6 +82,22 @@ explore: fact_jira_issues {
     relationship: many_to_one
   }
 
+  join: contract {
+    from: fact_contracts
+    view_label: "Contract"
+    type: left_outer
+    sql_on: ${fact_jira_issues.contract_oid} = ${contract.contract_oid} ;;
+    relationship: many_to_one
+  }
+
+  join: contract_organization {
+    from: dim_organization
+    view_label: "Organization"
+    type: left_outer
+    sql_on: ${contract.organization_id} = ${contract_organization.organization_id} ;;
+    relationship: many_to_one
+  }
+
   join: zd_jira_links {
     view_label: "Ι Linked ZD Tickets"
     type: left_outer
