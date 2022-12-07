@@ -5,7 +5,8 @@
     tags = ['hourly']
   )
 }}
-
+-- To Do: Once refactored snapshot is ready, update staging file to pull refactored columns and refactored snapshot data.
+-- To Do: Add .yaml file, documentation and testing
 select
     -- IDs
     shield_sow_id,
@@ -30,8 +31,8 @@ select
     -- Dates
 
     -- Timestamps
-    created_at,
-    effective_at,
+    created_at as sow_created_at,
+    effective_at as sow_effective_at,
     updated_at
 
     -- Semi-structured data
