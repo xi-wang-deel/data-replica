@@ -40,7 +40,8 @@ select
     o.stage_name as opp_stage_name,
     l.converted_opportunity_id as opportunity_id,
     o.account_id as opp_account_id,
-    o.created_date as opp_created_date
+    o.created_date as opp_created_date,
+    o.sales_qualified_date_c as sales_qualified_date
 from {{ source('salesforce','lead') }} as l
 left join {{ source('salesforce','opportunity') }} as o
     on l.converted_opportunity_id = o.id

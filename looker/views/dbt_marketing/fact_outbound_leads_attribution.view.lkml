@@ -171,6 +171,21 @@ view: outbound_leads {
     sql: ${TABLE}."OPP_CREATED_DATE" ;;
   }
 
+  dimension_group: sales_qualified {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
+  }
+
   dimension: opportunity_id {
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;

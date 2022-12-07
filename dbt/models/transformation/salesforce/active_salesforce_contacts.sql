@@ -23,7 +23,8 @@ select
          when o.stage_name = 'Sales Qualified' then 4
          when o.stage_name = 'Pre-Qualification' then 3
          when o.stage_name = 'Interest' then 2
-    else 1 end as opp_stage_level
+    else 1 end as opp_stage_level,
+    o.sales_qualified_date_c as sales_qualified_date
 from --raw.salesforce.account a
     {{ source('salesforce','account') }} as a
 left join --raw.salesforce.contact c
@@ -75,6 +76,7 @@ select
     o.opportunity_id,
     o.account_id as opp_account_id,
     o.opp_created_date,
+    o.sales_qualified_date,
     max(date(get(u.lastlogindata, 'google'))) as last_login_google,
     max(date(get(u.lastlogindata, 'password'))) as last_login_password,
     max(date(get(u.lastlogindata, 'totp'))) as last_login_totp,
@@ -102,4 +104,4 @@ left join --raw.deel_public.users as u
 where c.name not ilike '%test%'
     and c.email not ilike '%test%'
     and c.email not ilike '%deel%'
-group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30
+group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
