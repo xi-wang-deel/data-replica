@@ -1,8 +1,9 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "revops",
-    tags = ["hourly", "revenue"]
+    schema = 'revops',
+    tags = ['do_not_run'],
+    enabled = false
 ) }}
 
 /* --------------------------------------------------------------------- */
@@ -11,7 +12,10 @@
 /*                                                                       */
 /* --------------------------------------------------------------------- */
 
-
+/*
+Revops not using them for now
+https://letsdeel.slack.com/archives/C026MJ7EKM4/p1670423698686359?thread_ts=1670412214.608909&cid=C026MJ7EKM4
+ */
 
 with mrr as (
     select

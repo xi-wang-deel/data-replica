@@ -1,9 +1,9 @@
 {{ config(
     materialized = 'table',
     schema = 'revenue',
-    tags = ['hourly', 'revenue']
+    tags = ['do_not_run']
 ) }}
-
+-- do_not_run tag in order to stop refreshing the model (last revenue on April'22), but still using it in fact_revenues_base
 
 -- Only one record has a missing rate
 with conversion as (

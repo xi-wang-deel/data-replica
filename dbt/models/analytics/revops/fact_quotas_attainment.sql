@@ -1,8 +1,9 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "revops",
-    tags = ["hourly", "revenue"]
+    schema = 'revops',
+    tags = ['do_not_run'],
+    enabled = false
 ) }}
 
 with revenue_monthly as (
