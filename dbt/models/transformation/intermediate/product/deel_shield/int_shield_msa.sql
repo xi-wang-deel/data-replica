@@ -9,12 +9,12 @@
 
 with shield_sows as (
     select *
-    from {{ ref('stg_deel_shield__shield_sow') }}
+    from {{ ref('stg_deel_public__shield_sow') }}
 ),
 
 shield_msa_data as (
     select *
-    from {{ ref('stg_deel_shield__shield_msa_data') }}
+    from {{ ref('stg_deel_public__shield_msa_data') }}
 ),
 
 contracts as (
