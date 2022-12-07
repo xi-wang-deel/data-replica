@@ -165,6 +165,7 @@ select
     alliance_account_source_c,
     account_domain_c,
     is_reseller_c,
+    initial_mrr_c,
     list_assignment_c,
     rem_flag_c,
     partner_offer_amount_c,
@@ -195,7 +196,7 @@ select
     alliance_manager_c,
     referrer_first_name_c,
     referrer_last_name_c,
-    zendesk_record_id_c
+    zendesk_record_id_c,
 
     _fivetran_synced,
     is_deleted,
