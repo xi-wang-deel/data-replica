@@ -1,0 +1,94 @@
+version: 2
+
+models:
+
+  - name: int_shield_msa
+    description: |
+      Data Owner: Guillermo Garcia
+      
+      DEV Owner: 
+      
+      This model is for storing transformed shield msa data.
+
+    columns:
+      - name: msa_contract_id
+        description: |
+
+        tests:
+          - unique
+          - not_null
+
+      - name: msa_data_id
+        description: |
+          
+
+      - name: shield_sow_id
+        description: |
+
+      - name: document_file_id
+        description: |
+          
+
+      - name: remove_user_id
+        description: |
+          
+
+      - name: shield_msa_datum_id
+        description: |
+
+      - name: platform_fee_type
+        description: |
+
+      - name: delete_reason
+        description: |
+          
+
+      - name: deposit_fee_type
+        description: |
+          
+
+      - name: renewal_term
+        description: |
+          
+
+      - name: interest_rate_calculation_type
+        description: |
+
+      - name: initial_term
+        description: |
+
+      - name: interest_rate
+        description: |
+
+      - name: consulting_fee
+        description: |
+
+      - name: deposit_fee
+          description: |
+
+      - name: platform_fee
+          description: |
+
+      - name: additional_fee
+          description: |
+
+      - name: setup_fee
+        description: |
+
+      - name: minimum_deposit_fee
+        description: |
+
+      - name: minimum_platform_fee
+        description: |
+
+      - name: next_renewal_at
+        description: |
+
+      - name: sow_created_at
+          description: |
+
+      - name: sow_effective_date
+          description: |
+
+      - name: deleted_at
+          description: | 
