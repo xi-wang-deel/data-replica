@@ -3,7 +3,8 @@
 {{
   config(
     materialized = 'view',
-    schema = 'salesforce_legalpad',
+    schema = 'mobility',
+    unique_key = 'time_entry_id',
     tags = ['legalpad']
   )
 }}
