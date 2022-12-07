@@ -30,7 +30,7 @@ select
 
     -- Timestamps
     created_at,
-    updated_at
+    updated_at,
 
     -- Semi-structured data
     company

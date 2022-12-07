@@ -24,7 +24,7 @@ contracts as (
 
 teams as (
     select *
-    from {{ ref('stg_deel_public__teams')}}
+    from {{ ref('stg_deel_public__teams') }}
 ),
 
 final as (
