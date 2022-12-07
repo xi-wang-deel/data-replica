@@ -245,6 +245,9 @@ select
     i.created_at,
     i.updated_at,
     i.refund_for,
+    case
+        when i.amount = abs(refund.amount) then true
+    end as is_full_refund,
     f.flag_currency_changed,
     f.flag_salary_changed_over_50_pct,
 
@@ -284,6 +287,8 @@ from
         on i.profile_id = ecra.profile_id
     left join saas_fee_service_report sfsr
         on sfsr.invoiceid = i.invoice_id
+    left join {{ active_snapshot('invoices_snapshot') }} refund
+        on i.refund_for = refund.invoice_id
 where
     i.dbt_valid_to is null
     {% if is_incremental() %}

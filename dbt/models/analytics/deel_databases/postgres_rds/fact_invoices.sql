@@ -179,6 +179,7 @@ select
     i.created_at,
     i.updated_at,
     i.refund_for,
+    i.is_full_refund,
 
     i.due_date,
     i.first_due_date,
