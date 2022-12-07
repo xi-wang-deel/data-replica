@@ -98,6 +98,7 @@ view: pts_contracts {
   measure: count_unique_orgs {
     type: count_distinct
     sql: ${organization_id} ;;
+    link: {label: "Organization Details"  url: "{{ organization_level_details._link }}"}
   }
 
   measure: count_pts_contracts_complete {
