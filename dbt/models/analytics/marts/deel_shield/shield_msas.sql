@@ -1,7 +1,7 @@
 {{
   config(
     materialized = 'table',
-    unique_key = 'msa_contract_id',
+    unique_key = 'contract_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_shield',
     tags = ['hourly']
@@ -10,22 +10,31 @@
 
 
 select
-        msa_contract_id,
+        contract_id,
         shield_sow_id,
-        msa_data_id,
-        document_file_id,
-        remove_user_id,
         shield_msa_datum_id,
-
+        document_file_id,
+        remover_user_id,
+        client_legal_entity_id,
+        team_id,
+        organization_id,
+        owner_id,
 
 
         -- Strings
         platform_fee_type,
-        delete_reason,
+        deleted_reason,
         deposit_fee_type,
         renewal_term,
         interest_rate_calculation_type,
         initial_term,
+        admin_dash_link,
+        contract_oid,
+        name,
+        state,
+        description,
+        special_clause,
+        attachment,
 
         -- Numerics
         interest_rate,
@@ -34,8 +43,6 @@ select
         platform_fee,
         additional_fee,
         setup_fee,
-        minimum_deposit_fee,
-        minimum_platform_fee,
 
         -- Booleans
 
@@ -44,8 +51,13 @@ select
         -- Timestamps
         next_renewal_at,
         sow_created_at,
-        sow_effective_date,
-        deleted_at
+        sow_effective_at,
+        completed_at,
+        completion_date,
+        client_signed_at,
+        effective_date,
+        status,
+        created_at
 
         -- Semi-structured data
 from {{ ref('int_shield_msa') }}

@@ -11,14 +11,14 @@ models:
       This model is for storing transformed shield msa data.
 
     columns:
-      - name: msa_contract_id
+      - name: contract_id
         description: |
 
         tests:
           - unique
           - not_null
 
-      - name: msa_data_id
+      - name: shield_msa_datum_id
         description: |
           
 
@@ -64,7 +64,7 @@ models:
         description: |
 
       - name: deposit_fee
-          description: |
+        description: |
 
       - name: platform_fee
         description: |

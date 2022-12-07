@@ -1,41 +1,38 @@
 {{
   config(
     materialized = 'view',
-    schema = 'deel_shield',
+    schema = 'deel_public',
     tags = ['hourly']
   )
 }}
 
 select
     -- IDs
-    id as shield_sow_id,
-    documentfileid as document_file_id,
-    removeuserid as remove_user_id,
-    shieldmsadatumid as shield_msa_datum_id,
+    shield_sow_id,
+    document_file_id,
+    remover_user_id,
+    shield_msa_datum_id,
 
     -- Strings
-    platformfeetype as platform_fee_type,
-    deletereason as delete_reason,
+    platform_fee_type,
+    deleted_reason,
     deposit_fee_type,
 
     -- Numerics
-    consultingfee as consulting_fee,
-    depositfee as deposit_fee,
-    platformfee as platform_fee,
-    additionalfee as additional_fee,
-    setupfee as setup_fee,
-    minimum_deposit_fee,
-    minimum_platform_fee,
+    consulting_fee,
+    deposit_fee,
+    platform_fee,
+    additional_fee,
+    setup_fee,
 
     -- Booleans
 
     -- Dates
 
     -- Timestamps
-    createdat as sow_created_at,
-    effectivedate as sow_effective_date,
-    updatedat as updated_at,
-    deletedat as deleted_at
+    created_at,
+    effective_at,
+    updated_at
 
     -- Semi-structured data
 

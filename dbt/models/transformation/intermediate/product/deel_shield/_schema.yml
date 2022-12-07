@@ -11,14 +11,14 @@ models:
       This model is for storing transformed shield msa data.
 
     columns:
-      - name: msa_contract_id
+      - name: contract_id
         description: |
 
         tests:
           - unique
           - not_null
 
-      - name: msa_data_id
+      - name: shield_msa_datum_id
         description: |
           
 
@@ -29,7 +29,7 @@ models:
         description: |
           
 
-      - name: remove_user_id
+      - name: remover_user_id
         description: |
           
 
@@ -41,7 +41,7 @@ models:
         description: |
 
 
-      - name: delete_reason
+      - name: deleted_reason
         description: |
           
 
@@ -57,6 +57,27 @@ models:
         description: |
 
       - name: initial_term
+        description: |
+
+      - name: admin_dash_link
+        description: |
+
+      - name: contract_oid
+        description: |
+
+      - name: name
+        description: |
+
+      - name: state
+        description: |
+
+      - name: description
+        description: |
+
+      - name: special_clause
+        description: |
+
+      - name: attachment
         description: |
 
       - name: interest_rate
@@ -77,20 +98,29 @@ models:
       - name: setup_fee
         description: |
 
-      - name: minimum_deposit_fee
-        description: |
-
-      - name: minimum_platform_fee
-        description: |
-
       - name: next_renewal_at
         description: |
 
       - name: sow_created_at
         description: |
 
-      - name: sow_effective_date
+      - name: sow_effective_at
         description: |
 
-      - name: deleted_at
+      - name: completed_at
         description: | 
+
+      - name: completion_date
+        description: |
+
+      - name: client_signed_at
+        description: |
+
+      - name: effective_date
+        description: |
+
+      - name: status
+        description: |
+
+      - name: created_at
+        description: |
