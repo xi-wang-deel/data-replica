@@ -95,6 +95,11 @@ view: pts_contracts {
     value_format: "0"
   }
 
+  measure: count_unique_orgs {
+    type: count_distinct
+    sql: ${organization_id} ;;
+  }
+
   measure: count_pts_contracts_complete {
     description: "Count of contracts that were both active on and paid for by the organizations target first payment date."
     type: count

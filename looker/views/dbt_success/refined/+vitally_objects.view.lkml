@@ -12,13 +12,14 @@ view: +vitally_objects {
 
   dimension: is_date_filter_dr1 {
     group_label: "Object Dates"
-    description: "Filter for setting the date range equal to date range in dr1 parameters.."
+    description: "Filter for setting the date range equal to date range in dr1 parameters."
     type: yesno
     sql: ${created_date} >= {% parameter start_date_dr1 %} and ${created_date} <= {% parameter end_date_dr1 %} ;;
   }
 
   measure: count_unique_orgs_with_object{
     group_label: "Leaderboard Measures"
+    description: "Count of unique organizations with an object (not or task) present. During filtered date range dr1."
     type: count_distinct
     filters: [vitally_object_id: "-NULL", is_date_filter_dr1: "Yes"]
     sql: ${organization_id} ;;
@@ -27,7 +28,7 @@ view: +vitally_objects {
 
   measure: average_health_score {
     group_label: "Leaderboard Measures"
-    description: "Average Vitally health score across organizations."
+    description: "Average Vitally health score across organizations. This field does NOT account for the dr1 filtering."
     type: average_distinct
     value_format: "0.00"
     sql_distinct_key: ${organization_id} ;;
@@ -37,6 +38,7 @@ view: +vitally_objects {
 
   measure: count_unique_orgs_contacted_last_30d {
     group_label: "Leaderboard Measures"
+    description: "Count of unique organizations with an outbound message to the customer in the last 30 days. This field does NOT account for the dr1 filtering."
     type: count_distinct
     filters: [is_contacted_in_last_30d: "Yes"]
     sql: ${organization_id} ;;
@@ -45,6 +47,7 @@ view: +vitally_objects {
 
   measure: count_unique_orgs_responded_last_30d {
     group_label: "Leaderboard Measures"
+    description: "Count of unique organizations with an inbound message from the customer in the last 30 days. This field does NOT account for the dr1 filtering."
     type: count_distinct
     filters: [has_responded_in_last_30d: "Yes"]
     sql: ${organization_id} ;;
@@ -53,7 +56,7 @@ view: +vitally_objects {
 
   measure: count_unique_orgs {
     group_label: "Leaderboard Measures"
-    description: "Count of unique orgs assigned, based on current SF data."
+    description: "Count of unique orgs assigned, based on current SF data. This field does NOT account for the dr1 filtering."
     type: count_distinct
     sql: ${organization_id} ;;
     drill_fields: [org_health_score*]
@@ -86,6 +89,7 @@ view: +vitally_objects {
 
   measure: pct_meetings_completed {
     group_label: "Leaderboard Measures"
+    description: "Percent of completed meetings type note. During filtered date range dr1."
     type: number
     value_format_name: percent_0
     sql: (${count_meetings_completed}) / nullif(${count_meetings}, 0) ;;
@@ -119,6 +123,7 @@ view: +vitally_objects {
 
   measure: pct_business_reviews_completed {
     group_label: "Leaderboard Measures"
+    description: "Percent of business reviews type note. During filtered date range dr1."
     type: number
     value_format_name: percent_0
     sql: (${count_business_reviews_completed}) / nullif(${count_business_reviews}, 0) ;;
@@ -145,6 +150,7 @@ view: +vitally_objects {
 
   measure: pct_csql_partner_migration_completed{
     group_label: "Leaderboard Measures"
+    description: "Percent of completed partner transitions type note. During filtered date range dr1."
     label: "Pct CSQL Partner Migration Completed"
     type: number
     value_format_name: percent_0
@@ -173,6 +179,7 @@ view: +vitally_objects {
 
   measure: pct_csql_completed {
     group_label: "Leaderboard Measures"
+    description: "Percent of completed expansion growth and led expansion type notes. During filtered date range dr1."
     label: "Pct CSQL Completed"
     type: number
     value_format_name: percent_0
@@ -190,6 +197,7 @@ view: +vitally_objects {
 
   measure: pct_notes_completed {
     group_label: "Leaderboard Measures"
+    description: "Percent of notes that have a completed date recorded. Excluding meetings, CSQL, and business reviews. During filtered date range dr1."
     type: number
     value_format_name: percent_0
     sql: (${count_notes_completed}) / nullif(${count_notes}, 0) ;;
@@ -214,6 +222,7 @@ view: +vitally_objects {
 
   measure: pct_tasks_completed {
     group_label: "Leaderboard Measures"
+    description: "Percent of tasks that have a completed date recorded. During filtered date range dr1."
     type: number
     value_format_name: percent_0
     sql: (${count_tasks_completed}) / nullif(${count_tasks}, 0) ;;
@@ -239,6 +248,7 @@ view: +vitally_objects {
 
   measure: pct_overdue_tasks {
     group_label: "Leaderboard Measures"
+    description: "Percent of incomplete tasks that are past their due date. During filtered date range dr1."
     type: number
     value_format_name: percent_0
     sql:  (${count_overdue_tasks}) / nullif(${count_tasks}, 0) ;;

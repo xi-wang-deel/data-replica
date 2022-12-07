@@ -170,7 +170,7 @@ view: csat_typeform {
   measure: count_answers {
     description: "Count of answer submitted."
     type: count
-    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    drill_fields: [answer_details*]
   }
 
   measure: count_surveys {
@@ -178,14 +178,14 @@ view: csat_typeform {
     type: count_distinct
     sql_distinct_key: ${survey_id} ;;
     sql: ${survey_id} ;;
-    drill_fields: [survey_id, survey_score, survey_score_numeric, organization_id, profile_id, manager_email, manager_type, submitted_at_date, count_answers]
+    drill_fields: [survey_details*]
   }
 
   measure: avg_answer_value_numeric {
     type: average
     value_format: "0.00"
     sql: ${answer_value_numeric} ;;
-    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    drill_fields: [answer_details*]
   }
 
   measure: avg_manager_rating {
@@ -194,7 +194,7 @@ view: csat_typeform {
     value_format: "0.00"
     filters: [question_id: "vqwz8NfBUhnE, f3VMW8jTgp2X"]
     sql: ${answer_value_numeric} ;;
-    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    drill_fields: [answer_details*]
   }
 
   measure: avg_csm_rating {
@@ -203,7 +203,7 @@ view: csat_typeform {
     value_format: "0.00"
     filters: [question_id: "f3VMW8jTgp2X"]
     sql: ${answer_value_numeric} ;;
-    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    drill_fields: [answer_details*]
   }
 
   measure: avg_obm_rating {
@@ -212,7 +212,7 @@ view: csat_typeform {
     value_format: "0.00"
     filters: [question_id: "vqwz8NfBUhnE"]
     sql: ${answer_value_numeric} ;;
-    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    drill_fields: [answer_details*]
   }
 
   measure: avg_platform_rating {
@@ -221,7 +221,7 @@ view: csat_typeform {
     value_format: "0.00"
     filters: [question_id: "ChPgBYzfv8gO, ACAO5L92cTA8, BdoL19Dq0oYr"]
     sql: ${answer_value_numeric} ;;
-    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    drill_fields: [answer_details*]
   }
 
   measure: avg_team_rating {
@@ -230,7 +230,7 @@ view: csat_typeform {
     value_format: "0.00"
     filters: [question_id: "WQVFiPfuokdg"]
     sql: ${answer_value_numeric} ;;
-    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    drill_fields: [answer_details*]
   }
 
   measure: avg_onboarding_rating {
@@ -239,7 +239,7 @@ view: csat_typeform {
     value_format: "0.00"
     filters: [question_id: "b9wlppkhVAlu"]
     sql: ${answer_value_numeric} ;;
-    drill_fields: [survey_id, organization_id, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    drill_fields: [answer_details*]
   }
 
   measure: avg_survey_score_numeric {
@@ -248,7 +248,15 @@ view: csat_typeform {
     value_format: "0.00"
     sql_distinct_key: ${survey_id} ;;
     sql: ${survey_score_numeric} ;;
-    drill_fields: [survey_id, survey_score, survey_score_numeric, organization_id, profile_id, manager_email, manager_type, submitted_at_date, count_answers]
+    drill_fields: [survey_details*]
+  }
+
+  set: answer_details {
+    fields: [survey_id, organization_id, organization.company_name, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+  }
+
+  set: survey_details {
+    fields: [survey_id, survey_score, survey_score_numeric, organization_id, organization.company_name, profile_id, manager_email, manager_type, submitted_at_date, count_answers]
   }
 
 }
