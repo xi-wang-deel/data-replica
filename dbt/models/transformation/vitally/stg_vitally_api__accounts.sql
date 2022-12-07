@@ -23,10 +23,12 @@ select
     nps_passive_count,
     nps_detractor_count,
     user_count,
-    healths_core as health_score,
+    round(healths_core, 2) as health_score,
     nps_score,
 
     -- Booleans
+    last_outbound_message_at >= current_date() - interval '30 days' as is_contacted_in_last_30d,
+    last_inbound_message_at >= current_date() - interval '30 days' as has_responded_in_last_30d,
 
     -- Dates
     trialend_date as trial_end_date,

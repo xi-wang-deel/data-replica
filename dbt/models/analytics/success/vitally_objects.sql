@@ -21,7 +21,12 @@ select
     description,
     tags,
     project_name,
+    health_score,
+    is_contacted_in_last_30d,
+    has_responded_in_last_30d,
     due_date,
     completed_date,
+    last_outbound_message_at,
+    last_inbound_message_at,
     created_at
 from {{ ref('fact_vitally_objects') }}

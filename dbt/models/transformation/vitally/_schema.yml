@@ -8,8 +8,7 @@ models:
       
       {{ doc("vitally_objects_description") }}
     columns:
-      - name: vitally_object_id
-        description: 'Primary key - task or note unique id.'
+      - name: fact_vitally_objects_id
         tests:
           - unique
           - not_null
