@@ -73,8 +73,8 @@ final as (
 
         -- Timestamps
         smd.next_renewal_at,
-        sw.created_at as sow_created_at,
-        sw.effective_at as sow_effective_at,
+        sw.sow_created_at,
+        sw.sow_effective_at,
         c.completed_at,
         c.completion_date,
         c.client_signed_at,
