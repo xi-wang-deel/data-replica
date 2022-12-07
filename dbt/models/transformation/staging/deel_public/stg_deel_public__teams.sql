@@ -24,7 +24,7 @@ select
 
     -- Booleans
     is_auto_pay_enabled,
-    is_deel_shield
+    is_deel_shield,
 
     -- Dates
 
