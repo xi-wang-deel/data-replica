@@ -1,0 +1,126 @@
+version: 2
+
+models:
+
+  - name: int_shield_msa
+    description: |
+      Data Owner: Guillermo Garcia
+      
+      DEV Owner: 
+      
+      This model is for storing transformed shield msa data.
+
+    columns:
+      - name: contract_id
+        description: |
+
+        tests:
+          - unique
+          - not_null
+
+      - name: shield_msa_datum_id
+        description: |
+          
+
+      - name: shield_sow_id
+        description: |
+
+      - name: document_file_id
+        description: |
+          
+
+      - name: remover_user_id
+        description: |
+          
+
+      - name: shield_msa_datum_id
+        description: |
+
+
+      - name: platform_fee_type
+        description: |
+
+
+      - name: deleted_reason
+        description: |
+          
+
+      - name: deposit_fee_type
+        description: |
+          
+
+      - name: renewal_term
+        description: |
+          
+
+      - name: interest_rate_calculation_type
+        description: |
+
+      - name: initial_term
+        description: |
+
+      - name: admin_dash_link
+        description: |
+
+      - name: contract_oid
+        description: |
+
+      - name: name
+        description: |
+
+      - name: state
+        description: |
+
+      - name: description
+        description: |
+
+      - name: special_clause
+        description: |
+
+      - name: attachment
+        description: |
+
+      - name: interest_rate
+        description: |
+
+      - name: consulting_fee
+        description: |
+
+      - name: deposit_fee
+        description: |
+
+      - name: platform_fee
+        description: |
+
+      - name: additional_fee
+        description: |
+
+      - name: setup_fee
+        description: |
+
+      - name: next_renewal_at
+        description: |
+
+      - name: sow_created_at
+        description: |
+
+      - name: sow_effective_at
+        description: |
+
+      - name: completed_at
+        description: | 
+
+      - name: completion_date
+        description: |
+
+      - name: client_signed_at
+        description: |
+
+      - name: effective_date
+        description: |
+
+      - name: status
+        description: |
+
+      - name: created_at
+        description: |
