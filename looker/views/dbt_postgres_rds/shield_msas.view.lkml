@@ -131,7 +131,7 @@ view: shield_msas {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."EFFECTIVE_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."EFFECTIVE_DATE";;
   }
 
   dimension: initial_term {
@@ -165,7 +165,7 @@ view: shield_msas {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."NEXT_RENEWAL_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."NEXT_RENEWAL_AT";;
   }
 
   dimension: organization_id {
@@ -224,7 +224,7 @@ view: shield_msas {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."SOW_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."SOW_CREATED_AT";;
   }
 
   dimension_group: sow_effective {
@@ -238,7 +238,7 @@ view: shield_msas {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."SOW_EFFECTIVE_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."SOW_EFFECTIVE_AT";;
   }
 
   dimension: special_clause {
