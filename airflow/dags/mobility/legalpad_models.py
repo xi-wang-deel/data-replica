@@ -41,12 +41,12 @@ dag = DAG(
     catchup=False
 )
 
-legalpad_tests = SQLTestOperator(
-    dag=dag,
-    task_id='legalpad_tests',
-    test_folders='legalpad' 
-                 """Need to add tests sub-directory?"""
-)
+# legalpad_tests = SQLTestOperator(
+#     dag=dag,
+#     task_id='legalpad_tests',
+#     test_folders='legalpad' 
+#                  """Need to add tests sub-directory?"""
+# )
 
 dbt_build_legalpad = BashOperator(
         dag=dag,
@@ -78,4 +78,4 @@ for source, conn_id in fivetran_ids.items():
     )
     opt >> snr >> dbt_build >> dbt_build_legalpad
 
-dbt_build_legalpad >> legalpad_tests
+# dbt_build_legalpad >> legalpad_tests
