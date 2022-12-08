@@ -16,9 +16,9 @@ select
     country_code,
     province,
     city,
-    createdat as created_at,
-    updatedat as updated_at,
-    deletedat as deleted_at,
+    created_at,
+    updated_at,
+    deleted_at,
     row_number() over (partition by ORGANIZATIONID order by CREATEDAT) as sequence_number_of_entity_per_org
 from
     {{ active_snapshot('legal_entities_snapshot') }}
