@@ -216,6 +216,11 @@ view: inbound_leads {
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
   }
 
+  dimension: opp_stage_name {
+    type: string
+    sql: ${TABLE}."OPP_STAGE_NAME" ;;
+  }
+
   dimension: opp_type {
     type: string
     sql: ${TABLE}."OPP_TYPE" ;;

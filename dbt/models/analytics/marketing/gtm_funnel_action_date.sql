@@ -64,7 +64,7 @@ unioned as (
     group by 1,2,3,4,5,6,7,8,9,10
     union all
     select
-        date_trunc('day', coalesce(opp_created_date, converted_date, created_date)) as date,
+        date_trunc('day', coalesce(sales_qualified_date, opp_created_date, converted_date, created_date)) as date,
         country_code,
         campaign_region,
         tier,
