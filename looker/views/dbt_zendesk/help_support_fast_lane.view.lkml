@@ -211,6 +211,42 @@ view: help_support_fast_lane {
     sql: ${TABLE}.ji_resolved_at ;;
   }
 
+  dimension: zd_priority {
+    type: string
+    sql: ${TABLE}.zd_priority  ;;
+    description: "ZD Ticket Priority"
+  }
+
+  dimension: oshd_request_type {
+    type: string
+    sql: ${TABLE}."REQUEST_TYPE_V2" ;;
+    description: "Indicates the request type of Jira ticket."
+  }
+
+  dimension: oshd_subcategory {
+    type: string
+    sql: ${TABLE}."OSHD_SUBCATEGORY" ;;
+    description: "Indicates the type of request from OSHD subcategory customfield."
+  }
+
+  dimension: support_category {
+    type: string
+    sql: ${TABLE}.support_category  ;;
+    description: "Indicates if its Fastlane or Company Trust Category"
+  }
+
+  dimension: company_trust_source {
+    type: string
+    sql: ${TABLE}.company_trust_source  ;;
+    description: "Indicates Company trust Review Source"
+  }
+
+  dimension: company_trust_main_issue_driver {
+    type: string
+    sql: ${TABLE}.company_trust_main_issue_driver  ;;
+    description: "Indicates Company Trust Issue driver"
+  }
+
   #############   CUSTOM DIMENSIONS ##########
   dimension: is_approved {
     type: yesno
@@ -255,30 +291,15 @@ view: help_support_fast_lane {
           end;;
   }
 
-  dimension: zd_priority {
+  dimension: case_category {
     type: string
-    sql: ${TABLE}.zd_priority  ;;
-    description: "ZD Ticket Priority"
+    sql: case
+            when ${jira_link} is not null then 'JIRA'
+            when ${zendesk_link} is not null then 'ZD'
+            when ${jira_link} is null and ${zendesk_link} is null then 'Invalid'
+          end  ;;
+    description: "Is ZD, JIRA or invalid(no link inserted)?"
   }
-
-  dimension: support_category {
-    type: string
-    sql: ${TABLE}.support_category  ;;
-    description: "Indicates if its Fastlane or Company Trust Category"
-  }
-
-  dimension: company_trust_source {
-    type: string
-    sql: ${TABLE}.company_trust_source  ;;
-    description: "Indicates Company trust Review Source"
-  }
-
-  dimension: company_trust_main_issue_driver {
-    type: string
-    sql: ${TABLE}.company_trust_main_issue_driver  ;;
-    description: "Indicates Company Trust Issue driver"
-  }
-
 
 #############   MEASURES ##########
 

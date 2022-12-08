@@ -1205,6 +1205,13 @@ dimension_group: sla_start_timer{
 
   }
 
+  measure: count_distinct_dates {
+    label: "Count Distinct Dates Created"
+    type: count_distinct
+    sql: ${created_day_date} ;;
+    drill_fields: [issue_detail* ]
+  }
+
 
 #
 #measure: count_reopened {

@@ -189,12 +189,28 @@ view: fact_hourly_report {
     sql: ${TABLE}."IS_CUSTOM_CATEGORY";;
   }
 
+  dimension: is_deduction {
+    type: yesno
+    sql: ${type} = 'deduction' ;;
+  }
+
   ############################
   # MEASURES
   ############################
 
   measure: count {
     type: count
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total, description ]
+  }
+
+  measure: count_deductions {
+    type: count_distinct
+    filters: {
+      field: is_deduction
+      value: "Yes"
+    }
+    sql: ${invoice_id};;
     drill_fields: [contract_id, contractor.first_name, contractor.last_name,
       hourly_report_id, type, created_date, status, total, description ]
   }
