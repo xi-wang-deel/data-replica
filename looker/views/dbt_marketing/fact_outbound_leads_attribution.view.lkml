@@ -191,6 +191,11 @@ view: outbound_leads {
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
   }
 
+  dimension: opp_type {
+    type: string
+    sql: ${TABLE}."OPP_TYPE" ;;
+  }
+
   dimension: account_id {
     type: string
     sql: ${TABLE}."ACCOUNT_ID" ;;
