@@ -1,7 +1,7 @@
 version: 2
 
 snapshots:
-  - name: deel_payments__withdrawal_notification_ref_snapshot
+  - name: deel_payments__withdrawal_notification_snapshot
     description: |
       Data Owner: Anthony Li
 

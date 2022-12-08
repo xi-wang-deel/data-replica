@@ -1,0 +1,49 @@
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'payment_id',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'payments',
+    tags = ['hourly']
+  )
+}}
+
+select
+    -- IDs
+    payment_id,
+    transaction_id,
+    provider_ref,
+    beneficiary_swift,
+    intermediary_swift,
+
+    -- Strings
+    status,
+    provider,
+    country,
+    bank_data_currency,
+    currency,
+    to_currency,
+    fx_rate_currency,
+    settlement_currency,
+    legal_type,
+
+    -- Numerics
+    fx_rate_usd,
+    amount,
+    to_currency_amount,
+    amount_usd,
+    settlement_amount,
+    settlement_amount_usd,
+
+    -- Booleans
+    is_error,
+    error_message,
+
+    -- Dates
+
+    -- Timestamps
+    created_at,
+    updated_at
+
+    -- Semi-structured data
+from {{ ref('fact_payments') }}

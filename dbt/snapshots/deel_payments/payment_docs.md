@@ -3,7 +3,7 @@ Standard auto incrementing identifier.
 {% enddocs %}
 
 {% docs deel_payments_payment__amount %}
-The amount of money to be transferred in the currency specified by the currency column.
+The amount of money to be transferred in the currency specified by the currency column. Payment amount.
 {% enddocs %}
 
 {% docs deel_payments_payment__fees %}
@@ -24,9 +24,36 @@ Fx fees: Usually hidden fees taken to mitigate exchange risk.
 * `providerCostTransaction`: Equivalent of how much deel was charged for the transaction in `Payment.fees.currency`
 {% enddocs %}
 
+    {% docs deel_payments_payment__fees_currency %}
+    Payment fees currency
+    {% enddocs %}
+    
+    {% docs deel_payments_payment__fees_exchangeRate %}
+    FX rate for the payment currency to payment fee currency (to_currency)
+    {% enddocs %}
+
 {% docs deel_payments_payment__data %}
 JSON object with payment details. i.e: address, account information
 {% enddocs %}
+
+    {% docs deel_payments_payment__data_address_country %}
+    Country of payment
+    {% enddocs %}
+
+    {% docs deel_payments_payment__data_method_data_bic %}
+    SWIFT beneficiary reference
+    {% enddocs %}
+
+    {% docs deel_payments_payment__data_method_data_int_bic %}
+    SWIFT intermediary reference
+    {% enddocs %}
+
+    {% docs deel_payments_payment__data_method_data_bank_data_currency %}
+    null
+    {% enddocs %}
+
+    {% docs deel_payments_payment__data_legal_type %}
+    {% enddocs %}
 
 {% docs deel_payments_payment__client_ref %}
 References the transaction.id and withdrawal.internal_tx_id from public schema.
@@ -39,26 +66,36 @@ References the transaction.id and withdrawal.internal_tx_id from public schema.
 {% enddocs %}
 
 {% docs deel_payments_payment__provider_ref %}
-An unique payment reference from one of the external providers.
+An unique payment reference from one of the external providers. External provider transaction ref.
 {% enddocs %}
 
 {% docs deel_payments_payment__settlement_currency %}
 The currency that the payment settled in. Uses ISO-4217 format.
+Currency Deel actually used for this transaction from Deel account.
 {% enddocs %}
 
 {% docs deel_payments_payment__result %}
 JSON object with return data from provider payment attempt
 {% enddocs %}
 
+    {% docs deel_payments_payment__result_error_message %}
+    Reason for error
+    {% enddocs %}
+
+    {% docs deel_payments_payment__result_is_error %}
+    0/1 (should be True/False)
+    {% enddocs %}
+
 {% docs deel_payments_payment__updated_at %}
 {% enddocs %}
 
 {% docs deel_payments_payment__provider %}
-Represents the external PSP and API in which the payment was made.
+Represents the external PSP and API in which the payment was made. Examples: 'bts', 'coinbase', 'dlocal', 'jpmorgan', 'payoneer', 'paypal', 'paysend', 'revolut', 'wise'
 {% enddocs %}
 
 {% docs deel_payments_payment__settlement_amount %}
 The total amount that was charged to deel by the provider in the currency specified by the settlement_currency column.
+Amount Deel actually used for this transaction from Deel account.
 {% enddocs %}
 
 {% docs deel_payments_payment__currency %}

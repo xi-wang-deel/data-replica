@@ -1,5 +1,5 @@
 
-{% snapshot deel_payments__payment_ref_snapshot %}
+{% snapshot deel_payments__payment_snapshot %}
 
 {{
   config(

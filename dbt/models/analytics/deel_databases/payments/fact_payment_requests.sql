@@ -11,7 +11,7 @@ with conversion as (
         from_currency,
         to_currency,
         fx_rate
-    from {{ ref('fact_forex') }}
+    from {{ ref('int_forex') }}
 )
 
 select

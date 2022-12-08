@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: stg_api__forex_ref
+  - name: stg_api__forex
     description: |
       Data Owner: Bilal Muhammad
 

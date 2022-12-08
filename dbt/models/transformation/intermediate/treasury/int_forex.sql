@@ -13,7 +13,7 @@ with conversion as (
         fx.from_currency,
         fx.to_currency,
         avg(fx.rate) as fx_rate
-    from {{ ref('stg_api__forex_ref') }} as fx
+    from {{ ref('stg_api__forex') }} as fx
     group by 1, 2, 3
 )
 

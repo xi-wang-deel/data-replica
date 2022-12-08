@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: fact_withdrawals_ref
+  - name: fact_withdrawals
     description: |
       Data Owner: Anthony Li
 
@@ -16,27 +16,128 @@ models:
           - unique
           - not_null
 
-      - name: settlement_amount
+      - name: automation_rule_id
         description: |
-          {{ doc("deel_public_withdrawal__settlement_amount") }}
+          {{ doc("deel_public_withdrawal__automation_rule_id") }}
 
-      - name: settlement_currency
+      - name: transaction_id
         description: |
-          {{ doc("deel_public_withdrawal__settlement_currency") }}
+          {{ doc("deel_public_withdrawal__internal_tx_id") }}
 
-      - name: revenue
+      - name: external_transaction_id
         description: |
-          {{ doc("deel_public_withdrawal__revenue") }}
+          {{ doc("deel_public_withdrawal__tx_id") }}
+
+      - name: withdrawer_profile_id
+        description: |
+          Link to profile table
+
+      - name: withdrawal_method
+        description: |
+          {{ doc("deel_public_withdrawal__withdrawal_method") }}
+
+      - name: client_method
+        description: |
+          {{ doc("deel_public_withdrawal__client_method") }}
+
+      - name: account_number
+        description: |
+          {{ doc("deel_public_withdrawal__payload_account_number") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_withdrawal__status") }}
+
+      - name: reference
+        description: |
+          {{ doc("deel_public_withdrawal__reference") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("deel_public_withdrawal__payment_method") }}
 
       - name: used_psp
         description: |
           {{ doc("deel_public_withdrawal__used_psp") }}
 
+      - name: purpose
+        description: |
+          {{ doc("deel_public_withdrawal__purpose") }}
+
+      - name: approval_required_reason
+        description: |
+          {{ doc("deel_public_withdrawal__approval_required_reason") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_withdrawal__payload_type") }}
+
+      - name: city
+        description: |
+          {{ doc("deel_public_withdrawal__payload_city") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_public_withdrawal__payload_state") }}
+
+      - name: post_code
+        description: |
+          {{ doc("deel_public_withdrawal__payload_postcode") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_public_withdrawal__payload_country") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_public_withdrawal__payload_currency") }}          
+
+      - name: settlement_currency
+        description: |
+          {{ doc("deel_public_withdrawal__settlement_currency") }}
+
+      - name: transaction_currency_with_crypto
+        description: |
+          Currency of the internal Deel transaction in the transaction table taking crypto into account
+
+      - name: conversion_rate
+        description: |
+          Conversion rate for transaction currency to USD (divide)
+
+      - name: settlement_amount
+        description: |
+          {{ doc("deel_public_withdrawal__settlement_amount") }}
+
+      - name: revenue
+        description: |
+          {{ doc("deel_public_withdrawal__revenue") }}
+
+      - name: transaction_amount
+        description: |
+          Amount of the internal Deel transaction in the transaction table
+
+      - name: withdrawal_amount_usd
+        description: |
+          Withdrawal amount in USD
+
       - name: skip_fees
         description: |
           {{ doc("deel_public_withdrawal__skip_fees") }}
 
-  - name: fact_withdrawal_notifications_ref
+      - name: paid_at
+        description: |
+          {{ doc("deel_public_withdrawal__paid_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_withdrawal__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_withdrawal__updated_at") }}
+
+
+  - name: fact_withdrawal_notifications
     description: |
       Data Owner: Anthony Li
 
@@ -115,7 +216,7 @@ models:
           {{ doc("deel_payments_withdrawal_notification__rfi_type") }}
 
 
-  - name: fact_payments_ref
+  - name: fact_payments
     description: |
       Data Owner: Anthony Li
 
@@ -131,58 +232,98 @@ models:
           - unique
           - not_null
 
-      - name: amount
-        description: |
-          {{ doc("deel_payments_payment__amount") }}
-
-      - name: fees
-        description: |
-          {{ doc("deel_payments_payment__fees") }}
-
-      - name: data
-        description: |
-          {{ doc("deel_payments_payment__data") }}
-
       - name: transaction_id
         description: |
           {{ doc("deel_payments_payment__client_ref") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_payments_payment__created_at") }}
-
-      - name: deleted_at
-        description: |
-          {{ doc("deel_payments_payment__deleted_at") }}
 
       - name: provider_ref
         description: |
           {{ doc("deel_payments_payment__provider_ref") }}
 
-      - name: settlement_currency
+      - name: beneficiary_swift
         description: |
-          {{ doc("deel_payments_payment__settlement_currency") }}
+          {{ doc("deel_payments_payment__data_method_data_bic") }}
 
-      - name: result
+      - name: intermediary_swift
         description: |
-          {{ doc("deel_payments_payment__result") }}
+          {{ doc("deel_payments_payment__data_method_data_int_bic") }}
 
-      - name: updated_at
+      - name: status
         description: |
-          {{ doc("deel_payments_payment__updated_at") }}
+          {{ doc("deel_payments_payment__status") }}          
 
       - name: provider
         description: |
           {{ doc("deel_payments_payment__provider") }}
 
-      - name: settlement_amount
-        description: |
-          {{ doc("deel_payments_payment__settlement_amount") }}
-
       - name: currency
         description: |
           {{ doc("deel_payments_payment__currency") }}
 
-      - name: status
+      - name: to_currency
         description: |
-          {{ doc("deel_payments_payment__status") }}
+          {{ doc("deel_payments_payment__fees_currency") }}
+
+      - name: fx_rate_currency
+        description: |
+          {{ doc("deel_payments_payment__fees_exchangeRate") }}
+
+      - name: settlement_currency
+        description: |
+          {{ doc("deel_payments_payment__settlement_currency") }}
+
+      - name: settlement_currency
+        description: |
+          {{ doc("deel_payments_payment__settlement_currency") }}
+
+      - name: bank_data_currency
+        description: |
+          {{ doc("deel_payments_payment__data_method_data_bank_data_currency") }}          
+
+      - name: country
+        description: |
+          {{ doc("deel_payments_payment__data_address_country") }}
+
+      - name: legal_type
+        description: |
+          {{ doc("deel_payments_payment__data_legal_type") }}
+
+      - name: fx_rate_usd
+        description: |
+          FX conversion rate from payment currency to usd
+
+      - name: amount
+        description: |
+          {{ doc("deel_payments_payment__amount") }}
+
+      - name: to_currency_amount
+        description: |
+          Payment amount in payment fee currency (to_currency)
+
+      - name: amount_usd
+        description: |
+          Payment amount in usd
+
+      - name: settlement_amount
+        description: |
+          {{ doc("deel_payments_payment__settlement_amount") }}
+
+      - name: settlement_amount_usd
+        description: |
+          Amount in USD Deel actually used for this transaction from Deel account
+
+      - name: is_error
+        description: |
+          {{ doc("deel_payments_payment__result_is_error") }}
+
+      - name: error_message
+        description: |
+          {{ doc("deel_payments_payment__result_error_message") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payments_payment__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payments_payment__updated_at") }}

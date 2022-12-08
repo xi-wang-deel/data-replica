@@ -1,4 +1,4 @@
-{% snapshot deel_payments__withdrawal_notification_ref_snapshot %}
+{% snapshot deel_payments__withdrawal_notification_snapshot %}
 
 {{
   config(

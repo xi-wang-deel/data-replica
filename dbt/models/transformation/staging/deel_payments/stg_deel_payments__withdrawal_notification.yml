@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: stg_deel_payments__withdrawal_notification_ref
+  - name: stg_deel_payments__withdrawal_notification
     description: |
       Data Owner: Anthony Li
 
@@ -69,7 +69,7 @@ models:
           {{ doc("deel_payments_withdrawal_notification__payment_id") }}
         tests:
           - relationships:
-              to: ref('stg_deel_payments__payment_ref')
+              to: ref('stg_deel_payments__payment')
               field: payment_id
               config:
                 severity: warn

@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: int_forex_ref
+  - name: int_forex
     description: |
       Data Owner: Bilal Muhammad
 

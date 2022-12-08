@@ -56,4 +56,4 @@ select
     result,
     fees,
     data
-from {{ active_snapshot('deel_payments__payment_ref_snapshot') }}
+from {{ active_snapshot('deel_payments__payment_snapshot') }}

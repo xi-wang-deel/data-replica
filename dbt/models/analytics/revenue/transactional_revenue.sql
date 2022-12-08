@@ -38,7 +38,7 @@ from
         on dr.revenue_stream_id = r.revenue_stream_id
     left join {{ ref('fact_transactions') }} t
         on r.transaction_id = t.transaction_id
-    left join {{ ref('fact_withdrawal') }} w
+    left join {{ ref('fact_withdrawals') }} w
         on r.transaction_id = w.transaction_id
     left join {{ ref('fact_invoices') }} fi
         on r.invoice_id = fi.invoice_id

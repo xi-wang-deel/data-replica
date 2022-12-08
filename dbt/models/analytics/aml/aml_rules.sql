@@ -163,7 +163,7 @@ select
     object_construct('withdrawal_usd', abs(t.amount_usd)) as metadata
 from
     {{ ref('fact_transactions') }} t
-    join {{ ref('fact_withdrawal') }} w
+    join {{ ref('fact_withdrawals') }} w
         on t.transaction_id = w.transaction_id
 where 
     abs(t.amount_usd) >= 25000

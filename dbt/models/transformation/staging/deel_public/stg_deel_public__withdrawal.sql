@@ -82,4 +82,4 @@ select
     -- Semi-structured data
     payload,
     rates
-from {{ active_snapshot('deel_public__withdrawal_ref_snapshot') }}
+from {{ active_snapshot('deel_public__withdrawal_snapshot') }}

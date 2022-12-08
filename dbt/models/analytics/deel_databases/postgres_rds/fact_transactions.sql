@@ -1,63 +1,73 @@
-{{ config(
-    materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["hourly", "transform"]
-) }}
-
--- noqa: disable=PRS
+{{
+  config(
+    materialized = 'table',
+    schema = 'payments',
+    tags = ['hourly']
+  )
+}}
 
 with conversion as (
     select
-        fxt.conversion_date::date as conversion_date,
-        fxt.to_currency,
-        avg(fxt.rate) as rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 )
 
 select
-    t.transaction_id,
-    t.profile_id,
-    t.contract_id,
-    t.invoice_id,
-    t.advance_id,
-    t.item_id,
-    t.deel_card_tx_id as card_transaction_id,
-    t.repayment_id,
-    t.transaction_type,
-    t.pending,
-    t.team_id,
-    t.created_at,
-    t.updated_at,
-    t.completed_at,
-    abs(t.amount) as amount_local_currency,
-    t.currency as transaction_currency,
-    -- apply conversion directly here
-    iff(t.currency in ('USD', 'USDC'), 1, coalesce(i.currency_rates['rates'][t.currency], wi.rates['rates'][t.currency], fx.rate)::numeric(38,8)) as currency_fx_rate,
-    abs(t.amount) / currency_fx_rate as amount_usd,
-    coalesce(c.country, wi.payload['address']['country'], ts.country, org.legal_entity_country_code, pr.country, 'Unknown') as transaction_country,
-    coalesce(i.payment_method, wi.used_psp, wm.payment_method) as used_psp
+    -- IDs
+    tr.transaction_id,
+    tr.profile_id,
+    tr.contract_id,
+    tr.invoice_id,
+    tr.advance_id,
+    tr.item_id,
+    tr.card_transaction_id,
+    tr.repayment_id,
+    tr.team_id,
+
+    -- Strings
+    tr.transaction_type,
+    tr.pending,
+    coalesce(i.payment_method, wi.used_psp, wm.payment_method) as used_psp,
+    tr.transaction_currency,
+    coalesce(c.country, wi.payload['address']['country'], t.country, o.legal_entity_country_code, p.country, 'Unknown') as transaction_country,
+
+    -- Numerics
+    abs(tr.amount) as amount_local_currency,
+    iff(tr.transaction_currency in ('USD', 'USDC'), 1, coalesce(i.currency_rates['rates'][tr.transaction_currency], wi.rates['rates'][tr.transaction_currency], fx.fx_rate)::numeric(38,8)) as currency_fx_rate, -- apply conversion directly here
+    abs(tr.amount) / currency_fx_rate as amount_usd,
+
+    -- Booleans
+
+    -- Dates
+
+    -- Timestamps
+    tr.completed_at,
+    tr.created_at,
+    tr.updated_at
+
+    -- Semi-structured data
 from
-    {{ active_snapshot('transactions_snapshot') }} as t
+    {{ ref('stg_transactions') }} as tr
     left join {{ ref('base_invoices') }} as i
-        on i.invoice_id = t.invoice_id
-    left join {{ active_snapshot('withdrawal_snapshot') }} as wi
-        on wi.transaction_id = t.transaction_id
+        on i.invoice_id = tr.invoice_id
+    left join {{ active_snapshot('deel_public__withdrawal_snapshot') }} as wi
+        on wi.internal_tx_id = tr.transaction_id
     left join {{ active_snapshot('withdraw_method_snapshot') }} as wm
-        on wm.withdraw_method_id = wi.transaction_id
+        on wm.withdraw_method_id = wi.internal_tx_id
     left join {{ active_snapshot('contract_snapshot') }} as c
-        on c.contract_id = t.contract_id
-    left join {{ ref('dim_team') }} as ts
-        on ts.team_id = t.team_id
-    left join {{ ref('dim_organization') }} as org
-        on org.organization_id = ts.organization_id
-    left join {{ active_snapshot('profile_snapshot') }} as pr
-        on pr.profile_id = t.profile_id
-    left join conversion fx
-        on t.currency = fx.to_currency
-        and t.created_at::date = fx.conversion_date
-where
-    {{ filter_out_test_profile_id('t.profile_id') }} -- TODO: this should be only in one place before/after snapshot
-    and {{ filter_out_test_contract_id('t.contract_id') }} -- TODO: this should be only in one place before/after snapshot
-    and {{ filter_out_test_team_id('t.team_id') }} -- TODO: this should be only in one place before/after snapshot
+        on c.contract_id = tr.contract_id
+    left join conversion as fx
+        on tr.transaction_currency = fx.to_currency
+        and tr.created_at::date = fx.conversion_date
+    left join {{ ref('base_team') }} as t
+        on t.team_id = tr.team_id
+    left join {{ ref('dim_organization') }} as o
+        on o.organization_id = t.organization_id
+    left join {{ ref('base_profile') }} as p
+        on p.profile_id = tr.profile_id
+where {{ filter_out_test_data(profile_id_field = 'tr.profile_id',
+                            contract_id_field = 'tr.contract_id',
+                            team_id_field = 'tr.team_id') }}

@@ -235,23 +235,6 @@ models:
         - name: amount
           description: Shows the amount for each aggregated liability
 
-    - name: fact_forex
-      description: |
-        Shows the historical FX echange rate for each currency.
-        Table links many-to-many days and currencies and therefore has no primary key.
-      columns:
-        - name: conversion_date
-          description: Shows the conversion date
-
-        - name: from_currency
-          description: Shows the original currency to be exchanged
-
-        - name: to_currency
-          description: Shows the destination currency to be exchanged
-
-        - name: fx_rate
-          description: Shows the actual currency fx exchange rate for that given day and currencies combination
-
     - name: fact_fx_exposure
       description: |
         .Calculation to see the current FX Exposure in each currency.

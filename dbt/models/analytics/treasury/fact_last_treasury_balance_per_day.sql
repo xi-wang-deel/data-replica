@@ -12,7 +12,7 @@ with balances_snapshot as (
 
 forex_daily as (
     select *
-    from {{ ref('fact_forex') }}
+    from {{ ref('int_forex') }}
 ),
 
 dim_date as (

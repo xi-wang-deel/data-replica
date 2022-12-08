@@ -33,4 +33,4 @@ select
 
     -- Semi-structured data
     data
-from {{ active_snapshot('deel_payments__withdrawal_notification_ref_snapshot') }}
+from {{ active_snapshot('deel_payments__withdrawal_notification_snapshot') }}

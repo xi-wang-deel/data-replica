@@ -9,7 +9,7 @@
 
 with payments as (
     select *
-    from {{ ref('stg_deel_payments__payment_ref') }}
+    from {{ ref('stg_deel_payments__payment') }}
 ),
 
 conversion as (
@@ -18,7 +18,7 @@ conversion as (
         from_currency,
         to_currency,
         fx_rate
-    from {{ ref('int_forex_ref') }}
+    from {{ ref('int_forex') }}
 )
 
 select
@@ -33,7 +33,6 @@ select
     p.status,
     p.provider,
     p.country,
-    p.error_message,
     p.bank_data_currency,
     p.currency,
     p.to_currency,
@@ -51,6 +50,7 @@ select
 
     -- Booleans
     p.is_error,
+    p.error_message,
 
     -- Dates
 

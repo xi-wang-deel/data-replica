@@ -2,5 +2,5 @@ version: 2
 
 models:
 
-  - name: stg_transactions_ref
+  - name: stg_transactions
     description: |

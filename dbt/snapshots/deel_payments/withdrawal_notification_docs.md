@@ -9,7 +9,7 @@ The withdrawal notification type:
 {% enddocs %}
 
 {% docs deel_payments_withdrawal_notification__notes %}
-Deprecated column. Was never used
+Deprecated column. Was never used - Notes regarding the withdrawal notification
 {% enddocs %}
 
 {% docs deel_payments_withdrawal_notification__data %}
@@ -23,6 +23,7 @@ JSON object with provider withdrawal attempt response data.
 {% enddocs %}
 
 {% docs deel_payments_withdrawal_notification__completed_at %}
+Default field for action completed, null in this table
 {% enddocs %}
 
 {% docs deel_payments_withdrawal_notification__updated_at %}
@@ -37,7 +38,7 @@ The status of the payment:
 {% enddocs %}
 
 {% docs deel_payments_withdrawal_notification__provider %}
-The provider in which the withdrawal was made.
+The provider in which the withdrawal was made. Examples: 'bts', 'dlocal', 'jpmorgan', 'revolut', 'wise'
 {% enddocs %}
 
 {% docs deel_payments_withdrawal_notification__payment_id %}
@@ -47,9 +48,11 @@ Integer id reference for Payments table.
 {% docs deel_payments_withdrawal_notification__external_ref %}
 Before the payment is COMPLETED this column references to the external payment reference. 
 After the withdrawal is COMPLETED it references the same payment_id row in Payments table.
+External withdrawal reference.
 {% enddocs %}
 
 {% docs deel_payments_withdrawal_notification__is_known_error %}
+True/False
 {% enddocs %}
 
 {% docs deel_payments_withdrawal_notification__rfi_type %}

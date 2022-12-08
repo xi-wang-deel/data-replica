@@ -21,7 +21,7 @@ invoice_data_contractor as (
 --         fw.withdrawer_profile_id as contractor_profile_id,
 --         min(fw.paid_at)::timestamp_ntz as first_paid_invoice_at
 --     from {{ ref('dim_profile') }} dp
---     inner join {{ ref('fact_withdrawal') }} fw -- only the contractors with withdrawals
+--     inner join {{ ref('fact_withdrawals') }} fw -- only the contractors with withdrawals
 --         on fw.withdrawer_profile_id = dp.profile_id
 --             and dp.profile_type = 'contractor'
 --     where fw.status = 'paid'

@@ -9,7 +9,7 @@
 
 with withdrawals as (
     select *
-    from {{ ref('stg_deel_public__withdrawal_ref') }}
+    from {{ ref('stg_deel_public__withdrawal') }}
 ),
 
 conversion as (
@@ -18,12 +18,12 @@ conversion as (
         from_currency,
         to_currency,
         fx_rate
-    from {{ ref('int_forex_ref') }}
+    from {{ ref('int_forex') }}
 ),
 
 transactions as (
     select *
-    from {{ ref('stg_transactions_ref') }}
+    from {{ ref('stg_transactions') }}
 )
 
 select

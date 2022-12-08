@@ -1,7 +1,7 @@
 version: 2
 
 snapshots:
-  - name: deel_public__withdrawal_ref_snapshot
+  - name: deel_public__withdrawal_snapshot
     description: |
       Data Owner: Anthony Li
 

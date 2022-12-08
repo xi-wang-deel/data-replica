@@ -73,7 +73,7 @@ withdrawals as (
     select
         cast(date_trunc('month', created_at) as date) as month,
         count(withdrawal_id) as counts
-    from {{ ref('fact_withdrawal') }}
+    from {{ ref('fact_withdrawals') }}
     where status = 'paid'
     group by 1
 ),

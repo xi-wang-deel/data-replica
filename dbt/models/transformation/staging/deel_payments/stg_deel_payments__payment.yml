@@ -1,0 +1,116 @@
+version: 2
+
+models:
+
+  - name: stg_deel_payments__payment
+    description: |
+      Data Owner: Anthony Li
+
+      DEV Owner: Pay-out
+
+      This model is for storing the active records for the deel_payments__payment_snapshot. Light transformations are performed here to make the payments data ready for further data modeling.
+
+    columns:
+      - name: payment_id
+        description: |
+          {{ doc("deel_payments_payment__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: transaction_id
+        description: |
+          {{ doc("deel_payments_payment__client_ref") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("deel_payments_payment__provider_ref") }}
+
+      - name: beneficiary_swift
+        description: |
+          {{ doc("deel_payments_payment__data_method_data_bic") }}
+
+      - name: intermediary_swift
+        description: |
+          {{ doc("deel_payments_payment__data_method_data_int_bic") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_payments_payment__status") }}
+        tests:
+          - accepted_values:
+              values: ['NEW','PENDING','PROCESSING','FAILED','SUCCEEDED']
+              config:
+                severity: warn
+
+      - name: provider
+        description: |
+          {{ doc("deel_payments_payment__provider") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_payments_payment__currency") }}
+
+      - name: to_currency
+        description: |
+          {{ doc("deel_payments_payment__fees_currency") }}
+
+      - name: fx_rate_currency
+        description: |
+          {{ doc("deel_payments_payment__fees_exchangeRate") }}
+
+      - name: settlement_currency
+        description: |
+          {{ doc("deel_payments_payment__settlement_currency") }}
+
+      - name: settlement_currency
+        description: |
+          {{ doc("deel_payments_payment__settlement_currency") }}
+
+      - name: bank_data_currency
+        description: |
+          {{ doc("deel_payments_payment__data_method_data_bank_data_currency") }}          
+
+      - name: country
+        description: |
+          {{ doc("deel_payments_payment__data_address_country") }}
+
+      - name: legal_type
+        description: |
+          {{ doc("deel_payments_payment__data_legal_type") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_payments_payment__amount") }}
+
+      - name: settlement_amount
+        description: |
+          {{ doc("deel_payments_payment__settlement_amount") }}
+
+      - name: is_error
+        description: |
+          {{ doc("deel_payments_payment__result_is_error") }}
+
+      - name: error_message
+        description: |
+          {{ doc("deel_payments_payment__result_error_message") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payments_payment__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payments_payment__updated_at") }}
+
+      - name: result
+        description: |
+          {{ doc("deel_payments_payment__result") }}
+
+      - name: fees
+        description: |
+          {{ doc("deel_payments_payment__fees") }}
+
+      - name: data
+        description: |
+          {{ doc("deel_payments_payment__data") }}

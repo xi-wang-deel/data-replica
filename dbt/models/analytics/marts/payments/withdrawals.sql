@@ -54,4 +54,4 @@ select
     updated_at
 
     -- Semi-structured data
-from {{ ref('fact_withdrawals_ref') }}
+from {{ ref('fact_withdrawals') }}

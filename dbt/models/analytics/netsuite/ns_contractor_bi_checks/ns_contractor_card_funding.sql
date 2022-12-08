@@ -54,7 +54,7 @@ select
 
 from
      {{ ref('ns_transactions') }} as ci
-    left join {{ ref('fact_withdrawal') }} as fi
+    left join {{ ref('fact_withdrawals') }} as fi
         on fi.withdrawal_id = ci.entity_id
         and ci.je_event_type in ('CARD_FUNDS_ADDED')
      left join {{ ref('fact_transactions') }} as ft

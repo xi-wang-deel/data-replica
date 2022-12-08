@@ -10,12 +10,12 @@
 
 with withdrawal_notifications as (
     select *
-    from {{ ref('fact_withdrawal_notifications_ref') }}
+    from {{ ref('fact_withdrawal_notifications') }}
 ),
 
 payments as (
     select *
-    from {{ ref('fact_payments_ref') }}
+    from {{ ref('fact_payments') }}
 )
 
 select

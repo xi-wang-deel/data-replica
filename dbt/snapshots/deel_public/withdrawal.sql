@@ -1,4 +1,4 @@
-{% snapshot deel_public__withdrawal_ref_snapshot %}
+{% snapshot deel_public__withdrawal_snapshot %}
 
 {{
   config(

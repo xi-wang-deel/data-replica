@@ -59,7 +59,7 @@ select
 
 from 
     {{ ref('ns_transactions') }} as ci
-    left join {{ ref('fact_withdrawal') }} as fi
+    left join {{ ref('fact_withdrawals') }} as fi
         on fi.transaction_id = ci.entity_id
         and ci.je_event_type = 'CONTRACTOR_WITHDRAWAL'
     left join {{ ref('transactional_revenue') }} as tl
