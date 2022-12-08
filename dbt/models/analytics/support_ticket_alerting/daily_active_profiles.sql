@@ -12,7 +12,7 @@
 {% set login_activity_window_str = '2 week' %}
 -- Only save data into table since min_date, to save storage
 -- we intend not to use more than 10 weeks worth of data for alerting
-{% set daily_active_profiles_min_date_str  = '2022-01-01' %}
+{% set daily_active_profiles_min_date_str  = '2022-06-20' %}
 
 with
 
