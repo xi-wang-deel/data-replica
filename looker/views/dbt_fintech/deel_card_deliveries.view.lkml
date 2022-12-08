@@ -64,6 +64,7 @@ view: deel_card_deliveries {
     type: time
     timeframes: [
       raw,
+      time,
       date,
       week,
       month,
@@ -113,8 +114,50 @@ view: deel_card_deliveries {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  ###### CUSTOM DIMENSIONS ###########
+
+  dimension: hours_from_order_to_sent{
+    type: number
+    sql: datediff(minute, ${order_time}, ${sent_time})/60 ;;
+    description: "Time in hours from card order to sent."
+  }
+
+  ###### MEASURES #########
+
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [detail*]
   }
+
+  measure: count_delivered {
+    type: count_distinct
+    filters: {
+      field: is_delivered
+      value: "Yes"
+    }
+    sql: ${delivery_id};;
+    drill_fields: [detail*]
+  }
+
+  measure: pct_delivered {
+    label: "% Delivered"
+    type: number
+    sql: 1.00 * ${count_delivered}/nullif(${count},0) ;;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+  }
+
+  #######################
+
+
+  # ----- Sets of fields for drilling ------
+  set: detail {
+    fields: [
+      card_id,
+      delivery_id,
+      sent_time.id,
+      brands.is_delivered,
+    ]
+  }
+
 }

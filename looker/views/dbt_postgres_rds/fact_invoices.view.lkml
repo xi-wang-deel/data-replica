@@ -13,6 +13,11 @@ view: fact_invoices {
     sql: ${TABLE}."ADJUSTMENT" ;;
   }
 
+  dimension: is_adjusted {
+    type: yesno
+    sql: case when ${adjustment} <> 0.00 then true end ;;
+  }
+
   dimension: amount {
     type: number
     sql: ${TABLE}."AMOUNT" ;;
@@ -1012,6 +1017,18 @@ view: fact_invoices {
     sql: ${TABLE}."REFUND_FOR" ;;
   }
 
+  dimension: is_full_refund {
+    type: yesno
+    sql: ${TABLE}."IS_FULL_REFUND" ;;
+  }
+
+  dimension: is_full_credit_note {
+    type: yesno
+    sql:
+        case
+            when ${type} = 'CREDIT_NOTE' and ${is_full_refund} = 'Yes' then true end ;;
+  }
+
   #####################
   # CUSTOM DIMENSIONS #
   #####################
@@ -1123,6 +1140,19 @@ view: fact_invoices {
           else '3) after due date'
         end ;;
   }
+
+  dimension: hs_from_issued_to_paid {
+    type: number
+    value_format: "0.00"
+    sql: datediff(hour, ${issued_time},  ${paid_time});;
+  }
+
+  dimension: hs_from_issued_to_paid_inside_sla {
+    type: yesno
+    sql: case when ${hs_from_issued_to_paid} <= 24 then true else false end;;
+    description: "To Flag if time from issued to paid took place within SLA (24h)."
+  }
+
 
   parameter: timeframe_picker {
     label: "Date Aggregation"
@@ -1288,6 +1318,20 @@ view: fact_invoices {
     sql: case
           when ${days_paid_before_due} < 0 then ${transaction_id}
         end;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_adjusted_invoices {
+    type: count_distinct
+    filters: [is_adjusted: "Yes"]
+    sql:case when ${is_adjusted} = 'Yes' then ${invoice_id} end;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_full_credit_notes {
+    type: count_distinct
+    filters: [is_full_credit_note: "Yes"]
+    sql:case when ${is_full_credit_note} = 'Yes' then ${invoice_id} end;;
     drill_fields: [detail*]
   }
 
@@ -1494,6 +1538,27 @@ view: fact_invoices {
     type: sum
     group_label: "Invoice Component Breakdown by Type"
     sql: ${total_contractor_services_usd} ;;
+  }
+
+  measure: count_hs_from_issued_to_paid_inside_sla {
+    label: "Count Invoices paid inside SLA (24h)"
+    type: count_distinct
+    filters: {
+      field: hs_from_issued_to_paid_inside_sla
+      value: "Yes"
+    }
+    sql: ${invoice_id};;
+    drill_fields: [detail*]
+    description: "Count Invoices that were paid inside SLA (24h from issued to paid)."
+  }
+
+  measure: pct_autopay_inside_sla {
+    label: "% paid inside SLA (24h)"
+    type: number
+    sql: 1.00 * ${count_hs_from_issued_to_paid_inside_sla}/nullif(${count},0) ;;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "% Invoices that were paid inside SLA (24h from issued to paid)."
   }
 
 
