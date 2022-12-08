@@ -19,6 +19,6 @@ select
     created_at,
     updated_at,
     deleted_at,
-    row_number() over (partition by ORGANIZATIONID order by CREATEDAT) as sequence_number_of_entity_per_org
+    row_number() over (partition by organization_id order by created_at) as sequence_number_of_entity_per_org
 from
     {{ active_snapshot('legal_entities_snapshot') }}
