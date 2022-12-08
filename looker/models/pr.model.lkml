@@ -80,13 +80,13 @@ explore: child_invoices {
 
 }
 
-explore: fact_withdrawal {
+explore: withdrawals {
   sql_always_where: ${status} = 'paid' and ${paid_raw} is not null ;;
   label: "Public Relations Withdrawals"
   join: fact_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_withdrawal.withdrawer_profile_id} = ${fact_contracts.contractor_profile_id}
+    sql_on: ${withdrawals.withdrawer_profile_id} = ${fact_contracts.contractor_profile_id}
     AND ${fact_contracts.is_latest_contract_for_contractor} = true;;
   }
 
@@ -125,16 +125,16 @@ explore: fact_withdrawal {
     sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
   }
 
-  join: fact_payments {
+  join: payments {
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_withdrawal.transaction_id} = ${fact_payments.client_ref};;
+    sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
   }
 
   join: withdrawal_notifications {
-    from: fact_withdrawal_notification
+    from: withdrawal_notifications
     type: left_outer
     relationship: many_to_one
-    sql_on: ${withdrawal_notifications.payment_id} = ${fact_payments.payment_id};;
+    sql_on: ${withdrawal_notifications.payment_id} = ${payments.payment_id};;
   }
 }

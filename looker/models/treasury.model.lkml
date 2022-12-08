@@ -133,24 +133,24 @@ explore: financial_account {
     sql_on: ${fact_invoices.contract_id} = ${fact_contracts.contract_id} ;;
   }
 
-  join: fact_withdrawal {
+  join: withdrawals {
     type: left_outer
     relationship: many_to_one
     sql_on: lower(${reconciliations.deel_platform_type}) = 'withdrawal'
-      and ${reconciliations.deel_platform_id} = ${fact_withdrawal.withdrawal_id};;
+      and ${reconciliations.deel_platform_id} = ${withdrawals.withdrawal_id};;
   }
 
   join: withdrawal_notifications {
-    from: fact_withdrawal_notification
+    from: withdrawal_notifications
     type: left_outer
     relationship: many_to_one
-    sql_on: ${withdrawal_notifications.payment_id} = ${fact_payments.payment_id};;
+    sql_on: ${withdrawal_notifications.payment_id} = ${payments.payment_id};;
   }
 
-  join: fact_payments {
+  join: payments {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_withdrawal.transaction_id} = ${fact_payments.client_ref};;
+    sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
   }
 
   join: team {

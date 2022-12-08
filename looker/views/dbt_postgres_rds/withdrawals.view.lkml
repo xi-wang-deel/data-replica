@@ -1,5 +1,5 @@
-view: fact_withdrawal {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_WITHDRAWAL"
+view: withdrawals {
+  sql_table_name: "DBT_PAYMENTS"."WITHDRAWALS"
     ;;
 
   dimension: approval_required_reason {
@@ -65,11 +65,6 @@ view: fact_withdrawal {
     sql: CAST(${TABLE}."PAID_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: payload {
-    type: string
-    sql: ${TABLE}."PAYLOAD" ;;
-  }
-
   dimension: payment_method {
     type: string
     sql: ${TABLE}."PAYMENT_METHOD" ;;
@@ -101,11 +96,6 @@ view: fact_withdrawal {
   dimension: purpose {
     type: string
     sql: ${TABLE}."PURPOSE" ;;
-  }
-
-  dimension: rates {
-    type: string
-    sql: ${TABLE}."RATES" ;;
   }
 
   dimension: reference {
@@ -185,12 +175,20 @@ view: fact_withdrawal {
 
   dimension: created_date_category {
     type: string
-    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+    sql: case
+          when datediff('day',${TABLE}."CREATED_AT",current_date()) > 30 then ' 30 days +'
+          else to_char(${TABLE}."CREATED_AT",'yyyy-mm-dd')
+        end ;;
   }
 
   dimension: account_number {
     type: string
     sql: ${TABLE}."ACCOUNT_NUMBER" ;;
+  }
+
+  dimension: skip_fees {
+    type: yesno
+    sql: ${TABLE}."SKIP_FEES" ;;
   }
 
   ##################

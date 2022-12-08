@@ -1,5 +1,5 @@
-view: fact_payments {
-  sql_table_name: "DBT_PAYMENTS"."FACT_PAYMENTS"
+view: payments {
+  sql_table_name: "DBT_PAYMENTS"."PAYMENTS"
     ;;
 
   dimension: amount {
@@ -41,33 +41,9 @@ view: fact_payments {
     sql: ${TABLE}."CURRENCY" ;;
   }
 
-  dimension: data {
-    type: string
-    sql: ${TABLE}."DATA" ;;
-  }
-
-  dimension_group: deleted {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
   dimension: error_message {
     type: string
     sql: ${TABLE}."ERROR_MESSAGE" ;;
-  }
-
-  dimension: fees {
-    type: string
-    sql: ${TABLE}."FEES" ;;
   }
 
   dimension: fx_rate_currency {
@@ -110,11 +86,6 @@ view: fact_payments {
     type: string
     description: "Uses saved withdrawal method settings: PRIVATE - withdrawals to own account, BUSINESS - to someone else’s account"
     sql: ${TABLE}."LEGAL_TYPE" ;;
-  }
-
-  dimension: result {
-    type: string
-    sql: ${TABLE}."RESULT" ;;
   }
 
   dimension: settlement_amount {

@@ -1,5 +1,5 @@
-view: fact_withdrawal_notification {
-  sql_table_name: "DBT_PAYMENTS"."FACT_WITHDRAWAL_NOTIFICATION"
+view: withdrawal_notifications {
+  sql_table_name: "DBT_PAYMENTS"."WITHDRAWAL_NOTIFICATIONS"
     ;;
 
   dimension_group: completed {
@@ -154,6 +154,48 @@ view: fact_withdrawal_notification {
     sql: CAST(${TABLE}."LINKED_PAYMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: moved_to_in_progress {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."MOVED_TO_IN_PROGRESS_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: moved_to_completed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."MOVED_TO_COMPLETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: linked_to_withdrawal {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LINKED_TO_WITHDRAWAL_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
 
 ############
 #---SETS---#
@@ -233,25 +275,25 @@ view: fact_withdrawal_notification {
   measure: days_payment_created_to_notification_created {
     type:  average
     group_label: "Processing times"
-    sql: ${TABLE}."DAYS_PAYMENT_CREATED_TO_NOTIFICATION_CREATED" ;;
+    sql: timestampdiff(hour, ${linked_payment_created_raw}, ${created_raw}) / 24 ;;
   }
 
   measure: days_notification_created_to_linked_to_payment {
     type:  average
     group_label: "Processing times"
-    sql: ${TABLE}."DAYS_NOTIFICATION_CREATED_TO_LINKED_TO_PAYMENT" ;;
+    sql: timestampdiff(hour, ${created_raw}, ${linked_to_withdrawal_raw}) / 24 ;;
   }
 
   measure: days_linked_to_payment_to_completed {
     type:  average
     group_label: "Processing times"
-    sql: ${TABLE}."DAYS_LINKED_TO_PAYMENT_TO_COMPLETED" ;;
+    sql: timestampdiff(hour, ${linked_to_withdrawal_raw}, ${moved_to_completed_raw}) / 24 ;;
   }
 
   measure: days_payment_created_to_completed {
     type:  average
     group_label: "Processing times"
-    sql: ${TABLE}."DAYS_PAYMENT_CREATED_TO_COMPLETED" ;;
+    sql: timestampdiff(hour, ${created_raw}, ${moved_to_completed_raw}) / 24 ;;
   }
 
   measure: pct_not_linked_with_payment {

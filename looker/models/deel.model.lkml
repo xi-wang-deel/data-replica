@@ -500,28 +500,28 @@ explore: teams {
   }
 }
 
-explore: fact_withdrawal {
-  join: fact_payments {
+explore: withdrawals {
+  join: payments {
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_withdrawal.transaction_id} = ${fact_payments.client_ref};;
+    sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
   }
   join: dim_automation_rule {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_withdrawal.automation_rule_id} = ${dim_automation_rule.automation_rule_id};;
+    sql_on: ${withdrawals.automation_rule_id} = ${dim_automation_rule.automation_rule_id};;
   }
   join: withdrawal_notifications {
-    from: fact_withdrawal_notification
+    from: withdrawal_notifications
     type: left_outer
     relationship: many_to_one
-    sql_on: ${withdrawal_notifications.payment_id} = ${fact_payments.payment_id};;
+    sql_on: ${withdrawal_notifications.payment_id} = ${payments.payment_id};;
   }
   join: contractor {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_withdrawal.withdrawer_profile_id} = ${contractor.profile_id} ;;
+    sql_on: ${withdrawals.withdrawer_profile_id} = ${contractor.profile_id} ;;
   }
   join: contractor_country {
     from: dim_country
@@ -532,17 +532,17 @@ explore: fact_withdrawal {
 }
 
 explore: withdrawal_notifications {
-  from: fact_withdrawal_notification
-  join: fact_payments {
+  from: withdrawal_notifications
+  join: payments {
     type: left_outer
     relationship: one_to_many
-    sql_on: ${withdrawal_notifications.payment_id} = ${fact_payments.payment_id};;
+    sql_on: ${withdrawal_notifications.payment_id} = ${payments.payment_id};;
   }
-  join: fact_withdrawal {
-    from: fact_withdrawal
+  join: withdrawals {
+    from: withdrawals
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_withdrawal.transaction_id} = ${fact_payments.client_ref};;
+    sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
   }
 }
 

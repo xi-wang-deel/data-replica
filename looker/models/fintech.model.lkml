@@ -164,7 +164,7 @@ explore: payment_transactions {
 }
 
 explore: withdrawal_notifications {
-  from: fact_withdrawal_notification
+  from: withdrawal_notifications
 }
 
 explore: payment_classifier_automation_rate {}
