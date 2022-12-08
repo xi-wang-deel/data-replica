@@ -56,8 +56,71 @@ view: dim_legal_entity {
     sql: ${TABLE}."CITY" ;;
   }
 
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deleted_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: sequence_number_of_entity_per_org {
+    type: number
+    sql: ${TABLE}."SEQUENCE_NUMBER_OF_ENTITY_PER_ORG" ;;
+  }
+
+  ##### MEASURES #####
+
   measure: count {
     type: count
     drill_fields: [legal_entity_name]
   }
+
+  measure: count_entities {
+    type: count_distinct
+    sql: ${legal_entity_id} ;;
+  }
+
+  measure: count_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+  }
+
+  measure: entities_per_organization {
+    type: number
+    value_format: "0.00"
+    sql: ${count_entities} / nullif(${count_organizations},0);;
+  }
+
 }

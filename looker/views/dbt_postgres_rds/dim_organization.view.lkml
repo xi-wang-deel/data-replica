@@ -29,6 +29,20 @@ view: dim_organization {
     label: "View Org in Admin"
   }
 
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+
   dimension_group: first_deposit {
     type: time
     timeframes: [
