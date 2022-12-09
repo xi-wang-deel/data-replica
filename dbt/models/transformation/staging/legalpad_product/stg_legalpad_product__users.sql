@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'view',
-    schema = 'legalpad_product',
+    schema = 'product_legalpad',
     tags = ['legalpad']
   )
 }}
@@ -18,6 +18,7 @@ with source as (
         type as user_type,
         first_name as user_first_name,
         last_name as user_last_name,
+        concat(user_first_name, ' ', user_last_name) as user_full_name,
         email as email,
         state as state,
         old_email as old_email,

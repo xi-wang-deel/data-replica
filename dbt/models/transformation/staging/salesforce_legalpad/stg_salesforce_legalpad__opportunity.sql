@@ -42,6 +42,7 @@ with source as (
 
         -- numerics
         amount,
+        probability,
 
         -- dates
         close_date,
@@ -60,5 +61,5 @@ with source as (
     where is_deleted = false
     )
 
-select *
-from source
+    select *
+    from source

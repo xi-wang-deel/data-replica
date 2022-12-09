@@ -1,9 +1,9 @@
--- base_legalpad_salesforce_products_pricebook.sql
+-- int_salesforce_legalpad_products_pricebook.sql
 
 {{
   config(
     materialized = 'view',
-    schema = 'mobility',
+    schema = 'sales_legalpad',
     unique_key = 'product_id',
     tags = ['legalpad']
   )

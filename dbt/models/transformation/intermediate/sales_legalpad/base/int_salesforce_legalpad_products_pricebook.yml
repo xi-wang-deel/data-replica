@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: base_legalpad_salesforce_products_pricebook
+  - name: int_salesforce_legalpad_products_pricebook
     description: |
       Owner: Elijah Evans
       

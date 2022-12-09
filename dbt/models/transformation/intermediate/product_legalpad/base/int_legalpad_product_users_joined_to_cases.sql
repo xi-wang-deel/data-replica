@@ -1,9 +1,9 @@
--- base_users_joined_to_cases.sql
+-- int_legalpad_product_users_joined_to_cases.sql
 
 {{
   config(
     materialized = 'view',
-    schema = 'legalpad_product',
+    schema = 'product_legalpad',
     tags = ['legalpad']
   )
 }}
@@ -15,9 +15,7 @@ with users_clean as (
         state,
         user_first_name,
         user_last_name,
-        concat(
-            stg_legalpad_product__users.user_first_name, ' ', stg_legalpad_product__users.user_last_name
-        ) as user_full_name,
+        user_full_name,
         email,
         date_joined,
         phone_number,
@@ -34,9 +32,7 @@ with users_clean as (
 case_owners as (
     select
         stg_legalpad_product__users.user_id,
-        concat(
-            stg_legalpad_product__users.user_first_name, ' ', stg_legalpad_product__users.user_last_name
-        ) as case_owner_name
+        stg_legalpad_product__users.user_full_name as case_owner_name
     from {{ ref("stg_legalpad_product__users") }}
 ),
 

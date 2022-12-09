@@ -1,16 +1,16 @@
 version: 2
 
 models:
-  - name: base_legalpad_salesforce_beneficiaries
+  - name: int_salesforce_legalpad_cases
     description: |
       Owner: Elijah Evans
       
-      Base view for transformed beneficiary data flowing from Salesforce
+      Base view for transformed case data flowing from Salesforce
 
     columns:
-      - name: beneficiary_id
+      - name: sf_case_id
         description: |
-          {{ doc("beneficiary_id_lp") }}
+          {{ doc("sf_case_id_lp") }}
         tests:
           - unique
           - not_null:
