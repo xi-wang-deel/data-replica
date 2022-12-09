@@ -1,5 +1,5 @@
 view: qa_and_automation_kpis {
-    sql_table_name: "DBT_OKRS"."TEAM_KPIS_HISTORY"
+    sql_table_name: "DBT_EOR"."QA_AND_AUTOMATION_KPIS"
       ;;
 
     dimension: row_id {
