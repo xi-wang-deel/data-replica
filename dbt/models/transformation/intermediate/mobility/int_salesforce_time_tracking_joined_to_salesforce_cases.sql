@@ -41,7 +41,7 @@ join_time_tracking_to_cases as (
         cases.case_create_date,
         cases.case_type,
         cases.case_status,
-        cases.current_case_stage
+        cases.current_case_stage,
         sf_time_tracking.time_entry_id,
         sf_time_tracking.ttt_name,
         sf_time_tracking.ttt_date,
