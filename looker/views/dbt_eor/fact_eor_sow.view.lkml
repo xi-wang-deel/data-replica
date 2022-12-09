@@ -211,6 +211,11 @@ view: fact_eor_sow {
     sql: ${TABLE}."IS_INITIAL" ;;
   }
 
+  dimension: is_last_amendment {
+    type: yesno
+    sql: ${TABLE}."IS_LAST_AMENDMENT" ;;
+  }
+
   dimension: job_title {
     type: string
     sql: ${TABLE}."JOB_TITLE" ;;
