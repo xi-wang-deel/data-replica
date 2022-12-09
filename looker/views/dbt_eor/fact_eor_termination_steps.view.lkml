@@ -1180,11 +1180,11 @@ view: fact_eor_termination_steps {
 
 
 
-  dimension: Holidays_per_EA{
-    type: number
+  measure: Holidays_per_EA{
+    type: max
     sql:
     case
-        when ${eor_sow.holidays} is not null then ${eor_sow.holidays}
+        when ${eor_sow.holidays} is not null and ${eor_sow.is_last_amendment} = 'Yes' then ${eor_sow.holidays}
         when ${eor_sow.holidays} is null then ${eor_country_data.min_holiday}
     end;;
   }

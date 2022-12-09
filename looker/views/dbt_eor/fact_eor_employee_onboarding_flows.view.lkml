@@ -168,9 +168,9 @@ view: fact_eor_employee_onboarding_flows {
   }
 
   dimension: work_eligibility_data_onhold_eta_resume_date {
-    type: string
+    type: date
     group_label: "Work eligibility onhold details"
-    sql: ${TABLE}."WORK_ELIGIBILITY_DATA_ONHOLD_ETA_RESUME_DATE" ;;
+    sql: to_date(${TABLE}."WORK_ELIGIBILITY_DATA_ONHOLD_ETA_RESUME_DATE", 'YYYY/MM/DD') ;;
   }
 
   dimension: work_eligibility_data_onhold_reason {
@@ -707,6 +707,13 @@ view: fact_eor_employee_onboarding_flows {
   measure: count {
     type: count
     drill_fields: [detail*]
+    link: {label: "Deel actionable - review additional info - detailed list"  url: "{{ since_employee_provided_additional_info_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_additional_info_last_attempt+desc"}
+    link: {label: "Deel actionable - review compliance docs - detailed list"  url: "{{ since_employee_provided_compliance_docs_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_compliance_docs_last_attempt+desc"}
+    link: {label: "Deel actionable - review payroll & compliance - detailed list"  url: "{{ since_employee_provided_payroll_compliance_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_payroll_compliance_details_last_attempt+desc"}
+    link: {label: "Deel actionable - review work eligibility - detailed list"  url: "{{ since_employee_provided_work_eligibility_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_work_eligibility_details_last_attempt+desc"}
+    link: {label: "Deel actionable - send EA - detailed list"  url: "{{ since_awaiting_to_send_employee_agreement_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_awaiting_to_send_employee_agreement_last_attempt+desc"}
+    link: {label: "On-hold - work eligibility - detailed list"  url: "{{ since_since_work_eligibility_put_onhold_details._link }}&sorts=eor_employee_onboarding_flows.work_eligibility_data_onhold_eta_resume_date+asc"}
+    link: {label: "Paused - EA signing - detailed list"  url: "{{ since_ea_signing_paused_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_ea_signing_paused+desc"}
   }
 
   measure: count_countersigned {
@@ -778,8 +785,8 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last employee action - actionable by Deel"
     sql: ${duration_hours_since_employee_provided_additional_info_last_attempt}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*, duration_hours_since_employee_provided_additional_info_last_attempt]
     description: "AVG duration in hours between employee provided additional info and current timestamp."
+    link: {label: "Deel actionable - review additional info - detailed list"  url: "{{ since_employee_provided_additional_info_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_additional_info_last_attempt+desc"}
   }
 
   measure: avg_hours_since_employee_provided_employee_provided_compliance_docs_last_attempt {
@@ -787,8 +794,8 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last employee action - actionable by Deel"
     sql: ${duration_hours_since_employee_provided_compliance_docs_last_attempt}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*, duration_hours_since_employee_provided_compliance_docs_last_attempt]
     description: "AVG duration in hours between employee provided compliance docs and current timestamp."
+    link: {label: "Deel actionable - review compliance docs - detailed list"  url: "{{ since_employee_provided_compliance_docs_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_compliance_docs_last_attempt+desc"}
   }
 
   measure: avg_hours_since_employee_provided_employee_provided_payroll_compliance_details_last_attempt {
@@ -796,8 +803,8 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last employee action - actionable by Deel"
     sql: ${duration_hours_since_employee_provided_payroll_compliance_details_last_attempt}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*, duration_hours_since_employee_provided_payroll_compliance_details_last_attempt]
     description: "AVG duration in hours between employee provided payroll compliance details and current timestamp."
+    link: {label: "Deel actionable - review payroll & compliance - detailed list"  url: "{{ since_employee_provided_payroll_compliance_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_payroll_compliance_details_last_attempt+desc"}
   }
 
   measure: avg_hours_since_employee_provided_employee_provided_work_eligibility_details_last_attempt {
@@ -805,8 +812,8 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last employee action - actionable by Deel"
     sql: ${duration_hours_since_employee_provided_work_eligibility_details_last_attempt}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*, duration_hours_since_employee_provided_work_eligibility_details_last_attempt]
     description: "AVG duration in hours between employee provided work eligibility details and current timestamp."
+    link: {label: "Deel actionable - review work eligibility - detailed list"  url: "{{ since_employee_provided_work_eligibility_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_work_eligibility_details_last_attempt+desc"}
   }
 
   measure: avg_hours_since_awaiting_to_send_employee_agreement_last_attempt {
@@ -814,8 +821,8 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last employee action - actionable by Deel"
     sql: ${duration_hours_since_awaiting_to_send_employee_agreement_last_attempt}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*, duration_hours_since_awaiting_to_send_employee_agreement_last_attempt]
     description: "AVG duration in hours between EA is ready to be sent and current timestamp."
+    link: {label: "Deel actionable - send EA - detailed list"  url: "{{ since_awaiting_to_send_employee_agreement_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_awaiting_to_send_employee_agreement_last_attempt+desc"}
   }
 
   # Actionable by Deel - Count SLA at risk
@@ -824,35 +831,35 @@ view: fact_eor_employee_onboarding_flows {
     type: count
     group_label: "SLA as risk"
     filters: [duration_hours_since_employee_provided_additional_info_last_attempt: ">=22 and <24"]
-    drill_fields: [detail*, duration_hours_since_employee_provided_additional_info_last_attempt]
+    link: {label: "Deel actionable - review additional info - detailed list"  url: "{{ since_employee_provided_additional_info_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_additional_info_last_attempt+desc"}
   }
 
   measure: count_sla_at_risk_duration_hours_since_employee_provided_compliance_docs {
     type: count
     group_label: "SLA as risk"
     filters: [duration_hours_since_employee_provided_compliance_docs_last_attempt: ">=22 and <24"]
-    drill_fields: [detail*, duration_hours_since_employee_provided_compliance_docs_last_attempt]
+    link: {label: "Deel actionable - review compliance docs - detailed list"  url: "{{ since_employee_provided_compliance_docs_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_compliance_docs_last_attempt+desc"}
   }
 
   measure: count_sla_at_risk_duration_hours_since_employee_provided_payroll_compliance_details {
     type: count
     group_label: "SLA as risk"
     filters: [duration_hours_since_employee_provided_payroll_compliance_details_last_attempt: ">=22 and <24"]
-    drill_fields: [detail*, duration_hours_since_employee_provided_payroll_compliance_details_last_attempt]
+    link: {label: "Deel actionable - review payroll & compliance - detailed list"  url: "{{ since_employee_provided_payroll_compliance_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_payroll_compliance_details_last_attempt+desc"}
   }
 
   measure: count_sla_at_risk_duration_hours_since_employee_provided_work_eligibility_details {
     type: count
     group_label: "SLA as risk"
     filters: [duration_hours_since_employee_provided_work_eligibility_details_last_attempt: ">=22 and <24"]
-    drill_fields: [detail*, duration_hours_since_employee_provided_work_eligibility_details_last_attempt]
+    link: {label: "Deel actionable - review work eligibility - detailed list"  url: "{{ since_employee_provided_work_eligibility_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_work_eligibility_details_last_attempt+desc"}
   }
 
   measure: count_sla_at_risk_duration_hours_since_awaiting_to_send_employee_agreement {
     type: count
     group_label: "SLA as risk"
     filters: [duration_hours_since_awaiting_to_send_employee_agreement_last_attempt: ">=22 and <24"]
-    drill_fields: [detail*, duration_hours_since_awaiting_to_send_employee_agreement_last_attempt]
+    link: {label: "Deel actionable - send EA - detailed list"  url: "{{ since_awaiting_to_send_employee_agreement_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_awaiting_to_send_employee_agreement_last_attempt+desc"}
   }
 
 
@@ -862,35 +869,35 @@ view: fact_eor_employee_onboarding_flows {
     type: count
     group_label: "SLA missed"
     filters: [duration_hours_since_employee_provided_additional_info_last_attempt: ">=24"]
-    drill_fields: [detail*, duration_hours_since_employee_provided_additional_info_last_attempt]
+    link: {label: "Deel actionable - review additional info - detailed list"  url: "{{ since_employee_provided_additional_info_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_additional_info_last_attempt+desc"}
   }
 
   measure: count_sla_missed_duration_hours_since_employee_provided_compliance_docs {
     type: count
     group_label: "SLA missed"
     filters: [duration_hours_since_employee_provided_compliance_docs_last_attempt: ">=24"]
-    drill_fields: [detail*, duration_hours_since_employee_provided_compliance_docs_last_attempt]
+    link: {label: "Deel actionable - review compliance docs - detailed list"  url: "{{ since_employee_provided_compliance_docs_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_compliance_docs_last_attempt+desc"}
   }
 
   measure: count_sla_missed_duration_hours_since_employee_provided_payroll_compliance_details {
     type: count
     group_label: "SLA missed"
     filters: [duration_hours_since_employee_provided_payroll_compliance_details_last_attempt: ">=24"]
-    drill_fields: [detail*, duration_hours_since_employee_provided_payroll_compliance_details_last_attempt]
+    link: {label: "Deel actionable - review payroll & compliance - detailed list"  url: "{{ since_employee_provided_payroll_compliance_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_payroll_compliance_details_last_attempt+desc"}
   }
 
   measure: count_sla_missed_duration_hours_since_employee_provided_work_eligibility_details {
     type: count
     group_label: "SLA missed"
     filters: [duration_hours_since_employee_provided_work_eligibility_details_last_attempt: ">=24"]
-    drill_fields: [detail*, duration_hours_since_employee_provided_work_eligibility_details_last_attempt]
+    link: {label: "Deel actionable - review work eligibility - detailed list"  url: "{{ since_employee_provided_work_eligibility_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_employee_provided_work_eligibility_details_last_attempt+desc"}
   }
 
   measure: count_sla_missed_duration_hours_since_awaiting_to_send_employee_agreement {
     type: count
     group_label: "SLA missed"
     filters: [duration_hours_since_awaiting_to_send_employee_agreement_last_attempt: ">=24"]
-    drill_fields: [detail*, duration_hours_since_awaiting_to_send_employee_agreement_last_attempt]
+    link: {label: "Deel actionable - send EA - detailed list"  url: "{{ since_awaiting_to_send_employee_agreement_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_awaiting_to_send_employee_agreement_last_attempt+desc"}
   }
 
 
@@ -998,8 +1005,8 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last Deel action - onhold or paused"
     sql: ${duration_hours_since_work_eligibility_put_onhold}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*, duration_hours_since_work_eligibility_put_onhold, work_eligibility_data_onhold_reason, work_eligibility_data_onhold_description, work_eligibility_data_onhold_eta_resume_date, work_eligibility_data_issue_url, work_eligibility_data_issue_key]
     description: "AVG duration in hours between work eligibility put onhold and current timestamp."
+    link: {label: "On-hold - work eligibility - detailed list"  url: "{{ since_since_work_eligibility_put_onhold_details._link }}&sorts=eor_employee_onboarding_flows.work_eligibility_data_onhold_eta_resume_date+asc"}
   }
 
   measure: avg_hours_since_ea_signing_paused {
@@ -1007,9 +1014,58 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Duration since last Deel action - onhold or paused"
     sql: ${duration_hours_since_ea_signing_paused}  ;;
     value_format_name: duration_hours
-    drill_fields: [detail*, duration_hours_since_ea_signing_paused, ea_signing_paused_reason]
     description: "AVG duration in hours between EA signing paused and current timestamp."
+    link: {label: "Paused - EA signing - detailed list"  url: "{{ since_ea_signing_paused_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_ea_signing_paused+desc"}
   }
+
+##########################################################
+#     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
+##########################################################
+
+# Actionable by Deel
+
+  measure: since_employee_provided_additional_info_details {
+    drill_fields: [detail*, duration_hours_since_employee_provided_additional_info_last_attempt]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: since_employee_provided_compliance_docs_details {
+    drill_fields: [detail*, duration_hours_since_employee_provided_compliance_docs_last_attempt]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: since_employee_provided_payroll_compliance_details {
+    drill_fields: [detail*, duration_hours_since_employee_provided_payroll_compliance_details_last_attempt]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: since_employee_provided_work_eligibility_details {
+    drill_fields: [detail*, duration_hours_since_employee_provided_work_eligibility_details_last_attempt]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: since_awaiting_to_send_employee_agreement_details {
+    drill_fields: [detail*, duration_hours_since_awaiting_to_send_employee_agreement_last_attempt]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: since_since_work_eligibility_put_onhold_details {
+    drill_fields: [detail*, duration_hours_since_work_eligibility_put_onhold, work_eligibility_data_onhold_reason, work_eligibility_data_onhold_description, work_eligibility_data_onhold_eta_resume_date, work_eligibility_data_issue_url, work_eligibility_data_issue_key]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: since_ea_signing_paused_details {
+    drill_fields: [detail*, duration_hours_since_ea_signing_paused, ea_signing_paused_reason]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
 
 
 ################
