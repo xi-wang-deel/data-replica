@@ -14,3 +14,5 @@ include: "../views/dbt_payments/*.view.lkml"
 explore: team_kpis {}
 explore: team_kpis_history {}
 explore: payment_rfis_kpi {}
+
+explore: qa_and_automation_kpis {}

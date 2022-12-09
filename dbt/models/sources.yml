@@ -298,3 +298,4 @@ sources:
     tables:
       - name: dim_region_tiers
       - name: pit_operational_tracking
+      - name: qa_and_automation_kpis
