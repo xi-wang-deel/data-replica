@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_salesforce_time_tracking_joined_to_salesforce_cases
+    description: |
+      Owner: Elijah Evans
+      
+      Table that joins SF time tracking base model to SF base case model.
+
+    columns:
+      - name: time_entry_id
+        description: |
+          {{ doc("time_entry_id_lp") }}
+        tests:
+          - unique
+          - not_null

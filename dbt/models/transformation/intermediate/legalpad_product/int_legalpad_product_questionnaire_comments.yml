@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_legalpad_product_questionnaire_comments
+    description: |
+      Owner: Elijah Evans
+      
+      Table that joins Legalpad product users to cases and comments.
+
+    columns:
+      - name: answer_id
+        description: |
+          {{ doc("answer_id_lp") }}
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,12 @@
+Stage,	Probability
+New Opportunity,	0.35
+Nurturing,	0.37
+Introduced to AE,	0.45
+AE - Hold,	0.57
+Qualified,	0.76
+Agreement Prep,	0.88
+Agreement Sent,	0.88
+Booked,	1
+Closed Lost,	0
+Closed Won,	1
+Churned,	1

@@ -1,4 +1,4 @@
--- base_legalpad_salesforce_products_pricebook.sql
+-- base_salesforce_legalpad_products_pricebook.sql
 
 {{
   config(

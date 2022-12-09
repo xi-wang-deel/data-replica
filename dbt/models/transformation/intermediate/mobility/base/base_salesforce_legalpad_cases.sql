@@ -1,4 +1,4 @@
--- base_legalpad_salesforce_cases.sql
+-- base_salesforce_legalpad_cases.sql
 
 {{
   config(
