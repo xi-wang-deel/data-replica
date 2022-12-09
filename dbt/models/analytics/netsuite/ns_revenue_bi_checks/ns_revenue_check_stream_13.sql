@@ -16,7 +16,7 @@ ns_revenues as (
         ci.journal_entry_id,
         sum(ci.transaction_amount) as transaction_amount
     from transformation.dbt_netsuite.ns_transactions as ci
-     left join analytics.dbt_postgres_rds.fact_withdrawal as fw
+     left join transformation.dbt_payments.fact_withdrawals as fw
         on fw.withdrawal_id = ci.entity_id
         and ci.entity_name = 'withdrawal'
      left join analytics.dbt_postgres_rds.fact_transactions as ft
