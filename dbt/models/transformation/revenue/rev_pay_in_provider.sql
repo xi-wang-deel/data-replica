@@ -7,12 +7,11 @@
 -- noqa: disable=L014
 with conversion as (
     select
-        fxt.conversion_date::date as created_at_fx,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as conv_rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 providers as (
@@ -27,7 +26,7 @@ providers as (
         inv.payment_currency as currency,
         abs(tr.amount) as amount,
         ifnull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as inv_rate, 
-        iff(tr.currency not like 'USD%' and inv_rate = 1, c.conv_rate, inv_rate) as fx_rate,      
+        iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate, inv_rate) as fx_rate,
         try_cast(inv.payment_method_fees['fixed']::text as numeric(38,8)) as providerFixed,
         try_cast(inv.payment_method_fees['variable']::text as numeric(38,8)) as providerVariable
     from 
@@ -36,7 +35,7 @@ providers as (
             on inv.transaction_id = tr.transaction_id
         left join conversion c
             on tr.currency = c.to_currency
-            and inv.paid_at::date = c.created_at_fx
+            and inv.paid_at::date = c.conversion_date
     where 
         inv.is_paid = true
         and inv.root_invoice_id is null

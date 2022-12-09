@@ -19,9 +19,10 @@ total_liabilities as (
     select
         coalesce(con.currency, cli.currency) as currency,
         coalesce(con.amount, 0) + coalesce(cli.amount, 0) as total
-    from {{ ref('fact_contractor_liabilities') }} as con
-    full outer join {{ ref('fact_client_liabilities') }} as cli
-    on con.currency = cli.currency
+    from
+        {{ ref('fact_contractor_liabilities') }} as con
+        full outer join {{ ref('fact_client_liabilities') }} as cli
+            on con.currency = cli.currency
     order by 1
 ),
 
@@ -38,22 +39,22 @@ summary as (
 
 conversion as (
     select
-        fxt.conversion_date::date as conversion_date,
-        fxt.to_currency,
-        avg(fxt.rate) as rate
-    from {{ ref('forex') }} as fxt
-    group by 1, 2
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
+    where conversion_date = current_date()
 ),
 
 fx_rates as (
     select
         summary.currency,
         summary.fx_exposure,
-        1 / b.rate as rate
+        1 / b.fx_rate as rate
     from summary
     left join conversion as b
         on summary.currency = b.to_currency
-    where b.conversion_date = current_date()
 )
 
 select

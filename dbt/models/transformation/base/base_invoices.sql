@@ -23,11 +23,11 @@
 
 with conversion as (
     select
-        fxt.conversion_date::date as conversion_date,
-        fxt.to_currency,
-        avg(fxt.rate) as rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 saas_fee_service_report as (
@@ -204,8 +204,8 @@ select
     i.status,
     i.shield_shielded_status,
     i.amount,
-    iff(i.currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.currency], c.rate))::numeric(38, 8) as conversion_rate,
-    iff(i.payment_currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.payment_currency], c2.rate))::numeric(38, 8) as payment_conversion_rate,
+    iff(i.currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.currency], c.fx_rate))::numeric(38, 8) as conversion_rate,
+    iff(i.payment_currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.payment_currency], c2.fx_rate))::numeric(38, 8) as payment_conversion_rate,
     i.amount / conversion_rate as amount_usd,
     i.payment_amount / payment_conversion_rate as payment_amount_usd,
     i.payment_amount,

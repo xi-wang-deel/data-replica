@@ -7,12 +7,11 @@
 
 with conversion as (
     select
-        fxt.conversion_date::date as fx_date,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 agent_profile_events as (
@@ -25,8 +24,8 @@ agent_profile_events as (
         max(case when pe.payload['present'] = 'pending' then pe.created_at end) as status_changed_by_agent_to_pending_timestamp
     from {{ active_snapshot('profile_events_snapshot') }} pe
     where pe.payload['paymentsTransactionId'] is not null
-    and pe.actor_type = 'AdminAgent'
-    and pe.type in ('payments.transaction.linked', 'payments.transaction.review_status_changed')
+        and pe.actor_type = 'AdminAgent'
+        and pe.type in ('payments.transaction.linked', 'payments.transaction.review_status_changed')
     group by 1
 )
 
@@ -41,7 +40,7 @@ select
     t.description,
     t.data,
     t.created_at,
-    cs.rate as fixerio_rate,
+    cs.fx_rate as fixerio_rate,
     apti.payment_type,
     apti.review_status,
     pe.first_status_change_by_agent_timestamp,
@@ -56,7 +55,7 @@ select
 from
     {{ active_snapshot('payment_transactions_snapshot') }} as t
     left join conversion as cs
-        on t.created_at::date = cs.fx_date
+        on t.created_at::date = cs.conversion_date
         and t.currency = cs.to_currency
     left join {{ active_snapshot('admin_payments_transaction_info_snapshot') }} apti
         on apti.payments_transaction_id = t.payment_transaction_id

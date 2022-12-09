@@ -7,12 +7,11 @@
 -- 28+34
 with conversion as (
     select
-        fxt.conversion_date::date as created_at_fx,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as conv_rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 fees as (
@@ -154,17 +153,17 @@ select
     fees.currency,
     fees.saas_type,
     fees._fx_rate,
-    iff(fees.currency not like 'USD%' and fees.rate = 1, c.conv_rate, fees._fx_rate) as fx_rate,
+    iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate, fees._fx_rate) as fx_rate,
     fees.fx_risks,
     fees.fx_risk,
     fees.is_deel_shield,
     fees.rev_amount,
     -- fx_rate exists inside fact_invoices so can't use snowflake alias
-    fees.rev_amount / iff(fees.currency not like 'USD%' and fees.rate = 1, c.conv_rate, fees._fx_rate) as amount_usd
+    fees.rev_amount / iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate, fees._fx_rate) as amount_usd
 from 
     fees
     left join {{ ref('fact_invoices') }} fc
         on fc.invoice_id = fees.root_invoice_id
     left join conversion c
         on fees.currency = c.to_currency
-        and fees.paid_at::date = c.created_at_fx
+        and fees.paid_at::date = c.conversion_date

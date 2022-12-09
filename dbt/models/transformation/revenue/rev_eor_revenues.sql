@@ -7,12 +7,11 @@
 -- 9
 with conversion as (
     select
-        fxt.conversion_date::date as created_at_fx,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 eor_invoices as (
@@ -93,7 +92,7 @@ eor_conversion as (
         e.employee_email,
         e.eor_email,
         e.eor_name,
-        coalesce(e.fx_rate_from_invoice, fxt.rate) as fx_rate,
+        coalesce(e.fx_rate_from_invoice, fxt.fx_rate) as fx_rate,
         e.management_fee,
         round(e.management_fee / fx_rate, 2) as management_fee_usd,
         coalesce(e.adjustments, 0) as adjustments,
@@ -133,7 +132,7 @@ eor_conversion as (
         eor_invoices e
         left join conversion fxt
             on e.contract_currency = fxt.to_currency
-            and fxt.created_at_fx = e.invoice_issued_at::date
+            and fxt.conversion_date = e.invoice_issued_at::date
 )
 
 select

@@ -7,12 +7,11 @@
 -- 5
 with conversion as (
     select
-        fxt.conversion_date::date as created_at_fx,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 shield_invoices as (
@@ -69,11 +68,11 @@ select
     si.shield_source_contract_id,
     -- si.shield_source_invoice_id,
     si.invoice_item_currency,
-    coalesce(si.fx_rate_from_invoice, fxt.rate) as fx_rate,
+    coalesce(si.fx_rate_from_invoice, fxt.fx_rate) as fx_rate,
     si.management_fee,
     round(si.management_fee / fx_rate, 2) as management_fee_usd
 from
     shield_invoices si
     left join conversion fxt
         on si.invoice_item_currency = fxt.to_currency
-        and fxt.created_at_fx = si.paid_at::date
+        and fxt.conversion_date = si.paid_at::date

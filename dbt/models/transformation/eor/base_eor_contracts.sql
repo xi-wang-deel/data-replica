@@ -6,12 +6,11 @@
 
 with conversion_for_pricing_amount as (
     select
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as rate
-    from {{ ref('forex') }} fxt
-    where fxt.conversion_date::date = current_date - interval '1 day'
-    group by 1, 2
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
+    where conversion_date::date = current_date - interval '1 day'
 ),
 
 grouped_deposits as (
@@ -78,8 +77,10 @@ select
     r.country,
     p.pow_expiration_date
 from {{ active_snapshot('contractor_files_snapshot') }} cf
-left join {{ ref('base_contract_requirements') }} r on r.contract_requirement_id = cf.requirement_id
-left join {{ ref('base_profile') }} p on p.profile_id = cf.profile_id
+    left join {{ ref('base_contract_requirements') }} r
+        on r.contract_requirement_id = cf.requirement_id
+    left join {{ ref('base_profile') }} p
+        on p.profile_id = cf.profile_id
 where
     r.category = 'proof_of_employment_eligibility'
     and r.is_obsolete = false
@@ -161,9 +162,9 @@ select
     ec.first_month_salary, 
     es.employer_cost,
     es.salary,
-    round(iff(c.currency ilike 'USD%', es.salary, es.salary / cfpa.rate)) as salary_usd,
+    round(iff(c.currency ilike 'USD%', es.salary, es.salary / cfpa.fx_rate)) as salary_usd,
     ec.signing_bonus,
-    round(iff(c.currency ilike 'USD%', ec.signing_bonus, ec.signing_bonus / cfpa.rate)) as signing_bonus_usd,
+    round(iff(c.currency ilike 'USD%', ec.signing_bonus, ec.signing_bonus / cfpa.fx_rate)) as signing_bonus_usd,
     ec.deposit_months, 
     ec.health_allowance,
     ec.health_insurance_plan_status,
@@ -194,7 +195,7 @@ select
             else ec.proof_of_work_status
         end) as proof_of_work_status,
     coalesce(pow.pow_expiration_date, ec.proof_of_work_expiration_date) as proof_of_work_expiration_date,
-    round(coalesce(es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.rate))) as management_fee_usd,
+    round(coalesce(es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate))) as management_fee_usd,
     es.management_fee,
     es.health_benefit,
     es.variable,
@@ -214,14 +215,11 @@ select
     date_trunc(seconds,ec.ending_additional_info['requestedAt']::timestamp) as termination_requested_at,
     date_trunc(seconds,ec.ending_additional_info['requestedTerminationDate']::timestamp) as requested_termination_date,
     -- Custom fields
-    case 
-        when c.client_signed_at is not null
-            and c.contractor_signed_at is not null
-            and empc.client_signed_at is not null
-            and empc.contractor_signed_at is not null
-            then true
-        else false
-    end as is_fully_countersigned,
+    iff(c.client_signed_at is not null
+        and c.contractor_signed_at is not null
+        and empc.client_signed_at is not null
+        and empc.contractor_signed_at is not null,
+        true, false) as is_fully_countersigned,
     case
         when datediff('day',ec.created_at, current_date()) > 30 then ' 30 days +'
         else to_char(ec.created_at,'yyyy-mm-dd')

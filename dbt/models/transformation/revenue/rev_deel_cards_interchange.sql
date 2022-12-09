@@ -60,7 +60,7 @@ transactions as (
 conversion_dates as (
     select
         t.card_transaction_id,
-        (select max(conversion_date) as mx from {{ ref('forex') }} where conversion_date <= t.created_at and to_currency = t.transaction_currency) as conversion_date
+        (select max(conversion_date) as mx from {{ ref('int_forex') }} where conversion_date <= t.created_at and to_currency = t.transaction_currency) as conversion_date
     from transactions t
     where 
         t.transaction_currency != 'USD'
@@ -76,9 +76,9 @@ base as (
         t.original_transaction_amount,
         t.original_transaction_currency,
         t.transaction_amount,
-        fx.rate as fx_rate,
+        fx.fx_rate as fx_rate,
         iff(t.refunded_card_transaction_ids is not null and t.transaction_currency != 'USD' and t.transaction_amount > 0,
-            t.transaction_amount / fx.rate, t.transaction_amount) as transaction_amount_usd,
+            t.transaction_amount / fx.fx_rate, t.transaction_amount) as transaction_amount_usd,
         t.transaction_currency,
         t.refunded_amount_usd,
         t.refunded_amount,
@@ -88,7 +88,7 @@ base as (
         transactions t
         left join conversion_dates d
             on t.card_transaction_id = d.card_transaction_id
-        left join {{ ref('forex') }} fx
+        left join {{ ref('int_forex') }} fx
             on d.conversion_date = fx.conversion_date
             and t.transaction_currency = fx.to_currency
     where

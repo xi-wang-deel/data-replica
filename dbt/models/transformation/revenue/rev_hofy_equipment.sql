@@ -7,12 +7,11 @@
 -- 40
 with conversion as (
     select
-        fxt.conversion_date::date as created_at_fx,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as conv_rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 hofy_fees as (
@@ -77,10 +76,10 @@ select
     hf.fx_risks,
     hf.fx_risk,
     hf._fx_rate,
-    iff(hf.currency not like 'USD%' and hf.rate = 1, c.conv_rate, hf._fx_rate) as fx_rate,
-    hf.rev_amount / iff(hf.currency not like 'USD%' and hf.rate = 1, c.conv_rate, hf._fx_rate) as amount_usd
+    iff(hf.currency not like 'USD%' and hf.rate = 1, c.fx_rate, hf._fx_rate) as fx_rate,
+    hf.rev_amount / iff(hf.currency not like 'USD%' and hf.rate = 1, c.fx_rate, hf._fx_rate) as amount_usd
 from 
     hofy_fees hf
     left join conversion c
         on hf.currency = c.to_currency
-        and hf.paid_at::date = c.created_at_fx
+        and hf.paid_at::date = c.conversion_date

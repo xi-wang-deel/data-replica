@@ -7,12 +7,11 @@
 -- 29
 with conversion as (
     select
-        fxt.conversion_date::date as created_at_fx,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as conv_rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 )
 
 select 
@@ -26,7 +25,7 @@ select
     inv.paid_at,
     tr.currency,
     coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as inv_rate,
-    iff(tr.currency not like 'USD%' and inv_rate = 1, c.conv_rate, inv_rate) as fx_rate,
+    iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate, inv_rate) as fx_rate,
     round(abs(inv.deel_fee) /
             iff(count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id) = 0,
                 1,
@@ -37,15 +36,15 @@ select
                 count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),8) as amount_usd,
     'v1' as version,
     te.is_deel_shield
-from 
-    {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+from
+     {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
     join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
         on tr.transaction_id = inv.transaction_id   -- TODO: #617 Should it be invoice_id?
     left join {{ date_snapshot('teams_snapshot', 'team_id') }} te 
         on ifnull(tr.team_id, inv.team_id) = te.team_id
     left join conversion c
         on tr.currency = c.to_currency
-        and inv.paid_at::date = c.created_at_fx
+        and inv.paid_at::date = c.conversion_date
     left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
         on cs.team_id = te.team_id
         and cs.contract_type not in ('eor', 'employee')

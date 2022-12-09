@@ -9,12 +9,11 @@
 
 with conversion as (
     select
-        fxt.conversion_date::date as created_at_fx,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as conv_rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 )
 
 select 
@@ -28,7 +27,7 @@ select
     a.advance_id,
     abs(tr.amount)::float * 0.006 as rev_amount,
     ifnull(r.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
-    iff(tr.currency not like 'USD%' and tr_rate = 1, c.conv_rate, tr_rate) as fx_rate,
+    iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate, tr_rate) as fx_rate,
     rev_amount / fx_rate as amount_usd
 from 
     {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
@@ -38,7 +37,7 @@ from
         on a.advance_id = r.advance_id
     left join conversion c
         on tr.currency = c.to_currency
-        and tr.created_at::date = c.created_at_fx
+        and tr.created_at::date = c.conversion_date
 where 
     tr.contract_id = -206
     and tr.transaction_type = 'pay_out'

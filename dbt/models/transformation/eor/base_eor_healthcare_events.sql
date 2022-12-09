@@ -7,12 +7,11 @@
 
 with conversion as (
     select
-        date_trunc(month, fxt.conversion_date::date) as created_at_fx,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as fx_rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_month,
+        from_currency,
+        to_currency,
+        monthly_fx_rate
+    from {{ ref('int_forex_monthly') }}
 ),
 
 -- HEALTHCARE OFFERED
@@ -212,21 +211,23 @@ select
     merged.contract_id,
     merged.event_timestamp,
     merged.premium_paid,
-    merged.premium_paid / fx.fx_rate as premium_paid_usd,
+    merged.premium_paid / fx.monthly_fx_rate as premium_paid_usd,
     merged.employee_selected_health_plan_id,
     case
-        when merged.event_timestamp >= '2021-08-01' and hprov.name = 'Canada life' and fc.country = 'CA' then merged.premium_paid / fx.fx_rate * 0.1 --Sterling - Canada
-        when merged.event_timestamp >= '2021-08-01' and hprov.name ilike '%unisure%' then merged.premium_paid / fx.fx_rate * 0.05 --Unisure - Global
-        when merged.event_timestamp >= '2022-02-01' and hprov.name = 'Interesse' and fc.country = 'MX' then merged.premium_paid / fx.fx_rate * 0.1 --Interesse - Mexico
+        when merged.event_timestamp >= '2021-08-01' and hprov.name = 'Canada life' and fc.country = 'CA' then merged.premium_paid / fx.monthly_fx_rate * 0.1 --Sterling - Canada
+        when merged.event_timestamp >= '2021-08-01' and hprov.name ilike '%unisure%' then merged.premium_paid / fx.monthly_fx_rate * 0.05 --Unisure - Global
+        when merged.event_timestamp >= '2022-02-01' and hprov.name = 'Interesse' and fc.country = 'MX' then merged.premium_paid / fx.monthly_fx_rate * 0.1 --Interesse - Mexico
 
-        when merged.event_timestamp >= '2022-09-01' and fc.country = 'PL' then merged.premium_paid / fx.fx_rate * 0.05 --Mentor - Poland
-        when merged.event_timestamp >= '2022-08-01' and fc.country = 'PH' then merged.premium_paid / fx.fx_rate * 0.05 --Lacson & Lacson - Philippines
-        when merged.event_timestamp >= '2022-08-01' and fc.country = 'PT' then merged.premium_paid / fx.fx_rate * 0.015 --Median - Portugal
+        when merged.event_timestamp >= '2022-09-01' and fc.country = 'PL' then merged.premium_paid / fx.monthly_fx_rate * 0.05 --Mentor - Poland
+        when merged.event_timestamp >= '2022-08-01' and fc.country = 'PH' then merged.premium_paid / fx.monthly_fx_rate * 0.05 --Lacson & Lacson - Philippines
+        when merged.event_timestamp >= '2022-08-01' and fc.country = 'PT' then merged.premium_paid / fx.monthly_fx_rate * 0.015 --Median - Portugal
     else 0 end as revenue_premium_share_usd
 from merged
-left join {{ active_snapshot('contract_snapshot') }} fc on fc.contract_id = merged.contract_id
-left join conversion fx
-    on fc.currency = fx.to_currency and date_trunc(month, merged.event_timestamp) = fx.created_at_fx
+    left join {{ active_snapshot('contract_snapshot') }} fc
+        on fc.contract_id = merged.contract_id
+    left join conversion fx
+        on fc.currency = fx.to_currency
+        and date_trunc(month, merged.event_timestamp) = fx.conversion_month
     left join {{ ref('dim_health_plan') }} hp
         on merged.employee_selected_health_plan_id = hp.health_plan_id
     left join {{ ref('dim_health_plan_groups') }} hpg

@@ -6,12 +6,11 @@
 
 with conversion as (
     select
-        fxt.conversion_date::date as created_at_fx,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as conv_rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 wework_fees as (
@@ -76,10 +75,10 @@ select
     wf.fx_risks,
     wf.fx_risk,
     wf._fx_rate,
-    iff(wf.currency not like 'USD%' and wf.rate = 1, c.conv_rate, wf._fx_rate) as fx_rate,
-    wf.rev_amount / iff(wf.currency not like 'USD%' and wf.rate = 1, c.conv_rate, wf._fx_rate) as amount_usd
+    iff(wf.currency not like 'USD%' and wf.rate = 1, c.fx_rate, wf._fx_rate) as fx_rate,
+    wf.rev_amount / iff(wf.currency not like 'USD%' and wf.rate = 1, c.fx_rate, wf._fx_rate) as amount_usd
 from
     wework_fees wf
     left join conversion c
         on wf.currency = c.to_currency
-        and wf.paid_at::date = c.created_at_fx
+        and wf.paid_at::date = c.conversion_date

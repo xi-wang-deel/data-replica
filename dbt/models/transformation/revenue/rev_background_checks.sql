@@ -6,12 +6,11 @@
 
 with conversion as (
     select
-        fxt.conversion_date::date as created_at_fx,
-        fxt.from_currency,
-        fxt.to_currency,
-        avg(fxt.rate) as conv_rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 background_checks_revenue as (
@@ -65,11 +64,11 @@ select
     bc.fx_risks,
     bc.fx_risk,
     bc._fx_rate,
-    iff(bc.currency not like 'USD%' and bc.rate = 1, c.conv_rate, bc._fx_rate) as fx_rate,
-    bc.rev_amount / iff(bc.currency not like 'USD%' and bc.rate = 1, c.conv_rate, bc._fx_rate) as amount_usd
+    iff(bc.currency not like 'USD%' and bc.rate = 1, c.fx_rate, bc._fx_rate) as fx_rate,
+    bc.rev_amount / iff(bc.currency not like 'USD%' and bc.rate = 1, c.fx_rate, bc._fx_rate) as amount_usd
 from
     background_checks_revenue bc
     left join conversion c
         on bc.currency = c.to_currency
-        and bc.paid_at::date = c.created_at_fx
+        and bc.paid_at::date = c.conversion_date
 order by 1

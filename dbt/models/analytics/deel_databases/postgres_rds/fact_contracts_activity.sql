@@ -22,13 +22,12 @@ with active_eor_payrolls as (
 
 
 conversion as (
-    select 
-        fxt.conversion_date::date as start_date_fx, 
-        fxt.from_currency, 
-        fxt.to_currency,
-        avg(fxt.rate) as rate
-    from {{ ref('forex') }} fxt
-    group by 1, 2, 3
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
 ),
 
 invoices as (
@@ -61,7 +60,7 @@ contract_salaries as (
             when ws_scale = 'monthly' then 12
             when ws_scale = 'annual' then 1
         end as month_scaling,
-        coalesce(ec.salary, ws_rate * month_scaling) / fxcs.rate as annual_salary_in_usd,
+        coalesce(ec.salary, ws_rate * month_scaling) / fxcs.fx_rate as annual_salary_in_usd,
         case
             -- Remove > $2M (want trends) and payg skew
             when c.contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'payg_milestones') and annual_salary_in_usd >= 1000000 then null
@@ -77,7 +76,7 @@ contract_salaries as (
             and ws.status = 'active'
         left join conversion fxcs
             on fxcs.to_currency = c.currency
-            and fxcs.start_date_fx = c.created_at::date
+            and fxcs.conversion_date = c.created_at::date
         left join invoices i 
             on i.contract_id = c.contract_id
 ),
