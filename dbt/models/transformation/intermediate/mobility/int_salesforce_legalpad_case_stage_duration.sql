@@ -11,13 +11,13 @@
 
 with sf_cases as (
     select
-        base_salesforce_legalpad_cases.sf_case_id,
-        base_salesforce_legalpad_cases.case_type,
-        base_salesforce_legalpad_cases.case_status,
-        base_salesforce_legalpad_cases.case_create_date
+        int_salesforce_legalpad_cases.sf_case_id,
+        int_salesforce_legalpad_cases.case_type,
+        int_salesforce_legalpad_cases.case_status,
+        int_salesforce_legalpad_cases.case_create_date
     from
-        {{ ref("base_salesforce_legalpad_cases") }}
-    where base_salesforce_legalpad_cases.case_create_date >= '2021-07-06'
+        {{ ref("int_salesforce_legalpad_cases") }}
+    where int_salesforce_legalpad_cases.case_create_date >= '2021-07-06' --Date of LP Stage Change in SF
 ),
 
 sf_case_history as (

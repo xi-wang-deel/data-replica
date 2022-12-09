@@ -11,7 +11,7 @@
 
 with opportunities_products as (
     select *
-    from {{ ref("base_salesforce_legalpad_opportunities_with_product_line_items") }}
+    from {{ ref("int_salesforce_legalpad_opportunities_with_product_line_items") }}
 ),
 
 opportunity_probabilities as (

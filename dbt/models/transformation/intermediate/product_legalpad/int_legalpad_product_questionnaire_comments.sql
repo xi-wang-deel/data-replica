@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'view',
-    schema = 'legalpad_product',
+    schema = 'product_legalpad',
     unique_key = 'comment_id',
     tags = ['legalpad']
   )
@@ -12,7 +12,7 @@
 with lp_users as (
     select
         user_id,
-        concat(user_first_name, ' ', user_last_name) as full_name
+        user_full_name
     from {{ ref("stg_legalpad_product__users") }}
 ),
 
@@ -21,7 +21,7 @@ lp_product_comments as (
         stg_legalpad_product__comments.comment_id,
         stg_legalpad_product__comments.answer_id,
         lp_users.user_id as commenter_user_id,
-        lp_users.full_name as commenter_name,
+        lp_users.user_full_name as commenter_name,
         stg_legalpad_product__comments.message_body,
         stg_legalpad_product__comments.comment_created_at
     from
@@ -34,7 +34,7 @@ lp_product_customeranswer as (
     select
         stg_legalpad_product__customeranswer.answer_id,
         lp_users.user_id,
-        lp_users.full_name as beneficiary_name,
+        lp_users.user_full_name as beneficiary_name,
         stg_legalpad_product__customeranswer.case_id,
         stg_legalpad_product__customeranswer.form_id,
         stg_legalpad_product__customeranswer.parent_id,

@@ -1,11 +1,11 @@
 version: 2
 
 models:
-  - name: base_salesforce_legalpad_time_tracking
+  - name: int_salesforce_legalpad_time_tracking_with_salesforce_cases
     description: |
       Owner: Elijah Evans
       
-      Base view for transformed time tracking data flowing from Salesforce
+      Table that joins SF time tracking base model to SF base case model.
 
     columns:
       - name: time_entry_id

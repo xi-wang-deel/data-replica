@@ -1,4 +1,4 @@
--- base_salesforce_legalpad_opportunities_with_product_line_items.sql
+-- int_salesforce_legalpad_opportunities_with_product_line_items.sql
 
 {{
   config(
@@ -21,8 +21,8 @@ stg_salesforce_opportunity as (
 
 base_salesforce_products_pricebook as (
     select *
-    from {{ ref("base_salesforce_legalpad_products_pricebook") }}
-    where base_salesforce_legalpad_products_pricebook.is_active = true
+    from {{ ref("int_salesforce_legalpad_products_pricebook") }}
+    where int_salesforce_legalpad_products_pricebook.is_active = true
 ),
 
 stg_salesforce_user as (

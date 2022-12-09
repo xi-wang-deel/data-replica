@@ -1,0 +1,10 @@
+version: 2
+
+seeds:
+  - name: legalpad_opportunity_probabilities
+    config:
+      enabled: true
+      tags: legalpad
+      column_types:
+        stage: varchar(25)
+        probability: float

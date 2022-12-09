@@ -1,4 +1,4 @@
--- base_salesforce_legalpad_submissions.sql
+-- int_salesforce_legalpad_submissions.sql
 
 {{
   config(
