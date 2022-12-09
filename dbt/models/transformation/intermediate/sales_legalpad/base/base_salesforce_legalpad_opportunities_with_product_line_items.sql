@@ -61,6 +61,7 @@ join_opplineitems_with_opps_and_opp_owner as (
         left join stg_salesforce_user
             on stg_salesforce_user.user_id = stg_salesforce_opportunity.owner_id
 ),
+
 join_products_to_previous_cte as (
     select
         join_opplineitems_with_opps_and_opp_owner.opportunity_line_item_id,

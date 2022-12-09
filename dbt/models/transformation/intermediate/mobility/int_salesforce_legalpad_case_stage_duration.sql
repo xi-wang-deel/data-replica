@@ -46,4 +46,4 @@ join_cases_to_case_history as (
 
 select *
 from join_cases_to_case_history
-where case_history_record_id IS NOT NULL
+where case_history_record_id is not null
