@@ -7,7 +7,8 @@ select
     date as day,
     case when message = 'HR Professionals HK' then 'Hong Kong'
          when message = 'HR Professionals SG' then 'Singapore'
-         when message = 'HR Professionals' then 'Australia'
+         when message = 'HR Professionals AU' then 'Australia'
+         when message = 'HR Professionals NZ' then 'New Zealand'
          else 'not-available'
     end as country,
     0::varchar(256) as campaign_id,
