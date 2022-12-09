@@ -27,12 +27,12 @@ cte_join_table as (
         opportunities_products.line_item_name,
         opportunities_products.product_name,
         opportunities_products.quantity,
-        opportunities_products.listprice,
+        opportunities_products.list_price,
         opportunity_probabilities.probability as updated_probability,
-        opportunities_products.closedate,
+        opportunities_products.close_date,
         opportunities_products.stage,
         opportunities_products.owner_name,
-        opportunities_products.opplineitem_createddate
+        opportunities_products.opplineitem_created_date
     from
         opportunities_products
         left join opportunity_probabilities
