@@ -1,0 +1,65 @@
+-- legalpad_product_full_user_questionnaires.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'product_legalpad',
+    unique_key = 'comment_id',
+    tags = ['legalpad']
+  )
+}}
+
+with users as (
+    select
+        user_id,
+        user_full_name
+    from
+        {{ ref("stg_legalpad_product__users") }}
+    where user_full_name not in {{ var("test_users") }}
+),
+
+customer_answers as (
+    select
+        stg_legalpad_product__customeranswer.answer_id,
+        stg_legalpad_product__customeranswer.case_id,
+        stg_legalpad_product__customeranswer.form_id,
+        stg_legalpad_product__customeranswer.user_id,
+        users.user_full_name,
+        stg_legalpad_product__customeranswer.parent_id,
+        stg_legalpad_product__customeranswer.question_id,
+        stg_legalpad_product__customeranswer.section_id,
+        case
+            when stg_legalpad_product__customeranswer.section_id = 1
+                then 'Personal Information'
+            when stg_legalpad_product__customeranswer.section_id = 2
+                then 'Extraordinary Ability'
+            when stg_legalpad_product__customeranswer.section_id = 3
+                then 'Employment Information'
+            when stg_legalpad_product__customeranswer.section_id = 4
+                then 'Company Information'
+            else null
+        end as section_name,
+        stg_legalpad_product__customeranswer.group_name,
+        stg_legalpad_product__customeranswer.field_name,
+        stg_legalpad_product__customeranswer.field_type,
+        stg_legalpad_product__customeranswer.field_value,
+        stg_legalpad_product__customeranswer.iteration_key,
+        stg_legalpad_product__customeranswer.field_placeholder,
+        stg_legalpad_product__customeranswer.is_required,
+        case
+            when field_value is null
+                then 1
+            else 0
+        end as is_empty_field_value,
+        stg_legalpad_product__customeranswer.created_at,
+        stg_legalpad_product__customeranswer.deleted_at,
+        stg_legalpad_product__customeranswer.updated_at
+    from
+        {{ ref("stg_legalpad_product__customeranswer") }}
+        inner join users
+            on users.user_id = stg_legalpad_product__customeranswer.user_id
+)
+
+select *
+from customer_answers
+order by case_id, section_id, question_id asc
