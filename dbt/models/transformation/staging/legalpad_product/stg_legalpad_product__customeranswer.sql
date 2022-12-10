@@ -37,7 +37,7 @@ with source as (
         _fivetran_synced
     from {{ source('app2', 'questionnaire_customeranswer') }}
     where
-        _fivetran_deleted = false and question_id not in ('25', '6', '7')
+        _fivetran_deleted != true and question_id not in ('25', '6', '7', '10')
     -- excluding these questions and answers per product team request
     )
 
