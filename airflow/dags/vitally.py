@@ -130,7 +130,7 @@ class VitallyOpperator(BaseOperator):
         dup_cols = ['mrr', 'name']
 
         if short_ep in ('account', 'notes'):
-            traits = data.pop('traits') if 'traits' in data else {}
+            traits = data.pop('traits') if 'traits' in data and short_ep == 'account' else {}
             [d.pop(col) for d in [data, traits] for col in dup_cols if col in d]
             data = {**data, **traits}
 
