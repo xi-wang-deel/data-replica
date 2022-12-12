@@ -1,0 +1,101 @@
+view: dim_organization_profiles {
+  sql_table_name: "DBT_POSTGRES_RDS"."DIM_ORGANIZATION_PROFILES"
+    ;;
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deleted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: department {
+    type: string
+    sql: ${TABLE}."DEPARTMENT" ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  dimension: organization_profile_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_PROFILE_ID" ;;
+  }
+
+  dimension: profile_id {
+    type: number
+    sql: ${TABLE}."PROFILE_ID" ;;
+  }
+
+  dimension: role {
+    type: string
+    sql: ${TABLE}."ROLE" ;;
+  }
+
+  dimension: sequence_number_of_entity_per_org {
+    type: number
+    sql: ${TABLE}."SEQUENCE_NUMBER_OF_ENTITY_PER_ORG" ;;
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+
+##### MEASURES #####
+
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+
+  measure: count_organization_profiles {
+    type: count_distinct
+    sql: ${organization_profile_id} ;;
+  }
+
+  measure: count_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+  }
+
+  measure: entities_per_organization {
+    type: number
+    value_format: "0.00"
+    sql: ${count_organization_profiles} / nullif(${count_organizations},0);;
+  }
+}
