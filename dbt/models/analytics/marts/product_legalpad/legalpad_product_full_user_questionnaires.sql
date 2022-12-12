@@ -11,11 +11,25 @@
 
 with users as (
     select
-        user_id,
-        user_full_name
+        stg_legalpad_product__users.user_id,
+        stg_legalpad_product__users.user_full_name
     from
         {{ ref("stg_legalpad_product__users") }}
     where user_full_name not in {{ var("test_users") }}
+),
+
+unique_question_spine as (
+    select distinct
+        stg_legalpad_product__customeranswer.question_id,
+        stg_legalpad_product__customeranswer.field_name,
+        stg_legalpad_product__customeranswer.field_type,
+        stg_legalpad_product__customeranswer.field_placeholder,
+        stg_legalpad_product__customeranswer.group_name,
+        stg_legalpad_product__customeranswer.section_id,
+        stg_legalpad_product__customeranswer.parent_id
+    from
+        {{ ref("stg_legalpad_product__customeranswer") }}
+    order by section_id, question_id asc
 ),
 
 customer_answers as (
@@ -58,8 +72,46 @@ customer_answers as (
         {{ ref("stg_legalpad_product__customeranswer") }}
         inner join users
             on users.user_id = stg_legalpad_product__customeranswer.user_id
+),
+
+join_to_unique_question_spine as (
+    select
+        -- ids
+        customer_answers.answer_id,
+        customer_answers.case_id,
+        customer_answers.form_id,
+        customer_answers.user_id,
+        unique_question_spine.parent_id,
+        unique_question_spine.section_id,
+        unique_question_spine.question_id,
+
+        -- strings
+        customer_answers.user_full_name,
+        customer_answers.section_name,
+        unique_question_spine.field_name,
+        unique_question_spine.field_type,
+        unique_question_spine.field_placeholder,
+        unique_question_spine.group_name,
+        customer_answers.field_value,
+        customer_answers.iteration_key,
+
+        -- booleans
+        customer_answers.is_required,
+        customer_answers.is_empty_field_value,
+
+        -- dates
+        customer_answers.created_at,
+        customer_answers.deleted_at,
+        customer_answers.updated_at
+    from
+        unique_question_spine
+        left join customer_answers
+            on (
+                customer_answers.question_id = unique_question_spine.question_id
+                and customer_answers.field_name = unique_question_spine.field_name
+            )
 )
 
 select *
-from customer_answers
+from join_to_unique_question_spine
 order by case_id, section_id, question_id asc
