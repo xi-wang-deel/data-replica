@@ -43,7 +43,7 @@ final as (
         tr.termination_type,
         tr.frequency,
         ct.initiated_by_side,
-        ct.description
+        ct.description,
         -- Numerics
 
         -- Booleans
@@ -51,6 +51,8 @@ final as (
         -- Dates
 
         -- Timestamps
+        ct.created_at,
+        ct.updated_at
 
         -- Semi-structured data
 

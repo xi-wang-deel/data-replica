@@ -36,4 +36,12 @@ snapshots:
 
       - name: contract_id
         description: |
-          {{ doc("deel_public_contract_terminations__contract_id") }}          
+          {{ doc("deel_public_contract_terminations__contract_id") }} 
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_terminations__created_at") }} 
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contract_terminations__updated_at") }}           

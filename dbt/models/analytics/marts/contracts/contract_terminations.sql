@@ -24,7 +24,7 @@ select
     termination_type,
     frequency,
     initiated_by_side,
-    description
+    description,
 
     -- Numerics
 
@@ -33,6 +33,8 @@ select
     -- Dates
 
     -- Timestamps
+    created_at,
+    updated_at
 
     -- Semi-structured data
 from {{ ref('int_contract_terminations') }}

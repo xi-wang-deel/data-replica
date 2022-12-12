@@ -160,6 +160,18 @@ integrations_list as (
 org_churn_prediction as (
     select *
     from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+),
+
+ic_addressable_terminations as (
+    select
+        organization_id,
+        count(distinct contract_id) as count_ic_addressable_terminations
+    from {{ ref('int_contract_terminations') }}
+    where
+        termination_reason_id in (11, 12)
+        and contract_type_group in ('milestone', 'payg', 'fixed')
+        and created_at::date = current_date() - interval '1 day'
+    group by 1
 )
 
 select
@@ -216,6 +228,7 @@ select
 
        -- CONTRACT STATS
        nws.count_payg_contracts_no_work,
+       iat.count_ic_addressable_terminations,
        cs.count_total_contracts_active,
        cs.count_eor_contracts_active,
        cs.count_milestone_contracts_active,
@@ -302,7 +315,8 @@ from
         on nws.organization_id = po.organization_id
     left join org_churn_prediction as ocp
         on ocp.organization_id = po.organization_id
-
+    left join ic_addressable_terminations as iat
+        on iat.organization_id = po.organization_id
 
 
 {% endsnapshot %}

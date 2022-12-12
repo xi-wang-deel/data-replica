@@ -17,3 +17,9 @@ CONTRACTOR | CLIENT - side who initiate termination
 
 {% docs deel_public_contract_terminations__contract_id %}
 {% enddocs %}
+
+{% docs deel_public_contract_terminations__created_at %}
+{% enddocs %}
+
+{% docs deel_public_contract_terminations__updated_at %}
+{% enddocs %}

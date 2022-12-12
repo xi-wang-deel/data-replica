@@ -15,7 +15,7 @@ select
 
     -- Strings
     initiated_by_side,
-    description
+    description,
     -- Numerics
 
     -- Booleans
@@ -23,6 +23,8 @@ select
     -- Dates
 
     -- Timestamps
+    created_at,
+    updated_at
 
     -- Semi-structured data
 

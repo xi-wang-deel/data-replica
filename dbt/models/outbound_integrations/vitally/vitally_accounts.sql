@@ -51,6 +51,7 @@ select
     pts_target_active_contracts_complete_other,
     pts_pct_achieved as pts_percent_achieved,
     count_payg_contracts_no_work,
+    count_ic_addressable_terminations,
     count_total_contracts_active,
     count_eor_contracts_active,
     count_milestone_contracts_active,
