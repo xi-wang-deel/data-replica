@@ -25,15 +25,15 @@ select
     job_title_name,
     contract_type,
     -- completed_at,
-    case
+    to_timestamp_ntz(case
         when status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') then null
         else coalesce(completed_at, completion_date)
-    end as completed_at,
-    completion_date,
+    end) as completed_at,
+    to_timestamp_ntz(completion_date) as completion_date,
     
     effective_date,
-    client_signed_at,
-    contractor_signed_at,
+    to_timestamp_ntz(client_signed_at) as client_signed_at,
+    to_timestamp_ntz(contractor_signed_at) as contractor_signed_at,
     first_sign,
     status,
     
@@ -64,8 +64,8 @@ select
     client_legal_entity_id,
 
     data,
-    created_at,
-    updated_at,
+    to_timestamp_ntz(created_at) as created_at,
+    to_timestamp_ntz(updated_at) as updated_at,
     deleted_at,
     _fivetran_deleted,
     _fivetran_synced
