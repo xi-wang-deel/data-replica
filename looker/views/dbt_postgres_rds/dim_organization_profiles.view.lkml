@@ -55,9 +55,9 @@ view: dim_organization_profiles {
     sql: ${TABLE}."ROLE" ;;
   }
 
-  dimension: sequence_number_of_entity_per_org {
+  dimension: sequence_number_of_manager_per_org {
     type: number
-    sql: ${TABLE}."SEQUENCE_NUMBER_OF_ENTITY_PER_ORG" ;;
+    sql: ${TABLE}."SEQUENCE_NUMBER_OF_MANAGER_PER_ORG" ;;
   }
 
   dimension_group: updated {
