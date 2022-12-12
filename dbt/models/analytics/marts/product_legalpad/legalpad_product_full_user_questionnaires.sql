@@ -9,17 +9,22 @@
   )
 }}
 
-with users as (
+with users_w_cases as (
     select
-        stg_legalpad_product__users.user_id,
-        stg_legalpad_product__users.user_full_name
+        int_legalpad_product_users_joined_to_cases.user_id,
+        int_legalpad_product_users_joined_to_cases.user_full_name,
+        int_legalpad_product_users_joined_to_cases.case_id,
+        int_legalpad_product_users_joined_to_cases.visa_type,
+        int_legalpad_product_users_joined_to_cases.form_id,
+        int_legalpad_product_users_joined_to_cases.petitioner_id
     from
-        {{ ref("stg_legalpad_product__users") }}
+        {{ ref("int_legalpad_product_users_joined_to_cases") }}
     where user_full_name not in {{ var("test_users") }}
 ),
 
 unique_question_spine as (
     select distinct
+        stg_legalpad_product__customeranswer.form_id,
         stg_legalpad_product__customeranswer.question_id,
         stg_legalpad_product__customeranswer.field_name,
         stg_legalpad_product__customeranswer.field_type,
@@ -37,8 +42,10 @@ customer_answers as (
         stg_legalpad_product__customeranswer.answer_id,
         stg_legalpad_product__customeranswer.case_id,
         stg_legalpad_product__customeranswer.form_id,
+        users_w_cases.petitioner_id,
         stg_legalpad_product__customeranswer.user_id,
-        users.user_full_name,
+        users_w_cases.user_full_name,
+        users_w_cases.visa_type,
         stg_legalpad_product__customeranswer.parent_id,
         stg_legalpad_product__customeranswer.question_id,
         stg_legalpad_product__customeranswer.section_id,
@@ -70,8 +77,9 @@ customer_answers as (
         stg_legalpad_product__customeranswer.updated_at
     from
         {{ ref("stg_legalpad_product__customeranswer") }}
-        inner join users
-            on users.user_id = stg_legalpad_product__customeranswer.user_id
+        inner join users_w_cases
+            on users_w_cases.user_id = stg_legalpad_product__customeranswer.user_id
+            and users_w_cases.case_id = stg_legalpad_product__customeranswer.case_id
 ),
 
 join_to_unique_question_spine as (
@@ -81,11 +89,13 @@ join_to_unique_question_spine as (
         customer_answers.case_id,
         customer_answers.form_id,
         customer_answers.user_id,
+        customer_answers.petitioner_id,
         unique_question_spine.parent_id,
         unique_question_spine.section_id,
         unique_question_spine.question_id,
 
         -- strings
+        customer_answers.visa_type,
         customer_answers.user_full_name,
         customer_answers.section_name,
         unique_question_spine.field_name,
@@ -107,7 +117,8 @@ join_to_unique_question_spine as (
         unique_question_spine
         left join customer_answers
             on (
-                customer_answers.question_id = unique_question_spine.question_id
+                customer_answers.form_id = unique_question_spine.form_id
+                and customer_answers.question_id = unique_question_spine.question_id
                 and customer_answers.field_name = unique_question_spine.field_name
             )
 )

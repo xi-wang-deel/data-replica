@@ -33,3 +33,19 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: legalpad_product_questionnaire_progress
+    description: | 
+      Data Owner: Elijah Evans
+      
+      DEV Owner:
+      
+      This model is for storing transformed data on a user's progress through their intakes in the LP product.
+
+    columns:
+      - name: case_id
+        description: |
+          {{ doc("case_id_lp") }}
+        tests:
+          - unique
+          - not_null
