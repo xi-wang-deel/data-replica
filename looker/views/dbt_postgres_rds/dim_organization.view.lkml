@@ -191,6 +191,19 @@ view: dim_organization {
     sql: ${TABLE}."IS_EA_REDLINING_ALLOWED" ;;
   }
 
+  dimension_group: ea_redlining_enabled {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EA_REDLINING_ENABLED_DATE" ;;
+  }
+
   dimension: billing_country_code {
     type: string
     sql: ${TABLE}."BILLING_COUNTRY_CODE" ;;

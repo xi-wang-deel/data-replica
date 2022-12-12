@@ -19,6 +19,16 @@ with first_and_last_paid_invoice_per_org as (
         join {{ ref('dim_team') }} dt
             on dt.team_id = ins.team_id
     group by 1
+),
+
+ea_redlining_enabled_date as (
+    select
+        organization_id,
+        min(updated_at) as ea_redlining_enabled_date
+    from
+        {{ ref('organizations_snapshot') }}
+    where is_ea_redlining_allowed = true
+    group by 1
 )
 
 select
@@ -39,11 +49,14 @@ select
     falpipo.first_due_date,
     falpipo.first_deposit_date,
     falpipo.first_payment_date,
-    falpipo.last_payment_date
+    falpipo.last_payment_date,
+    ered.ea_redlining_enabled_date
 from
     {{ active_snapshot('organizations_snapshot') }} org
     left join first_and_last_paid_invoice_per_org falpipo
         on falpipo.organization_id = org.organization_id
+    left join ea_redlining_enabled_date ered
+        on ered.organization_id = org.organization_id
 where
     {{ filter_out_test_profile_id('org.creator_profile_id') }} -- TODO: this should be only in one place before/after snapshot
     and {{ filter_out_test_org_id('org.organization_id') }} -- TODO: this should be only in one place before/after snapshot
