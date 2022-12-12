@@ -93,7 +93,7 @@ view: dim_organization_profiles {
     sql: ${organization_id} ;;
   }
 
-  measure: entities_per_organization {
+  measure: managers_per_organization {
     type: number
     value_format: "0.00"
     sql: ${count_organization_profiles} / nullif(${count_organizations},0);;
