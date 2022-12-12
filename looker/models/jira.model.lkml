@@ -74,14 +74,6 @@ explore: fact_jira_issues {
     relationship: one_to_one
   }
 
-  join: ea_redline_organization {
-    from: dim_organization
-    view_label: "Organization requesting EA Redline"
-    type: left_outer
-    sql_on: ${fact_jira_issues.ea_redlining_organization_id} = ${ea_redline_organization.organization_id} ;;
-    relationship: many_to_one
-  }
-
   join: contract {
     from: fact_contracts
     view_label: "Contract"
@@ -94,7 +86,7 @@ explore: fact_jira_issues {
     from: dim_organization
     view_label: "Organization"
     type: left_outer
-    sql_on: ${contract.organization_id} = ${contract_organization.organization_id} ;;
+    sql_on: ${contract.organization_id} = ${contract_organization.organization_id} or ${fact_jira_issues.ea_redlining_organization_id} = ${contract_organization.organization_id};;
     relationship: many_to_one
   }
 

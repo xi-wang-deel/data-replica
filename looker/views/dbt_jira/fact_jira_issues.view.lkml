@@ -1229,6 +1229,7 @@ dimension_group: sla_start_timer{
   measure: count {
     type: count
     drill_fields: [issue_detail*]
+    link: {label: "EA Redlining - detailed list"  url: "{{ ea_redlining_drill_down._link }}&sorts=fact_jira_issues.created_day_time+asc"}
   }
 
   measure: total_story_points {
@@ -1765,6 +1766,16 @@ dimension_group: sla_start_timer{
     drill_fields: [issue_detail*]
   }
 
+  # DUMMY MEASURES FOR DRILL DOWN
+
+  measure: ea_redlining_drill_down {
+    drill_fields: [ea_redlining_detail*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  # SETS
+
   set: csdev_detail {
     fields: [jira_issue_link, created_day_date, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
 
@@ -1779,5 +1790,9 @@ dimension_group: sla_start_timer{
 
   set: issue_detail {
     fields: [jira_issue_link, issue_summary, OPS_SD_SubCategory, issue_type, status_name, status_category, priority, issue_category, team_handling, assignee, project_name, created_day_time, first_assigned_time, resolution_day_time, avg_hours_to_response_from_new, avg_hours_to_resolve_from_first_response_excl_escalations, avg_hours_to_resolve_from_new_excl_escalations, oshd_number_of_escalated_tickets, oshd_duration_hours_of_escalated_tickets, avg_number_of_comments]
+  }
+
+  set: ea_redlining_detail {
+    fields: [jira_issue_link, issue_summary, OPS_SD_SubCategory, issue_type, status_name, assignee, project_name, reporter, reporter_groups, created_day_time, contract_organization.company_name, contract_organization.csm]
   }
 }
