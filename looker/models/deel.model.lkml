@@ -908,4 +908,13 @@ explore: organization {
     relationship: many_to_one
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
   }
+
+
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${dim_legal_entity.organization_id} ;;
+  }
+
 }
