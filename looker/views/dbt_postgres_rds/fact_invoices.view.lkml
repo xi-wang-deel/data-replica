@@ -854,7 +854,7 @@ view: fact_invoices {
   dimension: days_overdue {
     type: number
     sql:  case when ${receivable_status} = 'overdue'
-          then datediff(hour, ${due_date_date}, CURRENT_DATE())/24 end;;
+      then datediff(hour, ${due_date_date}, CURRENT_DATE())/24 end;;
     description: "Days since due for all Invoices Statuses"
   }
 
@@ -1151,6 +1151,18 @@ view: fact_invoices {
     type: yesno
     sql: case when ${hs_from_issued_to_paid} <= 24 then true else false end;;
     description: "To Flag if time from issued to paid took place within SLA (24h)."
+  }
+
+  dimension: hs_from_paid_to_processed {
+    type: number
+    value_format: "0.00"
+    sql: datediff(hour, ${paid_time},  ${payment_processed_time});;
+  }
+
+  dimension: hs_from_paid_to_processed_inside_sla {
+    type: yesno
+    sql: case when ${hs_from_paid_to_processed} <= 24 then true else false end;;
+    description: "To Flag if time from paid to processed took place within SLA (24h)."
   }
 
 
@@ -1559,6 +1571,27 @@ view: fact_invoices {
     drill_fields: [detail*]
     value_format_name: percent_1
     description: "% Invoices that were paid inside SLA (24h from issued to paid)."
+  }
+
+  measure: count_hs_from_paid_to_processed_inside_sla {
+    label: "Count Invoices processed inside SLA (24h)"
+    type: count_distinct
+    filters: {
+      field: hs_from_paid_to_processed_inside_sla
+      value: "Yes"
+    }
+    sql: ${invoice_id};;
+    drill_fields: [detail*]
+    description: "Count Invoices that were paid inside SLA (24h from issued to paid)."
+  }
+
+  measure: pct_processed_inside_sla {
+    label: "% processed inside SLA (24h)"
+    type: number
+    sql: 1.00 * ${count_hs_from_paid_to_processed_inside_sla}/nullif(${count},0) ;;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "% Invoices that were processed inside SLA (24h from paid to processed)."
   }
 
 
