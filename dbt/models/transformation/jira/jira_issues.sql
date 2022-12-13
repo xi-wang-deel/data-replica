@@ -1808,7 +1808,7 @@ combine as (
         case
             when ilsp.project_key in ('OSHD', 'COHD') and (coalesce(ilsp.issue_type, ort2.value) ilike '%TechOps%') and (coalesce(ilsp.issue_type, ort2.value) not in ('TechOps - Deposit Refunds'))
                 then 'TechOps - Product Bug Reporting & Technical Operations Request'
-            when ilsp.project_key in ('OSHD', 'COHD') and (coalesce(ilsp.issue_type, ort2.value) ilike '%EX%')
+            when ilsp.project_key in ('OSHD', 'COHD') and (coalesce(ilsp.issue_type, ort2.value) ilike any('%EX%', '%HRX%'))
                 then 'Employee Experience Service Desk'
             when ilsp.project_key in ('OSHD', 'COHD') and (coalesce(ilsp.issue_type, ort2.value) ilike '%Fintech%' and coalesce(ilsp.issue_type, ort2.value) not ilike '%FinTech - FinCrime%')
                 then 'Fintech Service Desk'

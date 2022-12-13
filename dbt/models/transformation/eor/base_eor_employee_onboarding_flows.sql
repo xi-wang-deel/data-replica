@@ -152,3 +152,5 @@ left join current_general_status cgs on cgs.eor_employee_onboarding_flow_id = eo
 left join {{ ref('base_eor_contracts') }} eor on eor.eor_contract_id = eof.eor_contract_id
 left join {{ active_snapshot('contract_snapshot') }} fc on fc.contract_id = eor.contract_id
 left join {{ active_snapshot('contract_snapshot') }} efc on efc.contract_id = eor.employee_contract_id
+where
+    eof.xstate_template_id != 404
