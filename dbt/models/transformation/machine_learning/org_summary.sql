@@ -17,6 +17,7 @@ with last_invoice_paid as (
         {{ ref('base_invoices') }} i
     where 
         i.is_paid = true
+        and i.type = 'PAYMENT'
         and i.paid_at < date_trunc('month', current_date()) 
     group by 1
 ),
@@ -112,7 +113,39 @@ invoice_metrics as (
             on i.organization_id = lip.organization_id
     where 
         i.is_paid = true
+        and i.type = 'PAYMENT'
         and i.paid_at < lip.data_cutoff_at
+    group by 1
+),
+
+revenue_metrics as (
+    select
+        fr.organization_id,
+        sum(case
+                when rs.is_saas = true
+                    and fr.sales_revenue_date >= lip.data_cutoff_at - interval '3 months'
+                    then fr.revenue_in_usd
+                else 0
+            end) as total_saas_rev_usd_3_months,
+        sum(case
+                when rs.is_saas = true
+                    and fr.sales_revenue_date >= lip.data_cutoff_at - interval '6 months'
+                    then fr.revenue_in_usd
+                else 0
+            end) as total_saas_rev_usd_6_months,
+        sum(case
+                when rs.is_saas = true
+                    and fr.sales_revenue_date >= lip.data_cutoff_at - interval '12 months'
+                    then fr.revenue_in_usd
+                else 0
+            end) as total_saas_rev_usd_12_months
+    from
+        {{ ref('fact_revenues_base') }} fr
+        join {{ ref('dim_revenue_stream') }} rs
+            on rs.revenue_stream_id = fr.revenue_stream_id
+        left join last_invoice_paid lip 
+            on fr.organization_id = lip.organization_id
+    where fr.sales_revenue_date < lip.data_cutoff_at
     group by 1
 ),
 
@@ -208,10 +241,7 @@ hr_integrations_synced as (
 select 
     org.organization_id,
     org.created_date as org_deel_created_at,
-    iff(
-        lip.last_invoice_paid_at < date_trunc('month', current_date()) - interval '2 month'
-        or lip.data_cutoff_at < lip.churn_cutoff_at - interval '1 month',  -- returning customer in last 2 months, but not enough data
-        1, 0) as churned,
+    org.is_churn as churned,
     coalesce(org.name, '') as org_name,
     coalesce(org.domain, '') as org_domain,
     coalesce(org.type, '') as org_type,
@@ -239,6 +269,9 @@ select
     coalesce(invm.deel_invoices_amount_3_months, 0) as deel_invoices_amount_3_months,
     coalesce(invm.deel_invoices_amount_6_months, 0) as deel_invoices_amount_6_months,
     coalesce(invm.deel_invoices_amount_12_months, 0) as deel_invoices_amount_12_months,
+    coalesce(revm.total_saas_rev_usd_3_months, 0) as total_saas_rev_usd_3_months,
+    coalesce(revm.total_saas_rev_usd_6_months, 0) as total_saas_rev_usd_6_months,
+    coalesce(revm.total_saas_rev_usd_12_months, 0) as total_saas_rev_usd_12_months,
     datediff('day', lcc.last_contract_created_at, lip.data_cutoff_at) as days_since_last_contract_created,
     coalesce(lcc.total_contracts, 0) as total_contracts,
     coalesce(lcc.contracts_created_3_months, 0) as contracts_created_3_months,
@@ -265,6 +298,8 @@ from
         on le.organization_id = org.organization_id
     left join invoice_metrics invm
         on invm.organization_id = org.organization_id
+    left join revenue_metrics revm
+        on revm.organization_id = org.organization_id
     left join last_contract_created lcc
         on lcc.organization_id = org.organization_id
     left join last_team_created ltc

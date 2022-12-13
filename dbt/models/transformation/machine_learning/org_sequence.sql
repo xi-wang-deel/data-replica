@@ -31,6 +31,7 @@ last_invoice_paid as (
         {{ ref('base_invoices') }} i
     where 
         i.is_paid = true
+        and i.type = 'PAYMENT'
         and i.paid_at < date_trunc('month', current_date()) 
     group by 1
 ),
@@ -125,6 +126,7 @@ invoice_series as (
             on i.organization_id = lip.organization_id
     where 
         i.is_paid = true
+        and i.type = 'PAYMENT'
         and i.paid_at < lip.data_cutoff_at
     group by 1,2
 ),
@@ -132,14 +134,17 @@ invoice_series as (
 revenue_series as (
     select
         fr.organization_id,
-        date_trunc('month', fr.revenue_date) as month,
+        date_trunc('month', fr.sales_revenue_date) as month,
         row_number() over (partition by fr.organization_id order by month desc) as month_no,
-        sum(fr.revenue_in_usd) as total_rev_usd
+        sum(fr.revenue_in_usd) as total_rev_usd,
+        sum(iff(rs.is_saas = true, fr.revenue_in_usd, 0)) as total_saas_rev_usd
     from
-        {{ ref('fact_revenues') }} fr
+        {{ ref('fact_revenues_base') }} fr
+        join {{ ref('dim_revenue_stream') }} rs
+            on rs.revenue_stream_id = fr.revenue_stream_id
         left join last_invoice_paid lip 
             on fr.organization_id = lip.organization_id
-    where fr.revenue_date < lip.data_cutoff_at
+    where fr.sales_revenue_date < lip.data_cutoff_at
     group by 1,2   
 ),
 
@@ -356,6 +361,7 @@ select
     coalesce(invs.total_real_contract_invoice_amount_usd, 0) as total_real_contract_invoice_amount_usd,
     coalesce(invs.total_deel_invoice_amount_usd, 0) as total_deel_invoice_amount_usd,
     coalesce(revs.total_rev_usd, 0) as total_rev_usd,
+    coalesce(revs.total_saas_rev_usd, 0) as total_saas_rev_usd,
     coalesce(cts.total_chat_tickets, 0) as total_chat_tickets,
     coalesce(crs.total_custom_reports, 0) as total_custom_reports,
     coalesce(cfs.total_custom_fields, 0) as total_custom_fields,
