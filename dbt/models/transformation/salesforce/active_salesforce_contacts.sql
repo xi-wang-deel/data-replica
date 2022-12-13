@@ -66,7 +66,7 @@ select
     iff(c.lead_source_asset_c is null, 'not-set', c.lead_source_asset_c) as lead_source_asset,
     c.partner_lead_source_c as partner_ref_code,
     c.inbound_product_interest_c as inbound_product_interest,
-    c.utm_campaign_c as sfdc_campaign,
+    c.utm_campaign_c as sfdc_utm_campaign,
     c.hubspot_id_c as hubspot_id,
     c.first_demo_date_c as first_demo_date,
     c.contact_source_c as contact_source,

@@ -1,0 +1,58 @@
+{{ config({
+    "schema": "salesforce",
+    "tags": ["salesforce"]
+  }
+) }}
+
+with lead_contact_base as (
+    select
+        email,
+        created_date,
+        utm_campaign_c as sfdc_utm_campaign
+    from --raw.salesforce.lead
+        {{ source('salesforce','lead') }}
+    where email is not null
+        and utm_campaign_c is not null
+        and utm_campaign_c not in ('website')
+    union
+    select
+        email,
+        created_date,
+        utm_campaign_c as sfdc_utm_campaign
+    from --raw.salesforce.contact
+        {{ source('salesforce','contact') }}
+    where email is not null
+        and utm_campaign_c is not null
+        and utm_campaign_c not in ('website')
+),
+
+lead_contact_unified as (
+    select
+        email,
+        sfdc_utm_campaign
+    from lead_contact_base
+    qualify row_number() over (partition by email order by created_date desc) = 1
+)
+
+select
+    email,
+    sfdc_utm_campaign,
+    case when sfdc_utm_campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then 'google_paid_ads'
+         when sfdc_utm_campaign ilike 'search%' then 'google_paid_ads'
+         when sfdc_utm_campaign ilike '%email-newsletter%' then 'email-newsletter'
+         when sfdc_utm_campaign like '%^_LI^_%' escape '^' or sfdc_utm_campaign like '%^_LI^-%' escape '^' then 'linkedin_paid_ads'
+         when sfdc_utm_campaign like '%^_SC^_%' escape '^' or sfdc_utm_campaign like '%^_SC^-%' escape '^' then 'linkedin_paid_ads'
+         when sfdc_utm_campaign like '%^_Msg^_%' escape '^' then 'linkedin_paid_ads'
+         when sfdc_utm_campaign like '%^_FB^_%' escape '^' then 'facebook_paid_ads'
+         when sfdc_utm_campaign like '%^_PMP^_%' escape '^' then 'peoplemanagingpeople'
+    end as channel,
+    case when sfdc_utm_campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then 'google'
+         when sfdc_utm_campaign ilike 'search%' then 'google'
+         when sfdc_utm_campaign ilike '%email-newsletter%' then 'email-newsletter'
+         when sfdc_utm_campaign like '%^_LI^_%' escape '^' or sfdc_utm_campaign like '%^_LI^-%' escape '^' then 'linkedin'
+         when sfdc_utm_campaign like '%^_SC^_%' escape '^' or sfdc_utm_campaign like '%^_SC^-%' escape '^' then 'linkedin'
+         when sfdc_utm_campaign like '%^_Msg^_%' escape '^' then 'linkedin'
+         when sfdc_utm_campaign like '%^_FB^_%' escape '^' then 'facebook'
+         when sfdc_utm_campaign like '%^_PMP^_%' escape '^' then 'paid-listicles'
+    end as channel_group
+from lead_contact_unified

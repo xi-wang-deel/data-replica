@@ -117,9 +117,9 @@ view: inbound_leads {
     sql: ${TABLE}."INBOUND_PRODUCT_INTEREST" ;;
   }
 
-  dimension: sfdc_campaign {
+  dimension: sfdc_utm_campaign {
     type: string
-    sql: ${TABLE}."SFDC_CAMPAIGN" ;;
+    sql: ${TABLE}."SFDC_UTM_CAMPAIGN" ;;
   }
 
   dimension_group: created_date {
