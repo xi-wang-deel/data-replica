@@ -148,6 +148,31 @@ view: vitally_objects {
     sql: ${TABLE}."HEALTH_SCORE" ;;
   }
 
+  dimension: stage {
+    group_label: "Object Dimensions"
+    type: string
+    sql: ${TABLE}."STAGE" ;;
+  }
+
+  dimension: number_of_eors {
+    group_label: "Object Dimensions"
+    type: string
+    sql: ${TABLE}."NUMBER_OF_EORS" ;;
+  }
+
+  dimension: offboarding_date {
+    group_label: "Object Dates"
+    type: date
+    sql: ${TABLE}."OFFBOARDING_DATE" ;;
+  }
+
+  dimension: is_offboarded_in_last_30d {
+    group_label: "Object Dimensions"
+    type: yesno
+    sql: ${offboarding_date} >= current_date() - interval '30 days' ;;
+  }
+
+
   dimension: tags {
     group_label: "Object Dimensions"
     label: "Object Tags"

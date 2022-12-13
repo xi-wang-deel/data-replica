@@ -17,7 +17,7 @@ view: +vitally_objects {
     sql: ${created_date} >= {% parameter start_date_dr1 %} and ${created_date} <= {% parameter end_date_dr1 %} ;;
   }
 
-  measure: count_unique_orgs_with_object{
+  measure: count_unique_orgs_with_object_dr1{
     group_label: "Leaderboard Measures"
     description: "Count of unique organizations with an object (not or task) present. During filtered date range dr1."
     type: count_distinct
@@ -62,7 +62,7 @@ view: +vitally_objects {
     drill_fields: [org_health_score*]
   }
 
-  measure: count_unique_orgs_meetings {
+  measure: count_unique_orgs_meetings_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of unique organizations with a completed meeting type note. During filtered date range dr1."
     type: count_distinct
@@ -71,7 +71,7 @@ view: +vitally_objects {
     drill_fields: [org_details*]
   }
 
-  measure: count_meetings {
+  measure: count_meetings_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of meetings type note.  During filtered date range dr1."
     type: count
@@ -79,7 +79,7 @@ view: +vitally_objects {
     drill_fields: [object_details*]
   }
 
-  measure: count_meetings_completed {
+  measure: count_meetings_completed_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of completed meetings type note. During filtered date range dr1."
     type: count
@@ -87,16 +87,16 @@ view: +vitally_objects {
     drill_fields: [object_details*]
   }
 
-  measure: pct_meetings_completed {
+  measure: pct_meetings_completed_dr1 {
     group_label: "Leaderboard Measures"
     description: "Percent of completed meetings type note. During filtered date range dr1."
     type: number
     value_format_name: percent_0
-    sql: (${count_meetings_completed}) / nullif(${count_meetings}, 0) ;;
-    link: {label: "Percentage Details" url: "{{ count_meetings._link }}"}
+    sql: (${count_meetings_completed_dr1}) / nullif(${count_meetings_dr1}, 0) ;;
+    link: {label: "Percentage Details" url: "{{ count_meetings_dr1._link }}"}
   }
 
-  measure: count_unique_orgs_business_reviews {
+  measure: count_unique_orgs_business_reviews_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of unique organizations with a completed business review type note. During filtered date range dr1."
     type: count_distinct
@@ -105,7 +105,7 @@ view: +vitally_objects {
     drill_fields: [org_details*]
   }
 
-  measure: count_business_reviews {
+  measure: count_business_reviews_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of business reviews type note. During filtered date range dr1."
     type: count
@@ -113,7 +113,7 @@ view: +vitally_objects {
     drill_fields: [object_details*]
   }
 
-  measure: count_business_reviews_completed {
+  measure: count_business_reviews_completed_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of completed business reviews type note. During filtered date range dr1."
     type: count
@@ -121,73 +121,102 @@ view: +vitally_objects {
     drill_fields: [object_details*]
   }
 
-  measure: pct_business_reviews_completed {
+  measure: pct_business_reviews_completed_dr1 {
     group_label: "Leaderboard Measures"
     description: "Percent of business reviews type note. During filtered date range dr1."
     type: number
     value_format_name: percent_0
-    sql: (${count_business_reviews_completed}) / nullif(${count_business_reviews}, 0) ;;
-    link: {label: "Percentage Details" url: "{{ count_business_reviews._link }}"}
+    sql: (${count_business_reviews_completed_dr1}) / nullif(${count_business_reviews_dr1}, 0) ;;
+    link: {label: "Percentage Details" url: "{{ count_business_reviews_dr1._link }}"}
   }
 
-  measure: count_csql_partner_migration{
+  measure: count_csql_partner_migration_dr1{
     group_label: "Leaderboard Measures"
-    label: "Count CSQL Partner Migration"
+    label: "Count CSQL Partner Migration Dr1"
     description: "Count of partner transitions type note. During filtered date range dr1."
     type: count
     filters: [category_id: "d5b3d7fc-6fa3-488e-b365-aa9cae1e4e85", is_date_filter_dr1: "Yes"]
     drill_fields: [object_details*]
   }
 
-  measure: count_csql_partner_migration_completed{
+  measure: count_csql_partner_migration_completed_dr1{
     group_label: "Leaderboard Measures"
-    label: "Count CSQL Partner Migration Completed"
+    label: "Count CSQL Partner Migration Completed Dr1"
     description: "Count of completed partner transitions type note. During filtered date range dr1."
     type: count
     filters: [category_id: "d5b3d7fc-6fa3-488e-b365-aa9cae1e4e85", is_completed: "Yes", is_date_filter_dr1: "Yes"]
     drill_fields: [object_details*]
   }
 
-  measure: pct_csql_partner_migration_completed{
+  measure: pct_csql_partner_migration_completed_dr1{
     group_label: "Leaderboard Measures"
     description: "Percent of completed partner transitions type note. During filtered date range dr1."
-    label: "Pct CSQL Partner Migration Completed"
+    label: "Pct CSQL Partner Migration Completed Dr1"
     type: number
     value_format_name: percent_0
-    sql: (${count_csql_partner_migration_completed}) / nullif(${count_csql_partner_migration}, 0) ;;
+    sql: (${count_csql_partner_migration_completed_dr1}) / nullif(${count_csql_partner_migration_dr1}, 0) ;;
     # filters: [category_id: "d5b3d7fc-6fa3-488e-b365-aa9cae1e4e85"]
-    link: {label: "Percentage Details" url: "{{ count_csql_partner_migration._link }}"}
+    link: {label: "Percentage Details" url: "{{ count_csql_partner_migration_dr1._link }}"}
   }
 
-  measure: count_csql {
+  measure: count_csql_dr1 {
     group_label: "Leaderboard Measures"
-    label: "Count CSQL"
+    label: "Count CSQL Dr1"
     description: "Count of expansion growth and led expansion type notes. During filtered date range dr1."
     type: count
     filters: [category_id: "bb1848a5-8c8c-4055-a150-9c9c5a44195b, e9767656-c5ed-4375-8c7c-4d4297770942", is_date_filter_dr1: "Yes"]
-    drill_fields: [object_details*]
+    drill_fields: [object_details*, stage]
   }
 
-  measure: count_csql_completed {
+  measure: count_csql_won_dr1 {
     group_label: "Leaderboard Measures"
-    label: "Count CSQL Completed"
+    label: "Count CSQL Won Dr1"
+    description: "Count of CSQL notes with stage equal to Closed Won. During filtered date range dr1."
+    type: count
+    filters: [category_id: "bb1848a5-8c8c-4055-a150-9c9c5a44195b, e9767656-c5ed-4375-8c7c-4d4297770942", stage: "Closed Won", is_date_filter_dr1: "Yes"]
+    drill_fields: [object_details*, stage]
+  }
+
+  measure: pct_csql_won_dr1 {
+    group_label: "Leaderboard Measures"
+    description: "Percent of CSQL notes with a stage of Closed Won. During filtered date range dr1."
+    label: "Pct CSQL Completed Dr1"
+    type: number
+    value_format_name: percent_0
+    sql: (${count_csql_won_dr1}) / nullif(${count_csql_dr1}, 0) ;;
+    link: {label: "Percentage Details" url: "{{ count_csql_dr1._link }}"}
+  }
+
+  measure: sum_forecast_eor_offboardings_last_30d {
+    group_label: "Leaderboard Measures"
+    label: "Sum Forecast EOR Offboardings Last 30d"
+    description: "Sum of number of eors for notes with offboarding date in last 30 days."
+    type: sum
+    filters: [is_offboarded_in_last_30d: "Yes"]
+    sql: ${number_of_eors} ;;
+    drill_fields: [object_details*, offboarding_date, sum_forecast_eor_offboardings_last_30d]
+  }
+
+  measure: count_csql_completed_dr1 {
+    group_label: "Leaderboard Measures"
+    label: "Count CSQL Completed Dr1"
     description: "Count of completed expansion growth and led expansion type notes. During filtered date range dr1."
     type: count
     filters: [category_id: "bb1848a5-8c8c-4055-a150-9c9c5a44195b, e9767656-c5ed-4375-8c7c-4d4297770942", is_completed: "Yes", is_date_filter_dr1: "Yes"]
     drill_fields: [object_details*]
   }
 
-  measure: pct_csql_completed {
+  measure: pct_csql_completed_dr1 {
     group_label: "Leaderboard Measures"
     description: "Percent of completed expansion growth and led expansion type notes. During filtered date range dr1."
-    label: "Pct CSQL Completed"
+    label: "Pct CSQL Completed Dr1"
     type: number
     value_format_name: percent_0
-    sql: (${count_csql_completed}) / nullif(${count_csql}, 0) ;;
-    link: {label: "Percentage Details" url: "{{ count_csql._link }}"}
+    sql: (${count_csql_completed_dr1}) / nullif(${count_csql_dr1}, 0) ;;
+    link: {label: "Percentage Details" url: "{{ count_csql_dr1._link }}"}
   }
 
-  measure: count_notes_completed {
+  measure: count_notes_completed_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of notes that have a completed date recorded. Excluding meetings, CSQL, and business reviews. During filtered date range dr1."
     type: count
@@ -195,16 +224,16 @@ view: +vitally_objects {
     drill_fields: [object_details*]
   }
 
-  measure: pct_notes_completed {
+  measure: pct_notes_completed_dr1 {
     group_label: "Leaderboard Measures"
     description: "Percent of notes that have a completed date recorded. Excluding meetings, CSQL, and business reviews. During filtered date range dr1."
     type: number
     value_format_name: percent_0
-    sql: (${count_notes_completed}) / nullif(${count_notes}, 0) ;;
-    link: {label: "Percentage Details" url: "{{ count_notes._link }}"}
+    sql: (${count_notes_completed_dr1}) / nullif(${count_notes_dr1}, 0) ;;
+    link: {label: "Percentage Details" url: "{{ count_notes_dr1._link }}"}
   }
 
-  measure: count_notes {
+  measure: count_notes_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of objects type note. Excluding meetings, CSQL, and business reviews. During filtered date range dr1."
     type: count
@@ -212,7 +241,7 @@ view: +vitally_objects {
     drill_fields: [object_details*]
   }
 
-  measure: count_tasks_completed {
+  measure: count_tasks_completed_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of tasks that have a completed date recorded. During filtered date range dr1."
     type: count
@@ -220,17 +249,17 @@ view: +vitally_objects {
     drill_fields: [object_details*]
   }
 
-  measure: pct_tasks_completed {
+  measure: pct_tasks_completed_dr1 {
     group_label: "Leaderboard Measures"
     description: "Percent of tasks that have a completed date recorded. During filtered date range dr1."
     type: number
     value_format_name: percent_0
-    sql: (${count_tasks_completed}) / nullif(${count_tasks}, 0) ;;
+    sql: (${count_tasks_completed_dr1}) / nullif(${count_tasks_dr1}, 0) ;;
     # filters: [type: "task"]
-    link: {label: "Percentage Details" url: "{{ count_tasks._link }}&f[vitally_objects.object_type]=\"task\""}
+    link: {label: "Percentage Details" url: "{{ count_tasks_dr1._link }}&f[vitally_objects.object_type]=\"task\""}
   }
 
-  measure: count_tasks {
+  measure: count_tasks_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of objects type task. During filtered date range dr1."
     type: count
@@ -238,7 +267,7 @@ view: +vitally_objects {
     drill_fields: [object_details*]
   }
 
-  measure: count_overdue_tasks {
+  measure: count_overdue_tasks_dr1 {
     group_label: "Leaderboard Measures"
     description: "Count of incomplete tasks that are past their due date. During filtered date range dr1."
     type: count
@@ -246,12 +275,12 @@ view: +vitally_objects {
     drill_fields: [object_details*]
   }
 
-  measure: pct_overdue_tasks {
+  measure: pct_overdue_tasks_dr1 {
     group_label: "Leaderboard Measures"
     description: "Percent of incomplete tasks that are past their due date. During filtered date range dr1."
     type: number
     value_format_name: percent_0
-    sql:  (${count_overdue_tasks}) / nullif(${count_tasks}, 0) ;;
+    sql:  (${count_overdue_tasks_dr1}) / nullif(${count_tasks_dr1}, 0) ;;
     # filters: [type: "task"]
     link: {label: "Percentage Details" url: "{{ dummy_overdue_task_details._link }}"}
   }
@@ -263,6 +292,22 @@ view: +vitally_objects {
     filters: [type: "task", is_date_filter_dr1: "Yes"]
     # apply filtering on dummy task with drill options - issue with filtering drill on measure type number
     drill_fields: [object_details*, is_overdue]
+  }
+
+  measure: count_esc_operations_feedback_dr1 {
+    group_label: "Leaderboard Measures"
+    description: "Count of operational feedback notes. During filtered date range dr1."
+    type: count
+    filters: [category_id: "ae2443f2-fcb0-4480-a0d5-fe872d5537a6", is_date_filter_dr1: "Yes"]
+    drill_fields: [object_details*]
+  }
+
+  measure: count_esc_product_feedback_dr1 {
+    group_label: "Leaderboard Measures"
+    description: "Count of product feedback notes. During filtered date range dr1."
+    type: count
+    filters: [category_id: "b7bfdd05-2832-4a8b-830b-311eb7f4ab37", is_date_filter_dr1: "Yes"]
+    drill_fields: [object_details*]
   }
 
   set: object_details {
@@ -302,5 +347,8 @@ view: +vitally_objects {
       count_vitally_objects
     ]
   }
+
+
+
 
 }
