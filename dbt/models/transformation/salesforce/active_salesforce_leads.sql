@@ -37,6 +37,8 @@ select
     l.is_converted as is_converted,
     l.converted_date as converted_date,
     l.heap_id_c as heap_user_id,
+    l.unqualified_reason_other_c as unqualified_reason_other,
+    l.unqualified_sub_reason_c as unqualified_sub_reason,
     o.stage_name as opp_stage_name,
     l.converted_opportunity_id as opportunity_id,
     o.account_id as opp_account_id,

@@ -186,6 +186,16 @@ view: outbound_leads {
     sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
   }
 
+  dimension: unqualified_reason_other {
+    type: string
+    sql: ${TABLE}."UNQUALIFIED_REASON_OTHER" ;;
+  }
+
+  dimension: unqualified_sub_reason {
+    type: string
+    sql: ${TABLE}."UNQUALIFIED_SUB_REASON" ;;
+  }
+
   dimension: opportunity_id {
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
