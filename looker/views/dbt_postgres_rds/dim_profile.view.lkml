@@ -483,6 +483,20 @@ view: dim_profile {
     sql: concat(split_part(${birth_date}, '-', 3), '-', split_part(${birth_date}, '-', 2), '-', split_part(${birth_date}, '-', 1));;
   }
 
+    dimension_group: archived_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ARCHIVED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   ############
   #---SETS---#
   ############
