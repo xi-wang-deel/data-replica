@@ -25,7 +25,6 @@ from slack_utils import (
 default_args = {
     'depends_on_past': False,
     'wait_for_downstream': False,
-    'max_active_runs': 1,
     'start_date': datetime.datetime(2021, 8, 11),
     'on_failure_callback': slack_alert,
     'retries': 0,
@@ -63,6 +62,7 @@ dag = DAG(
     default_args=default_args,
     description='Extract and load from deel databases',
     sla_miss_callback=slack_miss_sla,
+    max_active_runs=1,
     catchup=False,
 )
 
@@ -72,6 +72,7 @@ deel_trigger = FivetranOperator(
     task_id='deel_trigger',
     fivetran_conn_id='fivetran_conn',
     connector_id='palm_continually',
+    execution_timeout=datetime.timedelta(minutes=15),
     task_group=deel_dbs_group,
     dag=dag
 )
@@ -82,6 +83,7 @@ deel_sensor = FivetranSensor(
     connector_id='palm_continually',
     poke_interval=5,
     task_group=deel_dbs_group,
+    execution_timeout=datetime.timedelta(minutes=30),
     dag=dag,
     timeout=60*60,
 )
@@ -89,6 +91,7 @@ deel_sensor = FivetranSensor(
 load_check = BashOperator(
     dag=dag,
     task_id='fivetran_load_check',
+    execution_timeout=datetime.timedelta(minutes=30),
     bash_command=f'dbt --use-experimental-parser --no-write-json test -m fivetran_load {DBT_CONFIG}'
 )
 
@@ -96,6 +99,7 @@ dbt_build = BranchPythonOperator(
     dag=dag,
     task_id='dbt_build',
     python_callable=build_dbt_models,
+    execution_timeout=datetime.timedelta(minutes=120),
     provide_context=True,
 )
 
@@ -105,6 +109,7 @@ delete_dups = SnowflakeOperator(
     snowflake_conn_id='snowflake_dbt_conn',
     sql=Variable.get('delete_dups_query'),
     database=os.getenv("SNOWFLAKE_TRANSFORMATION_DB"),
+    execution_timeout=datetime.timedelta(minutes=60),
     schema='public',
 )
 
@@ -130,6 +135,7 @@ delete_fivetran_dups = SnowflakeOperator(
     task_id='delete_fivetran_dups', 
     dag=dag, 
     snowflake_conn_id='snowflake_conn', 
+    execution_timeout=datetime.timedelta(minutes=60),
     sql=fivetran_dup_sql
 )
 
