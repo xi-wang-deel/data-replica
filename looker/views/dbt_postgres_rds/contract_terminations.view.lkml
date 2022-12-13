@@ -48,6 +48,34 @@ view: contract_terminations {
     sql: ${TABLE}."TERMINATION_TYPE" ;;
   }
 
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."UPDATED_AT" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: []
