@@ -19,6 +19,9 @@ with tasks_and_notes_union as (
         description,
         tags,
         project_name,
+        null as stage,
+        null as number_of_eors,
+        null as offboarding_date,
         due_date,
         completed_date,
         created_at
@@ -37,6 +40,9 @@ with tasks_and_notes_union as (
         description,
         tags,
         null as project_name,
+        stage,
+        number_of_eors,
+        offboarding_date,
         due_date,
         completed_date,
         created_at

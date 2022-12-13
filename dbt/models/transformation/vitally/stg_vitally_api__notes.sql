@@ -6,6 +6,13 @@
   )
 }}
 
+with notes_casted as (
+    select
+        *,
+        parse_json(replace(traits::variant, 'None', 'null')) as traits_casted
+    from {{ ref('vitally_api_notes') }}
+)
+
 select
     -- IDs
     note_id,
@@ -19,14 +26,15 @@ select
     -- Strings
     trim(regexp_replace(subject, '[^[:ascii:]]')) as title, -- remove emojis
     note as description,
-    internal_participants,
-    ofeors_moving_to_entity,
+    trim(traits_casted['vitally.custom.stage']::varchar) as stage,
 
     -- Numerics
+    traits_casted['vitally.custom.ofEoRsMovingToEntity']::numeric as number_of_eors,
 
     -- Booleans
 
     -- Dates
+    traits_casted['vitally.custom.offBoardingDate']::date as offboarding_date,
     note_date as due_date,
     iff(note_date <= current_date, note_date, null) as completed_date,
 
@@ -36,5 +44,6 @@ select
     dbt_updated_at,
 
     -- JSON
+    traits_casted as traits,
     trim(trim(replace(trim(regexp_replace(tags, '[^[:ascii:]]')), '","', ', '),'"[]')) as tags -- remove emojis and quotations to create a list of strings by comma
-from {{ ref('vitally_api_notes') }}
+from notes_casted
