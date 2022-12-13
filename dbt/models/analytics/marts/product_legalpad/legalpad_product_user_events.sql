@@ -23,4 +23,4 @@ with product_events_raw as (
 
 select *
 from product_events_raw
-order by event_date DESC
+order by event_date desc

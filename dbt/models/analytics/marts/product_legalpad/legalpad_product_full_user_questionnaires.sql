@@ -34,7 +34,7 @@ unique_question_spine as (
         stg_legalpad_product__customeranswer.parent_id
     from
         {{ ref("stg_legalpad_product__customeranswer") }}
-    order by section_id, question_id asc
+    order by section_id asc, question_id asc
 ),
 
 customer_answers as (
@@ -58,7 +58,6 @@ customer_answers as (
                 then 'Employment Information'
             when stg_legalpad_product__customeranswer.section_id = 4
                 then 'Company Information'
-            else null
         end as section_name,
         stg_legalpad_product__customeranswer.group_name,
         stg_legalpad_product__customeranswer.field_name,
@@ -68,7 +67,7 @@ customer_answers as (
         stg_legalpad_product__customeranswer.field_placeholder,
         stg_legalpad_product__customeranswer.is_required,
         case
-            when field_value is null
+            when stg_legalpad_product__customeranswer.field_value is null
                 then 1
             else 0
         end as is_empty_field_value,
@@ -125,4 +124,4 @@ join_to_unique_question_spine as (
 
 select *
 from join_to_unique_question_spine
-order by case_id, section_id, question_id asc
+order by case_id, section_id, question_id

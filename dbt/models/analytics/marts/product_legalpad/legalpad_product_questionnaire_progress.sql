@@ -20,7 +20,6 @@ with ca_count as (
     where
         stg_legalpad_product__customeranswer.field_value is not null
     group by stg_legalpad_product__customeranswer.form_id, stg_legalpad_product__customeranswer.case_id, stg_legalpad_product__customeranswer.section_id
-    order by stg_legalpad_product__customeranswer.form_id, stg_legalpad_product__customeranswer.case_id asc, stg_legalpad_product__customeranswer.section_id asc
 ),
 
 unique_question_spine as (
@@ -35,7 +34,6 @@ unique_question_spine as (
         stg_legalpad_product__customeranswer.parent_id
     from
         {{ ref("stg_legalpad_product__customeranswer") }}
-    order by stg_legalpad_product__customeranswer.section_id, stg_legalpad_product__customeranswer.question_id asc
 ),
 
 total_field_count as (
@@ -46,7 +44,6 @@ total_field_count as (
     from
         unique_question_spine
     group by unique_question_spine.form_id, unique_question_spine.section_id
-    order by unique_question_spine.form_id, unique_question_spine.section_id asc
 )
 
 select
@@ -60,3 +57,4 @@ from
     left join ca_count
         on ca_count.form_id = total_field_count.form_id
             and ca_count.section_id = total_field_count.section_id
+order by case_id
