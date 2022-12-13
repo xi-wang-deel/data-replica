@@ -31,7 +31,7 @@ with onboarding_steps as (
     left join {{ ref('fact_contracts') }} as ct
         on ct.organization_id = o.organization_id
         and ct.created_at is not null
-    where profile_type = 'organization'
+    where o.profile_type = 'organization'
     group by 1
 ),
 
