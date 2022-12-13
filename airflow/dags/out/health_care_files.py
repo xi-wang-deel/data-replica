@@ -42,7 +42,7 @@ with DAG(
     PROVIDERS: List[dict] = Variable.get('health_care_provider_config', deserialize_json=True)
 
     def date_lookup() -> int:
-        """Returs today's day. If it is the last day of the month it will return -1"""
+        """Returns today's day. If it is the last day of the month it will return -1"""
         today = datetime.utcnow()
         tomorrow = today + timedelta(days=1)
         monday = (today - timedelta(days = today.weekday())).day
@@ -132,16 +132,17 @@ with DAG(
         provider_name = provider['name']
 
         filename = provider_name + '_deel_members_' + datetime.utcnow().strftime('%Y%m%d')  + '.csv'
-        filename_to_load = filename if provider.get('filename_date') else f'{provider_name}_deel_members.csv'
-
-        file_paths = [create_file(provider, filename_to_load, 'full')]
+        file_paths = [create_file(provider, filename, 'full')]
         # Also send delta file if method is email
         if provider.get('method') == 'email':
-            file_paths.append(create_file(provider, filename_to_load.replace('.csv', '_changelog.csv'), 'delta'))
+            file_paths.append(create_file(provider, filename.replace('.csv', '_changelog.csv'), 'delta'))
 
         file_paths = [f for f in file_paths if f is not None]
         if not file_paths:
             raise AirflowSkipException('There are no files to send')
+
+        date_suffix = '_' + datetime.utcnow().strftime('%Y%m%d')  + '.csv' if provider.get('filename_date') else '.csv'
+        filename_to_load = provider.get('manual_filename') + date_suffix if provider.get('manual_filename') else provider_name + '_deel_members' + date_suffix
 
         # No changelog for (S)FTP providers
         if provider.get('method') in ('FTP', 'SFTP', 'SSH'):
