@@ -193,6 +193,30 @@ models:
       - name: mth_to_analyse
         description: "Month selected for analysis - driver tree will compare values for that month VS previous month"
 
+      - name: organization_id
+        description: organization_id coming from the parent invoice
+
+      - name: profile_id
+        description: profile_id from the parent invoice
+
+      - name: revenue_usd
+        description: total revenue coming from fact_revenues with revenue_stream_id = 16
+
+      - name: total_fx_invoices
+        description: "Number of invoices that was FX (paid in a different currency)"
+
+      - name: amount_usd_fx_per_invoice
+        description: "Average of amount per fx invoice in USD"
+
+      - name: total_fx_transactions
+        description: "Number of FX transactions in a given month"
+
+      - name: revenue_impact
+        description: "Difference between revenue_usd minus previous revenue"
+
+      - name: exchange_fee
+        description: "Sum of exchange fee from the parent invoice"
+
       - name: level_1
         description: |
           3 possible values:
@@ -202,7 +226,6 @@ models:
         tests:
           - accepted_values:
               values: [ '1) Negative','2) Positive','3) The same' ]
-
 
       - name: level_2
         description: |
@@ -225,16 +248,3 @@ models:
           Different from EOR, SAAS and Shield driver trees, we don't have contracts for Fintech so we are working with organization and profile
           and for Fintech we have more fields to consider to analyse a increase/decrease at Revenue like FX Rate, number of FX Invoices, 
           amount per fx invoice, fx transactions and etc.
-
-
-      - name: count_number_of_contracts
-        description: "Number of contracts in a given bucket"
-
-      - name: prev_revenue
-        description: "Average revenue for a given bucket from the previous month - helps to understand all the pricing changes"
-
-      - name: revenue
-        description: "Average revenue for a given bucket in the current month"
-
-      - name: revenue_impact
-        description: "Total impact of a given bucket. Calculated as: (avg_revenue - avg_previous_revenue) * count_number_of_contracts)"

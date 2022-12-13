@@ -106,6 +106,7 @@ select
        profile_id,
        revenue_usd,
        previous_revenue,
+       revenue_usd - previous_revenue as revenue_impact,
        total_fx_invoices,
        previous_total_fx_invoices,
        amount_usd_fx_per_invoice,
