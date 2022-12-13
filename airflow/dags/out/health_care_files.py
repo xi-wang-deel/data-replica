@@ -153,13 +153,13 @@ with DAG(
 
             if provider.get('method') == 'SFTP':
                 logging.info(f'SFTP file: {file_paths[0]}')
-                sftp_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password, path)
+                sftp_file(file_paths[0], filename_to_load, host, username, password, path)
             elif provider.get('method') == 'FTP':
                 logging.info(f'FTP file: {file_paths[0]}')
-                ftp_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password, path)
+                ftp_file(file_paths[0], filename_to_load, host, username, password, path)
             else:  # SSH
                 logging.info(f'SSH file: {file_paths[0]}')
-                ssh_file(file_paths[0], filename_to_load[len(provider_name)+1:], host, username, password.replace('\\n', '\n'), path)
+                ssh_file(file_paths[0], filename_to_load, host, username, password.replace('\\n', '\n'), path)
 
         elif provider.get('method') == 'email':
             logging.info('Emailing files: {}'.format(' - '.join(file_paths)))
