@@ -57,4 +57,4 @@ from
     left join ca_count
         on ca_count.form_id = total_field_count.form_id
             and ca_count.section_id = total_field_count.section_id
-order by case_id
+order by ca_count.case_id
