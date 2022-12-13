@@ -109,4 +109,32 @@ view: dim_organization_onboarding_info {
     sql: ${TABLE}."HAS_ALL_ONBOARDING_STEPS_COMPLETED" ;;
   }
 
+  dimension_group: first_payment_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: checklist_complete_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CHECKLIST_COMPLETE_DATETIME" AS TIMESTAMP_NTZ) ;;
+  }
+
 }
