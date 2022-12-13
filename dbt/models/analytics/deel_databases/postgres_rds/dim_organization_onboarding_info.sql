@@ -7,18 +7,16 @@
 
 with onboarding_steps as (
     select
-        organization_id,
+        o.organization_id,
         min(case
-                when current_step = 'USER_REGISTERED' then current_step_completed_datetime
+                when o.current_step = 'USER_REGISTERED' then o.current_step_completed_datetime
             end) as signed_up_to_deel_datetime,
         min(case
-                when current_step = 'PROVIDE_YOUR_COMPANY_DETAILS' then current_step_completed_datetime
+                when o.current_step = 'PROVIDE_YOUR_COMPANY_DETAILS' then o.current_step_completed_datetime
             end) as company_details_provided_datetime,
+        min(ct.created_at) as first_contract_created_datetime,
         min(case
-                when current_step = 'CREATE_A_CONTRACT' then current_step_completed_datetime
-            end) as first_contract_created_datetime,
-        min(case
-                when current_step = 'SET_UP_A_PAYMENT_METHOD' then current_step_completed_datetime
+                when o.current_step = 'SET_UP_A_PAYMENT_METHOD' then o.current_step_completed_datetime
             end) as payment_method_setup_datetime,
         iff(signed_up_to_deel_datetime is null, false, true) as is_signed_up_to_deel,
         iff(company_details_provided_datetime is null, false, true) as has_company_details_provided,
@@ -29,8 +27,11 @@ with onboarding_steps as (
                 and is_first_contract_created = true
                 and is_payment_method_setup = true, true, false) as has_all_onboarding_steps_completed
     from
-        {{ ref('dim_signup_and_onboarding_steps_organizations') }}
-    where profile_type = 'organization'
+        {{ ref('dim_signup_and_onboarding_steps_organizations') }} as o
+    left join {{ ref('fact_contracts') }} as ct
+        on ct.organization_id = o.organization_id
+        and ct.created_at is not null
+    where o.profile_type = 'organization'
     group by 1
 ),
 
@@ -62,7 +63,12 @@ select
     os.is_payment_method_setup,
     os.payment_method_setup_datetime,
 
-    os.has_all_onboarding_steps_completed
+    os.has_all_onboarding_steps_completed,
+    org.first_payment_date,
+    greatest(os.signed_up_to_deel_datetime,
+        os.first_contract_created_datetime,
+        os.payment_method_setup_datetime,
+        os.company_details_provided_datetime) as checklist_complete_datetime
 from
     {{ ref('dim_organization') }} org
 left join stage_dates_per_account sd

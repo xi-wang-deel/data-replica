@@ -22,14 +22,12 @@ with first_date_for_organization_profiles_input as ( -- noqa: PRS
 
 first_date_for_organization_contracts_input as (
     select
-        bt.organization_id,
-        min(pc.created_at) as first_contract_date
+        organization_id,
+        min(created_at) as first_contract_date
     from
-        {{ ref('base_team') }} bt
-        join {{ active_snapshot('contract_snapshot') }} pc
-            on pc.team_id = bt.team_id
+    {{ ref('fact_contracts') }}
     where
-        pc.created_at is not null
+        created_at is not null
     group by 1
 ),
 
