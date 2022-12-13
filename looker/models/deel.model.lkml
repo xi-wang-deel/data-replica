@@ -917,4 +917,11 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_legal_entity.organization_id} ;;
   }
 
+  join: dim_organization_profiles {
+    from: dim_organization_profiles
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${dim_organization_profiles.organization_id} ;;
+  }
+
 }
