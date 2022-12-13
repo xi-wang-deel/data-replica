@@ -7,7 +7,7 @@
 
 with onboarding_steps as (
     select
-        organization_id,
+        o.organization_id,
         min(case
                 when o.current_step = 'USER_REGISTERED' then o.current_step_completed_datetime
             end) as signed_up_to_deel_datetime,
