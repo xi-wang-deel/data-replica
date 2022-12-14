@@ -11,11 +11,6 @@ with contract_revenue_main as ( -- main revenue data grouped by month
         date_trunc('month', r.revenue_date) as mth,
         r.organization_id,
         r.contract_id,
-        c.contract_type,
-        c.contract_type_group,
-        c.country as contract_country,
-        c.completed_at as contract_completed_at,
-        c.status as contract_status,
         listagg(distinct r.revenue_stream_id, ', ') within group(order by r.revenue_stream_id) as revenue_stream,
         listagg(distinct r.currency, ', ') within group(order by r.currency) as currency,
         round(sum(r.revenue_in_usd),2) as revenue_in_usd,
@@ -24,13 +19,10 @@ with contract_revenue_main as ( -- main revenue data grouped by month
         {{ ref('fact_revenues_base') }} as r
         join {{ ref('int_revenue_stream') }} as rs
             on rs.revenue_stream_id = r.revenue_stream_id
-        join {{ ref('stg_public__contract') }} as c
-            on r.contract_id = c.contract_id
     where
         rs.revenue_stream_id in (5, 9, 28, 34)
         and r.contract_id is not null
---         and r.organization_id in (3546, 14231)
-    group by 1, 2, 3, 4, 5, 6, 7, 8
+    group by 1, 2, 3
 ),
 
 contract_activity_with_prev as ( -- modeling 2 months in the future to label risk and no payment for missing revenues
@@ -38,11 +30,6 @@ contract_activity_with_prev as ( -- modeling 2 months in the future to label ris
         prev.mth + interval '1 month' as analysed_month,
         prev.organization_id,
         prev.contract_id,
-        prev.contract_type,
-        prev.contract_type_group,
-        prev.contract_country,
-        prev.contract_completed_at,
-        prev.contract_status,
         prev.revenue_stream as prev_revenue_stream,
         curr.revenue_stream as curr_revenue_stream,
         prev.currency as prev_currency,
@@ -65,11 +52,6 @@ contract_activity_with_prev as ( -- modeling 2 months in the future to label ris
         prev.mth + interval '2 month' as analysed_month,
         prev.organization_id,
         prev.contract_id,
-        prev.contract_type,
-        prev.contract_type_group,
-        prev.contract_country,
-        prev.contract_completed_at,
-        prev.contract_status,
         prev.revenue_stream as prev_revenue_stream,
         curr.revenue_stream as curr_revenue_stream,
         prev.currency as prev_currency,
@@ -93,11 +75,6 @@ new_contracts as ( -- account for contracts first month
         curr.mth,
         curr.organization_id,
         curr.contract_id,
-        curr.contract_type,
-        curr.contract_type_group,
-        curr.contract_country,
-        curr.contract_completed_at,
-        curr.contract_status,
         curr.revenue_stream as curr_revenue_stream,
         curr.currency as curr_currency,
         'new' as init_activity_type,
@@ -110,7 +87,7 @@ new_contracts as ( -- account for contracts first month
             and prev.organization_id = curr.organization_id
             and prev.contract_id = curr.contract_id
     where prev.organization_id is null -- filters for only new
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+    group by 1, 2, 3, 4, 5, 6
 ),
 
 contract_initial_activity as ( -- create union for activity (including risk, churn, and new)
@@ -124,11 +101,6 @@ contract_initial_activity as ( -- create union for activity (including risk, chu
         mth as analysed_month,
         organization_id,
         contract_id,
-        contract_type,
-        contract_type_group,
-        contract_country,
-        contract_completed_at,
-        contract_status,
         null as prev_revenue_stream,
         curr_revenue_stream,
         null as prev_currency,
@@ -164,15 +136,8 @@ contract_initial_activity_with_lag as ( -- perform lags for previous values
         fmbo.org_first_month,
         fmbo.org_first_month = ia.analysed_month as is_org_first_month,
         ia.contract_id,
-        ia.contract_type,
-        ia.contract_type_group,
-        ia.contract_country,
-        ia.contract_status,
         fmbc.contract_first_month,
         fmbc.contract_first_month = ia.analysed_month as is_contract_first_month,
-        ia.contract_completed_at,
-        date_trunc(month, ia.contract_completed_at) = ia.analysed_month as is_contract_completed_month,
-        date_trunc(month, ia.contract_completed_at) <= ia.analysed_month as is_contract_completed,
         ia.prev_revenue_stream,
         ia.curr_revenue_stream,
         ia.prev_currency,
@@ -213,9 +178,6 @@ contract_churn as (
             when init_activity_type = 'new' and prev_activity_type = 'no payment' and revenue_diff < 0 then 'saved price down'
             else init_activity_type
         end as contract_activity_type,
-        contract_type,
-        contract_type_group,
-        contract_country,
         coalesce(curr_revenue_stream, prev_revenue_stream) is not null and coalesce(current_revenue, prev_revenue) = 0 as is_contract_free,
         case
             when revenue_diff > 0 and prev_activity_type in ('new', 'active') and prev_revenue = 0 then true
@@ -225,14 +187,6 @@ contract_churn as (
         end as is_discount_end,
         contract_first_month,
         is_contract_first_month,
-        iff(date_trunc(month, contract_completed_at) <= analysed_month, contract_completed_at, null) as contract_completed_at,
-        is_contract_completed_month,
-        is_contract_completed,
-        contract_status,
-        case
-            when is_contract_completed = true and contract_status in ('user_cancelled', 'cancelled') then 'terminated by client/contractor'
-            when is_contract_completed = true and contract_status = 'completed' then 'contract ended'
-        end as contract_end_type,
         contract_activity_type in ('saved flat', 'saved price up', 'saved price down') as is_contract_saved,
         organization_id,
         org_first_month,
@@ -310,7 +264,7 @@ organization_churn as (
                 and ((ifnull(contracts_new_inclusive, 0) + ifnull(contracts_returning, 0)) = contracts_realized)
                 and lag(contracts_realized) over (partition by organization_id order by analysed_month) = 0 then 'return after risk'
             when is_org_first_month = false and contracts_expected = 0 and ifnull(contracts_new_inclusive, 0) = contracts_realized then 'return after churn'
-            when (mrr_realized + (ifnull(mrr_flat, 0) * -1)) - mrr_expected between -1 and 1 then 'flat' -- use between boundary due to rounding
+            when round((mrr_realized + (ifnull(mrr_flat, 0) * -1)) - mrr_expected, 2) between -1 and 1 then 'flat' -- use between boundary due to rounding
             when mrr_realized > mrr_expected then 'growth'
             when mrr_realized < mrr_expected then 'contraction'
         end as organization_activity_type,
@@ -357,18 +311,10 @@ final as (
             when o.organization_activity_type = 'churn' and ((olm.latest_org_churn_month != c.analysed_month) or olc.is_org_latest_churn = false) then false
             when o.organization_activity_type = 'churn' and olm.latest_org_churn_month = c.analysed_month and olc.is_org_latest_churn = true then true
         end as is_org_churn_final,
-        c.contract_type,
-        c.contract_type_group,
-        c.contract_country,
         c.is_contract_free,
         c.is_discount_end,
         c.contract_first_month,
         c.is_contract_first_month,
-        c.contract_completed_at,
-        c.is_contract_completed_month,
-        c.is_contract_completed,
-        c.contract_status,
-        c.contract_end_type,
         c.is_contract_saved,
         c.organization_id,
         c.org_first_month,
