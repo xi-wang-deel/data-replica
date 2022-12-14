@@ -178,6 +178,24 @@ flags as (
         invoice_currency != previous_invoice_currency as flag_currency_changed,
         invoice_work_amount >= previous_invoice_work_amount * 1.5 and invoice_currency = previous_invoice_currency as flag_salary_changed_over_50_pct
     from previous_invoices
+),
+
+filtering_invoice_amount_in_updates_after_issued as (           --CTE for Ops Payroll KPI Stakeholder: Maria.Guidoli
+    select
+        invoice_id,
+        amount
+    from {{ ref('invoices_snapshot') }}
+    where updated_at >= issued_at
+    group by 1, 2
+),
+
+invoice_amount_was_updated_after_issued as (                    --CTE for Ops Payroll KPI Stakeholder: Maria.Guidoli
+    select
+        fi.invoice_id,
+        (count(fi.amount) - 1) as invoice_amount_modifications_after_issued,
+        iff(invoice_amount_modifications_after_issued > 0, true, false) as is_invoice_amount_adjusted_after_issued
+    from filtering_invoice_amount_in_updates_after_issued as fi
+    group by 1
 )
 
 select
@@ -250,6 +268,7 @@ select
     end as is_full_refund,
     f.flag_currency_changed,
     f.flag_salary_changed_over_50_pct,
+    iau.is_invoice_amount_adjusted_after_issued,
 
     -- invoice can have multiple payment cycles
     -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
@@ -289,6 +308,8 @@ from
         on sfsr.invoiceid = i.invoice_id
     left join {{ active_snapshot('invoices_snapshot') }} refund
         on i.refund_for = refund.invoice_id
+    left join invoice_amount_was_updated_after_issued as iau
+        on iau.invoice_id = i.invoice_id
 where
     i.dbt_valid_to is null
     {% if is_incremental() %}

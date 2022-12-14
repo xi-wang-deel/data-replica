@@ -189,6 +189,7 @@ select
     i.first_client_compliance_review_approved_at,
     i.flag_currency_changed,
     i.flag_salary_changed_over_50_pct,
+    i.is_invoice_amount_adjusted_after_issued,
     i.saas_fee_service_report_period,
     -- Custom fields
     case
