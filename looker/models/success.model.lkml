@@ -7,6 +7,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
+include: "../views/dbt_product/integrations/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -148,6 +149,15 @@ explore: churn_and_retention_2mth {
 
   join: parameters {view_label: "Parameters"}
   join: parameters_cs {view_label: "Parameters"}
+
+  join: integrations_activity {
+    from: fact_integrations_activity
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${churn_and_retention_2mth.organization_id} = ${integrations_activity.organization_id}
+      and date_trunc('month', ${churn_and_retention_2mth.analysed_month_raw})
+        = dateadd(month, 1, date_trunc('month', ${integrations_activity.date_raw}));;
+  }
 }
 
 explore: client_onboarding_and_feature_usage_funnel {}

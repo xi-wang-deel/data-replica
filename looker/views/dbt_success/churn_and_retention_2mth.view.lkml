@@ -25,6 +25,7 @@ view: churn_and_retention_2mth {
   dimension_group: analysed_month {
     type: time
     timeframes: [
+      raw,
       date,
       month,
       quarter,
