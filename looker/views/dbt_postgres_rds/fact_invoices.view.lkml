@@ -477,9 +477,9 @@ view: fact_invoices {
     sql: ${TABLE}."FLAG_SALARY_CHANGED_OVER_50_PCT" ;;
   }
 
-  dimension: flag_invoice_amount_adjusted_after_issued {
+  dimension: is_invoice_amount_adjusted_after_issued {
     type: yesno
-    sql: ${TABLE}."FLAG_INVOICE_AMOUNT_ADJUSTED_AFTER_ISSUED" ;;
+    sql: ${TABLE}."IS_INVOICE_AMOUNT_ADJUSTED_AFTER_ISSUED" ;;
   }
 
   dimension_group: saas_fee_service_report_period {
@@ -1354,7 +1354,7 @@ view: fact_invoices {
 
   measure: count_invoices_with_amount_adjusted_after_issued {
     type: count_distinct
-    filters: [flag_invoice_amount_adjusted_after_issued: "Yes"]
+    filters: [is_invoice_amount_adjusted_after_issued: "Yes"]
     sql: ${invoice_id};;
     drill_fields: [detail*]
   }

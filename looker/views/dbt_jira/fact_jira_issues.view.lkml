@@ -1748,6 +1748,13 @@ dimension_group: sla_start_timer{
     drill_fields: [issue_detail*]
   }
 
+  measure: median_hs_to_resolution {
+    type: number
+    value_format: "0.00"
+    sql: median(${hs_to_resolution}) ;;
+    drill_fields: [issue_detail*]
+  }
+
   measure: avg_number_of_assignees {
     type: average
     precision: 2
