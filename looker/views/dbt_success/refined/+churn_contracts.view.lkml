@@ -10,6 +10,8 @@ view: +churn_contracts {
 # Contract Level Churn and Retention Measures
   measure: contracts_retention {
     label: "% Contracts Retention"
+    group_label: "Retention Measures"
+    description: "Percentage of contracts that are retained at the end of a period, out of the contracts present at the beginning of the period. Contract Retention will decrease as contracts move to the no payment activity type."
     type:  number
     value_format_name: percent_2
     sql: ${churn_contracts.count_contracts_retained} / nullif(${churn_contracts.count_contracts_expected},0)   ;;
@@ -20,6 +22,8 @@ view: +churn_contracts {
 
   measure: contracts_churn {
     label: "% Contracts Churn"
+    group_label: "Retention Measures"
+    description: "Percentage of contracts that churned, out of the contracts present at the beginning of the period. Contracts are considered churned when they move to no payment activity."
     type:  number
     value_format_name: percent_2
     sql: ${churn_contracts.count_contracts_no_payment} / nullif(${churn_contracts.count_contracts_expected},0)   ;;
@@ -42,6 +46,8 @@ view: +churn_contracts {
 
   measure: mrr_retention {
     label: "% MRR Retention"
+    group_label: "Retention Measures"
+    description: "Percentage of MRR that is retained at the end of a period, out of the MRR present at the beginning of the period. MRR Retention will decrease as paying contracts move to the no payment activity type."
     type:  number
     value_format_name: percent_2
     sql: ${churn_contracts.sum_mrr_retained} / nullif(${churn_contracts.sum_mrr_expected},0)   ;;
@@ -52,6 +58,8 @@ view: +churn_contracts {
 
   measure: mrr_churn {
     label: "% MRR Churn"
+    group_label: "Retention Measures"
+    description: "Percentage of MRR that churned, out of the MRR present at the beginning of the period. Churn accounts for MRR lost by no payment contracts."
     type:  number
     value_format_name: percent_2
     sql: -1 * ${churn_contracts.sum_mrr_no_payment} / nullif(${churn_contracts.sum_mrr_expected},0)   ;;
@@ -73,6 +81,8 @@ view: +churn_contracts {
 
   measure: net_revenue_retention {
     label: "% Net Revenue Retention"
+    group_label: "Retention Measures"
+    description: "Percentage of expected MRR that was realized. This accounts for all changes in revenue (such as at risk contracts and FX changes)."
     type:  number
     value_format_name: percent_2
     sql:
@@ -97,6 +107,8 @@ view: +churn_contracts {
   # organization Level Churn and Retention Measures
   measure: logo_retention {
     label: "% Logo Retention"
+    group_label: "Retention Measures"
+    description: "Percentage of organization that are retained, out of the organizatons present at the beginning of the period."
     type:  number
     value_format_name: percent_2
     sql: ${churn_contracts.count_orgs_retained} / nullif(${churn_contracts.count_orgs_expected},0)   ;;
@@ -105,6 +117,8 @@ view: +churn_contracts {
 
   measure: logo_churn {
     label: "% Logo Churn"
+    group_label: "Retention Measures"
+    description: "Percentage of organization that are churned, out of the organizatons present at the beginning of the period."
     type:  number
     value_format_name: percent_2
     sql: ${churn_contracts.count_orgs_churned} / nullif(${churn_contracts.count_orgs_expected},0)   ;;
@@ -158,6 +172,7 @@ view: +churn_contracts {
 
   dimension: dynamic_date_field{
     group_label: "Dynamic Fields"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
     label_from_parameter: date_grouping
     sql:
           {% if date_grouping._parameter_value == 'month' %}
@@ -173,6 +188,7 @@ view: +churn_contracts {
 
   dimension: dynamic_grouping {
     group_label: "Dynamic Fields"
+    description: "Dimension field used to change the grouping field by parameter selection."
     label_from_parameter: grouping
     sql:
           {% if grouping._parameter_value == 'contract_type_group' %}

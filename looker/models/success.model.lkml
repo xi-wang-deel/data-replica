@@ -254,6 +254,6 @@ named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
 named_value_format: currency_value_format_2dec {
-    value_format: "$0.00"
+    value_format: "$0"
   # strict_value_format: yes
 }
