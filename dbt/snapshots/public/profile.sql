@@ -57,6 +57,7 @@ select
     dashboard,
     created_at,
     updated_at,
+    archived_at,
     _fivetran_deleted,
     _fivetran_synced
 from

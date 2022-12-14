@@ -74,7 +74,8 @@ select
     company_data['timezone']::varchar as company_timezone,
     company_data['type']::varchar as company_type,
     ifnull(dashboard['isPeopleListEnabled']::boolean, false) as is_hris_beta_flag,
-    last_login
+    last_login,
+    archived_at
 from
     {{ active_snapshot('profile_snapshot') }}
 where

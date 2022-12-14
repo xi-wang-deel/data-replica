@@ -235,7 +235,8 @@ select distinct
         when fl.email is not null then 'firstbase'
     end as user_source_type,
     bp.is_hris_beta_flag,
-    iff(ui.email is not null, true, false) as is_unsubscribed
+    iff(ui.email is not null, true, false) as is_unsubscribed,
+    bp.archived_at
 from
     {{ ref('base_profile') }} bp
     -- Clients
