@@ -69,7 +69,8 @@ class ZendeskApiOperator(BaseOperator):
         holder = self._record_holder() 
         cnt = 1
         while endpoint_url and audit_date >= stop_date:   
-
+            
+            logging.info('Downloading from following URL:' + endpoint_url)
             audits = make_request(endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)).json()
             endpoint_url = audits.get('before_url')
             after_url = audits.get('after_url')    
@@ -162,6 +163,7 @@ class ZendeskApiOperator(BaseOperator):
 
         data = []
         while endpoint_url:
+            logging.info('Downloading from following URL:' + endpoint_url)
             links = make_request(endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)).json()
             endpoint_url = links['meta'].get('after_cursor')
             data += links.get('links')
