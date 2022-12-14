@@ -314,6 +314,7 @@ from
 where 
     lip.window_last_invoice_paid_at is not null  -- has paid at least 1 invoice in the churn window
     and month_tenure > 2  -- so we need at least 2 months tenure
+    and churned is not null
 
 -- QA
 -- Fails if window not correctly formed
