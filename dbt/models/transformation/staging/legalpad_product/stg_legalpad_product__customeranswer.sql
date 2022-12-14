@@ -20,14 +20,14 @@ with source as (
         section_id as section_id,
 
         -- strings
-        case
-            when section_id = 1
+        case section_id
+            when 1
                 then 'Personal Information'
-            when section_id = 2
+            when 2
                 then 'Extraordinary Ability'
-            when section_id = 3
+            when 3
                 then 'Employment Information'
-            when section_id = 4
+            when 4
                 then 'Company Information'
         end as section_name,
         group_name as group_name,
@@ -41,8 +41,8 @@ with source as (
         is_required as is_required,
         case
             when field_value is null
-                then 1
-            else 0
+                then true
+            else false
         end as is_empty_field_value,
 
         -- dates
