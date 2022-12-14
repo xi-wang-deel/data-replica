@@ -6,22 +6,20 @@
 ) }}
 
 
-with epics_issues_completed as (
+with epic_issues_count as (
     select
-        epics.epic_name as epic_name,
-        count(distinct issues.issue_id) as ct_issues,
-        count(distinct case when issues.status_name in ('Closed', 'Ready to Deploy', 'Done') then issues.issue_id end) as ct_closed_issues
-    from {{ ref('fact_jira_issues') }} as epics
-        left join {{ ref('fact_jira_issues') }} as issues
-            on issues.epic_issue_id = epics.issue_id
+        epic_issue_id,
+        count(distinct issue_id) as ct_issues,
+        count(distinct case when status_name in ('Closed', 'Ready to Deploy', 'Done') then issue_id end) as ct_closed_issues
+    from {{ ref('fact_jira_issues') }}
     group by 1
 ),
 
-completed_epics as (
+epic_status as (
     select
-        eic.epic_name,
+        epic_issue_id,
         case when ct_issues = ct_closed_issues then 'Closed' else 'Not Closed' end as epic_are_issues_closed
-    from epics_issues_completed eic
+    from epic_issues_count
     where ct_issues > 0
 )
 
@@ -79,7 +77,7 @@ select
     epics.impact_field as epic_impact_field,
     epics.ticket_size as epic_ticket_size,
     epics.target_kpi as epic_target_kpi,
-    ce.epic_are_issues_closed,
+    epic_status.epic_are_issues_closed,
     array_to_string(epics.labels_array, ', ') as epic_label,
     array_to_string(issues.labels_array, ', ') as issues_label
     from
@@ -104,8 +102,8 @@ select
             or lower(multi_issue.value) like '%q3_2022%'
             or lower(multi_issue.value) like '%q4_2022%')
             and multi_issue.is_active ilike '%true%'
-        left join completed_epics ce
-            on epics.epic_name = ce.epic_name
+        left join epic_status
+            on epics.issue_id = epic_status.epic_issue_id
     where
         epics.issue_type = 'Epic'
 --         and (lower(epics.label_tag) like '%q4_2021%'
