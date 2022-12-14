@@ -60,8 +60,6 @@ calculations_and_join as (
                 and ca_count.section_id = total_field_count.section_id
 )
 
-select
-    *
-from
-    calculations_and_join
+select *
+from calculations_and_join
 order by calculations_and_join.case_id
