@@ -66,12 +66,18 @@ explore: fact_jira_issues {
     relationship: one_to_one
   }
 
-
   join: slack_sd_escalated{
     from: dim_jira_slack_sd_escalated
     type: full_outer
     sql_on: ${fact_jira_issues.issue_key} = ${slack_sd_escalated.issue_key} ;;
     relationship: one_to_one
+  }
+
+  join: jira_subtasks {
+    from: fact_jira_issues
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_subtasks.epic_issue_id} and ${jira_subtasks.issue_type} = 'Subtask';;
+    relationship: one_to_many
   }
 
   join: contract {

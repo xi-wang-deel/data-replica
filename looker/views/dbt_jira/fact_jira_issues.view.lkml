@@ -220,6 +220,12 @@ dimension_group: sla_start_timer{
     description: "Top epic issue id"
   }
 
+  dimension: epic_issue_id {
+    type: string
+    sql: ${TABLE}."EPIC_ISSUE_ID" ;;
+    description: "Epic / task issue id"
+  }
+
   dimension: team_handling {
     type: string
     sql: coalesce(${TABLE}."OSHD_TEAM_HANDLING",${TABLE}."TEAM_HANDLING") ;;
