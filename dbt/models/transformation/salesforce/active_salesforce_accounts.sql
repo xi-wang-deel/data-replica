@@ -36,7 +36,7 @@ select
     a.partner_type_c_c as partner_type,
     a.is_reseller_c as is_reseller,
     a.record_type_id as record_type_id,
-    coalesce(a.company_size_c::text, a.company_size_number_c::text) as company_size,
+    coalesce(a.company_size_c::text, a.company_size_number_c::text,a.team_size_segment_c::text) as company_size,
     case
         when replace(company_size, ' ', '') in ('0-1', '1-1', '1-10', '1to10', '2-10', '1-50', '10-15', '1-15', 'SMB') then '1. Lower SMB: 1-50'
         when replace(company_size, ' ', '') in ('11-50', '11to50', '21-50') then '1. Lower SMB: 1-50'
