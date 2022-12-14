@@ -37,5 +37,5 @@ select
     u.logged_out_at,
     u.resetted_at,
     bp.user_has_employee_and_contractor_profile
-from {{active_snapshot('user_snapshot') }} u
+from {{ active_snapshot('user_snapshot') }} u
 left join user_with_both_profiles bp on bp.user_id = u.user_id
