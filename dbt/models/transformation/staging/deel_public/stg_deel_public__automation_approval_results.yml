@@ -1,0 +1,60 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__automation_approval_results
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Pay-in
+
+      This model is for storing the active records for the deel_public__automation_approval_results_snapshot. Light transformations are performed here to make the data ready for further data modeling.
+
+    columns:
+      - name: automation_approval_result_id
+        tests:
+          - unique
+          - not_null
+
+      - name: rule_id
+
+      - name: resource_id
+
+      - name: previous_payment_id
+
+      - name: previous_payment_status
+
+      - name: last_payment_attempt_status
+
+      - name: limit_in_usd
+
+      - name: payment_amount_in_usd
+
+      - name: is_success
+
+      - name: rejection_reason
+
+      - name: is_previous_invoice_paid_or_first_time
+
+      - name: has_at_least_one_child_invoice
+
+      - name: has_eor_in_team
+
+      - name: has_final_payments
+
+      - name: has_only_one_team
+
+      - name: is_first_attempt_or_last_attempt_succeeded
+
+      - name: is_root_invoice
+
+      - name: created_at
+
+      - name: updated_at
+
+      - name: deleted_at
+
+      - name: _fivetran_synced
+
+      - name: _fivetran_deleted
+

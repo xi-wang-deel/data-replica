@@ -5,6 +5,7 @@ sources:
     database: RAW
     tables:
       - name: advances
+      - name: automation_approval_results
       - name: automationrules
       - name: client_methods
       - name: contract

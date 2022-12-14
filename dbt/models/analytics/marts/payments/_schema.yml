@@ -16,7 +16,6 @@ models:
           - unique
           - not_null
 
-
       - name: automation_rule_id
         description: |
           {{ doc("deel_public_withdrawal__automation_rule_id") }}
@@ -327,3 +326,17 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_payments_payment__updated_at") }}
+
+  - name: automation_approval_results
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Pay-in
+
+      This model is for surfacing the auto-pay automation approval results data in the Analytics database.
+
+    columns:
+      - name: automation_approval_result_id
+        tests:
+          - unique
+          - not_null

@@ -90,7 +90,7 @@ models:
 
       - name: currency
         description: |
-          {{ doc("deel_public_withdrawal__payload_currency") }}          
+          {{ doc("deel_public_withdrawal__payload_currency") }}
 
       - name: settlement_currency
         description: |
@@ -250,7 +250,7 @@ models:
 
       - name: status
         description: |
-          {{ doc("deel_payments_payment__status") }}          
+          {{ doc("deel_payments_payment__status") }}
 
       - name: provider
         description: |
@@ -278,7 +278,7 @@ models:
 
       - name: bank_data_currency
         description: |
-          {{ doc("deel_payments_payment__data_method_data_bank_data_currency") }}          
+          {{ doc("deel_payments_payment__data_method_data_bank_data_currency") }}
 
       - name: country
         description: |
@@ -327,3 +327,17 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_payments_payment__updated_at") }}
+
+  - name: int_automation_approval_results
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Pay-in
+
+      This model is for storing transformed data of auto-pay automation approval results.
+
+    columns:
+      - name: automation_approval_result_id
+        tests:
+          - unique
+          - not_null
