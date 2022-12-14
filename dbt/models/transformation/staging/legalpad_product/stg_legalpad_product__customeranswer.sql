@@ -20,6 +20,16 @@ with source as (
         section_id as section_id,
 
         -- strings
+        case
+            when section_id = 1
+                then 'Personal Information'
+            when section_id = 2
+                then 'Extraordinary Ability'
+            when section_id = 3
+                then 'Employment Information'
+            when section_id = 4
+                then 'Company Information'
+        end as section_name,
         group_name as group_name,
         field_name as field_name,
         field_type as field_type,
@@ -29,6 +39,11 @@ with source as (
 
         -- boolean
         is_required as is_required,
+        case
+            when field_value is null
+                then 1
+            else 0
+        end as is_empty_field_value,
 
         -- dates
         created_at as created_at,

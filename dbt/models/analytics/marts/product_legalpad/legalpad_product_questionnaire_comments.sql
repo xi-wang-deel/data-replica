@@ -26,8 +26,7 @@ with int_questionnaire_comments as (
         message_body,
 
         -- booleans
-        coalesce(
-            commenter_name = 'Client Success', false) as is_customer_success_comment,
+        is_customer_success_comment,
 
         -- dates
         comment_created_at

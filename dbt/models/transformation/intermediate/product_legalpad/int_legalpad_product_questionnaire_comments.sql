@@ -59,6 +59,8 @@ comment_to_questionnaire_join as (
         lp_product_comments.comment_id,
         lp_product_comments.commenter_user_id,
         lp_product_comments.commenter_name,
+        coalesce(
+            lp_product_comments.commenter_name = 'Client Success', false) as is_customer_success_comment,
         lp_product_comments.message_body,
         lp_product_comments.comment_created_at
     from

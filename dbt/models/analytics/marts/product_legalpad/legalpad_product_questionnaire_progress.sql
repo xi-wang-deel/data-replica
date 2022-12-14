@@ -44,17 +44,24 @@ total_field_count as (
     from
         unique_question_spine
     group by unique_question_spine.form_id, unique_question_spine.section_id
-)
+),
 
-select
+calculations_and_join as (
+    select
     ca_count.case_id,
     total_field_count.section_id,
     ca_count.num_filled,
     total_field_count.num_fields,
     round((ca_count.num_filled / total_field_count.num_fields), 3) as percent_filled
+    from
+        total_field_count
+        left join ca_count
+            on ca_count.form_id = total_field_count.form_id
+                and ca_count.section_id = total_field_count.section_id
+)
+
+select
+    *
 from
-    total_field_count
-    left join ca_count
-        on ca_count.form_id = total_field_count.form_id
-            and ca_count.section_id = total_field_count.section_id
-order by ca_count.case_id
+    calculations_and_join
+order by calculations_and_join.case_id
