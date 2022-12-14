@@ -80,6 +80,7 @@ view: dim_user {
 
   dimension: user_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."USER_ID" ;;
   }
 
@@ -97,8 +98,16 @@ view: dim_user {
     sql: CAST(${TABLE}."VERIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: user_has_employee_and_contractor_profile {
+    type: yesno
+    sql: ${TABLE}."USER_HAS_EMPLOYEE_AND_CONTRACTOR_PROFILE" ;;
+  }
+
+  ##### MEASURES #####
+
   measure: count {
     type: count
     drill_fields: []
   }
+
 }

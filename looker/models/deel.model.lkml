@@ -736,6 +736,13 @@ explore: profiles {
     relationship: one_to_one
     sql_on: ${profiles.last_organization_id} = ${organizations.organization_id} ;;
   }
+  ## only users which have profiles
+  join: users {
+    from:  dim_user
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${profiles.users_id} = ${users.user_id} ;;
+  }
 }
 
 explore: fact_late_payments_last_3_months {}
