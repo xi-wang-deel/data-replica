@@ -78,24 +78,24 @@ base_with_previous as (
 
 select
     *,
- case when lag(revenue_month) over(partition by profile_id order by revenue_month) = revenue_month - interval '1 month'
-       then lag(revenue_usd) over(partition by profile_id order by revenue_month) end as previous_revenue,
- case when lag(revenue_month) over(partition by profile_id order by revenue_month) = revenue_month - interval '1 month'
-       then lag(total_fx_invoices) over(partition by profile_id order by revenue_month) end as previous_total_fx_invoices,
- case when lag(revenue_month) over(partition by profile_id order by revenue_month) = revenue_month - interval '1 month'
-       then lag(total_non_fx_invoices) over(partition by profile_id order by revenue_month) end as previous_total_non_fx_invoices,
- case when lag(revenue_month) over(partition by profile_id order by revenue_month) = revenue_month - interval '1 month'
-       then lag(sum_amount_usd_fx) over(partition by profile_id order by revenue_month) end as previous_sum_amount_usd_fx,
- case when lag(revenue_month) over(partition by profile_id order by revenue_month) = revenue_month - interval '1 month'
-       then lag(sum_amount_usd_non_fx) over(partition by profile_id order by revenue_month) end as previous_sum_amount_usd_non_fx,
- case when lag(revenue_month) over(partition by profile_id order by revenue_month) = revenue_month - interval '1 month'
-       then lag(amount_usd_fx_per_invoice) over(partition by profile_id order by revenue_month) end as previous_amount_usd_fx_per_invoice,
-case when lag(revenue_month) over(partition by profile_id order by revenue_month) = revenue_month - interval '1 month'
-       then lag(fx_rate) over(partition by profile_id order by revenue_month) end as previous_fx_rate,
-case when lag(revenue_month) over(partition by profile_id order by revenue_month) = revenue_month - interval '1 month'
-       then lag(total_fx_transactions) over(partition by profile_id order by revenue_month) end as previous_fx_transactions,
-    case when lag(revenue_month) over(partition by profile_id order by revenue_month) = revenue_month - interval '1 month'
-       then lag(exchange_fee) over(partition by profile_id order by revenue_month) end as previous_exchange_fee
+ case when lag(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze - interval '1 month'
+       then lag(revenue_usd) over(partition by profile_id order by mth_to_analyze) end as previous_revenue,
+ case when lag(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze - interval '1 month'
+       then lag(total_fx_invoices) over(partition by profile_id order by mth_to_analyze) end as previous_total_fx_invoices,
+ case when lag(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze - interval '1 month'
+       then lag(total_non_fx_invoices) over(partition by profile_id order by mth_to_analyze) end as previous_total_non_fx_invoices,
+ case when lag(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze - interval '1 month'
+       then lag(sum_amount_usd_fx) over(partition by profile_id order by mth_to_analyze) end as previous_sum_amount_usd_fx,
+ case when lag(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze - interval '1 month'
+       then lag(sum_amount_usd_non_fx) over(partition by profile_id order by mth_to_analyze) end as previous_sum_amount_usd_non_fx,
+ case when lag(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze - interval '1 month'
+       then lag(amount_usd_fx_per_invoice) over(partition by profile_id order by mth_to_analyze) end as previous_amount_usd_fx_per_invoice,
+case when lag(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze - interval '1 month'
+       then lag(fx_rate) over(partition by profile_id order by mth_to_analyze) end as previous_fx_rate,
+case when lag(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze - interval '1 month'
+       then lag(total_fx_transactions) over(partition by profile_id order by mth_to_analyze) end as previous_fx_transactions,
+    case when lag(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze - interval '1 month'
+       then lag(exchange_fee) over(partition by profile_id order by mth_to_analyze) end as previous_exchange_fee
 
 from base_by_organization
 )
