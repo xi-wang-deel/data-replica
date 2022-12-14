@@ -17,7 +17,7 @@ from airflow_utils import (
 
 
 class ZendeskApiOperator(BaseOperator):
-    _ZENDES_USER = aws_secret('DATA_EMAIL')
+    _ZENDES_USER = aws_secret('ZENDES_USER')
     _ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
     AUDIT_TABLE_NAME = 'zd_ticket_audit'
     JIRA_TABLE_NAME = 'zd_jira_links'
@@ -72,7 +72,6 @@ class ZendeskApiOperator(BaseOperator):
             
             logging.info('Downloading from following URL:' + endpoint_url)
             audits = make_request(endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)).json()
-            logging.info('audits are : ' + str(audits or ''))
             endpoint_url = audits.get('before_url')
             after_url = audits.get('after_url')    
 

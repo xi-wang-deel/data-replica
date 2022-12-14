@@ -19,7 +19,7 @@ def make_request(url: str, headers: dict=None,req_timeout = 60, **kwargs) -> req
     retry = Retry(
         total=3,
         status_forcelist=[429, 500, 502, 503, 504],
-        method_whitelist=["HEAD", "GET", "OPTIONS"],
+        allowed_methods=["HEAD", "GET", "OPTIONS"],
         backoff_factor=1
     )
     
