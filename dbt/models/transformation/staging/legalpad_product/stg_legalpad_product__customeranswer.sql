@@ -20,6 +20,16 @@ with source as (
         section_id as section_id,
 
         -- strings
+        case section_id
+            when 1
+                then 'Personal Information'
+            when 2
+                then 'Extraordinary Ability'
+            when 3
+                then 'Employment Information'
+            when 4
+                then 'Company Information'
+        end as section_name,
         group_name as group_name,
         field_name as field_name,
         field_type as field_type,
@@ -29,6 +39,7 @@ with source as (
 
         -- boolean
         is_required as is_required,
+        coalesce(field_value is not null,false) as is_empty_field_value,
 
         -- dates
         created_at as created_at,
@@ -37,7 +48,7 @@ with source as (
         _fivetran_synced
     from {{ source('app2', 'questionnaire_customeranswer') }}
     where
-        _fivetran_deleted = false and question_id not in ('25', '6', '7')
+        _fivetran_deleted != true and question_id not in ('25', '6', '7', '10')
     -- excluding these questions and answers per product team request
     )
 
