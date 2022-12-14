@@ -451,6 +451,7 @@ select
     ec.registered_by_icp,
     ec.registered_by_icp_at,
     ec.requested_termination_date,
+    ec.is_final_invoice_paid,
     -- Custom fields
     ec.is_fully_countersigned,
     ec.created_date_category,

@@ -86,6 +86,25 @@ where
     and r.is_obsolete = false
 qualify
     row_number() over(partition by cf.profile_id, r.country order by cf.created_at desc) = 1
+),
+
+eor_final_payments as (
+select
+    efp.eor_contract_id,
+    count(distinct i.invoice_id) as ct
+from {{ source('deel_public', 'eor_final_payments') }} efp
+    join {{ active_snapshot('payment_cycle_snapshot') }} pc
+        on efp.cycle_id = pc.payment_cycle_id
+    join {{ active_snapshot('hourly_report_snapshot') }} hr
+        on pc.payment_cycle_id = hr.payment_cycle_id
+    join {{ active_snapshot('invoices_snapshot') }} i
+        on hr.invoice_id = i.invoice_id
+where i.deleted_at is null
+    and hr.deleted_at is null
+    and i.status in ('paid')
+    and i.type = 'PAYMENT'
+group by 1
+having ct > 0
 )
 
 select
@@ -214,6 +233,7 @@ select
     ec.registered_by_icp_at,
     date_trunc(seconds,ec.ending_additional_info['requestedAt']::timestamp) as termination_requested_at,
     date_trunc(seconds,ec.ending_additional_info['requestedTerminationDate']::timestamp) as requested_termination_date,
+    iff(efp.eor_contract_id is null, false, true) as is_final_invoice_paid,
     -- Custom fields
     iff(c.client_signed_at is not null
         and c.contractor_signed_at is not null
@@ -233,6 +253,7 @@ select
     ed.total_deposit_paid_usd,
     -- Rev fields
     erev.eor_management_commission
+
 from 
     {{ active_snapshot('eor_contract_snapshot') }} ec
     left join {{ active_snapshot('eor_sow_snapshot') }} es
@@ -255,3 +276,5 @@ from
         on ec.eor_contract_id = erev.eor_contract_id
     left join proof_of_work_details pow
         on pow.profile_id = ec.employee_profile_id and pow.country = ec.employment_country
+    left join eor_final_payments efp
+        on efp.eor_contract_id = ec.eor_contract_id

@@ -1100,6 +1100,11 @@ view: fact_eor_contracts_base {
     group_label: "Foreign keys"
   }
 
+  dimension: is_final_invoice_paid {
+    type:  yesno
+    sql: ${TABLE}."IS_FINAL_INVOICE_PAID" ;;
+  }
+
 ########################
 # CUSTOM DIMENSIONS
 ########################

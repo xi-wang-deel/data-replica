@@ -106,6 +106,7 @@ sources:
       - name: wework_accesses
       - name: integration_survey_answers
       - name: integration_survey_answer_items
+      - name: eor_final_payments
 
 
   - name: deel_admin
