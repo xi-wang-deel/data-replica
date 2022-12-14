@@ -39,7 +39,7 @@ with source as (
 
         -- boolean
         is_required as is_required,
-        coalesce(field_value,false) as is_empty_field_value,
+        coalesce(field_value is not null,false) as is_empty_field_value,
 
         -- dates
         created_at as created_at,
