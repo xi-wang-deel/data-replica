@@ -898,6 +898,7 @@ select
     t.is_cx_escalated_to_csm,
     t.is_cx_escalated_to_payroll,
     t.is_cx_escalated_to_jira,
+    t.is_cx_escalated_l1_to_l2,
     t.is_isaac,
     t.is_layla,
     t.is_long_hold_exit,
