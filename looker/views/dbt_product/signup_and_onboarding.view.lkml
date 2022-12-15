@@ -209,6 +209,21 @@ view: signup_and_onboarding {
     sql: ${TABLE}."ONBOARDING_COMPLETED_DATETIME" ;;
   }
 
+  dimension_group: compliance_documents_completed_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."COMPLIANCE_DOCUMENTS_COMPLETED_DATETIME" ;;
+  }
+
+
 ######## CUSTOM DIMENSIONS #########
 
 #COUNTERSIGN DIMENSIONS
@@ -487,4 +502,29 @@ view: signup_and_onboarding {
     sql:  ${count_onboarding_completions} / ${total_profiles};;
   }
 
+  measure: received_payment_without_compliance_documents {
+    label: "Received payment without compliance documents"
+    type: count_distinct
+    sql:  case when ${first_received_payment_at_time} is not null and ((${compliance_documents_completed_datetime_time} is null) or (datediff(second,${first_received_payment_at_time},${compliance_documents_completed_datetime_time})>0)) then ${profile_id} end;;
+  }
+
+  measure: completed_compliance_documents_after_payment {
+    label: "Completed compliance documents after received payment"
+    type: count_distinct
+    sql:  case when ${first_received_payment_at_time} is not null and datediff(second,${first_received_payment_at_time},${compliance_documents_completed_datetime_time})>0 then ${profile_id} end;;
+  }
+
+  measure: received_payment_without_compliance_documents_ratio {
+    label: "Received payment without compliance documents on Total profiles ratio"
+    type: number
+    value_format: "0.0%"
+    sql:  ${received_payment_without_compliance_documents} / nullif(${total_profiles},0);;
+  }
+
+  measure: completed_compliance_documents_after_payment_ratio {
+    label: "Completed compliance documents after received payment on Total profiles ratio"
+    type: number
+    value_format: "0.0%"
+    sql:  ${completed_compliance_documents_after_payment} / nullif(${total_profiles},0);;
+  }
 }

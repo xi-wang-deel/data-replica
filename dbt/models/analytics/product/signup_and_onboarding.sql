@@ -169,6 +169,7 @@ select
     profile_id,
     max(case when current_step = 'PROFILE_COMPLETED' then current_step_completed_datetime end) as signup_completed_datetime,
     max(case when current_step = 'ONBOARDING_COMPLETED' then current_step_completed_datetime end) as onboarding_completed_datetime,
+    max(case when current_step = 'UPLOAD_COMPLIANCE_DOCUMENTS' then current_step_completed_datetime end) as compliance_documents_completed_datetime,
     datediff(minute,signup_completed_datetime, onboarding_completed_datetime) as minutes_in_onboarding
 from {{ ref('dim_signup_and_onboarding_steps') }}
 group by 1
@@ -185,6 +186,7 @@ select
     cos.current_onboarding_step_date,
     soc.signup_completed_datetime,
     soc.onboarding_completed_datetime,
+    soc.compliance_documents_completed_datetime,
     soc.minutes_in_onboarding,
     iff(cos.current_onboarding_step = 'PROFILE_COMPLETED', true, false) as is_signup_completed,
     iff((case
