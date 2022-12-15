@@ -11,11 +11,11 @@ select
     i.client_profile_id as parent_profile,
     child.organization_id,
     i.invoice_id as parent_invoice,
-    count(distinct case when child.currency <> child.payment_currency then child.invoice_id end)as total_fx_invoices,
+    count(distinct case when child.currency != child.payment_currency then child.invoice_id end)as total_fx_invoices,
     count(case when child.currency = child.payment_currency then child.invoice_id end)as total_non_fx_invoices,
-    count(distinct case when child.currency <> child.payment_currency then child.transaction_id end)as total_fx_transactions,
-    count(child.invoice_id) total_invoices,
-    round(ifnull(sum(case when child.currency <> child.payment_currency then child.amount_usd end),0),2) as sum_amount_usd_fx,
+    count(distinct case when child.currency != child.payment_currency then child.transaction_id end)as total_fx_transactions,
+    count(child.invoice_id) as total_invoices,
+    round(ifnull(sum(case when child.currency != child.payment_currency then child.amount_usd end),0),2) as sum_amount_usd_fx,
     round(ifnull(sum(case when child.currency = child.payment_currency then child.amount_usd end),0),2) as sum_amount_usd_non_fx,
     round(sum(child.amount_usd),2) as sum_amount_usd,
     sum(i.exchange_fee) as exchange_fee,
@@ -31,7 +31,8 @@ where
     and (i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
     or i.type is null) --and i.client_profile_id = 54458 and revenue_month = '2022-06-01'--and child.client_profile_id = 255308
 group by 1,2,3,4
-order by 1 desc),
+order by 1 desc
+),
 
 rev as (
 select
@@ -41,7 +42,7 @@ select
     invoice_id,
     round(sum(revenue_in_usd),2) as revenue_usd
 
-from {{ ref('fact_revenues')}}
+from {{ ref('fact_revenues') }}
 where revenue_stream_id = 16
 group by 1,2,3,4
 ),
@@ -57,10 +58,10 @@ select
         round(sum(invoice.total_non_fx_invoices),2)as total_non_fx_invoices,
         round(sum(invoice.sum_amount_usd_fx),2)as sum_amount_usd_fx,
         round(sum(invoice.sum_amount_usd_non_fx),2)as sum_amount_usd_non_fx,
-        round(DIV0NULL(sum(invoice.sum_amount_usd_fx),sum(invoice.total_fx_invoices)),2) as amount_usd_fx_per_invoice,
-        round(avg(fx_rate),3) as fx_rate,
+        round(div0null(sum(invoice.sum_amount_usd_fx),sum(invoice.total_fx_invoices)),2) as amount_usd_fx_per_invoice,
+        round(avg(invoice.fx_rate),3) as fx_rate,
         round(sum(invoice.total_fx_transactions),2)as total_fx_transactions,
-        sum(exchange_fee) as exchange_fee
+        sum(invoice.exchange_fee) as exchange_fee
 
 from
     rev
