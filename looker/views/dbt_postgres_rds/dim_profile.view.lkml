@@ -524,4 +524,36 @@ view: dim_profile {
     sql: ${profile_id} ;;
     drill_fields: [detail*]
   }
+
+  measure: EOR_profiles {
+    type: count_distinct
+    sql: case when ${profile_type} = 'contractor' and ${is_employee} = true then ${profile_id} end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: contractor_profiles {
+    type: count_distinct
+    sql: case when ${profile_type} = 'contractor' and ${is_employee} = false then ${profile_id} end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: employee_profiles_with_contractor_profiles {
+    type: count_distinct
+    sql: case when ${users.user_has_employee_and_contractor_profile} = true and ${is_employee} = true then ${profile_id} end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: eor_and_contractor_profiles_on_total_employee_profiles{
+    type: number
+    value_format: "0.00%"
+    sql:  ${employee_profiles_with_contractor_profiles}/nullif(${EOR_profiles},0);;
+    drill_fields: [detail*]
+  }
+
+  measure: eor_and_contractor_profiles_on_total_contractor_profiles{
+    type: number
+    value_format: "0.00%"
+    sql:  ${employee_profiles_with_contractor_profiles}/nullif(${contractor_profiles},0);;
+    drill_fields: [detail*]
+  }
 }
