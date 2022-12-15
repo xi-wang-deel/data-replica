@@ -116,5 +116,46 @@ view: fact_jira_slas {
     hidden: yes
   }
 
+######## MEASURES ##########
+
+  measure: avg_hs_sla_open {
+    type: average
+    value_format: "0.0"
+    group_label: "SLA Elapsed Time in Business Hs"
+    sql: ${elapsed_time_business_hs_open} ;;
+    drill_fields: [sla_detail*]
+  }
+
+  measure: median_hs_sla_open {
+    type: number
+    value_format: "0.0"
+    group_label: "SLA Elapsed Time in Business Hs"
+    sql: median(${elapsed_time_business_hs_open}) ;;
+    drill_fields: [sla_detail*]
+  }
+
+  measure: avg_minutes_sla_open {
+    type: number
+    value_format: "0.0"
+    group_label: "SLA Elapsed Time in Business Hs"
+    sql: average(${elapsed_time_business_hs_open} * 60) ;;
+    drill_fields: [sla_detail*]
+  }
+
+  measure: median_minutes_sla_open {
+    type: number
+    value_format: "0.0"
+    group_label: "SLA Elapsed Time in Business Hs"
+    sql: median(${elapsed_time_business_hs_open} * 60) ;;
+    drill_fields: [sla_detail*]
+  }
+
+
+####### SETS
+
+  set: sla_detail {
+    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, fact_jira_issues.team_handling, fact_jira_issues.assignee, sla_name, sla_start_time_time, sla_stop_time_time, elapsed_time_business_hs_open  ]
+  }
+
 
 }
