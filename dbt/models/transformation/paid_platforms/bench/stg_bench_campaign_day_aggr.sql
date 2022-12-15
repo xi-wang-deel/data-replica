@@ -4,7 +4,8 @@
   }) }}
 
 select
-    date as day,
+    iff(contains(date, '/'), date_from_parts(split_part(date,'/',3), split_part(date,'/',2), split_part(date,'/',1)),
+                                date_from_parts(split_part(date,'-',1), split_part(date,'-',2), split_part(date,'-',3))) as day,
     0 as campaign_id,
     iff(split_part(split_part(landing_page_url, 'utm_campaign=', 2), '&', 1) = '', 'not-available', split_part(split_part(landing_page_url, 'utm_campaign=', 2), '&', 1)) as campaign_name,
     case when platform = 'Yahoo DSP' then 'native'

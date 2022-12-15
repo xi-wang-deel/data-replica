@@ -72,11 +72,6 @@ view: outbound_leads {
     sql: ${TABLE}."STATUS" ;;
   }
 
-  dimension: unqualified_reason {
-    type: string
-    sql: ${TABLE}."UNQUALIFIED_REASON" ;;
-  }
-
   dimension: lead_source {
     type: string
     sql: ${TABLE}."LEAD_SOURCE" ;;
@@ -191,9 +186,9 @@ view: outbound_leads {
     sql: ${TABLE}."UNQUALIFIED_REASON_OTHER" ;;
   }
 
-  dimension: unqualified_sub_reason {
+  dimension: unqualified_reason {
     type: string
-    sql: ${TABLE}."UNQUALIFIED_SUB_REASON" ;;
+    sql: ${TABLE}."UNQUALIFIED_REASON" ;;
   }
 
   dimension: opportunity_id {

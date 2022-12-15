@@ -1,8 +1,9 @@
-{{ config({
-    "schema": "salesforce",
-    "tags": ["salesforce"]
-  }
-) }}
+{{ config(
+    materialized = 'table',
+    schema = 'salesforce',
+    tags = ['salesforce']
+  )
+}}
 
 with lead_contact_base as (
     select

@@ -4,7 +4,8 @@
   }) }}
 
 select
-    date as day,
+    iff(contains(date, '/'), date_from_parts(split_part(date,'/',3), split_part(date,'/',2), split_part(date,'/',1)),
+                                date_from_parts(split_part(date,'-',1), split_part(date,'-',2), split_part(date,'-',3))) as day,
     case when message = 'HR Professionals HK' then 'Hong Kong'
          when message = 'HR Professionals SG' then 'Singapore'
          when message = 'HR Professionals AU' then 'Australia'

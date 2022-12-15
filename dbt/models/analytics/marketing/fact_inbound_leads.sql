@@ -21,7 +21,6 @@ with active_salesforce_leads as (
         no_of_contractors as company_size,
         lead_phone_number as phone_number,
         status,
-        unqualified_reason,
         lead_source,
         lead_source_details,
         lead_owner as owner_id,
@@ -37,7 +36,7 @@ with active_salesforce_leads as (
         is_converted,
         converted_date,
         unqualified_reason_other,
-        unqualified_sub_reason,
+        unqualified_reason,
         opportunity_id,
         opp_stage_name,
         opp_account_id,
@@ -64,7 +63,6 @@ active_salesforce_contacts as (
         company_size,
         phone_number,
         null as status,
-        null as unqualified_reason,
         lead_source,
         lead_source_details,
         owner_id,
@@ -80,7 +78,7 @@ active_salesforce_contacts as (
         0 as is_converted,
         null as converted_date,
         null as unqualified_reason_other,
-        null as unqualified_sub_reason,
+        null as unqualified_reason,
         opportunity_id,
         opp_stage_name,
         opp_account_id,
@@ -111,13 +109,13 @@ channels_before_submission as (
     select *
     from --transformation.dbt_heap.channels_before_submission
         {{ ref('channels_before_submission') }}
-),/*
+),
 
 sf_utm_campaign_attribution as (
     select *
     from --transformation.dbt_salesforce.sf_utm_campaign_attribution
         {{ ref('sf_utm_campaign_attribution') }}
-),*/
+),
 
 linkedin_lgf_hubspot_campaign as (
     select
@@ -197,7 +195,6 @@ select
     end as company_size,
     sf.phone_number,
     sf.status,
-    sf.unqualified_reason,
     sf.lead_source,
     sf.lead_source_details,
     sf.owner_id,
@@ -213,7 +210,7 @@ select
     sf.is_converted,
     sf.converted_date,
     sf.unqualified_reason_other,
-    sf.unqualified_sub_reason,
+    sf.unqualified_reason,
     sf.opportunity_id,
     sf.opp_stage_name,
     sf.opp_account_id,
@@ -234,7 +231,7 @@ select
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Event', 'Inbound - Event', 'Inbound-In-App') then 'nonpaid'
         when sf.lead_source = 'Inbound-G2' then 'review-sites'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin'
-        --when h.channel_group_first_touch is null and suc.channel_group is not null then suc.channel_group
+        when h.channel_group_first_touch is null and suc.channel_group is not null then suc.channel_group
         when h.channel_group_first_touch is null then 'other'
         else h.channel_group_first_touch
     end as channel_group_first_touch,
@@ -247,7 +244,7 @@ select
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Event', 'Inbound - Event', 'Inbound-In-App') then 'nonpaid'
         when sf.lead_source = 'Inbound-G2' then 'review-sites'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin'
-        --when h.channel_group_last_touch is null and suc.channel_group is not null then suc.channel_group
+        when h.channel_group_last_touch is null and suc.channel_group is not null then suc.channel_group
         when h.channel_group_last_touch is null then 'other'
         else h.channel_group_last_touch
     end as channel_group_last_touch,
@@ -264,7 +261,7 @@ select
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source = 'Inbound-G2' then 'g2'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
-        --when h.channel_first_touch is null and suc.channel is not null then suc.channel
+        when h.channel_first_touch is null and suc.channel is not null then suc.channel
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
     end as channel_first_touch,
@@ -281,7 +278,7 @@ select
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source = 'Inbound-G2' then 'g2'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
-        --when h.channel_last_touch is null and suc.channel is not null then suc.channel
+        when h.channel_last_touch is null and suc.channel is not null then suc.channel
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch
     end as channel_last_touch,
@@ -290,7 +287,7 @@ select
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then lgf.campaign
         when sdc.lead_id is not null then sdc.campaign_name
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
-        --when h.campaign_first_touch is null and suc.sfdc_utm_campaign is not null then suc.sfdc_utm_campaign
+        when h.campaign_first_touch is null and suc.sfdc_utm_campaign is not null then suc.sfdc_utm_campaign
         else h.campaign_first_touch
     end as campaign_first_touch,
     case
@@ -298,7 +295,7 @@ select
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then lgf.campaign
         when sdc.lead_id is not null then sdc.campaign_name
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
-        --when h.campaign_last_touch is null and suc.sfdc_utm_campaign is not null then suc.sfdc_utm_campaign
+        when h.campaign_last_touch is null and suc.sfdc_utm_campaign is not null then suc.sfdc_utm_campaign
         else h.campaign_last_touch
     end as campaign_last_touch,
     case
@@ -354,8 +351,8 @@ from
         on sdc.lead_id = sf.id
     left join revenue_by_account ra
         on ra.lead_contact_id = sf.id
-    --left join sf_utm_campaign_attribution as suc
-        --on sf.email = suc.email
+    left join sf_utm_campaign_attribution as suc
+        on sf.email = suc.email
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom',
                          'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn',
                          'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy', 'Inbound-Tradeshow')

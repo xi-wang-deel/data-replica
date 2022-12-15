@@ -82,6 +82,40 @@ from
         and dr.campaign = coalesce(a.campaign_name,b.campaign_name,fhm.campaign,'campaign_not_available')
 ),
 
+google_id_overwrite as (
+    select distinct
+        campaign_id,
+        campaign_name
+    from all_platform_data_google
+    where campaign_id in (select distinct campaign
+                        from final
+                        where channel = 'google_paid_ads'
+                            and campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
+),
+
+final_table_base as (
+select
+    f.day,
+    f.channel_group,
+    f.channel,
+    coalesce(o.campaign_name, f.campaign) as campaign,
+    f.clicks,
+    f.impressions,
+    f.engagements,
+    f.conversions,
+    f.spend,
+    f.uniques,
+    f.object_created,
+    f.demo_booked,
+    f.demo_completed,
+    f.converted_to_opp,
+    f.opp_closed_won,
+    f.resources_downloaded
+from final f
+left join google_id_overwrite o
+    on f.campaign = o.campaign_id::text
+),
+
 first_day_of_campaign as (
     select
         channel,
@@ -110,7 +144,7 @@ last_day_with_conversion as (
     group by 1,2
 ),
 
-final_table_base as (
+final_table as (
 select
     f.day,
     f.channel_group,
@@ -149,7 +183,7 @@ select
     -- null if no spend, 0 if in the past, positive if after latest spend
     greatest(0, datediff('day', ldws.last_paid_day, f.day)) as days_since_latest_spend
 from
-    final f
+    final_table_base f
     left join last_day_with_spend ldws
         on f.campaign = ldws.campaign
     left join first_day_of_campaign fdoc
@@ -158,49 +192,6 @@ from
     left join last_day_with_conversion ldwc
         on f.channel = ldwc.channel
         and f.campaign = ldwc.campaign
-),
-
-google_id_overwrite as (
-    select distinct
-        campaign_id,
-        campaign_name
-    from all_platform_data_google
-    where campaign_id in (select distinct campaign
-                        from final_table_base
-                        where channel = 'google_paid_ads'
-                            and campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
-),
-
-final_table as (
-select
-    f.day,
-    f.channel_group,
-    f.channel,
-    coalesce(o.campaign_name, f.campaign) as campaign,
-    f.campaign_status,
-    f.day_of_campaign,
-    f.latest_day_of_campaign,
-    f.clicks,
-    f.impressions,
-    f.engagements,
-    f.conversions,
-    f.spend,
-    f.cumulative_spend,
-    f.uniques,
-    f.object_created,
-    f.demo_booked,
-    f.cumulative_demo_booked,
-    f.demo_completed,
-    f.converted_to_opp,
-    f.cumulative_converted_to_opp,
-    f.opp_closed_won,
-    f.resources_downloaded,
-    f.spend_since_latest_conversion,
-    f.days_since_latest_conversion,
-    f.days_since_latest_spend
-from final_table_base f
-left join google_id_overwrite o
-    on f.campaign = o.campaign_id::text
 )
 
 select
