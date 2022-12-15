@@ -3,15 +3,6 @@
     "tags": ["salesforce"]
   }) }}
 
-with vitally_onboarding as (
-select
-        account_id,
-        new_value as vitally_onboarding_status,
-        created_date,
-        rank() over(partition by account_id order by created_date desc) as rnk
-from {{ source('salesforce', 'account_history') }}
-where field = 'Vitally_Onboarding_Status__c'
- )
 
 select
     a.id as account_id,
@@ -23,7 +14,7 @@ select
     a.sdr_owner_user_c as sdr_owner,
     a.user_c as csm_id,
     a.onboarding_manager_account_owner_c as sf_onboarding_manager_id, -- OBM field CS
-    vo.vitally_onboarding_status as sf_onboarding_status,
+    a.vitally_onboarding_status_c as sf_onboarding_status,
     a.stage_c as sf_stage,
     a.vitally_target_first_payment_date_c as target_first_payment_date,
     a.cs_customer_tier_c as cs_customer_tier,
@@ -78,9 +69,7 @@ select
 from {{ source('salesforce', 'account') }} as a
     left join {{ ref('input_for_clean_countries') }} as ifcc
         on lower(ifcc.map_from) = lower(a.billing_country)
-    left join vitally_onboarding vo
-        on a.id = vo.account_id
-        and vo.rnk = 1
+
 where a.is_deleted = false
 order by 1
 
