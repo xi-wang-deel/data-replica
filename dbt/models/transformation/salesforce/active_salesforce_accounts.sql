@@ -81,5 +81,6 @@ from {{ source('salesforce', 'account') }} as a
     left join vitally_onboarding vo
         on a.id = vo.account_id
         and vo.rnk = 1
+where a.is_deleted = false
 order by 1
 

@@ -13,6 +13,7 @@ with lead_contact_base as (
     from --raw.salesforce.lead
         {{ source('salesforce','lead') }}
     where email is not null
+        and is_deleted = false
         and utm_campaign_c is not null
         and utm_campaign_c not in ('website')
     union
@@ -23,6 +24,7 @@ with lead_contact_base as (
     from --raw.salesforce.contact
         {{ source('salesforce','contact') }}
     where email is not null
+        and is_deleted = false
         and utm_campaign_c is not null
         and utm_campaign_c not in ('website')
 ),

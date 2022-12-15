@@ -48,8 +48,7 @@ select distinct
     o.main_value_c,
     o.amount,
 
-        --days in each stage
-
+    --days in each stage
     period_stages.days_in_prequalification,
     period_stages.days_in_salesqualified,
     period_stages.days_in_evaluation,
@@ -58,7 +57,6 @@ select distinct
     period_stages.days_in_onboarding,
 
    --first date in each stage
-
     period_stages.first_prequalification_date,
     period_stages.first_salesqualified_date,
     period_stages.first_evaluation_date,
@@ -67,8 +65,7 @@ select distinct
     period_stages.first_onboarding_date
 
 from {{ source('salesforce','opportunity') }} o
-
-left join {{ ref('sf_stage_processing_time') }} as period_stages
-on period_stages.opportunity_id = o.id
-
+    left join {{ ref('sf_stage_processing_time') }} as period_stages
+    on period_stages.opportunity_id = o.id
+where o.is_deleted = false
 order by 1

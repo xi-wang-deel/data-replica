@@ -61,4 +61,5 @@ where l.name not ilike '%test%'
     and l.email not ilike '%test%'
     and l.email not ilike '%deel%'
     and l.lead_source != 'EOR - CSM Assignment'
+    and l.is_deleted = false
 qualify row_number() over (partition by l.email order by l.created_date desc) = 1
