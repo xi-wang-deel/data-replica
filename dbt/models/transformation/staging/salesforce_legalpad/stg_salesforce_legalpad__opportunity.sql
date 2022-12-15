@@ -27,14 +27,14 @@ with source as (
         -- strings
         name,
         type,
-        closed_lost_reason_c,
-        returning_customer_c,
+        closed_lost_reason_c as closed_lost_reason,
+        returning_customer_c as returning_customer,
         lead_source,
         stage_name,
-        substage_ae_hold_c,
+        substage_ae_hold_c as substage_ae_hold,
         forecast_category,
         forecast_category_name,
-        type_of_visas_c,
+        type_of_visas_c as type_of_visas,
 
         -- booleans
         is_won,
@@ -50,13 +50,13 @@ with source as (
         fiscal_year,
         fiscal_quarter,
         created_date,
-        mr_entered_stage_date_booked_c,
-        mr_entered_stage_date_nurturing_c,
-        mr_entered_stage_date_qualified_c,
-        mr_entered_stage_date_closed_won_c,
-        mr_entered_stage_date_agreement_sent_c,
-        mr_entered_stage_date_new_opportunity_c,
-        mr_entered_stage_date_introduced_to_ae_c
+        mr_entered_stage_date_booked_c as mr_entered_stage_date_booked,
+        mr_entered_stage_date_nurturing_c as mr_entered_stage_date_nurturing,
+        mr_entered_stage_date_qualified_c as mr_entered_stage_date_qualified,
+        mr_entered_stage_date_closed_won_c as mr_entered_stage_date_closed_won,
+        mr_entered_stage_date_agreement_sent_c as mr_entered_stage_date_agreement_sent,
+        mr_entered_stage_date_new_opportunity_c as mr_entered_stage_date_new_opportunity,
+        mr_entered_stage_date_introduced_to_ae_c as mr_entered_stage_date_introduced_to_ae
     from {{ source('salesforce_legalpad', 'opportunity') }}
     where is_deleted = false
     )

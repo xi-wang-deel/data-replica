@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: int_netsuite_legalpad_sales_marketing_expenses
+    description: |
+      Owner: Elijah Evans
+      
+      Int view for Legalpad sales and marketing expenses from Netsuite

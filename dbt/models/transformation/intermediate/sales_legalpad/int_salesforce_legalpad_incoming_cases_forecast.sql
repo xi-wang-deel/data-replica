@@ -47,15 +47,7 @@ cte_join_table as (
             'Agreement Sent',
             'Booked'
         )
-        and opportunities_products.owner_name in (
-            'Ahmed Mousa',
-            'Alix Cayce',
-            'Elisabeth Hoots',
-            'Anastasia Pocotilo',
-            'Ekaterina Gorbachyova',
-            'Josh Blay',
-            'Giovanni Henao'
-        )
+        and opportunities_products.owner_name in {{ var("sales_team") }}
         and opportunities_products.product_name not in (
             'Discount - Deny Resubmission Insurance',
             'I-485 Legal/Service Fee',
