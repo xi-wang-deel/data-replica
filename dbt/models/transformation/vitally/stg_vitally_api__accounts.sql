@@ -12,10 +12,13 @@ select
     account_id,
     accountowner_id as account_owner_id,
     csmid as csm_id,
+    traits['SF_CSM_ID']::varchar as sf_csm_id,
     accountexecutive_id as account_executive_id,
 
     -- Strings
     account_name,
+    traits['SF_CSM']::varchar as sf_csm_name,
+    traits['SF_CSM_EMAIL']::varchar as sf_csm_email,
 
     -- Numerics
     mrr,
