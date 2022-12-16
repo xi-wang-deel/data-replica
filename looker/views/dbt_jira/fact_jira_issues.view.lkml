@@ -839,6 +839,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."ISSUE_DOMAIN";;
   }
 
+  dimension: is_l3_escalated {
+    type: yesno
+    sql: ${TABLE}."IS_L3_ESCALATED";;
+  }
+
   dimension: gtm_issue_link {
     type: string
     sql: ${TABLE}."CAUSED_BY_ISSUE_KEY"  ;;
@@ -1366,6 +1371,21 @@ dimension_group: sla_start_timer{
   measure: distinct_issues {
     type: count_distinct
     sql: ${id} ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_l3_escalated {
+    type: count_distinct
+    sql: case when ${is_l3_escalated} = 'Yes' then ${id} end ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: l3_escalated_pct {
+    label: "L3 Escalated %"
+    group_label: "CX Custom Measures"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_l3_escalated}* 1.0 /NULLIF(${count},0) ;;
     drill_fields: [issue_detail*]
   }
 

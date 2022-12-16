@@ -1915,7 +1915,8 @@ combine as (
             when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1)
         end as ea_redlining_contract_oid,
-        ido.issue_domain
+        ido.issue_domain,
+        iff(labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated
 
     from
         issues as ilsp
@@ -2248,7 +2249,8 @@ select
     contract_oid,
     ea_redlining_organization_id,
     ea_redlining_contract_oid,
-    issue_domain
+    issue_domain,
+    is_l3_escalated
 
 from combine
 
