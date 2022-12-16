@@ -1376,7 +1376,11 @@ dimension_group: sla_start_timer{
 
   measure: count_l3_escalated {
     type: count_distinct
-    sql: case when ${is_l3_escalated} = 'Yes' then ${id} end ;;
+    sql: case when ${is_l3_escalated} = 'Yes' then ${id} end;;
+    filters: {
+      field: is_l3_escalated
+      value: "yes"
+    }
     drill_fields: [issue_detail*]
   }
 
