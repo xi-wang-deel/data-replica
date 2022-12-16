@@ -6,3 +6,9 @@ models:
       Owner: Elijah Evans
       
       Int view for Legalpad sales and marketing expenses from Netsuite
+
+    columns:
+      - name: accounting_period
+        description: Month the expenses were recognized
+        tests:
+          - not_null

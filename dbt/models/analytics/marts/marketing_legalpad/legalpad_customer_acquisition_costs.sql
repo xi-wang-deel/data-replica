@@ -1,0 +1,28 @@
+-- legalpad_customer_acquisition_costs.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'sales_legalpad',
+    unique_key = 'cac_surrogate_key',
+    tags = ['legalpad']
+  )
+}}
+
+with int_cac_model as (
+    select
+        cac_surrogate_key,
+        month,
+        channel_category,
+        num_leads_created,
+        gcost_per_lead,
+        num_opps_created,
+        gcost_per_opp,
+        num_deals_booked,
+        cost_per_deal
+    from
+        {{ ref("int_legalpad_customer_acquisition_cost")}}
+)
+
+select *
+from int_cac_model

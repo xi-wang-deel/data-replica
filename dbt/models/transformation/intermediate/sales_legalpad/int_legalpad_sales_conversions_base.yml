@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_legalpad_sales_conversions_base
+    description: |
+      Owner: Elijah Evans
+      
+      Int view for Legalpad sales conversions from lead created to deal booked.
+
+    columns:
+      - name: month
+        description: Month the conversions occurred
+        tests:
+          - not_null

@@ -70,3 +70,6 @@ The primary key for the Submission table in Salesforce.
 {% docs beneficiary_id_lp %}
 This is the contact ID in Salesforce, specifically in derived views or tables where the contact is the case beneficiary.
 {% enddocs %}
+
+{% docs cac_surrogate_key_lp %}
+{% enddocs %}

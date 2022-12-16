@@ -72,6 +72,7 @@ with salesforce_model as (
         o.amount,
         o.probability,
         o.close_date,
+        datediff(day, o.mr_entered_stage_date_qualified, o.mr_entered_stage_date_booked) as days_from_qualified_to_booked,
         o.fiscal,
         o.fiscal_year,
         o.fiscal_quarter,
