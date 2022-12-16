@@ -65,6 +65,11 @@ view: fact_integrations_activity {
     sql: ${TABLE}."INTEGRATION_SURROGATE_KEY" ;;
   }
 
+  dimension: is_time_off_plugin_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_TIME_OFF_PLUGIN_ENABLED" ;;
+  }
+
   dimension: is_month_last_day_or_now {
     type: yesno
     sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;

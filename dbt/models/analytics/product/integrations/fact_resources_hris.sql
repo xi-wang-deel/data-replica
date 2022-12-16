@@ -1,0 +1,57 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "product",
+    tags = ["hourly", "product"]
+) }}
+
+with current_resources as (
+    select *
+    from {{ ref('stg_deel_hr__resources') }}
+    where dbt_valid_to is null
+),
+
+hris_integrations as (
+    select *
+    from {{ ref('stg_deel_hr__integrations') }}
+    where category = 'hris'
+),
+
+integration_time_offs as (
+    select *
+    from {{ ref('int_eor_time_offs_time_off_resources_joined') }}
+    where is_via_integration = true
+),
+
+final as (
+    select distinct
+        -- Primary key
+        current_resources.resource_id,
+
+        -- Foreign keys
+        hris_integrations.organization_id,
+        current_resources.integration_id,
+
+        -- Strings
+        current_resources.type as resource_type,
+        hris_integrations.type as integration_type,
+
+        -- Numerics
+        sum(integration_time_offs.days_used) over (partition by integration_time_offs.resource_id) as time_off_amount,
+
+        -- Booleans
+        current_resources.is_synced as is_synced_now,
+        current_resources._fivetran_deleted as is_deleted,
+
+        -- Dates
+        -- Timestamps
+        current_resources.created_at
+    from current_resources
+    left join hris_integrations
+        on current_resources.integration_id = hris_integrations.integration_id
+    left join integration_time_offs
+        on current_resources.resource_id = integration_time_offs.resource_id
+)
+
+select *
+from final

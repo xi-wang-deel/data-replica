@@ -11,6 +11,7 @@ select
     reference::string as reference,
     data:hourlyReportId::string as hourly_report_id,
     data:employeeId::string as employee_resource_id,
+    iff(lower(type) = 'time_off', data:createdTimeOffs, null)::array as time_off_ids,
     -- Strings
     lower(type) as type,
     coalesce(

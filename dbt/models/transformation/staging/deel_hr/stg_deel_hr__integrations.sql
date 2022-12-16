@@ -26,6 +26,16 @@ select
             then 'company communications'
     end as category,
 
+    -- Booleans
+    case
+        when type = 'bamboohr' and settings:timeOffPlugin:isEnabled::boolean = true
+            then true
+        when type = 'bamboohr' and settings:timeOffPlugin:isEnabled::boolean != true
+            then false
+        when type = 'roots'
+            then true
+    end as is_time_off_plugin_enabled,
+
     -- Timestamps
     created_at,
     updated_at,

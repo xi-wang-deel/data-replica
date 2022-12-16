@@ -49,6 +49,7 @@ int_union as (
         type,
         status,
         category,
+        is_time_off_plugin_enabled,
         created_at,
         updated_at,
         deleted_at
@@ -61,6 +62,7 @@ int_union as (
         type,
         status,
         category,
+        null as is_time_off_plugin_enabled,
         created_at,
         updated_at,
         deleted_at
@@ -74,6 +76,7 @@ int_union as (
         sso_type as type,
         'ready' as status,
         'sso' as category,
+        null as is_time_off_plugin_enabled,
         dbt_valid_from as created_at,
         updated_at,
         dbt_valid_to as deleted_at
@@ -94,6 +97,9 @@ final as (
         type,
         status,
         category,
+
+        -- Booleans
+        is_time_off_plugin_enabled,
 
         -- Timestamps
         created_at,

@@ -44,6 +44,7 @@ final as (
         integrations.category,
         -- Numerics
         -- Booleans
+        integrations.is_time_off_plugin_enabled,
         iff(active_org.organization_id is null, false, true) as is_org_active_eom,
         -- Dates
         calendar.date,

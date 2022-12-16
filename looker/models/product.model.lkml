@@ -308,12 +308,25 @@ explore: integrations_usage_ats {
   }
 }
 
+explore: integrations_usage_hris {
+  from: fact_resources_hris
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${integrations_usage_hris.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 explore: integrations_expense_hourly_report {
   from: fact_hourly_report_expense
 }
 
 explore: integrations_ats_draft_contracts {
   from: fact_draft_contracts_ats
+}
+
+explore: integrations_hris_time_offs {
+  from: fact_time_offs_hris
 }
 
 explore: dim_custom_data_reports {
