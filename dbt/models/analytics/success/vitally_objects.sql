@@ -10,10 +10,6 @@
 select
     vitally_object_id,
     organization_id,
-    current_organization_id,
-    current_csm_id,
-    current_csm_name,
-    current_csm_email,
     category_id,
     assignee_id,
     assignee_name,
