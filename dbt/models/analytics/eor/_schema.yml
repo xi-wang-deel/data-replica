@@ -1798,43 +1798,6 @@ models:
       - name: current_active_step
         description: "What is the current active step?"
 
-  - name: fact_ex_audit_onboarding_actions
-    description: |
-
-      Owner: Maciej Szturo
-
-      Table contains data from AUDIT DB about EX actions during the onboarding process. Table will be deleted when new employee manager will allow to count individual agents' performance.
-    columns:
-      - name: action_type
-        description: "Type of an action performed by EX agent - ea_sent, additional_info_reviewed or country_checks."
-
-      - name: contract_id
-        description: "Contract ID."
-
-      - name: user_email
-        description: "Email of an agent performing an action."
-
-      - name: old_contract_status
-        description: "Status of a contract before action."
-
-      - name: new_contract_status
-        description: "Status of a contract after action."
-
-      - name: old_country_specific_check_items_done
-        description: "T/F if action_type = country_checks"
-
-      - name: new_country_specific_check_items_done
-        description: "T/F if action_type = country_checks"
-
-      - name: updated_at
-        description: "Timestamp when action was performed."
-
-      - name: unique_key
-        description: "Unique composite key,"
-        tests:
-          - unique
-          - not_null
-
 
   - name: fact_eor_employee_onboarding_flows
     description: |
