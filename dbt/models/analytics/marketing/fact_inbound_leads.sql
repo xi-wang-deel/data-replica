@@ -355,5 +355,6 @@ from
         on sf.email = suc.email
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom',
                          'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn',
-                         'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy', 'Inbound-Tradeshow', 'Inbound-Roots-Website')
+                         'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy', 'Inbound-Tradeshow', 'Inbound-Roots-Website',
+                        'Inbound-maimai', 'Inbound-itjuzi')
 order by sf.created_date desc
