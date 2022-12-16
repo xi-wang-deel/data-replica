@@ -1,13 +1,6 @@
 version: 2
 
 models:
-  # Termination Stats for Churn
-  - name: termination_stats_monthly
-    description: |
-      Owner: Trevor Pahigian
-      
-      {{ doc("termination_stats_monthly") }}
-
   # Invoice Report for Vitally Traits
   - name: invoice_report_base
     description: |

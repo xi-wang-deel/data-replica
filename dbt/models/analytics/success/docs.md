@@ -18,8 +18,3 @@ Project Models:
 * [invoice_report_profile](#!/model/model.snowflake.invoice_report_profile)
 * [invoice_report_organization](#!/model/model.snowflake.invoice_report_organization)
 {% enddocs %}
-
-[//]: # (Termination Stats)
-{% docs termination_stats_monthly %}
-This model contains organization level stats for terminated contracts. You can read more about this model on the [Termination Stats Monthly](https://www.notion.so/deel/0b3e68678555467e81452cff0e6e67fa) Notion page.
-{% enddocs %}
