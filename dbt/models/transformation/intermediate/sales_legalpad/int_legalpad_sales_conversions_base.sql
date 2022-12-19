@@ -20,7 +20,7 @@ with leads_created_by_month as (
         end as channel_category,
         count(*) as num_leads_created
     from
-        {{ ref("stg_salesforce_legalpad__lead")}}
+        {{ ref("stg_salesforce_legalpad__lead") }}
     group by month, channel_category
 ),
 
@@ -35,7 +35,7 @@ opps_created_by_month as (
         end as channel_category,
         count(*) as num_opps_created
     from
-        {{ ref("stg_salesforce_legalpad__opportunity")}}
+        {{ ref("stg_salesforce_legalpad__opportunity") }}
     group by month, channel_category
 ),
 
@@ -50,7 +50,7 @@ opps_booked_by_month as (
         end as channel_category,
         count(*) as num_opps_booked
     from
-        {{ ref("stg_salesforce_legalpad__opportunity")}}
+        {{ ref("stg_salesforce_legalpad__opportunity") }}
     group by month, channel_category
 ),
 
@@ -71,4 +71,4 @@ join_ctes as (
 
 select distinct *
 from join_ctes
-order by month DESC
+order by month desc

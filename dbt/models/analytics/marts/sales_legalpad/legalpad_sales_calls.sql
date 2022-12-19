@@ -59,10 +59,8 @@ with events_joined_to_related as (
 ),
 
 filter_to_sales_calls as (
-    select
-        *
-    from
-        events_joined_to_related
+    select *
+    from events_joined_to_related
     where
         cp_meeting_type not in ('My Meeting', 'Customer Onboarding Kickoff', '')
         and event_owner_name in {{ var("sales_team") }}

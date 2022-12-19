@@ -12,19 +12,16 @@
 with lp_sm_expense_transformation as (
     select
         date_trunc('month', accounting_period_ending) as accounting_period,
-        --department_name,
         case
-            /*when DEPARTMENT_NAME = 'Marketing' and ACCOUNT_NAME in ('Salary', 'Payroll taxes', 'Cloud Costs', 'Inbound - Core Marketing Tools/Services')
-                then 'General'*/
-            when DEPARTMENT_NAME = 'Marketing' and ACCOUNT_NAME in ('Paid Conferences/Events')
+            when department_name = 'Marketing' and account_name in ('Paid Conferences/Events')
                 then 'Event / Webinar'
-            when DEPARTMENT_NAME = 'Marketing' and ACCOUNT_NAME in ('Paid Partner Marketing')
+            when department_name = 'Marketing' and account_name in ('Paid Partner Marketing')
                 then 'Partner'
-            when DEPARTMENT_NAME = 'Marketing' and ACCOUNT_NAME in ('Paid Advertising')
+            when department_name = 'Marketing' and account_name in ('Paid Advertising')
                 then 'Paid Media'
             else 'General'
         end as channel_category,
-        ROUND(SUM(TRANSACTION_AMOUNT),2) as total_expenses
+        round(sum(transaction_amount),2) as total_expenses
     from
         {{ ref("ns_transactions") }}
     where

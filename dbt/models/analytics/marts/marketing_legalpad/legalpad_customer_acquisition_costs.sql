@@ -21,7 +21,7 @@ with int_cac_model as (
         num_deals_booked,
         cost_per_deal
     from
-        {{ ref("int_legalpad_customer_acquisition_cost")}}
+        {{ ref("int_legalpad_customer_acquisition_cost") }}
 )
 
 select *

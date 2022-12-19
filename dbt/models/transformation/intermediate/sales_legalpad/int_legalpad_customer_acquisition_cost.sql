@@ -14,7 +14,7 @@ with date_channel_spine as (
         month,
         channel_category
     from
-        {{ ref("int_legalpad_sales_conversions_base")}}
+        {{ ref("int_legalpad_sales_conversions_base") }}
 ),
 
 sum_leads_by_month as (
@@ -24,7 +24,7 @@ sum_leads_by_month as (
         sum(num_opps_created) as num_opps_created,
         sum(num_opps_booked) as num_opps_booked
     from
-        {{ ref("int_legalpad_sales_conversions_base")}}
+        {{ ref("int_legalpad_sales_conversions_base") }}
     group by month
 ),
 
@@ -45,7 +45,7 @@ general_expense_allocation as (
         sl.num_opps_created,
         sl.num_opps_booked,
         lp.total_expenses as general_expenses,
-        nullif(general_expenses, 0) / nullif(sl.num_leads_created, 0)  as ge_cost_per_lead,
+        nullif(general_expenses, 0) / nullif(sl.num_leads_created, 0) as ge_cost_per_lead,
         nullif(general_expenses, 0) / nullif(sl.num_opps_created, 0) as ge_cost_per_opp,
         nullif(general_expenses, 0) / nullif(sl.num_opps_booked, 0) as ge_cost_per_deal
     from
@@ -79,7 +79,7 @@ leads_and_expenses_by_month as (
         end as specific_cost_per_deal,
         lp.total_expenses
     from date_channel_spine as d
-        left join {{ ref("int_legalpad_sales_conversions_base")}} as ls
+        left join {{ ref("int_legalpad_sales_conversions_base") }} as ls
             on ls.month = d.month
                 and ls.channel_category = d.channel_category
         left join {{ ref("int_netsuite_legalpad_sales_marketing_expenses") }} as lp
@@ -102,7 +102,7 @@ cac_by_month_channel as (
         num_opps_booked as num_deals_booked,
         ge_cost_per_deal + specific_cost_per_deal as cost_per_deal
     from
-        leads_and_expenses_by_month as le
+        leads_and_expenses_by_month
 )
 
 select *

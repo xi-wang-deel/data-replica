@@ -16,12 +16,10 @@ with source as (
         case
             when who_id like '003%'
                 then who_id
-            else null
         end as contact_id,
         case
             when who_id like '00Q%'
                 then who_id
-            else null
         end as lead_id,
         what_id,
         account_id,
@@ -51,9 +49,9 @@ with source as (
         booked_by_prospect_cp_c as cp_booked_by_prospect,
         designated_assignee_cp_c as cp_designated_assignee,
         case
-            when no_show_cp_c = 'TRUE'
+            when cp_no_show = 'TRUE'
                 then 'No Show'
-            when canceled_cp_c = 'TRUE'
+            when cp_canceled = 'TRUE'
                 then 'Cancelled'
             else 'Occurred'
         end as call_outcome,
