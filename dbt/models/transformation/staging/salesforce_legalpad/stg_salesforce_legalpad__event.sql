@@ -45,7 +45,7 @@ with source as (
         meeting_series_cp_c as cp_meeting_series,
         additional_details_c as additional_details,
         response_status_cp_c as cp_response_status,
-        petition_folder_url_c petition_folder_url,
+        petition_folder_url_c as petition_folder_url,
         booked_by_prospect_cp_c as cp_booked_by_prospect,
         designated_assignee_cp_c as cp_designated_assignee,
         case

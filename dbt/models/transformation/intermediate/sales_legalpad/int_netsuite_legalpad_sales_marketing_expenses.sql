@@ -28,7 +28,7 @@ with lp_sm_expense_transformation as (
         subsidiary_name = 'Legalpad Inc'
         and department_name in ('Sales', 'Marketing')
         and account_type_name = 'Expense'
-        and account_name IN (
+        and account_name in (
                             'Payroll taxes',
                             'Salary',
                             'Sales commissions payment',
