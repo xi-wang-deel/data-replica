@@ -142,6 +142,27 @@ and sf.email not like '%deel%'
 unsubscribe_info as (
     select distinct email
     from {{ ref('unsubscribe_list') }}
+),
+
+users_with_employee_and_contractor_profiles as (
+select
+    user_id,
+    profile_id,
+    is_employee
+from {{ ref('base_profile') }}
+where profile_type = 'contractor'
+and is_employee in (false, true)  -- don't need this line if there's no nulls
+and archived_at is null
+qualify count(distinct is_employee) over (partition by user_id) > 1
+order by 1,2
+),
+
+employee_profiles_with_both_profiles as (
+select distinct
+    profile_id,
+    true as employee_has_contractor_profile
+from users_with_employee_and_contractor_profiles
+where is_employee = true
 )
 
 select distinct
@@ -236,7 +257,8 @@ select distinct
     end as user_source_type,
     bp.is_hris_beta_flag,
     iff(ui.email is not null, true, false) as is_unsubscribed,
-    bp.archived_at
+    bp.archived_at,
+    ebp.employee_has_contractor_profile
 from
     {{ ref('base_profile') }} bp
     -- Clients
@@ -273,3 +295,5 @@ from
         on cf.profile_id = bp.profile_id
     left join unsubscribe_info ui
         on ui.email = bp.email
+    left join employee_profiles_with_both_profiles ebp
+        on ebp.profile_id = bp.profile_id
