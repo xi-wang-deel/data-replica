@@ -66,9 +66,9 @@ view: fact_external_api_logs {
     sql: ${TABLE}."RESPONSE_AT" ;;
   }
 
-  dimension: status {
+  dimension: status_code {
     type: string
-    sql: ${TABLE}."STATUS" ;;
+    sql: ${TABLE}."STATUS_CODE" ;;
   }
 
   dimension: surrogate_key {
