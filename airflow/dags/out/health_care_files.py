@@ -152,13 +152,13 @@ with DAG(
             password = aws_secret(f'{provider_name}_PASSWORD'.upper())
 
             if provider.get('method') == 'SFTP':
-                logging.info(f'SFTP file: {file_paths[0]}')
+                logging.info(f'SFTP file: {file_paths[0]}, {filename_to_load} to {host}')
                 sftp_file(file_paths[0], filename_to_load, host, username, password, path)
             elif provider.get('method') == 'FTP':
-                logging.info(f'FTP file: {file_paths[0]}')
+                logging.info(f'FTP file: {file_paths[0]}, {filename_to_load} to {host}')
                 ftp_file(file_paths[0], filename_to_load, host, username, password, path)
             else:  # SSH
-                logging.info(f'SSH file: {file_paths[0]}')
+                logging.info(f'SSH file: {file_paths[0]}, {filename_to_load} to {host}')
                 ssh_file(file_paths[0], filename_to_load, host, username, password.replace('\\n', '\n'), path)
 
         elif provider.get('method') == 'email':
