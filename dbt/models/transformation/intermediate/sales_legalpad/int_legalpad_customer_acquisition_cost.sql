@@ -45,9 +45,9 @@ general_expense_allocation as (
         sl.num_opps_created,
         sl.num_opps_booked,
         lp.total_expenses as general_expenses,
-        general_expenses / sl.num_leads_created  as ge_cost_per_lead,
-        general_expenses / sl.num_opps_created as ge_cost_per_opp,
-        general_expenses / sl.num_opps_booked as ge_cost_per_deal
+        nullif(general_expenses, 0) / nullif(sl.num_leads_created, 0)  as ge_cost_per_lead,
+        nullif(general_expenses, 0) / nullif(sl.num_opps_created, 0) as ge_cost_per_opp,
+        nullif(general_expenses, 0) / nullif(sl.num_opps_booked, 0) as ge_cost_per_deal
     from
         sum_leads_by_month as sl
         inner join general_expense_summary as lp
@@ -62,19 +62,19 @@ leads_and_expenses_by_month as (
         ls.num_leads_created,
         ge.ge_cost_per_lead,
         case
-            when d.channel_category != 'General' then lp.total_expenses / ls.num_leads_created
+            when d.channel_category != 'General' then nullif(lp.total_expenses, 0) / nullif(ls.num_leads_created, 0)
             else 0
         end as specific_cost_per_lead,
         ls.num_opps_created,
         ge.ge_cost_per_opp,
         case
-            when d.channel_category != 'General' then lp.total_expenses / ls.num_opps_created
+            when d.channel_category != 'General' then nullif(lp.total_expenses, 0) / nullif(ls.num_opps_created, 0)
             else 0
         end as specific_cost_per_opp,
         ls.num_opps_booked,
         ge.ge_cost_per_deal,
         case
-            when d.channel_category != 'General' then lp.total_expenses / ls.num_opps_booked
+            when d.channel_category != 'General' then nullif(lp.total_expenses, 0) / nullif(ls.num_opps_booked, 0)
             else 0
         end as specific_cost_per_deal,
         lp.total_expenses

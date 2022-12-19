@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'sales_legalpad',
+    schema = 'marketing_legalpad',
     unique_key = 'cac_surrogate_key',
     tags = ['legalpad']
   )
