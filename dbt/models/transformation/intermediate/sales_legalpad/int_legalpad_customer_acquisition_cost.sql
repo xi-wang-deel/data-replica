@@ -92,7 +92,7 @@ leads_and_expenses_by_month as (
 
 cac_by_month_channel as (
     select
-        {{ dbt_utils.generate_surrogate_key(['month', 'channel_category']) }} as cac_surrogate_key,
+        {{ dbt_utils.surrogate_key(['month', 'channel_category']) }} as cac_surrogate_key,
         month,
         channel_category,
         num_leads_created,
