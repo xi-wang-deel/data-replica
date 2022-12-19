@@ -43,7 +43,7 @@ models:
       This model is for storing transformed visa submission data from Legalpad Salesforce. 
 
     columns:
-      - name: sf_case_id
+      - name: submission_id
         description: |
           {{ doc("submission_id_lp") }}
         tests:
