@@ -451,6 +451,12 @@ view: dim_profile {
     sql: ${TABLE}."IS_UNSUBSCRIBED" ;;
   }
 
+  dimension: employee_has_contractor_profile {
+    type: yesno
+    description: "If the employee has a contract profile as well"
+    sql: ${TABLE}."EMPLOYEE_HAS_CONTRACTOR_PROFILE" ;;
+  }
+
   ######################
   # CUSTOM DIMENSIONS
   ######################
@@ -539,7 +545,7 @@ view: dim_profile {
 
   measure: employee_profiles_with_contractor_profiles {
     type: count_distinct
-    sql: case when ${users.user_has_employee_and_contractor_profile} = true and ${is_employee} = true then ${profile_id} end ;;
+    sql: case when ${employee_has_contractor_profile} = true and ${is_employee} = true then ${profile_id} end ;;
     drill_fields: [detail*]
   }
 
