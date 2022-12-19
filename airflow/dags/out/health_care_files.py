@@ -142,7 +142,7 @@ with DAG(
             raise AirflowSkipException('There are no files to send')
 
         date_suffix = '_' + datetime.utcnow().strftime('%Y%m%d')  + '.csv' if provider.get('filename_date') else '.csv'
-        filename_to_load = provider.get('manual_filename') + date_suffix if provider.get('manual_filename') else provider_name + '_deel_members' + date_suffix
+        filename_to_load = provider.get('manual_filename') + date_suffix if provider.get('manual_filename') else 'deel_members' + date_suffix
 
         # No changelog for (S)FTP providers
         if provider.get('method') in ('FTP', 'SFTP', 'SSH'):
