@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_jira/*.view.lkml"
+include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_zendesk/*.view.lkml"
 include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
 
@@ -20,6 +21,12 @@ explore: fact_jira_issues {
     from: fact_jira_sprints_history
     type: left_outer
     sql_on: ${fact_jira_issues.id} = ${fact_jira_sprints_history.issue_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_jira_issue_links {
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${fact_jira_issue_links.issue_id} ;;
     relationship: one_to_many
   }
 

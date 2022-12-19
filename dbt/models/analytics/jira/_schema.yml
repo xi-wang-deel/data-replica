@@ -78,6 +78,27 @@ models:
         - name: total_hours_as_reopened
           description: Hours a ticket was in Reopened Status
 
+    - name: fact_jira_issue_links
+      description: "Mapping of issues and their related ones"
+      columns:
+        - name: issue_id
+          description: ID of the issue in question
+
+        - name: related_issue_id
+          description: ID of the issue that's related to the issue in question
+
+        - name: relationship
+          description: Relationship between the issue in question and the related issue
+
+        - name: related_issue_key
+          description: issue key of the related issue
+
+        - name: related_issue_summary
+          description: summary of the related issue
+
+        - name: related_issue_project_key
+          description: project key of the related issue
+
     - name: fact_jira_issues
       description: "Table with every ticket created in JIRA"
       columns:
