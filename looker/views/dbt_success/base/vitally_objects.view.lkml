@@ -112,6 +112,12 @@ view: vitally_objects {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: current_organization_id {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}."CURRENT_ORGANIZATION_ID" ;;
+  }
+
   dimension: last_inbound_message_date {
     group_label: "Organization Dimensions"
     type: date
@@ -169,7 +175,7 @@ view: vitally_objects {
   dimension: is_offboarded_in_last_30d {
     group_label: "Object Dimensions"
     type: yesno
-    sql: ${offboarding_date} >= current_date() - interval '30 days' ;;
+    sql: ${offboarding_date} <= current_date() and ${offboarding_date} >= current_date() - interval '30 days' ;;
   }
 
 
