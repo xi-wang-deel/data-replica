@@ -144,7 +144,7 @@ final as (
         left join base_by_organization as prev
             on curr.organization_id = prev.organization_id
             and curr.profile_id = prev.profile_id
-            and  curr.mth_to_analyze = prev.mth_to_analyze + interval '1 month'
+            and curr.mth_to_analyze = prev.mth_to_analyze + interval '1 month'
     where curr.mth_to_analyze <= date_trunc('month',current_date())
 )
 
