@@ -15,9 +15,9 @@ with int_cac_model as (
         month,
         channel_category,
         num_leads_created,
-        gcost_per_lead,
+        cost_per_lead,
         num_opps_created,
-        gcost_per_opp,
+        cost_per_opp,
         num_deals_booked,
         cost_per_deal
     from
