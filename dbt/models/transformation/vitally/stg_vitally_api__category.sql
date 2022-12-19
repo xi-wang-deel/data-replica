@@ -2,7 +2,7 @@
   config(
     materialized = 'view',
     schema = 'dbt_vitally',
-    tags = ['vitally', 'vitally_api'],
+    tags = ['hourly'],
   )
 }}
 
