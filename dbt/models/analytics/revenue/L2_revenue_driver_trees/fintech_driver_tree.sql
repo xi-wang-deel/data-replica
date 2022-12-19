@@ -152,56 +152,55 @@ select
     end as level_1,
 
     case
+
+        when
+        revenue_usd < previous_revenue
+        and total_fx_invoices < previous_total_fx_invoices then '1.1) Number of fx invoices decreased'
+
+        when
+        revenue_usd < previous_revenue
+        and amount_usd_fx_per_invoice < previous_amount_usd_fx_per_invoice then '1.2) Amount per fx invoice down'
+
+        when
+        revenue_usd < previous_revenue
+        and total_fx_transactions < previous_fx_transactions then '1.3) total fx transactions down'
+
+        when
+        revenue_usd < previous_revenue
+        and exchange_fee < previous_exchange_fee then '1.4) Amount of exchange fee was decreased'
+
+        when
+        revenue_usd < previous_revenue
+        and fx_rate < previous_fx_rate then '1.5) FX rate down'
+
         when
         revenue_usd is null
         and previous_revenue is not null
-        and total_fx_invoices is null then '1.1) No fx invoices'
-
-        when
-        total_fx_invoices >= previous_total_fx_invoices
-        and revenue_usd < previous_revenue
-        and exchange_fee < previous_exchange_fee then '1.2) Amount of exchange fee was decreased'
-
-        when
-        total_fx_invoices < previous_total_fx_invoices
-        and revenue_usd < previous_revenue then '1.3) Number of fx invoices decreased'
-
-        when
-        revenue_usd < previous_revenue
-        and total_fx_transactions < previous_fx_transactions then '1.4) total fx transactions down'
-
-        when
-        revenue_usd < previous_revenue
-        and amount_usd_fx_per_invoice < previous_amount_usd_fx_per_invoice then '1.5) Amount per fx invoice down'
-
-        when
-        fx_rate < previous_fx_rate
-        and revenue_usd < previous_revenue then '1.6) FX rate down'
-
-        when
-        total_fx_invoices <= previous_total_fx_invoices
-        and revenue_usd > previous_revenue
-        and exchange_fee > previous_exchange_fee then '2.1) Amount of exchange fee was increased'
-
-        when
-        total_fx_invoices = previous_total_fx_invoices
-        and amount_usd_fx_per_invoice > previous_amount_usd_fx_per_invoice then '2.2) Amount per fx invoice up'
+        and total_fx_invoices is null then '1.6) No fx invoices'
 
         when
         revenue_usd is not null
-        and previous_revenue is null then '2.3) New profiles'
-
-        when
-        total_fx_invoices > previous_total_fx_invoices
-        and revenue_usd > previous_revenue then '2.4) Number of fx invoices increased'
+        and previous_revenue is null then '2.1) New profiles'
 
         when
         revenue_usd > previous_revenue
-        and total_fx_transactions > previous_fx_transactions then '2.5) Total fx transactions up'
+        and total_fx_invoices > previous_total_fx_invoices then '2.2) Number of fx invoices increased'
 
         when
-        fx_rate > previous_fx_rate
-        and revenue_usd > previous_revenue then '2.6) FX rate up'
+        revenue_usd > previous_revenue
+        and amount_usd_fx_per_invoice > previous_amount_usd_fx_per_invoice then '2.3) Amount per fx invoice up'
+
+        when
+        revenue_usd > previous_revenue
+        and total_fx_transactions > previous_fx_transactions then '2.4) Total fx transactions up'
+
+        when
+        revenue_usd > previous_revenue
+        and exchange_fee > previous_exchange_fee then '2.5) Amount of exchange fee was increased'
+
+        when
+        revenue_usd > previous_revenue
+        and fx_rate > previous_fx_rate then '2.6) FX rate up'
 
         when
         revenue_usd = previous_revenue then '3) The same'
