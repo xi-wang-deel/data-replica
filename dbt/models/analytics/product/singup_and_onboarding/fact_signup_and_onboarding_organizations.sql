@@ -24,8 +24,7 @@ from {{ ref('dim_signup_and_onboarding_steps_organizations') }}
 group by 1
 )
 
-select
-    distinct
+select distinct
     dso.organization_id,
     dso.created_date,
     dso.profile_type,
@@ -33,8 +32,8 @@ select
     soc.onboarding_completed_datetime,
     ido.first_paid_invoice_at,
     soc.minutes_in_onboarding,
-    case when datediff(minute,first_paid_invoice_at,soc.onboarding_completed_datetime) <= 43200 then true else false end as activated_30days_after_onboarding,
-    case when datediff(minute,first_paid_invoice_at,soc.onboarding_completed_datetime) <= 86400 then true else false end as activated_60days_after_onboarding
+    case when datediff(minute,ido.first_paid_invoice_at,soc.onboarding_completed_datetime) <= 43200 then true else false end as activated_30days_after_onboarding,
+    case when datediff(minute,ido.first_paid_invoice_at,soc.onboarding_completed_datetime) <= 86400 then true else false end as activated_60days_after_onboarding
 from {{ ref('dim_signup_and_onboarding_steps_organizations') }} dso
 left join signup_and_onboarding_completed_at soc on soc.organization_id = dso.organization_id
 left join invoice_data_orgs ido on ido.organization_id = dso.organization_id
