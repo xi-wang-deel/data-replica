@@ -538,7 +538,10 @@ view: tickets{
   dimension: domain {
     type: string
     group_label: "CX dimensions"
-    sql: ${TABLE}.custom_domain ;;
+    sql: case
+            when ${TABLE}.custom_domain = '' then null
+            else ${TABLE}.custom_domain
+          end;;
   }
 
   dimension: custom_employee_country {
@@ -1213,10 +1216,10 @@ view: tickets{
     group_label: "CX dimensions"
     type: string
     sql: case
-          when ${is_layla} = true then 'POD People (Layla)'
-          when ${is_isaac} = true then 'POD Payment (Isaac)'
-          when ${is_norah} = true then 'POD Norah'
-          when ${is_platform} = true then 'POD Platform'
+          when ${is_layla} = true then 'people'
+          when ${is_isaac} = true then 'payments'
+          when ${is_norah} = true then 'norah'
+          when ${is_platform} = true then 'platform'
         end;;
     description: "POD Classification."
   }
