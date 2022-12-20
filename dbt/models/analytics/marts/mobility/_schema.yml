@@ -1,0 +1,51 @@
+version: 2
+
+models:
+
+  - name: legalpad_visa_beneficiaries
+    description: |
+      Data Owner: Elijah Evans
+      
+      DEV Owner: 
+      
+      This model is for storing transformed visa beneficiary data from Legalpad Salesforce. 
+
+    columns:
+      - name: beneficiary_id
+        description: |
+          {{ doc("beneficiary_id_lp") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: legalpad_visa_cases
+    description: |
+      Data Owner: Elijah Evans
+      
+      DEV Owner: 
+      
+      This model is for storing transformed visa case data from Legalpad Salesforce. 
+
+    columns:
+      - name: sf_case_id
+        description: |
+          {{ doc("sf_case_id_lp") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: legalpad_visa_submissions
+    description: |
+      Data Owner: Elijah Evans
+      
+      DEV Owner: 
+      
+      This model is for storing transformed visa submission data from Legalpad Salesforce. 
+
+    columns:
+      - name: submission_id
+        description: |
+          {{ doc("submission_id_lp") }}
+        tests:
+          - unique
+          - not_null

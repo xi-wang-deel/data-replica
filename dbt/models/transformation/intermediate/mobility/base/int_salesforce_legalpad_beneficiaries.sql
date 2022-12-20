@@ -77,4 +77,5 @@ account_join as (
 
 select distinct *
 from account_join
+where beneficiary_id is not null
 order by beneficiary_created_date desc
