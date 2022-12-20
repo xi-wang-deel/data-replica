@@ -39,19 +39,6 @@ models:
           - unique
           - not_null
 
-  # SF Assignments by Month - for Churn dataset
-  - name: sf_assignments_monthly
-    description: |
-      Owner: Trevor Pahigian
-      
-      {{ doc("sf_assignments_monthly_description") }}
-    columns:
-      - name: sf_assignment_monthly_id
-        description: 'Primary key'
-        tests:
-          - unique
-          - not_null
-
   # PTS contract base - used for vitally accounts level
   - name: int_pts_contracts
     description: |
