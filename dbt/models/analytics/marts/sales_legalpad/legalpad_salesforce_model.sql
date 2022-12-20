@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales_legalpad',
     unique_key = 'lead_id',
     tags = ['legalpad']
