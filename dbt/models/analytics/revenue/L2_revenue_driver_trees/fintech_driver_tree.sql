@@ -89,25 +89,13 @@ final as (
         prev.exchange_fee as previous_exchange_fee,
     ---case when statement for level 1
         case
-            when curr.revenue_usd = 0
-                and previous_revenue is not null
-                and previous_revenue > 0 then '1) Negative'
-            when curr.revenue_usd is null
-                and previous_revenue is not null
-                and previous_revenue > 0 then '1) Negative'
-            when curr.revenue_usd < previous_revenue then '1) Negative'
-            when curr.revenue_usd is not null
-                and curr.revenue_usd > 0
-                and previous_revenue = 0 then '2) Positive'
-            when curr.revenue_usd is not null
-                and curr.revenue_usd > 0
-                and previous_revenue is null then '2) Positive'
-            when curr.revenue_usd > previous_revenue then '2) Positive'
-            when curr.revenue_usd = previous_revenue then '3) The same'
-            when curr.revenue_usd is null
-                 or curr.revenue_usd = 0
-                 and previous_revenue = 0
-                 or previous_revenue is null then '3) The same'
+            when coalesce(curr.revenue_usd,0) = 0
+                and coalesce(previous_revenue, 0) > 0
+                or curr.revenue_usd < previous_revenue then '1) Negative'
+            when coalesce(curr.revenue_usd,0) > 0
+                and coalesce(previous_revenue, 0) = 0
+                or curr.revenue_usd > previous_revenue then '2) Positive'
+            when coalesce(curr.revenue_usd,0) = coalesce(previous_revenue,0) then '3) The same'
         end as level_1,
 --case when statement for level 2
         case
