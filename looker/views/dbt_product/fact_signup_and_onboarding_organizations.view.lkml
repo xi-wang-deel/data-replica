@@ -60,7 +60,29 @@ view: fact_signup_and_onboarding_organizations {
     sql: CAST(${TABLE}."ONBOARDING_COMPLETED_DATETIME" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_paid_invoice_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_PAID_INVOICE_AT" AS TIMESTAMP_NTZ) ;;
+  }
 
+  dimension: activated_30days_after_onboarding {
+    type: yesno
+    sql: ${TABLE}."ACTIVATED_30DAYS_AFTER_ONBOARDING" ;;
+  }
+
+  dimension: activated_60days_after_onboarding {
+    type: yesno
+    sql: ${TABLE}."ACTIVATED_60DAYS_AFTER_ONBOARDING" ;;
+  }
 
 ##### MEASURES #####
 
@@ -100,7 +122,7 @@ view: fact_signup_and_onboarding_organizations {
     label: "Onboarded in 30 days over Total Signed up"
     type: number
     value_format_name: percent_0
-    sql:  ${onboarded_in_30_days} / ${total_organizations};;
+    sql:  ${onboarded_in_30_days} / nullif(${total_organizations},0);;
   }
 
   measure: count_onboarding_completions {
@@ -113,7 +135,33 @@ view: fact_signup_and_onboarding_organizations {
     label: "Total Onboarded over Total Signed up"
     type: number
     value_format_name: percent_0
-    sql:  ${count_onboarding_completions} / ${total_organizations};;
+    sql:  ${count_onboarding_completions} / nullif(${total_organizations},0);;
+  }
+
+  measure: count_activated_30days_after_onboarding {
+    label: "Count Activated in 30 days after Onboarding"
+    type: count_distinct
+    sql:  case when ${activated_30days_after_onboarding} = true then ${organization_id} end ;;
+  }
+
+  measure: count_activated_60days_after_onboarding {
+    label: "Count Activated in 60 days after Onboarding"
+    type: count_distinct
+    sql:  case when ${activated_60days_after_onboarding} = true then ${organization_id} end ;;
+  }
+
+  measure: total_activated_30days__out_of_total_onboarded {
+    label: "Total Activated in 30 days over Total Onboarded"
+    type: number
+    value_format_name: percent_0
+    sql:  ${count_activated_30days_after_onboarding} / nullif(${count_onboarding_completions},0);;
+  }
+
+  measure: total_activated_60days__out_of_total_onboarded {
+    label: "Total Activated in 60 days over Total Onboarded"
+    type: number
+    value_format_name: percent_0
+    sql:  ${count_activated_60days_after_onboarding} / nullif(${count_onboarding_completions},0);;
   }
 
 }
