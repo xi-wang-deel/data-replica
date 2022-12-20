@@ -54,8 +54,8 @@ opps_booked_by_month as (
     group by month, channel_category
 ),
 
-join_ctes as (
-    select
+final as (
+    select distinct
         l.month,
         l.channel_category,
         coalesce(l.num_leads_created,0) as num_leads_created,
@@ -69,6 +69,6 @@ join_ctes as (
             on ob.month = l.month and ob.channel_category = l.channel_category
 )
 
-select distinct *
-from join_ctes
+select *
+from final
 order by month desc

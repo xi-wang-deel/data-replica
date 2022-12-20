@@ -37,7 +37,7 @@ with lp_sm_expense_transformation as (
                             'Paid Advertising',
                             'Paid Conferences/Events',
                             'Inbound - Core Marketing Tools/Services')
-        and accounting_period > '2022-07-01'
+        and accounting_period > '2022-07-01' -- this is date when Legalpad expenses start in Deel Netsuite
     group by accounting_period, channel_category
 )
 

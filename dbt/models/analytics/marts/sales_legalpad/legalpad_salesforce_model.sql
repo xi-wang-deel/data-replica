@@ -10,7 +10,7 @@
 }}
 
 with salesforce_model as (
-    select
+    select distinct
         -- lead fields
         l.lead_id,
         l.owner_id,
@@ -100,5 +100,5 @@ with salesforce_model as (
             on a.account_id = l.converted_account_id
 )
 
-select distinct *
+select *
 from salesforce_model

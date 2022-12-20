@@ -16,10 +16,7 @@ with events_joined_to_related as (
         e.who_id,
         e.contact_id,
         e.lead_id,
-        case
-            when c.name is null then l.name
-            when c.name is not null then c.name
-        end as attendee_name,
+        coalesce(c.name, l.name) as attendee_name,
         a.account_name,
         l.state as lead_state,
         l.status as lead_status,
@@ -63,7 +60,7 @@ filter_to_sales_calls as (
     from events_joined_to_related
     where
         cp_meeting_type not in ('My Meeting', 'Customer Onboarding Kickoff', '')
-        and event_owner_name in {{ var("sales_team") }}
+        and event_owner_name in {{ var("legalpad_active_sales_team") }}
         and who_id is not null
 )
 

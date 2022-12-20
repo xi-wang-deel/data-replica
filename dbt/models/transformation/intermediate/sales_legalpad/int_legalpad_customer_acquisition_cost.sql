@@ -45,9 +45,9 @@ general_expense_allocation as (
         sl.num_opps_created,
         sl.num_opps_booked,
         lp.total_expenses as general_expenses,
-        nullif(general_expenses, 0) / nullif(sl.num_leads_created, 0) as ge_cost_per_lead,
-        nullif(general_expenses, 0) / nullif(sl.num_opps_created, 0) as ge_cost_per_opp,
-        nullif(general_expenses, 0) / nullif(sl.num_opps_booked, 0) as ge_cost_per_deal
+        div0null(general_expenses, sl.num_leads_created) as ge_cost_per_lead,
+        div0null(general_expenses, sl.num_opps_created) as ge_cost_per_opp,
+        div0null(general_expenses, sl.num_opps_booked) as ge_cost_per_deal
     from
         sum_leads_by_month as sl
         inner join general_expense_summary as lp
