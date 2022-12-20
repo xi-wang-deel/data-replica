@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'mobility',
     unique_key = 'sf_case_id',
     tags = ['legalpad']
