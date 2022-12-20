@@ -37,5 +37,4 @@ with subs_and_cases as (
 
 select *
 from subs_and_cases
-where subs_and_cases.sub_type not in ('Withdraw Request')
 order by subs_and_cases.sub_name asc

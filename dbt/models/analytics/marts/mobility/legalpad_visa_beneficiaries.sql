@@ -16,4 +16,3 @@ with beneficiaries as (
 
 select *
 from beneficiaries
-where beneficiary_id is not null
