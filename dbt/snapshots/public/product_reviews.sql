@@ -18,7 +18,9 @@ select
     action,
     category,
     message,
-
+    message_category,
+    team_name,
+    open_replay_session_id,
     createdat as created_at,
     updatedat as updated_at,
     deletedat as deleted_at,
