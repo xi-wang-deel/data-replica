@@ -740,6 +740,21 @@ view: tickets{
     description: "The POD of the user who requested help."
   }
 
+  dimension_group: internal_help_requester_cohort {
+    type: time
+    sql: ${TABLE}.internal_help_requester_cohort ;;
+  }
+
+  dimension_group: internal_help_requester_cohort_starting_flag {
+    type: time
+    sql: ${TABLE}.internal_help_requester_cohort_starting_flag ;;
+  }
+
+  dimension: internal_help_requester_cohort_flag_created {
+    type: yesno
+    sql: ${TABLE}.internal_help_requester_cohort_flag ;;
+  }
+
   dimension: ticket_age_days_tier {
     description: "Tiered ticket age in days"
     type: tier

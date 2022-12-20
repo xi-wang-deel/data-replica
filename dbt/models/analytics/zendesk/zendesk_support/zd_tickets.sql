@@ -451,6 +451,9 @@ base as (
             when tf.form_name = 'Support Internal requests' and ur.role = 'agent'
             then ur.pod_affiliation
         end as internal_help_requester_pod,
+        ur.agent_cohort as internal_help_requester_cohort,
+        ur.agent_cohort_starting_flag as internal_help_requester_cohort_starting_flag,
+        iff(tic.created_at > ur.agent_cohort_starting_flag, true, false) as internal_help_requester_cohort_flag,
         tic.ticket_form_id,
         tf.form_name,
         tic.type,
@@ -809,6 +812,9 @@ select
     t.submitter_email,
     t.internal_help_requester_team_lead,
     t.internal_help_requester_pod,
+    t.internal_help_requester_cohort,
+    t.internal_help_requester_cohort_starting_flag,
+    t.internal_help_requester_cohort_flag,
     t.ticket_form_id,
     t.form_name,
     t.type,
