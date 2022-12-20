@@ -19,7 +19,7 @@ opportunity_probabilities as (
     from {{ ref("legalpad_opportunity_probabilities") }}
 ),
 
-cte_join_table as (
+final_joins as (
     select distinct
         opportunities_products.opportunity_line_item_id,
         opportunities_products.product_2_id as product_id,
@@ -68,5 +68,5 @@ cte_join_table as (
 )
 
 select *
-from cte_join_table
+from final_joins
 order by opportunity_name asc
