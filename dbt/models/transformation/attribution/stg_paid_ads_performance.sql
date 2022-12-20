@@ -48,16 +48,16 @@ unioned as (
 )
 
 select
-    p.day,
-    p.ad_name,
-    p.campaign_name as campaign,
+    coalesce(p.day, l.day) as day,
+    coalesce(p.ad_name, l.ad) as ad_name,
+    coalesce(p.campaign_name, l.campaign) as campaign,
     cp.campaign_region,
     cp.campaign_type,
     cp.campaign_group,
     concat(cp.campaign_region, '-', cp.campaign_tier) as tier,
     cp.ad_type,
-    p.channel_group,
-    p.channel,
+    coalesce(p.channel_group, l.channel_group) as channel_group,
+    coalesce(p.channel, l.channel) as channel,
     coalesce(sum(p.impressions), 0) as impressions,
     coalesce(sum(p.clicks), 0) as clicks,
     coalesce(sum(p.engagements), 0) as engagements,

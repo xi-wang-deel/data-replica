@@ -135,6 +135,9 @@ platform_camp_type_region as (
         case when campaign_name like '%T1%' then 'T1'
              when campaign_name like '%T2%' then 'T2'
              when campaign_name like '%T3%' then 'T3'
+             --bench campaigns
+             when campaign_name like 'apac-t1%' then 'T1'
+             when campaign_name like 'apact1%' then 'T1'
              --by region
              when campaign_name ilike '%NAM_%' then 'T1'
              --by subregion in LATAM
