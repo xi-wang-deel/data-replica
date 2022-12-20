@@ -13,11 +13,19 @@ with source as (
         -- ids
         id as event_id,
         who_id,
+        case
+            when who_id like '003%'
+                then who_id
+        end as contact_id,
+        case
+            when who_id like '00Q%'
+                then who_id
+        end as lead_id,
         what_id,
         account_id,
         owner_id,
         created_by_id,
-        booked_by_c,
+        booked_by_c as booked_by,
 
         -- strings
         subject,
@@ -25,21 +33,28 @@ with source as (
         location,
         description,
         event_subtype,
-        no_show_cp_c,
-        canceled_cp_c,
-        email_check_c,
-        confirmed_cp_c,
-        queue_name_cp_c,
-        rescheduled_cp_c,
-        router_name_cp_c,
-        meeting_type_cp_c,
-        sms_response_cp_c,
-        meeting_series_cp_c,
-        additional_details_c,
-        response_status_cp_c,
-        petition_folder_url_c,
-        booked_by_prospect_cp_c,
-        designated_assignee_cp_c,
+        no_show_cp_c as cp_no_show,
+        canceled_cp_c as cp_canceled,
+        email_check_c as email_check,
+        confirmed_cp_c as cp_confirmed,
+        queue_name_cp_c as cp_queue_name,
+        rescheduled_cp_c as cp_rescheduled,
+        router_name_cp_c as cp_router_name,
+        meeting_type_cp_c as cp_meeting_type,
+        sms_response_cp_c as cp_sms_response,
+        meeting_series_cp_c as cp_meeting_series,
+        additional_details_c as additional_details,
+        response_status_cp_c as cp_response_status,
+        petition_folder_url_c as petition_folder_url,
+        booked_by_prospect_cp_c as cp_booked_by_prospect,
+        designated_assignee_cp_c as cp_designated_assignee,
+        case
+            when cp_no_show = 'TRUE'
+                then 'No Show'
+            when cp_canceled = 'TRUE'
+                then 'Cancelled'
+            else 'Occurred'
+        end as call_outcome,
 
         -- numerics
         duration_in_minutes,

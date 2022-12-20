@@ -19,7 +19,7 @@ opportunity_probabilities as (
     from {{ ref("legalpad_opportunity_probabilities") }}
 ),
 
-cte_join_table as (
+final_joins as (
     select distinct
         opportunities_products.opportunity_line_item_id,
         opportunities_products.product_2_id as product_id,
@@ -47,15 +47,7 @@ cte_join_table as (
             'Agreement Sent',
             'Booked'
         )
-        and opportunities_products.owner_name in (
-            'Ahmed Mousa',
-            'Alix Cayce',
-            'Elisabeth Hoots',
-            'Anastasia Pocotilo',
-            'Ekaterina Gorbachyova',
-            'Josh Blay',
-            'Giovanni Henao'
-        )
+        and opportunities_products.owner_name in {{ var("legalpad_active_sales_team") }}
         and opportunities_products.product_name not in (
             'Discount - Deny Resubmission Insurance',
             'I-485 Legal/Service Fee',
@@ -76,5 +68,5 @@ cte_join_table as (
 )
 
 select *
-from cte_join_table
+from final_joins
 order by opportunity_name asc
