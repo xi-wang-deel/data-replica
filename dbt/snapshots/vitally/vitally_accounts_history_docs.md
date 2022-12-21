@@ -1,0 +1,387 @@
+{% docs vitally_accounts_history__organization_id %}
+Organization ID in Deel platform.
+{% enddocs %}
+
+{% docs vitally_accounts_history__sf_account_id %}
+Salesforce account ID (coming from accounts object).
+{% enddocs %}
+
+{% docs vitally_accounts_history__admin_link %}
+Concatenated link to access admin organization profile directly.
+{% enddocs %}
+
+{% docs vitally_accounts_history__last_login %}
+Timestamp for the most recent login to admin across clients at an organization.
+{% enddocs %}
+
+{% docs vitally_accounts_history__created_date %}
+Date an organization was created in Deel platform.
+{% enddocs %}
+
+{% docs vitally_accounts_history__first_payment_date %}
+Date of the first paid invoice, only considering type PAYMENT.
+{% enddocs %}
+
+{% docs vitally_accounts_history__last_payment_date %}
+Date of the most recently paid invoice, only considering type PAYMENT.
+{% enddocs %}
+
+{% docs vitally_accounts_history__name %}
+Organization name in Deel platform.
+{% enddocs %}
+
+{% docs vitally_accounts_history__domain %}
+Organization domain in Deel platform.
+{% enddocs %}
+
+{% docs vitally_accounts_history__billing_country_code %}
+Billing country code (from salesforce accounts object).
+{% enddocs %}
+
+{% docs vitally_accounts_history__has_early_invoice_processing %}
+True/False flag representing if an organization has early invoice processing is enabled.
+{% enddocs %}
+
+{% docs vitally_accounts_history__integrations %}
+A list aggregation for distinct combinations of integrations and their related status.
+{% enddocs %}
+
+{% docs vitally_accounts_history__source %}
+Lead source from which we acquired this organization (coming from salesforce accounts object).
+* Example:
+  * Inbound
+  * Outbound
+  * Referral
+  * Other
+{% enddocs %}
+
+{% docs vitally_accounts_history__company_segment %}
+Segment based on the company size.
+*Example:
+  * SMB
+  * MM
+  * ENT
+{% enddocs %}
+
+{% docs vitally_accounts_history__sf_account_owner_id %}
+Organization's account owner ID (coming from salesforce).
+{% enddocs %}
+
+{% docs vitally_accounts_history__sf_account_owner %}
+Account owner name.
+{% enddocs %}
+
+{% docs vitally_accounts_history__sf_account_owner_email %}
+Account owner email.
+{% enddocs %}
+
+{% docs vitally_accounts_history__sf_csm_id %}
+Organization's CSM ID (coming from salesforce).
+{% enddocs %}
+
+{% docs vitally_accounts_history__sf_csm %}
+CSM name.
+{% enddocs %}
+
+{% docs vitally_accounts_history__sf_csm_email %}
+CSM email.
+{% enddocs %}
+
+{% docs vitally_accounts_history__last_saas_revenue_date %}
+Most recent timestamp of SaaS revenue recorded in the revenue tables.
+* Notes:
+  * This only includes values of revenue greater than $0.
+  * This only includes revenue streams where is_saas = true.
+{% enddocs %}
+
+{% docs vitally_accounts_history__status %}
+String value that represents if an organization has churned.
+* Values:
+  * Churned - Organization has no SaaS revenue recorded in last 2 months.
+  * Not Churned - Organization has SaaS revenue recorded in last 2 months.
+  * NULL - Organization has never generated SaaS revenue.
+{% enddocs %}
+
+{% docs vitally_accounts_history__latest_saas_change %}
+Percent (%) change in realized SaaS revenue during the last two completed months. This compares the sum in both months to see how large of a change the organization exhibited.
+{% enddocs %}
+
+{% docs vitally_accounts_history__latest_total_rev_change %}
+Percent (%) change in realized revenue (all streams) during the last two completed months. This compares the sum in both months to see how large of a change the organization exhibited.
+{% enddocs %}
+
+{% docs vitally_accounts_history__latest_active_contracts_change %}
+Percent (%) change in active contracts between the end of the previous month and the current date.
+{% enddocs %}
+
+{% docs vitally_accounts_history__latest_paid_contracts_change %}
+Percent (%) change in paid contracts between the previous month and the current month.
+{% enddocs %}
+
+{% docs vitally_accounts_history__latest_paid_contracts_diff %}
+Difference in number of contracts between the previous month and the current month.
+{% enddocs %}
+
+{% docs vitally_accounts_history__churn_predicted_probability %}
+Probability that an organization is going to churn in an upcoming month.
+{% enddocs %}
+
+{% docs vitally_accounts_history__churn_predicted_at %}
+Timestamp that the predicted churn probability was recorded in our database.
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_target_first_payment_date %}
+Timestamp for the vitally_target_first_payment_date_c present on Salesforce account page.
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_target_achieved %}
+True/False flag representing if an organization met target active contracts objective in first pay cycle.
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_target_active_contracts %}
+Sum of numeric values from the eors_first_pay_cycle_c, ics_first_pay_cycle_c, and shield_first_pay_cycle_c fields on latest new business opportunity for organization on salesforce.
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_target_active_contracts_complete_total %}
+Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_target_active_contracts_complete_eor %}
+Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
+* Only for EOR, excluding shielded contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_target_active_contracts_complete_shield %}
+Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
+* Only for shielded contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_target_active_contracts_complete_payg %}
+Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
+* Only for payg, excluding shielded contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_target_active_contracts_complete_milestone %}
+Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
+* Only for milestone, excluding shielded contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_target_active_contracts_complete_fixed %}
+Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
+* Only for fixed, excluding shielded contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_target_active_contracts_complete_other %}
+Number of contracts that we both active on and paid for by the pts_target_first_payment_date.
+* Excluding EOR, milestone, fixed, payg, and shielded contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__pts_pct_achieved %}
+Percent of target contracts completed by the target date.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_payg_contracts_no_work %}
+Number of payg contracts with no work submitted during current month.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_ic_addressable_terminations %}
+Number of IC terminations created in the last completed day. Only counting for addressable terminations (11, 12), and milestone, payg, and fixed contracts.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_total_contracts_active %}
+Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_eor_contracts_active %}
+Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
+* Only for EOR contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_milestone_contracts_active %}
+Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
+* Only for milestone contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_fixed_contracts_active %}
+Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
+* Only for ongoing_time_based contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_payg_contracts_active %}
+Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
+* Only for pay_as_you_go_time_based and payg_tasks contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_shielded_contracts_active %}
+Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
+* Only for shielded contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_new_contracts %}
+Total number of contracts from Deel platform in status new.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_waiting_for_client_sign_contracts %}
+Total number of contracts from Deel platform in status waiting_for_client_sign.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_waiting_for_contractor_sign_contracts %}
+Total number of contracts from Deel platform in status waiting_for_contractor_sign.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_waiting_for_employee_sign_contracts %}
+Total number of contracts from Deel platform in status waiting_for_employee_sign.
+{% enddocs %}
+
+{% docs vitally_accounts_history__min_eor_outstanding_start %}
+Earliest due_date across current overdue invoices for EOR contacts.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_days_eor_outstanding %}
+Number of days between min_eor_outstanding_start and the current date.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_eor_outstanding_invoices %}
+Total number of overdue invoices for EOR contracts.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_invoice_amount_usd_eor_outstanding_invoices %}
+Total amount in USD for overdue invoices on EOR contracts.
+{% enddocs %}
+
+{% docs vitally_accounts_history__min_outstanding_start %}
+Earliest due_date across current overdue invoices.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_days_outstanding %}
+Number of days between min_outstanding_start and the current date.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_outstanding_invoices %}
+Total number of overdue invoices.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_invoice_amount_usd_outstanding_invoices %}
+Total overdue amount in USD.
+{% enddocs %}
+
+{% docs vitally_accounts_history__min_pending_start %}
+Earliest status change to pending of current pending invoices.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_days_pending %}
+Number of days between min_pending_start and the current date.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_pending_invoices %}
+Total number of pending invoices
+{% enddocs %}
+
+{% docs vitally_accounts_history__usd_amount_pending_invoices %}
+Total pending amount in USD.
+{% enddocs %}
+
+{% docs vitally_accounts_history__min_processing_start %}
+Earliest paid_at value for currently processing invoices.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_days_processing %}
+Number of days between min_processing_start and the current date.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_processing_invoices %}
+Total number of processing invoices.
+{% enddocs %}
+
+{% docs vitally_accounts_history__usd_amount_processing_invoices %}
+Total processing amount in USD.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_amends_req_sign %}
+Number of shielded contracts in amending state, and pending provider signature.
+{% enddocs %}
+
+{% docs vitally_accounts_history__amends_req_sign %}
+List aggregation of shielded contract OIDs requiring amendment signature.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_contracts_req_sign %}
+Number of shielded contracts pending provider signature.
+{% enddocs %}
+
+{% docs vitally_accounts_history__contracts_req_sign %}
+List aggregation of shielded contract OIDs requiring provider signature.
+{% enddocs %}
+
+{% docs vitally_accounts_history__mrr %}
+Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month.
+{% enddocs %}
+
+{% docs vitally_accounts_history__eor_mrr %}
+Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month.
+* Only for EOR contracts
+{% enddocs %}
+
+{% docs vitally_accounts_history__contractor_mrr %}
+Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month.
+* Only for fixed, milestone, and payg contracts.
+{% enddocs %}
+
+{% docs vitally_accounts_history__shield_mrr %}
+Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month.
+* Only for shielded contracts or shield revenue stream
+{% enddocs %}
+
+{% docs vitally_accounts_history__other_mrr %}
+{% enddocs %}
+
+{% docs vitally_accounts_history__last_month_revenue %}
+Revenue recorded in the last completed month. Including all streams.
+{% enddocs %}
+
+{% docs vitally_accounts_history__last_month_saas_revenue %}
+Revenue mapped to revenue streams where is_saas is true, and recorded in the last completed month.
+{% enddocs %}
+
+{% docs vitally_accounts_history__last_month_non_saas_revenue %}
+Revenue mapped to revenue streams where is_saas is false, and recorded in the last completed month.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_revenue %}
+Total revenue over an organization's existence. Includes all revenues streams.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_eor_revenue %}
+Total revenue for EOR revenue category, collected through organization's existence.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_contractor_revenue %}
+Total revenue for Contractor Fees revenue category, collected through organization's existence.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_saas_revenue %}
+Total revenue for 5, 9, 10, 28, 29, 34 revenue steams, collected through organization's existence.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_shield_revenue %}
+Total revenue for Shield revenue category, collected through organization's existence.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_other_revenue %}
+Total revenue for revenue category outside of EOR, Shield, and Contractor Fees, collected through organization's existence.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_arr %}
+Annual recurring revenue, a projects of revenue where is_arr is true. We utilize the last completed month and multiply the value by 12.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_saas_arr %}
+Annual recurring revenue where the revenue stream has is_saas as true.
+{% enddocs %}
+
+{% docs vitally_accounts_history__total_non_saas_arr %}
+Annual recurring revenue where the revenue stream has is_saas as false.
+{% enddocs %}
+
+{% docs vitally_accounts_history__updated_at %}
+{% enddocs %}

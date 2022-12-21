@@ -1,0 +1,369 @@
+version: 2
+
+snapshots:
+  - name: vitally_accounts_history
+    description: |
+      Data Owner: Trevor Pahigian
+
+      This snapshot is for tracking historical changes to the processed vitally account data. This is needed inorder to have a last updated timestamp, used for the incremental import on the Vitally product.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("vitally_accounts_history__organization_id") }}
+
+      - name: sf_account_id
+        description: |
+          {{ doc("vitally_accounts_history__sf_account_id") }}
+
+      - name: admin_link
+        description: |
+          {{ doc("vitally_accounts_history__admin_link") }}
+
+      - name: last_login
+        description: |
+          {{ doc("vitally_accounts_history__last_login") }}
+
+      - name: created_date
+        description: |
+          {{ doc("vitally_accounts_history__created_date") }}
+
+      - name: first_payment_date
+        description: |
+          {{ doc("vitally_accounts_history__first_payment_date") }}
+
+      - name: last_payment_date
+        description: |
+          {{ doc("vitally_accounts_history__last_payment_date") }}
+
+      - name: name
+        description: |
+          {{ doc("vitally_accounts_history__name") }}
+
+      - name: domain
+        description: |
+          {{ doc("vitally_accounts_history__domain") }}
+
+      - name: billing_country_code
+        description: |
+          {{ doc("vitally_accounts_history__billing_country_code") }}
+
+      - name: has_early_invoice_processing
+        description: |
+          {{ doc("vitally_accounts_history__has_early_invoice_processing") }}
+
+      - name: integrations
+        description: |
+          {{ doc("vitally_accounts_history__integrations") }}
+
+      - name: source
+        description: |
+          {{ doc("vitally_accounts_history__source") }}
+
+      - name: company_segment
+        description: |
+          {{ doc("vitally_accounts_history__company_segment") }}
+
+      - name: sf_account_owner_id
+        description: |
+          {{ doc("vitally_accounts_history__sf_account_owner_id") }}
+
+      - name: sf_account_owner
+        description: |
+          {{ doc("vitally_accounts_history__sf_account_owner") }}
+
+      - name: sf_account_owner_email
+        description: |
+          {{ doc("vitally_accounts_history__sf_account_owner_email") }}
+
+      - name: sf_csm_id
+        description: |
+          {{ doc("vitally_accounts_history__sf_csm_id") }}
+
+      - name: sf_csm
+        description: |
+          {{ doc("vitally_accounts_history__sf_csm") }}
+
+      - name: sf_csm_email
+        description: |
+          {{ doc("vitally_accounts_history__sf_csm_email") }}
+
+      - name: last_saas_revenue_date
+        description: |
+          {{ doc("vitally_accounts_history__last_saas_revenue_date") }}
+
+      - name: status
+        description: |
+          {{ doc("vitally_accounts_history__status") }}
+
+      - name: latest_saas_change
+        description: |
+          {{ doc("vitally_accounts_history__latest_saas_change") }}
+
+      - name: latest_total_rev_change
+        description: |
+          {{ doc("vitally_accounts_history__latest_total_rev_change") }}
+
+      - name: latest_active_contracts_change
+        description: |
+          {{ doc("vitally_accounts_history__latest_active_contracts_change") }}
+
+      - name: latest_paid_contracts_change
+        description: |
+          {{ doc("vitally_accounts_history__latest_paid_contracts_change") }}
+
+      - name: latest_paid_contracts_diff
+        description: |
+          {{ doc("vitally_accounts_history__latest_paid_contracts_diff") }}
+
+      - name: churn_predicted_probability
+        description: |
+          {{ doc("vitally_accounts_history__churn_predicted_probability") }}
+
+      - name: churn_predicted_at
+        description: |
+          {{ doc("vitally_accounts_history__churn_predicted_at") }}
+
+      - name: pts_target_first_payment_date
+        description: |
+          {{ doc("vitally_accounts_history__pts_target_first_payment_date") }}
+
+      - name: pts_target_achieved
+        description: |
+          {{ doc("vitally_accounts_history__pts_target_achieved") }}
+
+      - name: pts_target_active_contracts
+        description: |
+          {{ doc("vitally_accounts_history__pts_target_active_contracts") }}
+
+      - name: pts_target_active_contracts_complete_total
+        description: |
+          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_total") }}
+
+      - name: pts_target_active_contracts_complete_eor
+        description: |
+          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_eor") }}
+
+      - name: pts_target_active_contracts_complete_shield
+        description: |
+          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_shield") }}
+
+      - name: pts_target_active_contracts_complete_payg
+        description: |
+          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_payg") }}
+
+      - name: pts_target_active_contracts_complete_milestone
+        description: |
+          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_milestone") }}
+
+      - name: pts_target_active_contracts_complete_fixed
+        description: |
+          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_fixed") }}
+
+      - name: pts_target_active_contracts_complete_other
+        description: |
+          {{ doc("vitally_accounts_history__pts_target_active_contracts_complete_other") }}
+
+      - name: pts_percent_achieved
+        description: |
+          {{ doc("vitally_accounts_history__pts_pct_achieved") }}
+
+      - name: count_payg_contracts_no_work
+        description: |
+          {{ doc("vitally_accounts_history__count_payg_contracts_no_work") }}
+
+      - name: count_ic_addressable_terminations
+        description: |
+          {{ doc("vitally_accounts_history__count_ic_addressable_terminations") }}
+
+      - name: count_total_contracts_active
+        description: |
+          {{ doc("vitally_accounts_history__count_total_contracts_active") }}
+
+      - name: count_eor_contracts_active
+        description: |
+          {{ doc("vitally_accounts_history__count_eor_contracts_active") }}
+
+      - name: count_milestone_contracts_active
+        description: |
+          {{ doc("vitally_accounts_history__count_milestone_contracts_active") }}
+
+      - name: count_fixed_contracts_active
+        description: |
+          {{ doc("vitally_accounts_history__count_fixed_contracts_active") }}
+
+      - name: count_payg_contracts_active
+        description: |
+          {{ doc("vitally_accounts_history__count_payg_contracts_active") }}
+
+      - name: count_shielded_contracts_active
+        description: |
+          {{ doc("vitally_accounts_history__count_shielded_contracts_active") }}
+
+      - name: count_new_contracts
+        description: |
+          {{ doc("vitally_accounts_history__count_new_contracts") }}
+
+      - name: count_waiting_for_client_sign_contracts
+        description: |
+          {{ doc("vitally_accounts_history__count_waiting_for_client_sign_contracts") }}
+
+      - name: count_waiting_for_contractor_sign_contracts
+        description: |
+          {{ doc("vitally_accounts_history__count_waiting_for_contractor_sign_contracts") }}
+
+      - name: count_waiting_for_employee_sign_contracts
+        description: |
+          {{ doc("vitally_accounts_history__count_waiting_for_employee_sign_contracts") }}
+
+      - name: min_eor_outstanding_start
+        description: |
+          {{ doc("vitally_accounts_history__min_eor_outstanding_start") }}
+
+      - name: count_days_eor_outstanding
+        description: |
+          {{ doc("vitally_accounts_history__count_days_eor_outstanding") }}
+
+      - name: count_eor_outstanding_invoices
+        description: |
+          {{ doc("vitally_accounts_history__count_eor_outstanding_invoices") }}
+
+      - name: total_invoice_amount_usd_eor_outstanding_invoices
+        description: |
+          {{ doc("vitally_accounts_history__total_invoice_amount_usd_eor_outstanding_invoices") }}
+
+      - name: min_outstanding_start
+        description: |
+          {{ doc("vitally_accounts_history__min_outstanding_start") }}
+
+      - name: count_days_outstanding
+        description: |
+          {{ doc("vitally_accounts_history__count_days_outstanding") }}
+
+      - name: count_outstanding_invoices
+        description: |
+          {{ doc("vitally_accounts_history__count_outstanding_invoices") }}
+
+      - name: total_invoice_amount_usd_outstanding_invoices
+        description: |
+          {{ doc("vitally_accounts_history__total_invoice_amount_usd_outstanding_invoices") }}
+
+      - name: min_pending_start
+        description: |
+          {{ doc("vitally_accounts_history__min_pending_start") }}
+
+      - name: count_days_pending
+        description: |
+          {{ doc("vitally_accounts_history__count_days_pending") }}
+
+      - name: count_pending_invoices
+        description: |
+          {{ doc("vitally_accounts_history__count_pending_invoices") }}
+
+      - name: usd_amount_pending_invoices
+        description: |
+          {{ doc("vitally_accounts_history__usd_amount_pending_invoices") }}
+
+      - name: min_processing_start
+        description: |
+          {{ doc("vitally_accounts_history__min_processing_start") }}
+
+      - name: count_days_processing
+        description: |
+          {{ doc("vitally_accounts_history__count_days_processing") }}
+
+      - name: count_processing_invoices
+        description: |
+          {{ doc("vitally_accounts_history__count_processing_invoices") }}
+
+      - name: usd_amount_processing_invoices
+        description: |
+          {{ doc("vitally_accounts_history__usd_amount_processing_invoices") }}
+
+      - name: count_amends_req_sign
+        description: |
+          {{ doc("vitally_accounts_history__count_amends_req_sign") }}
+
+      - name: amends_req_sign
+        description: |
+          {{ doc("vitally_accounts_history__amends_req_sign") }}
+
+      - name: count_contracts_req_sign
+        description: |
+          {{ doc("vitally_accounts_history__count_contracts_req_sign") }}
+
+      - name: contracts_req_sign
+        description: |
+          {{ doc("vitally_accounts_history__contracts_req_sign") }}
+
+      - name: mrr
+        description: |
+          {{ doc("vitally_accounts_history__mrr") }}
+
+      - name: eor_mrr
+        description: |
+          {{ doc("vitally_accounts_history__eor_mrr") }}
+
+      - name: contractor_mrr
+        description: |
+          {{ doc("vitally_accounts_history__contractor_mrr") }}
+
+      - name: shield_mrr
+        description: |
+          {{ doc("vitally_accounts_history__shield_mrr") }}
+
+      - name: other_mrr
+        description: |
+          {{ doc("vitally_accounts_history__other_mrr") }}
+
+      - name: last_month_revenue
+        description: |
+          {{ doc("vitally_accounts_history__last_month_revenue") }}
+
+      - name: last_month_saas_revenue
+        description: |
+          {{ doc("vitally_accounts_history__last_month_saas_revenue") }}
+
+      - name: last_month_non_saas_revenue
+        description: |
+          {{ doc("vitally_accounts_history__last_month_non_saas_revenue") }}
+
+      - name: total_revenue
+        description: |
+          {{ doc("vitally_accounts_history__total_revenue") }}
+
+      - name: total_eor_revenue
+        description: |
+          {{ doc("vitally_accounts_history__total_eor_revenue") }}
+
+      - name: total_contractor_revenue
+        description: |
+          {{ doc("vitally_accounts_history__total_contractor_revenue") }}
+
+      - name: total_saas_revenue
+        description: |
+          {{ doc("vitally_accounts_history__total_saas_revenue") }}
+
+      - name: total_shield_revenue
+        description: |
+          {{ doc("vitally_accounts_history__total_shield_revenue") }}
+
+      - name: total_other_revenue
+        description: |
+          {{ doc("vitally_accounts_history__total_other_revenue") }}
+
+      - name: total_arr
+        description: |
+          {{ doc("vitally_accounts_history__total_arr") }}
+
+      - name: total_saas_arr
+        description: |
+          {{ doc("vitally_accounts_history__total_saas_arr") }}
+
+      - name: total_non_saas_arr
+        description: |
+          {{ doc("vitally_accounts_history__total_non_saas_arr") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("vitally_accounts_history__updated_at") }}
