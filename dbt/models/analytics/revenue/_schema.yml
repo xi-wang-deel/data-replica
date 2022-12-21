@@ -334,6 +334,8 @@ models:
           description: Revenue surrogate key
           tests:
             - unique
+              config:
+                  severity: warn #TODO
             - not_null
 
     - name: fact_revenues_base
