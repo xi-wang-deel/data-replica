@@ -207,7 +207,17 @@ view: fact_eor_revenues {
     group_label: "Revenue - Immigration and mobility"
   }
 
-  measure: immigration_fees_split {
+  dimension: visa_fee {
+    type: number
+    sql: ${TABLE}."VISA_FEE" ;;
+  }
+
+  dimension: visa_fee_usd {
+    type: number
+    sql: ${TABLE}."VISA_FEE_USD" ;;
+  }
+
+measure: immigration_fees_split {
     type: sum
     sql: ${TABLE}."IMMIGRATION_FEES_SPLIT" ;;
     value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
