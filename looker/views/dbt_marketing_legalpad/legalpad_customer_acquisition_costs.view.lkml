@@ -15,30 +15,28 @@ view: legalpad_customer_acquisition_costs {
   dimension: cost_per_deal {
     type: number
     sql: ${TABLE}."COST_PER_DEAL" ;;
+    value_format_name: usd
   }
 
   dimension: cost_per_lead {
     type: number
     sql: ${TABLE}."COST_PER_LEAD" ;;
+    value_format_name: usd
   }
 
   dimension: cost_per_opp {
     type: number
     sql: ${TABLE}."COST_PER_OPP" ;;
+    value_format_name: usd
   }
 
   dimension_group: month {
     type: time
     timeframes: [
       raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      month
     ]
-    sql: ${TABLE}.CAST(${TABLE}."MONTH" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."MONTH" ;;
   }
 
   dimension: num_deals_booked {
