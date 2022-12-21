@@ -1,8 +1,9 @@
-{{ config(
-    materialized = "table",
+{{
+  config(
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "sales",
-    tags = ["salesforce"]
+    schema = 'sales',
+    tags = ['salesforce']
 ) }}
 
 select
@@ -27,7 +28,6 @@ select
     iff((l.first_demo_date is not null and l.no_show_date is null and l.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
     iff(l.is_converted = true, 1, 0) as demo_converted,
     iff(l.opp_stage_name = 'Closed Won', 1, 0) as demo_closed,
-
     -- SHARED SECTION
     l.lead_source as lead_source,
     o.lead_source as opp_lead_source,
@@ -76,7 +76,6 @@ select
     coalesce(o.owner_id,l.lead_owner,a.owner_id) as shared_owner_id,
     coalesce(o.created_date,shared_first_demo_date,l.lead_created_date) as opp_created_or_demo_date,
     iff((o.opportunity_id is not null and (l.is_converted = true or o.is_sales_qualified = true)),true,false) as is_converted_or_sales_qualified,
-
     -- OPPORTUNITIES SECTION
     o.opportunity_id,
     o.created_date as opportunity_created_date,
@@ -86,6 +85,7 @@ select
     o.stage_name,
     o.probability,
     o.is_sales_qualified,
+    o.sales_qualified_date,
     o.is_closed,
     o.close_date,
     o.is_won,
@@ -106,10 +106,8 @@ select
     o.onboarding_completed_date,
     o.client_first_payment_date,
     o.amount,
-
     -- OPPORTUNITY TEAM MEMBER SECTION
         otm.team_member_name as opportunity_partnership_manager,
-
     -- ACCOUNTS SECTION
     a.account_id,
     a.deel_organization_id,
@@ -133,10 +131,8 @@ select
     a.industry as account_industry,
     a.specialities,
     a.initial_mrr,
-
     --ACCOUNT TEAM MEMBER SECTION
     atm.team_member_name as account_partnership_manager
-
 from
     {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
     left join {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
