@@ -563,8 +563,15 @@ view: legalpad_salesforce_model {
     type: number
     value_format_name: percent_2
     sql: ${opp_closed_won}/nullif(${opp_closed},0) ;;
-    drill_fields: [account_name, name, opportunity_name, stage_name]
+    drill_fields: [account_name, name, opportunity_name, stage_name, close_date, account_executive_c]
     }
+
+  measure: time_to_close {
+    group_label: "Opportunities"
+    type: number
+    sql: ${mr_entered_stage_date_booked_date} - ${mr_entered_stage_date_qualified_date} ;;
+    drill_fields: [account_name, name, opportunity_name, stage_name]
+  }
 
   # ----- Sets of fields for drilling ------
   set: detail {
