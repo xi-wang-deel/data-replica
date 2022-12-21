@@ -193,6 +193,20 @@ view: fact_eor_revenues {
     group_label: "Revenue - Immigration and mobility"
   }
 
+  measure: visa_fees {
+    type: sum
+    sql: ${TABLE}."VISA_FEES" ;;
+    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+    group_label: "Revenue - Immigration and mobility"
+  }
+
+  measure: visa_fees_usd {
+    type: sum
+    sql: ${TABLE}."VISA_FEES_USD" ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    group_label: "Revenue - Immigration and mobility"
+  }
+
   measure: immigration_fees_split {
     type: sum
     sql: ${TABLE}."IMMIGRATION_FEES_SPLIT" ;;
