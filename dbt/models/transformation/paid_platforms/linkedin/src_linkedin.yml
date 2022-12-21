@@ -16,5 +16,10 @@ sources:
     tables:
       - name: linkedin_creative_id
 
+  - name: funnel__nig9bo63rtl_nmjzfyy
+    database: FUNNEL_RAW_IMPORT
+    tables:
+      - name: funnel_data_linkedin
+
     freshness:
       warn_after: {count: 24, period: hour}

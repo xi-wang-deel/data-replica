@@ -14,23 +14,41 @@ with final_heap_model as (
         and channel_group not in ('other', 'nonpaid', 'internal_deel_testing', 'organic')
 ),
 
-all_platform_data as (
-    select *
+all_platform_data_channels as (
+    select
+        day,
+        campaign_name,
+        channel_group,
+        channel,
+        sum(clicks) as clicks,
+        sum(impressions) as impressions,
+        sum(engagements) as engagements,
+        sum(conversions) as conversions,
+        sum(amount_usd) as amount_usd
     from --transformation.dbt_attribution.stg_paid_campaign_day_aggr
         {{ ref('stg_paid_campaign_day_aggr') }}
     where day >= '2021-06-01'
-),
-
-all_platform_data_channels as (
-    select *
-    from all_platform_data
-    where channel != 'google_paid_ads'
+        and channel != 'google_paid_ads'
+    group by 1,2,3,4
 ),
 
 all_platform_data_google as (
-    select *
-    from all_platform_data
-    where channel = 'google_paid_ads'
+    select
+        day,
+        campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        sum(clicks) as clicks,
+        sum(impressions) as impressions,
+        sum(engagements) as engagements,
+        sum(conversions) as conversions,
+        sum(amount_usd) as amount_usd
+    from --transformation.dbt_attribution.stg_paid_campaign_day_aggr
+        {{ ref('stg_paid_campaign_day_aggr') }}
+    where day >= '2021-06-01'
+        and channel = 'google_paid_ads'
+    group by 1,2,3,4,5
 ),
 
 resources_downloaded as (
