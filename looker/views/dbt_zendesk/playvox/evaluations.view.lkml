@@ -235,6 +235,12 @@ view: evaluations {
     sql: ${TABLE}."SCORECARD_NAME" ;;
   }
 
+  dimension: is_qa_scorecard {
+    type: yesno
+    group_label: "Evaluations"
+    sql: ${TABLE}."IS_QA_SCORECARD";;
+  }
+
 
 
   ######### CUSTOM DIMENSIONS ################

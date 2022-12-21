@@ -57,7 +57,8 @@ select
     pe.feedback,
     pe.total_errors,
     pe.scorecard_id,
-    sc.name as scorecard_name
+    sc.name as scorecard_name,
+    iff(sc.name like '%QA%', true, false) as is_qa_scorecard
 
 from
     {{ ref('playvox_evaluations') }} as pe
