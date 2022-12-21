@@ -510,10 +510,61 @@ view: legalpad_salesforce_model {
     sql: ${TABLE}."WHICH_SOCIAL_MEDIA_PLATFORM_FROM" ;;
   }
 
+############
+# MEASURES #
+############
+
   measure: count {
     type: count
     drill_fields: [detail*]
   }
+
+  measure: opp_created {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+      case when ${opportunity_id} is not null
+            then 1 else 0 end ;;
+    drill_fields: [account_name, name, opportunity_name, stage_name]
+  }
+
+
+  measure: lead_converted {
+    group_label: "Lead"
+    type: sum
+    sql:
+      case when ${is_converted} = true
+            then 1 else 0 end ;;
+    drill_fields: [account_name, name, opportunity_name, stage_name]
+  }
+
+
+  measure: opp_closed {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+      case when ${is_closed} = true
+            then 1 else 0 end ;;
+    drill_fields: [account_name, name, opportunity_name, stage_name]
+  }
+
+  measure: opp_closed_won {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+      case when ${is_closed} = true
+            and ${is_won} = true
+            then 1 else 0 end ;;
+    drill_fields: [account_name, name, opportunity_name, stage_name]
+  }
+
+  measure: closed_won_rate {
+    group_label: "Ratios"
+    type: number
+    value_format_name: percent_2
+    sql: ${opp_closed_won}/nullif(${opp_closed},0) ;;
+    drill_fields: [account_name, name, opportunity_name, stage_name]
+    }
 
   # ----- Sets of fields for drilling ------
   set: detail {
