@@ -108,7 +108,11 @@ with DAG(
 
             logging.info(sql)
             cur.execute(sql)
-            header = [str(col[0]).lower() for col in cur.description]
+            if provider.get('manual_cols'):
+                manual_cols_dict = dict(zip([x.lower() for x in provider.get('manual_cols')], provider.get('manual_cols')))  # create dict mapping
+                header = [manual_cols_dict.get(str(col[0]).lower(), str(col[0]).lower()) for col in cur.description]
+            else: 
+                header = [str(col[0]).lower() for col in cur.description]
             rows = [[None if str(val) == 'None' else str(val) for val in row] for row in cur.fetchall()]
 
         # Done in file_paths.append below

@@ -16,7 +16,7 @@ select
     last_name,
     null as known_as,
     gender,
-    birth_date::date,
+    birth_date::date as birth_date,
     'en' as preferred_language,
     street as residential_address1,
     null as residential_address2,
