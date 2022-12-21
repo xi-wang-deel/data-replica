@@ -75,12 +75,12 @@ view: fact_signup_and_onboarding_organizations {
   }
 
   dimension: activated_30days_after_onboarding {
-    type: yesno
+    type: string
     sql: ${TABLE}."ACTIVATED_30DAYS_AFTER_ONBOARDING" ;;
   }
 
   dimension: activated_60days_after_onboarding {
-    type: yesno
+    type: string
     sql: ${TABLE}."ACTIVATED_60DAYS_AFTER_ONBOARDING" ;;
   }
 
@@ -141,13 +141,13 @@ view: fact_signup_and_onboarding_organizations {
   measure: count_activated_30days_after_onboarding {
     label: "Count Activated in 30 days after Onboarding"
     type: count_distinct
-    sql:  case when ${activated_30days_after_onboarding} = true then ${organization_id} end ;;
+    sql:  case when ${activated_30days_after_onboarding} = 'yes' then ${organization_id} end ;;
   }
 
   measure: count_activated_60days_after_onboarding {
     label: "Count Activated in 60 days after Onboarding"
     type: count_distinct
-    sql:  case when ${activated_60days_after_onboarding} = true then ${organization_id} end ;;
+    sql:  case when ${activated_60days_after_onboarding} = 'yes' then ${organization_id} end ;;
   }
 
   measure: total_activated_30days__out_of_total_onboarded {
