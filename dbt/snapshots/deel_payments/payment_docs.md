@@ -32,6 +32,30 @@ Fx fees: Usually hidden fees taken to mitigate exchange risk.
     FX rate for the payment currency to payment fee currency (to_currency)
     {% enddocs %}
 
+    {% docs deel_payments_payment__fees_fxSpread %}
+    Spread charged by Deel (revenue)
+    {% enddocs %}
+
+    {% docs deel_payments_payment__fees_exchangeFixed %}
+    Fixed part of fee charged by Deel (revenue)
+    {% enddocs %}
+
+    {% docs deel_payments_payment__fees_exchangeVariable %}
+    Variable part of fee charged by Deel (revenue)
+    {% enddocs %}
+
+    {% docs deel_payments_payment__fees_exchangeTotal %}
+    Variable and fixed part of fee charged by Deel (revenue)
+    {% enddocs %}
+
+    {% docs deel_payments_payment__fees_providerCostTransaction %}
+    Partial cost charged by bank/PSP to Deel
+    {% enddocs %}
+
+    {% docs deel_payments_payment__fees_userRate %}
+    Fx rate used by Deel to operate the transaction (post Fx spread)
+    {% enddocs %}
+
 {% docs deel_payments_payment__data %}
 JSON object with payment details. i.e: address, account information
 {% enddocs %}

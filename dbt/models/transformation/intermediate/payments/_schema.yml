@@ -108,6 +108,30 @@ models:
         description: |
           {{ doc("deel_public_withdrawal__settlement_amount") }}
 
+      - name: fees_exchange_fixed
+        description: |
+          {{ doc("deel_payments_payment__fees_exchangeFixed") }}
+
+      - name: fees_exchange_variable
+        description: |
+          {{ doc("deel_payments_payment__fees_exchangeVariable") }}
+
+      - name: fees_exchange_total
+        description: |
+          {{ doc("deel_payments_payment__fees_exchangeTotal") }}
+
+      - name: fees_fx_spread
+        description: |
+          {{ doc("deel_payments_payment__fees_fxSpread") }}
+
+      - name: fees_provider_cost_transaction
+        description: |
+          {{ doc("deel_payments_payment__fees_providerCostTransaction") }}
+
+      - name: fees_user_rate
+        description: |
+          {{ doc("deel_payments_payment__fees_userRate") }}
+
       - name: revenue
         description: |
           {{ doc("deel_public_withdrawal__revenue") }}

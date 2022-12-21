@@ -34,6 +34,12 @@ select
     amount_usd,
     settlement_amount,
     settlement_amount_usd,
+    fees_exchange_fixed,
+    fees_exchange_variable,
+    fees_exchange_total,
+    fees_fx_spread,
+    fees_provider_cost_transaction,
+    fees_user_rate,
 
     -- Booleans
     is_error,

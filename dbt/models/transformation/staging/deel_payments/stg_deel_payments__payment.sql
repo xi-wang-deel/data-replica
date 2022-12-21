@@ -35,6 +35,12 @@ select
     -- Numerics
     amount,
     settlement_amount,
+    fees['exchangeFixed']::float as fees_exchange_fixed,
+    fees['exchangeVariable']::float as fees_exchange_variable,
+    fees['exchangeTotal']::float as fees_exchange_total,
+    fees['fxSpread']::float as fees_fx_spread,
+    fees['providerCostTransaction']::float as fees_provider_cost_transaction,
+    fees['userRate']::float as fees_user_rate,
 
     -- Booleans
     iff(result['error'] is not null, 1, 0) as is_error,

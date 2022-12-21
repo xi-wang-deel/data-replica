@@ -47,6 +47,12 @@ select
     p.amount / fx_rate_usd as amount_usd,
     p.settlement_amount,
     p.settlement_amount / cs.fx_rate as settlement_amount_usd,
+    p.fees_exchange_fixed,
+    p.fees_exchange_variable,
+    p.fees_exchange_total,
+    p.fees_fx_spread,
+    p.fees_provider_cost_transaction,
+    p.fees_user_rate,
 
     -- Booleans
     p.is_error,
