@@ -195,14 +195,14 @@ view: fact_eor_revenues {
 
   measure: visa_fees {
     type: sum
-    sql: ${TABLE}."VISA_FEES" ;;
+    sql: ${TABLE}."VISA_FEE" ;;
     value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
     group_label: "Revenue - Immigration and mobility"
   }
 
   measure: visa_fees_usd {
     type: sum
-    sql: ${TABLE}."VISA_FEES_USD" ;;
+    sql: ${TABLE}."VISA_FEE_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Revenue - Immigration and mobility"
   }
