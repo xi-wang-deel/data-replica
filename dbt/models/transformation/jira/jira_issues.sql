@@ -618,17 +618,17 @@ payin_oshd_tier as (
         coalesce(
                 -- TIER 3 definition:
                 case when (
-                        (issue_type in ('FinTech - Deel Advance', 'FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal', 'TechOps - Invoices', 'TechOps - Deposit Refunds', 'TechOps - Contracts', 'FinTech - Deel Advance')
+                        (issue_type in ('FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal', 'TechOps - Invoices', 'TechOps - Deposit Refunds', 'TechOps - Contracts')
                             AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
                         OR
                         (issue_type in ('TechOps - Payments')
-                            AND main_category__payments in ('Client Invoices & Payment', 'Deel Advance')
+                            AND main_category__payments in ('Client Invoices & Payment')
                             AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
                            )
                     then 'Tier 3' end,
                 -- TIER 2 definition:
                 case when (
-                        (issue_type in ('FinTech - Deel Advance', 'FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal')
+                        (issue_type in ('FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal')
                             AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
                                 OR th.team_handling in ('Fintech Ops' , 'Technical Operations')))
                             OR
@@ -637,7 +637,7 @@ payin_oshd_tier as (
                                 OR th.team_handling in ('Fintech Ops')))
                             OR
                         (issue_type = 'TechOps - Payments'
-                            AND main_category__payments in ('Client Invoices & Payment', 'Deel Advance')
+                            AND main_category__payments in ('Client Invoices & Payment')
                             AND (th.team_handling in ('Technical Operations', 'Fintech Ops')))
                             )
                     then 'Tier 2' end
