@@ -26,7 +26,7 @@ default_args = {
 fivetran_ids = {
     'salesforce': 'fairer_aviation',
     'google': 'subdivision_configuration',
-    'linkedin': 'sandworm_swab',
+    # 'linkedin': 'sandworm_swab',
     'facebook': 'accompaniment_reversible',
     'bing': 'unsoiled_luckily',
     'twitter': 'helper_humorous',
@@ -53,7 +53,7 @@ attribution_tests = SQLTestOperator(
 dbt_build_attribution = BashOperator(
         dag=dag,
         task_id='dbt_build_attribution',
-        bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:attribution_model {DBT_CONFIG}'
+        bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:linkedin,tag:attribution_model {DBT_CONFIG}'
     )
 
 for source, conn_id in fivetran_ids.items():
