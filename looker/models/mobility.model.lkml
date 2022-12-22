@@ -13,8 +13,8 @@ include: "../views/dbt_mobility/*.view.lkml"
 ################
 
 explore: legalpad_visa_cases {
-  label: "Legalpad Mobility Cases, Submissions, and Beneficiaries"
-  view_label: "Legalpad Mobility Cases, Submissions, and Beneficiaries"
+  label: "Legalpad Mobility Cases"
+  view_label: "Legalpad Mobility Cases"
   join: legalpad_visa_beneficiaries {
     from: legalpad_visa_beneficiaries
     type: left_outer

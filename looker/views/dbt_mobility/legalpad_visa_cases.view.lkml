@@ -343,6 +343,7 @@ view: legalpad_visa_cases {
   dimension: ism_id {
     type: string
     sql: ${TABLE}."ISM_ID" ;;
+    drill_fields: [detail*]
   }
 
   dimension: ism_name {
@@ -357,7 +358,23 @@ view: legalpad_visa_cases {
 
   dimension: sf_case_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}."SF_CASE_ID" ;;
+  }
+
+  dimension: production_case {
+    type: string
+    sql: ${TABLE}."PRODUCTION_CASE" ;;
+  }
+
+  dimension: rfe_case {
+    type: string
+    sql: ${TABLE}."RFE_CASE" ;;
+  }
+
+  dimension: stage_order {
+    type: string
+    sql: ${TABLE}."STAGE_ORDER" ;;
   }
 
   measure: count {
@@ -365,21 +382,24 @@ view: legalpad_visa_cases {
     drill_fields: [detail*]
   }
 
+  measure: case_production_time {
+    type: number
+    sql: nullif(${case_production_end_date},0)/nullif(${case_production_start_date},0) ;;
+    drill_fields: [detail*]
+  }
+
   # ----- Sets of fields for drilling ------
   set: detail {
     fields: [
-      company_contact_first_name,
-      beneficiary_last_name,
-      beneficiary_first_name,
       beneficiary_name,
-      els_lastname,
-      els_name,
-      company_contact_name,
-      ism_name,
       company_name,
-      company_contact_last_name,
+      case_subject,
+      case_type,
+      case_owner,
       engaged_attorney_name,
-      els_firstname
+      case_stage,
+      case_substage,
+      case_production_time
     ]
   }
 }

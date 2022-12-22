@@ -166,11 +166,32 @@ view: legalpad_visa_submissions {
 
   dimension: submission_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}."SUBMISSION_ID" ;;
   }
 
   measure: count {
     type: count
     drill_fields: [sub_name]
+  }
+
+  measure: is_approval {
+    type: sum
+    sql: case when ${TABLE}."SUB_RESULT" = 'Approval' then 1 else 0 end;;
+    drill_fields: [sub_name]
+  }
+
+  measure: is_denial {
+    type: sum
+    sql: case when ${TABLE}."SUB_RESULT" = 'Denial' then 1 else 0 end;;
+    drill_fields: [sub_name]
+  }
+
+
+  measure: final_result_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${is_approval} / ${count};;
+    drill_fields: [sub_name, case_type, case_status, sub_result]
   }
 }
