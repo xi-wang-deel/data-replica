@@ -66,6 +66,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -80,6 +81,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -114,6 +116,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -183,6 +186,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -213,6 +217,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -274,6 +279,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -288,6 +294,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -302,6 +309,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -321,6 +329,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -376,6 +385,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -390,6 +400,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -414,6 +425,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -460,6 +472,7 @@ view: fact_invoices {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year

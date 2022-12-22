@@ -60,6 +60,7 @@ view: fact_payment_transactions {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -109,6 +110,7 @@ view: fact_payment_transactions {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -123,6 +125,7 @@ view: fact_payment_transactions {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -137,6 +140,7 @@ view: fact_payment_transactions {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -151,6 +155,7 @@ view: fact_payment_transactions {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -165,6 +170,7 @@ view: fact_payment_transactions {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
