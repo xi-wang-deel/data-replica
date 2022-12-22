@@ -252,6 +252,12 @@ view: paid_performance_with_countries {
     sql: ${spend_acq}/NULLIF(${opp_closed_won},0) ;;
   }
 
+  measure: ratio_object_created_to_converted_to_opp {
+    type: number
+    value_format_name: percent_2
+    sql: ${converted_to_opp}/NULLIF(${object_created},0) ;;
+  }
+
   measure: ratio_demo_booked_to_converted_to_opp {
     type:  number
     value_format_name: percent_2
