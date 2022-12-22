@@ -173,13 +173,13 @@ join_all_objects as (
         false) as intakes_case,
 
         coalesce(stg_salesforce_case.stage_c in (
-            'Case Strategy', 'Drafting + Client Review' , 'LCA'
+            'Case Strategy', 'Drafting + Client Review', 'LCA'
         )
         and stg_salesforce_case.status in ('Open'),
         false) as production_case,
 
         coalesce(stg_salesforce_case.stage_c in (
-            'RFE Response Prep', 'RFE Received + Scheduling Call' , 'Awaiting RFE Docs/Info'
+            'RFE Response Prep', 'RFE Received + Scheduling Call', 'Awaiting RFE Docs/Info'
         )
         and stg_salesforce_case.status in ('Open'),
         false) as rfe_case,
