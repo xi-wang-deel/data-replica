@@ -1905,6 +1905,10 @@ combine as (
         gpc.main_category_global_payroll,
         gprd.does_the_fix_require_deployment,
         ear.ea_redlines,
+        case
+            when ear.ea_redlines = 'Yes' then 'off_platform'
+            when laba.labels_array::text ilike '%redlining%' then 'on_platform'
+        end as redlining_type,
         acl.admin_contract_link,
         substring(regexp_substr(acl.admin_contract_link, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1) as contract_oid,
         case
@@ -1916,7 +1920,7 @@ combine as (
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1)
         end as ea_redlining_contract_oid,
         ido.issue_domain,
-        iff(labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated
+        iff(laba.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated
 
     from
         issues as ilsp
@@ -2245,6 +2249,7 @@ select
     main_category_global_payroll,
     does_the_fix_require_deployment,
     ea_redlines,
+    redlining_type,
     admin_contract_link,
     contract_oid,
     ea_redlining_organization_id,

@@ -276,6 +276,7 @@ select
     ji.main_category_global_payroll,
     ji.does_the_fix_require_deployment,
     ji.ea_redlines,
+    ji.redlining_type,
     ji.admin_contract_link,
     ji.contract_oid,
     ji.ea_redlining_organization_id,
