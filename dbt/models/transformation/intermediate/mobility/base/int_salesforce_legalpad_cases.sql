@@ -15,6 +15,11 @@ stg_salesforce_case as (
     from {{ ref("stg_salesforce_legalpad__case") }}
 ),
 
+sf_stage_order as (
+    select *
+    from {{ ref("legalpad_sf_stage_order") }}
+),
+
 stg_salesforce_user_owner as (
     select
         stg_salesforce_legalpad__user.user_id as u_id,
@@ -167,9 +172,22 @@ join_all_objects as (
         and stg_salesforce_case.status in ('Open', 'Pending Assignment'),
         false) as intakes_case,
 
-        -- Dates
+        coalesce(stg_salesforce_case.stage_c in (
+            'Case Strategy', 'Drafting + Client Review', 'LCA'
+        )
+        and stg_salesforce_case.status in ('Open'),
+        false) as production_case,
+
+        coalesce(stg_salesforce_case.stage_c in (
+            'RFE Response Prep', 'RFE Received + Scheduling Call', 'Awaiting RFE Docs/Info'
+        )
+        and stg_salesforce_case.status in ('Open'),
+        false) as rfe_case,
+
         date(stg_salesforce_case.closed_date)
-        - date(stg_salesforce_case.created_date) as case_age_days
+        - date(stg_salesforce_case.created_date) as case_age_days,
+
+        sf_stage_order.stage_order
 
     from
         stg_salesforce_case
@@ -189,6 +207,8 @@ join_all_objects as (
             on stg_salesforce_contact_els.c_els_id = stg_salesforce_case.engagement_letter_signatory_case_c
         left join stg_salesforce_account
             on stg_salesforce_account.account_id = stg_salesforce_case.account_id
+        left join sf_stage_order
+            on sf_stage_order.stage = stg_salesforce_case.stage_c
 )
 
 select distinct *
