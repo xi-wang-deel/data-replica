@@ -393,7 +393,7 @@ view: product_roadmap_labels {
   measure: figma_first_pass_completed_tickets {
     type: count_distinct
     label: "Figma First Pass - Completed tickets"
-    sql: case when ${issues_label} like '%DES-Figma%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Figma%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
   }
 
   measure: figma_first_pass_completion {
@@ -413,7 +413,7 @@ view: product_roadmap_labels {
   measure: figma_first_pass_completed_epics {
     type: count_distinct
     label: "Figma First Pass Epics - Completed"
-    sql: case when ${issues_label} like '%DES-Figma%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${epic_issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Figma%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} in ('Resolved','Closed') then ${epic_issue_id} end;;
   }
 
   measure: figma_first_pass_completion_epics {
@@ -434,7 +434,7 @@ view: product_roadmap_labels {
   measure: storybook_first_pass_completed_tickets {
     type: count_distinct
     label: "Storybook First Pass - Completed tickets"
-    sql: case when ${issues_label} like '%DES-Storybook%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Storybook%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
   }
 
   measure: storybook_first_pass_completion {
@@ -454,7 +454,7 @@ view: product_roadmap_labels {
   measure: storybook_first_pass_completed_epics {
     type: count_distinct
     label: "Storybook First Pass Epics - Completed"
-    sql: case when ${issues_label} like '%DES-Storybook%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${epic_issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Storybook%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} in ('Resolved','Closed') then ${epic_issue_id} end;;
   }
 
   measure: storybook_first_pass_completion_epics {
@@ -474,7 +474,7 @@ view: product_roadmap_labels {
   measure: documentation_first_pass_completed_tickets {
     type: count_distinct
     label: "Documentation First Pass - Completed tickets"
-    sql: case when ${issues_label} like '%DES-Documentation%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Documentation%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
   }
 
   measure: documentation_first_pass_completion {
@@ -494,7 +494,7 @@ view: product_roadmap_labels {
   measure: documentation_first_pass_completed_epics {
     type: count_distinct
     label: "Documentation First Pass Epics - Completed"
-    sql: case when ${issues_label} like '%DES-Documentation%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} = 'Resolved' then ${epic_issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Documentation%' and ${issues_label} like '%DES-First_Pass%' and ${status_name} in ('Resolved','Closed') then ${epic_issue_id} end;;
   }
 
   measure: documentation_first_pass_completion_epics {
@@ -514,7 +514,7 @@ view: product_roadmap_labels {
   measure: refactoring_first_pass_completed_tickets {
     type: count_distinct
     label: "Refactoring - Completed tickets"
-    sql: case when ${issues_label} like '%DES-Refactoring%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Refactoring%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
   }
 
   measure: refactoring_first_pass_completion {
@@ -534,7 +534,7 @@ view: product_roadmap_labels {
   measure: refactoring_first_pass_completed_epics {
     type: count_distinct
     label: "Refactoring Epics - Completed"
-    sql: case when ${issues_label} like '%DES-Refactoring%' and ${status_name} = 'Resolved' then ${epic_issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Refactoring%' and ${status_name} in ('Resolved','Closed') then ${epic_issue_id} end;;
   }
 
   measure: refactoring_first_pass_completion_epics {
@@ -554,7 +554,7 @@ view: product_roadmap_labels {
   measure: consolidation_completed_tickets {
     type: count_distinct
     label: "Consolidation - Completed tickets"
-    sql: case when ${issues_label} like '%DES-Consolidation%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Consolidation%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
   }
 
   measure: consolidation_completion {
@@ -574,7 +574,7 @@ view: product_roadmap_labels {
   measure: consolidation_completed_epics {
     type: count_distinct
     label: "Consolidation Epics - Completed"
-    sql: case when ${issues_label} like '%DES-Consolidation%' and ${status_name} = 'Resolved' then ${epic_issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Consolidation%' and ${status_name} in ('Resolved','Closed') then ${epic_issue_id} end;;
   }
 
   measure: consolidation_completion_epics {
@@ -594,7 +594,7 @@ view: product_roadmap_labels {
   measure: implementation_completed_tickets {
     type: count_distinct
     label: "Implementation - Completed tickets"
-    sql: case when ${issues_label} like '%DES-Implementation%' and ${status_name} = 'Resolved' then ${issue_id} end;;
+    sql: case when ${issues_label} like '%DES-Implementation%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
   }
 
   measure: implementation_completion {
