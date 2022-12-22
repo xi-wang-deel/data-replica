@@ -386,6 +386,12 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."NUMBER_OF_CHILDREN";;
   }
 
+  dimension: ahv_number {
+    type:  string
+    group_label: "Switzerland Specific fields"
+    sql: ${TABLE}."AHV_NUMBER";;
+  }
+
   ####### MEASURES ##########
 
   measure: count {
