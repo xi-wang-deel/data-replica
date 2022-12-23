@@ -1,19 +1,38 @@
-{{ config(
-    materialized = "table",
+{{
+  config(
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "sales",
-    tags = ["salesforce"]
+    schema = 'sales',
+    tags = ['salesforce']
 ) }}
+
+with first_partnership_manager as (
+    select a.account_id,
+       b.opportunity_id,
+       c.user_name as first_partnership_manager,
+       b.created_date,
+       rank() over(partition by a.account_id order by b.created_date) as rnk
+from
+    {{ ref('active_salesforce_accounts')}} a
+    left join {{ ref('active_salesforce_opportunities')}} b
+        on a.account_id = b.account_id
+    left join {{ ref('active_salesforce_users')}} c
+        on b.owner_id = c.user_id
+)
 
 select distinct
     asa.partner_ref_code,
     asa.partner_channel,
     asa.partner_type,
-    asu.user_name as partnerships_manager
+    asu.user_name as partnerships_manager,
+    fpm.first_partnership_manager
 from
     {{ ref('active_salesforce_accounts') }} as asa
     left join {{ ref('active_salesforce_users') }} as asu
         on asa.owner_id = asu.user_id
+    left join first_partnership_manager as fpm
+        on fpm.account_id = asa.account_id
+        and rnk = 1
 where asa.account_type = 'Partner'
     and asa.partner_ref_code is not null
     and asu.department = 'Partnerships'
