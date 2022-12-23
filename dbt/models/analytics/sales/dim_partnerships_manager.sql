@@ -25,6 +25,7 @@ from
 )
 
 select distinct
+    asa.account_name,
     asa.partner_ref_code,
     asa.partner_channel,
     asa.partner_type,
@@ -37,8 +38,8 @@ from
     left join first_partnership_manager as fpm
         on fpm.account_id = asa.account_id
         and rnk = 1
-where asa.account_type = 'Partner'
-    and asa.partner_ref_code is not null
-    and asu.department = 'Partnerships'
-    and asu.is_active = true
+--where asa.account_type = 'Partner'
+  --  and asa.partner_ref_code is not null
+    --and asu.department = 'Partnerships'
+    --and asu.is_active = true
 qualify row_number() over (partition by asa.partner_ref_code order by asa.created_date desc) = 1
