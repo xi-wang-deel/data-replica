@@ -115,14 +115,13 @@ view: legalpad_visa_cases {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CASE_CREATE_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CASE_CREATE_DATE";;
   }
 
   dimension: case_els_id {
@@ -377,14 +376,45 @@ view: legalpad_visa_cases {
     sql: ${TABLE}."STAGE_ORDER" ;;
   }
 
+  dimension: case_production_time {
+    type: number
+    sql: ${TABLE}."CASE_PRODUCTION_TIME" ;;
+  }
+
+  dimension: is_within_production_sla {
+    type: string
+    sql: ${TABLE}."IS_WITHIN_PRODUCTION_SLA" ;;
+  }
+
+
+
   measure: count {
     type: count
     drill_fields: [detail*]
   }
 
-  measure: case_production_time {
+  measure: sum_met_sla {
+    type: sum
+    sql: case when ${TABLE}."IS_WITHIN_PRODUCTION_SLA" = 'TRUE' then 1 else 0 end;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_in_production {
+    type: sum
+    sql: case when ${TABLE}."CASE_PRODUCTION_END_DATE" is null and ${TABLE}."CASE_PRODUCTION_START_DATE" IS NOT NULL then 1 else 0 end;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_completed_production {
+    type: sum
+    sql: case when ${TABLE}."CASE_PRODUCTION_END_DATE" is not null and ${TABLE}."CASE_PRODUCTION_START_DATE" IS NOT NULL then 1 else 0 end;;
+    drill_fields: [detail*]
+  }
+
+  measure: met_sla_rate {
     type: number
-    sql: nullif(${case_production_end_date},0)/nullif(${case_production_start_date},0) ;;
+    value_format_name: percent_2
+    sql: ${sum_met_sla} / ${sum_completed_production};;
     drill_fields: [detail*]
   }
 
