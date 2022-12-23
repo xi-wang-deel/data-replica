@@ -152,6 +152,19 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."DEEL_CARD_OSHD_TIER2_TICKETS" ;;
   }
 
+  dimension: deel_advance_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."DEEL_ADVANCE_OSHD_TICKETS" ;;
+  }
+
+  dimension: deel_advance_oshd_tier2_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."DEEL_ADVANCE_OSHD_TIER2_TICKETS" ;;
+  }
+
+
   dimension: eor_oshd_tickets {
     type: number
     hidden: yes
@@ -337,6 +350,18 @@ view: zd_chatloads_per_active {
   measure: overall_deel_card_oshd_tier2_tickets {
     type: average
     sql: ${deel_card_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_deel_advance_oshd_tickets {
+    type: average
+    sql: ${deel_advance_oshd_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_deel_advance_oshd_tier2_tickets {
+    type: average
+    sql: ${deel_advance_oshd_tier2_tickets};;
     drill_fields: [issue_details*]
   }
 
@@ -554,6 +579,7 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Pay-in' THEN ${payin_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Pay-out' THEN ${payout_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Deel Card' THEN ${deel_card_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Deel Advance' THEN ${deel_advance_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts Core' THEN ${contracts_core_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${eor_oshd_tickets}/NULLIF(${count_eor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${platform_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
@@ -572,6 +598,7 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Pay-in' THEN ${payin_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Pay-out' THEN ${payout_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Deel Card' THEN ${deel_card_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Deel Advance' THEN ${deel_advance_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Onboarding' THEN ${onboarding_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Platform' THEN ${platform_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Contracts Core' THEN ${contracts_core_oshd_tier2_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
