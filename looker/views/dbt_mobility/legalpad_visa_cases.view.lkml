@@ -101,14 +101,13 @@ view: legalpad_visa_cases {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CASE_CLOSED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CASE_CLOSED_DATE" ;;
   }
 
   dimension_group: case_create {
@@ -395,19 +394,19 @@ view: legalpad_visa_cases {
 
   measure: sum_met_sla {
     type: sum
-    sql: case when ${TABLE}."IS_WITHIN_PRODUCTION_SLA" = 'TRUE' then 1 else 0 end;;
+    sql: case when ${is_within_production_sla} = 'TRUE' then 1 else 0 end;;
     drill_fields: [detail*]
   }
 
   measure: sum_in_production {
     type: sum
-    sql: case when ${TABLE}."CASE_PRODUCTION_END_DATE" is null and ${TABLE}."CASE_PRODUCTION_START_DATE" IS NOT NULL then 1 else 0 end;;
+    sql: case when ${case_production_end_date} is null and ${case_production_start_date} IS NOT NULL then 1 else 0 end;;
     drill_fields: [detail*]
   }
 
   measure: sum_completed_production {
     type: sum
-    sql: case when ${TABLE}."CASE_PRODUCTION_END_DATE" is not null and ${TABLE}."CASE_PRODUCTION_START_DATE" IS NOT NULL then 1 else 0 end;;
+    sql: case when ${case_production_end_date} is not null and ${case_production_start_date} IS NOT NULL then 1 else 0 end;;
     drill_fields: [detail*]
   }
 

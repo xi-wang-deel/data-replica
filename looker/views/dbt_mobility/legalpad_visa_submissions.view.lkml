@@ -21,14 +21,13 @@ view: legalpad_visa_submissions {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CASE_CLOSED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CASE_CLOSED_DATE" ;;
   }
 
   dimension_group: case_create {
@@ -42,7 +41,7 @@ view: legalpad_visa_submissions {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CASE_CREATE_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CASE_CREATE_DATE" ;;
   }
 
   dimension_group: case_production_end {
@@ -94,14 +93,13 @@ view: legalpad_visa_submissions {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: is_approved {
@@ -175,15 +173,15 @@ view: legalpad_visa_submissions {
     drill_fields: [sub_name]
   }
 
-  measure: is_approval {
+  measure: sum_approvals {
     type: sum
-    sql: case when ${TABLE}."SUB_RESULT" = 'Approval' then 1 else 0 end;;
+    sql: case when ${sub_result} = 'Approval' then 1 else 0 end;;
     drill_fields: [sub_name]
   }
 
-  measure: is_denial {
+  measure: sum_denials {
     type: sum
-    sql: case when ${TABLE}."SUB_RESULT" = 'Denial' then 1 else 0 end;;
+    sql: case when ${sub_result} = 'Denial' then 1 else 0 end;;
     drill_fields: [sub_name]
   }
 
@@ -191,7 +189,7 @@ view: legalpad_visa_submissions {
   measure: final_result_rate {
     type: number
     value_format_name: percent_2
-    sql: ${is_approval} / ${count};;
+    sql: ${sum_approvals} / ${count};;
     drill_fields: [sub_name, case_type, case_status, sub_result]
   }
 }
