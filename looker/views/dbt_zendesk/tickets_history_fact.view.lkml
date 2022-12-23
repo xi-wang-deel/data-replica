@@ -13,6 +13,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -35,6 +36,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -57,6 +59,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -72,6 +75,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -87,6 +91,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -104,6 +109,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -119,6 +125,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -134,6 +141,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -149,6 +157,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -164,6 +173,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -179,6 +189,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -194,6 +205,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -209,6 +221,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -224,6 +237,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -238,6 +252,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -252,6 +267,7 @@ view: tickets_history_fact {
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
