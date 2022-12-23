@@ -53,7 +53,13 @@ attribution_tests = SQLTestOperator(
 dbt_build_attribution = BashOperator(
         dag=dag,
         task_id='dbt_build_attribution',
-        bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:linkedin,tag:attribution_model {DBT_CONFIG}'
+        bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:attribution_model {DBT_CONFIG}'
+    )
+
+dbt_build_linkedin = BashOperator(
+        dag=dag,
+        task_id='dbt_build_linkedin',
+        bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:linkedin {DBT_CONFIG}'
     )
 
 for source, conn_id in fivetran_ids.items():
@@ -80,4 +86,4 @@ for source, conn_id in fivetran_ids.items():
     )
     opt >> snr >> dbt_build >> dbt_build_attribution
 
-dbt_build_attribution >> attribution_tests
+dbt_build_linkedin >> dbt_build_attribution >> attribution_tests
