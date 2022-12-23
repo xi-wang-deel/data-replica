@@ -151,7 +151,7 @@ view: churn_and_retention_2mth {
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [main_meta_drill_with_month*, main_rev_drill*]
   }
 
   measure: count_distinct_organizations {
@@ -180,8 +180,8 @@ view: churn_and_retention_2mth {
     label: "Count Churned Orgs V2"
     type: sum
     sql: ${TABLE}."CHURNED_ORGS_V2" ;;
-    drill_fields: [main_meta_drill_with_month*, main_count_drill*]
-  }
+    drill_fields: [main_meta_drill*, count]
+    }
 
   measure: new_orgs_v2 {
     label: "Count New Orgs V2"
@@ -208,7 +208,7 @@ view: churn_and_retention_2mth {
     label: "Count Churn Risk Orgs V2"
     type: sum
     sql: case when ${TABLE}."CHURN_1MTH_PH" > 0 then 1 when ${TABLE}."CHURN_1MTH_PH" < 0 then -1 else 0 end ;;
-    drill_fields: [main_meta_drill_with_month*, active_org]
+    drill_fields: [main_meta_drill*, count]
   }
 
   # --------------------------------------
@@ -1256,8 +1256,10 @@ view: churn_and_retention_2mth {
       orgs_at_the_beginning_v2,
       upsell_orgs_v2,
       downsell_orgs_v2,
-      retained_orgs_v2,
-      churned_orgs_v2
+      churn_risk_orgs_v2,
+      churned_orgs_v2,
+      retained_orgs_v2
+
     ]
   }
 

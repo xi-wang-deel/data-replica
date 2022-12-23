@@ -206,6 +206,12 @@ explore: vitally_objects {
     relationship: many_to_one
     sql_on: ${organization.id} = ${vitally_objects.organization_id} ;;
   }
+  join: salesforce_users {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${vitally_objects.assignee_email} = ${salesforce_users.user_email} ;;
+  }
 }
 
 explore: csat_typeform {
@@ -248,7 +254,14 @@ explore: pts_contracts {
   }
 }
 
-explore: time_to_reply {}
+explore: time_to_reply {
+  join: salesforce_users {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${time_to_reply.email_address_clean} = ${salesforce_users.user_email} ;;
+  }
+}
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"

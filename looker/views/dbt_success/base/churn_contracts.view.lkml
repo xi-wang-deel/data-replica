@@ -401,12 +401,12 @@ view: churn_contracts {
     group_label: "Organization Dimensions"
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
-    link: {
-      label: "Organization Churn Summary"
-      url: "https://deel.cloud.looker.com/dashboards/1009?Grouping={{ _filters['churn_contracts.grouping'] | url_encode }}&Organization+ID={{ value }}&Analysed+Month={{ _filters['churn_contracts.analysed_month_month'] | url_encode }}&Grouping={{ _filters['churn_contracts.grouping'] | url_encode }}"
-      # url: "https://deel.cloud.looker.com/dashboards/1009?Organization+ID={{ value }}"
+    # link: {
+    #   label: "Organization Churn Summary"
+    #   url: "https://deel.cloud.looker.com/dashboards/1009?Grouping={{ _filters['churn_contracts.grouping'] | url_encode }}&Organization+ID={{ value }}&Analysed+Month={{ _filters['churn_contracts.analysed_month_month'] | url_encode }}&Grouping={{ _filters['churn_contracts.grouping'] | url_encode }}"
+    #   # url: "https://deel.cloud.looker.com/dashboards/1009?Organization+ID={{ value }}"
 
-    }
+    # }
   }
 
   dimension_group: org_first_month {

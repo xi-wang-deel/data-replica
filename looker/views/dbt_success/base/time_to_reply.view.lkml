@@ -29,6 +29,12 @@ view: time_to_reply {
     sql: ${TABLE}."EMAIL" ;;
   }
 
+  dimension: email_address_clean {
+    type: string
+    sql: split_part(${email_address}, ' ', 1) ;;
+
+  }
+
 ##### EMAILS
   dimension: emails_received_first {
     type: number

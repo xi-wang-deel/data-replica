@@ -16,6 +16,17 @@ view: vitally_objects {
     sql: ${TABLE}."ASSIGNEE_EMAIL" ;;
   }
 
+  dimension: assignee_report_link{
+    group_label: "Assignee Dimensions"
+    type: string
+    html: See details ;;
+    sql: ${TABLE}."ASSIGNEE_EMAIL" ;;
+    link: {
+      label: "Manager Report"
+      url: "https://deel.cloud.looker.com/dashboards/1197?Assignee+Email={{ value }}&Analysed+Month={{ _filters['vitally_objects.due_month'] | url_encode }}"
+    }
+  }
+
   dimension: assignee_id {
     group_label: "Assignee Dimensions"
     type: string
