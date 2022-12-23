@@ -18,5 +18,5 @@ select
     _fivetran_synced
 from
     {{ source('deel_public', 'invoice_payments_transactions') }}
-
+where _fivetran_deleted = false
 {% endsnapshot %}
