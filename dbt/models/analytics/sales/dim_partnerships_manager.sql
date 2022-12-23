@@ -7,17 +7,21 @@
 ) }}
 
 with first_partnership_manager as (
-    select a.account_id,
-       b.opportunity_id,
-       c.user_name as first_partnership_manager,
-       b.created_date,
-       rank() over(partition by a.account_id order by b.created_date) as rnk
+    select
+    a.account_id,
+    b.opportunity_id,
+    atm.team_member_name as account_partnership_manager,
+    b.created_date,
+    rank() over(partition by a.account_id order by b.created_date) as rnk
 from
     {{ ref('active_salesforce_accounts')}} a
     left join {{ ref('active_salesforce_opportunities')}} b
         on a.account_id = b.account_id
-    left join {{ ref('active_salesforce_users')}} c
-        on b.owner_id = c.user_id
+    left join {{ ref('sf_account_team_member') }} as atm
+        on a.account_id = atm.account_id
+        and atm.team_member_role = 'Partner Manager'
+        and atm.is_deleted = false
+    where atm.team_member_name is not null
 )
 
 select distinct
@@ -25,7 +29,7 @@ select distinct
     asa.partner_channel,
     asa.partner_type,
     asu.user_name as partnerships_manager,
-    fpm.first_partnership_manager
+    fpm.account_partnership_manager as first_partnership_manager
 from
     {{ ref('active_salesforce_accounts') }} as asa
     left join {{ ref('active_salesforce_users') }} as asu
