@@ -3,7 +3,7 @@
     schema = 'vitally',
     unique_key = 'vitally_churn_monthly_id',
     on_schema_change = 'append_new_columns',
-    tags = ['daily', 'adhoc']
+    tags = ['daily']
 ) }}
 
 with monthly_records as ( -- group data by month and utilize count_rows field to find most frequent combination of records

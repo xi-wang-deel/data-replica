@@ -1,7 +1,7 @@
 {{ config(
     materialized = 'table',
     schema = 'revenue',
-    tags = ['hourly', 'revenue', 'adhoc']
+    tags = ['hourly', 'revenue']
 ) }}
 
 -- does this need to run hourly? it seems like a manual update to perform, so could we just full refresh the table when needed?

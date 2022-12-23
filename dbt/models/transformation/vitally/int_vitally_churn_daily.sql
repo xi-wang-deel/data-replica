@@ -3,7 +3,7 @@
     schema = 'vitally',
     unique_key = 'vitally_churn_daily_id',
     on_schema_change = 'append_new_columns',
-    tags = ['daily', 'adhoc']
+    tags = ['daily']
 ) }}
 
 select
