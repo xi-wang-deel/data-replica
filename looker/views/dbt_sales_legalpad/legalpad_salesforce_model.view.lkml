@@ -117,14 +117,13 @@ view: legalpad_salesforce_model {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_DATE" ;;
   }
 
   dimension: days_from_qualified_to_booked {
@@ -211,14 +210,13 @@ view: legalpad_salesforce_model {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."LAST_DISTRO_ROUTE_CP" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."LAST_DISTRO_ROUTE_CP" ;;
   }
 
   dimension: last_name {
@@ -402,7 +400,7 @@ view: legalpad_salesforce_model {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."OPP_CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."OPP_CREATED_DATE" ;;
   }
 
   dimension: opp_owner_id {

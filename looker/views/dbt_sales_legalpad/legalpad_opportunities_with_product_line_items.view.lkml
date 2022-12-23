@@ -31,14 +31,13 @@ view: legalpad_opportunities_with_product_line_items {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."OPPLINEITEM_CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}"OPPLINEITEM_CREATED_DATE"  ;;
   }
 
   dimension: opportunity_id {

@@ -96,28 +96,26 @@ view: legalpad_sales_calls {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_DATE" ;;
   }
 
   dimension_group: end_date {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."END_DATE_TIME" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."END_DATE_TIME" ;;
   }
 
   dimension: event_id {
@@ -179,14 +177,13 @@ view: legalpad_sales_calls {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."START_DATE_TIME" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."START_DATE_TIME" ;;
   }
 
   dimension: subject {
