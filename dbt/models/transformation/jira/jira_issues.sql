@@ -723,6 +723,42 @@ deel_card_oshd_tier as (
     where i.project_key = 'OSHD'
 ),
 
+deel_advance_oshd_tier as (
+    select
+        th.issue_id,
+
+        coalesce(
+                -- TIER 3 definition:
+                case when (
+                        (issue_type in ('FinTech - Deel Advance')
+                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
+                        OR
+                        (issue_type in ('TechOps - Payments')
+                            AND main_category__payments in ('Deel Advance')
+                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
+                           )
+                    then 'Tier 3' end,
+                -- TIER 2 definition:
+               case when (
+                        (issue_type in ('FinTech - Deel Advance')
+                            AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
+                                OR th.team_handling in ('Fintech Ops' , 'Technical Operations')))
+                            OR
+                        (issue_type = 'TechOps - Payments'
+                            AND main_category__payments in ('Deel Advance')
+                            AND (th.team__handling in ('Technical Operations') or th.team_handling in ('Fintech Ops')))
+                            )
+                    then 'Tier 2' end
+                ) as deel_advance_oshd_tier
+
+    from team_handling as th
+    left join issues as i
+        on th.issue_id = i.issue_id
+    left join main_category__payments as mcp
+        on th.issue_id = mcp.issue_id
+    where i.project_key = 'OSHD'
+),
+
 onboarding_oshd_tier as (
     select
         th.issue_id,
@@ -1842,6 +1878,7 @@ combine as (
         piot.payin_oshd_tier,
         poot.payout_oshd_tier,
         dcot.deel_card_oshd_tier,
+        daot.deel_advance_oshd_tier,
         oot.onboarding_oshd_tier,
         plot.platform_oshd_tier,
         ccot.contracts_core_oshd_tier,
@@ -1954,6 +1991,8 @@ combine as (
             on ilsp.issue_id = poot.issue_id
         left join deel_card_oshd_tier as dcot
             on ilsp.issue_id = dcot.issue_id
+        left join deel_advance_oshd_tier as daot
+            on ilsp.issue_id = daot.issue_id
         left join onboarding_oshd_tier as oot
             on ilsp.issue_id = oot.issue_id
         left join platform_oshd_tier as plot
@@ -2190,6 +2229,7 @@ select
     payin_oshd_tier,
     payout_oshd_tier,
     deel_card_oshd_tier,
+    deel_advance_oshd_tier,
     onboarding_oshd_tier,
     platform_oshd_tier,
     contracts_core_oshd_tier,

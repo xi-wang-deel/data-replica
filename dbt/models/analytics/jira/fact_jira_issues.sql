@@ -213,6 +213,7 @@ select
     ji.payin_oshd_tier,
     ji.payout_oshd_tier,
     ji.deel_card_oshd_tier,
+    ji.deel_advance_oshd_tier,
     ji.onboarding_oshd_tier,
     ji.platform_oshd_tier,
     ji.contracts_core_oshd_tier,
