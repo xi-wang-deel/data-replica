@@ -187,6 +187,11 @@ join_all_objects as (
         date(stg_salesforce_case.closed_date)
         - date(stg_salesforce_case.created_date) as case_age_days,
 
+        datediff(day, stg_salesforce_case.production_start_date_c, stg_salesforce_case.production_end_date_c
+            ) as case_production_time,
+
+        coalesce(case_production_time <= '42', false) as is_within_production_sla,
+
         sf_stage_order.stage_order
 
     from
