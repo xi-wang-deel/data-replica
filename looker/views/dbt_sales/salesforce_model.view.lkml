@@ -302,6 +302,19 @@ view: salesforce_model {
     sql: ${TABLE}."IS_SALES_QUALIFIED" ;;
   }
 
+  dimension_group: sales_qualified_at {
+    group_label: "Opportunities"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
+  }
+
   dimension: is_closed {
     group_label: "Opportunities"
     type: string

@@ -235,6 +235,30 @@ explore: shield_driver_tree {
   }
 }
 
+explore: fintech_driver_tree {
+
+  join: profile {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${profile.profile_id} = ${fintech_driver_tree.profile_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${profile.last_organization_id} = ${organization.organization_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${customer_success_manager.user_id} = ${organization.csm_id};;
+  }
+}
+
 explore: eor_driver_tree {
   join: contracts {
     from: fact_contracts
