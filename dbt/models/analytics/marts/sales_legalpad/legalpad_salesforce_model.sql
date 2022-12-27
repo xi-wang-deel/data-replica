@@ -95,7 +95,7 @@ with salesforce_model as (
         a.billing_country
     from
         {{ ref("stg_salesforce_legalpad__lead") }} as l
-        left join {{ ref("stg_salesforce_legalpad__opportunity") }} as o
+        full outer join {{ ref("stg_salesforce_legalpad__opportunity") }} as o
             on o.opportunity_id = l.converted_opportunity_id
         left join {{ ref("stg_salesforce_legalpad__account") }} as a
             on a.account_id = l.converted_account_id
