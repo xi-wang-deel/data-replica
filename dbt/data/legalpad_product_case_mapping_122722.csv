@@ -32,13 +32,14 @@ product_id,product_name,case_type
 01t3t0000057bFEAAY,I-131 Advanced Parole Filing Fee,I-130
 01t7V000008ZJESQA4,I-485 (Derivative) Legal/Service Fee,I-485 (Dependent)
 01t7V000008ZJENQA4,I-485 (Principle) Legal/Service Fee,I-485 (Principle)
+01t7V000008ZJENQA4,I-485 (Principle) Legal/Service Fee,I-485
 01t3t0000057bFDAAY,I-539 Change of Status Filing Fee,I-539
 01t1U000002tymFQAQ,L-1A Visa,L-1A
 01t7V000008ZJEXQA4,L-1B Visa,L-1B
 01t7V000009Fm9VQAS,Naturalization Application Service Fee,Citizenship Application
-01t3t0000054LKNAA2,O-1A Co-Founder,O-1A Visa
-01t3t0000057vh4AAA,O-1A Renewal,O-1A Visa
-01t1U000002tym8QAA,O-1A Visa,O-1A Visa
+01t3t0000054LKNAA2,O-1A Co-Founder,O-1A
+01t3t0000057vh4AAA,O-1A Renewal,O-1A
+01t1U000002tym8QAA,O-1A Visa,O-1A
 01t3t0000057vMZAAY,O-1B,O-1B
 01t7V0000097HJLQA2,OPT/STEM OPT Filing Fee,OPT
 01t7V000008ZR5oQAG,PERM,PERM

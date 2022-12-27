@@ -24,7 +24,8 @@ stg_salesforce_user_owner as (
     select
         stg_salesforce_legalpad__user.user_id as u_id,
         stg_salesforce_legalpad__user.name as case_owner,
-        stg_salesforce_legalpad__user.is_imm_spec
+        stg_salesforce_legalpad__user.is_imm_spec,
+        stg_salesforce_legalpad__user.title as job_title
     from {{ ref("stg_salesforce_legalpad__user") }}
 ),
 
@@ -97,6 +98,7 @@ join_all_objects as (
         stg_salesforce_case.subject as case_subject,
         stg_salesforce_user_owner.u_id as case_owner_id,
         stg_salesforce_user_owner.case_owner,
+        stg_salesforce_user_owner.job_title,
         stg_salesforce_user_owner.is_imm_spec as is_owned_by_immigration_specialist,
         stg_salesforce_case.ism_c as ism_id,
         stg_salesforce_user_ism.ism_name,
