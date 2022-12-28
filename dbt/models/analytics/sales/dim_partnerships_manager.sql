@@ -17,10 +17,10 @@ with opportunity_team as (
         left join {{ ref('active_salesforce_opportunities') }} op
             on otm.opportunity_id = op.opportunity_id
     where
-        team_member_role = 'Partner Manager'
-        and is_deleted = false
-        and team_member_name is not null
-    qualify row_number() over (partition by account_id order by op.created_date asc) = 1
+        otm.team_member_role = 'Partner Manager'
+        and otm.is_deleted = false
+        and otm.team_member_name is not null
+    qualify row_number() over (partition by op.account_id order by op.created_date asc) = 1
 ),
 
 account_team as (
