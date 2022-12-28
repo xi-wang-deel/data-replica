@@ -58,4 +58,4 @@ select distinct
         and asa.partner_ref_code is not null
         and asu.department = 'Partnerships'
         and asu.is_active = true
-    qualify row_number() over (partition by asa.partner_ref_code order by asa.created_date desc) = 1
+        qualify row_number() over (partition by asa.partner_ref_code order by asa.created_date desc) = 1
