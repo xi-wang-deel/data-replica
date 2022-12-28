@@ -14,11 +14,12 @@ with base as (
         listagg(distinct org.name, ', ') within group (order by org.name) as organization_name
     from
         {{ source('zendesk_support', 'user') }} as u
-    left join {{ active_snapshot('profile_snapshot') }} as p
+    left join {{ ref('dim_profile') }} as p
         on u.email = p.email
-    left join {{ active_snapshot('organizations_snapshot') }} as org
+    left join {{ ref('dim_organization') }} as org
         on org.organization_id = p.last_organization_id
     where p.profile_type not in ('icp')
+    and p.kyc not in ('suspected', 'rejected')
     group by 1
 )
 
