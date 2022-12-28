@@ -98,21 +98,35 @@ attribution_added as (
         last_value(utm_content respect nulls) over (partition by heap_user_id order by heap_session_time asc) as ad_last_touch
     from
         other_cleaned
+),
+
+google_camp_id_name_overwrite as (
+    select distinct
+        campaign_id,
+        last_value(campaign_name) over (partition by campaign_id order by day) as campaign_name
+    from {{ ref('stg_google_campaign_day_aggr') }}
 )
 
 select distinct
-    heap_user_id,
-    country_first_touch,
-    country_last_touch,
-    time_first_touch,
-    time_last_touch,
-    channel_group_first_touch,
-    channel_group_last_touch,
-    channel_first_touch,
-    channel_last_touch,
-    campaign_first_touch,
-    campaign_last_touch,
-    ad_first_touch,
-    ad_last_touch
-from
-    attribution_added
+    a.heap_user_id,
+    a.country_first_touch,
+    a.country_last_touch,
+    a.time_first_touch,
+    a.time_last_touch,
+    a.channel_group_first_touch,
+    a.channel_group_last_touch,
+    a.channel_first_touch,
+    a.channel_last_touch,
+    coalesce(gf.campaign_name, a.campaign_first_touch) as campaign_first_touch,
+    coalesce(gl.campaign_name, a.campaign_last_touch) as campaign_last_touch,
+    a.ad_first_touch,
+    a.ad_last_touch
+from attribution_added a
+left join google_camp_id_name_overwrite gf
+    on a.campaign_first_touch = gf.campaign_id::text
+    and a.channel_first_touch = 'google_paid_ads'
+    and a.campaign_first_touch rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'
+left join google_camp_id_name_overwrite gl
+    on a.campaign_last_touch = gl.campaign_id::text
+    and a.channel_last_touch = 'google_paid_ads'
+    and a.campaign_last_touch rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'

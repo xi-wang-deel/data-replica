@@ -116,78 +116,39 @@ attribution_added as (
     from other_cleaned
 ),
 
-backfill as (
-    select
-        000 as user_id,
-        lower(lb.work_email) as work_email,
-        lb.date::timestamp as time_of_submission,
-        null as country_first_touch,
-        null as country_last_touch,
-        null as device_first_touch,
-        null as device_last_touch,
-        case
-            when lb.utm_source = 'google' then 'google'
-            when lb.utm_source = 'bing' then 'bing'
-            when lb.utm_source = 'facebook' then 'facebook'
-            when lb.utm_source = 'linkedin' then 'linkedin'
-            when lb.utm_source = 'capterra' then 'review-sites'
-        end as channel_group_first_touch,
-        case
-            when lb.utm_source = 'google' then 'google'
-            when lb.utm_source = 'bing' then 'bing'
-            when lb.utm_source = 'facebook' then 'facebook'
-            when lb.utm_source = 'linkedin' then 'linkedin'
-            when lb.utm_source = 'capterra' then 'review-sites'
-        end as channel_group_last_touch,
-        case
-            when lb.utm_source = 'google' then 'google_paid_ads'
-            when lb.utm_source = 'bing' then 'bing_paid_ads'
-            when lb.utm_source = 'facebook' then 'facebook_paid_ads'
-            when lb.utm_source = 'linkedin' then 'linkedin_paid_ads'
-            when lb.utm_source = 'capterra' then 'capterra_paid_ads'
-        end as channel_first_touch,
-        case
-            when lb.utm_source = 'google' then 'google_paid_ads'
-            when lb.utm_source = 'bing' then 'bing_paid_ads'
-            when lb.utm_source = 'facebook' then 'facebook_paid_ads'
-            when lb.utm_source = 'linkedin' then 'linkedin_paid_ads'
-            when lb.utm_source = 'capterra' then 'capterra_paid_ads'
-        end as channel_last_touch,
-        lb.utm_campaign as campaign_first_touch,
-        lb.utm_campaign as campaign_last_touch,
-        null as ad_first_touch,
-        null as ad_last_touch,
-        lb.utm_term as keyword_first_touch,
-        lb.utm_term as keyword_last_touch,
-        null as place_first_touch,
-        null as place_last_touch
-    from {{ ref('leads_backfill') }} as lb
-    where lb.utm_source not in ('sendgrid.com')
-        and lower(work_email) not in (select distinct work_email from attribution_added)
-    qualify row_number() over (partition by lower(lb.work_email) order by lb.date) = 1
+google_camp_id_name_overwrite as (
+    select distinct
+        campaign_id,
+        last_value(campaign_name) over (partition by campaign_id order by day) as campaign_name
+    from {{ ref('stg_google_campaign_day_aggr') }}
 )
 
 select distinct
-    user_id,
-    work_email,
-    time_of_submission,
-    country_first_touch,
-    country_last_touch,
-    device_first_touch,
-    device_last_touch,
-    channel_group_first_touch,
-    channel_group_last_touch,
-    channel_first_touch,
-    channel_last_touch,
-    campaign_first_touch,
-    campaign_last_touch,
-    ad_first_touch,
-    ad_last_touch,
-    keyword_first_touch,
-    keyword_last_touch,
-    place_first_touch,
-    place_last_touch
-from attribution_added
-union
-select *
-from backfill
+    a.user_id,
+    a.work_email,
+    a.time_of_submission,
+    a.country_first_touch,
+    a.country_last_touch,
+    a.device_first_touch,
+    a.device_last_touch,
+    a.channel_group_first_touch,
+    a.channel_group_last_touch,
+    a.channel_first_touch,
+    a.channel_last_touch,
+    coalesce(gf.campaign_name, a.campaign_first_touch) as campaign_first_touch,
+    coalesce(gl.campaign_name, a.campaign_last_touch) as campaign_last_touch,
+    a.ad_first_touch,
+    a.ad_last_touch,
+    a.keyword_first_touch,
+    a.keyword_last_touch,
+    a.place_first_touch,
+    a.place_last_touch
+from attribution_added a
+left join google_camp_id_name_overwrite gf
+    on a.campaign_first_touch = gf.campaign_id::text
+    and a.channel_first_touch = 'google_paid_ads'
+    and a.campaign_first_touch rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'
+left join google_camp_id_name_overwrite gl
+    on a.campaign_last_touch = gl.campaign_id::text
+    and a.channel_last_touch = 'google_paid_ads'
+    and a.campaign_last_touch rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'
