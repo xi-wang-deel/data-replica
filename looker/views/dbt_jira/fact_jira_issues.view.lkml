@@ -814,6 +814,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."EA_REDLINES";;
   }
 
+  dimension: customer_tier {
+    type: string
+    sql: ${TABLE}."CUSTOMER_TIER";;
+  }
+
   dimension: redlining_type {
     type: string
     sql: ${TABLE}."REDLINING_TYPE";;
