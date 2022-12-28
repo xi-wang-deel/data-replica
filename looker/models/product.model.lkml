@@ -299,6 +299,16 @@ explore: integrations_usage_expense_management {
   }
 }
 
+explore: integrations_usage_bookkeeping {
+  from: fact_resources_bookkeeping
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${integrations_usage_bookkeeping.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
+
 explore: integrations_usage_ats {
   from: fact_resources_ats
   join: dim_organization {
