@@ -9,18 +9,18 @@
 with opportunity_team as (
     select
         otm.opportunity_id,
-        b.created_date as opportunity_created_date,
-        b.account_id,
+        op.created_date as opportunity_created_date,
+        op.account_id,
         otm.team_member_name as opportunity_team_partnership_manager
     from
         {{ ref('sf_opportunity_team_member') }} as otm
-        left join DEV_TRANSFORMATION.dbt_salesforce.active_salesforce_opportunities b
-            on otm.opportunity_id = b.opportunity_id
+        left join {{ ref('active_salesforce_opportunities') }} op
+            on otm.opportunity_id = op.opportunity_id
     where
         team_member_role = 'Partner Manager'
         and is_deleted = false
         and team_member_name is not null
-    qualify row_number() over (partition by account_id order by b.created_date asc) = 1
+    qualify row_number() over (partition by account_id order by op.created_date asc) = 1
 ),
 
 account_team as (
