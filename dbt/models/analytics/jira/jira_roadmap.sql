@@ -91,7 +91,8 @@ select
             or lower(multi_epic.value) like '%q1_2022%'
             or lower(multi_epic.value) like '%q2_2022%'
             or lower(multi_epic.value) like '%q3_2022%'
-            or lower(multi_epic.value) like '%q4_2022%')
+            or lower(multi_epic.value) like '%q4_2022%'
+            or lower(multi_epic.value) like '%q1_2023%')
             and multi_epic.is_active ilike '%true%'
         left join {{ source('jira','issue_multiselect_history') }} as multi_issue
             on multi_issue.issue_id = issues.issue_id
@@ -100,7 +101,8 @@ select
             or lower(multi_issue.value) like '%q1_2022%'
             or lower(multi_issue.value) like '%q2_2022%'
             or lower(multi_issue.value) like '%q3_2022%'
-            or lower(multi_issue.value) like '%q4_2022%')
+            or lower(multi_issue.value) like '%q4_2022%'
+            or lower(multi_epic.value) like '%q1_2023%')
             and multi_issue.is_active ilike '%true%'
         left join epic_status
             on epics.issue_id = epic_status.epic_issue_id
