@@ -546,6 +546,12 @@ view: tickets{
           end;;
   }
 
+  dimension: domain_product_team {
+    type: string
+    group_label: "CX dimensions"
+    sql: ${TABLE}.domain_product_team_mapping ;;
+  }
+
   dimension: custom_employee_country {
     type: string
     sql: ${TABLE}.custom_employee_country ;;
@@ -1249,12 +1255,25 @@ view: tickets{
     description: "Tickets that has Long Hold Exit Tag."
   }
 
-  dimension: is_reopened_by_jira_update {
+  dimension: is_fastlane_approved {
     group_label: "CX dimensions"
-    label: "Has Reopened_by_Jira_Update Tag"
     type: yesno
-    sql: case when ${TABLE}."IS_REOPENED_BY_JIRA_UPDATE" = 1 then true else false end;;
-    description: "Tickets that has Reopened by Jira Update Tag."
+    sql: case when ${TABLE}."IS_FASTLANE_APPROVED" = 1 then true else false end;;
+    description: "Tickets that have Fastlane Approved Tag."
+  }
+
+  dimension: is_fastlane_declined {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."IS_FASTLANE_DECLINED" = 1 then true else false end;;
+    description: "Tickets that have Fastlane Declined Tag."
+  }
+
+  dimension: is_sent_to_fastlane {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${is_fastlane_approved} = 'Yes' or ${is_fastlane_declined} = 'Yes' then true else false end;;
+    description: "Tickets that were to Fastlane Slack Channel."
   }
 
   dimension: product_area {
@@ -1619,6 +1638,18 @@ view: tickets{
     sql: ${id};;
     drill_fields: [ticket_detail*]
     description: "Count tickets with tag escalated_to_payroll and escalated_to_employee_exp"
+  }
+
+  measure: count_tickets_sent_to_fastlane{
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_sent_to_fastlane
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets sent to Fastlane"
   }
 
   measure: count_norah_tickets {
