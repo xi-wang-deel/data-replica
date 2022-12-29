@@ -116,7 +116,7 @@ ticket_form as (
             else tf.name
         end as form_name
     from {{ source('zendesk_support', 'ticket_form_history') }} as tf
-group by 1, 2
+    qualify row_number() over(partition by tf.id order by tf.created_at asc) = 1
 ),
 
 last_comment as (
