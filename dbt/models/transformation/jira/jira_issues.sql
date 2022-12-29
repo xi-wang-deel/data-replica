@@ -1988,12 +1988,12 @@ combine as (
         acl.admin_contract_link,
         substring(regexp_substr(acl.admin_contract_link, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1) as contract_oid,
         case
-            when oid.organization_id is not null then oid.organization_id
+            --when oid.organization_id is not null then oid.organization_id
             when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/organizations\\W+\\w+'), len('https://admin.deel.network/organizations/')+1)
         end as ea_redlining_organization_id,
         case
-            when coid.contract_oid is not null then coid.contract_oid
+            --when coid.contract_oid is not null then coid.contract_oid
             when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1)
         end as ea_redlining_contract_oid,
