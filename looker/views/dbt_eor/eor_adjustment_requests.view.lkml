@@ -1,0 +1,171 @@
+view: eor_adjustment_requests {
+  sql_table_name: "DBT_DEEL_EOR_EXPERIENCE"."EOR_ADJUSTMENT_REQUESTS"
+    ;;
+
+  dimension: adjuster_profile_id {
+    type: number
+    sql: ${TABLE}."ADJUSTER_PROFILE_ID" ;;
+  }
+
+  dimension: adjuster_type {
+    type: string
+    sql: ${TABLE}."ADJUSTER_TYPE" ;;
+  }
+
+  dimension: adjustment_category_id {
+    type: string
+    sql: ${TABLE}."ADJUSTMENT_CATEGORY_ID" ;;
+  }
+
+  dimension: adjustment_request_id {
+    type: string
+    sql: ${TABLE}."ADJUSTMENT_REQUEST_ID" ;;
+  }
+
+  dimension: amount {
+    type: number
+    sql: ${TABLE}."AMOUNT" ;;
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension: decline_reason {
+    type: string
+    sql: ${TABLE}."DECLINE_REASON" ;;
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}."DESCRIPTION" ;;
+  }
+
+  dimension: eor_contract_id {
+    type: number
+    sql: ${TABLE}."EOR_CONTRACT_ID" ;;
+  }
+
+  dimension: expensify_id {
+    type: string
+    sql: ${TABLE}."EXPENSIFY_ID" ;;
+  }
+
+  dimension: fixed_adjustment_id {
+    type: string
+    sql: ${TABLE}."FIXED_ADJUSTMENT_ID" ;;
+  }
+
+  dimension: hourly_report_id {
+    type: number
+    sql: ${TABLE}."HOURLY_REPORT_ID" ;;
+  }
+
+  dimension: is_recurring {
+    type: yesno
+    sql: ${TABLE}."IS_RECURRING" ;;
+  }
+
+  dimension: original_currency {
+    type: string
+    sql: ${TABLE}."ORIGINAL_CURRENCY" ;;
+  }
+
+  dimension: original_value {
+    type: number
+    sql: ${TABLE}."ORIGINAL_VALUE" ;;
+  }
+
+  dimension: payroll_event_id {
+    type: string
+    sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
+  }
+
+  dimension: payroll_event_reference {
+    type: string
+    sql: ${TABLE}."PAYROLL_EVENT_REFERENCE" ;;
+  }
+
+  dimension: payroll_report_column_id {
+    type: string
+    sql: ${TABLE}."PAYROLL_REPORT_COLUMN_ID" ;;
+  }
+
+  dimension: payroll_verification_detail_id {
+    type: string
+    sql: ${TABLE}."PAYROLL_VERIFICATION_DETAIL_ID" ;;
+  }
+
+  dimension: payroll_verification_status {
+    type: string
+    sql: ${TABLE}."PAYROLL_VERIFICATION_STATUS" ;;
+  }
+
+  dimension: recurring_adjustment_request_id {
+    type: string
+    sql: ${TABLE}."RECURRING_ADJUSTMENT_REQUEST_ID" ;;
+  }
+
+  dimension_group: reviewed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REVIEWED_AT" ;;
+  }
+
+  dimension: reviewer_profile_id {
+    type: number
+    sql: ${TABLE}."REVIEWER_PROFILE_ID" ;;
+  }
+
+  dimension: s3_file_id {
+    type: string
+    sql: ${TABLE}."S3_FILE_ID" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: title {
+    type: string
+    sql: ${TABLE}."TITLE" ;;
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."UPDATED_AT" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+}

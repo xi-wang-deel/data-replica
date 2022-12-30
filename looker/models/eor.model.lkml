@@ -191,6 +191,12 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${payslips.eor_contract_id} ;;
     relationship: one_to_many
   }
+  join: eor_adjustment_requests {
+    from: eor_adjustment_requests
+    type: left_outer
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_adjustment_requests.eor_contract_id} ;;
+    relationship: one_to_many
+  }
 
 }
 
