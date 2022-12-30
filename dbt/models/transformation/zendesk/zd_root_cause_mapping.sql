@@ -231,14 +231,14 @@ select
                            'eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance',
                            'eor__managing_existing_contract__payroll_adjustment',
                            'eor__managing_existing_contract__payroll_adjustment__general_guidance',
-                           'eor__managing_existing_contract__payslip__item_salary_calculation_pro_rated',
+                           'eor__managing_existing_contract__payslip__item_salary_calculation_pro_rated',  'eor__employee__bank_information_change',
                            'eor__managing_existing_contract__pension__enrollment_questions_or_issues', 'eor__managing_existing_contract__pension__other',
                            'eor__managing_existing_contract__terminations__deposit_refund', 'eor__managing_existing_contract__terminations__final_payment_breakdown',
                            'eor__managing_existing_contract__terminations__initiating_a_termination_request', 'eor__managing_existing_contract__terminations__other',
                            'eor__managing_existing_contract__terminations__tracking_termination_status', 'eor__managing_existing_contract__time-off__other_leaves',
                            'eor__managing_existing_contract__time-off__parental/maternal_leaves', 'eor__managing_existing_contract__time-off__pto',
                            'eor__managing_existing_contract__time-off__public_holidays', 'eor__managing_existing_contract__time-off__sick_leaves', 'eor__other__',
-                           'eor__setup_stage__employee__employment_letter_requests') then 'EOR Active contracts & Terminations' --#49 in Root Cause Revamp List
+                           'eor__setup_stage__employee__employment_letter_requests') then 'EOR Active contracts & Terminations' --#50 in Root Cause Revamp List
         when tfh.value in ('eor__employee__benefits_question_or_issue', 'eor__managing_existing_contract__health_benefits__coverage_questions',
                            'eor__managing_existing_contract__health_benefits__opt-out_request',
                            'eor__managing_existing_contract__health_benefits__payout__allowance_wasn_t_paid_to_employee',
@@ -256,7 +256,7 @@ select
                            'eor__before_the_setup__general_country_information__hiring_cost_details',
                            'eor__before_the_setup__providing_ea_templates', 'eor__client__amendment_of_a_contract',
                            'eor__client__eor_partner_requests', 'eor__client__feedback/request', 'eor__client__other',
-                           'eor__client__quote_status_or_inquiry', 'eor__client__setting_up_a_contract', 'eor__employee__bank_information_change',
+                           'eor__client__quote_status_or_inquiry', 'eor__client__setting_up_a_contract',
                            'eor__employee__compliance_documents', 'eor__setup_stage__employee_onboarding__agreement_not_sent',
                            'eor__setup_stage__employee_onboarding__agreement_with_incorrect_details',
                            'eor__setup_stage__employee_onboarding__employment_letter_requests',
@@ -274,7 +274,7 @@ select
                            'eor__setup_stage__initial_setup__msa/sow_clarification',
                            'eor__setup_stage__initial_setup__setting_up_fte_contract_overview',
                            'eor__setup_stage__quote__adjusting_management_fee', 'eor__setup_stage__quote__deposit_-_common_questions/issues',
-                           'eor__setup_stage__quote__quote_items_clarification') then 'EOR Onboarding' --#35 in Root Cause Revamp List
+                           'eor__setup_stage__quote__quote_items_clarification') then 'EOR Onboarding' --#34 in Root Cause Revamp List
         when tfh.value in ('eor__managing_existing_contract__amendments__cancel_amendment',
                            'eor__managing_existing_contract__amendments__initate_amendment_request',
                            'eor__managing_existing_contract__amendments__off-platform_amendments',
@@ -461,7 +461,7 @@ select
                            'payments__client_payments__receipt_issues/questions', 'payments__client_payments__refunds',
                            'payments__client_payments__setting_up_a_payment_method',
                            'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance__client_paid_late',
-                           'payments__contractor_withdrawals__negative_balance_client_payment_failed') then 'Invoices' --#39 in Root Cause Revamp List
+                           'payments__contractor_withdrawals__negative_balance_client_payment_failed') then 'Client Invoices' --#39 in Root Cause Revamp List
         when tfh.value in ('payments__early_withdrawal__cancellation_request', 'payments__early_withdrawal__eligibility_issues',
                            'payments__early_withdrawal__fees_or_fx', 'payments__early_withdrawal__incident/outage',
                            'payments__early_withdrawal__withdrawal_issue') then 'Early Withdrawals' --#5 in Root Cause Revamp List
@@ -592,7 +592,7 @@ select
         when root_cause_domain_mapping = 'Integrations' then 'Integrations'
         when root_cause_domain_mapping = 'EOR Mobility' then 'Mobility'
         when root_cause_domain_mapping in ('Account Onboarding', 'Log-in & Email') then 'Onboarding'
-        when root_cause_domain_mapping = 'Invoices' then 'Pay-ins'
+        when root_cause_domain_mapping = 'Client Invoices' then 'Pay-ins'
         when root_cause_domain_mapping in ('Early Withdrawals', 'EOR Payout', 'Withdrawals') then 'Pay-outs'
         when root_cause_domain_mapping in ('Payroll Payouts', 'Payroll Invoices', 'Payroll Payslips', 'Payroll Taxes') then 'Payroll'
         when root_cause_domain_mapping in ('Organization Management', 'Platform') then 'Platform'

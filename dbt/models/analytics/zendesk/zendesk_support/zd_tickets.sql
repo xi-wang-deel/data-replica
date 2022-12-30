@@ -58,13 +58,14 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('employee_profiletype') then 1 else 0 end) as tags_employee_profiletype,
         sum(case when tg.tag in ('contractor_profiletype') then 1 else 0 end) as tags_contractor_profiletype,
         sum(case when tg.tag in ('fastlane_approved') then 1 else 0 end) as tags_fastlane_approved,
-        sum(case when tg.tag in ('fastlane_declined') then 1 else 0 end) as tags_fastlane_declined
+        sum(case when tg.tag in ('fastlane_declined') then 1 else 0 end) as tags_fastlane_declined,
+        sum(case when tg.tag in ('l2_misecalated') then 1 else 0 end) as tags_l2_misecalated
 
 
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
     where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update',
-                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket', 'escalated_from_support', 'deescalate_to_support', 'tier_1', 'tier_2', 'strategic', 'admin_vip', 'admin_reduced_trust', 'client_profiletype', 'employee_profiletype', 'contractor_profiletype', 'fastlane_declined', 'fastlane_approved')
+                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket', 'escalated_from_support', 'deescalate_to_support', 'tier_1', 'tier_2', 'strategic', 'admin_vip', 'admin_reduced_trust', 'client_profiletype', 'employee_profiletype', 'contractor_profiletype', 'fastlane_declined', 'fastlane_approved', 'l2_misecalated')
     group by 1
 ),
 
@@ -441,6 +442,7 @@ base as (
         end as pod_priority_case,
         tg.tags_fastlane_approved as is_fastlane_approved,
         tg.tags_fastlane_declined as is_fastlane_declined,
+        tg.tags_l2_misecalated,
 
         iff(tg.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
 
@@ -761,6 +763,7 @@ select
     t.tags_non_responsive,
     t.tags_escalated_from_support,
     t.tags_deescalate_to_support,
+    t.tags_l2_misecalated,
     t.tags_tier_1,
     t.tags_tier_2,
     t.tags_strategic,

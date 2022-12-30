@@ -3211,6 +3211,14 @@ view: tickets{
     description: "Tickets with a tag of deescalate_to_support."
   }
 
+  dimension: has_tags_l2_misecalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}.tags_l2_misecalated = 1 then true else false end;;
+    description: "Tickets with a tag of l2_misecalated."
+  }
+
+
   dimension: was_incorrectly_escalated {
     group_label: "CX dimensions"
     type: yesno
