@@ -41,6 +41,11 @@ view: fact_resources_hris {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: plugin_module {
+    type: string
+    sql: ${TABLE}."PLUGIN_MODULE" ;;
+  }
+
   dimension: resource_id {
     type: number
     sql: ${TABLE}."RESOURCE_ID" ;;
