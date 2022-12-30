@@ -26,7 +26,6 @@ default_args = {
 fivetran_ids = {
     'salesforce_lp': 'unframed_conformity',
     'google_analytics_lp': 'funny_anthropologists',
-    'product_postgres_lp': 'sierra_valiant',
     'hubspot_lp': 'infidelity_causeway',
 }
 
