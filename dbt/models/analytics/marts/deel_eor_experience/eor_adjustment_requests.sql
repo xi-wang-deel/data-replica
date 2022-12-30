@@ -1,7 +1,7 @@
 {{
   config(
     materialized = 'table',
-    unique_key = 'contract_termination_id',
+    unique_key = 'adjustment_request_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_eor_experience',
     tags = ['hourly']
@@ -34,6 +34,10 @@ select
     title,
     payroll_verification_status,
     decline_reason,
+    adjustment_category_name,
+    adjustment_category_group_name,
+    payroll_report_column_system_name,
+
     -- Numerics
     amount,
 
@@ -48,4 +52,4 @@ select
 
     -- Semi-structured data
 
-from {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }}
+from {{ ref('int_eor_adjustment_requests') }}

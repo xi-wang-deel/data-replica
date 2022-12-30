@@ -164,6 +164,21 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: adjustment_category_name {
+    type: string
+    sql: ${TABLE}."ADJUSTMENT_CATEGORY_NAME" ;;
+  }
+
+  dimension: adjustment_category_group_name {
+    type: string
+    sql: ${TABLE}."ADJUSTMENT_CATEGORY_GROUP_NAME" ;;
+  }
+
+  dimension: payroll_report_column_system_name {
+    type: string
+    sql: ${TABLE}."PAYROLL_REPORT_COLUMN_SYSTEM_NAME" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: []

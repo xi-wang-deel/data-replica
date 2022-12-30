@@ -156,6 +156,8 @@ sources:
     database: RAW
     tables:
       - name: adjustmentrequest
+      - name: adjustment_categories
+      - name: adjustment_category_groups
 
   - name: deel_hr
     database: RAW
