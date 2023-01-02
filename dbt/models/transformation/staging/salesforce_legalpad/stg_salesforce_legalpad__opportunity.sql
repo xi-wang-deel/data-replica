@@ -39,6 +39,15 @@ with source as (
         -- booleans
         is_won,
         is_closed,
+        case
+            when mr_entered_stage_date_booked_c is not null then true
+            when mr_entered_stage_date_nurturing_c is not null then true
+            when mr_entered_stage_date_qualified_c is not null then true
+            when mr_entered_stage_date_agreement_sent_c is not null then true
+            when mr_entered_stage_date_new_opportunity_c is not null then true
+            when mr_entered_stage_date_introduced_to_ae_c is not null then true
+            else false
+        end as has_moved_through_stages,
 
         -- numerics
         amount,

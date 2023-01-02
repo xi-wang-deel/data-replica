@@ -88,6 +88,7 @@ with salesforce_model as (
         o.mr_entered_stage_date_agreement_sent,
         o.mr_entered_stage_date_new_opportunity,
         o.mr_entered_stage_date_introduced_to_ae,
+        o.has_moved_through_stages,
 
         -- account fields
         a.account_id,
