@@ -4,8 +4,8 @@ models:
     - name: dim_partnerships_manager
       description: "dim table with ref_codes and corresponding partnerships manager"
       columns:
-        - name: partner_ref_code
-          description: partner identifier in Salesforce
+        - name: account_id
+          description: account identifier in Salesforce
           tests:
             - not_null
             - unique
