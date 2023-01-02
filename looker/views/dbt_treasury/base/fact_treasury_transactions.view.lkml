@@ -137,6 +137,20 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."IS_LAST_TRANSACTION_PER_FINANCIAL_ACCOUNT" ;;
   }
 
+  dimension_group: uploaded_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."UPLOADED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   ####### MEASURES ######################################
 
   measure: count {
