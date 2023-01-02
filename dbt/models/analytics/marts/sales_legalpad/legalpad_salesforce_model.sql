@@ -12,6 +12,9 @@
 
 with salesforce_model as (
     select distinct
+        -- surrogate_key
+        {{ dbt_utils.surrogate_key(['l.lead_id', 'o.opportunity_id', 'a.account_id']) }} as sf_model_surrogate_key,
+
         -- lead fields
         l.lead_id,
         l.owner_id,
@@ -95,7 +98,7 @@ with salesforce_model as (
         a.billing_country
     from
         {{ ref("stg_salesforce_legalpad__lead") }} as l
-        left join {{ ref("stg_salesforce_legalpad__opportunity") }} as o
+        full outer join {{ ref("stg_salesforce_legalpad__opportunity") }} as o
             on o.opportunity_id = l.converted_opportunity_id
         left join {{ ref("stg_salesforce_legalpad__account") }} as a
             on a.account_id = l.converted_account_id
