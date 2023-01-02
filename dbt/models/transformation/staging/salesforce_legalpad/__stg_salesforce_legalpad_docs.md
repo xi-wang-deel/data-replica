@@ -73,6 +73,3 @@ This is the contact ID in Salesforce, specifically in derived views or tables wh
 
 {% docs cac_surrogate_key_lp %}
 {% enddocs %}
-
-{% docs sf_model_primary_key_lp %}
-{% enddocs %}

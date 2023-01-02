@@ -1,0 +1,59 @@
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'adjustment_request_id',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_eor_experience',
+    tags = ['hourly']
+  )
+}}
+
+select
+    -- IDs
+    ar.adjustment_request_id,
+    ar.eor_contract_id,
+    ar.hourly_report_id,
+    ar.adjuster_profile_id,
+    ar.reviewer_profile_id,
+    ar.payroll_verification_detail_id,
+    ar.expensify_id,
+    ar.s3_file_id,
+    ar.payroll_report_column_id,
+    ar.payroll_event_id,
+    ar.recurring_adjustment_request_id,
+    ar.fixed_adjustment_id,
+    ar.adjustment_category_id,
+
+    -- Strings
+    ar.original_currency,
+    ar.original_value,
+    ar.description,
+    ar.adjuster_type,
+    ar.status,
+    ar.payroll_event_reference,
+    ar.title,
+    ar.payroll_verification_status,
+    ar.decline_reason,
+    ac.adjustment_category_name,
+    acg.adjustment_category_group_name,
+    acg.payroll_report_column_system_name,
+
+    -- Numerics
+    ar.amount,
+
+    -- Booleans
+    ar.is_recurring,
+    -- Dates
+
+    -- Timestamps
+    ar.reviewed_at,
+    ar.created_at,
+    ar.updated_at
+
+    -- Semi-structured data
+
+from {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }} ar
+left join {{ ref('stg_deel_eor_experience__adjustment_categories') }} ac
+    on ac.adjustment_category_id = ar.adjustment_category_id
+left join {{ ref('stg_deel_eor_experience__adjustment_category_groups') }} acg
+    on acg.adjustment_category_group_id = ac.adjustment_category_group_id

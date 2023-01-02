@@ -143,7 +143,8 @@ select
         + iff(onboarding_payroll_and_compliance_details_status in ('PayrollComplianceDetailsApproved'), 1, 0)
         + iff(onboarding_compliance_docs_status in ('ComplianceDocsApproved'), 1, 0)
         + iff(onboarding_ea_signing_status in ('EASigned'), 1, 0) || '/5' as onboarding_checklist_items_done,
-    efc.invited_contractor_email as invited_employee_email
+    efc.invited_contractor_email as invited_employee_email,
+    iff(onboarding_ea_signing_status = 'EASigned', true, false) as is_ea_signed_by_employee
 
 from
     {{ active_snapshot('eor_employee_onboarding_flows_snapshot') }} eof

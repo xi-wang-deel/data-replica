@@ -68,6 +68,18 @@ view: fact_payment_transactions {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: created_dynamic_timeframe {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - created."
+  }
+
   dimension: fx_rate {
     type: number
     sql: ${TABLE}."FIXERIO_RATE" ;;
@@ -116,6 +128,18 @@ view: fact_payment_transactions {
       year
     ]
     sql: CAST(${TABLE}."FIRST_STATUS_CHANGE_BY_AGENT_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: first_status_change_by_agent_dynamic_timeframe {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${first_status_change_by_agent_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${first_status_change_by_agent_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${first_status_change_by_agent_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${first_status_change_by_agent_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - first_status_change_by_agent."
   }
 
   dimension_group: status_changed_by_agent_to_completed {
@@ -176,6 +200,16 @@ view: fact_payment_transactions {
       year
     ]
     sql: CAST(${TABLE}."STATUS_CHANGED_BY_AGENT_TO_PENDING_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
   }
 
   #######################

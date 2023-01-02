@@ -1580,6 +1580,30 @@ amount_to_be_refunded as (
         and ifh.value is not null
 ),
 
+organization_id as (
+    select
+        ifh.issue_id,
+        ifh.value as organization_id
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_11249')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+contract_oid as (
+    select
+        ifh.issue_id,
+        ifh.value as contract_oid
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    where
+        lower(ifh.field_id) in ('customfield_10384')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
 admin_contract_link as (
     select
         ifh.issue_id,
@@ -1588,6 +1612,20 @@ admin_contract_link as (
         {{ source('jira','issue_field_history') }} as ifh
     where
         lower(ifh.field_id) in ('customfield_10678')
+        and ifh.is_active ilike '%true%'
+        and ifh.value is not null
+),
+
+customer_tier as (
+    select
+        ifh.issue_id,
+        fo.name as customer_tier
+    from
+        {{ source('jira','issue_field_history') }} as ifh
+    left join {{ source('jira','field_option') }} as fo
+            on fo.id = ifh.value
+    where
+        lower(ifh.field_id) in ('customfield_11253')
         and ifh.is_active ilike '%true%'
         and ifh.value is not null
 ),
@@ -1944,20 +1982,24 @@ combine as (
         ear.ea_redlines,
         case
             when ear.ea_redlines = 'Yes' then 'off_platform'
+            when ilsp.issue_type = 'Legal - EA/Redline' then 'off_platform'
             when laba.labels_array::text ilike '%redlining%' then 'on_platform'
         end as redlining_type,
         acl.admin_contract_link,
         substring(regexp_substr(acl.admin_contract_link, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1) as contract_oid,
         case
+            --when oid.organization_id is not null then oid.organization_id
             when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/organizations\\W+\\w+'), len('https://admin.deel.network/organizations/')+1)
         end as ea_redlining_organization_id,
         case
+            --when coid.contract_oid is not null then coid.contract_oid
             when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1)
         end as ea_redlining_contract_oid,
         ido.issue_domain,
-        iff(laba.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated
+        iff(laba.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated,
+        cti.customer_tier
 
     from
         issues as ilsp
@@ -2143,6 +2185,12 @@ combine as (
             on ilsp.issue_id = ido.issue_id
         left join admin_contract_link as acl
             on ilsp.issue_id = acl.issue_id
+        left join organization_id as oid
+            on ilsp.issue_id = oid.issue_id
+        left join contract_oid as coid
+            on ilsp.issue_id = coid.issue_id
+        left join customer_tier as cti
+            on ilsp.issue_id = cti.issue_id
         order by 1
 )
 
@@ -2295,7 +2343,8 @@ select
     ea_redlining_organization_id,
     ea_redlining_contract_oid,
     issue_domain,
-    is_l3_escalated
+    is_l3_escalated,
+    customer_tier
 
 from combine
 

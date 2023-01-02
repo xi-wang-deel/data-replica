@@ -132,6 +132,27 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."PROVIDER_FX_RATE" ;;
   }
 
+  dimension: is_last_transaction_per_financial_account {
+    type: yesno
+    sql: ${TABLE}."IS_LAST_TRANSACTION_PER_FINANCIAL_ACCOUNT" ;;
+  }
+
+  dimension_group: uploaded_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."UPLOADED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  ####### MEASURES ######################################
+
   measure: count {
     type: count
     drill_fields: [detail*]

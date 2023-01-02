@@ -1,11 +1,11 @@
 version: 2
 
 snapshots:
-  - name: eor_adjustment_requests_snapshot
+  - name: deel_eor_experience__eor_adjustment_requests_snapshot
     description: snapshot for tracking eor adjustment data from raw.deel_eor_experience.adjustmentrequest
 
     columns:
-      - name: adjustment_request_id
+      - name: id
         description: unique key
         tests:
           - unique:

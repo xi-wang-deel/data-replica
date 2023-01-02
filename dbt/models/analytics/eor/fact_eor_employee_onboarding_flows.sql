@@ -70,6 +70,7 @@ select
     ex_rejected_compliance_docs_timestamp,
     ex_rejected_work_eligibility_details_timestamp,
     onboarding_checklist_items_done,
-    invited_employee_email
+    invited_employee_email,
+    is_ea_signed_by_employee
 
 from {{ ref('base_eor_employee_onboarding_flows') }}

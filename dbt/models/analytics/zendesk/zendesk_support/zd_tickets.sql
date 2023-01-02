@@ -56,12 +56,16 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('admin_reduced_trust') then 1 else 0 end) as tags_admin_reduced_trust,
         sum(case when tg.tag in ('client_profiletype') then 1 else 0 end) as tags_client_profiletype,
         sum(case when tg.tag in ('employee_profiletype') then 1 else 0 end) as tags_employee_profiletype,
-        sum(case when tg.tag in ('contractor_profiletype') then 1 else 0 end) as tags_contractor_profiletype
+        sum(case when tg.tag in ('contractor_profiletype') then 1 else 0 end) as tags_contractor_profiletype,
+        sum(case when tg.tag in ('fastlane_approved') then 1 else 0 end) as tags_fastlane_approved,
+        sum(case when tg.tag in ('fastlane_declined') then 1 else 0 end) as tags_fastlane_declined,
+        sum(case when tg.tag in ('l2_misecalated') then 1 else 0 end) as tags_l2_misecalated
+
 
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
     where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update',
-                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket', 'escalated_from_support', 'deescalate_to_support', 'tier_1', 'tier_2', 'strategic', 'admin_vip', 'admin_reduced_trust', 'client_profiletype', 'employee_profiletype', 'contractor_profiletype')
+                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket', 'escalated_from_support', 'deescalate_to_support', 'tier_1', 'tier_2', 'strategic', 'admin_vip', 'admin_reduced_trust', 'client_profiletype', 'employee_profiletype', 'contractor_profiletype', 'fastlane_declined', 'fastlane_approved', 'l2_misecalated')
     group by 1
 ),
 
@@ -85,174 +89,6 @@ tags_inserted_at as (
     and tg.tagged = true
     and tg.user_id not in (387334646758, 9673283190289)
     group by 1
-),
-
-root_cause_input as (
-    select
-        tfh.ticket_id,
-        tfh.value as last_chat_load_root_cause,
-        case
-            when tfh.value in ('product_general__partnership_offerrings__partnership_offering',
-                                'product_general__demo_call__scheduling_a_demo_call_-_emea',
-                                'product_general__demo_call__scheduling_a_demo_call_-_nam_/_latam',
-                                'product_general__demo_call__scheduling_a_demo_call_-_apac',
-                                'product_general__referrals_functionality__general_information_or_question',
-                                'product_general__referrals_functionality__feedback/request',
-                                'product_general__referrals_functionality__other') then 'Growth'
-            when tfh.value in ('account__contractor_setup__account_verification',
-                                'account__contractor_setup__general_information_or_questions',
-                                'account__log_in__2fa_reset',
-                                'account__contractor_setup__compliance_documents',
-                                'account__contractor_setup__changing_personal_details',
-                                'account__log_in__other',
-                                'account__client_setup__edd_verification',
-                                'account__log_in__password_reset_issues',
-                                'account__general__email_verification',
-                                'account__log_in__system_downtime',
-                                'account__verifications__client_edd_verification',
-                                'account__verifications__contractor_verification__details_on_existing_manual_verification_request',
-                                'account__verifications__contractor_verification__failed_veriff_verification',
-                                'account__verifications__contractor_verification__general_verification_related_questions',
-                                'account__verifications__contractor_verification__unable_to_submit_manual_verification',
-                                'account__general__email_change',
-                                'compliance__edd_2',
-                                'compliance__kyc_approval',
-                                'other__soc2_and_soc3_request',
-                                'compliance__edd_1',
-                                'compliance__client_verification___edd2',
-                                'account__general__possible_account_take_over') then 'Onboarding'
-            when tfh.value in ('product_general__taxes__general_information',
-                                'account__general__delete_account',
-                                'product_general__taxes__1099_inquiry_/_submission',
-                                'product_general__taxes__other',
-                                'account__other__other',
-                                'account__client_setup__setting_up_teams',
-                                'account__contractor_setup__changing_account_type',
-                                'account__client_setup__setting_permissions_for_team_members',
-                                'account__client_setup__changing_personal/company_details',
-                                'product_general__notifications__other',
-                                'product_general__notifications__general_info/changes_to_notification_settings',
-                                'product_general__taxes__feedback/request',
-                                'product_general__taxes__form_type_change',
-                                'product_general__taxes__incorrect_amount_on_display',
-                                'product_general__notifications__feedback/request',
-                                'product_general__notifications__remove_from_mailing_list',
-                                'contractor_contracts___background_check_request',
-                                'contractor_contracts__setup__filling_the_tax_forms') then 'Platform'
-            when tfh.value in ('account__general__other',
-                                'product_general__other__other',
-                                'product_general__general_info__job/career_options',
-                                'product_general__general_info__country_availibility',
-                                'product_general__general_info__service_fees_inquiry',
-                                'account__general__feedback/request',
-                                'product_general__insurance__general_information_or_questions',
-                                'product_general__insurance__other',
-                                'product_general__insurance__not_able_to_request_a_quote',
-                                'other__random/spam__random/spam',
-                                'other__duplicate_conversation__duplicate_conversation',
-                                'product_general__general_info__general') then 'Other'
-            when tfh.value in ('contractor_contracts__managing__equipment_agreements',
-                                'contractor_contracts__managing__stock_options',
-                                'eor__employee__stock_options',
-                                'contractor_contracts__managing__dpa_agreements',
-                                'contractor_contracts__managing__upgrade_to_deel_premium',
-                                'contractor_contracts__setup__deel_premium_-_general_questions_and_information',
-                                'product_general__perks__code_not_working',
-                                'product_general__perks__general_question_on_an_active_perk',
-                                'product_general__perks__other',
-                                'integrations__hofy__equipment_questions',
-                                'integrations__hofy__requesting_equipment',
-                                'integrations__hofy__returning_equipment',
-                                'integrations__hofy__invoices',
-                                'integrations__hofy__hofy_support',
-                                'integrations__wework__wework_questions') then 'Extra'
-            when tfh.value in ('contractor_contracts__managing__contract_list_buttons_and_ui',
-                                'product_general__reports__general_information',
-                                'product_general__reports__issue_with_an_exisitng_report',
-                                'product_general__reports__other',
-                                'product_general__reports__feedback/request') then 'HRIS'
-            when tfh.value in ('global_payroll__legal',
-                                'global_payroll__payroll___payments',
-                                'global_payroll__employee_onboarding',
-                                'global_payroll__documentation_collection',
-                                'global_payroll__country_specific',
-                                'global_payroll__general_inquiry',
-                                'global_payroll__reports___adjustments') then 'Payroll'
-            when tfh.value in ('payments__client_payments__setting_up_a_payment_method',
-                                'payments__deel_advance__other',
-                                'payments__early_withdrawal__feedback/request',
-                                'payments__early_withdrawal__fees_mismatch',
-                                'payments__client_payments__feedback/request',
-                                'payments__deel_advance__request_status_/_rejection_reason',
-                                'payments__deel_advance__feedback/request',
-                                'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance__client_paid_late',
-                                'payments__client_payments__auto-payment_issues',
-                                'payments__deel_advance__general_information',
-                                'payments__client_payments__overdue_payments_issues',
-                                'payments__deel_advance__repayment_issues',
-                                'payments__client_payments__payment_amount_inquiry',
-                                'payments__client_payments__general_information_of_payments_on_deel',
-                                'payments__early_withdrawal__general_information',
-                                'payments__early_withdrawal__eligibility_issues',
-                                'payments__client_payments__refunds',
-                                'payments__client_payments__other',
-                                'payments__client_payments__failed_payment_/_payment_issue',
-                                'payments__client_payments__receipt_issues/questions',
-                                'payments__early_withdrawal__other') then 'Pay-in'
-            when tfh.value in ('payments__contractor_withdrawals__setting_up_a_withdrawal_-_payoneer',
-                                'payments__deel_card__card_delivery',
-                                'payments__deel_card__card_verification_issues',
-                                'payments__deel_card__transactions_issues',
-                                'payments__contractor_withdrawals__withdrawal_issue_-_dlocal',
-                                'payments__contractor_withdrawals__withdrawal_issue_-_wise',
-                                'payments__contractor_withdrawals__withdrawal_issue_-_jpm',
-                                'payments__contractor_withdrawals__withdrawal_issue_-_payoneer',
-                                'payments__contractor_withdrawals__withdrawal_eta_-_paypal',
-                                'payments__contractor_withdrawals__withdrawal_eta_-_payoneer',
-                                'payments__contractor_withdrawals__setting_up_a_withdrawal_-_general_info',
-                                'payments__contractor_withdrawals__fees_or_rates_questions/issues',
-                                'payments__contractor_withdrawals__setting_up_a_withdrawal_-_wise',
-                                'payments__contractor_withdrawals__withdrawal_eta_-_coinbase',
-                                'payments__contractor_withdrawals__withdrawal_eta_-_revolut',
-                                'payments__contractor_withdrawals__feedback/request',
-                                'payments__contractor_withdrawals__withdrawal_issue_-_general_info',
-                                'payments__contractor_withdrawals__mt103_request',
-                                'payments__deel_card__cancel_card',
-                                'payments__deel_card__other',
-                                'payments__deel_card__general_information',
-                                'payments__contractor_withdrawals__withdrawal_eta_-_wise',
-                                'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance__before_payday',
-                                'payments__contractor_withdrawals__setting_up_a_withdrawal_-_coinbase',
-                                'payments__deel_card__feedback/request',
-                                'payments__deel_card__refund_did_not_arrive_to_wallet',
-                                'payments__contractor_withdrawals__other',
-                                'payments__contractor_withdrawals__setting_up_a_withdrawal_-_paypal',
-                                'payments__contractor_withdrawals__swift_changes__inquiry',
-                                'payments__contractor_withdrawals__withdrawal_issue_-_revolut',
-                                'payments__contractor_withdrawals__setting_up_a_withdrawal_-_revolut',
-                                'payments__contractor_withdrawals__withdrawal_eta_-_dlocal',
-                                'payments__contractor_withdrawals__withdrawal_issue_-_coinbase',
-                                'payments__contractor_withdrawals__setting_up_a_withdrawal_-_bank_transfer',
-                                'payments__contractor_withdrawals__withdrawal_cancellation',
-                                'payments__deel_card__funds_missing_from_wallet',
-                                'payments__contractor_withdrawals__withdrawal_issue_-_paypal',
-                                'payments__contractor_withdrawals__withdrawal_eta_-_general_info',
-                                'payments__contractor_withdrawals__withdrawal_eta_-_jpm') then 'Pay-out'
-            when tfh.value in ('payments__other__other', 'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance') then 'Payments'
-            when tfh.value in ('customer_success__termination_status') then 'Contracts Core'
-            when tfh.value ilike 'integrations%' then 'Integrations'
-            when tfh.value ilike 'contract%' then 'Contracts Core'
-            when tfh.value ilike 'eor%' then 'EOR'
-            else 'Other'
-        end as root_cause_team,
-        tfh.updated as last_root_cause_date
-    from
-        {{ source('zendesk_support', 'ticket_field_history') }} as tfh
-    where
-        tfh.field_name = '360026775198'
-        and tfh.value is not null
-        and tfh.value != ''
-        qualify row_number() over(partition by tfh.ticket_id order by tfh.updated desc) = 1
 ),
 
 first_ever_group as (
@@ -281,7 +117,7 @@ ticket_form as (
             else tf.name
         end as form_name
     from {{ source('zendesk_support', 'ticket_form_history') }} as tf
-group by 1, 2
+    qualify row_number() over(partition by tf.id order by tf.created_at asc) = 1
 ),
 
 last_comment as (
@@ -604,6 +440,9 @@ base as (
             when tg.tag_isaac = 0 and tg.tag_layla = 0  and tg.tags_tier_1 = 0 and tg.tags_tier_2 = 0 and tg.tags_strategic = 0 and tg.tags_admin_vip = 0 and tg.tags_admin_reduced_trust = 0
             then 'Platform PC3'
         end as pod_priority_case,
+        tg.tags_fastlane_approved as is_fastlane_approved,
+        tg.tags_fastlane_declined as is_fastlane_declined,
+        tg.tags_l2_misecalated,
 
         iff(tg.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
 
@@ -624,6 +463,8 @@ base as (
         rci.last_chat_load_root_cause,
         rci.root_cause_team,
         rci.last_root_cause_date,
+        rci.root_cause_domain_mapping,
+        rci.domain_product_team_mapping,
         lc.last_agent_comment_created_at,
         lc.last_requestor_comment_created_at,
         lc.last_employee_experience_comment_created_at,
@@ -729,7 +570,7 @@ base as (
             on dar.ticket_id = tic.id
         left join norah_spam_tagged_or_csm as tg
             on tic.id = tg.ticket_id
-        left join root_cause_input as rci
+        left join {{ ref('zd_root_cause_mapping') }} as rci
             on rci.ticket_id = tic.id
         left join first_ever_group as feg
             on feg.ticket_id = tic.id
@@ -853,7 +694,11 @@ select
     zdu.name as escalated_ticket_assignee,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
-    t.custom_domain,
+    case
+        when t.custom_domain = '' then t.root_cause_domain_mapping
+        else coalesce(t.custom_domain, t.root_cause_domain_mapping)
+    end as custom_domain,
+    t.domain_product_team_mapping,
     t.escalator_name,
     t.escalator_team_lead,
     t.escalator_pod,
@@ -918,6 +763,7 @@ select
     t.tags_non_responsive,
     t.tags_escalated_from_support,
     t.tags_deescalate_to_support,
+    t.tags_l2_misecalated,
     t.tags_tier_1,
     t.tags_tier_2,
     t.tags_strategic,
@@ -927,6 +773,8 @@ select
     t.tags_employee_profiletype,
     t.tags_contractor_profiletype,
     t.pod_priority_case,
+    t.is_fastlane_approved,
+    t.is_fastlane_declined,
     t.was_incorrectly_escalated,
     t.zd_on_hold_with_jira_escalated_already_closed,
     t.advance_amount,

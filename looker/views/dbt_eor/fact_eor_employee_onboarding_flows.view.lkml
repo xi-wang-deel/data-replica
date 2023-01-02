@@ -97,6 +97,11 @@ view: fact_eor_employee_onboarding_flows {
     sql: ${TABLE}."HAS_MORE_THAN_ONE_EMPLOYEE_AGREEMENT_SENT" ;;
   }
 
+  dimension: is_ea_signed_by_employee {
+    type: yesno
+    sql: ${TABLE}."IS_EA_SIGNED_BY_EMPLOYEE" ;;
+  }
+
   dimension: onboarding_checklist_items_done {
     type: string
     sql: ${TABLE}."ONBOARDING_CHECKLIST_ITEMS_DONE" ;;

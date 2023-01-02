@@ -317,6 +317,18 @@ view: fact_invoices {
     sql: ${TABLE}."PAYMENT_PROCESSED_AT" ;;
   }
 
+  dimension: payment_processed_dynamic_timeframe {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${payment_processed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${payment_processed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${payment_processed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${payment_processed_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - payment_processed."
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
@@ -335,6 +347,18 @@ view: fact_invoices {
       year
     ]
     sql: ${TABLE}."PAID_AT" ;;
+  }
+
+  dimension: paid_dynamic_timeframe {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${paid_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${paid_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${paid_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${paid_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - paid."
   }
 
   dimension: parent_invoice_id {

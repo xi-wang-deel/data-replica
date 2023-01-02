@@ -35,6 +35,24 @@ final as (
         -- Strings
         current_resources.type as resource_type,
         hris_integrations.type as integration_type,
+        case
+            when hris_integrations.type = 'bamboohr'
+                then (
+                    case
+                        when current_resources.type in ('employee')
+                            then 'profile_creator'
+                        when current_resources.type in ('employment_status', 'compensation', 'job_information', 'jobinformation')
+                            then 'job_info_updater'
+                        when current_resources.type in ('compliance_document', 'contract_document', 'dpa_contract', 'eor_amendment', 'equipment_contract',
+                            'file', 'identification_document', 'payslip')
+                            then 'documents'
+                        when current_resources.type in ('draft_contract')
+                            then 'eor_onboarding'
+                        when current_resources.type in ('time_off')
+                            then 'time_off'
+                    end
+                )
+        end as plugin_module,
 
         -- Numerics
         sum(integration_time_offs.days_used) over (partition by integration_time_offs.resource_id) as time_off_amount,

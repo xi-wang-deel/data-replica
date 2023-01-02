@@ -65,16 +65,6 @@ with final_heap_model as (
     ) --added to have twitter country for join later
 ),
 
-all_platform_data_google as (
-    select
-        *,
-        'not-available' as company_size
-    from --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
-        {{ ref('stg_paid_campaign_day_country_aggr') }}
-    where day >= '2021-06-01'
-        and channel = 'google_paid_ads'
-),
-
 all_platform_data_other as (
     select
         *,
@@ -82,20 +72,19 @@ all_platform_data_other as (
     from --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
         {{ ref('stg_paid_campaign_day_country_aggr') }}
     where day >= '2021-06-01'
-        and channel != 'google_paid_ads'
 ),
 
 final_table_base as (
 select
-    coalesce(a.day, b.day, fhm.period)::date as day,
-    coalesce(a.country, b.country, fhm.country) as country,
-    coalesce(fhm.company_size, a.company_size, b.company_size) as company_size,
-    coalesce(a.channel_group, b.channel_group, fhm.channel_group) as channel_group,
-    coalesce(a.channel, b.channel, fhm.channel) as channel,
-    coalesce(a.campaign_name, b.campaign_name, fhm.campaign,'campaign_not_available') as campaign,
-    coalesce(a.clicks, b.clicks, 0) as clicks,
-    coalesce(a.impressions, b.impressions, 0) as impressions,
-    coalesce(a.amount_usd, b.amount_usd, 0) as spend,
+    coalesce(a.day, fhm.period)::date as day,
+    coalesce(a.country, fhm.country) as country,
+    coalesce(fhm.company_size, a.company_size) as company_size,
+    coalesce(a.channel_group, fhm.channel_group) as channel_group,
+    coalesce(a.channel, fhm.channel) as channel,
+    coalesce(a.campaign_name, fhm.campaign,'campaign_not_available') as campaign,
+    coalesce(a.clicks, 0) as clicks,
+    coalesce(a.impressions, 0) as impressions,
+    coalesce(a.amount_usd, 0) as spend,
     coalesce(fhm.attribution_uniques, 0) as uniques,
     coalesce(fhm.attribution_object_created, 0) as object_created,
     coalesce(fhm.attribution_demo_booked, 0) as demo_booked,
@@ -110,45 +99,6 @@ from
         and a.campaign_name = fhm.campaign
         and a.country = fhm.country
         and a.company_size = fhm.company_size
-    full outer join all_platform_data_google as b
-        on b.day::date = fhm.period::date
-        and b.campaign_id::text = fhm.campaign::text
-        and b.country = fhm.country
-        and b.company_size = fhm.company_size
-),
-
-google_id_overwrite as (
-    select distinct
-        campaign_id,
-        last_value(campaign_name) over (partition by campaign_id order by campaign_id) as campaign_name
-    from all_platform_data_google
-    where campaign_id in (select distinct campaign
-                        from final_table_base
-                        where channel = 'google_paid_ads'
-                            and campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
-),
-
-final_table as (
-select
-    f.day,
-    f.country,
-    f.company_size,
-    f.channel_group,
-    f.channel,
-    coalesce(o.campaign_name, f.campaign) as campaign,
-    f.clicks,
-    f.impressions,
-    f.spend,
-    f.uniques,
-    f.object_created,
-    f.demo_booked,
-    f.demo_completed,
-    f.converted_to_opp,
-    f.opp_closed_won,
-    f.revenue
-from final_table_base f
-left join google_id_overwrite o
-    on f.campaign = o.campaign_id::text
 )
 
 select
@@ -175,7 +125,7 @@ select
     sum(f.converted_to_opp) as converted_to_opp,
     sum(f.opp_closed_won) as opp_closed_won,
     sum(f.revenue) as revenue
-from final_table f
+from final_table_base f
 left join --analytics.dbt_marketing.dim_campaign dc
         {{ ref('dim_campaign') }} as dc
     on dc.campaign_name = f.campaign
