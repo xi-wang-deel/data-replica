@@ -49,13 +49,10 @@ select distinct
         {{ ref('active_salesforce_accounts') }} as asa
         left join {{ ref('active_salesforce_users') }} as asu
             on asa.owner_id = asu.user_id
+            and asu.department = 'Partnerships'
+            and asu.is_active = true
         left join opportunity_team as ot
             on ot.account_id = asa.account_id
         left join account_team as at
             on at.account_id = asa.account_id
-    where
-        asa.account_type = 'Partner'
-        and asa.partner_ref_code is not null
-        and asu.department = 'Partnerships'
-        and asu.is_active = true
-        qualify row_number() over (partition by asa.partner_ref_code order by asa.created_date desc) = 1
+    qualify row_number() over (partition by asa.account_id order by asa.created_date desc) = 1
