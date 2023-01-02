@@ -761,6 +761,35 @@ with revenue_union as (
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
+
+    union all
+    select
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        case
+            when invoice_item_description = 'Platform fee' then 36
+            when invoice_item_description = 'Onboarding fee' then 45
+            when invoice_item_description = 'Funding fee' then 46
+        end as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        false as is_card_transaction,
+        paid_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
+        invoice_item_type as type,
+        invoice_currency as currency,
+        gp_fee_usd as amount_usd,
+        gp_fee as amount_in_local_currency,
+        c_fx_rate as fx_rate
+    from {{ ref('rev_gp') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
 ),
 
 profiles_to_split_input as ( -- prevention in case base_profile_team_mapping will have refresh issues

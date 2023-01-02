@@ -485,7 +485,7 @@ with base_stream_union as (
 
     select
         36 as revenue_stream_id,
-        'deelGlobalPayroll' as revenue_stream,
+        'platformFee' as revenue_stream,
         'Global payroll' as revenue_category,
         'global_payroll' as bod_revenue_category,
         'Company' as revenue_type,
@@ -620,6 +620,20 @@ with base_stream_union as (
         false as is_arr,
         '2021-10-01' as valid_from,
         '2999-12-31' as valid_to
+
+    union all
+
+    select
+        46 as revenue_stream_id,
+        'fundingFee' as revenue_stream,
+        'Global payroll' as revenue_category,
+        'global_payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2021-10-01' as valid_from,
+        '2999-12-31' as valid_to
 )
 
 select
@@ -628,7 +642,7 @@ select
     revenue_category,
     bod_revenue_category,
     revenue_type,
-    iff(revenue_stream_id in (5, 9, 10, 28, 29, 34), true, false) as is_saas,
+    iff(revenue_stream_id in (5, 9, 10, 28, 29, 34, 36, 45, 46), true, false) as is_saas,
     active,
     is_mrr,
     is_arr,
