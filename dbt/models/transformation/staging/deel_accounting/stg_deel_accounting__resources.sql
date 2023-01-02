@@ -1,0 +1,49 @@
+{{ config(
+    materialized = "view",
+    schema = "deel_accounting",
+    tags = ["hourly", "transform"]
+) }}
+
+select
+    -- IDs
+    id as resource_id,
+    integration_id,
+    iff(
+        lower(type) in ('bill', 'bill_payment', 'bill_pdf'),
+        iff(contains(reference, 'deel'), replace(reference, 'deel'), reference),
+        null
+    )::string as invoice_id,
+    iff(lower(type) = 'bill', data['vendor']['providerId'], null)::string as provider_vendor_id,
+    iff(lower(type) = 'bill', data['vendor']['id'], null)::string as vendor_id,
+
+    -- Strings
+    lower(type) as type,
+    iff(lower(type) = 'vendor', data['deel']['type'], null)::string as contractor_type,
+    case
+        when lower(type) in ('vendor', 'eor_vendor')
+            then 'vendor_management'
+        when lower(type) = 'bill'
+            then 'bill_sync'
+        when lower(type) in ('bill_payment', 'invoice_payment')
+            then 'payment_sync'
+        when lower(type) in ('bill_pdf', 'bill_line_attachment', 'invoice_attachment', 'invoice_pdf')
+            then 'documents'
+    end as module,
+
+    -- Numerics
+    -- Booleans
+    is_synced,
+    _fivetran_deleted,
+
+    -- Dates
+    -- Timestamps
+    updated_at,
+    --populate lost timestamp due to dev migration
+    coalesce(created_at, '2022-11-27') as created_at,
+    _fivetran_synced,
+    dbt_updated_at,
+    dbt_valid_from,
+    dbt_valid_to
+
+    -- Semi-structured data
+from {{ ref('deel_accounting__resources_snapshot') }}

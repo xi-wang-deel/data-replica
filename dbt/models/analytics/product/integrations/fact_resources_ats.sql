@@ -26,13 +26,14 @@ fact_contracts as (
     from {{ ref('fact_contracts') }}
 ),
 
-failed_sync as (
+first_failed_sync as (
     select
         resource_id,
         false as is_synced_first,
         message as error_message
     from hr_resources
     where is_synced = false
+    qualify rank() over (partition by resource_id order by dbt_valid_from asc) = 1
 ),
 
 final as (
@@ -59,21 +60,21 @@ final as (
         -- Numerics
         -- Booleans
         hr_resources.is_synced as is_synced_now,
-        coalesce(failed_sync.is_synced_first, hr_resources.is_synced) as is_synced_first,
+        coalesce(first_failed_sync.is_synced_first, hr_resources.is_synced) as is_synced_first,
         hr_resources._fivetran_deleted as is_deleted,
 
         -- Dates
         -- Timestamps
         hr_resources.created_at,
         case
-            when hr_resources.is_synced = true and failed_sync.resource_id is null
+            when hr_resources.is_synced = true and first_failed_sync.resource_id is null
                 then hr_resources.created_at
-            when hr_resources.is_synced = true and failed_sync.resource_id is not null
+            when hr_resources.is_synced = true and first_failed_sync.resource_id is not null
                 then hr_resources.updated_at
         end as synced_at
     from hr_resources
-    left join failed_sync
-        on hr_resources.resource_id = failed_sync.resource_id
+    left join first_failed_sync
+        on hr_resources.resource_id = first_failed_sync.resource_id
     left join hr_integrations
         on hr_resources.integration_id = hr_integrations.integration_id
     left join fact_draft_contracts

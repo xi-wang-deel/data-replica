@@ -365,7 +365,7 @@ has_eor_adjustments_needing_approval as (
     select
         distinct eor_contract_id
     from
-        {{ active_snapshot('eor_adjustment_requests_snapshot') }}
+        {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }}
     where status = 'NEEDS_APPROVAL'
 )
 

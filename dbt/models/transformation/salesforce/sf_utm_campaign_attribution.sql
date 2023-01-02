@@ -35,27 +35,37 @@ lead_contact_unified as (
         sfdc_utm_campaign
     from lead_contact_base
     qualify row_number() over (partition by email order by created_date desc) = 1
+),
+
+google_camp_id_name_overwrite as (
+    select distinct
+        campaign_id,
+        last_value(campaign_name) over (partition by campaign_id order by day) as campaign_name
+    from {{ ref('stg_google_campaign_day_aggr') }}
 )
 
 select
-    email,
-    sfdc_utm_campaign,
-    case when sfdc_utm_campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then 'google_paid_ads'
-         when sfdc_utm_campaign ilike 'search%' then 'google_paid_ads'
-         when sfdc_utm_campaign ilike '%email-newsletter%' then 'email-newsletter'
-         when sfdc_utm_campaign like '%^_LI^_%' escape '^' or sfdc_utm_campaign like '%^_LI^-%' escape '^' then 'linkedin_paid_ads'
-         when sfdc_utm_campaign like '%^_SC^_%' escape '^' or sfdc_utm_campaign like '%^_SC^-%' escape '^' then 'linkedin_paid_ads'
-         when sfdc_utm_campaign like '%^_Msg^_%' escape '^' then 'linkedin_paid_ads'
-         when sfdc_utm_campaign like '%^_FB^_%' escape '^' then 'facebook_paid_ads'
-         when sfdc_utm_campaign like '%^_PMP^_%' escape '^' then 'peoplemanagingpeople'
+    u.email,
+    coalesce(g.campaign_name, u.sfdc_utm_campaign) as sfdc_utm_campaign,
+    case when u.sfdc_utm_campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then 'google_paid_ads'
+         when u.sfdc_utm_campaign ilike 'search%' then 'google_paid_ads'
+         when u.sfdc_utm_campaign ilike '%email-newsletter%' then 'email-newsletter'
+         when u.sfdc_utm_campaign like '%^_LI^_%' escape '^' or u.sfdc_utm_campaign like '%^_LI^-%' escape '^' then 'linkedin_paid_ads'
+         when u.sfdc_utm_campaign like '%^_SC^_%' escape '^' or u.sfdc_utm_campaign like '%^_SC^-%' escape '^' then 'linkedin_paid_ads'
+         when u.sfdc_utm_campaign like '%^_Msg^_%' escape '^' then 'linkedin_paid_ads'
+         when u.sfdc_utm_campaign like '%^_FB^_%' escape '^' then 'facebook_paid_ads'
+         when u.sfdc_utm_campaign like '%^_PMP^_%' escape '^' then 'peoplemanagingpeople'
     end as channel,
-    case when sfdc_utm_campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then 'google'
-         when sfdc_utm_campaign ilike 'search%' then 'google'
-         when sfdc_utm_campaign ilike '%email-newsletter%' then 'email-newsletter'
-         when sfdc_utm_campaign like '%^_LI^_%' escape '^' or sfdc_utm_campaign like '%^_LI^-%' escape '^' then 'linkedin'
-         when sfdc_utm_campaign like '%^_SC^_%' escape '^' or sfdc_utm_campaign like '%^_SC^-%' escape '^' then 'linkedin'
-         when sfdc_utm_campaign like '%^_Msg^_%' escape '^' then 'linkedin'
-         when sfdc_utm_campaign like '%^_FB^_%' escape '^' then 'facebook'
-         when sfdc_utm_campaign like '%^_PMP^_%' escape '^' then 'paid-listicles'
+    case when u.sfdc_utm_campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then 'google'
+         when u.sfdc_utm_campaign ilike 'search%' then 'google'
+         when u.sfdc_utm_campaign ilike '%email-newsletter%' then 'email-newsletter'
+         when u.sfdc_utm_campaign like '%^_LI^_%' escape '^' or u.sfdc_utm_campaign like '%^_LI^-%' escape '^' then 'linkedin'
+         when u.sfdc_utm_campaign like '%^_SC^_%' escape '^' or u.sfdc_utm_campaign like '%^_SC^-%' escape '^' then 'linkedin'
+         when u.sfdc_utm_campaign like '%^_Msg^_%' escape '^' then 'linkedin'
+         when u.sfdc_utm_campaign like '%^_FB^_%' escape '^' then 'facebook'
+         when u.sfdc_utm_campaign like '%^_PMP^_%' escape '^' then 'paid-listicles'
     end as channel_group
-from lead_contact_unified
+from lead_contact_unified u
+left join google_camp_id_name_overwrite g
+    on u.sfdc_utm_campaign = g.campaign_id::text
+    and u.sfdc_utm_campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'

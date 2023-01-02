@@ -28,27 +28,7 @@ all_platform_data_channels as (
     from --transformation.dbt_attribution.stg_paid_campaign_day_aggr
         {{ ref('stg_paid_campaign_day_aggr') }}
     where day >= '2021-06-01'
-        and channel != 'google_paid_ads'
     group by 1,2,3,4
-),
-
-all_platform_data_google as (
-    select
-        day,
-        campaign_id,
-        campaign_name,
-        channel_group,
-        channel,
-        sum(clicks) as clicks,
-        sum(impressions) as impressions,
-        sum(engagements) as engagements,
-        sum(conversions) as conversions,
-        sum(amount_usd) as amount_usd
-    from --transformation.dbt_attribution.stg_paid_campaign_day_aggr
-        {{ ref('stg_paid_campaign_day_aggr') }}
-    where day >= '2021-06-01'
-        and channel = 'google_paid_ads'
-    group by 1,2,3,4,5
 ),
 
 resources_downloaded as (
@@ -63,75 +43,34 @@ resources_downloaded as (
     group by 1,2,3,4
 ),
 
-final as (
+final_table_base as (
 select
-    coalesce(a.day, b.day, fhm.period)::date as day,
-    coalesce(a.channel_group, b.channel_group, fhm.channel_group) as channel_group,
-    coalesce(a.channel, b.channel, fhm.channel) as channel,
-    coalesce(a.campaign_name, b.campaign_name, fhm.campaign, 'campaign_not_available') as campaign,
-    coalesce(a.clicks, b.clicks, 0) as clicks,
-    coalesce(a.impressions, b.impressions, 0) as impressions,
-    coalesce(a.engagements, b.engagements, 0) as engagements,
-    coalesce(a.conversions, b.conversions, 0) as conversions,
-    coalesce(a.amount_usd, b.amount_usd, 0) as spend,
+    coalesce(a.day, fhm.period)::date as day,
+    coalesce(a.channel_group, fhm.channel_group) as channel_group,
+    coalesce(a.channel, fhm.channel) as channel,
+    coalesce(a.campaign_name, fhm.campaign, 'campaign_not_available') as campaign,
+    coalesce(a.clicks, 0) as clicks,
+    coalesce(a.impressions, 0) as impressions,
+    coalesce(a.engagements, 0) as engagements,
+    coalesce(a.conversions, 0) as conversions,
+    coalesce(a.amount_usd, 0) as spend,
     coalesce(fhm.attribution_uniques, 0) as uniques,
     coalesce(fhm.attribution_object_created, 0) as object_created,
     coalesce(fhm.attribution_demo_booked, 0) as demo_booked,
     coalesce(fhm.attribution_demo_completed, 0) as demo_completed,
     coalesce(fhm.attribution_converted_to_opp, 0) as converted_to_opp,
     coalesce(fhm.attribution_opp_closed_won, 0) as opp_closed_won,
-    coalesce(dg.resources_downloaded, dr.resources_downloaded, 0) as resources_downloaded
+    coalesce(dr.resources_downloaded, 0) as resources_downloaded
 from
     final_heap_model as fhm
     full outer join all_platform_data_channels as a
         on a.day::date = fhm.period::date
         and a.channel = fhm.channel
         and a.campaign_name = fhm.campaign
-    full outer join all_platform_data_google as b
-        on b.day::date = fhm.period::date
-        and b.campaign_id::text = fhm.campaign::text
-    left join resources_downloaded as dg
-        on dg.day = coalesce(a.day,b.day,fhm.period)::date
-        and dg.channel = coalesce(a.channel,b.channel,fhm.channel)
-        and dg.campaign::text = coalesce(b.campaign_id::text,fhm.campaign::text)
     left join resources_downloaded as dr
-        on dr.day = coalesce(a.day,b.day,fhm.period)::date
-        and dr.channel = coalesce(a.channel,b.channel,fhm.channel)
-        and dr.campaign = coalesce(a.campaign_name,b.campaign_name,fhm.campaign,'campaign_not_available')
-),
-
-google_id_overwrite as (
-    select distinct
-        campaign_id,
-        campaign_name
-    from all_platform_data_google
-    where campaign_id in (select distinct campaign
-                        from final
-                        where channel = 'google_paid_ads'
-                            and campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
-),
-
-final_table_base as (
-select
-    f.day,
-    f.channel_group,
-    f.channel,
-    coalesce(o.campaign_name, f.campaign) as campaign,
-    f.clicks,
-    f.impressions,
-    f.engagements,
-    f.conversions,
-    f.spend,
-    f.uniques,
-    f.object_created,
-    f.demo_booked,
-    f.demo_completed,
-    f.converted_to_opp,
-    f.opp_closed_won,
-    f.resources_downloaded
-from final f
-left join google_id_overwrite o
-    on f.campaign = o.campaign_id::text
+        on dr.day = coalesce(a.day, fhm.period)::date
+        and dr.channel = coalesce(a.channel, fhm.channel)
+        and dr.campaign = coalesce(a.campaign_name, fhm.campaign, 'campaign_not_available')
 ),
 
 first_day_of_campaign as (
@@ -139,7 +78,7 @@ first_day_of_campaign as (
         channel,
         campaign,
         min(day) as first_day
-    from final
+    from final_table_base
     group by 1,2
 ),
 
@@ -147,7 +86,7 @@ last_day_with_spend as (
     select
         campaign,
         max(day) as last_paid_day
-    from final
+    from final_table_base
     where spend != 0
     group by campaign
 ),
@@ -157,7 +96,7 @@ last_day_with_conversion as (
         channel,
         campaign,
         max(day) as last_conversion_day
-    from final
+    from final_table_base
     where demo_booked > 0
     group by 1,2
 ),

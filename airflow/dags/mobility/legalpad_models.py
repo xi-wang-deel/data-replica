@@ -13,7 +13,7 @@ from slack_utils import(
 )
 
 default_args = {
-    'owner': 'Mat',
+    'owner': 'Elijah',
     'depends_on_past': False,
     'on_failure_callback': slack_alert,
     'retries': 1,
@@ -26,7 +26,6 @@ default_args = {
 fivetran_ids = {
     'salesforce_lp': 'unframed_conformity',
     'google_analytics_lp': 'funny_anthropologists',
-    'product_postgres_lp': 'sierra_valiant',
     'hubspot_lp': 'infidelity_causeway',
 }
 

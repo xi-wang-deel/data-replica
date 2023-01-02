@@ -9,7 +9,7 @@ view: +fact_resources_expense {
 
   measure: error_rate {
     type: number
-    value_format: "0.00\%"
+    value_format: "0.00%"
     sql: ${count_sync_error}/${count} ;;
   }
 }

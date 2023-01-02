@@ -6,7 +6,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product_legalpad',
     unique_key = 'comment_id',
-    tags = ['legalpad']
+    tags = ['legalpad_product']
   )
 }}
 
