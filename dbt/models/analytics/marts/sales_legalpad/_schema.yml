@@ -11,7 +11,7 @@ models:
       This model is for storing Legalpad Sales Salesforce model going from leads to opportunities + accounts. 
 
     columns:
-      - name: sf_model_primary_key
+      - name: sf_model_surrogate_key
         description: |
           {{ doc("sf_model_surrogate_key_lp") }}
         tests:
