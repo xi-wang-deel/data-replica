@@ -13,7 +13,7 @@ from slack_utils import(
 )
 
 default_args = {
-    'owner': 'Mat',
+    'owner': 'Elijah',
     'depends_on_past': False,
     'on_failure_callback': slack_alert,
     'retries': 1,
