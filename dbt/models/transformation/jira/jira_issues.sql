@@ -1982,7 +1982,7 @@ combine as (
         ear.ea_redlines,
         case
             when ear.ea_redlines = 'Yes' then 'off_platform'
-            when legal_request_type = 'Legal - EA/Redline' then 'off_platform'
+            when ilsp.issue_type = 'Legal - EA/Redline' then 'off_platform'
             when laba.labels_array::text ilike '%redlining%' then 'on_platform'
         end as redlining_type,
         acl.admin_contract_link,
