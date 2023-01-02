@@ -13,7 +13,7 @@ models:
     columns:
       - name: sf_model_primary_key
         description: |
-          {{ doc("sf_model_primary_key_lp") }}
+          {{ doc("sf_model_surrogate_key_lp") }}
         tests:
           - unique
           - not_null
