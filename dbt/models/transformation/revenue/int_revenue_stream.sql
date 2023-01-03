@@ -492,7 +492,7 @@ with base_stream_union as (
         1 as active,
         true as is_mrr,
         true as is_arr,
-        '2021-10-01' as valid_from,
+        '2022-01-01' as valid_from,
         '2999-12-31' as valid_to
 
     union all
@@ -618,7 +618,7 @@ with base_stream_union as (
         1 as active,
         true as is_mrr,
         true as is_arr,
-        '2021-10-01' as valid_from,
+        '2022-01-01' as valid_from,
         '2999-12-31' as valid_to
 
     union all
@@ -632,7 +632,7 @@ with base_stream_union as (
         1 as active,
         true as is_mrr,
         true as is_arr,
-        '2021-10-01' as valid_from,
+        '2022-12-01' as valid_from,
         '2999-12-31' as valid_to
 
     union all
@@ -674,6 +674,34 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2022-10-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        50 as revenue_stream_id,
+        'Payin' as revenue_stream,
+        'Global payroll' as revenue_category,
+        'global_payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-01-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        51 as revenue_stream_id,
+        'Contract for Employees' as revenue_stream,
+        'Global payroll' as revenue_category,
+        'global_payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-12-01' as valid_from,
         '2999-12-31' as valid_to
 )
 
