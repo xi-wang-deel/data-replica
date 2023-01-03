@@ -41,6 +41,7 @@ select distinct
         asa.partner_ref_code,
         asa.partner_channel,
         asa.partner_type,
+        asa.account_type,
         asu.user_name as partnerships_manager,
         ot.opportunity_id as partnership_team_opportunity_id,
         ot.opportunity_team_partnership_manager,
