@@ -43,7 +43,7 @@ steps:
       touch dbt/rsa_dbt_enc_key.p8
       chmod 777 dbt/rsa_dbt_enc_key.p8
       echo "$SNOWFLAKE_DBT_USER_PRIVATE_KEY" >> dbt/rsa_dbt_enc_key.p8
-      yq eval ".snowflake.outputs.transformation.threads = 3" -i dbt/profiles.yml
+      yq eval ".snowflake.outputs.transformation.threads = 5" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.account = \"$SNOWFLAKE_ACCOUNT\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.user = \"$SNOWFLAKE_DBT_USER\"" -i dbt/profiles.yml
       yq eval ".snowflake.outputs.transformation.private_key_passphrase = \"$SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE\"" -i dbt/profiles.yml
