@@ -21,12 +21,15 @@ with oldest_download_per_piece_and_user as (
         case when (cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%') then split_part(split_part(cfs.page_url, 'utm_campaign=', 2), '&', 1) end as linkedin_download_camp,
         case when (cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%') then coalesce(c.property_utm_content, '/resources/international-hiring')
             else split_part(split_part(cfs.page_url,'deel.com',2),'?',1) end as page_url,
-        case when (cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%') then coalesce(initcap(replace(split_part(c.property_utm_content, '/resources/', 2), '-', ' ')), 'International Hiring')
+        case when cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%' and c.property_utm_content ilike '%recursos%' then coalesce(initcap(replace(split_part(c.property_utm_content, '/recursos/', 2), '-', ' ')), 'International Hiring')
+            when (cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%') then coalesce(initcap(replace(split_part(c.property_utm_content, '/resources/', 2), '-', ' ')), 'International Hiring')
+            when cfs.page_url ilike '%recursos%' then initcap(replace(split_part(split_part(cfs.page_url, '?', 1), '/', 6), '-', ' '))
             else iff(split_part(split_part(cfs.page_url, '?', 1), '/', 4) = 'state-of-global-hiring-2021',
                 initcap(replace(split_part(split_part(cfs.page_url, '?', 1), '/', 4), '-', ' ')),
                 initcap(replace(split_part(split_part(cfs.page_url, '?', 1), '/', 5), '-', ' ')) ) end as gated_asset,
-        case when (cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%') then coalesce(split_part(c.property_utm_content, '/resources/', 1), 'en')
-            else iff(split_part(split_part(cfs.page_url, '?', 1), '/', 4) in ('deel-resources', 'state-of-global-hiring-2021'),
+        case when cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%' and c.property_utm_content ilike '%recursos%' then coalesce(split_part(c.property_utm_content, '/recursos/', 1), 'en')
+            when cfs.page_url ilike '%download%' and cfs.page_url ilike '%linkedin%' then 'en'
+            else iff(split_part(split_part(cfs.page_url, '?', 1), '/', 4) in ('deel-resources', 'state-of-global-hiring-2021', 'resources'),
                 'en',
                 split_part(split_part(cfs.page_url, '?', 1), '/', 4)) end as language_variant
     from --raw.hubspot.contact_form_submission cfs
@@ -59,6 +62,7 @@ select
     op.linkedin_download_camp
 from
     oldest_download_per_piece_and_user op
-    left join {{ source('hubspot','contact') }} as c
+    left join --raw.hubspot.contact c
+        {{ source('hubspot','contact') }} as c
         on op.contact_id = c.id
     where not contact_email ilike any('%deel.com%', 'asd@sad.com', 'asdas@asdsa.com')
