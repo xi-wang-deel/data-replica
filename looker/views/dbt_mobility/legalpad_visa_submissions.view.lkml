@@ -186,10 +186,17 @@ view: legalpad_visa_submissions {
   }
 
 
-  measure: final_result_rate {
+  measure: final_result_rate_approval {
     type: number
-    value_format_name: percent_2
+    value_format_name: percent_1
     sql: ${sum_approvals} / ${count};;
+    drill_fields: [sub_name, case_type, case_status, sub_result]
+  }
+
+  measure: final_result_rate_denial {
+    type: number
+    value_format_name: percent_1
+    sql: ${sum_denials} / ${count};;
     drill_fields: [sub_name, case_type, case_status, sub_result]
   }
 }

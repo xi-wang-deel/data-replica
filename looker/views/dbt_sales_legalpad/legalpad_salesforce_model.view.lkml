@@ -166,6 +166,11 @@ view: legalpad_salesforce_model {
     sql: ${TABLE}."FORECAST_CATEGORY_NAME" ;;
   }
 
+  dimension: has_moved_through_stages {
+    type: string
+    sql: ${TABLE}."HAS_MOVED_THROUGH_STAGES" ;;
+  }
+
   dimension: how_can_we_help {
     type: string
     sql: ${TABLE}."HOW_CAN_WE_HELP" ;;
