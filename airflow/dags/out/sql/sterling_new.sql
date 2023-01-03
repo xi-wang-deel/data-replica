@@ -12,7 +12,7 @@ select
     employee_email as email,
     null as alternate_email,
     first_name,
-    null as middle_name,
+    middle_name,
     last_name,
     null as known_as,
     gender,
@@ -21,8 +21,8 @@ select
     street as residential_address1,
     null as residential_address2,
     city as residential_city,
-    working_province as residential_province,
-    working_country as residential_country,
+    residential_province,
+    residential_country,
     zip as residential_postal_code,
     case
         when working_province = 'ON' then 'Ontario'
@@ -50,6 +50,7 @@ select
     replace(replace(round(salary, 2)::text, '.', ''), ',', '') as annual_salary,
     salary_effective_at::date as salary_effective_date,
     company_name as benefit_class,
+    concat(coalesce(legal_company_name_clean}, ''), ' - ', coalesce(split_part(health_plan, ' ', 1), '')) as benefit_class,
     benefit_start_date::date as benefit_effective_date,
     confirmed_benefit_end_date::date as benefit_end_date,
     -- health_plan as plan_name,

@@ -32,6 +32,7 @@ select
     -- Personal details
     ec.employee_legal_name,
     p.first_name,
+    coninfo.middle_name,
     p.last_name,
     p.birth_date,
     p.street,
@@ -56,6 +57,8 @@ select
     ec.salary_effective_at,
 
     -- Sterling (Canada)
+    p.residential_province,
+    p.residential_country,
     coalesce(ec.employment_state, p.residential_province) as working_province,
     coun.name as working_country,
     org.legal_company_name_clean,
