@@ -14,6 +14,7 @@ cases as (
     select
         c.sf_case_id,
         c.case_type,
+        c.primary_product_type,
         c.case_owner_id,
         c.case_owner,
         c.job_title,
@@ -29,7 +30,7 @@ cases as (
     from
         {{ ref("int_salesforce_legalpad_cases") }} as c
         left join {{ ref("int_salesforce_legalpad_products_pricebook") }} as p
-            on p.case_type = c.case_type
+            on p.product_id = c.primary_product_type
     where c.case_stage not in ('Payment Validation', 'Intakes', 'Case Strategy')
         and c.case_type not in ('Prem Upgrade')
 ),
@@ -52,6 +53,7 @@ join_ctes as (
     select distinct
         c.sf_case_id,
         c.case_type,
+        c.primary_product_type,
         c.case_owner_id,
         c.case_owner,
         c.job_title,

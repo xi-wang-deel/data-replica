@@ -92,6 +92,7 @@ join_all_objects as (
         stg_salesforce_case.sf_case_id,
         stg_salesforce_case.case_number,
         stg_salesforce_case.case_record_subtype_c as case_type,
+        stg_salesforce_case.product_to_case_relationship_c as primary_product_type,
         stg_salesforce_case.status as case_status,
         stg_salesforce_case.stage_c as case_stage,
         stg_salesforce_case.substage_c as case_substage,
