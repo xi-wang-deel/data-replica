@@ -638,20 +638,6 @@ with base_stream_union as (
     union all
 
     select
-        46 as revenue_stream_id,
-        'pspRevShare' as revenue_stream,
-        'PSP Rev share' as revenue_category,
-        'PSP Rev share' as bod_revenue_category,
-        'Company' as revenue_type,
-        1 as active,
-        true as is_mrr,
-        true as is_arr,
-        '2022-10-01' as valid_from,
-        '2999-12-31' as valid_to
-
-    union all
-
-    select
         47 as revenue_stream_id,
         'partnershipRevShare' as revenue_stream,
         'Partnership Rev share' as revenue_category,
@@ -669,6 +655,20 @@ with base_stream_union as (
         'legalConsulting' as revenue_stream,
         'Legal consulting' as revenue_category,
         'Legal consulting' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-10-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        49 as revenue_stream_id,
+        'payoneerRevShare' as revenue_stream,
+        'PSP Rev share' as revenue_category,
+        'PSP Rev share' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
         true as is_mrr,

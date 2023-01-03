@@ -662,32 +662,6 @@ with revenue_union as (
 
     union all
     select
-        null as transaction_id,
-        null as invoice_id,
-        null as invoice_oid,
-        contract_id,
-        41 as revenue_stream_id,
-        null as payment_method,
-        null as profile_id,
-        null as team_id,
-        false as is_card_transaction,
-        event_timestamp::date as revenue_date,
-        event_timestamp::date as sales_revenue_date,
-        'premium_share_revenue' as type,
-        'USD',
-        revenue_premium_share_usd,
-        revenue_premium_share_usd,
-        1 as fx_rate
-    from {{ ref('base_eor_healthcare_events') }}
-    where
-        revenue_premium_share_usd > 0
-        and revenue_date <= '{{ max_date }}'
-    {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}'
-    {% endif %}
-
-    union all
-    select
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -712,6 +686,7 @@ with revenue_union as (
     {% endif %}
 
     union all
+
     select
         null as transaction_id,
         invoice_id,
@@ -732,7 +707,6 @@ with revenue_union as (
     from {{ source('google_sheets', 'revenues_manual_input') }}
     where
         revenue_date <= '{{ max_date }}'
-        and revenue_stream_id not in (41)
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
