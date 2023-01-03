@@ -115,6 +115,17 @@ core_ops_slas as (
     from
         slas
     group by 1
+),
+
+zd_domain_for_escalations as (
+    select
+       jl.jira_issue_id,
+       t.custom_domain as zd_escalated_ticket_domain
+    from
+        {{ ref('zd_jira_links') }} as jl
+        left join {{ ref('zd_tickets') }} as t
+            on jl.ticket_id = t.id
+    qualify row_number() over(partition by jl.jira_issue_id order by jl.jira_link_created_at asc) = 1
 )
 
 select
@@ -287,7 +298,9 @@ select
     ji.customer_tier,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
-    core_ops_slas.is_any_coreops_sla_breached
+    core_ops_slas.is_any_coreops_sla_breached,
+    zdd.zd_escalated_ticket_domain
+
 
 from {{ ref('jira_issues') }} ji
     left join escalated_info ei
@@ -302,4 +315,6 @@ from {{ ref('jira_issues') }} ji
         on lab.issue_id = ji.issue_id
     left join core_ops_slas
         on core_ops_slas.issue_id = ji.issue_id and ops_service_help_desk_subgroup = 'Core Operations Service Desk'
--- test
+    left join zd_domain_for_escalations as zdd
+        on zdd.jira_issue_id = ji.issue_id
+

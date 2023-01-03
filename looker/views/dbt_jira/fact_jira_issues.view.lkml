@@ -849,6 +849,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."ISSUE_DOMAIN";;
   }
 
+  dimension: zd_escalated_ticket_domain {
+    type: string
+    sql: ${TABLE}."ZD_ESCALATED_TICKET_DOMAIN";;
+  }
+
   dimension: is_l3_escalated {
     type: yesno
     sql: ${TABLE}."IS_L3_ESCALATED";;

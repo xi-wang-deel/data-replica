@@ -1281,6 +1281,27 @@ view: tickets{
     sql:${TABLE}.product_area;;
   }
 
+  dimension: has_tag_client_churn_risk {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."HAS_TAG_CLIENT_CHURN_RISK" = 1 then true else false end;;
+    description: "Tickets with tag client_churn_risk."
+  }
+
+  dimension: has_tag_csm_to_call_client_or_request_to_call_client {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."HAS_TAG_CSM_TO_CALL_CLIENT_OR_REQUEST_TO_CALL_CLIENT" = 1 then true else false end;;
+    description: "Tickets with tag csm_to_call_client or request_to_call_client."
+  }
+
+  dimension: has_tag_upset_client {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: case when ${TABLE}."HAS_TAG_UPSET_CLIENT" = 1 then true else false end;;
+    description: "Tickets with tag upset_client."
+  }
+
   dimension: has_poa_tag {
     group_label: "BO dimensions"
     type: yesno
@@ -1650,6 +1671,54 @@ view: tickets{
     sql: ${id};;
     drill_fields: [ticket_detail*]
     description: "Count tickets sent to Fastlane"
+  }
+
+  measure: count_cx_escalated_to_csm {
+    group_label: "CX to CSM measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_csm
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with CSM Escalation tags in ZD"
+  }
+
+  measure: count_tickets_with_tag_client_churn_risk {
+    group_label: "CX to CSM measures"
+    type: count_distinct
+    filters: {
+      field: has_tag_client_churn_risk
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with client_churn_risk tag in ZD"
+  }
+
+  measure: count_tickets_with_tag_csm_to_call_client_or_request_to_call_client {
+    group_label: "CX to CSM measures"
+    type: count_distinct
+    filters: {
+      field: has_tag_csm_to_call_client_or_request_to_call_client
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with csm_to_call_client_or_request_to_call_client tags in ZD"
+  }
+
+  measure: count_tickets_with_tag_upset_client {
+    group_label: "CX to CSM measures"
+    type: count_distinct
+    filters: {
+      field: has_tag_upset_client
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with upset_client tag in ZD"
   }
 
   measure: count_norah_tickets {
@@ -3217,7 +3286,6 @@ view: tickets{
     sql: case when ${TABLE}.tags_l2_misecalated = 1 then true else false end;;
     description: "Tickets with a tag of l2_misecalated."
   }
-
 
   dimension: was_incorrectly_escalated {
     group_label: "CX dimensions"

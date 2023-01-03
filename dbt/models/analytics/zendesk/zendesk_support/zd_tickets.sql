@@ -59,13 +59,17 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('contractor_profiletype') then 1 else 0 end) as tags_contractor_profiletype,
         sum(case when tg.tag in ('fastlane_approved') then 1 else 0 end) as tags_fastlane_approved,
         sum(case when tg.tag in ('fastlane_declined') then 1 else 0 end) as tags_fastlane_declined,
-        sum(case when tg.tag in ('l2_misecalated') then 1 else 0 end) as tags_l2_misecalated
+        sum(case when tg.tag in ('l2_misecalated') then 1 else 0 end) as tags_l2_misecalated,
+        sum(case when tg.tag in ('client_churn_risk') then 1 else 0 end) as tags_client_churn_risk,
+        sum(case when tg.tag in ('csm_to_call_client', 'request_to_call_client') then 1 else 0 end) as tags_csm_to_call_client_or_request_to_call_client,
+        sum(case when tg.tag in ('upset_client') then 1 else 0 end) as tags_upset_client
 
 
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
     where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update',
-                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket', 'escalated_from_support', 'deescalate_to_support', 'tier_1', 'tier_2', 'strategic', 'admin_vip', 'admin_reduced_trust', 'client_profiletype', 'employee_profiletype', 'contractor_profiletype', 'fastlane_declined', 'fastlane_approved', 'l2_misecalated')
+                    'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket', 'escalated_from_support', 'deescalate_to_support', 'tier_1', 'tier_2', 'strategic', 'admin_vip', 'admin_reduced_trust', 'client_profiletype', 'employee_profiletype',
+                    'contractor_profiletype', 'fastlane_declined', 'fastlane_approved', 'l2_misecalated', 'client_churn_risk', 'csm_to_call_client', 'request_to_call_client', 'upset_client')
     group by 1
 ),
 
@@ -402,6 +406,9 @@ base as (
         tg.tag_layla as is_layla,
         tg.tag_long_hold_exit as is_long_hold_exit,
         tg.tag_reopened_by_jira_update as is_reopened_by_jira_update,
+        tg.tags_client_churn_risk as has_tag_client_churn_risk,
+        tg.tags_csm_to_call_client_or_request_to_call_client as has_tag_csm_to_call_client_or_request_to_call_client,
+        tg.tags_upset_client as has_tag_upset_client,
         tg.tag_poa,
         tg.tag_advance,
         tg.tag_eor_quote,
@@ -696,6 +703,7 @@ select
     t.custom_side_ticket_id,
     case
         when t.custom_domain = '' then t.root_cause_domain_mapping
+        when t.custom_domain = 'hris_domain' then 'hris_core_domain'
         else coalesce(t.custom_domain, t.root_cause_domain_mapping)
     end as custom_domain,
     t.domain_product_team_mapping,
@@ -754,6 +762,9 @@ select
     t.is_layla,
     t.is_long_hold_exit,
     t.is_reopened_by_jira_update,
+    t.has_tag_client_churn_risk,
+    t.has_tag_csm_to_call_client_or_request_to_call_client,
+    t.has_tag_upset_client,
     t.tag_poa,
     t.tag_advance,
     t.tag_eor_quote,
