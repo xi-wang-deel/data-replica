@@ -50,6 +50,8 @@ select
     eor_employee_signature,
     employee_signature,
     client_signature,
+    work_schedule,
+    sick_leave_days,
     row_number() over(partition by eor_contract_id order by created_at asc) as amendments_order,
     iff(row_number() over(partition by eor_contract_id order by created_at desc) = 1 and amendments_order != 1, true, false) as is_last_amendment,
     case

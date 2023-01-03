@@ -54,6 +54,8 @@ select
     clientsignature as client_signature,
     voiditems as void_items,
     data,
+    workschedule as work_schedule,
+    sick_leave_days,
     createdat as created_at,
     updatedat as updated_at,
     deletedat as deleted_at,
