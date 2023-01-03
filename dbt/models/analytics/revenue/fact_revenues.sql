@@ -27,7 +27,7 @@ with base as (
         r.currency,
         i.amount_usd as invoice_amount_usd,
         round(r.fx_rate, 2) as fx_rate,
-        round(r.revenue_in_usd, 8) as revenue_in_usd,
+        round(r.revenue_in_usd, 8) as reve_in_usd,
         r.revenue_key,
         iff(i.pro_rata is not null, true, false) as is_pro_rata,
         i.pro_rata_percentage,
@@ -54,7 +54,7 @@ previous_account_owner_input as (
         b.account_owner_id,
         to_char(b.revenue_date, 'YYYY-MM') as mth,
         to_char(b.revenue_date, 'DD') as dd,
-        sum(b.revenue_in_usd) as rev
+        sum(b.reve_in_usd) as rev
     from base b
     group by 1,2,3,4
     qualify rank() over(partition by b.account_id, mth order by dd desc) = 1 -- Shuo's request: previous account owner, the one from the previous month or current active if there were not changes
@@ -92,7 +92,7 @@ fake_accounts_definition as ( -- fake: revenue generated only in one month, lowe
     select
         base.profile_id,
         count(distinct to_char(base.sales_revenue_date, 'YYYY-MM')) as unique_revenue_months,
-        sum(base.revenue_in_usd) as revenue_in_usd
+        sum(base.reve_in_usd) as reve_in_usd
     from base
         left join {{ ref('dim_profile') }} cl
             on cl.profile_id = base.profile_id
@@ -101,7 +101,7 @@ fake_accounts_definition as ( -- fake: revenue generated only in one month, lowe
         cl.profile_id is not null
     group by 1
     having
-        sum(base.revenue_in_usd) < 10
+        sum(base.reve_in_usd) < 10
         and count(distinct to_char(base.sales_revenue_date, 'YYYY-MM')) = 1
 ),
 
@@ -187,28 +187,9 @@ select
     b.revenue_in_local_currency,
     b.currency,
     b.fx_rate,
-    -- We didn't charge 294k on time, so finance decided to recognise the whole 294k amount in October, but split this based on benefit revenues in MRR
-    round(case
-            when b.revenue_stream_id = 41 and b.revenue_date < '2022-10-01' then 0
-            when b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-10' then 294235 / b.rows_in_mth_per_rev_stream -- split the whole amount so the sum makes sense
-            when b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-11' then 222432 / b.rows_in_mth_per_rev_stream
-            when b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = to_char(current_date(), 'YYYY-MM') then 0 -- don't recognise any benefits revenue in month in progress
-            else b.revenue_in_usd
-        end, 8) as revenue_in_usd,
-    round(case
-            when b.is_mrr = true and b.revenue_stream_id = 41 and b.revenue_date < '2022-10-01' then b.revenue_in_usd
-            when b.is_mrr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-10' then b.revenue_in_usd
-            when b.is_mrr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = to_char(current_date(), 'YYYY-MM') then 0 -- don't recognise any benefits revenue in month in progress
-            when b.is_mrr = true then b.revenue_in_usd
-            else 0
-        end, 8) as mrr_in_usd,
-    round(case
-            when b.is_arr = true and b.revenue_stream_id = 41 and b.revenue_date < '2022-10-01' then b.revenue_in_usd
-            when b.is_arr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = '2022-10' then b.revenue_in_usd
-            when b.is_arr = true and b.revenue_stream_id = 41 and to_char(b.revenue_date, 'YYYY-MM') = to_char(current_date(), 'YYYY-MM') then 0 -- don't recognise any benefits revenue in month in progress
-            when b.is_arr = true then b.revenue_in_usd
-            else 0
-        end * 12, 8) as arr_in_usd,
+    b.reve_in_usd as revenue_in_usd,
+    b.reve_in_usd as mrr_in_usd,
+    b.reve_in_usd * 12 as arr_in_usd,
     b.revenue_key
 from
     base b

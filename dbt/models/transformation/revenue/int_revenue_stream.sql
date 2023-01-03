@@ -28,8 +28,8 @@ with base_stream_union as (
         'card' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        false as is_mrr,
-        false as is_arr,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -56,8 +56,8 @@ with base_stream_union as (
         'card' as bod_revenue_category,
         'Individual' as revenue_type,
         1 as active,
-        false as is_mrr,
-        false as is_arr,
+        true as is_mrr,
+        true as is_arr,
         '2000-01-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -532,8 +532,8 @@ with base_stream_union as (
         'Legalpad' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        false as is_mrr,
-        false as is_arr,
+        true as is_mrr,
+        true as is_arr,
         '2022-08-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -602,8 +602,8 @@ with base_stream_union as (
         'Background Checks Fee' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        false as is_mrr,
-        false as is_arr,
+        true as is_mrr,
+        true as is_arr,
         '2022-10-06' as valid_from,
         '2999-12-31' as valid_to
 
@@ -616,8 +616,8 @@ with base_stream_union as (
         'global_payroll' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
-        false as is_mrr,
-        false as is_arr,
+        true as is_mrr,
+        true as is_arr,
         '2021-10-01' as valid_from,
         '2999-12-31' as valid_to
 
@@ -633,6 +633,47 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2021-10-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        46 as revenue_stream_id,
+        'pspRevShare' as revenue_stream,
+        'PSP Rev share' as revenue_category,
+        'PSP Rev share' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-10-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        47 as revenue_stream_id,
+        'partnershipRevShare' as revenue_stream,
+        'Partnership Rev share' as revenue_category,
+        'Partnership Rev share' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-10-01' as valid_from,
+        '2999-12-31' as valid_to
+    union all
+
+    select
+        48 as revenue_stream_id,
+        'legalConsulting' as revenue_stream,
+        'Legal consulting' as revenue_category,
+        'Legal consulting' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-10-01' as valid_from,
         '2999-12-31' as valid_to
 )
 
