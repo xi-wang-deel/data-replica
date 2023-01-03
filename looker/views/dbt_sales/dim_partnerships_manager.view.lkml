@@ -28,6 +28,11 @@ view: dim_partnerships_manager {
     sql: ${TABLE}."PARTNER_TYPE" ;;
   }
 
+  dimension: account_type {
+    type: string
+    sql: ${TABLE}."ACCOUNT_TYPE" ;;
+  }
+
   dimension: partnership_team_opportunity_id {
     type: string
     sql: ${TABLE}."PARTNERSHIP_TEAM_OPPORTUNITY_ID" ;;
