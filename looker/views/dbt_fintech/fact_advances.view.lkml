@@ -74,6 +74,10 @@ view: fact_advances {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: is_overdue_for_over_2_days {
+    type: yesno
+    sql: ${TABLE}."IS_OVERDUE_FOR_OVER_2_DAYS" ;;
+  }
 
   dimension: approval_type {
     type: string
