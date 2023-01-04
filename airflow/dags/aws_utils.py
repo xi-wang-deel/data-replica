@@ -11,12 +11,14 @@ from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
 
 
-logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s: %(message)s')
+logging.basicConfig(level=logging.INFO,
+                    format='%(asctime)s %(name)s %(levelname)s: %(message)s')
 log = logging.getLogger(__name__)
 
 
 snowflake_config = BaseHook.get_connection("snowflake_conn")
 snowflake_extra = json.loads(snowflake_config.get_extra())
+
 
 def aws_secret(secret_id: str) -> str:
     """Returns a secrent string from AWS"""
@@ -25,19 +27,21 @@ def aws_secret(secret_id: str) -> str:
 
     secret_name = 'data/prod/doppler'
     hook = AwsBaseHook(client_type='secretsmanager')
-    client = hook.get_client_type('secretsmanager', region_name=snowflake_extra['region'])
+    client = hook.get_client_type(
+        'secretsmanager', region_name=snowflake_extra['region'])
     secret_response = client.get_secret_value(SecretId=secret_name)
-    
+
     if 'SecretString' not in secret_response:
-        raise Exception(f'Oops.. SecretString not found!\nResponse: {secret_response}')
+        raise Exception(
+            f'Oops.. SecretString not found!\nResponse: {secret_response}')
 
     secrets = json.loads(secret_response['SecretString'])
     return secrets[secret_id]
 
 
 class S3Interface(S3Hook):
-    
-    def __init__(self, bucket_name: str=Variable.get('s3_bucket')):
+
+    def __init__(self, bucket_name: str = Variable.get('s3_bucket')):
         super().__init__(aws_conn_id='s3_conn')
         self.bucket_name = bucket_name
 
@@ -48,24 +52,35 @@ class S3Interface(S3Hook):
         key_folder = Variable.get(folder_name, folder_name)
 
         return self.read_key(
-            key=key_folder + '/' + file_name, 
+            key=key_folder + '/' + file_name,
             bucket_name=self.bucket_name
         )
 
-    def write(self, file_path, key_folder=None, replace=True, s3_file_name=None, extra_args= None,encrypt=False,
-                  gzip=False,acl_policy=None) -> None:
+    def get_keys_list(self, prefix, max_items=None):
+        """
+        Get list of files under a prefix in s3
+        """
+        return self.list_keys(bucket_name=self.bucket_name, prefix=prefix, max_items=max_items)
+
+    def remove_files(self, keys):
+        """
+        Remove file (string) or list of files(list of strings) provided in keys parameter from s3
+        """
+        self.delete_objects(bucket=self.bucket_name, keys=keys)
+
+    def write(self, file_path, key_folder=None, replace=True, s3_file_name=None, extra_args=None, encrypt=False,
+              gzip=False, acl_policy=None) -> None:
         """
         Write file into a s3 folder
         TODO: Remove key_folder so that only filename is used
         """
         if not s3_file_name:
             s3_file_name = os.path.basename(file_path)
-        
 
         key = key_folder + '/' + s3_file_name if key_folder else s3_file_name
         filename = str(file_path)
-        log.info(f'Writing file "{s3_file_name}" to S3:{self.bucket_name}/{key}')
-        
+        log.info(
+            f'Writing file "{s3_file_name}" to S3:{self.bucket_name}/{key}')
 
         if not replace and self.check_for_key(key, self.bucket_name):
             raise ValueError("The key {key} already exists.".format(key=key))
@@ -84,7 +99,8 @@ class S3Interface(S3Hook):
             extra_args['ACL'] = acl_policy
 
         client = self.get_conn()
-        client.upload_file(filename, self.bucket_name, key, ExtraArgs=extra_args)
+        client.upload_file(filename, self.bucket_name,
+                           key, ExtraArgs=extra_args)
         return
 
     def stage(self, file_path, replace=True):
@@ -100,24 +116,27 @@ class S3Interface(S3Hook):
         folder_date = datetime.datetime.utcnow().strftime('%Y%m%d')
         file_date = datetime.datetime.utcnow().strftime('%Y-%m-%d_%H-%M-%S')
         archive_file_name = os.path.basename(file_path) \
-                .replace(f'.{file_type}', f'_{file_date}.{file_type}')
+            .replace(f'.{file_type}', f'_{file_date}.{file_type}')
 
         return self.write(file_path, f'archives/{s3_folder}/{folder_date}', replace, archive_file_name)
 
 
-def prep_copy_file(s3: S3Interface, files: list, archive_folder: str = None, archive: bool = True, do_truncate = True):
-    
-    raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW') # Remove the default after rebooking airflow
+def prep_copy_file(s3: S3Interface, files: list, archive_folder: str = None, archive: bool = True, do_truncate=True):
+
+    # Remove the default after rebooking airflow
+    raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW')
     copy_sql = f'use schema {raw_db}.api;'
-    
+
     for file_path in files:
-        if archive: s3.archive(file_path, archive_folder)
+        if archive:
+            s3.archive(file_path, archive_folder)
         s3.stage(file_path)
-        
+
         filename = os.path.basename(file_path)
         table_name = filename.replace('.csv', '')
         headers = get_csv_headers(file_path)
-        s3_stage = 's3_stage' if Variable.get('is_prod', 'false') == 'true' else 'dev_s3_stage'
+        s3_stage = 's3_stage' if Variable.get(
+            'is_prod', 'false') == 'true' else 'dev_s3_stage'
         sql_truncate = f"""          truncate table {raw_db}.api.{table_name};""" if do_truncate else ''
 
         copy_sql = copy_sql + sql_truncate + f"""
@@ -125,7 +144,7 @@ def prep_copy_file(s3: S3Interface, files: list, archive_folder: str = None, arc
             copy into {raw_db}.api.{table_name}({headers})
             from @{s3_stage}/{filename}
             file_format = (format_name = csv_format skip_header = 1 FIELD_OPTIONALLY_ENCLOSED_BY = '"');
-        """  
+        """
     return copy_sql
 
 
@@ -134,4 +153,3 @@ def get_csv_headers(file_path: str) -> str:
         headers = f.readline()
 
     return headers.rstrip('\n').upper()
-
