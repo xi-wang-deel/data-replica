@@ -44,7 +44,7 @@ def main():
             folder = key.rsplit('/', 1)[0]
             filename = key.rsplit('/', 1)[1]
             fx = s3.read(folder, filename)
-            temp_result, column_list = get_json(fx)
+            temp_result, column_list = get_json(fx,column_list)
             final_dict_list.extend(temp_result)
 
     column_list = list(column_list)
