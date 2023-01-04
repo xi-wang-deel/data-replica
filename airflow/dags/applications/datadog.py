@@ -2,8 +2,8 @@ import logging
 import os
 import json
 from datetime import datetime
-from tkinter import Variable
 
+from airflow.models import Variable
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
