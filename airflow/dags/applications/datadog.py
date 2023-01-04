@@ -24,20 +24,28 @@ from slack_utils import slack_alert
 
 def main():
     file_limit = int(Variable.get('DATADOG_FILES_READ_LIMIT', '100'))
+    s3_prefix = Variable.get('DATADOG_FILES_S3_PREFIX', 'staging/datadog')
     s3 = S3Interface('deel-data')
 
+
     s3_keys_list = s3.get_keys_list(
-        prefix='staging/datadog', max_items=file_limit)
+        prefix=s3_prefix, max_items=file_limit)
+    if s3_prefix in s3_keys_list:
+        s3_keys_list.remove(s3_prefix)
+    if s3_prefix + '/' in s3_keys_list:
+        s3_keys_list.remove(s3_prefix + '/')
+        
     logging.info('S3 Keys')
     logging.info(s3_keys_list)
     final_dict_list = []
     column_list = set()
     for key in s3_keys_list:
-        filename = key.rsplit(',', 1)[1]
-        folder = key.rsplit(',', 1)[0]
-        fx = s3.read(folder, filename)
-        temp_result, column_list = get_json(fx)
-        final_dict_list.extend(temp_result)
+        if len(key.rsplit('/', 1)) > 1:
+            folder = key.rsplit('/', 1)[0]
+            filename = key.rsplit('/', 1)[1]
+            fx = s3.read(folder, filename)
+            temp_result, column_list = get_json(fx)
+            final_dict_list.extend(temp_result)
 
     column_list = list(column_list)
     logging.info('Column List : ')
