@@ -17,16 +17,16 @@ with source as (
         city,
 
         -- numerics
-        initial_approval as initial_approvals,
-        continuing_approval as continuing_approvals,
-        initial_denial as initial_denials,
-        continuing_denial as continuing_denials,
-        naics,
-        zip,
-        tax_id,
+        try_cast(initial_approval as integer)  as initial_approvals,
+        try_cast(continuing_approval as integer) as continuing_approvals,
+        try_cast(initial_denial as integer) as initial_denials,
+        try_cast(continuing_denial as integer) as continuing_denials,
+        try_cast(naics as integer) as naics,
+        try_cast(zip as integer) as zip,
+        try_cast(tax_id as integer) as tax_id,
 
         -- dates
-        fiscal_year,
+        try_cast(fiscal_year as integer) as fiscal_year,
         _fivetran_synced
     from {{ source('google_sheets_legalpad', 'h1b_historical_2022') }}
     )
