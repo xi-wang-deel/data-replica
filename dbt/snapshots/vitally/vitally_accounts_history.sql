@@ -149,11 +149,12 @@ pts_contracts as ( -- pull in pts table and aggregate per org by contract type
     group by 1, 2
 ),
 
-integrations_list as (
+integrations_list as ( --latest active integration status per org
     select
         organization_id,
         listagg(distinct type || '-' || status,', ') as integrations
-    from {{ ref('base_integrations') }}
+    from {{ ref('fact_integrations_activity') }}
+    where date = current_date()
     group by 1
 ),
 

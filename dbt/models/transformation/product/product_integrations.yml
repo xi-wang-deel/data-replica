@@ -2,11 +2,7 @@ version: 2
 
 models:
     - name: dim_contracts_activity
-      description: contracts activities details by date
-    - name: product_accounting_integrations
-      description: All information regarding accounting integrations
-    - name: product_hr_integrations
-      description: All information regarding hr integrations
+      description: contracts activities details by dates
     - name: legal_entities_tax_1099_forms
       description: All information regarding US 1099 Tax Forms
     - name: legal_entities_details_tax_1099

@@ -6,7 +6,6 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
-include: "../views/dbt_product/integrations/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
 include: "../views/dbt_product/tax_forms/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
@@ -203,90 +202,6 @@ explore: revenues {
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-}
-
-## deprecated, to delete
-explore: integrations {
-  label: "Integrations"
-  join: fact_organization_activity {
-    type: full_outer
-    sql_on: ${fact_organization_activity.organization_id} = ${integrations.organization_id}
-      and ${fact_organization_activity.activity_month} = ${integrations.day_month};;
-    relationship: one_to_one
-  }
-
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ifnull(${fact_organization_activity.organization_id},${integrations.organization_id});; ### use ifnull for the full outer join
-  }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
-
-  join: client_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.legal_entity_country_code} = ${client_country.alpha_2} ;;
-  }
-
-  join: churn_and_retention {
-    from: churn_and_retention
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${churn_and_retention.organization_id} ;;
-  }
-}
-
-## deprecated, to delete
-explore: integrations_revenues {
-  label: "Integrations Revenues"
-  from: integrations
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${integrations_revenues.organization_id} = ${organization.id} ;;
-  }
-
-  join: revenues {
-    from: revenues
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${revenues.organization_id} ;;
-  }
-
-  join: revenue_stream {
-    from: dim_revenue_stream
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
-  }
-}
-
-## deprecated, to delete
-explore: integrations_invoices {
-  label: "Integrations Invoices"
-  from: derived_monthly_integrations_count
-  join: fact_organization_activity {
-    from: fact_organization_activity
-    type: full_outer
-    relationship: one_to_one
-    sql_on: ${fact_organization_activity.organization_id} = ${integrations_invoices.organization_id}
-      and ${fact_organization_activity.activity_month} = ${integrations_invoices.month_month};;
   }
 }
 
