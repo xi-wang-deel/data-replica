@@ -53,7 +53,7 @@ join_ctes as (
     select distinct
         c.sf_case_id,
         c.case_type,
-        c.primary_product_type,
+        c.product_name,
         c.case_owner_id,
         c.case_owner,
         c.job_title,
@@ -61,25 +61,59 @@ join_ctes as (
         c.case_stage,
         c.case_substage,
         c.case_create_date,
-        c.case_production_start_date,
-        c.case_production_end_date,
         c.case_closed_date,
         s.field_change_date as case_shipped_date,
+        c.unit_price as full_service_price,
         case
-            when c.case_closed_date is null then s.field_change_date
-            else c.case_closed_date
-        end as clean_date,
-        c.product_name,
-        c.unit_price as service_price,
-        case
-            when c.case_closed_date is null then (c.unit_price * 0.75)
+            when c.case_closed_date is not null then (c.unit_price * 0.25)
             else c.unit_price
-        end as service_price_contribution
+        end as service_price_contribution_25,
+        case
+            when s.field_change_date is not null then (c.unit_price * 0.75)
+            else 0
+        end as service_price_contribution_75
     from
         cases as c
         left join stage_field_history as s
             on s.sf_case_id = c.sf_case_id
+),
+
+pivot_union as (
+    select
+        sf_case_id,
+        case_type,
+        product_name,
+        case_owner_id,
+        case_owner,
+        job_title,
+        case_status,
+        case_stage,
+        case_substage,
+        case_create_date,
+        case_shipped_date as contribution_date,
+        service_price_contribution_75 as service_price_contribution
+    from
+        join_ctes
+
+    union
+
+    select
+        sf_case_id,
+        case_type,
+        product_name,
+        case_owner_id,
+        case_owner,
+        job_title,
+        case_status,
+        case_stage,
+        case_substage,
+        case_create_date,
+        case_closed_date as contribution_date,
+        service_price_contribution_25 as service_price_contribution
+    from
+        join_ctes
 )
 
 select *
-from join_ctes
+from pivot_union
+order by sf_case_id
