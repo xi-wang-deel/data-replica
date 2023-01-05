@@ -65,28 +65,30 @@ dim_orgs as (
     where do.is_fake_org = false
 ),
 
-fact_org_activity as (
+contract_join_and_filter as (
     select
-        organization_id
-    from {{ ref("fact_organization_activity") }}
-    where date = '2022-11-01'
+        dim_orgs.organization_id,
+        dim_orgs.legal_company_name_clean,
+        dim_orgs.account_id,
+        dim_orgs.account_name,
+        dim_orgs.website,
+        dim_orgs.company_size_segment,
+        dim_orgs.company_segment,
+        dim_orgs.csm_id,
+        dim_orgs.csm,
+        dim_orgs.csm_email,
+        dim_orgs.cs_customer_tier,
+        dim_orgs.total_h1b_approvals
+    from
+        dim_orgs
+        left join {{ ref("fact_organization_activity") }} as foa
+            on foa.organization_id = dim_orgs.organization_id
+    where
+        foa.date = '2022-11-01'
+        and foa.total_contracts_payable > 0
+        and dim_orgs.employer_lc is not null
+        and dim_orgs.account_id is not null
 )
 
-select
-    dim_orgs.organization_id,
-    dim_orgs.legal_company_name_clean,
-    dim_orgs.account_id,
-    dim_orgs.account_name,
-    dim_orgs.website,
-    dim_orgs.company_size_segment,
-    dim_orgs.company_segment,
-    dim_orgs.csm_id,
-    dim_orgs.csm,
-    dim_orgs.csm_email,
-    dim_orgs.cs_customer_tier,
-    dim_orgs.total_h1b_approvals
-from dim_orgs
-where
-    dim_orgs.employer_lc is not null
-    and dim_orgs.account_id is not null
-
+select *
+from contract_join_and_filter
