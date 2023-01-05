@@ -37,6 +37,7 @@ select
     latest_active_contracts_change,
     latest_paid_contracts_change,
     latest_paid_contracts_diff,
+    last_churn_month,
     churn_predicted_probability,
     churn_predicted_at,
     pts_target_first_payment_date,

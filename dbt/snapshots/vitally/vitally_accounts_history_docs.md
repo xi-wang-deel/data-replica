@@ -122,6 +122,10 @@ Percent (%) change in paid contracts between the previous month and the current 
 Difference in number of contracts between the previous month and the current month.
 {% enddocs %}
 
+{% docs vitally_accounts_history__last_churn_month %}
+Month that most recent churn event was recorded. This does not include the current incomplete month.
+{% enddocs %}
+
 {% docs vitally_accounts_history__churn_predicted_probability %}
 Probability that an organization is going to churn in an upcoming month.
 {% enddocs %}

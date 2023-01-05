@@ -116,6 +116,10 @@ snapshots:
         description: |
           {{ doc("vitally_accounts_history__latest_paid_contracts_diff") }}
 
+      - name: last_churn_month
+        description: |
+          {{ doc("vitally_accounts_history__last_churn_month") }}
+
       - name: churn_predicted_probability
         description: |
           {{ doc("vitally_accounts_history__churn_predicted_probability") }}

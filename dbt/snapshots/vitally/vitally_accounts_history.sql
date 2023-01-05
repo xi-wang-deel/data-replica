@@ -163,6 +163,17 @@ org_churn_prediction as (
     from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
 ),
 
+last_churn_month as (
+    select
+        organization_id,
+        max(analysed_month) as last_churn_month
+    from {{ ref('churn_and_retention_2mth_org_level') }}
+    where
+        analysed_month < date_trunc(month, current_date())
+        and activity_type = 'Churn 2 mths'
+    group by 1
+),
+
 ic_addressable_terminations as (
     select
         organization_id,
@@ -208,6 +219,7 @@ select
        round((ifnull(cs.count_total_contracts_active,0) - ifnull(lmac.prev_contracts_active,0)) / nullif(lmac.prev_contracts_active,0),2) as latest_active_contracts_change,
        lpcc.latest_paid_contracts_change,
        lpcc.latest_paid_contracts_diff,
+       lcm.last_churn_month,
        ocp.churn_predicted_probability,
        ocp.churn_predicted_at,
 
@@ -318,6 +330,8 @@ from
         on ocp.organization_id = po.organization_id
     left join ic_addressable_terminations as iat
         on iat.organization_id = po.organization_id
+    left join last_churn_month as lcm
+        on lcm.organization_id = po.organization_id
 
 
 {% endsnapshot %}
