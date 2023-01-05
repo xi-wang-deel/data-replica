@@ -53,7 +53,8 @@ base_by_organization as (
         round(div0null(sum(invoice.sum_amount_usd_fx), sum(invoice.total_fx_invoices)),2) as amount_usd_fx_per_invoice,
         round(avg(invoice.fx_rate),3) as fx_rate,
         round(sum(invoice.total_fx_transactions),2) as total_fx_transactions,
-        sum(invoice.exchange_fee) as exchange_fee
+        sum(invoice.exchange_fee) as exchange_fee,
+        sum(invoice.sum_amount_usd_fx) as sum_amount_usd_fx
     from
         rev
         left join invoice
@@ -137,8 +138,17 @@ previous_and_next_revenue as (
         case
            when lead(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze + interval '1 month'
                then lead(exchange_fee) over(partition by profile_id order by mth_to_analyze)
-        end as next_exchange_fee
-
+        end as next_exchange_fee,
+    --sum_amount_fx
+            case
+           when lag(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze - interval '1 month'
+               then lag(sum_amount_usd_fx) over(partition by profile_id order by mth_to_analyze)
+        end as previous_sum_amount_usd_fx,
+        sum_amount_usd_fx,
+        case
+           when lead(mth_to_analyze) over(partition by profile_id order by mth_to_analyze) = mth_to_analyze + interval '1 month'
+               then lead(sum_amount_usd_fx) over(partition by profile_id order by mth_to_analyze)
+        end as next_sum_amount_usd_fx
     from base_by_organization
     order by 2
 ),
@@ -174,7 +184,11 @@ union_data as (
     --exchange_fee
         previous_exchange_fee,
         exchange_fee,
-        next_exchange_fee
+        next_exchange_fee,
+    --sum amount usd fx
+    previous_sum_amount_usd_fx,
+    sum_amount_usd_fx,
+    next_sum_amount_usd_fx
     from previous_and_next_revenue
 
     union
@@ -209,7 +223,11 @@ union_data as (
     --exchange_fee
         exchange_fee as previous_exchange_fee,
         next_exchange_fee as exchange_fee,
-        - 1 as next_exchange_fee
+        - 1 as next_exchange_fee,
+    --sum amount usd fx
+    sum_amount_usd_fx as previous_sum_amount_usd_fx,
+    next_sum_amount_usd_fx as sum_amount_usd_fx,
+    -1 as next_sum_amount_usd_fx
     from previous_and_next_revenue
     where next_revenue is null
 ),
@@ -231,6 +249,8 @@ final as (
         previous_total_fx_transactions,
         exchange_fee,
         previous_exchange_fee,
+        sum_amount_usd_fx,
+        previous_sum_amount_usd_fx,
     ---case when statement for level 1
         case
             when (coalesce(revenue_usd,0) = 0
