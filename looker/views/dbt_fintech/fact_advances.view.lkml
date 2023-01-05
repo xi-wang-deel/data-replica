@@ -189,6 +189,15 @@ view: fact_advances {
   #  MEASURES
   ######################
 
+  measure: count_is_overdue_for_over_2_days {
+    type: sum
+    sql: case
+          when ${is_overdue_for_over_2_days} then 1
+          else 0
+        end;;
+    drill_fields: [contractor_id, status]
+  }
+
   measure: total_advance_amount_requested {
     type: sum
     sql: ${advance_amount} ;;
