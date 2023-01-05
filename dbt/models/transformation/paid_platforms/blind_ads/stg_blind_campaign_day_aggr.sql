@@ -4,7 +4,7 @@
   }) }}
 
 select
-    date_from_parts(2000 + split_part(date,'/',3), split_part(date,'/',2), split_part(date,'/',1)) as day,
+    date_from_parts(2000 + split_part(date,'/',3), split_part(date,'/',1), split_part(date,'/',2)) as day,
     0 as campaign_id,
     line_item as campaign_name,
     'other_paid_social' as channel_group,

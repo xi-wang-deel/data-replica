@@ -4,7 +4,7 @@
   }) }}
 
 select
-    date_from_parts(2000 + split_part(date,'/',3), split_part(date,'/',2), split_part(date,'/',1)) as day,
+    date_from_parts(2000 + split_part(date,'/',3), split_part(date,'/',1), split_part(date,'/',2)) as day,
     case when country = 'Curacao' then 'Curaçao'
          when country = 'South Korea' then 'Korea, Democratic People''s Republic of'
          when country = 'Taiwan' then 'Taiwan, Province of China'
