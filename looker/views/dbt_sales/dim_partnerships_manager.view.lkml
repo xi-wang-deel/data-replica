@@ -1,15 +1,20 @@
 view: dim_partnerships_manager {
   sql_table_name: "DBT_SALES"."DIM_PARTNERSHIPS_MANAGER"
-    ;;
+  ;;
 
   dimension: account_name {
     type: string
     sql: ${TABLE}."ACCOUNT_NAME" ;;
   }
 
-  dimension: partner_ref_code {
+  dimension: account_id {
     type: string
     primary_key: yes
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
+
+  dimension: partner_ref_code {
+    type: string
     sql: ${TABLE}."PARTNER_REF_CODE" ;;
   }
 
@@ -43,13 +48,4 @@ view: dim_partnerships_manager {
     sql: ${TABLE}."OPPORTUNITY_TEAM_PARTNERSHIP_MANAGER" ;;
   }
 
-  dimension: account_team_partnership_manager {
-    type: string
-    sql: ${TABLE}."ACCOUNT_TEAM_PARTNERSHIP_MANAGER" ;;
-  }
-
-  measure: count {
-    type: count
-    drill_fields: []
-  }
 }

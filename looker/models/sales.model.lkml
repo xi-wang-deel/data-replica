@@ -166,8 +166,36 @@ explore: RevOp_DP_Leads_model {
     from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one
-    sql_on: ${inbound_leads.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+    sql_on: ${salesforce_model.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+    fields: [
+      partner_pricebook.account_id,
+      partner_pricebook.account_name,
+      partner_pricebook.account_type,
+      partner_pricebook.partner_channel,
+      partner_pricebook.partner_ref_code,
+      partner_pricebook.partner_type,
+      partner_pricebook.partnerships_manager
+    ]
+    sql_where: ${partner_pricebook.account_type} = 'Partner' and ${partner_pricebook.partner_ref_code} is not null
+      ;;
   }
+
+  join: opportunity_team_partnership_manager {
+    from: dim_partnerships_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_model.account_id} = ${opportunity_team_partnership_manager.account_id} ;;
+    fields: [
+      opportunity_team_partnership_manager.account_id,
+      opportunity_team_partnership_manager.account_name,
+      opportunity_team_partnership_manager.account_type,
+      opportunity_team_partnership_manager.partner_channel,
+      opportunity_team_partnership_manager.partner_ref_code,
+      opportunity_team_partnership_manager.partner_type,
+      opportunity_team_partnership_manager.opportunity_team_partnership_manager,
+      opportunity_team_partnership_manager.partnership_team_opportunity_id
+    ]
+    }
 
   join: lead_owner {
     from: dim_salesforce_user
