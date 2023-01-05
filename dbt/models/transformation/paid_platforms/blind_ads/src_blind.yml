@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: email
+    database: RAW
+    tables:
+      - name: blind_reports
+
+    freshness:
+      warn_after: {count: 24, period: hour}

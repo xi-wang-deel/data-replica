@@ -4,17 +4,89 @@
   }) }}
 
 with unioned as (
-    select * from {{ ref('stg_facebook_campaign_day_country_aggr') }}
+    select
+        day,
+        country,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        amount_usd
+    from {{ ref('stg_facebook_campaign_day_country_aggr') }}
     union all
-    select * from {{ ref('stg_bing_campaign_day_country_aggr') }}
+    select
+        day,
+        country,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        amount_usd
+    from {{ ref('stg_bing_campaign_day_country_aggr') }}
     union all
-    select * from {{ ref('stg_google_campaign_day_country_aggr') }}
+    select
+        day,
+        country,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        amount_usd
+    from {{ ref('stg_google_campaign_day_country_aggr') }}
     union all
-    select * from {{ ref('stg_linkedin_campaign_day_country_aggr') }}
+    select
+        day,
+        country,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        amount_usd
+    from {{ ref('stg_linkedin_campaign_day_country_aggr') }}
     union all
-    select * from {{ ref('stg_twitter_campaign_day_country_aggr') }}
+    select
+        day,
+        country,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        amount_usd
+    from {{ ref('stg_twitter_campaign_day_country_aggr') }}
     union all
-    select * from {{ ref('stg_bench_campaign_day_country_aggr') }}
+    select
+        day,
+        country,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        amount_usd
+    from {{ ref('stg_bench_campaign_day_country_aggr') }}
+    union all
+    select
+        day,
+        country,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        amount_usd
+    from {{ ref('stg_blind_campaign_day_country_aggr') }}
 )
 
 select

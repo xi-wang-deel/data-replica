@@ -86,6 +86,19 @@ with unioned as (
         conversions,
         amount_usd
     from {{ ref('stg_bench_campaign_day_aggr') }}
+    union all
+    select
+        day,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        engagements,
+        conversions,
+        amount_usd
+    from {{ ref('stg_blind_campaign_day_aggr') }}
 )
 
 select
