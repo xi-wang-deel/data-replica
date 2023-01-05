@@ -390,6 +390,14 @@ view: churn_contracts {
     link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}"}
   }
 
+  measure: pct_churned_mrr_reasons_provided {
+    group_label: "MRR Measures"
+    description: "% of churned MRR with the reason provided in vitally"
+    type: number
+    value_format_name: percent_2
+    sql: sum(case when ${TABLE}."CHURNED_REASON" not in ('null', '  ', 'No Value') and ${TABLE}."CHURNED_REASON" is not null then ${TABLE}."MRR_NO_PAYMENT" else 0 end) / sum(${TABLE}."MRR_NO_PAYMENT") ;;
+  }
+
   dimension: organization_activity_type {
     group_label: "Organization Dimensions"
     description: "Organization level activity defined using monthly revenue comparisons, as well as contract counts."
