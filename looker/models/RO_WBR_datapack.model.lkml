@@ -21,6 +21,10 @@ explore: paid_performance_weekly {
   view_name: paid_performance
 }
 
+explore: perks {
+  view_name: dim_perks
+}
+
 explore: leads_inbound_weekly {
   view_name: inbound_leads
   join: lead_country {
