@@ -134,7 +134,8 @@ select
         when ac.accountnumber = '400017' then 25                                            --payoutProviderFixed
         when ac.accountnumber = '400018' then 26                                            --payoutProviderVariable
         --when ac.accountnumber = '' then 27                                                --paypal
-        when ac.accountnumber = '400001' and tl.memo = 'SaaS fee' then 28                   --saasFees
+        when ac.accountnumber = '400001'
+        and tl.memo in ('SaaS fee', 'Deel service fees') then 28                            --saasFees
         when ac.accountnumber = '400001' and tl.memo = 'Deel transaction fee (%)' then 29   --serviceFees
         --when ac.accountnumber = '' then 30                                                --transferwiseFee
         --when ac.accountnumber = '' then 31                                                --transferwiseRevenue
