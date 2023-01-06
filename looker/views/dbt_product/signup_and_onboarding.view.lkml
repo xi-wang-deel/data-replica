@@ -223,6 +223,16 @@ view: signup_and_onboarding {
     sql: ${TABLE}."COMPLIANCE_DOCUMENTS_COMPLETED_DATETIME" ;;
   }
 
+  dimension: activated_30days_after_onboarding {
+    type: string
+    sql: ${TABLE}."ACTIVATED_30DAYS_AFTER_ONBOARDING" ;;
+  }
+
+  dimension: activated_60days_after_onboarding {
+    type: string
+    sql: ${TABLE}."ACTIVATED_60DAYS_AFTER_ONBOARDING" ;;
+  }
+
 
 ######## CUSTOM DIMENSIONS #########
 
@@ -526,5 +536,38 @@ view: signup_and_onboarding {
     type: number
     value_format: "0.0%"
     sql:  ${completed_compliance_documents_after_payment} / nullif(${total_profiles},0);;
+  }
+
+   measure: count_activated_30days_after_onboarding {
+    label: "Count Activated in 30 days after Onboarding"
+    type: count_distinct
+    sql:  case when ${activated_30days_after_onboarding} = 'yes' then ${profile_id} end ;;
+  }
+
+  measure: count_activated_60days_after_onboarding {
+    label: "Count Activated in 60 days after Onboarding"
+    type: count_distinct
+    sql:  case when ${activated_60days_after_onboarding} = 'yes' then ${profile_id} end ;;
+  }
+
+  measure: total_activated_30days__out_of_total_onboarded {
+    label: "Total Activated in 30 days over Total Onboarded"
+    type: number
+    value_format_name: percent_0
+    sql:  ${count_activated_30days_after_onboarding} / nullif(${count_onboarding_completions},0);;
+  }
+
+  measure: total_activated_60days__out_of_total_onboarded {
+    label: "Total Activated in 60 days over Total Onboarded"
+    type: number
+    value_format_name: percent_0
+    sql:  ${count_activated_60days_after_onboarding} / nullif(${count_onboarding_completions},0);;
+  }
+
+  measure: total_activated__out_of_total_onboarded {
+    label: "Total Activated over Total Onboarded"
+    type: number
+    value_format_name: percent_0
+    sql:  ${profiles_activated} / nullif(${count_onboarding_completions},0);;
   }
 }
