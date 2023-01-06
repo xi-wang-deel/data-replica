@@ -33,27 +33,49 @@ account_team as (
         team_member_role = 'Partner Manager'
         and is_deleted = false
         and team_member_name is not null
-)
+),
 
-select distinct
+users as (
+    select
+        user_id,
+        user_name as partnership_manager
+    from {{ ref('active_salesforce_users') }}
+    where
+        department = 'Partnerships'
+        and is_active = true
+    ),
+
+ref_code_partnership_manager as (
+    select
+        asa.partner_ref_code,
+        max(u.partnership_manager) as ref_code_partnership_manager
+    from
+        {{ ref('active_salesforce_accounts') }} as asa
+        left join users as u
+            on asa.owner_id = u.user_id
+    where asa.account_type = 'Partner'
+    group by 1
+    )
+
+    select distinct
         asa.account_id,
         asa.account_name,
         asa.partner_ref_code,
         asa.partner_channel,
         asa.partner_type,
         asa.account_type,
-        asu.user_name as partnerships_manager,
+        coalesce(u.partnership_manager,rcpm.ref_code_partnership_manager) as partnership_manager,
         ot.opportunity_id as partnership_team_opportunity_id,
         ot.opportunity_team_partnership_manager,
         at.account_team_partnership_manager
     from
         {{ ref('active_salesforce_accounts') }} as asa
-        left join {{ ref('active_salesforce_users') }} as asu
-            on asa.owner_id = asu.user_id
-            and asu.department = 'Partnerships'
-            and asu.is_active = true
+        left join users as u
+            on asa.owner_id = u.user_id
         left join opportunity_team as ot
             on ot.account_id = asa.account_id
         left join account_team as at
             on at.account_id = asa.account_id
-    qualify row_number() over (partition by asa.account_id order by asa.created_date desc) = 1
+        left join ref_code_partnership_manager as rcpm
+            on asa.partner_ref_code = rcpm.partner_ref_code
+        qualify row_number() over (partition by asa.account_id order by asa.created_date desc) = 1
