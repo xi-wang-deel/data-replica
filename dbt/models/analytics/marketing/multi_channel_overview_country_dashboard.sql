@@ -342,6 +342,10 @@ select
     f.period,
     f.region,
     f.tier,
+    case when f.tier in ('EMEA-T1a', 'EMEA-T1b') then 'EMEA-T1'
+         when f.tier in ('Africa-T1', 'Africa-T2') then 'Africa'
+         else f.tier
+    end as tier_group,
     f.country,
     f.channel_group,
     f.channel,
@@ -371,4 +375,4 @@ left join expected_rate_calculation_tier e
 left join last_month_revenue_per_org rpo
     on rpo.channel = f.channel
     and rpo.tier = f.tier
-group by 1,2,3,4,5,6,7
+group by 1,2,3,4,5,6,7,8
