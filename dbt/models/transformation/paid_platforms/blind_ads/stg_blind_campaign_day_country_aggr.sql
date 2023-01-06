@@ -20,4 +20,5 @@ select
     sum(ad_server_cpm_and_cpc_revenue_) as amount_usd
 from --raw.email.blind_reports
     {{ source('email', 'blind_reports') }}
+where date != 'Total'
 group by 1,2,3,4
