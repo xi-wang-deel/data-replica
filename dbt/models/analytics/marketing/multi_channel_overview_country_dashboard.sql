@@ -208,23 +208,23 @@ final_metrics as (
 expected_rate_calculation_base as (
     select distinct
         channel,
-        region
+        tier
     from final_metrics
     where period between dateadd(month, -9, current_date) and dateadd(month, -3, current_date)
         and channel is not null
-        and region is not null
+        and tier is not null
 ),
 
-expected_rate_calculation_region as (
+expected_rate_calculation_tier as (
     select
-        b.region,
+        b.tier,
         b.channel,
-        sum(f.demo_booked) as demo_booked_base_region,
-        sum(f.converted_to_opp) as converted_to_opp_base_region,
-        sum(f.opp_closed_won) as opp_closed_won_base_region
+        sum(f.demo_booked) as demo_booked_base_tier,
+        sum(f.converted_to_opp) as converted_to_opp_base_tier,
+        sum(f.opp_closed_won) as opp_closed_won_base_tier
     from expected_rate_calculation_base b
     left join final_metrics f
-        on b.region = f.region
+        on b.tier = f.tier
         and b.channel = f.channel
         and f.period between dateadd(month, -9, current_date) and dateadd(month, -3, current_date)
     group by 1,2
@@ -234,7 +234,7 @@ expected_rate_calculation_region as (
 last_month_revenue_per_org_base as (
     select
         org.organization_id,
-        dc.deel_region as region,
+        rt.region_tier as tier,
         concat(org.marketing_channel_first, '-', org.marketing_channel_last) as channel,
         sum(fr.revenue_in_usd) as total_rev
     from --analytics.dbt_revenue.fact_revenues fr
@@ -245,6 +245,10 @@ last_month_revenue_per_org_base as (
     left join --analytics.dbt.dim_country dc
         {{ ref('dim_country') }} as dc
         on dc.alpha_2 = org.legal_entity_country_code
+    left join --raw.google_sheets.dim_region_tiers rt
+        {{ source('google_sheets','dim_region_tiers') }} as rt
+        on dc.name = rt.country_name
+        and dc.deel_region = rt.deel_region
     where date_trunc(month, fr.revenue_date)::date = dateadd(month, -1, date_trunc(month, current_date))
         and (org.sf_stage != 'Onboarding' or org.sf_stage is null) --onboarding excluded
     group by 1,2,3
@@ -252,7 +256,7 @@ last_month_revenue_per_org_base as (
 
 last_month_revenue_per_org_marketing as (
     select
-        region,
+        tier,
         --total
         round(sum(total_rev)) as total_rev,
         count(distinct case when total_rev > 0 then organization_id end) as total_paid_org,
@@ -288,7 +292,7 @@ last_month_revenue_per_org_marketing as (
 
 last_month_revenue_per_org as (
     select
-        region,
+        tier,
         'facebook_paid_ads' as channel,
         sum(fb_touched_rev) as total_rev,
         sum(total_paid_fb_org) as total_paid_org,
@@ -297,7 +301,7 @@ last_month_revenue_per_org as (
     group by 1
     union
     select
-        region,
+        tier,
         'google_paid_ads' as channel,
         sum(google_touched_rev) as total_rev,
         sum(total_paid_google_org) as total_paid_org,
@@ -306,7 +310,7 @@ last_month_revenue_per_org as (
     group by 1
     union
     select
-        region,
+        tier,
         'linkedin_paid_ads' as channel,
         sum(li_touched_rev) as total_rev,
         sum(total_paid_li_org) as total_paid_org,
@@ -315,7 +319,7 @@ last_month_revenue_per_org as (
     group by 1
     union
     select
-        region,
+        tier,
         'bing_paid_ads' as channel,
         sum(bing_touched_rev) as total_rev,
         sum(total_paid_bing_org) as total_paid_org,
@@ -324,7 +328,7 @@ last_month_revenue_per_org as (
     group by 1
     union
     select
-        region,
+        tier,
         'twitter_paid_ads' as channel,
         sum(tw_touched_rev) as total_rev,
         sum(total_paid_tw_org) as total_paid_org,
@@ -353,18 +357,18 @@ select
     sum(f.impressions) as impressions,
     sum(f.clicks) as clicks,
     --expected ratio metrics
-    sum(e.demo_booked_base_region) as demo_booked_base_region,
-    sum(e.converted_to_opp_base_region) as converted_to_opp_base_region,
-    sum(e.opp_closed_won_base_region) as opp_closed_won_base_region,
+    iff(sum(e.converted_to_opp_base_tier) >= 20, sum(e.demo_booked_base_tier), null) as demo_booked_base_tier,
+    iff(sum(e.converted_to_opp_base_tier) >= 20, sum(e.converted_to_opp_base_tier), null) as converted_to_opp_base_tier,
+    iff(sum(e.converted_to_opp_base_tier) >= 20, sum(e.opp_closed_won_base_tier), null) as opp_closed_won_base_tier,
     --revenue per org metric
-    sum(rpo.total_rev) as total_rev,
-    sum(rpo.total_paid_org) as total_paid_org,
-    sum(rpo.revenue_per_org) as revenue_per_org
+    iff(sum(rpo.total_paid_org) >= 10, sum(rpo.total_rev), null) as total_rev,
+    iff(sum(rpo.total_paid_org) >= 10, sum(rpo.total_paid_org), null) as total_paid_org,
+    iff(sum(rpo.total_paid_org) >= 10, sum(rpo.revenue_per_org), null) as revenue_per_org
 from final_metrics f
-left join expected_rate_calculation_region e
-    on e.region = f.region
+left join expected_rate_calculation_tier e
+    on e.tier = f.tier
     and e.channel = f.channel
 left join last_month_revenue_per_org rpo
     on rpo.channel = f.channel
-    and rpo.region = f.region
+    and rpo.tier = f.tier
 group by 1,2,3,4,5,6,7

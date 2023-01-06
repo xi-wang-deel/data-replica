@@ -68,31 +68,24 @@ view: multi_channel_overview_country_dashboard {
   #---MEASURES---#
   ################
 
-  measure: demo_booked_base_region {
+  measure: demo_booked_base_tier {
     type: number
     value_format: "#########"
-    sql: sum(${TABLE}."DEMO_BOOKED_BASE_REGION")/count(${TABLE}."DEMO_BOOKED_BASE_REGION") ;;
+    sql: sum(${TABLE}."DEMO_BOOKED_BASE_TIER")/count(${TABLE}."DEMO_BOOKED_BASE_TIER") ;;
     drill_fields: []
   }
 
-  measure: converted_to_opp_base_region {
+  measure: converted_to_opp_base_tier {
     type: number
     value_format: "#########"
-    sql:
-    CASE WHEN ${TABLE}."CHANNEL" = 'linkedin_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN null
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN null
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'EMEA' THEN null
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'APAC' THEN null
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'LATAM' THEN null
-         ELSE sum(${TABLE}."CONVERTED_TO_OPP_BASE_REGION")/count(${TABLE}."CONVERTED_TO_OPP_BASE_REGION")
-    END ;;
+    sql: sum(${TABLE}."CONVERTED_TO_OPP_BASE_TIER")/count(${TABLE}."CONVERTED_TO_OPP_BASE_TIER") ;;
     drill_fields: []
   }
 
-  measure: opp_closed_won_base_region {
+  measure: opp_closed_won_base_tier {
     type: number
     value_format: "#########"
-    sql: sum(${TABLE}."OPP_CLOSED_WON_BASE_REGION")/count(${TABLE}."OPP_CLOSED_WON_BASE_REGION") ;;
+    sql: sum(${TABLE}."OPP_CLOSED_WON_BASE_TIER")/count(${TABLE}."OPP_CLOSED_WON_BASE_TIER") ;;
     drill_fields: []
   }
 
@@ -202,20 +195,20 @@ view: multi_channel_overview_country_dashboard {
     drill_fields: []
   }
 
-  measure: expected_opp_closed_won_region {
+  measure: expected_opp_closed_won_tier {
     type: number
     value_format: "#########"
-    sql: ${converted_to_opp} * NULLIF(${ratio_converted_to_opp_to_opp_closed_won_expected_region},0) ;;
+    sql: ${converted_to_opp} * NULLIF(${ratio_converted_to_opp_to_opp_closed_won_expected_tier},0) ;;
     drill_fields: []
   }
 
-  measure: expected_opp_closed_won_region_MTD {
+  measure: expected_opp_closed_won_tier_MTD {
     type: number
     value_format: "#########"
     sql:
     CASE WHEN
     date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${period_raw})
-    THEN ${converted_to_opp} * NULLIF(${ratio_converted_to_opp_to_opp_closed_won_expected_region},0) ELSE NULL END ;;
+    THEN ${converted_to_opp} * NULLIF(${ratio_converted_to_opp_to_opp_closed_won_expected_tier},0) ELSE NULL END ;;
     drill_fields: []
   }
 
@@ -320,10 +313,10 @@ view: multi_channel_overview_country_dashboard {
     sql: ${ad_spend}/NULLIF(${converted_to_opp},0) ;;
   }
 
-  measure: cost_per_expected_opp_closed_won_region {
+  measure: cost_per_expected_opp_closed_won_tier {
     type:  number
     value_format_name: usd
-    sql: ${ad_spend}/NULLIF(${expected_opp_closed_won_region},0) ;;
+    sql: ${ad_spend}/NULLIF(${expected_opp_closed_won_tier},0) ;;
   }
 
   measure: cost_per_opp_closed_won {
@@ -348,23 +341,16 @@ view: multi_channel_overview_country_dashboard {
 
   #---RATIOS---#
 
-  measure: ratio_demo_booked_to_opp_closed_won_expected_region {
+  measure: ratio_demo_booked_to_opp_closed_won_expected_tier {
     type:  number
     value_format_name: percent_2
-    sql: ${opp_closed_won_base_region}/NULLIF(${demo_booked_base_region},0) ;;
+    sql: ${opp_closed_won_base_tier}/NULLIF(${demo_booked_base_tier},0) ;;
   }
 
-  measure: ratio_converted_to_opp_to_opp_closed_won_expected_region {
+  measure: ratio_converted_to_opp_to_opp_closed_won_expected_tier {
     type:  number
     value_format_name: percent_2
-    sql:
-    CASE WHEN ${TABLE}."CHANNEL" = 'linkedin_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN 0.18
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'NAM' THEN 0.28
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'EMEA' THEN 0.30
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'APAC' THEN null
-         WHEN ${TABLE}."CHANNEL" = 'bing_paid_ads' and ${TABLE}."REGION" = 'LATAM' THEN null
-         ELSE ${opp_closed_won_base_region}/NULLIF(${converted_to_opp_base_region},0)
-    END ;;
+    sql: ${opp_closed_won_base_tier}/NULLIF(${converted_to_opp_base_tier},0) ;;
   }
 
   measure: ratio_unique_to_object_created {
