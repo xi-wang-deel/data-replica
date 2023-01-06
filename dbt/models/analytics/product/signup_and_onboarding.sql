@@ -214,7 +214,9 @@ select
     case
         when is_signup_completed = 'true' then datediff(minute,cos.current_onboarding_step_date,first_received_payment_at)
     end as minutes_from_sign_up_end_to_first_invoice,
-    fcr.review_id as onboarding_csat_review_id
+    fcr.review_id as onboarding_csat_review_id,
+    case when datediff(minute,first_received_payment_at,soc.onboarding_completed_datetime) <= 43200 then 'yes' end as activated_30days_after_onboarding,
+    case when datediff(minute,first_received_payment_at,soc.onboarding_completed_datetime) <= 86400 then 'yes' end as activated_60days_after_onboarding
 from
     {{ active_snapshot('profile_snapshot') }} p
     left join invoice_data_deduped idp
