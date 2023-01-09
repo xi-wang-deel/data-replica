@@ -6,18 +6,15 @@ models:
     description: |
       Data Owner: Yujun Liu
 
-      Storing deel public api logs from the data dog on a timestamp-level.
+      Storing deel public api logs from the data dog on a timestamp-level. Only include data between 2022-10-31 and 2022-12-08.
+      Full data unioned in int_datadog_external_api_logs.
+
 
     columns:
-      - name: surrogate_key
+      - name: request_id
         description: surrogate primary key based on request_id and response_at combination
         tests:
           - unique
-          - not_null
-
-      - name: client_request_id
-        description: request_id from client, not unique
-        tests:
           - not_null
 
       - name: user_id
@@ -41,9 +38,6 @@ models:
       - name: contract_oid
         description: oid of the contract user created using API
 
-      - name: organization_name
-        description: org name of the user who sent the request
-
       - name: base_url
         description: base url of the request
 
@@ -60,8 +54,13 @@ models:
       - name: resource
         description: platform resource the request is using
 
-      - name: status
-        description: status of the request
+      - name: status_code
+        description: status codes of the request
+
+      - name: requested_at
+        description: timestamp of the api request
+        tests:
+          - not_null
 
       - name: response_at
         description: timestamp of the api response

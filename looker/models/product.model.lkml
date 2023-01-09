@@ -54,7 +54,7 @@ explore: fact_external_api_logs {
   join: fact_organization_activity {
     type: full_outer
     relationship: many_to_one
-    sql_on: ${fact_external_api_logs.response_month} = ${fact_organization_activity.activity_month}
+    sql_on: ${fact_external_api_logs.requested_month} = ${fact_organization_activity.activity_month}
       and ${fact_external_api_logs.organization_id} = ${fact_organization_activity.organization_id};;
   }
 

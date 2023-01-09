@@ -1,0 +1,72 @@
+{{
+  config(
+    materialized = 'view',
+    schema = 'api',
+    tags = ['hourly']
+  )
+}}
+
+with clean_logs as (
+    select
+        parse_json(replace(request, ': None', ': null')) as request,
+        parse_json(replace(response, ': None', ': null')) as response
+    from {{ source('api','raw_datadog_logs') }}
+),
+
+final as (
+    select
+        -- IDs
+        request['extApiReqId']::string as request_id,
+        request['customerId']::string as user_id,
+        request['reqHeaders']['x-deel-org-id']::string as organization_id,
+        request['reqHeaders']['x-deel-profile-id']::string as profile_id,
+        request['reqHeaders']['x-client-id']::string as oauth_client_id,
+        response['body']['data']['id']::string as contract_oid,
+
+        -- Strings
+        request['baseUrl']::string as base_url,
+        request['endPoint']::string as raw_endpoint,
+        lower(request['method'])::string as method,
+        case
+            when contains(request['endPoint'], 'eor')
+                then 'eor'
+            when contains(request['endPoint'], 'tasks')
+                then 'tasks'
+            when contains(request['endPoint'], 'timesheets')
+                then 'timesheets'
+            when contains(request['endPoint'], 'milestones')
+                then 'milestones'
+            when contains(request['endPoint'], 'off-cycle-payments')
+                then 'off-cycle-payments'
+            when contains(request['endPoint'], 'time-offs')
+                then 'time-offs'
+            when contains(request['endPoint'], 'invoice-adjustments')
+                then 'invoice-adjustments'
+            when contains(request['endPoint'], 'legal-entities')
+            or contains(request['endPoint'], 'organizations')
+            or contains(request['endPoint'], 'teams')
+                then 'organizations'
+            when contains(request['endPoint'], 'lookups')
+                then 'lookups'
+            when contains(request['endPoint'], 'webhooks')
+                then 'webhooks'
+            -- contracts or contract_templates
+            when contains(request['endPoint'], 'contract')
+                then 'contracts'
+        end as resource,
+
+        -- Numerics
+        response['status'] as status_code,
+
+        -- Booleans
+        iff(response['status'] in ('201', '200'), true, false) as is_success,
+
+        -- Timestamps
+        request['reqHeaders']['x-request-utc']::timestamp as requested_at,
+        response['resHeaders']['x-response-utc']::timestamp as response_at
+
+    from clean_logs
+)
+
+select *
+from final

@@ -5,6 +5,7 @@ sources:
     database: "{{ var('raw_db') }}"
     tables:
       - name: forex_rates
+      - name: raw_datadog_logs
       - name: zd_ticket_audit
       - name: zd_ticket_audit_metadata
       - name: zd_ticket_audit_event_history

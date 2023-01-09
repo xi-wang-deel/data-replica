@@ -7,7 +7,7 @@
 
 with api_logs as (
     select *
-    from {{ ref('stg_data_dog__external_api_logs') }}
+    from {{ ref('int_datadog_external_api_logs') }}
 ),
 
 dim_org as (
@@ -18,7 +18,7 @@ dim_org as (
 final as (
     select
         -- IDs
-        api_logs.surrogate_key,
+        api_logs.request_id,
         api_logs.user_id,
         api_logs.organization_id,
         api_logs.profile_id,
@@ -39,6 +39,7 @@ final as (
         api_logs.is_success,
 
         -- Timestamps
+        api_logs.requested_at,
         api_logs.response_at
     from api_logs
     left join dim_org

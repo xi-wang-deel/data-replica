@@ -16,9 +16,9 @@ view: fact_external_api_org_activity {
     sql: ${TABLE}."ACTIVITY_MONTH" ;;
   }
 
-  dimension: organization_name {
-    type: string
-    sql: ${TABLE}."ORGANIZATION_NAME" ;;
+  dimension: api_calls_count {
+    type: number
+    sql: ${TABLE}."API_CALLS_COUNT" ;;
   }
 
   dimension: is_org_using_api {
@@ -29,6 +29,11 @@ view: fact_external_api_org_activity {
   dimension: organization_id {
     type: string
     sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}."ORGANIZATION_NAME" ;;
   }
 
   dimension: resource_list {

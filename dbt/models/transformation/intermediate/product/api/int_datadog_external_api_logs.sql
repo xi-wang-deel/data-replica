@@ -1,0 +1,78 @@
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'request_id',
+    schema = 'product',
+    tags = ['hourly']
+  )
+}}
+
+with old_logs as (
+    select *
+    from {{ ref('stg_data_dog__external_api_logs') }}
+    where requested_at >= '2022-11-01'
+),
+
+new_logs as (
+    select *
+    from {{ ref('stg_api__raw_datadog_logs') }}
+),
+
+final as (
+    select
+         -- IDs
+        request_id,
+        user_id,
+        organization_id,
+        profile_id,
+        oauth_client_id,
+        contract_oid,
+
+        -- Strings
+        base_url,
+        raw_endpoint,
+        method,
+        resource,
+
+        -- Numerics
+        status_code,
+
+        -- Booleans
+        is_success,
+
+        -- Timestamps
+        requested_at,
+        response_at
+
+    from old_logs
+    union
+    select
+         -- IDs
+        request_id,
+        user_id,
+        organization_id,
+        profile_id,
+        oauth_client_id,
+        contract_oid,
+
+        -- Strings
+        base_url,
+        raw_endpoint,
+        method,
+        resource,
+
+        -- Numerics
+        status_code,
+
+        -- Booleans
+        is_success,
+
+        -- Timestamps
+        requested_at,
+        response_at
+
+    from new_logs
+)
+
+select *
+from final

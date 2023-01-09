@@ -47,6 +47,25 @@ view: fact_external_api_logs {
     sql: ${TABLE}."RAW_ENDPOINT" ;;
   }
 
+  dimension: request_id {
+    type: string
+    sql: ${TABLE}."REQUEST_ID" ;;
+  }
+
+  dimension_group: requested {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REQUESTED_AT" ;;
+  }
+
   dimension: resource {
     type: string
     sql: ${TABLE}."RESOURCE" ;;
@@ -71,11 +90,6 @@ view: fact_external_api_logs {
     sql: ${TABLE}."STATUS_CODE" ;;
   }
 
-  dimension: surrogate_key {
-    type: string
-    sql: ${TABLE}."SURROGATE_KEY" ;;
-  }
-
   dimension: user_id {
     type: string
     sql: ${TABLE}."USER_ID" ;;
@@ -83,6 +97,6 @@ view: fact_external_api_logs {
 
   measure: count {
     type: count
-    drill_fields: [organization_name, count]
+    drill_fields: [organization_name]
   }
 }

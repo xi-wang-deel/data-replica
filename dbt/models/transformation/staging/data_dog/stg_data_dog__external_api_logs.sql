@@ -2,7 +2,7 @@
   config(
     materialized = 'view',
     schema = 'data_dog',
-    tags = ['hourly']
+    tags = ['adhoc']
   )
 }}
 with parsed_prod_logs as (
@@ -13,7 +13,6 @@ with parsed_prod_logs as (
         data:request:endPoint::string as raw_endpoint,
         data:request:method::string as method,
         data:request:reqHeaders:"x-deel-org-id"::string as organization_id,
-        data:request:reqHeaders:"x-deel-org-name"::string as organization_name,
         data:request:reqHeaders:"x-deel-profile-id"::string as profile_id,
         data:request:reqHeaders:"x-client-id"::string as oauth_client_id,
         data:request:body:data::string as request_body,
@@ -28,8 +27,7 @@ with parsed_prod_logs as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['client_request_id', 'response_at']) }} as surrogate_key,
-        client_request_id,
+        {{ dbt_utils.surrogate_key(['client_request_id', 'response_at']) }} as request_id,
         user_id,
         organization_id,
         profile_id,
@@ -37,7 +35,6 @@ final as (
         contract_oid,
 
         -- Strings
-        organization_name,
         base_url,
         raw_endpoint,
         lower(method) as method,
@@ -76,11 +73,9 @@ final as (
         iff(status_code in ('201', '200'), true, false) as is_success,
 
         -- Timestamps
-        response_at,
-
-        -- Semi-structured data
-        request_body,
-        response_body
+        --missing requested_at for history
+        response_at as requested_at,
+        response_at
 
     from parsed_prod_logs
 )
