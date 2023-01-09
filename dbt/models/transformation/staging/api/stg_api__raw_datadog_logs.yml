@@ -58,7 +58,7 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ['delete', 'get', 'patch', 'post']
+              values: ['delete', 'get', 'patch', 'post', 'put']
 
       - name: resource
         description: |
