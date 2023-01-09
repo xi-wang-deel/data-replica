@@ -702,9 +702,9 @@ select
     t.custom_escalator_id,
     t.custom_side_ticket_id,
     case
-        when t.custom_domain = '' then t.root_cause_domain_mapping
-        when t.custom_domain = 'hris_domain' then 'hris_core_domain'
-        else coalesce(t.custom_domain, t.root_cause_domain_mapping)
+        when t.custom_domain = '' then null
+        when date_trunc('day', t.created_at) >= '2023-01-01' then t.custom_domain
+        else t.root_cause_domain_mapping
     end as custom_domain,
     t.domain_product_team_mapping,
     t.escalator_name,
