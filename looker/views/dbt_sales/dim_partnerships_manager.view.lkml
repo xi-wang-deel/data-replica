@@ -20,7 +20,7 @@ view: dim_partnerships_manager {
 
   dimension: partnerships_manager {
     type: string
-    sql: ${TABLE}."PARTNERSHIPS_MANAGER" ;;
+    sql: ${TABLE}."PARTNERSHIP_MANAGER" ;;
   }
 
   dimension: partner_channel {
