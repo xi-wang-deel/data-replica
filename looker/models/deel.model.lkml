@@ -12,7 +12,7 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_treasury/*/*.view.lkml"
-include: "../views/dbt_zendesk/*.view.lkml"
+#include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -639,15 +639,6 @@ explore: fact_edd1_screenings {
     sql_on: ${client.country} = ${client_country.alpha_2} ;;
   }
 
-  join: users {
-    from: users
-    fields: [email]
-    type: left_outer
-    sql_on: ${users.email} = ${creator.email} ;;
-    sql_where:  ;;
-    relationship: many_to_one
-  }
-
   join: fact_edd1_checks {
     from: fact_edd1_checks
     type: left_outer
@@ -931,4 +922,10 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_organization_profiles.organization_id} ;;
   }
 
+}
+
+# VALUE FORMATS
+
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
