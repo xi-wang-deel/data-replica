@@ -19,7 +19,7 @@ with final as (
         left join {{ ref('dim_profile') }} as p
             on e.global_parameter_profile_id = p.profile_id
     where
-        e.event_name = 'app - click - apps & perks - get perk'
+        e.event_name = 'App - Click - Apps & Perks - Get Perk'
         and e.global_parameter_env = 'prod'
         and e.global_parameter_deel_internal = 'false'
     order by 1
