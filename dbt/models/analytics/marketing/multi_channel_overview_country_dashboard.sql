@@ -180,6 +180,10 @@ final_metrics as (
         u.period,
         coalesce(u.region, dc.deel_region) as region,
         rt.region_tier as tier,
+        case when rt.region_tier in ('EMEA-T1a', 'EMEA-T1b') then 'EMEA-T1'
+             when rt.region_tier in ('Africa-T1', 'Africa-T2') then 'Africa'
+             else rt.region_tier
+        end as tier_group,
         u.country,
         u.channel_group,
         u.channel,
@@ -201,30 +205,30 @@ final_metrics as (
         {{ source('google_sheets','dim_region_tiers') }} as rt
         on dc.name = rt.country_name
         and dc.deel_region = rt.deel_region
-    group by 1,2,3,4,5,6
+    group by 1,2,3,4,5,6,7
 ),
 
 --calculating expected closed/converted rate for each channel
 expected_rate_calculation_base as (
     select distinct
         channel,
-        tier
+        tier_group
     from final_metrics
     where period between dateadd(month, -9, current_date) and dateadd(month, -3, current_date)
         and channel is not null
-        and tier is not null
+        and tier_group is not null
 ),
 
 expected_rate_calculation_tier as (
     select
-        b.tier,
+        b.tier_group,
         b.channel,
         sum(f.demo_booked) as demo_booked_base_tier,
         sum(f.converted_to_opp) as converted_to_opp_base_tier,
         sum(f.opp_closed_won) as opp_closed_won_base_tier
     from expected_rate_calculation_base b
     left join final_metrics f
-        on b.tier = f.tier
+        on b.tier_group = f.tier_group
         and b.channel = f.channel
         and f.period between dateadd(month, -9, current_date) and dateadd(month, -3, current_date)
     group by 1,2
@@ -234,7 +238,10 @@ expected_rate_calculation_tier as (
 last_month_revenue_per_org_base as (
     select
         org.organization_id,
-        rt.region_tier as tier,
+        case when rt.region_tier in ('EMEA-T1a', 'EMEA-T1b') then 'EMEA-T1'
+             when rt.region_tier in ('Africa-T1', 'Africa-T2') then 'Africa'
+             else rt.region_tier
+        end as tier_group,
         concat(org.marketing_channel_first, '-', org.marketing_channel_last) as channel,
         sum(fr.revenue_in_usd) as total_rev
     from --analytics.dbt_revenue.fact_revenues fr
@@ -256,7 +263,7 @@ last_month_revenue_per_org_base as (
 
 last_month_revenue_per_org_marketing as (
     select
-        tier,
+        tier_group,
         --total
         round(sum(total_rev)) as total_rev,
         count(distinct case when total_rev > 0 then organization_id end) as total_paid_org,
@@ -292,7 +299,7 @@ last_month_revenue_per_org_marketing as (
 
 last_month_revenue_per_org as (
     select
-        tier,
+        tier_group,
         'facebook_paid_ads' as channel,
         sum(fb_touched_rev) as total_rev,
         sum(total_paid_fb_org) as total_paid_org,
@@ -301,7 +308,7 @@ last_month_revenue_per_org as (
     group by 1
     union
     select
-        tier,
+        tier_group,
         'google_paid_ads' as channel,
         sum(google_touched_rev) as total_rev,
         sum(total_paid_google_org) as total_paid_org,
@@ -310,7 +317,7 @@ last_month_revenue_per_org as (
     group by 1
     union
     select
-        tier,
+        tier_group,
         'linkedin_paid_ads' as channel,
         sum(li_touched_rev) as total_rev,
         sum(total_paid_li_org) as total_paid_org,
@@ -319,7 +326,7 @@ last_month_revenue_per_org as (
     group by 1
     union
     select
-        tier,
+        tier_group,
         'bing_paid_ads' as channel,
         sum(bing_touched_rev) as total_rev,
         sum(total_paid_bing_org) as total_paid_org,
@@ -328,7 +335,7 @@ last_month_revenue_per_org as (
     group by 1
     union
     select
-        tier,
+        tier_group,
         'twitter_paid_ads' as channel,
         sum(tw_touched_rev) as total_rev,
         sum(total_paid_tw_org) as total_paid_org,
@@ -342,10 +349,7 @@ select
     f.period,
     f.region,
     f.tier,
-    case when f.tier in ('EMEA-T1a', 'EMEA-T1b') then 'EMEA-T1'
-         when f.tier in ('Africa-T1', 'Africa-T2') then 'Africa'
-         else f.tier
-    end as tier_group,
+    f.tier_group,
     f.country,
     f.channel_group,
     f.channel,
@@ -370,9 +374,9 @@ select
     iff(sum(rpo.total_paid_org) >= 10, sum(rpo.revenue_per_org), null) as revenue_per_org
 from final_metrics f
 left join expected_rate_calculation_tier e
-    on e.tier = f.tier
+    on e.tier_group = f.tier_group
     and e.channel = f.channel
 left join last_month_revenue_per_org rpo
     on rpo.channel = f.channel
-    and rpo.tier = f.tier
+    and rpo.tier_group = f.tier_group
 group by 1,2,3,4,5,6,7,8
