@@ -1,7 +1,7 @@
 import logging
 import os
 import json
-from datetime import datetime
+from datetime import datetime,timedelta
 
 from airflow.models import Variable
 from airflow import DAG
@@ -81,10 +81,11 @@ def get_json(data_str: str, column_list: set):
 
     final_list = []
     for x in data_str.split('\n'):
-        fx = json.loads(x)
-        final_list.append(fx)
-        for key in fx.keys():
-            column_list.add(key)
+        if x:
+            fx = json.loads(x)
+            final_list.append(fx)
+            for key in fx.keys():
+                column_list.add(key)
 
     return final_list, column_list
 
@@ -108,12 +109,14 @@ dag = DAG(
 extract = PythonOperator(
     task_id='read_logs',
     dag=dag,
+    execution_timeout=timedelta(minutes=90),
     python_callable=main
 )
 
 load = SnowflakeOperator(
     task_id='stage_data',
     snowflake_conn_id='snowflake_load_conn',
+    execution_timeout=timedelta(minutes=30),
     sql="{{ task_instance.xcom_pull(task_ids='read_logs') }}",
     dag=dag
 )
