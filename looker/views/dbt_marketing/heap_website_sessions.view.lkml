@@ -72,4 +72,10 @@ view: heap_website_sessions {
       sql: ${TABLE}."VISITOR" ;;
       drill_fields: []
     }
+
+    measure: unique_visitor {
+      type: sum
+      sql: ${TABLE}."UNIQUE_VISITOR" ;;
+      drill_fields: []
+    }
   }

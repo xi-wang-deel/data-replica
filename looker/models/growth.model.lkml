@@ -137,7 +137,14 @@ explore: paid_performance_summary {
 
 explore: mailing_list {}
 
-explore: heap_website_sessions {}
+explore: heap_website_sessions {
+    join: session_country {
+    type: left_outer
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${heap_website_sessions.country} = ${session_country.country}  ;;
+  }
+}
 
 explore: clients_for_case_studies {}
 
