@@ -82,6 +82,11 @@ view: fintech_driver_tree {
     sql: ${TABLE}."TOTAL_FX_TRANSACTIONS" ;;
   }
 
+  measure: total_amount_fx{
+    type: sum
+    sql: ${TABLE}."SUM_AMOUNT_USD_FX" ;;
+  }
+
   measure: exchange_fee{
     type: sum
     sql: ${TABLE}."EXCHANGE_FEE" ;;
