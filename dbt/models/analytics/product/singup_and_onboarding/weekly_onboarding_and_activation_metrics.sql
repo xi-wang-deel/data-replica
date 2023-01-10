@@ -6,8 +6,7 @@
 ) }}
 
 with dates as (
-select distinct
-    date_trunc(week,date)::date as date_week
+select distinct date_trunc(week,date)::date as date_week
 from {{ ref('dim_date') }}
 where date::date >= '2022-07-01' and date::date <= current_date()
 order by 1
@@ -101,8 +100,7 @@ group by 1,2,3
 order by 1,2,3
 )
 
-select
-    distinct
+select distinct
     d.date_week,
     s.profile_type,
     s.tier,
@@ -116,4 +114,4 @@ left join signup_completed sc on sc.date = s.date and sc.profile_type = s.profil
 left join onboarded o on o.date = s.date and o.profile_type = s.profile_type and o.tier = s.tier
 left join activated a on a.date = s.date and a.profile_type = s.profile_type and a.tier = s.tier
 where d.date_week is not null
-order by 1 desc ,2 desc
+order by 1,2
