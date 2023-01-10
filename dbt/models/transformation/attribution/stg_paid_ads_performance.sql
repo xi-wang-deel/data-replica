@@ -82,5 +82,6 @@ left join lead_attribution_data l
 left join --analytics.dbt_marketing.dim_campaign cp
     {{ ref('dim_campaign') }} cp
     on cp.campaign_name = u.campaign
+    and cp.channel_group = u.channel_group
     and cp.channel = u.channel
 group by 1,2,3,4,5,6,7,8,9,10

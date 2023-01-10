@@ -129,6 +129,7 @@ from final_table_base f
 left join --analytics.dbt_marketing.dim_campaign dc
         {{ ref('dim_campaign') }} as dc
     on dc.campaign_name = f.campaign
+    and dc.channel_group = f.channel_group
     and dc.channel = f.channel
 left join --analytics.dbt.dim_country as c
     {{ ref('dim_country') }} as c

@@ -313,6 +313,7 @@ from
         on com.campaign = gi.campaign_id
     left join {{ ref('dim_campaign') }} as c
         on c.campaign_name = coalesce(gi.campaign_name, com.campaign)
+        and c.channel_group = com.channel_group
         and c.channel = com.channel
 )
 

@@ -188,5 +188,6 @@ from final_table f
 left join --analytics.dbt_marketing.dim_campaign dc
         {{ ref('dim_campaign') }} as dc
     on dc.campaign_name = f.campaign
+    and dc.channel_group = f.channel_group
     and dc.channel = f.channel
 group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16
