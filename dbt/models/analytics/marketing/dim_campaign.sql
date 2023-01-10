@@ -425,7 +425,8 @@ platform_camp_type_region as (
             when campaign_name ilike '%webinar%' then 'webinar'
             else 'other'
         end as campaign_type,
-    case when channel_group = 'paid-listicles' then 'paid-listicles'
+    case when channel_group = 'other_paid' and channel = 'peoplemanagingpeople' then 'display'
+         when channel_group = 'paid-listicles' then 'paid-listicles'
          when channel_group = 'review-sites' then 'review-sites'
          when channel_group = 'email-newsletter' then 'email-newsletter'
          when campaign_name ilike '%FB^-LGF%' escape '^' then 'Facebook Lead Gen Form'
