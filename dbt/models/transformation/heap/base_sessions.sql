@@ -137,6 +137,7 @@ select
         when utm_source = '20vc' then 'podcast'
         when utm_campaign ilike '%^_TT^_%' escape '^' then 'other_paid_social'
         when utm_source = 'naturalint' and utm_medium = 'cpc' then 'paid-listicles'
+        when (utm_source = 'peoplemanagingpeople' and utm_medium = 'display') or (split_part(split_part(s.referrer, 'utm_source=', 2), '&', 1) = 'peoplemanagingpeople' and utm_medium = 'display') then 'other_paid'
         when utm_source = 'peoplemanagingpeople' or split_part(split_part(s.referrer, 'utm_source=', 2), '&', 1) = 'peoplemanagingpeople' then 'paid-listicles'
         when utm_source = 'shortlister' then 'paid-listicles'
         when utm_source = 'matchr' then 'paid-listicles'
