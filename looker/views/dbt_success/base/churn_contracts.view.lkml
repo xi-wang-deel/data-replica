@@ -456,9 +456,18 @@ view: churn_contracts {
     sql: ${TABLE}."IS_ORG_CHURN_FINAL" ;;
   }
 
-  filter: exclude_current_month  {
+  dimension: is_contract_churn_final  {
+    group_label: "Contract Dimensions"
+    description: "Boolean that displays if a contracts's no_payment / churn event is a final event - meaning they have not continued to generate SaaS revenue at a later date."
     type: yesno
-    sql: ${TABLE}."ANALYSED_MONTH" != date_trunc(month, current_date()) ;;
+    sql: ${TABLE}."IS_CONTRACT_CHURN_FINAL" ;;
+  }
+
+  dimension: is_excluding_last_3_months{
+    group_label: "Date Dimensions"
+    description: "Filter by Yes to remove the latest 3 completed months from the window."
+    type: yesno
+    sql: ${TABLE}."ANALYSED_MONTH" < DATE_TRUNC('month', GETDATE()) - interval '3 month' ;;
   }
 
   measure: count_orgs_active {
@@ -546,6 +555,7 @@ view: churn_contracts {
 
   measure: count_orgs_return {
     group_label: "Organization Measures"
+    description: "Count of organizations that return after an at risk event."
     type: sum_distinct
     sql_distinct_key: ${org_key} ;;
     sql: ${TABLE}."ORGS_RETURN" ;;
