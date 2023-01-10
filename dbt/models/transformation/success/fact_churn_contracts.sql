@@ -31,6 +31,7 @@ final as (
         cc.analysed_month,
         cc.contract_id,
         cc.contract_activity_type,
+        cc.is_contract_churn_final,
         cc.organization_activity_type,
         cc.is_org_churn_final,
         c.contract_type,

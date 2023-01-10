@@ -20,7 +20,7 @@ with contract_revenue_main as ( -- main revenue data grouped by month
         join {{ ref('int_revenue_stream') }} as rs
             on rs.revenue_stream_id = r.revenue_stream_id
     where
-        rs.revenue_stream_id in (5, 9, 28, 34)
+        rs.revenue_stream_id in (5, 9, 28, 29, 34)
         and r.contract_id is not null
     group by 1, 2, 3
 ),
@@ -301,11 +301,34 @@ organization_is_latest_churn as (
     qualify row_number() over(partition by organization_id order by analysed_month desc) = 1
 ),
 
+contract_latest_months as (
+    select
+        contract_id,
+        max(analysed_month) as latest_contract_month,
+        max(iff(contract_activity_type = 'no payment', analysed_month, null)) as latest_contract_churn_month
+    from contract_churn
+    group by 1
+),
+
+contract_is_latest_no_payment as (
+    select
+        contract_id,
+        contract_activity_type = 'no payment' as is_contract_latest_churn
+    from
+        contract_churn
+    where analysed_month not in (date_trunc('month', current_timestamp()) + interval '1 month', date_trunc('month', current_timestamp()) + interval '2 months')
+    qualify row_number() over(partition by contract_id order by analysed_month desc) = 1
+),
+
 final as (
     select
         c.analysed_month,
         c.contract_id,
         c.contract_activity_type,
+        case
+            when c.contract_activity_type = 'no payment' and ((clm.latest_contract_churn_month != c.analysed_month) or clnp.is_contract_latest_churn = false) then false
+            when c.contract_activity_type = 'no payment' and clm.latest_contract_churn_month = c.analysed_month and clnp.is_contract_latest_churn = true then true
+        end as is_contract_churn_final,
         o.organization_activity_type,
         case
             when o.organization_activity_type = 'churn' and ((olm.latest_org_churn_month != c.analysed_month) or olc.is_org_latest_churn = false) then false
@@ -362,6 +385,10 @@ final as (
             on c.organization_id = olm.organization_id
         left join organization_is_latest_churn as olc
             on c.organization_id = olc.organization_id
+        left join contract_latest_months as clm
+            on clm.contract_id = c.contract_id
+        left join contract_is_latest_no_payment as clnp
+            on clnp.contract_id = c.contract_id
 )
 
 select *
