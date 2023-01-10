@@ -14,8 +14,10 @@ with base as (
         case
             when p.profile_type = 'client'
                 then 'client'
+            when (p.profile_type = 'contractor' and p.is_employee = true) or p.profile_type in ('direct_employee', 'hris_direct_employee')
+                then 'employee'
             when p.profile_type = 'contractor'
-                then 'contractor/employee'
+                then 'contractor'
         end as profile_type,
         p.timezone,
         tp.all_roles,
