@@ -3973,6 +3973,14 @@ view: tickets{
     drill_fields: [score_detail*]
   }
 
+  dimension: is_agent_csat_non_positive {
+    group_label: "CX measures"
+    type: yesno
+    hidden: yes
+    sql: case when  ${agent_csat_score} in ('1', '2','3')   then true else false end;;
+    drill_fields: [score_detail*]
+  }
+
   measure: count_agent_csat_score_1_or_2  {
     group_label: "CX measures"
     label: "Count Distinct Csat 1 or 2"
@@ -4009,6 +4017,19 @@ view: tickets{
     drill_fields: [score_detail*]
   }
 
+  measure: count_agent_csat_score_1_2_or_3  {
+    group_label: "CX measures"
+    label: "Count Distinct Csat Non-Positive (1,2,3)"
+    type: count_distinct
+    filters: {
+      field: is_agent_csat_non_positive
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [score_detail*]
+  }
+
+
   measure: avg_agent_csat_score_negative {
     group_label: "CX measures"
     label: "Avg % Csat 1 or 2"
@@ -4033,6 +4054,15 @@ view: tickets{
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_agent_csat_score_4_or_5}/nullif(${count_agent_csat_responses},0) * 100 ;;
+    drill_fields: [score_detail*]
+  }
+
+  measure: avg_agent_csat_non_positive {
+    group_label: "CX measures"
+    label: "Avg % Csat Non-Positive (1,2,3)"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_agent_csat_score_1_2_or_3}/nullif(${count_agent_csat_responses},0) * 100 ;;
     drill_fields: [score_detail*]
   }
 

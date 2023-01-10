@@ -912,6 +912,17 @@ dimension_group: sla_start_timer{
     description: "Time since ticket was created"
   }
 
+  dimension: custom_cx_level_category {
+    label: "CX Level Category"
+    type: string
+    sql: case
+          when ${team_handling} in ('Technical Operations', 'Technical Operations Team', 'Fintech Customer Operations Team') then 'L2'
+          else 'L3'
+        end
+    ;;
+    description: "CX Current SOP Level for JIRA issues"
+  }
+
 # dimension_group: time_since_sla_started {
 #   type: duration
 #   hidden:yes
