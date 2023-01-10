@@ -17,7 +17,7 @@ signed_up as (
 select
     date_trunc(week,created_at)::date as date,
     profile_type,
-    null as tier,
+    'no tier' as tier,
     count(distinct case when created_at is not null then profile_id end) as count_signed_up
 from {{ ref('signup_and_onboarding') }}
 group by 1,2,3
@@ -39,7 +39,7 @@ signup_completed as (
 select
     date_trunc(week,signup_completed_datetime)::date as date,
     profile_type,
-    null as tier,
+    'no tier' as tier,
     count(distinct case when signup_completed_datetime is not null then profile_id end) as count_signup_completed
 from {{ ref('signup_and_onboarding') }}
 group by 1,2,3
@@ -61,7 +61,7 @@ onboarded as (
 select
     date_trunc(week,onboarding_completed_datetime)::date as date,
     profile_type,
-    null as tier,
+    'no tier' as tier,
     count(distinct case when onboarding_completed_datetime is not null then profile_id end) as count_onboarded
 from {{ ref('signup_and_onboarding') }}
 group by 1,2,3
@@ -83,7 +83,7 @@ activated as (
 select
     date_trunc(week,first_received_payment_at)::date as date,
     profile_type,
-    null as tier,
+    'no tier' as tier,
     count(distinct case when first_received_payment_at is not null then profile_id end) as count_activated
 from {{ ref('signup_and_onboarding') }}
 group by 1,2
