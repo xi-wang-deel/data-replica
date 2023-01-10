@@ -605,4 +605,8 @@ label: "SuperCharge - Integration survey"
       relationship: many_to_one
       sql_on: ${profiles.users_id} = ${users.user_id};; ### use ifnull for the full outer join
     }
+  }
+
+explore: weekly_onboarding_and_activation_metrics {
+  label: "Weekly Onboarding and Activation metrics"
 }
