@@ -21,9 +21,10 @@ default_args = {
 }
 
 SIMPLESET_WORKERS = int(Variable.get('SIMPLESET_WORKERS', '5'))
-raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW') 
+raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW')
 
-def stage_data(task_name,ti):
+
+def stage_data(task_name, ti):
     sql_query = ti.xcom_pull(
         task_ids=task_name, key="return_value"
     )
@@ -31,6 +32,7 @@ def stage_data(task_name,ti):
     with snowflake_connection() as con:
         for q in sql_queries:
             con.cursor().execute(q)
+
 
 def remove_duplicates():
     sql_query = """
@@ -54,12 +56,11 @@ def remove_duplicates():
     group by ticket_external_id,question_id;
 
     delete from RAW.API.SIMPLESAT_API_DATA A where exists  (select concat(question_id,ticket_external_id) from RAW.API.SIMPLESAT_DUPS_TEMP B where concat(A.question_id,A.ticket_external_id) = B.concat_key and A.id <> B.id  )
-    """    
+    """
     sql_queries = sql_query.split(';')
     with snowflake_connection() as con:
         for q in sql_queries:
             con.cursor().execute(q)
-
 
 
 dag = DAG(
@@ -72,11 +73,11 @@ dag = DAG(
     catchup=False,
 )
 truncate_raw = SnowflakeOperator(
-        task_id='truncate_raw',
-        snowflake_conn_id='snowflake_load_conn',
-        sql=f"truncate {raw_db}.API.SIMPLESAT_API_DATA",
-        dag=dag
-    )
+    task_id='truncate_raw',
+    snowflake_conn_id='snowflake_load_conn',
+    sql=f"truncate {raw_db}.API.SIMPLESAT_API_DATA",
+    dag=dag
+)
 
 dbt_build = BashOperator(
     dag=dag,
@@ -85,13 +86,12 @@ dbt_build = BashOperator(
 )
 
 remove_dups = PythonOperator(
-        task_id='remove_dups', 
-        dag=dag, 
-        python_callable=remove_duplicates
-    )
+    task_id='remove_dups',
+    dag=dag,
+    python_callable=remove_duplicates
+)
 
 for i in range(1, SIMPLESET_WORKERS+1):
-    # t_num = i if i == 1 else i - 1
     task_name = 'fetch_endpoints_' + str(i)
     api_task = SimplesatApiOperator(
         task_id=task_name,
@@ -99,12 +99,11 @@ for i in range(1, SIMPLESET_WORKERS+1):
         dag=dag)
 
     stage_task = PythonOperator(
-        task_id='stage_data_' + str(i), 
-        dag=dag, 
+        task_id='stage_data_' + str(i),
+        dag=dag,
         python_callable=stage_data,
-        op_kwargs={'task_name':task_name}
+        op_kwargs={'task_name': task_name}
     )
     truncate_raw >> api_task >> stage_task >> remove_dups
 
 remove_dups >> dbt_build
-
