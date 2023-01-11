@@ -108,6 +108,11 @@ view: dim_organization {
     sql: CAST(${TABLE}."LAST_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: hris_enabled {
+    type: yesno
+    sql: ${TABLE}."HRIS_ENABLED" ;;
+  }
+
   dimension_group: last_saas_revenue {
     type: time
     timeframes: [
