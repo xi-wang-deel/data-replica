@@ -163,7 +163,7 @@ explore: churn_and_retention_2mth {
 explore: client_onboarding_and_feature_usage_funnel {}
 
 explore: churn_contracts {
-  label: "Churn - DO NOT USE"
+  label: "Churn and Retention - DO NOT USE"
   view_label: "Churn Metrics"
   join: dim_organization {
     view_label: "Organization"

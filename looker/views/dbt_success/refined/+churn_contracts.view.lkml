@@ -65,7 +65,7 @@ view: +churn_contracts {
     description: "Percentage of MRR that churned, out of the MRR present at the beginning of the period. Churn accounts for MRR lost by no payment contracts."
     type:  number
     value_format_name: percent_2
-    sql: -1 * ${churn_contracts.sum_mrr_no_payment} / nullif(${churn_contracts.sum_mrr_expected},0)   ;;
+    sql: ${churn_contracts.sum_mrr_no_payment} / nullif(${churn_contracts.sum_mrr_expected},0)   ;;
     link: {label: "Churn Organization Details"  url: "{{ organization_MRR_details._link }}&sorts=churn_contracts.sum_mrr_no_payment+asc"}
     link: {label: "Churn Contract Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\"&sorts=churn_contracts.sum_mrr_no_payment+asc"}
     link: {
@@ -89,7 +89,7 @@ view: +churn_contracts {
     type:  number
     value_format_name: percent_2
     sql:
-    (${churn_contracts.sum_mrr_expected} + ${churn_contracts.sum_mrr_upsell} + ${churn_contracts.sum_mrr_price_up} + ${churn_contracts.sum_mrr_price_down} + ${churn_contracts.sum_mrr_flat} + ${churn_contracts.sum_mrr_no_payment} + ${churn_contracts.sum_mrr_at_risk})
+    (${churn_contracts.sum_mrr_expected} + ${churn_contracts.sum_mrr_upsell} + ${churn_contracts.sum_mrr_price_up} - ${churn_contracts.sum_mrr_price_down} + ${churn_contracts.sum_mrr_flat} - ${churn_contracts.sum_mrr_no_payment} - ${churn_contracts.sum_mrr_at_risk})
     / nullif(${churn_contracts.sum_mrr_expected},0);;
     link: {label: "Organization Details"  url: "{{ organization_MRR_details._link }}"}
     link: {label: "Contract Details"      url: "{{ contract_MRR_details._link }}"}
@@ -376,7 +376,7 @@ view: +churn_contracts {
     description: "Percent of MRR loss where contract DOES NOT have a final churn, out of MRR expected."
     type:  number
     value_format_name: percent_2
-    sql: -1 * ${sum_mrr_churn_and_return} / nullif(${sum_mrr_expected},0)   ;;
+    sql: ${sum_mrr_churn_and_return} / nullif(${sum_mrr_expected},0)   ;;
   }
   measure: mrr_churn_final_rate {
     label: "% MRR Churn Final"
@@ -384,7 +384,7 @@ view: +churn_contracts {
     description: "Percent of MRR loss where contract has a final churn, out of MRR expected."
     type:  number
     value_format_name: percent_2
-    sql: -1 * ${sum_mrr_churn_final} / nullif(${sum_mrr_expected},0)   ;;
+    sql: ${sum_mrr_churn_final} / nullif(${sum_mrr_expected},0)   ;;
   }
 
   measure: mrr_churn_and_return_rate_adjusted{
@@ -456,7 +456,7 @@ view: +churn_contracts {
     filters: [is_contract_churn_final: "no", contract_activity_type: "no payment"]
     precision: 2
     value_format_name: currency_value_format_2dec
-    sql: -1 * ${TABLE}."MRR_NO_PAYMENT" ;;
+    sql: ${TABLE}."MRR_NO_PAYMENT" ;;
   }
   measure: avg_churn_final_mrr {
     group_label: "Retention Measures - Churn/Return"
@@ -465,7 +465,7 @@ view: +churn_contracts {
     filters: [is_contract_churn_final: "yes", contract_activity_type: "no payment"]
     precision: 2
     value_format_name: currency_value_format_2dec
-    sql: -1 * ${TABLE}."MRR_NO_PAYMENT" ;;
+    sql: ${TABLE}."MRR_NO_PAYMENT" ;;
   }
 
 # --------------------------- START FORECASTING ---------------------
@@ -555,7 +555,7 @@ view: +churn_contracts {
     hidden: yes
     type:  number
     value_format_name: percent_2
-    sql: -1 * ${prior_churn_final_mrr} / nullif(${prior_mrr_at_the_beginning_adjusted},0) ;;
+    sql: ${prior_churn_final_mrr} / nullif(${prior_mrr_at_the_beginning_adjusted},0) ;;
   }
 
   measure: forecast_churn_final_mrr {
@@ -586,7 +586,7 @@ view: +churn_contracts {
     hidden: yes
     type:  number
     value_format_name: percent_2
-    sql: -1 * ${forecast_churn_final_mrr} / nullif(${forecast_mrr_at_the_beginning_adjusted},0) ;;
+    sql: ${forecast_churn_final_mrr} / nullif(${forecast_mrr_at_the_beginning_adjusted},0) ;;
   }
 
   # --- LOGO
