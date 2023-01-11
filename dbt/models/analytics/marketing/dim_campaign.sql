@@ -425,10 +425,10 @@ platform_camp_type_region as (
             when campaign_name ilike '%webinar%' then 'webinar'
             else 'other'
         end as campaign_type,
-    case when channel_group = 'other_paid' and channel = 'peoplemanagingpeople' then 'display'
-         when channel_group = 'paid-listicles' then 'paid-listicles'
-         when channel_group = 'review-sites' then 'review-sites'
-         when channel_group = 'email-newsletter' then 'email-newsletter'
+    case when channel_group = 'other_paid' and channel = 'peoplemanagingpeople' then 'Display'
+         when channel_group = 'paid-listicles' then 'Paid Listicles'
+         when channel_group = 'review-sites' then 'Review Sites'
+         when channel_group = 'email-newsletter' then 'Email Newsletter'
          when campaign_name ilike '%FB^-LGF%' escape '^' then 'Facebook Lead Gen Form'
          when campaign_name ilike '%^-LGF^_%' escape '^' or campaign_name ilike '%^_LGF^_%' escape '^' then 'LinkedIn Lead Gen Form'
          when campaign_name ilike '%^_SC^_%' escape '^' or campaign_name ilike '%^_SC^-%' escape '^' then 'LinkedIn Image Ad'
@@ -459,11 +459,11 @@ select
     channel,
     campaign_region,
     iff(campaign_region = 'Worldwide', null, campaign_tier) as campaign_tier,
-    iff(ad_type = 'paid-listicles', 'prospecting', campaign_type) as campaign_type,
+    iff(ad_type = 'Paid Listicles', 'prospecting', campaign_type) as campaign_type,
     ad_type,
     --paid_performance
     case
-        when ad_type = 'paid-listicles' or campaign_type in ('prospecting', 'search-brand', 'search-nonbrand', 'retargeting') then 'acquisition'
+        when ad_type = 'Paid Listicles' or campaign_type in ('prospecting', 'search-brand', 'search-nonbrand', 'retargeting') then 'acquisition'
         when campaign_type in ('branding', 'events', 'jobs') then 'awareness'
         when campaign_type in ('download', 'calculate', 'traffic', 'webinar') then 'consideration'
         else 'other'
