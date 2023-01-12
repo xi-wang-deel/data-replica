@@ -20,7 +20,7 @@ with contract_revenue_main as ( -- main revenue data grouped by month
         join {{ ref('int_revenue_stream') }} as rs
             on rs.revenue_stream_id = r.revenue_stream_id
     where
-        rs.revenue_stream_id in (5, 9, 28, 29, 34)
+        rs.is_saas = true
         and r.contract_id is not null
     group by 1, 2, 3
 ),

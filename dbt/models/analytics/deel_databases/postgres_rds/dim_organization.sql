@@ -151,7 +151,7 @@ churn_input as (
             on rs.revenue_stream_id = fr.revenue_stream_id
     where
         rs.is_saas = true
-        and fr.revenue_in_usd > 0
+        and fr.contract_id is not null
     group by 1
 ),
 

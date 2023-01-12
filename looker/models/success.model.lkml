@@ -78,6 +78,8 @@ explore: churn_and_retention_org_and_prod_level {
 }
 
 explore: churn_and_retention_1mth{
+  label: "Churn and Retention 1mth - Deprecated"
+  view_label: "Churn and Retention 1mth - Deprecated"
   join: organization {
     from: dim_organization
     type: left_outer
@@ -108,6 +110,8 @@ explore: churn_and_retention_1mth{
 }
 
 explore: churn_and_retention_2mth {
+  label: "Churn and Retention 2mth - Deprecated"
+  view_label: "Churn and Retention 2mth - Deprecated"
   join: organization {
     from: dim_organization
     type: left_outer
@@ -163,7 +167,7 @@ explore: churn_and_retention_2mth {
 explore: client_onboarding_and_feature_usage_funnel {}
 
 explore: churn_contracts {
-  label: "Churn and Retention - DO NOT USE"
+  label: "Churn and Retention"
   view_label: "Churn Metrics"
   join: dim_organization {
     view_label: "Organization"
