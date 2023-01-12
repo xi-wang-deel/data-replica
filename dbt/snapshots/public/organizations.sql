@@ -21,6 +21,7 @@ select
     earlyinvoiceprocessing as has_early_invoice_processing,
     ea_redlining_allowed as is_ea_redlining_allowed,
     hris_enabled as deel_hr_enabled,
+    hris_access_status_changed_at as deel_hr_access_status_changed_at,
     createdat as created_at,
     updatedat as updated_at,
     deletedat as deleted_at,
