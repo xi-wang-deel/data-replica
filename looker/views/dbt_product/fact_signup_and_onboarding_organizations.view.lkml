@@ -84,6 +84,12 @@ view: fact_signup_and_onboarding_organizations {
     sql: ${TABLE}."ACTIVATED_60DAYS_AFTER_ONBOARDING" ;;
   }
 
+  dimension: completed_signup_no_onboarding_started {
+    type: yesno
+    sql: ${TABLE}."COMPLETED_SIGNUP_NO_ONBOARDING_STARTED" ;;
+  }
+
+
 ##### MEASURES #####
 
 
@@ -131,6 +137,12 @@ view: fact_signup_and_onboarding_organizations {
     sql:  case when ${onboarding_completed_datetime_date} is not null then ${organization_id} end ;;
   }
 
+  measure: count_signup_completions {
+    label: "Count Signup completions"
+    type: count_distinct
+    sql:  case when ${signup_completed_datetime_date} is not null then ${organization_id} end ;;
+  }
+
   measure: total_onboarded_out_of_total_signed_up {
     label: "Total Onboarded over Total Signed up"
     type: number
@@ -164,4 +176,16 @@ view: fact_signup_and_onboarding_organizations {
     sql:  ${count_activated_60days_after_onboarding} / nullif(${count_onboarding_completions},0);;
   }
 
+  measure: count_completed_signup_not_started_onboarding{
+    label: "Orgs which completed signup but not started the Onboarding"
+    type: count_distinct
+    sql: case when ${completed_signup_no_onboarding_started} = 'yes' then ${TABLE}."ORGANIZATION_ID" end ;;
+  }
+
+  measure: Signup_completed_not_started_onboarding__out_of_total_signup_completions {
+    label: "Orgs which completed signup but not started the Onboarding over Total Signup Completions"
+    type: number
+    value_format_name: percent_0
+    sql:  ${count_completed_signup_not_started_onboarding} / nullif(${count_signup_completions},0);;
+  }
 }

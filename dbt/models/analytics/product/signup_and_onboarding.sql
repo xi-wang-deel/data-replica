@@ -173,6 +173,18 @@ select
     datediff(minute,signup_completed_datetime, onboarding_completed_datetime) as minutes_in_onboarding
 from {{ ref('dim_signup_and_onboarding_steps') }}
 group by 1
+),
+
+completed_signup_but_no_onboarding_started as (
+select
+    profile_id,
+    count(case when current_step = 'PROFILE_COMPLETED' then current_step end) as signup_completed,
+    count(case when signup_or_onboarding_step = 'onboarding_step' then current_step end) as onboarding_steps,
+    true as completed_signup_no_onboarding_started
+from {{ ref('dim_signup_and_onboarding_steps') }}
+group by 1
+having onboarding_steps = 0 and signup_completed = 1
+order by 1
 )
 
 select
@@ -216,7 +228,8 @@ select
     end as minutes_from_sign_up_end_to_first_invoice,
     fcr.review_id as onboarding_csat_review_id,
     case when datediff(minute,first_received_payment_at,soc.onboarding_completed_datetime) <= 43200 then 'yes' end as activated_30days_after_onboarding,
-    case when datediff(minute,first_received_payment_at,soc.onboarding_completed_datetime) <= 86400 then 'yes' end as activated_60days_after_onboarding
+    case when datediff(minute,first_received_payment_at,soc.onboarding_completed_datetime) <= 86400 then 'yes' end as activated_60days_after_onboarding,
+    nos.completed_signup_no_onboarding_started
 from
     {{ active_snapshot('profile_snapshot') }} p
     left join invoice_data_deduped idp
@@ -231,6 +244,8 @@ from
         on zt.profile_id = p.profile_id
     left join {{ ref('fact_csat_ratings') }} fcr
         on fcr.profile_id = p.profile_id and fcr.product = 'onboarding' and p.profile_type = 'contractor' and p.is_employee = 'false'
+    left join completed_signup_but_no_onboarding_started nos
+        on nos.profile_id = p.profile_id
 where
     p.current_onboarding_step is not null
     and date_trunc('day', p.created_at) > '2022-04-20'

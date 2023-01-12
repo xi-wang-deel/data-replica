@@ -233,6 +233,11 @@ view: signup_and_onboarding {
     sql: ${TABLE}."ACTIVATED_60DAYS_AFTER_ONBOARDING" ;;
   }
 
+  dimension: completed_signup_no_onboarding_started {
+    type: yesno
+    sql: ${TABLE}."COMPLETED_SIGNUP_NO_ONBOARDING_STARTED" ;;
+  }
+
 
 ######## CUSTOM DIMENSIONS #########
 
@@ -569,5 +574,18 @@ view: signup_and_onboarding {
     type: number
     value_format_name: percent_0
     sql:  ${profiles_activated} / nullif(${count_onboarding_completions},0);;
+  }
+
+  measure: count_completed_signup_not_started_onboarding{
+    label: "Profiles which completed signup but not started the Onboarding"
+    type: count_distinct
+    sql: case when ${completed_signup_no_onboarding_started} = 'yes' then ${profile_id} end ;;
+  }
+
+  measure: Signup_completed_not_started_onboarding__out_of_total_signup_completions {
+    label: "Profiles which completed signup but not started the Onboarding over Total Signup Completions"
+    type: number
+    value_format_name: percent_0
+    sql:  ${count_completed_signup_not_started_onboarding} / nullif(${profiles_signups_completed},0);;
   }
 }
