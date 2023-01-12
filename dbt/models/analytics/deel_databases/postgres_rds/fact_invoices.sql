@@ -60,7 +60,9 @@ hourly_report_pivoted as (
             as p (invoice_id, {{ ", ".join(hourly_report_cols) }} )
     order by 1
 ),
-
+active_contract_snapshot as (
+        {{ active_snapshot('contract_snapshot') }}
+),
 deel_fees_related_contract_id as (
     select distinct
         i.invoice_id,
@@ -83,7 +85,7 @@ deel_fees_related_contract_id as (
         coalesce(saas_fees_contract_oid, equipment_fees_contract_oid, dpa_fees_contract_oid, premium_fees_contract_oid, cs.contract_oid ) as transformed_contract_oid
     from 
         {{ ref('base_invoices') }} as i
-        left join {{ active_snapshot('contract_snapshot') }} as cs
+        left join active_contract_snapshot as cs
             on cs.contract_id = i.contract_id
     where i.contract_id in ('-207', '-208', '-214', '-215', '-217', '-221')
 ),
@@ -92,7 +94,7 @@ eor_invoices as (
     select i.invoice_id
     from 
         {{ ref('base_invoices') }} as i
-        left join {{ active_snapshot('contract_snapshot') }} as cs
+        left join active_contract_snapshot as cs
             on cs.contract_id = i.contract_id
     where 
         -- eor contract
@@ -291,9 +293,9 @@ from
         and t.transaction_type = 'pay_out'
     left join deel_fees_related_contract_id as rci
         on rci.invoice_id = i.invoice_id
-    left join {{ active_snapshot('contract_snapshot') }} as cs_internal
+    left join active_contract_snapshot as cs_internal
         on cs_internal.contract_oid = rci.transformed_contract_oid
-    left join {{ active_snapshot('contract_snapshot') }} as cs
+    left join active_contract_snapshot as cs
         on cs.contract_id = i.contract_id
         and cs.contract_id > 0
     left join hourly_report_pivoted as hrp
