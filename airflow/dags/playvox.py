@@ -6,129 +6,149 @@ from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 from snowflake.connector.errors import ProgrammingError
 
-from snowflake_utils import (
-    get_table_column_names,
-    snowflake_connection
-)
-from aws_utils import (
-    S3Interface,
-    aws_secret,
-    prep_copy_file
-)
-from airflow_utils import (
-    make_request,
-    write_dict_csv
-)
+from snowflake_utils import get_table_column_names, snowflake_connection
+from aws_utils import S3Interface, aws_secret, prep_copy_file
+from airflow_utils import make_request, write_dict_csv
+
 
 class PlayvoxOperator(BaseOperator):
-
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
-        self.base_url = 'https://deel.playvox.com/api/v1/'
+        self.base_url = "https://deel.playvox.com/api/v1/"
         self.tables = dict()
-
 
     def execute(self, context):
 
-        endpoints = ['evaluations', 'users', 'scorecards', 'workloads', 'workload/assignments', 'teams']
-        [self._hold_endpoint(endpoint)
-            for endpoint in endpoints]
+        endpoints = [
+            "evaluations",
+            "users",
+            "scorecards",
+            "workloads",
+            "workload/assignments",
+            "teams",
+        ]
+        [self._hold_endpoint(endpoint) for endpoint in endpoints]
 
         if not self.tables:
-            logging.info('There is no new data to process')
+            logging.info("There is no new data to process")
             return
 
         s3 = S3Interface()
         csv_files = []
         for name, data in self.tables.items():
-            if len(data['rows']) > 0 and data['rows'][0]:
-                csv_files.append(write_dict_csv(f'{name}.csv', data))
-        
+            if len(data["rows"]) > 0 and data["rows"][0]:
+                csv_files.append(write_dict_csv(f"{name}.csv", data))
+
         logging.info(csv_files)
 
         # csv_files = [write_dict_csv(f'{name}.csv', data) for name, data in self.tables.items()]
-        Variable.set('playvox_reload_tables', '')
-        
-        return prep_copy_file(s3, csv_files, 'playvox')
+        Variable.set("playvox_reload_tables", "")
 
+        return prep_copy_file(s3, csv_files, "playvox")
 
-    def _holder(self, key_name:str, data: dict):
+    def _holder(self, key_name: str, data: dict):
         if self.existing_columns:
-            logging.info('CSV COLUMNS')
+            logging.info("CSV COLUMNS")
             for col in data:
                 logging.info(col)
 
-            missing_cols = [col for col in data if col.upper() not in self.existing_columns]
-            logging.info('Missing Columns')
+            missing_cols = [
+                col for col in data if col.upper() not in self.existing_columns
+            ]
+            logging.info("Missing Columns")
             logging.info(missing_cols)
             [data.pop(col) for col in missing_cols]
-            logging.warning('******** Ignoring this list of new columns from table {}: ********\n{}'.\
-                    format(key_name, '\n'.join(missing_cols)))
+            logging.warning(
+                "******** Ignoring this list of new columns from table {}: ********\n{}".format(
+                    key_name, "\n".join(missing_cols)
+                )
+            )
             self.existing_columns = None
 
-        self.tables.setdefault(key_name, {'headers': set(), 'rows': []})['headers'].update(data.keys())
-        self.tables[key_name]['rows'].append(data)
+        self.tables.setdefault(key_name, {"headers": set(), "rows": []})[
+            "headers"
+        ].update(data.keys())
+        self.tables[key_name]["rows"].append(data)
         return
-
 
     def _hold_endpoint(self, endpoint_name: str):
 
-        user = aws_secret('PLAYVOX_USER')
-        key = aws_secret('PLAYVOX_KEY')
-    
-        table_name = endpoint_name.split('/')[-1]
+        user = aws_secret("PLAYVOX_USER")
+        key = aws_secret("PLAYVOX_KEY")
+
+        table_name = endpoint_name.split("/")[-1]
         last_update_date = self._get_last_updated_date(table_name)
-        self.existing_columns = get_table_column_names(os.getenv('SNOWFLAKE_RAW_DB'), 'api', f'playvox_{table_name}')
-        logging.info('Fetched Existing Columns')
+        self.existing_columns = get_table_column_names(
+            os.getenv("SNOWFLAKE_RAW_DB"), "api", f"playvox_{table_name}"
+        )
+        logging.info("Fetched Existing Columns")
         logging.info(self.existing_columns)
         next_page = 1
 
-        
         while next_page:
-            
-            endpoint = f'{self.base_url}{endpoint_name}?page={next_page}' + '&query={"updated_at":{"$gt":"' + str(last_update_date) + '"}}'
-            logging.info(f'Fetching data from {endpoint}')
+
+            endpoint = (
+                f"{self.base_url}{endpoint_name}?page={next_page}"
+                + '&query={"updated_at":{"$gt":"'
+                + str(last_update_date)
+                + '"}}'
+            )
+            logging.info(f"Fetching data from {endpoint}")
 
             resuts = make_request(endpoint, auth=(user, key)).json()
-            if resuts['success'] == False:
-                raise Exception('The API request to {} failed. {}'.format(endpoint, resuts['error']))
+            if resuts["success"] is False:
+                raise Exception(
+                    "The API request to {} failed. {}".format(endpoint, resuts["error"])
+                )
 
-            next_page = resuts.get('next_page')
-            resuts = resuts.get('result')
+            next_page = resuts.get("next_page")
+            resuts = resuts.get("result")
 
             for result in resuts:
 
-                if endpoint_name == 'workload/assignments' and 'users' in result:
+                if endpoint_name == "workload/assignments" and "users" in result:
                     resuts.extend(self._pre_process_workload(result, table_name))
                     continue
 
-                if 'sections' in result:
-                    sections = result.pop('sections')
-                    parent_id_name = (table_name[:-1] if table_name[-1] == 's' else table_name) + '_id'
-                    extra_ids = {parent_id_name: result['_id']}
-                    self._hold_sections(extra_ids, sections, table_name, 'sections')
+                if "sections" in result:
+                    sections = result.pop("sections")
+                    parent_id_name = (
+                        table_name[:-1] if table_name[-1] == "s" else table_name
+                    ) + "_id"
+                    extra_ids = {parent_id_name: result["_id"]}
+                    self._hold_sections(extra_ids, sections, table_name, "sections")
 
-                self._holder(f'playvox_{table_name}', result)
+                self._holder(f"playvox_{table_name}", result)
 
-            time.sleep(.5)
+            time.sleep(0.5)
         return
 
+    def _hold_sections(
+        self,
+        ids: dict,
+        sections: List[dict],
+        parent_name: str,
+        child_name: str,
+        filename: str = None,
+    ):
 
-    def _hold_sections(self, ids: dict, sections: List[dict], parent_name: str, child_name: str, filename: str=None):
-        
         if not sections:
             return
 
-        if filename is None: filename = f'playvox_{parent_name}_{child_name}'
-        else: filename += f'_{child_name}'
+        if filename is None:
+            filename = f"playvox_{parent_name}_{child_name}"
+        else:
+            filename += f"_{child_name}"
 
-        child_id_name = (child_name[:-1] if child_name[-1] == 's' else child_name) + '_id'
+        child_id_name = (
+            child_name[:-1] if child_name[-1] == "s" else child_name
+        ) + "_id"
 
         for section in sections:
-            extra_ids = {**ids, **{child_id_name: section.get('_id', '')}}
+            extra_ids = {**ids, **{child_id_name: section.get("_id", "")}}
 
-            for field in ['answers', 'custom_fields', 'questions']:             
+            for field in ["answers", "custom_fields", "questions"]:
                 if field not in section:
                     continue
 
@@ -142,22 +162,21 @@ class PlayvoxOperator(BaseOperator):
                             filename=filename,
                         )
                 del section[field]
-  
-            self._holder(filename, {**ids, **section})
-        return 
 
+            self._holder(filename, {**ids, **section})
+        return
 
     def _get_last_updated_date(self, table_name: str) -> str:
-        rerun_tables = Variable.get('playvox_reload_tables', None)
+        rerun_tables = Variable.get("playvox_reload_tables", None)
 
         if rerun_tables and table_name in rerun_tables:
-            logging.info(f'Reloading data for {table_name}')
-            return '2010-01-01T00:01:00Z'
+            logging.info(f"Reloading data for {table_name}")
+            return "2010-01-01T00:01:00Z"
 
         target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
         qry = f"""
-            select 
-                to_varchar(ifnull(max(updated_at), '2010-01-01'), 'yyyy-mm-ddThh:mm:ssZ') 
+            select
+                to_varchar(ifnull(max(updated_at), '2010-01-01'), 'yyyy-mm-ddThh:mm:ssZ')
             from {target_db}.dbt_playvox.playvox_{table_name};
         """
         con = snowflake_connection()
@@ -166,27 +185,26 @@ class PlayvoxOperator(BaseOperator):
         except ProgrammingError as e:
             if e.errno == 2003:
                 logging.error(e)
-                max_date = '2010-01-01T00:01:00Z'
+                max_date = "2010-01-01T00:01:00Z"
             else:
                 raise e
         finally:
             con.close()
 
-        logging.info(f'Using max updated date {max_date} from playvox_{table_name}')
+        logging.info(f"Using max updated date {max_date} from playvox_{table_name}")
         return max_date
 
-    
     def _pre_process_workload(self, workload: dict, table_name: str) -> List[dict]:
-        if 'users' not in workload:
+        if "users" not in workload:
             return [workload]
 
-        assignment_id = workload.get('_id')
-        users = workload.pop('users')
+        assignment_id = workload.get("_id")
+        users = workload.pop("users")
 
         for user in users:
-            user['user_id'] = user.pop('_id')
-            custom_data = user.pop('custom_data')
-            ids = {'assignment_id': assignment_id, 'parent_user_id': user['user_id']}
+            user["user_id"] = user.pop("_id")
+            custom_data = user.pop("custom_data")
+            ids = {"assignment_id": assignment_id, "parent_user_id": user["user_id"]}
 
             for key in custom_data:
                 if not custom_data[key]:
@@ -194,15 +212,22 @@ class PlayvoxOperator(BaseOperator):
 
                 if type(custom_data[key]) == list:
                     if type(custom_data[key][0]) == dict:
-                        [self._holder(f'playvox_{table_name}_{key}', {**ids, **v}) for v in custom_data[key]]
+                        [
+                            self._holder(f"playvox_{table_name}_{key}", {**ids, **v})
+                            for v in custom_data[key]
+                        ]
 
                     elif type(custom_data[key][0]) == str:
                         workload[key] = custom_data[key]
 
                 elif type(custom_data[key]) == dict:
-                    self._holder(f'playvox_{table_name}_{key}', {**ids, **custom_data[key]})
-            
+                    self._holder(
+                        f"playvox_{table_name}_{key}", {**ids, **custom_data[key]}
+                    )
+
                 else:
-                    logging.warning(f'Workload custom data is of unknown data type\n{custom_data}')
+                    logging.warning(
+                        f"Workload custom data is of unknown data type\n{custom_data}"
+                    )
 
         return [{**workload, **user} for user in users]

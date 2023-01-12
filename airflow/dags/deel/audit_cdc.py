@@ -12,28 +12,34 @@ from slack_utils import slack_alert
 
 
 default_args = {
-    'start_date': datetime(2022,6,13),
-    'on_failure_callback': slack_alert,
+    "start_date": datetime(2022, 6, 13),
+    "on_failure_callback": slack_alert,
 }
 
-@dag('load_audit_logs', schedule_interval='@daily', default_args=default_args, catchup=False)
-def audit_logs():
 
+@dag(
+    "load_audit_logs",
+    schedule_interval="@daily",
+    default_args=default_args,
+    catchup=False,
+)
+def audit_logs():
     @task
     def get_last_target_date() -> str:
-        raw_db = os.getenv('SNOWFLAKE_RAW_DB')
-        query = f"select ifnull(max(captured_at), '2021-12-31') from {raw_db}.public.audit_cdc"
+        raw_db = os.getenv("SNOWFLAKE_RAW_DB")
+        query = f"select ifnull(max(captured_at), '2021-12-31') " \
+                f"from {raw_db}.public.audit_cdc"
         with snowflake_connection() as con:
             date = con.cursor().execute(query).fetchone()[0]
 
-        logging.info(f'Getting audit data from {date}')
+        logging.info(f"Getting audit data from {date}")
         return str(date)
 
     @task
     def get_audit_data_to_s3(last_destination_date: str) -> str:
-        file_path = '/tmp/audit.csv'
-        raw_db = os.getenv('SNOWFLAKE_RAW_DB')
-        audit_credentials = Variable.get('audit_db_credentials', deserialize_json=True)
+        file_path = "/tmp/audit.csv"
+        raw_db = os.getenv("SNOWFLAKE_RAW_DB")
+        audit_credentials = Variable.get("audit_db_credentials", deserialize_json=True)
         query = f"""
         copy(
             select
@@ -45,24 +51,29 @@ def audit_logs():
                 admin_user,
                 old_data::json ->> 'status' as old_status,
                 new_data::json ->> 'status' as new_status,
-                old_data::json ->> 'country_specific_check_items_done' as old_country_specific_check_items_done,
-                new_data::json ->> 'country_specific_check_items_done' as new_country_specific_check_items_done,
-                coalesce(new_data::json ->> 'updated_at', new_data::json ->> 'updatedAt') as updated_at,
+                old_data::json ->> 'country_specific_check_items_done'
+                    as old_country_specific_check_items_done,
+                new_data::json ->> 'country_specific_check_items_done'
+                    as new_country_specific_check_items_done,
+                coalesce(new_data::json ->> 'updated_at',
+                    new_data::json ->> 'updatedAt') as updated_at,
                 timestamp_clk as captured_at
             from public.audit
             where
-                timestamp_clk >= '{last_destination_date}' and timestamp_clk < current_date
+                timestamp_clk >= '{last_destination_date}'
+                and timestamp_clk < current_date
                 and schema_name = 'public'
                 and table_name in ('contract', 'EORSOW')
                 and admin_user is not null
-                and (new_data::json ->> 'status' is not null or new_data::json ->> 'country_specific_check_items_done' is not null)
+                and (new_data::json ->> 'status' is not null
+                or new_data::json ->> 'country_specific_check_items_done' is not null)
                 and case when table_name = 'EORSOW' then url like '%sign' else true end
         ) to stdout with csv header;
         """
         conn = psycopg2.connect(**audit_credentials)
         cur = conn.cursor()
         try:
-            with open(file_path, 'w') as f:
+            with open(file_path, "w") as f:
                 cur.copy_expert(query, f)
         finally:
             cur.close()
@@ -72,21 +83,19 @@ def audit_logs():
         copy_sql = prep_copy_file(s3, [file_path], archive=False)
         copy_sql += f"""
             insert into {raw_db}.public.audit_cdc
-            select * 
+            select *
             from {raw_db}.api.audit
             where captured_at > '{last_destination_date}'
             order by captured_at;
         """
         return copy_sql
 
-
     last_date = get_last_target_date()
     copy_sql = get_audit_data_to_s3(last_date)
 
     SnowflakeOperator(
-        task_id='load_data', 
-        snowflake_conn_id='snowflake_load_conn', 
-        sql=copy_sql
+        task_id="load_data", snowflake_conn_id="snowflake_load_conn", sql=copy_sql
     )
+
 
 dag = audit_logs()

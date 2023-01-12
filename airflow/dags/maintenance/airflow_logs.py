@@ -14,16 +14,24 @@ from dbt_utils import DBT_CONFIG
 
 
 default_args = {
-    'start_date': datetime(2022,4,28),
-    'on_failure_callback': slack_alert,
+    "start_date": datetime(2022, 4, 28),
+    "on_failure_callback": slack_alert,
 }
 
-@dag('airflow_logs', schedule_interval='@hourly', default_args=default_args, catchup=False)
-def airflow_logs():
 
+@dag(
+    "airflow_logs",
+    schedule_interval="@hourly",
+    default_args=default_args,
+    catchup=False,
+)
+def airflow_logs():
     @task
     def get_min_date() -> Dict[str, str]:
-        table = os.getenv('SNOWFLAKE_TRANSFORMATION_DB') + '.dbt_internal_metrics.airflow_logs'
+        table = (
+            os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
+            + ".dbt_internal_metrics.airflow_logs"
+        )
 
         con = snowflake_connection()
         qry = f"""
@@ -39,56 +47,63 @@ def airflow_logs():
         finally:
             con.close()
 
-        min_date = min_date[0] if min_date[0] else '2022-01-01T00:00:00Z'
-        logging.info(f'Using min_date as {min_date}')
+        min_date = min_date[0] if min_date[0] else "2022-01-01T00:00:00Z"
+        logging.info(f"Using min_date as {min_date}")
 
-        return {'min_date': min_date}
+        return {"min_date": min_date}
 
     @task
     def get_logs(date: dict) -> str:
-        min_date = datetime.strptime(date.get('min_date'), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
-        
+        min_date = datetime.strptime(
+            date.get("min_date"), "%Y-%m-%dT%H:%M:%SZ"
+        ).replace(tzinfo=timezone.utc)
+
         with create_session() as session:
             query = session.query(TaskInstance)
             query = query.filter(TaskInstance.execution_date > min_date)
             results = query.all()
 
-        logging.info('Processing {} records'.format(len(results)))
-        
-        records = [{
-            'task_id': task.task_id,
-            'dag_id': task.dag_id,
-            'state': task.state,
-            'execution_date': task.dag_run.execution_date,
-            'start_date': task.dag_run.start_date,
-            'end_date': task.dag_run.end_date,
-            'run_type': task.dag_run.run_type,
-        } for task in results]
+        logging.info("Processing {} records".format(len(results)))
+
+        records = [
+            {
+                "task_id": task.task_id,
+                "dag_id": task.dag_id,
+                "state": task.state,
+                "execution_date": task.dag_run.execution_date,
+                "start_date": task.dag_run.start_date,
+                "end_date": task.dag_run.end_date,
+                "run_type": task.dag_run.run_type,
+            }
+            for task in results
+        ]
 
         return json.dumps(records, default=str)
 
     @task
     def load_snowflake(records: str) -> str:
-        target_table = os.getenv('SNOWFLAKE_RAW_DB', 'RAW') + '.AIRFLOW.TASKS'
+        target_table = os.getenv("SNOWFLAKE_RAW_DB", "RAW") + ".AIRFLOW.TASKS"
         records: List[dict] = json.loads(records)
         rows = [tuple(r.values()) for r in records]
-        
-        columns = ','.join(records[0].keys())
-        values = ','.join(['%s'] * len(records[0]))
-        query = f'insert into {target_table}({columns}) values ({values})'
+
+        columns = ",".join(records[0].keys())
+        values = ",".join(["%s"] * len(records[0]))
+        query = f"insert into {target_table}({columns}) values ({values})"
 
         with snowflake_connection() as con:
-            con.cursor().execute(f'truncate table {target_table}')
+            con.cursor().execute(f"truncate table {target_table}")
 
             for i in range(0, len(rows), 16300):
-                con.cursor().executemany(query, rows[i:i + 16300])
+                con.cursor().executemany(query, rows[i: i + 16300])
 
-        return 'Loaded {} records into {}'.format(len(records), target_table)
-
+        return "Loaded {} records into {}".format(len(records), target_table)
 
     max_date = get_min_date()
     logs = get_logs(max_date)
-    load_snowflake(logs) >> \
-    BashOperator(task_id='dbt_objs', bash_command=f'dbt --use-experimental-parser --no-write-json build -s tag:airflow {DBT_CONFIG}')
-    
+    load_snowflake(logs) >> BashOperator(
+        task_id="dbt_objs",
+        bash_command=f"dbt --use-experimental-parser --no-write-json build -s tag:airflow {DBT_CONFIG}",
+    )
+
+
 dag = airflow_logs()

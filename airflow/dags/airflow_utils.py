@@ -9,27 +9,32 @@ import random
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
-logging.basicConfig(level=logging.INFO, format='%(asctime)s %(name)s %(levelname)s: %(message)s')
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
+)
 log = logging.getLogger(__name__)
 
 
-def make_request(url: str, headers: dict=None,req_timeout = 60, **kwargs) -> requests.models.Response:
+def make_request(
+    url: str, headers: dict = None, req_timeout=60, **kwargs
+) -> requests.models.Response:
     """Helper function for HTTP requests"""
     session = requests.Session()
     retry = Retry(
         total=3,
         status_forcelist=[429, 500, 502, 503, 504],
         allowed_methods=["HEAD", "GET", "OPTIONS"],
-        backoff_factor=1
+        backoff_factor=1,
     )
-    
+
     adapter = HTTPAdapter(max_retries=retry)
 
-    if headers: session.headers.update(headers)
-    session.mount('http://', adapter)
-    session.mount('https://', adapter)
+    if headers:
+        session.headers.update(headers)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
 
-    session.auth = kwargs.get('auth')
+    session.auth = kwargs.get("auth")
     response = session.get(url, timeout=req_timeout)
 
     return response
@@ -38,49 +43,58 @@ def make_request(url: str, headers: dict=None,req_timeout = 60, **kwargs) -> req
 def write_dict_csv(filename: str, data: dict) -> str:
     """
     Writes data from a dic into a csv file and saves it into the /tmp dir
-    
+
     :filename: Name of the file -> my_file.csv
-    :data: dict containing the list of unique headers and a list of dicts containing data ->
+    :data: dict containing the list of unique headers and a list of dicts containing
+     data ->
         {
             'headers': ['a', 'b', 'c'],
             'rows': [
-                {'a': 'some val', 'b': 'another val'}, .., {'b': 'some b val', 'c': 'some c val'}
+                {'a': 'some val', 'b': 'another val'},
+                ..,
+                {'b': 'some b val', 'c': 'some c val'}
             ]
         }
     """
 
-    file_path = os.path.join('/tmp', filename)
+    file_path = os.path.join("/tmp", filename)
 
-    with open(file_path, 'w') as f:
-        writer = csv.DictWriter(f, fieldnames=data['headers'], quotechar='"', quoting=csv.QUOTE_NONNUMERIC)
+    with open(file_path, "w") as f:
+        writer = csv.DictWriter(
+            f, fieldnames=data["headers"], quotechar='"', quoting=csv.QUOTE_NONNUMERIC
+        )
         writer.writeheader()
         try:
-            writer.writerows(data['rows'])
+            writer.writerows(data["rows"])
         except Exception as e:
-            api_headers = data['headers']
-            raise OSError(f'Failed writing file "{filename}".\nIncoming API header: {api_headers}\nError: {e}')
+            api_headers = data["headers"]
+            raise OSError(
+                f'Failed writing file "{filename}".\nIncoming API header:'
+                f" {api_headers}\nError: {e}"
+            )
 
     return file_path
 
 
-def exe_cmd(cmd: str, file_name: str=None) -> Tuple[int, str]:
+def exe_cmd(cmd: str, file_name: str = None) -> Tuple[int, str]:
     """Create a .sh file and run it"""
 
     if file_name is None:
         random_number = random.randrange(100)
-        file_name = f'/tmp/cmd_command_{random_number}.sh'
+        file_name = f"/tmp/cmd_command_{random_number}.sh"
 
-    with open(file_name, 'w+') as f: f.write(cmd)
+    with open(file_name, "w+") as f:
+        f.write(cmd)
 
     cmd_run = subprocess.Popen(
-        ['sh', file_name], 
-        stdout=subprocess.PIPE, 
+        ["sh", file_name],
+        stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )
 
-    output_file = '/tmp/cmd_output.txt'
+    output_file = "/tmp/cmd_output.txt"
 
-    with open(output_file, 'wb') as f:
+    with open(output_file, "wb") as f:
         dataend = False
         while cmd_run.returncode is None or not dataend:
             cmd_run.poll()
@@ -95,17 +109,19 @@ def exe_cmd(cmd: str, file_name: str=None) -> Tuple[int, str]:
 
             if cmd_run.stdout in ready[0]:
                 data = cmd_run.stdout.read(1024)
-                if len(data) == 0: # Read of zero bytes means EOF
+                if len(data) == 0:  # Read of zero bytes means EOF
                     dataend = True
                 else:
                     f.write(data)
 
     try:
-        cmd_run.wait(timeout=60*40)
+        cmd_run.wait(timeout=60 * 40)
     except subprocess.TimeoutExpired as e:
-        raise TimeoutError(f'The command is taking too long. Terminating the execution!\n{e}')
+        raise TimeoutError(
+            f"The command is taking too long. Terminating the execution!\n{e}"
+        )
 
-    with open(output_file, 'rb') as f:
-        cmd_output = f.read().decode('utf-8')
+    with open(output_file, "rb") as f:
+        cmd_output = f.read().decode("utf-8")
 
     return cmd_run.returncode, cmd_output

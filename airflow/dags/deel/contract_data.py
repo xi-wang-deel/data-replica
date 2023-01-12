@@ -1,4 +1,3 @@
-
 import os
 import json
 from typing import List, Tuple
@@ -12,37 +11,37 @@ def run_sql(sql: str) -> list:
     con = snowflake_connection()
     cur = con.cursor()
     try:
-        [cur.execute(s) for s in sql.split(';')]
+        [cur.execute(s) for s in sql.split(";")]
         header = [col[0].lower() for col in cur.description]
         rows = cur.fetchall()
     finally:
         con.close()
-        
-    Contract = namedtuple('Contract', header)
-    rows = [Contract(*[val for val in row])
-                           for row in rows]    
+
+    Contract = namedtuple("Contract", header)
+    rows = [Contract(*[val for val in row]) for row in rows]
 
     return rows
 
 
-def compare_json(current: dict, old: dict, path: str=None) -> Tuple[dict, dict]:
+def compare_json(current: dict, old: dict, path: str = None) -> Tuple[dict, dict]:
     new, updated = [], []
     old = old or {}
 
     for key, val in current.items():
-        path = '.'.join([path, key]) if path else key
+        path = ".".join([path, key]) if path else key
 
         if key not in old:
-            if val is not None: new.append(path)
+            if val is not None:
+                new.append(path)
 
         elif different(val, old.get(key)):
             if old.get(key) is None:
                 new.append(path)
             elif type(val) == dict:
-                new, updated = compare_json(val, old.get(key), path)            
-            else: 
+                new, updated = compare_json(val, old.get(key), path)
+            else:
                 updated.append(path)
- 
+
     return new, updated
 
 
@@ -51,12 +50,12 @@ def different(a, b) -> bool:
     # E.g: 2020-01-01T00:00:00Z and 2020-01-01T00:00:00.000Z
     try:
         return parse(a) != parse(b)
-    except:
+    except:  # noqa: E722
         return a != b
 
 
 def insert_rows(rows: List[tuple]) -> list:
-    raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW')
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     con = snowflake_connection()
     query = f"""
         insert into {raw_db}.public.contract_changes (contract_id, new_fields, updated_fields, changed_at)
@@ -71,7 +70,7 @@ def insert_rows(rows: List[tuple]) -> list:
 
 
 def insert_contract_data_changes():
-    raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW')
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     query = f"""
         set max_date = (select ifnull(max(changed_at), '2000-01-01') from {raw_db}.public.contract_changes);
 
@@ -85,7 +84,8 @@ def insert_contract_data_changes():
                 transformation.deel_public.contract_snapshot s
             where
                 s.data is not null
-                and exists (select 1 from transformation.deel_public.contract_snapshot i where dbt_valid_from > $max_date and i.contract_id = s.contract_id)
+                and exists (select 1 from transformation.deel_public.contract_snapshot i
+                where dbt_valid_from > $max_date and i.contract_id = s.contract_id)
             qualify
                 data_lag is not null
                 and row_number() over (partition by s.contract_id, s.data order by s.dbt_valid_from) = 1
@@ -93,12 +93,13 @@ def insert_contract_data_changes():
 
         select *
         from scd s
-        where not exists (select 1 from {raw_db}.public.contract_changes t where s.contract_id = t.contract_id and s.dbt_valid_from = t.changed_at)
+        where not exists (select 1 from {raw_db}.public.contract_changes t where s.contract_id = t.contract_id
+        and s.dbt_valid_from = t.changed_at)
     """
 
     rows = run_sql(query)
     if not rows:
-        return 'No new records to process'
+        return "No new records to process"
 
     insert = []
     for row in rows:
@@ -107,15 +108,19 @@ def insert_contract_data_changes():
 
         new, updated = compare_json(data, data_lag)
 
-        insert.append([
-            row.contract_id,
-            '|'.join(new) or None,
-            '|'.join(updated) or None,
-            str(row.dbt_valid_from),
-        ])
+        insert.append(
+            [
+                row.contract_id,
+                "|".join(new) or None,
+                "|".join(updated) or None,
+                str(row.dbt_valid_from),
+            ]
+        )
 
     if insert:
         for i in range(0, len(insert), 16300):
-            insert_rows(insert[i:i + 16300])
+            insert_rows(insert[i: i + 16300])
 
-    return 'Inserted {} records into {}.public.contract_changes'.format(len(insert), raw_db)
+    return "Inserted {} records into {}.public.contract_changes".format(
+        len(insert), raw_db
+    )

@@ -10,65 +10,66 @@ from slack_utils import slack_alert
 from snowflake_utils import snowflake_connection
 
 
-
 def main():
-    raw_db = os.getenv('SNOWFLAKE_RAW_DB', 'RAW')
-    s3 = S3Interface('api-prod.letsdeel.com')
-    fx = s3.read('forex', 'USD.json')
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+    s3 = S3Interface("api-prod.letsdeel.com")
+    fx = s3.read("forex", "USD.json")
     fx = json.loads(fx)
-    
-    last_date = get_last_date(raw_db)
-    if datetime.strptime(fx['timestamp'], '%Y-%m-%dT%H:%M:%S.%fZ') <= last_date:
-        return 'No new records to process'
-    
-    records = [(fx['timestamp'], fx['base'], to_cur, val)
-                for to_cur, val in fx['rates'].items() if val is not None]
 
-    return load_records(raw_db, records)            
+    last_date = get_last_date(raw_db)
+    if datetime.strptime(fx["timestamp"], "%Y-%m-%dT%H:%M:%S.%fZ") <= last_date:
+        return "No new records to process"
+
+    records = [
+        (fx["timestamp"], fx["base"], to_cur, val)
+        for to_cur, val in fx["rates"].items()
+        if val is not None
+    ]
+
+    return load_records(raw_db, records)
 
 
 def get_last_date(raw_db: str) -> datetime:
     con = snowflake_connection()
-    qry = f'select max(conversion_date)::text from {raw_db}.api.forex_rates'
-    try: 
+    qry = f"select max(conversion_date)::text from {raw_db}.api.forex_rates"
+    try:
         val = con.cursor().execute(qry).fetchone()
-    finally: 
+    finally:
         con.close()
 
-    return datetime.strptime(val[0], '%Y-%m-%d %H:%M:%S.%f Z')
+    return datetime.strptime(val[0], "%Y-%m-%d %H:%M:%S.%f Z")
 
 
 def load_records(raw_db: str, records: list):
     con = snowflake_connection()
     query = f"""
-        insert into {raw_db}.api.forex_rates (conversion_date, from_currency, to_currency, rate)
+        insert into {raw_db}.api.forex_rates (conversion_date,
+        from_currency,
+        to_currency,
+        rate)
         values (%s, %s, %s, %s)
     """
     try:
         con.cursor().executemany(query, records)
     finally:
         con.close()
-        
-    return 'Loaded {} records into {}.api.forex_rates'.format(len(records), raw_db)
+
+    return "Loaded {} records into {}.api.forex_rates".format(len(records), raw_db)
 
 
 default_args = {
-    'depends_on_past': False,
-    'start_date': datetime(2021, 10, 4),
-    'on_failure_callback': slack_alert 
+    "depends_on_past": False,
+    "start_date": datetime(2021, 10, 4),
+    "on_failure_callback": slack_alert,
 }
 
 dag = DAG(
-    dag_id='forex_load',
-    schedule_interval='*/10 * * * *',
-    tags=['api', 'forex'],
+    dag_id="forex_load",
+    schedule_interval="*/10 * * * *",
+    tags=["api", "forex"],
     default_args=default_args,
-    description='Load forex rates from fixer.io',
+    description="Load forex rates from fixer.io",
     catchup=False,
 )
 
-PythonOperator(
-    task_id='get_rates', 
-    dag=dag, 
-    python_callable=main
-)
+PythonOperator(task_id="get_rates", dag=dag, python_callable=main)

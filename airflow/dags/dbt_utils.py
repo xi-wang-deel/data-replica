@@ -12,28 +12,28 @@ from airflow.models.taskmixin import TaskMixin
 from airflow.models.baseoperator import BaseOperator
 
 
-DBT_HOME = Variable.get('dbt_home')
-DBT_CONFIG = f'--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}'
+DBT_HOME = Variable.get("dbt_home")
+DBT_CONFIG = f"--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}"
 
 
 def get_manifest():
     """
     Get manifest json
     """
-    manifest_path = DBT_HOME + '/target/manifest.json'
+    manifest_path = DBT_HOME + "/target/manifest.json"
     with open(manifest_path) as manifest_file:
         data = json.load(manifest_file)
-        
+
     return data
 
 
 class DbtTaskGenerator(TaskMixin):
     """
     A Task that uses the dbt manifest.json file to map all the task dependencies.
-    
+
     :param dag: a parent Airflow DAG where the dbt taks belong.
     :type dag: Airflow DAG.
-    
+
     :param tag: one or more dbt tags.
     :type tag: string or list[str].
 
@@ -41,62 +41,75 @@ class DbtTaskGenerator(TaskMixin):
     :type execution_timeout: time_delta.
     """
 
-    parent_ui_color = '#DBE0E6'
-    wanted_objects = set(['model', 'snapshot'])
-    dbt_command = 'build -s'
+    parent_ui_color = "#DBE0E6"
+    wanted_objects = set(["model", "snapshot"])
+    dbt_command = "build -s"
 
     def __init__(
-        self, 
-        dag: Optional[DAG] = None, 
+        self,
+        dag: Optional[DAG] = None,
         tag: Optional[Union[str, Iterable]] = None,
-        **kwargs
+        **kwargs,
     ):
         super().__init__()
         self.dag = dag or DagContext.get_current_dag()
-        self.tag = tag if isinstance(tag, Iterable) and type(tag) != str else tag.split()
+        self.tag = (
+            tag if isinstance(tag, Iterable) and type(tag) != str else tag.split()
+        )
         self.kwargs = kwargs
 
         self.data = get_manifest()
         self.nodes = self._filter_nodes()
         self.dbt_tasks = self._prep_tasks()
-        
-    
-    def __call__(self, upstream: Union[BaseOperator, dict]=None, downstream: BaseOperator=None) -> None:
+
+    def __call__(
+        self,
+        upstream: Union[BaseOperator, dict] = None,
+        downstream: BaseOperator = None,
+    ) -> None:
         return self.map_tasks(upstream, downstream)
 
-
-    def map_tasks(self, upstream: Union[BaseOperator, dict]=None, downstream: BaseOperator=None) -> None:
+    def map_tasks(
+        self,
+        upstream: Union[BaseOperator, dict] = None,
+        downstream: BaseOperator = None,
+    ) -> None:
         """
         Creates all of the DAG's mappings
 
         :param upstream: upstream tasks to the dbt models.
-        :type dag: Airflow Task or a dict(dbt_tag: task). 
+        :type dag: Airflow Task or a dict(dbt_tag: task).
             This param also takes a list of upstream tasks for a given dbt tag -> dict(dbt_tag: [tasks]).
 
         :param downstream: downstream task to the dbt models.
         :type dag: Airflow Task.
         """
 
-        if downstream: dependencies = set()
+        if downstream:
+            dependencies = set()
         node_names = set(n.name for n in self.nodes)
 
         for node in self.nodes:
             # Set all model -> model dependencies
-            upstream_nodes = self.data['nodes'][node.name]['depends_on']['nodes']
+            upstream_nodes = self.data["nodes"][node.name]["depends_on"]["nodes"]
 
             for upstream_node in upstream_nodes:
-                if upstream_node.split('.')[0] in self.wanted_objects and upstream_node in node_names:
+                if (
+                    upstream_node.split(".")[0] in self.wanted_objects
+                    and upstream_node in node_names
+                ):
                     self.dbt_tasks[upstream_node] >> self.dbt_tasks[node.name]
-                    
-                    if downstream: dependencies.add(upstream_node)
+
+                    if downstream:
+                        dependencies.add(upstream_node)
 
             # Set upstream nodes
             if upstream and not [up for up in upstream_nodes if up in node_names]:
                 if type(upstream) != dict:
                     upstream >> self.dbt_tasks[node.name]
                 elif isinstance(upstream.get(node.tag), Iterable):
-                    [up >> self.dbt_tasks[node.name] for up in upstream.get(node.tag)]                      
-                else: 
+                    [up >> self.dbt_tasks[node.name] for up in upstream.get(node.tag)]
+                else:
                     upstream.get(node.tag) >> self.dbt_tasks[node.name]
 
         # Set downstream nodes
@@ -107,14 +120,13 @@ class DbtTaskGenerator(TaskMixin):
 
         return
 
-
     def _make_dbt_task(self, node: str, dbt_cmd: str) -> BashOperator:
         """Returns an Airflow operator build an individual object"""
-        obj_name = node.split('.')[-1]
+        obj_name = node.split(".")[-1]
 
         return BashOperator(
-            task_id=node.replace('.snowflake',''),
-            bash_command=f'dbt --use-experimental-parser --no-write-json {dbt_cmd} {obj_name} {DBT_CONFIG}',
+            task_id=node.replace(".snowflake", ""),
+            bash_command=f"dbt --use-experimental-parser --no-write-json {dbt_cmd} {obj_name} {DBT_CONFIG}",
             dag=self.dag,
             **self.kwargs,
         )
@@ -122,25 +134,29 @@ class DbtTaskGenerator(TaskMixin):
     def _prep_tasks(self) -> dict:
         """Returns a dict containing the dbt operators"""
         with TaskGroup(
-            group_id='dbt_' + ('-'.join(self.tag) +'_' if self.tag else '') + 'group', 
-            dag=self.dag, 
-            ui_color=self.parent_ui_color
+            group_id="dbt_" + ("-".join(self.tag) + "_" if self.tag else "") + "group",
+            dag=self.dag,
+            ui_color=self.parent_ui_color,
         ) as self.parent_group:
-            return {node.name: self._make_dbt_task(node.name, self.dbt_command) 
-                    for node in self.nodes}
-
+            return {
+                node.name: self._make_dbt_task(node.name, self.dbt_command)
+                for node in self.nodes
+            }
 
     def _filter_nodes(self) -> List[Tuple[str, str]]:
         """Filter wanted dbt objects based on the tags"""
-        nodes = namedtuple('nodes', 'name tag')
+        nodes = namedtuple("nodes", "name tag")
         wanted_nodes = []
 
-        for node in self.data['nodes'].keys():
+        for node in self.data["nodes"].keys():
             if node.split(".")[0] in self.wanted_objects:
                 if not self.tag:
-                    wanted_nodes.append(nodes(node, ''))
+                    wanted_nodes.append(nodes(node, ""))
                 else:
-                    [wanted_nodes.append(nodes(node, tag)) for tag in self.tag 
-                        if tag in self.data['nodes'][node]['tags']] 
+                    [
+                        wanted_nodes.append(nodes(node, tag))
+                        for tag in self.tag
+                        if tag in self.data["nodes"][node]["tags"]
+                    ]
 
         return wanted_nodes

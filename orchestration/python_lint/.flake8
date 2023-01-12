@@ -1,0 +1,9 @@
+[flake8]
+# exclude folders without .py files.
+exclude= venv, ad_hoc_queries, dbt, experiments, looker, projects
+
+# we like wider screens!
+max-line-length = 120
+
+# disable no spaces around : error as it contradicts some pep8 styles for list slicing.
+extend-ignore = E203

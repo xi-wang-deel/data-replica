@@ -16,43 +16,45 @@ snowflake_config = BaseHook.get_connection("snowflake_conn")
 snowflake_extra = json.loads(snowflake_config.get_extra())
 
 
-def snowflake_connection(user: str = None, database: str = None, warehouse: str = 'AIRFLOW') -> snowflake.connector.connection.SnowflakeConnection:
+def snowflake_connection(
+    user: str = None, database: str = None, warehouse: str = "AIRFLOW"
+) -> snowflake.connector.connection.SnowflakeConnection:
     """
     Returns a Snowflake connector
     There are two user types dbt and airflow. airflow is the default user and it belogns to the cloner role by default.
     """
-    if Variable.get('is_prod', 'false') != 'true':
-        key_path = snowflake_extra['private_key']
-        passphrase = snowflake_extra['passphrase']
+    if Variable.get("is_prod", "false") != "true":
+        key_path = snowflake_extra["private_key"]
+        passphrase = snowflake_extra["passphrase"]
         pk = get_private_key(key_path, passphrase)
 
         config = {
-            'user': snowflake_config.login,
-            'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
-            'private_key': pk,
-            'warehouse': warehouse,
+            "user": snowflake_config.login,
+            "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
+            "private_key": pk,
+            "warehouse": warehouse,
         }
 
-    elif user == 'dbt':
-        pk_path = aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH')
-        passphrase = aws_secret('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE')
+    elif user == "dbt":
+        pk_path = aws_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")
+        passphrase = aws_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE")
         pk = get_private_key(pk_path, passphrase)
 
         config = {
-            'user': aws_secret('SNOWFLAKE_DBT_USER'),
-            'account': aws_secret('SNOWFLAKE_ACCOUNT'),
-            'private_key': pk,
-            'database': database,
-            'warehouse': warehouse,
+            "user": aws_secret("SNOWFLAKE_DBT_USER"),
+            "account": aws_secret("SNOWFLAKE_ACCOUNT"),
+            "private_key": pk,
+            "database": database,
+            "warehouse": warehouse,
         }
 
     else:
         config = {
-            'user': snowflake_config.login,
-            'password': snowflake_config.password,
-            'account': snowflake_extra['account'] + '.' + snowflake_extra['region'],
-            'database': database,
-            'warehouse': warehouse,
+            "user": snowflake_config.login,
+            "password": snowflake_config.password,
+            "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
+            "database": database,
+            "warehouse": warehouse,
         }
 
     return snowflake.connector.connect(**config)
@@ -60,37 +62,39 @@ def snowflake_connection(user: str = None, database: str = None, warehouse: str 
 
 def get_private_key(key_path: str, passphrase: str) -> bytes:
     """Get the Snowflake Private Key"""
-    with open(key_path, 'rb') as key:
+    with open(key_path, "rb") as key:
         p_key = serialization.load_pem_private_key(
-            key.read(),
-            password=passphrase.encode(),
-            backend=default_backend()
+            key.read(), password=passphrase.encode(), backend=default_backend()
         )
 
     pk = p_key.private_bytes(
         encoding=serialization.Encoding.DER,
         format=serialization.PrivateFormat.PKCS8,
-        encryption_algorithm=serialization.NoEncryption()
+        encryption_algorithm=serialization.NoEncryption(),
     )
     return pk
 
 
 def get_last_updated_at(database: str, schema_name: str, table_name: str) -> datetime:
-    qry = f'select max(updated_at) from {database}.{schema_name}.{table_name}'
+    qry = f"select max(updated_at) from {database}.{schema_name}.{table_name}"
 
     with snowflake_connection() as con:
         try:
             last_updated_at = con.cursor().execute(qry).fetchone()[0]
         except snowflake.connector.errors.ProgrammingError as e:
             logging.error(
-                f'Table {table_name} was not found. Using dummy updated date.\n{e}')
+                f"Table {table_name} was not found. Using dummy updated date.\n{e}"
+            )
             last_updated_at = datetime.strptime(
-                '2000-01-01T00:00:00.000Z', '%Y-%m-%dT%H:%M:%S.%fZ').replace(tzinfo=timezone.utc)
+                "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
+            ).replace(tzinfo=timezone.utc)
 
     return last_updated_at
 
 
-def get_table_column_names(database: str, schema_name: str, table_name: str) -> Set[str]:
+def get_table_column_names(
+    database: str, schema_name: str, table_name: str
+) -> Set[str]:
     qry = f"""
     select upper(column_name)
     from {database}.information_schema.columns
@@ -101,8 +105,7 @@ def get_table_column_names(database: str, schema_name: str, table_name: str) -> 
             cols = con.cursor().execute(qry).fetchall()
             cols = {c[0] for c in cols}
         except snowflake.connector.errors.ProgrammingError as e:
-            logging.error(
-                f'Returnning no columns for table {table_name}.\n{e}')
+            logging.error(f"Returnning no columns for table {table_name}.\n{e}")
             cols = set()
 
     return cols
@@ -116,7 +119,7 @@ def add_column(database: str, schema_name: str, table_name: str, col_name: str):
     ALTER TABLE {database}.{schema_name}.{table_name} ADD COLUMN {col_name} VARCHAR
     """
     with snowflake_connection() as con:
-        logging.info('Adding Column : ')
+        logging.info("Adding Column : ")
         logging.info(qry)
         con.cursor().execute(qry)
 
@@ -141,7 +144,7 @@ def get_snapshot_tables():
 
 
 def check_snapshot_duplicates():
-    logging.info('Checking for snapshot duplicates')
+    logging.info("Checking for snapshot duplicates")
 
     target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
     schema_tbls = get_snapshot_tables()
@@ -155,29 +158,31 @@ def check_snapshot_duplicates():
         limit 1;
     """
 
-    tbl_keys = Variable.get('dbt_snapshot_key', deserialize_json=True)
+    tbl_keys = Variable.get("dbt_snapshot_key", deserialize_json=True)
     missing_pk, delete_dups = [], []
 
     try:
         for schema, tables in schema_tbls.items():
             for table in tables:
-                logging.info(f'Checking table {schema}.{table}')
+                logging.info(f"Checking table {schema}.{table}")
 
                 if table not in tbl_keys:
                     missing_pk.append(
-                        f'\n*********** Missing PK: {schema}.{table} ***********\n')
+                        f"\n*********** Missing PK: {schema}.{table} ***********\n"
+                    )
                     continue
 
                 pk = tbl_keys[table]
 
-                resuls = con.cursor().execute(
-                    dup_query.format(
-                        db=target_db,
-                        schema=schema,
-                        table=table,
-                        pk=pk
+                resuls = (
+                    con.cursor()
+                    .execute(
+                        dup_query.format(
+                            db=target_db, schema=schema, table=table, pk=pk
+                        )
                     )
-                ).fetchall()
+                    .fetchall()
+                )
 
                 if resuls:
                     sql = delete_sql(schema, table, pk)
@@ -186,18 +191,18 @@ def check_snapshot_duplicates():
         con.close()
 
     if missing_pk:
-        logging.info(' '.join(missing_pk))
+        logging.info(" ".join(missing_pk))
 
     if delete_dups:
-        return f'use schema {target_db}.public;' + '\n'.join(delete_dups)
+        return f"use schema {target_db}.public;" + "\n".join(delete_dups)
 
     return
 
 
 def delete_sql(schema, table, pks):
     target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
-    join_pks = ' and '.join([f'i.{k} = t.{k}' for k in pks.split(',')])
-    pk_nums = ', '.join([str(i) for i in range(1, len(pks.split(',')) + 1)])
+    join_pks = " and ".join([f"i.{k} = t.{k}" for k in pks.split(",")])
+    pk_nums = ", ".join([str(i) for i in range(1, len(pks.split(",")) + 1)])
 
     return f"""
     begin transaction;

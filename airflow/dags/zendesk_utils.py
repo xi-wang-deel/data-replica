@@ -3,193 +3,214 @@ import logging
 from datetime import datetime
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
-
 from snowflake_utils import snowflake_connection
-from aws_utils import (
-    S3Interface,
-    aws_secret,
-    prep_copy_file
-)
-from airflow_utils import (
-    make_request,
-    write_dict_csv
-)
+from aws_utils import S3Interface, aws_secret, prep_copy_file
+from airflow_utils import make_request, write_dict_csv
 
 
 class ZendeskApiOperator(BaseOperator):
-    _ZENDES_USER = aws_secret('ZENDES_USER')
-    _ZENDES_PSWD = aws_secret('ZENDESK_PASSWORD')
-    AUDIT_TABLE_NAME = 'zd_ticket_audit'
-    JIRA_TABLE_NAME = 'zd_jira_links'
-    METRICS_EVENTS_TABLE_NAME = 'zd_metric_events'
+    _ZENDES_USER = aws_secret("ZENDES_USER")
+    _ZENDES_PSWD = aws_secret("ZENDESK_PASSWORD")
+    AUDIT_TABLE_NAME = "zd_ticket_audit"
+    JIRA_TABLE_NAME = "zd_jira_links"
+    METRICS_EVENTS_TABLE_NAME = "zd_metric_events"
 
     def __init__(self, dataset: str, **kwargs):
         super().__init__(**kwargs)
-        
-        self.dataset = dataset
-        self.base_url = 'https://letsdeel.zendesk.com/api/v2'
 
+        self.dataset = dataset
+        self.base_url = "https://letsdeel.zendesk.com/api/v2"
 
     def execute(self, context) -> None:
-        if self.dataset == 'audits':
+        if self.dataset == "audits":
             data = self._get_audits()
-            csv_files = set(write_dict_csv(f'{self.AUDIT_TABLE_NAME}_{name}.csv'.replace('_.', '.'), data) 
-                for name, data in data.items())
+            csv_files = set(
+                write_dict_csv(
+                    f"{self.AUDIT_TABLE_NAME}_{name}.csv".replace("_.", "."), data
+                )
+                for name, data in data.items()
+            )
 
-        elif self.dataset == 'jira_links':
+        elif self.dataset == "jira_links":
             data = self._get_jira_links()
-            csv_files = [write_dict_csv(self.JIRA_TABLE_NAME + '.csv', data)]
+            csv_files = [write_dict_csv(self.JIRA_TABLE_NAME + ".csv", data)]
 
-        elif self.dataset == 'metric_events':
+        elif self.dataset == "metric_events":
             data = self._get_ticket_metric_events()
-            csv_files = [write_dict_csv(self.METRICS_EVENTS_TABLE_NAME + '.csv', data)]
+            csv_files = [write_dict_csv(self.METRICS_EVENTS_TABLE_NAME + ".csv", data)]
 
         else:
             raise ValueError(f'The dataset provided "{self.dataset}" is invalid')
 
         # Save and load into Snowflake
-        s3 = S3Interface()    
-        return prep_copy_file(s3, csv_files, 'zendesk')
-
+        s3 = S3Interface()
+        return prep_copy_file(s3, csv_files, "zendesk")
 
     def _get_audits(self):
-    
-        rerun_id = Variable.get('zendesk_api_rerun_ticket_id', None)
+
+        rerun_id = Variable.get("zendesk_api_rerun_ticket_id", None)
 
         if not rerun_id:
-            endpoint_url = self.base_url + '/ticket_audits'
+            endpoint_url = self.base_url + "/ticket_audits"
             stop_date = self._get_last_audit_date()
         else:
-            logging.info(f'Rerunning Ticket ID: {rerun_id}')
-            Variable.set('zendesk_api_rerun_ticket_id', '')
-            endpoint_url = f'{self.base_url}/tickets/{rerun_id}/audits'
-            stop_date = datetime.now() # This will only work if there is no more than one page to process
+            logging.info(f"Rerunning Ticket ID: {rerun_id}")
+            Variable.set("zendesk_api_rerun_ticket_id", "")
+            endpoint_url = f"{self.base_url}/tickets/{rerun_id}/audits"
+            stop_date = (
+                datetime.now()
+            )  # This will only work if there is no more than one page to process
 
         audit_date = datetime.now()
-        holder = self._record_holder() 
+        holder = self._record_holder()
         cnt = 1
-        while endpoint_url and audit_date >= stop_date:   
-            
-            logging.info('Downloading from following URL:' + endpoint_url)
-            audits = make_request(endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)).json()
-            endpoint_url = audits.get('before_url')
-            after_url = audits.get('after_url')    
+        while endpoint_url and audit_date >= stop_date:
 
-            logging.info(f'Looking at page {cnt} from the Zendek API. {endpoint_url}')  
+            logging.info("Downloading from following URL:" + endpoint_url)
+            audits = make_request(
+                endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)
+            ).json()
+            endpoint_url = audits.get("before_url")
 
-            for audit in audits['audits']:
-        
+            logging.info(f"Looking at page {cnt} from the Zendek API. {endpoint_url}")
+
+            for audit in audits["audits"]:
+
                 has_history = False
-                audit_date = datetime.strptime(audit['created_at'], '%Y-%m-%dT%H:%M:%SZ')
+                audit_date = datetime.strptime(
+                    audit["created_at"], "%Y-%m-%dT%H:%M:%SZ"
+                )
                 id_fields = {
-                    'audit_id': audit['id'],
-                    'ticket_id': audit['ticket_id'],
+                    "audit_id": audit["id"],
+                    "ticket_id": audit["ticket_id"],
                 }
 
-                for event in audit['events']:
+                for event in audit["events"]:
 
-                    event_values = event.get('value')
-                    if not event_values or type(event_values) != dict or not event_values.get('history'):
+                    event_values = event.get("value")
+                    if (
+                        not event_values
+                        or type(event_values) != dict
+                        or not event_values.get("history")
+                    ):
                         continue
-                    
-                    if not has_history: has_history = True
+
+                    if not has_history:
+                        has_history = True
 
                     extra = {
                         **id_fields,
-                        'event_id': event['id'],
-                        'event_type': event.get('type'),
-                        'visitor_id': event_values.get('visitor_id'),
-                        'chat_id': event_values.get('chat_id'),
-                        'tags': str(event_values.get('tags')),
+                        "event_id": event["id"],
+                        "event_type": event.get("type"),
+                        "visitor_id": event_values.get("visitor_id"),
+                        "chat_id": event_values.get("chat_id"),
+                        "tags": str(event_values.get("tags")),
                     }
-                    [holder('event_history', {**extra, **e}) for e in event_values['history']]
+                    [
+                        holder("event_history", {**extra, **e})
+                        for e in event_values["history"]
+                    ]
 
                 # Create other files if the audit has "history"
                 if not has_history:
                     continue
 
-                audit_keys = ['audit_id', 'ticket_id', 'created_at', 'author_id', 'channel']
-                audit_vals = [audit['id'], audit['ticket_id'], audit['created_at'], audit['author_id'], audit['via']['channel']]
-                audit_tables = holder('', dict(zip(audit_keys, audit_vals)))
+                audit_keys = [
+                    "audit_id",
+                    "ticket_id",
+                    "created_at",
+                    "author_id",
+                    "channel",
+                ]
+                audit_vals = [
+                    audit["id"],
+                    audit["ticket_id"],
+                    audit["created_at"],
+                    audit["author_id"],
+                    audit["via"]["channel"],
+                ]
+                audit_tables = holder("", dict(zip(audit_keys, audit_vals)))
 
-            cnt +=1
+            cnt += 1
         return audit_tables
-
 
     def _record_holder(self):
         records = dict()
 
-        def add_record(key_name:str, data: dict) -> dict:
-            records.setdefault(key_name, {'headers': set(), 'rows': []})['headers'].update(data.keys())
-            records[key_name]['rows'].append(data)
+        def add_record(key_name: str, data: dict) -> dict:
+            records.setdefault(key_name, {"headers": set(), "rows": []})[
+                "headers"
+            ].update(data.keys())
+            records[key_name]["rows"].append(data)
 
             return records
+
         return add_record
 
-
     def _get_ticket_metric_events(self):
-        from_time = Variable.get('zendesk_metric_events_start_time', '0')
-        endpoint_url = self.base_url + '/incremental/ticket_metric_events?start_time=' + from_time
+        from_time = Variable.get("zendesk_metric_events_start_time", "0")
+        endpoint_url = (
+            self.base_url + "/incremental/ticket_metric_events?start_time=" + from_time
+        )
         data = []
         end_time = from_time
         all_keys = set()
         while endpoint_url:
-            links = make_request(endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)).json()
-            logging.info('Downloading from following URL:' + endpoint_url)
-            endpoint_url = links.get('next_page')
-            data += links.get('ticket_metric_events')
-            end_time = links.get('end_time')
-            all_keys = all_keys.union(set().union(*(d.keys() for d in links.get('ticket_metric_events'))))
-            if links.get('end_of_stream'):
+            links = make_request(
+                endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)
+            ).json()
+            logging.info("Downloading from following URL:" + endpoint_url)
+            endpoint_url = links.get("next_page")
+            data += links.get("ticket_metric_events")
+            end_time = links.get("end_time")
+            all_keys = all_keys.union(
+                set().union(*(d.keys() for d in links.get("ticket_metric_events")))
+            )
+            if links.get("end_of_stream"):
                 break
 
-        Variable.set('zendesk_metric_events_start_time', end_time)
+        Variable.set("zendesk_metric_events_start_time", end_time)
 
         logging.info(all_keys)
         if data:
-            return {
-                'headers': all_keys,
-                'rows': data
-            }
+            return {"headers": all_keys, "rows": data}
         return
 
     def _get_jira_links(self) -> dict:
-        if Variable.get('zendesk_jira_full_load', None):
-            endpoint_url = self.base_url + '/jira/links'
-            Variable.set('zendesk_jira_full_load', '')
+        if Variable.get("zendesk_jira_full_load", None):
+            endpoint_url = self.base_url + "/jira/links"
+            Variable.set("zendesk_jira_full_load", "")
         else:
             last_id = self._get_last_ticket_id()
-            endpoint_url = f'{self.base_url}/jira/links?page[after]={last_id}'
+            endpoint_url = f"{self.base_url}/jira/links?page[after]={last_id}"
 
         data = []
         while endpoint_url:
-            logging.info('Downloading from following URL:' + endpoint_url)
-            links = make_request(endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)).json()
-            endpoint_url = links['meta'].get('after_cursor')
-            data += links.get('links')
+            logging.info("Downloading from following URL:" + endpoint_url)
+            links = make_request(
+                endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)
+            ).json()
+            endpoint_url = links["meta"].get("after_cursor")
+            data += links.get("links")
 
         if data:
-            return {
-                'headers': data[0].keys(),
-                'rows': data
-            }
+            return {"headers": data[0].keys(), "rows": data}
         return
-
 
     def _get_last_audit_date(self) -> datetime:
         # Query Snowflake to get the max audit date to use as a stopping point
         target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
         qry = f"""
-            select 
-                to_varchar(ifnull(dateadd(h, -3, max(created_at)), '2010-01-01'),'yyyy-mm-dd hh:mm:ss') 
+            select
+                to_varchar(ifnull(dateadd(h, -3, max(created_at)), '2010-01-01'),
+                'yyyy-mm-dd hh:mm:ss')
             from {target_db}.dbt_zendesk.{self.AUDIT_TABLE_NAME};
         """
         with snowflake_connection() as con:
             max_date = con.cursor().execute(qry).fetchone()[0]
 
-        logging.info(f'Using max audit date as: {max_date}')
-        return datetime.strptime(max_date, '%Y-%m-%d %H:%M:%S')
-
+        logging.info(f"Using max audit date as: {max_date}")
+        return datetime.strptime(max_date, "%Y-%m-%d %H:%M:%S")
 
     def _get_last_ticket_id(self) -> str:
         """Get the ID of the oldest open ticket"""
@@ -197,7 +218,7 @@ class ZendeskApiOperator(BaseOperator):
         # Make table name into var
         qry = f"""
             select id
-            from 
+            from
                 {ana_db}.dbt_zendesk_support.zd_tickets
             where
                 status in ('hold', 'open', 'pending', 'new')
