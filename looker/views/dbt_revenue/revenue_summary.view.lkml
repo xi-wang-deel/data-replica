@@ -18,6 +18,18 @@ view: revenue_summary {
     sql: ${TABLE}."MONTH" ;;
   }
 
+  dimension_group: period {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: concat(${TABLE}."MONTH",-01)::date;;
+  }
+
   dimension: is_current_month {
     type: number
     sql: ${TABLE}."IS_CURRENT_MONTH" ;;
