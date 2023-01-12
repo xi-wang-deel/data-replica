@@ -108,6 +108,24 @@ view: dim_organization {
     sql: CAST(${TABLE}."LAST_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: deel_hr_enabled {
+    type: yesno
+    sql: ${TABLE}."DEEL_HR_ENABLED" ;;
+  }
+
+  dimension_group: deel_hr_access_status_changed_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DEEL_HR_ACCESS_STATUS_CHANGED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: last_saas_revenue {
     type: time
     timeframes: [
