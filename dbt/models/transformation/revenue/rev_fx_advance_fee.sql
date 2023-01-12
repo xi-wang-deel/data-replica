@@ -28,7 +28,7 @@ select
     abs(tr.amount)::float * 0.006 as rev_amount,
     ifnull(r.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
     iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate, tr_rate) as fx_rate,
-    rev_amount / fx_rate as amount_usd
+    rev_amount / iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate, tr_rate) as amount_usd
 from 
     {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
     join {{ date_snapshot('repayments_snapshot', 'repayment_id') }} r 
