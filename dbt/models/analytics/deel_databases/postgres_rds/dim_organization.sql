@@ -248,7 +248,7 @@ select distinct
     bo.first_deposit_date,
     bo.first_payment_date,
     bo.last_payment_date,
-    bo.hris_enabled,
+    bo.deel_hr_enabled,
     datediff('months', bo.first_payment_date_including_deposits, current_date()) as org_age_in_months,
     iff(fod.organization_id is not null, true, false) as is_fake_org,
     ssa.account_id,

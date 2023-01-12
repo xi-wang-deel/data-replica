@@ -42,7 +42,7 @@ select
     org.type,
     org.has_early_invoice_processing,
     org.is_ea_redlining_allowed,
-    org.hris_enabled,
+    org.deel_hr_enabled,
     iff(falpipo.first_deposit_date is null or falpipo.first_payment_date is null,
         coalesce(falpipo.first_deposit_date, falpipo.first_payment_date),
         least(falpipo.first_deposit_date, falpipo.first_payment_date)
