@@ -255,13 +255,13 @@ view: tickets{
 
   dimension: is_handoffed {
     type: yesno
-    sql: case when ${TABLE}.handoff_destination is not null then true end ;;
+    sql: ${TABLE}.handoff_destination is not null ;;
     description: "Is true if a ticket has been escalated internally in ZD"
   }
 
   dimension: is_jira_escalated {
     type: yesno
-    sql: case when ${TABLE}.jira_escalated_at is not null then true end ;;
+    sql: ${TABLE}.jira_escalated_at is not null ;;
     description: "Is true if a ticket has been escalated to JIRA in ZD"
   }
 
@@ -410,10 +410,7 @@ view: tickets{
 
   dimension: is_resolution_or_frt_breached {
     type: yesno
-    sql: case
-            when ${is_resolution_sla_breached} = 'Yes' or ${is_first_reply_sla_breached} = 'Yes'
-            then true
-          end;;
+    sql: ${is_resolution_sla_breached} = 'Yes' or ${is_first_reply_sla_breached} = 'Yes' ;;
     description: "Is true if First Reply Time or Resolution Time was breached at least once."
   }
 
@@ -1141,7 +1138,7 @@ view: tickets{
 
   dimension: is_hold {
     type: yesno
-    sql: ${status} = 'hold'   ;;
+    sql: ${status} = 'hold' ;;
     drill_fields: [ticket_detail*]
   }
 
@@ -1178,44 +1175,44 @@ view: tickets{
   dimension: deel_advance_decision {
     group_label: "BO dimensions"
     type: string
-    sql: ${TABLE}.deel_advance_decision;;
+    sql: ${TABLE}.deel_advance_decision ;;
   }
 
   dimension: poa_decision {
     group_label: "BO dimensions"
     type: string
-    sql: ${TABLE}.poa_decision;;
+    sql: ${TABLE}.poa_decision ;;
   }
 
   dimension: eor_quote_decision {
     group_label: "BO dimensions"
     type: string
-    sql:${TABLE}.eor_quote_decision;;
+    sql:${TABLE}.eor_quote_decision ;;
   }
 
   dimension: is_deel_advance_approved {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.is_deel_advance_approved;;
+    sql: ${TABLE}.is_deel_advance_approved ;;
   }
 
   dimension: is_poa_approved {
     group_label: "BO dimensions"
     type: yesno
-    sql:${TABLE}.is_poa_approved;;
+    sql:${TABLE}.is_poa_approved ;;
   }
 
   dimension: is_eor_quote_approved {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.is_eor_quote_approved;;
+    sql: ${TABLE}.is_eor_quote_approved ;;
   }
 
   dimension: is_isaac {
     group_label: "CX dimensions"
     label: "Is Payment (Isaac) tickets"
     type: yesno
-    sql: case when ${TABLE}."IS_ISAAC" = 1 then true else false end;;
+    sql: ${TABLE}."IS_ISAAC" = 1 ;;
     description: "Tickets handled by Isaac Team(Payment) in ZD."
   }
 
@@ -1223,7 +1220,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is People (Layla) tickets"
     type: yesno
-    sql: case when ${TABLE}."IS_LAYLA" = 1 then true else false end;;
+    sql: ${TABLE}."IS_LAYLA" = 1 ;;
     description: "Tickets handled by Layla Team(People) in ZD."
   }
 
@@ -1231,7 +1228,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Platform tickets"
     type: yesno
-    sql: case when ${is_layla} = false and ${is_isaac} = false and ${is_norah} = false then true else false end;;
+    sql: ${is_layla} = false and ${is_isaac} = false and ${is_norah} = false ;;
     description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD."
   }
 
@@ -1251,28 +1248,28 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Has Long_Hold_ Exit Tag"
     type: yesno
-    sql: case when ${TABLE}."IS_LONG_HOLD_EXIT" = 1 then true else false end;;
+    sql: ${TABLE}."IS_LONG_HOLD_EXIT" = 1 ;;
     description: "Tickets that has Long Hold Exit Tag."
   }
 
   dimension: is_fastlane_approved {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_FASTLANE_APPROVED" = 1 then true else false end;;
+    sql: ${TABLE}."IS_FASTLANE_APPROVED" = 1 ;;
     description: "Tickets that have Fastlane Approved Tag."
   }
 
   dimension: is_fastlane_declined {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_FASTLANE_DECLINED" = 1 then true else false end;;
+    sql: ${TABLE}."IS_FASTLANE_DECLINED" = 1 ;;
     description: "Tickets that have Fastlane Declined Tag."
   }
 
   dimension: is_sent_to_fastlane {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${is_fastlane_approved} = 'Yes' or ${is_fastlane_declined} = 'Yes' then true else false end;;
+    sql: ${is_fastlane_approved} = 'Yes' or ${is_fastlane_declined} = 'Yes' ;;
     description: "Tickets that were to Fastlane Slack Channel."
   }
 
@@ -1284,63 +1281,63 @@ view: tickets{
   dimension: has_tag_client_churn_risk {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."HAS_TAG_CLIENT_CHURN_RISK" = 1 then true else false end;;
+    sql: ${TABLE}."HAS_TAG_CLIENT_CHURN_RISK" = 1 ;;
     description: "Tickets with tag client_churn_risk."
   }
 
   dimension: has_tag_csm_to_call_client_or_request_to_call_client {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."HAS_TAG_CSM_TO_CALL_CLIENT_OR_REQUEST_TO_CALL_CLIENT" = 1 then true else false end;;
+    sql: ${TABLE}."HAS_TAG_CSM_TO_CALL_CLIENT_OR_REQUEST_TO_CALL_CLIENT" = 1 ;;
     description: "Tickets with tag csm_to_call_client or request_to_call_client."
   }
 
   dimension: has_tag_upset_client {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."HAS_TAG_UPSET_CLIENT" = 1 then true else false end;;
+    sql: ${TABLE}."HAS_TAG_UPSET_CLIENT" = 1 ;;
     description: "Tickets with tag upset_client."
   }
 
   dimension: has_poa_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: case when ${TABLE}."TAG_POA" = 1 then true else false end;;
+    sql: ${TABLE}."TAG_POA" = 1 ;;
     description: "Tickets with tag poa_verification."
   }
 
   dimension: has_advance_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: case when ${TABLE}."TAG_ADVANCE" = 1 then true else false end;;
+    sql: ${TABLE}."TAG_ADVANCE" = 1 ;;
     description: "Tickets with tag deel_advance."
   }
 
   dimension: has_eor_quote_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: case when ${TABLE}."TAG_EOR_QUOTE" = 1 then true else false end;;
+    sql: ${TABLE}."TAG_EOR_QUOTE" = 1 ;;
     description: "Tickets with tag quote_requested."
   }
 
   dimension: has_eor_amendment_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: case when ${TABLE}."TAG_EOR_AMENDMENT" = 1 then true else false end;;
+    sql: ${TABLE}."TAG_EOR_AMENDMENT" = 1 ;;
     description: "Tickets with tag amendment_requested."
   }
 
   dimension: has_eor_quote_or_amendment_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: case when ${TABLE}."TAG_EOR_QUOTE_AND_AMENDMENT" = 1 then true else false end;;
+    sql: ${TABLE}."TAG_EOR_QUOTE_AND_AMENDMENT" = 1 ;;
     description: "Tickets with tag quote_requested or tag amendment_requested."
   }
 
   dimension: has_tags_to_exclude_for_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."TAG_to_exclude_for_cx" = 1 then true else false end;;
+    sql: ${TABLE}."TAG_to_exclude_for_cx" = 1 ;;
     description: "Tickets with a tag requested to be excluded by CX."
   }
 
@@ -1389,84 +1386,84 @@ view: tickets{
   dimension: is_escalated_by_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED" >= 1 then true else false end;;
+    sql: ${TABLE}."IS_CX_ESCALATED" >= 1 ;;
     description: "Tickets Escalated by CX to any team."
   }
 
   dimension: is_cx_escalated_to_fincrime {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_FINCRIME" = 1 then true else false end;;
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_FINCRIME" >= 1 ;;
     description: "Tickets Escalated by CX to Fincrime."
   }
 
   dimension: is_cx_escalated_to_ex {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_EX" = 1 then true else false end;;
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_EX" >= 1 ;;
     description: "Tickets Escalated by CX to Employee Experience."
   }
 
   dimension: is_cx_escalated_to_sales {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_SALES" = 1 then true else false end;;
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_SALES" >= 1 ;;
     description: "Tickets Escalated by CX to Sales."
   }
 
   dimension: is_cx_escalated_to_csm {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_CSM" = 1 then true else false end;;
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_CSM" >= 1 ;;
     description: "Tickets Escalated by CX to CSM."
   }
 
   dimension: is_cx_escalated_to_payroll {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_PAYROLL" = 1 then true else false end;;
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_PAYROLL" >= 1 ;;
     description: "Tickets Escalated by CX to Payroll Managers."
   }
 
   dimension: is_cx_escalated_to_jira {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED_TO_JIRA" = 1 then true else false end;;
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_JIRA" >= 1 ;;
     description: "Tickets Escalated by CX through JIRA."
   }
 
   dimension: is_norah_escalated_by_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED" = 1 and ${TABLE}."IS_NORAH" = 1 then true else false end;;
+    sql: ${TABLE}."IS_CX_ESCALATED" >= 1 and ${TABLE}."IS_NORAH" ;;
     description: "Norah Tickets Escalated by CX to any team."
   }
 
   dimension: is_cx_escalated_l1_to_l2 {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CX_ESCALATED_L1_TO_L2" = 1 then true else false end;;
+    sql: ${TABLE}."IS_CX_ESCALATED_L1_TO_L2" >= 1 ;;
     description: "Tickets Escalated by CX to Payroll Managers."
   }
 
   dimension: is_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_NORAH" = 1 then true else false end;;
+    sql: ${TABLE}."IS_NORAH" = 1 ;;
     description: "Tickets Fwd to Norah Help Desk in ZD."
   }
 
   dimension: is_csm_email {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 then true else false end;;
+    sql: ${TABLE}."IS_CSM_EMAIL" = 1 ;;
     description: "Tickets Fwd to Norah Help Desk in ZD."
   }
 
   dimension: is_csm_email_to_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Norah', 'Employee Experience L1', 'Support L1') then true else false end;;
+    sql: ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Norah', 'Employee Experience L1', 'Support L1') ;;
     description: "Tickets Fwd to Norah Help Desk in ZD."
   }
 
@@ -1474,14 +1471,14 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} = 'Employee Experience L1' then true else false end;;
+    sql:${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} = 'Employee Experience L1' ;;
     description: "Tickets Fwd to Norah EX Help Desk in ZD."
   }
 
   dimension: is_slack_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}."IS_SLACK_NORAH" = 1  then true else false end;;
+    sql: ${TABLE}."IS_SLACK_NORAH" = 1 ;;
     description: "Tickets Fwd to Norah from Slak into ZD."
   }
 
@@ -1489,13 +1486,13 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} not in ('Norah', 'Employee Experience L1', 'Support L1') then true else false end;;
+    sql: ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} not in ('Norah', 'Employee Experience L1', 'Support L1') ;;
     description: "Tickets Fwd to Norah in ZD."
   }
 
   dimension: is_norah_spam {
     type: yesno
-    sql: case when ${TABLE}."IS_NORAH_SPAM" = 1 then true else false end ;;
+    sql: ${TABLE}."IS_NORAH_SPAM" = 1 ;;
     description: "Flag for Tickets with norahspm tag"
   }
 
@@ -1503,7 +1500,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${is_solved} = true and ${is_norah} = true and ${zd_jira_links.ticket_id} is null then true else false end;;
+    sql: ${is_solved} = true and ${is_norah} = true and ${zd_jira_links.ticket_id} is null ;;
     description: "Tickets Resolved in ZD (not Escalated)."
   }
 
@@ -1511,14 +1508,14 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${is_solved} = true and ${is_norah} = true and ${zd_jira_links.ticket_id} is not null then true else false end;;
+    sql: ${is_solved} = true and ${is_norah} = true and ${zd_jira_links.ticket_id} is not null ;;
     description: "Tickets Resolved in Jirah (Escalated)."
   }
 
   dimension: is_norah_first_touch_solved {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${is_zd_norah_resolved} = true and ${tickets_history_fact.number_of_distinct_assignees} >= 2 then true else false end;;
+    sql: ${is_zd_norah_resolved} = true and ${tickets_history_fact.number_of_distinct_assignees} >= 2 ;;
     description: "Ticket is solved after only one response from EX specialist."
   }
 
@@ -1909,56 +1906,56 @@ view: tickets{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then true else false end;;
+    sql: ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation');;
   }
 
   dimension: bool_csm_client{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${TABLE}."IS_CSM_EMAIL" = 1 and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null) then true else false end;;
+    sql: ${TABLE}."IS_CSM_EMAIL" = 1 and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null);;
   }
 
   dimension: bool_csm_owned{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" <> 'customer_success__partner_request' OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null) then true else false end;;
+    sql: ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and (${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" <> 'customer_success__partner_request' OR ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" is null);;
   }
 
   dimension: bool_csm_partner{
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" = 'customer_success__partner_request' then true else false end;;
+    sql: ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and ${TABLE}."CUSTOM_ROOT_CAUSE_SUPPORT" = 'customer_success__partner_request';;
   }
 
   dimension: bool_csm_to_norah {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${bool_csm_client} = TRUE and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
+    sql: ${bool_csm_client} = TRUE and ${groups.name} in ('Norah','Support L1', 'Support L2');;
   }
 
   dimension: bool_csm_to_ex {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${bool_csm_client} = TRUE and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') then true else false end;;
+    sql: ${bool_csm_client} = TRUE and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') ;;
   }
 
   dimension: bool_csm_to_other {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${bool_csm_client} = TRUE and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') then true else false end;;
+    sql: ${bool_csm_client} = TRUE and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') ;;
   }
 
   dimension: bool_csm_to_norah_no_tag {
     group_label: "CS Ops dimensions"
     type: yesno
     hidden:  yes
-    sql: case when ${bool_csm_client} = TRUE and ${TABLE}."IS_NORAH" = 0 and ${groups.name} in ('Norah','Support L1', 'Support L2') then true else false end;;
+    sql: ${bool_csm_client} = TRUE and ${TABLE}."IS_NORAH" = 0 and ${groups.name} in ('Norah','Support L1', 'Support L2') ;;
   }
 
   dimension: is_csm_inbox{
@@ -1966,7 +1963,7 @@ view: tickets{
     label: "Is CSM Inbox"
     type: yesno
     hidden:  no
-    sql: case when ${first_cs_group} like '%CSM Inbox%' then true else false end;;
+    sql: ${first_cs_group} like '%CSM Inbox%';;
   }
 
   dimension: is_obm_inbox{
@@ -1974,7 +1971,7 @@ view: tickets{
     label: "Is OBM Inbox"
     type: yesno
     hidden:  no
-    sql: case when ${first_cs_group} like '%OBM Inbox%' then true else false end;;
+    sql: ${first_cs_group} like '%OBM Inbox%';;
   }
 
   dimension: filter_all_csm_obm{
@@ -1982,7 +1979,7 @@ view: tickets{
     label: "Filter Only CSM/OBM"
     type: yesno
     hidden:  no
-    sql: case when ${first_cs_group} like any ('%OBM Inbox%','%CSM Inbox%') then true else false end;;
+    sql: ${first_cs_group} like any ('%OBM Inbox%','%CSM Inbox%');;
   }
 
   # -------
@@ -2387,9 +2384,7 @@ view: tickets{
 
   dimension: csat_agent_cohort_flag_solved {
     type: yesno
-    sql:  case
-              when ${TABLE}.csat_cohort_starting_flag > ${tickets_history_fact.solved_raw}  then true
-          end;;
+    sql:  ${TABLE}.csat_cohort_starting_flag > ${tickets_history_fact.solved_raw};;
   }
 
   ###### HRX CSAT ########
@@ -2450,7 +2445,7 @@ view: tickets{
     group_label: "HRX measures"
     type: yesno
     hidden: yes
-    sql: case when  ${hrx_csat_score} in ('1','2')   then true else false end;;
+    sql: ${hrx_csat_score} in ('1','2');;
     drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
   }
 
@@ -2458,7 +2453,7 @@ view: tickets{
     group_label: "HRX measures"
     type: yesno
     hidden: yes
-    sql: case when  ${hrx_csat_score} in ('3')   then true else false end;;
+    sql: ${hrx_csat_score} in ('3');;
     drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
   }
 
@@ -2467,7 +2462,7 @@ view: tickets{
     group_label: "HRX measures"
     type: yesno
     hidden: yes
-    sql: case when  ${hrx_csat_score} in ('4','5')   then true else false end;;
+    sql: ${hrx_csat_score} in ('4','5');;
     drill_fields: [ticket_detail*, hrx_csat_score, hrx_csat_follow_up_answer, hrx_csat_agent_name]
   }
 
@@ -3031,35 +3026,35 @@ view: tickets{
   dimension: ex_is_one_touch_solved {
     group_label: "HRX dimensions"
     type: yesno
-    sql: case when coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets_number_comments.number_of_ex_comments}, 0) = 1 and ${is_solved} = true then true else false end;;
+    sql: coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets_number_comments.number_of_ex_comments}, 0) = 1 and ${is_solved} = true;;
     description: "Ticket is solved after only one response from EX specialist."
   }
 
   dimension: ex_is_first_assignment_inside_sla {
     group_label: "HRX dimensions"
     type: yesno
-    sql: case when ${ex_hours_to_first_assignment} <= 3 then true else false end;;
+    sql: ${ex_hours_to_first_assignment} <= 3;;
     description: "EX first response within SLA (3h)."
   }
 
   dimension: ex_is_first_response_inside_sla {
     group_label: "HRX dimensions"
     type: yesno
-    sql: case when ${ex_hours_to_first_response} <= 24 then true else false end;;
+    sql: ${ex_hours_to_first_response} <= 24;;
     description: "EX first response took place within SLA (24h)."
   }
 
   dimension: ex_is_solved_inside_sla {
     group_label: "HRX dimensions"
     type: yesno
-    sql: case when ${ex_hours_to_solve} <= 24 * 5 and ${is_solved} = true then true else false end;;
+    sql: ${ex_hours_to_solve} <= 24 * 5 and ${is_solved} = true;;
     description: "EX ticket is solved within SLA (5d)."
   }
 
   dimension: ex_is_first_solved_inside_sla {
     group_label: "HRX dimensions"
     type: yesno
-    sql: case when ${ex_hours_to_first_solve} <= 48 then true else false end;;
+    sql: ${ex_hours_to_first_solve} <= 48;;
     description: "EX ticket is solved for the first time within SLA (48h)."
   }
 
@@ -3262,29 +3257,36 @@ view: tickets{
   dimension: has_tags_user_non_responsive {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}.tags_non_responsive = 1 then true else false end;;
+    sql: ${TABLE}.tags_non_responsive = 1;;
     description: "Tickets with a tag of User non-responsive from the initial_message."
   }
 
   dimension: has_tags_escalated_from_support {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}.tags_escalated_from_support = 1 then true else false end;;
+    sql: ${TABLE}.tags_escalated_from_support = 1;;
     description: "Tickets with a tag of escalated_from_support."
   }
 
   dimension: has_tags_deescalated_to_support {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}.tags_deescalate_to_support = 1 then true else false end;;
+    sql: ${TABLE}.tags_deescalate_to_support = 1;;
     description: "Tickets with a tag of deescalate_to_support."
   }
 
   dimension: has_tags_l2_misecalated {
     group_label: "CX dimensions"
     type: yesno
-    sql: case when ${TABLE}.tags_l2_misecalated = 1 then true else false end;;
+    sql: ${TABLE}.tags_l2_misecalated = 1;;
     description: "Tickets with a tag of l2_misecalated."
+  }
+
+  dimension: has_tags_l2_confirmed{
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.tags_l2_confirmed = 1;;
+    description: "Tickets with a tag of l2_confirmed."
   }
 
   dimension: was_incorrectly_escalated {
@@ -3305,7 +3307,7 @@ view: tickets{
     label: "End-User Abandoned chat after Waiting 5m "
     group_label: "CX dimensions"
     type: yesno
-    sql:${TABLE}.enduser_abandoned_after_5m_frt ;;
+    sql: ${TABLE}.enduser_abandoned_after_5m_frt;;
     description: "Tickets with a tag of User non-responsive from the initial_message."
   }
 
@@ -3952,7 +3954,7 @@ view: tickets{
     group_label: "CX measures"
     type: yesno
     hidden: yes
-    sql: case when  ${agent_csat_score} in ('1','2')   then true else false end;;
+    sql: ${agent_csat_score} in ('1','2');;
     drill_fields: [score_detail*]
   }
 
@@ -3960,7 +3962,7 @@ view: tickets{
     group_label: "CX measures"
     type: yesno
     hidden: yes
-    sql: case when  ${agent_csat_score} in ('3')   then true else false end;;
+    sql: ${agent_csat_score} in ('3');;
     drill_fields: [score_detail*]
   }
 
@@ -3969,7 +3971,7 @@ view: tickets{
     group_label: "CX measures"
     type: yesno
     hidden: yes
-    sql: case when  ${agent_csat_score} in ('4','5')   then true else false end;;
+    sql: ${agent_csat_score} in ('4','5');;
     drill_fields: [score_detail*]
   }
 
@@ -3977,7 +3979,7 @@ view: tickets{
     group_label: "CX measures"
     type: yesno
     hidden: yes
-    sql: case when  ${agent_csat_score} in ('1', '2','3')   then true else false end;;
+    sql: ${agent_csat_score} in ('1', '2', '3');;
     drill_fields: [score_detail*]
   }
 
@@ -4091,7 +4093,7 @@ view: tickets{
     group_label: "CX measures"
     type: yesno
     hidden: yes
-    sql: case when  ${deel_cs_csat_score} in ('4','5')   then true else false end;;
+    sql: ${deel_cs_csat_score} in ('4','5');;
     drill_fields: [score_detail*]
   }
 
@@ -4120,7 +4122,7 @@ view: tickets{
     group_label: "CX measures"
     type: yesno
     hidden: yes
-    sql: case when  ${deel_cs_csat_score} in ('1','2')   then true else false end;;
+    sql: ${deel_cs_csat_score} in ('1','2');;
     drill_fields: [score_detail*]
   }
 
