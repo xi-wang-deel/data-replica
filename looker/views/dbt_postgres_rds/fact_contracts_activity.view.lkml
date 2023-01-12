@@ -127,6 +127,11 @@
       sql: ${TABLE}."EOR_ACTIVE_TYPE" ;;
     }
 
+    dimension: eor_termination_type {
+      type: string
+      sql: ${TABLE}."EOR_TERMINATION_TYPE" ;;
+    }
+
     dimension: eor_is_internal {
       type: yesno
       sql: ${TABLE}."EOR_IS_INTERNAL" ;;

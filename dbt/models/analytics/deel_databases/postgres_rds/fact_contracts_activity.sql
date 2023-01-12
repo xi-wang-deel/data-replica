@@ -133,6 +133,7 @@ active_contracts as (
             when ec.start_date > current_date() then 'start_date_in_future'
             else 'live_employee'
         end as eor_active_type,
+        et.termination_type as eor_termination_type,
         iff(p.eor_contract_id is null, false, true) as is_payroll_active,
         -- PR fields
         coalesce(c.job_title_name, ec.job_title) as job_title,
@@ -250,6 +251,9 @@ active_contracts as (
             and p.date = d.date
         left join contract_salaries csal
             on c.contract_id = csal.contract_id
+        left join {{ ref('fact_eor_terminations') }} et
+            on et.eor_contract_id = ec.eor_contract_id
+            and et.status != 'CANCELLED'
     where 
         d.date <= current_date()
         and c.contract_id > 0
@@ -290,6 +294,7 @@ select
     eor_type,
     eor_is_internal,
     eor_active_type,
+    eor_termination_type,
     is_payroll_active,
     country,
     state,
