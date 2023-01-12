@@ -36,9 +36,7 @@ select
                 1,
                count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),8) as amount_usd,
     'v1' as version,
-    te.is_deel_shield,
-    inv.deel_fee as deel_fee_test,
-    fx_rate as fx_rate_test
+    te.is_deel_shield
 from
      {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
     join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
