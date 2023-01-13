@@ -31,7 +31,7 @@ select
                 1,
                 count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),8) as deel_fee,
     round(abs(inv.deel_fee /
-            iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate, inv_rate) ) /
+            coalesce(c.fx_rate, inv_rate)) /
             iff(count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id) = 0,
                 1,
                count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),8) as amount_usd,
