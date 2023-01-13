@@ -146,7 +146,7 @@ view: agg_eor_active_contracts {
                   - All dates: EOR Contracts active at any point in time - please use it with dimension active_date_date"
     sql: CASE
             WHEN
-              {% parameter count_type %} = 'MTD Active' and
+              {% parameter count_type %} = 'Current Day - MTD' and
                 case when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number} then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}
                      when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1
                      when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2
