@@ -82,14 +82,9 @@ class VitallyOpperator(BaseOperator):
             )
 
         request_timeout = 100 if endpoint == "users" else 60
-        req_limit = int(Variable.get("vitally_api_request_limit", "100"))
-        req_count = 0
         while cursor is not None:
-            # if endpoint == 'users' and req_count > 1000:
-            if req_count > req_limit:
-                break
-            req_count += 1
-            endpoint_url = f"{self.base_url}/{endpoint}?limit=100{cursor}"
+            status_str = "&status=activeOrChurned" if endpoint == "accounts" else ""
+            endpoint_url = f"{self.base_url}/{endpoint}?limit=100{status_str}{cursor}"
             logging.info(f"Calling URL {endpoint_url}")
 
             r: Dict[str, Any] = make_request(
