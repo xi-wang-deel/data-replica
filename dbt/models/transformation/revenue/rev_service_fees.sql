@@ -30,10 +30,11 @@ select
             iff(count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id) = 0,
                 1,
                 count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),8) as deel_fee,
-    round(abs(inv.deel_fee / fx_rate) /
+    round(abs(inv.deel_fee /
+            coalesce(c.fx_rate, inv_rate)) /
             iff(count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id) = 0,
                 1,
-                count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),8) as amount_usd,
+               count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),8) as amount_usd,
     'v1' as version,
     te.is_deel_shield
 from

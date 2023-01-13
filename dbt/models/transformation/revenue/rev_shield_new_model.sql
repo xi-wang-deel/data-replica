@@ -70,7 +70,7 @@ select
     si.invoice_item_currency,
     coalesce(si.fx_rate_from_invoice, fxt.fx_rate) as fx_rate,
     si.management_fee,
-    round(si.management_fee / fx_rate, 2) as management_fee_usd
+    round(si.management_fee / coalesce(si.fx_rate_from_invoice, fxt.fx_rate), 2) as management_fee_usd
 from
     shield_invoices si
     left join conversion fxt
