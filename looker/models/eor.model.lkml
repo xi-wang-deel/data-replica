@@ -529,6 +529,9 @@ explore: eor_payslip_approvals {
 explore: pit_operational_tracking {
   from: dim_pit_operational_tracking}
 
+explore: eor_active_contracts_aggregated {
+  from: agg_eor_active_contracts}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

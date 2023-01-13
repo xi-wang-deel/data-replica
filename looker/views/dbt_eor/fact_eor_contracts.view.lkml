@@ -25,7 +25,41 @@ view: fact_eor_contracts {
   parameter: month_to_date {
     label: "Month to date - day number"
     type: string
-    default_value: "Current Day"
+    default_value: "Current Day - MTD"
+    allowed_value: {value: "Current Day - MTD"}
+    allowed_value: {value: "Current Day"}
+    allowed_value: {value: "End of the month"}
+    allowed_value: {value: "1"}
+    allowed_value: {value: "2"}
+    allowed_value: {value: "3"}
+    allowed_value: {value: "4"}
+    allowed_value: {value: "5"}
+    allowed_value: {value: "6"}
+    allowed_value: {value: "7"}
+    allowed_value: {value: "8"}
+    allowed_value: {value: "9"}
+    allowed_value: {value: "10"}
+    allowed_value: {value: "11"}
+    allowed_value: {value: "12"}
+    allowed_value: {value: "13"}
+    allowed_value: {value: "14"}
+    allowed_value: {value: "15"}
+    allowed_value: {value: "16"}
+    allowed_value: {value: "17"}
+    allowed_value: {value: "18"}
+    allowed_value: {value: "19"}
+    allowed_value: {value: "20"}
+    allowed_value: {value: "21"}
+    allowed_value: {value: "22"}
+    allowed_value: {value: "23"}
+    allowed_value: {value: "24"}
+    allowed_value: {value: "25"}
+    allowed_value: {value: "26"}
+    allowed_value: {value: "27"}
+    allowed_value: {value: "28"}
+    allowed_value: {value: "29"}
+    allowed_value: {value: "30"}
+    allowed_value: {value: "31"}
   }
 
 
@@ -1305,7 +1339,7 @@ view: fact_eor_contracts {
   measure: count_quotes_requested_mtd {
     type: sum
     sql: CASE WHEN
-      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${created_raw})
+      iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${created_raw})
       THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label:  "EX - Month to date measures"
@@ -1314,7 +1348,7 @@ view: fact_eor_contracts {
   measure: count_signed_by_client_mtd {
     type: sum
     sql: CASE WHEN
-      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${contract.client_signed_raw})
+      iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${contract.client_signed_raw})
       THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
@@ -1323,7 +1357,7 @@ view: fact_eor_contracts {
   measure: count_additional_info_reviewed_mtd {
     type: sum
     sql: CASE WHEN
-      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${employee_contract.additional_information_reviewed_at_raw})
+      iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${employee_contract.additional_information_reviewed_at_raw})
       THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
@@ -1332,7 +1366,7 @@ view: fact_eor_contracts {
   measure: count_signed_by_employee_mtd {
     type: sum
     sql: CASE WHEN
-      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${employee_contract.contractor_signed_raw})
+      iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${employee_contract.contractor_signed_raw})
       THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
@@ -1341,7 +1375,7 @@ view: fact_eor_contracts {
   measure: count_signed_by_deel_mtd {
     type: sum
     sql: CASE WHEN
-      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${employee_contract.client_signed_raw})
+      iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${employee_contract.client_signed_raw})
       THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
@@ -1350,7 +1384,7 @@ view: fact_eor_contracts {
   measure: count_contract_started_mtd {
     type: sum
     sql: CASE WHEN
-      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
+      iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
       AND ${eor_contracts_base.actual_start_date} <= CURRENT_DATE
       THEN 1 END ;;
     drill_fields: [detail_funnel*]
@@ -1360,7 +1394,7 @@ view: fact_eor_contracts {
   measure: count_contract_start_in_future_mtd {
     type: sum
     sql: CASE WHEN
-      iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
+      iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${eor_contracts_base.actual_start_raw}) AND ${eor_contracts_base.is_fully_countersigned} = true
       AND ${eor_contracts_base.actual_start_date} > CURRENT_DATE
       THEN 1 END ;;
     drill_fields: [detail_funnel*]
@@ -1370,7 +1404,7 @@ view: fact_eor_contracts {
   measure: count_contract_ended_mtd {
     type: sum
     sql: CASE WHEN
-            iff({% parameter month_to_date %} = 'Current Day', date_part('day', CURRENT_TIMESTAMP), {% parameter month_to_date %}) >= date_part('day', to_date(${eor_anticipated_or_realized_end_date_date}))
+            iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', to_date(${eor_anticipated_or_realized_end_date_date}))
             AND ${eor_contracts_base.is_fully_countersigned} = true
             AND ${eor_anticipated_or_realized_end_date_date} <= CURRENT_DATE
         THEN 1 END ;;
