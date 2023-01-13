@@ -297,6 +297,16 @@ steps:
     <<: *ci-common
     PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
+- name: python lint
+  image: python:3.8-slim
+  when:
+    event:
+      - pull_request
+  commands:
+    - |
+      pip3 install -r orchestration/python_lint/requirements.txt
+      flake8 --config=orchestration/python_lint/.flake8  airflow/dags 
+
 - name: sql lint
   image: python:3.8-slim
   depends_on:
