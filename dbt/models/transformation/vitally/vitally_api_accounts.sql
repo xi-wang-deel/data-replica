@@ -10,7 +10,10 @@
 
 
 select
-    nullif(externalid, '') as organization_id,
+    case 
+      when externalid ilike '%-%' then null
+    else    
+      nullif(externalid, '') end as organization_id,
     nullif(id, '') as account_id,
     nullif(accountownerid, '') as accountowner_id,
     nullif(csmid, '') as csmid,
