@@ -76,13 +76,6 @@ view: agg_eor_active_contracts {
     sql: ${TABLE}."COUNT_ACTIVE" ;;
   }
 
-  dimension: active_date {
-    type: date
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."D_DATE" ;;
-  }
-
   dimension_group: active_date {
     type: time
     timeframes: [
@@ -91,7 +84,6 @@ view: agg_eor_active_contracts {
       month
     ]
     convert_tz: no
-    #datatype: date
     sql: ${TABLE}."D_DATE" ;;
   }
 
@@ -184,7 +176,7 @@ view: agg_eor_active_contracts {
                 end
               THEN ${count_active}
             WHEN
-              {% parameter count_type %} = ${date_day_number}::text or iff(${active_date_date}  = dateadd(day, -1, CURRENT_DATE), true, false)
+              {% parameter count_type %} = ${date_day_number}::text
               THEN ${count_active}
          END ;;
     drill_fields: [active_date_date, count_active_eor_contracts]
