@@ -11,6 +11,7 @@ view: fact_jira_issues {
       hour,
       hour_of_day,
       date,
+      day_of_week,
       week,
       month,
       quarter,
