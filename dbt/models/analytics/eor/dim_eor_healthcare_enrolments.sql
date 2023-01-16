@@ -13,13 +13,13 @@ select
     c.contract_id,
     c.contract_oid,
     ec.eor_contract_id,
-    ec.health_plan_id,
+    ecb.client_selected_plan_id as health_plan_id,
     ec.employment_country,
     eor.eor_type,
     eor.eor_name,
     org.name as company_name,
-    hpro.name as health_provider,
-    hp.name as health_plan, 
+    bp.name as health_provider,
+    pp.name as health_plan, 
     coalesce(ec.actual_start_date, c.effective_date) as benefit_start_date,
     iff(ec.end_date < current_date(), coalesce(term.end_date, ec.end_date), term.end_date) as confirmed_benefit_end_date,
     c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_list,
@@ -79,12 +79,12 @@ from
         on ec.employee_profile_id = p.profile_id
     left join {{ ref('dim_organization') }} org
         on c.organization_id = org.organization_id
-    left join {{ ref('dim_health_plan') }} hp
-        on ec.health_plan_id = hp.health_plan_id
-    left join {{ ref('dim_health_plan_groups') }} hpg
-        on hp.health_plan_group_id = hpg.health_plan_group_id
-    left join {{ ref('dim_health_provider') }} hpro
-        on hpg.health_provider_id = hpro.health_provider_id
+    left join {{ ref('fact_eor_contract_benefits')}} ecb
+        on ec.eor_contract_id = ecb.eor_contract_id
+    left join {{ ref('dim_provider_plans') }} pp
+        on ecb.client_selected_plan_id = pp.provider_plan_id
+    left join {{ ref('dim_benefit_providers') }} bp
+        on pp.benefit_provider_id = bp.benefit_provider_id
     left join {{ ref('fact_eor_terminations') }} term
         on ec.eor_contract_id = term.eor_contract_id
         and term.status != 'CANCELLED'
