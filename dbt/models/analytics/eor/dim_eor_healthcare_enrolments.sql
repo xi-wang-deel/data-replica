@@ -5,7 +5,8 @@
     tags = ["health_care", "eor"],
     unique_key = 'contract_id',
     strategy = 'check',
-    check_cols = ['contract_id', 'salary', 'salary_effective_at', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider'],
+    check_cols = ['contract_id', 'salary', 'salary_effective_at', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider', 
+    'residential_country_code'],
 ) }}
 
 select
@@ -30,10 +31,10 @@ select
         else 'Inactive'
     end as status,
     -- Personal details
-    ec.employee_legal_name,
-    p.first_name,
-    coninfo.middle_name,
-    p.last_name,
+    trim(ec.employee_legal_name) as employee_legal_name,
+    coalesce(iff(trim(p.first_name) = '', null, trim(p.first_name)), split_part(trim(ec.employee_legal_name), ' ', 1)) as first_name,
+    iff(trim(coninfo.middle_name) = '', null, trim(coninfo.middle_name)) as middle_name,
+    coalesce(iff(trim(p.last_name) = '', null, trim(p.last_name)), split_part(trim(ec.employee_legal_name), ' ', -1)) as last_name,
     p.birth_date,
     p.street,
     case
@@ -58,7 +59,8 @@ select
 
     -- Sterling (Canada)
     p.residential_province,
-    p.residential_country,
+    p.residential_country as residential_country_code,
+    rescoun.name as residential_country,
     coalesce(ec.employment_state, p.residential_province) as working_province,
     coun.name as working_country,
     org.legal_company_name_clean,
@@ -92,7 +94,7 @@ from
     left join {{ ref('dim_country') }} coun
         on ec.employment_country = coun.alpha_2
     left join {{ ref('dim_country') }} rescoun
-        on ec.employment_country = rescoun.alpha_2
+        on p.residential_country = rescoun.alpha_2
 where 
     ec.is_fully_countersigned = true
     and is_insurer_list = true

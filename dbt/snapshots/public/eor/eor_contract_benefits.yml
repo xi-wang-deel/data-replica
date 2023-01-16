@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: eor_contract_benefits_snapshot
+    description: snapshot for data from raw.deel_public.eor_contract_benefits
+
+    columns:
+      - name: eor_contract_benefit_id
+        description: unique key
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

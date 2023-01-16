@@ -15,13 +15,25 @@ select
     middle_name,
     last_name,
     null as known_as,
-    gender,
+    coalesce(gender, 'Unspecified') as gender,
     birth_date::date as birth_date,
     'en' as preferred_language,
     street as residential_address1,
     null as residential_address2,
     city as residential_city,
-    residential_province,
+    case
+        when residential_province = 'ON' then 'Ontario'
+        when residential_province = 'QC' then 'Quebec'
+        when residential_province = 'NS' then 'Nova Scotia'
+        when residential_province = 'NB' then 'New Brunswick'
+        when residential_province = 'MB' then 'Manitoba'
+        when residential_province = 'BC' then 'British Columbia'
+        when residential_province = 'PE' then 'Prince Edward Island'
+        when residential_province = 'SK' then 'Saskatchewan'
+        when residential_province = 'AB' then 'Alberta'
+        when residential_province = 'NL' then 'Newfoundland and Labrador'
+        else residential_province
+    end as residential_province,
     residential_country,
     zip as residential_postal_code,
     case
@@ -50,7 +62,7 @@ select
     replace(replace(round(salary, 2)::text, '.', ''), ',', '') as annual_salary,
     salary_effective_at::date as salary_effective_date,
     company_name as benefit_class,
-    concat(coalesce(legal_company_name_clean}, ''), ' - ', coalesce(split_part(health_plan, ' ', 1), '')) as benefit_class,
+    concat(coalesce(legal_company_name_clean, ''), ' - ', coalesce(split_part(health_plan, ' ', 1), '')) as benefit_class,
     benefit_start_date::date as benefit_effective_date,
     confirmed_benefit_end_date::date as benefit_end_date,
     -- health_plan as plan_name,
