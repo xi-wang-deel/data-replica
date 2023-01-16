@@ -21,7 +21,7 @@ with ns_revenues as (
         and deleted_at is null
         and revenue_stream_id = 32
         and transaction_date >= '2021-01-01'
-        and transaction_date < '2022-05-01'
+        and transaction_date < current_date() - 1
     group by 1,2,3,4,5
 ),
 
@@ -36,7 +36,7 @@ looker_revenues as (
     where
         revenue_stream_id = 32
         and revenue_date >= '2021-01-01'
-        and revenue_date < '2022-05-01'
+        and revenue_date < current_date() - 1
         and revenue_usd != 0
     group by 1,2,3
 ),
