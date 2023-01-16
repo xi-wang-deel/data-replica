@@ -130,7 +130,7 @@ active_contracts as (
         case
             when ec.is_termination_in_progress = 1 and d.date = current_date() then 'termination_in_progress'
             when ec.first_deposit_paid_at is null then 'awaiting_deposit'
-            when ec.start_date > current_date() then 'start_date_in_future'
+            when ec.actual_start_date > current_date() then 'start_date_in_future'
             else 'live_employee'
         end as eor_active_type,
         et.termination_type as eor_termination_type,
@@ -242,7 +242,7 @@ active_contracts as (
         left join {{ active_snapshot('profile_snapshot') }} con
             on c.contractor_profile_id = con.profile_id
         -- EOR joins
-        left join {{ ref('base_eor_contracts') }} ec
+        left join {{ ref('fact_eor_contracts') }} ec
             on ec.contract_id = c.contract_id
         left join {{ ref('dim_eors') }} eor
             on ec.eor_id = eor.eor_id
