@@ -4755,6 +4755,7 @@ view: tickets{
       via_channel,
       requester.name,
       subject,
+      tickets_first_ever_assignee.first_ever_assignee_id,
       tickets_first_ever_assignee.first_ever_assignee_name,
       groups.name,
       minutes_seconds_to_first_assigment,

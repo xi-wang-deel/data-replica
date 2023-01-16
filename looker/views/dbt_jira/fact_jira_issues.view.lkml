@@ -905,6 +905,13 @@ dimension_group: sla_start_timer{
 #  CUSTOM DIMENSIONS  #
 #######################
 
+  dimension: sample_trigger {
+    sql: random()
+      ;;
+  }
+
+
+
   dimension_group: time_since_created {
     type: duration
     intervals: [minute,hour,day]
