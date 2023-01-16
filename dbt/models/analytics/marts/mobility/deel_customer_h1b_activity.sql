@@ -20,6 +20,8 @@ with h1b_companies as (
     group by h1b.employer, employer_lc
 ),
 
+-- company poc block is commented out because unreliable
+/*
 company_pocs as (
     select distinct
         o.organization_id,
@@ -41,6 +43,8 @@ company_pocs as (
             on c.id = opp.main_poc_c
             and opp.main_poc_c is not null
 ),
+
+ */
 
 dim_orgs as (
     select
