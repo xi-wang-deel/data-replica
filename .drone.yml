@@ -297,6 +297,14 @@ steps:
     <<: *ci-common
     PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
+- name: PR template check
+  image: python:3.8-slim
+  when:
+    event:
+      - pull_request
+  commands:
+    - python3 orchestration/pr_template_check/pr_template_check.py
+
 - name: python lint
   image: python:3.8-slim
   when:
