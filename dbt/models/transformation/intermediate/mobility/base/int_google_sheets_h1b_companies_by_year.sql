@@ -24,7 +24,7 @@ with union_data as (
         fiscal_year,
         _fivetran_synced
     from
-        {{ ref("stg_google_sheets_legalpad__h1b_companies_20172021")}}
+        {{ ref("stg_google_sheets_legalpad__h1b_companies_20172021") }}
 
     union
 
@@ -42,7 +42,7 @@ with union_data as (
         fiscal_year,
         _fivetran_synced
     from
-        {{ ref("stg_google_sheets_legalpad__h1b_companies_2022")}}
+        {{ ref("stg_google_sheets_legalpad__h1b_companies_2022") }}
 )
 
 select *

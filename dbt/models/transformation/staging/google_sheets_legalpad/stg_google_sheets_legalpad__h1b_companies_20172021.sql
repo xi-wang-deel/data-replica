@@ -17,7 +17,7 @@ with source as (
         city,
 
         -- numerics
-        try_cast(initial_approvals as integer)  as initial_approvals,
+        try_cast(initial_approvals as integer) as initial_approvals,
         try_cast(continuing_approvals as integer) as continuing_approvals,
         try_cast(initial_denials as integer) as initial_denials,
         try_cast(continuing_denials as integer) as continuing_denials,
