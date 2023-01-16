@@ -79,12 +79,6 @@ explore: eor_contracts_base {
       sql_on: ${eor_contracts_base.employee_contract_id} = ${employee_contract.contract_id} ;;
       relationship: many_to_one
   }
-  join: employee_selected_health_plan {
-    from: dim_health_plan
-    type: left_outer
-    sql_on: ${eor_contracts_base.employee_selected_health_plan_id} = ${employee_selected_health_plan.health_plan_id} ;;
-    relationship: many_to_one
-  }
   join: eor_country_data {
     from: dim_eor_country_data
     type: left_outer
@@ -122,40 +116,34 @@ explore: eor_contracts_base {
     relationship: many_to_one
     sql_on: ${eor_contracts_base.eor_id} = ${eor.eor_id} ;;
   }
-  join: health_plan {
-    from: dim_health_plan
+  join: eor_contract_benefits {
+    from:  fact_eor_contract_benefits
     type: left_outer
-    sql_on: ${eor_contracts_base.health_plan_id} = ${health_plan.health_plan_id} ;;
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
     relationship: many_to_one
   }
-  join: health_plan_group {
-    from:  dim_health_plan_groups
+  join: provider_plan {
+    from: dim_provider_plans
     type: left_outer
-    sql_on: ${health_plan.health_plan_group_id} = ${health_plan_group.health_plan_group_id} ;;
+    sql_on: ${eor_contract_benefits.client_selected_plan_id} = ${provider_plan.provider_plan_id} ;;
     relationship: many_to_one
   }
-  join: health_provider {
-    from: dim_health_provider
+  join: benefit_provider {
+    from: dim_benefit_providers
     type: left_outer
-    sql_on: ${health_provider.health_provider_id} = ${health_plan_group.health_provider_id} ;;
+    sql_on: ${benefit_provider.benefit_provider_id} = ${provider_plan.benefit_provider_id} ;;
     relationship: many_to_one
   }
-  join: health_plan_employee_selection {
-    from: dim_health_plan
+  join: provider_plan_employee_selection {
+    from: dim_provider_plans
     type: left_outer
-    sql_on: ${eor_contracts_base.employee_selected_health_plan_id} = ${health_plan_employee_selection.health_plan_id} ;;
+    sql_on: ${eor_contract_benefits.employee_selected_plan_id} = ${provider_plan_employee_selection.provider_plan_id} ;;
     relationship: many_to_one
   }
-  join: health_plan_group_employee_selection{
-    from:  dim_health_plan_groups
+  join: benefit_provider_employee_selection {
+    from: dim_benefit_providers
     type: left_outer
-    sql_on: ${health_plan_employee_selection.health_plan_group_id} = ${health_plan_group_employee_selection.health_plan_group_id} ;;
-    relationship: many_to_one
-  }
-  join: health_provider_employee_selection {
-    from: dim_health_provider
-    type: left_outer
-    sql_on: ${health_provider_employee_selection.health_provider_id} = ${health_plan_group_employee_selection.health_provider_id} ;;
+    sql_on: ${provider_plan_employee_selection.benefit_provider_id} = ${benefit_provider_employee_selection.benefit_provider_id} ;;
     relationship: many_to_one
   }
   join: in_previous_payroll {
@@ -420,19 +408,19 @@ explore: eor_contracts {
 
 }
 
-explore: health_plans {
-  from: dim_health_plan
+explore: provider_plans {
+  from: dim_provider_plans
 
-  join: health_plan_group {
-    from:  dim_health_plan_groups
+  join: benefit_provider {
+    from: dim_benefit_providers
     type: left_outer
-    sql_on: ${health_plans.health_plan_group_id} = ${health_plan_group.health_plan_group_id} ;;
+    sql_on: ${provider_plans.benefit_provider_id} = ${benefit_provider.benefit_provider_id} ;;
     relationship: many_to_one
   }
-  join: health_provider {
-    from: dim_health_provider
+  join: eor_contract_benefits {
+    from:  fact_eor_contract_benefits
     type: left_outer
-    sql_on: ${health_provider.health_provider_id} = ${health_plan_group.health_provider_id} ;;
+    sql_on: ${eor_contract_benefits.employee_selected_plan_id} = ${provider_plans.provider_plan_id} ;;
     relationship: many_to_one
   }
   join: eor_contracts_base {
@@ -441,7 +429,7 @@ explore: health_plans {
     fields: [eor_contracts_base.employment_country]
     type: left_outer
     relationship: one_to_many
-    sql_on: ${eor_contracts_base.health_plan_id} = ${health_plans.health_plan_id} ;;
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
   }
 }
 
@@ -450,29 +438,17 @@ explore: eors {
   view_name: eors
   extends: [eor_contracts_base]
 
-  join: eor_health_providers {
-    from: fact_eor_health_providers
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${eor_health_providers.eor_id} = ${eors.eor_id} ;;
-  }
-  join: health_providers {
-    from: dim_health_provider
+  join: benefit_provider {
+    from: dim_benefit_providers
     type: left_outer
     relationship: many_to_one
-    sql_on: ${health_providers.health_provider_id} = ${eor_health_providers.health_provider_id} ;;
+    sql_on: ${eors.eor_id} = ${benefit_provider.eor_id} ;;
   }
-  join: health_plan_groups {
-    from: dim_health_plan_groups
+  join: provider_plans {
+    from: dim_provider_plans
     type: left_outer
     relationship: many_to_one
-    sql_on: ${health_providers.health_provider_id} = ${health_plan_groups.health_provider_id} ;;
-  }
-  join: health_plans {
-    from: dim_health_plan
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${health_plan_groups.health_plan_group_id} = ${health_plans.health_plan_group_id} ;;
+    sql_on: ${benefit_provider.benefit_provider_id} = ${provider_plans.benefit_provider_id} ;;
   }
   join: eor_contracts_base {
     view_label: "EOR Contracts"

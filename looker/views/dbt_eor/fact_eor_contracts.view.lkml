@@ -252,7 +252,7 @@ view: fact_eor_contracts {
   dimension: benefit_class {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: concat(coalesce(${organization.legal_company_name_clean}, ''), ' - ', coalesce(split_part(${health_plan.name}, ' ', 1), '')) ;;
+    sql: concat(coalesce(${organization.legal_company_name_clean}, ''), ' - ', coalesce(split_part(${provider_plan.name}, ' ', 1), '')) ;;
   }
 
   dimension: benefit_effective_date {
@@ -318,7 +318,7 @@ view: fact_eor_contracts {
   dimension: deel_se_configured_health {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: case when ${health_provider.name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
+    sql: case when ${benefit_provider.name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
   }
 
   dimension: insurer_contract_status {
