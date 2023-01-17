@@ -155,6 +155,67 @@ view: +churn_contracts {
 
 
 
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# Churn Reasons start
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+  dimension: has_churned_reason_or_sub_reason {
+    group_label: "Organization Dimensions"
+    type: yesno
+    hidden: no
+    sql: ${churned_reason} is not null or ${churned_sub_reason} is not null ;;
+  }
+
+  measure: count_orgs_churned_w_reason {
+    label: "Count Orgs Churned with Churn Reason"
+    group_label: "Organization Measures"
+    description: "This is the count of organizations that have either a churn reason or churn sub reason that is not null."
+    filters: [has_churned_reason_or_sub_reason: "yes"]
+    type: sum_distinct
+    sql_distinct_key: ${org_key} ;;
+    sql: ${TABLE}."ORGS_CHURNED" ;;
+  }
+
+  measure: sum_mrr_churned_w_reason {
+    label: "Sum MRR No Payment with Churn Reason"
+    group_label: "MRR Measures"
+    description: "This is the sum of MRR that churned during an organization churn, and we recorded either a churn reason or churn sub reason."
+    hidden: yes
+    filters: [has_churned_reason_or_sub_reason: "yes"]
+    type: sum
+    sql: ${TABLE}."MRR_NO_PAYMENT" ;;
+  }
+
+  measure: pct_churned_mrr_reasons_provided {
+    group_label: "MRR Measures"
+    label: "% MRR Churned with Churn Reason"
+    description: "This is the percent of churned MRR that occurred during an organization churn and we recorded either a churn reason or subreason provided."
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_mrr_churned_w_reason} / nullif(${sum_mrr_no_payment}, 0) ;;
+  }
+
+  measure: pct_orgs_churned_w_reason {
+    group_label: "Organization Measures"
+    label: "% Orgs Churned with Churn Reason"
+    description: "This is the percent of churned organization instances that we have a churn reason or subreason provided."
+    type: number
+    value_format_name: percent_2
+    sql: ${count_orgs_churned_w_reason} / nullif(${count_orgs_churned}, 0) ;;
+  }
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# Churn Reason end
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+
+
+
+
 
 
 
