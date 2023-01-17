@@ -35,6 +35,16 @@ view: dim_organization_profiles {
     sql: ${TABLE}."DEPARTMENT" ;;
   }
 
+  dimension: email {
+    type: string
+    sql: ${TABLE}."EMAIL" ;;
+  }
+
+  dimension: name {
+    type: string
+    sql: ${TABLE}."NAME" ;;
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;

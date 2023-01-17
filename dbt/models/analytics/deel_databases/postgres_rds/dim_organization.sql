@@ -263,6 +263,8 @@ select distinct
     bo.has_early_invoice_processing,
     bo.is_ea_redlining_allowed,
     bo.ea_redlining_enabled_date,
+    bo.organization_admin_emails,
+    bo.team_manager_emails,
     ssa.account_name,
     ssa.billing_country_code,
     coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,

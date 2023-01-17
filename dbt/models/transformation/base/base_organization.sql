@@ -29,6 +29,23 @@ ea_redlining_enabled_date as (
         {{ ref('organizations_snapshot') }}
     where is_ea_redlining_allowed = true
     group by 1
+),
+
+org_admins as (
+    select
+        organization_id,
+        listagg(distinct email, ', ') as organization_admin_emails
+    from {{ ref('dim_organization_profiles') }}
+    where role = 'MANAGER'
+    group by 1
+),
+
+org_team_managers as (
+    select
+        organization_id,
+        listagg(distinct email, ', ') as team_manager_emails
+    from {{ ref('dim_team_profiles') }}
+    group by 1
 )
 
 select
@@ -52,13 +69,20 @@ select
     falpipo.first_deposit_date,
     falpipo.first_payment_date,
     falpipo.last_payment_date,
-    ered.ea_redlining_enabled_date
+    ered.ea_redlining_enabled_date,
+    org_admins.organization_admin_emails,
+    org_team_managers.team_manager_emails
 from
     {{ active_snapshot('organizations_snapshot') }} org
     left join first_and_last_paid_invoice_per_org falpipo
         on falpipo.organization_id = org.organization_id
     left join ea_redlining_enabled_date ered
         on ered.organization_id = org.organization_id
+    left join org_admins
+        on org.organization_id = org_admins.organization_id
+    left join org_team_managers
+        on org.organization_id = org_team_managers.organization_id
+
 where
     {{ filter_out_test_profile_id('org.creator_profile_id') }} -- TODO: this should be only in one place before/after snapshot
     and {{ filter_out_test_org_id('org.organization_id') }} -- TODO: this should be only in one place before/after snapshot

@@ -22,6 +22,16 @@ view: dim_organization {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: organization_admin_emails {
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ADMIN_EMAILS" ;;
+  }
+
+  dimension: team_manager_emails {
+    type: string
+    sql: ${TABLE}."TEAM_MANAGER_EMAILS" ;;
+  }
+
   dimension: admin_org_link {
     type: string
     sql: ${TABLE}."ORGANIZATION_ID"  ;;
