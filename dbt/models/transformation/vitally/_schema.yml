@@ -6,7 +6,7 @@ models:
     description: |
       Owner: Trevor Pahigian
       
-      {{ doc("vitally_objects_description") }}
+      This model returns the Vitally-created data for tasks and notes. You can read more about this model on the [Vitally Objects](https://www.notion.so/deel/d9df6073b4324587b1849dd25f5b50cd) Notion page.
     columns:
       - name: fact_vitally_objects_id
         tests:
@@ -17,7 +17,7 @@ models:
     description: |
       Owner: Trevor Pahigian
       
-      {{ doc("vitally_objects_description") }}
+      This model returns the Vitally-created data for tasks and notes. You can read more about this model on the [Vitally Objects](https://www.notion.so/deel/d9df6073b4324587b1849dd25f5b50cd) Notion page.
     columns:
       - name: vitally_object_id
         description: 'Primary key - task or note unique id.'
@@ -25,26 +25,14 @@ models:
           - unique
           - not_null
 
-  # Vitally Churn Reason Tracking
-  - name: int_vitally_churn_daily
+  - name: int_vitally_churn_reasons
     description: |
       Owner: Trevor Pahigian
       
-      {{ doc("vitally_churn_description") }}
-    columns:
-      - name: vitally_churn_daily_id
-        description: 'Primary key'
-        tests:
-          - unique
-          - not_null
+      This model is for tracking churn reasons from the Vitally api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization.
 
-  - name: int_vitally_churn_monthly
-    description: |
-      Owner: Trevor Pahigian
-      
-      {{ doc("vitally_churn_description") }}
     columns:
-      - name: vitally_churn_monthly_id
+      - name: vitally_churn_reasons_id
         description: 'Primary key'
         tests:
           - unique

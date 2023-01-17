@@ -16,9 +16,9 @@ contracts as (
     from {{ ref('stg_public__contract') }}
 ),
 
-vitally_churn_monthly as (
+vitally_churn_reasons as (
     select *
-    from {{ ref('int_vitally_churn_monthly') }}
+    from {{ ref('int_vitally_churn_reasons') }}
 ),
 
 contract_terminations as (
@@ -96,9 +96,10 @@ final as (
         churn_contracts as cc
         left join contracts as c
             on cc.contract_id = c.contract_id
-        left join vitally_churn_monthly as vc
+        left join vitally_churn_reasons as vc
             on cc.organization_id = vc.organization_id
-            and cc.analysed_month = vc.month
+            and cc.analysed_month = vc.last_churn_month
+            and cc.organization_activity_type = 'churn'
         left join contract_terminations as ct
             on cc.contract_id = ct.contract_id
 )
