@@ -313,7 +313,7 @@ steps:
   commands:
     - |
       pip3 install -r orchestration/python_lint/requirements.txt
-      flake8 --config=orchestration/python_lint/.flake8  airflow/dags 
+      flake8 --config=orchestration/python_lint/.flake8  . 
 
 - name: sql lint
   image: python:3.8-slim
