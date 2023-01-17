@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'mobility',
-    unique_key = 'sf_case_id',
+    unique_key = 'model_surrogate_key',
     tags = ['legalpad']
   )
 }}
@@ -71,7 +71,8 @@ join_ctes as (
         case
             when s.field_change_date is not null then (c.unit_price * 0.75)
             else 0
-        end as service_price_contribution_75
+        end as service_price_contribution_75,
+        row_number() over (partition by c.sf_case_id, service_price_contribution_75  order by case_shipped_date desc) as rn
     from
         cases as c
         left join stage_field_history as s
@@ -94,6 +95,8 @@ pivot_union as (
         service_price_contribution_75 as service_price_contribution
     from
         join_ctes
+    where
+        join_ctes.rn = 1
 
     union
 
@@ -114,6 +117,8 @@ pivot_union as (
         join_ctes
 )
 
-select *
+select
+    {{ dbt_utils.surrogate_key(['sf_case_id', 'contribution_date', 'service_price_contribution']) }} as model_surrogate_key,
+    *
 from pivot_union
 order by sf_case_id
