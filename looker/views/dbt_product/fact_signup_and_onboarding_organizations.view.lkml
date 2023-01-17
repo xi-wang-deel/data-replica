@@ -143,6 +143,12 @@ view: fact_signup_and_onboarding_organizations {
     sql:  case when ${signup_completed_datetime_date} is not null then ${organization_id} end ;;
   }
 
+  measure: count_activation_completions {
+    label: "Count Activation Completions"
+    type: count_distinct
+    sql:  case when ${first_paid_invoice_at_date} is not null then ${organization_id} end ;;
+  }
+
   measure: total_onboarded_out_of_total_signed_up {
     label: "Total Onboarded over Total Signed up"
     type: number
@@ -188,4 +194,27 @@ view: fact_signup_and_onboarding_organizations {
     value_format_name: percent_0
     sql:  ${count_completed_signup_not_started_onboarding} / nullif(${count_signup_completions},0);;
   }
+
+  measure: Onboarding_completed__out_of_total_signup_completions {
+    label: "Completed Onboarding over Total Signup Completions"
+    type: number
+    value_format_name: percent_0
+    sql:  ${count_onboarding_completions} / nullif(${count_signup_completions},0);;
+  }
+
+  measure: onboarded_in_30_days_out_total_signed_up_completions {
+    label: "Onboarded in 30 days over Total Signedup Completions"
+    type: number
+    value_format_name: percent_0
+    sql:  ${onboarded_in_30_days} / nullif(${count_signup_completions},0);;
+  }
+
+  measure: total_activatedd__out_total_onboarded_completions {
+    label: "Total Activated over Total Onboarded Completions"
+    type: number
+    value_format_name: percent_0
+    sql:  ${count_activation_completions} / nullif(${count_onboarding_completions},0);;
+  }
+
+
 }
