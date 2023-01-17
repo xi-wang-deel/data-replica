@@ -132,10 +132,17 @@ explore: revenues {
     sql_on: ${eor_grid_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
   }
 
-  join: health_plan_employee_selection {
-    from: dim_health_plan
+  join: eor_contract_benefits {
+    from: fact_eor_contract_benefits
     type: left_outer
-    sql_on: ${eor_contracts.employee_selected_health_plan_id} = ${health_plan_employee_selection.health_plan_id} ;;
+    sql_on: ${eor_contracts.eor_contract_id} ${eor_contract_benefits.eor_contract_id} ;;
+    relationship: many_to_one
+  }
+
+  join: health_plan_employee_selection {
+    from: dim_provider_plan
+    type: left_outer
+    sql_on: ${eor_contract_benefits.employee_selected_plan_id} = ${health_plan_employee_selection.provider_plan_id} ;;
     relationship: many_to_one
   }
 
