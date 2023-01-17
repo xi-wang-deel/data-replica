@@ -13,9 +13,19 @@ LIST_OF_CHANGES_PATTERN = (
 
 def get_section_text(pattern: str) -> str:
     """gets the text in the PR description"""
-    section_text = re.search(pattern, PR_MESSAGE).group()
-    print(section_text)
-    return section_text
+    try:
+        section_text = re.search(pattern, PR_MESSAGE).group()
+        print(section_text)
+        return section_text
+    except AttributeError:
+        print(f"Regex pattern: {pattern}")
+        print(PR_MESSAGE)
+        print(
+            "AttributeError: This error usually happens when the PR template structure was changed.\n"
+            "Make sure that the PR structure remains untouched and you've filled in the Description and List"
+            "of changes sections."
+        )
+        sys.exit(1)
 
 
 def check_section_validity(section_text: str) -> bool:
