@@ -74,3 +74,219 @@ models:
         tests:
           - unique
           - not_null
+
+
+  - name: churn_contracts
+    description:  |
+      Owner: Trevor Pahigian
+      
+      This is the production/analytics version of the Churn Model, which is utilized in the Looker Churn and Return explore. This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. We only account for SaaS revenues where a contract ID is attributed.
+    columns:
+
+      - name: analysed_month
+        description: |
+          {{ doc("int_churn_contracts__analysed_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_churn_contracts__contract_id") }}
+
+      - name: contract_activity_type
+        description: |
+          {{ doc("int_churn_contracts__contract_activity_type") }}
+
+      - name: is_contract_churn_final
+        description: |
+          {{ doc("int_churn_contracts__is_contract_churn_final") }}
+
+      - name: organization_activity_type
+        description: |
+          {{ doc("int_churn_contracts__organization_activity_type") }}
+
+      - name: is_org_churn_final
+        description: |
+          {{ doc("int_churn_contracts__is_org_churn_final") }}
+
+      - name: is_contract_free
+        description: |
+          {{ doc("int_churn_contracts__is_contract_free") }}
+
+      - name: is_discount_end
+        description: |
+          {{ doc("int_churn_contracts__is_discount_end") }}
+
+      - name: contract_first_month
+        description: |
+          {{ doc("int_churn_contracts__contract_first_month") }}
+
+      - name: is_contract_first_month
+        description: |
+          {{ doc("int_churn_contracts__is_contract_first_month") }}
+
+      - name: is_contract_saved
+        description: |
+          {{ doc("int_churn_contracts__is_contract_saved") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_churn_contracts__organization_id") }}
+
+      - name: org_first_month
+        description: |
+          {{ doc("int_churn_contracts__org_first_month") }}
+
+      - name: is_org_first_month
+        description: |
+          {{ doc("int_churn_contracts__is_org_first_month") }}
+
+      - name: prev_org_churn_month
+        description: |
+          {{ doc("int_churn_contracts__prev_org_churn_month") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("int_churn_contracts__revenue_stream") }}
+
+      - name: local_currency
+        description: |
+          {{ doc("int_churn_contracts__local_currency") }}
+
+      - name: contracts_expected
+        description: |
+          {{ doc("int_churn_contracts__contracts_expected") }}
+
+      - name: contracts_new
+        description: |
+          {{ doc("int_churn_contracts__contracts_new") }}
+
+      - name: contracts_upsell
+        description: |
+          {{ doc("int_churn_contracts__contracts_upsell") }}
+
+      - name: contracts_price_up
+        description: |
+          {{ doc("int_churn_contracts__contracts_price_up") }}
+
+      - name: contracts_flat
+        description: |
+          {{ doc("int_churn_contracts__contracts_flat") }}
+
+      - name: contracts_price_down
+        description: |
+          {{ doc("int_churn_contracts__contracts_price_down") }}
+
+      - name: contracts_at_risk
+        description: |
+          {{ doc("int_churn_contracts__contracts_at_risk") }}
+
+      - name: contracts_no_payment
+        description: |
+          {{ doc("int_churn_contracts__contracts_no_payment") }}
+
+      - name: contracts_realized
+        description: |
+          {{ doc("int_churn_contracts__contracts_realized") }}
+
+      - name: contracts_retained
+        description: |
+          {{ doc("int_churn_contracts__contracts_retained") }}
+
+      - name: mrr_expected
+        description: |
+          {{ doc("int_churn_contracts__mrr_expected") }}
+
+      - name: mrr_new
+        description: |
+          {{ doc("int_churn_contracts__mrr_new") }}
+
+      - name: mrr_upsell
+        description: |
+          {{ doc("int_churn_contracts__mrr_upsell") }}
+
+      - name: mrr_price_up
+        description: |
+          {{ doc("int_churn_contracts__mrr_price_up") }}
+
+      - name: mrr_flat
+        description: |
+          {{ doc("int_churn_contracts__mrr_flat") }}
+
+      - name: mrr_price_down
+        description: |
+          {{ doc("int_churn_contracts__mrr_price_down") }}
+
+      - name: mrr_at_risk
+        description: |
+          {{ doc("int_churn_contracts__mrr_at_risk") }}
+
+      - name: mrr_no_payment
+        description: |
+          {{ doc("int_churn_contracts__mrr_no_payment") }}
+
+      - name: mrr_retained
+        description: |
+          {{ doc("int_churn_contracts__mrr_retained") }}
+
+      - name: mrr_realized
+        description: |
+          {{ doc("int_churn_contracts__mrr_realized") }}
+
+      - name: mrr_diff
+        description: |
+          {{ doc("int_churn_contracts__mrr_diff") }}
+
+      - name: orgs_expected
+        description: |
+          {{ doc("int_churn_contracts__orgs_expected") }}
+
+      - name: orgs_new
+        description: |
+          {{ doc("int_churn_contracts__orgs_new") }}
+
+      - name: orgs_growth
+        description: |
+          {{ doc("int_churn_contracts__orgs_growth") }}
+
+      - name: orgs_flat
+        description: |
+          {{ doc("int_churn_contracts__orgs_flat") }}
+
+      - name: orgs_contraction
+        description: |
+          {{ doc("int_churn_contracts__orgs_contraction") }}
+
+      - name: orgs_at_risk
+        description: |
+          {{ doc("int_churn_contracts__orgs_at_risk") }}
+
+      - name: orgs_return
+        description: |
+          {{ doc("int_churn_contracts__orgs_return") }}
+
+      - name: orgs_churned
+        description: |
+          {{ doc("int_churn_contracts__orgs_churned") }}
+
+      - name: orgs_retained
+        description: |
+          {{ doc("int_churn_contracts__orgs_retained") }}
+
+      - name: orgs_active
+        description: |
+          {{ doc("int_churn_contracts__orgs_active") }}
+
+
+exposures:
+
+  - name: churn_and_retention
+    type: dashboard
+    url: https://deel.cloud.looker.com/explore/success/churn_contracts
+    description: |
+      This page is dedicated to the Looker explore derived from the Churn Model. We connect to the churn_contracts model to this explore to build our BI visualizations.
+
+    depends_on:
+      - ref('churn_contracts')
+
+    owner:
+      name: Trevor Pahigian
+      email: trevor.pahigian@deel.com
