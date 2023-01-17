@@ -269,3 +269,6 @@ Employee email address
 
 {% docs valid_from %}
 {% enddocs %}
+
+{% docs case_rev_surrogate_key_lp %}
+{% enddocs %}
