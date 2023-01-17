@@ -140,23 +140,16 @@ explore: revenues {
   }
 
   join: health_plan_employee_selection {
-    from: dim_provider_plan
+    from: dim_provider_plans
     type: left_outer
     sql_on: ${eor_contract_benefits.employee_selected_plan_id} = ${health_plan_employee_selection.provider_plan_id} ;;
     relationship: many_to_one
   }
 
-  join: health_plan_group_employee_selection{
-    from:  dim_health_plan_groups
-    type: left_outer
-    sql_on: ${health_plan_employee_selection.health_plan_group_id} = ${health_plan_group_employee_selection.health_plan_group_id} ;;
-    relationship: many_to_one
-  }
-
   join: health_provider_employee_selection {
-    from: dim_health_provider
+    from: dim_benefit_providers
     type: left_outer
-    sql_on: ${health_provider_employee_selection.health_provider_id} = ${health_plan_group_employee_selection.health_provider_id} ;;
+    sql_on: ${health_provider_employee_selection.benefit_provider_id} = ${health_plan_employee_selection.benefit_provider_id} ;;
     relationship: many_to_one
   }
 
