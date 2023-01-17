@@ -4,31 +4,48 @@
     tags = ["hourly", "transform"]
 ) }}
 
-select
-    -- Primary Key
-    accounting_integration_id as integration_id,
+with integration_activation as (
+    select
+        accounting_integration_id,
+        updated_at as activated_at
+    from {{ ref('deel_accounting__integrations_snapshot') }}
+    -- reliable data from Dec22 when the snapshot was setup
+    where status = 'ready' and created_at >= '2022-12-01'
+    qualify rank() over (partition by accounting_integration_id order by dbt_valid_from asc) = 1
+),
 
-    -- Foreign Keys
-    -- reference is deprecated
-    coalesce(creatorreference, reference) as creator_profile_id,
-    organizationreference as organization_id,
-    legalentityreference as legal_entity_id,
+final as (
+    select
+        -- Primary Key
+        current_snapshot.accounting_integration_id as integration_id,
 
-    -- Strings
-    type,
-    status,
-    'bookkeeping' as category,
+        -- Foreign Keys
+        -- reference is deprecated
+        coalesce(current_snapshot.creatorreference, current_snapshot.reference) as creator_profile_id,
+        current_snapshot.organizationreference as organization_id,
+        current_snapshot.legalentityreference as legal_entity_id,
 
-    -- Timestamps
-    created_at,
-    updated_at,
-    iff(
-        _fivetran_deleted = true,
-        coalesce(deleted_at,_fivetran_synced),
-        null
-    ) as deleted_at
+        -- Strings
+        current_snapshot.type,
+        current_snapshot.status,
+        'bookkeeping' as category,
 
-    --todo: add setup history
-from {{ current_snapshot('deel_accounting__integrations_snapshot') }}
--- excluding wrong prod data
-where creator_profile_id not in ('PENDING_OAUTH2_CREATION_FLOW', 'INTERNAL')
+        -- Timestamps
+        current_snapshot.created_at,
+        current_snapshot.updated_at,
+        iff(
+            current_snapshot._fivetran_deleted = true,
+            coalesce(current_snapshot.deleted_at,current_snapshot._fivetran_synced),
+            null
+        ) as deleted_at,
+        integration_activation.activated_at
+
+    from {{ current_snapshot('deel_accounting__integrations_snapshot') }} current_snapshot
+    left join integration_activation
+        on current_snapshot.accounting_integration_id = integration_activation.accounting_integration_id
+    -- excluding wrong prod data
+    where creator_profile_id not in ('PENDING_OAUTH2_CREATION_FLOW', 'INTERNAL')
+)
+
+select *
+from final

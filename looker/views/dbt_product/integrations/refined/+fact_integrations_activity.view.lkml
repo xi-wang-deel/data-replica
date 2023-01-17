@@ -11,7 +11,7 @@ view: +fact_integrations_activity {
   measure: organization_count {
     type: count_distinct
     sql: ${organization_id} ;;
-    drill_fields: [organization.account_name, integration_id, type, status]
+    drill_fields: [organization.account_name, organization.csm, organization.csm_tier, organization.view_in_admin,integration_id, type, status]
   }
 
 }

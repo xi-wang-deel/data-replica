@@ -52,7 +52,8 @@ int_union as (
         is_time_off_plugin_enabled,
         created_at,
         updated_at,
-        deleted_at
+        deleted_at,
+        activated_at
     from hr_int_history
     union
     select
@@ -65,7 +66,8 @@ int_union as (
         null as is_time_off_plugin_enabled,
         created_at,
         updated_at,
-        deleted_at
+        deleted_at,
+        activated_at
     from acc_int_history_enriched
     union
     -- different logic for sso as dev table not built for integration
@@ -79,7 +81,8 @@ int_union as (
         null as is_time_off_plugin_enabled,
         dbt_valid_from as created_at,
         updated_at,
-        dbt_valid_to as deleted_at
+        dbt_valid_to as deleted_at,
+        null as activated_at
     from sso_int_history
 ),
 
@@ -104,7 +107,8 @@ final as (
         -- Timestamps
         created_at,
         updated_at,
-        deleted_at
+        deleted_at,
+        activated_at
     from int_union
 )
 

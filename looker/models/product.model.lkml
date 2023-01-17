@@ -78,6 +78,16 @@ explore: fact_external_api_logs {
   }
 }
 
+explore: integrations {
+  from: fact_integrations
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${integrations.organization_id};;
+  }
+}
+
 explore: integrations_activity {
   from: fact_integrations_activity
   join: organization {
@@ -95,7 +105,19 @@ explore: integrations_activity {
   }
 }
 
+explore: integrations_churn_and_retention{
+  from: fact_integrations_churn_and_retention
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${integrations_churn_and_retention.organization_id};;
+  }
+}
+
+
 explore: fact_organization_activity {
+  hidden: yes
   label: "Integrations Contracts"
   join: fact_integrations_activity {
     type: left_outer
@@ -128,6 +150,7 @@ explore: fact_organization_activity {
 }
 
 explore: fact_invoices {
+  hidden: yes
   label: "Integrations GMV"
   sql_always_where: ${is_parent_invoice} = true and ${status} = 'paid' and ${type} not in ('REFUND_STATEMENT', 'CREDIT_NOTE') ;;
   join: fact_integrations_activity {
@@ -168,6 +191,7 @@ explore: fact_invoices {
 
 
 explore: revenues {
+  hidden: yes
   label: "Integrations Revenue"
   join: revenue_stream {
     from: dim_revenue_stream
@@ -243,14 +267,17 @@ explore: integrations_usage_hris {
 }
 
 explore: integrations_expense_hourly_report {
+  hidden: yes
   from: fact_hourly_report_expense
 }
 
 explore: integrations_ats_draft_contracts {
+  hidden: yes
   from: fact_draft_contracts_ats
 }
 
 explore: integrations_hris_time_offs {
+  hidden: yes
   from: fact_time_offs_hris
 }
 
