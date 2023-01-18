@@ -39,7 +39,7 @@ stage_field_history as (
     select
         fh.case_history_record_id,
         fh.sf_case_id,
-        date_trunc('day', MIN(fh.created_date)) as field_change_date
+        date_trunc('day', min(fh.created_date)) as field_change_date
     from
         {{ ref("stg_salesforce_legalpad__casehistory") }} as fh
     where
@@ -72,7 +72,7 @@ join_ctes as (
             when s.field_change_date is not null then (c.unit_price * 0.75)
             else 0
         end as service_price_contribution_75,
-        row_number() over (partition by c.sf_case_id, service_price_contribution_75  order by case_shipped_date desc) as rn
+        row_number() over (partition by c.sf_case_id, service_price_contribution_75 order by case_shipped_date desc) as rn
     from
         cases as c
         left join stage_field_history as s
