@@ -13,7 +13,7 @@ view: legalpad_case_revenue {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CASE_CREATE_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CASE_CREATE_DATE" ;;
   }
 
   dimension: case_owner {
@@ -62,7 +62,7 @@ view: legalpad_case_revenue {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CONTRIBUTION_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CONTRIBUTION_DATE" ;;
   }
 
   dimension: job_title {
