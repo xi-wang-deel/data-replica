@@ -276,11 +276,40 @@ steps:
     <<: *ci-common
     PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
+- name: python lint
+  image: python:3.8-slim
+  when:
+    event:
+      - pull_request
+  commands:
+    - |
+      pip3 install -r orchestration/python_lint/requirements.txt
+      flake8 --config=orchestration/python_lint/.flake8  . 
+
+- name: sql lint
+  image: python:3.8-slim
+  when:
+    event:
+      - pull_request
+  commands:
+    - |
+      export PYTHONPATH=/drone/src/orchestration
+      export DBT_PROFILES_DIR=/drone/src/dbt
+      touch "$PRIVATE_KEY_PATH"
+      chmod 777 "$PRIVATE_KEY_PATH"
+      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
+      pip3 install -r orchestration/sql_lint/requirements.txt
+      python3 orchestration/sql_lint/SQLFluff.py
+  environment:
+    <<: *ci-common
+    PRIVATE_KEY_PATH: dbt/rsa_key.p8
+
 - name: dbt test
   image: python:3.7.10-slim
   depends_on:
     - run sql
     - dbt qa config
+    - sql lint
   when:
     event:
       - pull_request
@@ -304,36 +333,6 @@ steps:
       - pull_request
   commands:
     - python3 orchestration/pr_template_check/pr_template_check.py
-
-- name: python lint
-  image: python:3.8-slim
-  when:
-    event:
-      - pull_request
-  commands:
-    - |
-      pip3 install -r orchestration/python_lint/requirements.txt
-      flake8 --config=orchestration/python_lint/.flake8  . 
-
-- name: sql lint
-  image: python:3.8-slim
-  depends_on:
-    - dbt test
-  when:
-    event:
-      - pull_request
-  commands:
-    - |
-      export PYTHONPATH=/drone/src/orchestration
-      export DBT_PROFILES_DIR=/drone/src/dbt
-      touch "$PRIVATE_KEY_PATH"
-      chmod 777 "$PRIVATE_KEY_PATH"
-      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
-      pip3 install -r orchestration/sql_lint/requirements.txt
-      python3 orchestration/sql_lint/SQLFluff.py
-  environment:
-    <<: *ci-common
-    PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
 - name: looker test
   image: python:3.7.10-slim
