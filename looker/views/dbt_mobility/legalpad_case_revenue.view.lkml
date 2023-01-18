@@ -94,7 +94,7 @@ view: legalpad_case_revenue {
 
   measure: revenue_contribution_sum {
     type: sum
-    sql: case when ${contribution_date} is not null then 1 else 0 end;;
+    sql: case when ${contribution_date} is not null then ${service_price_contribution} else 0 end;;
     drill_fields: [case_owner, job_title, case_type, case_stage, case_status, product_name]
   }
 }
