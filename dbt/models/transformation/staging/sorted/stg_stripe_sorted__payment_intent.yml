@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_stripe_sorted__payment_intent
+    description: |
+      Owner:
+      
+      Table storing sorted payment intents records from Stripe.
+
+    columns:
+      - name: payment_intent_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_payment_intent_id") }}
+        tests:
+          - not_null
+          - unique
