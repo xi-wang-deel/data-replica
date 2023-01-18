@@ -296,6 +296,7 @@ select
     ji.issue_domain,
     ji.is_l3_escalated,
     ji.customer_tier,
+    ji.components_health,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached,

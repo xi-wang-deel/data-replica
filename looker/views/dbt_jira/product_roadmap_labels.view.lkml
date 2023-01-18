@@ -112,6 +112,13 @@ view: product_roadmap_labels {
     label: "View in Jira"
   }
 
+  dimension: issue_link {
+    type: string
+    sql: ${TABLE}."ISSUE_LINK";;
+    html: <a href="{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+    label: "Issues - View in Jira"
+  }
+
   dimension: custom_team_name {
     type: string
     sql: CASE WHEN ${project_name} = 'Home' THEN 'Onboarding & Platform' ELSE ${project_name} END ;;
@@ -240,6 +247,11 @@ view: product_roadmap_labels {
   dimension: issues_label {
     type: string
     sql: ${TABLE}."ISSUES_LABEL" ;;
+  }
+
+  dimension: components_health {
+    type: string
+    sql: ${TABLE}."COMPONENTS_HEALTH" ;;
   }
 
   set: issue_detail {
@@ -604,6 +616,27 @@ view: product_roadmap_labels {
     sql: ifnull(${implementation_completed_tickets} / nullif(${implementation_tickets},0),0) ;;
   }
 
+#### Other metrics
+  measure: count_total_component_health_epics {
+    type: count_distinct
+    label: "Health - Count Total Health Epics"
+    sql: case when ${components_health} is not null then ${epic_issue_id} end;;
+  }
+
+  measure: count_healthy_component_epics {
+    type: count_distinct
+    label: "Health - Count Healthy Component Epics"
+    sql: case when ${components_health} = 'Healthy' then ${epic_issue_id} end;;
+  }
+
+  measure: healthy_component_ratio {
+    type: number
+    value_format_name: percent_0
+    label: "Health - Healthy Components Ratio"
+    sql: ifnull(${count_healthy_component_epics} / nullif(${count_total_component_health_epics},0),0) ;;
+  }
+
+
 
   ### TOTAL DESIGN SYSTEM METRICS
 
@@ -611,7 +644,7 @@ view: product_roadmap_labels {
     type: number
     value_format_name: percent_2
     label: "Total Completion"
-    sql: (${figma_first_pass_completion} + ${storybook_first_pass_completion} + ${documentation_first_pass_completion} + ${consolidation_completion} + ${implementation_completion} + ${refactoring_first_pass_completion})/6 ;;
+    sql: (${figma_first_pass_completion} + ${storybook_first_pass_completion} + ${documentation_first_pass_completion} + ${implementation_completion})/4 ;;
   }
 
 
