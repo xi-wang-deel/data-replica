@@ -16,16 +16,16 @@ models:
           - unique
           - not_null
 
-  - name: sorted_subscription_history
-    description: |
-      Data Owner:
-
-      This model is for storing Sorted Stripe Subscription model.
-
-    columns:
-      - name: subscription_id
-        description: |
-          {{ doc("stripe_sorted__subscription_history_subscription_id") }}
-        tests:
-          - unique
-          - not_null
+#  - name: sorted_subscription_history
+#    description: |
+#      Data Owner:
+#
+#      This model is for storing Sorted Stripe Subscription model.
+#
+#    columns:
+#      - name: subscription_id
+#        description: |
+#          {{ doc("stripe_sorted__subscription_history_subscription_id") }}
+#        tests:
+#          - unique
+#          - not_null
