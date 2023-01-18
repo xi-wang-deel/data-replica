@@ -149,7 +149,7 @@ view: +vitally_objects {
     group_label: "Leaderboard DR1 Measures"
     description: "Count of unique organizations with a completed business review type note. Due during filtered date range dr1."
     type: count_distinct
-    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_completed: "Yes", is_due_date_filter_dr1: "Yes"]
+    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_completed: "Yes", is_due_date_filter_dr1: "Yes", is_qbr_declined: "No"]
     sql: ${organization_id} ;;
     drill_fields: [org_details*]
   }
@@ -158,7 +158,7 @@ view: +vitally_objects {
     group_label: "Leaderboard Measures"
     description: "Count of unique organizations with a completed business review type note."
     type: count_distinct
-    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_completed: "Yes"]
+    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_completed: "Yes", is_qbr_declined: "No"]
     sql: ${organization_id} ;;
     drill_fields: [org_details*]
   }
@@ -167,7 +167,7 @@ view: +vitally_objects {
     group_label: "Leaderboard DR1 Measures"
     description: "Count of business reviews type note. Due during filtered date range dr1."
     type: count
-    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_due_date_filter_dr1: "Yes"]
+    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_due_date_filter_dr1: "Yes", is_qbr_declined: "No"]
     drill_fields: [object_details*]
   }
 
@@ -175,7 +175,7 @@ view: +vitally_objects {
     group_label: "Leaderboard Measures"
     description: "Count of business reviews type note."
     type: count
-    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be"]
+    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_qbr_declined: "No"]
     drill_fields: [object_details*]
   }
 
@@ -183,7 +183,7 @@ view: +vitally_objects {
     group_label: "Leaderboard DR1 Measures"
     description: "Count of completed business reviews type note. Due during filtered date range dr1."
     type: count
-    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_completed: "Yes", is_due_date_filter_dr1: "Yes"]
+    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_completed: "Yes", is_due_date_filter_dr1: "Yes", is_qbr_declined: "No"]
     drill_fields: [object_details*]
   }
 
@@ -191,7 +191,7 @@ view: +vitally_objects {
     group_label: "Leaderboard Measures"
     description: "Count of completed business reviews type note."
     type: count
-    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_completed: "Yes"]
+    filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_completed: "Yes", is_qbr_declined: "No"]
     drill_fields: [object_details*]
   }
 
