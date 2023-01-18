@@ -2,7 +2,7 @@
   config(
     materialized = 'view',
     schema = 'stripe_sorted',
-    tags = ['sorted']
+    tags = ['sorted', 'hourly']
   )
 }}
 
