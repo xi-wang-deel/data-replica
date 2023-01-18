@@ -196,6 +196,84 @@ view: withdrawal_notifications {
     sql: CAST(${TABLE}."LINKED_TO_WITHDRAWAL_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_response_time {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_RESPONSE_TIME" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_completion_time {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_COMPLETION_TIME" AS TIMESTAMP_NTZ) ;;
+  }
+
+########################
+#---CUSTOM DIMENSION---#
+########################
+
+##'UPDATE' to be changed to 'FAILURE'
+  dimension_group: withdrawal_notification_ended_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: iff(${notification_type} = 'UPDATE' and ${is_known_error} = 'FALSE',  coalesce(${first_response_time_raw}, ${first_completion_time_raw}, current_timestamp()), null) ;;
+  }
+
+  dimension_group: rfi_ended_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: iff(${notification_type} = 'RFI',  coalesce(${first_response_time_raw}, ${first_completion_time_raw}, current_timestamp()), null) ;;
+  }
+
+  dimension_group: withdrawal_notification_time_elapsed {
+    type: duration
+    intervals: [minute,hour,day]
+    sql_start: ${created_raw} ;;
+    sql_end: ${withdrawal_notification_ended_at_raw};;
+    description: "Time since withdrawal notification was created and completed"
+  }
+
+  dimension_group: rfi_time_elapsed {
+    type: duration
+    intervals: [minute,hour,day]
+    sql_start: ${created_raw} ;;
+    sql_end: ${rfi_ended_at_raw};;
+    description: "Time since RFI was created and completed"
+  }
+
+
 
 ############
 #---SETS---#
@@ -266,6 +344,27 @@ view: withdrawal_notifications {
     drill_fields: [detail*]
   }
 
+  measure: count_withdrawal_notifications_24hs_sla_breached {
+    type: sum
+    group_label: "Processing times"
+    sql:  case when ${minutes_withdrawal_notification_time_elapsed} >1440 then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_rfi_24hs_sla_breached {
+    type: sum
+    group_label: "Processing times"
+    sql:  case when ${minutes_rfi_time_elapsed} >1440 then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_withdrawal_notifications_updates {
+    type: sum
+    group_label: "Processing times"
+    sql: case when ${is_known_error} = 'FALSE' and ${notification_type} = 'UPDATE' then 1 else 0 end ;; ###to be changed to Failure
+    drill_fields: [detail*]
+  }
+
   measure: avg_time_to_completed_hours {
     type: average
     sql:  ${time_to_completed_hours} ;;
@@ -299,6 +398,24 @@ view: withdrawal_notifications {
   measure: pct_not_linked_with_payment {
     type: number
     sql: ${count_not_linked_with_payment} / nullif(${count}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+  }
+
+  measure: pct_withdrawal_notification_24hs_sla_breached {
+    type: number
+    group_label: "Processing times"
+    label: "% Withdrawal notification SLA breached(24hs)"
+    sql: ${count_withdrawal_notifications_24hs_sla_breached} / nullif(${count_withdrawal_notifications_updates}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+  }
+
+  measure: pct_rfi_24hs_sla_breached {
+    type: number
+    group_label: "Processing times"
+    label: "% RFI SLA breached(24hs)"
+    sql: ${count_rfi_24hs_sla_breached} / nullif(${count_rfi_notifications}, 0) ;;
     drill_fields: [detail*]
     value_format: "0.0%"
   }
