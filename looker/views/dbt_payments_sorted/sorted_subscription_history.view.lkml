@@ -1,0 +1,84 @@
+view: sorted_subscription_history {
+  sql_table_name: "DBT_STRIPE_SORTED"."SORTED_SUBSCRIPTION_HISTORY"
+  ;;
+
+  dimension: subscription_id {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}."SUBSCRIPTION_ID" ;;
+  }
+
+  dimension: customer_id {
+    type: string
+    sql: ${TABLE}."CUSTOMER_ID" ;;
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: canceled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CANCELED_AT" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+
+  ######################
+  #  MEASURES          #
+  ######################
+
+  measure: count {
+    type: count
+    drill_fields: [detail*]
+  }
+
+  measure: count_distinct_customer_id {
+    type: count_distinct
+    sql: ${customer_id};;
+    drill_fields: [detail*]
+  }
+
+
+############
+#---SETS---#
+############
+
+  set: detail {
+    fields: [
+      subscription_id,
+      customer_id,
+      created_at_time,
+      canceled_at_time
+    ]
+  }
+
+
+
+
+
+
+  }
