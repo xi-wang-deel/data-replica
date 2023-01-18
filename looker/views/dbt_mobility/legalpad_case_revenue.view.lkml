@@ -96,6 +96,6 @@ view: legalpad_case_revenue {
     type: sum
     sql: case when ${contribution_date} is not null then ${service_price_contribution} else 0 end;;
     value_format_name: usd
-    drill_fields: [case_owner, job_title, case_type, case_stage, case_status, product_name]
+    drill_fields: [case_owner, job_title, case_type, case_stage, case_status, product_name, contribution_date, service_price_contribution]
   }
 }
