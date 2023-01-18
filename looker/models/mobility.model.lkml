@@ -40,3 +40,14 @@ explore: deel_customer_h1_b_activity {
     sql_on: ${deel_customer_h1_b_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
+
+explore: legalpad_case_revenue {
+  label: "Legalpad Case Revenue per Employee"
+  view_label: "Legalpad Case Revenue per Employee"
+  join: legalpad_visa_cases {
+    from: legalpad_visa_cases
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${legalpad_visa_cases.beneficiary_id} = ${legalpad_case_revenue.sf_case_id} ;;
+  }
+}
