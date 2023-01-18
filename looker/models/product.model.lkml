@@ -637,3 +637,6 @@ label: "SuperCharge - Integration survey"
 explore: weekly_onboarding_and_activation_metrics {
   label: "Weekly Onboarding and Activation metrics"
 }
+
+explore: design_system_health_status_change{}
+
