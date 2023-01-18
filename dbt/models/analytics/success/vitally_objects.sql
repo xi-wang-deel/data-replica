@@ -31,6 +31,8 @@ select
     health_score,
     is_contacted_in_last_30d,
     has_responded_in_last_30d,
+    is_qbr_declined,
+    is_organization_churned_vitally,
     due_date,
     completed_date,
     last_outbound_message_at,

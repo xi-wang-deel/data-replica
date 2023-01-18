@@ -19,6 +19,7 @@ select
     account_name,
     traits['SF_CSM']::varchar as sf_csm_name,
     traits['SF_CSM_EMAIL']::varchar as sf_csm_email,
+    traits['STATUS']::varchar as status,
 
     -- Numerics
     mrr,
@@ -32,6 +33,7 @@ select
     -- Booleans
     last_outbound_message_at >= current_date() - interval '30 days' as is_contacted_in_last_30d,
     last_inbound_message_at >= current_date() - interval '30 days' as has_responded_in_last_30d,
+    churned_at is not null as is_organization_churned_vitally,
 
     -- Dates
     trialend_date as trial_end_date,
