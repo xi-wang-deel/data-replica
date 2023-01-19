@@ -7,6 +7,7 @@
 
 with profiles_input as (
     select
+        dp.profile_id,
         dp.email,
         max(dp.last_organization_id) as last_organization_id,
         case
@@ -16,7 +17,7 @@ with profiles_input as (
         end as profile_type,
         max(dp.is_employee) as is_employee
     from {{ ref('dim_profile') }} dp
-    group by 1
+    group by 1,2
 ),
 
 emails as (
@@ -35,6 +36,7 @@ email_templates as (
 )
 
 select
+    pi.profile_id,
     e.email_id,
     e.email_source,
     e.email_address,
