@@ -508,6 +508,9 @@ explore: pit_operational_tracking {
 explore: eor_active_contracts_aggregated {
   from: agg_eor_active_contracts}
 
+explore: eor_contracts_expected_to_start_aggregated {
+  from: agg_eor_contracts_expected_to_start}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

@@ -10,12 +10,7 @@
 with dates as (
     select
         d.date as d_date,
-        d.day as d_day_number,
-        case
-            when d.date = last_day(d.date) and date_trunc('month', d.date) != date_trunc('month', current_date()) then true
-            when d.date = dateadd(day, -1, current_date()) then true
-            else false
-        end as is_month_last_day_or_now
+        d.day as d_day_number
 
     from {{ ref('dim_date') }} d
 
@@ -26,7 +21,6 @@ eor_contracts as (
     select
         dates.d_date,
         dates.d_day_number,
-        dates.is_month_last_day_or_now,
         eor_snap.eor_contract_id,
         eor_snap.contract_id,
         eor_snap.employment_country,
@@ -53,19 +47,15 @@ eor_contracts as (
         qualify
             eor_snap.dbt_valid_from = max(eor_snap.dbt_valid_from) over (partition by eor_snap.eor_contract_id, dates.d_date)
             and c_snap.dbt_valid_from = max(c_snap.dbt_valid_from) over (partition by eor_snap.eor_contract_id, dates.d_date)
-
-order by
-    1
     ),
 
 active_agg as (
     select
         ec.d_date,
         ec.d_day_number,
-        ec.is_month_last_day_or_now,
         o.name as company_name,
         c.name as employment_country,
-        c.deel_region as employmnet_region,
+        c.deel_region as employment_region,
         c.sub_region as employment_subregion,
         eors.eor_type,
         eors.eor_name,
@@ -79,7 +69,7 @@ active_agg as (
     left join {{ ref('dim_eors') }} eors on eors.eor_id = ec.eor_id
     where ec.status in ('in_progress', 'processing_payment')
     and eors.is_internal = false
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9
+    group by 1, 2, 3, 4, 5, 6, 7, 8
     order by 1, 2, 3
 )
 

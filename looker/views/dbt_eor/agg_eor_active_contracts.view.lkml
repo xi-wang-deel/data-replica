@@ -183,6 +183,5 @@ view: agg_eor_active_contracts {
               {% parameter count_type %} = ${date_day_number}::text
               THEN ${count_active}
          END ;;
-    drill_fields: [active_date_date, count_active_eor_contracts]
     }
   }
