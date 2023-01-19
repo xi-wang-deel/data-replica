@@ -128,4 +128,5 @@ final as (
     where rev_in_usd != 0
 )
 
+
 select * from final
