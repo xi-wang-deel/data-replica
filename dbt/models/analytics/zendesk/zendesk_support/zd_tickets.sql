@@ -329,6 +329,7 @@ base as (
         tic.custom_escalator_id,
         tic.custom_side_ticket_id,
         tic.custom_domain,
+        tic.custom_internal_help_reason,
         case
             when tf.form_name = 'Support Internal requests' and tic.external_id is not null
             then nullif(substring(tic.external_id, position('ticket:', tic.external_id) + 7),'')
@@ -708,6 +709,7 @@ select
         when date_trunc('day', t.created_at) >= '2023-01-01' then t.custom_domain
         else t.root_cause_domain_mapping
     end as custom_domain,
+    t.custom_internal_help_reason,
     t.domain_product_team_mapping,
     t.escalator_name,
     t.escalator_team_lead,

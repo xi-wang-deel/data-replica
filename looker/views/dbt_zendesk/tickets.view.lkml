@@ -543,6 +543,11 @@ view: tickets{
           end;;
   }
 
+  dimension: custom_internal_help_reason {
+    type: string
+    sql: ${TABLE}.custom_internal_help_reason ;;
+  }
+
   dimension: domain_product_team {
     type: string
     group_label: "CX dimensions"
