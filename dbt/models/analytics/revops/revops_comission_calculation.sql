@@ -49,7 +49,11 @@ with contracts as (
             else fc.contract_type
         end as contract_type,
         fc.is_shielded,
-        iff(contract_category = 'eor', fec.management_fee_usd, ifnull(dt.amount_flat,0)+ifnull(dt.amount_free,0)+ifnull(dt.amount_per_contract,0)+ifnull(dt.amount_per_equipment,0)) as total_price_per_month,
+        iff(contract_category = 'eor', fec.management_fee_usd,
+            ifnull(dt.amount_flat,0)
+            + ifnull(dt.amount_free,0)
+            + ifnull(dt.amount_per_contract,0)
+            + ifnull(dt.amount_per_equipment,0)) as total_price_per_month,
         fc.first_payment_at,
         fc.effective_date,
         fec.exclusivity_end,
@@ -59,20 +63,21 @@ with contracts as (
         dor.owner_id,
         dor.account_owner
     from
-        {{ ref('fact_contracts')}} as fc
-        left join {{ ref('fact_eor_contracts')}} as fec
+        {{ ref('fact_contracts') }} as fc
+        left join {{ ref('fact_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
-        left join {{ ref('dim_team')}} as dt
+        left join {{ ref('dim_team') }} as dt
             on fc.team_id = dt.team_id
-        left join {{ ref('dim_organization')}}  as dor
+        left join {{ ref('dim_organization') }}  as dor
             on fc.organization_id = dor.organization_id
-        left join {{ ref('dim_salesforce_user')}} as sfdc_user
+        left join {{ ref('dim_salesforce_user') }} as sfdc_user
             on sfdc_user.user_id = fc.owner_id
-        left join {{ ref('dim_eors')}} as dim_eor
+        left join {{ ref('dim_eors') }} as dim_eor
             on fec.eor_id = dim_eor.eor_id
     where
-        fc.contract_type not in ('commission', 'employee', 'unknown','global_payroll')
+        fc.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll')
 ),
+
 rev_table as (
     select
         fr.revenue_date,
@@ -85,17 +90,18 @@ rev_table as (
         rs.revenue_stream,
         fr.revenue_in_usd
     from
-        {{ ref('fact_revenues')}} as fr
-        left outer join {{ ref('dim_revenue_stream')}} as rs
+        {{ ref('fact_revenues') }} as fr
+        left outer join {{ ref('dim_revenue_stream') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
-        left outer join {{ ref('fact_eor_revenue_grid')}} as erg
+        left outer join {{ ref('fact_eor_revenue_grid') }} as erg
             on fr.invoice_id = erg.invoice_id
-        left outer join {{ ref('fact_invoices')}} as fi
+        left outer join {{ ref('fact_invoices') }} as fi
             on fr.invoice_id = fi.invoice_id
     where
         fr.revenue_stream_id in (5,28, 29, 34)
     qualify dense_rank() over (partition by fr.contract_id, rs.revenue_stream_id order by fr.revenue_date, fr.invoice_id) = 1
 ),
+
 final as (
     select
        tc.organization_id,
@@ -115,10 +121,10 @@ final as (
             when tr.revenue_stream_id in (28,29) then 'IC'
             when tr.revenue_stream_id = 34 then 'Premium'
             when tr.revenue_stream_id = 5 then 'Shield'
-       end as Product,
+       end as product,
        case
-            when contract_type = 'free_eor' then 250
-            when tc.contract_category = 'eor' then total_price_per_month
+            when tc.contract_type = 'free_eor' then 250
+            when tc.contract_category = 'eor' then tc.total_price_per_month
             else tr.revenue_in_usd
        end as rev_in_usd
     from
