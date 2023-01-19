@@ -149,13 +149,15 @@ view: fact_eor_contracts {
     type: string
     sql: case
             when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 0 then 'PoW Expired'
-            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 30) and datediff(day, current_date(), ${proof_of_work_expiration_date}) > 0) then 'PoW expiring in the next 30 days'
-            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 60 and datediff(day, current_date(), ${proof_of_work_expiration_date}) > 30 then 'PoW expiring in the next 60 days'
-            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 90 and datediff(day, current_date(), ${proof_of_work_expiration_date}) > 60 then 'PoW expiring in the next 90 days'
-            when datediff(day, current_date(), ${proof_of_work_expiration_date}) > 90 then 'A) PoW expiring in more than 90 days'
-         end
+            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 30 and datediff(day, current_date(), ${proof_of_work_expiration_date}) > 0 then '1-30 days until expiry'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 60 and datediff(day, current_date(), ${proof_of_work_expiration_date}) > 30 then '31-60 days until expiry'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 90 and datediff(day, current_date(), ${proof_of_work_expiration_date}) > 60 then '61-90 days until expiry'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date}) > 90 then '+90 days until expiry'
+            when ${proof_of_work_expiration_date} is null then 'POW expiration date missing'
+        end
             ;;
   }
+
 
   #Maciej: Use termination date, if not available use SOW end date
   dimension_group: eor_anticipated_or_realized_end_date {
