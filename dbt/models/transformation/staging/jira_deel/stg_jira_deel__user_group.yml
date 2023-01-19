@@ -1,0 +1,22 @@
+version: 2
+
+models:
+
+  - name: stg_jira_deel__user_group
+    description: |
+      Data Owner: 
+      DEV Owner: 
+      This model is for storing the active records for the JIRA's user_group table from Deel's instance.
+
+    columns: 
+      - name: user_id
+        description: |
+            {{ doc("jira_deel_user_group__user_id") }}
+
+      - name: group_name
+        description: |
+            {{ doc("jira_deel_user_group__group_name") }}
+
+      - name: _fivetran_synced
+        description: |
+            {{ doc("jira_deel_user_group___fivetran_synced") }}

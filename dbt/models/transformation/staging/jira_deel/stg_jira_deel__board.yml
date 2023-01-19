@@ -1,0 +1,30 @@
+version: 2
+
+models:
+
+  - name: stg_jira_deel__board
+    description: |
+      Data Owner:
+      DEV Owner:
+      This model is for storing the active records for the JIRA's board table from Deel's instance.
+
+    columns:
+      - name: board_id
+        description: |
+          {{ doc("jira_deel_board__id") }}
+
+      - name: board_name
+        description: |
+          {{ doc("jira_deel_board__name") }}
+
+      - name: board_type
+        description: |
+          {{ doc("jira_deel_board__type") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("jira_deel_board___fivetran_synced") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("jira_deel_board___fivetran_deleted") }}

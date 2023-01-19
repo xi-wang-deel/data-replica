@@ -1,0 +1,27 @@
+version: 2
+
+models:
+
+  - name: stg_jira_deel__project_category
+    description: |
+      Data Owner: 
+      DEV Owner: 
+      This model is for storing the active records for the JIRA's project_category table from Deel's instance.
+
+    columns: 
+      - name: id
+        description: |
+            {{ doc("jira_deel_project_category__id") }}
+
+      - name: name
+        description: |
+            {{ doc("jira_deel_project_category__name") }}
+
+      - name: description
+        description: |
+            {{ doc("jira_deel_project_category__description") }}
+
+      - name: _fivetran_synced
+        description: |
+            {{ doc("jira_deel_project_category___fivetran_synced") }}
+

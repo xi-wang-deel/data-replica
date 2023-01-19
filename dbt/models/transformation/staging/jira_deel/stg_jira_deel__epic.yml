@@ -1,0 +1,34 @@
+version: 2
+
+models:
+
+  - name: stg_jira_deel__epic
+    description: |
+      Data Owner:
+      DEV Owner:
+      This model is for storing the active records for the JIRA's epic table from Deel's instance.
+
+    columns:
+      - name: epic_issue_id
+        description: |
+          {{ doc("jira_deel_epic__id") }}
+
+      - name: epic_key
+        description: |
+          {{ doc("jira_deel_epic__key") }}
+
+      - name: name
+        description: |
+          {{ doc("jira_deel_epic__name") }}
+
+      - name: epic_name
+        description: |
+          {{ doc("jira_deel_epic__summary") }}
+
+      - name: done
+        description: |
+          {{ doc("jira_deel_epic__done") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("jira_deel_epic___fivetran_synced") }}
