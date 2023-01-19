@@ -168,11 +168,27 @@ view: +churn_contracts {
     sql: ${churned_reason} is not null or ${churned_sub_reason} is not null ;;
   }
 
+  dimension: is_churned_reason_addressable {
+    group_label: "Organization Dimensions"
+    type: yesno
+    sql: ${churned_addressable} = 'Addressable' ;;
+  }
+
   measure: count_orgs_churned_w_reason {
     label: "Count Orgs Churned with Churn Reason"
     group_label: "Organization Measures"
     description: "This is the count of organizations that have either a churn reason or churn sub reason that is not null."
     filters: [has_churned_reason_or_sub_reason: "yes"]
+    type: sum_distinct
+    sql_distinct_key: ${org_key} ;;
+    sql: ${TABLE}."ORGS_CHURNED" ;;
+  }
+
+  measure: count_orgs_churned_w_addressable_reason {
+    label: "Count Orgs Churned with Addressable Reason"
+    group_label: "Organization Measures"
+    description: "This is the count of organizations that have an addressable churn reason."
+    filters: [has_churned_reason_or_sub_reason: "yes", is_churned_reason_addressable: "yes"]
     type: sum_distinct
     sql_distinct_key: ${org_key} ;;
     sql: ${TABLE}."ORGS_CHURNED" ;;
