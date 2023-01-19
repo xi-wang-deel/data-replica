@@ -24,6 +24,24 @@ conversion as (
 transactions as (
     select *
     from {{ ref('stg_transactions') }}
+),
+
+first_cancelled_or_failed_updated_at as (
+    select
+        id as withdrawal_id,
+        min(updated_at) as first_ever_failed_cancelled_at
+    from {{ ref('deel_public__withdrawal_snapshot') }}
+    where status in ('cancelled', 'failed')
+    group by 1
+),
+
+first_paid_at as (
+    select
+        id as withdrawal_id,
+        min(paid_at) as first_ever_paid_at
+    from {{ ref('deel_public__withdrawal_snapshot') }}
+    where status = 'paid'
+    group by 1
 )
 
 select
@@ -69,7 +87,9 @@ select
     -- Timestamps
     w.paid_at,
     w.created_at,
-    w.updated_at
+    w.updated_at,
+    fco.first_ever_failed_cancelled_at,
+    fpa.first_ever_paid_at
 
     -- Semi-structured data
 from
@@ -79,4 +99,11 @@ from
     left join conversion as c
         on c.to_currency = t.transaction_currency
         and c.conversion_date = t.created_at::date
+    left join first_cancelled_or_failed_updated_at as fco
+        on fco.withdrawal_id = w.withdrawal_id
+    left join first_paid_at as fpa
+        on fpa.withdrawal_id = w.withdrawal_id
 where {{ filter_out_test_data(profile_id_field = 't.profile_id') }}
+
+
+
