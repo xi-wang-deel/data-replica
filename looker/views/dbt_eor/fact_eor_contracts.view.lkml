@@ -149,9 +149,9 @@ view: fact_eor_contracts {
     type: string
     sql: case
             when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 0 then 'PoW Expired'
-            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 30 and > 0 then 'PoW expiring in the next 30 days'
-            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 60 and > 30 then 'PoW expiring in the next 60 days'
-            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 90 and > 60 then 'PoW expiring in the next 90 days'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 30) and datediff(day, current_date(), ${proof_of_work_expiration_date}) > 0) then 'PoW expiring in the next 30 days'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 60 and datediff(day, current_date(), ${proof_of_work_expiration_date}) > 30 then 'PoW expiring in the next 60 days'
+            when datediff(day, current_date(), ${proof_of_work_expiration_date}) <= 90 and datediff(day, current_date(), ${proof_of_work_expiration_date}) > 60 then 'PoW expiring in the next 90 days'
             when datediff(day, current_date(), ${proof_of_work_expiration_date}) > 90 then 'A) PoW expiring in more than 90 days'
          end
             ;;
