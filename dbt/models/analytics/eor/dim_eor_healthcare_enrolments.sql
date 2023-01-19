@@ -5,11 +5,11 @@
     tags = ["health_care", "eor"],
     unique_key = 'contract_id',
     strategy = 'check',
-    check_cols = ['contract_id', 'salary', 'salary_effective_at', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider'],
+    check_cols = ['contract_id', 'salary', 'salary_effective_at', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider', 'residential_country_code'],
 ) }}
 
 select
-    -- Enrolments
+    -- All enrolments
     c.contract_id,
     c.contract_oid,
     ec.eor_contract_id,
@@ -57,9 +57,9 @@ select
     ec.salary_effective_at,
 
     -- Sterling (Canada)
-    p.residential_province,
+    coalesce(p.residential_province, ec.employment_state) as residential_province,
     p.residential_country as residential_country_code,
-    rescoun.name as residential_country,
+    coalesce(rescoun.name, coun.name) as residential_country,
     coalesce(ec.employment_state, p.residential_province) as working_province,
     coun.name as working_country,
     org.legal_company_name_clean,
@@ -69,7 +69,7 @@ select
     ec.health_setting_cover_dependents
 from 
     {{ ref('fact_eor_contracts') }} ec
-    left join {{ ref('dim_eors') }} eor 
+    left join {{ ref('dim_eors') }} eor
         on ec.eor_id = eor.eor_id
     left join {{ ref('fact_contracts') }} c
         on ec.contract_id = c.contract_id
