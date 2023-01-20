@@ -72,6 +72,8 @@ explore: salesforce_activities {
 
 }
 
+explore: revops_comission_calculation {}
+
 explore: salesforce_model {
   join: opportunity_owner {
     from: dim_salesforce_user
@@ -147,6 +149,7 @@ explore: dim_crediting_multipliers {
 explore: dim_sales_quotas {
   required_access_grants: [can_access_crediting_data]
 }
+
 
 ###############################
 ## - Dev Ops KPI Data Pack - ##
