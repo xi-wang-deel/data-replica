@@ -31,6 +31,14 @@ explore: legalpad_visa_cases {
     relationship: one_to_many
     sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_visa_submissions.sf_case_id} ;;
   }
+
+  join: legalpad_case_revenue {
+    from: legalpad_case_revenue
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_case_revenue.sf_case_id} ;;
+  }
+
 }
 
 explore: deel_customer_h1_b_activity {

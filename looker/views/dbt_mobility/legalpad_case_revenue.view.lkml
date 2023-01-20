@@ -98,4 +98,11 @@ view: legalpad_case_revenue {
     value_format_name: usd
     drill_fields: [case_owner, job_title, case_type, case_stage, case_status, product_name, contribution_date, service_price_contribution]
   }
+
+  measure: total_revenue_sum {
+    type: sum
+    sql: ${service_price_contribution};;
+    value_format_name: usd
+    drill_fields: [case_owner, job_title, case_type, case_stage, case_status, product_name, contribution_date, service_price_contribution]
+  }
 }
