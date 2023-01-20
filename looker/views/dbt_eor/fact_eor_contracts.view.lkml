@@ -145,6 +145,25 @@ view: fact_eor_contracts {
     ;;
   }
 
+  dimension: mobility_proof_of_work_days_until_expiry {
+    type: number
+    sql: datediff(day, current_date(), ${proof_of_work_expiration_date});;
+  }
+
+  dimension: mobility_proof_of_work_expiration_category {
+    type: string
+    sql: case
+            when ${mobility_proof_of_work_days_until_expiry} <= 0 then 'PoW Expired'
+            when ${mobility_proof_of_work_days_until_expiry} <= 30 and ${mobility_proof_of_work_days_until_expiry} > 0 then '1-30 days until expiry'
+            when ${mobility_proof_of_work_days_until_expiry} <= 60 and ${mobility_proof_of_work_days_until_expiry} > 30 then '31-60 days until expiry'
+            when ${mobility_proof_of_work_days_until_expiry} <= 90 and ${mobility_proof_of_work_days_until_expiry} > 60 then '61-90 days until expiry'
+            when ${mobility_proof_of_work_days_until_expiry} > 90 then '+90 days until expiry'
+            when ${proof_of_work_expiration_date} is null then 'POW expiration date missing'
+        end
+            ;;
+  }
+
+
   #Maciej: Use termination date, if not available use SOW end date
   dimension_group: eor_anticipated_or_realized_end_date {
     type: time

@@ -94,6 +94,11 @@ view: fact_emails {
     sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
   }
 
+  dimension: last_profile_id {
+    type: number
+    sql: ${TABLE}."LAST_PROFILE_ID" ;;
+  }
+
   dimension_group: email_opened {
     type: time
     timeframes: [
@@ -208,7 +213,7 @@ view: fact_emails {
 
   measure: count {
     type: count
-    drill_fields: [email_template_name, email_address, email_id, email_delivered_date]
+    drill_fields: [email_template_name, email_address, email_id, email_delivered_date, email_opened_date]
   }
 
   measure: count_distinct {
