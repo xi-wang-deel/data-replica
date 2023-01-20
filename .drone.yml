@@ -320,11 +320,13 @@ steps:
       export DBT_PROFILES_DIR=/drone/src/dbt
       touch "$PRIVATE_KEY_PATH"
       chmod 777 "$PRIVATE_KEY_PATH"
-      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
-      pip3 install -r orchestration/sql_lint/requirements.txt
+      echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"      
+      pip3 -q install -r orchestration/sql_lint/requirements.txt
       python3 orchestration/sql_lint/SQLFluff.py
+      sh fluff.sh
   environment:
     <<: *ci-common
+    <<: *snowflake-env-vars   
     PRIVATE_KEY_PATH: dbt/rsa_key.p8
 
 - name: PR template check
