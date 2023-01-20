@@ -1412,6 +1412,17 @@ view: fact_eor_contracts {
     group_label: "EX - Month to date measures"
   }
 
+  measure: count_contract_end_in_future_mtd {
+    type: sum
+    sql: CASE WHEN
+            iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', to_date(${eor_anticipated_or_realized_end_date_date}))
+            AND ${eor_contracts_base.is_fully_countersigned} = true
+            AND ${eor_anticipated_or_realized_end_date_date} > CURRENT_DATE
+      THEN 1 END ;;
+    drill_fields: [detail_funnel*]
+    group_label: "EX - Month to date measures"
+  }
+
 # Funnel measures
 
 
