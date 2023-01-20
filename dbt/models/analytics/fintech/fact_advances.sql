@@ -52,7 +52,7 @@ select
     case
         when adv.status = 'paid' then (datediff('day', to_date(adv.due_date), to_date(adv.settled_at)) <= {{ grace_period_in_days }})
         when adv.status = 'lost' then false
-        when adv.status = 'overdue' then (datediff('day', to_date(adv.due_date), current_date()) <= {{ grace_period_in_days }})
+        when adv.status = 'overdue' and datediff('day', to_date(adv.due_date), current_date()) > {{ grace_period_in_days }} then false
         else null
     end as is_paid_within_grace_period,
     case when adv.status = 'paid' then datediff('day', adv.due_date, adv.settled_at) end as days_to_repay_against_due_date,
@@ -82,3 +82,4 @@ from
         on rep.advance_id = adv.advance_id
     left join advance_timestamps as at
         on at.advance_id = adv.advance_id
+
