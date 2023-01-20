@@ -62,6 +62,27 @@ view: tickets_field_history {
   html: {{ rendered_value | date: "%R" }};;
  }
 
+  dimension_group: cx_volume_updated {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      hour_of_day,
+      time_of_day,
+      day_of_week,
+      day_of_month,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: case when ${cx_ticket_status} = 'new' then ${TABLE}.created_at
+              when ${cx_ticket_status} = 'reopened' then ${TABLE}.updated
+         end;;
+  }
+
   dimension: user_id {
     type: number
      hidden: yes
@@ -239,69 +260,6 @@ view: tickets_field_history {
           end;;
   }
 
-
-  parameter: timeframe_picker {
-    label: "Date Aggregation"
-    type: string
-    allowed_value: { value: "Date" }
-    allowed_value: { value: "Week" }
-    allowed_value: { value: "Month" }
-    allowed_value: { value: "Quarter" }
-    default_value: "Date"
-  }
-
-  dimension: dynamic_timeframe_ticket_updated {
-    group_label: "CX dimensions"
-    type: string
-    sql:
-    CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
-    END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - updated_at."
-  }
-
-  parameter: date_selector {
-    type: date_time
-    description: "Use this field to select a date to filter results by."
-  }
-
-  dimension: is_updated_following_7_days {
-    type: yesno
-    group_label: "CX report filters"
-    sql: case
-          when ${updated_raw} is not null
-            and ${updated_raw} between date_trunc('day', {% parameter date_selector %})
-            and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
-            then 'true'
-            else 'false'
-          end;;
-  }
-
-  dimension: is_updated_last_14_days {
-    type: yesno
-    group_label: "CX report filters"
-    sql: case
-          when ${updated_raw} is not null
-            and ${updated_raw} between date_trunc('day', {% parameter date_selector %}) - interval '13 day'
-            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
-            else 'false'
-          end;;
-  }
-
-  dimension: is_updated_last_7_weeks {
-    type: yesno
-    group_label: "CX report filters"
-    sql: case
-          when ${updated_raw} is not null
-            and ${updated_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
-            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
-            else 'false'
-          end;;
-  }
-
   dimension: time_to_response_in_seconds_minutes {
     type: number
     hidden: yes
@@ -370,6 +328,25 @@ view: tickets_field_history {
     sql: ${TABLE}.assignment_time ;;
   }
 
+  dimension: time_to_assignment_in_seconds_minutes {
+    type: number
+    hidden: yes
+    value_format: "mm:ss"
+    sql: case
+            when (${TABLE}.waiting_time_seconds <=0) then 0
+            else ${time_to_response_in_seconds_minutes} - ${waiting_time_in_seconds_minutes}
+          end;;
+  }
+
+  dimension: time_between_assignment_and_response_in_seconds_minutes {
+    type: number
+    hidden: yes
+    value_format: "mm:ss"
+    sql:${time_to_response_in_seconds_minutes} - ${time_to_assignment_in_seconds_minutes}
+  ;;
+  }
+
+
   dimension: assigned_agent_requested_internal_help {
     type: yesno
     sql: ${TABLE}.requested_internal_help ;;
@@ -383,6 +360,29 @@ view: tickets_field_history {
   dimension: internal_help_request_type_assistance {
     type: yesno
     sql: case when ${TABLE}.internal_help_request_type = 'assistance_request' then true end ;;
+  }
+
+  dimension: is_support_l1 {
+    type: yesno
+    sql: ${TABLE}.is_support_l1_group = 'Yes' ;;
+  }
+
+  dimension: is_cx_volume_rt_higher_2m {
+    hidden: yes
+    type: yesno
+    sql: ${cx_ticket_status} is not null and (${TABLE}.time_to_response_seconds/60>2)  ;;
+  }
+
+  dimension: is_cx_volume_rt_higher_8hs {
+    hidden: yes
+    type: yesno
+    sql: ${cx_ticket_status} is not null and (${TABLE}.time_to_response_seconds/60>480)  ;;
+  }
+
+  dimension: is_cx_volume {
+    hidden: yes
+    type: yesno
+    sql: ${cx_ticket_status} is not null  ;;
   }
 
   ########### MEASURES #################
@@ -506,13 +506,9 @@ view: tickets_field_history {
     convert_tz: no
   }
 
-  dimension: is_support_l1 {
-    type: yesno
-    sql: ${TABLE}.is_support_l1_group = 'Yes' ;;
-  }
-
   measure: avg_handle_time {
     type: average
+    filters:[is_cx_volume: "Yes"]
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_handle_time]
@@ -520,6 +516,7 @@ view: tickets_field_history {
 
   measure: median_handle_time {
     type: median
+    filters:[is_cx_volume: "Yes"]
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_handle_time]
@@ -534,6 +531,7 @@ view: tickets_field_history {
 
    measure: avg_response_time {
     type: average
+    filters:[is_cx_volume: "Yes"]
     sql: ${time_to_response_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_response_time]
@@ -541,6 +539,7 @@ view: tickets_field_history {
 
   measure: median_response_time {
     type: median
+    filters:[is_cx_volume: "Yes"]
     sql: ${time_to_response_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
@@ -548,20 +547,23 @@ view: tickets_field_history {
 
   measure: median_minutes_seconds_to_response_time {
     type: median
-    sql: ${time_to_response_in_seconds_minutes} ;;
+    filters:[is_cx_volume: "Yes"]
+    sql:${time_to_response_in_seconds_minutes};;
     value_format: "[hh]:mm:ss"
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
+    drill_fields: [cx_response_detail*]
   }
 
   measure: avg_minutes_seconds_to_response_time {
     type: average
+    filters:[is_cx_volume: "Yes"]
     sql: ${time_to_response_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
+    drill_fields: [cx_response_detail*]
   }
 
   measure: avg_waiting_time {
     type: average
+    filters:[is_cx_volume: "Yes"]
     sql: ${waiting_time_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_waiting_time]
@@ -569,6 +571,7 @@ view: tickets_field_history {
 
   measure: median_waiting_time {
     type: median
+    filters:[is_cx_volume: "Yes"]
     sql: ${waiting_time_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_waiting_time]
@@ -576,6 +579,7 @@ view: tickets_field_history {
 
   measure: median_minutes_seconds_waiting_time {
     type: median
+    filters:[is_cx_volume: "Yes"]
     sql: ${waiting_time_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
     drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_waiting_time]
@@ -583,21 +587,46 @@ view: tickets_field_history {
 
   measure: avg_minutes_seconds_waiting_time {
     type: average
+    filters:[is_cx_volume: "Yes"]
     sql: ${waiting_time_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
     drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_waiting_time]
   }
 
 
+ measure: count_rt_breach_higher_2m {
+   type: sum
+   label: "Count Breach RT in Chats (More than 2hs) "
+   group_label: "CX Breach measures"
+   filters:  [is_cx_volume_rt_higher_2m: "Yes"]
+  sql:case when  ${is_cx_volume_rt_higher_2m} = 'Yes' then 1 end;;
+  drill_fields: [cx_response_detail*]
+ }
+
+  measure: count_rt_breach_higher_8hs {
+    type: sum
+    label: "Count Breach RT in Emails (More than 8hs) "
+    group_label: "CX Breach measures"
+    filters:  [is_cx_volume_rt_higher_8hs: "Yes"]
+    sql:case when  ${is_cx_volume_rt_higher_8hs} = 'Yes' then 1 end;;
+    drill_fields: [cx_response_detail*]
+  }
+
+  measure: count_cx_volume {
+    type: sum
+    group_label: "CX Breach measures"
+    filters:  [is_cx_volume: "Yes"]
+    sql:case when  ${is_cx_volume} = 'Yes' then 1 end;;
+    drill_fields: [cx_response_detail*]
+  }
 
   measure: pct_breach_higher_2m {
     type: number
     label: "% Breach RT in Chats (More than 2m) "
     group_label: "CX Breach measures"
     value_format: "0.00\%"
-    sql:
-    coalesce(sum(case when(case when ${tickets.is_responded_to} = true then ((${TABLE}.time_to_response_seconds)/60) end)>2 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
+    sql: coalesce(${count_rt_breach_higher_2m}/nullif(${count_cx_volume},0),0) * 100;;
+    drill_fields: [cx_response_detail*]
   }
 
   measure: pct_breach_frt_higher_8hs {
@@ -605,10 +634,152 @@ view: tickets_field_history {
     label: "% Breach RT in Emails (More than 8hs) "
     group_label: "CX Breach measures"
     value_format: "0.00\%"
-    sql:
-    coalesce(sum(case when(case when ${tickets.is_responded_to} = true then ((${TABLE}.time_to_response_seconds)/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
+    sql: coalesce(${count_rt_breach_higher_8hs}/nullif(${count_cx_volume},0),0) * 100;;
+    drill_fields: [cx_response_detail*]
   }
 
-###
+
+  ########### SETS #################
+  ##################################
+
+  set: cx_response_detail {
+    fields: [
+      tickets.ticket_link,
+      updated_time,
+      assigned_agent,
+      cx_ticket_status,
+      was_reopened,
+      reopened_by,
+      time_to_assignment_in_seconds_minutes,
+      time_between_assignment_and_response_in_seconds_minutes,
+      time_to_response_in_seconds_minutes
+    ]
+  }
+
+
+
+
+
+  ########### Page Filters #############
+  ######################################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_ticket_updated {
+    group_label: "CX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - updated_at."
+  }
+
+  parameter: date_selector {
+    type: date_time
+    description: "Use this field to select a date to filter results by."
+  }
+
+  dimension: is_updated_following_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${updated_raw} is not null
+            and ${updated_raw} between date_trunc('day', {% parameter date_selector %})
+            and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
+            then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_updated_last_14_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${updated_raw} is not null
+            and ${updated_raw} between date_trunc('day', {% parameter date_selector %}) - interval '13 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_updated_last_7_weeks {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${updated_raw} is not null
+            and ${updated_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_updated_last_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+            when ${updated_raw} is not null
+              and ${updated_raw} between date_trunc('day', {% parameter date_selector %}) - interval '6 day'
+              and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+              else 'false'
+            end;;
+      }
+
+  dimension: is_cx_updated_last_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+            when ${cx_volume_updated_raw} is not null
+              and ${cx_volume_updated_raw} between date_trunc('day', {% parameter date_selector %}) - interval '6 day'
+              and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+              else 'false'
+            end;;
+  }
+
+  dimension: is_cx_updated_following_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${cx_volume_updated_raw} is not null
+            and ${cx_volume_updated_raw} between date_trunc('day', {% parameter date_selector %})
+            and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
+            then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_cx_updated_last_14_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${cx_volume_updated_raw} is not null
+            and ${cx_volume_updated_raw} between date_trunc('day', {% parameter date_selector %}) - interval '13 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+  }
+
+  dimension: is_cx_updated_last_7_weeks {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${cx_volume_updated_raw} is not null
+            and ${cx_volume_updated_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
+            else 'false'
+          end;;
+  }
+
+
 }
