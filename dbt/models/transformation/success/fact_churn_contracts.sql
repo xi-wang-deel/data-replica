@@ -26,6 +26,16 @@ contract_terminations as (
     from {{ ref('int_contract_terminations') }}
 ),
 
+integrations_activity as (
+    select
+        date_trunc('month', date) as activity_month,
+        organization_id,
+        listagg(distinct type, ', ') as org_integration_types
+    from {{ ref('int_integrations_activity') }}
+    where is_month_last_day_or_now = true
+    group by 1,2
+),
+
 final as (
     select
         cc.analysed_month,
@@ -53,6 +63,8 @@ final as (
         (iff(is_contract_completed = true, ct.termination_reason, null)) as contract_end_reason,
         cc.is_contract_saved,
         cc.organization_id,
+        ia.organization_id is not null as is_org_integrated,
+        ia.org_integration_types,
         cc.org_first_month,
         cc.is_org_first_month,
         cc.prev_org_churn_month,
@@ -102,6 +114,9 @@ final as (
             and cc.organization_activity_type = 'churn'
         left join contract_terminations as ct
             on cc.contract_id = ct.contract_id
+        left join integrations_activity as ia
+            on cc.organization_id = ia.organization_id
+            and cc.analysed_month = dateadd(month, 1, ia.activity_month)
 )
 
 select *

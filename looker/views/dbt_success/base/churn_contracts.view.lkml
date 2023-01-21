@@ -265,6 +265,20 @@ view: churn_contracts {
     sql: ${TABLE}."IS_ORG_FIRST_MONTH" ;;
   }
 
+  dimension: is_org_integrated {
+    group_label: "Organization Dimensions"
+    description: "Boolean that displays if the organization has any integration enabled the month prior to analysed month."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_INTEGRATED" ;;
+  }
+
+  dimension: org_integration_types {
+    group_label: "Organization Dimensions"
+    description: "List of integration types the organization had the month prior to the analysed month"
+    type: string
+    sql: ${TABLE}."ORG_INTEGRATION_TYPES" ;;
+  }
+
   dimension: local_currency {
     group_label: "Contract Dimensions"
     description: "List of local currencies for a contract's revenue records in a given month."
