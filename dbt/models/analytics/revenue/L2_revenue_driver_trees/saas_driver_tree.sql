@@ -140,4 +140,4 @@ left join off_cycle_input oci
     on oci.contract_id = fc.contract_id
         and oci.mth = to_char(fq.analysed_mth, 'YYYY-MM')
 where
-    fq.analysed_mth < date_trunc('month', current_date())
+   fq.analysed_mth < date_trunc('month', current_date())
