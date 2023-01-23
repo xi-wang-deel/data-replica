@@ -53,10 +53,13 @@ active_agg as (
     select
         ec.d_date,
         ec.d_day_number,
+        o.organization_id,
         o.name as company_name,
+        c.alpha_2 as alpha2_country_id,
         c.name as employment_country,
         c.deel_region as employment_region,
         c.sub_region as employment_subregion,
+        eors.eor_id,
         eors.eor_type,
         eors.eor_name,
         count(*) as count_active
@@ -69,7 +72,7 @@ active_agg as (
     left join {{ ref('dim_eors') }} eors on eors.eor_id = ec.eor_id
     where ec.status in ('in_progress', 'processing_payment')
     and eors.is_internal = false
-    group by 1, 2, 3, 4, 5, 6, 7, 8
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
     order by 1, 2, 3
 )
 
