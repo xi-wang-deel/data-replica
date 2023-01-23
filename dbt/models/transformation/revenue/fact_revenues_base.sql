@@ -521,8 +521,7 @@ with revenue_union as (
         team_id,
         false as is_card_transaction,
         case
-            when is_deel_shield = false
-                and saas_type != 'deel_premium' then sales_revenue_date
+            when revenue_stream_id = 28 then sales_revenue_date
                 else paid_at::date
         end as revenue_date,
         sales_revenue_date::date as sales_revenue_date,
@@ -550,7 +549,7 @@ with revenue_union as (
         team_id,
         false as is_card_transaction,
         case
-            when is_deel_shield = false then issued_at::date
+            when revenue_stream_id = 29 then issued_at::date
             else paid_at::date
         end as revenue_date,
         paid_at::date as sales_revenue_date,
