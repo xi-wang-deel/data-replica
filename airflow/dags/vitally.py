@@ -114,7 +114,8 @@ class VitallyOpperator(BaseOperator):
                     self._holder(
                         f"vitally_api_{table}{archived_str}", result.pop(table)
                     )
-                    if table.lower() != "account"
+                    if table.lower()
+                    not in ["assignedto", "completedby", "author", "account"]
                     else result.pop(table)
                     for table in table_names
                 ]
