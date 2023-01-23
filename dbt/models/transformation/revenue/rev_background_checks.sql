@@ -41,9 +41,9 @@ from
         on cs.contract_oid = trim(split_part(inv.description, 'for contract ', 2))
 where
   tr.transaction_type = 'pay_out'
-  and inv.is_paid = true
+  and (inv.is_paid = true
     or (inv.status = 'processing'
-        and inv.paid_at is not null)
+        and inv.paid_at is not null))
   and inv.contract_id in (-230)
 )
 

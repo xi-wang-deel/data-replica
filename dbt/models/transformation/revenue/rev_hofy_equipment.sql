@@ -41,9 +41,9 @@ hofy_fees as (
                 on he.contract_id = c.contract_id
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on c.contract_id = inv.contract_id
-                and inv.status = 'paid'
+                and (inv.status = 'paid'
                 or (inv.status = 'processing'
-                    and inv.paid_at is not null)
+                    and inv.paid_at is not null))
             join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
                 on tr.invoice_id = inv.invoice_id
                 and tr.transaction_type = 'pay_out'
