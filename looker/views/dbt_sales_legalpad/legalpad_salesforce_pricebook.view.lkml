@@ -81,4 +81,9 @@ view: legalpad_salesforce_pricebook {
     type: count
     drill_fields: [name, pricebook_2_name, product_name]
   }
+
+  measure: sum_price {
+    type: sum
+    sql: ${TABLE}."UNIT_PRICE" ;;
+  }
 }

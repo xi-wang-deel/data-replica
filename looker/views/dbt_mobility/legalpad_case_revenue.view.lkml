@@ -27,6 +27,7 @@ view: legalpad_case_revenue {
   }
 
   dimension: case_rev_surrogate_key {
+    primary_key: yes
     type: string
     sql: ${TABLE}."CASE_REV_SURROGATE_KEY" ;;
   }
