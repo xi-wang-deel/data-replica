@@ -379,10 +379,28 @@ view: tickets_field_history {
     sql: ${cx_ticket_status} is not null and (${TABLE}.time_to_response_seconds/60>480)  ;;
   }
 
+  dimension: is_cx_volume_new_tickets_rt_higher_2m {
+    hidden: yes
+    type: yesno
+    sql: ${is_cx_volume_new_tickets} = 'Yes' and (${TABLE}.time_to_response_seconds/60>2)  ;;
+  }
+
+  dimension: is_cx_volume_new_tickets_rt_higher_8hs {
+    hidden: yes
+    type: yesno
+    sql: ${is_cx_volume_new_tickets} = 'Yes' and (${TABLE}.time_to_response_seconds/60>480)  ;;
+  }
+
   dimension: is_cx_volume {
     hidden: yes
     type: yesno
     sql: ${cx_ticket_status} is not null  ;;
+  }
+
+  dimension: is_cx_volume_new_tickets {
+    hidden: yes
+    type: yesno
+    sql: ${cx_ticket_status} = 'new'  ;;
   }
 
   ########### MEASURES #################
@@ -612,6 +630,24 @@ view: tickets_field_history {
     drill_fields: [cx_response_detail*]
   }
 
+  measure: count_new_tickets_rt_breach_higher_2m {
+    type: sum
+    label: "Count Nerw Tickets Breach RT in Chats (More than 2hs) "
+    group_label: "CX Breach measures"
+    filters:  [is_cx_volume_new_tickets_rt_higher_2m: "Yes"]
+    sql:case when  ${is_cx_volume_new_tickets_rt_higher_2m} = 'Yes' then 1 end;;
+    drill_fields: [cx_response_detail*]
+  }
+
+  measure: count_new_tickets_rt_breach_higher_8hs {
+    type: sum
+    label: "Count new Tickets Breach RT in Emails (More than 8hs) "
+    group_label: "CX Breach measures"
+    filters:  [is_cx_volume_new_tickets_rt_higher_8hs: "Yes"]
+    sql:case when  ${is_cx_volume_new_tickets_rt_higher_8hs} = 'Yes' then 1 end;;
+    drill_fields: [cx_response_detail*]
+  }
+
   measure: count_cx_volume {
     type: sum
     group_label: "CX Breach measures"
@@ -638,6 +674,23 @@ view: tickets_field_history {
     drill_fields: [cx_response_detail*]
   }
 
+  measure: pct_new_tickets_breach_higher_2m {
+    type: number
+    label: "% New Tickets Breach FRT in Chats Over New+Reopens (More than 2m) "
+    group_label: "CX Breach measures"
+    value_format: "0.00\%"
+    sql: coalesce(${count_new_tickets_rt_breach_higher_2m}/nullif(${count_cx_volume},0),0) * 100;;
+    drill_fields: [cx_response_detail*]
+  }
+
+  measure: pct_new_tickets_breach_frt_higher_8hs {
+    type: number
+    label: "% New Tickets Breach FRT in Emails Over New+Reopens (More than 8hs) "
+    group_label: "CX Breach measures"
+    value_format: "0.00\%"
+    sql: coalesce(${count_new_tickets_rt_breach_higher_8hs}/nullif(${count_cx_volume},0),0) * 100;;
+    drill_fields: [cx_response_detail*]
+  }
 
   ########### SETS #################
   ##################################
