@@ -21,8 +21,8 @@ select
     account_name,
     traits['SF_CSM']::varchar as sf_csm_name,
     traits['SF_CSM_EMAIL']::varchar as sf_csm_email,
-    nullif(traits['vitally.custom.churnedReasonTest']::varchar, 'null') as churned_reason,
-    nullif(traits['vitally.custom.churnSubreason']::varchar, 'null') as churned_sub_reason,
+    nullif(trim(nullif(traits['vitally.custom.churnedReasonTest']::varchar, 'null')), '') as churned_reason,
+    nullif(trim(nullif(traits['vitally.custom.churnSubreason']::varchar, 'null')), '') as churned_sub_reason,
     traits['vitally.custom.churnSubreasonAddressable']::varchar as churned_addressable,
 
     -- Numerics
