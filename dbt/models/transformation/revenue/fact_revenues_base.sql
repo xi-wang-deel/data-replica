@@ -520,11 +520,7 @@ with revenue_union as (
         profile_id,
         team_id,
         false as is_card_transaction,
-        case
-            when is_deel_shield = false
-                and saas_type != 'deel_premium' then sales_revenue_date
-                else paid_at::date
-        end as revenue_date,
+        paid_at::date as revenue_date,
         sales_revenue_date::date as sales_revenue_date,
         saas_type,
         currency,
@@ -549,10 +545,7 @@ with revenue_union as (
         profile_id, 
         team_id,
         false as is_card_transaction,
-        case
-            when is_deel_shield = false then issued_at::date
-            else paid_at::date
-        end as revenue_date,
+        paid_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
         'service_fees' as type,
         currency,
