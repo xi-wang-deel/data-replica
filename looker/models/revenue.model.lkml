@@ -135,7 +135,7 @@ explore: revenues {
   join: eor_contract_benefits {
     from: fact_eor_contract_benefits
     type: left_outer
-    sql_on: ${eor_contracts.eor_contract_id} ${eor_contract_benefits.eor_contract_id} ;;
+    sql_on: ${eor_contracts.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
     relationship: many_to_one
   }
 
@@ -179,10 +179,10 @@ explore: revenues {
 
   join: contracts {
     from: fact_contracts
-    fields: [contracts.status, contracts.contract_type]
+    fields: [contracts.status, contracts.contract_type, contracts.admin_dash_link]
     type: left_outer
     relationship: many_to_one
-    sql_on: ${eor_grid_revenue_details.contract_id} = ${contracts.contract_id} ;;
+    sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;
   }
 
   join: saas_fees_details {
