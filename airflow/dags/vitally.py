@@ -89,7 +89,8 @@ class VitallyOpperator(BaseOperator):
         request_timeout = 100 if endpoint == "users" else 60
         while cursor is not None:
             status_str = "&status=activeOrChurned" if endpoint == "accounts" else ""
-            endpoint_url = f"{self.base_url}/{endpoint}?limit=100{status_str}{cursor}"
+            archivee_status_str = "&archived=true" if archived_flag else ""
+            endpoint_url = f"{self.base_url}/{endpoint}?limit=100{status_str}{archivee_status_str}{cursor}"
             logging.info(f"Calling URL {endpoint_url}")
 
             r: Dict[str, Any] = make_request(
