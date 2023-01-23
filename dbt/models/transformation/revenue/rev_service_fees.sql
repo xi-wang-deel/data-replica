@@ -23,6 +23,7 @@ select
     inv.invoice_id,
     inv.invoice_oid,
     inv.paid_at,
+    inv.issued_at,
     tr.currency,
     coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as inv_rate,
     iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate, inv_rate) as fx_rate,
