@@ -22,6 +22,11 @@ class VitallyOpperator(BaseOperator):
             self._fetch_records(endpoint)
             for endpoint in ["conversations", "tasks", "accounts", "notes"]
         ]
+
+        [
+            self._fetch_records(endpoint, archived_flag=True)
+            for endpoint in ["tasks", "notes"]
+        ]
         #    ['conversations', 'notes', 'tasks', 'accounts', 'users']]
 
         if not self.tables:
@@ -61,10 +66,10 @@ class VitallyOpperator(BaseOperator):
             f"truncate table {self.raw_db}.api.vitally_api_notes;",
         )
 
-    def _fetch_records(self, endpoint: str):
+    def _fetch_records(self, endpoint: str, archived_flag=False):
         headers = {"Authorization": aws_secret("VITALLY_AUTH_HEADER")}
-
-        table_name = f"vitally_api_{endpoint}"
+        archived_str = "_archived" if archived_flag else ""
+        table_name = f"vitally_api_{endpoint}{archived_str}"
         self.existing_columns = get_table_column_names(self.raw_db, "api", table_name)
         cursor = ""
 
@@ -105,7 +110,9 @@ class VitallyOpperator(BaseOperator):
 
                 table_names = self._get_tables(list(result.keys()))
                 [
-                    self._holder(f"vitally_api_{table}", result.pop(table))
+                    self._holder(
+                        f"vitally_api_{table}{archived_str}", result.pop(table)
+                    )
                     if table.lower() != "account"
                     else result.pop(table)
                     for table in table_names
@@ -147,6 +154,7 @@ class VitallyOpperator(BaseOperator):
         self, endpoint_name: str, data: Dict[str, Any]
     ) -> Tuple[str, Dict[str, Any]]:
         short_ep = endpoint_name.replace("vitally_api_", "")
+        short_ep = endpoint_name.replace("_archived", "")
         dup_cols = ["mrr", "name"]
 
         if short_ep in ("account", "notes"):

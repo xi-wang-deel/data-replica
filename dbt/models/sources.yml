@@ -36,6 +36,8 @@ sources:
       - name: slack_users
       - name: typeform_api_data
       - name: zd_metric_events
+      - name: vitally_api_notes_archived
+      - name: vitally_api_tasks_archived
 
   - name: data_dog
     database: RAW
