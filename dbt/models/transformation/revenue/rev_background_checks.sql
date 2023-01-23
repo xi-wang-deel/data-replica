@@ -42,6 +42,8 @@ from
 where
   tr.transaction_type = 'pay_out'
   and inv.is_paid = true
+  or (inv.status = 'processing'
+        and inv.paid_at is not null)
   and inv.contract_id in (-230)
 )
 
