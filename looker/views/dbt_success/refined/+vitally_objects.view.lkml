@@ -59,6 +59,15 @@ view: +vitally_objects {
     drill_fields: [org_details*]
   }
 
+  measure: pct_unique_orgs_contacted_last_30d {
+    group_label: "Leaderboard Measures"
+    description: "Percent of currently assigned organizations that have been contracted in the last 30 days."
+    type: number
+    value_format_name: percent_0
+    sql: (${count_unique_orgs_contacted_last_30d}) / nullif(${count_unique_orgs}, 0) ;;
+    link: {label: "Percentage Details" url: "{{ count_unique_orgs_contacted_last_30d._link }}"}
+  }
+
   measure: count_unique_orgs_responded_last_30d {
     group_label: "Leaderboard Measures"
     description: "Count of unique currently assigned organizations with an inbound message from the customer in the last 30 days. This field does NOT account for the dr1 filtering."
