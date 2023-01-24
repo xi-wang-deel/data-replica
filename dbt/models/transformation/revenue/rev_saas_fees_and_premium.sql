@@ -54,8 +54,12 @@ fees as (
         left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
             on inv.team_id = te.team_id
     where
-        inv.created_at >= '2019-01-01' and inv.created_at < '2020-08-01'
-        and (inv.is_paid = true or (inv.status = 'processing' and inv.paid_at is not null))
+        inv.created_at >= '2019-01-01'
+        and inv.created_at < '2020-08-01'
+        and (inv.is_paid = true
+            or (inv.status = 'processing'
+            and inv.paid_at is not null)
+            or (inv.processed_at is not null))
         and inv.contract_id in (-207, -208)
 
     union all
@@ -102,7 +106,9 @@ fees as (
         inv.created_at >= '2020-08-01'
         and tr.transaction_type = 'pay_out'
         and ((inv.is_paid = true)
-                or (inv.status = 'processing' and inv.paid_at is not null))
+                or (inv.status = 'processing'
+                and inv.paid_at is not null)
+                or (inv.processed_at is not null))
         and inv.contract_id in (-207)
         and inv.contractor_profile_id = -100
 
@@ -151,7 +157,9 @@ fees as (
         inv.created_at >= '2020-08-01'
         and tr.transaction_type = 'pay_out'
         and ((inv.is_paid = true)
-            or (inv.status = 'processing' and inv.paid_at is not null))
+            or (inv.status = 'processing'
+            and inv.paid_at is not null)
+            or (inv.processed_at is not null))
         and inv.contract_id in (-208, -221)
         and inv.contractor_profile_id = -100
 )

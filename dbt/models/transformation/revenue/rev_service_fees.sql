@@ -54,7 +54,8 @@ from
 where
     tr.transaction_type = 'pay_in'
     and (inv.is_paid = true
-        or (inv.status = 'processing' and inv.paid_at is not null))
+        or (inv.status = 'processing' and inv.paid_at is not null)
+        or (inv.processed_at is not null))
     and inv.root_invoice_id is null
     and inv.payment_method is not null
     and inv.deel_fee != 0
