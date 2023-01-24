@@ -157,6 +157,7 @@ select
     i.issued_at,
     i.paid_at,
     i.is_paid,
+    i.processed_at,
     i.released_by_date,
     i.beneficiary_details,
     i.money_received_at,

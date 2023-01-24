@@ -100,8 +100,8 @@ fees as (
             on lrpc.contract_id = cs.contract_id
     where
         inv.created_at >= '2020-08-01'
-        and ((inv.is_paid = true
-                and tr.transaction_type = 'pay_out')
+        and tr.transaction_type = 'pay_out'
+        and ((inv.is_paid = true)
                 or (inv.status = 'processing' and inv.paid_at is not null))
         and inv.contract_id in (-207)
         and inv.contractor_profile_id = -100
@@ -149,8 +149,8 @@ fees as (
             on lrpc.contract_id = cs.contract_id
     where
         inv.created_at >= '2020-08-01'
-        and ((inv.is_paid = true
-            and tr.transaction_type = 'pay_out')
+        and tr.transaction_type = 'pay_out'
+        and ((inv.is_paid = true)
             or (inv.status = 'processing' and inv.paid_at is not null))
         and inv.contract_id in (-208, -221)
         and inv.contractor_profile_id = -100
