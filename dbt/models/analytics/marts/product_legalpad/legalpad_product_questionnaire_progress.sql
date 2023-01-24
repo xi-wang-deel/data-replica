@@ -49,6 +49,7 @@ total_field_count as (
 
 calculations_and_join as (
     select
+    {{ dbt_utils.surrogate_key(['ca_count.case_id', 'total_field_count.section_id']) }} as unique_id,
     ca_count.case_id,
     total_field_count.section_id,
     ca_count.num_filled,
@@ -63,4 +64,5 @@ calculations_and_join as (
 
 select *
 from calculations_and_join
+where case_id is not null
 order by calculations_and_join.case_id

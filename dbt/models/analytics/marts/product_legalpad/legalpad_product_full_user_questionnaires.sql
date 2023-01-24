@@ -73,6 +73,7 @@ customer_answers as (
 join_to_unique_question_spine as (
     select
         -- ids
+        {{ dbt_utils.surrogate_key(['case_id', 'answer_id', 'iteration_key', 'unique_question_spine.group_name']) }} as unique_id,
         customer_answers.answer_id,
         customer_answers.case_id,
         customer_answers.form_id,
@@ -108,9 +109,12 @@ join_to_unique_question_spine as (
                 customer_answers.form_id = unique_question_spine.form_id
                 and customer_answers.question_id = unique_question_spine.question_id
                 and customer_answers.field_name = unique_question_spine.field_name
+                and customer_answers.group_name = unique_question_spine.group_name
+                and customer_answers.field_placeholder = unique_question_spine.field_placeholder
             )
 )
 
-select *
+select distinct *
 from join_to_unique_question_spine
+where answer_id is not null
 order by case_id, section_id, question_id

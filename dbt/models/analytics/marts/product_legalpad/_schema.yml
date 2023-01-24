@@ -27,9 +27,7 @@ models:
       This model is for storing transformed customer answer data from the Legalpad product. 
 
     columns:
-      - name: answer_id
-        description: |
-          {{ doc("answer_id_lp") }}
+      - name: unique_id
         tests:
           - unique
           - not_null
@@ -43,9 +41,7 @@ models:
       This model is for storing transformed data on a user's progress through their intakes in the LP product.
 
     columns:
-      - name: case_id
-        description: |
-          {{ doc("case_id_lp") }}
+      - name: unique_id
         tests:
           - unique
           - not_null
