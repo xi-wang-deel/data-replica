@@ -111,11 +111,6 @@ join_to_unique_question_spine as (
             )
 )
 
-    select * from join_to_unique_question_spine--customer_answers
-
-    /*
 select *
 from join_to_unique_question_spine
 order by case_id, section_id, question_id
-
-     */

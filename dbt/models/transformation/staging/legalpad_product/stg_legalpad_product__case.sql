@@ -37,7 +37,7 @@ with source as (
         created_at as created_at,
         deleted_at as deleted_at,
         updated_at as updated_at,
-        last_updated_at as last_updated_at,
+        last_updated_at as case_last_updated_at,
         state_last_updated_at as state_last_updated_at,
         _fivetran_synced
     from {{ source('app2', 'questionnaire_customerform') }}

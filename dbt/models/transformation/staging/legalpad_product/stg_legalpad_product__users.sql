@@ -20,7 +20,7 @@ with source as (
         last_name as user_last_name,
         concat(user_first_name, ' ', user_last_name) as user_full_name,
         email as email,
-        state as state,
+        state as user_state,
         old_email as old_email,
 
         -- booleans
@@ -38,7 +38,7 @@ with source as (
         date_joined as date_joined,
         last_login as last_login,
         last_log_in as last_log_in,
-        last_updated_at as last_updated_at,
+        last_updated_at as user_last_updated_at,
         _fivetran_synced
     from {{ source('app2', 'user_userprofile') }}
     )
