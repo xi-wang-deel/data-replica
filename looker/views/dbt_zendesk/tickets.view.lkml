@@ -1384,6 +1384,24 @@ view: tickets{
     sql: ${TABLE}.pod_priority_case ;;
   }
 
+  dimension: was_platform_tagged {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.tag_platform_project_at is not null ;;
+  }
+
+  dimension: was_first_assigned_to_platform_and_internally_escalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.was_first_assigned_to_platform_and_internally_escalated ;;
+  }
+
+  dimension: platform_internally_escalated_to {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.platform_internally_escalated_to ;;
+  }
+
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
   ##############################################################
