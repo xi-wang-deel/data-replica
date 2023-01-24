@@ -41,8 +41,6 @@ with source as (
         last_updated_at as last_updated_at,
         _fivetran_synced
     from {{ source('app2', 'user_userprofile') }}
-    where
-        _fivetran_deleted = false
     )
 
 select *

@@ -24,8 +24,6 @@ with source as (
         updated_at as updated_at,
         _fivetran_synced
     from {{ source('app2', 'google_drive_googledrivedirectories') }}
-    where
-        _fivetran_deleted = false
     )
 
 select *
