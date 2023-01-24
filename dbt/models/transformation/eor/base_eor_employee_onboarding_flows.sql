@@ -105,6 +105,9 @@ select
         eof.ea_signing_data['pausedReason']::text is null and eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['WorkEligibility']['current']::text = 'OnHold'
         then 'REDLINED - WORK ELIGIBILITY ONHOLD' else eof.ea_signing_data['pausedReason']::text
     end as ea_signing_paused_reason,
+    case
+        when onboarding_ea_signing_status = 'Paused' and current_step = 'Onboarding' then eof.ea_signing_data['estimatedResumeDate']::date
+    end as ea_signing_paused_estimated_resume_date,
 
 -- Onboarding logs - timestamps (most recent per event)
 
