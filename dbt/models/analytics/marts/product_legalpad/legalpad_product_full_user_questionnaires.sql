@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product_legalpad',
-    unique_key = 'comment_id',
+    unique_key = 'case_id',
     tags = ['legalpad_product']
   )
 }}
@@ -15,6 +15,7 @@ with users_w_cases as (
         int_legalpad_product_users_joined_to_cases.user_id,
         int_legalpad_product_users_joined_to_cases.user_full_name,
         int_legalpad_product_users_joined_to_cases.case_id,
+        int_legalpad_product_users_joined_to_cases.questionnaire_id,
         int_legalpad_product_users_joined_to_cases.visa_type,
         int_legalpad_product_users_joined_to_cases.form_id,
         int_legalpad_product_users_joined_to_cases.petitioner_id
@@ -40,33 +41,33 @@ unique_question_spine as (
 
 customer_answers as (
     select
-        stg_legalpad_product__customeranswer.answer_id,
-        stg_legalpad_product__customeranswer.case_id,
-        stg_legalpad_product__customeranswer.form_id,
+        ca.answer_id,
+        ca.case_id,
+        ca.form_id,
         users_w_cases.petitioner_id,
-        stg_legalpad_product__customeranswer.user_id,
+        ca.user_id,
         users_w_cases.user_full_name,
         users_w_cases.visa_type,
-        stg_legalpad_product__customeranswer.parent_id,
-        stg_legalpad_product__customeranswer.question_id,
-        stg_legalpad_product__customeranswer.section_id,
-        stg_legalpad_product__customeranswer.section_name,
-        stg_legalpad_product__customeranswer.group_name,
-        stg_legalpad_product__customeranswer.field_name,
-        stg_legalpad_product__customeranswer.field_type,
-        stg_legalpad_product__customeranswer.field_value,
-        stg_legalpad_product__customeranswer.iteration_key,
-        stg_legalpad_product__customeranswer.field_placeholder,
-        stg_legalpad_product__customeranswer.is_required,
-        stg_legalpad_product__customeranswer.is_empty_field_value,
-        stg_legalpad_product__customeranswer.created_at,
-        stg_legalpad_product__customeranswer.deleted_at,
-        stg_legalpad_product__customeranswer.updated_at
+        ca.parent_id,
+        ca.question_id,
+        ca.section_id,
+        ca.section_name,
+        ca.group_name,
+        ca.field_name,
+        ca.field_type,
+        ca.field_value,
+        ca.iteration_key,
+        ca.field_placeholder,
+        ca.is_required,
+        ca.is_empty_field_value,
+        ca.created_at,
+        ca.deleted_at,
+        ca.updated_at
     from
-        {{ ref("stg_legalpad_product__customeranswer") }}
+        {{ ref("stg_legalpad_product__customeranswer") }} as ca
         inner join users_w_cases
-            on users_w_cases.user_id = stg_legalpad_product__customeranswer.user_id
-            and users_w_cases.case_id = stg_legalpad_product__customeranswer.case_id
+            on users_w_cases.user_id = ca.user_id
+            and users_w_cases.questionnaire_id = ca.case_id
 ),
 
 join_to_unique_question_spine as (
@@ -110,6 +111,11 @@ join_to_unique_question_spine as (
             )
 )
 
+    select * from join_to_unique_question_spine--customer_answers
+
+    /*
 select *
 from join_to_unique_question_spine
 order by case_id, section_id, question_id
+
+     */
