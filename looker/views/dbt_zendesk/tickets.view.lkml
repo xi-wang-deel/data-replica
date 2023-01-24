@@ -4256,17 +4256,17 @@ view: tickets{
   dimension: is_email_frt_breach_higher_8hs {
     group_label: "CX measures"
     type: yesno
-    hidden: yes
+    #hidden: yes
     sql: case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>480 then true else false end;;
   }
 
   measure: count_email_frt_breach_higher_8hs {
-    type: count_distinct
+    type: sum
     label: "Count Breach FRT in Email (More than 8hs) "
     group_label: "CX Breach measures"
     value_format: "0"
-    filters: [is_email_breach_higher_8hs: "Yes"]
-    sql:case when ${is_email_frt_breach_higher_8hs} = 'Yes' then ${id} end;;
+    filters: [is_email_frt_breach_higher_8hs: "Yes"]
+    sql:case when ${is_email_frt_breach_higher_8hs} = 'Yes' then 1 end;;
     drill_fields: [response_detail2*]
   }
 
@@ -4784,7 +4784,9 @@ view: tickets{
       minutes_seconds_to_first_assigment,
       minutes_seconds_between_first_assigment_and_first_response,
       minutes_seconds_to_first_response,
-      hours_minutes_seconds_to_solve
+      hours_minutes_seconds_to_solve,
+      is_chats_frt_breach_higher_2m,
+      is_email_frt_breach_higher_8hs
     ]
   }
 
