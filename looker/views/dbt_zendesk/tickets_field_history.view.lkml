@@ -139,7 +139,7 @@ view: tickets_field_history {
   dimension: time_handling_in_seconds_minutes {
     type: number
     hidden: yes
-    value_format: "mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: ${TABLE}.time_handling / 86400.0 ;;
   }
 
@@ -263,13 +263,13 @@ view: tickets_field_history {
   dimension: time_to_response_in_seconds_minutes {
     type: number
     hidden: yes
-    value_format: "mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: ${TABLE}.time_to_response_seconds / 86400.0 ;;
   }
 
   dimension: time_to_response_in_minutes {
     type: number
-    value_format: "0.00"
+    value_format: "[hh]:mm:ss"
     sql: ${TABLE}.time_to_response_seconds / 60 ;;
   }
 
@@ -294,7 +294,7 @@ view: tickets_field_history {
   dimension: waiting_time_in_seconds_minutes {
     type: number
     hidden: yes
-    value_format: "mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: case when (${TABLE}.waiting_time_seconds / 86400.0 >= 0)
           then (${TABLE}.waiting_time_seconds / 86400.0)
           else 0
@@ -303,7 +303,7 @@ view: tickets_field_history {
 
   dimension: waiting_time_in_minutes {
     type: number
-    value_format: "0.00"
+    value_format: "[hh]:mm:ss"
     sql: case when (${TABLE}.waiting_time_seconds / 60 >= 0)
           then (${TABLE}.waiting_time_seconds / 60)
           else 0
@@ -331,7 +331,7 @@ view: tickets_field_history {
   dimension: time_to_assignment_in_seconds_minutes {
     type: number
     hidden: yes
-    value_format: "mm:ss"
+    value_format: "[hh]:mm:ss"
     sql: case
             when (${TABLE}.waiting_time_seconds <=0) then 0
             else ${time_to_response_in_seconds_minutes} - ${waiting_time_in_seconds_minutes}
@@ -341,7 +341,7 @@ view: tickets_field_history {
   dimension: time_between_assignment_and_response_in_seconds_minutes {
     type: number
     hidden: yes
-    value_format: "mm:ss"
+    value_format: "[hh]:mm:ss"
     sql:${time_to_response_in_seconds_minutes} - ${time_to_assignment_in_seconds_minutes}
   ;;
   }
