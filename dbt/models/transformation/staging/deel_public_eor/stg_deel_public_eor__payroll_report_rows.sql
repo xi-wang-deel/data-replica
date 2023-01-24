@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     schema = "deel_public",
-    tags = ['payroll', 'report', 'rows']
+    tags = ['hourly']
 ) }}
 
 select
