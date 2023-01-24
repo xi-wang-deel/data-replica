@@ -295,6 +295,8 @@ sources:
     database: RAW
     tables:
       - name: eor_employee_onboarding_state_logs
+      - name: payroll_report_rows
+      - name: payroll_reports
 
   - name: google_sheets
     database: RAW
