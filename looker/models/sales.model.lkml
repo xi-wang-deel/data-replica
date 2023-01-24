@@ -69,6 +69,13 @@ explore: salesforce_activities {
     sql_on: ${organization.account_id} = ${salesforce_activities.account_id} ;;
   }
 
+  join: salesforce_model {
+    from: salesforce_model
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_model.account_owner_id} = ${salesforce_activities.owner_id} ;;
+  }
+
 
 }
 
