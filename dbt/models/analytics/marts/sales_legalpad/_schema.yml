@@ -49,3 +49,11 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: legalpad_sales_targets
+    description: |
+      Data Owner: Elijah Evans
+      
+      DEV Owner: Elijah Evans
+      
+      This model is for storing Legalpad sales target data. 
