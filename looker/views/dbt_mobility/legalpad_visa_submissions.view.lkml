@@ -99,7 +99,7 @@ view: legalpad_visa_submissions {
       quarter,
       year
     ]
-    sql: ${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_DATE" ;;
   }
 
   dimension: is_approved {

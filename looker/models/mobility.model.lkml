@@ -43,7 +43,7 @@ explore: legalpad_visa_cases {
     from: legalpad_salesforce_pricebook
     type: left_outer
     relationship: one_to_many
-    sql_on: ${legalpad_visa_cases.case_product_id} = ${legalpad_salesforce_pricebook.product_id} ;;
+    sql_on: ${legalpad_visa_cases.primary_product_type} = ${legalpad_salesforce_pricebook.product_2_id} ;;
   }
 
 }

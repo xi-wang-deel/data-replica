@@ -18,7 +18,7 @@ view: legalpad_salesforce_pricebook {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."LAST_MODIFIED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."LAST_MODIFIED_DATE" ;;
   }
 
   dimension: name {

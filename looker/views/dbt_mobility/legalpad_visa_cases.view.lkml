@@ -37,6 +37,11 @@ view: legalpad_visa_cases {
     sql: ${TABLE}."APP2_CASE_STATUS" ;;
   }
 
+  dimension: primary_product_type {
+    type: string
+    sql: ${TABLE}."primary_product_type" ;;
+  }
+
   dimension: app2_contact_gdrive_url {
     type: string
     sql: ${TABLE}."APP2_CONTACT_GDRIVE_URL" ;;
