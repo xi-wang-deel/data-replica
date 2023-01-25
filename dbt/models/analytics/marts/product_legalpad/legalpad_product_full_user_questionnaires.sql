@@ -10,25 +10,7 @@
   )
 }}
 
--- To Do
-    -- do teh users w cases join in an int file
-    -- do int to int join in this file
-
-with users_w_cases as (
-    select
-        int_legalpad_product_users_joined_to_cases.user_id,
-        int_legalpad_product_users_joined_to_cases.user_full_name,
-        int_legalpad_product_users_joined_to_cases.case_id,
-        int_legalpad_product_users_joined_to_cases.questionnaire_id,
-        int_legalpad_product_users_joined_to_cases.visa_type,
-        int_legalpad_product_users_joined_to_cases.form_id,
-        int_legalpad_product_users_joined_to_cases.petitioner_id
-    from
-        {{ ref("int_legalpad_product_users_joined_to_cases") }}
-    where user_full_name not in {{ var("test_users") }}
-),
-
-customer_answers as (
+with customer_answers as (
     select
         ca.answer_id,
         ca.case_id,
@@ -54,7 +36,7 @@ customer_answers as (
         ca.updated_at
     from
         {{ ref("stg_legalpad_product__customeranswer") }} as ca
-        inner join users_w_cases
+        inner join {{ ref("int_legalpad_product_users_joined_to_cases") }} as users_w_cases
             on users_w_cases.user_id = ca.user_id
             and users_w_cases.questionnaire_id = ca.case_id
 ),
