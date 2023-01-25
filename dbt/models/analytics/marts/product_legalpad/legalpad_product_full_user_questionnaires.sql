@@ -12,7 +12,6 @@
 
 -- To Do
     -- do teh users w cases join in an int file
-    -- extract unique question spine into int file
     -- do int to int join in this file
 
 with users_w_cases as (
@@ -27,21 +26,6 @@ with users_w_cases as (
     from
         {{ ref("int_legalpad_product_users_joined_to_cases") }}
     where user_full_name not in {{ var("test_users") }}
-),
-
-unique_question_spine as (
-    select distinct
-        stg_legalpad_product__customeranswer.form_id,
-        stg_legalpad_product__customeranswer.question_id,
-        stg_legalpad_product__customeranswer.field_name,
-        stg_legalpad_product__customeranswer.field_type,
-        stg_legalpad_product__customeranswer.field_placeholder,
-        stg_legalpad_product__customeranswer.group_name,
-        stg_legalpad_product__customeranswer.section_id,
-        stg_legalpad_product__customeranswer.parent_id
-    from
-        {{ ref("stg_legalpad_product__customeranswer") }}
-    order by section_id asc, question_id asc
 ),
 
 customer_answers as (
@@ -108,7 +92,7 @@ join_to_unique_question_spine as (
         customer_answers.deleted_at,
         customer_answers.updated_at
     from
-        unique_question_spine
+        { ref("legalpad_product_unique_question_set")} as unique_question_spine
         left join customer_answers
             on (
                 customer_answers.form_id = unique_question_spine.form_id
