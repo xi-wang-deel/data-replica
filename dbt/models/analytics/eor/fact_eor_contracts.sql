@@ -367,6 +367,19 @@ has_eor_adjustments_needing_approval as (
     from
         {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }}
     where status = 'NEEDS_APPROVAL'
+),
+
+terminations as (
+    select
+        t.eor_contract_id,
+        t.client_desired_end_date as requested_termination_date,
+        t.status as termination_status,
+        t.created_at as termination_requested_at,
+        t.termination_type
+    from {{ ref('fact_eor_terminations') }} t
+    where t.status != 'CANCELLED'
+        and t.deleted_at is null
+    qualify row_number() over(partition by t.eor_contract_id order by t.created_at desc) = 1
 )
 
 select
@@ -382,7 +395,6 @@ select
     ec.eor_contract_updated_at,
     ec.quote_requested_at,
     ec.quote_responded_at,
-    ec.is_termination_in_progress,
     ec.start_date,  -- ec.start_date subset of es.start_date
     ec.late_start_date,
     coalesce(ec.late_start_date,ec.start_date) as actual_start_date,
@@ -439,6 +451,8 @@ select
     ec.organization_type,
     ec.holidays_type,
     ec.probation_period_type,
+    ec.probation_period,
+    dateadd(day, ec.probation_period, actual_start_date) as end_of_probation_period,
     ec.ending_type,
     ec.ending_additional_info,
     ec.ending_additional_info['reason'] as ending_info_reason,
@@ -447,10 +461,8 @@ select
     ec.end_date_confirmed_at,
     ec.ending_documents_confirmed_at,
     ec.ending_final_payment_confirmed_at,
-    ec.termination_requested_at,
     ec.registered_by_icp,
     ec.registered_by_icp_at,
-    ec.requested_termination_date,
     ec.is_final_invoice_paid,
     -- Custom fields
     ec.is_fully_countersigned,
@@ -464,6 +476,15 @@ select
     ec.total_deposit_paid_usd,
     -- Rev fields
     ec.eor_management_commission,
+
+    -- Termination related fields
+    t.termination_requested_at,
+    t.requested_termination_date,
+    t.termination_type,
+    t.termination_status,
+    iff(t.termination_status in ('AWAITING_PROCESSING', 'AWAITING_TRIAGE', 'PROCESSING'), 1, 0) as is_termination_in_progress,
+    iff(t.termination_status in ('COMPLETED'), 1, 0) as is_termination_completed,
+    iff(t.termination_requested_at < end_of_probation_period, true, false) as has_termination_requested_during_probation_period,
     -- Fact custom fields
     case
         when deorc.country is not null then 1
@@ -581,3 +602,5 @@ from
         on wfthe.eor_contract_id = ec.eor_contract_id
     left join has_eor_adjustments_needing_approval heana
         on heana.eor_contract_id = ec.eor_contract_id
+    left join terminations t
+        on t.eor_contract_id = ec.eor_contract_id

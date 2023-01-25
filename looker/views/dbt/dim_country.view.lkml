@@ -84,4 +84,9 @@ view: dim_country {
     sql: ${TABLE}."WEBFLOW_NAME" ;;
   }
 
+  dimension: deel_mobility_region {
+    type: string
+    sql: ${TABLE}."DEEL_MOBILITY_REGION" ;;
+  }
+
 }

@@ -46,7 +46,7 @@ User country code.
 {% docs vitally_users_history__last_saas_revenue_date %}
 Most recent timestamp of SaaS revenue recorded in the revenue tables.
 * Notes:
-  * This only includes values of revenue greater than $0.
+  * This only includes values where revenue is attributed to a contract ID.
   * This only includes revenue streams where is_saas = true.
 {% enddocs %}
 
@@ -259,7 +259,7 @@ Total revenue for Contractor Fees revenue category, collected through profile's 
 {% enddocs %}
 
 {% docs vitally_users_history__total_saas_revenue %}
-Total revenue for 5, 9, 10, 28, 29, 34 revenue steams, collected through profile's existence.
+Total revenue for revenue steams where is_saas is true, collected through profile's existence.
 {% enddocs %}
 
 {% docs vitally_users_history__total_shield_revenue %}

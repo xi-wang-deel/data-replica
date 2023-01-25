@@ -193,28 +193,28 @@ view: fact_eor_revenues {
     group_label: "Revenue - Immigration and mobility"
   }
 
-  measure: visa_fees {
+  measure: mobility_management_fees {
     type: sum
-    sql: ${TABLE}."VISA_FEE" ;;
+    sql: ${TABLE}."MOBILITY_MANAGEMENT_FEE" ;;
     value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
     group_label: "Revenue - Immigration and mobility"
   }
 
-  measure: visa_fees_usd {
+  measure: mobility_management_fees_usd {
     type: sum
-    sql: ${TABLE}."VISA_FEE_USD" ;;
+    sql: ${TABLE}."MOBILITY_MANAGEMENT_FEE_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Revenue - Immigration and mobility"
   }
 
-  dimension: visa_fee {
+  dimension: mobility_management_fee {
     type: number
-    sql: ${TABLE}."VISA_FEE" ;;
+    sql: ${TABLE}."MOBILITY_MANAGEMENT_FEE" ;;
   }
 
-  dimension: visa_fee_usd {
+  dimension: mobility_management_fee_usd {
     type: number
-    sql: ${TABLE}."VISA_FEE_USD" ;;
+    sql: ${TABLE}."MOBILITY_MANAGEMENT_FEE_USD" ;;
   }
 
 measure: immigration_fees_split {

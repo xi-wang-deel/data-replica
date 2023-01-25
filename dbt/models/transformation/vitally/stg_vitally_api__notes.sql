@@ -32,6 +32,7 @@ select
     traits_casted['vitally.custom.ofEoRsMovingToEntity']::numeric as number_of_eors,
 
     -- Booleans
+    traits_casted['vitally.custom.declinedQbrMeeting']::boolean as is_qbr_declined,
 
     -- Dates
     traits_casted['vitally.custom.offBoardingDate']::date as offboarding_date,

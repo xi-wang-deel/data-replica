@@ -238,7 +238,6 @@ view: signup_and_onboarding {
     sql: ${TABLE}."COMPLETED_SIGNUP_NO_ONBOARDING_STARTED" ;;
   }
 
-
 ######## CUSTOM DIMENSIONS #########
 
 #COUNTERSIGN DIMENSIONS

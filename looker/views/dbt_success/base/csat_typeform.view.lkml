@@ -186,6 +186,13 @@ view: csat_typeform {
     value_format: "0.00"
     sql: ${answer_value_numeric} ;;
     drill_fields: [answer_details*]
+    link: {label: "Average Score by CSM"      url: "{{ avg_answer_value_by_csm._link }}&sorts=csat_typeform.avg_answer_value_numeric+desc"}
+  }
+
+  measure: avg_answer_value_by_csm {
+    drill_fields: [dim_salesforce_user.user_name, manager_email, count_surveys, count_answers, avg_answer_value_numeric]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
   measure: avg_manager_rating {
@@ -252,11 +259,11 @@ view: csat_typeform {
   }
 
   set: answer_details {
-    fields: [survey_id, organization_id, organization.company_name, profile_id, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    fields: [survey_id, organization_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, question_category, answer_value, submitted_at_date]
   }
 
   set: survey_details {
-    fields: [survey_id, survey_score, survey_score_numeric, organization_id, organization.company_name, profile_id, manager_email, manager_type, submitted_at_date, count_answers]
+    fields: [survey_id, survey_score, survey_score_numeric, organization_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, submitted_at_date, count_answers]
   }
 
 }

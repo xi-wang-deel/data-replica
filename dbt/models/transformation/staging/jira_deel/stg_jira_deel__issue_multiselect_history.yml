@@ -1,0 +1,43 @@
+version: 2
+
+models:
+
+  - name: stg_jira_deel__issue_multiselect_history
+    description: |
+      Data Owner:
+      DEV Owner:
+      This model is for storing the active records for the JIRA's issue_multiselect_history table from Deel's instance.
+      this table contains array field values and their historical changes.
+
+    columns:
+      - name: field_id
+        description: |
+            {{ doc("jira_deel_issue_multiselect_history__field_id") }}
+
+      - name: issue_id
+        description: |
+            {{ doc("jira_deel_issue_multiselect_history__issue_id") }}
+
+      - name: time
+        description: |
+            {{ doc("jira_deel_issue_multiselect_history__time") }}
+
+      - name: _fivetran_id
+        description: |
+            {{ doc("jira_deel_issue_multiselect_history___fivetran_id") }}
+
+      - name: value
+        description: |
+            {{ doc("jira_deel_issue_multiselect_history__value") }}
+
+      - name: is_active
+        description: |
+            {{ doc("jira_deel_issue_multiselect_history__is_active") }}
+
+      - name: author_id
+        description: |
+            {{ doc("jira_deel_issue_multiselect_history__author_id") }}
+
+      - name: _fivetran_synced
+        description: |
+            {{ doc("jira_deel_issue_multiselect_history___fivetran_synced") }}

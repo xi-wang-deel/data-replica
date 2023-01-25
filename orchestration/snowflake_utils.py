@@ -2,13 +2,13 @@ import snowflake.connector
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
 
-from secrets import(
+from secrets import (
     PR_NUMBER,
     PROD_DBS,
     SNOWFLAKE_ACCOUNT,
     SNOWFLAKE_DRONE_USER,
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,
-    SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE,
 )
 
 
@@ -17,39 +17,38 @@ def snowflake_connection():
     Create a connection to Snowflake
     """
     with open(SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH, "rb") as key:
-        p_key= serialization.load_pem_private_key(
+        p_key = serialization.load_pem_private_key(
             key.read(),
             password=SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE.encode(),
-            backend=default_backend()
+            backend=default_backend(),
         )
 
     pkb = p_key.private_bytes(
         encoding=serialization.Encoding.DER,
         format=serialization.PrivateFormat.PKCS8,
-        encryption_algorithm=serialization.NoEncryption())
-
+        encryption_algorithm=serialization.NoEncryption(),
+    )
 
     return snowflake.connector.connect(
-        user=SNOWFLAKE_DRONE_USER,
-        account=SNOWFLAKE_ACCOUNT,
-        private_key=pkb
+        user=SNOWFLAKE_DRONE_USER, account=SNOWFLAKE_ACCOUNT, private_key=pkb
     )
+
 
 def clone_db_for_pull_request() -> str:
     """
     Clone the production databases to use for the PR
     """
     con = snowflake_connection()
-    prefix = f'PR{PR_NUMBER}_'
+    prefix = f"PR{PR_NUMBER}_"
     base_qry = """
     create database if not exists {prefix}{db};
-    
+
 
     grant ownership on database {prefix}{db} to role cloner revoke current grants;
     create or replace database {prefix}{db} clone {db};
     grant ownership on database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
     grant ownership on all schemas in database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
-    grant all on database {prefix}{db} to role cloner; 
+    grant all on database {prefix}{db} to role cloner;
     grant all on all schemas in database {prefix}{db} to role cloner;
     grant ownership on all tables in database {prefix}{db} to role cloner revoke current grants;
     grant ownership on all views in database {prefix}{db} to role cloner revoke current grants;
@@ -57,7 +56,7 @@ def clone_db_for_pull_request() -> str:
     """
 
     for db in PROD_DBS:
-        for query in base_qry.split(';'):
+        for query in base_qry.split(";"):
             con.cursor().execute(
                 query.format(
                     prefix=prefix,
@@ -78,7 +77,7 @@ def clone_db_for_pull_request() -> str:
     grant select on future views in database {prefix}analytics to role reporter;
     """
 
-    for query in base_qry.split(';'):
+    for query in base_qry.split(";"):
         con.cursor().execute(
             query.format(
                 prefix=prefix,

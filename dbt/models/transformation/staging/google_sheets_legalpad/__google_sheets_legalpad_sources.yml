@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: google_sheets_legalpad
+    schema: google_sheets_lp
+    database: raw
+    tables:
+      - name: h1b_historical_2017_2021
+        identifier: H_1_B_HISTORICAL_2017_2021
+      - name: h1b_historical_2022
+        identifier: H_1_B_HISTORICAL_2022

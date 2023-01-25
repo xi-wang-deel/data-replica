@@ -1,0 +1,31 @@
+version: 2
+
+models:
+
+  - name: sorted_payment_intent
+    description: |
+      Data Owner:
+      
+      This model is for storing Sorted Stripe Payments model.
+
+    columns:
+      - name: payment_intent_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_payment_intent_id") }}
+        tests:
+          - unique
+          - not_null
+
+#  - name: sorted_subscription_history
+#    description: |
+#      Data Owner:
+#
+#      This model is for storing Sorted Stripe Subscription model.
+#
+#    columns:
+#      - name: subscription_id
+#        description: |
+#          {{ doc("stripe_sorted__subscription_history_subscription_id") }}
+#        tests:
+#          - unique
+#          - not_null

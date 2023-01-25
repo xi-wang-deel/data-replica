@@ -193,7 +193,7 @@ assignment_time as (
        tfh.new_status,
        case
            when tfh.new_status = 'new' then tfh.updated
-           else min(case when tfh2.field_name = 'assignee_id' then tfh2.updated end)
+           else min(case when tfh2.field_name = 'assignee_id' and tfh2.value is not null then tfh2.updated end)
         end as initially_assigned
     from
     reopening_status as tfh

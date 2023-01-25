@@ -196,7 +196,7 @@ view: dim_employee_contract_additional_info {
 
   dimension: national_insurance_number_ben {
     type: string
-    sql: coalesce(${TABLE}."NATIONAL_INSURANCE_NUMBER", ${TABLE}."TAX_PAYER_NUMBER", ${TABLE}."CPR_SOCIAL_SECURITY_NUMBER") ;;
+    sql: coalesce(${TABLE}."NATIONAL_INSURANCE_NUMBER", ${TABLE}."TAX_PAYER_NUMBER", ${TABLE}."CPR_SOCIAL_SECURITY_NUMBER", ${TABLE}."CPR_SOCIAL_SECURITY_NUMBER", ${TABLE}."ID_NUMBER") ;;
   }
 
   dimension: nif {

@@ -1,0 +1,31 @@
+version: 2
+
+models:
+
+  - name: stg_jira_deel__issue_type
+    description: |
+      Data Owner: 
+      DEV Owner: 
+      This model is for storing the active records for the JIRA's issue_type table from Deel's instance.
+
+    columns: 
+      - name: id
+        description: |
+            {{ doc("jira_deel_issue_type__id") }}
+
+      - name: name
+        description: |
+            {{ doc("jira_deel_issue_type__name") }}
+
+      - name: description
+        description: |
+            {{ doc("jira_deel_issue_type__description") }}
+
+      - name: subtask
+        description: |
+            {{ doc("jira_deel_issue_type__subtask") }}
+
+      - name: _fivetran_synced
+        description: |
+            {{ doc("jira_deel_issue_type___fivetran_synced") }}
+

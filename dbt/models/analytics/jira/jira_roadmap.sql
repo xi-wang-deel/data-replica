@@ -65,6 +65,7 @@ select
     issues.legal_request_type,
     issues.assigned_region_legal,
     issues.days_open,
+    concat('https://letsdeel.atlassian.net/browse/',issues.issue_key) as issue_link,
     epics.issue_summary as epic_summary,
     epics.epic_name as epic_name_needed,
     epics.ticket_start_date as epic_start_date,
@@ -79,7 +80,8 @@ select
     epics.target_kpi as epic_target_kpi,
     epic_status.epic_are_issues_closed,
     array_to_string(epics.labels_array, ', ') as epic_label,
-    array_to_string(issues.labels_array, ', ') as issues_label
+    array_to_string(issues.labels_array, ', ') as issues_label,
+    epics.components_health
     from
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues

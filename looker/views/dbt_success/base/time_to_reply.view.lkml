@@ -30,6 +30,8 @@ view: time_to_reply {
   }
 
   dimension: email_address_clean {
+    label: "Email address"
+    hidden: yes
     type: string
     sql: split_part(${email_address}, ' ', 1) ;;
 
@@ -294,6 +296,13 @@ view: time_to_reply {
     sql: (sum(${dim_avg_overall_reply_time_with_business_hours_seconds}*${emails_received_total}) / sum(${emails_received_total}))/86400.0 ;;
     value_format: "hh:mm:ss"
     group_label: "Metrics - reply time"
+    link: {label: "Average Response by CSM"      url: "{{ avg_response_by_csm._link }}&sorts=time_to_reply.avg_overall_reply_time_with_business_hours+desc"}
+  }
+
+  measure: avg_response_by_csm {
+    drill_fields: [salesforce_users.user_name, email_address_clean, sum_emails_received_total, avg_overall_reply_time_with_business_hours]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
   dimension: dim_avg_time_to_forward_no_business_hours_seconds {

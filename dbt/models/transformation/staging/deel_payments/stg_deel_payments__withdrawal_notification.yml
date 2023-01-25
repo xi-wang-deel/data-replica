@@ -23,7 +23,7 @@ models:
           {{ doc("deel_payments_withdrawal_notification__notification_type") }}
         tests:
           - accepted_values:
-              values: ['UPDATE', 'RFI']
+              values: ['FAILURE', 'RFI']
               config:
                 severity: warn
 

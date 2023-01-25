@@ -191,6 +191,34 @@ view: withdrawals {
     sql: ${TABLE}."SKIP_FEES" ;;
   }
 
+  dimension_group: first_ever_failed_cancelled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_EVER_FAILED_CANCELLED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_ever_paid_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_EVER_PAID_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   ##################
   #---PARAMETERS---#
   ##################
@@ -225,6 +253,30 @@ view: withdrawals {
       and ${withdrawal_notifications.is_known_error}
       and ${withdrawal_notifications.notification_type} = 'UPDATE';;
   }
+
+
+  dimension_group: withdrawal_ended_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: iff(${payment_method} != 'deel_card' and ${automation_rule_id} = -1,  coalesce(${first_ever_paid_at_raw}, ${first_ever_failed_cancelled_at_raw}, current_timestamp()), null) ;;
+  }
+
+  dimension_group: withdrawal_time_elapsed {
+    type: duration
+    intervals: [minute,hour,day]
+    sql_start: ${created_raw} ;;
+    sql_end: ${withdrawal_ended_at_raw};;
+    description: "Time since withdrawal was created and completed/failed/cancelled"
+  }
+
 
   ############
   #---SETS---#
@@ -382,5 +434,28 @@ view: withdrawals {
     value_format: "0.00%"
     sql: ${count_rfi}*1.0 / NULLIF(${count_distinct_withdrawals}, 0) ;;
     drill_fields: [detail*]
+  }
+
+  measure: count_withdrawal_24hs_sla_breached {
+    type: sum
+    group_label: "Processing times"
+    sql:  case when ${minutes_withdrawal_time_elapsed} >1440 then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+
+   measure: count_manual_withdrawal {
+    type: sum
+    group_label: "Processing times"
+    sql:  case when ${payment_method} != 'deel_card' and ${automation_rule_id} = -1 then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: pct_withdrawal_24hs_sla_breached {
+    type: number
+    group_label: "Processing times"
+    label: "% Withdrawal SLA breached(24hs)"
+    sql: ${count_withdrawal_24hs_sla_breached} / nullif(${count_manual_withdrawal}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
   }
 }

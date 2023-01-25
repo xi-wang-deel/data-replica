@@ -543,6 +543,11 @@ view: tickets{
           end;;
   }
 
+  dimension: custom_internal_help_reason {
+    type: string
+    sql: ${TABLE}.custom_internal_help_reason ;;
+  }
+
   dimension: domain_product_team {
     type: string
     group_label: "CX dimensions"
@@ -1377,6 +1382,24 @@ view: tickets{
     group_label: "CX dimensions"
     type: string
     sql: ${TABLE}.pod_priority_case ;;
+  }
+
+  dimension: was_platform_tagged {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.tag_platform_project_at is not null ;;
+  }
+
+  dimension: was_first_assigned_to_platform_and_internally_escalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.was_first_assigned_to_platform_and_internally_escalated ;;
+  }
+
+  dimension: platform_internally_escalated_to {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.platform_internally_escalated_to ;;
   }
 
   ##############################################################
@@ -4233,17 +4256,17 @@ view: tickets{
   dimension: is_email_frt_breach_higher_8hs {
     group_label: "CX measures"
     type: yesno
-    hidden: yes
+    #hidden: yes
     sql: case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>480 then true else false end;;
   }
 
   measure: count_email_frt_breach_higher_8hs {
-    type: count_distinct
+    type: sum
     label: "Count Breach FRT in Email (More than 8hs) "
     group_label: "CX Breach measures"
     value_format: "0"
-    filters: [is_email_breach_higher_8hs: "Yes"]
-    sql:case when ${is_email_frt_breach_higher_8hs} = 'Yes' then ${id} end;;
+    filters: [is_email_frt_breach_higher_8hs: "Yes"]
+    sql:case when ${is_email_frt_breach_higher_8hs} = 'Yes' then 1 end;;
     drill_fields: [response_detail2*]
   }
 
@@ -4755,12 +4778,15 @@ view: tickets{
       via_channel,
       requester.name,
       subject,
+      tickets_first_ever_assignee.first_ever_assignee_id,
       tickets_first_ever_assignee.first_ever_assignee_name,
       groups.name,
       minutes_seconds_to_first_assigment,
       minutes_seconds_between_first_assigment_and_first_response,
       minutes_seconds_to_first_response,
-      hours_minutes_seconds_to_solve
+      hours_minutes_seconds_to_solve,
+      is_chats_frt_breach_higher_2m,
+      is_email_frt_breach_higher_8hs
     ]
   }
 

@@ -120,10 +120,6 @@ select
     ec.updated_at as eor_contract_updated_at,
     ifnull(ec.quote_requested_at, ec.created_at) as quote_requested_at,
     ec.quote_responded_at,
-    case
-        when ec.data['terminationInProgress']::boolean = true then 1
-        else 0
-    end as is_termination_in_progress,
     convert_timezone(
         case c.timezone -- Move case to fact_contract and read from it
             when 'Europe/Saratov' then 'Etc/GMT-4'
@@ -222,6 +218,7 @@ select
     es.organization_type,
     es.holidays_type,
     es.probation_period_type,
+    es.probation_period,
     ec.ending_type,
     ec.ending_additional_info,
     ec.ending_approval_status,
@@ -231,8 +228,6 @@ select
     ec.ending_final_payment_confirmed_at,
     ec.registered_by_icp,
     ec.registered_by_icp_at,
-    date_trunc(seconds,ec.ending_additional_info['requestedAt']::timestamp) as termination_requested_at,
-    date_trunc(seconds,ec.ending_additional_info['requestedTerminationDate']::timestamp) as requested_termination_date,
     iff(efp.eor_contract_id is null, false, true) as is_final_invoice_paid,
     -- Custom fields
     iff(c.client_signed_at is not null

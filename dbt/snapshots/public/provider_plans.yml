@@ -1,0 +1,10 @@
+version: 2
+
+snapshots:
+  - name: provider_plans_snapshot
+
+    columns:
+      - name: provider_plan_id
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

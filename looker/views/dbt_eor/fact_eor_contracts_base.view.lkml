@@ -584,6 +584,30 @@ view: fact_eor_contracts_base {
     group_label: "True/false flags"
   }
 
+  dimension: is_termination_completed {
+    type: yesno
+    sql: ${TABLE}."IS_TERMINATION_COMPLETED" ;;
+    group_label: "True/false flags"
+  }
+
+  dimension: has_termination_requested_during_probation_period {
+    type: yesno
+    sql: ${TABLE}."HAS_TERMINATION_REQUESTED_DURING_PROBATION_PERIOD" ;;
+    group_label: "True/false flags"
+  }
+
+  dimension: termination_type {
+    type: string
+    sql: ${TABLE}."TERMINATION_TYPE" ;;
+    group_label: "Contract details"
+  }
+
+  dimension: termination_status {
+    type: string
+    sql: ${TABLE}."TERMINATION_STATUS" ;;
+    group_label: "Contract details"
+  }
+
   dimension: job_title {
     type: string
     sql: ${TABLE}."JOB_TITLE" ;;
@@ -659,6 +683,18 @@ view: fact_eor_contracts_base {
   dimension: probation_period_type {
     type: string
     sql: ${TABLE}."PROBATION_PERIOD_TYPE" ;;
+    group_label: "Contract details"
+  }
+
+  dimension: probation_period {
+    type: number
+    sql: ${TABLE}."PROBATION_PERIOD" ;;
+    group_label: "Contract details"
+  }
+
+   dimension: end_of_probation_period {
+    type: date
+    sql: ${TABLE}."END_OF_PROBATION_PERIOD" ;;
     group_label: "Contract details"
   }
 

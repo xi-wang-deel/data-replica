@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_google_sheets_h1b_companies_by_year
+    description: |
+      Owner: Elijah Evans
+      
+      Unioned H1B company data by year
+
+    columns:
+      - name: h1b_company_record_id
+        description: |
+          {{ doc("h1b_company_record_id_lp") }}
+        tests:
+          - unique
+          - not_null

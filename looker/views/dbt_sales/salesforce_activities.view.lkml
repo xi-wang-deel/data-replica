@@ -51,6 +51,11 @@ view: salesforce_activities {
     sql: ${TABLE}."ACTIVITY_CATEGORY" ;;
   }
 
+  dimension: activity_subtype {
+    type: string
+    sql: ${TABLE}."ACTIVITY_SUBTYPE" ;;
+  }
+
   dimension: activity_type {
     type: string
     sql: ${TABLE}."ACTIVITY_TYPE" ;;

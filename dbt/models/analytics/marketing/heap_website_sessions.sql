@@ -58,7 +58,7 @@ group by 1,2,3,4,5,6,7,8,9
 )
 
 select
-    {{ dbt_utils.surrogate_key(['b.session_date', 'b.domain', 'b.country', 'b.destination_url', 'b.channel', 'b.source', 'b.medium', 'b.campaign']) }} as pk,
+    {{ dbt_utils.surrogate_key(['b.session_date', 'b.domain', 'b.country', 'b.destination_url', 'b.channel_group', 'b.channel', 'b.source', 'b.medium', 'b.campaign']) }} as pk,
     b.session_date,
     b.domain,
     b.country,

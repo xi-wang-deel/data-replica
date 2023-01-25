@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: stripe_sorted
+    schema: stripe_sorted
+    database: RAW
+    tables:
+        - name: subscription_history
+        - name: payment_intent

@@ -26,5 +26,6 @@ select distinct
     nullif("VITALLY.CUSTOM.OFEORSMOVINGTOENTITY", '')::int as ofeors_moving_to_entity,
     nullif(createdat, '')::timestamp_tz as created_at,
     nullif(updatedat, '')::timestamp_tz as updated_at,
+    nullif(archivedAt, '')::timestamp_tz as archived_at,
     current_timestamp as dbt_updated_at
 from {{ source('api', 'vitally_api_notes') }}

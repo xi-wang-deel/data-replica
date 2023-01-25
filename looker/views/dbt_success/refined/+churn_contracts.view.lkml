@@ -19,8 +19,8 @@ view: +churn_contracts {
     value_format_name: percent_2
     sql: ${churn_contracts.count_contracts_retained} / nullif(${churn_contracts.count_contracts_expected},0)   ;;
     # drill_fields: [organization_monthly_MRR_details*]
-    link: {label: "Retained Organization Details"  url: "{{ organization_contract_details._link }}&sorts=churn_contracts.count_contracts_retained+desc"}
-    link: {label: "Retained Contract Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]<>\"no payment\""}
+    link: {label: "Organization Contract Details"  url: "{{ organization_contract_details._link }}&sorts=churn_contracts.count_contracts_retained+desc"}
+    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]<>\"no payment\""}
   }
 
   measure: contracts_churn {
@@ -31,8 +31,8 @@ view: +churn_contracts {
     value_format_name: percent_2
     sql: ${churn_contracts.count_contracts_no_payment} / nullif(${churn_contracts.count_contracts_expected},0)   ;;
     # drill_fields: [organization_monthly_MRR_details*]
-    link: {label: "Churn Organization Details"  url: "{{ organization_contract_details._link }}&sorts=churn_contracts.count_contracts_no_payment+desc"}
-    link: {label: "Churn Contract Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\"&sorts=churn_contracts.count_contracts_no_payment+desc"}
+    link: {label: "Organization Contract Details"  url: "{{ organization_contract_details._link }}&sorts=churn_contracts.count_contracts_no_payment+desc"}
+    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\"&sorts=churn_contracts.count_contracts_no_payment+desc"}
     link: {
       label: "Churn by Contract Type Group"
       url: "
@@ -55,8 +55,8 @@ view: +churn_contracts {
     value_format_name: percent_2
     sql: ${churn_contracts.sum_mrr_retained} / nullif(${churn_contracts.sum_mrr_expected},0)   ;;
     # drill_fields: [organization_monthly_MRR_details*]
-    link: {label: "Retained Organization Details"  url: "{{ organization_MRR_details._link }}&sorts=churn_contracts.sum_mrr_retained+desc"}
-    link: {label: "Retained Contract Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]<>\"no payment\""}
+    link: {label: "Organization MRR Details"  url: "{{ organization_MRR_details._link }}&sorts=churn_contracts.sum_mrr_retained+desc"}
+    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]<>\"no payment\""}
   }
 
   measure: mrr_churn {
@@ -66,14 +66,28 @@ view: +churn_contracts {
     type:  number
     value_format_name: percent_2
     sql: ${churn_contracts.sum_mrr_no_payment} / nullif(${churn_contracts.sum_mrr_expected},0)   ;;
-    link: {label: "Churn Organization Details"  url: "{{ organization_MRR_details._link }}&sorts=churn_contracts.sum_mrr_no_payment+asc"}
-    link: {label: "Churn Contract Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\"&sorts=churn_contracts.sum_mrr_no_payment+asc"}
+    link: {label: "MRR Churn by CSM"  url: "{{ CSM_MRR_details._link }}&sorts=churn_contracts.mrr_churn+desc"}
+    link: {label: "MRR Churn by Organization"  url: "{{ org_MRR_details._link }}&sorts=churn_contracts.mrr_churn+desc"}
     link: {
-      label: "Churn by Contract Type Group"
+      label: "MRR Churn by Contract Type Group"
       url: "
       {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\"}' %}
       {{ mrr_no_payment_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_contracts.contract_type_group+desc&pivots=churn_contracts.is_contract_completed&toggle=dat,pik,vis&limit=20"
     }
+    link: {label: "Organization MRR Details"  url: "{{ organization_MRR_details._link }}&sorts=churn_contracts.sum_mrr_no_payment+asc"}
+    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\"&sorts=churn_contracts.sum_mrr_no_payment+asc"}
+  }
+
+  measure: CSM_MRR_details {
+    drill_fields: [customer_success_manager.user_name, customer_success_manager.user_email, mrr_churn]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: org_MRR_details {
+    drill_fields: [customer_success_manager.user_name, organization_id, dim_organization.company_name, mrr_churn]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
   measure: mrr_no_payment_by_contract_type_group {
@@ -91,14 +105,28 @@ view: +churn_contracts {
     sql:
     (${churn_contracts.sum_mrr_expected} + ${churn_contracts.sum_mrr_upsell} + ${churn_contracts.sum_mrr_price_up} - ${churn_contracts.sum_mrr_price_down} + ${churn_contracts.sum_mrr_flat} - ${churn_contracts.sum_mrr_no_payment} - ${churn_contracts.sum_mrr_at_risk})
     / nullif(${churn_contracts.sum_mrr_expected},0);;
-    link: {label: "Organization Details"  url: "{{ organization_MRR_details._link }}"}
-    link: {label: "Contract Details"      url: "{{ contract_MRR_details._link }}"}
+    link: {label: "NRR by CSM"  url: "{{ CSM_NRR_details._link }}&sorts=churn_contracts.net_revenue_retention+desc"}
+    link: {label: "NRR by Organization"  url: "{{ org_NRR_details._link }}&sorts=churn_contracts.net_revenue_retention+desc"}
     link: {
       label: "NRR by Contract Type Group"
       url: "
       {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\", \"show_value_labels\" : true}' %}
       {{ nrr_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_contracts.contract_type_group+desc&toggle=dat,pik,vis&limit=20"
     }
+    link: {label: "Organization MRR Details"  url: "{{ organization_MRR_details._link }}"}
+    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}"}
+  }
+
+  measure: CSM_NRR_details {
+    drill_fields: [customer_success_manager.user_name, customer_success_manager.user_email, net_revenue_retention]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: org_NRR_details {
+    drill_fields: [customer_success_manager.user_name, organization_id, dim_organization.company_name, net_revenue_retention]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
   measure: nrr_by_contract_type_group {
@@ -115,7 +143,7 @@ view: +churn_contracts {
     type:  number
     value_format_name: percent_2
     sql: ${churn_contracts.count_orgs_retained} / nullif(${churn_contracts.count_orgs_expected},0)   ;;
-    link: {label: "Churn Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]<>\"churn\"&sorts=churn_contracts.sum_mrr_retained+desc"}
+    link: {label: "Churn Organization MRR Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]<>\"churn\"&sorts=churn_contracts.sum_mrr_retained+desc"}
   }
 
   measure: logo_churn {
@@ -125,13 +153,13 @@ view: +churn_contracts {
     type:  number
     value_format_name: percent_2
     sql: ${churn_contracts.count_orgs_churned} / nullif(${churn_contracts.count_orgs_expected},0)   ;;
-    link: {label: "Churn Organization Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]=\"churn\"&sorts=churn_contracts.sum_mrr_no_payment+asc"}
     link: {
-      label: "Churn by CS Tier"
+      label: "Logo Churn by CS Tier"
       url: "
       {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\"}' %}
       {{ orgs_churn_by_cs_tier._link }}&vis_config={{ vis_config | encode_uri }}&sorts=dim_organization.csm_tier+desc&toggle=dat,pik,vis&limit=20"
     }
+    link: {label: "Churn Organization MRR Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]=\"churn\"&sorts=churn_contracts.sum_mrr_no_payment+asc"}
   }
 
   measure: orgs_churn_by_cs_tier {
@@ -150,6 +178,83 @@ view: +churn_contracts {
 
 
 
+
+
+
+
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# Churn Reasons start
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+  dimension: has_churned_reason_or_sub_reason {
+    group_label: "Organization Dimensions"
+    type: yesno
+    hidden: no
+    sql: ${churned_reason} is not null or ${churned_sub_reason} is not null ;;
+  }
+
+  dimension: is_churned_reason_addressable {
+    group_label: "Organization Dimensions"
+    type: yesno
+    sql: ${churned_addressable} = 'Addressable' ;;
+  }
+
+  measure: count_orgs_churned_w_reason {
+    label: "Count Orgs Churned with Churn Reason"
+    group_label: "Organization Measures"
+    description: "This is the count of organizations that have either a churn reason or churn sub reason that is not null."
+    filters: [has_churned_reason_or_sub_reason: "yes"]
+    type: sum_distinct
+    sql_distinct_key: ${org_key} ;;
+    sql: ${TABLE}."ORGS_CHURNED" ;;
+  }
+
+  measure: count_orgs_churned_w_addressable_reason {
+    label: "Count Orgs Churned with Addressable Reason"
+    group_label: "Organization Measures"
+    description: "This is the count of organizations that have an addressable churn reason."
+    filters: [has_churned_reason_or_sub_reason: "yes", is_churned_reason_addressable: "yes"]
+    type: sum_distinct
+    sql_distinct_key: ${org_key} ;;
+    sql: ${TABLE}."ORGS_CHURNED" ;;
+  }
+
+  measure: sum_mrr_churned_w_reason {
+    label: "Sum MRR No Payment with Churn Reason"
+    group_label: "MRR Measures"
+    description: "This is the sum of MRR that churned during an organization churn, and we recorded either a churn reason or churn sub reason."
+    hidden: yes
+    filters: [has_churned_reason_or_sub_reason: "yes"]
+    type: sum
+    sql: ${TABLE}."MRR_NO_PAYMENT" ;;
+  }
+
+  measure: pct_churned_mrr_reasons_provided {
+    group_label: "MRR Measures"
+    label: "% MRR Churned with Churn Reason"
+    description: "This is the percent of churned MRR that occurred during an organization churn and we recorded either a churn reason or subreason provided."
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_mrr_churned_w_reason} / nullif(${sum_mrr_no_payment}, 0) ;;
+  }
+
+  measure: pct_orgs_churned_w_reason {
+    group_label: "Organization Measures"
+    label: "% Orgs Churned with Churn Reason"
+    description: "This is the percent of churned organization instances that we have a churn reason or subreason provided."
+    type: number
+    value_format_name: percent_2
+    sql: ${count_orgs_churned_w_reason} / nullif(${count_orgs_churned}, 0) ;;
+  }
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# Churn Reason end
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
 
 
 

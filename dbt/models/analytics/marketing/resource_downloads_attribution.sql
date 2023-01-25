@@ -24,8 +24,18 @@ with hubspot_with_heap as (
         dfs.language_variant,
         iff(cbd.email is not null, 1, 0) as is_heap_joined,
         cbd.time_of_submission,
-        coalesce(cbd.channel_group_first_touch, 'other') as channel_group_first_touch,
-        coalesce(cbd.channel_group_last_touch, 'other') as channel_group_last_touch,
+        case when dfs.linkedin_download_camp is not null then 'linkedin'
+            else iff(cbd.channel_group_first_touch is null,
+                iff(dfs.gated_asset in ('State Of Global Hiring 2021', 'Estado Contratacion Global 2021'),
+                    'n/a',
+                    'other'),
+                cbd.channel_group_first_touch) end as channel_group_first_touch,
+        case when dfs.linkedin_download_camp is not null then 'linkedin'
+            else iff(cbd.channel_group_last_touch is null,
+                iff(dfs.gated_asset in ('State Of Global Hiring 2021', 'Estado Contratacion Global 2021'),
+                    'n/a',
+                    'other'),
+                cbd.channel_group_last_touch) end as channel_group_last_touch,
         case when dfs.linkedin_download_camp is not null then 'linkedin_paid_ads'
             else iff(cbd.channel_first_touch is null,
                 iff(dfs.gated_asset in ('State Of Global Hiring 2021', 'Estado Contratacion Global 2021'),
