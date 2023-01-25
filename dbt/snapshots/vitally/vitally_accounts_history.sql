@@ -184,6 +184,11 @@ ic_addressable_terminations as (
         and contract_type_group in ('milestone', 'payg', 'fixed')
         and created_at::date = current_date() - interval '1 day'
     group by 1
+),
+
+organization_countries_eor as (
+    select *
+    from {{ ref('eph_organization_countries_eor') }}
 )
 
 select
@@ -252,6 +257,8 @@ select
        cs.count_waiting_for_client_sign_contracts,
        cs.count_waiting_for_contractor_sign_contracts,
        cs.count_waiting_for_employee_sign_contracts,
+
+       oec.count_countries_five_eor,
 
        -- INVOICES
        iro.min_eor_overdue_start as min_eor_outstanding_start,
@@ -332,6 +339,7 @@ from
         on iat.organization_id = po.organization_id
     left join last_churn_month as lcm
         on lcm.organization_id = po.organization_id
-
+    left join organization_countries_eor as oec
+        on oec.organization_id = po.organization_id
 
 {% endsnapshot %}
