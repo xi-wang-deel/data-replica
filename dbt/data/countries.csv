@@ -14,7 +14,7 @@ AM,ARM,Armenia,Armenia,51,Republic of Armenia,,EMEA,Europe,TRUE,Armenian Dram,AM
 AW,ABW,Aruba,Aruba,533,,,LATAM,LATAM,TRUE,Aruban Guilder,AWG,533,Low,LATAM
 AU,AUS,Australia,Australia,36,,,APAC,APAC,TRUE,Australian Dollar,AUD,36,Low,APAC
 AT,AUT,Austria,Austria,40,Republic of Austria,,EMEA,Europe,TRUE,Euro,EUR,978,Low,EU
-AZ,AZE,Azerbaijan,Azerbaijan,31,Republic of Azerbaijan,,APAC,APAC,TRUE,Azerbaijanian Manat,AZM,31,Medium,
+AZ,AZE,Azerbaijan,Azerbaijan,31,Republic of Azerbaijan,,APAC,APAC,TRUE,Azerbaijanian Manat,AZM,31,Medium,APAC
 BS,BHS,Bahamas,Bahamas,44,Commonwealth of the Bahamas,,LATAM,LATAM,TRUE,Bahamian Dollar,BSD,44,High,LATAM
 BH,BHR,Bahrain,Bahrain,48,Kingdom of Bahrain,,EMEA,Middle East,TRUE,Bahraini Dinar,BHD,48,Low,MEA
 BD,BGD,Bangladesh,Bangladesh,50,People's Republic of Bangladesh,,APAC,APAC,TRUE,Taka,BDT,50,Medium,APAC
@@ -114,13 +114,13 @@ JM,JAM,Jamaica,Jamaica,388,,,LATAM,LATAM,TRUE,Jamaican Dollar,JMD,388,High,LATAM
 JP,JPN,Japan,Japan,392,,,APAC,APAC,TRUE,Yen,JPY,392,Low,APAC
 JE,JEY,Jersey,Jersey,832,,,EMEA,Europe,TRUE,,,,Low,EU
 JO,JOR,Jordan,Jordan,400,Hashemite Kingdom of Jordan,,EMEA,Middle East,TRUE,Jordanian Dinar,JOD,400,Low,MEA
-KZ,KAZ,Kazakhstan,Kazakhstan,398,Republic of Kazakhstan,,APAC,APAC,TRUE,Tenge,KZT,398,Medium,
+KZ,KAZ,Kazakhstan,Kazakhstan,398,Republic of Kazakhstan,,APAC,APAC,TRUE,Tenge,KZT,398,Medium,APAC
 KE,KEN,Kenya,Kenya,404,Republic of Kenya,,EMEA,Africa,TRUE,Kenyan Shilling,KES,404,Medium,MEA
 KI,KIR,Kiribati,Kiribati,296,Republic of Kiribati,,APAC,APAC,TRUE,Australian Dollar,AUD,36,Low,APAC
 KP,PRK,"Korea, Democratic People's Republic of","Korea, Democratic People's Republic of",408,Democratic People's Republic of Korea,,APAC,APAC,FALSE,North Korean Won,KPW,408,Extreme,APAC
 KR,KOR,"Korea, Republic of",South Korea,410,,,APAC,APAC,TRUE,Won,KRW,410,Low,APAC
 KW,KWT,Kuwait,Kuwait,414,State of Kuwait,,EMEA,Middle East,TRUE,Kuwaiti Dinar,KWD,414,High,MEA
-KG,KGZ,Kyrgyzstan,Kyrgyzstan,417,Kyrgyz Republic,,APAC,APAC,TRUE,Som,KGS,417,High,
+KG,KGZ,Kyrgyzstan,Kyrgyzstan,417,Kyrgyz Republic,,APAC,APAC,TRUE,Som,KGS,417,High,APAC
 LA,LAO,Lao People's Democratic Republic,Lao People's Democratic Republic,418,,,APAC,APAC,FALSE,Kip,LAK,418,Extreme,APAC
 LV,LVA,Latvia,Latvia,428,Republic of Latvia,,EMEA,Europe,TRUE,Latvian Lats,LVL,428,Low,EU
 LB,LBN,Lebanon,Lebanon,422,Lebanese Republic,,EMEA,Middle East,TRUE,Lebanese Pound,LBP,422,High,MEA
