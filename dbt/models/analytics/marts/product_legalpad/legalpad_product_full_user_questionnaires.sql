@@ -10,6 +10,11 @@
   )
 }}
 
+-- To Do
+    -- do teh users w cases join in an int file
+    -- extract unique question spine into int file
+    -- do int to int join in this file
+
 with users_w_cases as (
     select
         int_legalpad_product_users_joined_to_cases.user_id,

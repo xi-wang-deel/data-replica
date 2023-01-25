@@ -10,6 +10,12 @@
   )
 }}
 
+-- To do
+    -- can I do all of this in looker?
+    -- the thing I don't think I can do is the unique question spine
+    -- should I materialize that int file in a mart level?
+
+
 with ca_count as (
     select
         stg_legalpad_product__customeranswer.form_id,
