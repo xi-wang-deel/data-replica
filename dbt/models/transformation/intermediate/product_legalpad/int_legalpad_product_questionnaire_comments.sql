@@ -48,6 +48,7 @@ lp_product_customeranswer as (
 
 comment_to_questionnaire_join as (
     select distinct
+        lp_product_comments.comment_id,
         lp_product_customeranswer.answer_id,
         lp_product_customeranswer.user_id,
         lp_product_customeranswer.beneficiary_name,
@@ -56,7 +57,6 @@ comment_to_questionnaire_join as (
         lp_product_customeranswer.parent_id,
         lp_product_customeranswer.section_id,
         lp_product_customeranswer.field_name,
-        lp_product_comments.comment_id,
         lp_product_comments.commenter_user_id,
         lp_product_comments.commenter_name,
         coalesce(
