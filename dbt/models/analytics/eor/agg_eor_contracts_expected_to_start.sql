@@ -79,10 +79,13 @@ agg as (
     select
         ec.d_date,
         ec.d_day_number,
+        o.organization_id,
         o.name as company_name,
+        c.alpha_2 as alpha2_country_id,
         c.name as employment_country,
         c.deel_region as employment_region,
         c.sub_region as employment_subregion,
+        eors.eor_id,
         eors.eor_type,
         eors.eor_name,
 
@@ -102,7 +105,7 @@ agg as (
         and ec.contract_contractor_signed_at is not null
         and ec.employee_contract_client_signed_at is not null
         and ec.employee_contract_contract_contractor_signed_at is not null
-    group by 1, 2, 3, 4, 5, 6, 7, 8
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
     order by 1, 2, 3
 )
 

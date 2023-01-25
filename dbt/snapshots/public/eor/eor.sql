@@ -36,6 +36,10 @@ select
     isinvoicebreakdownenabled as is_invoice_breakdown_enabled,
     paydaytype as pay_day_type,
     payday as pay_day,
+    is_countersign_enabled,
+    signatory_position,
+    sample_ea_file_name,
+    healthinsurance_old as health_insurance_status,
     _fivetran_deleted,
     _fivetran_synced
 from

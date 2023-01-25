@@ -51,9 +51,11 @@ from
         on cs.team_id = te.team_id
         and cs.contract_type not in ('eor', 'employee')
         and ifnull(inv.issued_at, inv.created_at) between cs.effective_date and ifnull(cs.completed_at, '2999-12-12')
-where 
-    inv.is_paid = true
-    and tr.transaction_type = 'pay_in'
+where
+    tr.transaction_type = 'pay_in'
+    and (inv.is_paid = true
+        or (inv.status = 'processing' and inv.paid_at is not null)
+        or (inv.processed_at is not null))
     and inv.root_invoice_id is null
     and inv.payment_method is not null
     and inv.deel_fee != 0

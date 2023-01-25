@@ -636,8 +636,7 @@ view: churn_contracts {
     sql: ${contract_activity_type} in ('price up', 'return price up');;
   }
 
-
-    measure: contract_MRR_details {
+  measure: contract_MRR_details {
     drill_fields: [contract_MRR_details*]
     hidden:yes
     sql: 1=1 ;;
@@ -678,6 +677,7 @@ view: churn_contracts {
     fields: [
       contract_id,
       organization_id,
+      dim_organization.company_name,
       count_distinct_months,
       sum_mrr_expected,
       sum_mrr_realized,
@@ -691,6 +691,7 @@ view: churn_contracts {
       contract_id,
       contract_type_group,
       organization_id,
+      dim_organization.company_name,
       contract_activity_type,
       contract_completed_date,
       contract_end_type,
@@ -705,6 +706,7 @@ view: churn_contracts {
   set: organization_MRR_details {
     fields: [
       organization_id,
+      dim_organization.company_name,
       count_distinct_months,
       sum_mrr_new,
       sum_mrr_expected,
@@ -722,6 +724,7 @@ view: churn_contracts {
   set: organization_monthly_MRR_details {
     fields: [
       organization_id,
+      dim_organization.company_name,
       organization_activity_type,
       analysed_month_date,
       sum_mrr_new,
@@ -740,6 +743,7 @@ view: churn_contracts {
   set: organization_contract_details {
     fields: [
       organization_id,
+      dim_organization.company_name,
       count_distinct_months,
       count_contracts_new,
       count_contracts_expected,
@@ -756,6 +760,7 @@ view: churn_contracts {
   set: organization_monthly_contract_details {
     fields: [
       organization_id,
+      dim_organization.company_name,
       organization_activity_type,
       analysed_month_date,
       count_contracts_new,
@@ -769,6 +774,5 @@ view: churn_contracts {
       count_contracts_retained
     ]
   }
-
 
 }

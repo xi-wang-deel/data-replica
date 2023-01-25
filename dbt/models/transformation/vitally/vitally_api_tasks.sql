@@ -25,5 +25,6 @@ select distinct
     parse_json(replace(nullif(projects, ''), 'None', 'Null')) as projects,
     nullif(createdat, '')::timestamp_tz as created_at,
     nullif(updatedat, '')::timestamp_tz as updated_at,
+    nullif(archivedAt, '')::timestamp_tz as archived_at,
     current_timestamp as dbt_updated_at
 from {{ source('api', 'vitally_api_tasks') }}

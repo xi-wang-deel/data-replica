@@ -12,7 +12,6 @@ include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -640,3 +639,8 @@ explore: weekly_onboarding_and_activation_metrics {
 }
 
 explore: design_system_health_status_change{}
+
+explore: hris_upselling_heap_events{
+  label: "HRIS Upselling Heap Metrics"
+}
+

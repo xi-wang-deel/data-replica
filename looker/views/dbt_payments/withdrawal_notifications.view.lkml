@@ -240,7 +240,7 @@ view: withdrawal_notifications {
       quarter,
       year
     ]
-    sql: iff(${notification_type} = 'UPDATE' and ${is_known_error} = 'FALSE',  coalesce(${first_response_time_raw}, ${first_completion_time_raw}, current_timestamp()), null) ;;
+    sql: iff(${notification_type} = 'FAILURE' and ${is_known_error} = 'FALSE',  coalesce(${first_response_time_raw}, ${first_completion_time_raw}, current_timestamp()), null) ;;
   }
 
   dimension_group: rfi_ended_at {
@@ -361,7 +361,7 @@ view: withdrawal_notifications {
   measure: count_withdrawal_notifications_updates {
     type: sum
     group_label: "Processing times"
-    sql: case when ${is_known_error} = 'FALSE' and ${notification_type} = 'UPDATE' then 1 else 0 end ;; ###to be changed to Failure
+    sql: case when ${is_known_error} = 'FALSE' and ${notification_type} = 'FAILURE' then 1 else 0 end ;; ###to be changed to Failure
     drill_fields: [detail*]
   }
 

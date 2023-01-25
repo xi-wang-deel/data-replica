@@ -87,10 +87,13 @@ tags_inserted_at as (
            min(case when tg.tag in ('support_internal_sla_breach') then tg.updated end) as tag_internal_breach_at,
            min(case when tg.tag in ('support_external_sla_breach') then tg.updated end) as tag_external_breach_at,
            min(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at,
-           min(case when tg.tag in ('l2_confirmed') then tg.updated end) as tag_l2_confirmed_at
+           min(case when tg.tag in ('l2_confirmed') then tg.updated end) as tag_l2_confirmed_at,
+           min(case when tg.tag in ('platform_project') then tg.updated end) as tag_platform_project_at,
+           min(case when tg.tag in ('assigned_to_isaac') then tg.updated end) as tag_assigned_to_isaac_at,
+           min(case when tg.tag in ('assigned_to_layla') then tg.updated end) as tag_assigned_to_layla_at
 
     from {{ source('zendesk_support', 'ticket_tag_history') }} as tg
-    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed')
+    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed', 'platform_project', 'assigned_to_isaac', 'assigned_to_layla')
     and tg.tagged = true
     and tg.user_id not in (387334646758, 9673283190289)
     group by 1
@@ -571,7 +574,15 @@ base as (
             when tic.custom_root_cause_support = 'eor__setup_stage__quote__deposit_-_common_questions/issues' then 'Quotes'
             when tic.custom_root_cause_support ilike 'gp__%' then 'Global Payroll'
         end as core_ops_program,
-        iff(tic.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false) as is_submitted_during_employee_onboarding
+        iff(tic.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false) as is_submitted_during_employee_onboarding,
+        iff(tia.tag_platform_project_at < coalesce(tia.tag_assigned_to_isaac_at, tia.tag_assigned_to_layla_at), true, false) as was_first_assigned_to_platform_and_internally_escalated,
+        case
+            when tia.tag_platform_project_at < tia.tag_assigned_to_isaac_at and tia.tag_assigned_to_layla_at is null then 'isaac'
+            when tia.tag_platform_project_at < tia.tag_assigned_to_isaac_at and tia.tag_assigned_to_isaac_at > tia.tag_assigned_to_layla_at then 'isaac'
+            when tia.tag_platform_project_at < tia.tag_assigned_to_layla_at and tia.tag_assigned_to_isaac_at is null then 'layla'
+            when tia.tag_platform_project_at < tia.tag_assigned_to_layla_at and tia.tag_assigned_to_layla_at > tia.tag_assigned_to_isaac_at then 'layla'
+            end as platform_internally_escalated_to,
+        tia.tag_platform_project_at
 
     from {{ source('zendesk_support', 'ticket') }} as tic
         left join {{ ref('zd_users') }} as ur
@@ -632,6 +643,7 @@ base as (
             on ame.ticket_id = tic.id
         left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
             on eodi.invited_employee_email = ur.email and inbound_or_outbound = 'inbound'
+
 )
 
 select
@@ -848,7 +860,10 @@ select
     case
         when t.form_name = 'Support Internal requests' and ti.was_incorrectly_escalated = true
         then true
-    end as original_ticket_was_incorrectly_escalated
+    end as original_ticket_was_incorrectly_escalated,
+    t.was_first_assigned_to_platform_and_internally_escalated,
+    t.platform_internally_escalated_to,
+    t.tag_platform_project_at
 
 from base as t
 left join base as ti

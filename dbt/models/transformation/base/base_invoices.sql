@@ -242,6 +242,7 @@ select
     i.is_paid,
     i.released_by_date,
     i.beneficiary_details,
+    i.processed_at,
     i.money_received_at,
     i.payment_processed_at,
     i.period_end,

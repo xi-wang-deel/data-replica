@@ -36,6 +36,7 @@ select
 
 -- EA signing paused
     ea_signing_paused_reason,
+    ea_signing_paused_estimated_resume_date,
 
 -- Onboarding logs - timestamps (most recent per event)
 

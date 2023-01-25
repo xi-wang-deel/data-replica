@@ -141,3 +141,4 @@ left join off_cycle_input oci
         and oci.mth = to_char(fq.analysed_mth, 'YYYY-MM')
 where
    fq.analysed_mth < date_trunc('month', current_date())
+

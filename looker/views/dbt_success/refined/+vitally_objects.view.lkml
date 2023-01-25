@@ -59,6 +59,22 @@ view: +vitally_objects {
     drill_fields: [org_details*]
   }
 
+  measure: pct_unique_orgs_contacted_last_30d {
+    group_label: "Leaderboard Measures"
+    description: "Percent of currently assigned organizations that have been contracted in the last 30 days."
+    type: number
+    value_format_name: percent_0
+    sql: (${count_unique_orgs_contacted_last_30d}) / nullif(${count_unique_orgs}, 0) ;;
+    drill_fields: [organization_id, organization.company_name, assignee_name, last_outbound_message_date, is_contacted_in_last_30d, count_unique_orgs_contacted_last_30d, count_unique_orgs, pct_unique_orgs_contacted_last_30d]
+    link: {label: "Client Base Engaged by CSM"      url: "{{ pct_contacted_by_csm._link }}&sorts=vitally_objects.pct_unique_orgs_contacted_last_30d+desc"}
+  }
+
+  measure: pct_contacted_by_csm {
+    drill_fields: [assignee_name, assignee_email, count_unique_orgs_contacted_last_30d, count_unique_orgs, pct_unique_orgs_contacted_last_30d]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
   measure: count_unique_orgs_responded_last_30d {
     group_label: "Leaderboard Measures"
     description: "Count of unique currently assigned organizations with an inbound message from the customer in the last 30 days. This field does NOT account for the dr1 filtering."
@@ -185,6 +201,7 @@ view: +vitally_objects {
     type: count
     filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_completed: "Yes", is_due_date_filter_dr1: "Yes", is_qbr_declined: "No"]
     drill_fields: [object_details*]
+
   }
 
   measure: count_business_reviews_completed {
@@ -193,6 +210,13 @@ view: +vitally_objects {
     type: count
     filters: [category_id: "be11fc40-1645-48a9-bea9-97faab6980be", is_completed: "Yes", is_qbr_declined: "No"]
     drill_fields: [object_details*]
+    link: {label: "QBRs Completed by CSM"      url: "{{ count_business_reviews_by_csm._link }}&sorts=vitally_objects.count_business_reviews_completed+desc"}
+  }
+
+  measure: count_business_reviews_by_csm {
+    drill_fields: [assignee_name, assignee_email, count_unique_orgs_business_reviews, count_business_reviews_completed, count_business_reviews]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
   measure: pct_business_reviews_completed_dr1 {

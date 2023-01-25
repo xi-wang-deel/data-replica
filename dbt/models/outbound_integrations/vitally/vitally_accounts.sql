@@ -63,6 +63,7 @@ select
     count_waiting_for_client_sign_contracts,
     count_waiting_for_contractor_sign_contracts,
     count_waiting_for_employee_sign_contracts,
+    count_countries_five_eor,
     min_eor_outstanding_start,
     count_days_eor_outstanding,
     count_eor_outstanding_invoices,
