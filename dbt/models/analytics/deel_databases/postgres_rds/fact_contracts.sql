@@ -9,7 +9,7 @@ with contracts_with_last_info as (
     select
         *,
         iff(row_number() over (partition by contractor_profile_id order by created_at desc) = 1, true, false) as is_latest_contract_for_contractor
-    from {{ active_snapshot('contract_snapshot') }}
+    from {{ ref('stg_public__contract') }}
     where
         {{ filter_out_test_profile_id('contractor_profile_id') }} -- TODO: this should be only in one place before/after snapshot
         and {{ filter_out_test_profile_id('client_profile_id') }} -- TODO: this should be only in one place before/after snapshot
@@ -144,13 +144,7 @@ select
     ss.seniority_level as seniority_level,
     ss.seniority_name as seniority_name,
     cs.contract_type,
-    case
-        when cs.contract_type in ('payg_milestones') then 'milestone'
-        when cs.contract_type in ('ongoing_time_based') then 'fixed'
-        when cs.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
-        when cs.contract_type in ('eor', 'employee') then 'eor'
-        else 'other'
-    end as contract_type_group,
+    cs.contract_type_group,
 
     cs.is_latest_contract_for_contractor,
     cs.completed_at,
@@ -166,18 +160,7 @@ select
     
     cs.currency,
     cs.country,
-    case cs.timezone
-        when 'Europe/Saratov' then 'Etc/GMT-4'
-        when 'Africa/Casablanca' then 'Etc/GMT-1'
-        when 'Europe/Saratov' then 'Etc/GMT-4'
-        when 'Asia/Atyrau' then 'Etc/GMT-5'
-        when 'Asia/Qostanay' then 'Etc/GMT-6'
-        when 'Asia/Yangon' then 'Asia/Rangoon'
-        when 'Asia/Famagusta' then 'Asia/Nicosia'
-        when 'America/Nuuk' then 'America/Godthab'
-        when 'America/Punta_Arenas' then 'America/Santiago'
-        else cs.timezone
-    end as timezone,
+    cs.timezone,
 
     cs.termination_notice_days,
     
@@ -205,15 +188,7 @@ select
     cs.contractor_signature,
     cs.is_main_income,
     cs.country_specific_check_items_done,
-    case
-        when cs.contract_type in ('global_payroll', 'shield_msa') then
-            iff(cs.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment'), true, false)
-        else
-            iff(cs.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')
-            and cs.completed_at is null
-            and cs.client_signed_at is not null
-            and cs.contractor_signed_at is not null, true, false)
-    end as is_active_now,
+    cs.is_active_now,
     cs.data,
     cs.created_at,
     cs.updated_at,
@@ -224,26 +199,10 @@ select
         when date_trunc('month', i.first_payment_at) = date_trunc('month', current_date) then 'new'
         else 'renewal'
     end as new_or_renewal_payment,
-    case 
-        when cs.termination_notice_days = 0 then '1. 0'
-        when cs.termination_notice_days <= 9 then '2. 1-9'
-        when cs.termination_notice_days >= 10 then '3. 10+'
-    end as termination_notice_days_group,
-    case
-        when cs.client_signed_at is not null 
-            and cs.contractor_signed_at is not null 
-            then datediff('day', cs.created_at, greatest(cs.client_signed_at, cs.contractor_signed_at))
-    end as time_to_countersign,
-    case
-        when datediff('day', current_timestamp(), cs.effective_date) >= 0 then datediff('day', current_timestamp(), cs.effective_date)
-    end as days_to_start,
-    case
-        when datediff('day', current_timestamp(), cs.effective_date) between 0 and 1 then 'a) Starting in 1 day'
-        when datediff('day', current_timestamp(), cs.effective_date) between 2 and 3 then 'b) Starting in 3 days'
-        when datediff('day', current_timestamp(), cs.effective_date) between 4 and 5 then 'c) Starting in 5 days'
-        when datediff('day', current_timestamp(), cs.effective_date) between 6 and 10 then 'd) Starting in 10 days'
-        when datediff('day', current_timestamp(), cs.effective_date) > 10 then 'e) Starting after 10 days'
-    end as days_to_start_bucket,
+    cs.termination_notice_days_group,
+    cs.time_to_countersign,
+    cs.days_to_start,
+    cs.days_to_start_bucket,
     pc.next_payment_due_at,
     pc.payment_cycle_status,
     case
@@ -289,7 +248,7 @@ select
     t.current_tags,
     iff(cfv.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
     iff(cfv.end_date_on_creation is not null, true, false) as has_end_date_on_creation,
-    iff(contract_type_group in ('payg'), pmws.contract_id is not null, null) as has_work_submitted_payg
+    iff(cs.contract_type_group in ('payg'), pmws.contract_id is not null, null) as has_work_submitted_payg
 
 from 
     contracts_with_last_info as cs
