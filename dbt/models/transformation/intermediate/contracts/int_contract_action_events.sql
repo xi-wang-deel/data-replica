@@ -12,7 +12,7 @@ select
     event_id,
     initiated_by_profile_id,
     contract_id,
-    team_id
+    team_id,
 
     -- Strings
     event_type,
