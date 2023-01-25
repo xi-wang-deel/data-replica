@@ -5,6 +5,8 @@
     tags = ["hourly", "fintech"]
 ) }}
 
+{% set grace_period_in_days = 2 %}
+
 with repayments as (
     select
         adv.advance_id,
@@ -14,6 +16,15 @@ with repayments as (
         left join {{ active_snapshot('transactions_snapshot') }} t
             on t.advance_id = adv.advance_id
             and t.transaction_type = 'pay_out'
+    group by 1
+),
+
+advance_timestamps as (
+    select
+        advance_id,
+        min(case when status = 'overdue' then updated_at end) as first_overdue_at, -- This is redundant, since we have due_date already. but we want to track the overdue status...
+        min(case when status = 'paid' then settled_at end) as first_settled_at
+    from {{ ref('advances_snapshot') }}
     group by 1
 )
 
@@ -29,11 +40,22 @@ select
     adv.settled_at,
     adv.declined_at,
     adv.status,
-    case when adv.status = 'overdue' then datediff('day', to_date(adv.due_date), current_date()) > 2 end as is_overdue_for_over_2_days,
+    case when adv.status = 'overdue' then datediff('day', to_date(adv.due_date), current_date()) > {{ grace_period_in_days }} end as is_overdue_for_over_2_days,
+    (at.first_overdue_at is not null) as has_been_overdue,
+    at.first_overdue_at,
+    (at.first_settled_at is not null) as has_been_paid,
+    at.first_settled_at,
     case
         when adv.approved_at is not null and adv.pending_at is null then 'auto_approved'
         when adv.approved_at is not null and adv.pending_at is not null then 'manual_approval'
     end as approval_type,
+    case
+        when adv.status = 'paid' then (datediff('day', to_date(adv.due_date), to_date(adv.settled_at)) <= {{ grace_period_in_days }})
+        when adv.status = 'lost' then false
+        when adv.status = 'overdue' and datediff('day', to_date(adv.due_date), current_date()) > {{ grace_period_in_days }} then false
+        else null
+    end as is_paid_within_grace_period,
+    case when adv.status = 'paid' then datediff('day', adv.due_date, adv.settled_at) end as days_to_repay_against_due_date,
     adv.due_date,
     adv.advance_amount,
     adv.discount_amount,
@@ -58,3 +80,6 @@ from
     {{ active_snapshot('advances_snapshot') }} adv
     left join repayments rep
         on rep.advance_id = adv.advance_id
+    left join advance_timestamps as at
+        on at.advance_id = adv.advance_id
+

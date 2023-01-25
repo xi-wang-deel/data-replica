@@ -51,7 +51,9 @@ select
     -- Timestamps
     paid_at,
     created_at,
-    updated_at
+    updated_at,
+    first_ever_failed_cancelled_at,
+    first_ever_paid_at
 
     -- Semi-structured data
 from {{ ref('fact_withdrawals') }}

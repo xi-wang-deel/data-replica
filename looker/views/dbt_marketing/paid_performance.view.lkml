@@ -32,6 +32,11 @@ view: paid_performance {
       sql: iff(${TABLE}."DAYS_SINCE_LATEST_SPEND" is not null, true, false);;
     }
 
+    dimension: company_size {
+      type: string
+      sql: ${TABLE}."COMPANY_SIZE" ;;
+    }
+
     dimension: campaign {
       type: string
       sql: ${TABLE}."CAMPAIGN" ;;

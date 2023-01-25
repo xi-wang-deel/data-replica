@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_legalpad__h1b_companies_20172021
+    description: |
+      Owner: Elijah Evans
+      Table storing H1b company data from 2017 through 2021
+
+    columns:
+       - name: h1b_company_record_id
+         description: |
+           {{ doc("h1b_company_record_id_lp") }}
+         tests:
+           - unique
+           - not_null

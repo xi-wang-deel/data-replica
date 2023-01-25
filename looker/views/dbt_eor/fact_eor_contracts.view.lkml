@@ -145,6 +145,25 @@ view: fact_eor_contracts {
     ;;
   }
 
+  dimension: mobility_proof_of_work_days_until_expiry {
+    type: number
+    sql: datediff(day, current_date(), ${proof_of_work_expiration_date});;
+  }
+
+  dimension: mobility_proof_of_work_expiration_category {
+    type: string
+    sql: case
+            when ${mobility_proof_of_work_days_until_expiry} <= 0 then 'PoW Expired'
+            when ${mobility_proof_of_work_days_until_expiry} <= 30 and ${mobility_proof_of_work_days_until_expiry} > 0 then '1-30 days until expiry'
+            when ${mobility_proof_of_work_days_until_expiry} <= 60 and ${mobility_proof_of_work_days_until_expiry} > 30 then '31-60 days until expiry'
+            when ${mobility_proof_of_work_days_until_expiry} <= 90 and ${mobility_proof_of_work_days_until_expiry} > 60 then '61-90 days until expiry'
+            when ${mobility_proof_of_work_days_until_expiry} > 90 then '+90 days until expiry'
+            when ${proof_of_work_expiration_date} is null then 'POW expiration date missing'
+        end
+            ;;
+  }
+
+
   #Maciej: Use termination date, if not available use SOW end date
   dimension_group: eor_anticipated_or_realized_end_date {
     type: time
@@ -252,7 +271,7 @@ view: fact_eor_contracts {
   dimension: benefit_class {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: concat(coalesce(${organization.legal_company_name_clean}, ''), ' - ', coalesce(split_part(${health_plan.name}, ' ', 1), '')) ;;
+    sql: concat(coalesce(${organization.legal_company_name_clean}, ''), ' - ', coalesce(split_part(${provider_plan.name}, ' ', 1), '')) ;;
   }
 
   dimension: benefit_effective_date {
@@ -318,7 +337,7 @@ view: fact_eor_contracts {
   dimension: deel_se_configured_health {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: case when ${health_provider.name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
+    sql: case when ${benefit_provider.name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
   }
 
   dimension: insurer_contract_status {
@@ -1408,6 +1427,17 @@ view: fact_eor_contracts {
             AND ${eor_contracts_base.is_fully_countersigned} = true
             AND ${eor_anticipated_or_realized_end_date_date} <= CURRENT_DATE
         THEN 1 END ;;
+    drill_fields: [detail_funnel*]
+    group_label: "EX - Month to date measures"
+  }
+
+  measure: count_contract_end_in_future_mtd {
+    type: sum
+    sql: CASE WHEN
+            iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', to_date(${eor_anticipated_or_realized_end_date_date}))
+            AND ${eor_contracts_base.is_fully_countersigned} = true
+            AND ${eor_anticipated_or_realized_end_date_date} > CURRENT_DATE
+      THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
   }

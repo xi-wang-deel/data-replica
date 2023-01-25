@@ -413,7 +413,20 @@ view: legalpad_visa_cases {
   measure: met_sla_rate {
     type: number
     value_format_name: percent_2
-    sql: ${sum_met_sla} / ${sum_completed_production};;
+    sql: nullif(${sum_met_sla},0) / nullif(${sum_completed_production},0);;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_production_days {
+    type: average
+    value_format_name: decimal_1
+    sql: ${case_production_time};;
+    drill_fields: [detail*]
+  }
+
+  measure: median_production_days {
+    type: median
+    sql: ${case_production_time};;
     drill_fields: [detail*]
   }
 

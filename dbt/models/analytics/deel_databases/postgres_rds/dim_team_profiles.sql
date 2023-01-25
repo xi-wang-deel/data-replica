@@ -5,14 +5,48 @@
     tags = ["postgres_rds_dimensions", "hourly"]
 ) }}
 
-select
-    te.profile_id,
-    te.team_id,
-    te.role,
-    te.approver,
-    te.has_item_approver,
-    te.has_item_adjuster,
-    te._fivetran_deleted,
-    te._fivetran_synced
-from
-    {{ active_snapshot('team_profile_snapshot') }} te
+with team_profile as (
+    select *
+    from {{ active_snapshot('team_profile_snapshot') }}
+),
+
+profile as (
+    select *
+    from {{ active_snapshot('profile_snapshot') }}
+),
+
+team as (
+    select *
+    from {{ active_snapshot('teams_snapshot') }}
+),
+
+final as (
+    select distinct
+        -- IDs
+        team_profile.profile_id,
+        team_profile.team_id,
+        team.organization_id,
+
+        -- Strings
+        team_profile.role,
+        team_profile.approver,
+        profile.name,
+        profile.email,
+
+        -- Booleans
+        team_profile.has_item_approver,
+        team_profile.has_item_adjuster,
+
+        -- Timestamps
+        team_profile._fivetran_deleted,
+        team_profile._fivetran_synced
+
+    from team_profile
+    left join profile
+        on team_profile.profile_id = profile.profile_id
+    left join team
+        on team_profile.team_id = team.team_id
+)
+
+select *
+from final

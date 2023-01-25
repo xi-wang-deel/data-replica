@@ -561,6 +561,14 @@ view: legalpad_salesforce_model {
     drill_fields: [account_name, name, opportunity_name, stage_name]
   }
 
+  measure: sum_amount {
+    group_label: "Opportunities"
+    type: sum
+    sql: ${amount} ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [account_name, name, opportunity_name, stage_name, close_date, amount]
+  }
+
   measure: closed_won_rate {
     group_label: "Ratios"
     type: number

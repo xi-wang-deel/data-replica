@@ -190,6 +190,12 @@ view: fact_eor_employee_onboarding_flows {
     sql: ${TABLE}."EA_SIGNING_PAUSED_REASON" ;;
   }
 
+  dimension: ea_signing_paused_estimated_resume_date {
+    type: date
+    group_label: "EA signing paused details"
+    sql: ${TABLE}."EA_SIGNING_PAUSED_ESTIMATED_RESUME_DATE" ;;
+  }
+
 
 #####################################
 #    ONBOARDING STEPS - TIMESTAMPS  #

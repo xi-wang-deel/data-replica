@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: stg_stripe_sorted__subscription_history
+    description: |
+      Owner:
+      
+      Table storing sorted subscription records from Stripe.
+
+    columns:
+      - name: subscription_id
+        description: |
+          {{ doc("stripe_sorted__subscription_history_subscription_id") }}

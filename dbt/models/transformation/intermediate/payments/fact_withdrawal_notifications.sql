@@ -60,6 +60,26 @@ moved_to_completed as (
     from status_change
     where new_status = 'COMPLETED'
     group by 1
+),
+
+first_response_time as (
+    select
+        withdrawal_notification_id,
+        min(updated_at) as first_response_time
+    from
+        withdrawal_notifications
+    where ops_review_status not in ('PENDING')
+    group by 1
+),
+
+first_completion_time as (
+    select
+        withdrawal_notification_id,
+        min(updated_at) as first_completion_time
+    from
+        withdrawal_notifications
+    where ops_review_status in ('COMPLETED', 'SKIPPED')
+    group by 1
 )
 
 select
@@ -89,9 +109,14 @@ select
     fltw.linked_to_withdrawal_at,
     mtip.moved_to_in_progress_at,
     mtc.moved_to_completed_at,
+    frt.first_response_time,
+    fct.first_completion_time,
+
 
     -- Semi-structured data
     wn.data
+
+
 from
     withdrawal_notifications as wn
     left join first_linked_to_withdrawal as fltw
@@ -100,3 +125,7 @@ from
         on mtip.withdrawal_notification_id = wn.withdrawal_notification_id
     left join moved_to_completed as mtc
         on mtc.withdrawal_notification_id = wn.withdrawal_notification_id
+    left join first_response_time as frt
+        on frt.withdrawal_notification_id = wn.withdrawal_notification_id
+    left join first_completion_time as fct
+        on fct.withdrawal_notification_id = wn.withdrawal_notification_id

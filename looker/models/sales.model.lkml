@@ -69,8 +69,17 @@ explore: salesforce_activities {
     sql_on: ${organization.account_id} = ${salesforce_activities.account_id} ;;
   }
 
+  join: salesforce_model {
+    from: salesforce_model
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_model.account_owner_id} = ${salesforce_activities.owner_id} ;;
+  }
+
 
 }
+
+explore: revops_comission_calculation {}
 
 explore: salesforce_model {
   join: opportunity_owner {
@@ -147,6 +156,7 @@ explore: dim_crediting_multipliers {
 explore: dim_sales_quotas {
   required_access_grants: [can_access_crediting_data]
 }
+
 
 ###############################
 ## - Dev Ops KPI Data Pack - ##

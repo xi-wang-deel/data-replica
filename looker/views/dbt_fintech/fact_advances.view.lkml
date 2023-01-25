@@ -77,6 +77,13 @@ view: fact_advances {
   dimension: is_overdue_for_over_2_days {
     type: yesno
     sql: ${TABLE}."IS_OVERDUE_FOR_OVER_2_DAYS" ;;
+    description: "Only relevant for advances currently in overdue status."
+  }
+
+  dimension: is_repaid_within_2_days_past_due_date {
+    type: yesno
+    sql: ${TABLE}."IS_PAID_WITHIN_GRACE_PERIOD";;
+    description: "Takes into account only repaid advances"
   }
 
   dimension: approval_type {
@@ -97,6 +104,12 @@ view: fact_advances {
       year
     ]
     sql: ${TABLE}."DUE_DATE" ;;
+  }
+
+  dimension: days_to_repay_against_due_date {
+    type: number
+    sql: ${TABLE}."DAYS_TO_REPAY_AGAINST_DUE_DATE" ;;
+    description: "Number of days that can be negative (advance is repaid before due date) or positive (advance repaid after due date)."
   }
 
   dimension: advance_amount {
@@ -188,6 +201,25 @@ view: fact_advances {
   ######################
   #  MEASURES
   ######################
+
+  measure: count_advance_not_repaid_2_days_past_due_date {
+    type: sum
+    sql: case
+          when not ${is_repaid_within_2_days_past_due_date} then 1
+          else 0
+        end;;
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_amount_not_repaid_2_days_past_due_date {
+    type: sum
+    sql: case
+          when not ${is_repaid_within_2_days_past_due_date} then ${advance_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
 
   measure: count_is_overdue_for_over_2_days {
     type: sum

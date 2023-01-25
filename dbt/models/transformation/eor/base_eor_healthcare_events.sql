@@ -79,6 +79,29 @@ healthcare_enrollments_monthly as (
             from {{ ref('eor_contract_snapshot') }} i
             where o.eor_contract_id = i.eor_contract_id and i.dbt_valid_from <= last_day(dates.date_month)::timestamp)
         and o.health_insurance_last_ingest_at between dates.date_month and last_day(dates.date_month)
+        -- deprecated and moved to public.eor_contract_benefits from '2023-01-09'
+    
+    union all
+
+    select
+        ec.contract_id,
+        ecb.eor_contract_id,
+        dates.date_month as date_month,
+        ecb.final_employee_contribution as premium_paid,
+        ecb.employee_selected_plan_id as employee_selected_health_plan_id,
+        ecb.status as enrollment_status
+    from
+        {{ ref('eor_contract_benefits_snapshot') }} ecb  -- first created_at field on '2023-01-09'
+        left join {{ active_snapshot('eor_contract_snapshot') }} ec
+        join dates
+    where
+        ecb.deleted_at is null
+        and ecb._fivetran_deleted = false
+        and ecb.dbt_valid_from = (
+            select max(i.dbt_valid_from)
+            from {{ ref('eor_contract_benefits_snapshot') }} i
+            where ecb.eor_contract_id = i.eor_contract_id and i.dbt_valid_from <= last_day(dates.date_month)::timestamp)
+        and ecb.last_ingest_at between dates.date_month and last_day(dates.date_month)
 ),
 
 new_health_enrolments as (

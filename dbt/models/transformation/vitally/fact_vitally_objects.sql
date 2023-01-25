@@ -60,6 +60,8 @@ vitally_objects_expanded as (
         iff(current_organization_id is not null, vac.health_score, null) as health_score,
         iff(current_organization_id is not null, vac.is_contacted_in_last_30d, null) as is_contacted_in_last_30d,
         iff(current_organization_id is not null, vac.has_responded_in_last_30d, null) as has_responded_in_last_30d,
+        vo.is_qbr_declined,
+        vac.is_organization_churned_vitally,
         vo.due_date,
         vo.completed_date,
         vac.last_outbound_message_at,

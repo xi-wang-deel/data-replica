@@ -47,9 +47,12 @@ select
     wn.moved_to_in_progress_at,
     wn.moved_to_completed_at,
     p.created_at as linked_payment_created_at,
+    wn.first_response_time,
+    wn.first_completion_time,
 
     -- Semi-structured data
     wn.data
+
 from
     withdrawal_notifications as wn
     left join payments as p

@@ -265,6 +265,20 @@ view: churn_contracts {
     sql: ${TABLE}."IS_ORG_FIRST_MONTH" ;;
   }
 
+  dimension: is_org_integrated {
+    group_label: "Organization Dimensions"
+    description: "Boolean that displays if the organization has any integration enabled the month prior to analysed month."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_INTEGRATED" ;;
+  }
+
+  dimension: org_integration_types {
+    group_label: "Organization Dimensions"
+    description: "List of integration types the organization had the month prior to the analysed month"
+    type: string
+    sql: ${TABLE}."ORG_INTEGRATION_TYPES" ;;
+  }
+
   dimension: local_currency {
     group_label: "Contract Dimensions"
     description: "List of local currencies for a contract's revenue records in a given month."
@@ -388,14 +402,6 @@ view: churn_contracts {
     sql: ${TABLE}."MRR_UPSELL" ;;
     link: {label: "Organization Details"  url: "{{ organization_monthly_MRR_details._link }}"}
     link: {label: "Contract Details"      url: "{{ contract_monthly_MRR_details._link }}"}
-  }
-
-  measure: pct_churned_mrr_reasons_provided {
-    group_label: "MRR Measures"
-    description: "% of churned MRR with the reason provided in vitally"
-    type: number
-    value_format_name: percent_2
-    sql: sum(case when ${TABLE}."CHURNED_REASON" not in ('null', '  ', 'No Value') and ${TABLE}."CHURNED_REASON" is not null then ${TABLE}."MRR_NO_PAYMENT" else 0 end) / sum(${TABLE}."MRR_NO_PAYMENT") ;;
   }
 
   dimension: organization_activity_type {
@@ -630,8 +636,7 @@ view: churn_contracts {
     sql: ${contract_activity_type} in ('price up', 'return price up');;
   }
 
-
-    measure: contract_MRR_details {
+  measure: contract_MRR_details {
     drill_fields: [contract_MRR_details*]
     hidden:yes
     sql: 1=1 ;;
@@ -672,6 +677,7 @@ view: churn_contracts {
     fields: [
       contract_id,
       organization_id,
+      dim_organization.company_name,
       count_distinct_months,
       sum_mrr_expected,
       sum_mrr_realized,
@@ -685,6 +691,7 @@ view: churn_contracts {
       contract_id,
       contract_type_group,
       organization_id,
+      dim_organization.company_name,
       contract_activity_type,
       contract_completed_date,
       contract_end_type,
@@ -699,6 +706,7 @@ view: churn_contracts {
   set: organization_MRR_details {
     fields: [
       organization_id,
+      dim_organization.company_name,
       count_distinct_months,
       sum_mrr_new,
       sum_mrr_expected,
@@ -716,6 +724,7 @@ view: churn_contracts {
   set: organization_monthly_MRR_details {
     fields: [
       organization_id,
+      dim_organization.company_name,
       organization_activity_type,
       analysed_month_date,
       sum_mrr_new,
@@ -734,6 +743,7 @@ view: churn_contracts {
   set: organization_contract_details {
     fields: [
       organization_id,
+      dim_organization.company_name,
       count_distinct_months,
       count_contracts_new,
       count_contracts_expected,
@@ -750,6 +760,7 @@ view: churn_contracts {
   set: organization_monthly_contract_details {
     fields: [
       organization_id,
+      dim_organization.company_name,
       organization_activity_type,
       analysed_month_date,
       count_contracts_new,
@@ -763,6 +774,5 @@ view: churn_contracts {
       count_contracts_retained
     ]
   }
-
 
 }

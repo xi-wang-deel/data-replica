@@ -552,6 +552,8 @@ models:
           description: Day of the performance metrics aggregated
           tests:
             - not_null
+        - name: company_size
+          description: '{{ doc("company_size_segment") }}'
         - name: campaign
           description: Name of campaign specified in campaign platform
           tests:

@@ -2,11 +2,14 @@ connection: "snowflake_analytics"
 
 # Standard includes
 include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_mobility/*.view.lkml"
 #include: "../views/dbt_product_legalpad/*.view.lkml"
 #include: "../views/dbt_sales_legalpad/*/*.view.lkml"
+include: "../views/dbt_emails/*.view.lkml"
+include: "../views/dbt_eor/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -27,5 +30,27 @@ explore: legalpad_visa_cases {
     type: left_outer
     relationship: one_to_many
     sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_visa_submissions.sf_case_id} ;;
+  }
+}
+
+explore: deel_customer_h1_b_activity {
+  label: "Deel Customer H1B Activity"
+  view_label: "Deel Customer H1B Activity"
+  join: dim_organization {
+    from: dim_organization
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_customer_h1_b_activity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
+explore: legalpad_case_revenue {
+  label: "Legalpad Case Revenue per Employee"
+  view_label: "Legalpad Case Revenue per Employee"
+  join: legalpad_visa_cases {
+    from: legalpad_visa_cases
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${legalpad_visa_cases.beneficiary_id} = ${legalpad_case_revenue.sf_case_id} ;;
   }
 }

@@ -1768,6 +1768,20 @@ issue_domain as (
         and ifh.value is not null
 ),
 
+components_health_design_system as (
+    select
+        ifh.issue_id,
+        fo.name as components_health
+    from
+         {{ source('jira','issue_field_history') }} as ifh
+    left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_12384')
+        and ifh.is_active
+        and ifh.value is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -1999,7 +2013,8 @@ combine as (
         end as ea_redlining_contract_oid,
         ido.issue_domain,
         iff(laba.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated,
-        cti.customer_tier
+        cti.customer_tier,
+        ch.components_health
 
     from
         issues as ilsp
@@ -2191,6 +2206,8 @@ combine as (
             on ilsp.issue_id = coid.issue_id
         left join customer_tier as cti
             on ilsp.issue_id = cti.issue_id
+        left join components_health_design_system as ch
+            on ch.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -2344,7 +2361,8 @@ select
     ea_redlining_contract_oid,
     issue_domain,
     is_l3_escalated,
-    customer_tier
+    customer_tier,
+    components_health
 
 from combine
 

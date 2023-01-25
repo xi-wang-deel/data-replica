@@ -5,21 +5,21 @@
     tags = ["health_care", "eor"],
     unique_key = 'contract_id',
     strategy = 'check',
-    check_cols = ['contract_id', 'salary', 'salary_effective_at', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider'],
+    check_cols = ['contract_id', 'salary', 'salary_effective_at', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider', 'residential_country_code'],
 ) }}
 
 select
-    -- Enrolments
+    -- All enrolments
     c.contract_id,
     c.contract_oid,
     ec.eor_contract_id,
-    ec.health_plan_id,
+    ecb.client_selected_plan_id as health_plan_id,
     ec.employment_country,
     eor.eor_type,
     eor.eor_name,
     org.name as company_name,
-    hpro.name as health_provider,
-    hp.name as health_plan, 
+    bp.name as health_provider,
+    pp.name as health_plan, 
     coalesce(ec.actual_start_date, c.effective_date) as benefit_start_date,
     iff(ec.end_date < current_date(), coalesce(term.end_date, ec.end_date), term.end_date) as confirmed_benefit_end_date,
     c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_list,
@@ -30,10 +30,10 @@ select
         else 'Inactive'
     end as status,
     -- Personal details
-    ec.employee_legal_name,
-    p.first_name,
-    coninfo.middle_name,
-    p.last_name,
+    trim(ec.employee_legal_name) as employee_legal_name,
+    coalesce(iff(trim(p.first_name) = '', null, trim(p.first_name)), split_part(trim(ec.employee_legal_name), ' ', 1)) as first_name,
+    iff(trim(coninfo.middle_name) = '', null, trim(coninfo.middle_name)) as middle_name,
+    coalesce(iff(trim(p.last_name) = '', null, trim(p.last_name)), split_part(trim(ec.employee_legal_name), ' ', -1)) as last_name,
     p.birth_date,
     p.street,
     case
@@ -57,8 +57,9 @@ select
     ec.salary_effective_at,
 
     -- Sterling (Canada)
-    p.residential_province,
-    p.residential_country,
+    coalesce(p.residential_province, ec.employment_state) as residential_province,
+    p.residential_country as residential_country_code,
+    coalesce(rescoun.name, coun.name) as residential_country,
     coalesce(ec.employment_state, p.residential_province) as working_province,
     coun.name as working_country,
     org.legal_company_name_clean,
@@ -68,7 +69,7 @@ select
     ec.health_setting_cover_dependents
 from 
     {{ ref('fact_eor_contracts') }} ec
-    left join {{ ref('dim_eors') }} eor 
+    left join {{ ref('dim_eors') }} eor
         on ec.eor_id = eor.eor_id
     left join {{ ref('fact_contracts') }} c
         on ec.contract_id = c.contract_id
@@ -78,12 +79,12 @@ from
         on ec.employee_profile_id = p.profile_id
     left join {{ ref('dim_organization') }} org
         on c.organization_id = org.organization_id
-    left join {{ ref('dim_health_plan') }} hp
-        on ec.health_plan_id = hp.health_plan_id
-    left join {{ ref('dim_health_plan_groups') }} hpg
-        on hp.health_plan_group_id = hpg.health_plan_group_id
-    left join {{ ref('dim_health_provider') }} hpro
-        on hpg.health_provider_id = hpro.health_provider_id
+    left join {{ ref('fact_eor_contract_benefits')}} ecb
+        on ec.eor_contract_id = ecb.eor_contract_id
+    left join {{ ref('dim_provider_plans') }} pp
+        on ecb.client_selected_plan_id = pp.provider_plan_id
+    left join {{ ref('dim_benefit_providers') }} bp
+        on pp.benefit_provider_id = bp.benefit_provider_id
     left join {{ ref('fact_eor_terminations') }} term
         on ec.eor_contract_id = term.eor_contract_id
         and term.status != 'CANCELLED'
@@ -92,7 +93,7 @@ from
     left join {{ ref('dim_country') }} coun
         on ec.employment_country = coun.alpha_2
     left join {{ ref('dim_country') }} rescoun
-        on ec.employment_country = rescoun.alpha_2
+        on p.residential_country = rescoun.alpha_2
 where 
     ec.is_fully_countersigned = true
     and is_insurer_list = true

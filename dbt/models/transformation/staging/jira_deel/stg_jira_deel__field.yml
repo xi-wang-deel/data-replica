@@ -1,0 +1,36 @@
+version: 2
+
+models:
+
+  - name: stg_jira_deel__field
+    description: |
+      Data Owner:
+      DEV Owner:
+      This model is for storing the active records for the JIRA's field table from Deel's instance.
+
+      The table contains system information about the Jira issue field such as ID, name (as it is displayed in Jira UI), whether it is custom, and whether it is an array field.
+
+    columns:
+      - name: id
+        description: |
+            {{ doc("jira_deel_field__id") }}
+
+      - name: name
+        description: |
+            {{ doc("jira_deel_field__name") }}
+
+      - name: is_custom
+        description: |
+            {{ doc("jira_deel_field__is_custom") }}
+
+      - name: is_array
+        description: |
+            {{ doc("jira_deel_field__is_array") }}
+
+      - name: _fivetran_deleted
+        description: |
+            {{ doc("jira_deel_field___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+            {{ doc("jira_deel_field___fivetran_synced") }}
