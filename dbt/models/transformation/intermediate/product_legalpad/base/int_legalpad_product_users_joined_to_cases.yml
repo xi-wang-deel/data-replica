@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: base_users_joined_to_cases
+  - name: int_legalpad_product_users_joined_to_cases
     description: |
       Owner: Elijah Evans
       
