@@ -2,7 +2,8 @@
     materialized = "incremental",
     schema = "heap",
     tags = ["daily", "heap"],
-    unique_key = "heap_event_id"
+    unique_key = "heap_event_id",
+    on_schema_change = "sync_all_columns"
 ) }}
 
 select
@@ -83,7 +84,9 @@ select
     social as parameter_social,
     perk_company_name as parameter_perk_company_name,
     variant as parameter_variant,
-    experiment as parameter_experiment
+    experiment as parameter_experiment,
+    source as parameter_source,
+    product as parameter_product
 from
     {{ source('heap', 'interaction') }}
 {% if is_incremental() %}
