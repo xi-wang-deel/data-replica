@@ -47,3 +47,4 @@ with cases as (
 
 select *
 from cases
+where case_id is not null

@@ -74,7 +74,7 @@ join_to_unique_question_spine as (
         customer_answers.deleted_at,
         customer_answers.updated_at
     from
-        { ref("legalpad_product_unique_question_set")} as unique_question_spine
+        {{ ref("legalpad_product_unique_question_set") }} as unique_question_spine
         left join customer_answers
             on (
                 customer_answers.form_id = unique_question_spine.form_id
