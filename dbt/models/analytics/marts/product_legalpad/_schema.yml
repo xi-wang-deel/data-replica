@@ -32,16 +32,16 @@ models:
           - unique
           - not_null
 
-  - name: legalpad_product_questionnaire_progress
+  - name: legalpad_product_cases
     description: | 
       Data Owner: Elijah Evans
       
       DEV Owner:
       
-      This model is for storing transformed data on a user's progress through their intakes in the LP product.
+      This model is for storing transformed data on each case in the LP product.
 
     columns:
-      - name: unique_id
+      - name: case_id
         tests:
           - unique
           - not_null
@@ -58,6 +58,20 @@ models:
       - name: lp_product_event_id
         description: |
           {{ doc("lp_product_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: legalpad_product_unique_question_set
+    description: | 
+      Data Owner: Elijah Evans
+      
+      DEV Owner:
+      
+      This model is for storing a unique set of questions for each visa in the LP product.
+
+    columns:
+      - name: unique_id
         tests:
           - unique
           - not_null
