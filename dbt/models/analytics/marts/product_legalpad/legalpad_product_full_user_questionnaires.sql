@@ -88,4 +88,3 @@ join_to_unique_question_spine as (
 select distinct *
 from join_to_unique_question_spine
 where answer_id is not null
-order by case_id, section_id, question_id
