@@ -35,7 +35,10 @@ from
         on tr.currency = c.to_currency
         and inv.paid_at::date = c.conversion_date
 where 
-      inv.is_paid = true
+    (inv.is_paid = true
+    or (inv.status = 'processing'
+        and inv.paid_at is not null)
+    or (inv.processed_at is not null))
       and tr.transaction_type = 'pay_in'
       and tr.created_at between '2000-01-01' and '2021-04-22'
       and inv.root_invoice_id is null
