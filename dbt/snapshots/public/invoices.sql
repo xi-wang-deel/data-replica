@@ -56,6 +56,7 @@ select
     period_end,
     period_start,
     payment_processed_at,
+    processed_at,
 
     is_early_paid,
     is_paid_to_contractor,
