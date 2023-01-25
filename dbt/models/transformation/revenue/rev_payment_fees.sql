@@ -39,8 +39,8 @@ where
     or (inv.status = 'processing'
         and inv.paid_at is not null)
     or (inv.processed_at is not null))
-      and tr.transaction_type = 'pay_in'
-      and tr.created_at between '2000-01-01' and '2021-04-22'
-      and inv.root_invoice_id is null
-      and inv.payment_method is not null
-      and inv.fee != 0
+    and tr.transaction_type = 'pay_in'
+    and tr.created_at between '2000-01-01' and '2021-04-22'
+    and inv.root_invoice_id is null
+    and inv.payment_method is not null
+    and inv.fee != 0
