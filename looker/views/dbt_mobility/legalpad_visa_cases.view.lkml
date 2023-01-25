@@ -39,7 +39,7 @@ view: legalpad_visa_cases {
 
   dimension: primary_product_type {
     type: string
-    sql: ${TABLE}."primary_product_type" ;;
+    sql: ${TABLE}."PRIMARY_PRODUCT_TYPE" ;;
   }
 
   dimension: app2_contact_gdrive_url {
