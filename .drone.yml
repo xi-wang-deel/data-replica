@@ -2,6 +2,10 @@ kind: pipeline
 type: kubernetes
 name: data-CICD
 
+resources:
+  requests:
+    cpu: 4000
+    memory: '8Gi'
 node_selector:
   eks.amazonaws.com/nodegroup: automation
 
