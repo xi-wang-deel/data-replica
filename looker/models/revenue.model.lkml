@@ -69,7 +69,6 @@ explore: revenues {
     ]
   }
 
-
   join: org_country {
     from:  dim_country
     relationship: many_to_one
@@ -78,8 +77,9 @@ explore: revenues {
 
   join: employment_country {
     from:  dim_country
+    type: full_outer
     relationship: many_to_one
-    sql_on: ${eor_grid_revenue_details.employment_country} = ${employment_country.alpha_2} ;;
+    sql_on: ${revenue_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
   }
 
   join: account_owner {
