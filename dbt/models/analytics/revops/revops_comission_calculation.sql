@@ -170,7 +170,7 @@ final as (
         contracts as tc
         left join revenues as tr
             on tc.contract_id = tr.contract_id
-    where rev_in_usd > 0
+    where tr.rev_in_usd > 0
 )
 
 select * from final
