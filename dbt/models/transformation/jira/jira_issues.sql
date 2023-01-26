@@ -1795,6 +1795,30 @@ sla_target_end as (
         and ifh.is_active ilike '%true%'
 ),
 
+gm_country as (
+    select
+        ifh.issue_id,
+        fo.name as gm_country
+    from
+         {{ source('jira','issue_field_history') }} as ifh
+    left join {{ source('jira','field_option') }} as fo
+            on fo.id::string = ifh.value::string
+    where
+        lower(ifh.field_id) in ('customfield_11145')
+        and ifh.is_active
+        and ifh.value is not null
+),
+
+gm_visa_type as (
+    select
+        multi2.issue_id,
+        array_agg(multi2.value) as gm_visa_type_array
+    from {{ source('jira','issue_multiselect_history') }} as multi2
+    where multi2.is_active ilike '%true%'
+    and multi2.field_id = 'customfield_11104'
+    group by 1
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -2028,7 +2052,9 @@ combine as (
         iff(laba.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated,
         cti.customer_tier,
         ch.components_health,
-        ste.sla_target_end
+        ste.sla_target_end,
+        gmc.gm_country,
+        gmvt.gm_visa_type_array
 
     from
         issues as ilsp
@@ -2224,6 +2250,10 @@ combine as (
             on ch.issue_id = ilsp.issue_id
         left join sla_target_end as ste
             on ste.issue_id = ilsp.issue_id
+        left join gm_country as gmc
+            on gmc.issue_id = ilsp.issue_id
+        left join gm_visa_type as gmvt
+            on gmvt.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -2379,7 +2409,9 @@ select
     is_l3_escalated,
     customer_tier,
     components_health,
-    sla_target_end
+    sla_target_end,
+    gm_country,
+    gm_visa_type_array
 
 from combine
 
