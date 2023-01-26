@@ -130,14 +130,14 @@ invitation_sent_at as (
                 when invited_contractor_email is not null
                 then created_at
             end) as contractor_invited_at,
-
-        -- INVITE_CONTRACT can refer to the invitation sent to the contractor or the invitation sent to the client
         max(case
                 when invited_client_email is not null
                 then created_at
             end) as client_invited_at
 
     from {{ ref('int_contract_action_events') }}
+
+    -- INVITE_CONTRACT can refer both to the invitation sent to the contractor or the invitation sent to the client
     where event_action = 'INVITE_CONTRACTOR'
     group by 1
 )
