@@ -42,6 +42,8 @@ models:
 
     columns:
       - name: case_id
+        description: |
+          {{ doc("case_id_lp") }}
         tests:
           - unique
           - not_null

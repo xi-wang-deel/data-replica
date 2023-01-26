@@ -29,4 +29,3 @@ with unique_question_spine as (
 
 select *
 from unique_question_spine
-order by section_id asc, question_id asc

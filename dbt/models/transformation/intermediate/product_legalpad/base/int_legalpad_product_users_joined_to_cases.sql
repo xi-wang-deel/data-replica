@@ -28,7 +28,7 @@ with users_clean as (
         and is_staff = false
         and is_active = true
         and is_superuser = false
-        and user_full_name not in {{ var("test_users") }}
+        and user_full_name not in {{ var("legalpad_test_users") }}
 ),
 
 case_owners as (

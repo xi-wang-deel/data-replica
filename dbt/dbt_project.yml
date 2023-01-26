@@ -45,7 +45,7 @@ vars:
   lookup_date: null # Lookup date variable used in the dat_snapshot() macro. E.g: --vars '{"lookup_date": "2021-12-28 06:50:00"}'
   raw_db: DEV_RAW
   netsuite_looker_threshold: 0.01 # Threshold used in Looker <> Netsuite revenue comparison. $0.01 change is acceptable
-  test_users: ('Grigor Gevorgyan', 'Michelle Shum', 'Grigor Gevorgyan Grigor Gevorgyan', 'Georgi Test', 'Mariam Zatikyan', 'Mer Meri', 'Elina Arzumanyan', 'Elin Arz', 'ElinELIN Arz', 'Elin arz', 'Elin El changed')
+  legalpad_test_users: ('Grigor Gevorgyan', 'Michelle Shum', 'Grigor Gevorgyan Grigor Gevorgyan', 'Georgi Test', 'Mariam Zatikyan', 'Mer Meri', 'Elina Arzumanyan', 'Elin Arz', 'ElinELIN Arz', 'Elin arz', 'Elin El changed')
   legalpad_active_sales_team: ('Ahmed Mousa','Alix Cayce','Elisabeth Hoots','Anastasia Pocotilo','Ekaterina Gorbachyova','Josh Blay','Giovanni Henao' )
   general_lead_source: ('SDR Prospecting', 'Referral', 'Organic Traffic', 'Calendly', 'LinkedIn', 'Accelerator / Perk','Techstars', 'EB-2.com' , 'Unknown', 'Deel Customer', 'Email Marketing', 'Website', 'Apollo',
                 'Earned Traffic', 'Word of mouth', 'AE Prospecting', 'O-1 Paid Campaign', 'Outbound Email', null, 'Parachutelist', 'Cyberleads-Winrose')

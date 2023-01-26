@@ -43,8 +43,9 @@ with cases as (
         app2_case_url
     from
         {{ ref("int_legalpad_product_users_joined_to_cases") }}
+    where
+        case_id is not null
 )
 
 select *
 from cases
-where case_id is not null

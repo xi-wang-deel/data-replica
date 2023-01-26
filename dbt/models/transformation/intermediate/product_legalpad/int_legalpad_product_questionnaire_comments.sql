@@ -73,4 +73,4 @@ comment_to_questionnaire_join as (
 
 select *
 from comment_to_questionnaire_join
-where beneficiary_name not in {{ var("test_users") }}
+where beneficiary_name not in {{ var("legalpad_test_users") }}
