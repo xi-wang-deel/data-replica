@@ -1,7 +1,7 @@
 {{
   config(
     materialized = 'incremental',
-    unique_key = 'event_id',
+    unique_key = 'contract_action_event_id',
     schema = 'contracts',
     tags = ['hourly']
   )
@@ -9,7 +9,7 @@
 
 select
     -- IDs
-    event_id,
+    contract_action_event_id,
     initiated_by_profile_id,
     contract_id,
     team_id,
@@ -19,6 +19,8 @@ select
     event_action,
     ip,
     profile_name,
+    invited_contractor_email,
+    invited_client_email,
 
     -- Numerics
 
@@ -27,10 +29,9 @@ select
     -- Dates
 
     -- Timestamps
-    created_at,
+    created_at
 
     -- Semi-structured data
-    data
 
 from {{ ref('stg_deel_public__contract_action_events') }}
 

@@ -127,17 +127,18 @@ invitation_sent_at as (
 
         -- taking the last invitation in case of multiple invitations sent
         max(case
-                when event_action = 'INVITE_CONTRACTOR' and data['contract']['invitedContractorEmail']::text is not null
+                when invited_contractor_email is not null
                 then created_at
             end) as contractor_invited_at,
 
         -- INVITE_CONTRACT can refer to the invitation sent to the contractor or the invitation sent to the client
         max(case
-                when event_action = 'INVITE_CONTRACTOR' and data['contract']['invitedClientEmail']::text is not null
+                when invited_client_email is not null
                 then created_at
             end) as client_invited_at
 
     from {{ ref('int_contract_action_events') }}
+    where event_action = 'INVITE_CONTRACTOR'
     group by 1
 )
 

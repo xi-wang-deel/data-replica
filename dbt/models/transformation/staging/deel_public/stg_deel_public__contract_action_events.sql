@@ -8,7 +8,7 @@
 
 select
     -- IDs
-    id as event_id,
+    id as contract_action_event_id,
     initiated_by_profile_id,
     contract_id,
     team_id,
@@ -18,6 +18,8 @@ select
     reason as event_action,
     ip,
     profile_name,
+    data['contract']['invitedContractorEmail']::text as invited_contractor_email,
+    data['contract']['invitedClientEmail']::text as invited_client_email,
 
     -- Numerics
 
@@ -26,10 +28,9 @@ select
     -- Dates
 
     -- Timestamps
-    created_at,
+    created_at
 
     -- Semi-structured data
-    data
 
 from {{ source('deel_public', 'contract_action_events') }}
 
