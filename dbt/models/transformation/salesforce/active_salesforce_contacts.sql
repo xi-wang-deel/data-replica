@@ -84,7 +84,7 @@ select
     c.of_scheduled_demos_c as of_scheduled_demos,
     c.of_completed_demos_c as of_completed_demos,
     c.heap_id_c as heap_user_id,
-    coalesce(hr1.first_hris_meeting_date, hr2.first_hris_meeting_date) as first_hris_meeting_date,
+    coalesce(hr1.first_hris_meeting_date, hr2.first_hris_meeting_date, hr3.first_hris_meeting_date) as first_hris_meeting_date,
     o.opp_stage_name,
     o.opportunity_id,
     o.account_id as opp_account_id,
@@ -116,9 +116,12 @@ left join --raw.deel_public.users as u
         {{ source('deel_public','users') }} as u
     on c.email = u.normalizedemail
 left join hris_meeting hr1
-    on hr1.what_id = c.id --if what_id is lead, matching on contact_id
+    on hr1.what_id = c.id --if what_id is contact, matching on contact_id
 left join hris_meeting hr2
-    on hr2.account_id = o.account_id --if what_id is not lead, matching on account_id
+    on hr2.what_id = o.account_id --if what_id is not contact, matching on account_id
+left join hris_meeting hr3
+    on hr3.account_id = o.account_id --if what_id is null, matching on account_id
+    and hr3.what_id is null
 where c.name not ilike '%test%'
     and c.email not ilike '%test%'
     and c.email not ilike '%deel%'
