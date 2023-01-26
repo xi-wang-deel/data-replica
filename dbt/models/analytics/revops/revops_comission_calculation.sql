@@ -98,7 +98,6 @@ rev_table_without_eor as (
             on fr.invoice_id = fi.invoice_id
     where
         fr.revenue_stream_id in (5,28, 29, 34)
-        and rev_in_usd > 0
     qualify dense_rank() over (partition by fr.contract_id, rs.revenue_stream_id order by fr.revenue_date, fr.invoice_id) = 1
 
     union all
@@ -171,6 +170,7 @@ final as (
         contracts as tc
         left join revenues as tr
             on tc.contract_id = tr.contract_id
+    where rev_in_usd > 0
 )
 
 select * from final
