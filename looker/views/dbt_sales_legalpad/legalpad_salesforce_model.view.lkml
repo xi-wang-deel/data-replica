@@ -126,6 +126,21 @@ view: legalpad_salesforce_model {
     sql: ${TABLE}."CREATED_DATE" ;;
   }
 
+  dimension_group: create_date {
+    type:  time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: case when ${TABLE}."CREATED_DATE" is not null then ${TABLE}."CREATED_DATE"
+        when ${TABLE}."CREATED_DATE" is null then ${TABLE}."OPP_CREATED_DATE"
+        else null end ;;
+  }
+
   dimension: days_from_qualified_to_booked {
     type: number
     sql: ${TABLE}."DAYS_FROM_QUALIFIED_TO_BOOKED" ;;
@@ -541,6 +556,14 @@ view: legalpad_salesforce_model {
     drill_fields: [account_name, name, opportunity_name, stage_name]
   }
 
+  measure: lead_count {
+    group_label: "Lead"
+    type: sum
+    sql:
+      case when ${lead_id} is not null
+            then 1 else 0 end ;;
+    drill_fields: [created_date_date, lead_source, account_name, name, opportunity_name, stage_name]
+  }
 
   measure: opp_closed {
     group_label: "Opportunities"
