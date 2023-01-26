@@ -6,6 +6,7 @@ resources:
   requests:
     cpu: 4000
     memory: '8Gi'
+    #dummy
 node_selector:
   eks.amazonaws.com/nodegroup: automation
 
