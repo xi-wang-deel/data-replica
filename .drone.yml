@@ -270,7 +270,7 @@ steps:
       touch "$PRIVATE_KEY_PATH"
       chmod 777 "$PRIVATE_KEY_PATH"
       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
-      pip3 install -r orchestration/adhoc_sql/requirements.txt
+      pip3 -q install -r orchestration/adhoc_sql/requirements.txt
       python3 orchestration/adhoc_sql/run_sql.py adhoc-tests
   environment:
     <<: *ci-common
@@ -291,7 +291,7 @@ steps:
       touch "$PRIVATE_KEY_PATH"
       chmod 777 "$PRIVATE_KEY_PATH"
       echo "$SNOWFLAKE_DRONE_USER_PRIVATE_KEY" >> "$PRIVATE_KEY_PATH"
-      pip3 install -r orchestration/dbt_test/requirements.txt
+      pip3 -q install -r orchestration/dbt_test/requirements.txt
       python3 orchestration/dbt_test/model_test.py
   environment:
     <<: *ci-common
@@ -304,7 +304,7 @@ steps:
       - pull_request
   commands:
     - |
-      pip3 install -r orchestration/python_lint/requirements.txt
+      pip3 -q install -r orchestration/python_lint/requirements.txt
       flake8 --config=orchestration/python_lint/.flake8  . 
 
 - name: sql lint
@@ -347,7 +347,7 @@ steps:
   commands:
     - |
       export PYTHONPATH=/drone/src/orchestration
-      pip3 install -r orchestration/looker_test/requirements.txt
+      pip3 -q install -r orchestration/looker_test/requirements.txt
       python3 orchestration/looker_test/lookml_test.py
   environment:
     <<: *ci-common
@@ -377,7 +377,7 @@ steps:
   commands:
     - |
       export PYTHONPATH=/drone/src/orchestration
-      pip3 install -r orchestration/looker_test/requirements.txt
+      pip3 -q install -r orchestration/looker_test/requirements.txt
       python3 orchestration/looker_test/force_release_drone_user.py
   environment:
     <<: *ci-common

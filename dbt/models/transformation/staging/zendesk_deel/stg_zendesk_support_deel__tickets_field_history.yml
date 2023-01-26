@@ -1,0 +1,35 @@
+version: 2
+
+models:
+
+  - name: stg_zendesk_support_deel__tickets_field_history
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+      Ticket Field History table shows all changelogs for each ticket
+      Table links many-to-many fields & tickets and therefore has no primary key.
+      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_fields/#list-ticket-field-options
+
+    columns:
+
+      - name: field_name
+        description: |
+          {{ doc("zendesk_support_deel_tickets_field_history__field_name") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+
+      - name: updated
+        description: |
+          {{ doc("zendesk_support_deel_tickets_field_history__updated") }}
+
+      - name: user_id
+        description: |
+          {{ doc("zendesk_support_deel_users__user_id") }}
+
+      - name: value
+        description: |
+          {{ doc("zendesk_support_deel_tickets_field_option__value") }}

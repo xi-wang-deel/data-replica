@@ -28,8 +28,6 @@ with source as (
         deleted_at as comment_deleted_at,
         _fivetran_synced
     from {{ source('app2', 'comments_comment') }}
-    where
-        _fivetran_deleted = false
     )
 
 select *

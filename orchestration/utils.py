@@ -54,11 +54,11 @@ def get_pr_files(wanted_folders: list = None) -> dict:
         raise Exception("No PR number found")
 
     res = make_request(pr_endpoint, headers=headers)
-    logging.info("pr_endpoint -> " + pr_endpoint)
-    logging.info("headers -> " + json.dumps(headers))
+    logging.debug("pr_endpoint -> " + pr_endpoint)
+    logging.debug("headers -> " + json.dumps(headers))
     file_response = res.json()
-    logging.info("API Response -> ")
-    logging.info(json.dumps(file_response))
+    logging.debug("API Response -> ")
+    logging.debug(json.dumps(file_response))
     while "next" in res.links.keys():
         res = make_request(res.links["next"]["url"], headers=headers)
         file_response.extend(res.json())
