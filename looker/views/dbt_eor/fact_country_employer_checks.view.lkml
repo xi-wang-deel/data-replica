@@ -49,7 +49,7 @@ view: fact_country_employer_checks {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."ITEM_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."ITEM_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: item_id {
@@ -74,7 +74,7 @@ view: fact_country_employer_checks {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."ITEM_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."ITEM_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: other_description {
