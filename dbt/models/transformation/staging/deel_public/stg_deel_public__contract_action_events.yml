@@ -40,7 +40,7 @@ models:
         description: The client's email to which the invitation to sign the contract was sent
 
       - name: initiated_by_profile_id
-        description: The profile id of the user performing the action of the event
+        description: The profile id of the user at the time of the event
 
       - name: contract_id
         description: The id of the contract created
