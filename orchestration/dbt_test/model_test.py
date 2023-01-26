@@ -50,6 +50,7 @@ def main():
         dbt_cmd += f"dbt build -s {snapshots_str} {models_str};\n"
 
     log.info("Testing dbt changes")
+    log.info('dbt command : ' + dbt_cmd)
     exe_cmd("dbt_test", dbt_cmd)
 
     return
