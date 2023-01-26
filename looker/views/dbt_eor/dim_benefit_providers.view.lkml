@@ -2,6 +2,7 @@ view: dim_benefit_providers {
   sql_table_name: "DBT_EOR"."DIM_BENEFIT_PROVIDERS"
     ;;
 
+
   dimension: after_onboarding_banner_for_client {
     type: string
     sql: ${TABLE}."AFTER_ONBOARDING_BANNER_FOR_CLIENT" ;;
@@ -43,7 +44,7 @@ view: dim_benefit_providers {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: currency {
@@ -112,7 +113,7 @@ view: dim_benefit_providers {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: visibility {

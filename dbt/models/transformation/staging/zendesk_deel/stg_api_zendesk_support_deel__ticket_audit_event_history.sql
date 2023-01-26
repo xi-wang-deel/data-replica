@@ -1,0 +1,62 @@
+{{ config(
+    materialized = "view",
+    schema = "zendesk_support",
+    tags = ["zendesk_support"],
+    unique_key = "audit_key",
+) }}
+
+select distinct
+
+    -- IDs
+    audit_id,
+    ticket_id,
+    event_id,
+    chat_id,
+    message_id,
+    chat_index,
+    parent_message_id,
+    visitor_id,
+    actor_id,
+    external_message_id,
+    support_attachment_id,
+    audit_history_key,
+
+    -- Strings
+    actor_name,
+    actor_type,
+    event_type,
+    status_ts,
+    reason,
+    status,
+    type,
+    original_message_type,
+    message,
+    mime_type,
+    size,
+    options,
+    support_upload_token,
+    message_source,
+    url,
+    filename,
+
+    -- Numerics
+
+
+    -- Booleans
+    is_history_context,
+
+    -- Dates
+
+
+    -- Timestamps
+    timestamp,
+    updated_at,
+
+    -- Semi-structured data
+    original_message,
+    tags
+
+from
+    {{ ref('zd_ticket_audit_event_history') }}
+
+

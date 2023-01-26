@@ -1,0 +1,29 @@
+version: 2
+
+models:
+
+  - name: stg_zendesk_support_deel__tickets_field_sf_customer_tier
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+      Returns a list of fields for the custom drop-down profile_type.
+
+    columns:
+
+      - name: profile_type_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__sf_customer_tier_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__value") }}
+
+      - name: index
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__index") }}

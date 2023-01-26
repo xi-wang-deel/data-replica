@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: eor_icps_snapshot
+    description: ICPs Snapshots
+
+    columns:
+      - name: icp_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

@@ -6,6 +6,7 @@
   )
 }}
 
+
 select
     contract_id,
     client_profile_id,

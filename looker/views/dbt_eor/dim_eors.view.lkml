@@ -24,11 +24,6 @@ view: dim_eors {
     primary_key: yes
   }
 
-  dimension: eor_legal_name {
-    type: string
-    sql: ${TABLE}."EOR_LEGAL_NAME" ;;
-  }
-
   dimension: eor_name {
     type: string
     sql: ${TABLE}."EOR_NAME" ;;
@@ -64,11 +59,6 @@ view: dim_eors {
     sql: ${TABLE}."HAS_HEALTH_INSURANCE" ;;
   }
 
-  dimension: has_work_visa {
-    type: yesno
-    sql: ${TABLE}."HAS_WORK_VISA" ;;
-  }
-
   dimension: icp_id {
     type: number
     sql: ${TABLE}."ICP_ID" ;;
@@ -87,11 +77,6 @@ view: dim_eors {
   dimension: is_deposit_accrual_enabled {
     type: yesno
     sql: ${TABLE}."IS_DEPOSIT_ACCRUAL_ENABLED" ;;
-  }
-
-  dimension: is_enabled {
-    type: yesno
-    sql: ${TABLE}."IS_ENABLED" ;;
   }
 
   dimension: is_internal {
@@ -163,6 +148,127 @@ view: dim_eors {
     type: string
     sql: ${TABLE}."CORE_OPS_COUNTRY_OWNER_EMAIL" ;;
   }
+
+  dimension: is_enabled {
+    type: yesno
+    group_label: "General Info"
+    label: "Enabled for quotes"
+    sql: ${TABLE}."IS_ENABLED" ;;
+  }
+
+  dimension: has_work_visa {
+    type: yesno
+    group_label: "General Info"
+    label: "Supports work visa"
+    sql: ${TABLE}."HAS_WORK_VISA" ;;
+  }
+
+  dimension: is_countersign_enabled {
+    type: yesno
+    group_label: "General Info"
+    label: "Amendment autocountersign"
+      sql: ${TABLE}."IS_COUNTERSIGN_ENABLED" ;;
+  }
+
+  dimension: health_insurance_status {
+    type: string
+    group_label: "General Info"
+    label: "Health insurance Status"
+    sql: ${TABLE}."HEALTH_INSURANCE_STATUS" ;;
+  }
+
+  dimension: signatory_position {
+    type: string
+    group_label: "General Info"
+    label: "Signatory's position at the Entity"
+    sql: ${TABLE}."SIGNATORY_POSITION" ;;
+  }
+
+  dimension: signer_name_on_sow_and_ea {
+    type: string
+    group_label: "General Info"
+    label: "Signer Name on SOW and EA"
+    sql: ${TABLE}."SIGNER_NAME_ON_SOW_AND_EA" ;;
+  }
+
+  dimension: icp_name {
+    type: string
+    group_label: "General Info"
+    label: "ICP Name"
+    sql: ${TABLE}."ICP_NAME" ;;
+  }
+
+  dimension: sample_ea_file_name {
+    type: string
+    group_label: "General Info"
+    label: "Sample EA File"
+    sql: ${TABLE}."SAMPLE_EA_FILE_NAME" ;;
+  }
+
+  dimension: eor_state {
+    type: string
+    group_label: "Address"
+    label: "EOR State"
+    sql: ${TABLE}."EOR_STATE" ;;
+  }
+
+  dimension: eor_city {
+    type: string
+    group_label: "Address"
+    label: "EOR City"
+    sql: ${TABLE}."EOR_CITY" ;;
+  }
+
+  dimension: eor_address {
+    type: string
+    group_label: "Address"
+    label: "EOR Address"
+    sql: ${TABLE}."EOR_ADDRESS" ;;
+  }
+
+  dimension: eor_zip {
+    type: string
+    group_label: "Address"
+    label: "EOR ZIP"
+    sql: ${TABLE}."EOR_ZIP" ;;
+  }
+
+  dimension: eor_legal_name {
+    type: string
+    group_label: "Legal Entity"
+    label: "Entity Name"
+    sql: ${TABLE}."EOR_LEGAL_NAME" ;;
+  }
+
+  dimension: legal_entity_phone_number {
+    type: string
+    group_label: "Legal Entity"
+    label: "Entity Phone Number"
+    sql: ${TABLE}."LEGAL_ENTITY_PHONE_NUMBER" ;;
+  }
+
+  dimension: legal_entity_registration_number {
+    type: string
+    group_label: "Legal Entity"
+    label: "Entity Registration Number"
+    sql: ${TABLE}."LEGAL_ENTITY_REGISTRATION_NUMBER" ;;
+  }
+
+  dimension: legal_entity_vat_id {
+    type: string
+    group_label: "Legal Entity"
+    label: "Entity VAT ID"
+    sql: ${TABLE}."LEGAL_ENTITY_VAT_ID" ;;
+  }
+
+  dimension: billing_legal_entity_name {
+    type: string
+    group_label: "Billing Legal Entity"
+    label: "Billing Entity Name"
+    sql: ${TABLE}."BILLING_LEGAL_ENTITY_NAME" ;;
+  }
+
+  ############ MEASURES  #####################
 
   measure: count {
     type: count

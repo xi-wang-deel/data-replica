@@ -25,7 +25,10 @@ from
     join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
         on inv.transaction_id = tr.transaction_id
 where 
-    inv.is_paid = true
+    (inv.is_paid = true
+    or (inv.status = 'processing'
+        and inv.paid_at is not null)
+    or (inv.processed_at is not null))
     and tr.transaction_type = 'pay_in'
     and inv.payment_method is not null
     and inv.contract_id in (-215, -214)

@@ -53,7 +53,10 @@ spread as (
             and inv.paid_at::date = c.conversion_date
         left join refunded_input ri on ri.root_invoice_id = inv.invoice_id
     where 
-      inv.is_paid = true
+      (inv.is_paid = true
+      or (inv.status = 'processing'
+        and inv.paid_at is not null)
+      or (inv.processed_at is not null))
       and inv.root_invoice_id is null
 )
 

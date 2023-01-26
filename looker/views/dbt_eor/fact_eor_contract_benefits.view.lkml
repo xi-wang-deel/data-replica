@@ -48,7 +48,7 @@ view: fact_eor_contract_benefits {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: employee_selected_plan_id {
@@ -77,7 +77,7 @@ view: fact_eor_contract_benefits {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."ENDED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."ENDED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: eor_contract_benefit_id {
@@ -111,7 +111,7 @@ view: fact_eor_contract_benefits {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."LAST_INGEST_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."LAST_INGEST_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: number_of_dependents {
@@ -130,7 +130,7 @@ view: fact_eor_contract_benefits {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."OFFERED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."OFFERED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: offered_by_client {
@@ -159,7 +159,7 @@ view: fact_eor_contract_benefits {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   measure: count {

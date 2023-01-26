@@ -11,11 +11,29 @@ with eor_profile_info as (
         eor.eor_id,
         iff(p.name = 'Deel', p.name || ' ' || p.country, p.name) as eor_name,
         p.email as eor_email,
-        p.legal_company_name as eor_legal_name
+        p.legal_company_name as eor_legal_name,
+        p.company_province as eor_state,
+        p.company_city as eor_city,
+        p.company_street as eor_address,
+        p.company_zip as eor_zip,
+        tx.signer as signer_name_on_sow_and_ea,
+        icp.name as icp_name,
+        le.phone_number as legal_entity_phone_number,
+        le.registration_number as legal_entity_registration_number,
+        le.vat_id as legal_entity_vat_id,
+        ble.legal_entity_name as billing_legal_entity_name
     from
         {{ active_snapshot('eor_snapshot') }} eor
         left join {{ ref('base_profile') }} p
             on eor.profile_id = p.profile_id
+        left join {{ active_snapshot('eor_tax_snapshot') }} tx
+            on eor.eor_taxdata_id = tx.eor_tax_data_id
+        left join {{ ref('eor_icps_snapshot') }} icp
+            on eor.icp_id = icp.icp_id
+        left join {{ ref('dim_legal_entity') }} le
+            on eor.legal_entity_id = le.legal_entity_id
+        left join {{ ref('dim_legal_entity') }} ble
+            on eor.billing_legal_entity_id = ble.legal_entity_id
 ),
 
 additional_info as (
@@ -52,6 +70,7 @@ select
     end as eor_type,
     eor.is_enabled,
     eor.has_health_insurance,
+    eor.health_insurance_status,
     eor.payment_due_day,
     eor.has_work_visa,
     eor.is_deposit_accrual_enabled,
@@ -64,15 +83,30 @@ select
     eor.is_invoice_breakdown_enabled,
     eor.pay_day_type,
     eor.pay_day,
+    eor.is_countersign_enabled,
+    eor.signatory_position,
+    eor.sample_ea_file_name,
     -- EOR Profile details
     ep.eor_name,
     ep.eor_email,
     ep.eor_legal_name,
+    ep.eor_state,
+    ep.eor_city,
+    ep.eor_address,
+    ep.eor_zip,
+    ep.signer_name_on_sow_and_ea,
+    ep.icp_name,
+    ep.legal_entity_phone_number,
+    ep.legal_entity_registration_number,
+    ep.legal_entity_vat_id,
+    ep.billing_legal_entity_name,
     -- Additional country data
     ai.core_ops_country_owner_name,
     ai.core_ops_country_owner_email
+
 from
     {{ active_snapshot('eor_snapshot') }} eor
     left join eor_profile_info ep on eor.eor_id = ep.eor_id
     left join additional_info ai on ai.legal_entity_id = eor.legal_entity_id
+
 

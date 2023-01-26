@@ -37,7 +37,10 @@ providers as (
             on tr.currency = c.to_currency
             and inv.paid_at::date = c.conversion_date
     where 
-        inv.is_paid = true
+        (inv.is_paid = true
+        or (inv.status = 'processing'
+            and inv.paid_at is not null)
+        or (inv.processed_at is not null))
         and inv.root_invoice_id is null
         and inv.payment_method_fees is not null
 )

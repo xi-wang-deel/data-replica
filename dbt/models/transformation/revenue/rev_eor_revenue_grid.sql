@@ -42,9 +42,13 @@ invoice_data as (
             on inv.currency = c.to_currency
             and inv.paid_at::date = c.conversion_date
     where
-        inv.is_paid = true and
-        (hr.type in ('health_benefit', 'pension', 'health_insurance_fee', 'health_allowance') or
-        (hr.type = 'other' and lower(hr.description) in ('insruance fee', 'health insurance fee')) )
+        (inv.is_paid = true
+            or (inv.status = 'processing'
+                and inv.paid_at is not null)
+            or (inv.processed_at is not null))
+        and (hr.type in ('health_benefit', 'pension', 'health_insurance_fee', 'health_allowance')
+        or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee')) )
+
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 ),
 

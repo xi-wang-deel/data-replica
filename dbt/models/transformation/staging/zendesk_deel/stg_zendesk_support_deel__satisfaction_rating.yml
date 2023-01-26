@@ -1,0 +1,39 @@
+version: 2
+
+models:
+
+  - name: stg_zendesk_support_deel__satisfaction_rating
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+      Tickets ratings table from zendesk support
+      Table links many-to-many rating & tickets and therefore has no primary key
+      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/#satisfaction-rating-events
+
+    columns:
+
+      - name: score
+        description: |
+          {{ doc("zendesk_support_deel_satisfaction_rating__score") }}
+
+      - name: comment
+        description: |
+          {{ doc("zendesk_support_deel_satisfaction_rating__comment") }}
+
+      - name: created_at
+        description: |
+          {{ doc("zendesk_support_deel_satisfaction_rating__created_at") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__assignee_id") }}
+
+      - name: requester_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__requester_id") }}

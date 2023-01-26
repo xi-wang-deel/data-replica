@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: base_legalpad_salesforce_submissions
+  - name: int_salesforce_legalpad_submissions
     description: |
       Owner: Elijah Evans
       

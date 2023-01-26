@@ -16,6 +16,7 @@ select
     country_code,
     province,
     city,
+    phone as phone_number,
     created_at,
     updated_at,
     deleted_at,

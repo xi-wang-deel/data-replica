@@ -1782,6 +1782,19 @@ components_health_design_system as (
         and ifh.value is not null
 ),
 
+sla_target_end as (
+    select
+        ji.id as issue_id,
+        ifh.value as sla_target_end
+    from -- noqa: PRS
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','issue_field_history') }} as ifh
+            on ji.id = ifh.issue_id
+    where
+        lower(ifh.field_id) in ('customfield_10023')
+        and ifh.is_active ilike '%true%'
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -2014,7 +2027,8 @@ combine as (
         ido.issue_domain,
         iff(laba.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated,
         cti.customer_tier,
-        ch.components_health
+        ch.components_health,
+        ste.sla_target_end
 
     from
         issues as ilsp
@@ -2208,6 +2222,8 @@ combine as (
             on ilsp.issue_id = cti.issue_id
         left join components_health_design_system as ch
             on ch.issue_id = ilsp.issue_id
+        left join sla_target_end as ste
+            on ste.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -2362,7 +2378,8 @@ select
     issue_domain,
     is_l3_escalated,
     customer_tier,
-    components_health
+    components_health,
+    sla_target_end
 
 from combine
 

@@ -7,7 +7,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_mobility/*.view.lkml"
 #include: "../views/dbt_product_legalpad/*.view.lkml"
-#include: "../views/dbt_sales_legalpad/*/*.view.lkml"
+include: "../views/dbt_sales_legalpad/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 
@@ -31,6 +31,21 @@ explore: legalpad_visa_cases {
     relationship: one_to_many
     sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_visa_submissions.sf_case_id} ;;
   }
+
+  join: legalpad_case_revenue {
+    from: legalpad_case_revenue
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_case_revenue.sf_case_id} ;;
+  }
+
+  join: legalpad_salesforce_pricebook {
+    from: legalpad_salesforce_pricebook
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${legalpad_visa_cases.primary_product_type} = ${legalpad_salesforce_pricebook.product_2_id} ;;
+  }
+
 }
 
 explore: deel_customer_h1_b_activity {
