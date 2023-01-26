@@ -136,9 +136,7 @@ view: legalpad_salesforce_model {
       quarter,
       year
     ]
-    sql: case when ${TABLE}."CREATED_DATE" is not null then ${TABLE}."CREATED_DATE"
-        when ${TABLE}."CREATED_DATE" is null then ${TABLE}."OPP_CREATED_DATE"
-        else null end ;;
+    sql: coalesce(${TABLE}."CREATED_DATE", ${TABLE}."OPP_CREATED_DATE") ;;
   }
 
   dimension: days_from_qualified_to_booked {
@@ -528,6 +526,12 @@ view: legalpad_salesforce_model {
     sql: ${TABLE}."WHICH_SOCIAL_MEDIA_PLATFORM_FROM" ;;
   }
 
+  dimension: is_lead_id_null {
+    type: string
+    sql: case when ${TABLE}."LEAD_ID" is null then true
+        else false end;;
+  }
+
 ############
 # MEASURES #
 ############
@@ -558,10 +562,9 @@ view: legalpad_salesforce_model {
 
   measure: lead_count {
     group_label: "Lead"
-    type: sum
-    sql:
-      case when ${lead_id} is not null
-            then 1 else 0 end ;;
+    type: count
+    filters: [is_lead_id_null: "false"]
+    sql: ${lead_id};;
     drill_fields: [created_date_date, lead_source, account_name, name, opportunity_name, stage_name]
   }
 
