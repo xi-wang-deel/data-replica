@@ -83,7 +83,7 @@ models:
           - not_null
 
       - name: initiated_by_profile_id
-        description: The id of the profile performing the action of the event
+        description: The profile id of the user performing the action of the event
 
       - name: contract_id
         description: The id of the contract created
