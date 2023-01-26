@@ -300,6 +300,8 @@ select
     ji.sla_target_end,
     ji.gm_country,
     ji.gm_visa_type_array,
+    ji.gm_visa_issuance_date,
+    ji.gm_visa_expiration_date,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached,

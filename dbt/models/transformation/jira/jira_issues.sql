@@ -1819,6 +1819,32 @@ gm_visa_type as (
     group by 1
 ),
 
+gm_visa_issuance_date as (
+    select
+        ji.id as issue_id,
+        ifh.value as gm_visa_issuance_date
+    from
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','issue_field_history') }} as ifh
+            on ji.id = ifh.issue_id
+    where
+        lower(ifh.field_id) in ('customfield_11108')
+        and ifh.is_active ilike '%true%'
+),
+
+gm_visa_expiration_date as (
+    select
+        ji.id as issue_id,
+        ifh.value as gm_visa_expiration_date
+    from
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','issue_field_history') }} as ifh
+            on ji.id = ifh.issue_id
+    where
+        lower(ifh.field_id) in ('customfield_11109')
+        and ifh.is_active ilike '%true%'
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -2054,7 +2080,9 @@ combine as (
         ch.components_health,
         ste.sla_target_end,
         gmc.gm_country,
-        gmvt.gm_visa_type_array
+        gmvt.gm_visa_type_array,
+        gmvid.gm_visa_issuance_date,
+        gmved.gm_visa_expiration_date
 
     from
         issues as ilsp
@@ -2254,6 +2282,10 @@ combine as (
             on gmc.issue_id = ilsp.issue_id
         left join gm_visa_type as gmvt
             on gmvt.issue_id = ilsp.issue_id
+        left join gm_visa_issuance_date as gmvid
+            on gmvid.issue_id = ilsp.issue_id
+        left join gm_visa_expiration_date as gmved
+            on gmved.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -2411,7 +2443,9 @@ select
     components_health,
     sla_target_end,
     gm_country,
-    gm_visa_type_array
+    gm_visa_type_array,
+    gm_visa_issuance_date,
+    gm_visa_expiration_date
 
 from combine
 
