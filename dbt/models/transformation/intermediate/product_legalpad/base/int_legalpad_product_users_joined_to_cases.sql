@@ -12,21 +12,23 @@ with users_clean as (
     select
         user_id,
         user_type,
-        state,
+        user_state,
         user_first_name,
         user_last_name,
         user_full_name,
         email,
         date_joined,
         phone_number,
-        last_updated_at,
-        last_login
-    from {{ ref("stg_legalpad_product__users") }}
+        user_last_updated_at,
+        last_log_in
+    from
+        {{ ref("stg_legalpad_product__users") }}
     where
         user_type in ('Verified', 'Invited')
         and is_staff = false
         and is_active = true
         and is_superuser = false
+        and user_full_name not in {{ var("legalpad_test_users") }}
 ),
 
 case_owners as (
@@ -34,11 +36,6 @@ case_owners as (
         stg_legalpad_product__users.user_id,
         stg_legalpad_product__users.user_full_name as case_owner_name
     from {{ ref("stg_legalpad_product__users") }}
-),
-
-stg_app2_customer_case as (
-    select *
-    from {{ ref("stg_legalpad_product__case") }}
 ),
 
 join_cases_to_owners as (
@@ -58,11 +55,11 @@ join_cases_to_owners as (
         stg_app2_customer_case.attorney_id,
         stg_app2_customer_case.is_migrated,
         stg_app2_customer_case.petitioner_id,
-        stg_app2_customer_case.last_updated_at,
+        stg_app2_customer_case.case_last_updated_at,
         stg_app2_customer_case.migrated_case_id,
         stg_app2_customer_case.state_last_updated_at
     from
-        stg_app2_customer_case
+        {{ ref("stg_legalpad_product__case") }} as stg_app2_customer_case
         left join
             case_owners
                 on case_owners.user_id = stg_app2_customer_case.im_spec_id
@@ -72,15 +69,15 @@ join_customers_to_cases as (
     select
         users_clean.user_id,
         users_clean.user_type,
-        users_clean.state as user_state,
+        users_clean.user_state,
         users_clean.user_first_name,
         users_clean.user_last_name,
         users_clean.user_full_name,
         users_clean.email,
         users_clean.date_joined,
         users_clean.phone_number,
-        users_clean.last_updated_at as user_last_updated_at,
-        users_clean.last_login,
+        users_clean.user_last_updated_at,
+        users_clean.last_log_in,
         join_cases_to_owners.questionnaire_id,
         join_cases_to_owners.questionnaire_state,
         join_cases_to_owners.questionnaire_status,
@@ -95,7 +92,7 @@ join_customers_to_cases as (
         join_cases_to_owners.attorney_id,
         join_cases_to_owners.is_migrated,
         join_cases_to_owners.petitioner_id,
-        join_cases_to_owners.last_updated_at as case_last_updated_at,
+        join_cases_to_owners.case_last_updated_at,
         join_cases_to_owners.migrated_case_id,
         join_cases_to_owners.state_last_updated_at,
         concat(

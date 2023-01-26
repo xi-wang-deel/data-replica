@@ -48,6 +48,7 @@ lp_product_customeranswer as (
 
 comment_to_questionnaire_join as (
     select distinct
+        lp_product_comments.comment_id,
         lp_product_customeranswer.answer_id,
         lp_product_customeranswer.user_id,
         lp_product_customeranswer.beneficiary_name,
@@ -56,7 +57,6 @@ comment_to_questionnaire_join as (
         lp_product_customeranswer.parent_id,
         lp_product_customeranswer.section_id,
         lp_product_customeranswer.field_name,
-        lp_product_comments.comment_id,
         lp_product_comments.commenter_user_id,
         lp_product_comments.commenter_name,
         coalesce(
@@ -64,13 +64,13 @@ comment_to_questionnaire_join as (
         lp_product_comments.message_body,
         lp_product_comments.comment_created_at
     from
-        lp_product_customeranswer
-        left join lp_product_comments
-            on lp_product_comments.answer_id = lp_product_customeranswer.answer_id
+        lp_product_comments
+        left join lp_product_customeranswer
+            on lp_product_customeranswer.answer_id = lp_product_comments.answer_id
     order by
         lp_product_customeranswer.case_id desc, lp_product_customeranswer.answer_id asc
 )
 
 select *
 from comment_to_questionnaire_join
-where beneficiary_name not in {{ var("test_users") }}
+where beneficiary_name not in {{ var("legalpad_test_users") }}
