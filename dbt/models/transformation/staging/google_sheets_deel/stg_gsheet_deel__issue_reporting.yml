@@ -1,0 +1,58 @@
+version: 2
+
+models:
+
+  - name: stg_gsheet_deel__issue_reporting
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Juraj Podgaski (juraj.podgajski@deel.com)
+
+      Issue Reporting with ZD Tickets in Slack Channel zendesk-issue-reporting
+      Fivretran documentation link: https://docs.google.com/spreadsheets/d/1nzkhLdxLauJytTbdZsbYJjDRc6QD2kXoLxoH2oKKOQA/edit#gid=0
+
+    columns:
+
+      - name: id_row
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__id_row") }}
+
+      - name: issue
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__issue") }}
+
+      - name: description
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__description") }}
+
+      - name: current_shift_manager
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__current_shift_manager") }}
+
+      - name: priority
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__priority") }}
+
+      - name: reporter
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__reporter") }}
+
+      - name: amount_of_users_affected
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__amount_of_users_affected") }}
+
+      - name: zendesk_links
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__zendesk_links") }}
+
+      - name: zendesk_ticket_link
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__zendesk_ticket_link") }}
+
+      - name: is_troubleshooting_done
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__is_troubleshooting_done") }}
+
+      - name: created_date
+        description: |
+          {{ doc("gsheet_deel_issue_reporting__created_date") }}

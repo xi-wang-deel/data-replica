@@ -1,0 +1,39 @@
+version: 2
+
+models:
+
+  - name: stg_zendesk_support_deel__sla_policy_metric_history
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+      This model is for storing the zendesk SLAs metric History .
+      Table links many-to-many SLAs & tickets and therefore has no primary key.
+      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/business-rules/sla_policies/
+
+    columns:
+
+      - name: sla_policy_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets_sla_policy__sla_policy_id") }}
+
+      - name: sla_policy_updated_at
+        description: |
+          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__updated_at") }}
+
+      - name: priority
+        description: |
+          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__priority") }}
+
+      - name: metric
+        description: |
+          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__metric") }}
+
+      - name: target
+        description: |
+          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__target") }}
+
+      - name: business_hours
+        description: |
+          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__business_hours") }}

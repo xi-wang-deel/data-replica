@@ -1,0 +1,50 @@
+version: 2
+
+models:
+
+  - name: stg_api_zendesk_support_deel__all_metric_events
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+      Ticket metric/sla events API to track reply times, agent work times, and requester wait times.
+      Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_metric_events/
+
+    columns:
+
+      - name: metric_event_id
+        description: |
+          {{ doc("api_zendesk_support_deel_all_metric_events__metric_event_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+
+      - name: metric
+        description: |
+          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__metric") }}
+
+      - name: instance_id
+        description: |
+          {{ doc("api_zendesk_support_deel_all_metric_events__instance_id") }}
+
+      - name: event_type
+        description: |
+          {{ doc("api_zendesk_support_deel_all_metric_events__event_type") }}
+
+      - name: event_time
+        description: |
+          {{ doc("api_zendesk_support_deel_all_metric_events__event_time") }}
+
+      - name: deleted
+        description: |
+          {{ doc("api_zendesk_support_deel_all_metric_events__deleted") }}
+
+      - name: status
+        description: |
+          {{ doc("api_zendesk_support_deel_all_metric_events__status") }}
+
+      - name: sla
+        description: |
+          {{ doc("api_zendesk_support_deel_all_metric_events__sla") }}
