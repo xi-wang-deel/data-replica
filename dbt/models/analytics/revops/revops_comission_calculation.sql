@@ -68,7 +68,7 @@ with contracts as (
             on fc.contract_id = fec.contract_id
         left join {{ ref('dim_team') }} as dt
             on fc.team_id = dt.team_id
-        left join {{ ref('dim_organization') }}  as dor
+        left join {{ ref('dim_organization') }} as dor
             on fc.organization_id = dor.organization_id
         left join {{ ref('dim_salesforce_user') }} as sfdc_user
             on sfdc_user.user_id = fc.owner_id
@@ -127,12 +127,12 @@ eor_rev_table as (
         tc.organization_id,
         '9' as revenue_stream_id,
         'EOR' as revenue_category,
-        'EorRevenue'revenue_stream,
+        'EorRevenue' as revenue_stream,
         case
-            when tc.contract_type = 'free_eor' then coalesce(tc.total_price_per_month, 0)* .5
-            when tc.first_deposit_paid_at is not null and tc.contract_type in ('partner_eor','affiliate_eor') then 250
-            when tc.first_deposit_paid_at is not null and tc.contract_type not in ('free_eor','partner_eor','affiliate_eor') then coalesce(tc.total_price_per_month, 0)
-            when tc.contract_category = 'eor'and tc.first_deposit_paid_at is null then 0
+            when tc.contract_type = 'free_eor' then coalesce(tc.total_price_per_month, 0) * .5
+            when tc.first_deposit_paid_at is not null and tc.contract_type in ('partner_eor', 'affiliate_eor') then 250
+            when tc.first_deposit_paid_at is not null and tc.contract_type not in ('free_eor', 'partner_eor', 'affiliate_eor') then coalesce(tc.total_price_per_month, 0)
+            when tc.contract_category = 'eor' and tc.first_deposit_paid_at is null then 0
         end as rev_in_usd
     from contracts tc
     qualify dense_rank() over (partition by contract_id order by revenue_date) = 1
