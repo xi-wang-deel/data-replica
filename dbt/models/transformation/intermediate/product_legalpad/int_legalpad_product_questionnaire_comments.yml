@@ -8,9 +8,9 @@ models:
       Table that joins Legalpad product users to cases and comments.
 
     columns:
-      - name: answer_id
+      - name: comment_id
         description: |
-          {{ doc("answer_id_lp") }}
+          {{ doc("comment_id_lp") }}
         tests:
           - unique
           - not_null
