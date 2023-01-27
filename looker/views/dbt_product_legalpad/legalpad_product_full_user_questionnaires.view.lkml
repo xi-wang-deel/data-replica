@@ -45,6 +45,11 @@ view: legalpad_product_full_user_questionnaires {
     sql: ${TABLE}."PARENT_ID" ;;
   }
 
+  dimension: questionnaire_id {
+    type: number
+    sql: ${TABLE}."QUESTIONNAIRE_ID" ;;
+  }
+
   ### Dates
 
   dimension_group: created {

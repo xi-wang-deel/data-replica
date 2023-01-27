@@ -28,6 +28,6 @@ explore: legalpad_product_full_user_questionnaires {
     from: legalpad_product_cases
     type: left_outer
     relationship: many_to_one
-    sql_on: ${legalpad_product_full_user_questionnaires.case_id} = ${legalpad_product_cases.case_id} ;;
+    sql_on: ${legalpad_product_full_user_questionnaires.questionnaire_id} = ${legalpad_product_cases.questionnaire_id} ;;
   }
 }
