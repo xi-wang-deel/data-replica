@@ -4,17 +4,6 @@
   }
 ) }}
 
-with hris_meeting as (
-select
-    what_id,
-    account_id,
-    min(created_date) as first_hris_meeting_date
-from --raw.salesforce.event
-    {{ source('salesforce', 'event') }}
-where meeting_type_cp_c = 'HRIS - Inbound Demo'
-group by 1,2
-)
-
 select
     l.id as lead_id,
     l.owner_id as lead_owner,
@@ -49,7 +38,6 @@ select
     l.heap_id_c as heap_user_id,
     l.unqualified_reason_other_c as unqualified_reason_other,
     l.unqualified_sub_reason_c as unqualified_reason,
-    coalesce(hr1.first_hris_meeting_date, hr2.first_hris_meeting_date, hr3.first_hris_meeting_date) as first_hris_meeting_date,
     o.stage_name as opp_stage_name,
     l.converted_opportunity_id as opportunity_id,
     o.account_id as opp_account_id,
@@ -68,13 +56,6 @@ left join --raw.salesforce.user as cu
         {{ source('salesforce','user') }} as cu
     on cu.id = l.owner_id
     and cu.region_c in ('LATAM')
-left join hris_meeting hr1
-    on hr1.what_id = l.id --if what_id is lead, matching on lead_id
-left join hris_meeting hr2
-    on hr2.what_id = o.account_id --if what_id is not lead, matching on account_id
-left join hris_meeting hr3
-    on hr3.account_id = o.account_id --if what_id is null, matching on account_id
-    and hr3.what_id is null
 where l.name not ilike '%test%'
     and l.email is not null
     and l.email not ilike '%test%'

@@ -156,6 +156,8 @@ explore: unsubscribe_list {}
 
 explore: salesforce_campaigns {}
 
+explore: deel_hr_demos_w_mkt_touchpoints {}
+
 explore: resource_downloads {}
 #   join: orders {
 #     relationship: many_to_one

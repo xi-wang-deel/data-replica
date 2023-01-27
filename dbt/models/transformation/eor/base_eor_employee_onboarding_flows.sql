@@ -46,6 +46,15 @@ with logs as (
     group by 1
 ),
 
+last_actioner as (
+    select
+        onboarding_flow_id,
+        actioner_email as last_actioner_email
+    from {{ ref('base_eor_employee_onboarding_logs') }}
+    qualify
+        next_status_timestamp = max(next_status_timestamp) over(partition by onboarding_flow_id)
+),
+
 current_general_status as (
     select
         fs.eor_employee_onboarding_flow_id,
@@ -147,14 +156,21 @@ select
         + iff(onboarding_compliance_docs_status in ('ComplianceDocsApproved'), 1, 0)
         + iff(onboarding_ea_signing_status in ('EASigned'), 1, 0) || '/5' as onboarding_checklist_items_done,
     efc.invited_contractor_email as invited_employee_email,
-    iff(onboarding_ea_signing_status = 'EASigned', true, false) as is_ea_signed_by_employee
+    iff(onboarding_ea_signing_status = 'EASigned', true, false) as is_ea_signed_by_employee,
+    case
+        when la.last_actioner_email ilike any ('%@deel.com', '%@letsdeel.com') then la.last_actioner_email
+        when la.last_actioner_email is null then null
+        else 'client'
+    end as last_actioner_email
 
 from
     {{ active_snapshot('eor_employee_onboarding_flows_snapshot') }} eof
 left join logs on logs.onboarding_flow_id = eof.onboarding_id
 left join current_general_status cgs on cgs.eor_employee_onboarding_flow_id = eof.onboarding_id
+left join last_actioner la on la.onboarding_flow_id = eof.onboarding_id
 left join {{ ref('base_eor_contracts') }} eor on eor.eor_contract_id = eof.eor_contract_id
 left join {{ active_snapshot('contract_snapshot') }} fc on fc.contract_id = eor.contract_id
 left join {{ active_snapshot('contract_snapshot') }} efc on efc.contract_id = eor.employee_contract_id
+
 where
     eof.xstate_template_id != 404

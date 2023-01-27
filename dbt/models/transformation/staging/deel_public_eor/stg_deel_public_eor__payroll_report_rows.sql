@@ -69,3 +69,4 @@ select
     _fivetran_synced
 
 from {{ source('deel_public', 'payroll_report_rows') }}
+where _fivetran_deleted = false
