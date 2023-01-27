@@ -159,9 +159,17 @@ explore: financial_account {
     relationship: many_to_one
     sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
   }
-
-
 }
+
+explore: tms_predictions {
+  join: contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${tms_predictions.contract_id} = ${contracts.contract_id};;
+  }
+}
+
 
 ################
 #---EXPLORES for Daily FX Exposure---#
