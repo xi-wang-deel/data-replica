@@ -112,6 +112,11 @@ view: fact_eor_employee_onboarding_flows {
     sql: ${TABLE}."INVITED_EMPLOYEE_EMAIL" ;;
   }
 
+  dimension: last_onboarding_actioner {
+    type: string
+    sql: ${TABLE}."LAST_ACTIONER_EMAIL" ;;
+  }
+
   dimension: onboarding_payroll_and_compliance_details_status {
     type: string
     group_label: "Current statuses"
@@ -621,6 +626,13 @@ view: fact_eor_employee_onboarding_flows {
     value_format_name: duration_hours
   }
 
+  dimension: duration_hours_since_oldest_event_actionable_by_deel {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: greatest(coalesce(${duration_hours_since_employee_provided_additional_info_last_attempt}, 0), coalesce(${duration_hours_since_employee_provided_compliance_docs_last_attempt}, 0), coalesce(${duration_hours_since_employee_provided_payroll_compliance_details_last_attempt}, 0), coalesce(${duration_hours_since_employee_provided_work_eligibility_details_last_attempt}, 0), coalesce(${duration_hours_since_awaiting_to_send_employee_agreement_last_attempt}, 0)) ;;
+    value_format_name: duration_hours
+  }
+
 
     #Actionable by employee
 
@@ -710,6 +722,46 @@ view: fact_eor_employee_onboarding_flows {
     value_format_name: duration_hours
   }
 
+  # Dimensions for HRX Daily Tasks dashboard
+
+  dimension: is_aged_or_expired {
+    type: yesno
+    sql: case
+            when iff(${duration_hours_since_work_eligibility_put_onhold} is not null, ${duration_hours_since_work_eligibility_put_onhold}, 0) / 24 > 30 then true
+            when iff(${duration_hours_since_ea_signing_paused} is not null, ${duration_hours_since_ea_signing_paused}, 0) / 24 > 30 then true
+            when iff(${duration_hours_since_ea_signing_paused} is null and ${duration_hours_since_work_eligibility_put_onhold} is null, datediff(hour, ${eor_employee_onboarding_flows.updated_time}, current_timestamp()), 0) / 24 > 10 then true
+            else false
+          end;;
+  }
+
+  dimension: aged_or_expired_category {
+    type: string
+    sql: case
+            when iff(${duration_hours_since_work_eligibility_put_onhold} is not null, ${duration_hours_since_work_eligibility_put_onhold}, 0) / 24 > 30 then 'OnHold for over 30 days'
+            when iff(${duration_hours_since_ea_signing_paused} is not null, ${duration_hours_since_ea_signing_paused}, 0) / 24 > 30 then 'Paused for over 30 days'
+            when iff(${duration_hours_since_ea_signing_paused} is null and ${duration_hours_since_work_eligibility_put_onhold} is null, datediff(hour, ${eor_employee_onboarding_flows.updated_time}, current_timestamp()), 0) / 24 > 10 then 'No activity for over 10 days'
+            else null
+          end;;
+  }
+
+  dimension: is_actionable_by_deel {
+    type: yesno
+    sql: ${current_step} = 'Onboarding' AND
+            (${onboarding_ea_additional_details_status} = 'AwaitingReview'
+              OR ${onboarding_compliance_docs_status} = 'AwaitingReview'
+              OR ${onboarding_payroll_and_compliance_details_status} = 'AwaitingReview'
+              OR ${onboarding_work_eligibility_status} = 'AwaitingReview'
+              OR ${onboarding_ea_general_status} = '{"EASigning":"AwaitingToSendEA"}') ;;
+  }
+
+  dimension: duration_hours_since_last_onboarding_update {
+    type: number
+    sql: iff(${current_step} = 'Onboarding', datediff(minute, ${updated_time}, current_timestamp()) / 60, null) ;;
+    value_format_name: duration_hours
+  }
+
+
+
 
 ################
 #    MEASURES  #
@@ -725,6 +777,7 @@ view: fact_eor_employee_onboarding_flows {
     link: {label: "Deel actionable - send EA - detailed list"  url: "{{ since_awaiting_to_send_employee_agreement_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_awaiting_to_send_employee_agreement_last_attempt+desc"}
     link: {label: "On-hold - work eligibility - detailed list"  url: "{{ since_since_work_eligibility_put_onhold_details._link }}&sorts=eor_employee_onboarding_flows.work_eligibility_data_onhold_eta_resume_date+asc"}
     link: {label: "Paused - EA signing - detailed list"  url: "{{ since_ea_signing_paused_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_ea_signing_paused+desc"}
+    link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ since_oldest_event_actionable_by_deel_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_oldest_event_actionable_by_deel+desc"}
   }
 
   measure: count_countersigned {
@@ -834,6 +887,15 @@ view: fact_eor_employee_onboarding_flows {
     value_format_name: duration_hours
     description: "AVG duration in hours between EA is ready to be sent and current timestamp."
     link: {label: "Deel actionable - send EA - detailed list"  url: "{{ since_awaiting_to_send_employee_agreement_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_awaiting_to_send_employee_agreement_last_attempt+desc"}
+  }
+
+  measure: avg_hours_since_since_oldest_event_actionable_by_deel {
+    type: average
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${duration_hours_since_oldest_event_actionable_by_deel}  ;;
+    value_format_name: duration_hours
+    description: "AVG duration in hours since oldest event actionable by Deel."
+    link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ since_oldest_event_actionable_by_deel_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_oldest_event_actionable_by_deel+desc"}
   }
 
   # Actionable by Deel - Count SLA at risk
@@ -968,10 +1030,6 @@ view: fact_eor_employee_onboarding_flows {
     description: "AVG duration in hours between awaiting work eligibility submit and current timestamp."
   }
 
-
-
-
-
   measure: avg_hours_since_additional_info_rejected {
     type: average
     group_label: "Duration since last Deel action - actionable by employee"
@@ -1065,6 +1123,12 @@ view: fact_eor_employee_onboarding_flows {
     sql: 1=1 ;;
   }
 
+  measure: since_oldest_event_actionable_by_deel_details {
+    drill_fields: [detail*, last_onboarding_actioner, duration_hours_since_oldest_event_actionable_by_deel, duration_hours_since_work_eligibility_put_onhold, duration_hours_since_ea_signing_paused, duration_hours_since_last_onboarding_update, aged_or_expired_category]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
   measure: since_since_work_eligibility_put_onhold_details {
     drill_fields: [detail*, duration_hours_since_work_eligibility_put_onhold, work_eligibility_data_onhold_reason, work_eligibility_data_onhold_description, work_eligibility_data_onhold_eta_resume_date, work_eligibility_data_issue_url, work_eligibility_data_issue_key]
     hidden:yes
@@ -1088,6 +1152,9 @@ view: fact_eor_employee_onboarding_flows {
       contract.admin_dash_link,
       employee_manager_link,
       onboarding_id,
+      country.country,
+      eor.eor_name,
+      eor_contracts_base.actual_start_date,
       created_time,
       deel_countersigned_ea_timestamp_time,
       cancelled_time,
