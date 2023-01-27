@@ -691,7 +691,7 @@ view: fact_contracts {
     END ;;
   }
 
-  # to use when client signs first
+  # to use when (i) the client creates the contract and (ii) the client signing is the same person as the person creating the contract and (iii) the client signs before the contractor
   dimension: time_contract_create_to_client_signed {
     label: "# Hours Contract Create To Client Signed"
     description: "Number of hours between the moment the contract is created and the moment the client signs"
@@ -700,13 +700,31 @@ view: fact_contracts {
     sql: datediff('hour', ${created_at_raw}, ${client_signed_raw}) ;;
   }
 
-  # to use when contractor signs first
+  # to use when (i) the client creates the contract and (ii) the client signing is the same person as the person creating the contract and (iii) the client signs after the contractor
   dimension: time_contractor_signed_to_client_signed {
     label: "# Hours Contractor Signed To Client Signed"
     description: "Number of hours between the moment the contractor signs and the moment the client signs"
     type: number
     value_format: "0.00"
     sql: datediff('hour', ${contractor_signed_raw}, ${client_signed_raw}) ;;
+  }
+
+  # to use when (i) the contractor creates the contract and (ii) the contractor signs before the client
+  dimension: time_contract_create_to_contractor_signed {
+    label: "# Hours Contract Create To Contractor Signed"
+    description: "Number of hours between the moment the contract is created and the moment the contractor signs"
+    type: number
+    value_format: "0.00"
+    sql: datediff('hour', ${created_at_raw}, ${contractor_signed_raw}) ;;
+  }
+
+  # to use when (i) the contractor creates the contract and (ii) the contractor signs after the client
+  dimension: time_client_signed_to_contractor_signed {
+    label: "# Hours Client Signed To Contractor Signed"
+    description: "Number of hours between the moment the client signs and the moment the contractor signs"
+    type: number
+    value_format: "0.00"
+    sql: datediff('hour', ${client_signed_raw}, ${contractor_signed_raw}) ;;
   }
 
   ###############
@@ -777,7 +795,6 @@ view: fact_contracts {
     drill_fields: [detail*]
   }
 
-  # to use when client signs first
   measure: avg_time_contract_create_to_client_signed {
     type: average
     label: "Avg # Hours Contract Create To Client Signed"
@@ -787,7 +804,6 @@ view: fact_contracts {
     drill_fields: [detail*]
   }
 
-  # to use when client signs first
   measure: median_time_contract_create_to_client_signed {
     type: median
     label: "Median # Hours Contract Create To Client Signed"
@@ -797,7 +813,6 @@ view: fact_contracts {
     drill_fields: [detail*]
   }
 
-  # to use when contractor signs first
   measure: avg_time_contractor_signed_to_client_signed {
     type: average
     label: "Avg # Hours Contractor Signed To Client Signed"
@@ -807,13 +822,48 @@ view: fact_contracts {
     drill_fields: [detail*]
   }
 
-  # to use when contractor signs first
   measure: median_time_contractor_signed_to_client_signed {
     type: median
     label: "Median # Hours Contractor Signed To Client Signed"
     description: "Median number of hours between the moment the contractor signs and the moment the client signs"
     value_format: "0.00"
     sql: ${time_contractor_signed_to_client_signed} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_time_contract_create_to_contractor_signed {
+    type: average
+    label: "Avg # Hours Contract Create To Contractor Signed"
+    description: "Avg number of hours between the moment the contract is created and the moment the contractor signs"
+    value_format: "0.00"
+    sql: ${time_contract_create_to_contractor_signed} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_time_contract_create_to_contractor_signed {
+    type: median
+    label: "Median # Hours Contract Create To Contractor Signed"
+    description: "Median number of hours between the moment the contract is created and the moment the contractor signs"
+    value_format: "0.00"
+    sql: ${time_contract_create_to_contractor_signed} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_time_client_signed_to_contractor_signed {
+    type: average
+    label: "Avg # Hours Client Signed To Contractor Signed"
+    description: "Avg number of hours between the moment the client signs and the moment the contractor signs"
+    value_format: "0.00"
+    sql: ${time_client_signed_to_contractor_signed} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_time_client_signed_to_contractor_signed {
+    type: median
+    label: "Median # Hours Client Signed To Contractor Signed"
+    description: "Median number of hours between the moment the client signs and the moment the contractor signs"
+    value_format: "0.00"
+    sql: ${time_client_signed_to_contractor_signed} ;;
     drill_fields: [detail*]
   }
 }
