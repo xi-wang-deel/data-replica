@@ -784,7 +784,7 @@ profiles_to_split_input as ( -- prevention in case base_profile_team_mapping wil
 )
 
 select
-    ru.revenue_date,
+    ru.revenue_date::date as revenue_date,
     ru.sales_revenue_date,
     ru.revenue_stream_id,
     ru.transaction_id,
@@ -819,7 +819,7 @@ from
         on p.profile_id = ru.profile_id
     left join profiles_to_split_input ptsi
         on ru.profile_id = ptsi.profile_id
-        and ru.revenue_date = ptsi.date
+        and ru.revenue_date::date = ptsi.date
         and p.profile_type = ptsi.profile_type
         and ru.team_id is null
     left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
