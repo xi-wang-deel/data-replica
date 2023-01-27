@@ -36,7 +36,7 @@ select
     e.response_status_cp,
     coalesce(c.hubspot_id, l.hubspot_id) as hubspot_id,
     he.hubspot_email_click_time,
-    iff(attr.id is not null, 1, 0) as is_attr,
+    iff(attr.id is not null, true, false) as is_attributed,
     attr.created_date as attributed_date,
     attr.channel_group_first_touch,
     attr.channel_group_last_touch,

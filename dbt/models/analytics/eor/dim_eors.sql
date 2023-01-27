@@ -16,7 +16,7 @@ with eor_profile_info as (
         coalesce(p.company_city, le.city) as eor_city,
         p.company_street as eor_address,
         p.company_zip as eor_zip,
-        tx.signer as signer_name_on_sow_and_ea,
+        coalesce(p.signature, tx.signer) as signer_name_on_sow_and_ea,
         icp.name as icp_name,
         le.phone_number as legal_entity_phone_number,
         le.registration_number as legal_entity_registration_number,

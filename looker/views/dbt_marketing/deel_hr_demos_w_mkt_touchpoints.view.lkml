@@ -132,9 +132,9 @@ view: deel_hr_demos_w_mkt_touchpoints {
       sql: ${TABLE}."HUBSPOT_EMAIL_CLICK_TIME" ;;
     }
 
-    dimension: is_attr {
+    dimension: is_attributed {
       type: yesno
-      sql: ${TABLE}."IS_ATTR" ;;
+      sql: ${TABLE}."IS_ATTRIBUTED" ;;
     }
 
     dimension_group: attributed {

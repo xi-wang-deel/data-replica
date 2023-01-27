@@ -75,7 +75,8 @@ select
     company_data['type']::varchar as company_type,
     ifnull(dashboard['isPeopleListEnabled']::boolean, false) as is_hris_beta_flag,
     last_login,
-    archived_at
+    archived_at,
+    signature
 from
     {{ active_snapshot('profile_snapshot') }}
 where

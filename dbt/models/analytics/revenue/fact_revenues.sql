@@ -7,7 +7,7 @@
 
 with base as (
     select
-        r.revenue_date,
+        r.revenue_date::date as revenue_date,
         r.sales_revenue_date,
         r.revenue_stream_id,
         r.transaction_id,
@@ -40,7 +40,7 @@ with base as (
             on rs.revenue_stream_id = r.revenue_stream_id
         left join {{ ref('sf_account_owner_history') }} a
             on r.organization_id = a.organization_id
-            and r.revenue_date = a.date
+            and r.revenue_date::date = a.date::date
         left join {{ ref('fact_invoices') }} i
             on r.invoice_id = i.invoice_id
     where
