@@ -136,20 +136,20 @@ eor_rev_table as (
     qualify dense_rank() over (partition by contract_id order by revenue_date) = 1
 ),
 
-rev_table_without_eor_final as(
-  select *,
-          case
-             when revenue_stream_id = 5  and rev_in_usd =0
-             then null
-             when revenue_stream_id = 5 and rev_in_usd >0
-             then dense_rank() over (partition by contract_id,revenue_stream_id  order by revenue_date, invoice_id)
-             when revenue_stream_id != 5
-             then dense_rank() over (partition by contract_id, revenue_stream_id order by revenue_date, invoice_id)
-             else 0
-         end as
-        payment_rank
-  from
-  modeling_rev_table_without_eor
+rev_table_without_eor_final as (
+    select
+        *,
+        case
+            when revenue_stream_id = 5 and rev_in_usd = 0
+            then null
+            when revenue_stream_id = 5 and rev_in_usd > 0
+            then dense_rank() over (partition by contract_id,revenue_stream_id order by revenue_date, invoice_id)
+            when revenue_stream_id != 5
+            then dense_rank() over (partition by contract_id, revenue_stream_id order by revenue_date, invoice_id)
+            else 0
+        end as payment_rank
+    from
+        modeling_rev_table_without_eor
 ),
 
 
