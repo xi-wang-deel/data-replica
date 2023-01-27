@@ -2,7 +2,8 @@
     materialized = 'incremental',
     schema = 'dbt_salesforce',
     tags = ['salesforce'],
-    unique_key = 'event_id'
+    unique_key = 'event_id',
+    on_schema_change='append_new_columns'
 ) }}
 
 select
@@ -11,6 +12,9 @@ select
     ev.created_date,
     ev.last_modified_by_id,
     ev.last_modified_date,
+    ev.activity_date_time,
+    ev.start_date_time,
+    ev.end_date_time,
 
     ev.who_id,
     ev.what_id,
@@ -28,6 +32,9 @@ select
     ev.subject,
     ev.description,
     ev.activity_date,
+    ev.inbound_product_interest_c as inbound_product_interest,
+    ev.meeting_type_cp_c as meeting_type_cp,
+    ev.response_status_cp_c as response_status_cp,
 
     ev._fivetran_synced,
     ev.is_deleted

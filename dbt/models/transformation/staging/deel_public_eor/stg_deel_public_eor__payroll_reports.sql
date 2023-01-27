@@ -30,3 +30,4 @@ select
     _fivetran_synced
 
 from {{ source('deel_public', 'payroll_reports') }}
+where _fivetran_deleted = false

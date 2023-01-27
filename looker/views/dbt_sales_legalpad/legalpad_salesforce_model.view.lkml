@@ -126,6 +126,19 @@ view: legalpad_salesforce_model {
     sql: ${TABLE}."CREATED_DATE" ;;
   }
 
+  dimension_group: create_date {
+    type:  time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: coalesce(${TABLE}."CREATED_DATE", ${TABLE}."OPP_CREATED_DATE") ;;
+  }
+
   dimension: days_from_qualified_to_booked {
     type: number
     sql: ${TABLE}."DAYS_FROM_QUALIFIED_TO_BOOKED" ;;
@@ -513,6 +526,12 @@ view: legalpad_salesforce_model {
     sql: ${TABLE}."WHICH_SOCIAL_MEDIA_PLATFORM_FROM" ;;
   }
 
+  dimension: is_lead_id_null {
+    type: string
+    sql: case when ${TABLE}."LEAD_ID" is null then true
+        else false end;;
+  }
+
 ############
 # MEASURES #
 ############
@@ -541,6 +560,13 @@ view: legalpad_salesforce_model {
     drill_fields: [account_name, name, opportunity_name, stage_name]
   }
 
+  measure: lead_count {
+    group_label: "Lead"
+    type: count
+    filters: [is_lead_id_null: "false"]
+    sql: ${lead_id};;
+    drill_fields: [created_date_date, lead_source, account_name, name, opportunity_name, stage_name]
+  }
 
   measure: opp_closed {
     group_label: "Opportunities"

@@ -37,7 +37,7 @@ view: legalpad_opportunities_with_product_line_items {
       quarter,
       year
     ]
-    sql: ${TABLE}"OPPLINEITEM_CREATED_DATE"  ;;
+    sql: ${TABLE}."OPPLINEITEM_CREATED_DATE"  ;;
   }
 
   dimension: opportunity_id {

@@ -4,12 +4,13 @@
     tags = ["daily", "emails"]
 ) }}
 
-select
+select distinct
     {{ dbt_utils.surrogate_key(['recipient', 'email_campaign_id']) }} as email_id,
     ev.id as event_id,
     ev.created as event_created_at,
     ev.type as event_type,
     ev.recipient,
+    last_value(c.id) over(partition by c.property_email order by c.property_createdate asc) as lastest_hubspot_id,
     ev.portal_id,
     ev.app_id,
     ev.filtered_event,
@@ -19,4 +20,6 @@ select
     ev._fivetran_synced
 
 from {{ source('hubspot', 'email_event') }} ev
+left join {{ source('hubspot', 'contact') }} c
+    on ev.recipient = c.property_email
 where ev.type not in ('STATUSCHANGE', 'SUPPRESSED', 'DROPPED')

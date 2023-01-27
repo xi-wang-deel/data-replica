@@ -216,21 +216,6 @@ view: inbound_leads {
     sql: ${TABLE}."UNQUALIFIED_REASON" ;;
   }
 
-  dimension_group: first_hris_meeting_date {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."FIRST_HRIS_MEETING_DATE" ;;
-  }
-
   dimension: opportunity_id {
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;

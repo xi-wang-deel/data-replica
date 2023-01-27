@@ -51,7 +51,7 @@ where
     event_name = 'App - View - Educational Modal - Visualised' -- click on the Book a call educational modal
     or event_name = 'App - Click - Educational Modal - CTA' -- click on the Book a call educational modal
     )
-and parameter_source = 'Banner'
+and (parameter_source = 'Banner' or parameter_source = 'Hris Home Banner')
 and parameter_product = 'HRIS analytics'
 and heap_page_path in ('/')
 and heap_domain = 'app.deel.com'
@@ -468,3 +468,4 @@ select
     end as funnel_steps_number
 from hris_events
 where event_timestamp::date >= '2023-01-23'
+
