@@ -6,6 +6,14 @@
     tags = ['salesforce']
 ) }}
 
+with op_line_item as (
+    select
+        opportunity_id,
+        sum(line_item_mrr_expected) as line_item_mrr_expected
+    from {{ ref('active_salesforce_opportunities_line_item') }}
+    group by 1
+)
+
 select
     -- LEADS SECTION
     l.lead_id,
@@ -106,6 +114,7 @@ select
     o.onboarding_completed_date,
     o.client_first_payment_date,
     o.amount,
+    oli.line_item_mrr_expected as total_sf_mrr_expected,
     -- OPPORTUNITY TEAM MEMBER SECTION
         otm.team_member_name as opportunity_partnership_manager,
     -- ACCOUNTS SECTION
@@ -151,3 +160,5 @@ from
         on a.account_id = atm.account_id
         and atm.team_member_role = 'Partner Manager'
         and atm.is_deleted = false
+    left join op_line_item as oli
+        on o.opportunity_id = oli.opportunity_id

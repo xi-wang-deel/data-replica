@@ -290,6 +290,7 @@ sources:
     tables:
       - name: campaign
       - name: campaign_member
+      - name: opportunity_line_item
 
   - name: deel_public
     database: RAW
