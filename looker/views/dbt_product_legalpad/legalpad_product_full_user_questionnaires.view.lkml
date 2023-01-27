@@ -2,6 +2,8 @@ view: legalpad_product_full_user_questionnaires {
   sql_table_name: "DBT_PRODUCT_LEGALPAD"."LEGALPAD_PRODUCT_FULL_USER_QUESTIONNAIRES"
     ;;
 
+###### IDs
+
   dimension: answer_id {
     type: number
     primary_key: yes
@@ -9,9 +11,41 @@ view: legalpad_product_full_user_questionnaires {
   }
 
   dimension: case_id {
-    type: number
+    type: string
     sql: ${TABLE}."CASE_ID" ;;
   }
+
+  dimension: form_id {
+    type: number
+    sql: ${TABLE}."FORM_ID" ;;
+  }
+
+  dimension: petitioner_id {
+    type: number
+    sql: ${TABLE}."PETITIONER_ID" ;;
+  }
+
+  dimension: question_id {
+    type: number
+    sql: ${TABLE}."QUESTION_ID" ;;
+  }
+
+  dimension: section_id {
+    type: number
+    sql: ${TABLE}."SECTION_ID" ;;
+  }
+
+  dimension: user_id {
+    type: number
+    sql: ${TABLE}."USER_ID" ;;
+  }
+
+  dimension: parent_id {
+    type: number
+    sql: ${TABLE}."PARENT_ID" ;;
+  }
+
+  ### Dates
 
   dimension_group: created {
     type: time
@@ -41,6 +75,22 @@ view: legalpad_product_full_user_questionnaires {
     sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  ### Other Dimensions
+
   dimension: field_name {
     type: string
     sql: ${TABLE}."FIELD_NAME" ;;
@@ -59,11 +109,6 @@ view: legalpad_product_full_user_questionnaires {
   dimension: field_value {
     type: string
     sql: ${TABLE}."FIELD_VALUE" ;;
-  }
-
-  dimension: form_id {
-    type: number
-    sql: ${TABLE}."FORM_ID" ;;
   }
 
   dimension: group_name {
@@ -86,43 +131,9 @@ view: legalpad_product_full_user_questionnaires {
     sql: ${TABLE}."ITERATION_KEY" ;;
   }
 
-  dimension: parent_id {
-    type: number
-    sql: ${TABLE}."PARENT_ID" ;;
-  }
-
-  dimension: petitioner_id {
-    type: number
-    sql: ${TABLE}."PETITIONER_ID" ;;
-  }
-
-  dimension: question_id {
-    type: number
-    sql: ${TABLE}."QUESTION_ID" ;;
-  }
-
-  dimension: section_id {
-    type: number
-    sql: ${TABLE}."SECTION_ID" ;;
-  }
-
   dimension: section_name {
     type: string
     sql: ${TABLE}."SECTION_NAME" ;;
-  }
-
-  dimension_group: updated {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: user_full_name {
@@ -130,18 +141,34 @@ view: legalpad_product_full_user_questionnaires {
     sql: ${TABLE}."USER_FULL_NAME" ;;
   }
 
-  dimension: user_id {
-    type: number
-    sql: ${TABLE}."USER_ID" ;;
-  }
-
   dimension: visa_type {
     type: string
     sql: ${TABLE}."VISA_TYPE" ;;
   }
 
+####################################################
+### MEASURES #######################################
+####################################################
+
   measure: count {
     type: count
-    drill_fields: [group_name, user_full_name, section_name, field_name]
+    drill_fields: [drill_details*]
+  }
+
+
+
+####################################################
+### DRILL SETS #######################################
+####################################################
+
+set: drill_details {
+  fields: [
+    user_full_name,
+    visa_type,
+    section_name,
+    group_name,
+    field_name,
+    field_value
+    ]
   }
 }
