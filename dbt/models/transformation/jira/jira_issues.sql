@@ -1845,6 +1845,71 @@ gm_visa_expiration_date as (
         and ifh.is_active ilike '%true%'
 ),
 
+gm_pa_fee_invoice_issued_date as (
+    select
+        ji.id as issue_id,
+        ifh.value as gm_pa_fee_invoice_issued_date
+    from
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','issue_field_history') }} as ifh
+            on ji.id = ifh.issue_id
+    where
+        lower(ifh.field_id) in ('customfield_11192')
+        and ifh.is_active ilike '%true%'
+),
+
+gm_dep_fee_invoice_issued_date as (
+    select
+        ji.id as issue_id,
+        ifh.value as gm_dep_fee_invoice_issued_date
+    from
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','issue_field_history') }} as ifh
+            on ji.id = ifh.issue_id
+    where
+        lower(ifh.field_id) in ('customfield_11193')
+        and ifh.is_active ilike '%true%'
+),
+
+gm_gov_fee_invoice_issued_date as (
+    select
+        ji.id as issue_id,
+        ifh.value as gm_gov_fee_invoice_issued_date
+    from
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','issue_field_history') }} as ifh
+            on ji.id = ifh.issue_id
+    where
+        lower(ifh.field_id) in ('customfield_11194')
+        and ifh.is_active ilike '%true%'
+),
+
+gm_doc_fee_invoice_issued_date as (
+    select
+        ji.id as issue_id,
+        ifh.value as gm_doc_fee_invoice_issued_date
+    from
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','issue_field_history') }} as ifh
+            on ji.id = ifh.issue_id
+    where
+        lower(ifh.field_id) in ('customfield_11195')
+        and ifh.is_active ilike '%true%'
+),
+
+gm_cancellation_fee_invoice_issued_date as (
+    select
+        ji.id as issue_id,
+        ifh.value as gm_cancellation_fee_invoice_issued_date
+    from
+        {{ source('jira','issue') }} as ji
+        left join {{ source('jira','issue_field_history') }} as ifh
+            on ji.id = ifh.issue_id
+    where
+        lower(ifh.field_id) in ('customfield_11196')
+        and ifh.is_active ilike '%true%'
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -2082,7 +2147,11 @@ combine as (
         gmc.gm_country,
         gmvt.gm_visa_type_array,
         gmvid.gm_visa_issuance_date,
-        gmved.gm_visa_expiration_date
+        gmved.gm_visa_expiration_date,
+        gmpiid.gm_pa_fee_invoice_issued_date,
+        gmdiid.gm_dep_fee_invoice_issued_date,
+        gmdociid.gm_doc_fee_invoice_issued_date,
+        gmciid.gm_cancellation_fee_invoice_issued_date
 
     from
         issues as ilsp
@@ -2286,6 +2355,14 @@ combine as (
             on gmvid.issue_id = ilsp.issue_id
         left join gm_visa_expiration_date as gmved
             on gmved.issue_id = ilsp.issue_id
+        left join gm_pa_fee_invoice_issued_date as gmpiid
+            on gmpiid.issue_id = ilsp.issue_id
+        left join gm_dep_fee_invoice_issued_date as gmdiid
+            on gmdiid.issue_id = ilsp.issue_id
+        left join gm_doc_fee_invoice_issued_date as gmdociid
+            on gmdociid.issue_id = ilsp.issue_id
+        left join gm_cancellation_fee_invoice_issued_date as gmciid
+            on gmciid.issue_id = ilsp.issue_id
         order by 1
 )
 
@@ -2445,7 +2522,11 @@ select
     gm_country,
     gm_visa_type_array,
     gm_visa_issuance_date,
-    gm_visa_expiration_date
+    gm_visa_expiration_date,
+    gm_pa_fee_invoice_issued_date,
+    gm_dep_fee_invoice_issued_date,
+    gm_doc_fee_invoice_issued_date,
+    gm_cancellation_fee_invoice_issued_date
 
 from combine
 
