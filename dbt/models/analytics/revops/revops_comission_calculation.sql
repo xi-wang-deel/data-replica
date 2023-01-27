@@ -78,7 +78,7 @@ with contracts as (
         fc.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll')
 ),
 
-rev_table_without_eor as (
+modeling_rev_table_without_eor as (
     select
         fr.revenue_date,
         fr.contract_id,
@@ -98,7 +98,6 @@ rev_table_without_eor as (
             on fr.invoice_id = fi.invoice_id
     where
         fr.revenue_stream_id in (5,28, 29, 34)
-    qualify dense_rank() over (partition by fr.contract_id, rs.revenue_stream_id order by fr.revenue_date, fr.invoice_id) = 1
 
     union all
 
@@ -115,7 +114,6 @@ rev_table_without_eor as (
     where
         type = 'SHIELD_DEPOSIT'
         and status = 'paid'
-    qualify dense_rank() over (partition by contract_id order by revenue_date, invoice_id) = 1
 ),
 
 eor_rev_table as (
@@ -132,17 +130,35 @@ eor_rev_table as (
             when tc.first_deposit_paid_at is not null and tc.contract_type in ('partner_eor', 'affiliate_eor') then 250
             when tc.first_deposit_paid_at is not null and tc.contract_type not in ('free_eor', 'partner_eor', 'affiliate_eor') then coalesce(tc.total_price_per_month, 0)
             when tc.contract_category = 'eor' and tc.first_deposit_paid_at is null then 0
-        end as rev_in_usd
+        end as rev_in_usd,
+        1 as payment_rank
     from contracts tc
     qualify dense_rank() over (partition by contract_id order by revenue_date) = 1
 ),
 
+rev_table_without_eor_final as(
+  select *,
+          case
+             when revenue_stream_id = 5  and rev_in_usd =0
+             then null
+             when revenue_stream_id = 5 and rev_in_usd >0
+             then dense_rank() over (partition by contract_id,revenue_stream_id  order by revenue_date, invoice_id)
+             when revenue_stream_id != 5
+             then dense_rank() over (partition by contract_id, revenue_stream_id order by revenue_date, invoice_id)
+             else 0
+         end as
+        payment_rank
+  from
+  modeling_rev_table_without_eor
+),
+
+
 revenues as (
-select * from rev_table_without_eor
+select * from rev_table_without_eor_final where payment_rank = 1
 
 union all
 
-select * from eor_rev_table
+select * from eor_rev_table where payment_rank = 1
 ),
 
 final as (
@@ -160,7 +176,7 @@ final as (
             when tc.contract_category = 'eor' then to_date( coalesce(tc.first_deposit_paid_at, tc.actual_start_date))
             else tr.revenue_date end as payment_received_date,
        case
-            when tr.revenue_stream_id is null then 'EOR'
+            when tr.revenue_stream_id = 9 then 'EOR'
             when tr.revenue_stream_id in (28,29) then 'IC'
             when tr.revenue_stream_id = 34 then 'Premium'
             when tr.revenue_stream_id = 5 then 'Shield'
