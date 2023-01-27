@@ -12,6 +12,7 @@
 
 with customer_answers as (
     select
+        users_w_cases.questionnaire_id,
         ca.answer_id,
         ca.case_id,
         ca.form_id,
@@ -48,6 +49,7 @@ join_to_unique_question_spine as (
         customer_answers.answer_id,
         customer_answers.case_id,
         customer_answers.form_id,
+        customer_answers.questionnaire_id,
         customer_answers.user_id,
         customer_answers.petitioner_id,
         unique_question_spine.parent_id,
