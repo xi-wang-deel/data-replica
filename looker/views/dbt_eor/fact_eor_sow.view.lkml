@@ -191,6 +191,15 @@ view: fact_eor_sow {
     sql: ${TABLE}."EOR_SOW_ID" ;;
   }
 
+  dimension: eor_sow_admin_link {
+    type: string
+    sql: concat('https://admin.deel.network/eor/', ${TABLE}."EOR_SOW_ID", '/amendment');;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
+  }
+
   dimension: health_benefit {
     type: number
     sql: ${TABLE}."HEALTH_BENEFIT" ;;
@@ -384,6 +393,14 @@ view: fact_eor_sow {
     type: number
     sql: datediff(hour, ${updated_time}, current_timestamp()) / 24 ;;
     description: "Days since the last SOW update."
+    value_format_name: duration_days
+  }
+
+  dimension: days_since_sow_created {
+    type: number
+    sql: datediff(hour, ${created_time}, current_timestamp()) / 24 ;;
+    description: "Days since the SOW created."
+    value_format_name: duration_days
   }
 
   dimension: is_start_date_delayed_without_amendment {
@@ -497,8 +514,9 @@ view: fact_eor_sow {
     type: number
     label: "Total processing time [hours]"
     group_label: "Processing times"
-    sql: case when datediff(millisecond, ${created_time}, ${eor_client_signed_time}) > 0 then
-                   datediff(minute, ${created_time}, ${eor_client_signed_time}) / 60
+    value_format_name: duration_hours
+    sql: case when datediff(millisecond, ${created_time}, coalesce(${eor_client_signed_time}, current_timestamp())) > 0 then
+                   datediff(minute, ${created_time}, coalesce(${eor_client_signed_time}, current_timestamp())) / 60
               end;;
   }
 
@@ -508,6 +526,7 @@ view: fact_eor_sow {
     type: number
     label: "Deel processing time [hours]"
     group_label: "Processing times"
+    value_format_name: duration_hours
     sql: coalesce(${total_processing_time}, 0) - coalesce(${time_amendment_sent_to_client_to_signed_by_client},0) - coalesce(${time_amendment_sent_to_employee_to_signed_by_employee},0);;
   }
 
@@ -553,6 +572,8 @@ view: fact_eor_sow {
   measure: count {
     type: count
     drill_fields: [detail*]
+    link: {label: "Detailed list - 24h untouched"  url: "{{ 24h_untouched._link }}&sorts=eor_sow.days_since_last_sow_update+desc"}
+    link: {label: "Detailed list - Aged / Expired"  url: "{{ created_over_14_days_ago._link }}&sorts=eor_sow.days_since_sow_created+desc"}
   }
 
   measure: count_general_duration_sla_breached {
@@ -569,6 +590,7 @@ view: fact_eor_sow {
     sql: ${eor_sow_id} ;;
     filters: [is_deel_duration_sla_breached: "Yes"]
     drill_fields: [detail*]
+    link: {label: "Detailed list - SLA missed"  url: "{{ deel_duration_sla_breached._link }}&sorts=eor_sow.deel_processing_time+desc"}
   }
 
   measure: pct_general_duration_sla_breached {
@@ -796,7 +818,7 @@ view: fact_eor_sow {
     label: "AVG Deel processing time [hours]"
     group_label: "Processing times"
     sql: ${deel_processing_time};;
-    value_format_name: decimal_1
+    value_format_name: duration_hours
     drill_fields: [detail*]
   }
 
@@ -805,7 +827,7 @@ view: fact_eor_sow {
     label: "Median Deel processing time [hours]"
     group_label: "Processing times"
     sql: median(${deel_processing_time});;
-    value_format_name: decimal_1
+    value_format_name: duration_hours
     drill_fields: [detail*]
   }
 
@@ -813,8 +835,40 @@ view: fact_eor_sow {
     type: average
     label: "Avg days since the last SOW update"
     sql: ${days_since_last_sow_update} ;;
-    value_format_name: decimal_1
+    value_format_name: duration_days
     drill_fields: [detail*]
+  }
+
+  measure: avg_days_since_sow_created {
+    type: average
+    label: "Avg days since the SOW created"
+    sql: ${days_since_sow_created} ;;
+    value_format_name: duration_days
+    drill_fields: [detail*]
+  }
+
+##########################################################
+#     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
+##########################################################
+
+# Daily Tasks dashboard
+
+  measure: deel_duration_sla_breached {
+    drill_fields: [detail*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: 24h_untouched {
+    drill_fields: [detail*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: created_over_14_days_ago {
+    drill_fields: [detail*, days_since_sow_created]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
 
@@ -825,13 +879,17 @@ view: fact_eor_sow {
   set: detail {
     fields: [
       contract.admin_dash_link,
+      eor_sow_admin_link,
       eor_contract_id,
+      country.country,
+      eor.eor_name,
+      eor_contracts_base.actual_start_date,
       status,
       amendment_type,
       days_since_last_sow_update,
       updated_time,
-      median_deel_processing_time,
-      median_total_processing_time
+      deel_processing_time,
+      total_processing_time
     ]
   }
 
