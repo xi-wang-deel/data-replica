@@ -616,6 +616,13 @@ view: product_roadmap_labels {
     sql: ifnull(${implementation_completed_tickets} / nullif(${implementation_tickets},0),0) ;;
   }
 
+    measure: implementation_completion_target_5 {
+    type: number
+    value_format_name: percent_0
+    label: "Implementation tickets Completion - Target 5"
+    sql: ifnull(${implementation_completed_tickets} / 5,0) ;;
+  }
+
 #### Other metrics
   measure: count_total_component_health_epics {
     type: count_distinct
