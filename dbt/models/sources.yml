@@ -296,6 +296,7 @@ sources:
     database: RAW
     tables:
       - name: eor_employee_onboarding_state_logs
+      - name: contract_action_events
       - name: payroll_report_rows
       - name: payroll_reports
 
