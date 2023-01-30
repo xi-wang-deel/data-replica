@@ -96,6 +96,11 @@ explore: integrations_activity {
     relationship: many_to_one
     sql_on: ${organization.id} = ${integrations_activity.organization_id};;
   }
+  join: customer_success_manager {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
+  }
 
   join: account_owner {
     from: dim_salesforce_user
@@ -643,4 +648,3 @@ explore: design_system_health_status_change{}
 explore: hris_upselling_heap_events{
   label: "HRIS Upselling Heap Metrics"
 }
-
