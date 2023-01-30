@@ -24,10 +24,10 @@ explore: legalpad_product_full_user_questionnaires {
     sql_on: ${legalpad_product_full_user_questionnaires.answer_id} = ${legalpad_product_questionnaire_comments.answer_id} ;;
   }
 
-  join: legalpad_product_questionnaire_progress {
-    from: legalpad_product_questionnaire_progress
+  join: legalpad_product_cases {
+    from: legalpad_product_cases
     type: left_outer
-    relationship: one_to_one
-    sql_on: ${legalpad_product_full_user_questionnaires.case_id} = ${legalpad_product_questionnaire_progress.case_id} ;;
+    relationship: many_to_one
+    sql_on: ${legalpad_product_full_user_questionnaires.questionnaire_id} = ${legalpad_product_cases.questionnaire_id} ;;
   }
 }
