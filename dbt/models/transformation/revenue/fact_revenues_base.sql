@@ -749,9 +749,9 @@ with revenue_union as (
         invoice_oid,
         contract_id,
         case
-            when invoice_item_description = 'Platform fee' then 36
-            when invoice_item_description = 'Onboarding fee' then 45
-            when invoice_item_description = 'Funding fee' then 46
+            when invoice_item_description like '%Platform fee%' then 36
+            when invoice_item_description like '%Onboarding fee%' then 45
+            when invoice_item_description like '%Funding fee%' then 46
         end as revenue_stream_id,
         null as payment_method,
         profile_id,
