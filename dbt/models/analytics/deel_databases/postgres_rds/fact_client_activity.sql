@@ -36,12 +36,12 @@ with active_client_contracts as (
         left join {{ ref('fact_contracts') }} c
             on
             case
-                when c.contract_type != 'shield_msa' then
-                    greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
-                    and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
-                else
+                when c.contract_type in ('shield_msa', 'global_payroll') then
                     c.created_at <= d.date
                     and (c.created_at is not null)
+                else
+                    greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
+                    and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
             end
             and c.contract_id > 0
             and (
