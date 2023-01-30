@@ -149,6 +149,12 @@ view: salesforce_model {
     sql: ${TABLE}."INITIAL_MRR" ;;
   }
 
+  dimension: sf_mrr_expected  {
+    type: number
+    hidden:  yes
+    sql: ${TABLE}."TOTAL_SF_MRR_EXPECTED" ;;
+  }
+
   dimension: lead_source {
     group_label: "Leads"
     type: string
@@ -743,6 +749,13 @@ view: salesforce_model {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
+  measure: total_SF_MRR_expected  {
+    group_label: "Opportunities"
+    type: sum
+    sql: ${sf_mrr_expected} ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
 
   measure: outbound_closed_won_rate {
     group_label: "Ratios"
