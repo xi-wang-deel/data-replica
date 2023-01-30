@@ -9,6 +9,7 @@ airflow trigger_dag --conf '[curly-braces]"maxDBEntryAgeInDays":30[curly-braces]
     maxDBEntryAgeInDays:<INT> - Optional
 
 """
+import os
 import airflow
 from airflow import settings
 from airflow.configuration import conf
@@ -16,8 +17,8 @@ from airflow.models import (
     DAG,
     DagModel,
     DagRun,
-    # Log,
-    # XCom,
+    Log,
+    XCom,
     SlaMiss,
     # TaskInstance,
     Variable,
@@ -27,6 +28,7 @@ from airflow.models import (
 #     from airflow.jobs import BaseJob
 # except Exception:
 #     from airflow.jobs.base_job import BaseJob
+from airflow.utils.task_group import TaskGroup
 from airflow.operators.python_operator import PythonOperator
 from datetime import datetime, timedelta
 import dateutil.parser
@@ -34,8 +36,10 @@ import logging
 from sqlalchemy import func, and_
 from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.orm import load_only
-
+from aws_utils import S3Interface, prep_copy_file
+from airflow_utils import write_dict_csv
 from slack_utils import slack_alert
+from snowflake_utils import snowflake_connection
 
 try:
     # airflow.utils.timezone is available from v1.10 onwards
@@ -51,7 +55,7 @@ DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS = float(
 )
 # Prints the database entries which will be getting deleted;
 # set to False to avoid printing large lists and slowdown process
-PRINT_DELETES = True
+PRINT_DELETES = False
 # Whether the job should delete the db entries or not. Included if you want to
 # temporarily avoid deleting the db entries.
 ENABLE_DELETE = True
@@ -86,20 +90,20 @@ DATABASE_OBJECTS = [
     #     "keep_last_filters": None,
     #     "keep_last_group_by": None
     # },
-    # {
-    #     "airflow_db_model": Log,
-    #     "age_check_column": Log.dttm,
-    #     "keep_last": False,
-    #     "keep_last_filters": None,
-    #     "keep_last_group_by": None
-    # },
-    # {
-    #     "airflow_db_model": XCom,
-    #     "age_check_column": XCom.execution_date,
-    #     "keep_last": False,
-    #     "keep_last_filters": None,
-    #     "keep_last_group_by": None
-    # },
+    {
+        "airflow_db_model": Log,
+        "age_check_column": Log.dttm,
+        "keep_last": False,
+        "keep_last_filters": None,
+        "keep_last_group_by": None,
+    },
+    {
+        "airflow_db_model": XCom,
+        "age_check_column": XCom.execution_date,
+        "keep_last": False,
+        "keep_last_filters": None,
+        "keep_last_group_by": None,
+    },
     {
         "airflow_db_model": SlaMiss,
         "age_check_column": SlaMiss.execution_date,
@@ -274,7 +278,6 @@ print_configuration = PythonOperator(
 
 
 def cleanup_function(**context):
-
     logging.info("Retrieving max_execution_date from XCom")
     max_date = context["ti"].xcom_pull(
         task_ids=print_configuration.task_id, key="max_date"
@@ -372,7 +375,8 @@ def cleanup_function(**context):
             logging.info("Finished Performing Delete")
         else:
             logging.warn(
-                "You've opted to skip deleting the db entries. Set ENABLE_DELETE to True to delete entries!!!"
+                "You've opted to skip deleting the db entries. Set ENABLE_DELETE to"
+                " True to delete entries!!!"
             )
 
         logging.info("Finished Running Cleanup Process")
@@ -384,8 +388,118 @@ def cleanup_function(**context):
         )
 
 
-for db_object in DATABASE_OBJECTS:
+# Need to backup audit logs.
+def extract_audit_logs(**context):
+    try:
+        airflow_db_model = context["params"].get("airflow_db_model")
+        age_check_column = context["params"].get("age_check_column")
+        max_date = context["ti"].xcom_pull(
+            task_ids=print_configuration.task_id, key="max_date"
+        )
+        max_date = dateutil.parser.parse(max_date)  # stored as iso8601 str in xcom
+        logging.info("Age Check Column: " + str(age_check_column))
+        logging.info("Extracting rows before: " + str(max_date))
+        query = session.query(airflow_db_model).options(load_only(age_check_column))
+        query = query.filter(
+            age_check_column <= max_date,
+        )
+        results = query.all()
+        log_rows = [
+            {
+                "id": log.id,
+                "dttm": log.dttm,
+                "dag_id": log.dag_id,
+                "task_id": log.task_id,
+                "event": log.event,
+                "execution_date": log.execution_date,
+                "owner": log.owner,
+                "extra": log.extra,
+            }
+            for log in results
+        ]
 
+        query_count = query.count()
+        logging.info("Extracted " + str(query_count) + " log row(s).")
+        logging.info(log_rows[:5])
+
+        copy_query = "skip"
+        if len(log_rows) > 0:
+            # stage data in s3
+            s3 = S3Interface()
+            headers = list(log_rows[0].keys())
+            logs = {"headers": headers, "rows": log_rows}
+            csv_file = [write_dict_csv("audit_logs_delta.csv", logs)]
+            copy_query = prep_copy_file(s3, csv_file, "audit_logs_delta")
+            logging.info("Rows written to:" + csv_file[0])
+            logging.info(copy_query)
+
+        else:
+            logging.info("Nothing to backup.")
+        context["ti"].xcom_push(key="copy_query", value=copy_query)
+        # return log_rows
+
+    except ProgrammingError as e:
+        logging.error(e)
+        logging.error("Error while fetching Audit Log rows.")
+
+
+def load_audit_logs_to_snowflake(**context):
+    """
+    Loads delta table from csv, then inserts only missing new rows into
+    RAW.airflow.audit_logs
+    """
+    query = context["ti"].xcom_pull(
+        task_ids=extract_audit_logs_task.task_id, key="copy_query"
+    )
+    if query == "skip":
+        return
+
+    logging.info("LOADING TO SNOWFLAKE STARTED!!")
+
+    # nulling out any "" strings
+    load_delta_query = query.replace(
+        "FIELD_OPTIONALLY_ENCLOSED_BY = '\"'",
+        "FIELD_OPTIONALLY_ENCLOSED_BY = '\"' NULL_IF = ('\\N', 'NULL', 'NUL', '')",
+    )
+    load_delta_query_list = load_delta_query.split(";")
+    logging.info(load_delta_query)
+    target_table = os.getenv("SNOWFLAKE_RAW_DB", "RAW") + ".AIRFLOW.audit_logs"
+    delta_table = os.getenv("SNOWFLAKE_RAW_DB", "RAW") + ".AIRFLOW.audit_logs_delta"
+    logging.info(target_table)
+    logging.info(delta_table)
+    create_table = """CREATE TABLE IF NOT EXISTS {}
+                        (id integer,
+                          dttm datetime,
+                          dag_id varchar,
+                          task_id varchar,
+                          event varchar,
+                          execution_date datetime,
+                          owner varchar,
+                          extra varchar
+                      );
+                    """
+    merge_query = f"""insert into {target_table}
+                      SELECT delta.*
+                      FROM {delta_table} as delta
+                      LEFT JOIN {target_table} as trg on trg.id = delta.id
+                      WHERE trg.id is null;
+                    """
+    with snowflake_connection() as con:
+        cursor = con.cursor()
+        cursor.execute(create_table.format(delta_table))
+        cursor.execute(create_table.format(target_table))
+
+        for statement in load_delta_query_list:
+            if "use schema" not in statement:
+                statement = statement.replace("RAW.api", "RAW.airflow")
+
+            cursor.execute(statement)
+
+        res = cursor.execute(merge_query)
+    logging.info("RESULT: " + str(res.fetchall()))
+
+
+for db_object in DATABASE_OBJECTS:
     cleanup_op = PythonOperator(
         task_id="cleanup_" + str(db_object["airflow_db_model"].__name__),
         python_callable=cleanup_function,
@@ -393,5 +507,24 @@ for db_object in DATABASE_OBJECTS:
         provide_context=True,
         dag=dag,
     )
+    if db_object["airflow_db_model"].__name__ == "Log":
+        with TaskGroup(group_id="backup_logs", dag=dag) as backup_logs_group:
+            extract_audit_logs_task = PythonOperator(
+                task_id="extract_audit_logs",
+                python_callable=extract_audit_logs,
+                params=db_object,
+                provide_context=True,
+                dag=dag,
+            )
 
-    print_configuration.set_downstream(cleanup_op)
+            load_audit_logs_to_snowflake_task = PythonOperator(
+                task_id="load_audit_logs",
+                python_callable=load_audit_logs_to_snowflake,
+                params=db_object,
+                provide_context=True,
+                dag=dag,
+            )
+            extract_audit_logs_task >> load_audit_logs_to_snowflake_task
+        print_configuration >> backup_logs_group >> cleanup_op
+    else:
+        print_configuration >> cleanup_op
