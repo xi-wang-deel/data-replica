@@ -55,6 +55,8 @@ select
          when u.sfdc_utm_campaign like '%^_Msg^_%' escape '^' then 'linkedin_paid_ads'
          when u.sfdc_utm_campaign like '%^_FB^_%' escape '^' then 'facebook_paid_ads'
          when u.sfdc_utm_campaign like '%^_PMP^_%' escape '^' then 'peoplemanagingpeople'
+         when u.sfdc_utm_campaign in ('NAM_Prosp_Decision-Makers_INT', 'NAM_Prosp_Payroll-TTL-INT') then 'facebook_paid_ads'
+         when u.sfdc_utm_campaign in ('WW_Conversations_All_RTG', 'WW_TXT_All_RTG') then 'linkedin_paid_ads'
     end as channel,
     case when u.sfdc_utm_campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then 'google'
          when u.sfdc_utm_campaign ilike 'search%' then 'google'
@@ -64,6 +66,8 @@ select
          when u.sfdc_utm_campaign like '%^_Msg^_%' escape '^' then 'linkedin'
          when u.sfdc_utm_campaign like '%^_FB^_%' escape '^' then 'facebook'
          when u.sfdc_utm_campaign like '%^_PMP^_%' escape '^' then 'paid-listicles'
+         when u.sfdc_utm_campaign in ('NAM_Prosp_Decision-Makers_INT', 'NAM_Prosp_Payroll-TTL-INT') then 'facebook'
+         when u.sfdc_utm_campaign in ('WW_Conversations_All_RTG', 'WW_TXT_All_RTG') then 'linkedin'
     end as channel_group
 from lead_contact_unified u
 left join google_camp_id_name_overwrite g
