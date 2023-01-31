@@ -287,7 +287,7 @@ select
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then lgf.campaign
         when sdc.lead_id is not null then sdc.campaign_name
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
-        when h.campaign_first_touch is null and suc.sfdc_utm_campaign is not null then suc.sfdc_utm_campaign
+        when h.channel_first_touch is null and h.campaign_first_touch is null and suc.channel is not null and suc.sfdc_utm_campaign is not null then suc.sfdc_utm_campaign
         else h.campaign_first_touch
     end as campaign_first_touch,
     case
@@ -295,7 +295,7 @@ select
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then lgf.campaign
         when sdc.lead_id is not null then sdc.campaign_name
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
-        when h.campaign_last_touch is null and suc.sfdc_utm_campaign is not null then suc.sfdc_utm_campaign
+        when h.channel_last_touch is null and h.campaign_last_touch is null and suc.channel is not null and suc.sfdc_utm_campaign is not null then suc.sfdc_utm_campaign
         else h.campaign_last_touch
     end as campaign_last_touch,
     case

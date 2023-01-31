@@ -901,6 +901,140 @@ dimension_group: sla_start_timer{
     description: "Calculate if any CoreOps SLA is breached."
   }
 
+################################
+#  GLOBAL MOBILITY DIMENSIONS  #
+################################
+
+  dimension: gm_country {
+    type: string
+    label: "Visa Country"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_COUNTRY" ;;
+    description: "Country for visa being serviced by GM"
+  }
+
+  dimension: gm_visa_type_array {
+    type: string
+    label: "Visa Type"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_VISA_TYPE_ARRAY" ;;
+    description: "Type of visa being serviced by GM"
+  }
+
+
+  dimension_group: gm_visa_issuance_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    label: "Visa Issuance Date"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_VISA_ISSUANCE_DATE" ;;
+    description: "Date the visa was issued by country to beneficiary"
+  }
+
+  dimension_group: gm_visa_expiration_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    label: "Visa Expiration Date"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_VISA_EXPIRATION_DATE" ;;
+    description: "Date the visa expires"
+  }
+
+  dimension_group: gm_primary_applicant_fee_invoice_issued_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    label: "Primary Applicant Fee - Invoice Issued Date"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_PA_FEE_INVOICE_ISSUED_DATE" ;;
+    description: "Date invoice was issued for the primary applicant fee"
+  }
+
+  dimension_group: gm_dependent_fee_invoice_issued_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    label: "Per Dependent Fee - Invoice Issued Date"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_DEP_FEE_INVOICE_ISSUED_DATE" ;;
+    description: "Date invoice was issued for the per dependent fee"
+  }
+
+  dimension_group: gm_documentation_fee_invoice_issued_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    label: "Documentation Fee - Invoice Issued Date"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_DOC_FEE_INVOICE_ISSUED_DATE" ;;
+    description: "Date invoice was issued for the documentation fee"
+  }
+
+  dimension_group: gm_cancellation_fee_invoice_issued_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    label: "Cancellation Fee - Invoice Issued Date"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_CANCELLATION_FEE_INVOICE_ISSUED_DATE" ;;
+    description: "Date invoice was issued for the cancellation fee"
+  }
+
+  dimension_group: gm_days_until_visa_expiration {
+    type: duration
+    label: "Days until visa expiration"
+    group_label: "Global Mobility"
+    intervals: [day]
+    sql_start: CURRENT_TIMESTAMP::TIMESTAMP ;;
+    sql_end: ${gm_visa_expiration_date_date};;
+    description: "Days until visa expiry"
+  }
+
+################################
+#  GLOBAL MOBILITY MEASURES    #
+################################
+
+
+
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

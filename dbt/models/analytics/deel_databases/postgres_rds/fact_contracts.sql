@@ -120,6 +120,27 @@ payg_work_submitted as (
         date_trunc(month, reported_at) >= date_trunc(month, current_date)
         and status not in ('new', 'not_payable', 'declined')
         and type not in ('deduction', 'time_off')
+),
+
+invitation_sent_at as (
+    select
+        contract_id,
+
+        -- taking the last invitation in case of multiple invitations sent
+        max(case
+                when invited_contractor_email is not null
+                then created_at
+            end) as contractor_invited_at,
+        max(case
+                when invited_client_email is not null
+                then created_at
+            end) as client_invited_at
+
+    from {{ ref('int_contract_action_events') }}
+
+    -- INVITE_CONTRACT can refer both to the invitation sent to the contractor or the invitation sent to the client
+    where event_action = 'INVITE_CONTRACTOR'
+    group by 1
 )
 
 select
@@ -167,11 +188,13 @@ select
     
     cs.withholding_tax_percentage,
     cs.invited_client_email,
+    isa.client_invited_at,
     cs.note,
     cs.who_reports,
     cs.approves,
     
     cs.invited_contractor_email,
+    isa.contractor_invited_at,
     coalesce(cs_employee.invited_contractor_email, cs.invited_contractor_email) as invited_employee_or_contractor_email, -- For EOR type take this info from employee contract
     coalesce(cs_employee.name, cs.name) as employee_or_contractor_name, -- For EOR type take this info from employee contract
     case
@@ -321,3 +344,5 @@ from
         on cs.contract_id = cfv.contract_id
     left join payg_work_submitted pmws
         on cs.contract_id = pmws.contract_id
+    left join invitation_sent_at isa
+        on cs.contract_id = isa.contract_id

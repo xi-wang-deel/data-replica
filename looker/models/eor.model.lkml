@@ -393,6 +393,11 @@ explore: eor_contracts {
     sql_on: coalesce(${organization.billing_country_code}, ${organization.legal_entity_country_code}) = ${organization_country.alpha_2};;
     relationship: many_to_one
   }
+  join: customer_success_manager {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
+  }
   join: healthcare_events {
     from: fact_eor_healthcare_events
     type: left_outer
