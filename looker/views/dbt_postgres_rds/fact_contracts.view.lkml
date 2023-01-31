@@ -247,6 +247,22 @@ view: fact_contracts {
     sql: ${TABLE}."INVITED_CLIENT_EMAIL" ;;
   }
 
+  dimension_group: invited_client_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week
+    ]
+    sql: CAST(${TABLE}."CLIENT_INVITED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: note {
     type: string
     sql: ${TABLE}."NOTE" ;;
@@ -265,6 +281,22 @@ view: fact_contracts {
   dimension: invited_contractor_email {
     type: string
     sql: ${TABLE}."INVITED_CONTRACTOR_EMAIL" ;;
+  }
+
+  dimension_group: invited_contractor_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week
+    ]
+    sql: CAST(${TABLE}."CONTRACTOR_INVITED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: invited_employee_or_contractor_email {
@@ -691,7 +723,7 @@ view: fact_contracts {
     END ;;
   }
 
-  # to use when (i) the client creates the contract and (ii) the client signing is the same person as the person creating the contract and (iii) the client signs before the contractor
+  # to calculate client signing time when (i) the client creates the contract and (ii) the client signing is the same person as the person creating the contract and (iii) the client signs before the contractor
   dimension: time_contract_create_to_client_signed {
     label: "# Hours Contract Create To Client Signed"
     description: "Number of hours between the moment the contract is created and the moment the client signs"
@@ -700,7 +732,7 @@ view: fact_contracts {
     sql: datediff('hour', ${created_at_raw}, ${client_signed_raw}) ;;
   }
 
-  # to use when (i) the client creates the contract and (ii) the client signing is the same person as the person creating the contract and (iii) the client signs after the contractor
+  # to calculate client signing time when (i) the client creates the contract and (ii) the client signing is the same person as the person creating the contract and (iii) the client signs after the contractor
   dimension: time_contractor_signed_to_client_signed {
     label: "# Hours Contractor Signed To Client Signed"
     description: "Number of hours between the moment the contractor signs and the moment the client signs"
@@ -709,7 +741,16 @@ view: fact_contracts {
     sql: datediff('hour', ${contractor_signed_raw}, ${client_signed_raw}) ;;
   }
 
-  # to use when (i) the contractor creates the contract and (ii) the contractor signs before the client
+  # to calculate client signing time when the contractor creates the contract
+  dimension: time_invited_client_at_to_client_signed {
+    label: "# Hours Invited Client At To Client Signed"
+    description: "Number of hours between the moment the client is invited to sign the contract (by the contractor) and the moment the client signs"
+    type: number
+    value_format: "0.00"
+    sql: datediff('hour', ${invited_client_at_raw}, ${client_signed_raw}) ;;
+  }
+
+  # to calculate contractor signing time when (i) the contractor creates the contract and (ii) the contractor signs before the client
   dimension: time_contract_create_to_contractor_signed {
     label: "# Hours Contract Create To Contractor Signed"
     description: "Number of hours between the moment the contract is created and the moment the contractor signs"
@@ -718,13 +759,22 @@ view: fact_contracts {
     sql: datediff('hour', ${created_at_raw}, ${contractor_signed_raw}) ;;
   }
 
-  # to use when (i) the contractor creates the contract and (ii) the contractor signs after the client
+  # to calculate contractor signing time when (i) the contractor creates the contract and (ii) the contractor signs after the client
   dimension: time_client_signed_to_contractor_signed {
     label: "# Hours Client Signed To Contractor Signed"
     description: "Number of hours between the moment the client signs and the moment the contractor signs"
     type: number
     value_format: "0.00"
     sql: datediff('hour', ${client_signed_raw}, ${contractor_signed_raw}) ;;
+  }
+
+  # to calculate contractor signing time when the client creates the contract
+  dimension: time_invited_contractor_at_to_contractor_signed {
+    label: "# Hours Invited Contractor At To Contractor Signed"
+    description: "Number of hours between the moment the contractor is invited to sign the contract (by the client) and the moment the contractor signs"
+    type: number
+    value_format: "0.00"
+    sql: datediff('hour', ${invited_contractor_at_raw}, ${contractor_signed_raw}) ;;
   }
 
   ###############
@@ -822,6 +872,24 @@ view: fact_contracts {
     drill_fields: [detail*]
   }
 
+  measure: median_time_invited_client_at_to_client_signed {
+    type: median
+    label: "Median # Hours Invited Client At To Client Signed"
+    description: "Median number of hours between the moment the client is invited to sign the contract (by the contractor) and the moment the client signs"
+    value_format: "0.00"
+    sql: ${time_invited_client_at_to_client_signed} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_time_invited_client_at_to_client_signed {
+    type: average
+    label: "Avg # Hours Invited Client At To Client Signed"
+    description: "Average number of hours between the moment the client is invited to sign the contract (by the contractor) and the moment the client signs"
+    value_format: "0.00"
+    sql: ${time_invited_client_at_to_client_signed} ;;
+    drill_fields: [detail*]
+  }
+
   measure: median_time_contractor_signed_to_client_signed {
     type: median
     label: "Median # Hours Contractor Signed To Client Signed"
@@ -864,6 +932,24 @@ view: fact_contracts {
     description: "Median number of hours between the moment the client signs and the moment the contractor signs"
     value_format: "0.00"
     sql: ${time_client_signed_to_contractor_signed} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: average_time_invited_contractor_at_to_contractor_signed {
+    type: average
+    label: "Avg # Hours Invited Contractor At To Contractor Signed"
+    description: "Average number of hours between the moment the contractor is invited to sign the contract (by the client) and the moment the contractor signs"
+    value_format: "0.00"
+    sql: ${time_invited_contractor_at_to_contractor_signed} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_time_invited_contractor_at_to_contractor_signed {
+    type: median
+    label: "Median # Hours Invited Contractor At To Contractor Signed"
+    description: "Median number of hours between the moment the contractor is invited to sign the contract (by the client) and the moment the contractor signs"
+    value_format: "0.00"
+    sql: ${time_invited_contractor_at_to_contractor_signed} ;;
     drill_fields: [detail*]
   }
 }
