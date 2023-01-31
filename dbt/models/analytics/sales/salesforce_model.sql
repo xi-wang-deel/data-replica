@@ -98,7 +98,7 @@ select
     o.created_date as opportunity_created_date,
     o.owner_id as opportunity_owner_id,
     op_own.user_name as opportunity_owner_name,
-    op_own.region as opportunity_owner_name,
+    op_own.region as opportunity_owner_region,
     o.sdr_owner as opportunity_sdr_owner,
     o.opportunity_name,
     o.stage_name,
