@@ -19,7 +19,7 @@ with oshd_child_tickets as (
     from
         {{ ref('jira_issues') }} ji
         left join {{ ref('jira_issues') }} parent on parent.issue_id = ji.epic_issue_id
-        left join {{ ref('jira_changelogs') }} as jcl on ji.issue_id = jcl.issue_id and jcl.field_name = 'Escalated to' and jcl.field_option_name is not null
+        left join {{ ref('int_jira_changelogs') }} as jcl on ji.issue_id = jcl.issue_id and jcl.field_name = 'Escalated to' and jcl.field_option_name is not null
     where
         ji.epic_issue_id is not null
         and ji.project_key in ('OSHD', 'COHD')
@@ -53,7 +53,7 @@ high_value_info as (
     select
         issue_id,
         field_option_name as high_value
-    from {{ ref('jira_changelogs') }}
+    from {{ ref('int_jira_changelogs') }}
     where field_name = 'High Value'
     and field_option_name is not null
     qualify row_number() over(partition by issue_id order by field_updated_at desc) = 1
@@ -327,4 +327,3 @@ from {{ ref('jira_issues') }} ji
         on core_ops_slas.issue_id = ji.issue_id and ops_service_help_desk_subgroup = 'Core Operations Service Desk'
     left join zd_domain_for_escalations as zdd
         on zdd.jira_issue_id = ji.issue_id
-

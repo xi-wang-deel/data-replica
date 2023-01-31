@@ -6,7 +6,7 @@
 
 
 with base as (
-    select 
+    select
            ji.issue_id,
            ji.created_at,
            ji.resolved_at,
@@ -16,7 +16,7 @@ with base as (
            jcl.field_option_name,
            jcl.status_update
     from {{ ref('jira_issues') }} as ji
-        join {{ ref('jira_changelogs') }} as jcl
+        join {{ ref('int_jira_changelogs') }} as jcl
                 on jcl.issue_id = ji.issue_id
     where ji.project_name in ('CS-DEV')
     and ((jcl.field_name = 'Status' and jcl.status_update = 'Escalated') or (jcl.field_name = 'Team Handling'))
@@ -24,7 +24,7 @@ with base as (
 ),
 
 pivot as (
-    select  
+    select
             b.issue_id,
             b.created_at,
             max(case when b.field_name = 'Status' then b.status_update end) as status,

@@ -14,7 +14,7 @@ with base as (
         cl.field_updated_at,
         cl.update_is_active,
         ji.legal_request_type
-    from {{ ref('jira_changelogs') }} as cl
+    from {{ ref('int_jira_changelogs') }} as cl
         left join {{ ref('jira_issues') }} as ji
             on ji.issue_id = cl.issue_id
     where cl.field_name = 'Status'
@@ -49,10 +49,9 @@ status_duration as (
         sum(case when status = 'Open' then date_diff_minutes end) / 60 as total_hours_as_open,
         sum(case when status = 'Reopened' then date_diff_minutes end) / 60 as total_hours_as_reopened,
         sum(case when status not in ('Resolved', 'Solved') then date_diff_minutes end) / 60 as total_hours_until_final_solved_without_inbetween_temporary_solved
-        -- MORE STATUSES TO ADD HERE
+        -- MORE STATUSES TO ADD HERE.
     from date_diff_calculation
     group by 1
 )
 
 select * from status_duration
-

@@ -117,7 +117,7 @@ card_tickets_ever_escalated_to as ( -- CTE for Fintech card users - they wanna c
     from {{ ref('fact_jira_issues') }} as ji
     left join {{ ref('zd_jira_links') }} as jl
         on ji.issue_id = jl.jira_issue_id
-    left join {{ ref('jira_changelogs') }} as jcl
+    left join {{ ref('int_jira_changelogs') }} as jcl
         on jcl.issue_id = ji.issue_id
     where ji.issue_type = 'FinTech - Deel Card'
     and jl.ticket_id is not null
@@ -187,4 +187,3 @@ from
         on a.month = ac.month
      left join card_tickets_ever_escalated_to as cee
         on a.month = cee.month
-

@@ -15,7 +15,7 @@ with base as (
         cl.field_updated_at,
         cl.update_is_active,
         ji.legal_request_type
-    from {{ ref('jira_changelogs') }} as cl
+    from {{ ref('int_jira_changelogs') }} as cl
         left join {{ ref('jira_issues') }} as ji
             on ji.issue_id = cl.issue_id
     where cl.field_name = 'Status'
@@ -109,4 +109,3 @@ select
     (overall_duration / 24) as overall_duration
 from final_overall_count
 order by 5 desc
-

@@ -467,7 +467,7 @@ main_category__payments as (
         issue_id,
 
         field_option_name as main_category__payments
-    from {{ ref('jira_changelogs') }}
+    from {{ ref('int_jira_changelogs') }}
     where
         field_name = 'Main-category - Payments'
         and field_option_name is not null
@@ -483,7 +483,7 @@ team_handling as (
 
         max(case when jcl.field_name = 'Team Handling' then jcl.field_updated_at end) as team_handling_last_update_at,
         max(case when jcl.field_name = 'Team  Handling' then jcl.field_updated_at end) as team__handling_last_update_at
-    from {{ ref('jira_changelogs') }} as jcl
+    from {{ ref('int_jira_changelogs') }} as jcl
     where
         -- OPS SD Category = Fintech Service Desk, then use: 'Team  Handling' (with 2 spaces in between)
         -- OPS SD Category = product bug reporting, then use: 'Team Handling' (with 1 space in between)
@@ -1045,7 +1045,7 @@ assignees as (
     select
         jcl.issue_id,
         count(distinct jcl.field_value_updated) as number_of_assignees
-    from {{ ref('jira_changelogs') }} jcl
+    from {{ ref('int_jira_changelogs') }} jcl
     where
         jcl.field_name = 'Assignee'
         and jcl.field_value_updated is not null
@@ -1057,7 +1057,7 @@ escalated as (
         jcl.issue_id,
         jcl.status_update,
         count(*) as count
-    from {{ ref('jira_changelogs') }} as jcl
+    from {{ ref('int_jira_changelogs') }} as jcl
     where
         jcl.field_name = 'Status'
         and jcl.status_update = 'Escalated' --and jcl.update_is_active = 'TRUE'
@@ -1068,7 +1068,7 @@ last_field_update as (
     select
         jcl.issue_id,
         max(jcl.field_updated_at) as last_field_update_date
-    from {{ ref('jira_changelogs') }} as jcl
+    from {{ ref('int_jira_changelogs') }} as jcl
     group by 1
 ),
 
@@ -1077,7 +1077,7 @@ last_status_update as (
         jcl.issue_id,
         first_value(jcl.field_updated_at) over(partition by jcl.issue_id order by jcl.field_updated_at desc) as last_status_update_date,
         first_value(jcl.user_name) over(partition by jcl.issue_id order by jcl.field_updated_at desc) as last_status_updated_by_user
-    from {{ ref('jira_changelogs') }} as jcl
+    from {{ ref('int_jira_changelogs') }} as jcl
     where jcl.field_name = 'Status'
 ),
 
@@ -1108,7 +1108,7 @@ reopened_status as (
         max(jcl.field_updated_at) as last_reopening,
         count(*) as times_reopened
     from issues as ji
-        left join {{ ref('jira_changelogs') }} as jcl
+        left join {{ ref('int_jira_changelogs') }} as jcl
             on jcl.issue_id = ji.issue_id
     where
         jcl.field_name = 'Status'
