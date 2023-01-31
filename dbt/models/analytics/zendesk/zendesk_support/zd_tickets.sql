@@ -863,7 +863,10 @@ select
     end as original_ticket_was_incorrectly_escalated,
     t.was_first_assigned_to_platform_and_internally_escalated,
     t.platform_internally_escalated_to,
-    t.tag_platform_project_at
+    t.tag_platform_project_at,
+    b.name,
+    b.is_active,
+    b.is_default
 
 from base as t
 left join base as ti
@@ -874,4 +877,6 @@ left join {{ ref('zd_users') }} as zdu
     on ti2.assignee_id = zdu.id
 left join base as ti3
     on t.custom_ticket_escalated_from = ti3.id
+left join {{ ref('stg_zendesk_support_deel__brands') }} as b
+    on t.brand_id = b.brand_id
 

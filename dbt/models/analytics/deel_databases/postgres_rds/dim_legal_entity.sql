@@ -16,6 +16,8 @@ select
     country_code,
     province,
     city,
+    street,
+    zip,
     phone as phone_number,
     created_at,
     updated_at,

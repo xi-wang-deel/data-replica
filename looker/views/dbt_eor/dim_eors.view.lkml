@@ -268,6 +268,11 @@ view: dim_eors {
     sql: ${TABLE}."BILLING_LEGAL_ENTITY_NAME" ;;
   }
 
+  dimension: country_of_incorporation {
+    type: string
+    sql: ${TABLE}."COUNTRY_OF_INCORPORATION" ;;
+  }
+
   ############ MEASURES  #####################
 
   measure: count {

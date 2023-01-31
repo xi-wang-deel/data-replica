@@ -25,6 +25,8 @@ select
     replace(address['country'], '"', '') as country_code,
     replace(address['province'], '"', '') as province,
     replace(address['city'], '"', '') as city,
+    replace(address['street'], '"', '') as street,
+    replace(address['zip'], '"', '') as zip,
     useaddressaspostaladdress as is_use_addressas_postal_address,
 
     email,
