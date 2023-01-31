@@ -36,12 +36,12 @@ with active_client_contracts as (
         left join {{ ref('fact_contracts') }} c
             on
             case
-                when c.contract_type != 'shield_msa' then
-                    greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
-                    and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
-                else
+                when c.contract_type in ('shield_msa', 'global_payroll') then
                     c.created_at <= d.date
                     and (c.created_at is not null)
+                else
+                    greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
+                    and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
             end
             and c.contract_id > 0
             and (
@@ -235,7 +235,7 @@ select
     ffo.count_eor_contracts_effective,
     ffo.count_exclusive_eor_contracts_effective,
     ffo.count_nonexclusive_eor_contracts_effective,
-        -- Invoices
+    -- Invoices
     coalesce(cip.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
     coalesce(cip.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
     coalesce(cip.sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
@@ -252,5 +252,7 @@ select
 from first_full_outer ffo
     full outer join client_invoices_paid_at cip
         on ffo.day = cip.date
-        and ffo.client_id = cip.client_id
+
+        -- the ifnull is a quick fix to JOIN when client_id is NULL (e.g. global_payroll contracts where the client has not signed yet)
+        and ifnull(ffo.client_id, 0) = ifnull(cip.client_id, 0)
         and ifnull(ffo.organization_id, 0) = ifnull(cip.organization_id, 0)
