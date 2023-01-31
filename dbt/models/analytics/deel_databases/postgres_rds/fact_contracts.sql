@@ -72,7 +72,7 @@ payment_cycle_status as (
         due_at as next_payment_due_at,
         status as payment_cycle_status
     from {{ active_snapshot('payment_cycle_snapshot') }}
-    qualify row_number() over (partition by contract_id order by created_at desc) = 1
+    qualify row_number() over (partition by contract_id order by created_at desc, start_at desc, dbt_valid_from desc, dbt_updated_at desc) = 1
 ),
 
 last_status_change as (
