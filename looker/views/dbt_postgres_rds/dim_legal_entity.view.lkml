@@ -56,6 +56,16 @@ view: dim_legal_entity {
     sql: ${TABLE}."CITY" ;;
   }
 
+  dimension: street {
+    type: string
+    sql: ${TABLE}."STREET" ;;
+  }
+
+  dimension: ZIP {
+    type: string
+    sql: ${TABLE}."ZIP" ;;
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
