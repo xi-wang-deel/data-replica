@@ -235,7 +235,7 @@ select
     ffo.count_eor_contracts_effective,
     ffo.count_exclusive_eor_contracts_effective,
     ffo.count_nonexclusive_eor_contracts_effective,
-        -- Invoices
+    -- Invoices
     coalesce(cip.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
     coalesce(cip.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
     coalesce(cip.sum_contractor_invoices_paid_at_usd, 0) as sum_contractor_invoices_paid_at_usd,
@@ -252,5 +252,7 @@ select
 from first_full_outer ffo
     full outer join client_invoices_paid_at cip
         on ffo.day = cip.date
-        and ffo.client_id = cip.client_id
+
+        -- the ifnull is a quick fix to JOIN when client_id is NULL (e.g. global_payroll contracts where the client has not signed yet)
+        and ifnull(ffo.client_id, 0) = ifnull(cip.client_id, 0)
         and ifnull(ffo.organization_id, 0) = ifnull(cip.organization_id, 0)
