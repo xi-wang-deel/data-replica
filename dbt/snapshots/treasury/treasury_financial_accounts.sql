@@ -23,6 +23,7 @@ select
     routingnumber as routing_number,
     name,
     openingdate as opening_date,
+    accountstatus as account_status,
 
     createdat as created_at,
     updatedat as updated_at,

@@ -21,7 +21,8 @@ select
     tfa.is_active,
     tfa.routing_number,
     tfa.name,
-    tfa.opening_date
+    tfa.opening_date,
+    tfa.account_status
 from {{ active_snapshot('treasury_financial_accounts_snapshot') }} tfa
     left join {{ active_snapshot('treasury_currencies_snapshot') }} tc
         on tc.currency_id = tfa.currency_id
