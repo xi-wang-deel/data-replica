@@ -20,6 +20,7 @@ vitally_admins as (
 vitally_accounts as (
     select *
     from {{ ref('stg_vitally_api__accounts') }}
+    where organization_id is not null
 ),
 
 vitally_objects as (

@@ -8,12 +8,13 @@
 
 select
     -- IDs
-    organization_id,
+    try_cast(organization_id as integer) as organization_id,
     account_id,
     accountowner_id as account_owner_id,
     csmid as csm_id,
     traits['SF_CSM_ID']::varchar as sf_csm_id,
     accountexecutive_id as account_executive_id,
+    try_cast(traits['vitally.custom.mainUserPoc']::numeric as integer) as poc_profile_id,
 
     -- Strings
     account_name,

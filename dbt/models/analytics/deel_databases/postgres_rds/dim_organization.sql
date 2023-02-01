@@ -237,8 +237,21 @@ previous_month_mrr as ( -- pull in previous month for comparison revenue values
     select *
     from {{ ref('organization_revenues_monthly') }}
     where month_date = date_trunc(month, current_date) - interval '1 Month'
-)
+),
 
+vitally_main_user_poc as (
+    select
+        a.organization_id,
+        a.poc_profile_id,
+        p.first_name as poc_first_name,
+        p.last_name as poc_last_name,
+        p.email as poc_email,
+        p.phone_number as poc_phone_number
+    from
+        {{ ref('stg_vitally_api__accounts') }} a
+        left join {{ ref('base_profile') }} p
+            on p.profile_id = a.poc_profile_id
+)
 
 select distinct
     bo.organization_id,
@@ -289,6 +302,11 @@ select distinct
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
     ssa.main_poc_territory,
+    vmup.poc_profile_id,
+    vmup.poc_first_name,
+    vmup.poc_last_name,
+    vmup.poc_email,
+    vmup.poc_phone_number,
     chi.last_saas_revenue_date,
     case
         when chi.last_saas_revenue_date is null then null
@@ -380,3 +398,5 @@ from {{ ref('base_organization') }} bo
         on gpc.organization_id = bo.organization_id
     left join previous_month_mrr mrr
         on mrr.organization_id = bo.organization_id
+    left join vitally_main_user_poc vmup
+        on vmup.organization_id = bo.organization_id
