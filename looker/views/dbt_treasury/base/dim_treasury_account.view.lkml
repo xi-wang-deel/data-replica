@@ -98,6 +98,11 @@ view: dim_treasury_account {
     sql: CAST(${TABLE}."OPENING_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: account_status {
+    type: string
+    sql: ${TABLE}."ACCOUNT_STATUS" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [account_type, is_active, currency_name]
