@@ -99,6 +99,9 @@ hourly_report as (
         sum(case when hr.type in ('vat') then hr.total else 0 end) as total_vat,
         coalesce(total_salary, 0)
             + coalesce(total_employer_cost, 0)
+            + coalesce(total_management_fee, 0) as total_payin_recurr,
+        coalesce(total_salary, 0)
+            + coalesce(total_employer_cost, 0)
             + coalesce(total_health_allowance_beneift, 0)
             + coalesce(total_bonus_allowance_expense, 0)
             + coalesce(total_termination_severance_accrued_holiday_offboarding_prorata, 0)
@@ -124,6 +127,8 @@ invoices as (
         date_trunc('month', i.issued_at) as invoice_issue_month,
         i.currency,
         round(sum(i.amount), 2) as total_amount,
+        round(sum(hr.total_payin_recurr), 2) as total_payin_recurr,
+        round(sum(hr.total_management_fee), 2) as total_management_fee,
         round(sum(hr.total_payout), 2) as total_payout
     from
         {{ ref('fact_eor_contracts') }} ec
@@ -247,9 +252,18 @@ select
     -- Invoices
     i0.total_amount as invoice_payin_amount_current_month,
     pay.total_payroll_payout + contract_management_fee as payroll_payin_amount_current_month,
-    coalesce(i1.total_amount, 0) + coalesce(i2.total_amount, 0) + coalesce(i3.total_amount, 0) as invoice_payin_amount_last_3_months,
-    iff(i1.total_amount is null, 0, 1) + iff(i2.total_amount is null, 0, 1) + iff(i3.total_amount is null, 0, 1) as invoice_payin_notnull_last_3_months,
-    round(iff(invoice_payin_notnull_last_3_months = 0, null, invoice_payin_amount_last_3_months / invoice_payin_notnull_last_3_months), 2) as invoice_payin_pred_current_month,
+    coalesce(i1.total_payin_recurr, 0) + coalesce(i2.total_payin_recurr, 0) + coalesce(i3.total_payin_recurr, 0) as invoice_payin_amount_last_3_months,
+    iff(i1.total_payin_recurr is null, 0, 1) + iff(i2.total_payin_recurr is null, 0, 1) + iff(i3.total_payin_recurr is null, 0, 1) as invoice_payin_notnull_last_3_months,
+    coalesce(i1.total_management_fee, 0) + coalesce(i2.total_management_fee, 0) + coalesce(i3.total_management_fee, 0) as management_fee_last_3_months,
+    iff(i1.total_management_fee is null, 0, 1) + iff(i2.total_management_fee is null, 0, 1) + iff(i3.total_management_fee is null, 0, 1) as management_fee_notnull_last_3_months,
+    prorata_multiplier * round(iff(invoice_payin_notnull_last_3_months = 0, null, invoice_payin_amount_last_3_months / invoice_payin_notnull_last_3_months), 2) +
+        round(iff(management_fee_notnull_last_3_months = 0, null, management_fee_last_3_months / management_fee_notnull_last_3_months), 2) +
+        contract_signing_bonus +
+        contract_severance_amount +
+        contract_legal_fee_amount +
+        c.total_adjustments + 
+        c.client_healthcare_cost
+        as invoice_payin_pred_current_month,
     prorata_multiplier * (contract_monthly_salary + contract_employer_cost) + 
         contract_management_fee +
         contract_signing_bonus +
@@ -268,9 +282,14 @@ select
     end as payin_forecast_type,
     i0.total_payout as invoice_payout_amount_current_month,
     pay.total_payroll_payout as payroll_payout_amount_current_month,
-    coalesce(i1.total_payout, 0) + coalesce(i2.total_payout, 0) + coalesce(i3.total_payout, 0) as invoice_payout_amount_last_3_months,
-    iff(i1.total_payout is null, 0, 1) + iff(i2.total_payout is null, 0, 1) + iff(i3.total_payout is null, 0, 1) as invoice_payout_notnull_last_3_months,
-    round(iff(invoice_payout_notnull_last_3_months = 0, null, invoice_payout_amount_last_3_months / invoice_payout_notnull_last_3_months), 2) as invoice_payout_pred_current_month,
+    coalesce(i1.total_payin_recurr, 0) + coalesce(i2.total_payin_recurr, 0) + coalesce(i3.total_payin_recurr, 0) as invoice_payout_amount_last_3_months,
+    iff(i1.total_payin_recurr is null, 0, 1) + iff(i2.total_payin_recurr is null, 0, 1) + iff(i3.total_payin_recurr is null, 0, 1) as invoice_payout_notnull_last_3_months,
+    prorata_multiplier * round(iff(invoice_payin_notnull_last_3_months = 0, null, invoice_payin_amount_last_3_months / invoice_payin_notnull_last_3_months), 2) + 
+        contract_signing_bonus +
+        contract_severance_amount +
+        c.total_adjustments + 
+        c.client_healthcare_cost
+        as invoice_payout_pred_current_month,
     prorata_multiplier * (contract_monthly_salary + contract_employer_cost) + 
         contract_signing_bonus +
         contract_severance_amount +
