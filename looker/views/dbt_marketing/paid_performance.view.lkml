@@ -38,7 +38,7 @@ view: paid_performance {
     }
 
     dimension: has_hr_demo {
-      type: yesno
+      type: string
       sql: ${TABLE}."HAS_HR_DEMO" ;;
     }
 

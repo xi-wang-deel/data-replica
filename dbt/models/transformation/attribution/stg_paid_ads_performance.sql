@@ -6,7 +6,7 @@
 with all_platform_data as (
 select
     *,
-    false as has_hr_demo
+    'n/a' as has_hr_demo
 from --transformation.dbt_attribution.stg_paid_ad_day_aggr
     {{ ref('stg_paid_ad_day_aggr') }}
 where day >= '2021-06-01'
@@ -19,7 +19,7 @@ select
     channel,
     ad as ad_name,
     campaign as campaign_name,
-    has_hr_demo,
+    has_hr_demo::string as has_hr_demo,
     coalesce(sum(object_created), 0) as object_created,
     coalesce(sum(demo_booked), 0) as demo_booked,
     coalesce(sum(demo_completed), 0) as demo_completed,
@@ -61,7 +61,6 @@ full outer join all_platform_data p
     and l.campaign_name = p.campaign_name
     and l.ad_name = p.ad_name
     and l.day::date = p.day::date
-    and l.has_hr_demo = p.has_hr_demo
 left join --analytics.dbt_marketing.dim_campaign cp
     {{ ref('dim_campaign') }} cp
     on cp.campaign_name = l.campaign_name
