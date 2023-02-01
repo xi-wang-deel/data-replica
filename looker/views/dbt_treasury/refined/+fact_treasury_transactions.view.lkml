@@ -44,4 +44,25 @@ view: +fact_treasury_transactions {
     sql_distinct_key: ${financial_transaction_id} ;;
   }
 
+  measure: sum_fee {
+    type: sum_distinct
+    value_format:"#,##0.00"
+    sql: ${TABLE}."FEE" ;;
+    sql_distinct_key: ${financial_transaction_id}  ;;
+  }
+
+  measure: sum_provider_fx_rate {
+    type: sum_distinct
+    value_format:"#,##0.00"
+    sql: ${TABLE}."PROVIDER_FX_RATE" ;;
+    sql_distinct_key: ${financial_transaction_id}  ;;
+  }
+
+  measure: sum_tax_fee {
+    type: sum_distinct
+    value_format:"#,##0.00"
+    sql: ${TABLE}."TAX_FEE" ;;
+    sql_distinct_key: ${financial_transaction_id} ;;
+  }
+
 }

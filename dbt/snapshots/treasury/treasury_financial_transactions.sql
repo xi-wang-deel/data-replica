@@ -31,6 +31,7 @@ select
     counterpartyamount as counter_party_amount,
     fee,
     data,
+    taxfee as tax_fee,
 
     createdat as created_at,
     deletedat as deleted_at,

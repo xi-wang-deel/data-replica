@@ -102,6 +102,11 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."FEE" ;;
   }
 
+  dimension: tax_fee {
+    type: number
+    sql: ${TABLE}."TAX_FEE"  ;;
+  }
+
   dimension: financial_account_id {
     type: number
     sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
