@@ -5,21 +5,21 @@ view: tickets_history_fact {
   sql_table_name: dbt_zendesk_support.zd_tickets_history_fact ;;
 
 ####### proxy temporary calculaiton for chats
-  dimension_group: chats_proxy_first_assigment {
-    type: time
-    datatype: timestamp
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      week_of_year,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.chats_proxy_first_assigment ;;
-  }
+ #dimension_group: chats_proxy_first_assigment {
+ #  type: time
+ #  datatype: timestamp
+ #  timeframes: [
+ #    raw,
+ #    time,
+ #    date,
+ #    week,
+ #    week_of_year,
+ #    month,
+ #    quarter,
+ #    year
+ #  ]
+ #  sql: ${TABLE}.chats_proxy_first_assigment ;;
+ #}
 
 
 

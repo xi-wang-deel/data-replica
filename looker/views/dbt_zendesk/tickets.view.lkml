@@ -1098,23 +1098,23 @@ view: tickets{
 
 ### proxy calculation for chats 1st assigment (temporary)
 
-  dimension: days_to_chats_proxy_first_assigment {
-    type: number
-    sql: 1.00 * DATEDIFF(day,${created_date}, ${tickets_history_fact.chats_proxy_first_assigment_date}) ;;
-    group_label: "Processing times"
-  }
+ #dimension: days_to_chats_proxy_first_assigment {
+ #  type: number
+ #  sql: 1.00 * DATEDIFF(day,${created_date}, ${tickets_history_fact.chats_proxy_first_assigment_date}) ;;
+ #  group_label: "Processing times"
+ #}
 
-  dimension: minutes_to_chats_proxy_first_assigment {
-    type: number
-    sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
-    group_label: "Processing times"
-  }
+ #dimension: minutes_to_chats_proxy_first_assigment {
+ #  type: number
+ #  sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
+ #  group_label: "Processing times"
+ #}
 
-  dimension: hours_to_chats_proxy_first_assigment {
-    type: number
-    sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
-    group_label: "Processing times"
-  }
+ #dimension: hours_to_chats_proxy_first_assigment {
+ #  type: number
+ #  sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
+ #  group_label: "Processing times"
+ #}
 
 
   ######## Calculation for CSM Inboxes
@@ -1400,6 +1400,21 @@ view: tickets{
     group_label: "CX dimensions"
     type: string
     sql: ${TABLE}.platform_internally_escalated_to ;;
+  }
+
+  dimension: brand_name {
+    type: string
+    sql: ${TABLE}.name ;;
+  }
+
+  dimension: is_brand_active {
+    type: yesno
+    sql: ${TABLE}.is_active ;;
+  }
+
+  dimension: is_brand_default {
+    type: yesno
+    sql: ${TABLE}.is_default ;;
   }
 
   ##############################################################
@@ -3727,9 +3742,28 @@ view: tickets{
 
 #####proxy temporary calculations for
 
-  measure: avg_minutes_to_chats_proxy_first_assigment {
+# measure: avg_minutes_to_chats_proxy_first_assigment {
+#   type: average
+#   sql: ${minutes_to_chats_proxy_first_assigment} ;;
+#   value_format_name: decimal_2
+#   filters: {
+#     field: is_responded_to
+#     value: "Yes"
+#   }
+#   drill_fields: [response_detail*]
+# }
+
+# measure: avg_hours_to_chats_proxy_first_assigment {
+#   type: average
+#   sql: ${hours_to_chats_proxy_first_assigment} ;;
+#   value_format_name: decimal_2
+#   drill_fields: [response_detail*]
+# }
+############
+
+  measure: avg_hs_to_first_assigment {
     type: average
-    sql: ${minutes_to_chats_proxy_first_assigment} ;;
+    sql: coalesce(${minutes_to_first_assigment}/60, 0) ;;
     value_format_name: decimal_2
     filters: {
       field: is_responded_to
@@ -3738,14 +3772,16 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
-  measure: avg_hours_to_chats_proxy_first_assigment {
-    type: average
-    sql: ${hours_to_chats_proxy_first_assigment} ;;
+  measure: median_hs_to_first_assigment {
+    type: median
+    sql: coalesce(${minutes_to_first_assigment}/60, 0) ;;
     value_format_name: decimal_2
-    drill_fields: [response_detail*]
+    filters: {
+      field: is_responded_to
+      value: "Yes"
+    }
+    drill_fields: [response_detail2*]
   }
-############
-
 
   measure: avg_minutes_to_first_assigment {
     type: average

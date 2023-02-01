@@ -33,11 +33,11 @@ explore: tickets {
     relationship: many_to_many
   }
 
-  join: tickets_tag_history {
-    type: left_outer
-    sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
-    relationship: many_to_many
-  }
+ #join: tickets_tag_history {
+ #  type: left_outer
+ #  sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
+ #  relationship: many_to_many
+ #}
 
   join: tickets_close_dates {
     type: left_outer
@@ -57,11 +57,11 @@ explore: tickets {
     sql_on:  ${tickets_first_ever_assignee.ticket_id} = ${tickets.id};;
   }
 
-  join: tickets_assignee_fact {
-    type: left_outer
-    sql_on: ${tickets.assignee_id} = ${tickets_assignee_fact.assignee_id} ;;
-    relationship: many_to_one
-  }
+ #join: tickets_assignee_fact {
+ #  type: left_outer
+ #  sql_on: ${tickets.assignee_id} = ${tickets_assignee_fact.assignee_id} ;;
+ #  relationship: many_to_one
+ #}
 
   join: requester {
     from: users
@@ -69,19 +69,19 @@ explore: tickets {
     sql_on: ${tickets.requester_id} = ${requester.id} ;;
   }
 
-  join: requester_facts {
-    sql_on:  ${requester.id} = ${requester_facts.id} ;;
-    relationship: one_to_one
-  }
+ #join: requester_facts {
+ #  sql_on:  ${requester.id} = ${requester_facts.id} ;;
+ #  relationship: one_to_one
+ #}
 
-  join: requester_previous_tickets {
-    from: tickets
-    type: left_outer
-    sql_on: ${tickets.requester_id} = ${requester_previous_tickets.requester_id} AND
-          ${tickets.id} != ${requester_previous_tickets.id} AND
-          ${tickets.created_date} < ${requester_previous_tickets.created_date};;
-    relationship: one_to_many
-  }
+ #join: requester_previous_tickets {
+ #  from: tickets
+ #  type: left_outer
+ #  sql_on: ${tickets.requester_id} = ${requester_previous_tickets.requester_id} AND
+ #        ${tickets.id} != ${requester_previous_tickets.id} AND
+ #        ${tickets.created_date} < ${requester_previous_tickets.created_date};;
+ #  relationship: one_to_many
+ #}
 
   join: tickets_commenter {
     from: users
@@ -89,10 +89,10 @@ explore: tickets {
     sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
   }
 
-  join: ticket_comment_response_times {
-    relationship: one_to_many
-    sql_on: ${tickets_commenter.id} = ${ticket_comment_response_times.responding_agent_id} ;;
-  }
+ join: ticket_comment_response_times {
+   relationship: one_to_many
+   sql_on: ${tickets_commenter.id} = ${ticket_comment_response_times.responding_agent_id} ;;
+ }
 
   join: tickets_history_fact {
     relationship: one_to_one
@@ -124,11 +124,11 @@ explore: tickets {
     relationship: many_to_one
   }
 
-  join: brands {
-    type: left_outer
-    sql_on: ${tickets.brand_id} = ${brands.id} ;;
-    relationship: many_to_one
-  }
+ #join: brands {
+ #  type: left_outer
+ #  sql_on: ${tickets.brand_id} = ${brands.id} ;;
+ #  relationship: many_to_one
+ #}
 
   join: groups {
     type: left_outer
@@ -168,17 +168,17 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: tickets_slas_policy {
-    type: left_outer
-    sql_on: ${tickets_slas_policy.ticket_id} = ${tickets.id} ;;
-    relationship: one_to_one
-  }
+# join: tickets_slas_policy {
+#   type: left_outer
+#   sql_on: ${tickets_slas_policy.ticket_id} = ${tickets.id} ;;
+#   relationship: one_to_one
+# }
 
-  join: tickets_slas_policy_metrics_history {
-    type: left_outer
-    sql_on: ${tickets_slas_policy_metrics_history.sla_policy_id} = ${tickets_slas_policy.sla_policy_id} ;;
-    relationship: one_to_one
-  }
+# join: tickets_slas_policy_metrics_history {
+#   type: left_outer
+#   sql_on: ${tickets_slas_policy_metrics_history.sla_policy_id} = ${tickets_slas_policy.sla_policy_id} ;;
+#   relationship: one_to_one
+# }
 
   join: organization {
     from: dim_organization
