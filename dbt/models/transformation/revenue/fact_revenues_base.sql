@@ -749,13 +749,10 @@ with revenue_union as (
         invoice_oid,
         contract_id,
         case
-            when invoice_item_description = 'Platform fee'
-                or invoice_item_description ilike '%Platform fee%'
+            when invoice_item_description ilike '%Platform fee%'
                 or invoice_item_description ilike '%Set Up%' then 36
-            when invoice_item_description = 'Onboarding fee'
-                or invoice_item_description ilike '%Onboarding fee%' then 45
-            when invoice_item_description = 'Funding fee'
-                or invoice_item_description ilike '%Funding fee%' then 46
+            when invoice_item_description ilike '%Onboarding fee%' then 45
+            when invoice_item_description ilike '%Funding fee%' then 46
         end as revenue_stream_id,
         null as payment_method,
         profile_id,
