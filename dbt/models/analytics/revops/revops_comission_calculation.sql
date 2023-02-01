@@ -127,8 +127,10 @@ eor_rev_table as (
         'EorRevenue' as revenue_stream,
         case
             when tc.contract_type = 'free_eor' then coalesce(tc.total_price_per_month, 0) * .5
-            when tc.first_deposit_paid_at is not null and tc.contract_type in ('partner_eor', 'affiliate_eor') then 250
-            when tc.first_deposit_paid_at is not null and tc.contract_type not in ('free_eor', 'partner_eor', 'affiliate_eor') then coalesce(tc.total_price_per_month, 0)
+            when tc.first_deposit_paid_at is not null
+                and tc.contract_type in ('partner_eor', 'affiliate_eor') then 250
+            when tc.first_deposit_paid_at is not null
+                and tc.contract_type not in ('free_eor', 'partner_eor', 'affiliate_eor') then coalesce(tc.total_price_per_month, 0)
             when tc.contract_category = 'eor' and tc.first_deposit_paid_at is null then 0
         end as rev_in_usd,
         1 as payment_rank
