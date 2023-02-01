@@ -1474,6 +1474,12 @@ view: fact_invoices {
     drill_fields: [invoice_id, early_payout_fee, early_payout_fee_USD, amount, amount_usd ]
   }
 
+  measure: sum_fee {
+    type: sum
+    sql: ${fee} ;;
+    drill_fields: [invoice_id, fee, amount, amount_usd ]
+  }
+
   measure: sum_payment_amount {
     type: sum
     sql:  ${payment_amount} ;;
