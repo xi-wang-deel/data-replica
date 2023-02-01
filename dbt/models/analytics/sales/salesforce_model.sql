@@ -12,6 +12,15 @@ with op_line_item as (
         sum(line_item_mrr_expected) as line_item_mrr_expected
     from {{ ref('active_salesforce_opportunities_line_item') }}
     group by 1
+),
+
+users as (
+    select
+        user_id,
+        user_name,
+        region
+    from {{ ref('active_salesforce_users') }}
+    where is_active
 )
 
 select
@@ -88,6 +97,8 @@ select
     o.opportunity_id,
     o.created_date as opportunity_created_date,
     o.owner_id as opportunity_owner_id,
+    op_own.user_name as opportunity_owner_name,
+    op_own.region as opportunity_owner_region,
     o.sdr_owner as opportunity_sdr_owner,
     o.opportunity_name,
     o.stage_name,
@@ -146,8 +157,10 @@ from
     {{ ref('active_salesforce_accounts') }} as a  --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_accounts as a
     left join {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
         on o.account_id = a.account_id
-    left join {{ ref('active_salesforce_users') }} as ssu_all
+    left join users as ssu_all
         on ssu_all.user_id = a.alliance_manager_id
+    left join users as op_own
+        on op_own.user_id = o.owner_id
     left join {{ ref('active_salesforce_accounts') }} as ssa_all
         on a.alliance_source_account_id = ssa_all.account_id
     full outer join {{ ref('active_salesforce_leads') }} as l --TRANSFORMATION.DBT_SALESFORCE.active_salesforce_leads as l
