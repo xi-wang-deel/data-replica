@@ -9,12 +9,12 @@
   )
 }}
 
-select 
+select
     id as invoice_id,
     contract_id,
     contractor_id as contractor_profile_id,
     user_id as profile_id,
-    
+
     root_invoice_id,
     internal_tx_id as transaction_id,
     contractor_tx_id,
@@ -22,7 +22,7 @@ select
     team_id,
     eor_team_id,
     payment_method_id,
-    
+
     reactivated_id as reactivated_invoice_id,
     -- payments_transaction_id, -- Removed from PG
     automation_rule_id,
@@ -49,7 +49,8 @@ select
     due_date,
     issued_at,
     paid_at,
-    (status = 'paid' and paid_at is not null) as is_paid, -- single field for PAID invoice logic
+    ((status in ('paid', 'processing') and paid_at is not null)
+        or processed_at is not null) as is_paid, -- single field for PAID invoice logic
     released_by_date,
     beneficiary_details,
     money_received_at,
@@ -63,13 +64,13 @@ select
     adjustment,
     filename,
     ref,
-    
+
     charge_back,
     terminate_contract_after_payment,
     description,
     cancellation_reason,
     cancelled_at,
-    
+
     rates as currency_rates,
     payment_fees as payment_fees,
     exchange_fees as exchange_fees,
@@ -81,8 +82,8 @@ select
     _fivetran_synced
 from
     {{ source('deel_public', 'invoice') }}
-where
-    _fivetran_synced > (select max(_fivetran_synced) from {{ this }} where dbt_valid_to is null)
+where true
+    and _fivetran_synced > (select max(_fivetran_synced) from {{ this }} where dbt_valid_to is null)
     and {{ filter_out_test_profile_id('contractor_id') }} -- TODO: this should be only in one place before/after snapshot
     and {{ filter_out_test_profile_id('user_id') }} -- TODO: this should be only in one place before/after snapshot
     and {{ filter_out_test_contract_id('contract_id') }} -- TODO: this should be only in one place before/after snapshot
