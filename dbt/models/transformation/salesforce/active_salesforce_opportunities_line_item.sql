@@ -13,7 +13,7 @@ with final as (
         total_price,
         unit_price,
         list_price,
-        quantity * total_price as line_item_mrr_expected,
+        quantity * unit_price as line_item_mrr_expected,
         created_date::date,
         created_by_id,
         last_modified_date::date,
