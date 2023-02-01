@@ -332,6 +332,30 @@ view: dim_organization {
     sql: ${TABLE}."MAIN_POC_TERRITORY" ;;
   }
 
+  dimension: poc_first_name {
+    type: string
+    group_label: "POC info"
+    sql: ${TABLE}."POC_FIRST_NAME" ;;
+  }
+
+  dimension: poc_last_name {
+    type: string
+    group_label: "POC info"
+    sql: ${TABLE}."POC_LAST_NAME" ;;
+  }
+
+  dimension: poc_email {
+    type: string
+    group_label: "POC info"
+    sql: ${TABLE}."POC_EMAIL" ;;
+  }
+
+  dimension: poc_phone_number {
+    type: string
+    group_label: "POC info"
+    sql: ${TABLE}."POC_PHONE_NUMBER" ;;
+  }
+
   dimension: csm_id {
     type: string
     hidden:  yes
