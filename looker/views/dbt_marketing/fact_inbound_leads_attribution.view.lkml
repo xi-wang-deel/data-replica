@@ -236,6 +236,11 @@ view: inbound_leads {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: has_hr_demo {
+      type: yesno
+      sql: ${TABLE}."HAS_HR_DEMO" ;;
+    }
+
   dimension: is_heap_joined {
     type: number
     sql: ${TABLE}."IS_HEAP_JOINED" ;;

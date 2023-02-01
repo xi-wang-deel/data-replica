@@ -37,6 +37,11 @@ view: paid_performance {
       sql: ${TABLE}."COMPANY_SIZE" ;;
     }
 
+    dimension: has_hr_demo {
+      type: yesno
+      sql: ${TABLE}."HAS_HR_DEMO" ;;
+    }
+
     dimension: campaign {
       type: string
       sql: ${TABLE}."CAMPAIGN" ;;

@@ -52,6 +52,11 @@ view: paid_ads_performance {
       sql: ${TABLE}."AD_TYPE" ;;
     }
 
+    dimension: has_hr_demo {
+      type: yesno
+      sql: ${TABLE}."HAS_HR_DEMO" ;;
+    }
+
     dimension: channel_group {
     type: string
     sql: ${TABLE}."CHANNEL_GROUP" ;;

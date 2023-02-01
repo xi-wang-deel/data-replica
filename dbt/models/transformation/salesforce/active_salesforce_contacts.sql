@@ -79,6 +79,7 @@ select
     o.opp_created_date,
     o.sales_qualified_date,
     o.opp_type,
+    iff(c.meeting_type_cp_c = 'HRIS - Inbound Demo' or e.id is not null, true, false) as has_hr_demo,
     max(date(get(u.lastlogindata, 'google'))) as last_login_google,
     max(date(get(u.lastlogindata, 'password'))) as last_login_password,
     max(date(get(u.lastlogindata, 'totp'))) as last_login_totp,
@@ -103,8 +104,15 @@ left join --raw.salesforce.user as cu
 left join --raw.deel_public.users as u
         {{ source('deel_public','users') }} as u
     on c.email = u.normalizedemail
+left join --raw.salesforce.event e
+    {{ source('salesforce','event') }} as e
+    on e.who_id = c.id
+    and e.inbound_product_interest_c = 'HRIS'
+    and e.activity_date_time::date >= '2023-01-22'
+    and e.type = 'Demo'
+    and e.is_deleted = false
 where c.name not ilike '%test%'
     and c.email not ilike '%test%'
     and c.email not ilike '%deel%'
     and c.is_deleted = false
-{{ dbt_utils.group_by(n=32) }}
+{{ dbt_utils.group_by(n=33) }}

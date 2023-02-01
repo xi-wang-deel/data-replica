@@ -6,6 +6,7 @@
 select 
     email,
     company_size,
+    has_hr_demo,
     created_date as period,
     country_first_touch as country,
     channel_group_first_touch as channel_group,
@@ -19,6 +20,7 @@ union all
 select
     email,
     company_size,
+    has_hr_demo,
     created_date as period,
     country_last_touch as country,
     channel_group_last_touch as channel_group,

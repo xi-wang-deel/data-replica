@@ -43,7 +43,8 @@ select
     o.account_id as opp_account_id,
     o.created_date as opp_created_date,
     o.sales_qualified_date_c as sales_qualified_date,
-    o.type as opp_type
+    o.type as opp_type,
+    iff(e.id is not null, true, false) as has_hr_demo
 from {{ source('salesforce','lead') }} as l
 left join {{ source('salesforce','opportunity') }} as o
     on l.converted_opportunity_id = o.id
@@ -56,6 +57,13 @@ left join --raw.salesforce.user as cu
         {{ source('salesforce','user') }} as cu
     on cu.id = l.owner_id
     and cu.region_c in ('LATAM')
+left join --raw.salesforce.event e
+    {{ source('salesforce','event') }} as e
+    on e.who_id = l.id
+    and e.inbound_product_interest_c = 'HRIS'
+    and e.activity_date_time::date >= '2023-01-22'
+    and e.type = 'Demo'
+    and e.is_deleted = false
 where l.name not ilike '%test%'
     and l.email is not null
     and l.email not ilike '%test%'

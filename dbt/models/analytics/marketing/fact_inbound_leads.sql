@@ -42,7 +42,8 @@ with active_salesforce_leads as (
         opp_account_id,
         opp_created_date,
         sales_qualified_date,
-        opp_type
+        opp_type,
+        has_hr_demo
     from --transformation.dbt_salesforce.active_salesforce_leads
         {{ ref('active_salesforce_leads') }}
 ),
@@ -84,7 +85,8 @@ active_salesforce_contacts as (
         opp_account_id,
         opp_created_date,
         sales_qualified_date,
-        opp_type
+        opp_type,
+        has_hr_demo
     from --transformation.dbt_salesforce.active_salesforce_contacts
         {{ ref('active_salesforce_contacts') }}
     where contact_email is not null
@@ -217,6 +219,7 @@ select
     sf.opp_created_date,
     sf.sales_qualified_date,
     sf.opp_type,
+    sf.has_hr_demo,
     iff(h.work_email is not null, 1, 0) as is_heap_joined,
     h.device_first_touch,
     h.device_last_touch,
