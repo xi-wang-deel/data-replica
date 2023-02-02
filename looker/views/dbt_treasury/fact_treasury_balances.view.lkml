@@ -64,6 +64,11 @@ view: fact_treasury_balances {
     sql: ${TABLE}."CURRENCY" ;;
   }
 
+  dimension: is_last_balance_of_day {
+    type: yesno
+    sql: ${TABLE}."IS_LAST_BALANCE_OF_DAY" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [creator_type, creator_email, balance]
