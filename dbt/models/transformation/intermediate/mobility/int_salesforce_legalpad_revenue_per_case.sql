@@ -35,23 +35,6 @@ cases as (
     where c.case_stage not in ('Payment Validation', 'Intakes', 'Case Strategy')
         and c.case_type not in ('Prem Upgrade')
 ),
-/*
-stage_field_history as (
-    select
-        fh.case_history_record_id,
-        fh.sf_case_id,
-        date_trunc('day', min(fh.created_date)) as field_change_date
-    from
-        {{ ref("stg_salesforce_legalpad__casehistory") }} as fh
-    where
-        field = 'stage'
-        and old_value not in ('LCA')
-        and new_value in ('Shipping', 'Awaiting Adjudication')
-    group by 1,2
-),
-
-
- */
 
 substage_field_history as (
     select
