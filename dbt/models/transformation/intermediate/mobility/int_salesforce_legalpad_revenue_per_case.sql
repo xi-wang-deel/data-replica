@@ -21,6 +21,7 @@ cases as (
         c.case_status,
         c.case_stage,
         c.case_substage,
+        c.case_subject,
         c.case_create_date,
         c.case_production_start_date,
         c.case_production_end_date,
@@ -35,7 +36,7 @@ cases as (
         and c.case_type not in ('Prem Upgrade')
 ),
 
-stage_field_history as (
+substage_field_history as (
     select
         fh.case_history_record_id,
         fh.sf_case_id,
@@ -43,9 +44,8 @@ stage_field_history as (
     from
         {{ ref("stg_salesforce_legalpad__casehistory") }} as fh
     where
-        field = 'stage'
-        and old_value not in ('LCA')
-        and new_value in ('Shipping', 'Awaiting Adjudication')
+        field = 'Substage__c'
+        and new_value in ('Forms/Support Letter Drafted & Sent')
     group by 1,2
 ),
 
@@ -57,6 +57,7 @@ join_ctes as (
         c.case_owner_id,
         c.case_owner,
         c.job_title,
+        c.case_subject,
         c.case_status,
         c.case_stage,
         c.case_substage,
@@ -75,7 +76,7 @@ join_ctes as (
         row_number() over (partition by c.sf_case_id, service_price_contribution_75 order by case_shipped_date desc) as rn
     from
         cases as c
-        left join stage_field_history as s
+        left join substage_field_history as s
             on s.sf_case_id = c.sf_case_id
 ),
 
@@ -87,6 +88,7 @@ pivot_union as (
         case_owner_id,
         case_owner,
         job_title,
+        case_subject,
         case_status,
         case_stage,
         case_substage,
@@ -107,6 +109,7 @@ pivot_union as (
         case_owner_id,
         case_owner,
         job_title,
+        case_subject,
         case_status,
         case_stage,
         case_substage,
@@ -121,4 +124,3 @@ select
     {{ dbt_utils.surrogate_key(['sf_case_id', 'contribution_date', 'service_price_contribution']) }} as case_rev_surrogate_key,
     *
 from pivot_union
-order by sf_case_id
