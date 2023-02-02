@@ -11,6 +11,7 @@ airflow trigger_dag --conf '[curly-braces]"maxDBEntryAgeInDays":30[curly-braces]
 """
 import os
 import airflow
+from math import ceil
 from airflow import settings
 from airflow.configuration import conf
 from airflow.models import (
@@ -31,6 +32,7 @@ from airflow.models import (
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.python_operator import PythonOperator
 from datetime import datetime, timedelta
+from snowflake.connector.errors import ProgrammingError as programming_error
 import dateutil.parser
 import logging
 from sqlalchemy import func, and_
@@ -388,22 +390,43 @@ def cleanup_function(**context):
         )
 
 
-# Need to backup audit logs.
-def extract_audit_logs(**context):
-    try:
-        airflow_db_model = context["params"].get("airflow_db_model")
-        age_check_column = context["params"].get("age_check_column")
-        max_date = context["ti"].xcom_pull(
-            task_ids=print_configuration.task_id, key="max_date"
-        )
-        max_date = dateutil.parser.parse(max_date)  # stored as iso8601 str in xcom
-        logging.info("Age Check Column: " + str(age_check_column))
-        logging.info("Extracting rows before: " + str(max_date))
-        query = session.query(airflow_db_model).options(load_only(age_check_column))
-        query = query.filter(
-            age_check_column <= max_date,
-        )
-        results = query.all()
+def store_csv_on_s3(
+    log_rows: list,
+    file_name: str,
+    table_name: str,
+    schema: str,
+    archive_folder: str = None,
+    do_truncate: bool = True,
+    archive: bool = True,
+):
+    """store csv rows on s3"""
+    # stage data in s3
+    logging.info("Storing on S3!! table:" + table_name)
+    s3 = S3Interface()
+    headers = list(log_rows[0].keys())
+    logs = {"headers": headers, "rows": log_rows}
+    files = [write_dict_csv(file_name, logs)]
+    copy_query = prep_copy_file(
+        s3,
+        files,
+        archive_folder,
+        archive,
+        do_truncate,
+    )
+    return copy_query
+
+
+def paginate_results(query, num_rows, table_name, schema="airflow", batch_size=500000):
+    """Paginates results if there are a lot of rows"""
+    file_names = []
+    part_num = 1
+    for i in range(0, num_rows, batch_size):
+        res = query.slice(start=i, stop=i + batch_size)
+        if ceil(num_rows / batch_size) > 1:
+            file_name = f"{table_name}_{part_num}.csv"
+        else:
+            file_name = f"{table_name}.csv"
+        logging.info(res)
         log_rows = [
             {
                 "id": log.id,
@@ -415,32 +438,95 @@ def extract_audit_logs(**context):
                 "owner": log.owner,
                 "extra": log.extra,
             }
-            for log in results
+            for log in res
         ]
+        logging.info("Table: " + table_name)
+        copy_query = store_csv_on_s3(
+            log_rows=log_rows,
+            file_name=file_name,
+            table_name=table_name,
+            schema=schema,
+            archive_folder=None,
+            do_truncate=False,
+            archive=False,
+        )
+        if copy_query:
+            logging.info("Successfully Stored file: " + file_name)
+            file_names.append(file_name)
+        else:
+            logging.info("Failed to Store File: " + file_name)
+        part_num += 1
+    logging.info("QUERY LIST:" + str(file_names[:10]))
+    return file_names
 
-        query_count = query.count()
-        logging.info("Extracted " + str(query_count) + " log row(s).")
-        logging.info(log_rows[:5])
 
-        copy_query = "skip"
-        if len(log_rows) > 0:
-            # stage data in s3
-            s3 = S3Interface()
-            headers = list(log_rows[0].keys())
-            logs = {"headers": headers, "rows": log_rows}
-            csv_file = [write_dict_csv("audit_logs_delta.csv", logs)]
-            copy_query = prep_copy_file(s3, csv_file, "audit_logs_delta")
-            logging.info("Rows written to:" + csv_file[0])
-            logging.info(copy_query)
+# Need to backup audit logs.
+def extract_audit_logs(**context):
+    try:
+        logging.info("Extracting audit logs data...")
+        airflow_db_model = context["params"].get("airflow_db_model")
+        age_check_column = context["params"].get("age_check_column")
+        max_date = context["ti"].xcom_pull(
+            task_ids=print_configuration.task_id, key="max_date"
+        )
+        max_date = dateutil.parser.parse(max_date)  # stored as iso8601 str in xcom
+        logging.info("Age Check Column: " + str(age_check_column))
+        logging.info("Extracting rows before: " + str(max_date))
 
+        query = session.query(airflow_db_model).options(load_only(age_check_column))
+        query = query.filter(
+            age_check_column <= max_date,
+        ).order_by(Log.id)
+
+        num_rows = query.count()
+        logging.info("Number of rows to backup: " + str(num_rows))
+        if num_rows > 0:
+            logging.info("PAGINATING RESULTS")
+            file_names = paginate_results(
+                query=query,
+                num_rows=num_rows,
+                table_name="audit_logs_delta",
+                schema="airflow",
+                batch_size=250000,
+            )
         else:
             logging.info("Nothing to backup.")
-        context["ti"].xcom_push(key="copy_query", value=copy_query)
-        # return log_rows
-
-    except ProgrammingError as e:
-        logging.error(e)
+            file_names = []
+        context["ti"].xcom_push(key="file_names", value=file_names)
+    except ProgrammingError as err:
+        logging.error(err)
         logging.error("Error while fetching Audit Log rows.")
+        raise err
+    finally:
+        return
+
+
+def cleanup_s3(file_name, file_list, archive_folder, unload_query):
+    """
+    archives file and cleans the s3 stage folder by consolidating part files into 1
+    """
+    # first archive existing file
+
+    s3 = S3Interface()
+    file_path = os.path.join("/tmp", file_name)
+    logging.info("archiving file " + file_name)
+    s3.archive(
+        file_path=file_path, s3_folder=archive_folder, file_type="csv", replace=True
+    )
+    # remove split files
+    s3_keys = [f"staging/{file}" for file in file_list]
+    s3.remove_files(s3_keys)
+
+    # now dump the whole delta table into s3
+    try:
+        statements = unload_query.split(";")
+        with snowflake_connection() as con:
+            cursor = con.cursor()
+            for statement in statements:
+                cursor.execute(statement)
+    except programming_error as err:
+        logging.error(err.msg)
+        logging.error("Could Not Unload data to S3. ")
 
 
 def load_audit_logs_to_snowflake(**context):
@@ -448,55 +534,71 @@ def load_audit_logs_to_snowflake(**context):
     Loads delta table from csv, then inserts only missing new rows into
     RAW.airflow.audit_logs
     """
-    query = context["ti"].xcom_pull(
-        task_ids=extract_audit_logs_task.task_id, key="copy_query"
-    )
-    if query == "skip":
-        return
-
     logging.info("LOADING TO SNOWFLAKE STARTED!!")
-
-    # nulling out any "" strings
-    load_delta_query = query.replace(
-        "FIELD_OPTIONALLY_ENCLOSED_BY = '\"'",
-        "FIELD_OPTIONALLY_ENCLOSED_BY = '\"' NULL_IF = ('\\N', 'NULL', 'NUL', '')",
+    file_list = context["ti"].xcom_pull(
+        task_ids=extract_audit_logs_task.task_id, key="file_names"
     )
-    load_delta_query_list = load_delta_query.split(";")
-    logging.info(load_delta_query)
-    target_table = os.getenv("SNOWFLAKE_RAW_DB", "RAW") + ".AIRFLOW.audit_logs"
-    delta_table = os.getenv("SNOWFLAKE_RAW_DB", "RAW") + ".AIRFLOW.audit_logs_delta"
-    logging.info(target_table)
-    logging.info(delta_table)
+    if not file_list:
+        logging.info("Nothing to Load!")
+        return
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+    target_table = f"{raw_db}.AIRFLOW.audit_logs"
+    delta_table = f"{raw_db}.AIRFLOW.audit_logs_delta"
+    logging.info("Target Table:" + target_table)
+    logging.info("Delta table" + delta_table)
+
+    copy_query = """
+        copy into {delta_table}("ID","DTTM","DAG_ID","TASK_ID","EVENT","EXECUTION_DATE","OWNER","EXTRA")
+        from @s3_stage/{file_name}
+        file_format = (format_name = csv_format skip_header = 1
+            FIELD_OPTIONALLY_ENCLOSED_BY = '"' NULL_IF = ('\\N', 'NULL', 'NUL', ''));
+    """
     create_table = """CREATE TABLE IF NOT EXISTS {}
-                        (id integer,
-                          dttm datetime,
-                          dag_id varchar,
-                          task_id varchar,
-                          event varchar,
-                          execution_date datetime,
-                          owner varchar,
-                          extra varchar
-                      );
-                    """
+                            (id integer,
+                              dttm datetime,
+                              dag_id varchar,
+                              task_id varchar,
+                              event varchar,
+                              execution_date datetime,
+                              owner varchar,
+                              extra varchar
+                          );
+                        """
     merge_query = f"""insert into {target_table}
-                      SELECT delta.*
-                      FROM {delta_table} as delta
-                      LEFT JOIN {target_table} as trg on trg.id = delta.id
-                      WHERE trg.id is null;
-                    """
+                          SELECT delta.*
+                          FROM {delta_table} as delta
+                          LEFT JOIN {target_table} as trg on trg.id = delta.id
+                          WHERE trg.id is null;
+                        """
     with snowflake_connection() as con:
         cursor = con.cursor()
         cursor.execute(create_table.format(delta_table))
         cursor.execute(create_table.format(target_table))
-
-        for statement in load_delta_query_list:
-            if "use schema" not in statement:
-                statement = statement.replace("RAW.api", "RAW.airflow")
-
-            cursor.execute(statement)
-
+        cursor.execute(f"use schema {raw_db}.api;")
+        cursor.execute(f"truncate table {delta_table};")
+        for file in file_list:
+            copy_into = copy_query.format(delta_table=delta_table, file_name=file)
+            logging.info(file)
+            res = cursor.execute(copy_into)
+            logging.info("RESULT: " + str(res.fetchall()))
         res = cursor.execute(merge_query)
-    logging.info("RESULT: " + str(res.fetchall()))
+        logging.info("RESULT: " + str(res.fetchall()))
+
+    if len(file_list) > 1:
+        unload_query = f"""
+                use schema {raw_db}.api;
+                copy into @s3_stage
+                from {delta_table}
+                overwrite = true
+                file_format = csv_format
+                """
+        cleanup_s3(
+            file_name=delta_table.split(".")[2] + ".csv",
+            file_list=file_list,
+            archive_folder=target_table.split(".")[2],
+            unload_query=unload_query,
+        )
+    return
 
 
 for db_object in DATABASE_OBJECTS:
