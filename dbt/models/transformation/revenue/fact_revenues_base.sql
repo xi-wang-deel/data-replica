@@ -520,10 +520,7 @@ with revenue_union as (
         profile_id,
         team_id,
         false as is_card_transaction,
-        case
-            when revenue_stream_id = 28 then sales_revenue_date::date
-                else paid_at::date
-        end as revenue_date,
+        sales_revenue_date::date as revenue_date,
         sales_revenue_date::date as sales_revenue_date,
         saas_type,
         currency,
