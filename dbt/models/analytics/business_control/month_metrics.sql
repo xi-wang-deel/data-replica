@@ -136,4 +136,5 @@ from
         on org.month = c.month
     full outer join revenue_streams rev
         on org.month = rev.month
+where coalesce(org.month, con.month, c.month, rev.month) is not null
 order by 1 desc
