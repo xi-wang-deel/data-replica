@@ -24,10 +24,10 @@ select
     state,
     job_title_name,
     contract_type,
-    -- completed_at,
+--     completed_at,
     to_timestamp_ntz(case
         when status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') then null
-        else coalesce(completed_at, completion_date)
+        else completed_at
     end) as completed_at,
     to_timestamp_ntz(completion_date) as completion_date,
     
