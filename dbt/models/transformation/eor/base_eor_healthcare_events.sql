@@ -92,7 +92,7 @@ healthcare_enrollments_monthly as (
         ecb.status as enrollment_status
     from
         {{ ref('eor_contract_benefits_snapshot') }} ecb  -- first created_at field on '2023-01-09'
-        left join {{ active_snapshot('eor_contract_snapshot') }} ec
+        left join {{ active_snapshot('eor_contract_snapshot') }} ec on ec.eor_contract_id = ecb.eor_contract_id
         join dates
     where
         ecb.deleted_at is null
