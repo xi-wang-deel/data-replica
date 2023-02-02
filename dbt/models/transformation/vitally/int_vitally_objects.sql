@@ -25,7 +25,9 @@ with tasks_and_notes_union as (
         null as offboarding_date,
         due_date,
         completed_date,
-        created_at
+        created_at,
+        archived_at
+
     from {{ ref('stg_vitally_api__tasks') }}
 
     union all -- union the tasks and notes into a single source
@@ -47,7 +49,9 @@ with tasks_and_notes_union as (
         offboarding_date,
         due_date,
         completed_date,
-        created_at
+        created_at,
+        archived_at
+
     from {{ ref('stg_vitally_api__notes') }}
 ),
 
