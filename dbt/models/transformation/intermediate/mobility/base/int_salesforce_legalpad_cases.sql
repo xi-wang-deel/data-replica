@@ -206,7 +206,7 @@ join_all_objects as (
                 case when case_type in ('EAD/AP Renewal', 'B-1', 'I-539', 'I-485', 'I-485 (Principle)', 'I-485 (Dependent)', 'I-130') and is_fast_track = true and case_production_time <= '21' then true end,
                 case when case_type not in ('EAD/AP Renewal', 'B-1', 'I-539', 'I-485', 'I-485 (Principle)', 'I-485 (Dependent)', 'I-130', 'H-1B', 'H-1B1', 'E-3', 'TN-USCIS', 'TN - Border', 'O-1A', 'EB-1A', 'EB-2 NIW', 'L-1A' ) and case_production_time <= '56' then true end,
                 false
-        ) as is_within_production_sla,s
+        ) as is_within_production_sla,
 
         sf_stage_order.stage_order
 
