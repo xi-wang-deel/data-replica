@@ -167,6 +167,12 @@ view: salesforce_model {
     sql: ${TABLE}."OPP_LEAD_SOURCE" ;;
   }
 
+  dimension: opp_owner_region {
+    group_label: "Opportunities"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_REGION" ;;
+  }
+
   dimension: opp_source_cleaned {
     group_label: "Opportunities"
     type: string

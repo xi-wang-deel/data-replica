@@ -738,7 +738,7 @@ with revenue_union as (
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
-
+/* -- taken from manual file (spreadsheet)
     union all
     select
         transaction_id,
@@ -768,6 +768,7 @@ with revenue_union as (
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
+ */
 ),
 
 profiles_to_split_input as ( -- prevention in case base_profile_team_mapping will have refresh issues

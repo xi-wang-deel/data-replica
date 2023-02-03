@@ -34,10 +34,11 @@ select
     completed_at,
     created_at,
     updated_at,
+    archived_at,
     dbt_updated_at,
 
     -- JSON
     trim(trim(replace(trim(regexp_replace(tags, '[^[:ascii:]]')), '","', ', '),'"[]')) as tags, -- remove emojis and quotations to create a list of strings by comma
     traits,
     projects
-from {{ ref('vitally_api_tasks') }}
+from {{ ref('vitally_api_tasks_active_or_archived') }}

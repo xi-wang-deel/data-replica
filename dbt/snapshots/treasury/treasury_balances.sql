@@ -24,6 +24,7 @@ select
     name,
     currency,
     usdbalance as usd_balance,
+    last_balance_of_day as is_last_balance_of_day,
 
     createdat as created_at,
     cast(null as timestamptz) as deleted_at,

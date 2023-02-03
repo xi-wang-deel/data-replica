@@ -16,7 +16,8 @@ select
     tb.provider,
     tb.name,
     tb.currency,
-    tb.usd_balance
+    tb.usd_balance,
+    tb.is_last_balance_of_day
 from {{ active_snapshot('treasury_balances_snapshot') }} tb
     left join {{ active_snapshot('treasury_users_snapshot') }} tu
         on tu.user_id = tb.creator_user_id

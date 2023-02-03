@@ -33,6 +33,7 @@ vitally_objects as (
             on vad.user_id = vo.assignee_id
         left join vitally_accounts vac
             on vac.account_id = vo.account_id
+    where vo.archived_at is null -- remove archived notes and tasks from fact table
 ),
 
 vitally_objects_expanded as (
