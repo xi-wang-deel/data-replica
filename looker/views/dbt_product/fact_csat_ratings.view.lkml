@@ -61,6 +61,12 @@ view: fact_csat_ratings {
     sql: ${TABLE}."REVIEW_ID" ;;
   }
 
+  dimension: message_category {
+    type: string
+    sql: ${TABLE}."MESSAGE_CATEGORY" ;;
+  }
+
+
 #/* --------------------------------------------------------------------- */
 #/*                                                                       */
 #/*                                MEASURES                               */
