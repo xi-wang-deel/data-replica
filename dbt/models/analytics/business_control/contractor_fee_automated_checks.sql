@@ -6,7 +6,7 @@
     tags = ['hourly', 'business_control'],
 ) }}
 
-with fee as (
+with fee as ( -- noqa: PRS
     select
         fi.parent_invoice_id,
         fi.created_at,
@@ -23,7 +23,7 @@ with fee as (
         {{ ref('fact_contracts') }} as contracts
             on split_part(fi.description, 'for contract ', 2) = contracts.contract_oid
     where
-        fi.contract_id = -208
+        fi.contract_id = -208 --filtering by this contract to get all contractor fees invoices
         and fi.is_paid
 ),
 
