@@ -22,7 +22,8 @@ with fee as (
         {{ ref('fact_contracts') }} as contracts
             on split_part(fi.description, 'for contract ', 2) = contracts.contract_oid
     where
-        fi.contract_id = -208 --filtering by contractor saas fees invoices that lives under contract_id -208
+        fi.contract_id = -208
+    --filtering by contractor saas fees invoices that lives under contract_id -208
         and fi.is_paid
 ),
 
@@ -65,6 +66,7 @@ base as (
                     and date_trunc('month',current_date())-1
     order by 1
 )
+
 final as (
     select
         month,
