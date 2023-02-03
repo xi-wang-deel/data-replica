@@ -1,5 +1,9 @@
-
-
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "business_control",
+    tags = ["hourly", "business_control"]
+) }}
 
 with fee as (
     select
@@ -13,16 +17,17 @@ with fee as (
         split_part(fi.description, 'for contract ', 2) as contract_oid,
         fi.amount_usd
     from
-        analytics.dbt_postgres_rds.fact_invoices as fi
-    left join
-        analytics.dbt_postgres_rds.fact_contracts as contracts
+        {{ ref('fact_invoices') }} as fi
+        left join
+        {{ ref('fact_contracts') }} as contracts
             on split_part(fi.description, 'for contract ', 2) = contracts.contract_oid
-    where fi.contract_id = -208 and is_paid --and invoice_id = 4969362
+    where
+        fi.contract_id = -208 --filtering by contractor saas fees invoices that lives under contract_id -208
+        and fi.is_paid
 ),
 
 base as (
     select distinct
-
         date_trunc('month', dd.date)::date as month,
         contract_fee.team_id,
         contracts.contract_id,
@@ -38,41 +43,29 @@ base as (
         fee.amount_usd as charged_saas_fee,
         fee.description,
         contract_fee.amount-fee.amount_usd as impact
-
     from
-        analytics.dbt.dim_date as dd
-
-    left join
-        analytics.dbt_postgres_rds.fact_saas_fees as contract_fee
+        {{ ref('dim_date') }} as dd
+        left join {{ ref('fact_saas_fees') }} as contract_fee
             on date_trunc('month', contract_fee.created_at)::date <= date_trunc('month', dd.date)::date
-                and contract_fee.SAAS_FEE_PRICING is not null
-
-    left join
-        analytics.dbt_postgres_rds.fact_contracts as contracts
+                and contract_fee.saas_fee_pricing is not null
+        left join {{ ref('fact_contracts') }} as contracts
             on contract_fee.team_id = contracts.team_id
+            and contracts.effective_date >='2022-01-01'
             and date_trunc('month', dd.date)::date
                 between date_trunc('month', contracts.effective_date)
-                 and  ifnull(date_trunc('month', contracts.completed_at),current_date())
-            and contracts.contract_type not in ('eor')
+                    and ifnull(date_trunc('month', contracts.completed_at),current_date())
             and contracts.contract_type = 'ongoing_time_based'
-
-    left join
-        fee
+        left join fee
             on fee.contract_id = contracts.contract_id
             and date_trunc('month', dd.date)::date = date_trunc('month', fee.issued_at)::date
-
-    left join
-        analytics.dbt_postgres_rds.dim_organization as do
+        left join {{ ref('dim_organization') }} as do
             on do.organization_id = contracts.organization_id
-
     where
-        dd.date between contracts.effective_date and date_trunc('month',current_date())-1
-        and contract_fee.team_id = 132040
-
-
+        dd.date between contracts.effective_date
+                    and date_trunc('month',current_date())-1
     order by 1
 )
-
+final as (
     select
         month,
         team_id,
@@ -89,10 +82,12 @@ base as (
         charged_saas_fee,
         description,
         ifnull(impact,-saas_fee_contract_amount) as total_impact,
-        case when impact = 0 then 'Correct'
-        when impact < 0 then 'Undercharged'
-        when impact > 0 then 'Overcharged'
-        else 'Not charged'
+        case
+            when impact = 0 then 'Correct'
+            when impact < 0 then 'Undercharged'
+            when impact > 0 then 'Overcharged'
+            else 'Not charged'
         end as checking_flag
-
     from base
+)
+    select * from final
