@@ -17,7 +17,7 @@ with unioned as (
         conversions,
         amount_usd
     from {{ ref('stg_linkedin_campaign_day_aggr') }}
-    union all
+    union
     select
         day,
         campaign_id::string as campaign_id,
@@ -30,7 +30,7 @@ with unioned as (
         conversions,
         amount_usd
     from {{ ref('stg_facebook_campaign_day_aggr') }}
-    union all
+    union
     select
         day,
         campaign_id::string as campaign_id,
@@ -43,7 +43,7 @@ with unioned as (
         conversions,
         amount_usd
     from {{ ref('stg_google_campaign_day_aggr') }}
-    union all
+    union
     select
         day,
         campaign_id::string as campaign_id,
@@ -56,7 +56,7 @@ with unioned as (
         conversions,
         amount_usd
     from {{ ref('stg_bing_campaign_day_aggr') }}
-    union all
+    union
     select
         day,
         campaign_id::string as campaign_id,
@@ -73,7 +73,7 @@ with unioned as (
         and impressions = 0
         and conversions = 0
         and amount_usd = 0)
-    union all
+    union
     select
         day,
         campaign_id::string as campaign_id,
@@ -86,7 +86,7 @@ with unioned as (
         conversions,
         amount_usd
     from {{ ref('stg_bench_campaign_day_aggr') }}
-    union all
+    union
     select
         day,
         campaign_id::string as campaign_id,
@@ -99,6 +99,34 @@ with unioned as (
         conversions,
         amount_usd
     from {{ ref('stg_blind_campaign_day_aggr') }}
+    union
+    select
+        day,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        sum(clicks) as clicks,
+        sum(impressions) as impressions,
+        sum(engagements) as engagements,
+        sum(conversions) as conversions,
+        sum(amount_usd) as amount_usd
+    from {{ ref('stg_quora_ad_day_aggr') }}
+    {{ dbt_utils.group_by(n=5) }}
+    union
+    select
+        day,
+        null as campaign_id,
+        null as campaign_name,
+        channel_group,
+        channel,
+        sum(clicks) as clicks,
+        sum(impressions) as impressions,
+        sum(engagements) as engagements,
+        sum(conversions) as conversions,
+        sum(amount_usd) as amount_usd
+    from {{ ref('stg_capterra_day_country_aggr') }}
+    {{ dbt_utils.group_by(n=5) }}
 )
 
 select

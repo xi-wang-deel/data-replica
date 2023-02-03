@@ -1,0 +1,23 @@
+version: 2
+
+models:
+    - name: stg_quora_ad_day_aggr
+      description: "Aggregated daily data from paid platform with ad performance"
+      columns:
+        - name: day
+          tests:
+            - not_null
+        - name: ad_name
+          tests:
+            - not_null
+        - name: campaign_name
+          tests:
+            - not_null
+        - name: channel_group
+          description: Group of platform the metrics are from
+          tests:
+            - not_null
+        - name: channel
+          description: Platform the metrics are from
+          tests:
+            - not_null

@@ -17,7 +17,7 @@ with unioned as (
         conversions,
         amount_usd
     from {{ ref('stg_linkedin_ad_day_aggr') }}
-    union all
+    union
     select
         day,
         ad_name,
@@ -30,6 +30,19 @@ with unioned as (
         conversions,
         amount_usd
     from {{ ref('stg_facebook_ad_day_aggr') }}
+    union
+    select
+        day,
+        ad_name,
+        campaign_name,
+        channel_group,
+        channel,
+        impressions,
+        clicks,
+        engagements,
+        conversions,
+        amount_usd
+    from {{ ref('stg_quora_ad_day_aggr') }}
 )
 
 select

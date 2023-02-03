@@ -20,6 +20,9 @@ sources:
     database: FUNNEL_RAW_IMPORT
     tables:
       - name: funnel_data_linkedin
+      - name: quora
+      - name: capterra
+
 
     freshness:
       warn_after: {count: 24, period: hour}

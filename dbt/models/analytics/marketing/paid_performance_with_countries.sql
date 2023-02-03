@@ -48,7 +48,7 @@ with final_heap_model as (
     union
     (select distinct
         day as period,
-        country,
+        null as country,
         channel_group,
         channel,
         campaign_name as campaign,
@@ -61,7 +61,7 @@ with final_heap_model as (
         0 as attribution_opp_closed_won,
         0 as attribution_revenue
     from --transformation.dbt_attribution.stg_twitter_campaign_day_country_aggr t
-        {{ ref('stg_twitter_campaign_day_country_aggr') }}
+        {{ ref('stg_twitter_campaign_day_aggr') }}
     ) --added to have twitter country for join later
 ),
 

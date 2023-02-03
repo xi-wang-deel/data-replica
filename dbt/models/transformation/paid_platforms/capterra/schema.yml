@@ -1,0 +1,23 @@
+version: 2
+
+models:
+    - name: stg_capterra_day_country_aggr
+      description: "Aggregated daily data from paid platform with ad performance"
+      columns:
+        - name: day
+          description: Day of the performance metrics aggregated
+          tests:
+            - not_null
+        - name: ad_name
+          description: null as capterra don't have ads
+        - name: campaign_name
+          description: null as capterra don't have campaigns
+        - name: channel_group
+          description: 'review-sites'
+          tests:
+            - not_null
+        - name: channel
+          description: 'capterra'
+          tests:
+            - not_null
+

@@ -5,7 +5,7 @@
 }}
 
 select
-    date::timestamptz as day,
+    date as day,
     geo_country__linkedin as country,
     campaign_id__linkedin as campaign_id,
     campaign__linkedin as campaign_name,

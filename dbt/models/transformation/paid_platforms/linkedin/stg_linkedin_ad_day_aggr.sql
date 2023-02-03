@@ -6,7 +6,7 @@
 
 
 select
-    date::timestamptz as day,
+    date as day,
     creative_name__linkedin as ad_name,
     campaign__linkedin as campaign_name,
     'linkedin' as channel_group,

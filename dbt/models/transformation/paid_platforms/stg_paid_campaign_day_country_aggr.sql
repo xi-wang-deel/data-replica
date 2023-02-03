@@ -15,7 +15,7 @@ with unioned as (
         impressions,
         amount_usd
     from {{ ref('stg_facebook_campaign_day_country_aggr') }}
-    union all
+    union
     select
         day,
         country,
@@ -27,7 +27,7 @@ with unioned as (
         impressions,
         amount_usd
     from {{ ref('stg_bing_campaign_day_country_aggr') }}
-    union all
+    union
     select
         day,
         country,
@@ -39,7 +39,7 @@ with unioned as (
         impressions,
         amount_usd
     from {{ ref('stg_google_campaign_day_country_aggr') }}
-    union all
+    union
     select
         day,
         country,
@@ -51,10 +51,10 @@ with unioned as (
         impressions,
         amount_usd
     from {{ ref('stg_linkedin_campaign_day_country_aggr') }}
-    union all
+    union
     select
         day,
-        country,
+        null as country,
         campaign_id::string as campaign_id,
         campaign_name,
         channel_group,
@@ -62,8 +62,8 @@ with unioned as (
         clicks,
         impressions,
         amount_usd
-    from {{ ref('stg_twitter_campaign_day_country_aggr') }}
-    union all
+    from {{ ref('stg_twitter_campaign_day_aggr') }}
+    union
     select
         day,
         country,
@@ -75,7 +75,7 @@ with unioned as (
         impressions,
         amount_usd
     from {{ ref('stg_bench_campaign_day_country_aggr') }}
-    union all
+    union
     select
         day,
         country,
@@ -87,6 +87,43 @@ with unioned as (
         impressions,
         amount_usd
     from {{ ref('stg_blind_campaign_day_country_aggr') }}
+    union
+    select
+        day,
+        country,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        amount_usd
+    from {{ ref('stg_blind_campaign_day_country_aggr') }}
+    union
+    select
+        day,
+        null as country,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        sum(clicks) as clicks,
+        sum(impressions) as impressions,
+        sum(amount_usd) as amount_usd
+    from {{ ref('stg_quora_ad_day_aggr') }}
+    {{ dbt_utils.group_by(n=6) }}
+    union
+    select
+        day,
+        country,
+        campaign_id::string as campaign_id,
+        null as campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        amount_usd
+    from {{ ref('stg_capterra_day_country_aggr') }}
 )
 
 select
