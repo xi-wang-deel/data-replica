@@ -229,12 +229,12 @@ explore: fact_jira_issues {
       relationship: one_to_many
     }
 
-    join: forum_topics {
-      view_label: "Ι ZD Forum Topics"
-      type: left_outer
-      sql_on: ${tickets.forum_topic_id} = ${forum_topics.id} ;;
-      relationship: many_to_one
-    }
+  # join: forum_topics {
+  #   view_label: "Ι ZD Forum Topics"
+  #   type: left_outer
+  #   sql_on: ${tickets.forum_topic_id} = ${forum_topics.id} ;;
+  #   relationship: many_to_one
+  # }
 
    #join: brands {
    #  view_label: "Ι ZD Brands"
