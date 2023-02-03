@@ -26,6 +26,7 @@ cases as (
         c.case_production_start_date,
         c.case_production_end_date,
         c.case_closed_date,
+        c.is_fast_track,
         p.product_name,
         p.unit_price
     from
@@ -66,11 +67,15 @@ join_ctes as (
         s.field_change_date as case_shipped_date,
         c.unit_price as full_service_price,
         case
-            when c.case_closed_date is not null then (c.unit_price * 0.25)
-            else c.unit_price
+            when c.is_fast_track = true then '3000'
+            else 0
+        end as fast_track_price,
+        case
+            when c.case_closed_date is not null then ((c.unit_price + fast_track_price) * 0.25)
+            else (c.unit_price + fast_track_price)
         end as service_price_contribution_25,
         case
-            when s.field_change_date is not null then (c.unit_price * 0.75)
+            when s.field_change_date is not null then ((c.unit_price + fast_track_price) * 0.75)
             else 0
         end as service_price_contribution_75,
         row_number() over (partition by c.sf_case_id, service_price_contribution_75 order by case_shipped_date desc) as rn
