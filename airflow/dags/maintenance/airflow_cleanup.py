@@ -420,12 +420,14 @@ def paginate_results(query, num_rows, table_name, schema="airflow", batch_size=5
     """Paginates results if there are a lot of rows"""
     file_names = []
     part_num = 1
+    archive = False
     for i in range(0, num_rows, batch_size):
         res = query.slice(start=i, stop=i + batch_size)
         if ceil(num_rows / batch_size) > 1:
             file_name = f"{table_name}_{part_num}.csv"
         else:
             file_name = f"{table_name}.csv"
+            archive = True
         logging.info(res)
         log_rows = [
             {
@@ -448,7 +450,7 @@ def paginate_results(query, num_rows, table_name, schema="airflow", batch_size=5
             schema=schema,
             archive_folder=None,
             do_truncate=False,
-            archive=False,
+            archive=archive,
         )
         if copy_query:
             logging.info("Successfully Stored file: " + file_name)
@@ -505,14 +507,17 @@ def cleanup_s3(file_name, file_list, archive_folder, unload_query):
     """
     archives file and cleans the s3 stage folder by consolidating part files into 1
     """
-    # first archive existing file
+    # first archive existing file.
+    # TODO: Write a function to move the file to the archive folder. the current one needs a file to upload.
+    #
 
     s3 = S3Interface()
-    file_path = os.path.join("/tmp", file_name)
-    logging.info("archiving file " + file_name)
-    s3.archive(
-        file_path=file_path, s3_folder=archive_folder, file_type="csv", replace=True
-    )
+    # file_path = os.path.join("/tmp", file_name)
+    # logging.info("archiving file " + file_name)
+    # s3.archive(
+    #     file_path=file_path, s3_folder=archive_folder, file_type="csv", replace=True
+    # )
+
     # remove split files
     s3_keys = [f"staging/{file}" for file in file_list]
     s3.remove_files(s3_keys)
