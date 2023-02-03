@@ -146,7 +146,7 @@ join_all_objects as (
         stg_salesforce_case.account_executive_c as account_executive_id,
         stg_salesforce_case.hold_marker_c as is_on_hold,
         coalesce(
-            stg_salesforce_case.subject ilike ('%fast%track'), false
+            stg_salesforce_case.subject ilike ('%fast%track', '%ft%'), false
         ) as is_fast_track,
         coalesce(
             stg_salesforce_case.petition_token_c, stg_salesforce_case.app_2_id_c
@@ -189,6 +189,13 @@ join_all_objects as (
         )
         and stg_salesforce_case.status in ('Open'),
         false) as rfe_case,
+
+        coalesce(stg_salesforce_case.stage_c in (
+            'Denial Received',
+            'Approval Received',
+            'Approval Hardcopy Shipping + Case Closed'
+        ),
+        false) as has_final_decision,
 
         date(stg_salesforce_case.closed_date)
         - date(stg_salesforce_case.created_date) as case_age_days,
