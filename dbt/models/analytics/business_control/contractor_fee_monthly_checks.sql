@@ -12,7 +12,7 @@ with fee as ( -- noqa: PRS
         fi.created_at,
         fi.issued_at,
         contracts.contract_id,
-        invoice_id,
+        fi.invoice_id,
         fi.organization_id,
         fi.description,
         split_part(fi.description, 'for contract ', 2) as contract_oid,
@@ -43,7 +43,7 @@ base as (
         contract_fee.amount as saas_fee_contract_amount,
         fee.amount_usd as charged_saas_fee,
         fee.description,
-        contract_fee.amount-fee.amount_usd as impact
+        contract_fee.amount - fee.amount_usd as impact
     from
         {{ ref('dim_date') }} as dd
         left join {{ ref('fact_saas_fees') }} as contract_fee
@@ -51,7 +51,7 @@ base as (
                 and contract_fee.saas_fee_pricing is not null
         left join {{ ref('fact_contracts') }} as contracts
             on contract_fee.team_id = contracts.team_id
-            and contracts.effective_date >='2022-01-01'
+            and contracts.effective_date >= '2022-01-01'
             and date_trunc('month', dd.date)::date
                 between date_trunc('month', contracts.effective_date)
                     and ifnull(date_trunc('month', contracts.completed_at),current_date())
@@ -63,7 +63,7 @@ base as (
             on do.organization_id = contracts.organization_id
     where
         dd.date between contracts.effective_date
-                    and date_trunc('month',current_date())-1
+                    and date_trunc('month',current_date()) - 1
     order by 1
 ),
 
@@ -92,4 +92,5 @@ final as (
         end as checking_flag
     from base
 )
+
     select * from final
