@@ -25,7 +25,7 @@ cases as (
         c.case_create_date,
         c.case_production_start_date,
         c.case_production_end_date,
-        c.case_closed_date,
+        c.has_final_decision,
         c.is_fast_track,
         p.product_name,
         p.unit_price
@@ -46,7 +46,21 @@ substage_field_history as (
         {{ ref("stg_salesforce_legalpad__casehistory") }} as fh
     where
         field = 'Substage__c'
-        and new_value in ('Forms/Support Letter Drafted & Sent')
+        and (old_value in ('Forms/Support Letter Drafted & Sent')
+        or new_value in ('Forms/Support Letter Drafted & Sent'))
+    group by 1,2
+),
+
+final_decision_field_history as (
+    select
+        fh.case_history_record_id,
+        fh.sf_case_id,
+        date_trunc('day', min(fh.created_date)) as field_change_date
+    from
+        {{ ref("stg_salesforce_legalpad__casehistory") }} as fh
+    where
+        field = 'stage'
+        and new_value in ('Approval Received', 'Denial Received')
     group by 1,2
 ),
 
@@ -63,7 +77,8 @@ join_ctes as (
         c.case_stage,
         c.case_substage,
         c.case_create_date,
-        c.case_closed_date,
+        c.has_final_decision,
+        fd.field_change_date as case_closed_date,
         s.field_change_date as case_shipped_date,
         c.unit_price as full_service_price,
         case
@@ -71,7 +86,7 @@ join_ctes as (
             else 0
         end as fast_track_price,
         case
-            when c.case_closed_date is not null then ((c.unit_price + fast_track_price) * 0.25)
+            when c.has_final_decision = true then ((c.unit_price + fast_track_price) * 0.25)
             else (c.unit_price + fast_track_price)
         end as service_price_contribution_25,
         case
@@ -83,6 +98,8 @@ join_ctes as (
         cases as c
         left join substage_field_history as s
             on s.sf_case_id = c.sf_case_id
+        left join final_decision_field_history as fd
+            on fd.sf_case_id = c.sf_case_id
 ),
 
 pivot_union as (
