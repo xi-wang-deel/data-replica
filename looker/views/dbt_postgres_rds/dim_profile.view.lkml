@@ -457,6 +457,26 @@ view: dim_profile {
     sql: ${TABLE}."EMPLOYEE_HAS_CONTRACTOR_PROFILE" ;;
   }
 
+  dimension: days_from_dispute_to_edd1_approval {
+    type: number
+    sql: ${TABLE}."DAYS_FROM_DISPUTE_TO_EDD1_APPROVAL" ;;
+    group_label: "Client dimensions"
+  }
+
+  dimension_group: edd1_approval_date {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EDD1_APPROVAL_DATE" ;;
+    group_label: "Client dimensions"
+  }
+
   ######################
   # CUSTOM DIMENSIONS
   ######################
@@ -560,6 +580,13 @@ view: dim_profile {
     type: number
     value_format: "0.00%"
     sql:  ${employee_profiles_with_contractor_profiles}/nullif(${contractor_profiles},0);;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_from_dispute_to_edd1_approval {
+    type: average
+    value_format: "0.00"
+    sql:  ${days_from_dispute_to_edd1_approval} ;;
     drill_fields: [detail*]
   }
 }
