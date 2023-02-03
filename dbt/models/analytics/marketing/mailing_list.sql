@@ -2,132 +2,150 @@
     schema = "marketing",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = "table",
-    tags = ["mailing"]
+    tags = ["daily"]
 ) }}
 
-with base as (
+with team_profile as (
     select
-        p.profile_id,
-        p.email,
-        p.name,
-        split_part(p.name, ' ', 1) as first_name,
-        case
-            when p.profile_type = 'client'
-                then 'client'
-            when (p.profile_type = 'contractor' and p.is_employee = true) or p.profile_type in ('direct_employee', 'hris_direct_employee')
-                then 'employee'
-            when p.profile_type = 'contractor'
-                then 'contractor'
-        end as profile_type,
-        p.timezone,
-        tp.all_roles,
-        coun.name as country,
-        p.company_data['city']::varchar as city,
-        coun.deel_region,
-        false as is_unsubscribed,
-        p.kyc as current_kyc,
-        p.last_login as last_login_date,
-        iff(p.last_login >= current_date - interval '1 month', true, false) as logged_in_last_month,
-        coalesce(ca.flag, cona.flag, false) as has_active_contract,
-        coalesce(c.flag, con.flag, false) as ever_had_active_contract,
-        coalesce(ca_eor.flag, cona_eor.flag, false) as has_active_eor,
-        coalesce(c_eor.flag, con_eor.flag, false) as ever_had_active_eor,
-        coalesce(i.flag, false) as ever_paid_invoice
-    from
-        {{ active_snapshot('profile_snapshot') }} as p
-        left join (select distinct
-                        client_profile_id,
-                        true as flag
-                    from {{ active_snapshot('contract_snapshot') }}
-                    where status in ('in_progress', 'processing_payment')) ca
-            on p.profile_id = ca.client_profile_id
-                and p.profile_type = 'client'
-        left join (select distinct
-                        contractor_profile_id,
-                        true as flag
-                    from {{ active_snapshot('contract_snapshot') }}
-                    where status in ('in_progress', 'processing_payment')) cona
-            on p.profile_id = cona.contractor_profile_id
-                and p.profile_type = 'contractor'
-        left join (select distinct
-                        client_profile_id,
-                        true as flag
-                    from {{ active_snapshot('contract_snapshot') }}
-                    where status in ('in_progress', 'completed', 'processing_payment')) c
-            on p.profile_id = c.client_profile_id
-                and p.profile_type = 'client'
-        left join (select distinct
-                        contractor_profile_id,
-                        true as flag
-                    from {{ active_snapshot('contract_snapshot') }}
-                    where status in ('in_progress', 'completed', 'processing_payment')) con
-            on p.profile_id = con.contractor_profile_id
-                and p.profile_type = 'contractor'
-        left join (select distinct
-                        client_profile_id,
-                        true as flag
-                    from {{ active_snapshot('contract_snapshot') }}
-                    where status in ('in_progress', 'processing_payment')
-                        and contract_type = 'eor') ca_eor
-            on p.profile_id = ca_eor.client_profile_id
-                and p.profile_type = 'client'
-        left join (select distinct
-                        client_profile_id,
-                        true as flag
-                    from {{ active_snapshot('contract_snapshot') }}
-                    where status in ('in_progress', 'completed', 'processing_payment')
-                    and contract_type = 'eor') c_eor
-            on p.profile_id = c_eor.client_profile_id
-                and p.profile_type = 'client'
-        left join (select distinct
-                        eor.employee_profile_id as contractor_id,
-                        true as flag
-                    from {{ active_snapshot('eor_contract_snapshot') }} as eor
-                        inner join {{ active_snapshot('contract_snapshot') }} as c
-                            on eor.contract_id = c.contract_id
-                    where c.status in ('in_progress', 'completed', 'processing_payment') ) con_eor
-            on p.profile_id::varchar = con_eor.contractor_id
-                and p.profile_type = 'contractor'
-        left join (select distinct
-                        eor.employee_profile_id as contractor_id,
-                        true as flag
-                    from {{ active_snapshot('eor_contract_snapshot') }} as eor
-                        inner join {{ active_snapshot('contract_snapshot') }} as c
-                            on eor.contract_id = c.contract_id
-                    where c.status in ('in_progress', 'processing_payment') ) cona_eor
-            on p.profile_id::varchar = cona_eor.contractor_id
-                and p.profile_type = 'contractor'
-        left join (select distinct
-                        client_profile_id as profile_id,
-                        true as flag
-                    from {{ ref('base_invoices') }}
-                    where is_paid = true) i
-            on p.profile_id = i.profile_id
-                and p.profile_type = 'client'
-        left join (select
-                        profile_id,
-                        array_agg(distinct role)::text as all_roles
-                    from {{ active_snapshot('team_profile_snapshot') }}
-                    group by 1) tp
-            on p.profile_id = tp.profile_id
-        left join {{ ref('dim_country') }} coun
-            on p.country = coun.alpha_2
-    where p.company_data is not null
-    and not (p.email ilike '%qq.com%' and ever_paid_invoice = false)
+        profile_id,
+        array_agg(distinct role)::text as all_roles
+    from {{ ref('stg_deel_public__team_profiles') }}
+    group by 1
 ),
+
+profile as (
+    select *
+    from {{ ref('stg_deel_public__profile') }}
+),
+
+contract as (
+    select *
+    from {{ ref('stg_deel_public__contract') }}
+),
+
+eor_contract as (
+    select distinct
+        contractid as contract_id,
+        employeeid as employee_id
+    from {{ ref('stg_deel_public__eor_contracts') }}
+),
+
+unsubscribe_list as (
+    select distinct email
+    from {{ ref('unsubscribe_list') }}
+),
+
+inbound_leads as (
+    select *
+    from {{ ref('fact_inbound_leads') }}
+),
+
+client_contract as (
+    select
+        contract.client_id,
+        max(case when contract.status in ('in_progress', 'processing_payment')
+                then 1 end) as is_active,
+        max(case when contract.status in ('in_progress', 'completed', 'processing_payment')
+                then 1 end) as was_ever_active,
+        max(case when contract.contract_type = 'eor' and contract.status in ('in_progress', 'processing_payment')
+                then 1 end) as eor_active,
+        max(case when contract.contract_type = 'eor' and contract.status in ('in_progress', 'completed', 'processing_payment')
+                then 1 end) as eor_ever_active
+    from contract
+
+        inner join profile
+            on contract.client_id = profile.profile_id and profile.profile_type = 'client'
+
+    group by 1
+),
+
+contractor_contract as (
+    select
+        contract.contractor_id,
+        max(case when contract.status in ('in_progress', 'processing_payment')
+                then 1 end) as is_active,
+        max(case when contract.status in ('in_progress', 'completed', 'processing_payment')
+                then 1 end) as was_ever_active,
+        max(case when (contract.contract_type = 'eor' or eor_contract.contract_id is not null)
+                and contract.status in ('in_progress', 'processing_payment') then 1 end) as eor_active,
+        max(case when eor_contract.contract_id is not null and contract.status in ('in_progress', 'completed', 'processing_payment')
+            then 1 end) as eor_ever_active
+
+    from contract
+
+        left join eor_contract
+            on contract.contractor_id = eor_contract.employee_id
+
+        inner join profile
+            on contract.contractor_id = profile.profile_id and profile.profile_type = 'contractor'
+
+    group by 1
+),
+
+invoice as (
+    select distinct profile_id
+    from {{ ref('stg_deel_public__invoice') }}
+    where status = 'paid' and paid_at is not null
+),
+
+clients_contractors as (
+    select
+        profile.profile_id,
+        profile.email,
+        profile.name,
+        profile.first_name,
+        case
+            when (profile.profile_type = 'contractor' and profile.employee = true)
+                or profile.profile_type in ('direct_employee', 'hris_direct_employee')
+                    then 'employee'
+            else profile.profile_type
+        end as profile_type,
+        profile.timezone,
+        team_profile.all_roles,
+        profile.city,
+        profile.country_code_iso2,
+        unsubscribe_list.email is not null as is_unsubscribed,
+        profile.current_kyc,
+        profile.last_login_time,
+        profile.last_login_time > current_date - interval '1 month' as logged_in_last_month,
+        coalesce(client_contract.is_active, contractor_contract.is_active, 0) = 1 as has_active_contract,
+        coalesce(client_contract.was_ever_active, contractor_contract.was_ever_active, 0) = 1 as ever_had_active_contract,
+        coalesce(client_contract.eor_active, contractor_contract.eor_active, 0) = 1 as has_active_eor,
+        coalesce(client_contract.eor_ever_active, contractor_contract.eor_ever_active, 0) = 1 as ever_had_active_eor,
+        invoice.profile_id is not null as ever_paid_invoice
+
+    from profile
+
+        left join team_profile
+            on profile.profile_id = team_profile.profile_id
+
+        left join client_contract
+            on profile.profile_id = client_contract.client_id
+                and profile.profile_type = 'client'
+
+        left join contractor_contract
+            on profile.profile_id = contractor_contract.contractor_id
+                and profile.profile_type = 'contractor'
+
+        left join unsubscribe_list on profile.email = unsubscribe_list.email
+
+        left join invoice on profile.profile_id = invoice.profile_id
+
+    where profile.has_company
+        and not ({{ is_qq_email('profile.email') }} and not ever_paid_invoice)
+    ),
 
 leads as (
     select
-        999999 as profile_id,
-        fil.email,
-        fil.name,
-        split_part(fil.name, ' ', 1) as first_name,
+        null as profile_id,
+        inbound_leads.email,
+        inbound_leads.name,
+        split_part(inbound_leads.name, ' ', 1) as first_name,
         'prospect' as profile_type,
         null as timezone,
         null as all_roles,
-        coun.name as country,
+        inbound_leads.country_code as country_code_iso2,
         null as city,
-        coun.deel_region,
         false as is_unsubscribed,
         null as current_kyc,
         null as last_login_date,
@@ -137,46 +155,28 @@ leads as (
         false as has_active_eor,
         false as ever_had_active_eor,
         false as ever_paid_invoice
-    from
-        {{ ref('fact_inbound_leads') }} as fil
-        left join {{ ref('dim_country') }} coun
-            on fil.country_code = coun.alpha_2
-        left join {{ active_snapshot('profile_snapshot') }} as ps
-            on fil.email = ps.email
-    where ps.email is null
-        and fil.email not ilike '%qq.com%'
+
+    from inbound_leads
+
+        left join profile
+            on inbound_leads.email = profile.email
+        left join unsubscribe_list
+            on inbound_leads.email = unsubscribe_list.email
+
+    where profile.email is null
+        and unsubscribe_list.email is null
+        and not {{ is_qq_email('profile.email') }}
 ),
 
-final as (
-    select *
-    from base
+unioned as (
+select *
+from clients_contractors
     union
-    select *
-    from leads
+select *
+from leads
 )
 
 select
-    {{ dbt_utils.surrogate_key(['f.profile_id', 'f.email']) }} as pk,
-    profile_id,
-    f.email,
-    name,
-    first_name,
-    profile_type,
-    timezone,
-    all_roles,
-    country,
-    city,
-    deel_region,
-    iff(ul.email is not null, true, false) as is_unsubscribed,
-    current_kyc,
-    last_login_date,
-    logged_in_last_month,
-    has_active_contract,
-    ever_had_active_contract,
-    has_active_eor,
-    ever_had_active_eor,
-    ever_paid_invoice
-from final f
-left join (select distinct email
-            from {{ ref('unsubscribe_list') }}) ul
-    on f.email = ul.email
+    {{ dbt_utils.surrogate_key(['profile_id', 'email']) }} as profile_email_id,
+    *
+from unioned

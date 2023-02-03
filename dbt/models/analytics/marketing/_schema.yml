@@ -511,14 +511,55 @@ models:
 
     - name: mailing_list
       description: >
-        Owner: Ramazan Basaran. List of emails of client/contractor/prospect.
+        Owner: Petter Premberg. List of emails of client/contractor/prospect.
         Growth team uses these lists for marketing email campaigns.
       columns:
-        - name: pk
-          description: Primary key.
+        - name: profile_email_id
+          description: Primary key, hash of profile id and email address (leads don't have profile_id)
           tests:
             - unique
             - not_null
+        - name: profile_id
+          description: |
+            {{ doc("stg_deel_public__contract__profile_id") }}
+        - name: email
+          description: |
+            {{ doc("stg_deel_public__contract__email") }}
+        - name: name
+          description: |
+            {{ doc("stg_deel_public__contract__name") }}
+        - name: first_name
+          description: First word (substring up until first whitespace) in 'name'
+        - name: profile_type
+          description: employee if profile.profile_type is "direct_employee" or "hris_direct_employee", otherwise the value of profile type in raw.deel_public.profile
+        - name: timezone
+          description: |
+            {{ doc("stg_deel_public__contract__timezone") }}
+        - name: all_roles
+          description: concatenated string of all roles listed in raw.deel_public.teamprofiles
+        - name: city
+          description: |
+            {{ doc("stg_deel_public__contract__city") }}
+        - name: country_code_iso2
+          description: |
+            {{ doc("stg_deel_public__contract__country_code_iso2") }}
+        - name: is_unsubscribed
+          description: The user has unsubscribed from emails
+        - name: last_login_time
+          description: |
+            {{ doc("stg_deel_public__contract__last_login_time") }}
+        - name: logged_in_last_month
+          description: The user has attempted to log in in the last 30 days
+        - name: has_active_contract
+          description: The user has an active contract
+        - name: ever_had_active_contract
+          description: The user has had an active contract at some point
+        - name: has_active_eor
+          description: The user has an active EOR contract
+        - name: ever_had_active_eor
+          description: The user has had an active EOR contract at some point
+        - name: ever_paid_invoice
+          description: The client has ever paid an invoice
 
     - name: multi_channel_overview_dashboard
       description: >

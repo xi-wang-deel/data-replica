@@ -135,7 +135,12 @@ explore: paid_performance_summary {
   }
 }
 
-explore: mailing_list {}
+explore: mailing_list {
+  join: dim_country {
+    relationship: many_to_one
+    sql_on: ${mailing_list.country_code_iso2} = ${dim_country.alpha_2} ;;
+  }
+}
 
 explore: heap_website_sessions {
     join: session_country {

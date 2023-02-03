@@ -7,10 +7,10 @@ view: mailing_list {
     sql: ${TABLE}."ALL_ROLES" ;;
   }
 
-  dimension: country {
+  dimension: country_code_iso2 {
     type: string
     map_layer_name: countries
-    sql: ${TABLE}."COUNTRY" ;;
+    sql: ${TABLE}."COUNTRY_CODE_ISO2" ;;
   }
 
   dimension: city {
@@ -21,11 +21,6 @@ view: mailing_list {
   dimension: current_kyc {
     type: string
     sql: ${TABLE}."CURRENT_KYC" ;;
-  }
-
-  dimension: deel_region {
-    type: string
-    sql: ${TABLE}."DEEL_REGION" ;;
   }
 
   dimension: email {
