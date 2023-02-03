@@ -1,8 +1,9 @@
-{{ config(
-    materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "business_control",
-    tags = ["hourly", "business_control"]
+{{
+  config(
+    materialized = 'table',
+    database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'business_control',
+    tags = ['hourly', 'business_control'],
 ) }}
 
 with fee as (
