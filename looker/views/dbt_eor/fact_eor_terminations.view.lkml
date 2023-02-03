@@ -237,6 +237,13 @@ view: fact_eor_terminations {
       end ;;
   }
 
+  dimension: days_between_end_date_and_deposit_refund {
+    type: number
+    label: "Days between end date and deposit refund"
+    sql: iff(${end_date_date} < ${eor_termination_steps.step_11_deposit_refund_confirmed_time}, datediff('hour', ${end_date_date}, ${eor_termination_steps.step_11_deposit_refund_confirmed_time}) / 24, null) ;;
+  }
+
+
   ################
   #---MEASURES---#
   ################
@@ -263,6 +270,14 @@ view: fact_eor_terminations {
     label: "Avg days since the last termination update"
     value_format: "0.00"
     sql: ${days_since_last_termination_update} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_between_end_date_and_deposit_refund {
+    type: average
+    label: "AVG Days between end date and deposit refund"
+    value_format_name: duration_days
+    sql: ${days_between_end_date_and_deposit_refund} ;;
     drill_fields: [detail*]
   }
 }
