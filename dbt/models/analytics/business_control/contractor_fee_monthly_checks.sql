@@ -65,7 +65,7 @@ base as (
         dd.date between contracts.effective_date
                     and date_trunc('month',current_date())-1
     order by 1
-)
+),
 
 final as (
     select
