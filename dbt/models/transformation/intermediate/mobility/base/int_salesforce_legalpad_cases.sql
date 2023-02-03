@@ -146,7 +146,7 @@ join_all_objects as (
         stg_salesforce_case.account_executive_c as account_executive_id,
         stg_salesforce_case.hold_marker_c as is_on_hold,
         coalesce(
-            stg_salesforce_case.subject ilike ('%fast%track', '%ft%'), false
+            stg_salesforce_case.subject ilike ('%fast%track') or stg_salesforce_case.subject ilike ('%ft%'), false
         ) as is_fast_track,
         coalesce(
             stg_salesforce_case.petition_token_c, stg_salesforce_case.app_2_id_c
