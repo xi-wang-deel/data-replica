@@ -5,30 +5,20 @@
     tags = ['hourly']
 ) }}
 
-with latest_new_salesforce_opportunity as ( -- pull in the latest new business opp per account
+with vitally_accounts as (
     select
-        account_id,
+        organization_id,
+        pts_target_first_payment_date,
         eors_first_pay_cycle,
         ics_first_pay_cycle,
         shield_first_pay_cycle,
-        (coalesce(eors_first_pay_cycle, 0) + coalesce(ics_first_pay_cycle, 0) + coalesce(shield_first_pay_cycle, 0)) as pts_target_active_contracts
-    from
-        {{ ref('active_salesforce_opportunities') }}
-    where type = 'New Business'
-    qualify row_number() over (partition by account_id order by created_date desc) = 1
-),
+        hris_first_pay_cycle,
+        pts_target_active_contracts
+    from {{ ref('stg_vitally_api__accounts') }}
+    where
+        pts_target_first_payment_date is not null
+        and organization_id is not null
 
-organization_with_sf_account as ( -- pull in merged data from organization and salesforce accounts
-    select
-        psa.sf_account_id,
-        o.organization_id,
-        sa.target_first_payment_date
-    from {{ ref('base_organization') }} o
-        left join {{ ref('stg_salesforce__accounts') }} psa
-            on psa.organization_id = o.organization_id
-        left join {{ ref('active_salesforce_accounts') }} sa
-            on sa.account_id = psa.sf_account_id
-    where sa.target_first_payment_date is not null
 ),
 
 contracts_active as ( -- gather all contracts active on an organizations given target date
@@ -40,11 +30,11 @@ contracts_active as ( -- gather all contracts active on an organizations given t
         ch.is_shielded,
         ch.is_active as is_active_on_target_date
     from {{ ref('fact_contract_history') }} ch -- using fact_contract_history as this is currently used in MRR calc
-        join organization_with_sf_account o
+        join vitally_accounts o
             on o.organization_id = ch.organization_id
     where
         ch.is_active = true
-        and ch.date = o.target_first_payment_date::date
+        and ch.date = o.pts_target_first_payment_date
         and ch.contract_id is not null
 ),
 
@@ -52,18 +42,18 @@ invoices_paid_by_target_date as ( -- gather all invoices type payment, and paid 
     select i.*
     from
         {{ ref('base_invoices') }} i
-        left join organization_with_sf_account o
+        left join vitally_accounts o
             on o.organization_id = i.organization_id
     where
         i.is_paid = true
         and i.type = 'PAYMENT'
-        and i.paid_at::date <= o.target_first_payment_date::date
+        and i.paid_at::date <= o.pts_target_first_payment_date
 ),
 
 final as ( -- join org, opp, and contract data into final table - at contract level
     select
         -- IDs
-        {{ dbt_utils.surrogate_key(['o.organization_id', 'o.target_first_payment_date', 'c.contract_id']) }} as pts_contracts_id,
+        {{ dbt_utils.surrogate_key(['o.organization_id', 'o.pts_target_first_payment_date', 'c.contract_id']) }} as pts_contracts_id,
         o.organization_id,
         c.contract_id,
 
@@ -72,10 +62,10 @@ final as ( -- join org, opp, and contract data into final table - at contract le
         c.contract_type_group,
 
         -- Numerics
-        opp.eors_first_pay_cycle,
-        opp.ics_first_pay_cycle,
-        opp.shield_first_pay_cycle,
-        opp.pts_target_active_contracts,
+        o.eors_first_pay_cycle,
+        o.ics_first_pay_cycle,
+        o.shield_first_pay_cycle,
+        o.pts_target_active_contracts,
 
         -- Booleans
         c.is_shielded,
@@ -83,14 +73,12 @@ final as ( -- join org, opp, and contract data into final table - at contract le
         c.is_active_on_target_date = true and exists (select 1 from invoices_paid_by_target_date i where i.contract_id = c.contract_id ) as is_pts_complete,
 
         -- Dates
-        o.target_first_payment_date as pts_target_first_payment_date
+        o.pts_target_first_payment_date
 
         -- Timestamps
         -- Semi-structured data
     from
-        organization_with_sf_account o
-        left join latest_new_salesforce_opportunity opp
-            on opp.account_id = o.sf_account_id
+        vitally_accounts o
         left join contracts_active c
             on c.organization_id = o.organization_id
 )
