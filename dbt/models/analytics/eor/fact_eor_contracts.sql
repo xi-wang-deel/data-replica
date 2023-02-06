@@ -476,6 +476,12 @@ select
     ec.total_deposit_paid_usd,
     -- Rev fields
     ec.eor_management_commission,
+    -- Severance accrual fields
+    ec.severance_accrual_amount_paid,
+    ec.severance_accrual_total_amount,
+    ec.severance_accrual_status,
+    ec.severance_accrual_paid_months,
+    ec.severance_accrual_total_months,
 
     -- Termination related fields
     t.termination_requested_at,

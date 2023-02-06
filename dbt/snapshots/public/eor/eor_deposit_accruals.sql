@@ -16,6 +16,8 @@ select
     monthsleft as months_left,
     status,
     total,
+    reference,
+    type,
     createdat as created_at,
     updatedat as updated_at,
     _fivetran_deleted,

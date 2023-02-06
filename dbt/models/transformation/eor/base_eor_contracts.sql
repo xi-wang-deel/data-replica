@@ -32,6 +32,22 @@ grouped_deposits as (
     group by 1
 ),
 
+severance_accruals as (
+    select
+        eor_contract_id,
+        type,
+        total_months,
+        months_left,
+        total_months - months_left as paid_months,
+        status,
+        total as total_amount,
+        round(total_amount / total_months * paid_months, 2) as amount_paid,
+        type
+    from {{ active_snapshot('eor_deposit_accruals_snapshot') }}
+    where status != 'cancelled'
+    and type = 'SEVERANCE'
+),
+
 eor_revs as (
     select
         ec.eor_contract_id,
@@ -247,7 +263,13 @@ select
     ed.total_deposit_paid,
     ed.total_deposit_paid_usd,
     -- Rev fields
-    erev.eor_management_commission
+    erev.eor_management_commission,
+    -- Severance accruals fields
+    sa.amount_paid as severance_accrual_amount_paid,
+    sa.total_amount as severance_accrual_total_amount,
+    sa.status as severance_accrual_status,
+    sa.paid_months as severance_accrual_paid_months,
+    sa.total_months as severance_accrual_total_months
 
 from 
     {{ active_snapshot('eor_contract_snapshot') }} ec
@@ -273,3 +295,5 @@ from
         on pow.profile_id = ec.employee_profile_id and pow.country = ec.employment_country
     left join eor_final_payments efp
         on efp.eor_contract_id = ec.eor_contract_id
+    left join severance_accruals sa
+        on sa.eor_contract_id = ec.eor_contract_id

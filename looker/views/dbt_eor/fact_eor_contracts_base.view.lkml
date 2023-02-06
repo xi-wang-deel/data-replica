@@ -329,6 +329,36 @@ view: fact_eor_contracts_base {
     group_label: "Cost details"
   }
 
+  dimension: severance_accrual_total_amount {
+    type: number
+    sql: ${TABLE}."SEVERANCE_ACCRUAL_TOTAL_AMOUNT" ;;
+    group_label: "Severance accrual details"
+  }
+
+  dimension: severance_accrual_amount_paid {
+    type: number
+    sql: ${TABLE}."SEVERANCE_ACCRUAL_AMOUNT_PAID" ;;
+    group_label: "Severance accrual details"
+  }
+
+  dimension: severance_accrual_paid_months {
+    type: number
+    sql: ${TABLE}."SEVERANCE_ACCRUAL_PAID_MONTHS" ;;
+    group_label: "Severance accrual details"
+  }
+
+  dimension: severance_accrual_total_months {
+    type: number
+    sql: ${TABLE}."SEVERANCE_ACCRUAL_TOTAL_MONTHS" ;;
+    group_label: "Severance accrual details"
+  }
+
+  dimension: severance_accrual_status {
+    type: number
+    sql: ${TABLE}."SEVERANCE_ACCRUAL_STATUS" ;;
+    group_label: "Severance accrual details"
+  }
+
   dimension_group: exclusivity_end {
     type: time
     timeframes: [
