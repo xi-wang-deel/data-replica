@@ -1,6 +1,8 @@
 {{
   config(
     materialized = 'view',
+    schema = 'deel_public',
+    tags = ['daily']
   )
 }}
 
