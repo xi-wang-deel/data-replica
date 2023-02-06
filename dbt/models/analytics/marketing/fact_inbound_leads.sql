@@ -104,7 +104,9 @@ active_salesforce_lead_contact as (
 unified_salesforce_lead_contact as (
     select *
     from active_salesforce_lead_contact a
-    qualify row_number() over (partition by a.email order by a.created_date) = 1
+    -- If a contact exists, use row with the minimum contact created_at, if not use the lead's minimum created_at
+    qualify row_number() over (partition by a.email order by lead_or_contact,
+        a.created_date) = 1
 ),
 
 channels_before_submission as (
