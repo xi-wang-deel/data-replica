@@ -360,7 +360,7 @@ view: signup_and_onboarding {
     type: count_distinct
     sql:
       case
-        when is_signup_completed = true
+        when ${is_signup_completed} = true
           then ${profile_id} end;;
     drill_fields: []
   }
@@ -369,7 +369,7 @@ view: signup_and_onboarding {
     type: count_distinct
     sql:
       case
-      when is_activation_completed = true
+      when ${is_activation_completed} = true
         then ${profile_id} end;;
     drill_fields: []
   }
@@ -378,7 +378,7 @@ view: signup_and_onboarding {
     type: count_distinct
     sql:
       case
-      when first_contract_contractor_signed_at IS NOT NULL
+      when ${first_contract_contractor_signed_at_date} IS NOT NULL
         then ${profile_id} end;;
     drill_fields: []
   }
@@ -387,7 +387,7 @@ view: signup_and_onboarding {
     type: count_distinct
     sql:
       case
-      when first_received_payment_at IS NOT NULL
+      when ${first_received_payment_at_date} IS NOT NULL
         then ${profile_id} end;;
     drill_fields: []
   }
@@ -506,14 +506,14 @@ view: signup_and_onboarding {
     label: "Onboarded in 30 days over Total Signed up"
     type: number
     value_format_name: percent_0
-    sql:  ${onboarded_in_30_days} / ${total_profiles};;
+    sql:  ${onboarded_in_30_days} / ${profiles_signups_completed};;
   }
 
   measure: total_onboarded_out_of_total_signed_up {
     label: "Total Onboarded over Total Signed up"
     type: number
     value_format_name: percent_0
-    sql:  ${count_onboarding_completions} / ${total_profiles};;
+    sql:  ${count_onboarding_completions} / ${profiles_signups_completed};;
   }
 
   measure: received_payment_without_compliance_documents {
