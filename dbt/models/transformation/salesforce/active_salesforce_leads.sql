@@ -44,26 +44,27 @@ select
     o.created_date as opp_created_date,
     o.sales_qualified_date_c as sales_qualified_date,
     o.type as opp_type,
-    iff(e.id is not null, true, false) as has_hr_demo
+    iff(e.id is not null, true, false) as has_hr_demo,
+    l.no_show_cp_c as is_no_show
 from {{ source('salesforce','lead') }} as l
-left join {{ source('salesforce','opportunity') }} as o
-    on l.converted_opportunity_id = o.id
-left join {{ ref('input_for_clean_countries') }} ifcc
-    on lower(ifcc.map_from) = lower(l.country)
-left join --analytics.dbt.dim_country as c
-        {{ ref('dim_country') }} as c
-    on c.alpha_2 = ifcc.map_to
-left join --raw.salesforce.user as cu
-        {{ source('salesforce','user') }} as cu
-    on cu.id = l.owner_id
-    and cu.region_c in ('LATAM')
-left join --raw.salesforce.event e
-    {{ source('salesforce','event') }} as e
-    on e.who_id = l.id
-    and e.inbound_product_interest_c = 'HRIS'
-    and e.activity_date_time::date >= '2023-01-22'
-    and e.type = 'Demo'
-    and e.is_deleted = false
+    left join {{ source('salesforce','opportunity') }} as o
+        on l.converted_opportunity_id = o.id
+    left join {{ ref('input_for_clean_countries') }} ifcc
+        on lower(ifcc.map_from) = lower(l.country)
+    left join --analytics.dbt.dim_country as c
+            {{ ref('dim_country') }} as c
+        on c.alpha_2 = ifcc.map_to
+    left join --raw.salesforce.user as cu
+            {{ source('salesforce','user') }} as cu
+        on cu.id = l.owner_id
+        and cu.region_c in ('LATAM')
+    left join --raw.salesforce.event e
+        {{ source('salesforce','event') }} as e
+        on e.who_id = l.id
+        and e.inbound_product_interest_c = 'HRIS'
+        and e.activity_date_time::date >= '2023-01-22'
+        and e.type = 'Demo'
+        and e.is_deleted = false
 where l.name not ilike '%test%'
     and l.email is not null
     and l.email not ilike '%test%'

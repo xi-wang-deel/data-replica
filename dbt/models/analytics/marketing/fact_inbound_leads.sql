@@ -43,7 +43,8 @@ with active_salesforce_leads as (
         opp_created_date,
         sales_qualified_date,
         opp_type,
-        has_hr_demo
+        has_hr_demo,
+        is_no_show
     from --transformation.dbt_salesforce.active_salesforce_leads
         {{ ref('active_salesforce_leads') }}
 ),
@@ -86,7 +87,8 @@ active_salesforce_contacts as (
         opp_created_date,
         sales_qualified_date,
         opp_type,
-        has_hr_demo
+        has_hr_demo,
+        is_no_show
     from --transformation.dbt_salesforce.active_salesforce_contacts
         {{ ref('active_salesforce_contacts') }}
     where contact_email is not null
@@ -345,7 +347,8 @@ select
     iff(sf.is_converted = true, 1, 0) as converted_to_contact,
     iff(sf.opportunity_id is not null and (sf.sales_qualified_date is not null or sf.opp_stage_name not in ('Pre-Qualification', 'Interest', 'Closed Lost')), 1, 0) as converted_to_opp,
     iff(sf.opp_stage_name = 'Closed Won', 1, 0) as opp_closed_won,
-    ra.revenue
+    ra.revenue,
+    sf.is_no_show
 from
      unified_salesforce_lead_contact as sf
     left join channels_before_submission as h
