@@ -866,7 +866,10 @@ select
     t.tag_platform_project_at,
     b.name,
     b.is_active,
-    b.is_default
+    b.is_default,
+    tr.reopened as times_reopened,
+    tc.number_of_comments,
+    tc.number_of_ex_comments
 
 from base as t
 left join base as ti
@@ -879,4 +882,7 @@ left join base as ti3
     on t.custom_ticket_escalated_from = ti3.id
 left join {{ ref('stg_zendesk_support_deel__brands') }} as b
     on t.brand_id = b.brand_id
-
+left join {{ ref('zd_tickets_reopened') }} as tr
+    on tr.ticket_id = t.id
+left join {{ ref('zd_tickets_number_comment') }} as tc
+    on tc.ticket_id = t.id
