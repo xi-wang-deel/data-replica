@@ -21,7 +21,20 @@
 {% endif %}
 
 
-with conversion as (
+with base_team as (
+    select
+        team_id,
+        organization_id
+    from {{ ref('base_team') }}
+),
+
+base_team_without_team_id as (
+    select *
+    from base_team
+    where team_id is null
+),
+
+conversion as (
     select
         conversion_date,
         from_currency,
@@ -46,7 +59,7 @@ invoice_root_ids as (
         i.root_invoice_id as parent_invoice_id,
         i.invoice_id
     from {{ active_snapshot('invoices_snapshot') }} i
-    where 
+    where
         i.root_invoice_id is not null
         {% if is_incremental() %}
         and i.dbt_valid_from > '{{ processing_date }}'
@@ -58,7 +71,7 @@ invoice_root_ids as (
         i.invoice_id as parent_invoice_id,
         i.invoice_id
     from {{ active_snapshot('invoices_snapshot') }} i
-    where 
+    where
         i.root_invoice_id is null
         {% if is_incremental() %}
         and i.dbt_valid_from > '{{ processing_date }}'
@@ -95,7 +108,7 @@ child_invoice_due_dates as (
             on pc.payment_cycle_id = ipc.payment_cycle_id
         left join {{ active_snapshot('eor_off_cycles_snapshot') }} oc
             on oc.invoice_id = i.invoice_id
-    where 
+    where
         i.root_invoice_id is not null
         {% if is_incremental() %}
         and i.dbt_valid_from > '{{ processing_date }}'
@@ -209,9 +222,10 @@ select
     i.transaction_id,
     i.contractor_tx_id,
     coalesce(i.team_id, root.team_id) as team_id, -- use the team id from the root invoice when null
-    coalesce(i.organization_id, root.organization_id, t.organization_id) as organization_id, -- use the root invoice team to get org when null, use org id field when team when null
+    coalesce(i.organization_id, root.organization_id, t1.organization_id, t2.organization_id) as organization_id, -- use the root invoice team to get org when null, use org id field when team when null
     i.eor_team_id,
     i.payment_method_id,
+    i.organization_payment_terms_id,
     i.reactivated_invoice_id,
     i.payments_transaction_id,
     i.automation_rule_id,
@@ -285,8 +299,14 @@ from
     {{ ref('invoices_snapshot') }} i
     left join {{ active_snapshot('invoices_snapshot') }} root
         on i.root_invoice_id = root.invoice_id
+    {# -- Original join
     left join {{ ref('base_team') }} t
         on i.team_id = ifnull(t.team_id, root.team_id)
+    #}
+    left join base_team as t1
+        on i.team_id = t1.team_id
+    left join base_team_without_team_id as t2
+        on i.team_id = root.team_id
     left join conversion as c
         on i.currency = c.to_currency
         and coalesce(i.paid_at, i.updated_at)::date = c.conversion_date

@@ -43,6 +43,7 @@ sources:
       - name: legalentities
       - name: off_cycles
       - name: organizations
+      - name: organization_payment_terms
       - name: organizationcustomdomains
       - name: organizationprofiles
       - name: payment_cycle

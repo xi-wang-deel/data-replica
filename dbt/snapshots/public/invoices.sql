@@ -9,6 +9,11 @@
   )
 }}
 
+{# Send message to CLI that the run is going to take "a while" (10+ mins) if this is enabled. #}
+{% if var('enable_historical_records_for_invoice_snapshot') is true %}
+    {{ log("Filtering historical records on invoices_snapshot is disabled! Long run-time alert! ⚠️", info = True) }}
+{% endif %}
+
 select
     id as invoice_id,
     contract_id,
@@ -22,6 +27,7 @@ select
     team_id,
     eor_team_id,
     payment_method_id,
+    organization_payment_terms_id,
 
     reactivated_id as reactivated_invoice_id,
     -- payments_transaction_id, -- Removed from PG
@@ -83,7 +89,9 @@ select
 from
     {{ source('deel_public', 'invoice') }}
 where true
-    and _fivetran_synced > (select max(_fivetran_synced) from {{ this }} where dbt_valid_to is null)
+    {% if var('enable_historical_records_for_invoice_snapshot') is false %}
+       and _fivetran_synced > (select max(_fivetran_synced) from {{ this }} where dbt_valid_to is null)
+    {% endif %}
     and {{ filter_out_test_profile_id('contractor_id') }} -- TODO: this should be only in one place before/after snapshot
     and {{ filter_out_test_profile_id('user_id') }} -- TODO: this should be only in one place before/after snapshot
     and {{ filter_out_test_contract_id('contract_id') }} -- TODO: this should be only in one place before/after snapshot

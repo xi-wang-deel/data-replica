@@ -32,7 +32,7 @@ with child_invoices_deel_fees_aggregated as (
         sum(case when ci.contract_id = -221 then ci.amount_usd else 0 end) as total_deel_premium_fee_usd,
         sum(case when ci.contract_id < 0 then ci.amount_usd else 0 end) as total_deel_fees_usd,
         sum(case when ci.contract_id > 0 then ci.amount_usd else 0 end) as total_contractor_services_usd
-    from 
+    from
         {{ ref('base_invoices') }} as pi --- adding fact_invoices_real only
         left join {{ ref('base_invoices') }} as ci
             on pi.invoice_id = ci.parent_invoice_id
@@ -44,25 +44,27 @@ hourly_pivot_cols as (
         invoice_id,
         type,
         total
-    from 
+    from
         {{ ref('fact_hourly_report') }}
 ),
 
 hourly_report_pivoted as (
-    select 
+    select
         invoice_id,
         {% for col in hourly_report_cols -%}
         {{ col }} {%- if col != hourly_report_cols[-1] -%}, {% endif %}
         {% endfor %}
-    from 
+    from
         hourly_pivot_cols
         pivot (sum(total) for type in ( '{{ "','".join(hourly_report_cols) }}' ))
             as p (invoice_id, {{ ", ".join(hourly_report_cols) }} )
     order by 1
 ),
+
 active_contract_snapshot as (
         {{ active_snapshot('contract_snapshot') }}
 ),
+
 deel_fees_related_contract_id as (
     select distinct
         i.invoice_id,
@@ -83,7 +85,7 @@ deel_fees_related_contract_id as (
         end as premium_fees_contract_oid,
 
         coalesce(saas_fees_contract_oid, equipment_fees_contract_oid, dpa_fees_contract_oid, premium_fees_contract_oid, cs.contract_oid ) as transformed_contract_oid
-    from 
+    from
         {{ ref('base_invoices') }} as i
         left join active_contract_snapshot as cs
             on cs.contract_id = i.contract_id
@@ -92,11 +94,11 @@ deel_fees_related_contract_id as (
 
 eor_invoices as (
     select i.invoice_id
-    from 
+    from
         {{ ref('base_invoices') }} as i
         left join active_contract_snapshot as cs
             on cs.contract_id = i.contract_id
-    where 
+    where
         -- eor contract
         cs.contract_type in ('eor', 'employee')
         -- or eor invoice type
@@ -129,6 +131,7 @@ select
     i.organization_id,
     i.eor_team_id,
     i.payment_method_id,
+    i.organization_payment_terms_id,
     i.reactivated_invoice_id,
     i.payments_transaction_id,
     i.automation_rule_id,
@@ -273,16 +276,16 @@ select
 
     -- Invoice flags
     iff(eori.invoice_id is null, false, true) as is_eor_invoice,
-    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 
-        or (pinpc.number_of_paid_parent_invoice_per_client = 1 
-            and i.status = 'paid'), 
+    iff(pinpc.number_of_paid_parent_invoice_per_client = 0
+        or (pinpc.number_of_paid_parent_invoice_per_client = 1
+            and i.status = 'paid'),
         true, false) as is_first_time_parent_invoice_per_client,
-    iff(pinpc.number_of_paid_parent_invoice_per_client = 0 
-        or (pinpc.number_of_paid_parent_invoice_per_client = 1 
-            and i.status = 'paid') 
-        or i.paid_at = pinpc.first_paid_date_per_client 
-        or i.cancelled_at < pinpc.first_paid_date_per_client 
-        or i.updated_at < pinpc.first_paid_date_per_client, 
+    iff(pinpc.number_of_paid_parent_invoice_per_client = 0
+        or (pinpc.number_of_paid_parent_invoice_per_client = 1
+            and i.status = 'paid')
+        or i.paid_at = pinpc.first_paid_date_per_client
+        or i.cancelled_at < pinpc.first_paid_date_per_client
+        or i.updated_at < pinpc.first_paid_date_per_client,
         true, false) as was_ever_first_time_parent_invoice_per_client
 
 from

@@ -10,3 +10,6 @@ snapshots:
           tests:
           - unique:
               where: "dbt_valid_to is null"
+
+        - name: organization_payment_terms_id
+          description: Referencing the organization payment terms used to calculate the statement due date.
