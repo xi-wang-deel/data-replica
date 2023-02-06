@@ -1207,6 +1207,12 @@ view: fact_invoices {
     description: "To Flag if time from paid to processed took place within SLA (24h)."
   }
 
+  dimension: fee_usd {
+    type: number
+    value_format: "0.00"
+    sql: ifnull(${fee}/${fx_rate},0) ;;
+  }
+
 
   parameter: timeframe_picker {
     label: "Date Aggregation"
@@ -1477,7 +1483,15 @@ view: fact_invoices {
   measure: sum_fee {
     type: sum
     sql: ${fee} ;;
+    value_format: "0.00"
     drill_fields: [invoice_id, fee, amount, amount_usd ]
+  }
+
+  measure: sum_fee_usd {
+    type: sum
+    sql: ${fee_usd} ;;
+    value_format: "0.00"
+    drill_fields: [invoice_id, fee, fee_usd, amount, amount_usd ]
   }
 
   measure: sum_payment_amount {

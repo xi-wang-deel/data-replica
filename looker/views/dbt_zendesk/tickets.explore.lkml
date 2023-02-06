@@ -136,12 +136,12 @@ explore: tickets {
     relationship: many_to_one
   }
 
-  join: chats_groups_members {
-    from: groups_members
-    type: left_outer
-    sql_on: ${chats_groups_members.user_id} = ${tickets_chats.assigned_agent_id} ;;
-    relationship: many_to_many
-  }
+ #join: chats_groups_members {
+ #  from: groups_members
+ #  type: left_outer
+ #  sql_on: ${chats_groups_members.user_id} = ${tickets_chats.assigned_agent_id} ;;
+ #  relationship: many_to_many
+ #}
 
   join: groups_members {
     from: groups_members
@@ -156,17 +156,17 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: tickets_number_comments {
-    type: left_outer
-    sql_on: ${tickets_number_comments.ticket_id} = ${tickets.id} ;;
-    relationship: one_to_one
-  }
+# join: tickets_number_comments {
+#   type: left_outer
+#   sql_on: ${tickets_number_comments.ticket_id} = ${tickets.id} ;;
+#   relationship: one_to_one
+# }
 
-  join: tickets_reopened {
-    type: left_outer
-    sql_on: ${tickets_reopened.ticket_id} = ${tickets.id} ;;
-    relationship: one_to_one
-  }
+# join: tickets_reopened {
+#   type: left_outer
+#   sql_on: ${tickets_reopened.ticket_id} = ${tickets.id} ;;
+#   relationship: one_to_one
+# }
 
 # join: tickets_slas_policy {
 #   type: left_outer
@@ -204,12 +204,12 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: tickets_chats {
-    view_label: "Chats"
-    type: left_outer
-    sql_on: ${tickets_chats.ticket_id} = ${tickets.id} ;;
-    relationship: one_to_many
-  }
+ #join: tickets_chats {
+ #  view_label: "Chats"
+ #  type: left_outer
+ #  sql_on: ${tickets_chats.ticket_id} = ${tickets.id} ;;
+ #  relationship: one_to_many
+ #}
 
   join: tickets_escalations_to_emp_exp {
     from: tickets_escalations

@@ -961,6 +961,34 @@ view: tickets{
             ;;
   }
 
+  dimension: number_of_comments {
+     type: number
+     sql: ${TABLE}.number_of_comments;;
+   }
+
+   dimension: number_of_ex_comments {
+     type: number
+     sql: ${TABLE}.number_of_ex_comments ;;
+   }
+
+  dimension: times_reopened {
+    type: number
+    sql: ${TABLE}.times_reopened ;;
+  }
+
+  measure: median_times_reopened {
+     type: number
+     sql: median(${times_reopened}) ;;
+     drill_fields: [ticket_detail*]
+   }
+
+   measure: avg_times_reopened {
+     type: average
+     value_format: "0.00"
+     sql: ${times_reopened} ;;
+     drill_fields: [ticket_detail*]
+   }
+
   #### TIME TO X fields ####
 
   dimension: days_to_solve {
@@ -3061,12 +3089,12 @@ view: tickets{
     value_format_name: duration_hours
   }
 
-  dimension: ex_is_one_touch_solved {
-    group_label: "HRX dimensions"
-    type: yesno
-    sql: coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets_number_comments.number_of_ex_comments}, 0) = 1 and ${is_solved} = true;;
-    description: "Ticket is solved after only one response from EX specialist."
-  }
+ dimension: ex_is_one_touch_solved {
+   group_label: "HRX dimensions"
+   type: yesno
+   sql: coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets.number_of_ex_comments}, 0) = 1 and ${is_solved} = true;;
+   description: "Ticket is solved after only one response from EX specialist."
+ }
 
   dimension: ex_is_first_assignment_inside_sla {
     group_label: "HRX dimensions"
