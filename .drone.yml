@@ -78,6 +78,7 @@ steps:
   commands:
     - |
       dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+      dbt run-operation create_dbt_artifacts_tables
       dbt docs generate  --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
   environment:
     &snowflake-env-vars
