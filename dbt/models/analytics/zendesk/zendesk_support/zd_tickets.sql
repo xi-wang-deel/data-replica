@@ -117,6 +117,36 @@ second_ever_group as (
     qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 2
 ),
 
+first_ever_assignee as (
+    select
+       tfh.ticket_id,
+       u.name as first_assignee_name,
+       u.support_team_lead as first_assignee_support_team_lead,
+       u.pod_affiliation as first_assignee_pod_affiliation,
+       u.user_age as first_assignee_age,
+       u.agent_cohort as first_assignee_cohort,
+       u.agent_cohort_starting_flag as first_assignee_cohort_starting_flag,
+       (case when tfh.field_name = 'assignee_id' then tfh.updated end) as initially_assigned
+    from {{ source('zendesk_support', 'ticket_field_history') }} as tfh
+        left join {{ ref('zd_users') }} as u
+            on u.id = try_cast(tfh.value as integer)
+    where tfh.field_name = 'assignee_id'
+    and tfh.value is not null
+    and u.role in ('agent')
+    qualify row_number() over(partition by tfh.ticket_id order by tfh.updated asc) = 1
+),
+
+first_ever_solver as (
+    select
+        tfh.ticket_id,
+        u.name as first_solver_name
+    from {{ source('zendesk_support', 'ticket_field_history') }} as tfh
+        left join {{ source('zendesk_support', 'user') }} as u
+            on u.id = tfh.user_id
+    where tfh.field_name = 'status' and tfh.value = 'solved'
+    qualify row_number() over(partition by tfh.ticket_id order by tfh.updated asc) = 1
+),
+
 ticket_form as (
     select
         tf.id as form_id,
@@ -582,7 +612,14 @@ base as (
             when tia.tag_platform_project_at < tia.tag_assigned_to_layla_at and tia.tag_assigned_to_isaac_at is null then 'layla'
             when tia.tag_platform_project_at < tia.tag_assigned_to_layla_at and tia.tag_assigned_to_layla_at > tia.tag_assigned_to_isaac_at then 'layla'
             end as platform_internally_escalated_to,
-        tia.tag_platform_project_at
+        tia.tag_platform_project_at,
+        fea.first_assignee_name,
+        fea.first_assignee_support_team_lead,
+        fea.first_assignee_pod_affiliation,
+        fea.first_assignee_age,
+        fea.first_assignee_cohort,
+        fea.first_assignee_cohort_starting_flag,
+        fes.first_solver_name
 
     from {{ source('zendesk_support', 'ticket') }} as tic
         left join {{ ref('zd_users') }} as ur
@@ -643,6 +680,10 @@ base as (
             on ame.ticket_id = tic.id
         left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
             on eodi.invited_employee_email = ur.email and inbound_or_outbound = 'inbound'
+        left join first_ever_assignee as fea
+            on fea.ticket_id = tic.id
+        left join first_ever_solver as fes
+            on fes.ticket_id = tic.id
 
 )
 
@@ -864,6 +905,13 @@ select
     t.was_first_assigned_to_platform_and_internally_escalated,
     t.platform_internally_escalated_to,
     t.tag_platform_project_at,
+    t.first_assignee_name,
+    t.first_assignee_support_team_lead,
+    t.first_assignee_pod_affiliation,
+    t.first_assignee_age,
+    t.first_assignee_cohort,
+    t.first_assignee_cohort_starting_flag,
+    t.first_solver_name,
     b.name,
     b.is_active,
     b.is_default,
