@@ -44,7 +44,7 @@ base as (
         fee.amount_usd as charged_saas_fee,
         fee.description,
         fee.amount_usd - contract_fee.amount as impact,
-        contract_fee.amount - 49 as standart_price_deviation
+        49 - contract_fee.amount as standart_price_deviation
     from
         {{ ref('dim_date') }} as dd
         left join {{ ref('fact_saas_fees') }} as contract_fee
