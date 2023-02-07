@@ -341,7 +341,7 @@ view: fact_work_statements {
   measure: average_time_invite_at_sent_to_client_signed {
     type: average
     label: "Avg # Hours Invite Sent At To Client Signed"
-    description: "Average Number of hours between the moment client A sends the invite to client B to sign on their behalf and the moment client B signs"
+    description: "Average number of hours between the moment client A sends the invite to client B to sign on their behalf and the moment client B signs"
     value_format: "0.00"
     sql: ${time_invite_at_sent_to_client_signed_at} ;;
     drill_fields: [fact_contracts.detail*]
@@ -350,7 +350,7 @@ view: fact_work_statements {
   measure: median_time_invite_at_sent_to_client_signed {
     type: median
     label: "Median # Hours Invite Sent At To Client Signed"
-    description: "Median Number of hours between the moment client A sends the invite to client B to sign on their behalf and the moment client B signs"
+    description: "Median number of hours between the moment client A sends the invite to client B to sign on their behalf and the moment client B signs"
     value_format: "0.00"
     sql: ${time_invite_at_sent_to_client_signed_at} ;;
     drill_fields: [fact_contracts.detail*]
