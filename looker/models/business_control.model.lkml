@@ -11,3 +11,5 @@ include: "../views/dbt_business_control/*.view.lkml"
 ################
 
 explore: month_metrics {}
+
+explore: contractor_fee_monthly_checks {}
