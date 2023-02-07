@@ -43,7 +43,8 @@ base as (
         contract_fee.amount as saas_fee_contract_amount,
         fee.amount_usd as charged_saas_fee,
         fee.description,
-        contract_fee.amount - fee.amount_usd as impact
+        fee.amount_usd - contract_fee.amount as impact,
+        contract_fee.amount - 49 as standart_price_deviation
     from
         {{ ref('dim_date') }} as dd
         left join {{ ref('fact_saas_fees') }} as contract_fee
@@ -51,7 +52,6 @@ base as (
                 and contract_fee.saas_fee_pricing is not null
         left join {{ ref('fact_contracts') }} as contracts
             on contract_fee.team_id = contracts.team_id
-            and contracts.effective_date >= '2022-01-01'
             and date_trunc('month', dd.date)::date
                 between date_trunc('month', contracts.effective_date)
                     and ifnull(date_trunc('month', contracts.completed_at),current_date())
@@ -84,6 +84,7 @@ final as (
         charged_saas_fee,
         description,
         ifnull(impact,-saas_fee_contract_amount) as total_impact,
+        standart_price_deviation,
         case
             when impact = 0 then 'Correct'
             when impact < 0 then 'Undercharged'
