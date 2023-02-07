@@ -17,8 +17,8 @@ with oshd_child_tickets as (
         jcl.field_name,
         first_value(jcl.field_option_name) over(partition by jcl.issue_id order by jcl.field_updated_at desc) as escalated_to
     from
-        {{ ref('jira_issues') }} ji
-        left join {{ ref('jira_issues') }} parent on parent.issue_id = ji.epic_issue_id
+        {{ ref('int_jira_issues') }} ji
+        left join {{ ref('int_jira_issues') }} parent on parent.issue_id = ji.epic_issue_id
         left join {{ ref('int_jira_changelogs') }} as jcl on ji.issue_id = jcl.issue_id and jcl.field_name = 'Escalated to' and jcl.field_option_name is not null
     where
         ji.epic_issue_id is not null
@@ -63,7 +63,7 @@ combined_epic_assigned as (
     select
         epic_key,
         listagg(distinct assignee_name, ', ') within group (order by assignee_name) as assignees
-    from {{ ref('jira_issues') }}
+    from {{ ref('int_jira_issues') }}
     where issue_type != 'Epic'
     group by 1
 ),
@@ -80,7 +80,7 @@ label_search as (
         case
             when array_contains('escalated-tech-ops'::variant, lab.labels_array) then true
         end as label_was_escalated_to_techops
-    from {{ ref('jira_issues') }} as lab
+    from {{ ref('int_jira_issues') }} as lab
     group by 1,2,3,4
 ),
 
@@ -312,7 +312,7 @@ select
     zdd.zd_escalated_ticket_domain
 
 
-from {{ ref('jira_issues') }} ji
+from {{ ref('int_jira_issues') }} ji
     left join escalated_info ei
         on ei.epic_issue_id = ji.issue_id
     left join oshd_child_tickets_2 ct2

@@ -11,7 +11,7 @@ with jira_incorrectly_escalated as (
         iff(corresponding_type_of_this_request = 'Incorrectly Requested', true, false) as incorrectly_escalated,
         ji.status_category,
         ji.team_owning_the_request
-    from {{ ref('jira_issues') }} as ji
+    from {{ ref('int_jira_issues') }} as ji
 
 )
 
