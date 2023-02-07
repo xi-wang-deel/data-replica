@@ -5,7 +5,9 @@ models:
   - name: stg_jira_deel__board
     description: |
       Data Owner:
+
       DEV Owner:
+
       This model is for storing the active records for the JIRA's board table from Deel's instance.
 
     columns:

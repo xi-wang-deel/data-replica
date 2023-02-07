@@ -4,12 +4,114 @@
     tags = ["jira"]
 ) }}
 
-with user_group_array as (
+{% set custom_field_id_list = ('assignee', 'customfield_11196', 'customfield_11195', 'customfield_11145', 'customfield_11108', 'customfield_11192', 'customfield_11109', 'customfield_11193' , 'customfield_11194', 'customfield_10079', 'customfield_10316', 'customfield_10000', 'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10894', 'customfield_10895', 'customfield_10891', 'customfield_11181', 'customfield_11181', 'customfield_10927', 'customfield_10808', 'customfield_10732', 'customfield_11154', 'customfield_10011', 'customfield_10014', 'customfield_11048', 'customfield_11049', 'customfield_10672', 'customfield_11136', 'customfield_11053', 'customfield_10010', 'customfield_10010', 'customfield_10010', 'customfield_10026', 'customfield_10080', 'customfield_10485', 'customfield_10172', 'customfield_10015', 'customfield_10393', 'customfield_10391', 'customfield_10390', 'customfield_10203', 'customfield_10412', 'customfield_10413', 'customfield_10411', 'customfield_10403', 'customfield_10405', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705', 'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', 'customfield_10411', 'customfield_10437', 'customfield_10136', 'customfield_10197', 'customfield_10416', 'customfield_10494', 'customfield_10808', 'customfield_10645', 'customfield_10010', 'customfield_10459', 'customfield_10685', 'customfield_10627', 'customfield_10702', 'customfield_10736', 'customfield_10910', 'customfield_10213', 'customfield_10745', 'customfield_11249', 'customfield_10384', 'customfield_10678', 'customfield_11253', 'customfield_10410', 'customfield_10310', 'customfield_10903', 'customfield_10835', 'customfield_10879', 'customfield_10938', 'customfield_10777', 'customfield_11226', 'customfield_11252', 'customfield_12384', 'customfield_10023') %}
+
+with issue_field_history as (
+    select *
+    from {{ ref('stg_jira_deel__issue_field_history') }}
+    where field_id in {{ custom_field_id_list }}
+),
+
+active_issue_field_history as (
+    select *
+    from issue_field_history
+    where is_active = true
+),
+
+active_issue_multiselect_history as (
+    select *
+    from {{ ref('stg_jira_deel__issue_multiselect_history') }}
+    where is_active = true
+),
+
+int_jira_changelogs as (
+    select *
+    from {{ ref('int_jira_changelogs') }}
+),
+
+field_option as (
+    select *
+    from {{ ref('stg_jira_deel__field_option') }}
+),
+
+jira_user as (
+    select *
+    from {{ ref('stg_jira_deel__user') }}
+),
+
+jira_user_group as (
+    select *
+    from {{ ref('stg_jira_deel__user_group') }}
+),
+
+issue as (
+    select *
+    from {{ ref('stg_jira_deel__issue') }}
+    where _fivetran_deleted = false
+),
+
+status as (
+    select *
+    from {{ ref('stg_jira_deel__status') }}
+),
+
+source_epic as (
+    select *
+    from {{ ref('stg_jira_deel__epic') }}
+),
+
+comment as (
+    select
+        id,
+        issue_id,
+        created,
+        updated
+    from {{ ref('stg_jira_deel__comment') }}
+),
+
+issue_link as (
+    select *
+    from {{ ref('stg_jira_deel__issue_link') }}
+),
+
+resolution as (
+    select *
+    from {{ ref('stg_jira_deel__resolution') }}
+),
+
+project as (
+    select *
+    from {{ ref('stg_jira_deel__project') }}
+),
+
+project_category as (
+    select *
+    from {{ ref('stg_jira_deel__project_category') }}
+),
+
+priority as (
+    select *
+    from {{ ref('stg_jira_deel__priority') }}
+),
+
+status_category as (
+    select *
+    from {{ ref('stg_jira_deel__status_category') }}
+),
+
+issue_type as (
+    select *
+    from {{ ref('stg_jira_deel__issue_type') }}
+),
+
+user_group_array as (
     select
         u.id as user_id,
         array_agg(g.group_name) as user_groups
-    from {{ source('jira','user') }} u
-    left join {{ source('jira','user_group') }} g on u.id = g.user_id
+    from
+        jira_user u
+        left join jira_user_group g
+            on u.id = g.user_id
     where g.group_name in ('Customer Support',
         'product',
         'Payroll Managers',
@@ -36,8 +138,8 @@ with user_group_array as (
 
 issues as (
     select
-        ji.id as issue_id,
-        ji.created as created_at,
+        ji.issue_id,
+        ji.created_at,
         ji.due_date as due_date,
         ji.key as issue_key,
         ji.summary as issue_summary,
@@ -45,45 +147,25 @@ issues as (
         re.name as resolution,
         ji.resolved as resolved_at,
         pr.key as project_key,
-        case
-            when lower(pr.name) in ('product-growth', 'growth-prod', 'growth (product)') then 'Growth'
-            when lower(pr.name) in ('product-integrations') then 'Integrations'
-            else pr.name
-        end as project_name,
+        pr.project_name,
         case
             when pr.name in ('Home', 'Treasury')
             then 'Product'
             else proy.name
         end as project_category,
-        u.name as assignee_name,
+        u.user_name as assignee_name,
         u.email as assignee_email,
         u3.id as reporter_id,
-        u3.name as reporter_name,
+        u3.user_name as reporter_name,
         u3.email as reporter_email,
-        u2.name as lead_name,
+        u2.user_name as lead_name,
         gr.group_name as user_group_dev,
         iff(gr3.group_name in ('Employee Experience', 'HR Experience'), true, false) as is_reporter_employee_experience,
-        coalesce(prio.name, 'No priority') as priority,
-        case
-            when prio.name = 'Urgent' then '1) Urgent'
-            when prio.name = 'High' then '2) High'
-            when prio.name = 'Medium' then '3) Medium'
-            when prio.name = 'Low' then '4) Low'
-            when prio.name = 'No priority' then '5) No priority'
-            else '5) No priority'
-        end as priority_order,
+        coalesce(prio.priority, 'No priority') as priority,
+        coalesce(prio.priority_order, '5) No priority') as priority_order,
         sc.name as status_category,
-        case
-            when lower(st.name) in ('to do')
-                then 'To Do'
-            when lower(st.name) in ('work in progress')
-                then 'In Progress'
-            else st.name
-        end as status_name,
-        case
-            when lower(it.name) in ('sub-task', 'subtask') then 'Subtask'
-            else it.name
-        end as issue_type,
+        st.status_name,
+        it.issue_type,
         case
             when datediff('day',created_at,current_date()) > 30 then ' 30 days +'
             else to_char(created_at,'yyyy-mm-dd')
@@ -91,227 +173,199 @@ issues as (
         uga_rep.user_groups as reporter_groups
 
     from -- noqa: PRS
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','resolution') }} as re
+        issue as ji
+        left join resolution as re
             on re.id = ji.resolution
-        left join {{ source('jira','project') }} as pr
+        left join project as pr
             on pr.id = ji.project
-        left join {{ source('jira','project_category') }} as proy
+        left join project_category as proy
             on pr.project_category_id = proy.id
-        left join {{ source('jira','priority') }} as prio
+        left join priority as prio
             on prio.id = ji.priority
-        left join {{ source('jira','status') }} as st
+        left join status as st
             on st.id = ji.status
-        left join {{ source('jira','status_category') }} as sc
+        left join status_category as sc
             on sc.id = st.status_category_id
-        left join {{ source('jira','issue_type') }} as it
+        left join issue_type as it
             on it.id = ji.issue_type
-        left join {{ source('jira','user') }} as u
+        left join jira_user as u
             on u.id = ji.assignee
-        left join {{ source('jira','user') }} as u2
+        left join jira_user as u2
             on u2.id = pr.lead_id
-        left join {{ source('jira','user') }} as u3
+        left join jira_user as u3
             on u3.id = ji.reporter
-        left join {{ source('jira','user_group') }} as gr
+        left join jira_user_group as gr
             on gr.user_id = u.id
             and lower(gr.group_name) = 'dev'
-        left join {{ source('jira','user_group') }} as gr3
+        left join jira_user_group as gr3
             on gr3.user_id = u3.id
             and gr3.group_name in ('Employee Experience', 'HR Experience')
         left join user_group_array as uga_rep
             on uga_rep.user_id = ji.reporter
-    where ji._fivetran_deleted = false
 ),
 
 bug_discovery as (
     select
         ifh.issue_id,
-        fo.name
+        fo.field_option_name as name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_10079')
-        and ifh.is_active ilike '%true%'
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_10079')
 ),
 
 ticket_legal_region as (
     select
         ifh.issue_id,
-        fo.name as assigned_region_legal
+        fo.field_option_name as assigned_region_legal
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_10316')
-        and ifh.is_active ilike '%true%'
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_10316')
 ),
 
 gtm_release_date as (
     select
         issue_id,
         value as release_date
-    from
-        {{ source('jira','issue_field_history') }}
-    where
-        field_id = 'customfield_10893'
-        and is_active
+    from active_issue_field_history
+    where field_id = 'customfield_10893'
 ),
 
 gtm_release_status as (
     select
         ifh.issue_id,
-        fo.name as release_status
+        fo.field_option_name as release_status
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_10012')
-        and ifh.is_active
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_10012')
 ),
 
 gtm_release_pm as (
     select
         issue_id,
         value as release_pm
-    from
-        {{ source('jira','issue_field_history') }}
-    where
-        field_id = 'customfield_10931'
-        and is_active
+    from active_issue_field_history
+    where field_id = 'customfield_10931'
 ),
 
 gtm_product_ops as (
     select
         issue_id,
         value as product_ops
-    from
-        {{ source('jira','issue_field_history') }}
-    where
-        field_id = 'customfield_10932'
-        and is_active
+    from active_issue_field_history
+    where field_id = 'customfield_10932'
 ),
 
 gtm_release_tier as (
     select
         ifh.issue_id,
-        fo.name as release_tier
+        fo.field_option_name as release_tier
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_10892')
-        and ifh.is_active
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_10892')
 ),
 
 gtm_release_product_area as (
     select
         imh.issue_id,
-        array_agg(fo.name) as release_product_area
+        array_agg(fo.field_option_name) as release_product_area
     from
-        {{ source('jira','issue_multiselect_history') }} as imh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = imh.value
-    where
-        lower(imh.field_id) in ('customfield_10894')
-        and imh.is_active
+        active_issue_multiselect_history as imh
+        left join field_option as fo
+            on fo.id = imh.value
+    where imh.field_id in ('customfield_10894')
     group by 1
 ),
 
 gtm_release_type as (
     select
         imh.issue_id,
-        array_agg(fo.name) as release_type
+        array_agg(fo.field_option_name) as release_type
     from
-        {{ source('jira','issue_multiselect_history') }} as imh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = imh.value
-    where
-        lower(imh.field_id) in ('customfield_10895')
-        and imh.is_active
+        active_issue_multiselect_history as imh
+        left join field_option as fo
+            on fo.id = imh.value
+    where imh.field_id in ('customfield_10895')
     group by 1
 ),
 
 gtm_release_item as (
     select
         ifh.issue_id,
-        fo.name as gtm_item
+        fo.field_option_name as gtm_item
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_10891')
-        and ifh.is_active
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_10891')
 ),
 
 gtm_financial_implications as (
    select
         ifh.issue_id,
-        fo.name as financial_implications
+        fo.field_option_name as financial_implications
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_11181')
-        and ifh.is_active
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_11181')
 ),
 
 gtm_caused_by_issue_financial_implications as (
    select
-        ji.id as issue_id,
+        ji.issue_id,
         il.related_issue_id as caused_by_issue_id,
-        fo.name as caused_by_issue_financial_implications
+        fo.field_option_name as caused_by_issue_financial_implications
     from
-        {{source('jira','issue_link') }} as il
-        join {{ source('jira','issue') }} as ji
-                on ji.id = il.issue_id
-                and ji._fivetran_deleted = false
-        join {{ source('jira','issue') }} as ji2
-                on ji2.id = il.related_issue_id
-                and ji._fivetran_deleted = false
-        join {{ source('jira','issue_field_history') }} as ifh
-                on ji2.id = ifh.issue_id
-        join {{ source('jira','field_option') }} as fo
-                on fo.id::text = ifh.value::text
+        issue_link as il
+        join issue as ji
+            on ji.issue_id = il.issue_id
+            and ji._fivetran_deleted = false
+        join issue as ji2
+            on ji2.issue_id = il.related_issue_id
+            and ji._fivetran_deleted = false
+        join active_issue_field_history as ifh
+            on ji2.issue_id = ifh.issue_id
+        join field_option as fo
+            on fo.id::text = ifh.value::text
     where
-        lower(ifh.field_id) in ('customfield_11181')
-        and ifh.is_active
-        and fo.name is not null
+        ifh.field_id in ('customfield_11181')
+        and fo.field_option_name is not null
 ),
 
 gtm_stakeholders as (
     select
         imh.issue_id,
-        array_agg(fo.name) as stakeholders
+        array_agg(fo.field_option_name) as stakeholders
     from
-        {{ source('jira','issue_multiselect_history') }} as imh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = imh.value
+        active_issue_multiselect_history as imh
+        left join field_option as fo
+            on fo.id = imh.value
     where
-        lower(imh.field_id) in ('customfield_10927')
-        and imh.is_active
+        imh.field_id in ('customfield_10927')
     group by 1
 ),
 
 gtm_caused_by_issue as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         il.related_issue_id as caused_by_issue_id,
         ji2.key as caused_by_issue_key,
         st.name as caused_by_issue_status
     from
-        {{source('jira','issue_link') }} as il
-        left join {{ source('jira','issue') }} as ji
-                on ji.id = il.issue_id
-        left join {{ source('jira','issue') }} as ji2
-                on ji2.id = il.related_issue_id
-        left join {{ source('jira','status') }} as st
+        issue_link as il
+        left join issue as ji
+            on ji.issue_id = il.issue_id
+        left join issue as ji2
+            on ji2.issue_id = il.related_issue_id
+        left join status as st
             on st.id = ji2.status
     where
         il.relationship = 'is caused by'
@@ -320,14 +374,14 @@ gtm_caused_by_issue as (
 
 gtm_caused_by_child_issue as (
     select
-        ji2.id as child_issue_id,
-        count(ji2.id) as ct_child_issues,
-        count(case when st.name in ('Closed', 'Ready to Deploy', 'Done') then ji2.id end) as ct_closed_child_issues
+        ji2.issue_id as child_issue_id,
+        count(ji2.issue_id) as ct_child_issues,
+        count(case when st.name in ('Closed', 'Ready to Deploy', 'Done') then ji2.issue_id end) as ct_closed_child_issues
     from
-        {{source('jira','issue') }} as ji
-        left join {{ source('jira','issue') }} as ji2
-                on ji.parent_id = ji2.id
-        left join {{ source('jira','status') }} as st
+        issue as ji
+        left join issue as ji2
+            on ji.parent_id = ji2.issue_id
+        left join status as st
             on st.id = ji.status
     group by 1
 ),
@@ -335,99 +389,92 @@ gtm_caused_by_child_issue as (
 all_countries as (
     select
         ifh.issue_id,
-        fo.name as all_countries
+        fo.field_option_name as all_countries
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_10808')
-        and ifh.is_active = true
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_10808')
 ),
 
 is_customer_request as (
     select
         ifh.issue_id,
-        fo.name as is_customer_request
+        fo.field_option_name as is_customer_request
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_10732')
-        and ifh.is_active = true
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_10732')
 ),
 
 ea_redlines as (
     select
         ifh.issue_id,
-        fo.name as ea_redlines
+        fo.field_option_name as ea_redlines
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_11154')
-        and ifh.is_active = true
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_11154')
 ),
 
 epic as (
     select
-        ji.id as issue_id,
-        ep.summary as epic_name,
-        ep.key as epic_key,
+        ji.issue_id,
+        ep.epic_name as epic_name,
+        ep.epic_key,
         try_cast(ifh.value as integer ) as epic_value
     from -- noqa: PRS
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','epic') }} as ep
-            on ep.key = ji.key
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ifh.issue_id = ji.id
-            and lower(ifh.field_id) in ('customfield_10011', 'customfield_10014')
-            and ifh.is_active ilike '%true%' and ifh.value is not null
+        issue as ji
+        left join source_epic as ep
+            on ep.epic_key = ji.key
+        left join active_issue_field_history as ifh
+            on ifh.issue_id = ji.issue_id
+            and ifh.field_id in ('customfield_10011', 'customfield_10014')
+            and ifh.value is not null
 
 ),
 
 epic1 as (
     select
         epic.issue_id,
-        epic1.id as epic_issue_id,
-        epic1.key as epic_key,
-        epic1.summary as name,
+        epic1.epic_issue_id,
+        epic1.epic_key,
+        epic1.epic_name as name,
         count(*) as count
-    from {{ source('jira','epic') }} as epic1
+    from
+        source_epic as epic1
         left join epic
-            on epic.epic_value = epic1.id
-    group by 1,2,3,4
+            on epic.epic_value = epic1.epic_issue_id
+    group by 1, 2, 3, 4
 ),
 
 epic_parent as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         ji.key,
-        ji2.id as epic_issue_id,
+        ji2.issue_id as epic_issue_id,
         ji2.key as epic_key,
-        coalesce(ji5.id, ji4.id, ji3.id, ji2.id) as top_epic_issue_id,
+        coalesce(ji5.issue_id, ji4.issue_id, ji3.issue_id, ji2.issue_id) as top_epic_issue_id,
         coalesce(ji5.key, ji4.key, ji3.key, ji2.key) as top_epic_key,
         ji.summary as summary,
         ji2.summary as epic_parent_id_summary
-
     from -- noqa: PRS
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue') }} as ji2
-            on ji2.id = ji.parent_id
-                and ji.parent_id is not null
-        left join {{ source('jira','issue') }} as ji3
-            on ji3.id = ji2.parent_id
-                and ji2.parent_id is not null
-        left join {{ source('jira','issue') }} as ji4
-            on ji4.id = ji3.parent_id
-                and ji3.parent_id is not null
-        left join {{ source('jira','issue') }} as ji5
-            on ji5.id = ji4.parent_id
-                and ji4.parent_id is not null
-    where
-        epic_issue_id is not null
+        issue as ji
+        left join issue as ji2
+            on ji2.issue_id = ji.parent_id
+            and ji.parent_id is not null
+        left join issue as ji3
+            on ji3.issue_id = ji2.parent_id
+            and ji2.parent_id is not null
+        left join issue as ji4
+            on ji4.issue_id = ji3.parent_id
+            and ji3.parent_id is not null
+        left join issue as ji5
+            on ji5.issue_id = ji4.parent_id
+            and ji4.parent_id is not null
+    where epic_issue_id is not null
 ),
 
 epic_parent1 as (
@@ -441,33 +488,28 @@ epic_parent1 as (
         epic_parent.summary,
         epic_parent.epic_parent_id_summary,
         ep.name
-    from epic_parent
-    left join {{ source('jira','epic') }} as ep
-        on ep.key = epic_parent.top_epic_key
+    from
+        epic_parent
+        left join source_epic as ep
+            on ep.epic_key = epic_parent.top_epic_key
 ),
 
 commits_pr as (
     select
         ifh.issue_id,
-        case
-            when ifh.value is not null and ifh.value not ilike '{}'
-            then 1
-            else 0
-        end as has_code_changes
-    from {{ source('jira','issue_field_history') }} as ifh
+        1 as has_code_changes
+    from active_issue_field_history as ifh
     where
-        ifh.field_id ilike '%customfield_10000%'
+        ifh.field_id = 'customfield_10000'
         and ifh.value is not null
-        and ifh.value not ilike '{}'
-        and ifh.is_active = 'True'
+        and ifh.value != '{}'
 ),
 
 main_category__payments as (
     select
         issue_id,
-
         field_option_name as main_category__payments
-    from {{ ref('int_jira_changelogs') }}
+    from int_jira_changelogs
     where
         field_name = 'Main-category - Payments'
         and field_option_name is not null
@@ -477,13 +519,11 @@ main_category__payments as (
 team_handling as (
     select
         jcl.issue_id,
-
         max(case when jcl.field_name = 'Team Handling' then jcl.field_option_name end) as team_handling,
         max(case when jcl.field_name = 'Team  Handling' then jcl.field_option_name end) as team__handling,
-
         max(case when jcl.field_name = 'Team Handling' then jcl.field_updated_at end) as team_handling_last_update_at,
         max(case when jcl.field_name = 'Team  Handling' then jcl.field_updated_at end) as team__handling_last_update_at
-    from {{ ref('int_jira_changelogs') }} as jcl
+    from int_jira_changelogs as jcl
     where
         -- OPS SD Category = Fintech Service Desk, then use: 'Team  Handling' (with 2 spaces in between)
         -- OPS SD Category = product bug reporting, then use: 'Team Handling' (with 1 space in between)
@@ -496,70 +536,55 @@ team_handling as (
 new_oshd_tier as (
     select
         ifh.issue_id,
-        fo.name as oshd_tier
+        fo.field_option_name as oshd_tier
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_11048')
-        and ifh.is_active
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_11048')
 ),
 
 new_oshd_product_team_owning_issue as (
     select
         ifh.issue_id,
-        fo.name as product_team_owning_oshd_issue
+        fo.field_option_name as product_team_owning_oshd_issue
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-    where
-        lower(ifh.field_id) in ('customfield_11049')
-        and ifh.is_active
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_11049')
 ),
 
 new_oshd_gap_cause as (
     select
         issue_id,
         value as oshd_cause
-    from
-        {{ source('jira','issue_field_history') }}
-    where
-        field_id = 'customfield_10672'
-        and is_active
+    from active_issue_field_history
+    where field_id = 'customfield_10672'
 ),
 
 new_oshd_issue_sub_category as (
     select
         issue_id,
         value as oshd_issue_sub_category
-    from
-        {{ source('jira','issue_field_history') }}
-    where
-        field_id = 'customfield_11136'
-        and is_active
+    from active_issue_field_history
+    where field_id = 'customfield_11136'
 ),
 
 new_oshd_notes as (
     select
         issue_id,
         value as oshd_notes
-    from
-        {{ source('jira','issue_field_history') }}
-    where
-        field_id = 'customfield_11053'
-        and is_active
+    from active_issue_field_history
+    where field_id = 'customfield_11053'
 ),
 
 payments_oshd_tier as (
     select
         th.issue_id,
-
         -- Based on the below logic, a ticket can be both in Tier 2 & 3 at the same time.
         -- The precedence here should be on basis of which team updated the issue last.
         -- As a result, a ticket can swing back-and-forth between being in Tier 2 and 3.
-
         case
         -- If both "Team Handling" and "Team  Handling" are relevant, the team that updated last is the relevant
         when (team_handling_last_update_at is not null) and (team__handling_last_update_at is not null) then
@@ -605,16 +630,16 @@ payments_oshd_tier as (
                 case when i.issue_type in ('New Escalation', 'TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team_handling = 'Fintech Ops' then 'Tier 2' end
             )
         end as payments_oshd_tier
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
+    from
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
     where i.project_key = 'OSHD'
 ),
 
 payin_oshd_tier as (
     select
         th.issue_id,
-
         coalesce(
                 -- TIER 3 definition:
                 case when (
@@ -642,19 +667,18 @@ payin_oshd_tier as (
                             )
                     then 'Tier 2' end
                 ) as payin_oshd_tier
-
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
-    left join main_category__payments as mcp
-        on th.issue_id = mcp.issue_id
+    from
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
+        left join main_category__payments as mcp
+            on th.issue_id = mcp.issue_id
     where i.project_key = 'OSHD'
 ),
 
 payout_oshd_tier as (
     select
         th.issue_id,
-
         coalesce(
                 -- TIER 3 definition:
                 case when (
@@ -678,19 +702,18 @@ payout_oshd_tier as (
                             )
                     then 'Tier 2' end
                 ) as payout_oshd_tier
-
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
-    left join main_category__payments as mcp
-        on th.issue_id = mcp.issue_id
+    from
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
+        left join main_category__payments as mcp
+            on th.issue_id = mcp.issue_id
     where i.project_key = 'OSHD'
 ),
 
 deel_card_oshd_tier as (
     select
         th.issue_id,
-
         coalesce(
                 -- TIER 3 definition:
                 case when (
@@ -714,19 +737,18 @@ deel_card_oshd_tier as (
                             )
                     then 'Tier 2' end
                 ) as deel_card_oshd_tier
-
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
-    left join main_category__payments as mcp
-        on th.issue_id = mcp.issue_id
+    from
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
+        left join main_category__payments as mcp
+            on th.issue_id = mcp.issue_id
     where i.project_key = 'OSHD'
 ),
 
 deel_advance_oshd_tier as (
     select
         th.issue_id,
-
         coalesce(
                 -- TIER 3 definition:
                 case when (
@@ -750,12 +772,12 @@ deel_advance_oshd_tier as (
                             )
                     then 'Tier 2' end
                 ) as deel_advance_oshd_tier
-
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
-    left join main_category__payments as mcp
-        on th.issue_id = mcp.issue_id
+    from
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
+        left join main_category__payments as mcp
+            on th.issue_id = mcp.issue_id
     where i.project_key = 'OSHD'
 ),
 
@@ -791,9 +813,10 @@ onboarding_oshd_tier as (
                 case when i.issue_type = ('TechOps - Onboarding') and th.team_handling = ('Technical Operations') then 'Tier 2' end
                 )
         end as onboarding_oshd_tier
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
+    from
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
     where i.project_key = 'OSHD'
 ),
 
@@ -829,9 +852,10 @@ platform_oshd_tier as (
                 case when i.issue_type = ('TechOps - Platform') and th.team_handling = ('Technical Operations') then 'Tier 2' end
                 )
         end as platform_oshd_tier
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
+    from
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
     where i.project_key = 'OSHD'
 ),
 
@@ -867,19 +891,19 @@ contracts_core_oshd_tier as (
                 case when (i.issue_type = ('TechOps - Contracts') OR ort2.value = 'Non-Shield Contracts (OSHD)') and th.team_handling = ('Technical Operations') then 'Tier 2' end
                 )
         end as contracts_core_oshd_tier
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
-    left join (select
-        ifh.issue_id,
-        ifh.value
     from
-        {{ source('jira','issue_field_history') }} as ifh
-    where
-        lower(ifh.field_id) in ( 'customfield_10010')
-        and ifh.is_active ilike '%true%'
-        and ifh.value is not null) ort2
-        on th.issue_id = ort2.issue_id
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
+        left join (
+            select
+                ifh.issue_id,
+                ifh.value
+            from active_issue_field_history as ifh
+            where
+                ifh.field_id in ( 'customfield_10010')
+                and ifh.value is not null
+        ) ort2 on th.issue_id = ort2.issue_id
     where i.project_key = 'OSHD'
 ),
 
@@ -893,7 +917,6 @@ extra_oshd_tier as (
             when team__handling_last_update_at > team_handling_last_update_at then
                 -- TIER 3 definitions:
                     case when i.issue_type in ('TechOps - Contracts') and ort2.value = 'Extra' and th.team_handling in ('Contracts Extra Team') then 'Tier 3' end
-
             else
              coalesce(
                 -- TIER 2 definitions:
@@ -911,19 +934,21 @@ extra_oshd_tier as (
                 case when i.issue_type in ('TechOps - Contracts') and ort2.value = 'Extra' and th.team_handling in ('Technical Operations') then 'Tier 2' end
                 )
         end as extra_oshd_tier
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
-    left join (select
-        ifh.issue_id,
-        ifh.value
     from
-        {{ source('jira','issue_field_history') }} as ifh
-    where
-        lower(ifh.field_id) in ( 'customfield_10010')
-        and ifh.is_active ilike '%true%'
-        and ifh.value is not null) ort2
-        on th.issue_id = ort2.issue_id
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
+        left join (
+            select
+                ifh.issue_id,
+                ifh.value
+            from
+                issue_field_history as ifh
+            where
+                ifh.field_id in ( 'customfield_10010')
+                and ifh.is_active = true
+                and ifh.value is not null
+        ) ort2 on th.issue_id = ort2.issue_id
     where i.project_key = 'OSHD'
 ),
 
@@ -954,19 +979,21 @@ shield_oshd_tier as (
                 case when ort2.value = 'IC Contracts (Shield)' and th.team_handling in ('Technical Operations') then 'Tier 2' end
                 )
         end as shield_oshd_tier
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
-    left join (select
-        ifh.issue_id,
-        ifh.value
     from
-        {{ source('jira','issue_field_history') }} as ifh
-    where
-        lower(ifh.field_id) in ( 'customfield_10010')
-        and ifh.is_active ilike '%true%'
-        and ifh.value is not null) ort2
-        on th.issue_id = ort2.issue_id
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
+        left join (
+            select
+                ifh.issue_id,
+                ifh.value
+            from
+                issue_field_history as ifh
+            where
+                ifh.field_id in ( 'customfield_10010')
+                and ifh.is_active = true
+                and ifh.value is not null
+        ) ort2 on th.issue_id = ort2.issue_id
     where i.project_key = 'OSHD'
 ),
 
@@ -997,9 +1024,10 @@ integrations_oshd_tier as (
                 case when i.issue_type = 'TechOps - Integrations' and th.team_handling = 'Technical Operations' then 'Tier 2' end
                 )
         end as integrations_oshd_tier
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
+    from
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
     where i.project_key = 'OSHD'
 ),
 
@@ -1035,9 +1063,10 @@ eor_oshd_tier as (
                 case when i.issue_type = 'TechOps - EOR' and th.team_handling = 'Technical Operations' then 'Tier 2' end
                 )
         end as eor_oshd_tier
-    from team_handling as th
-    left join issues as i
-        on th.issue_id = i.issue_id
+    from
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
     where i.project_key = 'OSHD'
 ),
 
@@ -1045,7 +1074,7 @@ assignees as (
     select
         jcl.issue_id,
         count(distinct jcl.field_value_updated) as number_of_assignees
-    from {{ ref('int_jira_changelogs') }} jcl
+    from int_jira_changelogs jcl
     where
         jcl.field_name = 'Assignee'
         and jcl.field_value_updated is not null
@@ -1057,7 +1086,7 @@ escalated as (
         jcl.issue_id,
         jcl.status_update,
         count(*) as count
-    from {{ ref('int_jira_changelogs') }} as jcl
+    from int_jira_changelogs as jcl
     where
         jcl.field_name = 'Status'
         and jcl.status_update = 'Escalated' --and jcl.update_is_active = 'TRUE'
@@ -1068,38 +1097,37 @@ last_field_update as (
     select
         jcl.issue_id,
         max(jcl.field_updated_at) as last_field_update_date
-    from {{ ref('int_jira_changelogs') }} as jcl
+    from int_jira_changelogs as jcl
     group by 1
 ),
 
 last_status_update as (
-    select distinct
+    select
         jcl.issue_id,
-        first_value(jcl.field_updated_at) over(partition by jcl.issue_id order by jcl.field_updated_at desc) as last_status_update_date,
-        first_value(jcl.user_name) over(partition by jcl.issue_id order by jcl.field_updated_at desc) as last_status_updated_by_user
-    from {{ ref('int_jira_changelogs') }} as jcl
+        jcl.field_updated_at as last_status_update_date,
+        jcl.user_name as last_status_updated_by_user
+    from int_jira_changelogs as jcl
     where jcl.field_name = 'Status'
+    qualify row_number() over (partition by jcl.issue_id order by jcl.field_updated_at desc) = 1
 ),
 
 last_comment as (
     select
         co.issue_id,
         max(co.updated) as last_comment_date
-    from {{ source('jira','comment') }} as co
+    from comment as co
     group by 1
 ),
 
 story_points as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         round(coalesce(ifh.value,1),2) as story_points
     from -- noqa: PRS
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ji.id = ifh.issue_id
-    where
-        lower(ifh.field_id) in ('customfield_10026')
-        and ifh.is_active ilike '%true%'
+        issue as ji
+        left join active_issue_field_history as ifh
+            on ji.issue_id = ifh.issue_id
+    where ifh.field_id in ('customfield_10026')
 ),
 
 reopened_status as (
@@ -1108,7 +1136,7 @@ reopened_status as (
         max(jcl.field_updated_at) as last_reopening,
         count(*) as times_reopened
     from issues as ji
-        left join {{ ref('int_jira_changelogs') }} as jcl
+        left join int_jira_changelogs as jcl
             on jcl.issue_id = ji.issue_id
     where
         jcl.field_name = 'Status'
@@ -1118,38 +1146,37 @@ reopened_status as (
 
 category_of_the_issue as (
     select
-        ji.id as issue_id,
-        fo.name as issue_category
+        ji.issue_id,
+        fo.field_option_name as issue_category
     from -- noqa: PRS
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ji.id = ifh.issue_id
-        left join {{ source('jira','field_option') }} as fo
+        issue as ji
+        left join issue_field_history as ifh
+            on ji.issue_id = ifh.issue_id
+        left join field_option as fo
             on fo.id = ifh.value
     where
-        lower(ifh.field_id) in ('customfield_10080')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10080')
+        and ifh.is_active = true
 ),
 
 oshd_team_handling as (
     select
         ifh.issue_id,
-        fo.name as oshd_team_handling
+        fo.field_option_name as oshd_team_handling
     from
-        {{ source('jira','issue_field_history') }} as ifh
-    join {{ source('jira','field_option') }} as fo
-        on fo.id::string = ifh.value::string
+        active_issue_field_history as ifh
+        join field_option as fo
+            on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10485')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10485')
         and ifh.value is not null
 ),
 
 time_to_assign as (
     select
         issue_id,
-        min(time) as first_assigned_at
-    from {{ source('jira','issue_field_history') }}
+        min(field_updated_at) as first_assigned_at
+    from issue_field_history
     where
         field_id = 'assignee'
         and value is not null
@@ -1160,11 +1187,9 @@ client_name_request as (
     select
         ifh.issue_id,
         ifh.value
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10172')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10172')
         and ifh.value is not null
 ),
 
@@ -1172,11 +1197,9 @@ ticket_start_date as (
     select distinct
         ifh.issue_id,
         ifh.value as ticket_start_date
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10015')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10015')
         and ifh.value is not null
 ),
 
@@ -1184,11 +1207,9 @@ impact_field as (
     select distinct
         ifh.issue_id,
         ifh.value as impact_field
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10393')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10393')
         and ifh.value is not null
 ),
 
@@ -1196,25 +1217,22 @@ target_kpi as (
     select distinct
         ifh.issue_id,
         ifh.value as target_kpi
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10391')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10391')
         and ifh.value is not null
 ),
 
 ticket_size as (
     select distinct
         ifh.issue_id,
-        fo.name as ticket_size
+        fo.field_option_name as ticket_size
     from
-        {{ source('jira','issue_field_history') }} as ifh
-    join {{ source('jira','field_option') }} as fo
-        on fo.id::string = ifh.value::string
+        active_issue_field_history as ifh
+        join field_option as fo
+            on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10390')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10390')
         and ifh.value is not null
 ),
 
@@ -1222,123 +1240,112 @@ legal_request_summary as (
     select
         ji.issue_id,
         left(ji.issue_summary,(charindex(' - ', issue_summary)) - 1) as legal_summary_type
-    from
-        issues as ji
+    from issues as ji
     where ji.project_key in ('LSD', 'DL')
 ),
 
 legal_request_type as (
     select
         ifh.issue_id,
-        fo.name
+        fo.field_option_name as name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-        on fo.id::string = ifh.value::string
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10203', 'customfield_10412')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10203', 'customfield_10412')
         and ifh.value is not null
 ),
 
 incorrectly_requested as (
     select
         ifh.issue_id,
-        fo.name
+        fo.field_option_name as name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-        on fo.id::string = ifh.value::string
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10413')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10413')
         and ifh.value is not null
 ),
 
 corresponding_type_of_this_request as (
     select
         ifh.issue_id,
-        fo.name
+        fo.field_option_name as name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-        on fo.id::string = ifh.value::string
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10411')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10411')
         and ifh.value is not null
 ),
 
 decline_reason as (
     select
         ifh.issue_id,
-        fo.name,
-        row_number() over(partition by ifh.issue_id order by ifh.time) as row_no --this line removes decline_reson duplicates from incorrectly raised OSHD tickets - each ticket should have only 1 subcategory
+        fo.field_option_name as name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-        on fo.id::string = ifh.value::string
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10403', 'customfield_10405')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10403', 'customfield_10405')
         and ifh.value is not null
-    qualify row_number() over(partition by ifh.issue_id order by ifh.time) = 1
+    qualify row_number() over(partition by ifh.issue_id order by ifh.field_updated_at) = 1
 ),
 
 oshd_subcategory as (
     select
         ifh.issue_id,
-        fo.name,
-        row_number() over(partition by ifh.issue_id order by ifh.time) as row_no --this line removes subcategory duplicates from incorrectly raised OSHD tickets - each ticket should have only 1 subcategory
+        fo.field_option_name as name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-        on fo.id::string = ifh.value::string
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ( 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
+        ifh.field_id in ( 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443',
                                 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441',
                                 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442',
                                 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705'
-)
-        and ifh.is_active ilike '%true%'
+        )
         and ifh.value is not null
-    qualify row_number() over(partition by ifh.issue_id order by ifh.time) = 1
+    qualify row_number() over(partition by ifh.issue_id order by ifh.field_updated_at, ifh.field_id) = 1
 ),
 
 oshd_subcategory_2 as (
     select
         ifh.issue_id,
-        fo.name,
-        row_number() over(partition by ifh.issue_id order by ifh.time) as row_no --this line removes subcategory duplicates from incorrectly raised OSHD tickets - each ticket should have only 1 subcategory
+        fo.field_option_name as name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-        on fo.id::string = ifh.value::string
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747',
+        ifh.field_id in ('customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747',
                                 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712',
                                 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716',
                                 'customfield_10713', 'customfield_10715', 'customfield_10828'
-)
-        and ifh.is_active ilike '%true%'
+        )
         and ifh.value is not null
-    qualify row_number() over(partition by ifh.issue_id order by ifh.time) = 1
+    qualify row_number() over(partition by ifh.issue_id order by ifh.field_updated_at, ifh.field_id) = 1
 ),
 
 oshd_gap_type as (
     select
         ifh.issue_id,
-        fo.name
+        fo.field_option_name as name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-        on fo.id::string = ifh.value::string
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10411')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10411')
         and ifh.value is not null
-        and fo.name not in ('Common', 'Gap', 'Complex', 'Incorrectly Requested') --Exclude previous categories that were replaced
+        and fo.field_option_name not in ('Common', 'Gap', 'Complex', 'Incorrectly Requested') --Exclude previous categories that were replaced
 ),
 
 oshd_is_bug as (
@@ -1346,25 +1353,22 @@ oshd_is_bug as (
         ifh.issue_id,
         true as is_bug
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
-        on fo.id::string = ifh.value::string
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10437')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10437')
         and ifh.value is not null
-        and fo.name = 'Bug'
+        and fo.field_option_name = 'Bug'
 ),
 
 contractor_email1 as (
     select distinct
         ifh.issue_id,
         trim(lower(ifh.value)) as contractor_email1
-    from
-        {{ source('jira', 'issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10136')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10136')
         and ifh.value is not null
         and ifh.value ilike '%@%'
         and trim(ifh.value) not like '% %'
@@ -1374,11 +1378,9 @@ contractor_email2 as (
     select distinct
         ifh.issue_id,
         trim(lower(ifh.value)) as contractor_email2
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10197')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10197')
         and ifh.value is not null
         and ifh.value ilike '%@%'
         and trim(ifh.value) not like '% %'
@@ -1406,39 +1408,37 @@ first_response_time as (
         count(co.id) as number_of_comments
     from
         sla_starting_timer as ji
-        left join {{ source('jira','comment') }} as co
+        left join comment as co
             on co.issue_id = ji.issue_id
-        where
-            ji.sla_starting_timer < co.created
-        group by 1,2
+    where
+        ji.sla_starting_timer < co.created
+    group by 1,2
 ),
 
 team_owner as (
-        select
-            ifh.issue_id,
-            fo.name as team_owning_the_request
-        from {{ source('jira','issue_field_history') }} as ifh
-            left join {{ source('jira','field_option') }} as fo
-                on fo.id = ifh.value
-        where
-            lower(ifh.field_id) in ('customfield_10416')
-            and ifh.is_active ilike '%true%'
-            and ifh.value is not null
+    select
+        ifh.issue_id,
+        fo.field_option_name as team_owning_the_request
+    from active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where
+        ifh.field_id in ('customfield_10416')
+        and ifh.value is not null
 ),
 
 employment_country as (
     select
         ifh.issue_id,
-        fo.name as employment_country,
-        row_number() over(partition by ifh.issue_id order by ifh.time) as row_no
-    from {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        fo.field_option_name as employment_country
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id = ifh.value
     where
-        lower(ifh.field_id) in ('customfield_10494', 'customfield_10808')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10494', 'customfield_10808')
         and ifh.value is not null
-    qualify row_number() over(partition by ifh.issue_id order by ifh.time) = 1
+    qualify row_number() over(partition by ifh.issue_id order by ifh.field_updated_at) = 1
 ),
 
 deel_user_profile_id as (
@@ -1446,11 +1446,9 @@ deel_user_profile_id as (
         ifh.issue_id,
         ifh.value as admin_link_to_the_profile,
         split_part(split_part(ifh.value, 'users/',2),'/',1) as vitally_id
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10645')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10645')
         and ifh.value is not null
 ),
 
@@ -1458,113 +1456,110 @@ oshd_request_type2 as (
     select
         ifh.issue_id,
         ifh.value
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ( 'customfield_10010')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ( 'customfield_10010')
         and ifh.value is not null
 ),
 
 withdrawal_provider as (
     select
         ifh.issue_id,
-        fo.name as withdrawal_provider
-    from {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        case
+            when fo.field_option_name ilike '%jpm%' then 'jpmorgan'
+            when fo.field_option_name = 'Bank Transfer (SWIFT / Local Bank)' then 'bts'
+            else lower(fo.field_option_name)
+        end as withdrawal_provider
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id = ifh.value
     where
-        lower(ifh.field_id) in ('customfield_10459')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10459')
         and ifh.value is not null
 ),
 
 withdrawal_currency as (
     select
         ifh.issue_id,
-        substring(fo.name,-3,3) as withdrawal_currency
-    from {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        substring(fo.field_option_name,-3,3) as withdrawal_currency
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id = ifh.value
     where
-        lower(ifh.field_id) in ('customfield_10685')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10685')
         and ifh.value is not null
 ),
 
 eor_main_category as (
     select
         ifh.issue_id,
-        fo.name as eor_main_category
-    from {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        fo.field_option_name as eor_main_category
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id = ifh.value
     where
-        lower(ifh.field_id) in ('customfield_10627')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10627')
         and ifh.value is not null
 ),
 
 what_is_lacking as (
     select
         ifh.issue_id,
-        fo.name as what_is_lacking_escalation_reason,
-        u.name as what_is_lacking_author_name
+        fo.field_option_name as what_is_lacking_escalation_reason,
+        u.user_name as what_is_lacking_author_name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
-        left join {{ source('jira','user') }} as u
+        left join jira_user as u
             on ifh.author_id = u.id
     where
-        lower(ifh.field_id) in ('customfield_10702')
-        and ifh.is_active ilike '%true%'
-        and fo.name is not null
+        ifh.field_id in ('customfield_10702')
+        and fo.field_option_name is not null
 ),
 
 what_type_of_access_is_required as (
     select
         ifh.issue_id,
-        fo.name as what_type_of_access_is_required,
-        u.name as what_type_of_access_is_required_author_name
+        fo.field_option_name as what_type_of_access_is_required,
+        u.user_name as what_type_of_access_is_required_author_name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
-        left join {{ source('jira','user') }} as u
+        left join jira_user as u
             on ifh.author_id = u.id
     where
-        lower(ifh.field_id) in ('customfield_10736') and
-         ifh.is_active ilike '%true%' and
-         fo.name is not null
+        ifh.field_id in ('customfield_10736') and
+         fo.field_option_name is not null
 ),
 
 reasons_for_handover as (
     select
         ifh.issue_id,
-        fo.name as reasons_for_handover,
-        u.name as reasons_for_handover_author_name
+        fo.field_option_name as reasons_for_handover,
+        u.user_name as reasons_for_handover_author_name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
-        left join {{ source('jira','user') }} as u
+        left join jira_user as u
             on ifh.author_id = u.id
     where
-        lower(ifh.field_id) in ('customfield_10910')
-        and ifh.is_active ilike '%true%'
-        and fo.name is not null
+        ifh.field_id in ('customfield_10910')
+        and fo.field_option_name is not null
 ),
 
 contractor_name as (
     select
         ifh.issue_id,
         ifh.value as contractor_name
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10213')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10213')
         and ifh.value is not null
 ),
 
@@ -1572,11 +1567,9 @@ amount_to_be_refunded as (
     select
         ifh.issue_id,
         ifh.value as amount_to_be_refunded
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10745')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10745')
         and ifh.value is not null
 ),
 
@@ -1584,11 +1577,9 @@ organization_id as (
     select
         ifh.issue_id,
         ifh.value as organization_id
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_11249')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_11249')
         and ifh.value is not null
 ),
 
@@ -1596,11 +1587,9 @@ contract_oid as (
     select
         ifh.issue_id,
         ifh.value as contract_oid
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10384')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10384')
         and ifh.value is not null
 ),
 
@@ -1608,25 +1597,22 @@ admin_contract_link as (
     select
         ifh.issue_id,
         ifh.value as admin_contract_link
-    from
-        {{ source('jira','issue_field_history') }} as ifh
+    from active_issue_field_history as ifh
     where
-        lower(ifh.field_id) in ('customfield_10678')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10678')
         and ifh.value is not null
 ),
 
 customer_tier as (
     select
         ifh.issue_id,
-        fo.name as customer_tier
+        fo.field_option_name as customer_tier
     from
-        {{ source('jira','issue_field_history') }} as ifh
-    left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id = ifh.value
     where
-        lower(ifh.field_id) in ('customfield_11253')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_11253')
         and ifh.value is not null
 ),
 
@@ -1634,65 +1620,60 @@ labels_array as (
     select
         multi2.issue_id,
         array_agg(multi2.value) as labels_array
-    from {{ source('jira','issue_multiselect_history') }} as multi2
-    where multi2.is_active ilike '%true%'
-    and multi2.field_id = 'labels'
+    from active_issue_multiselect_history as multi2
+    where multi2.field_id = 'labels'
     group by 1
 ),
 
 product_line_assignment as (
     select
         ifh.issue_id,
-        fo.name
+        fo.field_option_name as name
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) = 'customfield_10410'
-        and ifh.is_active ilike '%true%'
+        ifh.field_id = 'customfield_10410'
         and ifh.value is not null
 ),
 
 payroll_month as (
     select
         ifh.issue_id,
-        fo.name as payroll_month
+        fo.field_option_name as payroll_month
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10310')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10310')
         and ifh.value is not null
 ),
 
 payroll_year as (
     select
         ifh.issue_id,
-        fo.name as payroll_year
+        fo.field_option_name as payroll_year
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10903')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10903')
         and ifh.value is not null
 ),
 
 false_alarm as (
     select
         ifh.issue_id,
-        fo.name as was_this_false_alarm
+        fo.field_option_name as was_this_false_alarm
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10835')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10835')
         and ifh.value is not null
 ),
 
@@ -1704,108 +1685,101 @@ zd_escalator as (
         u.support_team_lead as zd_escalator_team,
         u.pod_affiliation as zd_escalator_pod,
         u.user_age as zd_escalator_age
-    from {{ source('jira','issue_field_history') }} as ifh
+    from
+        active_issue_field_history as ifh
         left join {{ ref('zd_users') }} as u
             on u.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10879')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10879')
         and ifh.value is not null
 ),
 
 payroll_product_area as (
     select
         ifh.issue_id,
-        fo.name as payroll_product_area
+        fo.field_option_name as payroll_product_area
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
-    where
-        lower(ifh.field_id) in ('customfield_10938')
-        and ifh.is_active
+    where ifh.field_id in ('customfield_10938')
 ),
 
 gp_category as (
     select
         ifh.issue_id,
-        fo.name as main_category_global_payroll
+        fo.field_option_name as main_category_global_payroll
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_10777')
-        and ifh.is_active
+        ifh.field_id in ('customfield_10777')
         and ifh.value is not null
 ),
 
 gp_require_deployement as (
     select
         ifh.issue_id,
-        fo.name as does_the_fix_require_deployment
+        fo.field_option_name as does_the_fix_require_deployment
     from
-        {{ source('jira','issue_field_history') }} as ifh
-        left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_11226')
-        and ifh.is_active
+        ifh.field_id in ('customfield_11226')
         and ifh.value is not null
 ),
 
 issue_domain as (
     select
         ifh.issue_id,
-        fo.name as issue_domain
+        fo.field_option_name as issue_domain
     from
-         {{ source('jira','issue_field_history') }} as ifh
-    left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_11252')
-        and ifh.is_active
+        ifh.field_id in ('customfield_11252')
         and ifh.value is not null
 ),
 
 components_health_design_system as (
     select
         ifh.issue_id,
-        fo.name as components_health
+        fo.field_option_name as components_health
     from
-         {{ source('jira','issue_field_history') }} as ifh
-    left join {{ source('jira','field_option') }} as fo
+        issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_12384')
-        and ifh.is_active
+        ifh.field_id in ('customfield_12384')
+        and ifh.is_active = true
         and ifh.value is not null
 ),
 
 sla_target_end as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         ifh.value as sla_target_end
     from -- noqa: PRS
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ji.id = ifh.issue_id
+        issue as ji
+        join active_issue_field_history as ifh
+            on ji.issue_id = ifh.issue_id
     where
-        lower(ifh.field_id) in ('customfield_10023')
-        and ifh.is_active ilike '%true%'
+        ifh.field_id in ('customfield_10023')
 ),
 
 gm_country as (
     select
         ifh.issue_id,
-        fo.name as gm_country
+        fo.field_option_name as gm_country
     from
-         {{ source('jira','issue_field_history') }} as ifh
-    left join {{ source('jira','field_option') }} as fo
+        active_issue_field_history as ifh
+        left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        lower(ifh.field_id) in ('customfield_11145')
-        and ifh.is_active
+        ifh.field_id = 'customfield_11145'
         and ifh.value is not null
 ),
 
@@ -1813,101 +1787,86 @@ gm_visa_type as (
     select
         multi2.issue_id,
         array_agg(multi2.value) as gm_visa_type_array
-    from {{ source('jira','issue_multiselect_history') }} as multi2
-    where multi2.is_active ilike '%true%'
-    and multi2.field_id = 'customfield_11104'
+    from active_issue_multiselect_history as multi2
+    where multi2.field_id = 'customfield_11104'
     group by 1
 ),
 
 gm_visa_issuance_date as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         ifh.value as gm_visa_issuance_date
     from
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ji.id = ifh.issue_id
-    where
-        lower(ifh.field_id) in ('customfield_11108')
-        and ifh.is_active ilike '%true%'
+        issue as ji
+        left join active_issue_field_history as ifh
+            on ji.issue_id = ifh.issue_id
+    where ifh.field_id = 'customfield_11108'
 ),
 
 gm_visa_expiration_date as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         ifh.value as gm_visa_expiration_date
     from
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ji.id = ifh.issue_id
-    where
-        lower(ifh.field_id) in ('customfield_11109')
-        and ifh.is_active ilike '%true%'
+        issue as ji
+        left join active_issue_field_history as ifh
+            on ji.issue_id = ifh.issue_id
+    where ifh.field_id = 'customfield_11109'
 ),
 
 gm_pa_fee_invoice_issued_date as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         ifh.value as gm_pa_fee_invoice_issued_date
     from
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ji.id = ifh.issue_id
-    where
-        lower(ifh.field_id) in ('customfield_11192')
-        and ifh.is_active ilike '%true%'
+        issue as ji
+        left join active_issue_field_history as ifh
+            on ji.issue_id = ifh.issue_id
+    where ifh.field_id = 'customfield_11192'
 ),
 
 gm_dep_fee_invoice_issued_date as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         ifh.value as gm_dep_fee_invoice_issued_date
     from
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ji.id = ifh.issue_id
-    where
-        lower(ifh.field_id) in ('customfield_11193')
-        and ifh.is_active ilike '%true%'
+        issue as ji
+        left join active_issue_field_history as ifh
+            on ji.issue_id = ifh.issue_id
+    where ifh.field_id = 'customfield_11193'
 ),
 
 gm_gov_fee_invoice_issued_date as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         ifh.value as gm_gov_fee_invoice_issued_date
     from
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ji.id = ifh.issue_id
-    where
-        lower(ifh.field_id) in ('customfield_11194')
-        and ifh.is_active ilike '%true%'
+        issue as ji
+        left join active_issue_field_history as ifh
+            on ji.issue_id = ifh.issue_id
+    where ifh.field_id = 'customfield_11194'
 ),
 
 gm_doc_fee_invoice_issued_date as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         ifh.value as gm_doc_fee_invoice_issued_date
     from
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ji.id = ifh.issue_id
-    where
-        lower(ifh.field_id) in ('customfield_11195')
-        and ifh.is_active ilike '%true%'
+        issue as ji
+        left join active_issue_field_history as ifh
+            on ji.issue_id = ifh.issue_id
+    where ifh.field_id = 'customfield_11195'
 ),
 
 gm_cancellation_fee_invoice_issued_date as (
     select
-        ji.id as issue_id,
+        ji.issue_id,
         ifh.value as gm_cancellation_fee_invoice_issued_date
     from
-        {{ source('jira','issue') }} as ji
-        left join {{ source('jira','issue_field_history') }} as ifh
-            on ji.id = ifh.issue_id
-    where
-        lower(ifh.field_id) in ('customfield_11196')
-        and ifh.is_active ilike '%true%'
+        issue as ji
+        left join active_issue_field_history as ifh
+            on ji.issue_id = ifh.issue_id
+    where ifh.field_id = 'customfield_11196'
 ),
 
 combine as (
@@ -2076,11 +2035,7 @@ combine as (
         dupi.vitally_id as deel_user_profile_id,
         dupi.admin_link_to_the_profile,
         ort2.value as request_type_v2,
-        case
-            when wp.withdrawal_provider ilike '%jpm%' then 'jpmorgan'
-            when wp.withdrawal_provider = 'Bank Transfer (SWIFT / Local Bank)' then 'bts'
-            else lower(wp.withdrawal_provider)
-        end as withdrawal_provider,
+        wp.withdrawal_provider,
         wc.withdrawal_currency,
         emc.eor_main_category,
         wil.what_is_lacking_escalation_reason,
@@ -2363,7 +2318,6 @@ combine as (
             on gmdociid.issue_id = ilsp.issue_id
         left join gm_cancellation_fee_invoice_issued_date as gmciid
             on gmciid.issue_id = ilsp.issue_id
-        order by 1
 )
 
 select
@@ -2407,7 +2361,7 @@ select
         else oshd_team_handling
     end as oshd_team_handling,
     team_handling,
-    story_points,
+    coalesce(story_points,1) as story_points,
     was_escalated,
     times_reopened,
     ticket_start_date,
@@ -2527,7 +2481,6 @@ select
     gm_dep_fee_invoice_issued_date,
     gm_doc_fee_invoice_issued_date,
     gm_cancellation_fee_invoice_issued_date
-
 from combine
 
 -- Fivetran is looking into this deleted key. DR-2625 for more info

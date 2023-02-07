@@ -15,7 +15,7 @@ with base as (
            jcl.field_updated_at,
            jcl.field_option_name,
            jcl.status_update
-    from {{ ref('jira_issues') }} as ji
+    from {{ ref('int_jira_issues') }} as ji
         join {{ ref('int_jira_changelogs') }} as jcl
                 on jcl.issue_id = ji.issue_id
     where ji.project_name in ('CS-DEV')
@@ -61,7 +61,7 @@ admin as (
                 when ji.project_name in ('Product-Integrations') then 'Integrations'
                 when ji.project_name in ('Payments') then 'Payments'
            end as bug_type
-    from {{ ref('jira_issues') }} ji
+    from {{ ref('int_jira_issues') }} ji
     where ji.issue_type = 'Bug'
 ),
 

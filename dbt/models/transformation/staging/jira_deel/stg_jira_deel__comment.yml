@@ -5,7 +5,9 @@ models:
   - name: stg_jira_deel__comment
     description: |
       Data Owner:
+
       DEV Owner:
+
       This model is for storing the active records for the JIRA's comment table from Deel's instance.
       These are comments on issues.
 

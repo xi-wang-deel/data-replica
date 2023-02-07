@@ -9,6 +9,10 @@
 select
     id,
     name,
+    case
+        when lower(name) in ('sub-task', 'subtask') then 'Subtask'
+        else name
+    end as issue_type,
     description,
     subtask,
     _fivetran_synced

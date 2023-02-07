@@ -1,0 +1,37 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__invites
+    description: |
+      DEV Owner: Herman Havrysh (Contracts Team)
+      
+      Data Owner: Niccolo Massei
+      
+      This model is for storing all records from the raw.deel_public.invites table, which contains the invites for when a client creating a contract invites another teammate (i.e. also client) to sign the contract on their behalf.
+      The model includes only light transformations (e.g. aliasing).
+
+    columns:
+      - name: invite_id
+        description: The primary key of the table
+        tests:
+          - unique
+          - not_null
+
+      - name: inviter_id
+        description: The id of the client sending the invitation
+
+      - name: invitee_id
+        description: The id of the client receiving the invitation
+
+      - name: work_statement_id
+        description: The id of the work statement for which the signing invitation was sent
+
+      - name: message
+        description: The message included in the invite
+
+      - name: created_at
+        description: The timestamp when the invite was created
+
+      - name: updated_at
+        description: The timestamp when the invite was updated
