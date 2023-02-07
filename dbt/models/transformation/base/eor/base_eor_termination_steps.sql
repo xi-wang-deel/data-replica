@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "public",
+    schema = "base",
     tags = ["hourly", "eor"]
 )
 }}
