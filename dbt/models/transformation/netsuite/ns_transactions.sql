@@ -18,11 +18,11 @@
 
 with entry_types as (
     select distinct
-        result:providerId::int as ns_transaction_id,
+        try_cast(result:providerId::varchar as int) as ns_transaction_id,
         type,
         lower(split(entity, '_')[0]::string) as entity_name
     from {{ source('deel_accounting', 'journalentries') }}
-    where deletedat is null
+    where deletedat is null and ns_transaction_id is not null
 ),
 
 new_transactions as (
