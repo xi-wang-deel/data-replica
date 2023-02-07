@@ -51,11 +51,11 @@ explore: tickets {
     sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
   }
 
-  join: tickets_first_ever_assignee {
-    type: left_outer
-    relationship: one_to_one
-    sql_on:  ${tickets_first_ever_assignee.ticket_id} = ${tickets.id};;
-  }
+# join: tickets_first_ever_assignee {
+#   type: left_outer
+#   relationship: one_to_one
+#   sql_on:  ${tickets_first_ever_assignee.ticket_id} = ${tickets.id};;
+# }
 
  #join: tickets_assignee_fact {
  #  type: left_outer
@@ -100,10 +100,10 @@ explore: tickets {
   }
 
 
-  join: tickets_first_time_solved {
-    relationship: one_to_one
-    sql_on: ${tickets_first_time_solved.ticket_id} = ${tickets.id} ;;
-  }
+# join: tickets_first_time_solved {
+#   relationship: one_to_one
+#   sql_on: ${tickets_first_time_solved.ticket_id} = ${tickets.id} ;;
+# }
 
 
   join: organizations {
