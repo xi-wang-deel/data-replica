@@ -5,7 +5,9 @@ models:
   - name: stg_jira_deel__issue_multiselect_history
     description: |
       Data Owner:
+
       DEV Owner:
+
       This model is for storing the active records for the JIRA's issue_multiselect_history table from Deel's instance.
       this table contains array field values and their historical changes.
 

@@ -5,7 +5,9 @@ models:
   - name: stg_jira_deel__issue
     description: |
       Data Owner:
+
       DEV Owner:
+
       This model is for storing the active records for the JIRA's issue table from Deel's instance.
 
       The table contains values of non-array system fields.

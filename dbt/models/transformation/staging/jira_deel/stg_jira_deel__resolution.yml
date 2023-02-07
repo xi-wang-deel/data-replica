@@ -4,11 +4,13 @@ models:
 
   - name: stg_jira_deel__resolution
     description: |
-      Data Owner: 
-      DEV Owner: 
+      Data Owner:
+
+      DEV Owner:
+
       This model is for storing the active records for the JIRA's resolution table from Deel's instance.
 
-    columns: 
+    columns:
       - name: id
         description: |
             {{ doc("jira_deel_resolution__id") }}
