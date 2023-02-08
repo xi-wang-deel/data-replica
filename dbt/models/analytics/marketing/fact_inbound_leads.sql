@@ -341,7 +341,7 @@ select
     iff(sf.first_demo_date is not null or sf.of_scheduled_demos > 0, 1, 0) as demo_booked,
     iff((sf.first_demo_date is not null and sf.no_show_date is null and sf.first_demo_date::timestamp <= current_timestamp) or sf.of_completed_demos > 0, 1, 0) as demo_completed,
     iff(sf.is_converted = true, 1, 0) as converted_to_contact,
-    iff(sf.opportunity_id is not null and (sf.sales_qualified_date is not null or sf.opp_stage_name not in ('Pre-Qualification', 'Interest', 'Closed Lost')), 1, 0) as converted_to_opp,
+    iff(sf.opportunity_id is not null and sf.sales_qualified_date is not null, 1, 0) as converted_to_opp,
     iff(sf.opp_stage_name = 'Closed Won', 1, 0) as opp_closed_won,
     ra.revenue
 from
