@@ -11,13 +11,16 @@ with base as (
         u.id,
         listagg(distinct p.profile_type, ', ') within group (order by p.profile_type) as profile_type,
         max(org.organization_id) as profile_organization_id,
-        listagg(distinct org.name, ', ') within group (order by org.name) as organization_name
+        listagg(distinct org.name, ', ') within group (order by org.name) as organization_name,
+        min(eor.start_date) as employee_start_date
     from
         {{ source('zendesk_support', 'user') }} as u
     left join {{ ref('dim_profile') }} as p
         on u.email = p.email
     left join {{ ref('dim_organization') }} as org
         on org.organization_id = p.last_organization_id
+    left join {{ ref('fact_eor_contracts') }} as eor
+        on eor.employee_profile_id = p.profile_id
     where p.profile_type not in ('icp')
     and p.kyc not in ('suspected', 'rejected')
     group by 1
@@ -71,6 +74,7 @@ select
         when u.custom_pod_affiliation = 'seniors_agent' then 'seniors'
     end as pod_affiliation,
     b.profile_type,
+    b.employee_start_date,
     b.profile_organization_id,
     b.organization_name,
     case when u.role in ('agent', 'admin') then date_trunc(week, u.custom_support_cohort_date) end as agent_cohort,

@@ -322,6 +322,28 @@ view: users {
     description: "3 weeks after the Agent cohort started"
   }
 
+    dimension_group: employee_start_date {
+    type: time
+    hidden: yes
+    sql: ${TABLE}.employee_start_date ;;
+    description: "Employee Start Date coming from EOR contract"
+  }
+
+  dimension_group: employee_age {
+    type: duration
+    intervals: [day,week, month,year]
+    sql_start: ${employee_start_date_raw};;
+    sql_end: current_date();;
+    description: "Time since the EOR employee start date"
+  }
+
+  dimension_group: time_between_employee_start_date_and_ticket_created {
+    type: duration
+    intervals: [day,week, month,year]
+    sql_start: ${employee_start_date_raw};;
+    sql_end: ${tickets.created_raw};;
+    description: "Time between the EOR employee start date & Ticket Creation"
+  }
 
   ############ MEASURES ###############
 
