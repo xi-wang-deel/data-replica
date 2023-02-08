@@ -1,0 +1,16 @@
+version: 2
+
+description: |
+  Owner: Petter Premberg
+  Models based on the dbt_artifacts package, table documentation:
+    
+  https://brooklyn-data.github.io/dbt_artifacts/#!/overview
+
+models:
+  - name: dim_dbt_models
+  - name: dim_dbt_snapshots
+  - name: dim_dbt_sources
+  - name: dim_dbt_tests
+  - name: fact_dbt_test_executions
+  - name: fact_dbt_model_executions
+  - name: fact_dbt_snapshot_executions
