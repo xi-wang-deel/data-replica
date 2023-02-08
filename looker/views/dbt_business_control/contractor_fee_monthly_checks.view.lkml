@@ -106,4 +106,10 @@
       sql: ${TABLE}."TOTAL_IMPACT" ;;
     }
 
+    measure: standart_price_deviation {
+      type: sum
+      value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+      sql: ${TABLE}."STANDART_PRICE_DEVIATION" ;;
+    }
+
   }
