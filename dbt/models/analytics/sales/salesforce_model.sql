@@ -42,7 +42,7 @@ select
     l.converted_date,
     iff(l.lead_id is not null, 1, 0) as demo_form_submitted,
     iff(l.first_demo_date is not null, 1, 0) as demo_booked,
-    iff((l.first_demo_date is not null and not is_no_show and l.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
+    iff((l.first_demo_date is not null and not l.is_no_show and l.first_demo_date::timestamp <= current_timestamp), 1, 0) as demo_completed,
     iff(l.is_converted = true, 1, 0) as demo_converted,
     iff(l.opp_stage_name = 'Closed Won', 1, 0) as demo_closed,
     -- SHARED SECTION
