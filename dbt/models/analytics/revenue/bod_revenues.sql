@@ -8,8 +8,8 @@
 select
        bd.month,
        case
-           when bd.bod_category in ('shield', 'premium') then 'saas_contractor'
-           when bd.bod_category = 'other' then 'saas_eor'
+           when bd.bod_category in ('shield', 'premium') then 'SaaS Contractor'
+           when bd.bod_category = 'other' then 'SaaS EOR'
            else bd.bod_category
         end as bod_category_group,
        {{ dbt_utils.surrogate_key(['month', 'bod_category_group']) }} as pkey,

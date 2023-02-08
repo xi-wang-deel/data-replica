@@ -22,7 +22,7 @@ with rev_development as (
 
 rev_stats as (
     select
-        to_char(fr.revenue_date, 'YYYY-MM') as mth,
+        to_char(fr.revenue_date, 'YYYY-MM') as month,
         rs.revenue_stream,
         rs.revenue_category,
         round(sum(fr.revenue_in_usd)) as actual_revenue,
@@ -79,10 +79,10 @@ select
         else 0
     end as eom_projected_revenue
 from
-    {{ ref('revenue_forecasts') }} rf
+    {{ source('google_sheets', 'revenue_forecast_input') }} rf
     left join rev_stats rs
         on rs.revenue_stream = rf.revenue_stream
-            and rs.mth = rf.month
+            and rs.month = rf.month
     left join rev_development rh
         on rh.revenue_stream = rf.revenue_stream
     left join eor_contracts_input eci

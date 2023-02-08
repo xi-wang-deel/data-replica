@@ -198,6 +198,7 @@ sources:
       - name: dim_sales_quotas
       - name: revenues_manual_input
       - name: test_ids_on_production
+      - name: revenue_forecast_input
 
   - name: api
     database: RAW
