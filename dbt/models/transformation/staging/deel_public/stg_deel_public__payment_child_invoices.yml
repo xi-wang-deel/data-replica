@@ -1,0 +1,39 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__payment_child_invoices
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Pay-out
+
+      Relates the payment root invoice to the child invoices, if child invoice is not paid yet, they can be related to multiple root invoices meaning multiple quotes are being previewed but only one can be paid.
+
+    columns:
+      - name: payment_child_invoice_id
+        description: |
+          {{ doc("payment_child_invoices__payment_child_invoice_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: root_invoice_id
+        description: |
+          {{ doc("payment_child_invoices__root_invoice_id") }}
+        tests:
+          - not_null
+
+      - name: child_invoice_id
+        description: |
+          {{ doc("payment_child_invoices__child_invoice_id") }}
+        tests:
+          - not_null
+
+      - name: amount
+        description: |
+          {{ doc("payment_child_invoices__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("payment_child_invoices__currency") }}
