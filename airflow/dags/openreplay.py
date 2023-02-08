@@ -41,7 +41,8 @@ class OpenReplayOpperator(BaseOperator):
         return query
 
     def _get_assist_sessions(self):
-        headers = {"Authorization": aws_secret("OPENREPLAY_AUTH_HEADER")}
+        token = aws_secret("OPENREPLAY_AUTH_HEADER")
+        headers = {"Authorization": f"{token}"}
         table_name = "openreplay_api_assist_sessions"
         self.existing_columns = get_table_column_names(self.raw_db, "api", table_name)
 
