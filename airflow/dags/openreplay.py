@@ -47,8 +47,8 @@ class OpenReplayOpperator(BaseOperator):
 
         endpoint_url = f"{self.base_url}/{self.project_key}/assist/sessions"
         logging.info(f"Calling URL {endpoint_url}")
-        r: Dict[str, Any] = make_request(endpoint_url, headers=headers).json()
-
+        rsl: Dict[str, Any] = make_request(endpoint_url, headers=headers).json()
+        r: Dict[str, Any] = rsl.get("data")
         for result in r.get("sessions", []):
             result: Dict[str, Any] = result
             self._holder(table_name, result)
