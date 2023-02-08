@@ -1,0 +1,13 @@
+version: 2
+
+snapshots:
+  - name: deel_public__invites_snapshot
+    description: "Snapshot of postgres table that stores all records from the raw.deel_public.invites table, which contains the invites for when a client creating a contract invites another teammate (i.e. also client) to sign the contract on their behalf."
+
+    columns:
+      - name: id
+        description: The primary key of the table
+        tests:
+          - unique:
+                where: "dbt_valid_to is null"
+          - not_null

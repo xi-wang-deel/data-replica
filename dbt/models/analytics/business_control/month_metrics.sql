@@ -130,11 +130,11 @@ select
     coalesce(rev.rev_deel_premium, 0) as rev_deel_premium
 from 
     active_organizations org
-    full outer join active_contractors con
+    left join active_contractors con
         on org.month = con.month
-    full outer join active_contracts c
+    left join active_contracts c
         on org.month = c.month
-    full outer join revenue_streams rev
+    left join revenue_streams rev
         on org.month = rev.month
 where coalesce(org.month, con.month, c.month, rev.month) is not null
 order by 1 desc

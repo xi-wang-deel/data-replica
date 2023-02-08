@@ -12,7 +12,7 @@ with issue_links as (
 
 issues as (
     select *
-    from {{ ref('jira_issues') }}
+    from {{ ref('int_jira_issues') }}
 
 ),
 

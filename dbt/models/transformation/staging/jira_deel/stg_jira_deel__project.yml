@@ -4,11 +4,13 @@ models:
 
   - name: stg_jira_deel__project
     description: |
-      Data Owner: 
-      DEV Owner: 
+      Data Owner:
+
+      DEV Owner:
+
       This model is for storing the active records for the JIRA's project table from Deel's instance.
 
-    columns: 
+    columns:
       - name: id
         description: |
             {{ doc("jira_deel_project__id") }}
@@ -31,7 +33,7 @@ models:
 
       - name: project_category_id
         description: |
-            {{ doc("jira_deel_project__project_category_id") }}   
+            {{ doc("jira_deel_project__project_category_id") }}
 
       - name: lead_id
         description: |
@@ -48,4 +50,4 @@ models:
       - name: _fivetran_synced
         description: |
             {{ doc("jira_deel_project___fivetran_synced") }}
-  
+

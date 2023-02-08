@@ -5,7 +5,9 @@ models:
   - name: stg_jira_deel__field
     description: |
       Data Owner:
+
       DEV Owner:
+
       This model is for storing the active records for the JIRA's field table from Deel's instance.
 
       The table contains system information about the Jira issue field such as ID, name (as it is displayed in Jira UI), whether it is custom, and whether it is an array field.

@@ -4,11 +4,13 @@ models:
 
   - name: stg_jira_deel__sprint
     description: |
-      Data Owner: 
-      DEV Owner: 
+      Data Owner:
+
+      DEV Owner:
+
       This model is for storing the active records for the JIRA's sprint table from Deel's instance.
 
-    columns: 
+    columns:
       - name: sprint_id
         description: |
             {{ doc("jira_deel_sprint__sprint_id") }}
@@ -29,9 +31,9 @@ models:
         description: |
             {{ doc("jira_deel_sprint__complete_date") }}
 
-      - name: board_id") 
+      - name: board_id")
         description: |
-            {{ doc("jira_deel_sprint__board_id") }}   
+            {{ doc("jira_deel_sprint__board_id") }}
 
       - name: _fivetran_synced
         description: |

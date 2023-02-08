@@ -6,7 +6,7 @@
 
 with sprint_field_history as (
     select
-        jira.id as issue_id,
+        ji.id as issue_id,
         spr.id as sprint_id,
         spr.start_date as sprint_start_date,
         spr.end_date as sprint_end_date,
@@ -18,12 +18,13 @@ with sprint_field_history as (
         max(case when spr.start_date is not null and spr.start_date < current_date then sprint_name end) over() as max_sprint,
         iff(sprint_name = max_sprint, true, false) as is_last_sprint,
         max_sprint - sprint_name as diff_to_newest_sprint
-    from {{ source('jira','issue') }} jira
-        join {{ source('jira','issue_multiselect_history') }} imh
-            on imh.issue_id = jira.id
+    from
+        {{ source('jira','issue') }} as ji -- noqa: PRS
+        join {{ source('jira','issue_multiselect_history') }} as imh
+            on imh.issue_id = ji.id
         join {{ source('jira','sprint') }} spr
             on spr.id = try_to_number(imh.value)
-    where jira._fivetran_deleted = false
+    where ji._fivetran_deleted = false
         and lower(imh.field_id) in ('customfield_10020')  -- represents the Sprint field in jira
         and imh.is_active = true -- has to be still present when jira task opened
         and spr.start_date is not null
@@ -57,7 +58,7 @@ issue_last_status_in_sprint as (
                 and ji.resolved_at is null
                 and current_date() > ls.sprint_start_date)
                 then 'Open'
-            -- opened before sprint start and resolved in the next sprint
+            --  opened before sprint start and resolved in the next sprint
             when (ji.created_at <= ls.sprint_start_date
                 and ji.resolved_at >= ls.sprint_start_date
                 and ji.resolved_at >= ls.sprint_end_date)
@@ -73,7 +74,7 @@ issue_last_status_in_sprint as (
         end as issue_sprint_status_created
     from
         sprint_field_history as ls
-        left join {{ ref('jira_issues') }} as ji
+        left join {{ ref('int_jira_issues') }} as ji
             on ji.issue_id = ls.issue_id
 )
 

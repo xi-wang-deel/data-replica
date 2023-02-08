@@ -15,7 +15,7 @@ with base as (
         cl.update_is_active,
         ji.legal_request_type
     from {{ ref('int_jira_changelogs') }} as cl
-        left join {{ ref('jira_issues') }} as ji
+        left join {{ ref('int_jira_issues') }} as ji
             on ji.issue_id = cl.issue_id
     where cl.field_name = 'Status'
     and ji.legal_request_type is not null

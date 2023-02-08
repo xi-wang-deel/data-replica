@@ -73,6 +73,65 @@ select
     onboarding_checklist_items_done,
     invited_employee_email,
     is_ea_signed_by_employee,
-    last_actioner_email
+    last_actioner_email,
+    -- Flags
+    has_additional_info_provided,
+    has_compliance_docs_provided,
+    has_payroll_and_compliance_details_provided,
+    has_work_eligibility_provided,
+    is_ea_countersigned,
+    -- General onboarding duration
+    onboarding_duration_days,
+    onboarding_duration_business_days,
+
+
+  -- How much time onboarding tasks wait on current status?
+
+    -- Actionable by Deel
+        -- HRX to review additional info
+        duration_hours_since_employee_provided_additional_info_last_attempt,
+        duration_business_hours_since_employee_provided_additional_info_last_attempt,
+        -- HRX to review work eligibility
+
+        duration_hours_since_employee_provided_compliance_docs_last_attempt,
+        duration_business_hours_since_employee_provided_compliance_docs_last_attempt,
+        -- HRX to review compliance documents
+
+        duration_hours_since_employee_provided_payroll_compliance_details_last_attempt,
+        duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt,
+        -- HRX to review payroll & compliance details
+
+        duration_hours_since_employee_provided_work_eligibility_details_last_attempt,
+        duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt,
+        -- HRX to send employee agreement
+
+        duration_hours_since_awaiting_to_send_employee_agreement_last_attempt,
+        duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt,
+
+        -- Oldest task actionable by HRX
+        duration_business_hours_since_oldest_event_actionable_by_deel,
+
+    --Actionable by employee
+        duration_hours_since_welcome_email_sent,
+        duration_hours_since_ex_sent_ea_last_attempt,
+        duration_hours_since_awaiting_additional_info_submit,
+        duration_hours_since_awaiting_compliance_docs_submit,
+        duration_hours_since_awaiting_payroll_and_compliance_details_submit,
+        duration_hours_since_awaiting_work_eligibility_submit,
+        duration_hours_since_additional_info_rejected,
+        duration_hours_since_compliance_docs_rejected,
+        duration_hours_since_payroll_and_compliance_details_rejected,
+        duration_hours_since_work_eligibility_rejected,
+
+    --Onhold or paused
+        duration_hours_since_work_eligibility_put_onhold,
+        duration_hours_since_ea_signing_paused,
+
+    -- Dimensions for HRX Daily Tasks dashboard
+        duration_hours_since_last_onboarding_update,
+        duration_business_hours_since_last_onboarding_update,
+        is_aged_or_expired,
+        aged_or_expired_category,
+        is_actionable_by_deel
 
 from {{ ref('base_eor_employee_onboarding_flows') }}

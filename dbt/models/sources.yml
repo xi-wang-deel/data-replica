@@ -38,6 +38,7 @@ sources:
       - name: zd_metric_events
       - name: vitally_api_notes_archived
       - name: vitally_api_tasks_archived
+      - name: openreplay_api_assist_sessions
 
   - name: data_dog
     database: RAW
@@ -295,8 +296,9 @@ sources:
   - name: deel_public
     database: RAW
     tables:
-      - name: eor_employee_onboarding_state_logs
       - name: contract_action_events
+      - name: eor_employee_onboarding_state_logs
+      - name: invites
       - name: payroll_report_rows
       - name: payroll_reports
 

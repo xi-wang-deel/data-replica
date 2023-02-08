@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "dbt_public",
+    schema = "base",
     tags = ["hourly", "eor"]
 )
 }}

@@ -121,6 +121,7 @@ payg_work_submitted as (
         and type not in ('deduction', 'time_off')
 ),
 
+-- this is the timestamp of the last invitation sent by the creator of the contract (i.e. client or contractor) to the other signing party (i.e. client or contractor)
 invitation_sent_at as (
     select
         contract_id,
