@@ -151,12 +151,12 @@ explore: fact_jira_issues {
       sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
     }
 
-    join: tickets_first_ever_assignee {
-      view_label: "Ι ZD First Assignee"
-      type: left_outer
-      relationship: one_to_one
-      sql_on:  ${tickets_first_ever_assignee.ticket_id} = ${tickets.id};;
-    }
+  # join: tickets_first_ever_assignee {
+  #   view_label: "Ι ZD First Assignee"
+  #   type: left_outer
+  #   relationship: one_to_one
+  #   sql_on:  ${tickets_first_ever_assignee.ticket_id} = ${tickets.id};;
+  # }
 
   # join: tickets_assignee_fact {
   #   view_label: "Ι ZD Assignee Fact"
@@ -208,11 +208,11 @@ explore: fact_jira_issues {
     }
 
 
-    join: tickets_first_time_solved {
-      view_label: "Ι ZD Tickets First Time Resolved"
-      relationship: one_to_one
-      sql_on: ${tickets_first_time_solved.ticket_id} = ${tickets.id} ;;
-    }
+  # join: tickets_first_time_solved {
+  #   view_label: "Ι ZD Tickets First Time Resolved"
+  #   relationship: one_to_one
+  #   sql_on: ${tickets_first_time_solved.ticket_id} = ${tickets.id} ;;
+  # }
 
 
     join: organizations {

@@ -2671,6 +2671,64 @@ view: tickets{
     sql: ${TABLE}.tags ;;
   }
 
+  dimension: agent_who_first_solved {
+     type: string
+     sql: ${TABLE}.first_solver_name ;;
+   }
+
+  dimension: first_ever_assignee_name {
+    type: string
+    sql: ${TABLE}.first_assignee_name ;;
+    description: "The 1st ever assignee name"
+  }
+
+  dimension: first_assignee_support_team_lead {
+    type: string
+    sql: ${TABLE}.first_assignee_support_team_lead ;;
+    description: "Agents CX Support Team"
+  }
+
+  dimension: first_assignee_pod_affiliation {
+    type: string
+    sql: ${TABLE}.first_assignee_pod_affiliation ;;
+    description: "Agents CX POD Team"
+  }
+
+  dimension: first_assignee_age {
+    type: string
+    sql: ${TABLE}.first_assignee_age ;;
+    description: "Agents CX Age in Team"
+  }
+
+  dimension_group: first_assignee_cohort {
+    type: time
+    sql: ${TABLE}.first_assignee_cohort ;;
+    description: "Agents CX Cohort in Team"
+  }
+
+  dimension_group: first_assignee_cohort_starting_flag {
+    type: time
+    hidden:yes
+    sql: ${TABLE}.first_assignee_cohort_starting_flag ;;
+    description: "Agents CX Cohort in Team"
+  }
+
+  dimension: first_assignee_cohort_flag {
+    type: yesno
+    sql:  case
+              when ${TABLE}.first_assignee_cohort_starting_flag < ${tickets.created_raw}  then 'true'
+              else 'false'
+          end;;
+  }
+
+  dimension_group: first_assignee_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${first_assignee_cohort_starting_flag_raw};;
+    sql_end: ${tickets.created_raw};;
+    description: "The week age between the Agent finished Oboarding and the tickets creation"
+  }
+
   dimension: temp_coreops_exclude_certain_root_causes_prior_14th_november {
     type: yesno
     sql: case
