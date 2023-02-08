@@ -191,15 +191,6 @@ view: fact_eor_sow {
     sql: ${TABLE}."EOR_SOW_ID" ;;
   }
 
-  dimension: eor_sow_admin_link {
-    type: string
-    sql: concat('https://admin.deel.network/eor/', ${TABLE}."EOR_SOW_ID", '/amendment');;
-    link: {
-      label: "Go to admin dashboard"
-      url: "{{ value }}"
-    }
-  }
-
   dimension: health_benefit {
     type: number
     sql: ${TABLE}."HEALTH_BENEFIT" ;;
@@ -218,6 +209,15 @@ view: fact_eor_sow {
   dimension: is_initial {
     type: yesno
     sql: ${TABLE}."IS_INITIAL" ;;
+  }
+
+  dimension: amendment_admin_link {
+    type: string
+    sql: ${TABLE}."AMENDMENT_ADMIN_LINK" ;;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
   }
 
   dimension: is_last_amendment {
@@ -355,6 +355,34 @@ view: fact_eor_sow {
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
   }
 
+  dimension: days_since_last_sow_update {
+    type: number
+    sql: ${TABLE}."DAYS_SINCE_LAST_SOW_UPDATE" ;;
+    description: "Days since last SOW update."
+    value_format_name: duration_days
+  }
+
+  dimension: business_days_since_last_sow_update {
+    type: number
+    sql: ${TABLE}."BUSINESS_DAYS_SINCE_LAST_SOW_UPDATE" ;;
+    description: "Business days (excluding weekends) since last SOW update."
+    value_format_name: duration_days
+  }
+
+  dimension: hours_since_last_sow_update {
+    type: number
+    sql: ${TABLE}."HOURS_SINCE_LAST_SOW_UPDATE" ;;
+    description: "Days since last SOW update."
+    value_format_name: duration_hours
+  }
+
+  dimension: business_hours_since_last_sow_update {
+    type: number
+    sql: ${TABLE}."BUSINESS_HOURS_SINCE_LAST_SOW_UPDATE" ;;
+    description: "Business hours (excluding weekends) since last SOW update."
+    value_format_name: duration_hours
+  }
+
 ###########################
 #    CUSTOM DIMENSIONS    #
 ###########################
@@ -387,13 +415,6 @@ view: fact_eor_sow {
   dimension: amended_item_flag {
     type: yesno
     sql: ${amended_items}::text ilike '%startdate%' or ${amended_items}::text ilike '%salary%' ;;
-  }
-
-  dimension: days_since_last_sow_update {
-    type: number
-    sql: datediff(hour, ${updated_time}, current_timestamp()) / 24 ;;
-    description: "Days since the last SOW update."
-    value_format_name: duration_days
   }
 
   dimension: days_since_sow_created {
@@ -833,9 +854,33 @@ view: fact_eor_sow {
 
   measure: avg_days_since_last_sow_update {
     type: average
-    label: "Avg days since the last SOW update"
+    label: "AVG days since last SOW update"
     sql: ${days_since_last_sow_update} ;;
     value_format_name: duration_days
+    drill_fields: [detail*]
+  }
+
+  measure: avg_business_days_since_last_sow_update {
+    type: average
+    label: "AVG business days since last SOW update"
+    sql: ${business_days_since_last_sow_update} ;;
+    value_format_name: duration_days
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_since_last_sow_update {
+    type: average
+    label: "AVG hours since last SOW update"
+    sql: ${hours_since_last_sow_update} ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+  }
+
+  measure: avg_business_hours_since_last_sow_update {
+    type: average
+    label: "AVG business hours since last SOW update"
+    sql: ${business_hours_since_last_sow_update} ;;
+    value_format_name: duration_hours
     drill_fields: [detail*]
   }
 
@@ -879,17 +924,18 @@ view: fact_eor_sow {
   set: detail {
     fields: [
       contract.admin_dash_link,
-      eor_sow_admin_link,
+      amendment_admin_link,
       eor_contract_id,
       country.country,
       eor.eor_name,
       eor_contracts_base.actual_start_date,
       status,
       amendment_type,
-      days_since_last_sow_update,
       updated_time,
       deel_processing_time,
-      total_processing_time
+      total_processing_time,
+      business_hours_since_last_sow_update,
+      business_days_since_last_sow_update
     ]
   }
 
