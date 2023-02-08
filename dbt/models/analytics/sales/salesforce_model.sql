@@ -21,6 +21,35 @@ users as (
         region
     from {{ ref('active_salesforce_users') }}
     where is_active
+),
+
+pricebook_partnership_manager as (
+    select
+        partner_ref_code,
+        partnership_manager
+    from {{ ref('dim_partnerships_manager') }}
+    where account_type = 'Partner'
+qualify row_number() over(partition by partner_ref_code order by partner_ref_code) = 1
+),
+
+otm as (
+    select
+        opportunity_id,
+        team_member_name
+    from {{ ref('sf_opportunity_team_member') }}
+        where team_member_role = 'Partner Manager'
+        and is_deleted = false
+qualify row_number() over(partition by opportunity_id order by opportunity_id) = 1
+),
+
+atm as (
+    select
+        account_id,
+        team_member_name
+    from {{ ref('sf_account_team_member') }}
+        where team_member_role = 'Partner Manager'
+        and is_deleted = false
+qualify row_number() over(partition by account_id order by account_id) = 1
 )
 
 select
@@ -127,7 +156,7 @@ select
     o.amount,
     oli.line_item_mrr_expected as total_sf_mrr_expected,
     -- OPPORTUNITY TEAM MEMBER SECTION
-        otm.team_member_name as opportunity_partnership_manager,
+    coalesce(otm.team_member_name, ppm.partnership_manager) as opportunity_partnership_manager,
     -- ACCOUNTS SECTION
     a.account_id,
     a.deel_organization_id,
@@ -165,13 +194,11 @@ from
         on a.alliance_source_account_id = ssa_all.account_id
     full outer join {{ ref('active_salesforce_leads') }} as l --TRANSFORMATION.DBT_SALESFORCE.active_salesforce_leads as l
         on l.opportunity_id = o.opportunity_id
-    left join {{ ref('sf_opportunity_team_member') }} as otm
+    left join otm
         on o.opportunity_id = otm.opportunity_id
-        and otm.team_member_role = 'Partner Manager'
-        and otm.is_deleted = false
-    left join {{ ref('sf_account_team_member') }} as atm
+    left join atm
         on a.account_id = atm.account_id
-        and atm.team_member_role = 'Partner Manager'
-        and atm.is_deleted = false
     left join op_line_item as oli
         on o.opportunity_id = oli.opportunity_id
+    left join pricebook_partnership_manager as ppm
+        on ppm.partner_ref_code = a.partner_ref_code
