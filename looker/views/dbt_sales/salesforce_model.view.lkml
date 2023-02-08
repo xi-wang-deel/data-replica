@@ -89,10 +89,10 @@ view: salesforce_model {
     sql: ${TABLE}."UNQUALIFIED_REASON" ;;
   }
 
-  dimension: no_show_date {
+  dimension: is_no_show {
     group_label: "Leads"
-    type: date
-    sql: ${TABLE}."NO_SHOW_DATE" ;;
+    type: yesno
+    sql: ${TABLE}."IS_NO_SHOW" ;;
   }
 
   dimension: is_converted {

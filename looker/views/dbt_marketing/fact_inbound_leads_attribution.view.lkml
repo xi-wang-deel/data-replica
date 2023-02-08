@@ -156,19 +156,9 @@ view: inbound_leads {
     sql: ${TABLE}."OF_COMPLETED_DEMOS" ;;
   }
 
-  dimension_group: no_show_date {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."NO_SHOW_DATE" ;;
+  dimension: is_no_show {
+    type: yesno
+    sql: ${TABLE}."IS_NO_SHOW" ;;
   }
 
   dimension: is_converted {
