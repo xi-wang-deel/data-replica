@@ -261,6 +261,19 @@ view: fact_work_statements {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: invite_sent_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."INVITE_SENT_AT" AS TIMESTAMP_NTZ) ;;
+  }
 
   #####################
   # CUSTOM DIMENSIONS
@@ -276,7 +289,14 @@ view: fact_work_statements {
     sql: datediff(minute, ${client_signed_at_date}, ${contractor_signed_at_date}) / 60;;
   }
 
-
+  # to calculate client signing time when (i) the client creates the contract and (ii) the client signing is not the same person as the person creating the contract
+  dimension: time_invite_at_sent_to_client_signed_at {
+    label: "# Hours Invite Sent At To Client Signed"
+    description: "Number of hours between the moment client A sends the invite to client B to sign on their behalf and the moment client B signs"
+    type: number
+    value_format: "0.00"
+    sql: datediff('hour', ${invite_sent_at_raw}, ${client_signed_at_raw}) ;;
+  }
 
   ###############
   # MEASURES
@@ -316,5 +336,23 @@ view: fact_work_statements {
     type: median
     label: "P50 Time for contractor to sign amendment."
     sql: ${time_for_contractor_to_sign_amendment} ;;
+  }
+
+  measure: average_time_invite_at_sent_to_client_signed {
+    type: average
+    label: "Avg # Hours Invite Sent At To Client Signed"
+    description: "Average number of hours between the moment client A sends the invite to client B to sign on their behalf and the moment client B signs"
+    value_format: "0.00"
+    sql: ${time_invite_at_sent_to_client_signed_at} ;;
+    drill_fields: [fact_contracts.detail*]
+  }
+
+  measure: median_time_invite_at_sent_to_client_signed {
+    type: median
+    label: "Median # Hours Invite Sent At To Client Signed"
+    description: "Median number of hours between the moment client A sends the invite to client B to sign on their behalf and the moment client B signs"
+    value_format: "0.00"
+    sql: ${time_invite_at_sent_to_client_signed_at} ;;
+    drill_fields: [fact_contracts.detail*]
   }
 }
