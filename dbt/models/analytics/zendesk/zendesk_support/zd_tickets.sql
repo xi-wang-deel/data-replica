@@ -757,11 +757,12 @@ select
     zdu.name as escalated_ticket_assignee,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
-    case
-        when t.custom_domain = '' then null
-        when date_trunc('day', t.created_at) >= '2023-01-01' then t.custom_domain
-        else t.root_cause_domain_mapping
-    end as custom_domain,
+    --case
+    --    when t.custom_domain = '' then null
+    --    when date_trunc('day', t.created_at) >= '2023-01-01' then t.custom_domain
+    --    else t.root_cause_domain_mapping
+    --end as custom_domain,
+    t.root_cause_domain_mapping as custom_domain,
     t.custom_internal_help_reason,
     t.domain_product_team_mapping,
     t.escalator_name,
