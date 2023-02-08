@@ -65,6 +65,7 @@ select
     wss.signed_at,
     wss.created_at,
     wss.updated_at,
+    wss.deleted_at,
 
     -- Semi-structured data
     wss.amended_fields
