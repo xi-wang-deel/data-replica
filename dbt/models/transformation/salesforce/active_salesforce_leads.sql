@@ -33,6 +33,7 @@ select
     l.of_scheduled_demos_c as of_scheduled_demos,
     l.of_completed_demos_c as of_completed_demos,
     l.no_show_date_c as no_show_date,
+    l.no_show_cp_c as is_no_show,
     l.is_converted as is_converted,
     l.converted_date as converted_date,
     l.heap_id_c as heap_user_id,
@@ -44,8 +45,7 @@ select
     o.created_date as opp_created_date,
     o.sales_qualified_date_c as sales_qualified_date,
     o.type as opp_type,
-    iff(e.id is not null, true, false) as has_hr_demo,
-    l.no_show_cp_c as is_no_show
+    iff(e.id is not null, true, false) as has_hr_demo
 from {{ source('salesforce','lead') }} as l
     left join {{ source('salesforce','opportunity') }} as o
         on l.converted_opportunity_id = o.id

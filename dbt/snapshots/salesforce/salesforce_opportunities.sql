@@ -68,6 +68,8 @@ select
     expected_contractors_c,
     future_follow_up_date_c,
     no_show_date_c,
+    l.no_show_cp_c,
+
     expected_ftes_c,
     ready_for_cs_onboarding_c,
     eor_amount_c,

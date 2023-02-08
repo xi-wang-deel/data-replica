@@ -67,7 +67,7 @@ select
     sales_qualified_lead_c,
     unqualified_reason_other_c,
     do_not_contact_c,
-    no_show_date_c,
+    no_show_cp_c,
     booking_status_cp_c,
     sdr_owner_c,
     hiring_model_c,

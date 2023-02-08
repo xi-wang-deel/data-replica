@@ -32,7 +32,7 @@ with active_salesforce_leads as (
         first_demo_date,
         of_scheduled_demos,
         of_completed_demos,
-        no_show_date,
+        is_no_show,
         is_converted,
         converted_date,
         unqualified_reason_other,
@@ -43,8 +43,7 @@ with active_salesforce_leads as (
         opp_created_date,
         sales_qualified_date,
         opp_type,
-        has_hr_demo,
-        is_no_show
+        has_hr_demo
     from --transformation.dbt_salesforce.active_salesforce_leads
         {{ ref('active_salesforce_leads') }}
 ),
@@ -76,7 +75,7 @@ active_salesforce_contacts as (
         first_demo_date,
         of_scheduled_demos,
         of_completed_demos,
-        null as no_show_date,
+        is_no_show,
         0 as is_converted,
         null as converted_date,
         null as unqualified_reason_other,
@@ -87,8 +86,7 @@ active_salesforce_contacts as (
         opp_created_date,
         sales_qualified_date,
         opp_type,
-        has_hr_demo,
-        is_no_show
+        has_hr_demo
     from --transformation.dbt_salesforce.active_salesforce_contacts
         {{ ref('active_salesforce_contacts') }}
     where contact_email is not null
@@ -212,7 +210,6 @@ select
     sf.first_demo_date,
     sf.of_scheduled_demos,
     sf.of_completed_demos,
-    sf.no_show_date,
     sf.is_converted,
     sf.converted_date,
     sf.unqualified_reason_other,
@@ -224,6 +221,7 @@ select
     sf.sales_qualified_date,
     sf.opp_type,
     sf.has_hr_demo,
+    sf.is_no_show,
     iff(h.work_email is not null, 1, 0) as is_heap_joined,
     h.device_first_touch,
     h.device_last_touch,
@@ -343,12 +341,11 @@ select
     end as place_last_touch,
     1 as object_created,
     iff(sf.first_demo_date is not null or sf.of_scheduled_demos > 0, 1, 0) as demo_booked,
-    iff((sf.first_demo_date is not null and sf.no_show_date is null and sf.first_demo_date::timestamp <= current_timestamp) or sf.of_completed_demos > 0, 1, 0) as demo_completed,
+    iff((sf.first_demo_date is not null and not sf.is_no_show is null and sf.first_demo_date::timestamp <= current_timestamp) or sf.of_completed_demos > 0, 1, 0) as demo_completed,
     iff(sf.is_converted = true, 1, 0) as converted_to_contact,
     iff(sf.opportunity_id is not null and (sf.sales_qualified_date is not null or sf.opp_stage_name not in ('Pre-Qualification', 'Interest', 'Closed Lost')), 1, 0) as converted_to_opp,
     iff(sf.opp_stage_name = 'Closed Won', 1, 0) as opp_closed_won,
-    ra.revenue,
-    sf.is_no_show
+    ra.revenue
 from
      unified_salesforce_lead_contact as sf
     left join channels_before_submission as h
