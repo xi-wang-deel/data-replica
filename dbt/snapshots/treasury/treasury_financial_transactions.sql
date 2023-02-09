@@ -12,7 +12,7 @@
 select 
     id as financial_transaction_id,
     financialaccountid as financial_account_id,
-    externalfinancialaccountid as external_financial_account_id,
+    --externalfinancialaccountid as external_financial_account_id,
     reconciliationid as reconciliation_id,
     amount,
     currency,
@@ -25,8 +25,8 @@ select
     account as account_no,
     direction,
     usdamount as usd_amount,
-    attachments,
-    explanation,
+    --attachments,
+    --explanation,
     counterpartycurrency as counter_party_currency,
     counterpartyamount as counter_party_amount,
     fee,
@@ -38,6 +38,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_treasury', 'financialtransactions') }}
+    {{ source('deel_treasury', 'financial_transactions') }}
 
 {% endsnapshot %}

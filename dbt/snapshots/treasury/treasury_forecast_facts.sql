@@ -23,6 +23,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_treasury', 'forecastfacts') }}
+    {{ source('deel_treasury', 'forecast_facts') }}
 
 {% endsnapshot %}

@@ -17,7 +17,7 @@ select
     accounttype as account_type,
     swift,
     accountnumber as account_number,
-    isactive as is_active,
+    --isactive as is_active,
     currencyid as currency_id,
     financialinstitutionid as financial_institution_id,
     routingnumber as routing_number,
@@ -31,6 +31,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_treasury', 'financialaccounts') }}
+    {{ source('deel_treasury', 'financial_accounts') }}
 
 {% endsnapshot %}

@@ -18,11 +18,6 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."AMOUNT" ;;
   }
 
-  dimension: attachments {
-    type: string
-    sql: ${TABLE}."ATTACHMENTS" ;;
-  }
-
   dimension: counter_party_amount {
     type: number
     sql: ${TABLE}."COUNTER_PARTY_AMOUNT" ;;
@@ -85,16 +80,6 @@ view: fact_treasury_transactions {
   dimension: direction {
     type: string
     sql: ${TABLE}."DIRECTION" ;;
-  }
-
-  dimension: explanation {
-    type: string
-    sql: ${TABLE}."EXPLANATION" ;;
-  }
-
-  dimension: external_financial_account_id {
-    type: number
-    sql: ${TABLE}."EXTERNAL_FINANCIAL_ACCOUNT_ID" ;;
   }
 
   dimension: fee {
