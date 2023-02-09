@@ -1422,6 +1422,13 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
+  measure: sum_amount_usd_mtd_by_issue_date {
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: case when date_part('day', ${issued_raw}) <= date_part('day', current_date()) then ${amount_usd} end;;
+    drill_fields: [detail*]
+  }
+
   measure: average_amount_usd{
     type: average
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
