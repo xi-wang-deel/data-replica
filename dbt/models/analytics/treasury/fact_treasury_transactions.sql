@@ -32,7 +32,6 @@ select
     iff(row_number() over (partition by tft.financial_account_id order by tft.created_at desc) = 1, true, false) as is_last_transaction_per_financial_account,
     tft._fivetran_synced as uploaded_at
 
-
 from {{ active_snapshot('treasury_financial_transactions_snapshot') }} tft
     left join {{ active_snapshot('treasury_users_snapshot') }} tu
         on tu.user_id = tft.creator_id
