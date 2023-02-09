@@ -459,7 +459,8 @@ select
     channel,
     campaign_region,
     iff(campaign_region = 'Worldwide', null, campaign_tier) as campaign_tier,
-    iff(ad_type = 'Paid Listicles', 'prospecting', campaign_type) as campaign_type,
+    case when ad_type in ('Paid Listicles', 'Review Sites') then 'prospecting'
+        else campaign_type end as campaign_type,
     ad_type,
     --paid_performance
     case
