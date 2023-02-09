@@ -80,6 +80,16 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."CHANNEL" ;;
   }
 
+  dimension: domain {
+    type: string
+    sql: ${TABLE}."CUSTOM_DOMAIN" ;;
+  }
+
+  dimension: domain_product_team {
+    type: string
+    sql: ${TABLE}."DOMAIN_PRODUCT_TEAM_MAPPING" ;;
+  }
+
   dimension: count_total_contracts_active {
     type: number
     hidden: yes
