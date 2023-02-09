@@ -78,6 +78,7 @@ healthcare_enrollments_monthly as (
             from {{ ref('eor_contract_snapshot') }} i
             where o.eor_contract_id = i.eor_contract_id and i.dbt_valid_from <= last_day(dates.date_month)::timestamp)
         and o.health_insurance_last_ingest_at between dates.date_month and last_day(dates.date_month)
+        --and dates.date_month < '2023-01-01'
         -- deprecated and moved to public.eor_contract_benefits from '2023-01-09'
     
     union all
@@ -101,6 +102,7 @@ healthcare_enrollments_monthly as (
             from {{ ref('eor_contract_benefits_snapshot') }} i
             where ecb.eor_contract_id = i.eor_contract_id and i.dbt_valid_from <= last_day(dates.date_month)::timestamp)
         and ecb.last_ingest_at between dates.date_month and last_day(dates.date_month)
+        --and dates.date_month >= '2023-01-01'
 ),
 
 new_health_enrolments as (
@@ -115,7 +117,7 @@ new_health_enrolments as (
         healthcare_enrollments_monthly
     qualify
         eor_contract_id is not null
-        and enrollment_status = 'SIGNED_UP'
+        and enrollment_status in ('SIGNED_UP', 'ENROLLED')
         and (lag(eor_contract_id) over (partition by eor_contract_id order by date_month) is null
             or lag(event_timestamp) over (partition by eor_contract_id order by date_month) != add_months(event_timestamp, -1))
 ),
@@ -132,7 +134,7 @@ ongoing_enrolments as (
         healthcare_enrollments_monthly
     qualify
         eor_contract_id is not null
-        and enrollment_status = 'SIGNED_UP'
+        and enrollment_status in ('SIGNED_UP', 'ENROLLED')
         and lag(eor_contract_id) over (partition by eor_contract_id order by date_month) is not null
         and lag(event_timestamp) over (partition by eor_contract_id order by date_month) = add_months(event_timestamp, -1)
         and ifnull(lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by date_month),0) = ifnull(employee_selected_health_plan_id, 0)
@@ -150,7 +152,7 @@ change_of_enrolment as (
         healthcare_enrollments_monthly
     qualify
         eor_contract_id is not null
-        and enrollment_status = 'SIGNED_UP'
+        and enrollment_status in ('SIGNED_UP', 'ENROLLED')
         and lag(eor_contract_id) over (partition by eor_contract_id order by date_month) is not null
         and lag(event_timestamp) over (partition by eor_contract_id order by date_month) = add_months(event_timestamp, -1)
         and ifnull(lag(employee_selected_health_plan_id) over (partition by eor_contract_id order by date_month), 0) != ifnull(employee_selected_health_plan_id, 0)
