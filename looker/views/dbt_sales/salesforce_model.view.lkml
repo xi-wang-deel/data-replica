@@ -155,6 +155,12 @@ view: salesforce_model {
     sql: ${TABLE}."TOTAL_SF_MRR_EXPECTED" ;;
   }
 
+  dimension: product_code  {
+    type: string
+    hidden:  no
+    sql: ${TABLE}."PRODUCT_CODE" ;;
+  }
+
   dimension: lead_source {
     group_label: "Leads"
     type: string
