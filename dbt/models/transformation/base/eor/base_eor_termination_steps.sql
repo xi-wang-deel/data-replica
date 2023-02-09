@@ -18,14 +18,16 @@ with termination_steps as (
         data,
         lag(step_order) over(partition by eor_termination_id order by confirmed_at) as previous_confirmed_step_number,
         lag(label) over(partition by eor_termination_id order by confirmed_at) as previous_confirmed_label,
-        lag(confirmed_at) over(partition by eor_termination_id order by confirmed_at) as previoys_step_confirmed_at,
-        datediff(minutes, lag(confirmed_at) over(partition by eor_termination_id order by confirmed_at), confirmed_at) / 60 as step_duration_hours_to_confirmed
+        lag(confirmed_at) over(partition by eor_termination_id order by confirmed_at) as previous_step_confirmed_at,
+        datediff(minutes, lag(confirmed_at) over(partition by eor_termination_id order by confirmed_at), confirmed_at) / 60 as step_duration_hours_to_confirmed,
+        iff(status = 'ACTIVE', datediff(minutes, lag(confirmed_at) over(partition by eor_termination_id order by confirmed_at), current_timestamp()) / 60, null) as active_step_duration_hours_to_now
     from {{ active_snapshot('eor_termination_steps_snapshot') }}
 ),
 
 termination_steps_pivot as (
 select
         eor_termination_id,
+        -- Duration to step confirmed
         max(case when label = 'REQUEST' then step_duration_hours_to_confirmed end) as request_hours_to_confirmed,
         max(case when label = 'EX_REVIEW' then step_duration_hours_to_confirmed end) as ex_review_hours_to_confirmed,
         max(case when label = 'CSM_REVIEW' then step_duration_hours_to_confirmed end) as csm_review_hours_to_confirmed,
@@ -38,6 +40,33 @@ select
         max(case when label = 'OFFCYCLE_INVOICE' then step_duration_hours_to_confirmed end) as offcycle_invoice_hours_to_confirmed,
         max(case when label = 'FEE_AND_ADJUSTMENTS' then step_duration_hours_to_confirmed end) as fee_and_adjustments_hours_to_confirmed,
         max(case when label = 'DEPOSIT_REFUND' then step_duration_hours_to_confirmed end) as deposit_hours_to_confirmed,
+        -- Duration of active step - from start to now
+        max(case when label = 'REQUEST' then active_step_duration_hours_to_now end) as request_active_step_duration_hours_to_now,
+        max(case when label = 'EX_REVIEW' then active_step_duration_hours_to_now end) as ex_review_active_step_duration_hours_to_now,
+        max(case when label = 'CSM_REVIEW' then active_step_duration_hours_to_now end) as csm_review_active_step_duration_hours_to_now,
+        max(case when label = 'LEGAL_REVIEW' then active_step_duration_hours_to_now end) as legal_review_active_step_duration_hours_to_now,
+        max(case when label = 'RESIGNATION' then active_step_duration_hours_to_now end) as resignation_active_step_duration_hours_to_now,
+        max(case when label = 'END_DETAILS' then active_step_duration_hours_to_now end) as end_details_active_step_duration_hours_to_now,
+        max(case when label = 'OFFBOARDING_PAYMENTS' then active_step_duration_hours_to_now end) as offboarding_payments_active_step_duration_hours_to_now,
+        max(case when label = 'DOCUMENTS' then active_step_duration_hours_to_now end) as documents_active_step_duration_hours_to_now,
+        max(case when label = 'UNENROLLMENT' then active_step_duration_hours_to_now end) as unenrollment_active_step_duration_hours_to_now,
+        max(case when label = 'OFFCYCLE_INVOICE' then active_step_duration_hours_to_now end) as offcycle_invoice_active_step_duration_hours_to_now,
+        max(case when label = 'FEE_AND_ADJUSTMENTS' then active_step_duration_hours_to_now end) as fee_and_adjustments_active_step_duration_hours_to_now,
+        max(case when label = 'DEPOSIT_REFUND' then active_step_duration_hours_to_now end) as deposit_active_step_duration_hours_to_now,
+
+        max(case when label = 'REQUEST' then previous_step_confirmed_at end) as request_step_start_timestamp,
+        max(case when label = 'EX_REVIEW' then previous_step_confirmed_at end) as ex_review_step_start_timestamp,
+        max(case when label = 'CSM_REVIEW' then previous_step_confirmed_at end) as csm_review_step_start_timestamp,
+        max(case when label = 'LEGAL_REVIEW' then previous_step_confirmed_at end) as legal_review_step_start_timestamp,
+        max(case when label = 'RESIGNATION' then previous_step_confirmed_at end) as resignation_step_start_timestamp,
+        max(case when label = 'END_DETAILS' then previous_step_confirmed_at end) as end_details_step_start_timestamp,
+        max(case when label = 'OFFBOARDING_PAYMENTS' then previous_step_confirmed_at end) as offboarding_payments_step_start_timestamp,
+        max(case when label = 'DOCUMENTS' then previous_step_confirmed_at end) as documents_step_start_timestamp,
+        max(case when label = 'UNENROLLMENT' then previous_step_confirmed_at end) as unenrollment_step_start_timestamp,
+        max(case when label = 'OFFCYCLE_INVOICE' then previous_step_confirmed_at end) as offcycle_invoice_step_start_timestamp,
+        max(case when label = 'FEE_AND_ADJUSTMENTS' then previous_step_confirmed_at end) as fee_and_adjustments_step_start_timestamp,
+        max(case when label = 'DEPOSIT_REFUND' then previous_step_confirmed_at end) as deposit_step_start_timestamp,
+
 
         max(case when label = 'REQUEST' then owner end) as step_0_request_owner,
         max(case when label = 'EX_REVIEW' then owner end) as step_1_ex_review_owner,
@@ -306,7 +335,12 @@ select
     deposit_hours_to_confirmed,
 
     datediff(minutes, tsp.step_0_request_confirmed_at, tsp.step_8_unenrollment_confirmed_at) / 60 as hours_to_unenrollment_confirmed,
-    ex_review_hours_to_confirmed + end_details_hours_to_confirmed + offboarding_payments_hours_to_confirmed + documents_hours_to_confirmed + unenrollment_hours_to_confirmed as employee_experience_processing_time_hours
+    coalesce(ex_review_hours_to_confirmed, ex_review_active_step_duration_hours_to_now, 0)
+    + coalesce(end_details_hours_to_confirmed, end_details_active_step_duration_hours_to_now, 0)
+    + coalesce(offboarding_payments_hours_to_confirmed, offboarding_payments_active_step_duration_hours_to_now, 0)
+    + coalesce(documents_hours_to_confirmed, documents_active_step_duration_hours_to_now, 0)
+    + coalesce(unenrollment_hours_to_confirmed, unenrollment_active_step_duration_hours_to_now, 0) as employee_experience_processing_time_hours
 
 from termination_steps_pivot tsp
 left join notes_2 n2 on n2.eor_termination_id = tsp.eor_termination_id
+
