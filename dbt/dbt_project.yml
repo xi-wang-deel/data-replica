@@ -56,4 +56,4 @@ vars:
   # The `enable_invoice_snapshot_backfill` variable control the filtering for refreshing historical records
   enable_historical_records_for_invoice_snapshot: false
 
-on-run-end: "{{ dbt_artifacts.upload_results(results) }}"
+# on-run-end: "{{ dbt_artifacts.upload_results(results) }}"
