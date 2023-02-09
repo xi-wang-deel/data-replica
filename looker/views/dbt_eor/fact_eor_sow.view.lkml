@@ -593,8 +593,9 @@ view: fact_eor_sow {
   measure: count {
     type: count
     drill_fields: [detail*]
-    link: {label: "Detailed list - 24h untouched"  url: "{{ 24h_untouched._link }}&sorts=eor_sow.days_since_last_sow_update+desc"}
-    link: {label: "Detailed list - Aged / Expired"  url: "{{ created_over_14_days_ago._link }}&sorts=eor_sow.days_since_sow_created+desc"}
+    link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ hrx_daily_tasks._link }}&sorts=eor_sow.business_hours_since_last_sow_update+desc"}
+    link: {label: "Deel actionable - HRX Daily Tasks - High Time"  url: "{{ hrx_daily_tasks._link }}&sorts=eor_sow.deel_processing_time+desc"}
+    link: {label: "Deel actionable - HRX Daily Tasks - Aged / Expired"  url: "{{ created_over_14_days_ago._link }}&sorts=eor_sow.days_since_sow_created+desc"}
   }
 
   measure: count_general_duration_sla_breached {
@@ -904,7 +905,7 @@ view: fact_eor_sow {
     sql: 1=1 ;;
   }
 
-  measure: 24h_untouched {
+  measure: hrx_daily_tasks {
     drill_fields: [detail*]
     hidden:yes
     sql: 1=1 ;;
@@ -931,6 +932,7 @@ view: fact_eor_sow {
       eor_contracts_base.actual_start_date,
       status,
       amendment_type,
+      created_time,
       updated_time,
       deel_processing_time,
       total_processing_time,
