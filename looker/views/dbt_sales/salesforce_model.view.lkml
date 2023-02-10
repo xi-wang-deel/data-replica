@@ -157,7 +157,6 @@ view: salesforce_model {
 
   dimension: product_code  {
     type: string
-    hidden:  no
     sql: ${TABLE}."PRODUCT_CODE" ;;
   }
 
