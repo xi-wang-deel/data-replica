@@ -1,0 +1,65 @@
+{{ config(
+    materialized = 'table',
+    schema = 'success',
+    unique_key = 'unique_record_id',
+    tags = ['hourly', 'success']
+) }}
+
+with typeform_api_data as (
+    select *
+    from {{ ref('stg_typeform_deel__api_data') }}
+    where endpoint in ('CSM CSAT', 'OBM CSAT', 'Scale CSAT') -- filter to only include intended surveys
+),
+
+dim_typeform_questions as (
+    select *
+    from {{ ref('dim_typeform_questions') }}
+),
+
+final as (
+    select
+        -- IDs
+        tad.unique_record_id,
+        tad.survey_id,
+        tad.organization_id,
+        tad.profile_id,
+        dtq.question_id,
+        tad.answer_id,
+        dtq.endpoint,
+
+        -- Strings
+        tad.profile_email,
+        tad.obm_email,
+        tad.csm_email,
+        tad.manager_email,
+        tad.manager_type,
+        tad.survey_type,
+        dtq.question_title,
+        dtq.question_category,
+        tad.answer_type,
+        tad.answer_type_category,
+        tad.answer_value,
+        tad.answer_value_text,
+
+        -- Numerics
+        tad.answer_value_numeric,
+        dtq.question_order,
+
+        -- Booleans
+        tad.submitted_at = max(tad.submitted_at) over (partition by tad.profile_id, tad.survey_type) as is_last_submission, -- last submission per user and survey type
+        tad.question_id in ('ACAO5L92cTA8', 'ChPgBYzfv8gO', 'BdoL19Dq0oYr') and tad.submitted_at = max(tad.submitted_at) over (partition by tad.profile_id) as is_last_platform_rating, -- filter for platform rating questions, last submission per user
+
+        -- Dates
+
+        -- Timestamps
+        tad.submitted_at,
+        tad.updated_at
+
+        -- JSON
+    from typeform_api_data as tad
+        left join dim_typeform_questions as dtq
+            on dtq.question_id = tad.question_id
+)
+
+select *
+from final

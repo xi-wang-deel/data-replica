@@ -1,0 +1,104 @@
+version: 2
+
+models:
+
+  - name: stg_typeform_deel__api_data
+    description:  |
+      Owner: Trevor Pahigian
+      
+      This model is for staging the typeform data for further downstream transformations.
+
+    columns:
+
+      - name: unique_record_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__unique_record_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_id") }}
+
+      - name: question_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__question_id") }}
+
+      - name: answer_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_id") }}
+
+      - name: endpoint
+        description: |
+          {{ doc("stg_typeform_deel_api_data__endpoint") }}    
+
+      - name: answer_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_type") }}
+        tests:
+          - accepted_values:
+              values: ['opinion_scale', 'long_text', 'email']
+              config:
+                severity: warn
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_type") }}
+        tests:
+          - accepted_values:
+              values: ['CSM CSAT', 'OBM CSAT', 'Scale CSAT']
+              config:
+                severity: warn
+
+      - name: profile_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_email") }}
+
+      - name: obm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__obm_email") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__csm_email") }}
+
+      - name: manager_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__manager_email") }}
+
+      - name: manager_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__manager_type") }}
+
+      - name: answer_type_category
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_type_category") }}
+
+      - name: answer_value
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value") }}
+
+      - name: answer_value_text
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value_text") }}
+
+      - name: answer_value_numeric
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value_numeric") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__submitted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__updated_at") }}

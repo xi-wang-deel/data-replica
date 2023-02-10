@@ -5,49 +5,62 @@
     tags = ['hourly', 'success']
 ) }}
 
-with base as (
+with int_cs_csat_typeform as (
     select *
-    from {{ ref('cs_csat_typeform_base') }}
+    from {{ ref('int_csat_typeform') }}
 ),
 
-surveys as (
+int_cs_csat_typeform_surveys as (
     select *
-    from {{ ref('cs_csat_typeform_surveys') }}
+    from {{ ref('int_csat_typeform_surveys') }}
 ),
 
 final as (
     select
-        b.unique_record_id,
-        b.survey_id,
-        b.question_id,
-        b.answer_id,
-        b.profile_id,
-        b.organization_id,
-        b.endpoint,
-        b.question_order_numeric,
-        b.obm_email,
-        b.csm_email,
-        b.manager_email,
-        b.manager_type,
-        b.profile_email,
-        b.survey_type,
-        s.survey_score,
-        b.question_title,
-        b.question_category,
-        b.answer_type,
-        b.answer_type_category,
-        b.answer_value,
-        b.answer_value_text,
-        b.answer_value_numeric,
-        s.survey_score_numeric,
-        b.is_last_submission,
-        b.is_last_platform_rating,
-        b.submitted_at,
-        b.updated_at
+        -- IDs
+        cct.unique_record_id,
+        cct.organization_id,
+        cct.profile_id,
+        cct.survey_id,
+        cct.question_id,
+        cct.answer_id,
+        cct.endpoint,
+
+        -- Strings
+        cct.profile_email,
+        cct.obm_email,
+        cct.csm_email,
+        cct.manager_email,
+        cct.manager_type,
+        cct.survey_type,
+        ccts.survey_score,
+        cct.question_title,
+        cct.question_category,
+        cct.answer_type,
+        cct.answer_type_category,
+        cct.answer_value,
+        cct.answer_value_text,
+
+        -- Numerics
+        cct.answer_value_numeric,
+        cct.question_order,
+        ccts.survey_score_numeric,
+
+        -- Booleans
+        cct.is_last_submission,
+        cct.is_last_platform_rating,
+
+        -- Dates
+
+        -- Timestamps
+        cct.submitted_at,
+        cct.updated_at
+
+        -- JSON
     from
-        base as b
-        left join surveys as s
-            on s.survey_id = b.survey_id
+        int_cs_csat_typeform as cct
+        left join int_cs_csat_typeform_surveys as ccts
+            on ccts.survey_id = cct.survey_id
 )
 
 select *

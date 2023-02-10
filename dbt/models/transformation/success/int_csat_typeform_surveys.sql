@@ -5,15 +5,14 @@
     tags = ['hourly', 'success']
 ) }}
 
--- Description: Table for aggregating and scoring survey base answers per survey id. Used to power vitally EVENTS for CSAT
 
-with base as ( -- create manual labeling of order - TEMP solution - need column in source table.
+with int_cs_csat_typeform as ( -- create manual labeling of order - TEMP solution - need column in source table.
     select
         *,
-        'q' || question_order_numeric as question_order, -- create questions to PIVOT by
-        'a' || question_order_numeric as answer_order -- create answers to PIVOT by
-    from
-        {{ ref('cs_csat_typeform_base') }}
+        'q' || question_order as question_ordered, -- create questions to PIVOT by (order with alpha letter)
+        'a' || question_order as answer_ordered -- create answers to PIVOT by (order with alpha letter)
+    from {{ ref('int_csat_typeform') }}
+    where endpoint in ('dMKUxHlw', 'fiTacGjM', 'mgUwvsKu') -- filter to only include intended surveys
 ),
 
 transformed_base as ( -- remove the custom order column - ONLY keep question and answer orders
@@ -25,12 +24,12 @@ transformed_base as ( -- remove the custom order column - ONLY keep question and
         csm_email,
         profile_id,
         profile_email,
-        question_order,
+        question_ordered,
         question_category,
-        answer_order,
+        answer_ordered,
         answer_value,
         submitted_at
-    from base
+    from int_cs_csat_typeform
 ),
 
 results_pivot as ( -- PIVOT by BOTH - answer and question order fields
@@ -54,12 +53,11 @@ results_pivot as ( -- PIVOT by BOTH - answer and question order fields
         max(q5) as question5,
         max(a5) as answer5
     from transformed_base
-           pivot(max(answer_value) for answer_order in ('a1', 'a2', 'a3', 'a4', 'a5')) as a
-           pivot(max(question_category) for question_order in ('q1', 'q2', 'q3', 'q4', 'q5')) as q
+        pivot(max(answer_value) for answer_ordered in ('a1', 'a2', 'a3', 'a4', 'a5')) as a
+           pivot(max(question_category) for question_ordered in ('q1', 'q2', 'q3', 'q4', 'q5')) as q
          (survey_id, survey_type, organization_id, obm_email, csm_email, profile_id, profile_email, submitted_at, a1, a2, a3, a4, a5, q1, q2, q3, q4, q5)
     group by 1, 2, 3, 4, 5, 6, 7, 8
 ),
-
 
 results_logic_base as ( -- implement logic for survey scores on base level.
     select
@@ -80,9 +78,7 @@ results_logic_base as ( -- implement logic for survey scores on base level.
             when (question_id = 'vqwz8NfBUhnE' and answer_value > 3) or (question_id = 'b9wlppkhVAlu' and answer_value > 3) or (question_id = 'BdoL19Dq0oYr' and answer_value > 3) then 'OBM CSAT (+)'
         end as obm_score,
         coalesce(scale_score, csm_score, obm_score) as survey_score
-    from
-        base
-
+    from int_cs_csat_typeform
 ),
 
 results_logic_aggregation as ( -- create aggregation for survey results - take max value as we utilize strings
@@ -91,31 +87,35 @@ results_logic_aggregation as ( -- create aggregation for survey results - take m
         max(survey_score) as survey_score
     from results_logic_base
     group by 1
+),
+
+final as (-- final join for PIVOT table and survey score - join by survey id
+    select -- custom formatting on columns so that table is readable as survey question order
+        rp.survey_id,
+        rp.organization_id,
+        rp.profile_id,
+        rp.profile_email,
+        rp.obm_email,
+        rp.csm_email,
+        rp.survey_type,
+        rla.survey_score,
+        iff(rla.survey_score like '%+%', 1, 0) as survey_score_numeric,
+        rp.question1,
+        rp.answer1,
+        rp.question2,
+        rp.answer2,
+        rp.question3,
+        rp.answer3,
+        rp.question4,
+        rp.answer4,
+        rp.question5,
+        rp.answer5,
+        rp.submitted_at
+    from
+        results_pivot as rp
+        left join results_logic_aggregation as rla
+            on rla.survey_id = rp.survey_id
 )
 
-
--- final join for PIVOT table and survey score - join by survey id
-select
-    rp.survey_id,
-    rp.survey_type,
-    rp.organization_id,
-    rp.obm_email,
-    rp.csm_email,
-    rp.profile_id,
-    rp.profile_email,
-    rla.survey_score,
-    iff(rla.survey_score like '%+%', 1, 0) as survey_score_numeric,
-    rp.question1,
-    rp.answer1,
-    rp.question2,
-    rp.answer2,
-    rp.question3,
-    rp.answer3,
-    rp.question4,
-    rp.answer4,
-    rp.question5,
-    rp.answer5,
-    rp.submitted_at
-from results_pivot rp
-    left join results_logic_aggregation rla
-        on rla.survey_id = rp.survey_id
+select *
+from final

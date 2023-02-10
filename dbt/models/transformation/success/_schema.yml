@@ -2,49 +2,12 @@ version: 2
 
 models:
 
-  # CSAT Typeform Project (Events and Traits in Vitally)
-  - name: cs_csat_typeform_base
-    description:  |
-      Owner: Trevor Pahigian
-      
-      {{ doc("cs_csat_typeform_description") }}
-    columns:
-      - name: unique_record_id
-        description: 'Primary key'
-        tests:
-          - unique
-          - not_null
-
-  - name: cs_csat_typeform_surveys
-    description:  |
-      Owner: Trevor Pahigian
-      
-      {{ doc("cs_csat_typeform_description") }}
-    columns:
-      - name: survey_id
-        description: 'Primary key'
-        tests:
-          - unique
-          - not_null
-
-  - name: cs_csat_typeform_profile_latest
-    description:  |
-      Owner: Trevor Pahigian
-      
-      {{ doc("cs_csat_typeform_description") }}
-    columns:
-      - name: profile_latest_id
-        description: 'Primary key'
-        tests:
-          - unique
-          - not_null
-
   # PTS contract base - used for vitally accounts level
   - name: int_pts_contracts
     description: |
       Owner: Trevor Pahigian
 
-      {{ doc("pts_contracts_descriptions") }}
+      This table is designed to provide the individual contracts that could contribute to the PTS metric for onboarding. This table is aggregated on the Vitally tables to provide actionable metrics per account. You can read more about the model on the [PTS Contracts](https://www.notion.so/deel/cf468212780448b186f1aec1317b3e08) Notion page.
     columns:
       - name: pts_contracts_id
         description: 'Primary key - created using surrogate key'
@@ -73,6 +36,9 @@ models:
       - name: pts_target_first_payment_date
         description: 'Target date to have a specified number of contracts onboarded.'
 
+#------------------------------
+# CHURN Models
+#------------------------------
   - name: int_churn_contracts
     description:  |
       Owner: Trevor Pahigian
@@ -473,3 +439,356 @@ models:
       - name: orgs_active
         description: |
           {{ doc("int_churn_contracts__orgs_active") }}
+
+
+#------------------------------
+# Typeform CSAT Models
+#------------------------------
+  - name: int_csat_typeform
+    description:  |
+      Data Owner: Trevor Pahigian
+      
+      This model is for joining our typeform response data to our internally defined questions file.
+    columns:
+      - name: unique_record_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__unique_record_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_id") }}
+
+      - name: question_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__question_id") }}
+
+      - name: answer_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_id") }}
+
+      - name: endpoint
+        description: |
+          {{ doc("stg_typeform_deel_api_data__endpoint") }}    
+
+      - name: profile_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_email") }}
+
+      - name: obm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__obm_email") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__csm_email") }}
+
+      - name: manager_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__manager_email") }}
+
+      - name: manager_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__manager_type") }}
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_type") }}
+
+      - name: question_title
+        description: "Question string from survey."
+
+      - name: question_category
+        description: "Question string truncated to standardized text."
+
+      - name: answer_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_type") }}
+
+      - name: answer_type_category
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_type_category") }}
+
+      - name: answer_value
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value") }}
+
+      - name: answer_value_text
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value_text") }}
+
+      - name: answer_value_numeric
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value_numeric") }}
+
+      - name: question_order
+        description: "Order of question in survey."
+
+      - name: is_last_submission
+        description: "Is the last survey submitted per user and survey type."
+
+      - name: is_last_platform_rating
+        description: "Is last submission of a platform rating per user."
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__submitted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__updated_at") }}
+
+  - name: fact_csat_typeform
+    description:  |
+      Data Owner: Trevor Pahigian
+      
+      This model is for joining our typeform response data to our internally defined questions file.
+    columns:
+      - name: unique_record_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__unique_record_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_id") }}
+
+      - name: question_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__question_id") }}
+
+      - name: answer_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_id") }}
+
+      - name: endpoint
+        description: |
+          {{ doc("stg_typeform_deel_api_data__endpoint") }}    
+
+      - name: profile_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_email") }}
+
+      - name: obm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__obm_email") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__csm_email") }}
+
+      - name: manager_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__manager_email") }}
+
+      - name: manager_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__manager_type") }}
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_type") }}
+
+      - name: survey_score
+        description: |
+          String value denoting whether the CSAT survey had a positive(+) or negative(-) result.
+        
+          See SQL section for case statement containing logic in field _survey_score_.
+
+      - name: question_title
+        description: "Question string from survey."
+
+      - name: question_category
+        description: "Question string truncated to standardized text."
+
+      - name: answer_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_type") }}
+
+      - name: answer_type_category
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_type_category") }}
+
+      - name: answer_value
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value") }}
+
+      - name: answer_value_text
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value_text") }}
+
+      - name: answer_value_numeric
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value_numeric") }}
+
+      - name: survey_score_numeric
+        description: "Binary field representing positive surveys with a 1, and negative with a 0."
+
+      - name: question_order
+        description: "Order of question in survey."
+
+      - name: is_last_submission
+        description: "Is the last survey submitted per user and survey type."
+
+      - name: is_last_platform_rating
+        description: "Is last submission of a platform rating per user."
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__submitted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__updated_at") }}
+
+
+  - name: int_csat_typeform_surveys
+    description:  |
+      Data Owner: Trevor Pahigian
+      
+      This model is for creating a PIVOT table for our typeform surveys. With all answers and questions on a single row, we more easily create events for Vitally.
+    columns:
+      - name: survey_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_id") }}
+
+      - name: profile_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_email") }}
+
+      - name: obm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__obm_email") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__csm_email") }}
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_type") }}
+
+      - name: survey_score
+        description: | 
+          String value denoting whether the CSAT survey had a positive(+) or negative(-) result.
+        
+          See SQL section for case statement containing logic in field _survey_score_.
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: survey_score_numeric
+        description: "Binary field representing positive surveys with a 1, and negative with a 0."
+
+      - name: question1
+        description: "First question the survey."
+
+      - name: answer1
+        description: "First answer of the survey."
+
+      - name: question2
+        description: "Second question of the survey."
+
+      - name: answer2
+        description: "Second answer of the survey."
+
+      - name: question3
+        description: "Third question of the survey."
+
+      - name: answer3
+        description: "Third answer of the survey."
+
+      - name: question4
+        description: "Fourth question of the survey."
+
+      - name: answer4
+        description: "Fourth answer of the survey."
+
+      - name: question5
+        description: "Fifth question of the survey."
+
+      - name: answer5
+        description: "Fifth answer of the survey."
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__submitted_at") }}
+          
+
+  - name: int_csat_typeform_profile_latest
+    description:  |
+      Data Owner: Trevor Pahigian
+      
+      This model is for isolating the latest values and submissions per organization. This dataset is then joined to show as Vitally Users' traits.
+    columns:
+      - name: profile_latest_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: csm_rating
+        description: "CSM rating on the last submission of a CSM CSAT per user."
+
+      - name: obm_rating
+        description: "OBM rating on the last submission of a OBM CSAT per user."
+
+      - name: oboarding_rating
+        description: "Onboarding rating on the last submission of a OBM CSAT per user."
+
+      - name: team_rating
+        description: "Team rating on the last submission of a CSM CSAT per user."
+
+      - name: platform_rating
+        description: "Platform rating on the last submission of a CSAT survey per user."
+        tests:
+          - warn_if_value_over_limit:
+              value_limit: 5
+
+      - name: last_csm_csat_submitted_at
+        description: "Timestamp of latest submission for a CSM CSAT survey."
+
+      - name: last_obm_csat_submitted_at
+        description: "Timestamp of latest submission for an OBM CSAT survey."
+
+      - name: last_scale_csat_submitted_at
+        description: "Timestamp of latest submission for a Scale CSAT survey."

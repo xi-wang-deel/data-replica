@@ -282,11 +282,20 @@ exposures:
     type: dashboard
     url: https://deel.cloud.looker.com/explore/success/churn_contracts
     description: |
-      This page is dedicated to the Looker explore derived from the Churn Model. We connect to the churn_contracts model to this explore to build our BI visualizations.
-
+      This page is dedicated to the Looker explore derived from the Churn Model. We connect to the churn_contracts model for this explore to build our BI visualizations.
     depends_on:
       - ref('churn_contracts')
+    owner:
+      name: Trevor Pahigian
+      email: trevor.pahigian@deel.com
 
+  - name: csat_typeform
+    type: dashboard
+    url: https://deel.cloud.looker.com/explore/success/csat_typeform
+    description: |
+      This page is dedicated to the Looker explore derived from the Typeform CSAT Model. We connect to the csat_typeform model for this explore to build our BI visualizations.
+    depends_on:
+      - ref('csat_typeform')
     owner:
       name: Trevor Pahigian
       email: trevor.pahigian@deel.com

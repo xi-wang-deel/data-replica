@@ -93,9 +93,9 @@ invoice_report_profile as (
     from {{ ref('invoice_report_profile') }}
 ),
 
-cs_csat_typeform_profile_latest as (
+int_csat_typeform_profile_latest as (
     select *
-    from {{ ref('cs_csat_typeform_profile_latest') }}
+    from {{ ref('int_csat_typeform_profile_latest') }}
 ),
 
 users as (
@@ -280,7 +280,7 @@ from
         on irp.profile_id = u.profile_id
         and irp.organization_id = u.organization_id
         and u.user_type = 'client'
-    left join cs_csat_typeform_profile_latest cctpl
+    left join int_csat_typeform_profile_latest cctpl
         on cctpl.profile_id = u.profile_id
         and cctpl.organization_id = u.organization_id
 
