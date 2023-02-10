@@ -2335,7 +2335,7 @@ combine as (
         iff(laba.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated,
         cti.customer_tier,
         ch.components_health,
-        ste.sla_target_end,
+        ste.sla_target_end::timestamp as sla_target_end,
         gmc.gm_country,
         gmvt.gm_visa_type_array,
         gmvid.gm_visa_issuance_date,
