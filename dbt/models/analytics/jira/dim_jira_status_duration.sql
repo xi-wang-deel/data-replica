@@ -48,6 +48,12 @@ status_duration as (
         sum(case when status in ('On-Hold', 'Hold') then date_diff_minutes end) / 60 as total_hours_as_onhold,
         sum(case when status = 'Open' then date_diff_minutes end) / 60 as total_hours_as_open,
         sum(case when status = 'Reopened' then date_diff_minutes end) / 60 as total_hours_as_reopened,
+        sum(case when status = 'Priority Triage' then date_diff_minutes end) / 60 as total_hours_as_priority_triage,
+        sum(case when status = 'Selected for Development' then date_diff_minutes end) / 60 as total_hours_as_selected_for_dev,
+        sum(case when status = 'Ready for Development' then date_diff_minutes end) / 60 as total_hours_as_ready_for_dev,
+        sum(case when status = 'Pending' then date_diff_minutes end) / 60 as total_hours_as_pending,
+        sum(case when status = 'Pending Call' then date_diff_minutes end) / 60 as total_hours_as_pending_call,
+        sum(case when status = 'Pending Requestor' then date_diff_minutes end) / 60 as total_hours_as_pending_requestor,
         sum(case when status not in ('Resolved', 'Solved') then date_diff_minutes end) / 60 as total_hours_until_final_solved_without_inbetween_temporary_solved
         -- MORE STATUSES TO ADD HERE.
     from date_diff_calculation
