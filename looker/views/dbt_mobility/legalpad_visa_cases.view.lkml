@@ -390,6 +390,11 @@ view: legalpad_visa_cases {
     sql: ${TABLE}."IS_WITHIN_PRODUCTION_SLA" ;;
   }
 
+  dimension: is_fast_track {
+    type: string
+    sql:  ${TABLE}."IS_FAST_TRACK" ;;
+  }
+
 
 
   measure: count {
