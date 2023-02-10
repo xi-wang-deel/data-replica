@@ -464,7 +464,7 @@ select
     ad_type,
     --paid_performance
     case
-        when ad_type = 'Paid Listicles' or campaign_type in ('prospecting', 'search-brand', 'search-nonbrand', 'retargeting') then 'acquisition'
+        when ad_type in ('Paid Listicles', 'Review Sites') or campaign_type in ('prospecting', 'search-brand', 'search-nonbrand', 'retargeting') then 'acquisition'
         when campaign_type in ('branding', 'events', 'jobs') then 'awareness'
         when campaign_type in ('download', 'calculate', 'traffic', 'webinar') then 'consideration'
         else 'other'
