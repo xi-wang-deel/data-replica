@@ -74,16 +74,10 @@ view: fact_advances {
     sql: ${TABLE}."STATUS" ;;
   }
 
-  dimension: is_overdue_for_over_2_days {
+  dimension: is_within_grace_period {
     type: yesno
-    sql: ${TABLE}."IS_OVERDUE_FOR_OVER_2_DAYS" ;;
-    description: "Only relevant for advances currently in overdue status."
-  }
-
-  dimension: is_repaid_within_2_days_past_due_date {
-    type: yesno
-    sql: ${TABLE}."IS_PAID_WITHIN_GRACE_PERIOD";;
-    description: "Takes into account only repaid advances"
+    sql: ${TABLE}."IS_WITHIN_GRACE_PERIOD";;
+    description: "Advances that ARE or NOT exceeding 14 days grace period since its due date (excluding new and declined advances)"
   }
 
   dimension: approval_type {
