@@ -66,7 +66,9 @@ ref_code_partnership_manager as (
         asa.account_type,
         coalesce(u.partnership_manager,rcpm.ref_code_partnership_manager) as partnership_manager,
         ot.opportunity_id as partnership_team_opportunity_id,
-        ot.opportunity_team_partnership_manager,
+        coalesce(ot.opportunity_team_partnership_manager,
+            u.partnership_manager,
+            rcpm.ref_code_partnership_manager) as opportunity_team_partnership_manager,
         at.account_team_partnership_manager
     from
         {{ ref('active_salesforce_accounts') }} as asa
