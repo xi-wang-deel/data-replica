@@ -1,7 +1,7 @@
 {{
   config(
     materialized = 'view',
-    schema = 'dbt_vitally',
+    schema = 'vitally_deel',
     tags = ['hourly'],
   )
 }}
@@ -20,6 +20,7 @@ select
     account_name,
     traits['SF_CSM']::varchar as sf_csm_name,
     traits['SF_CSM_EMAIL']::varchar as sf_csm_email,
+    traits['vitally.custom.onboardingComplete']::varchar as onboarding_status,
     traits['STATUS']::varchar as status,
 
     -- Numerics
@@ -35,26 +36,34 @@ select
     coalesce(traits['vitally.custom.obmShieldFirstPayCycle'], 0)::numeric as shield_first_pay_cycle,
     coalesce(traits['vitally.custom.hrisFirstPayCycle'], 0)::numeric as hris_first_pay_cycle,
     eors_first_pay_cycle + ics_first_pay_cycle + shield_first_pay_cycle + hris_first_pay_cycle as pts_target_active_contracts,
-
-    -- Booleans
-    last_outbound_message_at >= current_date() - interval '30 days' as is_contacted_in_last_30d,
-    last_inbound_message_at >= current_date() - interval '30 days' as has_responded_in_last_30d,
-    churned_at is not null as is_organization_churned_vitally,
+    traits['sfdc.Initial_MRR__c']::numeric as initial_mrr,
 
     -- Dates
     trialend_date as trial_end_date,
     next_renewal_date,
     to_timestamp(traits['vitally.custom.targetFirstPaymentDate']::varchar)::date as pts_target_first_payment_date,
+    to_timestamp(traits['vitally.custom.obmDateAssigned']::varchar)::date as obm_assigned_date,
+    to_timestamp(traits['vitally.custom.onboardingCompleteDate']::varchar)::date as onboarding_complete_date,
 
     -- Timestamps
     churned_at,
     first_seen_at,
     last_outbound_message_at,
-    last_seen_at,
     last_inbound_message_at,
+    to_timestamp(traits['vitally.custom.lastCsmReceivedMessage']::varchar)::timestamp as last_csm_message_received_at,
+    to_timestamp(traits['vitally.custom.testLastCsmSentMessage']::varchar)::timestamp as last_csm_message_sent_at,
+    last_seen_at,
     created_at,
     updated_at,
     dbt_updated_at,
+
+    -- Booleans
+    last_outbound_message_at >= current_date() - interval '30 days' as is_contacted_in_last_30d,
+    last_inbound_message_at >= current_date() - interval '30 days' as has_responded_in_last_30d,
+    last_csm_message_sent_at >= current_date() - interval '30 days' as has_csm_sent_in_last_30d,
+    last_csm_message_received_at >= current_date() - interval '30 days' as has_csm_received_in_last_30d,
+    churned_at is not null as is_organization_churned_vitally,
+
 
     -- JSON
     key_roles,

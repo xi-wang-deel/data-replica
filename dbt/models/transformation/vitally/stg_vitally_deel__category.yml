@@ -1,0 +1,30 @@
+version: 2
+
+models:
+
+  - name: stg_vitally_deel__category
+    description: |
+      Data Owner: Trevor Pahigian
+
+      This model is for staging the data from the Vitally API table for Category.
+
+    columns:
+      - name: category_id
+        description: |
+          {{ doc("stg_vitally_deel_category__category_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_vitally_deel_category__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_vitally_deel_category__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_vitally_deel_category__updated_at") }}
+
+      - name: dbt_updated_at
+        description: |
+          {{ doc("stg_vitally_deel_category__dbt_updated_at") }}

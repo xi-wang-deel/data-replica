@@ -1,7 +1,7 @@
 {{
   config(
     materialized = 'view',
-    schema = 'dbt_vitally',
+    schema = 'vitally_deel',
     tags = ['hourly'],
   )
 }}
@@ -19,8 +19,6 @@ select
     accountid as account_id,
     category_id,
     author_id as assignee_id,
-    organization_id,
-    external_id,
     'https://deel.vitally.io/work/team/notes/' || note_id as vitally_link,
 
     -- Strings

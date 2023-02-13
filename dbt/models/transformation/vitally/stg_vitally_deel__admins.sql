@@ -1,17 +1,19 @@
 {{
   config(
     materialized = 'view',
-    schema = 'dbt_vitally',
+    schema = 'vitally_deel',
     tags = ['hourly'],
   )
 }}
 
 select
     -- IDs
-    categoryid as category_id,
+    user_id,
 
     -- Strings
-    trim(regexp_replace(name, '[^[:ascii:]]')) as name,
+    name,
+    email,
+    license_status,
 
     -- Numerics
 
@@ -20,9 +22,7 @@ select
     -- Dates
 
     -- Timestamps
-    created_at,
-    updated_at,
     dbt_updated_at
 
     -- JSON
-from {{ ref('vitally_api_category') }}
+from {{ ref('vitally_api_admins') }}

@@ -248,7 +248,7 @@ vitally_main_user_poc as (
         p.email as poc_email,
         p.phone_number as poc_phone_number
     from
-        {{ ref('stg_vitally_api__accounts') }} a
+        {{ ref('stg_vitally_deel__accounts') }} a
         left join {{ ref('base_profile') }} p
             on p.profile_id = a.poc_profile_id
 )

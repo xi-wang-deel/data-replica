@@ -1,7 +1,7 @@
 {{
   config(
     materialized = 'view',
-    schema = 'dbt_vitally',
+    schema = 'vitally_deel',
     tags = ['hourly'],
   )
 }}
@@ -13,8 +13,6 @@ select
     category_id,
     assigned_to as assignee_id,
     completed_by as completed_by_id,
-    organization_id,
-    external_id,
     'https://deel.vitally.io/work/team/tasks/' || task_id as vitally_link,
 
     -- Strings

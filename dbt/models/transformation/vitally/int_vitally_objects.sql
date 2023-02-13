@@ -1,13 +1,23 @@
 {{
   config(
     materialized = 'table',
-    schema = 'vitally',
+    schema = 'success',
     unique_key = 'vitally_object_id',
     tags = ['hourly']
   )
 }}
 
-with tasks_and_notes_union as (
+with tasks as (
+    select *
+    from {{ ref('stg_vitally_deel__tasks') }}
+),
+
+notes as (
+    select *
+    from {{ ref('stg_vitally_deel__notes') }}
+),
+
+tasks_and_notes_union as (
     select
         task_id as vitally_object_id,
         account_id,
@@ -17,7 +27,6 @@ with tasks_and_notes_union as (
         vitally_link,
         title,
         description,
-        tags,
         project_name,
         null as stage,
         null as number_of_eors,
@@ -26,9 +35,9 @@ with tasks_and_notes_union as (
         due_date,
         completed_date,
         created_at,
-        archived_at
-
-    from {{ ref('stg_vitally_api__tasks') }}
+        archived_at,
+        tags
+    from tasks
 
     union all -- union the tasks and notes into a single source
 
@@ -41,7 +50,6 @@ with tasks_and_notes_union as (
         vitally_link,
         title,
         description,
-        tags,
         null as project_name,
         stage,
         number_of_eors,
@@ -50,16 +58,16 @@ with tasks_and_notes_union as (
         due_date,
         completed_date,
         created_at,
-        archived_at
-
-    from {{ ref('stg_vitally_api__notes') }}
+        archived_at,
+        tags
+    from notes
 ),
 
 final as (
     select *
     from tasks_and_notes_union
     where
-        category_id not in (                        -- This filter is for removing categories that are not needed for Analysis:
+        category_id not in ( -- This filter is for removing categories that are not needed for Analysis:
             'a4f854f9-3f6d-45d5-b1c0-b14132bdb368', -- SMS
             '53399d29-56d0-48ca-a529-b36ee73e240c', -- Call
             'ee08d873-3c46-4e04-8d29-614f00d4a9b6', -- CS Led Expansion (CS managed)
