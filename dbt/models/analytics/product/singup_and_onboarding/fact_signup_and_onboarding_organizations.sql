@@ -79,6 +79,16 @@ from
     {{ ref('dim_signup_and_onboarding_steps_organizations') }} as o
 where o.profile_type = 'organization'
 group by 1
+),
+
+remove_orgs_with_deel_accounts as (
+select distinct dorg.organization_id
+from {{ ref('dim_user') }} du
+left join {{ ref('dim_profile') }} dp on dp.user_id = du.user_id
+left join {{ ref('dim_organization') }} dorg on dorg.organization_id = dp.last_organization_id
+where (du.email like '%deel.com%' or du.email like '%deel.wtf%')
+and dorg.organization_id is not null
+and dp.profile_type = 'client'
 )
 
 select distinct
@@ -116,5 +126,9 @@ from {{ ref('dim_signup_and_onboarding_steps_organizations') }} dso
         on ido.organization_id = dso.organization_id
     left join completed_signup_but_no_onboarding_started nos
         on nos.organization_id = dso.organization_id
-    left join all_signup_and_onboarding_steps aso on aso.organization_id = dso.organization_id
+    left join all_signup_and_onboarding_steps aso
+        on aso.organization_id = dso.organization_id
+    left join remove_orgs_with_deel_accounts rda
+        on rda.organization_id = dso.organization_id
+where rda.organization_id is null -- removing orgs with deel client accounts (not created by a deel user and test accounts)
 order by 1

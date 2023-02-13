@@ -66,6 +66,16 @@ select
         when groups_minutes_spent_on_each_step = '7d<' then 14
     end as groups_minutes_spent_on_each_step_number
 from orgs
+),
+
+remove_orgs_with_deel_accounts as (
+select distinct dorg.organization_id
+from {{ ref('dim_user') }} du
+left join {{ ref('dim_profile') }} dp on dp.user_id = du.user_id
+left join {{ ref('dim_organization') }} dorg on dorg.organization_id = dp.last_organization_id
+where (du.email like '%deel.com%' or du.email like '%deel.wtf%')
+and dorg.organization_id is not null
+and dp.profile_type = 'client'
 )
 
 select
@@ -86,3 +96,6 @@ select
     fa.groups_minutes_spent_on_each_step,
     fa.groups_minutes_spent_on_each_step_number
 from final_aggregations fa
+left join remove_orgs_with_deel_accounts rda
+    on rda.organization_id = fa.last_organization_id
+where rda.organization_id is null

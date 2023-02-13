@@ -185,6 +185,13 @@ from {{ ref('dim_signup_and_onboarding_steps') }}
 group by 1
 having onboarding_steps = 0 and signup_completed = 1
 order by 1
+),
+
+remove_profiles_with_deel_emails as (
+select distinct dp.profile_id
+from {{ ref('dim_profile') }} dp
+left join {{ ref('dim_user') }} du on du.user_id = dp.user_id
+where (du.email like '%deel.com%' or du.email like '%deel.wtf%')
 )
 
 select
@@ -246,8 +253,11 @@ from
         on fcr.profile_id = p.profile_id and fcr.product = 'onboarding' and p.profile_type = 'contractor' and p.is_employee = 'false'
     left join completed_signup_but_no_onboarding_started nos
         on nos.profile_id = p.profile_id
+    left join remove_profiles_with_deel_emails rde
+        on rde.profile_id = p.profile_id
 where
     p.current_onboarding_step is not null
     and date_trunc('day', p.created_at) > '2022-04-20'
     and p.profile_type in ('client', 'contractor')
+    and rde.profile_id is null  --removing all profiles with deel emails (Deel employees/contractors and test accounts)
 qualify row_number() over (partition by p.profile_id order by p.created_at) = 1
