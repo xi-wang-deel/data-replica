@@ -492,6 +492,18 @@ view: dim_organization {
     sql: ${gp_contracts_active} ;;
   }
 
+  dimension: contracts_active_w_visa {
+    type: number
+     group_label: "Active contracts - dimension"
+    sql: ${TABLE}."count_total_contracts_active_w_work_visa" ;;
+  }
+
+  measure: count_contracts_active_w_visa {
+    type: sum
+    group_label: "Active contracts metrics"
+    sql: ${contracts_active_w_visa} ;;
+  }
+
   dimension: mrr {
     type: number
     group_label: "MRR - dimension"
