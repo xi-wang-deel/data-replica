@@ -196,31 +196,22 @@ view: fact_advances {
   #  MEASURES
   ######################
 
-  measure: count_advance_not_repaid_2_days_past_due_date {
+  measure: count_advance_is_within_grace_period {
     type: sum
     sql: case
-          when not ${is_repaid_within_2_days_past_due_date} then 1
+          when ${is_within_grace_period} then 1
           else 0
         end;;
     drill_fields: [contractor_id, status]
   }
 
-  measure: total_amount_not_repaid_2_days_past_due_date {
+  measure: total_amount_is_within_grace_period {
     type: sum
     sql: case
-          when not ${is_repaid_within_2_days_past_due_date} then ${advance_amount}
+          when ${is_within_grace_period} then ${advance_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    drill_fields: [contractor_id, status]
-  }
-
-  measure: count_is_overdue_for_over_2_days {
-    type: sum
-    sql: case
-          when ${is_overdue_for_over_2_days} then 1
-          else 0
-        end;;
     drill_fields: [contractor_id, status]
   }
 
