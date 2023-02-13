@@ -2120,6 +2120,20 @@ rr_final_risk_event_score as (
         and ifh.value is not null
 ),
 
+
+rr_final_risk_event_score as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_final_risk_event_score
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_12408'
+        and ifh.value is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
