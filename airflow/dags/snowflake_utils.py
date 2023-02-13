@@ -236,3 +236,83 @@ def delete_sql(schema, table, pks):
 
     commit;
     """
+
+
+def check_table_duplicates(
+    con: snowflake_connection(), table_name: str, unique_key: str
+) -> snowflake.connector.cursor:
+    """
+    takes a table name and its unique key and returns a cursor object.
+    """
+    cur = con.cursor()
+    logging.info(f"Checking for duplicates on {table_name}")
+    sql = f"""
+               select {unique_key}
+               from {table_name}
+               group by {unique_key}
+               having count(1) > 1
+           """
+    logging.debug(sql)
+    res = cur.execute(sql)
+    return res
+
+
+def remove_table_duplicates(
+    con: snowflake_connection(), table_name: str, unique_key: str
+) -> snowflake_connection().cursor():
+    """
+    removes duplicates from table
+    """
+    sql = f"select {unique_key}, count(1) as cnt\nfrom {table_name}\ngroup by {unique_key}"
+    cur = con.cursor()
+    join_key = ""
+    key_list = unique_key.split(",")
+
+    for key_col in key_list:
+        if key_col == key_list[-1]:
+            join_key += f"cte.{key_col} = t.{key_col}"
+        else:
+            join_key += f"cte.{key_col} = t.{key_col} and "
+    tmp_table = f"""
+                create or replace temp table {table_name}_temp
+                as
+                with cte as (
+                {sql}
+                )
+                select distinct t.*
+                from {table_name} as t
+                    inner join cte on {join_key};
+                """
+    delete_dupes = f"""
+                    delete from {table_name} as t using {table_name}_temp as cte where {join_key};
+                """
+    insert_distinct = f"""
+                insert into {table_name}
+                select *
+                from {table_name}_temp
+                """
+    logging.debug(tmp_table)
+    logging.debug(delete_dupes)
+    logging.debug(insert_distinct)
+    cur.execute("begin transaction;")
+
+    try:
+        cur.execute(tmp_table)
+        cur.execute(delete_dupes)
+        cur.execute(insert_distinct)
+        con.commit()
+    except snowflake.connector.ProgrammingError:
+        con.rollback()
+
+    # check if all duplicates were removed, if not prompt for manual action
+    res = check_table_duplicates(con, table_name, unique_key)
+    if res.rowcount > 0:
+        con.close()
+        raise Exception(
+            f"\nError processing {table_name}.\nDe-duplication didn't work."
+            f"\nProbably you have duplicate rows with different non-key values."
+            f"\nPerform de-duplication manually."
+            f"\n {sql}"
+        )
+    else:
+        logging.info("Duplicates successfully removed!")
