@@ -324,6 +324,7 @@ select
     ji.rr_actions_taken_to_remedy,
     ji.rr_describe_actions_taken,
     ji.rr_describe_planned_actions,
+    ji.rr_final_risk_event_score,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached,

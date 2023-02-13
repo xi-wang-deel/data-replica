@@ -1180,6 +1180,13 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.rr_describe_planned_actions ;;
   }
 
+  dimension: rr_final_risk_event_score {
+    type: string
+    label: "Final Risk Event Score"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_final_risk_event_score ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
