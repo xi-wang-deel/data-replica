@@ -495,7 +495,7 @@ view: dim_organization {
   dimension: contracts_active_w_visa {
     type: number
      group_label: "Active contracts - dimension"
-    sql: ${TABLE}."count_total_contracts_active_w_work_visa" ;;
+    sql: ${TABLE}."COUNT_TOTAL_CONTRACTS_ACTIVE_W_WORK_VISA" ;;
   }
 
   measure: count_contracts_active_w_visa {
