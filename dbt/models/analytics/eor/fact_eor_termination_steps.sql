@@ -122,10 +122,14 @@ select
     fee_and_adjustments_hours_to_confirmed,
     deposit_hours_to_confirmed,
 
-    hours_to_unenrollment_confirmed,
-    employee_experience_processing_time_hours,
     last_confirmed_step_confirmed_at,
     last_confirmed_step,
-    current_active_step
+    current_active_step,
+
+    hours_to_unenrollment_confirmed,
+    employee_experience_processing_time_hours,
+    employee_experience_processing_time_business_hours,
+    active_step_documents_duration_business_days
+
 
 from {{ ref('base_eor_termination_steps') }}

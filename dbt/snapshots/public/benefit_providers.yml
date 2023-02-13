@@ -1,7 +1,7 @@
 version: 2
 
 snapshots:
-  - name: benefit_providers_snapshots
+  - name: benefit_providers_snapshot
 
     columns:
       - name: benefit_provider_id
