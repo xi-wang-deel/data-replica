@@ -162,6 +162,7 @@ contracts_input as (
         count_if(fc.contract_type = 'eor' and fec.was_healthcare_ever_offered = true) as eor_contracts_healthcare_offered_count,
         count_if(fc.contract_type not in ('eor', 'employee') and fc.status in ('in_progress', 'processing_payment')) as noneor_contracts_count,
         count_if(fc.contract_type = 'eor') as total_eor_contracts_ever,
+        count_if(fc.has_work_visa = true) as total_contracts_ever_w_work_visa,
         count(*) as total_contracts_ever
     from
         {{ ref('fact_contracts') }} fc
@@ -214,7 +215,8 @@ active_contract_stats as (
         sum(ca.count_milestone_contracts_active) as count_milestone_contracts_active,
         sum(ca.count_fixed_contracts_active) as count_fixed_contracts_active,
         sum(ca.count_payg_contracts_active) as count_payg_contracts_active,
-        sum(ca.count_active_shielded_contracts) as count_shielded_contracts_active
+        sum(ca.count_active_shielded_contracts) as count_shielded_contracts_active,
+        sum(ca.count_total_contracts_active_w_work_visa) as count_total_contracts_active_w_work_visa
     from {{ ref('fact_client_activity') }} ca
     where
         to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
@@ -317,6 +319,8 @@ select distinct
     ci.noneor_contracts_count,
     ci.total_contracts_ever,
     ci.total_eor_contracts_ever,
+    ci.total_eor_contracts_ever_w_work_visa,
+    ci.total_contracts_ever_w_work_visa,
     iff(ci.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
     ecfo.sum_expected_contractors,
     ecfo.sum_expected_shield,
@@ -331,6 +335,7 @@ select distinct
     acs.count_payg_contracts_active,
     acs.count_shielded_contracts_active,
     gpc.count_gp_contracts_active,
+    acs.count_total_contracts_active_w_work_visa,
 
     -- Current MRR
     mrr.mrr_in_usd as sum_mrr,

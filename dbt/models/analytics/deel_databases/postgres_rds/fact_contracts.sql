@@ -213,6 +213,7 @@ select
     cs.is_main_income,
     cs.country_specific_check_items_done,
     cs.is_active_now,
+    bec.has_work_visa,
     cs.data,
     cs.created_at,
     cs.updated_at,
