@@ -319,7 +319,6 @@ select distinct
     ci.noneor_contracts_count,
     ci.total_contracts_ever,
     ci.total_eor_contracts_ever,
-    ci.total_eor_contracts_ever_w_work_visa,
     ci.total_contracts_ever_w_work_visa,
     iff(ci.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
     ecfo.sum_expected_contractors,
