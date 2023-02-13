@@ -303,7 +303,9 @@ select
         when invoice_payout_pred_current_month is not null then 'invoice prediction'
         when contract_payout_pred_current_month is not null then 'contract prediction'
         else 'undefined'
-    end as payout_forecast_type
+    end as payout_forecast_type,
+    pay.total_net_payment as net_payout_employee,
+    payout_amount_forecast - pay.total_net_payment as net_payout_remaining
 from
     contracts c
     left join payrolls pay
