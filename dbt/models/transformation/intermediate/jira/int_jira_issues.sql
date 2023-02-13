@@ -2102,7 +2102,7 @@ rr_describe_planned_actions as (
         left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        ifh.field_id = 'customfield_12408'
+        ifh.field_id = 'customfield_10305'
         and ifh.value is not null
 ),
 
@@ -2116,7 +2116,7 @@ rr_final_risk_event_score as (
         left join field_option as fo
             on fo.id::string = ifh.value::string
     where
-        ifh.field_id = 'customfield_10305'
+        ifh.field_id = 'customfield_12408'
         and ifh.value is not null
 ),
 
