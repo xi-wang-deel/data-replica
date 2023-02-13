@@ -91,6 +91,172 @@ view: fact_signup_and_onboarding_organizations {
 
 
 
+
+
+##### Signup & Onboarding steps #####
+
+##### Timestamps
+
+  dimension_group: user_registered_step_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."USER_REGISTERED_STEP_DATETIME" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: user_verified_step_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."USER_VERIFIED_STEP_DATETIME" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_team_created_step_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_TEAM_CREATED_STEP_DATETIME" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: profile_completed_step_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."PROFILE_COMPLETED_STEP_DATETIME" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: provide_your_company_details_step_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."PROVIDE_YOUR_COMPANY_DETAILS_STEP_DATETIME" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: create_a_contract_step_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATE_A_CONTRACT_STEP_DATETIME" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: set_up_a_payment_method_step_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."SET_UP_A_PAYMENT_METHOD_STEP_DATETIME" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: onboarding_completed_step_datetime {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ONBOARDING_COMPLETED_STEP_DATETIME" AS TIMESTAMP_NTZ) ;;
+  }
+
+
+##### If the step was completed or not
+
+  dimension: is_user_registered {
+    type: yesno
+    sql: ${TABLE}."IS_USER_REGISTERED" ;;
+  }
+
+  dimension: is_user_verified {
+    type: yesno
+    sql: ${TABLE}."IS_USER_VERIFIED" ;;
+  }
+
+  dimension: is_first_team_created {
+    type: yesno
+    sql: ${TABLE}."IS_FIRST_TEAM_CREATED" ;;
+  }
+
+  dimension: is_profile_completed {
+    type: yesno
+    sql: ${TABLE}."IS_PROFILE_COMPLETED" ;;
+  }
+
+  dimension: are_company_details_provided {
+    type: yesno
+    sql: ${TABLE}."ARE_COMPANY_DETAILS_PROVIDED" ;;
+  }
+
+  dimension: is_first_contract_created {
+    type: yesno
+    sql: ${TABLE}."IS_FIRST_CONTRACT_CREATED" ;;
+  }
+
+  dimension: is_payment_method_set_up {
+    type: yesno
+    sql: ${TABLE}."IS_PAYMENT_METHOD_SET_UP" ;;
+  }
+
+  dimension: is_onboarding_completed {
+    type: yesno
+    sql: ${TABLE}."IS_ONBOARDING_COMPLETED" ;;
+  }
+
+  dimension: all_onboarding_steps_completed {
+    type: yesno
+    sql: ${TABLE}."ALL_ONBOARDING_STEPS_COMPLETED" ;;
+  }
+
 ##### METRICS ######
 
 ##### GENERAL Metrics #####
@@ -105,6 +271,7 @@ view: fact_signup_and_onboarding_organizations {
     sql: ${organization_id} ;;
     drill_fields: []
   }
+
 
 
 ##### SIGNUP Metrics #####
@@ -339,6 +506,105 @@ view: fact_signup_and_onboarding_organizations {
     type: number
     value_format_name: percent_0
     sql:  ${count_activated_60days_after_onboarding} / nullif(${count_onboarding_completions},0);;
+  }
+
+
+
+###### How many orgs completed the respective steps
+
+  measure: count_user_registered_completions {
+    label: "Count User Registered Completions"
+    type: count_distinct
+    sql:  case when ${is_user_registered} = true then ${organization_id} end ;;
+  }
+
+  measure: count_user_verified_completions {
+    label: "Count User Verified Completions"
+    type: count_distinct
+    sql:  case when ${is_user_verified} = true then ${organization_id} end ;;
+  }
+
+  measure: count_is_first_team_created_completions {
+    label: "Count First Team Created Completions"
+    type: count_distinct
+    sql:  case when ${is_first_team_created} = true then ${organization_id} end ;;
+  }
+
+  measure: count_profile_completed_completions {
+    label: "Count Profile (Signup) Completions"
+    type: count_distinct
+    sql:  case when ${is_profile_completed} = true then ${organization_id} end ;;
+  }
+
+  measure: count_are_company_details_provided_completions {
+    label: "Count Company Details Provided Completions"
+    type: count_distinct
+    sql:  case when ${are_company_details_provided} = true then ${organization_id} end ;;
+  }
+
+  measure: count_is_first_contract_created_completions {
+    label: "Count First Contract Completions"
+    type: count_distinct
+    sql:  case when ${is_first_contract_created} = true then ${organization_id} end ;;
+  }
+
+  measure: count_is_payment_method_set_up_completions {
+    label: "Count Payment Method Completions"
+    type: count_distinct
+    sql:  case when ${is_payment_method_set_up} = true then ${organization_id} end ;;
+  }
+
+
+###### How many orgs DID NOT complete the respective onboarding steps
+
+##### Metrics
+
+  measure: count_are_company_details_provided_not_completed {
+    label: "Metric - Count Company Details Provided Not Completed"
+    type: count_distinct
+    group_label: "Onboarding Steps - Not Completed"
+    sql:  case when ${is_profile_completed} = true and ${are_company_details_provided} = false and (${is_first_contract_created} = true or ${is_payment_method_set_up} = true) then ${organization_id} end ;;
+  }
+
+  measure: count_is_first_contract_created_not_completed {
+    label: "Metric - Count First Contract Not Completed"
+    type: count_distinct
+    group_label: "Onboarding Steps - Not Completed"
+    sql:  case when ${is_profile_completed} = true and ${is_first_contract_created} = false and (${are_company_details_provided} = true or ${is_payment_method_set_up} = true) then ${organization_id} end ;;
+  }
+
+  measure: count_is_payment_method_set_up_not_completed {
+    label: "Metric - Count Payment Method Not Completed"
+    type: count_distinct
+    group_label: "Onboarding Steps - Not Completed"
+    sql:  case when ${is_profile_completed} = true and ${is_payment_method_set_up} = false and (${is_first_contract_created} = true or ${are_company_details_provided} = true) then ${organization_id} end ;;
+  }
+
+
+##### Ratios
+
+  measure: company_details_provided_not_completed_out_of_total_onboarded {
+    label: "Ratio - Company Detailes Provided Not completed over Total Onboarded"
+    type: number
+    group_label: "Onboarding Steps - Not Completed"
+    value_format_name: percent_0
+    sql:  ${count_are_company_details_provided_not_completed} / nullif(${count_signup_completions},0);;
+  }
+
+  measure: first_contract_not_completed_out_of_total_onboarded {
+    label: "Ratio - First Contract Not Completed over Total Onboarded"
+    type: number
+    group_label: "Onboarding Steps - Not Completed"
+    value_format_name: percent_0
+    sql:  ${count_is_first_contract_created_not_completed} / nullif(${count_signup_completions},0);;
+  }
+
+  measure: payment_method_not_completed_out_of_total_onboarded {
+    label: "Ratio - Payment Method Not Completed over Total Onboarded"
+    type: number
+    group_label: "Onboarding Steps - Not Completed"
+    value_format_name: percent_0
+    sql:  ${count_is_payment_method_set_up_not_completed} / nullif(${count_signup_completions},0);;
   }
 
 
