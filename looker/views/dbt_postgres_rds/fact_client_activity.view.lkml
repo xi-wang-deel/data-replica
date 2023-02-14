@@ -45,6 +45,13 @@ view: client_activity {
     description: "Active contracts on a given day."
   }
 
+  dimension: count_total_contracts_active_w_visa {
+    type: number
+    sql: ${TABLE}."COUNT_TOTAL_CONTRACTS_ACTIVE_W_WORK_VISA" ;;
+    description: "Active contracts on a given day with work visa."
+    hidden: yes
+  }
+
   dimension: count_unique_contracts_active {
     type: number
     sql: ${TABLE}."COUNT_UNIQUE_CONTRACTS_ACTIVE" ;;
@@ -208,6 +215,14 @@ view: client_activity {
     sql: ${count_total_contracts_active} ;;
     drill_fields: [day_date, client_id, client.name,organization.company_name]
     description: "Active contracts on a given day."
+  }
+
+  measure: active_contracts_w_visa {
+    type: sum
+    precision: 2
+    sql: ${count_total_contracts_active_w_visa} ;;
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
+    description: "Active contracts on a given day with a work visa."
   }
 
   measure: avg_active_contracts {

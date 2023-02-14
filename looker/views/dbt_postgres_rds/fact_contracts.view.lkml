@@ -38,6 +38,11 @@ view: fact_contracts {
     sql: ${TABLE}."IS_SHIELDED" ;;
   }
 
+  dimension: has_work_visa {
+    type: yesno
+    sql: ${TABLE}."has_work_visa" ;;
+  }
+
   dimension: team_id {
     type: number
     sql: ${TABLE}."TEAM_ID" ;;
