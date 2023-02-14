@@ -92,10 +92,18 @@ healthcare_enrollments_monthly as (
         ecb.status as enrollment_status
     from
         {{ ref('eor_contract_benefits_snapshot') }} ecb  -- first created_at field on '2023-01-09'
-        left join {{ active_snapshot('eor_contract_snapshot') }} ec on ec.eor_contract_id = ecb.eor_contract_id
+        left join {{ active_snapshot('eor_contract_snapshot') }} ec 
+            on ec.eor_contract_id = ecb.eor_contract_id
+        left join {{ ref('dim_provider_plans') }} pp
+            on ecb.client_selected_plan_id = pp.provider_plan_id
+        left join {{ ref('dim_benefit_providers') }} bp
+            on pp.benefit_provider_id = bp.benefit_provider_id
+        left join {{ ref('dim_benefits') }} ben
+            on bp.benefit_id = ben.benefit_id
         join dates
     where
         ecb.deleted_at is null
+        and ben.benefit_id = 1  -- 1 is healthcare, 2 is pension
         and ecb._fivetran_deleted = false
         and ecb.dbt_valid_from = (
             select max(i.dbt_valid_from)
