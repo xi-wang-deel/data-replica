@@ -40,7 +40,7 @@ view: fact_contracts {
 
   dimension: has_work_visa {
     type: yesno
-    sql: ${TABLE}."has_work_visa" ;;
+    sql: ${TABLE}."HAS_WORK_VISA" ;;
   }
 
   dimension: team_id {
@@ -789,6 +789,13 @@ view: fact_contracts {
   measure: count {
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: count_contracts_w_visa {
+    type: sum
+    group_label: "Global mobility measures"
+    sql: case when ${has_work_visa} = 'true' then 1 else 0 end ;;
+    drill_fields: [details*]
   }
 
   measure: count_salary_match {
