@@ -39,7 +39,7 @@ view: fact_contracts {
   }
 
   dimension: has_work_visa {
-    type: string
+    type: yesno
     sql: ${TABLE}."has_work_visa" ;;
   }
 
