@@ -12,7 +12,5 @@ models:
         description: "Primary key - the unique identifier for every email"
         tests:
           - not_null
-          - unique:
-              config:
-                severity: warn
+          - unique
 
