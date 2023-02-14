@@ -63,7 +63,7 @@ full outer join all_platform_data p
     and l.day::date = p.day::date
 left join --analytics.dbt_marketing.dim_campaign cp
     {{ ref('dim_campaign') }} cp
-    on cp.campaign_name = l.campaign_name
-    and cp.channel_group = l.channel_group
-    and cp.channel = l.channel
+    on cp.campaign_name = coalesce(l.campaign_name, p.campaign_name)
+    and cp.channel_group = coalesce(l.channel_group, p.channel_group)
+    and cp.channel = coalesce(l.channel, p.channel)
 group by 1,2,3,4,5,6,7,8,9,10,11
