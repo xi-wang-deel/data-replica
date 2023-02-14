@@ -302,7 +302,7 @@ from merged
     left join {{ active_snapshot('provider_plans_snapshot') }} hp
         on merged.employee_selected_health_plan_id = hp.provider_plan_id
     left join {{ active_snapshot('benefit_providers_snapshot') }} hprov
-        on hp.benefit_provider_id  = hprov.benefit_provider_id
+        on hp.benefit_provider_id = hprov.benefit_provider_id
     where merged.event_timestamp >= '2023-01-01'
 
 )
