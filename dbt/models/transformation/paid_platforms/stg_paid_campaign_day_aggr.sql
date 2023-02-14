@@ -127,6 +127,20 @@ with unioned as (
         sum(amount_usd) as amount_usd
     from {{ ref('stg_capterra_day_country_aggr') }}
     {{ dbt_utils.group_by(n=5) }}
+        union
+    select
+        day,
+        campaign_id::string as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        sum(clicks) as clicks,
+        sum(impressions) as impressions,
+        sum(engagements) as engagements,
+        sum(conversions) as conversions,
+        sum(amount_usd) as amount_usd
+    from {{ ref('stg_tiktok_ad_day_aggr') }}
+    {{ dbt_utils.group_by(n=5) }}
 )
 
 select

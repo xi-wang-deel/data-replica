@@ -4,7 +4,6 @@
   })
 }}
 
-
 select
     date as day,
     ad_name,
@@ -20,4 +19,4 @@ select
     sum(cost) as amount_usd
 from
     {{ source('funnel__nig9bo63rtl_nmjzfyy', 'quora') }}
-    {{ dbt_utils.group_by(n=7) }}
+{{ dbt_utils.group_by(n=7) }}
