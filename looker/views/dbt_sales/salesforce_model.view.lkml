@@ -480,6 +480,11 @@ view: salesforce_model {
     sql: ${TABLE}."WEBSITE" ;;
   }
 
+  dimension: partner_priority {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."PARTNER_PRIORITY" ;;
+  }
 
   dimension_group: account_created_date {
     group_label: "Accounts"
