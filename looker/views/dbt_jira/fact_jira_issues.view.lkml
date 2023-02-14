@@ -1056,6 +1056,20 @@ dimension_group: sla_start_timer{
 #  GLOBAL MOBILITY MEASURES    #
 ################################
 
+measure: count_qualified_leads {
+  group_label: "GM Measures"
+  type: sum
+  sql:
+    case
+      when ${status_name} in ('Visa To Do', 'Solved', 'Done') then 1
+      else 0
+    end ;;
+  drill_fields: [issue_detail*]
+}
+
+
+
+
 
 ################################
 #  RISK REPORTING DIMENSIONS  #

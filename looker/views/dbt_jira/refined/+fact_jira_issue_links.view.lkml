@@ -8,4 +8,15 @@ view: +fact_jira_issue_links {
 
   }
 
+  measure: count_related_gm_issues {
+    type: sum
+    sql:
+      case
+        when ${related_issue_project_key} = 'GM' then 1
+        else 0
+      end ;;
+    description: "sum of related Global Mobility issues"
+
+  }
+
 }
