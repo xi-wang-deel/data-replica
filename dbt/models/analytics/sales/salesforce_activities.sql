@@ -12,6 +12,7 @@ select
     created_by_id,
     created_date,
     end_date,
+    end_date_time,
     prev_end_date_for_owner_and_what,
     gap_in_minutes_between_activities,
     last_modified_by_id,
@@ -33,6 +34,8 @@ select
     subject,
     description,
     activity_date,
+    inbound_product_interest,
+    response_status_cp,
 
     _fivetran_synced
 from
