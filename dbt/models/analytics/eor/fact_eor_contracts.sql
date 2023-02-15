@@ -380,6 +380,14 @@ terminations as (
     where t.status != 'CANCELLED'
         and t.deleted_at is null
     qualify row_number() over(partition by t.eor_contract_id order by t.created_at desc) = 1
+),
+
+has_invoices_w_mobility_revenue as (
+    select
+        distinct contract_id
+    from
+        {{ ref('fact_eor_revenues') }}
+    where mobility_revenue_usd > '0'
 )
 
 select
@@ -482,6 +490,11 @@ select
     ec.severance_accrual_status,
     ec.severance_accrual_paid_months,
     ec.severance_accrual_total_months,
+    -- Mobility Fields
+    case
+        when himr.contract_id is not null then true
+        else false
+    end as has_mobility_revenue,
 
     -- Termination related fields
     t.termination_requested_at,
@@ -610,3 +623,5 @@ from
         on heana.eor_contract_id = ec.eor_contract_id
     left join terminations t
         on t.eor_contract_id = ec.eor_contract_id
+    left join has_invoices_w_mobility_revenue himr
+        on himr.contract_id = ec.contract_id
