@@ -264,7 +264,9 @@ organization_churn as (
                 and ((ifnull(contracts_new_inclusive, 0) + ifnull(contracts_returning, 0)) = contracts_realized)
                 and lag(contracts_realized) over (partition by organization_id order by analysed_month) = 0 then 'return after risk'
             when is_org_first_month = false and contracts_expected = 0 and ifnull(contracts_new_inclusive, 0) = contracts_realized then 'return after churn'
-            when round((mrr_realized + (ifnull(mrr_flat, 0) * -1)) - mrr_expected, 2) between -1 and 1 then 'flat' -- use between boundary due to rounding
+            when
+                round((mrr_realized + (ifnull(mrr_flat, 0) * -1)) - mrr_expected, 2) between -1 and 1 -- use between boundary due to rounding
+                    or mrr_realized = mrr_expected then 'flat'
             when mrr_realized > mrr_expected then 'growth'
             when mrr_realized < mrr_expected then 'contraction'
         end as organization_activity_type,

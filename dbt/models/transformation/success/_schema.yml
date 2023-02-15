@@ -57,6 +57,10 @@ models:
       - name: contract_activity_type
         description: |
           {{ doc("int_churn_contracts__contract_activity_type") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
 
       - name: is_contract_churn_final
         description: |
@@ -65,6 +69,10 @@ models:
       - name: organization_activity_type
         description: |
           {{ doc("int_churn_contracts__organization_activity_type") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
 
       - name: is_org_churn_final
         description: |
