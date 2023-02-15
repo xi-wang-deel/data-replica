@@ -25,6 +25,7 @@ with unique_question_spine as (
         ca.parent_id
     from
         {{ ref("stg_legalpad_product__customeranswer") }} as ca
+    qualify row_number() over (partition by unique_id order by unique_id) = 1
 )
 
 select *
