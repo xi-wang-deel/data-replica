@@ -67,10 +67,11 @@ def get_json(data_str: str, column_list: set):
 
     final_list = []
     for x in data_str.split("\n"):
-        fx = json.loads(x)
-        final_list.append(fx)
-        for key in fx.keys():
-            column_list.add(key)
+        if x:
+            fx = json.loads(x)
+            final_list.append(fx)
+            for key in fx.keys():
+                column_list.add(key)
 
     return final_list, column_list
 
@@ -87,6 +88,7 @@ dag = DAG(
     schedule_interval="0 */4 * * *",
     tags=["api", "datadog", "s3"],
     default_args=default_args,
+    max_active_runs=1,
     description="Load datadog logs from s3 location",
     catchup=False,
 )
