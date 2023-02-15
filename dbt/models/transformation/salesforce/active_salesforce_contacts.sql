@@ -80,6 +80,7 @@ select
     o.sales_qualified_date,
     o.opp_type,
     iff(c.meeting_type_cp_c = 'HRIS - Inbound Demo' or e.id is not null, true, false) as has_hr_demo,
+    c.no_show_cp_c as is_no_show,
     max(date(get(u.lastlogindata, 'google'))) as last_login_google,
     max(date(get(u.lastlogindata, 'password'))) as last_login_password,
     max(date(get(u.lastlogindata, 'totp'))) as last_login_totp,
@@ -115,4 +116,4 @@ where c.name not ilike '%test%'
     and c.email not ilike '%test%'
     and c.email not ilike '%deel%'
     and c.is_deleted = false
-{{ dbt_utils.group_by(n=33) }}
+{{ dbt_utils.group_by(n=34) }}
