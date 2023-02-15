@@ -25,6 +25,8 @@ log-path: "/tmp/dbt_logs"
 
 clean-targets:                  # directories to be removed by `dbt clean`
   - "/tmp/dbt_target"
+  - "target"
+  - "packages"
 
 
 # Configuring models

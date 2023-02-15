@@ -69,7 +69,7 @@ steps:
     RAW_DB: RAW
 
 - name: build dbt
-  image: fishtownanalytics/dbt:1.0.0
+  image: python:3.7.10-slim
   depends_on:
     - dbt config
   when:
@@ -77,10 +77,11 @@ steps:
       - push
   commands:
     - |
+      pip3 -q install -r orchestration/build_dbt/requirements.txt 
       dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
       dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
       dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-      dbt docs generate  --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+      dbt docs generate --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
   environment:
     &snowflake-env-vars
     SNOWFLAKE_ANALYTICS_DB: ANALYTICS
