@@ -34,20 +34,23 @@ def dbt_models() -> set:
     """Returns a set of the current dbt models in prod"""
     data = get_manifest()
     wanted = set(["model", "seed", "snapshot"])
-    return set(
-        [
-            node.split(".")[-1].lower()
-            for node in data["nodes"].keys()
-            if node.split(".")[0] in wanted
-        ]
-    )
+    model_list = []
+    for node, value in data["nodes"].items():
+        if node.split(".")[0] in wanted:
+            table = node.split(".")[-1].lower()
+            schema = value["schema"].lower()
+            database = value["database"].lower()
+            model_list.append(database + "." + schema + "." + table)
+
+    return set(model_list)
 
 
 def snowflake_objs(cur) -> list:
     """Returns a list of the current Snowflake objects in prod"""
     sql = """
         select
-            table_name, table_type, table_catalog, table_schema
+            lower(concat('{db}.',TABLE_SCHEMA,'.',table_name)) as full_table_name, table_type,
+            table_catalog, table_schema, table_name
         from
             {db}.information_schema.tables
         where
@@ -101,10 +104,17 @@ def drop_obsolete_models() -> str:
     cur = con.cursor()
 
     try:
+        model_exceptions = set(
+            Variable.get("OBSOLETE_MODELS_EXCEPTIONS", "").split(",")
+        )
         models = dbt_models()
         objs = snowflake_objs(cur)
 
-        old_models = [obj for obj in objs if obj[0].lower() not in models]
+        old_models = [
+            obj
+            for obj in objs
+            if obj[0].lower() not in models and obj[4].lower() not in model_exceptions
+        ]
         if not old_models:
             return "No obsolete objects!"
 
