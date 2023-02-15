@@ -167,40 +167,50 @@ invoices as (
     order by 1, 2 desc
 ),
 
-payroll_base as ( -- get unique report by contract_oid
-    select *
-    from {{ ref('stg_deel_public_eor__payroll_report_rows') }} prr
-    where date_trunc('month', prr.pay_cycle_start) = date_trunc('month', current_date())
-    qualify row_number() over (partition by contract_oid order by created_at desc) = 1
+payroll_base as ( -- get unique report by contract_oid and pay_cycle
+    select 
+        c.contract_id,
+        prr.*
+    from 
+        {{ ref('stg_deel_public_eor__payroll_report_rows') }} prr
+        left join {{ ref('stg_deel_public_eor__payroll_reports') }} pr 
+            on pr.id = prr.payroll_report_id
+        left join {{ ref('fact_contracts') }} c
+            on prr.contract_oid = c.contract_oid
+    where 
+        (pr.icp_id not in (6, 77) 
+            or pr.icp_id is null)
+        and c.contract_type = 'eor'
+    qualify row_number() over (partition by prr.contract_oid, prr.pay_cycle_start order by prr.created_at desc) = 1
 ),
 
 payrolls as (
     select 
-        c.contract_id,
-        date_trunc('month', prr.pay_cycle_start) as month, 
-        prr.employee_country,
-        prr.payroll_currency,
-        sum(coalesce(prr.net_payment, 0)) as total_net_payment,
-        sum(coalesce(prr.pay_period_salary, 0)) as total_pay_period_salary,
+        contract_id,
+        date_trunc('month', pay_cycle_start) as month, 
+        employee_country,
+        payroll_currency,
+        sum(coalesce(net_payment, 0)) as total_net_payment,
+        sum(coalesce(pay_period_salary, 0)) as total_pay_period_salary,
         -- Totals
-        sum(coalesce(prr.allowance, 0)) as total_allowance,
-        sum(coalesce(prr.bonus, 0)) as total_bonus,
-        sum(coalesce(prr.employee_pension_contribution, 0)) as total_employee_pension_contribution,
-        sum(coalesce(prr.expense, 0)) as total_expense,
+        sum(coalesce(allowance, 0)) as total_allowance,
+        sum(coalesce(bonus, 0)) as total_bonus,
+        sum(coalesce(employee_pension_contribution, 0)) as total_employee_pension_contribution,
+        sum(coalesce(expense, 0)) as total_expense,
         -- 	sum(health_insurance_dependents) as total_health_insurance_dependents,
-        sum(coalesce(prr.off_cycle, 0)) as total_off_cycle,
-        sum(coalesce(prr.signing_bonus, 0)) as total_signing_bonus,
+        sum(coalesce(off_cycle, 0)) as total_off_cycle,
+        sum(coalesce(signing_bonus, 0)) as total_signing_bonus,
         -- Liabilities
-        sum(coalesce(prr.employer_contributions, 0)) as total_employer_contributions,
+        sum(coalesce(employer_contributions, 0)) as total_employer_contributions,
         -- 	sum(health_allowance) as total_health_allowance,
         -- 	allowance subset of health_benefit
-        sum(coalesce(prr.health_benefit, 0)) as total_health_benefit,
-        sum(coalesce(prr.pension, 0)) as total_pension,
+        sum(coalesce(health_benefit, 0)) as total_health_benefit,
+        sum(coalesce(pension, 0)) as total_pension,
         -- Terminations
-        sum(coalesce(prr.severance_amount, 0)) as total_severance_amount,
+        sum(coalesce(severance_amount, 0)) as total_severance_amount,
         -- 	sum(vacation_allowance) as total_vacation_allowance,
-        sum(coalesce(prr.vacation_accrual_payout, 0)) as total_vacation_accrual_payout,
-        sum(coalesce(prr.severance_payout, 0)) as total_severance_payout,
+        sum(coalesce(vacation_accrual_payout, 0)) as total_vacation_accrual_payout,
+        sum(coalesce(severance_payout, 0)) as total_severance_payout,
         round(total_pay_period_salary + 
             total_allowance +
             total_bonus + 
@@ -214,14 +224,7 @@ payrolls as (
             total_severance_payout, 2)
             as total_payroll_payout
     from
-        payroll_base prr
-        join {{ ref('stg_deel_public_eor__payroll_reports') }} pr 
-            on pr.id = prr.payroll_report_id
-        left join {{ ref('fact_contracts') }} c
-            on prr.contract_oid = c.contract_oid
-    where 
-        pr.icp_id not in (6, 77)
-        and c.contract_type = 'eor'
+        payroll_base
     group by 1,2,3,4
     order by 1, 2 desc
 )
@@ -261,10 +264,10 @@ select
         else 1
     end as prorata_multiplier,
     -- Payrolls
-    pay.total_payroll_payout,
+    p0.total_payroll_payout,
     -- Invoices
     i0.total_amount as invoice_payin_amount_current_month,
-    pay.total_payroll_payout + contract_management_fee as payroll_payin_amount_current_month,
+    p0.total_payroll_payout + contract_management_fee as payroll_payin_amount_current_month,
     coalesce(i1.total_payin_recurr, 0) + coalesce(i2.total_payin_recurr, 0) + coalesce(i3.total_payin_recurr, 0) as invoice_payin_amount_last_3_months,
     iff(i1.total_payin_recurr is null, 0, 1) + iff(i2.total_payin_recurr is null, 0, 1) + iff(i3.total_payin_recurr is null, 0, 1) as invoice_payin_notnull_last_3_months,
     coalesce(i1.total_management_fee, 0) + coalesce(i2.total_management_fee, 0) + coalesce(i3.total_management_fee, 0) as management_fee_last_3_months,
@@ -294,9 +297,12 @@ select
         else 'undefined'
     end as payin_forecast_type,
     i0.total_payout as invoice_payout_amount_current_month,
-    pay.total_payroll_payout as payroll_payout_amount_current_month,
+    p0.total_payroll_payout as payroll_payout_amount_current_month,
     coalesce(i1.total_payin_recurr, 0) + coalesce(i2.total_payin_recurr, 0) + coalesce(i3.total_payin_recurr, 0) as invoice_payout_amount_last_3_months,
     iff(i1.total_payin_recurr is null, 0, 1) + iff(i2.total_payin_recurr is null, 0, 1) + iff(i3.total_payin_recurr is null, 0, 1) as invoice_payout_notnull_last_3_months,
+    coalesce(p1.total_net_payment, 0) + coalesce(p2.total_net_payment, 0) + coalesce(p3.total_net_payment, 0) as net_payment_last_3_months,
+    iff(p1.total_net_payment is null, 0, 1) + iff(p2.total_net_payment is null, 0, 1) + iff(p3.total_net_payment is null, 0, 1) as net_payment_notnull_last_3_months,
+    round(iff(net_payment_notnull_last_3_months = 0, null, net_payment_last_3_months / net_payment_notnull_last_3_months), 2) as net_payment_pred_current_month,
     prorata_multiplier * round(iff(invoice_payin_notnull_last_3_months = 0, null, invoice_payin_amount_last_3_months / invoice_payin_notnull_last_3_months), 2) + 
         contract_signing_bonus +
         contract_severance_amount +
@@ -317,13 +323,22 @@ select
         when contract_payout_pred_current_month is not null then 'contract prediction'
         else 'undefined'
     end as payout_forecast_type,
-    pay.total_net_payment as net_payout_employee,
-    payout_amount_forecast - pay.total_net_payment as net_payout_remaining
+    coalesce(p0.total_net_payment, net_payment_pred_current_month, payout_amount_forecast * 0.7) as net_payout_employee,
+    payout_amount_forecast - net_payout_employee as net_payout_remaining
 from
     contracts c
-    left join payrolls pay
-        on c.contract_id = pay.contract_id
-        and pay.month = date_trunc('month', current_date())
+    left join payrolls p0
+        on c.contract_id = p0.contract_id
+        and p0.month = date_trunc('month', current_date())
+    left join payrolls p1
+        on c.contract_id = p1.contract_id
+        and p1.month = date_trunc('month', current_date() - interval '1 month')
+    left join payrolls p2
+        on c.contract_id = p2.contract_id
+        and p2.month = date_trunc('month', current_date() - interval '2 month')
+    left join payrolls p3
+        on c.contract_id = p3.contract_id
+        and p3.month = date_trunc('month', current_date() - interval '3 month')
     left join invoices i0
         on c.contract_id = i0.contract_id
         and i0.invoice_issue_month = date_trunc('month', current_date())
