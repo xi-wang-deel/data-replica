@@ -99,4 +99,5 @@ from
 where 
     ec.is_fully_countersigned = true
     and is_insurer_list = true
-    and ben.benefit_id = 1  -- 1 is healthcare, 2 is pension
+    -- 1 is healthcare, 2 is pension
+    and ben.benefit_id = 1
