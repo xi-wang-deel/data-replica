@@ -900,7 +900,7 @@ view: tickets{
     sql: ${TABLE}.last_agent_comment_created_at ;;
   }
 
-    dimension_group: last_requestor_comment_created_at {
+  dimension_group: last_requestor_comment_created_at {
     type: time
     datatype: timestamp
     timeframes: [
@@ -909,6 +909,18 @@ view: tickets{
       time
     ]
     sql: ${TABLE}.last_requestor_comment_created_at ;;
+  }
+
+  dimension: hours_since_last_agent_comment {
+    type: number
+    sql: datediff(minute, ${last_agent_comment_created_at_time}, current_timestamp()) / 60  ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: hours_since_last_requestor_comment {
+    type: number
+    sql: datediff(minute, ${last_requestor_comment_created_at_time}, current_timestamp()) / 60  ;;
+    value_format_name: duration_hours
   }
 
   dimension_group: last_employee_experience_comment_created_at {
@@ -962,14 +974,14 @@ view: tickets{
   }
 
   dimension: number_of_comments {
-     type: number
-     sql: ${TABLE}.number_of_comments;;
-   }
+    type: number
+    sql: ${TABLE}.number_of_comments;;
+  }
 
-   dimension: number_of_ex_comments {
-     type: number
-     sql: ${TABLE}.number_of_ex_comments ;;
-   }
+  dimension: number_of_ex_comments {
+    type: number
+    sql: ${TABLE}.number_of_ex_comments ;;
+  }
 
   dimension: times_reopened {
     type: number
@@ -977,17 +989,17 @@ view: tickets{
   }
 
   measure: median_times_reopened {
-     type: number
-     sql: median(${times_reopened}) ;;
-     drill_fields: [ticket_detail*]
-   }
+    type: number
+    sql: median(${times_reopened}) ;;
+    drill_fields: [ticket_detail*]
+  }
 
-   measure: avg_times_reopened {
-     type: average
-     value_format: "0.00"
-     sql: ${times_reopened} ;;
-     drill_fields: [ticket_detail*]
-   }
+  measure: avg_times_reopened {
+    type: average
+    value_format: "0.00"
+    sql: ${times_reopened} ;;
+    drill_fields: [ticket_detail*]
+  }
 
   #### TIME TO X fields ####
 
@@ -1021,9 +1033,9 @@ view: tickets{
     type: number
     value_format: "[hh]:mm:ss"
     sql: case when (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 >= 0)
-    then (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0)
-    else 0
-    end;;
+          then (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0)
+          else 0
+          end;;
     group_label: "Processing times"
   }
 
@@ -1074,13 +1086,13 @@ view: tickets{
     type: number
     value_format: "[hh]:mm:ss"
     sql: case when (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 >= 0)
-    then (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0)
-    else 0
-    end;;
+          then (1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0)
+          else 0
+          end;;
     group_label: "Processing times"
   }
 
-      #1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 ;;
+  #1.00 * TIMESTAMPDIFF(seconds,coalesce(${tickets_norah_history_fact.initially_assigned_raw},${tickets_history_fact.initially_assigned_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw}))/ 86400.0 ;;
 
 
 
@@ -1126,23 +1138,23 @@ view: tickets{
 
 ### proxy calculation for chats 1st assigment (temporary)
 
- #dimension: days_to_chats_proxy_first_assigment {
- #  type: number
- #  sql: 1.00 * DATEDIFF(day,${created_date}, ${tickets_history_fact.chats_proxy_first_assigment_date}) ;;
- #  group_label: "Processing times"
- #}
+  #dimension: days_to_chats_proxy_first_assigment {
+  #  type: number
+  #  sql: 1.00 * DATEDIFF(day,${created_date}, ${tickets_history_fact.chats_proxy_first_assigment_date}) ;;
+  #  group_label: "Processing times"
+  #}
 
- #dimension: minutes_to_chats_proxy_first_assigment {
- #  type: number
- #  sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
- #  group_label: "Processing times"
- #}
+  #dimension: minutes_to_chats_proxy_first_assigment {
+  #  type: number
+  #  sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
+  #  group_label: "Processing times"
+  #}
 
- #dimension: hours_to_chats_proxy_first_assigment {
- #  type: number
- #  sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
- #  group_label: "Processing times"
- #}
+  #dimension: hours_to_chats_proxy_first_assigment {
+  #  type: number
+  #  sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw}, ${tickets_history_fact.chats_proxy_first_assigment_raw}) ;;
+  #  group_label: "Processing times"
+  #}
 
 
   ######## Calculation for CSM Inboxes
@@ -2672,9 +2684,9 @@ view: tickets{
   }
 
   dimension: agent_who_first_solved {
-     type: string
-     sql: ${TABLE}.first_solver_name ;;
-   }
+    type: string
+    sql: ${TABLE}.first_solver_name ;;
+  }
 
   dimension: first_ever_assignee_name {
     type: string
@@ -2736,9 +2748,9 @@ view: tickets{
           else true
           end ;;
     description: "Requestor: Anilcan, exclude following custom root causes prior 14th November 2022:
-      eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance,
-      eor__managing_existing_contract__eor_invoices__off-cycle_invoice,
-      eor__managing_existing_contract__payslip__item_clarification"
+    eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance,
+    eor__managing_existing_contract__eor_invoices__off-cycle_invoice,
+    eor__managing_existing_contract__payslip__item_clarification"
   }
 
   dimension: sf_tier {
@@ -3147,12 +3159,12 @@ view: tickets{
     value_format_name: duration_hours
   }
 
- dimension: ex_is_one_touch_solved {
-   group_label: "HRX dimensions"
-   type: yesno
-   sql: coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets.number_of_ex_comments}, 0) = 1 and ${is_solved} = true;;
-   description: "Ticket is solved after only one response from EX specialist."
- }
+  dimension: ex_is_one_touch_solved {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: coalesce(${tickets_escalations_to_emp_exp.count_comments_from_ex}, ${tickets.number_of_ex_comments}, 0) = 1 and ${is_solved} = true;;
+    description: "Ticket is solved after only one response from EX specialist."
+  }
 
   dimension: ex_is_first_assignment_inside_sla {
     group_label: "HRX dimensions"
@@ -3198,7 +3210,7 @@ view: tickets{
     value_format_name: duration_hours
   }
 
-    dimension: ex_hours_from_last_comment_to_now {
+  dimension: ex_hours_from_last_comment_to_now {
     group_label: "HRX dimensions"
     type: number
     sql: datediff(minute, ${tickets_escalations_to_emp_exp.last_comment_created_raw}, current_timestamp())/60 ;;
@@ -3220,6 +3232,44 @@ view: tickets{
     sql: datediff(hour, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/24 ;;
     description: "Time in days from last EX comment or update to now."
     value_format_name: duration_days
+  }
+
+  dimension: time_from_created_to_now_business_hours {
+    type: number
+    sql: ${TABLE}.time_from_created_to_now_business_hours ;;
+    group_label: "HRX dimensions"
+    value_format_name: duration_hours
+    description: "Time in business hours (weekends excluded) from created to now."
+  }
+
+
+  dimension: time_from_created_to_now_hours {
+    type: number
+    sql: ${TABLE}.time_from_created_to_now_hours ;;
+    group_label: "HRX dimensions"
+    value_format_name: duration_hours
+    description: "Time in hours from created to now."
+  }
+
+  dimension: hrx_daily_tasks_is_high_time {
+    type: yesno
+    sql: case
+            when ${status} in ('open', 'new') and ${ex_first_response_raw} is null then ${time_from_created_to_now_business_hours} > 24
+            when ${status} in ('open', 'new') and ${ex_first_response_raw} is not null and ${ex_first_resolution_raw} is null then ${time_from_created_to_now_business_hours} > 48
+            when ${status} in ('open', 'new') and ${ex_first_response_raw} is not null and ${ex_first_resolution_raw} is not null then ${time_from_created_to_now_business_hours} > 120
+        end ;;
+    group_label: "HRX dimensions"
+    description: "Flag - is high time reached:
+    - if not responded for over 24h
+    - if responded but not first resolved for over 48h
+    - if responded and firts resolved but still acitonable for over 5 days"
+  }
+
+  dimension: hrx_daily_tasks_is_aged_or_expired {
+    type: yesno
+    sql: ${time_from_created_to_now_hours} > 14 * 24 and ${status} in ('open', 'new', 'hold', 'pending');;
+    group_label: "HRX dimensions"
+    description: "Flag - is aged or expired - created over 14 days ago."
   }
 
 
@@ -3492,6 +3542,7 @@ view: tickets{
     label: "Count Tickets"
     type: count
     drill_fields: [ticket_detail*]
+    link: {label: "HRX Daily Tasks - detailed list"  url: "{{ HRX_daily_tasks._link }}&sorts=tickets.time_from_created_to_now_business_hours+desc"}
   }
 
   measure: count_percent {
@@ -3608,33 +3659,33 @@ view: tickets{
     drill_fields: [ticket_detail*]
   }
 
- measure: count_created_escalated_or_solved_same_day {
-   group_label: "CX measures"
-   type: count
-   filters: [is_created_escalated_or_solved_same_day: "Yes"]
-   drill_fields: [ticket_detail*]
- }
+  measure: count_created_escalated_or_solved_same_day {
+    group_label: "CX measures"
+    type: count
+    filters: [is_created_escalated_or_solved_same_day: "Yes"]
+    drill_fields: [ticket_detail*]
+  }
 
- measure: count_resolution_sla_breached {
+  measure: count_resolution_sla_breached {
     group_label: "CX measures"
     type: count
     drill_fields: [breached_at_detail*]
     filters: [is_resolution_sla_breached: "Yes"]
- }
+  }
 
- measure: count_first_reply_sla_breached {
+  measure: count_first_reply_sla_breached {
     group_label: "CX measures"
     type: count
     drill_fields: [breached_at_detail*]
     filters: [is_first_reply_sla_breached: "Yes"]
- }
+  }
 
- measure: count_next_reply_sla_breached {
+  measure: count_next_reply_sla_breached {
     group_label: "CX measures"
     type: count
     drill_fields: [ticket_detail*]
     filters: [is_next_reply_sla_breached: "Yes"]
- }
+  }
 
   measure: count_inbound {
     type: count
@@ -3649,13 +3700,13 @@ view: tickets{
   }
 
 ###############
- #measure: escalation_rate {
- #  group_label: "CX measures"
- #  type: number
- #  value_format: "0.00%"
- #  sql: ${count_solved_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
- #  drill_fields: [ticket_detail*]
- #}
+  #measure: escalation_rate {
+  #  group_label: "CX measures"
+  #  type: number
+  #  value_format: "0.00%"
+  #  sql: ${count_solved_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
+  #  drill_fields: [ticket_detail*]
+  #}
 
   measure: escalation_rate {
     group_label: "CX measures"
@@ -4662,6 +4713,15 @@ view: tickets{
     value_format_name: percent_1
   }
 
+  measure: avg_time_from_created_to_now_business_hours {
+    type: average
+    sql: ${time_from_created_to_now_business_hours};;
+    group_label: "HRX measures"
+    value_format_name: duration_hours
+    description: "AVG Time in business hours (weekends excluded) from created to now."
+    drill_fields: [HRX_ticket_detail*]
+  }
+
   #measures first response inside/outside SLA
   measure: ex_count_first_response_inside_sla {
     group_label: "HRX measures"
@@ -4832,7 +4892,17 @@ view: tickets{
     value_format: "0"
   }
 
+##########################################################
+#     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
+##########################################################
 
+# Actionable by Deel
+
+  measure: HRX_daily_tasks {
+    drill_fields: [HRX_ticket_detail*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
 
 
 
@@ -4859,7 +4929,26 @@ view: tickets{
   }
 
   set: ticket_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
+    fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
+  }
+
+  set: HRX_ticket_detail {
+    fields: [
+      ticket_link,
+      standardised_custom_employee_country,
+      priority,
+      created_time,
+      requester.name,
+      assignee.name,
+      groups.name,
+      status,
+      times_reopened,
+      number_of_comments,
+      hours_since_last_agent_comment,
+      hours_since_last_requestor_comment,
+      time_from_created_to_now_hours,
+      time_from_created_to_now_business_hours
+    ]
   }
 
   set: ticket_escalated_detail {
@@ -5005,7 +5094,7 @@ view: tickets{
 
   dimension: sample_trigger {
     sql: random()
-         ;;
+      ;;
   }
 
   dimension_group: solved {

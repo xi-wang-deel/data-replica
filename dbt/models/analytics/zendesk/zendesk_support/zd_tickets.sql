@@ -293,6 +293,8 @@ base as (
         tic.assignee_id,
         tic.brand_id,
         tic.created_at,
+        {{ datediff_hours_excluding_weekends('tic.created_at', current_timestamp()) }} as time_from_created_to_now_business_hours, -- dimension for HRX
+        datediff(minute, tic.created_at, current_timestamp()) / 60 as time_from_created_to_now_hours,
         case
             when extract('minute', tic.created_at) >= 30 then time(date_trunc('hour', tic.created_at)) + interval '30 minute'
             else time(date_trunc('hour', tic.created_at))
@@ -693,6 +695,8 @@ select
     t.assignee_id,
     t.brand_id,
     t.created_at,
+    t.time_from_created_to_now_business_hours,
+    t.time_from_created_to_now_hours,
     t.created_half_interval,
     t.description,
     t.due_at,
