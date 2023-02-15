@@ -134,6 +134,12 @@ explore: eor_contracts_base {
     sql_on: ${benefit_provider.benefit_provider_id} = ${provider_plan.benefit_provider_id} ;;
     relationship: many_to_one
   }
+  join: benefit {
+    from: dim_benefits
+    type: left_outer
+    sql_on: ${benefit.benefit_id} = ${benefit_provider.benefit_id} ;;
+    relationship: many_to_one
+  }
   join: provider_plan_employee_selection {
     from: dim_provider_plans
     type: left_outer
@@ -144,6 +150,12 @@ explore: eor_contracts_base {
     from: dim_benefit_providers
     type: left_outer
     sql_on: ${provider_plan_employee_selection.benefit_provider_id} = ${benefit_provider_employee_selection.benefit_provider_id} ;;
+    relationship: many_to_one
+  }
+  join: benefit_employee_selection {
+    from: dim_benefits
+    type: left_outer
+    sql_on: ${benefit_employee_selection.benefit_id} = ${benefit_provider_employee_selection.benefit_id} ;;
     relationship: many_to_one
   }
   join: in_previous_payroll {
@@ -422,6 +434,12 @@ explore: provider_plans {
     sql_on: ${provider_plans.benefit_provider_id} = ${benefit_provider.benefit_provider_id} ;;
     relationship: many_to_one
   }
+  join: benefit {
+    from: dim_benefits
+    type: left_outer
+    sql_on: ${benefit.benefit_id} = ${benefit_provider.benefit_id} ;;
+    relationship: many_to_one
+  }
   join: eor_contract_benefits {
     from:  fact_eor_contract_benefits
     type: left_outer
@@ -448,6 +466,12 @@ explore: eors {
     type: left_outer
     relationship: many_to_one
     sql_on: ${eors.eor_id} = ${benefit_provider.eor_id} ;;
+  }
+  join: benefit {
+    from: dim_benefits
+    type: left_outer
+    sql_on: ${benefit.benefit_id} = ${benefit_provider.benefit_id} ;;
+    relationship: many_to_one
   }
   join: provider_plans {
     from: dim_provider_plans
