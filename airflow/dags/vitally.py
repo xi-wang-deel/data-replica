@@ -20,14 +20,13 @@ class VitallyOpperator(BaseOperator):
         self.missing_cols: Dict[str, set] = {}
         [
             self._fetch_records(endpoint)
-            for endpoint in ["conversations", "tasks", "accounts", "notes"]
+            for endpoint in ["conversations", "tasks", "accounts", "notes", "users"]
         ]
 
         [
             self._fetch_records(endpoint, archived_flag=True)
             for endpoint in ["tasks", "notes"]
         ]
-        #    ['conversations', 'notes', 'tasks', 'accounts', 'users']]
 
         if not self.tables:
             logging.info("There is no new data to process")
