@@ -21,8 +21,7 @@ with previous_snapshot as (
              and b.dbt_valid_from::date < current_date - 1
     group by 1,2,3,4,5,6
 ),
--- Tracks all revenue credited to salesforce users for the most up to date snapshot
--- It is worth to notice this snapshot is the one being displayed in looker
+
 current_snapshot as (
     select
         date_trunc('month', a.date)::date as month,
@@ -41,7 +40,6 @@ current_snapshot as (
 ),
 
 final as (
--- Shows any sales team difference between the last snapshot date and current snapshot
     select
         cs.month,
         cs.name,
