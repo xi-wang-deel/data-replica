@@ -8,3 +8,17 @@ macros:
         description: "The name of the date field column you want to test for gaps"
       - name: partitioning_columns
         description: "A list of columns to partition by"
+
+  - name: test_warn_if_values_has_negatives
+    description: "A test to return warning if any values in a given column are negative."
+    arguments:
+      - name: column_name
+        description: "The name of the column to test."
+
+  - name: test_warn_if_values_over_limit
+    description: "A test that returns a warning if a value in a column is above the value limit argument."
+    arguments:
+      - name: column_name
+        description: "The name of the column to test."
+      - name: value_limit
+        description: "A numeric limit to test if any record is above the value specified."

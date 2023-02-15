@@ -14,7 +14,7 @@ with vitally_accounts as (
         shield_first_pay_cycle,
         hris_first_pay_cycle,
         pts_target_active_contracts
-    from {{ ref('stg_vitally_api__accounts') }}
+    from {{ ref('stg_vitally_deel__accounts') }}
     where
         pts_target_first_payment_date is not null
         and organization_id is not null

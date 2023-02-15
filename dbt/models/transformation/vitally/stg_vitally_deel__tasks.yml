@@ -1,0 +1,87 @@
+
+version: 2
+
+models:
+
+  - name: stg_vitally_deel__tasks
+    description: |
+      Data Owner: Trevor Pahigian
+
+      This model is for staging the data from the Vitally API table for Tasks.
+
+    columns:
+      - name: task_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__task_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__account_id") }}
+
+      - name: category_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__category_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__assigned_to") }}
+
+      - name: completed_by_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__completed_by") }}
+
+      - name: vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_tasks__vitally_link") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_vitally_deel_tasks__name") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_vitally_deel_tasks__description") }}
+
+      - name: project_name
+        description: |
+          {{ doc("stg_vitally_deel_tasks__project_name") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_vitally_deel_tasks__due_date") }}
+
+      - name: completed_date
+        description: |
+          {{ doc("stg_vitally_deel_tasks__completed_date") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_vitally_deel_tasks__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_vitally_deel_tasks__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_vitally_deel_tasks__updated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_vitally_deel_tasks__archived_at") }}
+
+      - name: dbt_updated_at
+        description: |
+          {{ doc("stg_vitally_deel_tasks__dbt_updated_at") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_vitally_deel_tasks__tags") }}
+
+      - name: traits
+        description: |
+          {{ doc("stg_vitally_deel_tasks__traits") }}
+
+      - name: projects
+        description: |
+          {{ doc("stg_vitally_deel_tasks__projects") }}

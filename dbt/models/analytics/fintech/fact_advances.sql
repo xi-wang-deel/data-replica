@@ -5,7 +5,7 @@
     tags = ["hourly", "fintech"]
 ) }}
 
-{% set grace_period_in_days = 2 %}
+{% set grace_period_in_days = 14 %}
 
 with repayments as (
     select
@@ -55,6 +55,13 @@ select
         when adv.status = 'overdue' and datediff('day', to_date(adv.due_date), current_date()) > {{ grace_period_in_days }} then false
         else null
     end as is_paid_within_grace_period,
+    case
+        when at.first_settled_at is not null then to_date(at.first_settled_at)
+        else to_date(current_date())
+    end as settled_or_current_date,
+    case
+        when adv.status not in ('declined', 'new') then datediff('day', to_date(adv.due_date), to_date(settled_or_current_date)) <= {{ grace_period_in_days }}
+    end as is_within_grace_period,
     case when adv.status = 'paid' then datediff('day', adv.due_date, adv.settled_at) end as days_to_repay_against_due_date,
     adv.due_date,
     adv.advance_amount,

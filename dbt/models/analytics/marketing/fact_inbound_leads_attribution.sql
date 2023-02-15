@@ -40,6 +40,7 @@ with fact_inbound_leads as (
         unqualified_reason,
         opp_stage_name,
         opportunity_id,
+        opp_account_id as account_id,
         opp_created_date,
         sales_qualified_date,
         opp_type,
@@ -118,6 +119,7 @@ combined as (
         unqualified_reason,
         opp_stage_name,
         opportunity_id,
+        account_id,
         opp_created_date,
         sales_qualified_date,
         opp_type,
@@ -175,6 +177,7 @@ combined as (
         unqualified_reason,
         opp_stage_name,
         opportunity_id,
+        account_id,
         opp_created_date,
         sales_qualified_date,
         opp_type,
@@ -232,6 +235,7 @@ combined as (
         unqualified_reason,
         opp_stage_name,
         opportunity_id,
+        account_id,
         opp_created_date,
         sales_qualified_date,
         opp_type,
@@ -262,15 +266,6 @@ google_ids as (
         max(campaign_name) as campaign_name
     from {{ ref('stg_google_campaign_day_aggr') }}
     group by 1
-),
-
-opp_accounts as (
-    select distinct
-        opportunity_id,
-        account_id
-    from --analytics.dbt_sales.salesforce_model
-        {{ ref('salesforce_model') }}
-    where opportunity_id is not null
 ),
 
 base as (
@@ -311,7 +306,7 @@ select
     com.opp_created_date,
     com.sales_qualified_date,
     com.opp_type,
-    coalesce(smo.account_id, sml.account_id) as account_id,
+    com.account_id,
     com.has_hr_demo,
     com.is_heap_joined,
     com.device,
@@ -336,10 +331,6 @@ select
     com.revenue
 from
     combined com
-    left join {{ ref('salesforce_model') }} sml
-        on com.id = sml.lead_id
-    left join opp_accounts smo
-        on com.opportunity_id = smo.opportunity_id
     left join google_ids gi
         on com.campaign = gi.campaign_id
     left join {{ ref('dim_campaign') }} as c
@@ -348,7 +339,7 @@ from
         and c.channel = com.channel
 )
 
-select
+select distinct
     {{ dbt_utils.surrogate_key(['id', 'created_date', 'opportunity_id', 'device', 'country', 'channel', 'campaign', 'ad', 'keyword', 'place']) }} as pk,
     b.id,
     b.lead_or_contact,

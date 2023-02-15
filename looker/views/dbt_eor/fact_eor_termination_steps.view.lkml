@@ -904,6 +904,13 @@ view: fact_eor_termination_steps {
     description: "Time in hours of processing time by HRX team. It includes steps: 1,5,6,7,8."
   }
 
+  dimension: employee_experience_processing_time_business_hours {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_EXPERIENCE_PROCESSING_TIME_BUSINESS_HOURS" ;;
+    value_format_name: duration_hours
+    description: "Time in business hours (excluding weekends) of processing time by HRX team. It includes steps: EX review, end details, offboarding payments, doucuments, unenrollment."
+  }
+
   dimension: last_confirmed_step {
     type: string
     sql: ${TABLE}."LAST_CONFIRMED_STEP" ;;
@@ -928,7 +935,28 @@ view: fact_eor_termination_steps {
     sql: CAST(${TABLE}."LAST_CONFIRMED_STEP_CONFIRMED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  # Custom dimentions
+  dimension: active_step_documents_duration_business_days {
+    type: number
+    sql: ${TABLE}."ACTIVE_STEP_DOCUMENTS_DURATION_BUSINESS_DAYS" ;;
+    value_format_name: duration_days
+  }
+
+  # Custom dimensions
+
+  dimension: is_aged_or_expired {
+    type: yesno
+    group_label: "HRX dimensions"
+    sql: ${eor_terminations.status} in ('PROCESSING', 'AWAITING_TRIAGE', 'AWAITING_PROCESSING') and (${active_step_documents_duration_business_days} > 10 or ${eor_terminations.days_since_created} > 14) ;;
+  }
+
+    dimension: aged_or_expired_category {
+    type: string
+    group_label: "HRX dimensions"
+    sql: case
+            when ${eor_terminations.status} in ('PROCESSING', 'AWAITING_TRIAGE', 'AWAITING_PROCESSING') and ${active_step_documents_duration_business_days} > 10 then 'Documents being processed longer than 10 b-days.'
+            when ${eor_terminations.status} in ('PROCESSING', 'AWAITING_TRIAGE', 'AWAITING_PROCESSING') and ${eor_terminations.days_since_created} > 14 then 'Requested over 14 days ago.'
+         end ;;
+  }
 
   dimension: eor_termination_link {
     type: string
@@ -1194,6 +1222,8 @@ view: fact_eor_termination_steps {
     sql: iff(${TABLE}."STEP_0_REQUEST_DATA_REASON" = 'NO_LONGER_WISH_TO_WORK_WITH_DEEL', true, false) ;;
   }
 
+# SLA flags
+
   dimension: is_termination_general_duration_sla_breached {
     type: yesno
     group_label: "HRX dimensions"
@@ -1226,7 +1256,23 @@ view: fact_eor_termination_steps {
     description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which resignation breached HRX processing time SLA (48h)."
   }
 
+ # SLA flags excluding weekends
 
+  dimension: is_termination_ex_duration_excluding_weekends_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is termination HRX processing time (excluding weekends) SLA breached (72h)?"
+    sql: case when ${eor_terminations.termination_type} = 'TERMINATION' and ${employee_experience_processing_time_business_hours} > 72 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which termination breached HRX processing time SLA (72h) - weekends excluded."
+  }
+
+  dimension: is_resignation_ex_duration_excluding_weekends_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is resignation HRX processing time (excluding weekends) SLA breached (48h)?"
+    sql: case when ${eor_terminations.termination_type} = 'RESIGNATION' and ${employee_experience_processing_time_business_hours} > 48 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which resignation breached HRX processing time SLA (48h) - weekends excluded."
+  }
 
 # MEASURES
 
@@ -1234,6 +1280,8 @@ view: fact_eor_termination_steps {
     type: count_distinct
     sql: ${eor_termination_id} ;;
     drill_fields: [detail*]
+    link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ offboarding_hrx_performance._link }}&sorts=eor_termination_steps.employee_experience_processing_time_business_hours+desc"}
+    link: {label: "Deel actionable - HRX Daily Tasks - Aged / Expired"  url: "{{ offboarding_hrx_performance_aged._link }}&sorts=eor_terminations.days_since_created+desc"}
   }
 
   measure: count_terminations {
@@ -1334,6 +1382,7 @@ view: fact_eor_termination_steps {
   measure: avg_days_to_unenrollment_confirmed {
     type: average
     label: "Avg days to unenrollment is completed."
+    group_label: "Processing times - general"
     value_format_name: duration_days
     sql: ${hours_to_unenrollment_confirmed} / 24 ;;
     drill_fields: [detail*]
@@ -1342,6 +1391,7 @@ view: fact_eor_termination_steps {
   measure: median_days_to_unenrollment_confirmed {
     type: number
     label: "Median days to unenrollment is completed."
+    group_label: "Processing times - general"
     value_format_name: duration_days
     sql: median(${hours_to_unenrollment_confirmed} / 24) ;;
     drill_fields: [detail*]
@@ -1350,6 +1400,7 @@ view: fact_eor_termination_steps {
   measure: median_days_to_unenrollment_confirmed_terminations {
     type: number
     label: "Median days to termination (unenrollment) is completed."
+    group_label: "Processing times - general"
     value_format_name: duration_days
     sql: median(case when ${eor_terminations.termination_type} = 'TERMINATION' then ${hours_to_unenrollment_confirmed} end / 24) ;;
     drill_fields: [detail*]
@@ -1358,30 +1409,52 @@ view: fact_eor_termination_steps {
   measure: median_days_to_unenrollment_confirmed_resignations {
     type: number
     label: "Median days to resignation (unenrollment) is completed."
+    group_label: "Processing times - general"
     value_format_name: duration_days
     sql: median(case when ${eor_terminations.termination_type} = 'RESIGNATION' then ${hours_to_unenrollment_confirmed} end / 24) ;;
     drill_fields: [detail*]
   }
 
-  measure: avg_employee_experience_processing_time_hours {
+  measure: avg_employee_experience_processing_time_days {
     type: average
-    label: "Avg days of unenrollment processing by HRX team"
-    value_format_name: duration_hours
+    label: "AVG days of offboarding processing by HRX team"
+    group_label: "Processing times - general"
+    value_format_name: duration_days
     sql: ${employee_experience_processing_time_hours} / 24 ;;
     drill_fields: [detail*]
   }
 
   measure: median_employee_experience_processing_time_days {
     type: number
-    label: "Median days of unenrollment processing by HRX team"
+    label: "Median days of offboarding processing by HRX team"
+    group_label: "Processing times - general"
     value_format_name: duration_days
     sql: median(${employee_experience_processing_time_hours} / 24);;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_employee_experience_processing_time_business_days {
+    type: average
+    label: "Avg business days (excluding weekends) of offboarding processing by HRX team"
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: ${employee_experience_processing_time_business_hours} / 24 ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_employee_experience_processing_time_business_days {
+    type: number
+    label: "Median business days (excluding weekends) of offboarding processing by HRX team"
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: median(${employee_experience_processing_time_business_hours} / 24);;
     drill_fields: [detail*]
   }
 
   measure: median_employee_experience_processing_time_days_terminations {
     type: number
     label: "Median days of termination (unenrollment) processing by HRX team"
+    group_label: "Processing times - general"
     value_format_name: duration_days
     sql: median(case when ${eor_terminations.termination_type} = 'TERMINATION' then ${employee_experience_processing_time_hours} end / 24);;
     drill_fields: [detail*]
@@ -1390,6 +1463,7 @@ view: fact_eor_termination_steps {
   measure: median_employee_experience_processing_time_days_resignations {
     type: number
     label: "Median days of resignation (unenrollment) processing by HRX team"
+    group_label: "Processing times - general"
     value_format_name: duration_days
     sql: median(case when ${eor_terminations.termination_type} = 'RESIGNATION' then ${employee_experience_processing_time_hours} end / 24);;
     drill_fields: [detail*]
@@ -1400,7 +1474,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_to_complete_step_1_ex_review {
     type: average
     label: "Avg hours to step 1 HRX review is completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_1" end ;;
     drill_fields: [detail*]
@@ -1409,7 +1483,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_to_complete_step_2_csm_review {
     type: average
     label: "Avg hours to step 2 CSM review is completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_2" end ;;
     drill_fields: [detail*]
@@ -1418,7 +1492,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_to_complete_step_3_legal_review {
     type: average
     label: "Avg hours to step 3 legal review is completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_3" end ;;
     drill_fields: [detail*]
@@ -1427,7 +1501,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_to_complete_step_5_end_details {
     type: average
     label: "Avg hours to step 5 legal review is completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_5" end ;;
     drill_fields: [detail*]
@@ -1436,7 +1510,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_to_complete_step_6_offboarding_payments {
     type: average
     label: "Avg hours to step 6 offboarding payments is completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_6" end ;;
     drill_fields: [detail*]
@@ -1445,7 +1519,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_to_complete_step_7_documents {
     type: average
     label: "Avg hours to step 7 documents is completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_7" end ;;
     drill_fields: [detail*]
@@ -1454,7 +1528,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_to_complete_step_8_unenrollment {
     type: average
     label: "Avg hours to step 8 unenrollment is completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_8" end ;;
     drill_fields: [detail*]
@@ -1463,7 +1537,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_to_complete_step_9_offcycle_invoice {
     type: average
     label: "Avg hours to step 9 offcycle invoice is completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_9" end ;;
     drill_fields: [detail*]
@@ -1472,7 +1546,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_to_complete_step_10_fee_and_adjustments {
     type: average
     label: "Avg hours to step 10 fee and adjustments is completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_10" end ;;
     drill_fields: [detail*]
@@ -1481,7 +1555,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_to_complete_step_11_deposit_refund {
     type: average
     label: "Avg hours to step 11 deposit refund is completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then ${TABLE}."HOURS_TO_COMPLETE_STEP_11" end ;;
     drill_fields: [detail*]
@@ -1490,7 +1564,7 @@ view: fact_eor_termination_steps {
   measure: avg_hours_offboarding_processing_time{
     type: average
     label: "Avg hours of offboarding process - ongoing or completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_hours
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then
             coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_1", 0)
@@ -1509,7 +1583,7 @@ view: fact_eor_termination_steps {
   measure: avg_days_offboarding_processing_time{
     type: average
     label: "Avg days of offboarding process - ongoing or completed"
-    group_label: "Processing times"
+    group_label: "Processing times - steps"
     value_format_name: duration_days
     sql: case when ${step_0_request_created_date} > to_date('2022-03-22') then
             (coalesce(${TABLE}."HOURS_TO_COMPLETE_STEP_1", 0)
@@ -1525,7 +1599,27 @@ view: fact_eor_termination_steps {
     drill_fields: [detail*]
   }
 
-# SETS
+##########################################################
+#     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
+##########################################################
+
+# Daily Tasks dashboard
+
+  measure: offboarding_hrx_performance {
+    drill_fields: [detail*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+    measure: offboarding_hrx_performance_aged {
+    drill_fields: [detail*, eor_terminations.days_since_created, aged_or_expired_category]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+###############
+#    SETS     #
+###############
 
   set: detail {
     fields: [
@@ -1548,8 +1642,8 @@ view: fact_eor_termination_steps {
       step_9_offcycle_invoice_confirmed_time,
       step_10_fee_and_adjustments_confirmed_time,
       step_11_deposit_refund_confirmed_time,
-      employee_experience_processing_time_hours,
-      hours_to_unenrollment_confirmed
+      hours_to_unenrollment_confirmed,
+      employee_experience_processing_time_business_hours
     ]
   }
 }

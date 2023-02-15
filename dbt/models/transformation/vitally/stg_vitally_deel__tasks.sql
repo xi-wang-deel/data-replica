@@ -1,0 +1,42 @@
+{{
+  config(
+    materialized = 'view',
+    schema = 'vitally_deel',
+    tags = ['hourly'],
+  )
+}}
+
+select
+    -- IDs
+    task_id,
+    account_id,
+    category_id,
+    assigned_to as assignee_id,
+    completed_by as completed_by_id,
+    'https://deel.vitally.io/work/team/tasks/' || task_id as vitally_link,
+
+    -- Strings
+    trim(regexp_replace(name, '[^[:ascii:]]')) as title, -- remove emojis
+    description,
+    trim(replace(get_path(projects, '[0]:name'),'"')) as project_name, -- pull out project name from variant - projects
+
+    -- Numerics
+
+    -- Booleans
+
+    -- Dates
+    due_date,
+    completed_at::date as completed_date,
+
+    -- Timestamps
+    completed_at,
+    created_at,
+    updated_at,
+    archived_at,
+    dbt_updated_at,
+
+    -- JSON
+    trim(trim(replace(trim(regexp_replace(tags, '[^[:ascii:]]')), '","', ', '),'"[]')) as tags, -- remove emojis and quotations to create a list of strings by comma
+    traits,
+    projects
+from {{ ref('vitally_api_tasks_active_or_archived') }}

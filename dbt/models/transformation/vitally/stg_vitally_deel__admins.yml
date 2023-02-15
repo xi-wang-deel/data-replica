@@ -1,0 +1,30 @@
+version: 2
+
+models:
+
+  - name: stg_vitally_deel__admins
+    description: |
+      Data Owner: Trevor Pahigian
+
+      This model is for staging the data from the Vitally API table for Admins.
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("stg_vitally_deel_admins__user_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_vitally_deel_admins__name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_vitally_deel_admins__email") }}
+
+      - name: license_status
+        description: |
+          {{ doc("stg_vitally_deel_admins__license_status") }}
+
+      - name: dbt_updated_at
+        description: |
+          {{ doc("stg_vitally_deel_admins__dbt_updated_at") }}

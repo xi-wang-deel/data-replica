@@ -11,5 +11,6 @@ models:
       - name: email_id
         description: "Primary key - the unique identifier for every email"
         tests:
-          - unique
           - not_null
+          - unique
+

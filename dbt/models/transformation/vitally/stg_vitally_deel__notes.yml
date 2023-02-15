@@ -1,0 +1,86 @@
+version: 2
+
+models:
+
+  - name: stg_vitally_deel__notes
+    description: |
+      Data Owner: Trevor Pahigian
+
+      This model is for staging the data from the Vitally API table for Notes.
+
+    columns:
+      - name: note_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__account_id") }}
+
+      - name: category_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__category_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__author_id") }}
+
+      - name: vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_notes__vitally_link") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_vitally_deel_notes__subject") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_vitally_deel_notes__note") }}
+
+      - name: stage
+        description: |
+          {{ doc("stg_vitally_deel_notes__stage") }}
+
+      - name: number_of_eors
+        description: |
+          {{ doc("stg_vitally_deel_notes__number_of_eors") }}
+
+      - name: is_qbr_declined
+        description: |
+          {{ doc("stg_vitally_deel_notes__is_qbr_declined") }}
+
+      - name: offboarding_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__offboarding_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_date") }}
+
+      - name: completed_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__completed_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_vitally_deel_notes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_vitally_deel_notes__updated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_vitally_deel_notes__archived_at") }}
+
+      - name: dbt_updated_at
+        description: |
+          {{ doc("stg_vitally_deel_notes__dbt_updated_at") }}
+
+      - name: traits
+        description: |
+          {{ doc("stg_vitally_deel_notes__traits") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_vitally_deel_notes__tags") }}

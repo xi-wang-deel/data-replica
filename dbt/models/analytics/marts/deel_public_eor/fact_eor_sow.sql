@@ -74,7 +74,19 @@ select
     hours_since_last_sow_update,
     days_since_last_sow_update,
     business_hours_since_last_sow_update,
-    business_days_since_last_sow_update
+    business_days_since_last_sow_update,
+
+    -- Custom processing times
+    time_amendment_sent_to_client_to_signed_by_client_hours,
+    time_amendment_sent_to_employee_to_signed_by_employee_hours,
+    total_processing_time_hours,
+    deel_processing_time_hours,
+
+    -- Custom processing times excluding weekends
+    time_amendment_sent_to_client_to_signed_by_client_business_hours,
+    time_amendment_sent_to_employee_to_signed_by_employee_business_hours,
+    total_processing_time_business_hours,
+    deel_processing_time_business_hours
 
 from
     {{ ref('stg_deel_public_eor__eor_sow') }}

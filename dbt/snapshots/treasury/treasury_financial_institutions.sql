@@ -26,6 +26,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_treasury', 'financialinstitutions') }}
+    {{ source('deel_treasury', 'financial_institutions') }}
 
 {% endsnapshot %}

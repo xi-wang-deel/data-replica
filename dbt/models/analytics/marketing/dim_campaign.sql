@@ -437,6 +437,7 @@ platform_camp_type_region as (
          when campaign_name ilike '%^_Conversation^_%' escape '^' or campaign_name ilike '%^_Conversations^_%' escape '^' then 'LinkedIn Conversation Ad'
          when campaign_name ilike '%^_TXT^_%' escape '^' then 'LinkedIn Text Ad'
          when campaign_name ilike '%^_Carousel^_%' escape '^' or campaign_name ilike '%^-Carousel^_%' escape '^' then 'LinkedIn Carousel Ad'
+         when campaign_name ilike '%dynamic%' then 'LinkedIn Dynamic Ads'
          when campaign_name ilike '%^_FB^_%' escape '^' then 'Facebook Image & Video Ads'
          when campaign_name ilike '%^_TT^_%' escape '^' then 'Tiktok'
          when channel = 'facebook_paid_ads' then 'Facebook Image & Video Ads'

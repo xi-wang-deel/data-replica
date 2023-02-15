@@ -576,7 +576,7 @@ with all_events as (
                          'CSM', csm_email,
                          'Survey ID', survey_id
                          ) as meta_data
-    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    from {{ ref('int_csat_typeform_surveys') }} ccts
     where survey_score = 'Scale CSAT (-)'
 
     union all
@@ -594,7 +594,7 @@ with all_events as (
                          'CSM', csm_email,
                          'Survey ID', survey_id
                          ) as meta_data
-    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    from {{ ref('int_csat_typeform_surveys') }} ccts
     where survey_score = 'Scale CSAT (+)'
 
     union all
@@ -612,7 +612,7 @@ with all_events as (
                          'CSM', csm_email,
                          'Survey ID', survey_id
                          ) as meta_data
-    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    from {{ ref('int_csat_typeform_surveys') }} ccts
     where survey_score = 'CSM CSAT (-)'
 
     union all
@@ -630,7 +630,7 @@ with all_events as (
                          'CSM', csm_email,
                          'Survey ID', survey_id
                          ) as meta_data
-    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    from {{ ref('int_csat_typeform_surveys') }} ccts
     where survey_score = 'CSM CSAT (+)'
 
     union all
@@ -648,7 +648,7 @@ with all_events as (
                          'OBM', obm_email,
                          'Survey ID', survey_id
                          ) as meta_data
-    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    from {{ ref('int_csat_typeform_surveys') }} ccts
     where survey_score = 'OBM CSAT (-)'
 
     union all
@@ -666,7 +666,7 @@ with all_events as (
                          'OBM', obm_email,
                          'Survey ID', survey_id
                          ) as meta_data
-    from {{ ref('cs_csat_typeform_surveys') }} ccts
+    from {{ ref('int_csat_typeform_surveys') }} ccts
     where survey_score = 'OBM CSAT (+)'
 
 )

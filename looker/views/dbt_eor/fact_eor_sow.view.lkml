@@ -476,13 +476,18 @@ view: fact_eor_sow {
 
 # 2) EOR EX DASHBOARD: TIME FROM AMENDMENT SENT TO CLIENT TO SIGNED BY CLIENT [MINUTES]
 
-  dimension: time_amendment_sent_to_client_to_signed_by_client{
+  dimension: time_amendment_sent_to_client_to_signed_by_client {
     type: number
     label: "2) Time from amendment sent to client to signed by client [hours]"
     group_label: "Processing times"
-    sql: case when datediff(millisecond, ${sent_to_client_time}, ${client_signed_time}) > 0 then
-                   datediff(minute, ${sent_to_client_time}, ${client_signed_time}) / 60
-              end;;
+    sql: ${TABLE}."TIME_AMENDMENT_SENT_TO_CLIENT_TO_SIGNED_BY_CLIENT_HOURS" ;;
+  }
+
+  dimension: time_amendment_sent_to_client_to_signed_by_client_business_hours {
+    type: number
+    label: "2) Time from amendment sent to client to signed by client [business hours]"
+    group_label: "Processing times"
+    sql: ${TABLE}."TIME_AMENDMENT_SENT_TO_CLIENT_TO_SIGNED_BY_CLIENT_BUSINESS_HOURS" ;;
   }
 
 # 3) EOR EX DASHBOARD: TIME FROM AMENDMENT SIGNED BY CLIENT TO SENT TO EMPLOYEE [MINUTES]
@@ -502,9 +507,14 @@ view: fact_eor_sow {
     type: number
     label: "4) Time from amendment sent to employee to signed by employee [hours]"
     group_label: "Processing times"
-    sql: case when datediff(millisecond, ${sent_to_employee_time}, ${employee_signed_time}) > 0 then
-                   datediff(minute, ${sent_to_employee_time}, ${employee_signed_time}) / 60
-              end;;
+    sql: ${TABLE}."TIME_AMENDMENT_SENT_TO_EMPLOYEE_TO_SIGNED_BY_EMPLOYEE_HOURS" ;;
+  }
+
+  dimension: time_amendment_sent_to_employee_to_signed_by_employee_business_hours {
+    type: number
+    label: "4) Time from amendment sent to employee to signed by employee [business hours]"
+    group_label: "Processing times"
+    sql: ${TABLE}."TIME_AMENDMENT_SENT_TO_EMPLOYEE_TO_SIGNED_BY_EMPLOYEE_BUSINESS_HOURS" ;;
   }
 
 # 5) EOR EX DASHBOARD: TIME FROM AMENDMENT SIGNED BY EMPLOYEE TO SIGNED BY EOR CLIENT [MINUTES]
@@ -536,9 +546,15 @@ view: fact_eor_sow {
     label: "Total processing time [hours]"
     group_label: "Processing times"
     value_format_name: duration_hours
-    sql: case when datediff(millisecond, ${created_time}, coalesce(${eor_client_signed_time}, current_timestamp())) > 0 then
-                   datediff(minute, ${created_time}, coalesce(${eor_client_signed_time}, current_timestamp())) / 60
-              end;;
+    sql: ${TABLE}."TOTAL_PROCESSING_TIME_HOURS" ;;
+  }
+
+  dimension: total_processing_time_business_hours {
+    type: number
+    label: "Total processing time [business hours]"
+    group_label: "Processing times"
+    value_format_name: duration_hours
+    sql: ${TABLE}."TOTAL_PROCESSING_TIME_BUSINESS_HOURS" ;;
   }
 
 # 0) EOR EX DASHBOARD: DEEL PROCESSING TIME [HOURS]
@@ -548,7 +564,15 @@ view: fact_eor_sow {
     label: "Deel processing time [hours]"
     group_label: "Processing times"
     value_format_name: duration_hours
-    sql: coalesce(${total_processing_time}, 0) - coalesce(${time_amendment_sent_to_client_to_signed_by_client},0) - coalesce(${time_amendment_sent_to_employee_to_signed_by_employee},0);;
+    sql: ${TABLE}."DEEL_PROCESSING_TIME_HOURS" ;;
+  }
+
+  dimension: deel_processing_time_business_hours {
+    type: number
+    label: "Deel processing time [business hours]"
+    group_label: "Processing times"
+    value_format_name: duration_hours
+    sql: ${TABLE}."DEEL_PROCESSING_TIME_BUSINESS_HOURS" ;;
   }
 
   dimension: is_general_duration_sla_breached {
@@ -565,6 +589,14 @@ view: fact_eor_sow {
     label: "Is amendment HRX processing time SLA breached (24h)?"
     sql: case when ${deel_processing_time} > 24 then true else false end ;;
     description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which amendment breached HRX processing time SLA (24h)."
+  }
+
+  dimension: is_deel_duration_business_hours_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is amendment HRX processing time SLA breached (24h) - business hours?"
+    sql: case when ${deel_processing_time_business_hours} > 24 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which amendment breached HRX processing time SLA (24h) - business hours."
   }
 
   dimension: days_between_amendment_and_client_sow_signature {
@@ -593,8 +625,9 @@ view: fact_eor_sow {
   measure: count {
     type: count
     drill_fields: [detail*]
-    link: {label: "Detailed list - 24h untouched"  url: "{{ 24h_untouched._link }}&sorts=eor_sow.days_since_last_sow_update+desc"}
-    link: {label: "Detailed list - Aged / Expired"  url: "{{ created_over_14_days_ago._link }}&sorts=eor_sow.days_since_sow_created+desc"}
+    #link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ hrx_daily_tasks._link }}&sorts=eor_sow.business_hours_since_last_sow_update+desc"}
+    link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ hrx_daily_tasks._link }}&sorts=eor_sow.deel_processing_time_business_hours+desc"}
+    link: {label: "Deel actionable - HRX Daily Tasks - Aged / Expired"  url: "{{ created_over_14_days_ago._link }}&sorts=eor_sow.days_since_sow_created+desc"}
   }
 
   measure: count_general_duration_sla_breached {
@@ -611,7 +644,7 @@ view: fact_eor_sow {
     sql: ${eor_sow_id} ;;
     filters: [is_deel_duration_sla_breached: "Yes"]
     drill_fields: [detail*]
-    link: {label: "Detailed list - SLA missed"  url: "{{ deel_duration_sla_breached._link }}&sorts=eor_sow.deel_processing_time+desc"}
+    link: {label: "Detailed list - SLA missed"  url: "{{ deel_duration_sla_breached._link }}&sorts=eor_sow.deel_processing_time_business_hours+desc"}
   }
 
   measure: pct_general_duration_sla_breached {
@@ -843,6 +876,23 @@ view: fact_eor_sow {
     drill_fields: [detail*]
   }
 
+  measure: avg_deel_processing_time_business_hours {
+    type: average
+    label: "AVG Deel processing time [business hours]"
+    group_label: "Processing times"
+    sql: ${deel_processing_time_business_hours};;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+  }
+
+  measure: avg_deel_processing_time_business_days {
+    type: average
+    label: "AVG Deel processing time [business days]"
+    group_label: "Processing times"
+    sql: ${deel_processing_time_business_hours} / 24 ;;
+    value_format_name: duration_days
+  }
+
   measure: median_deel_processing_time {
     type: number
     label: "Median Deel processing time [hours]"
@@ -855,6 +905,7 @@ view: fact_eor_sow {
   measure: avg_days_since_last_sow_update {
     type: average
     label: "AVG days since last SOW update"
+    group_label: "Time since last update"
     sql: ${days_since_last_sow_update} ;;
     value_format_name: duration_days
     drill_fields: [detail*]
@@ -863,6 +914,7 @@ view: fact_eor_sow {
   measure: avg_business_days_since_last_sow_update {
     type: average
     label: "AVG business days since last SOW update"
+    group_label: "Time since last update"
     sql: ${business_days_since_last_sow_update} ;;
     value_format_name: duration_days
     drill_fields: [detail*]
@@ -871,6 +923,7 @@ view: fact_eor_sow {
   measure: avg_hours_since_last_sow_update {
     type: average
     label: "AVG hours since last SOW update"
+    group_label: "Time since last update"
     sql: ${hours_since_last_sow_update} ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
@@ -879,6 +932,7 @@ view: fact_eor_sow {
   measure: avg_business_hours_since_last_sow_update {
     type: average
     label: "AVG business hours since last SOW update"
+    group_label: "Time since last update"
     sql: ${business_hours_since_last_sow_update} ;;
     value_format_name: duration_hours
     drill_fields: [detail*]
@@ -904,7 +958,7 @@ view: fact_eor_sow {
     sql: 1=1 ;;
   }
 
-  measure: 24h_untouched {
+  measure: hrx_daily_tasks {
     drill_fields: [detail*]
     hidden:yes
     sql: 1=1 ;;
@@ -931,11 +985,12 @@ view: fact_eor_sow {
       eor_contracts_base.actual_start_date,
       status,
       amendment_type,
+      created_time,
       updated_time,
-      deel_processing_time,
-      total_processing_time,
       business_hours_since_last_sow_update,
-      business_days_since_last_sow_update
+      business_days_since_last_sow_update,
+      total_processing_time,
+      deel_processing_time_business_hours
     ]
   }
 

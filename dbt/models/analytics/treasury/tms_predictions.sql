@@ -26,6 +26,19 @@ adjustments as (
     group by 1
 ),
 
+eor_contract_benefits as (
+    select ecb.*
+    from 
+        {{ ref('fact_eor_contract_benefits') }} ecb
+        left join {{ ref('dim_provider_plans') }} pp
+            on ecb.client_selected_plan_id = pp.provider_plan_id
+        left join {{ ref('dim_benefit_providers') }} bp
+            on pp.benefit_provider_id = bp.benefit_provider_id
+        left join {{ ref('dim_benefits') }} ben
+            on bp.benefit_id = ben.benefit_id
+    where ben.benefit_id = 1  -- 1 is healthcare, 2 is pension
+),
+
 contracts as (
     select
         c.contract_id,
@@ -60,7 +73,7 @@ contracts as (
             on ec.eor_contract_id = es.eor_contract_id
             and es.status = 'ACTIVE'
             -- TODO: join on active period for each SOW
-        left join {{ ref('fact_eor_contract_benefits') }} ecb
+        left join eor_contract_benefits ecb
             on ec.eor_contract_id = ecb.eor_contract_id
         left join {{ ref('fact_eor_terminations') }} term
             on ec.eor_contract_id = term.eor_contract_id
@@ -303,7 +316,9 @@ select
         when invoice_payout_pred_current_month is not null then 'invoice prediction'
         when contract_payout_pred_current_month is not null then 'contract prediction'
         else 'undefined'
-    end as payout_forecast_type
+    end as payout_forecast_type,
+    pay.total_net_payment as net_payout_employee,
+    payout_amount_forecast - pay.total_net_payment as net_payout_remaining
 from
     contracts c
     left join payrolls pay

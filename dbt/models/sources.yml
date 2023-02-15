@@ -296,6 +296,7 @@ sources:
   - name: deel_public
     database: RAW
     tables:
+      - name: benefits
       - name: contract_action_events
       - name: eor_employee_onboarding_state_logs
       - name: invites

@@ -12,6 +12,11 @@ view: dim_signup_and_onboarding_steps_organizations {
     sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
   }
 
+   dimension: cs_customer_tier_for_filtering {
+    type: string
+    sql: case when ${TABLE}."CS_CUSTOMER_TIER" is null then 'No tier' else ${TABLE}."CS_CUSTOMER_TIER" end;;
+  }
+
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;

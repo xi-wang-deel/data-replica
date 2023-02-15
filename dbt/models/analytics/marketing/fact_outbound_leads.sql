@@ -141,6 +141,7 @@ select
     sf.unqualified_reason_other,
     sf.unqualified_reason,
     sf.opportunity_id,
+    sf.opp_account_id,
     sf.opp_stage_name,
     sf.opp_created_date,
     sf.sales_qualified_date,

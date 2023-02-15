@@ -847,7 +847,7 @@ dimension_group: sla_start_timer{
 
   dimension: issue_domain {
     type: string
-    sql: ${TABLE}."ISSUE_DOMAIN";;
+    sql: coalesce(${TABLE}."ISSUE_DOMAIN", ${TABLE}."ZD_ESCALATED_TICKET_DOMAIN");;
   }
 
   dimension: zd_escalated_ticket_domain {
@@ -900,6 +900,30 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."IS_ANY_COREOPS_SLA_BREACHED";;
     description: "Calculate if any CoreOps SLA is breached."
   }
+
+  dimension: escalation_onhold_on_other_team {
+    type: string
+    label: "Risk Probability"
+    group_label: "L3 Escalations"
+    sql: ${TABLE}.escalation_onhold_on_other_team ;;
+  }
+
+  dimension_group: target_end {
+    type: time
+    timeframes: [
+      raw,
+      date
+    ]
+    sql: ${TABLE}.sla_target_end ;;
+  }
+
+  dimension: is_resolved_before_target_end  {
+    type: yesno
+    sql:  case
+      when ${resolution_day_raw} < (${target_end_raw} + interval '1 day') then true end;;
+  }
+
+
 
 ################################
 #  GLOBAL MOBILITY DIMENSIONS  #
@@ -1032,8 +1056,150 @@ dimension_group: sla_start_timer{
 #  GLOBAL MOBILITY MEASURES    #
 ################################
 
+measure: count_qualified_leads {
+  group_label: "GM Measures"
+  type: sum
+  sql:
+    case
+      when ${status_name} in ('Visa To Do', 'Solved', 'Done') then 1
+      else 0
+    end ;;
+  drill_fields: [issue_detail*]
+}
 
 
+
+
+
+################################
+#  RISK REPORTING DIMENSIONS  #
+################################
+
+  dimension: rr_department {
+    type: string
+    label: "Department (RR)"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_department ;;
+  }
+
+  dimension: rr_what_kind_of_op_risk {
+    type: string
+    label: "What kind of operational risk has occurred?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_what_kind_of_op_risk ;;
+  }
+
+  dimension: rr_data_breach_has_occured {
+    type: string
+    label: "Is data breach has occurred?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_data_breach_has_occured ;;
+  }
+
+  dimension: rr_kind_of_third_party_risk {
+    type: string
+    label: "What kind of third party risk has occurred?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_kind_of_third_party_risk ;;
+  }
+
+  dimension: rr_kind_of_tech_risk {
+    type: string
+    label: "What kind of technology risk has occurred?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_kind_of_tech_risk ;;
+  }
+
+  dimension: rr_kind_of_data_risk {
+    type: string
+    label: "What kind of data risk has occurred?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_kind_of_data_risk ;;
+  }
+
+  dimension: rr_kind_of_regulotaroy_risk {
+    type: string
+    label: "What kind of regulatory risk has occurred?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_kind_of_regulotaroy_risk ;;
+  }
+
+  dimension: rr_kind_of_data_breach {
+    type: string
+    label: "What kind of data breach has occurred?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_kind_of_data_breach ;;
+  }
+
+  dimension: rr_description_of_impact {
+    type: string
+    label: "Description of Impact"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_description_of_impact ;;
+  }
+
+  dimension: rr_usd_amount_financial_impact {
+    type: string
+    label: "Do you know the approximate amount in USD for this financial impact?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_usd_amount_financial_impact ;;
+  }
+
+  dimension: rr_number_of_users_affected {
+    type: string
+    label: "Do you know the approximate number of users affected by this incident?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_number_of_users_affected ;;
+  }
+
+  dimension: rr_impact_type {
+    type: string
+    label: "Select the impact type/s that caused by this incident"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_impact_type ;;
+  }
+
+  dimension: rr_risk_severity {
+    type: string
+    label: "Risk Severity"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_risk_severity ;;
+  }
+
+  dimension: rr_risk_probability {
+    type: string
+    label: "Risk Probability"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_risk_probability ;;
+  }
+
+  dimension: rr_actions_taken_to_remedy {
+    type: string
+    label: "Have actions been taken to remedy the risk?"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_actions_taken_to_remedy ;;
+  }
+
+  dimension: rr_describe_actions_taken {
+    type: string
+    label: "Please describe what actions have been taken"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_describe_actions_taken ;;
+  }
+
+  dimension: rr_describe_planned_actions {
+    type: string
+    label: "Please describe any planned actions to be taken"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_describe_planned_actions ;;
+  }
+
+  dimension: rr_final_risk_event_score {
+    type: string
+    label: "Final Risk Event Score"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_final_risk_event_score ;;
+  }
 
 #######################
 #  CUSTOM DIMENSIONS  #
@@ -1968,6 +2134,27 @@ dimension_group: sla_start_timer{
     precision: 2
     value_format: "0.0"
     sql: ${oshd_number_of_escalated_tickets} ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_resolved_before_target_end {
+    label: "Count Resolved before Target End"
+    type: count_distinct
+    sql: case
+          when ${is_resolved_before_target_end} = true then ${id}
+    end;;
+    filters: {
+      field: is_resolved_before_target_end
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_perc_resolved_before_target_end {
+    label: "% Resolved before Target End (Inside Custom SLA)"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_resolved_before_target_end}* 1.0 /NULLIF(${count},0);;
     drill_fields: [issue_detail*]
   }
 

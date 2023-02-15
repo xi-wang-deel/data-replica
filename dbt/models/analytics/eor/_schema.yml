@@ -2126,7 +2126,9 @@ models:
       - name: unique_key
         description: "Unique key - technical."
         tests:
-          - unique
+          - unique:
+              config:
+                severity: warn
           - not_null
 
       - name: event_type

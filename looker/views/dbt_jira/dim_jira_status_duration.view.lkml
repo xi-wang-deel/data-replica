@@ -54,6 +54,38 @@ view: dim_jira_status_duration {
     sql: coalesce(${TABLE}."TOTAL_HOURS_UNTIL_FINAL_SOLVED_WITHOUT_INBETWEEN_TEMPORARY_SOLVED",0) ;;
   }
 
+  dimension: total_hours_as_priority_triage {
+    type: number
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PRIORITY_TRIAGE",0) ;;
+  }
+
+  dimension: total_hours_as_selected_for_dev {
+    type: number
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_SELECTED_FOR_DEV",0) ;;
+  }
+
+  dimension: total_hours_as_ready_for_dev {
+    type: number
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_READY_FOR_DEV",0) ;;
+  }
+
+  dimension: total_hours_as_pending {
+    type: number
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING",0) ;;
+  }
+
+  dimension: total_hours_as_pending_call {
+    type: number
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_CALL",0) ;;
+  }
+
+  dimension: total_hours_as_pending_requestor {
+    type: number
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_REQUESTOR",0) ;;
+  }
+
+############  CUSTOM DIMENSIONS   ##################
+
   dimension: total_hours_processing_by_ex {
     type: number
     group_label: "EX dimensions"
@@ -73,7 +105,6 @@ view: dim_jira_status_duration {
     sql: datediff('minute', ${fact_jira_issues.created_day_time}, ${fact_jira_issues.resolution_day_raw}) / 60;;
     drill_fields: [details*]
   }
-
 
   dimension: hours_to_resolve_from_new_excl_onhold {
     type: number
@@ -156,6 +187,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: avg_total_hours_as_backlog {
     type: average
     sql: ${total_hours_as_backlog} ;;
@@ -163,6 +195,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: avg_total_hours_as_in_progress {
     type: average
     sql: ${total_hours_as_in_progress} ;;
@@ -170,6 +203,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: avg_total_hours_as_onhold {
     type: average
     sql: ${total_hours_as_onhold} ;;
@@ -177,6 +211,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: avg_total_hours_as_open {
     type: average
     sql: ${total_hours_as_open} ;;
@@ -184,6 +219,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: avg_total_hours_as_pending_external {
     type: average
     sql: ${total_hours_as_pending_external} ;;
@@ -191,6 +227,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: avg_total_hours_as_pending_internal {
     type: average
     sql: ${total_hours_as_pending_internal} ;;
@@ -198,6 +235,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: avg_total_hours_as_reopened {
     type: average
     sql: ${total_hours_as_reopened} ;;
@@ -213,6 +251,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: median_total_hours_until_solved {
     type: number
     sql: median(${total_hours_until_solved}) ;;
@@ -221,6 +260,64 @@ view: dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+    measure: avg_total_hours_as_priority_triage {
+    type: average
+    sql: ${total_hours_as_priority_triage} ;;
+    description: "Total time in hours on status Priority Triage"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: median_total_hours_as_priority_triage {
+    type: number
+    sql: median(${total_hours_as_priority_triage}) ;;
+    description: "Total median time in hours on status Priority Triage (first touch CXSD)"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_selected_for_dev {
+    type: average
+    sql: ${total_hours_as_selected_for_dev} ;;
+    description: "Total time in hours on status Selected for Development"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_ready_for_dev {
+    type: average
+    sql: ${total_hours_as_ready_for_dev} ;;
+    description: "Total time in hours on status Ready for Development"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_pending {
+    type: average
+    sql: ${total_hours_as_pending} ;;
+    description: "Total time in hours on status Pending"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_pending_call {
+    type: average
+    sql: ${total_hours_as_pending_call} ;;
+    description: "Total time in hours on status Pending Call"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_pending_requestor {
+    type: average
+    sql: ${total_hours_as_pending_requestor} ;;
+    description: "Total time in hours on status Pending Requestor"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+ ########## CUSTOM MEASURES ##############
+
   measure: avg_total_hours_processing_by_ex {
     type: average
     sql: ${total_hours_processing_by_ex} ;;
@@ -228,6 +325,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: median_total_hours_processing_by_ex {
     type: number
     sql: median(${total_hours_processing_by_ex}) ;;
@@ -235,6 +333,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: avg_total_hours_processing_by_non_ex {
     type: average
     sql: ${total_hours_processing_by_non_ex} ;;
@@ -242,6 +341,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: avg_hours_to_resolve_from_new_excl_onhold {
     type: average
     label: "Avg hours to resolve - onhold status excluded"
@@ -249,6 +349,7 @@ view: dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
   measure: median_total_hours_to_resolve_from_new {
     type: number
     sql: median(${hours_to_resolve_from_new}) ;;

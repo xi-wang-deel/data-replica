@@ -18,3 +18,4 @@ left join {{ ref('stg_sendgrid_campaigns') }} cp
     on cp.campaign_id = ev.campaign_id
 where ev.sg_message_id is not null
 group by 1,2,3,4,5
+qualify row_number() over (partition by email_id order by email_created_at) = 1

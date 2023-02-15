@@ -39,6 +39,95 @@ view: +vitally_objects {
     sql: ${current_organization_id} is null ;;
   }
 
+  dimension_group: in_onboarding {
+    group_label: "Onboarding Dimensions"
+    type: duration
+    intervals: [day]
+    sql_start: ${obm_assigned_date} ;;
+    sql_end: ${onboarding_complete_date};;
+  }
+
+  dimension: is_onboarding_under_10d {
+    group_label: "Onboarding Dimensions"
+    type: yesno
+    sql: ${days_in_onboarding} <= 10 ;;
+  }
+
+  dimension: is_onboarding_complete {
+    group_label: "Onboarding Dimensions"
+    type: yesno
+    sql: ${onboarding_status} = 'Onboarding Complete' ;;
+  }
+
+  measure: sum_initial_mrr {
+    group_label: "Onboarding Measures"
+    type: sum_distinct
+    value_format: "0.00"
+    filters: [is_current_organization_null: "No"]
+    sql_distinct_key: ${current_organization_id} ;;
+    sql: ${TABLE}."INITIAL_MRR" ;;
+  }
+
+  measure: sum_initial_mrr_onboarding_complete {
+    group_label: "Onboarding Measures"
+    type: sum_distinct
+    value_format: "0.00"
+    filters: [is_current_organization_null: "No",  is_onboarding_complete: "Yes"]
+    sql_distinct_key: ${current_organization_id} ;;
+    sql: ${TABLE}."INITIAL_MRR" ;;
+    drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, onboarding_complete_date, sum_initial_mrr_onboarding_complete]
+    link: {label: "Initial MRR by CSM"      url: "{{ sum_initial_mrr_by_csm._link }}&sorts=vitally_objects.sum_initial_mrr_onboarding_complete+desc"}
+  }
+  measure: sum_initial_mrr_by_csm {
+    drill_fields: [assignee_name, assignee_email, sum_initial_mrr_onboarding_complete, count_unique_orgs_onboarding_complete]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: count_unique_orgs_onboarding_complete{
+    group_label: "Onboarding Measures"
+    type: count_distinct
+    value_format: "0.00"
+    filters: [is_current_organization_null: "No", is_onboarding_complete: "Yes"]
+    sql: ${current_organization_id} ;;
+    drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, onboarding_complete_date, count_unique_orgs_onboarding_complete]
+    link: {label: "Orgs Onboarded by CSM"      url: "{{ count_unique_orgs_onboarding_complete_by_csm._link }}&sorts=vitally_objects.count_unique_orgs_onboarding_complete+desc"}
+  }
+  measure: count_unique_orgs_onboarding_complete_by_csm {
+    drill_fields: [assignee_name, assignee_email, count_unique_orgs_onboarding_complete]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: count_unique_orgs_onboarding_complete_under_10d {
+    group_label: "Onboarding Measures"
+    type: count_distinct
+    value_format: "0.00"
+    filters: [is_current_organization_null: "No", is_onboarding_under_10d: "Yes", is_onboarding_complete: "Yes"]
+    sql: ${current_organization_id} ;;
+    drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, obm_assigned_date, onboarding_complete_date, count_unique_orgs_onboarding_complete_under_10d]
+    link: {label: "Orgs Onboarded Under 10D by CSM"      url: "{{ count_unique_orgs_onboarding_complete_under_10d_by_csm._link }}&sorts=vitally_objects.count_unique_orgs_onboarding_complete_under_10d+desc"}
+  }
+  measure: count_unique_orgs_onboarding_complete_under_10d_by_csm {
+    drill_fields: [assignee_name, assignee_email, count_unique_orgs_onboarding_complete_under_10d]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: pct_orgs_onboarding_complete_under_10d {
+    group_label: "Onboarding Measures"
+    type: number
+    value_format_name: percent_0
+    sql:  (${count_unique_orgs_onboarding_complete_under_10d}) / nullif(${count_unique_orgs_onboarding_complete}, 0) ;;
+    drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, obm_assigned_date, onboarding_complete_date, pct_orgs_onboarding_complete_under_10d]
+    link: {label: "Pct Onboarded Under 10D by CSM"      url: "{{ pct_orgs_onboarding_complete_under_10d_by_csm._link }}&sorts=vitally_objects.pct_orgs_onboarding_complete_under_10d+desc"}
+  }
+  measure: pct_orgs_onboarding_complete_under_10d_by_csm {
+    drill_fields: [assignee_name, assignee_email, count_unique_orgs_onboarding_complete, count_unique_orgs_onboarding_complete_under_10d, pct_orgs_onboarding_complete_under_10d]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
   measure: average_health_score {
     group_label: "Leaderboard Measures"
     description: "Average Vitally health score across currently assigned organizations. This field does NOT account for the dr1 filtering."

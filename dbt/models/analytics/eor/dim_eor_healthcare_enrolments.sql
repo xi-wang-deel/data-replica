@@ -79,12 +79,14 @@ from
         on ec.employee_profile_id = p.profile_id
     left join {{ ref('dim_organization') }} org
         on c.organization_id = org.organization_id
-    left join {{ ref('fact_eor_contract_benefits')}} ecb
+    left join {{ ref('fact_eor_contract_benefits') }} ecb
         on ec.eor_contract_id = ecb.eor_contract_id
     left join {{ ref('dim_provider_plans') }} pp
         on ecb.client_selected_plan_id = pp.provider_plan_id
     left join {{ ref('dim_benefit_providers') }} bp
         on pp.benefit_provider_id = bp.benefit_provider_id
+    left join {{ ref('dim_benefits') }} ben
+        on bp.benefit_id = ben.benefit_id
     left join {{ ref('fact_eor_terminations') }} term
         on ec.eor_contract_id = term.eor_contract_id
         and term.status != 'CANCELLED'
@@ -97,3 +99,4 @@ from
 where 
     ec.is_fully_countersigned = true
     and is_insurer_list = true
+    and ben.benefit_id = 1  -- 1 is healthcare, 2 is pension

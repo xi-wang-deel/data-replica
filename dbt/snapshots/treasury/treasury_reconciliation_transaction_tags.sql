@@ -18,6 +18,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_treasury', 'reconciliationtransactiontags') }}
+    {{ source('deel_treasury', 'reconciliation_transaction_tags') }}
 
 {% endsnapshot %}

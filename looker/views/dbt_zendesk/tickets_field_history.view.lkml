@@ -170,6 +170,11 @@ view: tickets_field_history {
     sql: ${TABLE}.group_assigned ;;
   }
 
+  dimension: assigned_agent_id {
+    type: string
+    sql: ${TABLE}.assigned_agent_id ;;
+  }
+
   dimension: assigned_agent {
     type: string
     sql: ${TABLE}.assigned_agent ;;
@@ -699,6 +704,7 @@ view: tickets_field_history {
     fields: [
       tickets.ticket_link,
       updated_time,
+      assigned_agent_id,
       assigned_agent,
       cx_ticket_status,
       was_reopened,

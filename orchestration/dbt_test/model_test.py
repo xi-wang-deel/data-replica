@@ -107,7 +107,7 @@ def prep_env() -> None:
     env_cmd = """
     #!/usr/bin/env bash
     set -e
-    cd dbt; dbt deps; dbt compile;
+    cd dbt; dbt clean; dbt deps; dbt compile;
     """
     exe_cmd("env.sh", env_cmd)
 

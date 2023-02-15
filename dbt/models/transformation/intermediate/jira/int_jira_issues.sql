@@ -4,7 +4,8 @@
     tags = ["jira"]
 ) }}
 
-{% set custom_field_id_list = ('assignee', 'customfield_11196', 'customfield_11195', 'customfield_11145', 'customfield_11108', 'customfield_11192', 'customfield_11109', 'customfield_11193' , 'customfield_11194', 'customfield_10079', 'customfield_10316', 'customfield_10000', 'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10894', 'customfield_10895', 'customfield_10891', 'customfield_11181', 'customfield_11181', 'customfield_10927', 'customfield_10808', 'customfield_10732', 'customfield_11154', 'customfield_10011', 'customfield_10014', 'customfield_11048', 'customfield_11049', 'customfield_10672', 'customfield_11136', 'customfield_11053', 'customfield_10010', 'customfield_10010', 'customfield_10010', 'customfield_10026', 'customfield_10080', 'customfield_10485', 'customfield_10172', 'customfield_10015', 'customfield_10393', 'customfield_10391', 'customfield_10390', 'customfield_10203', 'customfield_10412', 'customfield_10413', 'customfield_10411', 'customfield_10403', 'customfield_10405', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705', 'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', 'customfield_10411', 'customfield_10437', 'customfield_10136', 'customfield_10197', 'customfield_10416', 'customfield_10494', 'customfield_10808', 'customfield_10645', 'customfield_10010', 'customfield_10459', 'customfield_10685', 'customfield_10627', 'customfield_10702', 'customfield_10736', 'customfield_10910', 'customfield_10213', 'customfield_10745', 'customfield_11249', 'customfield_10384', 'customfield_10678', 'customfield_11253', 'customfield_10410', 'customfield_10310', 'customfield_10903', 'customfield_10835', 'customfield_10879', 'customfield_10938', 'customfield_10777', 'customfield_11226', 'customfield_12417', 'customfield_12384', 'customfield_10023') %}
+{% set custom_field_id_list = ('assignee', 'customfield_11196', 'customfield_11195', 'customfield_11145', 'customfield_11108', 'customfield_11192', 'customfield_11109', 'customfield_11193' , 'customfield_11194', 'customfield_10079', 'customfield_10316', 'customfield_10000', 'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10894', 'customfield_10895', 'customfield_10891', 'customfield_11181', 'customfield_11181', 'customfield_10927', 'customfield_10808', 'customfield_10732', 'customfield_11154', 'customfield_10011', 'customfield_10014', 'customfield_11048', 'customfield_11049', 'customfield_10672', 'customfield_11136', 'customfield_11053', 'customfield_10010', 'customfield_10010', 'customfield_10010', 'customfield_10026', 'customfield_10080', 'customfield_10485', 'customfield_10172', 'customfield_10015', 'customfield_10393', 'customfield_10391', 'customfield_10390', 'customfield_10203', 'customfield_10412', 'customfield_10413', 'customfield_10411', 'customfield_10403', 'customfield_10405', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705', 'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', 'customfield_10411', 'customfield_10437', 'customfield_10136', 'customfield_10197', 'customfield_10416', 'customfield_10494', 'customfield_10808', 'customfield_10645', 'customfield_10010', 'customfield_10459', 'customfield_10685', 'customfield_10627', 'customfield_10702', 'customfield_10736', 'customfield_10910', 'customfield_10213', 'customfield_10745', 'customfield_11249', 'customfield_10384', 'customfield_10678', 'customfield_11253', 'customfield_10410', 'customfield_10310', 'customfield_10903', 'customfield_10835', 'customfield_10879', 'customfield_10938', 'customfield_10777', 'customfield_11226', 'customfield_12417', 'customfield_12384', 'customfield_10023',
+                               'customfield_11025', 'customfield_10125', 'customfield_10288', 'customfield_10294', 'customfield_10289', 'customfield_10290', 'customfield_10291', 'customfield_10293', 'customfield_10295', 'customfield_10298', 'customfield_10299', 'customfield_10301', 'customfield_10297', 'customfield_10283', 'customfield_11356', 'customfield_10303', 'customfield_10304', 'customfield_10305', 'customfield_12408') %}
 
 with issue_field_history as (
     select *
@@ -1869,6 +1870,270 @@ gm_cancellation_fee_invoice_issued_date as (
     where ifh.field_id = 'customfield_11196'
 ),
 
+escalation_onhold_on_other_team as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as escalation_onhold_on_other_team
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_11145'
+        and ifh.value is not null
+),
+
+rr_department as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_department
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10125'
+        and ifh.value is not null
+),
+
+rr_what_kind_of_op_risk as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_what_kind_of_op_risk
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10288'
+        and ifh.value is not null
+),
+
+rr_data_breach_has_occured as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_data_breach_has_occured
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10294'
+        and ifh.value is not null
+),
+
+rr_kind_of_third_party_risk as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_kind_of_third_party_risk
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10289'
+        and ifh.value is not null
+),
+
+rr_kind_of_tech_risk as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_kind_of_tech_risk
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10290'
+        and ifh.value is not null
+),
+
+rr_kind_of_data_risk as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_kind_of_data_risk
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10291'
+        and ifh.value is not null
+),
+
+
+
+rr_kind_of_regulotaroy_risk as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_kind_of_regulotaroy_risk
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10293'
+        and ifh.value is not null
+),
+
+rr_kind_of_data_breach as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_kind_of_data_breach
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10295'
+        and ifh.value is not null
+),
+
+rr_description_of_impact as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_description_of_impact
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10298'
+        and ifh.value is not null
+),
+
+rr_usd_amount_financial_impact as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_usd_amount_financial_impact
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10299'
+        and ifh.value is not null
+),
+
+rr_number_of_users_affected as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_number_of_users_affected
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10301'
+        and ifh.value is not null
+),
+
+rr_impact_type as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_impact_type
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10297'
+        and ifh.value is not null
+),
+
+rr_risk_severity as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_risk_severity
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10283'
+        and ifh.value is not null
+),
+
+rr_risk_probability as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_risk_probability
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_11356'
+        and ifh.value is not null
+),
+
+rr_actions_taken_to_remedy as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_actions_taken_to_remedy
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10303'
+        and ifh.value is not null
+),
+
+rr_describe_actions_taken as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_describe_actions_taken
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10304'
+        and ifh.value is not null
+),
+
+rr_describe_planned_actions as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_describe_planned_actions
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10305'
+        and ifh.value is not null
+),
+
+
+rr_final_risk_event_score as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_final_risk_event_score
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_12408'
+        and ifh.value is not null
+),
+
+
+rr_final_risk_event_score as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_final_risk_event_score
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_12408'
+        and ifh.value is not null
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -2098,7 +2363,7 @@ combine as (
         iff(laba.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated,
         cti.customer_tier,
         ch.components_health,
-        ste.sla_target_end,
+        ste.sla_target_end::timestamp as sla_target_end,
         gmc.gm_country,
         gmvt.gm_visa_type_array,
         gmvid.gm_visa_issuance_date,
@@ -2106,7 +2371,26 @@ combine as (
         gmpiid.gm_pa_fee_invoice_issued_date,
         gmdiid.gm_dep_fee_invoice_issued_date,
         gmdociid.gm_doc_fee_invoice_issued_date,
-        gmciid.gm_cancellation_fee_invoice_issued_date
+        gmciid.gm_cancellation_fee_invoice_issued_date,
+        eoot.escalation_onhold_on_other_team,
+        rrd.rr_department,
+        rrw.rr_what_kind_of_op_risk,
+        rrdb.rr_data_breach_has_occured,
+        rrtp.rr_kind_of_third_party_risk,
+        rrtr.rr_kind_of_tech_risk,
+        rrdr.rr_kind_of_data_risk,
+        rrgr.rr_kind_of_regulotaroy_risk,
+        rrkdb.rr_kind_of_data_breach,
+        rrdi.rr_description_of_impact,
+        rrusd.rr_usd_amount_financial_impact,
+        rrnu.rr_number_of_users_affected,
+        rrit.rr_impact_type,
+        rrrs.rr_risk_severity,
+        rrrp.rr_risk_probability,
+        rrat.rr_actions_taken_to_remedy,
+        rrdat.rr_describe_actions_taken,
+        rrdpa.rr_describe_planned_actions,
+        free.rr_final_risk_event_score
 
     from
         issues as ilsp
@@ -2318,6 +2602,44 @@ combine as (
             on gmdociid.issue_id = ilsp.issue_id
         left join gm_cancellation_fee_invoice_issued_date as gmciid
             on gmciid.issue_id = ilsp.issue_id
+        left join escalation_onhold_on_other_team as eoot
+            on eoot.issue_id = ilsp.issue_id
+        left join rr_department as rrd
+                on rrd.issue_id = ilsp.issue_id
+        left join rr_what_kind_of_op_risk as rrw
+                on rrw.issue_id = ilsp.issue_id
+        left join rr_data_breach_has_occured as rrdb
+                on rrdb.issue_id = ilsp.issue_id
+        left join rr_kind_of_third_party_risk as rrtp
+                on rrtp.issue_id = ilsp.issue_id
+        left join rr_kind_of_tech_risk as rrtr
+                on rrtr.issue_id = ilsp.issue_id
+        left join rr_kind_of_data_risk as rrdr
+                on rrdr.issue_id = ilsp.issue_id
+        left join rr_kind_of_regulotaroy_risk as rrgr
+                on rrgr.issue_id = ilsp.issue_id
+        left join rr_kind_of_data_breach as rrkdb
+                on rrkdb.issue_id = ilsp.issue_id
+        left join rr_description_of_impact as rrdi
+                on rrdi.issue_id = ilsp.issue_id
+        left join rr_usd_amount_financial_impact as rrusd
+                on rrusd.issue_id = ilsp.issue_id
+        left join rr_number_of_users_affected as rrnu
+                on rrnu.issue_id = ilsp.issue_id
+        left join rr_impact_type as rrit
+                on rrit.issue_id = ilsp.issue_id
+        left join rr_risk_severity as rrrs
+                on rrrs.issue_id = ilsp.issue_id
+        left join rr_risk_probability as rrrp
+                on rrrp.issue_id = ilsp.issue_id
+        left join rr_actions_taken_to_remedy as rrat
+                on rrat.issue_id = ilsp.issue_id
+        left join rr_describe_actions_taken as rrdat
+                on rrdat.issue_id = ilsp.issue_id
+        left join rr_describe_planned_actions as rrdpa
+                on rrdpa.issue_id = ilsp.issue_id
+        left join rr_final_risk_event_score as free
+                on free.issue_id = ilsp.issue_id
 )
 
 select
@@ -2480,7 +2802,27 @@ select
     gm_pa_fee_invoice_issued_date,
     gm_dep_fee_invoice_issued_date,
     gm_doc_fee_invoice_issued_date,
-    gm_cancellation_fee_invoice_issued_date
+    gm_cancellation_fee_invoice_issued_date,
+    escalation_onhold_on_other_team,
+    rr_department,
+    rr_what_kind_of_op_risk,
+    rr_data_breach_has_occured,
+    rr_kind_of_third_party_risk,
+    rr_kind_of_tech_risk,
+    rr_kind_of_data_risk,
+    rr_kind_of_regulotaroy_risk,
+    rr_kind_of_data_breach,
+    rr_description_of_impact,
+    rr_usd_amount_financial_impact,
+    rr_number_of_users_affected,
+    rr_impact_type,
+    rr_risk_severity,
+    rr_risk_probability,
+    rr_actions_taken_to_remedy,
+    rr_describe_actions_taken,
+    rr_describe_planned_actions,
+    rr_final_risk_event_score
+
 from combine
 
 -- Fivetran is looking into this deleted key. DR-2625 for more info

@@ -224,6 +224,48 @@ view: vitally_objects {
     sql: ${TABLE}."TYPE" ;;
   }
 
+  dimension: onboarding_status {
+    group_label: "Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}."ONBOARDING_STATUS" ;;
+  }
+
+  dimension: has_csm_received_in_last_30d {
+    group_label: "Organization Dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_CSM_RECEIVED_IN_LAST_30D" ;;
+  }
+
+  dimension: has_csm_sent_in_last_30d {
+    group_label: "Organization Dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_CSM_SENT_IN_LAST_30D" ;;
+  }
+
+  dimension: obm_assigned_date {
+    group_label: "Onboarding Dimensions"
+    type: date
+    sql: ${TABLE}."OBM_ASSIGNED_DATE" ;;
+  }
+
+  dimension: onboarding_complete_date {
+    group_label: "Onboarding Dimensions"
+    type: date
+    sql: ${TABLE}."ONBOARDING_COMPLETE_DATE" ;;
+  }
+
+  dimension: last_csm_message_sent_date {
+    group_label: "Organization Dimensions"
+    type: date
+    sql: ${TABLE}."LAST_CSM_MESSAGE_SENT_AT" ;;
+  }
+
+  dimension: last_csm_message_received_date {
+    group_label: "Organization Dimensions"
+    type: date
+    sql: ${TABLE}."LAST_CSM_MESSAGE_RECEIVED_AT" ;;
+  }
+
   dimension: vitally_link {
     group_label: "Object Dimensions"
     label: "Object Link"

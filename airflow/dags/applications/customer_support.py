@@ -1,9 +1,10 @@
 import os
 from datetime import datetime, timedelta
 from airflow import DAG
-from airflow.models import Variable
+import logging
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
+from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
@@ -12,12 +13,31 @@ from zendesk_utils import ZendeskApiOperator
 from playvox import PlayvoxOperator
 from slack_utils import slack_alert
 from dbt_utils import DBT_CONFIG
+from snowflake_utils import (
+    check_table_duplicates,
+    remove_table_duplicates,
+    snowflake_connection,
+)
+from configs.customer_support import TABLES
 
 """
 To rerun a given ticket set var zendesk_api_rerun_ticket_id.
 The ZendeskApiOperator sets an env variable with the copy query.
 The variable name is: "zd_copy_{dataset}" .
 """
+
+
+def check_duplicate_step():
+    db = os.getenv("SNOWFLAKE_RAW_DB")
+    with snowflake_connection() as con:
+        for table, unique_key in TABLES.items():
+            table_name = f"{db}.{table}"
+            dupes = check_table_duplicates(con, table_name, unique_key)
+            if dupes.rowcount > 0:
+                logging.info(f"Found {str(dupes.rowcount)} duplicate row(s).")
+                remove_table_duplicates(con, table_name, unique_key)
+
+
 default_args = {
     "depends_on_past": False,
     "start_date": datetime(2021, 9, 21),
@@ -110,19 +130,9 @@ stage_metric_events = SnowflakeOperator(
     execution_timeout=timedelta(minutes=60),
     snowflake_conn_id="snowflake_load_conn",
     sql="{{ task_instance.xcom_pull(task_ids='zd_metric_events.fetch_metric_events') "
-        "}}",
+    "}}",
     task_group=zd_metric_events_group,
     dag=dag,
-)
-
-delete_dups = SnowflakeOperator(
-    dag=dag,
-    task_id="delete_dups",
-    snowflake_conn_id="snowflake_dbt_conn",
-    sql=Variable.get("delete_dups_zendesk_metrics_events"),
-    database=os.getenv("SNOWFLAKE_RAW_DB"),
-    task_group=zd_metric_events_group,
-    schema="api",
 )
 
 call_playvox = PlayvoxOperator(
@@ -150,7 +160,7 @@ dbt_build = BashOperator(
     execution_timeout=timedelta(minutes=60),
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser "
-                 f"--no-write-json build -s tag:{tags} {DBT_CONFIG}",
+    f"--no-write-json build -s tag:{tags} {DBT_CONFIG}",
 )
 
 dbt_build_metrics = BashOperator(
@@ -159,11 +169,15 @@ dbt_build_metrics = BashOperator(
     task_group=zd_metric_events_group,
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser "
-                 f"--no-write-json build -s tag:zendesk_metric_events {DBT_CONFIG}",
+    f"--no-write-json build -s tag:zendesk_metric_events {DBT_CONFIG}",
+)
+
+remove_duplicates = PythonOperator(
+    dag=dag, task_id="remove_duplicates", python_callable=check_duplicate_step
 )
 
 stage_zendesk >> zendesk_sensor >> dbt_build
-zd_audits >> stage_audits >> dbt_build
-zd_jira_links >> stage_links >> dbt_build
-zd_metric_events >> stage_metric_events >> delete_dups >> dbt_build_metrics
-call_playvox >> stage_playvox >> dbt_build
+zd_audits >> stage_audits >> remove_duplicates >> dbt_build
+zd_jira_links >> stage_links >> remove_duplicates >> dbt_build
+zd_metric_events >> stage_metric_events >> remove_duplicates >> dbt_build_metrics
+call_playvox >> stage_playvox >> remove_duplicates >> dbt_build
