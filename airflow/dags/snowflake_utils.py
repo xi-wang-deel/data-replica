@@ -6,7 +6,7 @@ from typing import Set
 from datetime import datetime, timezone
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
-
+from configs.deel_databases import DBT_SNAPSHOT_KEY
 from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 
@@ -158,7 +158,7 @@ def check_snapshot_duplicates():
         limit 1;
     """
 
-    tbl_keys = Variable.get("dbt_snapshot_key", deserialize_json=True)
+    tbl_keys = DBT_SNAPSHOT_KEY
     missing_pk, delete_dups = [], []
 
     try:
