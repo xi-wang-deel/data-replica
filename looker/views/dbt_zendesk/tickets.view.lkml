@@ -2368,6 +2368,30 @@ view: tickets{
     sql: ${TABLE}.custom_agent_csat_score ;;
   }
 
+  dimension: csat_source {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.csat_source ;;
+  }
+
+  dimension: cohere_csat_status {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.cohere_csat_status ;;
+  }
+
+  dimension: cohere_channel {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.cohere_channel ;;
+  }
+
+  dimension: cohere_enduser_profile_type {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.cohere_enduser_profile_type ;;
+  }
+
   dimension: agent_csat_score_categories {
     group_label: "CX dimensions"
     type: number
@@ -2404,7 +2428,7 @@ view: tickets{
     sql: ${TABLE}.custom_agent_resolution ;;
   }
 
-  dimension: other_feedback {
+  dimension: csat_other_feedback {
     group_label: "CX dimensions"
     type: string
     sql: ${TABLE}.custom_other_feedback ;;
@@ -4961,7 +4985,7 @@ view: tickets{
   }
 
   set: score_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, agent_csat_score, deel_cs_csat_score ]
+    fields: [ticket_link , created_date, status, csat_source, cohere_channel, via_channel, subject, assignee.name, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback ]
   }
 
   set: response_detail {

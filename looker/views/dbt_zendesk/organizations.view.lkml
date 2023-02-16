@@ -28,15 +28,15 @@ view: organizations {
     description: "The time the organization was created"
   }
 
-  dimension: custom_account_type {
-    type: string
-    sql: ${TABLE}.custom_account_type ;;
-  }
+ #dimension: custom_account_type {
+ #  type: string
+ #  sql: ${TABLE}.custom_account_type ;;
+ #}
 
-  dimension: custom_company {
-    type: string
-    sql: ${TABLE}.custom_company ;;
-  }
+ #dimension: custom_company {
+ #  type: string
+ #  sql: ${TABLE}.custom_company ;;
+ #}
 
   dimension: details {
     type: string
