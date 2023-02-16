@@ -27,6 +27,20 @@ view: salesforce_activities {
     sql: ${TABLE}."CREATED_DATE" ;;
   }
 
+  dimension_group: end_date_time {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."END_DATE_TIME" ;;
+  }
+
   dimension_group: last_modified_date {
     type: time
     timeframes: [
@@ -44,6 +58,21 @@ view: salesforce_activities {
   dimension: owner_id {
     type: string
     sql: ${TABLE}."OWNER_ID" ;;
+  }
+
+  dimension: inbound_product_interest {
+    type: string
+    sql: ${TABLE}."INBOUND_PRODUCT_INTEREST" ;;
+  }
+
+  dimension: response_status_cp {
+    type: string
+    sql: ${TABLE}."RESPONSE_STATUS_CP" ;;
+  }
+
+  dimension: event_took_place {
+    type: string
+    sql: CASE WHEN ${end_date_time_time} <= current_timestamp() then 'Took place' else 'Has not taken place' end;;
   }
 
   dimension: activity_category {

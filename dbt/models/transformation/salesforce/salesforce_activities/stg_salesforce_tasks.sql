@@ -2,7 +2,8 @@
     materialized = 'incremental',
     schema = 'dbt_salesforce',
     tags = ['salesforce'],
-    unique_key = 'task_id'
+    unique_key = 'task_id',
+    on_schema_change='sync_all_columns'
 ) }}
 
 select
@@ -11,6 +12,7 @@ select
     tt.created_by_id,
     tt.last_modified_by_id,
     tt.last_modified_date,
+    tt.completed_date_time as end_date_time,
 
     tt.who_id,
     tt.what_id,
@@ -28,6 +30,8 @@ select
     tt.subject,
     tt.description,
     tt.activity_date,
+    tt.inbound_product_interest_c as inbound_product_interest,
+    tt.response_status_cp_c as response_status_cp,
 
     tt._fivetran_synced,
     tt.is_deleted

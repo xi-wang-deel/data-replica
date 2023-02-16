@@ -15,6 +15,7 @@ with events_input as (
         ev.created_date,
         ev.last_modified_by_id,
         ev.last_modified_date,
+        ev.end_date_time,
 
         ev.who_id,
         ev.what_id,
@@ -32,6 +33,8 @@ with events_input as (
         ev.subject,
         ev.description,
         ev.activity_date,
+        ev.inbound_product_interest,
+        ev.response_status_cp,
 
         ev._fivetran_synced
     from
@@ -53,6 +56,7 @@ tasks_input as (
         tt.created_date,
         tt.last_modified_by_id,
         tt.last_modified_date,
+        tt.end_date_time,
 
         tt.who_id,
         tt.what_id,
@@ -70,6 +74,8 @@ tasks_input as (
         tt.subject,
         tt.description,
         tt.activity_date,
+        tt.inbound_product_interest,
+        tt.response_status_cp,
 
         tt._fivetran_synced
     from
@@ -98,6 +104,7 @@ select
     md.unique_activity_key,
     md.created_by_id,
     md.created_date,
+    md.end_date_time,
     dateadd(minute, coalesce(md.duration_in_minutes, 0), md.created_date) as end_date,
     lag(end_date) over(partition by md.owner_id, md.what_id order by md.created_date) as prev_end_date_for_owner_and_what,
     timestampdiff(minute, prev_end_date_for_owner_and_what, md.created_date) as gap_in_minutes_between_activities,
@@ -121,6 +128,8 @@ select
     md.subject,
     md.description,
     md.activity_date,
+    md.inbound_product_interest,
+    md.response_status_cp,
 
     md._fivetran_synced
 
