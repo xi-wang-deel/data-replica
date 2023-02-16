@@ -1,0 +1,18 @@
+version: 2
+
+models:
+
+  - name: stg_heap_cohere_deel__chatbot_events
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Richard Thai (richard.thai@deel.com)
+
+      Cohere's Chatbot metrics for events tracked through Heap.
+      Documentation link: https://www.notion.so/deel/External-Cohere-Tracked-Event-Types-Deel-98cbe77731034042b72c548f4224a086
+
+    columns:
+
+      - name: session_id
+        description: |
+          {{ doc("stg_heap_cohere_deel__chatbot_events__session_id") }}

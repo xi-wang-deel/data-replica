@@ -387,18 +387,18 @@ base as (
         dar.product_area,
 
         ---Simplesat CX & ZD integration
-        coalesce(ur3.name, ur2.name, tic.custom_agent_owning_csat) as custom_agent_owning_csat,
-        coalesce(ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
-        coalesce(ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
-        coalesce(ur3.user_age, ur2.user_age) as csat_agent_age,
-        coalesce(ur3.agent_cohort, ur2.agent_cohort) as csat_agent_cohort,
-        coalesce(ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
+        coalesce(ur5.name, ur3.name, ur2.name, tic.custom_agent_owning_csat) as custom_agent_owning_csat,
+        coalesce(ur5.support_team_lead, ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
+        coalesce(ur5.pod_affiliation, ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
+        coalesce(ur5.user_age, ur3.user_age, ur2.user_age) as csat_agent_age,
+        coalesce(ur5.agent_cohort, ur3.agent_cohort, ur2.agent_cohort) as csat_agent_cohort,
+        coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
         iff(tic.created_at > coalesce(ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false) as csat_agent_cohort_flag,
-        coalesce(ss.agent_csta_reason, tic.custom_csat_reason) as custom_csat_reason,
+        coalesce(cocsat.csat_reason, ss.agent_csta_reason, tic.custom_csat_reason) as custom_csat_reason,
         coalesce(ss.agent_resolution, tic.custom_agent_resolution) as custom_agent_resolution,
-        coalesce(ss.other_feedback, tic.custom_other_feedback) as custom_other_feedback,
-        coalesce(ss.follow_up_answer, tic.custom_agent_csat_followup) as custom_agent_csat_followup,
-        coalesce(ss.agent_csat_score,
+        coalesce(cocsat.csat_other_feedback, ss.other_feedback, tic.custom_other_feedback) as custom_other_feedback,
+        coalesce(cocsat.csat_followup_answer, ss.follow_up_answer, tic.custom_agent_csat_followup) as custom_agent_csat_followup,
+        coalesce(cocsat.csat_score, ss.agent_csat_score,
                     iff(tic.custom_agent_csat_score = 'agent_csat_1',1,null),
                     iff(tic.custom_agent_csat_score = 'agent_csat_2',2,null),
                     iff(tic.custom_agent_csat_score = 'agent_csat_3',3,null),
@@ -419,12 +419,20 @@ base as (
                     iff(tic.custom_agent_empathy_score = 'agent_csat_4',4,null),
                     iff(tic.custom_agent_empathy_score = 'agent_csat_5',5,null)
                 )::int as custom_agent_empathy_score,
+        case
+            when cocsat.csat_status is not null then 'Cohere'
+            when coalesce(ss.agent_csat_score,sshrx.agent_csat_score) is not null then 'Simplesat'
+            when tic.custom_agent_csat_score is not null then 'Zendesk'
+        end as csat_source,
+        cocsat.csat_status as cohere_csat_status,
+        cocsat.channel as cohere_channel,
+        cocsat.enduser_profile_type as cohere_enduser_profile_type,
 
       ---Simplesat HRX & ZD integration
-        sshrx.agent_csat_score as hrx_csat_score,
-        sshrx.follow_up_answer as hrx_csat_follow_up_answer,
-        sshrx.ticket_team_member_name as hrx_csat_agent_name,
-        sshrx.ticket_team_member_email as hrx_csat_agent_email,
+        coalesce(cocsat.csat_score, sshrx.agent_csat_score) as hrx_csat_score,
+        coalesce(cocsat.csat_followup_answer, sshrx.follow_up_answer) as hrx_csat_follow_up_answer,
+        coalesce(ur5.name, sshrx.ticket_team_member_name) as hrx_csat_agent_name,
+        coalesce(ur5.email, sshrx.ticket_team_member_email) as hrx_csat_agent_email,
 
         --Tickets tagging for different flows
         tg.tag_norah as is_norah,
@@ -686,6 +694,10 @@ base as (
             on fea.ticket_id = tic.id
         left join first_ever_solver as fes
             on fes.ticket_id = tic.id
+        left join {{ ref('int_heap_cohere_deel__csat_events') }} as cocsat
+            on cocsat.zendesk_ticket_id = tic.id
+        left join {{ ref('zd_users') }} as ur5
+            on cocsat.agent_email = ur5.email
 
 )
 
@@ -800,6 +812,10 @@ select
     t.custom_agent_csat_score,
     t.custom_deel_cs_csat_score,
     t.custom_agent_empathy_score,
+    t.csat_source,
+    t.cohere_csat_status,
+    t.cohere_channel,
+    t.cohere_enduser_profile_type,
 
     ---Simplesat HRX & ZD integration
     t.hrx_csat_score,
