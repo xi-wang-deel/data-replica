@@ -117,7 +117,7 @@ with unioned as (
     select
         day,
         null as campaign_id,
-        null as campaign_name,
+        campaign_name as campaign_name,
         channel_group,
         channel,
         sum(clicks) as clicks,
@@ -125,7 +125,7 @@ with unioned as (
         sum(engagements) as engagements,
         sum(conversions) as conversions,
         sum(amount_usd) as amount_usd
-    from {{ ref('stg_capterra_day_country_aggr') }}
+    from {{ ref('stg_capterra_campaign_day_aggr') }}
     {{ dbt_utils.group_by(n=5) }}
         union
     select
