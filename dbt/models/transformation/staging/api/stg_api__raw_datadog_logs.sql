@@ -21,7 +21,7 @@ final as (
         request['reqHeaders']['x-deel-org-id']::string as organization_id,
         request['reqHeaders']['x-deel-profile-id']::string as profile_id,
         request['reqHeaders']['x-client-id']::string as oauth_client_id,
-        response['body']['data']['id']::string as contract_oid,
+        response['body']['data']['id']::string as resource_id,
 
         -- Strings
         request['baseUrl']::string as base_url,
@@ -57,6 +57,7 @@ final as (
 
         -- Numerics
         response['status'] as status_code,
+        iff(response['status'] in ('201', '200'), request['body']['data']['amount'], null)::float as resource_amount,
 
         -- Booleans
         iff(response['status'] in ('201', '200'), true, false) as is_success,

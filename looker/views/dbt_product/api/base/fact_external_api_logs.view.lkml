@@ -7,11 +7,6 @@ view: fact_external_api_logs {
     sql: ${TABLE}."BASE_URL" ;;
   }
 
-  dimension: contract_oid {
-    type: string
-    sql: ${TABLE}."CONTRACT_OID" ;;
-  }
-
   dimension: is_success {
     type: yesno
     sql: ${TABLE}."IS_SUCCESS" ;;
@@ -69,6 +64,16 @@ view: fact_external_api_logs {
   dimension: resource {
     type: string
     sql: ${TABLE}."RESOURCE" ;;
+  }
+
+  dimension: resource_amount {
+    type: number
+    sql: ${TABLE}."RESOURCE_AMOUNT" ;;
+  }
+
+  dimension: resource_id {
+    type: string
+    sql: ${TABLE}."RESOURCE_ID" ;;
   }
 
   dimension_group: response {

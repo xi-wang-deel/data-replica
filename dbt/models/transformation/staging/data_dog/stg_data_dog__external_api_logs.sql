@@ -7,18 +7,17 @@
 }}
 with parsed_prod_logs as (
     select
-        data:request:reqHeaders:"x-request-id"::string as client_request_id,
-        data:request:baseUrl::string as base_url,
-        data:request:customerId::string as user_id,
-        data:request:endPoint::string as raw_endpoint,
-        data:request:method::string as method,
-        data:request:reqHeaders:"x-deel-org-id"::string as organization_id,
-        data:request:reqHeaders:"x-deel-profile-id"::string as profile_id,
-        data:request:reqHeaders:"x-client-id"::string as oauth_client_id,
-        data:request:body:data::string as request_body,
-        data:response:body:data as response_body,
-        data:response:body:data:id::string as contract_oid,
-        data:response:status as status_code,
+        data['request']['reqHeaders']['x-request-id']::string as client_request_id,
+        data['request']['baseUrl']::string as base_url,
+        data['request']['customerId']::string as user_id,
+        data['request']['endPoint']::string as raw_endpoint,
+        data['request']['method']::string as method,
+        data['request']['reqHeaders']['x-deel-org-id']::string as organization_id,
+        data['request']['reqHeaders']['x-deel-profile-id']::string as profile_id,
+        data['request']['reqHeaders']['x-client-id']::string as oauth_client_id,
+        data['request']['body']['data']['amount']::float as resource_amount,
+        data['response']['body']['data']['id']::string as resource_id,
+        data['response']['status'] as status_code,
         ts as response_at
     from {{ source('data_dog','external_apis_logs') }}
     where data:stage::string = 'prod'
@@ -32,7 +31,7 @@ final as (
         organization_id,
         profile_id,
         oauth_client_id,
-        contract_oid,
+        resource_id,
 
         -- Strings
         base_url,
@@ -68,6 +67,7 @@ final as (
 
         -- Numerics
         status_code,
+        resource_amount,
 
         -- Booleans
         iff(status_code in ('201', '200'), true, false) as is_success,
