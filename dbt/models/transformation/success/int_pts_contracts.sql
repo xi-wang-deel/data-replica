@@ -65,6 +65,7 @@ final as ( -- join org, opp, and contract data into final table - at contract le
         o.eors_first_pay_cycle,
         o.ics_first_pay_cycle,
         o.shield_first_pay_cycle,
+        o.hris_first_pay_cycle,
         o.pts_target_active_contracts,
 
         -- Booleans

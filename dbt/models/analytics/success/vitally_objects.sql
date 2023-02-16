@@ -28,6 +28,7 @@ select
     description,
     project_name,
     stage,
+    false_handoff_reason,
     onboarding_status,
 
     -- Numerics

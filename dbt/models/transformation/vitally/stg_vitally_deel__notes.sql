@@ -25,6 +25,7 @@ select
     trim(regexp_replace(subject, '[^[:ascii:]]')) as title, -- remove emojis
     note as description,
     trim(traits_casted['vitally.custom.stage']::varchar) as stage,
+    array_to_string(traits['vitally.custom.falseHandoffReason']::array, ', ') as false_handoff_reason,
 
     -- Numerics
     traits_casted['vitally.custom.ofEoRsMovingToEntity']::numeric as number_of_eors,

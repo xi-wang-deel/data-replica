@@ -22,6 +22,7 @@ select
     eors_first_pay_cycle,
     ics_first_pay_cycle,
     shield_first_pay_cycle,
+    hris_first_pay_cycle,
     pts_target_active_contracts,
 
     -- Booleans

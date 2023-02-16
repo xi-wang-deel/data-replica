@@ -41,6 +41,10 @@ models:
         description: |
           {{ doc("stg_vitally_deel_notes__stage") }}
 
+      - name: false_handoff_reason
+        description: |
+          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}
+
       - name: number_of_eors
         description: |
           {{ doc("stg_vitally_deel_notes__number_of_eors") }}
