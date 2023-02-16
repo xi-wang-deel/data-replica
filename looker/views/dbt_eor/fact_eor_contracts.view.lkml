@@ -526,6 +526,12 @@ view: fact_eor_contracts {
     description: "Indicates whether contract was terminated before contract end date. If no contract end date has been specified, results will show as n/a"
   }
 
+  dimension: has_mobility_revenue {
+    type: yesno
+    sql:  ${TABLE}."HAS_MOBILITY_REVENUE" ;;
+    description: "Indicates whether any invoice related to the contract has an immigration-related line item."
+  }
+
   ################
   #---  SETS  ---#
   ################
@@ -587,6 +593,11 @@ view: fact_eor_contracts {
     drill_fields: [detail*]
   }
 
+  measure: count_contracts_w_mobility_rev {
+    type: count
+    filters: [has_mobility_revenue: "true"]
+    drill_fields: [detail*]
+  }
 
   measure: count_percent {
     type: percent_of_total
