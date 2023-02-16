@@ -124,7 +124,7 @@ def drop_obsolete_models() -> str:
 
             cur.execute(
                 "drop {obj} {db}.{schema}.{tbl};".format(
-                    tbl=model[0],
+                    tbl=model[4],
                     obj=model[1].replace("BASE", ""),
                     db=model[2],
                     schema=model[3],
