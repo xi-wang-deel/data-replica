@@ -25,6 +25,8 @@ explore: perks {
   view_name: dim_perks
 }
 
+explore: sales_team_sf_change_tracker {}
+
 explore: leads_inbound_weekly {
   view_name: inbound_leads
   join: lead_country {
