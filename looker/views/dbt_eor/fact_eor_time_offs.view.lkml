@@ -60,6 +60,11 @@ view: fact_eor_time_offs {
     sql: ${TABLE}."EOR_CONTRACT_ID" ;;
   }
 
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
   dimension: eor_time_off_id {
     type: number
     primary_key: yes
