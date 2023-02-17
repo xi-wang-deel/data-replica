@@ -27,7 +27,7 @@ one_owner_per_month as (
 
 base_revenues as (
     select
-        date_trunc('month', r.sales_revenue_date) as date,
+        date_trunc('month', r.revenue_date) as date,
         r.organization_id,
         coalesce(a.owner_id::string, 'no_owner_found') as account_owner_id,
         case
@@ -36,12 +36,12 @@ base_revenues as (
             else 'No_Rev_this_Period'
         end as new_or_existing_company,
         sum(r.revenue_in_usd) as total_revenue,
-        sum(case when date_part('day', current_date) >= date_part('day', r.sales_revenue_date) then r.revenue_in_usd end) as total_revenue_mtd,
+        sum(case when date_part('day', current_date) >= date_part('day', r.revenue_date) then r.revenue_in_usd end) as total_revenue_mtd,
         sum(case when rs.revenue_category ilike '%fintech%' then r.revenue_in_usd end) as fintech_revenue,
         sum(case
                 when
                     rs.revenue_category ilike '%fintech%'
-                    and date_part('day', current_date) >= date_part('day', r.sales_revenue_date)
+                    and date_part('day', current_date) >= date_part('day', r.revenue_date)
                 then r.revenue_in_usd 
             end
         ) as fintech_revenue_mtd,
@@ -49,37 +49,37 @@ base_revenues as (
         sum(case
                 when
                     rs.revenue_category = 'EOR'
-                    and date_part('day', current_date) >= date_part('day', r.sales_revenue_date)
+                    and date_part('day', current_date) >= date_part('day', r.revenue_date)
                 then r.revenue_in_usd end) as eor_revenue_mtd,
         sum(case when rs.revenue_category = 'Contractor fees' then r.revenue_in_usd end) as contractor_revenue,
         sum(case
                 when
                     rs.revenue_category = 'Contractor fees'
-                    and date_part('day', current_date) >= date_part('day', r.sales_revenue_date)
+                    and date_part('day', current_date) >= date_part('day', r.revenue_date)
                 then r.revenue_in_usd end) as contractor_revenue_mtd,
         sum(case when rs.revenue_category = 'Deel shield' then r.revenue_in_usd end) as shield_revenue,
         sum(case
                 when
                     rs.revenue_category = 'Deel shield'
-                    and date_part('day', current_date) >= date_part('day', r.sales_revenue_date)
+                    and date_part('day', current_date) >= date_part('day', r.revenue_date)
                 then r.revenue_in_usd end) as shield_revenue_mtd,
         sum(case when rs.revenue_category = 'Equipment' then r.revenue_in_usd end) as equipment_revenue,
         sum(case
                 when
                     rs.revenue_category = 'Equipment'
-                    and date_part('day', current_date) >= date_part('day', r.sales_revenue_date)
+                    and date_part('day', current_date) >= date_part('day', r.revenue_date)
                 then r.revenue_in_usd end) as equipment_revenue_mtd,
         sum(case when rs.revenue_category = 'DPA Agreement' then r.revenue_in_usd end) as dpa_revenue,
         sum(case
                 when
                     rs.revenue_category = 'DPA Agreement'
-                    and date_part('day', current_date) >= date_part('day', r.sales_revenue_date)
+                    and date_part('day', current_date) >= date_part('day', r.revenue_date)
                 then r.revenue_in_usd end) as dpa_revenue_mtd,
         sum(case when rs.revenue_category = 'Premium' then r.revenue_in_usd end) as premium_revenue,
         sum(case
                 when
                     rs.revenue_category = 'Premium'
-                    and date_part('day', current_date) >= date_part('day', r.sales_revenue_date)
+                    and date_part('day', current_date) >= date_part('day', r.revenue_date)
                 then r.revenue_in_usd end) as premium_revenue_mtd,
         sum(case when
                 rs.revenue_category not ilike '%fintech%' and
@@ -98,7 +98,7 @@ base_revenues as (
                 rs.revenue_category != 'Equipment' and
                 rs.revenue_category != 'DPA Agreement' and
                 rs.revenue_category != 'Premium' and
-                date_part('day', current_date) >= date_part('day', r.sales_revenue_date)
+                date_part('day', current_date) >= date_part('day', r.revenue_date)
             then r.revenue_in_usd end) as other_revenue_mtd
     from 
         {{ ref('fact_revenues') }} as r --analytics.dbt_revenue.fact_revenues r
@@ -106,7 +106,7 @@ base_revenues as (
             on r.revenue_stream_id = rs.revenue_stream_id
         left join one_owner_per_month a
             on r.organization_id = a.organization_id
-            and date_trunc('month', r.sales_revenue_date) = a.month
+            and date_trunc('month', r.revenue_date) = a.month
     group by 1, 2, 3, 4
     order by 1, 2
 ),
@@ -121,7 +121,7 @@ base_contract_invoices as (
         date_trunc('day',
             iff(c.contract_type = 'eor' or t.name like '%Deel Shield%' or t.is_deel_shield = true,
                 i.issued_at,
-                i.paid_at)) as combined_paid_at, -- DTSD-87 - EOR revenues are based on the issue date, contracts active also have to be the same
+                i.issued_at)) as combined_paid_at, -- DTSD-87 - EOR revenues are based on the issue date, contracts active also have to be the same
         case
             when date_trunc('month', first_value(combined_paid_at) over (partition by i.contract_id order by combined_paid_at)) = date_trunc('month', combined_paid_at)
                 then 'New_Contract'
@@ -137,7 +137,10 @@ base_contract_invoices as (
     where
         iff(c.contract_type = 'eor' or t.name like '%Deel Shield%' or t.is_deel_shield = true,
             i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open'),
-            i.is_paid = true)
+            ((i.is_paid = true)
+            or (i.status = 'processing'
+            and i.paid_at is not null)
+            or (i.processed_at is not null))) -- contractors revenue we recognise once invoice goes into processing state, so we have to be consistent here too
         and i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'REFUND_STATEMENT', 'CREDIT_NOTE')
         and combined_paid_at is not null
 ),

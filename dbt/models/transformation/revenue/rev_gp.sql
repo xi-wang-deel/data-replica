@@ -26,6 +26,7 @@ gp_invoices as (
     inv.team_id,
     inv.currency_rates,
     inv.paid_at,
+    inv.issued_at,
     iff(inv.currency_rates['rates'][hr.currency] is null and hr.currency like 'USD%', 1, inv.currency_rates['rates'][inv.currency]::numeric(38,8)) as rate,
     inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
     inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
@@ -40,7 +41,9 @@ gp_invoices as (
     join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
         on hr.invoice_id = inv.invoice_id
     where
-        inv.status in ('paid')
+        (inv.is_paid = true
+        or (inv.status = 'processing')
+        or (inv.processed_at is not null))
         and inv.type in ('GLOBAL_PAYROLL_FEES')
 )
 
@@ -50,6 +53,7 @@ select
     si.invoice_oid,
     si.contract_id,
     si.paid_at,
+    si.issued_at,
     si.invoice_currency,
     si.contract_currency,
     si.profile_id,
