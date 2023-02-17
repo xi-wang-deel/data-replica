@@ -291,13 +291,6 @@ view: dim_jira_status_duration {
     description: "Dimension created for HRX purposes (HRX Daily Tasks). Flag indicates which issues breached HRX processing time SLA (48h) - excluding weekends."
   }
 
-  dimension: is_created_over_14d_ago_aged_or_expired {
-    type: yesno
-    group_label: "HRX dimensions"
-    label: "Is aged or expired - created over 14d ago"
-    sql: datediff('minute', ${fact_jira_issues.created_day_time}, current_timestamp()) / 60 / 24 > 14 ;;
-  }
-
 
   #####################################
   #             MEASURES              #

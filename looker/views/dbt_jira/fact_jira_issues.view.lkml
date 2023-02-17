@@ -1464,6 +1464,35 @@ measure: count_qualified_leads {
   description: "Custom definition for PSD. True if resolved before due date, or resolved on due date when created on due date"
   }
 
+  dimension: hrx_daily_tasks_category {
+    type: string
+    group_label: "HRX dimensions"
+    sql: case
+          -- verif letter
+            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${issue_type} = 'HRX - Verification Letter' then 'HRX - Verification Letter - Actionable'
+          -- redlines
+            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${issue_summary} ilike '%New Escalation from Legal Operations%' then 'HRX - Redlines - Actionable' --Subtask is owned by legal but escalated to HRX, so all are actionable
+          -- terminations
+            when ${issue_type} = 'Legal - Terminations' and ${status_name} in ('HRX Review', 'Client Approval', 'EOR Signing', 'Pending wet ink', 'Pending affiliate', 'Pending end date') then 'HRX - Terminations - Actionable'
+            when ${issue_type} = 'Legal - Terminations' then 'HRX - Terminations - Not Actionable'
+          -- resignations
+            when ${issue_type} = 'HRX - Resignations' and ${status_name} in ('HRX Review', 'Client Approval', 'EOR Signing', 'Pending wet ink', 'Pending affiliate', 'Pending end date') then 'HRX - Resignations - Actionable'
+            when ${issue_type} = 'HRX - Resignations' then 'HRX - Resignations - Not Actionable'
+
+          -- other
+            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' then 'HRX - Other - Actionable'
+
+          end
+    ;;
+  }
+
+  dimension: is_created_over_14d_ago_aged_or_expired {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is aged or expired - created over 14d ago"
+    sql: datediff('minute', ${created_day_time}, current_timestamp()) / 60 / 24 > 14 ;;
+  }
+
 #######################
 #      MEASURES       #
 #######################
@@ -1574,6 +1603,7 @@ measure: count_qualified_leads {
   measure: count {
     type: count
     drill_fields: [issue_detail*]
+    link: {label: "HRX Daily Tasks - detailed list"  url: "{{ HRX_daily_tasks._link }}&sorts=jira_status_duration.total_business_hours_processing_by_ex+desc"}
     link: {label: "EA Redlining - detailed list"  url: "{{ ea_redlining_drill_down._link }}&sorts=fact_jira_issues.created_day_time+asc"}
   }
 
@@ -2166,6 +2196,12 @@ measure: count_qualified_leads {
     sql: 1=1 ;;
   }
 
+  measure: HRX_daily_tasks {
+    drill_fields: [hrx_daily_tasks_details*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
   # SETS
 
   set: csdev_detail {
@@ -2186,5 +2222,22 @@ measure: count_qualified_leads {
 
   set: ea_redlining_detail {
     fields: [jira_issue_link, issue_summary, OPS_SD_SubCategory, issue_type, status_name, assignee, project_name, reporter, reporter_groups, created_day_time, contract_organization.company_name, contract_organization.csm]
+  }
+
+  set: hrx_daily_tasks_details {
+    fields: [
+      fact_jira_issues.issue_key,
+      fact_jira_issues.jira_issue_link,
+      fact_jira_issues.assignee,
+      fact_jira_issues.standardised_employment_country,
+      fact_jira_issues.issue_type,
+      fact_jira_issues.sla_start_timer_raw,
+      fact_jira_issues.resolution_day_raw,
+      fact_jira_issues.sla_start_timer_raw,
+      fact_jira_issues.days_since_last_update,
+      fact_jira_issues.number_of_comments,
+      jira_status_duration.total_hours_processing_by_ex,
+      jira_status_duration.total_business_hours_processing_by_ex
+    ]
   }
 }
