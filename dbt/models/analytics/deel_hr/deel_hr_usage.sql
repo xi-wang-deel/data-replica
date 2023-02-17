@@ -5,7 +5,5 @@
     schema = 'deel_hr',
     tags = ['deel_hr']
 ) }}
-select
-    *
-from
-    {{ ref('stg_deel_hr__usage') }}
+select *
+from {{ ref('stg_deel_hr__usage') }}
