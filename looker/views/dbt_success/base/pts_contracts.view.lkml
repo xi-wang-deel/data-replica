@@ -45,6 +45,12 @@ view: pts_contracts {
     sql: ${TABLE}."SHIELD_FIRST_PAY_CYCLE" ;;
   }
 
+  dimension: hris_first_pay_cycle {
+    group_label: "Organization Dimensions"
+    type: number
+    sql: ${TABLE}."HRIS_FIRST_PAY_CYCLE" ;;
+  }
+
   dimension: is_active_on_target_date {
     group_label: "Contract Dimensions"
     type: yesno

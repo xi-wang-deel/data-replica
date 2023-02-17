@@ -23,7 +23,7 @@ final as (
         api_logs.organization_id,
         api_logs.profile_id,
         api_logs.oauth_client_id,
-        api_logs.contract_oid,
+        api_logs.resource_id,
 
         -- Strings
         dim_org.name as organization_name,
@@ -34,6 +34,7 @@ final as (
 
         -- Numerics
         api_logs.status_code,
+        api_logs.resource_amount,
 
         -- Booleans
         api_logs.is_success,

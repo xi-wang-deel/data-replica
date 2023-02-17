@@ -102,7 +102,7 @@ explore: eor_contracts_base {
     from: fact_eor_time_offs
     type: left_outer
     relationship: one_to_many
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_time_offs.eor_contract_id} ;;
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_time_offs.eor_contract_id} or ${contract.contract_id} = ${eor_time_offs.contract_id};;
   }
   join: eor_sow {
     from: fact_eor_sow

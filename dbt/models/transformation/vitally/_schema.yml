@@ -75,6 +75,10 @@ models:
         description: |
           {{ doc("stg_vitally_deel_notes__stage") }}
 
+      - name: false_handoff_reason
+        description: |
+          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}          
+
       - name: onboarding_status
         description: |
           {{ doc("stg_vitally_deel_accounts__onboarding_status") }}
@@ -206,6 +210,10 @@ models:
       - name: stage
         description: |
           {{ doc("stg_vitally_deel_notes__stage") }}
+
+      - name: false_handoff_reason
+        description: |
+          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}
 
       - name: number_of_eors
         description: |

@@ -107,6 +107,18 @@ view: vitally_objects {
     sql: ${TABLE}."DESCRIPTION" ;;
   }
 
+  dimension: false_handoff_reason {
+    group_label: "Object Dimensions"
+    type: string
+    sql: ${TABLE}."FALSE_HANDOFF_REASON" ;;
+  }
+
+  dimension: is_category_deel_hr {
+    group_label: "Object Dimensions"
+    type: yesno
+    sql: ${category_id} = 'e4e0f624-752d-44bc-8967-d922ae3bf369' ;;
+  }
+
   dimension_group: due {
     group_label: "Object Dates"
     type: time

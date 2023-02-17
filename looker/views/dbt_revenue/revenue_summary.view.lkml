@@ -35,10 +35,16 @@ view: revenue_summary {
     sql: ${TABLE}."IS_CURRENT_MONTH" ;;
   }
 
-  dimension: target_rev {
+  dimension: bod_target_rev {
     type: number
     hidden: yes
-    sql: ${TABLE}."TARGET_REVENUE" ;;
+    sql: ${TABLE}."BOD_TARGET_REVENUE" ;;
+  }
+
+  dimension: internal_target_rev {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."INTERNAL_TARGET_REVENUE" ;;
   }
 
   dimension: actual_rev {
@@ -55,11 +61,18 @@ view: revenue_summary {
 
 
 
-  measure: target_revenue {
+  measure: bod_target_revenue {
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${target_rev} ;;
+    sql: ${bod_target_rev} ;;
+  }
+
+  measure: internal_target_revenue {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${internal_target_rev} ;;
   }
 
   measure: actual_revenue {
@@ -76,15 +89,27 @@ view: revenue_summary {
     sql: ${eom_projected_rev} ;;
   }
 
-  measure: actual_vs_target {
+  measure: actual_vs_bod_target {
     type:  number
     value_format_name: percent_2
-    sql: ${actual_revenue} * 1.0 / nullif(${target_revenue},0)   ;;
+    sql: ${actual_revenue} * 1.0 / nullif(${bod_target_revenue},0)   ;;
   }
 
-  measure: eom_vs_target {
+  measure: actual_vs_internal_target {
     type:  number
     value_format_name: percent_2
-    sql: ${eom_projected_revenue} * 1.0 / nullif(${target_revenue},0)   ;;
+    sql: ${actual_revenue} * 1.0 / nullif(${internal_target_revenue},0)   ;;
+  }
+
+  measure: eom_vs_bod_target {
+    type:  number
+    value_format_name: percent_2
+    sql: ${eom_projected_revenue} * 1.0 / nullif(${bod_target_revenue},0)   ;;
+  }
+
+  measure: eom_vs_internal_target {
+    type:  number
+    value_format_name: percent_2
+    sql: ${eom_projected_revenue} * 1.0 / nullif(${internal_target_revenue},0)   ;;
   }
 }

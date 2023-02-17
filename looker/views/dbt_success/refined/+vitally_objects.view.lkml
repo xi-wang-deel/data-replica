@@ -56,7 +56,7 @@ view: +vitally_objects {
   dimension: is_onboarding_complete {
     group_label: "Onboarding Dimensions"
     type: yesno
-    sql: ${onboarding_status} = 'Onboarding Complete' ;;
+    sql: ${onboarding_status} in ('Onboarding Complete', 'Onboarding Complete - Never Paid') ;;
   }
 
   measure: sum_initial_mrr {

@@ -10,126 +10,285 @@ view: dim_jira_status_duration {
 
   dimension: total_hours_as_awaiting_feedback {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_AWAITING_FEEDBACK",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_backlog {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_BACKLOG",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_in_progress {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_IN_PROGRESS",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_onhold {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_ONHOLD",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_open {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_OPEN",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_pending_external {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_EXTERNAL",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_pending_internal {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_INTERNAL",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_reopened {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_REOPENED",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_until_solved {
     label: "Total hs since created until solved (Excludes the time spent in inbetween Solved) "
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_UNTIL_FINAL_SOLVED_WITHOUT_INBETWEEN_TEMPORARY_SOLVED",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_priority_triage {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PRIORITY_TRIAGE",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_selected_for_dev {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_SELECTED_FOR_DEV",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_ready_for_dev {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_READY_FOR_DEV",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_pending {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_pending_call {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_CALL",0) ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_as_pending_requestor {
     type: number
+    group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_REQUESTOR",0) ;;
+    value_format_name: duration_hours
+  }
+
+
+  # Business hours (weekends excluded)
+
+  dimension: total_business_hours_as_awaiting_feedback {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_AWAITING_FEEDBACK",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_backlog {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_BACKLOG",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_in_progress {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_IN_PROGRESS",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_onhold {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_ONHOLD",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_open {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_OPEN",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_pending_external {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_EXTERNAL",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_pending_internal {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_INTERNAL",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_reopened {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_REOPENED",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_until_solved {
+    label: "Total hs since created until solved (Excludes the time spent in inbetween Solved) "
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_UNTIL_FINAL_SOLVED_WITHOUT_INBETWEEN_TEMPORARY_SOLVED",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_priority_triage {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PRIORITY_TRIAGE",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_selected_for_dev {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_SELECTED_FOR_DEV",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_ready_for_dev {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_READY_FOR_DEV",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_pending {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_pending_call {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_CALL",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_pending_requestor {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_REQUESTOR",0) ;;
+    value_format_name: duration_hours
   }
 
 ############  CUSTOM DIMENSIONS   ##################
 
   dimension: total_hours_processing_by_ex {
     type: number
-    group_label: "EX dimensions"
+    group_label: "HRX dimensions"
     sql:  ${total_hours_as_backlog} + ${total_hours_as_in_progress} + ${total_hours_as_open} + ${total_hours_as_reopened} ;;
+    value_format_name: duration_hours
   }
 
   dimension: total_hours_processing_by_non_ex {
     type: number
-    group_label: "EX dimensions"
+    group_label: "HRX dimensions"
     sql: ${total_hours_as_awaiting_feedback} + ${total_hours_as_onhold} + ${total_hours_as_pending_external} + ${total_hours_as_pending_internal} ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_processing_by_ex {
+    type: number
+    group_label: "HRX dimensions"
+    sql:  ${total_business_hours_as_backlog} + ${total_business_hours_as_in_progress} + ${total_business_hours_as_open} + ${total_business_hours_as_reopened} ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_processing_by_non_ex {
+    type: number
+    group_label: "HRX dimensions"
+    sql: ${total_business_hours_as_awaiting_feedback} + ${total_business_hours_as_onhold} + ${total_business_hours_as_pending_external} + ${total_business_hours_as_pending_internal} ;;
+    value_format_name: duration_hours
   }
 
   dimension: hours_to_resolve_from_new {
     type: number
     label: "Hours to resolve from reopened"
-    value_format: "0.0"
+    value_format_name: duration_hours
     sql: datediff('minute', ${fact_jira_issues.created_day_time}, ${fact_jira_issues.resolution_day_raw}) / 60;;
-    drill_fields: [details*]
   }
 
   dimension: hours_to_resolve_from_new_excl_onhold {
     type: number
     label: "Hours to resolve excluding onhold"
-    value_format: "0.0"
+    value_format_name: duration_hours
     sql: datediff('minute', ${fact_jira_issues.created_day_time}, ${fact_jira_issues.resolution_day_raw}) / 60 - ${total_hours_as_onhold} ;;
-    drill_fields: [details*]
   }
 
   dimension: is_general_duration_sla_breached {
     type: yesno
-    group_label: "EX dimensions"
+    group_label: "HRX dimensions"
     label: "Is general duration SLA breached (5d)?"
-    sql: case when ${hours_to_resolve_from_new} > 5 * 24 then true else false end ;;
-    drill_fields: [details*]
+    sql: ${hours_to_resolve_from_new} > 5 * 24 ;;
     description: "Dimension created for EX purposes (EX Performance dashboard). Flag indicates which issues breached resolution SLA (5d)."
   }
 
   dimension: is_ex_duration_sla_breached {
     type: yesno
-    group_label: "EX dimensions"
-    label: "Is EX duration SLA breached (48h)?"
-    sql: case when ${total_hours_processing_by_ex} > 48 then true else false end ;;
-    drill_fields: [details*]
+    group_label: "HRX dimensions"
+    label: "Is HRX duration SLA breached (48h)?"
+    sql: ${total_hours_processing_by_ex} > 48 ;;
     description: "Dimension created for EX purposes (EX Performance dashboard). Flag indicates which issues breached EX processing time SLA (48h)."
+  }
+
+  dimension: is_ex_duration_sla_breached_weekends_excluded {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is HRX duration SLA breached (48h) - weekends excluded?"
+    sql: ${total_business_hours_processing_by_ex} > 48 ;;
+    description: "Dimension created for HRX purposes (HRX Daily Tasks). Flag indicates which issues breached HRX processing time SLA (48h) - excluding weekends."
   }
 
 
@@ -138,7 +297,7 @@ view: dim_jira_status_duration {
   #####################################
   measure: count_general_duration_sla_breached {
     type: count_distinct
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "Count issues with general SLA breached (5d)"
     sql: case when ${is_general_duration_sla_breached} = 'Yes' then ${issue_id} end ;;
     drill_fields: [details*]
@@ -147,7 +306,7 @@ view: dim_jira_status_duration {
 
   measure: count_ex_duration_sla_breached {
     type: count_distinct
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "Count issues with EX processing time SLA breached (48h)"
     sql: case when ${is_ex_duration_sla_breached} = 'Yes' then ${issue_id} end ;;
     drill_fields: [details*]
@@ -158,11 +317,12 @@ view: dim_jira_status_duration {
     type: count_distinct
     sql: ${issue_id} ;;
     drill_fields: [details*]
+    link: {label: "HRX Daily Tasks - detailed list"  url: "{{ HRX_daily_tasks._link }}&sorts=jira_status_duration.total_business_hours_processing_by_ex+desc"}
   }
 
   measure: pct_general_duration_sla_breached {
     type: number
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "% issues with general SLA breached (5d)"
     sql: ${count_general_duration_sla_breached} / ${count} ;;
     drill_fields: [details*]
@@ -172,7 +332,7 @@ view: dim_jira_status_duration {
 
   measure: pct_ex_duration_sla_breached {
     type: number
-    group_label: "EX measures"
+    group_label: "HRX measures"
     label: "% issues with EX processing time SLA breached (48h)"
     sql: ${count_ex_duration_sla_breached} / ${count} ;;
     drill_fields: [details*]
@@ -260,7 +420,7 @@ view: dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
-    measure: avg_total_hours_as_priority_triage {
+  measure: avg_total_hours_as_priority_triage {
     type: average
     sql: ${total_hours_as_priority_triage} ;;
     description: "Total time in hours on status Priority Triage"
@@ -316,10 +476,11 @@ view: dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
- ########## CUSTOM MEASURES ##############
+  ########## CUSTOM MEASURES ##############
 
   measure: avg_total_hours_processing_by_ex {
     type: average
+    group_label: "HRX measures"
     sql: ${total_hours_processing_by_ex} ;;
     description: "Total AVG time in hours on statuses being actionable by EX"
     drill_fields: [details*]
@@ -328,8 +489,27 @@ view: dim_jira_status_duration {
 
   measure: median_total_hours_processing_by_ex {
     type: number
+    group_label: "HRX measures"
     sql: median(${total_hours_processing_by_ex}) ;;
     description: "Total median time in hours on statuses being actionable by EX"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_business_hours_processing_by_ex {
+    type: average
+    group_label: "HRX measures"
+    sql: ${total_business_hours_processing_by_ex} ;;
+    description: "Total AVG time in business hours on statuses being actionable by EX"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: median_total_business_hours_processing_by_ex {
+    type: number
+    group_label: "HRX measures"
+    sql: median(${total_business_hours_processing_by_ex}) ;;
+    description: "Total median time in business hours on statuses being actionable by EX"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -359,6 +539,16 @@ view: dim_jira_status_duration {
   }
 
 
+##########################################################
+#     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
+##########################################################
+
+
+  measure: HRX_daily_tasks {
+    drill_fields: [hrx_daily_tasks_details*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
 
   #####################################
   #             SETS                  #
@@ -384,6 +574,21 @@ view: dim_jira_status_duration {
       total_hours_as_onhold]
   }
 
-
+  set: hrx_daily_tasks_details {
+    fields: [
+      fact_jira_issues.issue_key,
+      fact_jira_issues.jira_issue_link,
+      fact_jira_issues.assignee,
+      fact_jira_issues.standardised_employment_country,
+      fact_jira_issues.issue_type,
+      fact_jira_issues.sla_start_timer_raw,
+      fact_jira_issues.resolution_day_raw,
+      fact_jira_issues.sla_start_timer_raw,
+      fact_jira_issues.days_since_last_update,
+      fact_jira_issues.number_of_comments,
+      total_hours_processing_by_ex,
+      total_business_hours_processing_by_ex
+      ]
+  }
 
 }

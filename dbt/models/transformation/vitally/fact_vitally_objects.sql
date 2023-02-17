@@ -66,6 +66,7 @@ final as (
         vo.description,
         vo.project_name,
         vo.stage,
+        vo.false_handoff_reason,
         vac.onboarding_status,
 
         -- Numerics

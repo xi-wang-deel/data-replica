@@ -26,7 +26,7 @@ final as (
         organization_id,
         profile_id,
         oauth_client_id,
-        contract_oid,
+        resource_id,
 
         -- Strings
         base_url,
@@ -36,6 +36,7 @@ final as (
 
         -- Numerics
         status_code,
+        resource_amount,
 
         -- Booleans
         is_success,
@@ -53,7 +54,7 @@ final as (
         organization_id,
         profile_id,
         oauth_client_id,
-        contract_oid,
+        resource_id,
 
         -- Strings
         base_url,
@@ -63,6 +64,7 @@ final as (
 
         -- Numerics
         status_code,
+        resource_amount,
 
         -- Booleans
         is_success,

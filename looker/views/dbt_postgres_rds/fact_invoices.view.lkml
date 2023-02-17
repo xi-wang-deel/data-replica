@@ -302,6 +302,21 @@ view: fact_invoices {
     sql: ${TABLE}."MONEY_RECEIVED_AT" ;;
   }
 
+  dimension_group: processed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."PROCESSED_AT" ;;
+  }
+
   dimension_group: payment_processed {
     type: time
     timeframes: [
@@ -315,6 +330,18 @@ view: fact_invoices {
       year
     ]
     sql: ${TABLE}."PAYMENT_PROCESSED_AT" ;;
+  }
+
+  dimension: processed_dynamic_timeframe {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${processed_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${processed_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${processed_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${processed_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - processed."
   }
 
   dimension: payment_processed_dynamic_timeframe {
@@ -1198,7 +1225,7 @@ view: fact_invoices {
   dimension: hs_from_paid_to_processed {
     type: number
     value_format: "0.00"
-    sql: datediff(hour, ${paid_time},  ${payment_processed_time});;
+    sql: datediff(hour, ${paid_time},  ${processed_time});;
   }
 
   dimension: hs_from_paid_to_processed_inside_sla {

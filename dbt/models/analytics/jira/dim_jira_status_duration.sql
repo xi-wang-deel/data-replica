@@ -32,30 +32,52 @@ date_diff_calculation as (
         update_is_active,
         lag(field_updated_at) over (partition by issue_id order by field_updated_at desc) as next_status_updated_at,
         lag(status_update) over (partition by issue_id order by field_updated_at desc) as next_status,
-        datediff(minutes, status_updated_at, coalesce(next_status_updated_at,current_timestamp())) as date_diff_minutes
+        coalesce(next_status_updated_at,current_timestamp()) as next_status_updated_at_or_now,
+        datediff(minutes, status_updated_at, next_status_updated_at_or_now) / 60 as date_diff_hours,
+        {{ datediff_hours_excluding_weekends('status_updated_at', 'next_status_updated_at_or_now') }} as date_diff_business_hours
     from base
-    order by issue_id desc, field_updated_at asc
 ),
 
 status_duration as (
     select
         issue_id,
-        sum(case when status = 'Backlog' then date_diff_minutes end) / 60 as total_hours_as_backlog,
-        sum(case when status in ('In  Progress', 'In Progress') then date_diff_minutes end) / 60 as total_hours_as_in_progress,
-        sum(case when status = 'Pending External' then date_diff_minutes end) / 60 as total_hours_as_pending_external,
-        sum(case when status = 'Awaiting Feedback' then date_diff_minutes end) / 60 as total_hours_as_awaiting_feedback,
-        sum(case when status = 'Pending Internal' then date_diff_minutes end) / 60 as total_hours_as_pending_internal,
-        sum(case when status in ('On-Hold', 'Hold') then date_diff_minutes end) / 60 as total_hours_as_onhold,
-        sum(case when status = 'Open' then date_diff_minutes end) / 60 as total_hours_as_open,
-        sum(case when status = 'Reopened' then date_diff_minutes end) / 60 as total_hours_as_reopened,
-        sum(case when status = 'Priority Triage' then date_diff_minutes end) / 60 as total_hours_as_priority_triage,
-        sum(case when status = 'Selected for Development' then date_diff_minutes end) / 60 as total_hours_as_selected_for_dev,
-        sum(case when status = 'Ready for Development' then date_diff_minutes end) / 60 as total_hours_as_ready_for_dev,
-        sum(case when status = 'Pending' then date_diff_minutes end) / 60 as total_hours_as_pending,
-        sum(case when status = 'Pending Call' then date_diff_minutes end) / 60 as total_hours_as_pending_call,
-        sum(case when status = 'Pending Requestor' then date_diff_minutes end) / 60 as total_hours_as_pending_requestor,
-        sum(case when status not in ('Resolved', 'Solved') then date_diff_minutes end) / 60 as total_hours_until_final_solved_without_inbetween_temporary_solved
+
+        -- Duration in hours (including weekends)
+        sum(case when status = 'Backlog' then date_diff_hours end) as total_hours_as_backlog,
+        sum(case when status in ('In  Progress', 'In Progress', 'Work in progress') then date_diff_hours end) as total_hours_as_in_progress,
+        sum(case when status = 'Pending External' then date_diff_hours end) as total_hours_as_pending_external,
+        sum(case when status = 'Awaiting Feedback' then date_diff_hours end) as total_hours_as_awaiting_feedback,
+        sum(case when status = 'Pending Internal' then date_diff_hours end) as total_hours_as_pending_internal,
+        sum(case when status in ('On-Hold', 'Hold') then date_diff_hours end) as total_hours_as_onhold,
+        sum(case when status = 'Open' then date_diff_hours end) as total_hours_as_open,
+        sum(case when status = 'Reopened' then date_diff_hours end) as total_hours_as_reopened,
+        sum(case when status = 'Priority Triage' then date_diff_hours end) as total_hours_as_priority_triage,
+        sum(case when status = 'Selected for Development' then date_diff_hours end) as total_hours_as_selected_for_dev,
+        sum(case when status = 'Ready for Development' then date_diff_hours end) as total_hours_as_ready_for_dev,
+        sum(case when status = 'Pending' then date_diff_hours end) as total_hours_as_pending,
+        sum(case when status = 'Pending Call' then date_diff_hours end) as total_hours_as_pending_call,
+        sum(case when status = 'Pending Requestor' then date_diff_hours end) as total_hours_as_pending_requestor,
+        sum(case when status not in ('Resolved', 'Solved') then date_diff_hours end) as total_hours_until_final_solved_without_inbetween_temporary_solved,
         -- MORE STATUSES TO ADD HERE.
+
+        -- Duration in business hours (excluding weekends)
+        sum(case when status = 'Backlog' then date_diff_business_hours end) as total_business_hours_as_backlog,
+        sum(case when status in ('In  Progress', 'In Progress', 'Work in progress') then date_diff_business_hours end) as total_business_hours_as_in_progress,
+        sum(case when status = 'Pending External' then date_diff_business_hours end) as total_business_hours_as_pending_external,
+        sum(case when status = 'Awaiting Feedback' then date_diff_business_hours end) as total_business_hours_as_awaiting_feedback,
+        sum(case when status = 'Pending Internal' then date_diff_business_hours end) as total_business_hours_as_pending_internal,
+        sum(case when status in ('On-Hold', 'Hold') then date_diff_business_hours end) as total_business_hours_as_onhold,
+        sum(case when status = 'Open' then date_diff_business_hours end) as total_business_hours_as_open,
+        sum(case when status = 'Reopened' then date_diff_business_hours end) as total_business_hours_as_reopened,
+        sum(case when status = 'Priority Triage' then date_diff_business_hours end) as total_business_hours_as_priority_triage,
+        sum(case when status = 'Selected for Development' then date_diff_business_hours end) as total_business_hours_as_selected_for_dev,
+        sum(case when status = 'Ready for Development' then date_diff_business_hours end) as total_business_hours_as_ready_for_dev,
+        sum(case when status = 'Pending' then date_diff_business_hours end) as total_business_hours_as_pending,
+        sum(case when status = 'Pending Call' then date_diff_business_hours end) as total_business_hours_as_pending_call,
+        sum(case when status = 'Pending Requestor' then date_diff_business_hours end) as total_business_hours_as_pending_requestor,
+        sum(case when status not in ('Resolved', 'Solved') then date_diff_business_hours end) as total_business_hours_until_final_solved_without_inbetween_temporary_solved
+        -- MORE STATUSES TO ADD HERE.
+
     from date_diff_calculation
     group by 1
 )

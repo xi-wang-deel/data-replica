@@ -8,6 +8,7 @@
 select
     eor_time_off_id,
     eor_contract_id,
+    contract_id,
     requester_profile_id,
     reviewer_profile_id,
     start_date,

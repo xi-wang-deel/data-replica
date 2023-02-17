@@ -74,7 +74,8 @@ explore: fact_external_api_logs {
   join: fact_contracts {
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_external_api_logs.contract_oid} = ${fact_contracts.contract_oid} ;;
+    sql_on: ${fact_external_api_logs.resource_id} = ${fact_contracts.contract_oid}
+        and ${fact_external_api_logs.resource} = 'contracts';;
   }
 }
 

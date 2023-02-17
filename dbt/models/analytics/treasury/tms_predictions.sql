@@ -323,8 +323,16 @@ select
         when contract_payout_pred_current_month is not null then 'contract prediction'
         else 'undefined'
     end as payout_forecast_type,
-    coalesce(p0.total_net_payment, net_payment_pred_current_month, payout_amount_forecast * 0.7) as net_payout_employee,
-    payout_amount_forecast - net_payout_employee as net_payout_remaining
+    coalesce(p0.total_net_payment, net_payment_pred_current_month, payout_amount_forecast * 0.65) as net_payout_employee,
+    payout_amount_forecast - net_payout_employee as net_payout_remaining,
+    case 
+        when coalesce(invoice_payout_amount_current_month, payroll_payout_amount_current_month) > 0
+            then p0.total_net_payment / coalesce(invoice_payout_amount_current_month, payroll_payout_amount_current_month)
+        when invoice_payout_pred_current_month > 0 
+            then net_payment_pred_current_month / invoice_payout_pred_current_month
+        else 0.65
+    end as net_to_gross_percentage,
+    net_to_gross_percentage * payout_amount_forecast as net_payout_employee_from_percentage
 from
     contracts c
     left join payrolls p0

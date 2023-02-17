@@ -120,11 +120,11 @@ def drop_obsolete_models() -> str:
 
         msg = "Dropped:\n"
         for model in old_models:
-            msg += f"{model[1]} {model[2]}.{model[3]}.{model[0]}\n"
+            msg += f"{model[0]}\n"
 
             cur.execute(
-                "drop {obj} {db}.{schema}.{tbl};".format(
-                    tbl=model[0],
+                "drop {obj} if exists {db}.{schema}.{tbl};".format(
+                    tbl=model[4],
                     obj=model[1].replace("BASE", ""),
                     db=model[2],
                     schema=model[3],

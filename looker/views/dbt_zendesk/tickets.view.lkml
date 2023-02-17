@@ -420,6 +420,51 @@ view: tickets{
     description: "Is true if Next Reply Time was breached at least once."
   }
 
+  dimension: avg_minutes_first_reply_time {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.avg_min_first_reply_time ;;
+    description: "Avg First Reply Time SLA Response."
+  }
+
+  measure: average_minutes_first_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_first_reply_time} ;;
+    drill_fields: [breached_at_detail*]
+  }
+
+  measure: average_hs_first_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_first_reply_time}/60 ;;
+    drill_fields: [breached_at_detail*]
+  }
+
+  dimension: avg_minutes_next_reply_time {
+    type: number
+    sql: ${TABLE}.avg_min_next_reply_time ;;
+    description: "Avg Next Reply Time SLA Response."
+  }
+
+  measure: average_minutes_next_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_next_reply_time} ;;
+    drill_fields: [breached_at_detail*]
+  }
+
+  measure: average_hs_next_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_next_reply_time}/60 ;;
+    drill_fields: [breached_at_detail*]
+  }
+
   dimension_group: resolution_time_breached_at {
     type: time
     datatype: timestamp
@@ -2368,6 +2413,30 @@ view: tickets{
     sql: ${TABLE}.custom_agent_csat_score ;;
   }
 
+  dimension: csat_source {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.csat_source ;;
+  }
+
+  dimension: cohere_csat_status {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.cohere_csat_status ;;
+  }
+
+  dimension: cohere_channel {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.cohere_channel ;;
+  }
+
+  dimension: cohere_enduser_profile_type {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.cohere_enduser_profile_type ;;
+  }
+
   dimension: agent_csat_score_categories {
     group_label: "CX dimensions"
     type: number
@@ -2404,7 +2473,7 @@ view: tickets{
     sql: ${TABLE}.custom_agent_resolution ;;
   }
 
-  dimension: other_feedback {
+  dimension: csat_other_feedback {
     group_label: "CX dimensions"
     type: string
     sql: ${TABLE}.custom_other_feedback ;;
@@ -4961,7 +5030,7 @@ view: tickets{
   }
 
   set: score_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, agent_csat_score, deel_cs_csat_score ]
+    fields: [ticket_link , created_date, status, csat_source, cohere_channel, via_channel, subject, assignee.name, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback ]
   }
 
   set: response_detail {
