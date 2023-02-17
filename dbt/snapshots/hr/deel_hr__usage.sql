@@ -11,7 +11,6 @@
 
 select
     {{ dbt_utils.star(source('deel_public', 'hris_usage_snapshots')) }}
-from
-    {{ source('deel_public', 'hris_usage_snapshots') }}
+from {{ source('deel_public', 'hris_usage_snapshots') }}
 
 {% endsnapshot %}
