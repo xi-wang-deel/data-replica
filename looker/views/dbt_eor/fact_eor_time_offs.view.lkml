@@ -62,6 +62,7 @@ view: fact_eor_time_offs {
 
   dimension: eor_time_off_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."EOR_TIME_OFF_ID" ;;
   }
 
