@@ -2,6 +2,12 @@ view: legalpad_salesforce_model {
   sql_table_name: "DBT_SALES_LEGALPAD"."LEGALPAD_SALESFORCE_MODEL"
     ;;
 
+  dimension: sf_model_surrogate_key {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}."SF_MODEL_SURROGATE_KEY" ;;
+  }
+
   dimension: account_executive_c {
     type: string
     sql: ${TABLE}."ACCOUNT_EXECUTIVE_C" ;;
@@ -564,7 +570,6 @@ view: legalpad_salesforce_model {
     group_label: "Lead"
     type: count
     filters: [is_lead_id_null: "false"]
-    sql: ${lead_id};;
     drill_fields: [created_date_date, lead_source, account_name, name, opportunity_name, stage_name]
   }
 
