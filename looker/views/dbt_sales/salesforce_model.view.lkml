@@ -555,13 +555,13 @@ view: salesforce_model {
   dimension: company_size_segment {
     group_label: "Accounts"
     type: string
-    sql: ${TABLE}."COMPANY_SIZE_SEGMENT" ;;
+    sql: ifnull(${TABLE}."COMPANY_SIZE_SEGMENT",'N/A') ;;
   }
 
   dimension: company_segment {
     group_label: "Accounts"
     type: string
-    sql: ${TABLE}."COMPANY_SEGMENT" ;;
+    sql: ifnull(${TABLE}."COMPANY_SEGMENT",'N/A') ;;
   }
 
   dimension: billing_country_code {
