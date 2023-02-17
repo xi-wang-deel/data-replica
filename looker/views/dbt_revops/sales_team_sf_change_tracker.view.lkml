@@ -1,0 +1,42 @@
+view: sales_team_sf_change_tracker {
+ sql_table_name: "DBT_REVOPS"."SALES_TEAM_SF_CHANGE_TRACKER";;
+
+  dimension_group: month {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    datatype: date
+    sql: ${TABLE}."MONTH" ;;
+  }
+
+  dimension: name {
+    type: string
+    sql: ${TABLE}."NAME" ;;
+  }
+
+  dimension: type_of_change {
+    type: string
+    sql: ${TABLE}."TYPE_OF_CHANGE" ;;
+  }
+
+  dimension: previous_value {
+    type: string
+    sql: ${TABLE}."PREVIOUS_VALUE" ;;
+  }
+
+  dimension: new_value {
+    type: string
+    sql: ${TABLE}."NEW_VALUE" ;;
+  }
+
+  measure: revenue {
+    type: sum
+    sql: ${TABLE}."revenue" ;;
+  }
+
+  }
