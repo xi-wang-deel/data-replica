@@ -2,7 +2,7 @@
     schema = "marketing",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = "table",
-    tags = ["attribution_model"]
+    tags = ["salesforce"]
 ) }}
 
 with leads as (
@@ -35,7 +35,7 @@ lead_contact as (
         coalesce(c.status, l.status) as status,
         coalesce(c.sub_status, l.sub_status) as sub_status,
         coalesce(c.status_details, l.status_details) as status_details,
-        c.is_no_show,
+        c.is_no_show as is_no_show,
 
         -- Status Change Timestamps
         l.created_at as lead_created_at,
@@ -47,8 +47,8 @@ lead_contact as (
         coalesce(c.nurtured_at, l.nurtured_at) as nurtured_at,
 
         -- Ints
-        coalesce(c.num_scheduled_demos, l.num_scheduled_demos) num_scheduled_demos,
-        coalesce(c.num_completed_demos, l.num_completed_demos) num_completed_demos,
+        coalesce(c.num_scheduled_demos, l.num_scheduled_demos) as num_scheduled_demos,
+        coalesce(c.num_completed_demos, l.num_completed_demos) as num_completed_demos,
 
         -- Company Info
         l.industry,
@@ -61,17 +61,17 @@ lead_contact as (
         full outer join leads l on c.contact_id = l.contact_id
 )
 
-select {{ dbt_utils.surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
+select
+    {{ dbt_utils.surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
     *,
     case when coalesce(lead_created_at::timestamp, current_timestamp) < contact_created_at
         then lead_created_at
         else contact_created_at
     end as prospect_created_at,
-    case when lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom',
-        'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn',
-        'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy', 'Inbound-Tradeshow', 'Inbound-Roots-Website',
-        'Inbound-maimai', 'Inbound-itjuzi') then 'Inbound'
-        else 'Outbound'
+    case when lead_source like '%Inbound' then 'Inbound'
+        when lead_source like '%Outbound' then 'Outbound'
+        when lead_source like '%Referral' then 'Referral'
+        else 'Other'
     end as lead_type
     from lead_contact
     qualify row_number() over (partition by contact_id, lead_id order by prospect_created_at) = 1

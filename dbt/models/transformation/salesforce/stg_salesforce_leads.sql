@@ -33,6 +33,9 @@ select
     of_scheduled_demos_c as num_scheduled_demos,
     of_completed_demos_c as num_completed_demos,
 
+    -- Booleans
+    no_show_cp_c as is_no_show,
+
     -- Timestamps
     created_date as created_at,
     last_marketing_engagement_date_c as marketing_engaged_at,
