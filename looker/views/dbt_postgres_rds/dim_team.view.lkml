@@ -115,4 +115,10 @@ view: dim_team {
     type: count
     drill_fields: [name]
   }
+
+  measure: count_auto_pay_enabled {
+    type: count
+    filters: [is_auto_pay_enabled: "true"]
+    drill_fields: [name]
+  }
 }
