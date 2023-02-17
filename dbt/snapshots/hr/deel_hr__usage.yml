@@ -1,7 +1,7 @@
 version: 2
 
 snapshots:
-  - name: deel_hr__usage
+  - name: deel_hr__usage_snapshot
     description: "Clean hr.usage table on transformation DB"
 
     columns:
