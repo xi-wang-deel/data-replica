@@ -1,0 +1,133 @@
+{% docs stg_salesforce_leads__lead_id %}
+Identifier for a lead in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_leads__contact_id %}
+Identifier for a contact in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_leads__email %}
+Email address of a lead in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_leads__name %}
+Full name
+{% enddocs %}
+
+{% docs stg_salesforce_leads__title %}
+The lead's title
+{% enddocs %}
+
+{% docs stg_salesforce_leads__company %}
+The lead's company
+{% enddocs %}
+
+{% docs stg_salesforce_leads__industry %}
+The industry of the lead's company
+{% enddocs %}
+
+{% docs stg_salesforce_leads__country_name %}
+The country of the lead, written out in lower case
+{% enddocs %}
+
+{% docs stg_salesforce_leads__website %}
+The company's website
+{% enddocs %}
+
+{% docs stg_salesforce_leads__phone %}
+The lead's phone number, if we have it
+{% enddocs %}
+
+{% docs stg_salesforce_leads__status %}
+One of:
+- Working
+- Unqualified
+- Spam Booking
+- Sales Working
+- Qualified
+- Open Opportunity
+- Nurture
+- New
+- Marketing Qualified
+- Marketing Engaged
+{% enddocs %}
+
+{% docs stg_salesforce_leads__lead_source_detail %}
+One of:
+- Gated Content
+- Salary Insights
+- Referral
+- EOR Comparison
+- Standard
+- Employee Cost Calculator v2
+- Roots Self-Signup
+- Partner Application
+- Benefits Tool
+- Calculator
+- Madison Logic
+{% enddocs %}
+
+{% docs stg_salesforce_leads__inbound_product_interest %}
+Product that the lead has shown interest in
+{% enddocs %}
+
+{% docs stg_salesforce_leads__company_size %}
+Number of employees in the lead's company, according to form input
+{% enddocs %}
+
+{% docs stg_salesforce_leads__hubspot_id %}
+Hubspot identifier of a lead in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_leads__owner_id %}
+The owner of a lead in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_leads__lead_source %}
+Used for identifying inbound vs outbound leads
+{% enddocs %}
+
+{% docs stg_salesforce_leads__partner_lead_source %}
+Used for identifying leads originating from partners
+{% enddocs %}
+
+{% docs stg_salesforce_leads__sub_status %}
+The reason a lead was disqualified
+{% enddocs %}
+
+{% docs stg_salesforce_leads__status_details %}
+The detailed reason a lead was disqualified
+{% enddocs %}
+
+{% docs stg_salesforce_leads__num_scheduled_demos %}
+The number of demos scheduled for the lead
+{% enddocs %}
+
+{% docs stg_salesforce_leads__num_completed_demos %}
+The number of demos the lead has completed
+{% enddocs %}
+
+{% docs stg_salesforce_leads__lead_created_at %}
+The time the lead was created
+{% enddocs %}
+
+{% docs stg_salesforce_leads__marketing_engaged_at %}
+The last time the lead reached marketing_engaged status (overwritten if it happens multiple times)
+{% enddocs %}
+
+{% docs stg_salesforce_leads__marketing_qualified_at %}
+The last time the lead reached marketing_qualified status (overwritten if it happens multiple times)
+{% enddocs %}
+
+{% docs stg_salesforce_leads__sales_accepted_at %}
+The last time the lead reached sales_accepted (sales_working) status (overwritten if it happens multiple times)
+{% enddocs %}
+
+{% docs stg_salesforce_leads__first_demo_at %}
+The time of the last demo, could be in the past or future. Note that the name is misleading, it will not be the first
+in case of multiples, but we use naming consistent with Salesforce definitions
+{% enddocs %}
+
+{% docs stg_salesforce_leads__nurtured_at %}
+The last time the lead reached nurture status (overwritten if it happens multiple times)
+{% enddocs %}

@@ -1,0 +1,44 @@
+{{ config(
+    materialized = 'view',
+    schema = 'dbt_salesforce',
+    tags = ['salesforce']
+  )
+}}
+
+select
+    id as lead_id,
+    converted_contact_id as contact_id,
+    hubspot_id_c as hubspot_id,
+    owner_id,
+
+    -- Strings
+    name,
+    email,
+    industry,
+    title,
+    country as country_name, -- TODO: Try to get SF to track country code
+    company,
+    website,
+    phone,
+    status,
+    lf_unqualified_reason_c as sub_status,
+    lead_status_details_c as status_details,
+    lead_source,
+    lead_source_detail_c as lead_source_details,
+    partner_lead_source_c as partner_lead_source,
+    inbound_product_interest_c as inbound_product_interest,
+    no_of_contractors_c as company_size,
+
+    -- Ints
+    of_scheduled_demos_c as num_scheduled_demos,
+    of_completed_demos_c as num_completed_demos,
+
+    -- Timestamps
+    created_date as created_at,
+    last_marketing_engagement_date_c as marketing_engaged_at,
+    mql_date_c as marketing_qualified_at,
+    sales_working_date_c as sales_accepted_at,
+    first_demo_date_c as first_demo_at,
+    nurture_date_c as nurtured_at
+
+from {{ source('salesforce', 'lead') }}
