@@ -420,6 +420,51 @@ view: tickets{
     description: "Is true if Next Reply Time was breached at least once."
   }
 
+  dimension: avg_minutes_first_reply_time {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.avg_min_first_reply_time ;;
+    description: "Avg First Reply Time SLA Response."
+  }
+
+  measure: average_minutes_first_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_first_reply_time} ;;
+    drill_fields: [breached_at_detail*]
+  }
+
+  measure: average_hs_first_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_first_reply_time}/60 ;;
+    drill_fields: [breached_at_detail*]
+  }
+
+  dimension: avg_minutes_next_reply_time {
+    type: number
+    sql: ${TABLE}.avg_min_next_reply_time ;;
+    description: "Avg Next Reply Time SLA Response."
+  }
+
+  measure: average_minutes_next_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_next_reply_time} ;;
+    drill_fields: [breached_at_detail*]
+  }
+
+  measure: average_hs_next_reply_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_minutes_next_reply_time}/60 ;;
+    drill_fields: [breached_at_detail*]
+  }
+
   dimension_group: resolution_time_breached_at {
     type: time
     datatype: timestamp
