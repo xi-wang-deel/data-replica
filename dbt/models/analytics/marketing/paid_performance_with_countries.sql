@@ -68,7 +68,7 @@ with final_heap_model as (
 all_platform_data_other as (
     select
         *,
-        'not-available' as company_size
+        null as company_size
     from --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
         {{ ref('stg_paid_campaign_day_country_aggr') }}
     where day >= '2021-06-01'

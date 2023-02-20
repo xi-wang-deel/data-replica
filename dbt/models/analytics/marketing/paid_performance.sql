@@ -12,7 +12,7 @@ with final_heap_model as (
         channel,
         campaign,
         company_size,
-        has_hr_demo::string as has_hr_demo,
+        coalesce(has_hr_demo, false) as has_hr_demo,
         sum(case when category = 'attribution_uniques' then occurences else 0 end) as attribution_uniques,
         sum(case when category = 'attribution_object_created' then occurences else 0 end) as attribution_object_created,
         sum(case when category = 'attribution_demo_booked' then occurences else 0 end) as attribution_demo_booked,
@@ -32,8 +32,8 @@ all_platform_data_channels as (
         channel_group,
         channel,
         campaign_name as campaign,
-        'not-available' as company_size,
-        'n/a' as has_hr_demo,
+        null as company_size,
+        false as has_hr_demo,
         sum(impressions) as impressions,
         sum(clicks) as clicks,
         sum(engagements) as engagements,
@@ -51,8 +51,8 @@ resources_downloaded as (
         channel_group,
         channel,
         campaign,
-        'not-available' as company_size,
-        'n/a' as has_hr_demo,
+        null as company_size,
+        null as has_hr_demo,
         sum(resource_downloaded) as resources_downloaded
     from --analytics.dbt_marketing.resource_downloads_attribution
         {{ ref('resource_downloads_attribution') }}

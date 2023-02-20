@@ -10,7 +10,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        'not-available' as company_size,
+        null as company_size,
         false as has_hr_demo,
         sum(weight) as occurences,
         'attribution_uniques' as category
@@ -22,7 +22,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         has_hr_demo,
         sum(weight) as occurences,
         'attribution_object_created' as category
@@ -34,7 +34,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         has_hr_demo,
         sum(weight) as occurences,
         'attribution_demo_booked' as category
@@ -46,7 +46,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         has_hr_demo,
         sum(weight) as occurences,
         'attribution_demo_completed' as category
@@ -58,7 +58,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         has_hr_demo,
         sum(weight) as occurences,
         'attribution_converted_to_opp' as category
@@ -70,7 +70,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         has_hr_demo,
         sum(weight) as occurences,
         'attribution_opp_closed_won' as category
