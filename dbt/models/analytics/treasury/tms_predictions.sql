@@ -181,6 +181,8 @@ payroll_base as ( -- get unique report by contract_oid and pay_cycle
         (pr.icp_id not in (6, 77) 
             or pr.icp_id is null)
         and c.contract_type = 'eor'
+        and prr.employee_country is not null
+        and prr.payroll_currency is not null
     qualify row_number() over (partition by prr.contract_oid, prr.pay_cycle_start order by prr.created_at desc) = 1
 ),
 
@@ -188,8 +190,6 @@ payrolls as (
     select 
         contract_id,
         date_trunc('month', pay_cycle_start) as month, 
-        employee_country,
-        payroll_currency,
         sum(coalesce(net_payment, 0)) as total_net_payment,
         sum(coalesce(pay_period_salary, 0)) as total_pay_period_salary,
         -- Totals
@@ -225,7 +225,7 @@ payrolls as (
             as total_payroll_payout
     from
         payroll_base
-    group by 1,2,3,4
+    group by 1,2
     order by 1, 2 desc
 )
 
