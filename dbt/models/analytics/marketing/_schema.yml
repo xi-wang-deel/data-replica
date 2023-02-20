@@ -834,6 +834,8 @@ models:
 
         - name: prospect_created_at
           description: Whichever is earliest of lead_created_at and contact_created_at
+          tests:
+            - not_null
 
         - name: lead_type
-          description: Inbound / Outbound
+          description: Inbound / Outbound / Referral based on first part of lead_source, Other if none of those applies
