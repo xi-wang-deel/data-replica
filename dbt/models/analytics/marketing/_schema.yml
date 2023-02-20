@@ -698,3 +698,144 @@ models:
           tests:
             - unique
             - not_null
+
+    - name: fact_prospects
+      description: |
+        Data Owner: Petter Premberg
+
+        This model holds customer lifecycle data for Deel prospects (leads/contacts). Each field will be taken from the 
+        contact object if there is one, from lead if not. Some additional info:
+        
+        https://docs.google.com/presentation/d/1O7gRghLeyB3IkRf9eRIeOMD2b5QP85S7K1RdYboHiAw/
+
+      columns:
+        - name: prospect_id
+          description: Hash of contact_id and lead_id, representing a specific person
+
+        - name: lead_id
+          description: | 
+            {{ doc("stg_salesforce_leads__lead_id") }}
+
+        - name: contact_id
+          description: | 
+            {{ doc("stg_salesforce_contacts__contact_id") }}
+
+        - name: hubspot_id
+          description: | 
+            {{ doc("stg_salesforce_contacts__hubspot_id") }}
+
+        - name: owner_id
+          description: | 
+            {{ doc("stg_salesforce_contacts__owner_id") }}
+
+        - name: email
+          description: | 
+            {{ doc("stg_salesforce_contacts__email") }}
+
+        - name: name
+          description: | 
+            {{ doc("stg_salesforce_contacts__name") }}
+
+        - name: title
+          description: | 
+            {{ doc("stg_salesforce_contacts__title") }}
+
+        - name: phone
+          description: | 
+            {{ doc("stg_salesforce_contacts__phone") }}
+
+        - name: lead_source
+          description: | 
+            {{ doc("stg_salesforce_contacts__lead_source") }}
+
+        - name: lead_source_detail
+          description: | 
+            {{ doc("stg_salesforce_contacts__lead_source_detail") }}
+
+        - name: partner_lead_source
+          description: | 
+            {{ doc("stg_salesforce_contacts__partner_lead_source") }}
+
+        - name: inbound_product_interest
+          description: | 
+            {{ doc("stg_salesforce_contacts__inbound_product_interest") }}
+
+        - name: status
+          description: | 
+            {{ doc("stg_salesforce_contacts__status") }}
+
+        - name: sub_status
+          description: | 
+            {{ doc("stg_salesforce_contacts__sub_status") }}
+
+        - name: status_details
+          description: | 
+            {{ doc("stg_salesforce_contacts__status_details") }}
+
+        - name: is_no_show
+          description: | 
+            {{ doc("stg_salesforce_contacts__is_no_show") }}
+
+        - name: lead_created_at
+          description: | 
+            {{ doc("stg_salesforce_leads__lead_created_at") }}
+
+        - name: contact_created_at
+          description: | 
+            {{ doc("stg_salesforce_contacts__contact_created_at") }}
+
+        - name: marketing_engaged_at
+          description: | 
+            {{ doc("stg_salesforce_contacts__marketing_engaged_at") }}
+
+        - name: marketing_qualified_at
+          description: | 
+            {{ doc("stg_salesforce_contacts__marketing_qualified_at") }}
+
+        - name: sales_working_at
+          description: | 
+            {{ doc("stg_salesforce_contacts__sales_working_at") }}
+
+        - name: first_demo_at
+          description: | 
+            {{ doc("stg_salesforce_contacts__first_demo_at") }}
+
+        - name: nurtured_at
+          description: | 
+            {{ doc("stg_salesforce_contacts__nurtured_at") }}
+
+        - name: num_scheduled_demos
+          description: | 
+            {{ doc("stg_salesforce_contacts__num_scheduled_demos") }}
+
+        - name: num_completed_demos
+          description: | 
+            {{ doc("stg_salesforce_contacts__num_completed_demos") }}
+
+        - name: industry
+          description: | 
+            {{ doc("stg_salesforce_leads__industry") }}
+
+        - name: country_name
+          description: | 
+            {{ doc("stg_salesforce_contacts__country_name") }}
+
+        - name: company
+          description: | 
+            {{ doc("stg_salesforce_leads__company") }}
+
+        - name: website
+          description: | 
+            {{ doc("stg_salesforce_leads__website") }}
+
+        - name: company_size
+          description: | 
+            {{ doc("stg_salesforce_contacts__company_size") }}
+
+        - name: prospect_created_at
+          description: Whichever is earliest of lead_created_at and contact_created_at
+          tests:
+            - not_null
+
+        - name: lead_source_type
+          description: Inbound / Outbound / Referral based on first part of lead_source, Other if none of those applies
