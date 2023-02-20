@@ -320,6 +320,12 @@ view: withdrawal_notifications {
 
   measure: count_known_errors {
     type: sum
+    sql: case when ${is_known_error} and ${notification_type} = 'FAILURE' and ${ops_review_status} = 'COMPLETED' then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_rfi_automated {
+    type: sum
     sql: case when ${is_known_error} and ${notification_type} = 'RFI' and ${ops_review_status} = 'COMPLETED' then 1 else 0 end ;;
     drill_fields: [detail*]
   }
