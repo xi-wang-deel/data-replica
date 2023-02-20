@@ -36,4 +36,5 @@ explore: legalpad_salesforce_model {
     relationship: many_to_many
     sql_on: ${legalpad_salesforce_model.opp_owner_id} = ${legalpad_salesforce_users.user_id} ;;
   }
+
 }
