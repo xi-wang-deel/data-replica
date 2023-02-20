@@ -112,6 +112,12 @@ explore: tickets {
     relationship: many_to_one
   }
 
+  join: dim_organization {
+    type: left_outer
+    sql_on: ${tickets.organization_id} = ${dim_organization.organization_id};;
+    relationship: many_to_one
+  }
+
   join: organizations_member {
     type: left_outer
     sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
